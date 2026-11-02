@@ -1,10 +1,27 @@
-#include "raylib.h"
+#include "deps/raylib.h"
+#include "game.h"
+
+#define WIDTH 1920
+#define HEIGHT 1080
 
 int main(void) {
-    InitWindow(800,600,"IndieGame");
+    InitWindow(WIDTH, HEIGHT, "VoxelGame");
+    SetTargetFPS(60);
+
+    GameState game;
+    Game_Init(&game);
+
     while (!WindowShouldClose()) {
-       BeginDrawing();
-       ClearBackground((Color){.r=100,.g=100,.b=100});
-       EndDrawing();
+        Game_Update(&game);
+
+        BeginDrawing();
+        BeginMode3D(game.player.camera);
+        Game_Draw(&game);
+        EndMode3D();
+
+        EndDrawing();
     }
+    Game_Shutdown(&game);
+    CloseWindow();
+    return 0;
 }

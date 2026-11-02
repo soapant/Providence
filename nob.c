@@ -25,6 +25,12 @@ static const char *get_obj_path(const char *src) {
 
 int main(int argc, char **argv) {
     NOB_GO_REBUILD_URSELF(argc, argv);
+    bool do_run = false;
+    if (argc == 2) {
+        if (strcmp("-run", argv[1]) == 0) {
+            do_run = true;
+        }
+    }
 
     if (!nob_mkdir_if_not_exists(BUILD_FOLDER)) return 1;
     if (!nob_mkdir_if_not_exists(OBJ_FOLDER)) return 1;
@@ -93,6 +99,14 @@ int main(int argc, char **argv) {
         nob_log(NOB_INFO, "Build successful!");
     } else {
         nob_log(NOB_INFO, "Binaries are up to date.");
+    }
+
+    if (do_run) {
+        Nob_Cmd run_cmd = {0};
+        nob_cmd_append(&run_cmd, BIN_OUTPUT);
+        if (!nob_cmd_run(&run_cmd)) {
+            return 1;
+        }
     }
 
     return 0;

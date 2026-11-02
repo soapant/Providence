@@ -1,0 +1,21 @@
+#pragma once
+#include "deps/raylib.h"
+#include <stdint.h>
+
+#define CHUNK_SIZE 16
+
+typedef struct {
+    uint8_t blocks[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
+    Mesh mesh;
+    Model model;
+} Chunk;
+
+typedef struct {
+    Chunk *chunks;
+    int count;
+} World;
+
+void World_Init(World *world);
+void World_Update(World *world, Vector3 playerPos);
+void World_Draw(World *world);
+void World_Unload(World *world);
