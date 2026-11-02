@@ -12,6 +12,7 @@ typedef struct {
 
 typedef struct {
     Chunk *chunks;
+    int render_distance;
     int count;
 } World;
 
