@@ -83,6 +83,8 @@ int main(int argc, char **argv) {
         for (size_t i = 0; i < objs.count; ++i) {
             nob_cmd_append(&cmd, objs.items[i]);
         }
+        nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
+        nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
         nob_cmd_append(&cmd, "-lm");
 
         if (!nob_cmd_run(&cmd)) {
