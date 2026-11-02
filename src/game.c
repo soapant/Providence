@@ -23,10 +23,15 @@ void Game_DrawCursor(GameState *game) {
     DrawRectangle((int)(cx - thickness / 2), (int)(cy - size), (int)thickness, (int)(size * 2), WHITE);
 }
 
-void Game_Draw(GameState *game) {
+void Game_Draw3D(GameState *game) {
     ClearBackground((Color){100, 100, 100, 255});
     World_Draw(&game->world);
 }
+
+void Game_Draw2D(GameState *game) {
+    Game_DrawCursor(game);
+}
+
 void Game_Shutdown(GameState *game) {
     CloseWindow();
 }

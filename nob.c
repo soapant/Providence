@@ -5,7 +5,7 @@
 #define SRC_FOLDER "src"
 #define BUILD_FOLDER "build"
 #define OBJ_FOLDER BUILD_FOLDER "/obj"
-#define BIN_OUTPUT BUILD_FOLDER "/indiegame"
+#define BIN_OUTPUT BUILD_FOLDER "/randomvoxelgame"
 
 static Nob_File_Paths sources = {0};
 

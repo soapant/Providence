@@ -11,9 +11,9 @@ int main(void) {
         Game_Update(&game);
         BeginDrawing();
         BeginMode3D(game.player.camera);
-        Game_Draw(&game);
+        Game_Draw3D(&game);
         EndMode3D();
-        Game_DrawCursor(&game);
+        Game_Draw2D(&game);
         EndDrawing();
     }
     EnableCursor();
