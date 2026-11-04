@@ -27,7 +27,7 @@ void Game_DrawCursor(GameState *game) {
 
 void Game_Draw3D(GameState *game) {
     ClearBackground((Color){100, 100, 100, 255});
-    World_Draw(&game->world);
+    World_Draw(&game->world, game->player.camera);
 
     Vector3 origin = game->player.camera.position;
     Vector3 target = game->player.camera.target;

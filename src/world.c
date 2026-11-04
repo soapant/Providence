@@ -1,14 +1,20 @@
 #include "world.h"
+#include "deps/raymath.h"
 #include <stdlib.h>
 #include <math.h>
 
+static int World_Side(const World *world) {
+    return world->render_distance * 2 + 1;
+}
+
 static int World_GetBlock(World *world, int x, int y, int z) {
-    if (x < 0 || x >= 3 * CHUNK_SIZE) return 0;
+    int side = World_Side(world);
+    if (x < 0 || x >= side * CHUNK_SIZE) return 0;
     if (y < 0 || y >= CHUNK_SIZE) return 0;
-    if (z < 0 || z >= 3 * CHUNK_SIZE) return 0;
+    if (z < 0 || z >= side * CHUNK_SIZE) return 0;
     int chunkX = x / CHUNK_SIZE;
     int chunkZ = z / CHUNK_SIZE;
-    int chunkI = chunkX + chunkZ * 3;
+    int chunkI = chunkX + chunkZ * side;
     int blockX = x % CHUNK_SIZE;
     int blockZ = z % CHUNK_SIZE;
     return world->chunks[chunkI].blocks[blockX][y][blockZ];
@@ -106,6 +112,12 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
         }
     }
 
+    if (vertCount > 0) {
+        vertices = realloc(vertices, vertCount * sizeof(Vector3));
+        normals = realloc(normals, vertCount * sizeof(Vector3));
+        texcoords = realloc(texcoords, vertCount * 2 * sizeof(float));
+    }
+
     Mesh mesh = { 0 };
     mesh.vertexCount = vertCount;
     mesh.triangleCount = vertCount / 3;
@@ -120,13 +132,14 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
 }
 
 void World_Init(World *world) {
-    world->count = 9;
     world->render_distance = 10;
+    int side = World_Side(world);
+    world->count = side * side;
     world->chunks = calloc(world->count, sizeof(Chunk));
     
-    for (int cx = 0; cx < 3; cx++) {
-        for (int cz = 0; cz < 3; cz++) {
-            int i = cx + cz * 3;
+    for (int cx = 0; cx < side; cx++) {
+        for (int cz = 0; cz < side; cz++) {
+            int i = cx + cz * side;
             world->chunks[i].chunkX = cx;
             world->chunks[i].chunkZ = cz;
             
@@ -144,9 +157,9 @@ void World_Init(World *world) {
         }
     }
 
-    for (int cx = 0; cx < 3; cx++) {
-        for (int cz = 0; cz < 3; cz++) {
-            int i = cx + cz * 3;
+    for (int cx = 0; cx < side; cx++) {
+        for (int cz = 0; cz < side; cz++) {
+            int i = cx + cz * side;
             Chunk_GenerateMesh(world, &world->chunks[i]);
         }
     }
@@ -155,9 +168,43 @@ void World_Init(World *world) {
 void World_Update(World *world, Vector3 playerPos) {
 }
 
-void World_Draw(World *world) {
+void World_Draw(World *world, Camera3D camera) {
+    Vector3 forward = Vector3Normalize(Vector3Subtract(camera.target, camera.position));
+    Vector3 right = Vector3Normalize(Vector3CrossProduct(forward, camera.up));
+    Vector3 up = Vector3CrossProduct(right, forward);
+
+    float aspect = (float)GetScreenWidth() / (float)GetScreenHeight();
+    float tanV = tanf(DEG2RAD * camera.fovy * 0.5f);
+    float tanH = tanV * aspect;
+
+    Vector3 planes[5];
+    planes[0] = Vector3Normalize(Vector3CrossProduct(Vector3Subtract(forward, Vector3Scale(right, tanH)), up));
+    planes[1] = Vector3Normalize(Vector3CrossProduct(up, Vector3Add(forward, Vector3Scale(right, tanH))));
+    planes[2] = Vector3Normalize(Vector3CrossProduct(Vector3Add(forward, Vector3Scale(up, tanV)), right));
+    planes[3] = Vector3Normalize(Vector3CrossProduct(right, Vector3Subtract(forward, Vector3Scale(up, tanV))));
+    planes[4] = forward;
+
+    float radius = CHUNK_SIZE * 0.8660254f;
+
     for (int i = 0; i < world->count; i++) {
-        DrawModel(world->chunks[i].model, (Vector3){0, 0, 0}, 1.0f, WHITE);
+        Chunk *chunk = &world->chunks[i];
+        Vector3 center = {
+            chunk->chunkX * CHUNK_SIZE + CHUNK_SIZE * 0.5f,
+            CHUNK_SIZE * 0.5f,
+            chunk->chunkZ * CHUNK_SIZE + CHUNK_SIZE * 0.5f
+        };
+
+        bool visible = true;
+        for (int p = 0; p < 5; p++) {
+            if (Vector3DotProduct(planes[p], Vector3Subtract(center, camera.position)) < -radius) {
+                visible = false;
+                break;
+            }
+        }
+
+        if (visible) {
+            DrawModel(chunk->model, (Vector3){0, 0, 0}, 1.0f, WHITE);
+        }
     }
 }
 
@@ -179,10 +226,11 @@ int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outHit) {
     float tMaxZ = (dir.z > 0) ? ((z + 1.0f - origin.z) * tDeltaZ) : ((origin.z - z) * tDeltaZ);
 
     for (int i = 0; i < 100; i++) {
-        if (x >= 0 && x < 3 * CHUNK_SIZE && y >= 0 && y < CHUNK_SIZE && z >= 0 && z < 3 * CHUNK_SIZE) {
+        int side = World_Side(world);
+        if (x >= 0 && x < side * CHUNK_SIZE && y >= 0 && y < CHUNK_SIZE && z >= 0 && z < side * CHUNK_SIZE) {
             int chunkX = x / CHUNK_SIZE;
             int chunkZ = z / CHUNK_SIZE;
-            int chunkI = chunkX + chunkZ * 3;
+            int chunkI = chunkX + chunkZ * side;
             int blockX = x % CHUNK_SIZE;
             int blockZ = z % CHUNK_SIZE;
             
