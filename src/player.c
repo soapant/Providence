@@ -22,7 +22,7 @@ void Player_Init(Player *player) {
 void Player_Update(Player *player) {
     float dt = GetFrameTime();
     float speed = 5.0f;
-    if (IsKeyDown(KEY_LEFT_SHIFT)) speed *= 2.0f;
+    if (IsKeyDown(KEY_LEFT_SHIFT)) speed *= 4.0f;
 
     Vector3 forward = {
         cosf(DEG2RAD * player->pitch) * cosf(DEG2RAD * player->yaw),

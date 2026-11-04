@@ -101,6 +101,7 @@ int main(int argc, char **argv) {
         nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm");
 #endif
         nob_cmd_append(&cmd, "-lm");
+        nob_cmd_append(&cmd, "-O3");
 
         if (!nob_cmd_run(&cmd)) {
             return 1;

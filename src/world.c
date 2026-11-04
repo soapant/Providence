@@ -160,7 +160,7 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
                 int gx = chunk->chunkX * CHUNK_SIZE + x;
                 int gz = chunk->chunkZ * CHUNK_SIZE + z;
                 bool faceTop    = (World_GetBlock(world, gx, y + 1, gz) == 0);
-                bool faceBottom = (World_GetBlock(world, gx, y - 1, gz) == 0);
+                bool faceBottom = (y != WORLD_HEIGHT_BASE) && (World_GetBlock(world, gx, y - 1, gz) == 0);
                 bool faceLeft   = (World_GetBlock(world, gx - 1, y, gz) == 0);
                 bool faceRight  = (World_GetBlock(world, gx + 1, y, gz) == 0);
                 bool faceFront  = (World_GetBlock(world, gx, y, gz + 1) == 0);
