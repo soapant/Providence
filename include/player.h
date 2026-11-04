@@ -4,6 +4,8 @@
 typedef struct {
   Camera3D camera;
   Vector3 velocity;
+  float yaw;
+  float pitch;
 } Player;
 
 void Player_Init(Player *game);

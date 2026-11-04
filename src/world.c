@@ -68,7 +68,7 @@ int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outHit) {
     float tMaxY = (dir.y > 0) ? ((y + 1.0f - origin.y) * tDeltaY) : ((origin.y - y) * tDeltaY);
     float tMaxZ = (dir.z > 0) ? ((z + 1.0f - origin.z) * tDeltaZ) : ((origin.z - z) * tDeltaZ);
 
-    for (int i = 0; i < 100; i++) { // Max steps
+    for (int i = 0; i < 100; i++) { 
         if (x >= 0 && x < 3 * CHUNK_SIZE && y >= 0 && y < CHUNK_SIZE && z >= 0 && z < 3 * CHUNK_SIZE) {
             int chunkX = x / CHUNK_SIZE;
             int chunkZ = z / CHUNK_SIZE;
