@@ -3,7 +3,19 @@
 #include <math.h>
 #include <string.h>
 
-void Chunk_GenerateMesh(Chunk *chunk) {
+static int World_GetBlock(World *world, int x, int y, int z) {
+    if (x < 0 || x >= 3 * CHUNK_SIZE) return 0;
+    if (y < 0 || y >= CHUNK_SIZE) return 0;
+    if (z < 0 || z >= 3 * CHUNK_SIZE) return 0;
+    int chunkX = x / CHUNK_SIZE;
+    int chunkZ = z / CHUNK_SIZE;
+    int chunkI = chunkX + chunkZ * 3;
+    int blockX = x % CHUNK_SIZE;
+    int blockZ = z % CHUNK_SIZE;
+    return world->chunks[chunkI].blocks[blockX][y][blockZ];
+}
+
+void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     int maxVerts = CHUNK_SIZE * CHUNK_SIZE * CHUNK_SIZE * 36;
     Vector3 *vertices = malloc(maxVerts * sizeof(Vector3));
     Vector3 *normals = malloc(maxVerts * sizeof(Vector3));
@@ -18,12 +30,14 @@ void Chunk_GenerateMesh(Chunk *chunk) {
             for (int z = 0; z < CHUNK_SIZE; z++) {
                 if (chunk->blocks[x][y][z] == 0) continue;
 
-                bool faceTop    = (y == CHUNK_SIZE - 1 || chunk->blocks[x][y+1][z] == 0);
-                bool faceBottom = (y == 0             || chunk->blocks[x][y-1][z] == 0);
-                bool faceLeft   = (x == 0             || chunk->blocks[x-1][y][z] == 0);
-                bool faceRight  = (x == CHUNK_SIZE - 1 || chunk->blocks[x+1][y][z] == 0);
-                bool faceFront  = (z == CHUNK_SIZE - 1 || chunk->blocks[x][y][z+1] == 0);
-                bool faceBack   = (z == 0             || chunk->blocks[x][y][z-1] == 0);
+                int gx = chunk->chunkX * CHUNK_SIZE + x;
+                int gz = chunk->chunkZ * CHUNK_SIZE + z;
+                bool faceTop    = (World_GetBlock(world, gx, y + 1, gz) == 0);
+                bool faceBottom = (World_GetBlock(world, gx, y - 1, gz) == 0);
+                bool faceLeft   = (World_GetBlock(world, gx - 1, y, gz) == 0);
+                bool faceRight  = (World_GetBlock(world, gx + 1, y, gz) == 0);
+                bool faceFront  = (World_GetBlock(world, gx, y, gz + 1) == 0);
+                bool faceBack   = (World_GetBlock(world, gx, y, gz - 1) == 0);
 
                 float fx = (float)(offsetX + x);
                 float fy = (float)y;
@@ -32,19 +46,19 @@ void Chunk_GenerateMesh(Chunk *chunk) {
                 Color faceColor = GRAY;
                 if (faceTop) {
                     vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
+                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
+                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
                 }
                 if (faceBottom) {
                     vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
+                    vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
+                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
+                    vertices[vertCount] = (Vector3){fx, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
                 }
                 if (faceLeft) {
                     vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){-1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
@@ -56,8 +70,8 @@ void Chunk_GenerateMesh(Chunk *chunk) {
                 }
                 if (faceRight) {
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
+                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
                     vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz + 1.0f}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
@@ -94,16 +108,12 @@ void Chunk_GenerateMesh(Chunk *chunk) {
 
     UploadMesh(&mesh, false);
     chunk->model = LoadModelFromMesh(mesh);
-
-    free(vertices);
-    free(normals);
-    free(colors);
 }
 
 void World_Init(World *world) {
     world->count = 9;
     world->render_distance = 10;
-    world->chunks = malloc(sizeof(Chunk) * world->count);
+    world->chunks = calloc(world->count, sizeof(Chunk));
     
     for (int cx = 0; cx < 3; cx++) {
         for (int cz = 0; cz < 3; cz++) {
@@ -122,7 +132,13 @@ void World_Init(World *world) {
                     }
                 }
             }
-            Chunk_GenerateMesh(&world->chunks[i]);
+        }
+    }
+
+    for (int cx = 0; cx < 3; cx++) {
+        for (int cz = 0; cz < 3; cz++) {
+            int i = cx + cz * 3;
+            Chunk_GenerateMesh(world, &world->chunks[i]);
         }
     }
 }

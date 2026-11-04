@@ -22,6 +22,6 @@ typedef struct {
 void World_Init(World *world);
 void World_Update(World *world, Vector3 playerPos);
 void World_Draw(World *world);
-void Chunk_GenerateMesh(Chunk *chunk);
+void Chunk_GenerateMesh(World *world, Chunk *chunk);
 int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outHit);
 void World_Unload(World *world);
