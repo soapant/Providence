@@ -1,16 +1,85 @@
 #include "deps/raylib.h"
 #include "deps/raymath.h"
 #include "player.h"
+#include <math.h>
 
-void Player_Init(Player *player) {
-    player->camera.position = (Vector3){ 8.0f, 10.0f, 16.0f };
+#define EYE_HEIGHT        1.62f
+#define PLAYER_HEIGHT     1.8f
+#define PLAYER_HALF_WIDTH 0.3f
+#define GRAVITY           20.0f
+#define JUMP_VELOCITY     8.0f
+#define MAX_FALL_SPEED    50.0f
+#define COLLISION_EPS     1e-4f
+
+static bool IsSolidCell(World *world, int x, int y, int z) {
+    if (y < WORLD_HEIGHT_BASE) return true;
+    return World_GetBlock(world, x, y, z) != 0;
+}
+
+static bool Player_Collides(World *world, float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
+    int x0 = (int)floorf(minX);
+    int x1 = (int)floorf(maxX - COLLISION_EPS);
+    int y0 = (int)floorf(minY);
+    int y1 = (int)floorf(maxY - COLLISION_EPS);
+    int z0 = (int)floorf(minZ);
+    int z1 = (int)floorf(maxZ - COLLISION_EPS);
+
+    for (int x = x0; x <= x1; x++) {
+        for (int y = y0; y <= y1; y++) {
+            for (int z = z0; z <= z1; z++) {
+                if (IsSolidCell(world, x, y, z)) return true;
+            }
+        }
+    }
+    return false;
+}
+
+void Player_Init(Player *player, World *world) {
+    int size = (world->render_distance * 2 + 1) * CHUNK_SIZE;
+    float center = (float)size * 0.5f;
+
+    int spawnX = (int)floorf(center), spawnZ = (int)floorf(center), spawnTop = 4;
+    float bestDist2 = INFINITY;
+
+    for (int x = 0; x < size; x++) {
+        for (int z = 0; z < size; z++) {
+            int top = -1000000;
+            for (int y = WORLD_HEIGHT_BASE + WORLD_HEIGHT - 1; y >= WORLD_HEIGHT_BASE; y--) {
+                if (World_GetBlock(world, x, y, z) != 0) { top = y; break; }
+            }
+            if (top == -1000000) continue;
+
+            bool solid = true;
+            for (int k = 1; k <= 8; k++) {
+                if (World_GetBlock(world, x, top - k, z) == 0) { solid = false; break; }
+            }
+            if (!solid) continue;
+
+            float dx = (float)x + 0.5f - center;
+            float dz = (float)z + 0.5f - center;
+            float dist2 = dx * dx + dz * dz;
+            if (dist2 < bestDist2) {
+                bestDist2 = dist2;
+                spawnX = x;
+                spawnZ = z;
+                spawnTop = top;
+            }
+        }
+    }
+
+    player->camera.position = (Vector3){
+        (float)spawnX + 0.5f,
+        (float)spawnTop + 1.0f + EYE_HEIGHT,
+        (float)spawnZ + 0.5f
+    };
     player->camera.up = (Vector3){ 0.0f, 1.0f, 0.0f };
     player->camera.fovy = 60.0f;
     player->camera.projection = CAMERA_PERSPECTIVE;
     player->velocity = (Vector3){0};
     player->yaw = -90.0f;
     player->pitch = 0.0f;
-    
+    player->onGround = true;
+
     Vector3 direction = {
         cosf(DEG2RAD * player->pitch) * cosf(DEG2RAD * player->yaw),
         sinf(DEG2RAD * player->pitch),
@@ -19,39 +88,99 @@ void Player_Init(Player *player) {
     player->camera.target = Vector3Add(player->camera.position, direction);
 }
 
-void Player_Update(Player *player) {
+static void Player_StepOnce(Player *player, World *world, Vector3 move, float speed, bool wantJump, float dt);
+
+void Player_Step(Player *player, World *world, Vector3 move, float speed, bool wantJump, float dt) {
+    if (dt > 0.25f) dt = 0.25f;
+    while (dt > 0.0f) {
+        float step = dt < (1.0f / 60.0f) ? dt : (1.0f / 60.0f);
+        Player_StepOnce(player, world, move, speed, wantJump, step);
+        dt -= step;
+    }
+}
+
+static void Player_StepOnce(Player *player, World *world, Vector3 move, float speed, bool wantJump, float dt) {
+    Vector3 eye = player->camera.position;
+    Vector3 feet = (Vector3){ eye.x, eye.y - EYE_HEIGHT, eye.z };
+
+    Vector3 vel = player->velocity;
+    vel.x = move.x * speed;
+    vel.z = move.z * speed;
+
+    vel.y -= GRAVITY * dt;
+    if (vel.y < -MAX_FALL_SPEED) vel.y = -MAX_FALL_SPEED;
+
+    if (wantJump && player->onGround) {
+        vel.y = JUMP_VELOCITY;
+    }
+
+    feet.y += vel.y * dt;
+    bool onGround = false;
+    if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y, feet.z - PLAYER_HALF_WIDTH,
+                        feet.x + PLAYER_HALF_WIDTH, feet.y + PLAYER_HEIGHT, feet.z + PLAYER_HALF_WIDTH)) {
+        if (vel.y <= 0.0f) {
+            feet.y = floorf(feet.y) + 1.0f + COLLISION_EPS;
+            onGround = true;
+        } else {
+            feet.y = floorf(feet.y + PLAYER_HEIGHT) - PLAYER_HEIGHT - COLLISION_EPS;
+        }
+        vel.y = 0.0f;
+    }
+
+    feet.x += vel.x * dt;
+    if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y, feet.z - PLAYER_HALF_WIDTH,
+                        feet.x + PLAYER_HALF_WIDTH, feet.y + PLAYER_HEIGHT, feet.z + PLAYER_HALF_WIDTH)) {
+        if (vel.x >= 0.0f) {
+            feet.x = floorf(feet.x + PLAYER_HALF_WIDTH) - PLAYER_HALF_WIDTH - COLLISION_EPS;
+        } else {
+            feet.x = floorf(feet.x - PLAYER_HALF_WIDTH) + 1.0f + PLAYER_HALF_WIDTH + COLLISION_EPS;
+        }
+        vel.x = 0.0f;
+    }
+
+    feet.z += vel.z * dt;
+    if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y, feet.z - PLAYER_HALF_WIDTH,
+                        feet.x + PLAYER_HALF_WIDTH, feet.y + PLAYER_HEIGHT, feet.z + PLAYER_HALF_WIDTH)) {
+        if (vel.z >= 0.0f) {
+            feet.z = floorf(feet.z + PLAYER_HALF_WIDTH) - PLAYER_HALF_WIDTH - COLLISION_EPS;
+        } else {
+            feet.z = floorf(feet.z - PLAYER_HALF_WIDTH) + 1.0f + PLAYER_HALF_WIDTH + COLLISION_EPS;
+        }
+        vel.z = 0.0f;
+    }
+
+    player->onGround = onGround;
+    player->velocity = vel;
+    player->camera.position = (Vector3){ feet.x, feet.y + EYE_HEIGHT, feet.z };
+}
+
+void Player_Update(Player *player, World *world) {
     float dt = GetFrameTime();
-    float speed = 5.0f;
-    if (IsKeyDown(KEY_LEFT_SHIFT)) speed *= 4.0f;
 
     Vector3 forward = {
-        cosf(DEG2RAD * player->pitch) * cosf(DEG2RAD * player->yaw),
+        cosf(DEG2RAD * player->yaw),
         0.0f,
-        cosf(DEG2RAD * player->pitch) * sinf(DEG2RAD * player->yaw)
+        sinf(DEG2RAD * player->yaw)
     };
     forward = Vector3Normalize(forward);
     Vector3 right = Vector3CrossProduct(forward, player->camera.up);
 
-    Vector3 movement = {0};
-    if (IsKeyDown(KEY_W)) movement = Vector3Add(movement, forward);
-    if (IsKeyDown(KEY_S)) movement = Vector3Subtract(movement, forward);
-    if (IsKeyDown(KEY_D)) movement = Vector3Add(movement, right);
-    if (IsKeyDown(KEY_A)) movement = Vector3Subtract(movement, right);
-    
-    if (Vector3Length(movement) > 0) {
-        movement = Vector3Scale(Vector3Normalize(movement), speed * dt);
-        player->camera.position = Vector3Add(player->camera.position, movement);
-        player->camera.target = Vector3Add(player->camera.target, movement);
+    Vector3 move = {0};
+    if (IsKeyDown(KEY_W)) move = Vector3Add(move, forward);
+    if (IsKeyDown(KEY_S)) move = Vector3Subtract(move, forward);
+    if (IsKeyDown(KEY_D)) move = Vector3Add(move, right);
+    if (IsKeyDown(KEY_A)) move = Vector3Subtract(move, right);
+
+    if (Vector3Length(move) > 0.0f) {
+        move = Vector3Normalize(move);
+    } else {
+        move = (Vector3){0};
     }
 
-    if (IsKeyDown(KEY_SPACE)) {
-        player->camera.position.y += speed * dt;
-        player->camera.target.y += speed * dt;
-    }
-    if (IsKeyDown(KEY_LEFT_CONTROL)) {
-        player->camera.position.y -= speed * dt;
-        player->camera.target.y -= speed * dt;
-    }
+    float speed = IsKeyDown(KEY_LEFT_SHIFT) ? 8.0f : 4.5f;
+    bool wantJump = IsKeyDown(KEY_SPACE);
+
+    Player_Step(player, world, move, speed, wantJump, dt);
 
     Vector2 mouseDelta = GetMouseDelta();
     player->yaw += mouseDelta.x * 0.15f;

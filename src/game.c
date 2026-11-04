@@ -8,10 +8,10 @@ void Game_Init(GameState *game) {
     game->h = HEIGHT;
     game->w = WIDTH;
     World_Init(&game->world);
-    Player_Init(&game->player);
+    Player_Init(&game->player, &game->world);
 }
 void Game_Update(GameState *game) {
-    Player_Update(&game->player);
+    Player_Update(&game->player, &game->world);
 
     Vector3 origin = game->player.camera.position;
     Vector3 target = game->player.camera.target;
