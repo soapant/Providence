@@ -1,5 +1,6 @@
 #include "game.h"
 #include "world.h"
+#include "deps/raymath.h"
 
 void Game_Init(GameState *game) {
     InitWindow(WIDTH, HEIGHT, "VoxelGame");
@@ -26,6 +27,15 @@ void Game_DrawCursor(GameState *game) {
 void Game_Draw3D(GameState *game) {
     ClearBackground((Color){100, 100, 100, 255});
     World_Draw(&game->world);
+
+    Vector3 origin = game->player.camera.position;
+    Vector3 target = game->player.camera.target;
+    Vector3 dir = Vector3Normalize(Vector3Subtract(target, origin));
+    
+    Vector3 hitPos;
+    if (World_Raycast(&game->world, origin, dir, &hitPos)) {
+        DrawCubeWires(hitPos, 1.01f, 1.01f, 1.01f, RED);
+    }
 }
 
 void Game_Draw2D(GameState *game) {
