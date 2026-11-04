@@ -10,7 +10,7 @@ static int World_Side(const World *world) {
 int World_GetBlock(World *world, int x, int y, int z) {
     int side = World_Side(world);
     if (x < 0 || x >= side * CHUNK_SIZE) return 0;
-    if (y < 0 || y >= CHUNK_SIZE) return 0;
+    if (y < 0 || y >= WORLD_HEIGHT) return 0;
     if (z < 0 || z >= side * CHUNK_SIZE) return 0;
     int chunkX = x / CHUNK_SIZE;
     int chunkZ = z / CHUNK_SIZE;
@@ -23,7 +23,7 @@ int World_GetBlock(World *world, int x, int y, int z) {
 void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     int side = World_Side(world);
     if (x < 0 || x >= side * CHUNK_SIZE) return;
-    if (y < 0 || y >= CHUNK_SIZE) return;
+    if (y < 0 || y >= WORLD_HEIGHT) return;
     if (z < 0 || z >= side * CHUNK_SIZE) return;
 
     int chunkX = x / CHUNK_SIZE;
@@ -75,7 +75,7 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
         UnloadModel(chunk->model);
     }
 
-    int maxVerts = CHUNK_SIZE * CHUNK_SIZE * CHUNK_SIZE * 36;
+    int maxVerts = CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36;
     Vector3 *vertices = malloc(maxVerts * sizeof(Vector3));
     Vector3 *normals = malloc(maxVerts * sizeof(Vector3));
     float *texcoords = malloc(maxVerts * 2 * sizeof(float));
@@ -85,7 +85,7 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     int offsetZ = chunk->chunkZ * CHUNK_SIZE;
 
     for (int x = 0; x < CHUNK_SIZE; x++) {
-        for (int y = 0; y < CHUNK_SIZE; y++) {
+        for (int y = 0; y < WORLD_HEIGHT; y++) {
             for (int z = 0; z < CHUNK_SIZE; z++) {
                 BlockId blockId = chunk->blocks[x][y][z];
                 if (blockId == 0) continue;
@@ -175,7 +175,7 @@ void World_Init(World *world) {
             world->chunks[i].chunkZ = cz;
             
             for (int x = 0; x < CHUNK_SIZE; x++) {
-                for (int y = 0; y < CHUNK_SIZE; y++) {
+                for (int y = 0; y < WORLD_HEIGHT; y++) {
                     for (int z = 0; z < CHUNK_SIZE; z++) {
                         if (y == 0) {
                             world->chunks[i].blocks[x][y][z] = 1;
@@ -215,13 +215,16 @@ void World_Draw(World *world, Camera3D camera) {
     planes[3] = Vector3Normalize(Vector3CrossProduct(right, Vector3Subtract(forward, Vector3Scale(up, tanV))));
     planes[4] = forward;
 
-    float radius = CHUNK_SIZE * 0.8660254f;
+    float radius = sqrtf(
+        CHUNK_SIZE * CHUNK_SIZE * 2 +
+        WORLD_HEIGHT * WORLD_HEIGHT
+    ) * 0.5f;
 
     for (int i = 0; i < world->count; i++) {
         Chunk *chunk = &world->chunks[i];
         Vector3 center = {
             chunk->chunkX * CHUNK_SIZE + CHUNK_SIZE * 0.5f,
-            CHUNK_SIZE * 0.5f,
+            WORLD_HEIGHT * 0.5f,
             chunk->chunkZ * CHUNK_SIZE + CHUNK_SIZE * 0.5f
         };
 

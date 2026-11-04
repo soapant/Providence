@@ -4,9 +4,10 @@
 #include "block.h"
 
 #define CHUNK_SIZE 16
+#define WORLD_HEIGHT 128
 
 typedef struct {
-    BlockId blocks[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
+    BlockId blocks[CHUNK_SIZE][WORLD_HEIGHT][CHUNK_SIZE];
     int chunkX;
     int chunkZ;
     Mesh mesh;
