@@ -7,6 +7,72 @@ static int World_Side(const World *world) {
     return world->render_distance * 2 + 1;
 }
 
+static uint32_t NoiseHash(int x, int y, int z) {
+    uint32_t h = (uint32_t)(x * 374761393u)
+               ^ (uint32_t)(y * 668265263u)
+               ^ (uint32_t)(z * 1440662683u);
+    h = (h ^ (h >> 13)) * 1274126177u;
+    return h ^ (h >> 16);
+}
+
+static float Hash01(int x, int y, int z) {
+    return (float)(NoiseHash(x, y, z) & 0xFFFFFF) / 16777215.0f;
+}
+
+static float Smooth(float t) {
+    return t * t * (3.0f - 2.0f * t);
+}
+
+static float ValueNoise2(float x, float z) {
+    int ix = (int)floorf(x), iz = (int)floorf(z);
+    float fx = x - (float)ix, fz = z - (float)iz;
+    float a = Hash01(ix, 0, iz);
+    float b = Hash01(ix + 1, 0, iz);
+    float c = Hash01(ix, 0, iz + 1);
+    float d = Hash01(ix + 1, 0, iz + 1);
+    float sx = Smooth(fx), sz = Smooth(fz);
+    float v = a + (b - a) * sx;
+    float w = c + (d - c) * sx;
+    return v + (w - v) * sz;
+}
+
+static float ValueNoise3(float x, float y, float z) {
+    int ix = (int)floorf(x), iy = (int)floorf(y), iz = (int)floorf(z);
+    float fx = x - (float)ix, fy = y - (float)iy, fz = z - (float)iz;
+    float sx = Smooth(fx), sy = Smooth(fy), sz = Smooth(fz);
+
+    float a = Hash01(ix, iy, iz),     b = Hash01(ix + 1, iy, iz);
+    float c = Hash01(ix, iy, iz + 1), d = Hash01(ix + 1, iy, iz + 1);
+    float e = Hash01(ix, iy + 1, iz),     f = Hash01(ix + 1, iy + 1, iz);
+    float g = Hash01(ix, iy + 1, iz + 1), h = Hash01(ix + 1, iy + 1, iz + 1);
+
+    float v00 = a + (b - a) * sx;
+    float v01 = c + (d - c) * sx;
+    float v10 = e + (f - e) * sx;
+    float v11 = g + (h - g) * sx;
+
+    float w0 = v00 + (v01 - v00) * sz;
+    float w1 = v10 + (v11 - v10) * sz;
+    return w0 + (w1 - w0) * sy;
+}
+
+static int SurfaceHeight(int x, int z) {
+    float n = ValueNoise2((float)x * 0.06f, (float)z * 0.06f) * 0.8f
+            + ValueNoise2((float)x * 0.18f + 31.7f, (float)z * 0.18f + 31.7f) * 0.2f;
+    float h = (n - 0.5f) * 5.0f;
+    if (h > -0.3f && h < 0.3f) h = 0.0f;
+    return (int)floorf(h);
+}
+
+static int DirtDepth(int x, int z) {
+    return 3 + (int)(Hash01(x, 7777, z) * 3.0f);
+}
+
+static bool IsCave(int x, int y, int z) {
+    float c = ValueNoise3((float)x * 0.11f + 500.0f, (float)y * 0.22f + 500.0f, (float)z * 0.11f + 500.0f);
+    return c > 0.82f;
+}
+
 int World_GetBlock(World *world, int x, int y, int z) {
     int side = World_Side(world);
     if (x < 0 || x >= side * CHUNK_SIZE) return 0;
@@ -164,7 +230,7 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
 }
 
 void World_Init(World *world) {
-    world->render_distance = 4;
+    world->render_distance = 10;
     int side = World_Side(world);
     world->count = side * side;
     world->chunks = calloc(world->count, sizeof(Chunk));
@@ -176,14 +242,21 @@ void World_Init(World *world) {
             world->chunks[i].chunkZ = cz;
             
             for (int x = 0; x < CHUNK_SIZE; x++) {
-                for (int iy = 0; iy < WORLD_HEIGHT; iy++) {
-                    int y = iy + WORLD_HEIGHT_BASE;
-                    for (int z = 0; z < CHUNK_SIZE; z++) {
-                        if (y == 0) {
-                            world->chunks[i].blocks[x][iy][z] = 2;
-                        } else {
-                            world->chunks[i].blocks[x][iy][z] = 0;
-                        }
+                for (int z = 0; z < CHUNK_SIZE; z++) {
+                    int gx = cx * CHUNK_SIZE + x;
+                    int gz = cz * CHUNK_SIZE + z;
+                    int surface = SurfaceHeight(gx, gz);
+                    int dirt = DirtDepth(gx, gz);
+
+                    for (int y = WORLD_HEIGHT_BASE; y <= surface; y++) {
+                        if (IsCave(gx, y, gz)) continue;
+
+                        BlockId id;
+                        if (y == surface) id = BLOCK_GRASS;
+                        else if (y > surface - dirt) id = BLOCK_DIRT;
+                        else id = BLOCK_STONE;
+
+                        world->chunks[i].blocks[x][y - WORLD_HEIGHT_BASE][z] = id;
                     }
                 }
             }

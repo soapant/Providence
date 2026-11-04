@@ -7,6 +7,7 @@ typedef enum {
     TILE_GRASS_TOP,
     TILE_GRASS_SIDE,
     TILE_STONE_SIDE,
+    TILE_DIRT_SIDE,
     TILE_COUNT
 } TileId;
 
@@ -22,12 +23,14 @@ static const char *tilePaths[TILE_COUNT] = {
     [TILE_GRASS_TOP]  = "assets/block/grass_top.png",
     [TILE_GRASS_SIDE] = "assets/block/grass_side.png",
     [TILE_STONE_SIDE] = "assets/block/stone.png",
+    [TILE_DIRT_SIDE] = "assets/block/dirt.png",
 };
 
 static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_AIR]   = { "Air",   {0, 0, 0, 0, 0, 0} },
     [BLOCK_GRASS] = { "Grass", {TILE_GRASS_TOP, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE} },
     [BLOCK_STONE] = { "Stone", {TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE} },
+    [BLOCK_DIRT] = { "Dirt", {TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE} },
 };
 
 void Block_InitRegistry(void) {
