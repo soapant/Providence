@@ -5,7 +5,11 @@
 #define SRC_FOLDER "src"
 #define BUILD_FOLDER "build"
 #define OBJ_FOLDER BUILD_FOLDER "/obj"
+#ifdef _WIN32
+#define BIN_OUTPUT BUILD_FOLDER "/randomvoxelgame.exe"
+#else
 #define BIN_OUTPUT BUILD_FOLDER "/randomvoxelgame"
+#endif
 
 static Nob_File_Paths sources = {0};
 
@@ -90,7 +94,12 @@ int main(int argc, char **argv) {
             nob_cmd_append(&cmd, objs.items[i]);
         }
         nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
+#ifndef _WIN32
         nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
+#endif
+#ifdef _WIN32
+        nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm");
+#endif
         nob_cmd_append(&cmd, "-lm");
 
         if (!nob_cmd_run(&cmd)) {
@@ -100,6 +109,10 @@ int main(int argc, char **argv) {
     } else {
         nob_log(NOB_INFO, "Binaries are up to date.");
     }
+
+#ifdef _WIN32
+    if (!nob_copy_file("external/raylib.dll", BUILD_FOLDER "/raylib.dll")) return 1;
+#endif
 
     if (do_run) {
         Nob_Cmd run_cmd = {0};
