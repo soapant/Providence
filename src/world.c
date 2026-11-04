@@ -10,20 +10,20 @@ static int World_Side(const World *world) {
 int World_GetBlock(World *world, int x, int y, int z) {
     int side = World_Side(world);
     if (x < 0 || x >= side * CHUNK_SIZE) return 0;
-    if (y < 0 || y >= WORLD_HEIGHT) return 0;
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return 0;
     if (z < 0 || z >= side * CHUNK_SIZE) return 0;
     int chunkX = x / CHUNK_SIZE;
     int chunkZ = z / CHUNK_SIZE;
     int chunkI = chunkX + chunkZ * side;
     int blockX = x % CHUNK_SIZE;
     int blockZ = z % CHUNK_SIZE;
-    return world->chunks[chunkI].blocks[blockX][y][blockZ];
+    return world->chunks[chunkI].blocks[blockX][y - WORLD_HEIGHT_BASE][blockZ];
 }
 
 void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     int side = World_Side(world);
     if (x < 0 || x >= side * CHUNK_SIZE) return;
-    if (y < 0 || y >= WORLD_HEIGHT) return;
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
     if (z < 0 || z >= side * CHUNK_SIZE) return;
 
     int chunkX = x / CHUNK_SIZE;
@@ -31,7 +31,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     int blockX = x % CHUNK_SIZE;
     int blockZ = z % CHUNK_SIZE;
 
-    world->chunks[chunkX + chunkZ * side].blocks[blockX][y][blockZ] = id;
+    world->chunks[chunkX + chunkZ * side].blocks[blockX][y - WORLD_HEIGHT_BASE][blockZ] = id;
 
     Chunk_GenerateMesh(world, &world->chunks[chunkX + chunkZ * side]);
 
@@ -85,9 +85,10 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     int offsetZ = chunk->chunkZ * CHUNK_SIZE;
 
     for (int x = 0; x < CHUNK_SIZE; x++) {
-        for (int y = 0; y < WORLD_HEIGHT; y++) {
+        for (int iy = 0; iy < WORLD_HEIGHT; iy++) {
+            int y = iy + WORLD_HEIGHT_BASE;
             for (int z = 0; z < CHUNK_SIZE; z++) {
-                BlockId blockId = chunk->blocks[x][y][z];
+                BlockId blockId = chunk->blocks[x][iy][z];
                 if (blockId == 0) continue;
 
                 int gx = chunk->chunkX * CHUNK_SIZE + x;
@@ -175,12 +176,13 @@ void World_Init(World *world) {
             world->chunks[i].chunkZ = cz;
             
             for (int x = 0; x < CHUNK_SIZE; x++) {
-                for (int y = 0; y < WORLD_HEIGHT; y++) {
+                for (int iy = 0; iy < WORLD_HEIGHT; iy++) {
+                    int y = iy + WORLD_HEIGHT_BASE;
                     for (int z = 0; z < CHUNK_SIZE; z++) {
                         if (y == 0) {
-                            world->chunks[i].blocks[x][y][z] = 1;
+                            world->chunks[i].blocks[x][iy][z] = 2;
                         } else {
-                            world->chunks[i].blocks[x][y][z] = 0;
+                            world->chunks[i].blocks[x][iy][z] = 0;
                         }
                     }
                 }
@@ -224,7 +226,7 @@ void World_Draw(World *world, Camera3D camera) {
         Chunk *chunk = &world->chunks[i];
         Vector3 center = {
             chunk->chunkX * CHUNK_SIZE + CHUNK_SIZE * 0.5f,
-            WORLD_HEIGHT * 0.5f,
+            (float)(WORLD_HEIGHT_BASE + WORLD_HEIGHT / 2),
             chunk->chunkZ * CHUNK_SIZE + CHUNK_SIZE * 0.5f
         };
 

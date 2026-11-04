@@ -4,7 +4,8 @@
 #include "block.h"
 
 #define CHUNK_SIZE 16
-#define WORLD_HEIGHT 128
+#define WORLD_HEIGHT 256
+#define WORLD_HEIGHT_BASE (-WORLD_HEIGHT / 2)
 
 typedef struct {
     BlockId blocks[CHUNK_SIZE][WORLD_HEIGHT][CHUNK_SIZE];

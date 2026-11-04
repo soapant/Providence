@@ -30,7 +30,7 @@ void Game_Update(GameState *game) {
         int pz = bz + (int)game->targetNormal.z;
 
         if (World_GetBlock(&game->world, px, py, pz) == 0) {
-            World_SetBlock(&game->world, px, py, pz, BLOCK_GRASS);
+            World_SetBlock(&game->world, px, py, pz, BLOCK_STONE);
         }
     }
 
