@@ -1,7 +1,6 @@
 #include "world.h"
 #include <stdlib.h>
 #include <math.h>
-#include <string.h>
 
 static int World_GetBlock(World *world, int x, int y, int z) {
     if (x < 0 || x >= 3 * CHUNK_SIZE) return 0;
@@ -16,16 +15,16 @@ static int World_GetBlock(World *world, int x, int y, int z) {
 }
 
 static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords, int *vertCount,
-                            Vector3 v1, Vector3 v2, Vector3 v3, Vector3 v4, Vector3 v5, Vector3 v6,
+                            Vector3 bl, Vector3 br, Vector3 tr, Vector3 tl,
                             Vector3 norm, FaceUV fuv) {
-    Vector3 verts[] = { v1, v2, v3, v4, v5, v6 };
+    Vector3 verts[] = { bl, br, tr, bl, tr, tl };
     float uvs[] = {
         fuv.u0, fuv.v1,
-        fuv.u0, fuv.v0,
+        fuv.u1, fuv.v1,
         fuv.u1, fuv.v0,
         fuv.u0, fuv.v1,
         fuv.u1, fuv.v0,
-        fuv.u1, fuv.v1
+        fuv.u0, fuv.v0
     };
     for(int i = 0; i < 6; i++) {
         vertices[*vertCount] = verts[i];
@@ -69,38 +68,38 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
 
                 if (faceTop) {
                     PushFace(vertices, normals, texcoords, &vertCount,
-                        (Vector3){fx, fy + 1.0f, fz}, (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
-                        (Vector3){fx, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz},
+                        (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
+                        (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx, fy + 1.0f, fz},
                         (Vector3){0, 1, 0}, bType->faces[0]);
                 }
                 if (faceBottom) {
                     PushFace(vertices, normals, texcoords, &vertCount,
-                        (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx + 1.0f, fy, fz + 1.0f},
-                        (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx, fy, fz + 1.0f},
+                        (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy, fz},
+                        (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx, fy, fz + 1.0f},
                         (Vector3){0, -1, 0}, bType->faces[1]);
                 }
                 if (faceLeft) {
                     PushFace(vertices, normals, texcoords, &vertCount,
-                        (Vector3){fx, fy, fz}, (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz},
-                        (Vector3){fx, fy, fz}, (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz + 1.0f},
+                        (Vector3){fx, fy, fz}, (Vector3){fx, fy, fz + 1.0f},
+                        (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz},
                         (Vector3){-1, 0, 0}, bType->faces[2]);
                 }
                 if (faceRight) {
                     PushFace(vertices, normals, texcoords, &vertCount,
-                        (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
-                        (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz + 1.0f},
+                        (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz},
+                        (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
                         (Vector3){1, 0, 0}, bType->faces[3]);
                 }
                 if (faceFront) {
                     PushFace(vertices, normals, texcoords, &vertCount,
-                        (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz + 1.0f},
-                        (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
+                        (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz + 1.0f},
+                        (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz + 1.0f},
                         (Vector3){0, 0, 1}, bType->faces[4]);
                 }
                 if (faceBack) {
                     PushFace(vertices, normals, texcoords, &vertCount,
-                        (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy, fz},
-                        (Vector3){fx, fy, fz}, (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz},
+                        (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx, fy, fz},
+                        (Vector3){fx, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz},
                         (Vector3){0, 0, -1}, bType->faces[5]);
                 }
             }
@@ -187,7 +186,7 @@ int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outHit) {
             int blockX = x % CHUNK_SIZE;
             int blockZ = z % CHUNK_SIZE;
             
-            if (world->chunks[chunkI].blocks[blockX][y][blockZ] == 1) {
+            if (world->chunks[chunkI].blocks[blockX][y][blockZ] != 0) {
                 *outHit = (Vector3){(float)x + 0.5f, (float)y + 0.5f, (float)z + 0.5f};
                 return 1;
             }
