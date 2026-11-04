@@ -1,6 +1,7 @@
 #pragma once
 #include "deps/raylib.h"
 #include <stdint.h>
+#include "block.h"
 
 #define CHUNK_SIZE 16
 

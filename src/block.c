@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+
 static BlockType registry[MAX_BLOCK_TYPES];
 
 void Block_InitRegistry(void) {

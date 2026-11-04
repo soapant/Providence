@@ -20,10 +20,20 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     Vector3 *vertices = malloc(maxVerts * sizeof(Vector3));
     Vector3 *normals = malloc(maxVerts * sizeof(Vector3));
     Color *colors = malloc(maxVerts * sizeof(Color));
+    float *texcoords = malloc(maxVerts * 2 * sizeof(float));
     int vertCount = 0;
 
     int offsetX = chunk->chunkX * CHUNK_SIZE;
     int offsetZ = chunk->chunkZ * CHUNK_SIZE;
+
+    float faceUVs[] = {
+        0.0f, 1.0f,
+        0.0f, 0.0f,
+        1.0f, 0.0f,
+        0.0f, 1.0f,
+        1.0f, 0.0f,
+        1.0f, 1.0f
+    };
 
     for (int x = 0; x < CHUNK_SIZE; x++) {
         for (int y = 0; y < CHUNK_SIZE; y++) {
@@ -43,54 +53,86 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
                 float fy = (float)y;
                 float fz = (float)(offsetZ + z);
 
-                Color faceColor = GRAY;
+                Color faceColor = WHITE; 
+
+                #define PUSH_FACE(v1, v2, v3, v4, v5, v6, norm) \
+                do { \
+                    Vector3 verts[] = { v1, v2, v3, v4, v5, v6 }; \
+                    for(int i = 0; i < 6; i++) { \
+                        vertices[vertCount] = verts[i]; \
+                        normals[vertCount] = norm; \
+                        colors[vertCount] = faceColor; \
+                        texcoords[vertCount * 2 + 0] = faceUVs[i * 2 + 0]; \
+                        texcoords[vertCount * 2 + 1] = faceUVs[i * 2 + 1]; \
+                        vertCount++; \
+                    } \
+                } while(0)
+
                 if (faceTop) {
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 1, 0}; colors[vertCount] = faceColor; vertCount++;
+                    PUSH_FACE(
+                        ((Vector3){fx, fy + 1.0f, fz}),
+                        ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx, fy + 1.0f, fz}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
+                        ((Vector3){0, 1, 0})
+                    );
                 }
                 if (faceBottom) {
-                    vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, -1, 0}; colors[vertCount] = faceColor; vertCount++;
+                    PUSH_FACE(
+                        ((Vector3){fx, fy, fz}),
+                        ((Vector3){fx + 1.0f, fy, fz}),
+                        ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
+                        ((Vector3){fx, fy, fz}),
+                        ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
+                        ((Vector3){fx, fy, fz + 1.0f}),
+                        ((Vector3){0, -1, 0})
+                    );
                 }
                 if (faceLeft) {
-                    vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){-1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){-1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz}; normals[vertCount] = (Vector3){-1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){-1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy, fz + 1.0f}; normals[vertCount] = (Vector3){-1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){-1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
+                    PUSH_FACE(
+                        ((Vector3){fx, fy, fz}),
+                        ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx, fy + 1.0f, fz}),
+                        ((Vector3){fx, fy, fz}),
+                        ((Vector3){fx, fy, fz + 1.0f}),
+                        ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){-1, 0, 0})
+                    );
                 }
                 if (faceRight) {
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz + 1.0f}; normals[vertCount] = (Vector3){1, 0, 0}; colors[vertCount] = faceColor; vertCount++;
+                    PUSH_FACE(
+                        ((Vector3){fx + 1.0f, fy, fz}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx + 1.0f, fy, fz}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
+                        ((Vector3){1, 0, 0})
+                    );
                 }
                 if (faceFront) {
-                    vertices[vertCount] = (Vector3){fx, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, 0, 1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 0, 1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 0, 1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, 0, 1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz + 1.0f}; normals[vertCount] = (Vector3){0, 0, 1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}; normals[vertCount] = (Vector3){0, 0, 1}; colors[vertCount] = faceColor; vertCount++;
+                    PUSH_FACE(
+                        ((Vector3){fx, fy, fz + 1.0f}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx, fy, fz + 1.0f}),
+                        ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){0, 0, 1})
+                    );
                 }
                 if (faceBack) {
-                    vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){0, 0, -1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 0, -1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy, fz}; normals[vertCount] = (Vector3){0, 0, -1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy, fz}; normals[vertCount] = (Vector3){0, 0, -1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 0, -1}; colors[vertCount] = faceColor; vertCount++;
-                    vertices[vertCount] = (Vector3){fx + 1.0f, fy + 1.0f, fz}; normals[vertCount] = (Vector3){0, 0, -1}; colors[vertCount] = faceColor; vertCount++;
+                    PUSH_FACE(
+                        ((Vector3){fx, fy, fz}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
+                        ((Vector3){fx + 1.0f, fy, fz}),
+                        ((Vector3){fx, fy, fz}),
+                        ((Vector3){fx, fy + 1.0f, fz}),
+                        ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
+                        ((Vector3){0, 0, -1})
+                    );
                 }
             }
         }
@@ -102,12 +144,13 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     mesh.vertices = (float *)vertices;
     mesh.normals = (float *)normals;
     mesh.colors = (unsigned char *)colors;
-    
-    mesh.texcoords = malloc(vertCount * 2 * sizeof(float));
-    for (int i = 0; i < vertCount * 2; i++) mesh.texcoords[i] = 0;
+    mesh.texcoords = texcoords;
 
     UploadMesh(&mesh, false);
     chunk->model = LoadModelFromMesh(mesh);
+
+    BlockType *grassType = Block_GetType(1);
+    chunk->model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = grassType->faces[0];
 }
 
 void World_Init(World *world) {
@@ -144,8 +187,6 @@ void World_Init(World *world) {
 }
 
 void World_Update(World *world, Vector3 playerPos) {
-    (void)world;
-    (void)playerPos;
 }
 
 void World_Draw(World *world) {

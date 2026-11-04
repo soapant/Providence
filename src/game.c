@@ -4,6 +4,7 @@
 
 void Game_Init(GameState *game) {
     InitWindow(WIDTH, HEIGHT, "VoxelGame");
+    Block_InitRegistry();
     game->h = HEIGHT;
     game->w = WIDTH;
     World_Init(&game->world);
