@@ -24,7 +24,7 @@ void Game_Update(GameState *game) {
     int by = (int)game->targetBlock.y;
     int bz = (int)game->targetBlock.z;
 
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
         int px = bx + (int)game->targetNormal.x;
         int py = by + (int)game->targetNormal.y;
         int pz = bz + (int)game->targetNormal.z;
@@ -34,7 +34,7 @@ void Game_Update(GameState *game) {
         }
     }
 
-    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
         World_SetBlock(&game->world, bx, by, bz, 0);
     }
 }
@@ -51,7 +51,7 @@ void Game_DrawCursor(GameState *game) {
 }
 
 void Game_Draw3D(GameState *game) {
-    ClearBackground((Color){100, 100, 100, 255});
+    ClearBackground((Color){0, 150, 200, 255});
     World_Draw(&game->world, game->player.camera);
 
     if (game->hasTarget) {

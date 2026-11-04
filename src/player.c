@@ -6,6 +6,7 @@
 #define EYE_HEIGHT        1.62f
 #define PLAYER_HEIGHT     1.8f
 #define PLAYER_HALF_WIDTH 0.3f
+#define PLAYER_FOV        90.0f
 #define GRAVITY           20.0f
 #define JUMP_VELOCITY     8.0f
 #define MAX_FALL_SPEED    50.0f
@@ -73,7 +74,7 @@ void Player_Init(Player *player, World *world) {
         (float)spawnZ + 0.5f
     };
     player->camera.up = (Vector3){ 0.0f, 1.0f, 0.0f };
-    player->camera.fovy = 60.0f;
+    player->camera.fovy = PLAYER_FOV;
     player->camera.projection = CAMERA_PERSPECTIVE;
     player->velocity = (Vector3){0};
     player->yaw = -90.0f;
