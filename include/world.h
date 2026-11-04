@@ -6,6 +6,8 @@
 
 typedef struct {
     uint8_t blocks[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
+    int chunkX;
+    int chunkZ;
     Mesh mesh;
     Model model;
 } Chunk;
