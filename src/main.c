@@ -3,7 +3,6 @@
 
 
 int main(void) {
-    SetTargetFPS(60);
     GameState game;
     Game_Init(&game);
     DisableCursor();

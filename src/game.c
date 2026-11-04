@@ -39,9 +39,12 @@ void Game_Draw3D(GameState *game) {
 }
 
 void Game_Draw2D(GameState *game) {
+    int currentFPS = GetFPS();
+    DrawText(TextFormat("FPS: %i", currentFPS), 10, 10, 20, GREEN);
     Game_DrawCursor(game);
 }
 
 void Game_Shutdown(GameState *game) {
+    World_Unload(&game->world);
     CloseWindow();
 }
