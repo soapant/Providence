@@ -11,6 +11,9 @@ typedef struct {
     Player player;
     int w;
     int h;
+    bool hasTarget;
+    Vector3 targetBlock;
+    Vector3 targetNormal;
 } GameState;
 
 void Game_Init(GameState *game);

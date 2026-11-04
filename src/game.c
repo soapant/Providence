@@ -12,6 +12,31 @@ void Game_Init(GameState *game) {
 }
 void Game_Update(GameState *game) {
     Player_Update(&game->player);
+
+    Vector3 origin = game->player.camera.position;
+    Vector3 target = game->player.camera.target;
+    Vector3 dir = Vector3Normalize(Vector3Subtract(target, origin));
+
+    game->hasTarget = World_Raycast(&game->world, origin, dir, &game->targetBlock, &game->targetNormal) != 0;
+    if (!game->hasTarget) return;
+
+    int bx = (int)game->targetBlock.x;
+    int by = (int)game->targetBlock.y;
+    int bz = (int)game->targetBlock.z;
+
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+        int px = bx + (int)game->targetNormal.x;
+        int py = by + (int)game->targetNormal.y;
+        int pz = bz + (int)game->targetNormal.z;
+
+        if (World_GetBlock(&game->world, px, py, pz) == 0) {
+            World_SetBlock(&game->world, px, py, pz, 1);
+        }
+    }
+
+    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+        World_SetBlock(&game->world, bx, by, bz, 0);
+    }
 }
 
 void Game_DrawCursor(GameState *game) {
@@ -29,13 +54,9 @@ void Game_Draw3D(GameState *game) {
     ClearBackground((Color){100, 100, 100, 255});
     World_Draw(&game->world, game->player.camera);
 
-    Vector3 origin = game->player.camera.position;
-    Vector3 target = game->player.camera.target;
-    Vector3 dir = Vector3Normalize(Vector3Subtract(target, origin));
-    
-    Vector3 hitPos;
-    if (World_Raycast(&game->world, origin, dir, &hitPos)) {
-        DrawCubeWires(hitPos, 1.01f, 1.01f, 1.01f, WHITE);
+    if (game->hasTarget) {
+        Vector3 center = Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
+        DrawCubeWires(center, 1.01f, 1.01f, 1.01f, WHITE);
     }
 }
 
