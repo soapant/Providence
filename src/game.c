@@ -35,7 +35,7 @@ void Game_Draw3D(GameState *game) {
     
     Vector3 hitPos;
     if (World_Raycast(&game->world, origin, dir, &hitPos)) {
-        DrawCubeWires(hitPos, 1.01f, 1.01f, 1.01f, RED);
+        DrawCubeWires(hitPos, 1.01f, 1.01f, 1.01f, WHITE);
     }
 }
 

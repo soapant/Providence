@@ -19,26 +19,19 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     int maxVerts = CHUNK_SIZE * CHUNK_SIZE * CHUNK_SIZE * 36;
     Vector3 *vertices = malloc(maxVerts * sizeof(Vector3));
     Vector3 *normals = malloc(maxVerts * sizeof(Vector3));
-    Color *colors = malloc(maxVerts * sizeof(Color));
     float *texcoords = malloc(maxVerts * 2 * sizeof(float));
     int vertCount = 0;
 
     int offsetX = chunk->chunkX * CHUNK_SIZE;
     int offsetZ = chunk->chunkZ * CHUNK_SIZE;
 
-    float faceUVs[] = {
-        0.0f, 1.0f,
-        0.0f, 0.0f,
-        1.0f, 0.0f,
-        0.0f, 1.0f,
-        1.0f, 0.0f,
-        1.0f, 1.0f
-    };
-
     for (int x = 0; x < CHUNK_SIZE; x++) {
         for (int y = 0; y < CHUNK_SIZE; y++) {
             for (int z = 0; z < CHUNK_SIZE; z++) {
-                if (chunk->blocks[x][y][z] == 0) continue;
+                unsigned int blockId = chunk->blocks[x][y][z];
+                if (blockId == 0) continue;
+
+                BlockType *bType = Block_GetType(blockId);
 
                 int gx = chunk->chunkX * CHUNK_SIZE + x;
                 int gz = chunk->chunkZ * CHUNK_SIZE + z;
@@ -53,85 +46,66 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
                 float fy = (float)y;
                 float fz = (float)(offsetZ + z);
 
-                Color faceColor = WHITE; 
-
-                #define PUSH_FACE(v1, v2, v3, v4, v5, v6, norm) \
+                #define PUSH_FACE(v1, v2, v3, v4, v5, v6, norm, fuv) \
                 do { \
                     Vector3 verts[] = { v1, v2, v3, v4, v5, v6 }; \
+                    float uvs[] = { \
+                        fuv.u0, fuv.v1, \
+                        fuv.u0, fuv.v0, \
+                        fuv.u1, fuv.v0, \
+                        fuv.u0, fuv.v1, \
+                        fuv.u1, fuv.v0, \
+                        fuv.u1, fuv.v1  \
+                    }; \
                     for(int i = 0; i < 6; i++) { \
                         vertices[vertCount] = verts[i]; \
                         normals[vertCount] = norm; \
-                        colors[vertCount] = faceColor; \
-                        texcoords[vertCount * 2 + 0] = faceUVs[i * 2 + 0]; \
-                        texcoords[vertCount * 2 + 1] = faceUVs[i * 2 + 1]; \
+                        texcoords[vertCount * 2 + 0] = uvs[i * 2 + 0]; \
+                        texcoords[vertCount * 2 + 1] = uvs[i * 2 + 1]; \
                         vertCount++; \
                     } \
                 } while(0)
 
                 if (faceTop) {
                     PUSH_FACE(
-                        ((Vector3){fx, fy + 1.0f, fz}),
-                        ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){fx, fy + 1.0f, fz}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
-                        ((Vector3){0, 1, 0})
+                        ((Vector3){fx, fy + 1.0f, fz}), ((Vector3){fx, fy + 1.0f, fz + 1.0f}), ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx, fy + 1.0f, fz}), ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}), ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
+                        ((Vector3){0, 1, 0}), bType->faces[0]
                     );
                 }
                 if (faceBottom) {
                     PUSH_FACE(
-                        ((Vector3){fx, fy, fz}),
-                        ((Vector3){fx + 1.0f, fy, fz}),
-                        ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
-                        ((Vector3){fx, fy, fz}),
-                        ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
-                        ((Vector3){fx, fy, fz + 1.0f}),
-                        ((Vector3){0, -1, 0})
+                        ((Vector3){fx, fy, fz}), ((Vector3){fx + 1.0f, fy, fz}), ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
+                        ((Vector3){fx, fy, fz}), ((Vector3){fx + 1.0f, fy, fz + 1.0f}), ((Vector3){fx, fy, fz + 1.0f}),
+                        ((Vector3){0, -1, 0}), bType->faces[1]
                     );
                 }
                 if (faceLeft) {
                     PUSH_FACE(
-                        ((Vector3){fx, fy, fz}),
-                        ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){fx, fy + 1.0f, fz}),
-                        ((Vector3){fx, fy, fz}),
-                        ((Vector3){fx, fy, fz + 1.0f}),
-                        ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){-1, 0, 0})
+                        ((Vector3){fx, fy, fz}), ((Vector3){fx, fy + 1.0f, fz + 1.0f}), ((Vector3){fx, fy + 1.0f, fz}),
+                        ((Vector3){fx, fy, fz}), ((Vector3){fx, fy, fz + 1.0f}), ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){-1, 0, 0}), bType->faces[2]
                     );
                 }
                 if (faceRight) {
                     PUSH_FACE(
-                        ((Vector3){fx + 1.0f, fy, fz}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){fx + 1.0f, fy, fz}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
-                        ((Vector3){1, 0, 0})
+                        ((Vector3){fx + 1.0f, fy, fz}), ((Vector3){fx + 1.0f, fy + 1.0f, fz}), ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx + 1.0f, fy, fz}), ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}), ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
+                        ((Vector3){1, 0, 0}), bType->faces[3]
                     );
                 }
                 if (faceFront) {
                     PUSH_FACE(
-                        ((Vector3){fx, fy, fz + 1.0f}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){fx, fy, fz + 1.0f}),
-                        ((Vector3){fx + 1.0f, fy, fz + 1.0f}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
-                        ((Vector3){0, 0, 1})
+                        ((Vector3){fx, fy, fz + 1.0f}), ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}), ((Vector3){fx, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){fx, fy, fz + 1.0f}), ((Vector3){fx + 1.0f, fy, fz + 1.0f}), ((Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}),
+                        ((Vector3){0, 0, 1}), bType->faces[4]
                     );
                 }
                 if (faceBack) {
                     PUSH_FACE(
-                        ((Vector3){fx, fy, fz}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
-                        ((Vector3){fx + 1.0f, fy, fz}),
-                        ((Vector3){fx, fy, fz}),
-                        ((Vector3){fx, fy + 1.0f, fz}),
-                        ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
-                        ((Vector3){0, 0, -1})
+                        ((Vector3){fx, fy, fz}), ((Vector3){fx + 1.0f, fy + 1.0f, fz}), ((Vector3){fx + 1.0f, fy, fz}),
+                        ((Vector3){fx, fy, fz}), ((Vector3){fx, fy, fz + 1.0f}), ((Vector3){fx + 1.0f, fy + 1.0f, fz}),
+                        ((Vector3){0, 0, -1}), bType->faces[5]
                     );
                 }
             }
@@ -143,14 +117,13 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     mesh.triangleCount = vertCount / 3;
     mesh.vertices = (float *)vertices;
     mesh.normals = (float *)normals;
-    mesh.colors = (unsigned char *)colors;
+    mesh.colors = NULL;
     mesh.texcoords = texcoords;
 
     UploadMesh(&mesh, false);
     chunk->model = LoadModelFromMesh(mesh);
 
-    BlockType *grassType = Block_GetType(1);
-    chunk->model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = grassType->faces[0];
+    chunk->model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = Block_GetAtlasTexture();
 }
 
 void World_Init(World *world) {
@@ -251,5 +224,6 @@ void World_Unload(World *world) {
     for (int i = 0; i < world->count; i++) {
         UnloadModel(world->chunks[i].model);
     }
+    Block_UnloadRegistry();
     free(world->chunks);
 }
