@@ -87,10 +87,8 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     for (int x = 0; x < CHUNK_SIZE; x++) {
         for (int y = 0; y < CHUNK_SIZE; y++) {
             for (int z = 0; z < CHUNK_SIZE; z++) {
-                unsigned int blockId = chunk->blocks[x][y][z];
+                BlockId blockId = chunk->blocks[x][y][z];
                 if (blockId == 0) continue;
-
-                BlockType *bType = Block_GetType(blockId);
 
                 int gx = chunk->chunkX * CHUNK_SIZE + x;
                 int gz = chunk->chunkZ * CHUNK_SIZE + z;
@@ -109,37 +107,37 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
                     PushFace(vertices, normals, texcoords, &vertCount,
                         (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
                         (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx, fy + 1.0f, fz},
-                        (Vector3){0, 1, 0}, bType->faces[0]);
+                        (Vector3){0, 1, 0}, Block_GetFaceUV(blockId, 0));
                 }
                 if (faceBottom) {
                     PushFace(vertices, normals, texcoords, &vertCount,
                         (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy, fz},
                         (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx, fy, fz + 1.0f},
-                        (Vector3){0, -1, 0}, bType->faces[1]);
+                        (Vector3){0, -1, 0}, Block_GetFaceUV(blockId, 1));
                 }
                 if (faceLeft) {
                     PushFace(vertices, normals, texcoords, &vertCount,
                         (Vector3){fx, fy, fz}, (Vector3){fx, fy, fz + 1.0f},
                         (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz},
-                        (Vector3){-1, 0, 0}, bType->faces[2]);
+                        (Vector3){-1, 0, 0}, Block_GetFaceUV(blockId, 2));
                 }
                 if (faceRight) {
                     PushFace(vertices, normals, texcoords, &vertCount,
                         (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz},
                         (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
-                        (Vector3){1, 0, 0}, bType->faces[3]);
+                        (Vector3){1, 0, 0}, Block_GetFaceUV(blockId, 3));
                 }
                 if (faceFront) {
                     PushFace(vertices, normals, texcoords, &vertCount,
                         (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz + 1.0f},
                         (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz + 1.0f},
-                        (Vector3){0, 0, 1}, bType->faces[4]);
+                        (Vector3){0, 0, 1}, Block_GetFaceUV(blockId, 4));
                 }
                 if (faceBack) {
                     PushFace(vertices, normals, texcoords, &vertCount,
                         (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx, fy, fz},
                         (Vector3){fx, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz},
-                        (Vector3){0, 0, -1}, bType->faces[5]);
+                        (Vector3){0, 0, -1}, Block_GetFaceUV(blockId, 5));
                 }
             }
         }
@@ -165,7 +163,7 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
 }
 
 void World_Init(World *world) {
-    world->render_distance = 10;
+    world->render_distance = 4;
     int side = World_Side(world);
     world->count = side * side;
     world->chunks = calloc(world->count, sizeof(Chunk));
@@ -259,7 +257,7 @@ int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock, 
     float tMaxY = (dir.y > 0) ? ((y + 1.0f - origin.y) * tDeltaY) : ((origin.y - y) * tDeltaY);
     float tMaxZ = (dir.z > 0) ? ((z + 1.0f - origin.z) * tDeltaZ) : ((origin.z - z) * tDeltaZ);
 
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < 30; i++) {
         if (World_GetBlock(world, x, y, z) != 0) {
             *outBlock = (Vector3){(float)x, (float)y, (float)z};
             *outNormal = (Vector3){(float)(px - x), (float)(py - y), (float)(pz - z)};

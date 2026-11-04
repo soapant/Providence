@@ -6,7 +6,7 @@
 #define CHUNK_SIZE 16
 
 typedef struct {
-    uint8_t blocks[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
+    BlockId blocks[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
     int chunkX;
     int chunkZ;
     Mesh mesh;

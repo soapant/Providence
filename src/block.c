@@ -1,46 +1,64 @@
 #include "block.h"
-#include <stdlib.h>
 #include <string.h>
+
+#define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
+
+typedef enum {
+    TILE_GRASS_TOP,
+    TILE_GRASS_SIDE,
+    TILE_COUNT
+} TileId;
+
+typedef struct {
+    const char *name;
+    uint16_t tiles[6];
+} BlockDef;
 
 static BlockType registry[MAX_BLOCK_TYPES];
 static Texture2D atlasTexture;
 
-static FaceUV GetTileUV(int col, int row) {
-    float tileSize = (float)TEXTURE_SIZE / (float)ATLAS_SIZE;
-    float u0 = col * tileSize;
-    float v0 = row * tileSize;
-    float u1 = u0 + tileSize;
-    float v1 = v0 + tileSize;
-    return (FaceUV){ u0, v0, u1, v1 };
-}
+static const char *tilePaths[TILE_COUNT] = {
+    [TILE_GRASS_TOP]  = "assets/block/grass_top.png",
+    [TILE_GRASS_SIDE] = "assets/block/grass_side.png",
+};
+
+static const BlockDef blockDefs[BLOCK_COUNT] = {
+    [BLOCK_AIR]   = { "Air",   {0, 0, 0, 0, 0, 0} },
+    [BLOCK_GRASS] = { "Grass", {TILE_GRASS_TOP, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE} },
+};
+
+_Static_assert(TILE_COUNT <= TILES_PER_ROW * TILES_PER_ROW, "tile count exceeds atlas capacity");
 
 void Block_InitRegistry(void) {
     memset(registry, 0, sizeof(registry));
 
     Image atlasImage = GenImageColor(ATLAS_SIZE, ATLAS_SIZE, (Color){0, 0, 0, 0});
 
-    Image grassTop = LoadImage("assets/blocks/grass_top.png");
-    Image grassSide = LoadImage("assets/blocks/grass_side.png");
-
-    ImageDrawImage(&atlasImage, grassTop, 0, 0, WHITE);
-
-    ImageDrawImage(&atlasImage, grassSide, TEXTURE_SIZE, 0, WHITE);
+    for (int i = 0; i < TILE_COUNT; i++) {
+        Image tile = LoadImage(tilePaths[i]);
+        ImageDrawImage(&atlasImage, tile, (i % TILES_PER_ROW) * TEXTURE_SIZE, (i / TILES_PER_ROW) * TEXTURE_SIZE, WHITE);
+        UnloadImage(tile);
+    }
 
     atlasTexture = LoadTextureFromImage(atlasImage);
-
-    UnloadImage(grassTop);
-    UnloadImage(grassSide);
     UnloadImage(atlasImage);
 
-    registry[0] = (BlockType){0, "Air", { {0,0,0,0}, {0,0,0,0}, {0,0,0,0}, {0,0,0,0}, {0,0,0,0}, {0,0,0,0} }};
-
-    FaceUV topUV  = GetTileUV(0, 0); 
-    FaceUV sideUV = GetTileUV(1, 0); 
-    registry[1] = (BlockType){1, "Grass", { topUV, sideUV, sideUV, sideUV, sideUV, sideUV }};
+    for (int i = 0; i < BLOCK_COUNT; i++) {
+        registry[i].name = blockDefs[i].name;
+        memcpy(registry[i].tiles, blockDefs[i].tiles, sizeof(registry[i].tiles));
+    }
 }
 
 BlockType *Block_GetType(BlockId id) {
     return &registry[id];
+}
+
+FaceUV Block_GetFaceUV(BlockId id, int face) {
+    int tile = registry[id].tiles[face];
+    int col = tile % TILES_PER_ROW;
+    int row = tile / TILES_PER_ROW;
+    float size = (float)TEXTURE_SIZE / (float)ATLAS_SIZE;
+    return (FaceUV){ col * size, row * size, (col + 1) * size, (row + 1) * size };
 }
 
 Texture2D Block_GetAtlasTexture(void) {
