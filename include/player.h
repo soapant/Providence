@@ -13,3 +13,4 @@ typedef struct {
 void Player_Init(Player *player, World *world);
 void Player_Step(Player *player, World *world, Vector3 move, float speed, bool wantJump, float dt);
 void Player_Update(Player *player, World *world);
+bool Player_BlockCollidesWithPlayer(Player *player, int bx, int by, int bz);

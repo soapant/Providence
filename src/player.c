@@ -35,6 +35,26 @@ static bool Player_Collides(World *world, float minX, float minY, float minZ, fl
     return false;
 }
 
+bool Player_BlockCollidesWithPlayer(Player *player, int bx, int by, int bz) {
+    Vector3 eye = player->camera.position;
+    Vector3 feet = (Vector3){ eye.x, eye.y - EYE_HEIGHT, eye.z };
+    float minX = feet.x - PLAYER_HALF_WIDTH;
+    float maxX = feet.x + PLAYER_HALF_WIDTH;
+    float minY = feet.y;
+    float maxY = feet.y + PLAYER_HEIGHT;
+    float minZ = feet.z - PLAYER_HALF_WIDTH;
+    float maxZ = feet.z + PLAYER_HALF_WIDTH;
+    float cellMinX = (float)bx;
+    float cellMaxX = cellMinX + 1.0f;
+    float cellMinY = (float)by;
+    float cellMaxY = cellMinY + 1.0f;
+    float cellMinZ = (float)bz;
+    float cellMaxZ = cellMinZ + 1.0f;
+    return minX < cellMaxX && maxX > cellMinX
+        && minY < cellMaxY && maxY > cellMinY
+        && minZ < cellMaxZ && maxZ > cellMinZ;
+}
+
 void Player_Init(Player *player, World *world) {
     int size = (world->render_distance * 2 + 1) * CHUNK_SIZE;
     float center = (float)size * 0.5f;

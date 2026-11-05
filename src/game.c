@@ -29,7 +29,8 @@ void Game_Update(GameState *game) {
         int py = by + (int)game->targetNormal.y;
         int pz = bz + (int)game->targetNormal.z;
 
-        if (World_GetBlock(&game->world, px, py, pz) == 0) {
+        if (World_GetBlock(&game->world, px, py, pz) == 0
+            && !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
             World_SetBlock(&game->world, px, py, pz, BLOCK_STONE);
         }
     }
