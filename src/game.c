@@ -7,6 +7,11 @@
 static float lastSaveTime = 0.0f;
 static uint64_t lastSavedEdits = 0;
 
+static const BlockId HOTBAR[7] = {
+    BLOCK_STONE, BLOCK_DIRT, BLOCK_GRASS,
+    BLOCK_SAND, BLOCK_OAK_LOG, BLOCK_OAK_LEAVES, BLOCK_PLANKS_OAK
+};
+
 static void Game_Autosave(GameState *game) {
     World_Save(&game->world, game->player.camera.position,
                game->player.yaw, game->player.pitch, SAVE_PATH);
@@ -19,6 +24,7 @@ void Game_Init(GameState *game) {
     Block_InitRegistry();
     game->h = HEIGHT;
     game->w = WIDTH;
+    game->hotbarSlot = 0;
     World_Init(&game->world);
 
     Vector3 savedPos = { 0 };
@@ -35,6 +41,14 @@ void Game_Init(GameState *game) {
 void Game_Update(GameState *game) {
     Player_Update(&game->player, &game->world);
     World_Update(&game->world, game->player.camera.position);
+
+    if (IsKeyPressed(KEY_ONE)) game->hotbarSlot = 0;
+    if (IsKeyPressed(KEY_TWO)) game->hotbarSlot = 1;
+    if (IsKeyPressed(KEY_THREE)) game->hotbarSlot = 2;
+    if (IsKeyPressed(KEY_FOUR)) game->hotbarSlot = 3;
+    if (IsKeyPressed(KEY_FIVE)) game->hotbarSlot = 4;
+    if (IsKeyPressed(KEY_SIX)) game->hotbarSlot = 5;
+    if (IsKeyPressed(KEY_SEVEN)) game->hotbarSlot = 6;
 
     if (game->world.editCounter != lastSavedEdits) {
         float now = GetTime();
@@ -61,7 +75,7 @@ void Game_Update(GameState *game) {
 
         if (World_GetBlock(&game->world, px, py, pz) == 0
             && !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
-            World_SetBlock(&game->world, px, py, pz, BLOCK_STONE);
+            World_SetBlock(&game->world, px, py, pz, HOTBAR[game->hotbarSlot]);
         }
     }
 
@@ -91,10 +105,43 @@ void Game_Draw3D(GameState *game) {
     }
 }
 
+void Game_DrawHotbar(GameState *game) {
+    const int slotSize = 64;
+    const int padding = 8;
+    const int count = sizeof(HOTBAR) / sizeof(HOTBAR[0]);
+
+    int total = count * slotSize + (count - 1) * padding;
+    int startX = (game->w - total) / 2;
+    int y = game->h - slotSize - 24;
+
+    Texture2D atlas = Block_GetAtlasTexture();
+
+    for (int i = 0; i < count; i++) {
+        int x = startX + i * (slotSize + padding);
+
+        DrawRectangle(x, y, slotSize, slotSize, (Color){ 0, 0, 0, 120 });
+
+        FaceUV fuv = Block_GetFaceUV(HOTBAR[i], 0);
+        Rectangle src = {
+            fuv.u0 * ATLAS_SIZE, fuv.v0 * ATLAS_SIZE,
+            (fuv.u1 - fuv.u0) * ATLAS_SIZE, (fuv.v1 - fuv.v0) * ATLAS_SIZE
+        };
+        Rectangle dst = { (float)x + 4, (float)y + 4, slotSize - 8, slotSize - 8 };
+        DrawTexturePro(atlas, src, dst, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
+        if (i == game->hotbarSlot) {
+            DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
+        }
+    }
+
+    DrawText(Block_GetType(HOTBAR[game->hotbarSlot])->name, startX, y - 18, 16, WHITE);
+}
+
 void Game_Draw2D(GameState *game) {
     int currentFPS = GetFPS();
     DrawText(TextFormat("FPS: %i", currentFPS), 10, 10, 20, GREEN);
     Game_DrawCursor(game);
+    Game_DrawHotbar(game);
 }
 
 void Game_Shutdown(GameState *game) {

@@ -8,6 +8,11 @@ typedef enum {
     TILE_GRASS_SIDE,
     TILE_STONE_SIDE,
     TILE_DIRT_SIDE,
+    TILE_SAND_SIDE,
+    TILE_LOG_OAK_SIDE,
+    TILE_LOG_OAK_TOP,
+    TILE_LEAVES_OAK_SIDE,
+    TILE_PLANKS_OAK_SIDE,
     TILE_COUNT
 } TileId;
 
@@ -20,10 +25,15 @@ static BlockType registry[MAX_BLOCK_TYPES];
 static Texture2D atlasTexture;
 
 static const char *tilePaths[TILE_COUNT] = {
-    [TILE_GRASS_TOP]  = "assets/block/grass_top.png",
-    [TILE_GRASS_SIDE] = "assets/block/grass_side.png",
-    [TILE_STONE_SIDE] = "assets/block/stone.png",
-    [TILE_DIRT_SIDE] = "assets/block/dirt.png",
+    [TILE_GRASS_TOP]     = "assets/block/grass_top.png",
+    [TILE_GRASS_SIDE]    = "assets/block/grass_side.png",
+    [TILE_STONE_SIDE]    = "assets/block/stone.png",
+    [TILE_DIRT_SIDE]     = "assets/block/dirt.png",
+    [TILE_SAND_SIDE]     = "assets/block/sand.png",
+    [TILE_LOG_OAK_SIDE]  = "assets/block/log_oak.png",
+    [TILE_LOG_OAK_TOP]   = "assets/block/log_oak_top.png",
+    [TILE_LEAVES_OAK_SIDE] = "assets/block/leaves_oak.png",
+    [TILE_PLANKS_OAK_SIDE] = "assets/block/planks_oak.png",
 };
 
 static const BlockDef blockDefs[BLOCK_COUNT] = {
@@ -31,6 +41,10 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_GRASS] = { "Grass", {TILE_GRASS_TOP, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE} },
     [BLOCK_STONE] = { "Stone", {TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE} },
     [BLOCK_DIRT] = { "Dirt", {TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE} },
+    [BLOCK_SAND] = { "Sand", {TILE_SAND_SIDE, TILE_SAND_SIDE, TILE_SAND_SIDE, TILE_SAND_SIDE, TILE_SAND_SIDE, TILE_SAND_SIDE} },
+    [BLOCK_OAK_LOG] = { "Oak Log", {TILE_LOG_OAK_TOP, TILE_LOG_OAK_TOP, TILE_LOG_OAK_SIDE, TILE_LOG_OAK_SIDE, TILE_LOG_OAK_SIDE, TILE_LOG_OAK_SIDE} },
+    [BLOCK_OAK_LEAVES] = { "Oak Leaves", {TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE} },
+    [BLOCK_PLANKS_OAK] = { "Oak Planks", {TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE} },
 };
 
 void Block_InitRegistry(void) {
