@@ -23,6 +23,7 @@ typedef struct CompletedNode {
     Vector3 *vertices;
     Vector3 *normals;
     float *texcoords;
+    unsigned char *colors;
     int vertCount;
     uint64_t version;
     struct CompletedNode *next;
@@ -466,23 +467,67 @@ static int BlockAtRel(const Chunk *nb[3][3], int rx, int iy, int rz) {
     return c->blocks[lx][iy][lz];
 }
 
-static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords, int *vertCount,
+static bool SolidAt(const Chunk *nb[3][3], int rx, int iy, int rz) {
+    return BlockAtRel(nb, rx, iy, rz) != 0;
+}
+
+static int AO_XZ(const Chunk *nb[3][3], int x, int iy, int z, int ox, int oz) {
+    int s1 = SolidAt(nb, x + ox, iy, z);
+    int s2 = SolidAt(nb, x, iy, z + oz);
+    int c = SolidAt(nb, x + ox, iy, z + oz);
+    if (s1 && s2) return 0;
+    return 3 - (s1 + s2 + c);
+}
+
+static int AO_YZ(const Chunk *nb[3][3], int x, int iy, int z, int oy, int oz) {
+    int s1 = SolidAt(nb, x, iy + oy, z);
+    int s2 = SolidAt(nb, x, iy, z + oz);
+    int c = SolidAt(nb, x, iy + oy, z + oz);
+    if (s1 && s2) return 0;
+    return 3 - (s1 + s2 + c);
+}
+
+static int AO_XY(const Chunk *nb[3][3], int x, int iy, int z, int ox, int oy) {
+    int s1 = SolidAt(nb, x + ox, iy, z);
+    int s2 = SolidAt(nb, x, iy + oy, z);
+    int c = SolidAt(nb, x + ox, iy + oy, z);
+    if (s1 && s2) return 0;
+    return 3 - (s1 + s2 + c);
+}
+
+static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
+                            unsigned char *colors, int *vertCount,
                             Vector3 bl, Vector3 br, Vector3 tr, Vector3 tl,
-                            Vector3 norm, FaceUV fuv) {
-    Vector3 verts[] = { bl, br, tr, bl, tr, tl };
-    float uvs[] = {
-        fuv.u0, fuv.v1,
-        fuv.u1, fuv.v1,
-        fuv.u1, fuv.v0,
-        fuv.u0, fuv.v1,
-        fuv.u1, fuv.v0,
-        fuv.u0, fuv.v0
-    };
+                            Vector3 norm, FaceUV fuv,
+                            int aoBL, int aoBR, int aoTR, int aoTL, float faceShade) {
+    float aoShade[4] = { 0.45f, 0.65f, 0.82f, 1.0f };
+
+    Vector3 cornerPos[4] = { bl, br, tr, tl };
+    float cornerUV[4][2] = { { fuv.u0, fuv.v1 }, { fuv.u1, fuv.v1 }, { fuv.u1, fuv.v0 }, { fuv.u0, fuv.v0 } };
+    int cornerAO[4] = { aoBL, aoBR, aoTR, aoTL };
+    unsigned char cornerCol[4];
+    for (int i = 0; i < 4; i++) {
+        cornerCol[i] = (unsigned char)(255.0f * faceShade * aoShade[cornerAO[i]]);
+    }
+
+    int flip = (aoBL + aoTR) > (aoBR + aoTL);
+    int idx[6] = { 0, 1, 2, 0, 2, 3 };
+    if (flip) {
+        int f[6] = { 0, 1, 3, 1, 2, 3 };
+        memcpy(idx, f, sizeof(idx));
+    }
+
     for (int i = 0; i < 6; i++) {
-        vertices[*vertCount] = verts[i];
-        normals[*vertCount] = norm;
-        texcoords[(*vertCount) * 2 + 0] = uvs[i * 2 + 0];
-        texcoords[(*vertCount) * 2 + 1] = uvs[i * 2 + 1];
+        int c = idx[i];
+        int vc = *vertCount;
+        vertices[vc] = cornerPos[c];
+        normals[vc] = norm;
+        texcoords[vc * 2 + 0] = cornerUV[c][0];
+        texcoords[vc * 2 + 1] = cornerUV[c][1];
+        colors[vc * 4 + 0] = cornerCol[c];
+        colors[vc * 4 + 1] = cornerCol[c];
+        colors[vc * 4 + 2] = cornerCol[c];
+        colors[vc * 4 + 3] = 255;
         (*vertCount)++;
     }
 }
@@ -492,6 +537,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
     Vector3 *vertices = malloc((size_t)maxVerts * sizeof(Vector3));
     Vector3 *normals = malloc((size_t)maxVerts * sizeof(Vector3));
     float *texcoords = malloc((size_t)maxVerts * 2 * sizeof(float));
+    unsigned char *colors = malloc((size_t)maxVerts * 4 * sizeof(unsigned char));
     int vertCount = 0;
 
     int chunkBaseX = chunk->chunkX * CHUNK_SIZE;
@@ -518,40 +564,58 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                 float fz = (float)gz;
 
                 if (faceTop) {
-                    PushFace(vertices, normals, texcoords, &vertCount,
+                    PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
                         (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx, fy + 1.0f, fz},
-                        (Vector3){0, 1, 0}, Block_GetFaceUV(blockId, 0));
+                        (Vector3){0, 1, 0}, Block_GetFaceUV(blockId, 0),
+                        AO_XZ(nb, x, iy + 1, z, -1, +1), AO_XZ(nb, x, iy + 1, z, +1, +1),
+                        AO_XZ(nb, x, iy + 1, z, +1, -1), AO_XZ(nb, x, iy + 1, z, -1, -1),
+                        1.0f);
                 }
                 if (faceBottom) {
-                    PushFace(vertices, normals, texcoords, &vertCount,
+                    PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy, fz},
                         (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx, fy, fz + 1.0f},
-                        (Vector3){0, -1, 0}, Block_GetFaceUV(blockId, 1));
+                        (Vector3){0, -1, 0}, Block_GetFaceUV(blockId, 1),
+                        AO_XZ(nb, x, iy - 1, z, -1, -1), AO_XZ(nb, x, iy - 1, z, +1, -1),
+                        AO_XZ(nb, x, iy - 1, z, +1, +1), AO_XZ(nb, x, iy - 1, z, -1, +1),
+                        0.5f);
                 }
                 if (faceLeft) {
-                    PushFace(vertices, normals, texcoords, &vertCount,
+                    PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx, fy, fz}, (Vector3){fx, fy, fz + 1.0f},
                         (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz},
-                        (Vector3){-1, 0, 0}, Block_GetFaceUV(blockId, 2));
+                        (Vector3){-1, 0, 0}, Block_GetFaceUV(blockId, 2),
+                        AO_YZ(nb, x - 1, iy, z, -1, -1), AO_YZ(nb, x - 1, iy, z, -1, +1),
+                        AO_YZ(nb, x - 1, iy, z, +1, +1), AO_YZ(nb, x - 1, iy, z, +1, -1),
+                        0.72f);
                 }
                 if (faceRight) {
-                    PushFace(vertices, normals, texcoords, &vertCount,
+                    PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz},
                         (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
-                        (Vector3){1, 0, 0}, Block_GetFaceUV(blockId, 3));
+                        (Vector3){1, 0, 0}, Block_GetFaceUV(blockId, 3),
+                        AO_YZ(nb, x + 1, iy, z, -1, +1), AO_YZ(nb, x + 1, iy, z, -1, -1),
+                        AO_YZ(nb, x + 1, iy, z, +1, -1), AO_YZ(nb, x + 1, iy, z, +1, +1),
+                        0.72f);
                 }
                 if (faceFront) {
-                    PushFace(vertices, normals, texcoords, &vertCount,
+                    PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz + 1.0f},
                         (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz + 1.0f},
-                        (Vector3){0, 0, 1}, Block_GetFaceUV(blockId, 4));
+                        (Vector3){0, 0, 1}, Block_GetFaceUV(blockId, 4),
+                        AO_XY(nb, x, iy, z + 1, -1, -1), AO_XY(nb, x, iy, z + 1, +1, -1),
+                        AO_XY(nb, x, iy, z + 1, +1, +1), AO_XY(nb, x, iy, z + 1, -1, +1),
+                        0.88f);
                 }
                 if (faceBack) {
-                    PushFace(vertices, normals, texcoords, &vertCount,
+                    PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx, fy, fz},
                         (Vector3){fx, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz},
-                        (Vector3){0, 0, -1}, Block_GetFaceUV(blockId, 5));
+                        (Vector3){0, 0, -1}, Block_GetFaceUV(blockId, 5),
+                        AO_XY(nb, x, iy, z - 1, +1, -1), AO_XY(nb, x, iy, z - 1, -1, -1),
+                        AO_XY(nb, x, iy, z - 1, -1, +1), AO_XY(nb, x, iy, z - 1, +1, +1),
+                        0.88f);
                 }
             }
         }
@@ -561,13 +625,16 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         vertices = realloc(vertices, (size_t)vertCount * sizeof(Vector3));
         normals = realloc(normals, (size_t)vertCount * sizeof(Vector3));
         texcoords = realloc(texcoords, (size_t)vertCount * 2 * sizeof(float));
+        colors = realloc(colors, (size_t)vertCount * 4 * sizeof(unsigned char));
     } else {
         free(vertices);
         free(normals);
         free(texcoords);
+        free(colors);
         vertices = NULL;
         normals = NULL;
         texcoords = NULL;
+        colors = NULL;
     }
 
     CompletedNode *node = malloc(sizeof(*node));
@@ -575,6 +642,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         free(vertices);
         free(normals);
         free(texcoords);
+        free(colors);
         return NULL;
     }
     node->cx = chunk->chunkX;
@@ -582,6 +650,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
     node->vertices = vertices;
     node->normals = normals;
     node->texcoords = texcoords;
+    node->colors = colors;
     node->vertCount = vertCount;
     node->version = chunk->blockVersion;
     node->next = NULL;
@@ -748,7 +817,7 @@ static void UploadCompletedMesh(Chunk *chunk, CompletedNode *node) {
         mesh.triangleCount = node->vertCount / 3;
         mesh.vertices = (float *)node->vertices;
         mesh.normals = (float *)node->normals;
-        mesh.colors = NULL;
+        mesh.colors = node->colors;
         mesh.texcoords = node->texcoords;
         UploadMesh(&mesh, false);
         chunk->model = LoadModelFromMesh(mesh);
@@ -763,6 +832,7 @@ static void FreeCompletedNode(CompletedNode *node) {
     free(node->vertices);
     free(node->normals);
     free(node->texcoords);
+    free(node->colors);
     free(node);
 }
 
@@ -785,6 +855,7 @@ static void DrainCompleted(World *world, int budget) {
             free(node->vertices);
             free(node->normals);
             free(node->texcoords);
+            free(node->colors);
             if (chunk != NULL && chunk->blockVersion != node->version) {
                 QueueMesh(world, chunk);
             }
