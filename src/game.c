@@ -12,6 +12,7 @@ void Game_Init(GameState *game) {
 }
 void Game_Update(GameState *game) {
     Player_Update(&game->player, &game->world);
+    World_Update(&game->world, game->player.camera.position);
 
     Vector3 origin = game->player.camera.position;
     Vector3 target = game->player.camera.target;

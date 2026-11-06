@@ -1,10 +1,142 @@
 #include "world.h"
+#include "platform.h"
 #include "deps/raymath.h"
 #include <stdlib.h>
 #include <math.h>
+#include <string.h>
 
-static int World_Side(const World *world) {
-    return world->render_distance * 2 + 1;
+#define JOB_TERRAIN 0
+#define JOB_MESH 1
+
+typedef struct JobNode {
+    int type;
+    int cx;
+    int cz;
+    struct JobNode *next;
+} JobNode;
+
+typedef struct CompletedNode {
+    int cx;
+    int cz;
+    Vector3 *vertices;
+    Vector3 *normals;
+    float *texcoords;
+    int vertCount;
+    uint64_t version;
+    struct CompletedNode *next;
+} CompletedNode;
+
+typedef struct WorldStream {
+    JobNode *jobHead;
+    JobNode *jobTail;
+    CompletedNode *doneHead;
+    CompletedNode *doneTail;
+    PlatformMutex mutex;
+    PlatformCond cond;
+    PlatformThread thread;
+    bool stop;
+    bool syncFallback;
+    bool threadStarted;
+} WorldStream;
+
+static int ChunkCoord(int v) {
+    return v >= 0 ? v / CHUNK_SIZE : -((-v + CHUNK_SIZE - 1) / CHUNK_SIZE);
+}
+
+static int LocalCoord(int v) {
+    int c = ChunkCoord(v);
+    return v - c * CHUNK_SIZE;
+}
+
+static int ChebyshevDistance(int ax, int az, int bx, int bz) {
+    int dx = abs(ax - bx);
+    int dz = abs(az - bz);
+    return dx > dz ? dx : dz;
+}
+
+static uint32_t ChunkMap_Hash(int cx, int cz) {
+    uint32_t h = (uint32_t)cx * 0x9E3779B1u
+               ^ (uint32_t)cz * 0x85EBCA77u;
+    h ^= h >> 16;
+    h *= 0x7FEB352Du;
+    h ^= h >> 15;
+    return h;
+}
+
+static Chunk *ChunkMap_Find(const World *world, int cx, int cz) {
+    if (world->capacity == 0) return NULL;
+    uint32_t mask = (uint32_t)world->capacity - 1;
+    uint32_t idx = ChunkMap_Hash(cx, cz) & mask;
+    for (;;) {
+        Chunk *c = world->table[idx];
+        if (c == NULL) return NULL;
+        if (c->chunkX == cx && c->chunkZ == cz) return c;
+        idx = (idx + 1) & mask;
+    }
+}
+
+static int ChunkMap_FindIndex(const World *world, int cx, int cz) {
+    uint32_t mask = (uint32_t)world->capacity - 1;
+    uint32_t idx = ChunkMap_Hash(cx, cz) & mask;
+    for (;;) {
+        Chunk *c = world->table[idx];
+        if (c == NULL) return -1;
+        if (c->chunkX == cx && c->chunkZ == cz) return (int)idx;
+        idx = (idx + 1) & mask;
+    }
+}
+
+static void ChunkMap_Grow(World *world) {
+    int oldCap = world->capacity;
+    Chunk **old = world->table;
+    int newCap = oldCap * 2;
+    world->table = calloc((size_t)newCap, sizeof(Chunk *));
+    world->capacity = newCap;
+    uint32_t mask = (uint32_t)newCap - 1;
+    for (int i = 0; i < oldCap; i++) {
+        Chunk *c = old[i];
+        if (c == NULL) continue;
+        uint32_t idx = ChunkMap_Hash(c->chunkX, c->chunkZ) & mask;
+        while (world->table[idx] != NULL) idx = (idx + 1) & mask;
+        world->table[idx] = c;
+    }
+    free(old);
+}
+
+static void ChunkMap_Insert(World *world, Chunk *chunk) {
+    if (world->capacity == 0) {
+        world->capacity = 64;
+        world->table = calloc((size_t)world->capacity, sizeof(Chunk *));
+    }
+    if ((world->count + 1) * 10 >= world->capacity * 7) {
+        ChunkMap_Grow(world);
+    }
+    uint32_t mask = (uint32_t)world->capacity - 1;
+    uint32_t idx = ChunkMap_Hash(chunk->chunkX, chunk->chunkZ) & mask;
+    while (world->table[idx] != NULL) idx = (idx + 1) & mask;
+    world->table[idx] = chunk;
+    world->count++;
+}
+
+static void ChunkMap_RemoveAt(World *world, int idx) {
+    int cap = world->capacity;
+    int hole = idx;
+    int i = idx;
+    for (;;) {
+        i = (i + 1) & (cap - 1);
+        Chunk *c = world->table[i];
+        if (c == NULL) break;
+        int ideal = (int)(ChunkMap_Hash(c->chunkX, c->chunkZ) & (uint32_t)(cap - 1));
+        bool belongs = (hole < i)
+            ? (ideal > hole && ideal <= i)
+            : (ideal > hole || ideal <= i);
+        if (!belongs) {
+            world->table[hole] = c;
+            hole = i;
+        }
+    }
+    world->table[hole] = NULL;
+    world->count--;
 }
 
 static uint32_t NoiseHash(int x, int y, int z) {
@@ -59,8 +191,7 @@ static float ValueNoise3(float x, float y, float z) {
 static int SurfaceHeight(int x, int z) {
     float n = ValueNoise2((float)x * 0.06f, (float)z * 0.06f) * 0.8f
             + ValueNoise2((float)x * 0.18f + 31.7f, (float)z * 0.18f + 31.7f) * 0.2f;
-    float h = (n - 0.5f) * 5.0f;
-    if (h > -0.3f && h < 0.3f) h = 0.0f;
+    float h = (n - 0.5f) * 10.0f;
     return (int)floorf(h);
 }
 
@@ -73,46 +204,142 @@ static bool IsCave(int x, int y, int z) {
     return c > 0.82f;
 }
 
-int World_GetBlock(World *world, int x, int y, int z) {
-    int side = World_Side(world);
-    if (x < 0 || x >= side * CHUNK_SIZE) return 0;
-    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return 0;
-    if (z < 0 || z >= side * CHUNK_SIZE) return 0;
-    int chunkX = x / CHUNK_SIZE;
-    int chunkZ = z / CHUNK_SIZE;
-    int chunkI = chunkX + chunkZ * side;
-    int blockX = x % CHUNK_SIZE;
-    int blockZ = z % CHUNK_SIZE;
-    return world->chunks[chunkI].blocks[blockX][y - WORLD_HEIGHT_BASE][blockZ];
+static void QueueJob(WorldStream *stream, int type, int cx, int cz) {
+    JobNode *job = malloc(sizeof(*job));
+    if (job == NULL) return;
+    job->type = type;
+    job->cx = cx;
+    job->cz = cz;
+    job->next = NULL;
+    if (stream->jobTail != NULL) {
+        stream->jobTail->next = job;
+    } else {
+        stream->jobHead = job;
+    }
+    stream->jobTail = job;
+    PlatformCondSignal(&stream->cond);
 }
 
-void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
-    int side = World_Side(world);
-    if (x < 0 || x >= side * CHUNK_SIZE) return;
-    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
-    if (z < 0 || z >= side * CHUNK_SIZE) return;
+static JobNode *PopJob(WorldStream *stream) {
+    JobNode *job = stream->jobHead;
+    if (job == NULL) return NULL;
+    stream->jobHead = job->next;
+    if (stream->jobHead == NULL) stream->jobTail = NULL;
+    job->next = NULL;
+    return job;
+}
 
-    int chunkX = x / CHUNK_SIZE;
-    int chunkZ = z / CHUNK_SIZE;
-    int blockX = x % CHUNK_SIZE;
-    int blockZ = z % CHUNK_SIZE;
+static void PushCompleted(WorldStream *stream, CompletedNode *node) {
+    node->next = NULL;
+    if (stream->doneTail != NULL) {
+        stream->doneTail->next = node;
+    } else {
+        stream->doneHead = node;
+    }
+    stream->doneTail = node;
+}
 
-    world->chunks[chunkX + chunkZ * side].blocks[blockX][y - WORLD_HEIGHT_BASE][blockZ] = id;
+static CompletedNode *PopCompleted(WorldStream *stream) {
+    CompletedNode *node = stream->doneHead;
+    if (node == NULL) return NULL;
+    stream->doneHead = node->next;
+    if (stream->doneHead == NULL) stream->doneTail = NULL;
+    node->next = NULL;
+    return node;
+}
 
-    Chunk_GenerateMesh(world, &world->chunks[chunkX + chunkZ * side]);
+static void QueueMesh(World *world, Chunk *chunk) {
+    if (chunk->meshQueued) return;
+    chunk->meshQueued = true;
+    QueueJob(world->stream, JOB_MESH, chunk->chunkX, chunk->chunkZ);
+}
 
-    if (blockX == 0 && chunkX > 0) {
-        Chunk_GenerateMesh(world, &world->chunks[(chunkX - 1) + chunkZ * side]);
+#define WORLD_LOCK(w) PlatformMutexLock(&(w)->stream->mutex)
+#define WORLD_UNLOCK(w) PlatformMutexUnlock(&(w)->stream->mutex)
+
+static void EnqueueIfMissing(World *world, int cx, int cz) {
+    if (ChunkMap_Find(world, cx, cz) != NULL) return;
+    Chunk *chunk = calloc(1, sizeof(*chunk));
+    if (chunk == NULL) return;
+    chunk->chunkX = cx;
+    chunk->chunkZ = cz;
+    chunk->state = CHUNK_QUEUED;
+    chunk->blockVersion = 0;
+    ChunkMap_Insert(world, chunk);
+    QueueJob(world->stream, JOB_TERRAIN, cx, cz);
+}
+
+static void RescanAround(World *world, int pcx, int pcz) {
+    WORLD_LOCK(world);
+    int rd = world->render_distance;
+    for (int r = 0; r <= rd; r++) {
+        if (r == 0) {
+            EnqueueIfMissing(world, pcx, pcz);
+            continue;
+        }
+        for (int x = -r; x <= r; x++) {
+            EnqueueIfMissing(world, pcx + x, pcz - r);
+            EnqueueIfMissing(world, pcx + x, pcz + r);
+        }
+        for (int z = -r + 1; z <= r - 1; z++) {
+            EnqueueIfMissing(world, pcx - r, pcz + z);
+            EnqueueIfMissing(world, pcx + r, pcz + z);
+        }
     }
-    if (blockX == CHUNK_SIZE - 1 && chunkX < side - 1) {
-        Chunk_GenerateMesh(world, &world->chunks[(chunkX + 1) + chunkZ * side]);
+
+    Chunk **far = malloc(sizeof(Chunk *) * (size_t)(world->capacity > 0 ? world->capacity : 1));
+    int farCount = 0;
+    for (int i = 0; i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c == NULL) continue;
+        if (ChebyshevDistance(c->chunkX, c->chunkZ, pcx, pcz) > rd + 1) {
+            far[farCount++] = c;
+        }
     }
-    if (blockZ == 0 && chunkZ > 0) {
-        Chunk_GenerateMesh(world, &world->chunks[chunkX + (chunkZ - 1) * side]);
+    for (int i = 0; i < farCount; i++) {
+        Chunk *c = far[i];
+        int idx = ChunkMap_FindIndex(world, c->chunkX, c->chunkZ);
+        ChunkMap_RemoveAt(world, idx);
+        if (c->state == CHUNK_LOADED && c->model.meshes != NULL) {
+            UnloadModel(c->model);
+        }
+        free(c);
     }
-    if (blockZ == CHUNK_SIZE - 1 && chunkZ < side - 1) {
-        Chunk_GenerateMesh(world, &world->chunks[chunkX + (chunkZ + 1) * side]);
+    free(far);
+    WORLD_UNLOCK(world);
+}
+
+static void RecordEdit(World *world, int x, int y, int z, BlockId id) {
+    for (int i = 0; i < world->editCount; i++) {
+        Edit *e = &world->edits[i];
+        if (e->x == x && e->y == y && e->z == z) {
+            e->id = id;
+            return;
+        }
     }
+    if (world->editCount == world->editCap) {
+        int newCap = world->editCap == 0 ? 16 : world->editCap * 2;
+        Edit *edits = realloc(world->edits, (size_t)newCap * sizeof(Edit));
+        if (edits == NULL) return;
+        world->edits = edits;
+        world->editCap = newCap;
+    }
+    Edit *e = &world->edits[world->editCount++];
+    e->x = x;
+    e->y = y;
+    e->z = z;
+    e->id = id;
+}
+
+static int BlockAtRel(const Chunk *nb[3][3], int rx, int iy, int rz) {
+    if (iy < 0 || iy >= WORLD_HEIGHT) return 0;
+    int cx = rx < 0 ? 0 : (rx >= CHUNK_SIZE ? 2 : 1);
+    int cz = rz < 0 ? 0 : (rz >= CHUNK_SIZE ? 2 : 1);
+    const Chunk *c = nb[cx][cz];
+    if (c == NULL) return 0;
+    int lx = rx < 0 ? CHUNK_SIZE - 1 : (rx >= CHUNK_SIZE ? 0 : rx);
+    int lz = rz < 0 ? CHUNK_SIZE - 1 : (rz >= CHUNK_SIZE ? 0 : rz);
+    return c->blocks[lx][iy][lz];
 }
 
 static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords, int *vertCount,
@@ -127,7 +354,7 @@ static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords, int 
         fuv.u1, fuv.v0,
         fuv.u0, fuv.v0
     };
-    for(int i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         vertices[*vertCount] = verts[i];
         normals[*vertCount] = norm;
         texcoords[(*vertCount) * 2 + 0] = uvs[i * 2 + 0];
@@ -136,39 +363,48 @@ static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords, int 
     }
 }
 
-void Chunk_GenerateMesh(World *world, Chunk *chunk) {
-    if (chunk->model.meshes != NULL) {
-        UnloadModel(chunk->model);
+static CompletedNode *BuildMeshData(World *world, Chunk *chunk) {
+    const Chunk *nb[3][3] = {0};
+    for (int dx = -1; dx <= 1; dx++) {
+        for (int dz = -1; dz <= 1; dz++) {
+            if (dx == 0 && dz == 0) {
+                nb[1][1] = chunk;
+            } else {
+                Chunk *n = ChunkMap_Find(world, chunk->chunkX + dx, chunk->chunkZ + dz);
+                if (n != NULL && n->state == CHUNK_QUEUED) n = NULL;
+                nb[dx + 1][dz + 1] = n;
+            }
+        }
     }
 
     int maxVerts = CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36;
-    Vector3 *vertices = malloc(maxVerts * sizeof(Vector3));
-    Vector3 *normals = malloc(maxVerts * sizeof(Vector3));
-    float *texcoords = malloc(maxVerts * 2 * sizeof(float));
+    Vector3 *vertices = malloc((size_t)maxVerts * sizeof(Vector3));
+    Vector3 *normals = malloc((size_t)maxVerts * sizeof(Vector3));
+    float *texcoords = malloc((size_t)maxVerts * 2 * sizeof(float));
     int vertCount = 0;
 
-    int offsetX = chunk->chunkX * CHUNK_SIZE;
-    int offsetZ = chunk->chunkZ * CHUNK_SIZE;
+    int chunkBaseX = chunk->chunkX * CHUNK_SIZE;
+    int chunkBaseZ = chunk->chunkZ * CHUNK_SIZE;
 
     for (int x = 0; x < CHUNK_SIZE; x++) {
         for (int iy = 0; iy < WORLD_HEIGHT; iy++) {
             int y = iy + WORLD_HEIGHT_BASE;
             for (int z = 0; z < CHUNK_SIZE; z++) {
                 BlockId blockId = chunk->blocks[x][iy][z];
-                if (blockId == 0) continue;
+                if (blockId == BLOCK_AIR) continue;
 
-                int gx = chunk->chunkX * CHUNK_SIZE + x;
-                int gz = chunk->chunkZ * CHUNK_SIZE + z;
-                bool faceTop    = (World_GetBlock(world, gx, y + 1, gz) == 0);
-                bool faceBottom = (y != WORLD_HEIGHT_BASE) && (World_GetBlock(world, gx, y - 1, gz) == 0);
-                bool faceLeft   = (World_GetBlock(world, gx - 1, y, gz) == 0);
-                bool faceRight  = (World_GetBlock(world, gx + 1, y, gz) == 0);
-                bool faceFront  = (World_GetBlock(world, gx, y, gz + 1) == 0);
-                bool faceBack   = (World_GetBlock(world, gx, y, gz - 1) == 0);
+                int gx = chunkBaseX + x;
+                int gz = chunkBaseZ + z;
+                bool faceTop    = (iy == WORLD_HEIGHT - 1) || (BlockAtRel(nb, x, iy + 1, z) == 0);
+                bool faceBottom = (y != WORLD_HEIGHT_BASE) && (BlockAtRel(nb, x, iy - 1, z) == 0);
+                bool faceLeft   = (BlockAtRel(nb, x - 1, iy, z) == 0);
+                bool faceRight  = (BlockAtRel(nb, x + 1, iy, z) == 0);
+                bool faceFront  = (BlockAtRel(nb, x, iy, z + 1) == 0);
+                bool faceBack   = (BlockAtRel(nb, x, iy, z - 1) == 0);
 
-                float fx = (float)(offsetX + x);
+                float fx = (float)gx;
                 float fy = (float)y;
-                float fz = (float)(offsetZ + z);
+                float fz = (float)gz;
 
                 if (faceTop) {
                     PushFace(vertices, normals, texcoords, &vertCount,
@@ -211,70 +447,329 @@ void Chunk_GenerateMesh(World *world, Chunk *chunk) {
     }
 
     if (vertCount > 0) {
-        vertices = realloc(vertices, vertCount * sizeof(Vector3));
-        normals = realloc(normals, vertCount * sizeof(Vector3));
-        texcoords = realloc(texcoords, vertCount * 2 * sizeof(float));
+        vertices = realloc(vertices, (size_t)vertCount * sizeof(Vector3));
+        normals = realloc(normals, (size_t)vertCount * sizeof(Vector3));
+        texcoords = realloc(texcoords, (size_t)vertCount * 2 * sizeof(float));
+    } else {
+        free(vertices);
+        free(normals);
+        free(texcoords);
+        vertices = NULL;
+        normals = NULL;
+        texcoords = NULL;
     }
 
-    Mesh mesh = { 0 };
-    mesh.vertexCount = vertCount;
-    mesh.triangleCount = vertCount / 3;
-    mesh.vertices = (float *)vertices;
-    mesh.normals = (float *)normals;
-    mesh.colors = NULL;
-    mesh.texcoords = texcoords;
-
-    UploadMesh(&mesh, false);
-    chunk->model = LoadModelFromMesh(mesh);
-    chunk->model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = Block_GetAtlasTexture();
+    CompletedNode *node = malloc(sizeof(*node));
+    if (node == NULL) {
+        free(vertices);
+        free(normals);
+        free(texcoords);
+        return NULL;
+    }
+    node->cx = chunk->chunkX;
+    node->cz = chunk->chunkZ;
+    node->vertices = vertices;
+    node->normals = normals;
+    node->texcoords = texcoords;
+    node->vertCount = vertCount;
+    node->version = chunk->blockVersion;
+    node->next = NULL;
+    return node;
 }
 
-void World_Init(World *world) {
-    world->render_distance = 10;
-    int side = World_Side(world);
-    world->count = side * side;
-    world->chunks = calloc(world->count, sizeof(Chunk));
-    
-    for (int cx = 0; cx < side; cx++) {
-        for (int cz = 0; cz < side; cz++) {
-            int i = cx + cz * side;
-            world->chunks[i].chunkX = cx;
-            world->chunks[i].chunkZ = cz;
-            
-            for (int x = 0; x < CHUNK_SIZE; x++) {
-                for (int z = 0; z < CHUNK_SIZE; z++) {
-                    int gx = cx * CHUNK_SIZE + x;
-                    int gz = cz * CHUNK_SIZE + z;
-                    int surface = SurfaceHeight(gx, gz);
-                    int dirt = DirtDepth(gx, gz);
+static void ApplyEditsToChunk(World *world, Chunk *chunk) {
+    for (int i = 0; i < world->editCount; i++) {
+        Edit *e = &world->edits[i];
+        if (ChunkCoord(e->x) == chunk->chunkX && ChunkCoord(e->z) == chunk->chunkZ) {
+            if (e->y < WORLD_HEIGHT_BASE || e->y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) continue;
+            chunk->blocks[LocalCoord(e->x)][e->y - WORLD_HEIGHT_BASE][LocalCoord(e->z)] = e->id;
+        }
+    }
+}
 
-                    for (int y = WORLD_HEIGHT_BASE; y <= surface; y++) {
-                        if (IsCave(gx, y, gz)) continue;
+static void GenerateTerrainInto(Chunk *chunk) {
+    memset(chunk->blocks, 0, sizeof(chunk->blocks));
+    for (int x = 0; x < CHUNK_SIZE; x++) {
+        for (int z = 0; z < CHUNK_SIZE; z++) {
+            int gx = chunk->chunkX * CHUNK_SIZE + x;
+            int gz = chunk->chunkZ * CHUNK_SIZE + z;
+            int surface = SurfaceHeight(gx, gz);
+            int dirt = DirtDepth(gx, gz);
 
-                        BlockId id;
-                        if (y == surface) id = BLOCK_GRASS;
-                        else if (y > surface - dirt) id = BLOCK_DIRT;
-                        else id = BLOCK_STONE;
+            for (int y = WORLD_HEIGHT_BASE; y <= surface; y++) {
+                if (IsCave(gx, y, gz)) continue;
 
-                        world->chunks[i].blocks[x][y - WORLD_HEIGHT_BASE][z] = id;
-                    }
-                }
+                BlockId id;
+                if (y == surface) id = BLOCK_GRASS;
+                else if (y > surface - dirt) id = BLOCK_DIRT;
+                else id = BLOCK_STONE;
+
+                chunk->blocks[x][y - WORLD_HEIGHT_BASE][z] = id;
             }
         }
     }
+}
 
-    for (int cx = 0; cx < side; cx++) {
-        for (int cz = 0; cz < side; cz++) {
-            int i = cx + cz * side;
-            Chunk_GenerateMesh(world, &world->chunks[i]);
+static void TerrainJob(World *world, int cx, int cz) {
+    Chunk *tmp = calloc(1, sizeof(*tmp));
+    if (tmp == NULL) return;
+    tmp->chunkX = cx;
+    tmp->chunkZ = cz;
+    GenerateTerrainInto(tmp);
+
+    WORLD_LOCK(world);
+    ApplyEditsToChunk(world, tmp);
+    Chunk *target = ChunkMap_Find(world, cx, cz);
+    if (target != NULL && target->state == CHUNK_QUEUED) {
+        memcpy(target->blocks, tmp->blocks, sizeof(target->blocks));
+        target->state = CHUNK_TERRAIN_READY;
+        target->meshQueued = false;
+        QueueMesh(world, target);
+        const int dirs[4][2] = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+        for (int i = 0; i < 4; i++) {
+            Chunk *n = ChunkMap_Find(world, cx + dirs[i][0], cz + dirs[i][1]);
+            if (n != NULL && n->state != CHUNK_QUEUED) {
+                QueueMesh(world, n);
+            }
         }
+    }
+    WORLD_UNLOCK(world);
+    free(tmp);
+}
+
+static void MeshJob(World *world, int cx, int cz) {
+    WORLD_LOCK(world);
+    Chunk *chunk = ChunkMap_Find(world, cx, cz);
+    if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
+        CompletedNode *node = BuildMeshData(world, chunk);
+        if (node != NULL) {
+            PushCompleted(world->stream, node);
+        }
+        chunk->meshQueued = false;
+    } else if (chunk != NULL) {
+        chunk->meshQueued = false;
+    }
+    WORLD_UNLOCK(world);
+}
+
+static void StreamProcessJob(World *world, JobNode *job) {
+    if (job->type == JOB_TERRAIN) {
+        TerrainJob(world, job->cx, job->cz);
+    } else {
+        MeshJob(world, job->cx, job->cz);
+    }
+}
+
+static void StreamFlush(World *world) {
+    WorldStream *stream = world->stream;
+    for (;;) {
+        WORLD_LOCK(world);
+        JobNode *job = PopJob(stream);
+        WORLD_UNLOCK(world);
+        if (job == NULL) break;
+        StreamProcessJob(world, job);
+        free(job);
+    }
+}
+
+static void WorkerMain(void *arg) {
+    World *world = arg;
+    WorldStream *stream = world->stream;
+    for (;;) {
+        WORLD_LOCK(world);
+        while (!stream->stop && stream->jobHead == NULL) {
+            PlatformCondWait(&stream->cond, &stream->mutex);
+        }
+        if (stream->stop) {
+            WORLD_UNLOCK(world);
+            break;
+        }
+        JobNode *job = PopJob(stream);
+        WORLD_UNLOCK(world);
+        if (job == NULL) continue;
+        StreamProcessJob(world, job);
+        free(job);
+    }
+}
+
+static void UploadCompletedMesh(Chunk *chunk, CompletedNode *node) {
+    if (chunk->state == CHUNK_LOADED && chunk->model.meshes != NULL) {
+        UnloadModel(chunk->model);
+    }
+
+    if (node->vertCount > 0) {
+        Mesh mesh = { 0 };
+        mesh.vertexCount = node->vertCount;
+        mesh.triangleCount = node->vertCount / 3;
+        mesh.vertices = (float *)node->vertices;
+        mesh.normals = (float *)node->normals;
+        mesh.colors = NULL;
+        mesh.texcoords = node->texcoords;
+        UploadMesh(&mesh, false);
+        chunk->model = LoadModelFromMesh(mesh);
+        chunk->model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = Block_GetAtlasTexture();
+    } else {
+        chunk->model = (Model){ 0 };
+    }
+    chunk->state = CHUNK_LOADED;
+}
+
+static void FreeCompletedNode(CompletedNode *node) {
+    free(node->vertices);
+    free(node->normals);
+    free(node->texcoords);
+    free(node);
+}
+
+static void DrainCompleted(World *world) {
+    WorldStream *stream = world->stream;
+    for (;;) {
+        WORLD_LOCK(world);
+        CompletedNode *node = PopCompleted(stream);
+        WORLD_UNLOCK(world);
+        if (node == NULL) break;
+
+        WORLD_LOCK(world);
+        Chunk *chunk = ChunkMap_Find(world, node->cx, node->cz);
+        if (chunk != NULL && chunk->blockVersion == node->version && chunk->state != CHUNK_QUEUED) {
+            UploadCompletedMesh(chunk, node);
+        } else {
+            free(node->vertices);
+            free(node->normals);
+            free(node->texcoords);
+            if (chunk != NULL && chunk->blockVersion != node->version) {
+                QueueMesh(world, chunk);
+            }
+        }
+        WORLD_UNLOCK(world);
+        free(node);
+    }
+}
+
+int World_GetBlock(World *world, int x, int y, int z) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return 0;
+    int cx = ChunkCoord(x);
+    int cz = ChunkCoord(z);
+    WORLD_LOCK(world);
+    Chunk *chunk = ChunkMap_Find(world, cx, cz);
+    int out = 0;
+    if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
+        out = chunk->blocks[LocalCoord(x)][y - WORLD_HEIGHT_BASE][LocalCoord(z)];
+    }
+    WORLD_UNLOCK(world);
+    return out;
+}
+
+void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
+    int cx = ChunkCoord(x);
+    int cz = ChunkCoord(z);
+    int lx = LocalCoord(x);
+    int lz = LocalCoord(z);
+
+    WORLD_LOCK(world);
+    RecordEdit(world, x, y, z, id);
+
+    Chunk *chunk = ChunkMap_Find(world, cx, cz);
+    if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
+        chunk->blocks[lx][y - WORLD_HEIGHT_BASE][lz] = id;
+        chunk->blockVersion++;
+        QueueMesh(world, chunk);
+    }
+
+    if (lx == 0) {
+        Chunk *n = ChunkMap_Find(world, cx - 1, cz);
+        if (n != NULL && n->state != CHUNK_QUEUED) QueueMesh(world, n);
+    }
+    if (lx == CHUNK_SIZE - 1) {
+        Chunk *n = ChunkMap_Find(world, cx + 1, cz);
+        if (n != NULL && n->state != CHUNK_QUEUED) QueueMesh(world, n);
+    }
+    if (lz == 0) {
+        Chunk *n = ChunkMap_Find(world, cx, cz - 1);
+        if (n != NULL && n->state != CHUNK_QUEUED) QueueMesh(world, n);
+    }
+    if (lz == CHUNK_SIZE - 1) {
+        Chunk *n = ChunkMap_Find(world, cx, cz + 1);
+        if (n != NULL && n->state != CHUNK_QUEUED) QueueMesh(world, n);
+    }
+    WORLD_UNLOCK(world);
+}
+
+void World_Init(World *world) {
+    memset(world, 0, sizeof(*world));
+    world->render_distance = 10;
+    world->capacity = 64;
+    world->table = calloc((size_t)world->capacity, sizeof(Chunk *));
+    world->drawCap = 0;
+    world->drawList = NULL;
+    world->edits = NULL;
+    world->editCount = 0;
+    world->editCap = 0;
+    world->hasPlayerChunk = false;
+
+    WorldStream *stream = calloc(1, sizeof(*stream));
+    world->stream = stream;
+    PlatformMutexInit(&stream->mutex);
+    PlatformCondInit(&stream->cond);
+    stream->syncFallback = true;
+
+    for (int cx = -2; cx <= 2; cx++) {
+        for (int cz = -2; cz <= 2; cz++) {
+            EnqueueIfMissing(world, cx, cz);
+        }
+    }
+
+    StreamFlush(world);
+    DrainCompleted(world);
+    stream->syncFallback = false;
+
+    if (PlatformThreadCreate(&stream->thread, WorkerMain, world)) {
+        stream->threadStarted = true;
+    } else {
+        stream->syncFallback = true;
     }
 }
 
 void World_Update(World *world, Vector3 playerPos) {
+    int pcx = ChunkCoord((int)floorf(playerPos.x));
+    int pcz = ChunkCoord((int)floorf(playerPos.z));
+
+    if (!world->hasPlayerChunk || pcx != world->lastPlayerCX || pcz != world->lastPlayerCZ) {
+        RescanAround(world, pcx, pcz);
+        world->lastPlayerCX = pcx;
+        world->lastPlayerCZ = pcz;
+        world->hasPlayerChunk = true;
+    }
+
+    if (world->stream->syncFallback) {
+        StreamFlush(world);
+    }
+
+    DrainCompleted(world);
 }
 
 void World_Draw(World *world, Camera3D camera) {
+    WORLD_LOCK(world);
+    if (world->drawCap < world->capacity) {
+        Chunk **drawList = realloc(world->drawList, (size_t)world->capacity * sizeof(Chunk *));
+        if (drawList != NULL) {
+            world->drawList = drawList;
+            world->drawCap = world->capacity;
+        }
+    }
+    int visibleCount = 0;
+    int drawCap = world->drawCap;
+    if (world->drawList != NULL) {
+        for (int i = 0; i < world->capacity && visibleCount < drawCap; i++) {
+            Chunk *c = world->table[i];
+            if (c != NULL && c->state == CHUNK_LOADED && c->model.meshes != NULL) {
+                world->drawList[visibleCount++] = c;
+            }
+        }
+    }
+    WORLD_UNLOCK(world);
+
     Vector3 forward = Vector3Normalize(Vector3Subtract(camera.target, camera.position));
     Vector3 right = Vector3Normalize(Vector3CrossProduct(forward, camera.up));
     Vector3 up = Vector3CrossProduct(right, forward);
@@ -295,8 +790,8 @@ void World_Draw(World *world, Camera3D camera) {
         WORLD_HEIGHT * WORLD_HEIGHT
     ) * 0.5f;
 
-    for (int i = 0; i < world->count; i++) {
-        Chunk *chunk = &world->chunks[i];
+    for (int i = 0; i < visibleCount; i++) {
+        Chunk *chunk = world->drawList[i];
         Vector3 center = {
             chunk->chunkX * CHUNK_SIZE + CHUNK_SIZE * 0.5f,
             (float)(WORLD_HEIGHT_BASE + WORLD_HEIGHT / 2),
@@ -368,9 +863,55 @@ int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock, 
 }
 
 void World_Unload(World *world) {
-    for (int i = 0; i < world->count; i++) {
-        UnloadModel(world->chunks[i].model);
+    WorldStream *stream = world->stream;
+    if (stream == NULL) return;
+
+    WORLD_LOCK(world);
+    stream->stop = true;
+    PlatformCondSignal(&stream->cond);
+    WORLD_UNLOCK(world);
+
+    if (stream->threadStarted) {
+        PlatformThreadJoin(stream->thread);
     }
+
+    WORLD_LOCK(world);
+    for (;;) {
+        JobNode *job = PopJob(stream);
+        if (job == NULL) break;
+        free(job);
+    }
+    for (;;) {
+        CompletedNode *node = PopCompleted(stream);
+        if (node == NULL) break;
+        FreeCompletedNode(node);
+    }
+    for (int i = 0; i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c == NULL) continue;
+        if (c->state == CHUNK_LOADED && c->model.meshes != NULL) {
+            UnloadModel(c->model);
+        }
+        free(c);
+    }
+    free(world->table);
+    free(world->drawList);
+    free(world->edits);
+    WORLD_UNLOCK(world);
+
+    PlatformMutexDestroy(&stream->mutex);
+    PlatformCondDestroy(&stream->cond);
+    free(stream);
+
+    world->table = NULL;
+    world->capacity = 0;
+    world->count = 0;
+    world->drawList = NULL;
+    world->drawCap = 0;
+    world->edits = NULL;
+    world->editCount = 0;
+    world->editCap = 0;
+    world->stream = NULL;
+
     Block_UnloadRegistry();
-    free(world->chunks);
 }

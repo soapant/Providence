@@ -56,14 +56,13 @@ bool Player_BlockCollidesWithPlayer(Player *player, int bx, int by, int bz) {
 }
 
 void Player_Init(Player *player, World *world) {
-    int size = (world->render_distance * 2 + 1) * CHUNK_SIZE;
-    float center = (float)size * 0.5f;
-
-    int spawnX = (int)floorf(center), spawnZ = (int)floorf(center), spawnTop = 4;
+    const int SCAN_RADIUS = 24;
+    int spawnX = 0, spawnZ = 0, spawnTop = 4;
     float bestDist2 = INFINITY;
+    bool found = false;
 
-    for (int x = 0; x < size; x++) {
-        for (int z = 0; z < size; z++) {
+    for (int x = -SCAN_RADIUS; x <= SCAN_RADIUS; x++) {
+        for (int z = -SCAN_RADIUS; z <= SCAN_RADIUS; z++) {
             int top = -1000000;
             for (int y = WORLD_HEIGHT_BASE + WORLD_HEIGHT - 1; y >= WORLD_HEIGHT_BASE; y--) {
                 if (World_GetBlock(world, x, y, z) != 0) { top = y; break; }
@@ -76,15 +75,25 @@ void Player_Init(Player *player, World *world) {
             }
             if (!solid) continue;
 
-            float dx = (float)x + 0.5f - center;
-            float dz = (float)z + 0.5f - center;
+            float dx = (float)x + 0.5f;
+            float dz = (float)z + 0.5f;
             float dist2 = dx * dx + dz * dz;
             if (dist2 < bestDist2) {
                 bestDist2 = dist2;
                 spawnX = x;
                 spawnZ = z;
                 spawnTop = top;
+                found = true;
             }
+        }
+    }
+
+    if (!found) {
+        spawnX = 0;
+        spawnZ = 0;
+        spawnTop = 4;
+        for (int y = WORLD_HEIGHT_BASE + WORLD_HEIGHT - 1; y >= WORLD_HEIGHT_BASE; y--) {
+            if (World_GetBlock(world, 0, y, 0) != 0) { spawnTop = y; break; }
         }
     }
 

@@ -63,6 +63,9 @@ int main(int argc, char **argv) {
             nob_cc(&cmd);
             nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb");
             nob_cmd_append(&cmd, "-Iinclude");
+#ifndef _WIN32
+            nob_cmd_append(&cmd, "-pthread");
+#endif
             nob_cmd_append(&cmd, "-c", src);
             nob_cmd_append(&cmd, "-o", obj);
 
@@ -96,6 +99,7 @@ int main(int argc, char **argv) {
         nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
 #ifndef _WIN32
         nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
+        nob_cmd_append(&cmd, "-pthread");
 #endif
 #ifdef _WIN32
         nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm");
