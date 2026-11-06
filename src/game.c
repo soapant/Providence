@@ -2,17 +2,46 @@
 #include "world.h"
 #include "deps/raymath.h"
 
+#define SAVE_PATH "world.save"
+
+static float lastSaveTime = 0.0f;
+static uint64_t lastSavedEdits = 0;
+
+static void Game_Autosave(GameState *game) {
+    World_Save(&game->world, game->player.camera.position,
+               game->player.yaw, game->player.pitch, SAVE_PATH);
+    lastSavedEdits = game->world.editCounter;
+    lastSaveTime = GetTime();
+}
+
 void Game_Init(GameState *game) {
     InitWindow(WIDTH, HEIGHT, "VoxelGame");
     Block_InitRegistry();
     game->h = HEIGHT;
     game->w = WIDTH;
     World_Init(&game->world);
+
+    Vector3 savedPos = { 0 };
+    float yaw = 0.0f, pitch = 0.0f;
+    bool hasSave = World_Load(&game->world, &savedPos, &yaw, &pitch, SAVE_PATH);
+
     Player_Init(&game->player, &game->world);
+    if (hasSave) {
+        Player_SetPose(&game->player, savedPos, yaw, pitch);
+    }
+    lastSavedEdits = game->world.editCounter;
+    lastSaveTime = GetTime();
 }
 void Game_Update(GameState *game) {
     Player_Update(&game->player, &game->world);
     World_Update(&game->world, game->player.camera.position);
+
+    if (game->world.editCounter != lastSavedEdits) {
+        float now = GetTime();
+        if (now - lastSaveTime > 2.0f) {
+            Game_Autosave(game);
+        }
+    }
 
     Vector3 origin = game->player.camera.position;
     Vector3 target = game->player.camera.target;
@@ -69,6 +98,7 @@ void Game_Draw2D(GameState *game) {
 }
 
 void Game_Shutdown(GameState *game) {
+    Game_Autosave(game);
     World_Unload(&game->world);
     CloseWindow();
 }

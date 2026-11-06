@@ -5,6 +5,7 @@
 #include <math.h>
 #include <string.h>
 #include <limits.h>
+#include <stdio.h>
 
 #define JOB_TERRAIN 0
 #define JOB_MESH 1
@@ -311,7 +312,128 @@ static void RescanAround(World *world, int pcx, int pcz) {
     WORLD_UNLOCK(world);
 }
 
+static const char SAVE_MAGIC[8] = { 'R','V','G','W','S','A','V','E' };
+#define SAVE_VERSION 1
+#define SAVE_HEADER_SIZE (8 + 4 + 4)
+#define SAVE_RECORD_SIZE (4 + 4 + 4 + 2)
+#define SAVE_PLAYER_SIZE (4 * 5)
+
+bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const char *path) {
+    char tmpPath[512];
+    snprintf(tmpPath, sizeof(tmpPath), "%s.tmp", path);
+
+    WORLD_LOCK(world);
+    FILE *f = fopen(tmpPath, "wb");
+    if (f == NULL) {
+        WORLD_UNLOCK(world);
+        return false;
+    }
+
+    bool ok = true;
+    uint32_t version = SAVE_VERSION;
+    uint32_t editCount = (uint32_t)world->editCount;
+
+    ok = ok && fwrite(SAVE_MAGIC, 1, 8, f) == 8;
+    ok = ok && fwrite(&version, 4, 1, f) == 1;
+    ok = ok && fwrite(&editCount, 4, 1, f) == 1;
+
+    for (int i = 0; ok && i < world->editCount; i++) {
+        int32_t x = world->edits[i].x;
+        int32_t y = world->edits[i].y;
+        int32_t z = world->edits[i].z;
+        uint16_t id = world->edits[i].id;
+        ok = ok && fwrite(&x, 4, 1, f) == 1
+                && fwrite(&y, 4, 1, f) == 1
+                && fwrite(&z, 4, 1, f) == 1
+                && fwrite(&id, 2, 1, f) == 1;
+    }
+
+    float pos[5] = { playerPos.x, playerPos.y, playerPos.z, yaw, pitch };
+    ok = ok && fwrite(pos, 4, 5, f) == 5;
+
+    fclose(f);
+    WORLD_UNLOCK(world);
+
+    if (!ok) {
+        remove(tmpPath);
+        return false;
+    }
+    return rename(tmpPath, path) == 0;
+}
+
+bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, const char *path) {
+    FILE *f = fopen(path, "rb");
+    if (f == NULL) return false;
+
+    if (fseek(f, 0, SEEK_END) != 0) { fclose(f); return false; }
+    long size = ftell(f);
+    if (size < 0) { fclose(f); return false; }
+    rewind(f);
+
+    unsigned char *buf = malloc((size_t)size);
+    if (buf == NULL) { fclose(f); return false; }
+    if (fread(buf, 1, (size_t)size, f) != (size_t)size) { free(buf); fclose(f); return false; }
+    fclose(f);
+
+    bool ok = true;
+    const unsigned char *p = buf;
+
+    ok = ok && size >= SAVE_HEADER_SIZE;
+    ok = ok && memcmp(p, SAVE_MAGIC, 8) == 0;
+    p += 8;
+
+    uint32_t version = 0, editCount = 0;
+    if (ok) { memcpy(&version, p, 4); p += 4; }
+    if (ok) { memcpy(&editCount, p, 4); p += 4; }
+    ok = ok && version == SAVE_VERSION;
+    ok = ok && (long)(editCount * SAVE_RECORD_SIZE) <= (long)(size - SAVE_HEADER_SIZE - SAVE_PLAYER_SIZE);
+    ok = ok && (long)size == (long)SAVE_HEADER_SIZE + (long)editCount * SAVE_RECORD_SIZE + SAVE_PLAYER_SIZE;
+
+    int32_t xx = 0, yy = 0, zz = 0;
+    uint16_t id = 0;
+    Edit *edits = NULL;
+    if (ok && editCount > 0) {
+        edits = malloc((size_t)editCount * sizeof(Edit));
+        ok = edits != NULL;
+    }
+
+    for (uint32_t i = 0; ok && i < editCount; i++) {
+        memcpy(&xx, p, 4); p += 4;
+        memcpy(&yy, p, 4); p += 4;
+        memcpy(&zz, p, 4); p += 4;
+        memcpy(&id, p, 2); p += 2;
+        edits[i].x = xx;
+        edits[i].y = yy;
+        edits[i].z = zz;
+        edits[i].id = (BlockId)id;
+    }
+
+    float pos[5] = { 0 };
+    if (ok) {
+        memcpy(pos, p, 20);
+    }
+
+    if (!ok) {
+        free(edits);
+        free(buf);
+        return false;
+    }
+
+    for (uint32_t i = 0; i < editCount; i++) {
+        World_SetBlock(world, edits[i].x, edits[i].y, edits[i].z, edits[i].id);
+    }
+
+    if (playerPos != NULL) *playerPos = (Vector3){ pos[0], pos[1], pos[2] };
+    if (yaw != NULL) *yaw = pos[3];
+    if (pitch != NULL) *pitch = pos[4];
+
+    free(edits);
+    free(buf);
+    return true;
+}
+
 static void RecordEdit(World *world, int x, int y, int z, BlockId id) {
+    world->editCounter++;
     for (int i = 0; i < world->editCount; i++) {
         Edit *e = &world->edits[i];
         if (e->x == x && e->y == y && e->z == z) {

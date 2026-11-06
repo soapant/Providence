@@ -2,7 +2,6 @@
 #include <stdlib.h>
 
 #if defined(_WIN32)
-
 void PlatformMutexInit(PlatformMutex *mutex) {
     InitializeCriticalSection(mutex);
 }

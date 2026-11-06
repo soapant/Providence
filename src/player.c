@@ -118,6 +118,21 @@ void Player_Init(Player *player, World *world) {
     player->camera.target = Vector3Add(player->camera.position, direction);
 }
 
+void Player_SetPose(Player *player, Vector3 position, float yaw, float pitch) {
+    player->camera.position = position;
+    player->yaw = yaw;
+    player->pitch = pitch;
+    player->velocity = (Vector3){0};
+    player->onGround = false;
+
+    Vector3 direction = {
+        cosf(DEG2RAD * player->pitch) * cosf(DEG2RAD * player->yaw),
+        sinf(DEG2RAD * player->pitch),
+        cosf(DEG2RAD * player->pitch) * sinf(DEG2RAD * player->yaw)
+    };
+    player->camera.target = Vector3Add(player->camera.position, direction);
+}
+
 static void Player_StepOnce(Player *player, World *world, Vector3 move, float speed, bool wantJump, float dt);
 
 void Player_Step(Player *player, World *world, Vector3 move, float speed, bool wantJump, float dt) {
