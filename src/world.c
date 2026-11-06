@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
+#include <limits.h>
 
 #define JOB_TERRAIN 0
 #define JOB_MESH 1
@@ -298,6 +299,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
     }
     for (int i = 0; i < farCount; i++) {
         Chunk *c = far[i];
+        if (c->meshing) continue;
         int idx = ChunkMap_FindIndex(world, c->chunkX, c->chunkZ);
         ChunkMap_RemoveAt(world, idx);
         if (c->state == CHUNK_LOADED && c->model.meshes != NULL) {
@@ -363,20 +365,7 @@ static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords, int 
     }
 }
 
-static CompletedNode *BuildMeshData(World *world, Chunk *chunk) {
-    const Chunk *nb[3][3] = {0};
-    for (int dx = -1; dx <= 1; dx++) {
-        for (int dz = -1; dz <= 1; dz++) {
-            if (dx == 0 && dz == 0) {
-                nb[1][1] = chunk;
-            } else {
-                Chunk *n = ChunkMap_Find(world, chunk->chunkX + dx, chunk->chunkZ + dz);
-                if (n != NULL && n->state == CHUNK_QUEUED) n = NULL;
-                nb[dx + 1][dz + 1] = n;
-            }
-        }
-    }
-
+static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
     int maxVerts = CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36;
     Vector3 *vertices = malloc((size_t)maxVerts * sizeof(Vector3));
     Vector3 *normals = malloc((size_t)maxVerts * sizeof(Vector3));
@@ -538,17 +527,51 @@ static void TerrainJob(World *world, int cx, int cz) {
 }
 
 static void MeshJob(World *world, int cx, int cz) {
+    const Chunk *nbGrid[3][3] = { 0 };
+    Chunk *pinned[9];
+    int pinnedCount = 0;
+    uint64_t version = 0;
+
     WORLD_LOCK(world);
     Chunk *chunk = ChunkMap_Find(world, cx, cz);
-    if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
-        CompletedNode *node = BuildMeshData(world, chunk);
-        if (node != NULL) {
-            PushCompleted(world->stream, node);
+    if (chunk != NULL && chunk->state != CHUNK_QUEUED && !chunk->meshing) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                Chunk *n = (dx == 0 && dz == 0)
+                    ? chunk
+                    : ChunkMap_Find(world, cx + dx, cz + dz);
+                if (n != NULL && n->state != CHUNK_QUEUED) {
+                    n->meshing = true;
+                    pinned[pinnedCount++] = n;
+                    nbGrid[dx + 1][dz + 1] = n;
+                }
+            }
         }
-        chunk->meshQueued = false;
-    } else if (chunk != NULL) {
-        chunk->meshQueued = false;
+        version = chunk->blockVersion;
     }
+    WORLD_UNLOCK(world);
+
+    if (pinnedCount == 0) {
+        WORLD_LOCK(world);
+        chunk = ChunkMap_Find(world, cx, cz);
+        if (chunk != NULL) chunk->meshQueued = false;
+        WORLD_UNLOCK(world);
+        return;
+    }
+
+    CompletedNode *node = BuildMeshData(chunk, nbGrid);
+    if (node != NULL) {
+        node->version = version;
+    }
+
+    WORLD_LOCK(world);
+    for (int i = 0; i < pinnedCount; i++) {
+        pinned[i]->meshing = false;
+    }
+    if (node != NULL) {
+        PushCompleted(world->stream, node);
+    }
+    chunk->meshQueued = false;
     WORLD_UNLOCK(world);
 }
 
@@ -621,9 +644,11 @@ static void FreeCompletedNode(CompletedNode *node) {
     free(node);
 }
 
-static void DrainCompleted(World *world) {
+static void DrainCompleted(World *world, int budget) {
     WorldStream *stream = world->stream;
+    int uploads = 0;
     for (;;) {
+        if (uploads >= budget) break;
         WORLD_LOCK(world);
         CompletedNode *node = PopCompleted(stream);
         WORLD_UNLOCK(world);
@@ -633,6 +658,7 @@ static void DrainCompleted(World *world) {
         Chunk *chunk = ChunkMap_Find(world, node->cx, node->cz);
         if (chunk != NULL && chunk->blockVersion == node->version && chunk->state != CHUNK_QUEUED) {
             UploadCompletedMesh(chunk, node);
+            uploads++;
         } else {
             free(node->vertices);
             free(node->normals);
@@ -721,7 +747,7 @@ void World_Init(World *world) {
     }
 
     StreamFlush(world);
-    DrainCompleted(world);
+    DrainCompleted(world, INT_MAX);
     stream->syncFallback = false;
 
     if (PlatformThreadCreate(&stream->thread, WorkerMain, world)) {
@@ -746,7 +772,7 @@ void World_Update(World *world, Vector3 playerPos) {
         StreamFlush(world);
     }
 
-    DrainCompleted(world);
+    DrainCompleted(world, 3);
 }
 
 void World_Draw(World *world, Camera3D camera) {

@@ -22,6 +22,7 @@ typedef struct {
     uint64_t blockVersion;
     uint8_t state;
     bool meshQueued;
+    bool meshing;
 } Chunk;
 
 typedef struct Edit {
