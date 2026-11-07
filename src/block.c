@@ -3,71 +3,69 @@
 
 #define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
-typedef enum {
-    TILE_GRASS_TOP,
-    TILE_GRASS_SIDE,
-    TILE_STONE_SIDE,
-    TILE_DIRT_SIDE,
-    TILE_SAND_SIDE,
-    TILE_LOG_OAK_SIDE,
-    TILE_LOG_OAK_TOP,
-    TILE_LEAVES_OAK_SIDE,
-    TILE_PLANKS_OAK_SIDE,
-    TILE_COUNT
-} TileId;
-
-typedef struct {
-    const char *name;
-    uint16_t tiles[6];
-} BlockDef;
-
 static BlockType registry[MAX_BLOCK_TYPES];
 static Texture2D atlasTexture;
-
-static const char *tilePaths[TILE_COUNT] = {
-    [TILE_GRASS_TOP]     = "assets/block/grass_top.png",
-    [TILE_GRASS_SIDE]    = "assets/block/grass_side.png",
-    [TILE_STONE_SIDE]    = "assets/block/stone.png",
-    [TILE_DIRT_SIDE]     = "assets/block/dirt.png",
-    [TILE_SAND_SIDE]     = "assets/block/sand.png",
-    [TILE_LOG_OAK_SIDE]  = "assets/block/log_oak.png",
-    [TILE_LOG_OAK_TOP]   = "assets/block/log_oak_top.png",
-    [TILE_LEAVES_OAK_SIDE] = "assets/block/leaves_oak.png",
-    [TILE_PLANKS_OAK_SIDE] = "assets/block/planks_oak.png",
-};
+static BlockId blockCount = 0;
 
 static const BlockDef blockDefs[BLOCK_COUNT] = {
-    [BLOCK_AIR]   = { "Air",   {0, 0, 0, 0, 0, 0} },
-    [BLOCK_GRASS] = { "Grass", {TILE_GRASS_TOP, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE, TILE_GRASS_SIDE} },
-    [BLOCK_STONE] = { "Stone", {TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE, TILE_STONE_SIDE} },
-    [BLOCK_DIRT] = { "Dirt", {TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE, TILE_DIRT_SIDE} },
-    [BLOCK_SAND] = { "Sand", {TILE_SAND_SIDE, TILE_SAND_SIDE, TILE_SAND_SIDE, TILE_SAND_SIDE, TILE_SAND_SIDE, TILE_SAND_SIDE} },
-    [BLOCK_OAK_LOG] = { "Oak Log", {TILE_LOG_OAK_TOP, TILE_LOG_OAK_TOP, TILE_LOG_OAK_SIDE, TILE_LOG_OAK_SIDE, TILE_LOG_OAK_SIDE, TILE_LOG_OAK_SIDE} },
-    [BLOCK_OAK_LEAVES] = { "Oak Leaves", {TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE, TILE_LEAVES_OAK_SIDE} },
-    [BLOCK_PLANKS_OAK] = { "Oak Planks", {TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE, TILE_PLANKS_OAK_SIDE} },
+    [BLOCK_AIR] = { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, BLOCK_AIR, 0 },
+    [BLOCK_GRASS] = { "Grass", { "assets/block/grass_top.png", "assets/block/grass_top.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png" }, true, false, 0.6f, BLOCK_DIRT, 0 },
+    [BLOCK_DIRT] = { "Dirt", BLOCK_TEX_ALL("assets/block/dirt.png"), true, false, 0.5f, BLOCK_DIRT, 0 },
+    [BLOCK_STONE] = { "Stone", BLOCK_TEX_ALL("assets/block/stone.png"), true, false, 1.5f, BLOCK_STONE, 0 },
+    [BLOCK_SAND] = { "Sand", BLOCK_TEX_ALL("assets/block/sand.png"), true, false, 0.5f, BLOCK_SAND, 0 },
+    [BLOCK_OAK_LOG] = { "Oak Log", BLOCK_TEX_TB("assets/block/log_oak_top.png", "assets/block/log_oak.png"), true, false, 2.0f, BLOCK_OAK_LOG, 0 },
+    [BLOCK_OAK_LEAVES] = { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, BLOCK_OAK_LEAVES, 0 },
+    [BLOCK_PLANKS_OAK] = { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, BLOCK_PLANKS_OAK, 0 },
 };
+
+static int FindTile(const char **paths, int *npaths, const char *p) {
+    for (int i = 0; i < *npaths; i++) {
+        if (strcmp(paths[i], p) == 0) return i;
+    }
+    paths[*npaths] = p;
+    return (*npaths)++;
+}
 
 void Block_InitRegistry(void) {
     memset(registry, 0, sizeof(registry));
 
-    Image atlasImage = GenImageColor(ATLAS_SIZE, ATLAS_SIZE, (Color){0, 0, 0, 0});
+    const char *paths[MAX_BLOCK_TYPES * 6];
+    int npaths = 0;
 
-    for (int i = 0; i < TILE_COUNT; i++) {
-        Image tile = LoadImage(tilePaths[i]);
+    // resolve unique tiles per block face
+    uint16_t tileIndex[BLOCK_COUNT][6];
+    for (int b = 0; b < BLOCK_COUNT; b++) {
+        for (int f = 0; f < 6; f++) {
+            const char *p = blockDefs[b].tex[f];
+            if (p == NULL) p = blockDefs[b].tex[0];
+            if (p == NULL) { tileIndex[b][f] = 0; continue; }
+            tileIndex[b][f] = (uint16_t)FindTile(paths, &npaths, p);
+        }
+    }
+
+    Image atlasImage = GenImageColor(ATLAS_SIZE, ATLAS_SIZE, (Color){0, 0, 0, 0 });
+    for (int i = 0; i < npaths; i++) {
+        Image tile = LoadImage(paths[i]);
         ImageDrawImage(&atlasImage, tile, (i % TILES_PER_ROW) * TEXTURE_SIZE, (i / TILES_PER_ROW) * TEXTURE_SIZE, WHITE);
         UnloadImage(tile);
     }
-
     atlasTexture = LoadTextureFromImage(atlasImage);
     UnloadImage(atlasImage);
 
-    for (int i = 0; i < BLOCK_COUNT; i++) {
-        registry[i].name = blockDefs[i].name;
-        memcpy(registry[i].tiles, blockDefs[i].tiles, sizeof(registry[i].tiles));
+    for (int b = 0; b < BLOCK_COUNT; b++) {
+        registry[b].name = blockDefs[b].name;
+        for (int f = 0; f < 6; f++) registry[b].tiles[f] = tileIndex[b][f];
+        registry[b].solid = blockDefs[b].solid;
+        registry[b].transparent = blockDefs[b].transparent;
+        registry[b].hardness = blockDefs[b].hardness;
+        registry[b].drop = blockDefs[b].drop;
+        registry[b].light = blockDefs[b].light;
     }
+    blockCount = BLOCK_COUNT;
 }
 
 BlockType *Block_GetType(BlockId id) {
+    if (id >= MAX_BLOCK_TYPES) return &registry[0];
     return &registry[id];
 }
 
@@ -77,6 +75,25 @@ FaceUV Block_GetFaceUV(BlockId id, int face) {
     int row = tile / TILES_PER_ROW;
     float size = (float)TEXTURE_SIZE / (float)ATLAS_SIZE;
     return (FaceUV){ col * size, row * size, (col + 1) * size, (row + 1) * size };
+}
+
+bool Block_IsSolid(BlockId id) {
+    if (id >= MAX_BLOCK_TYPES) return false;
+    return registry[id].solid;
+}
+
+bool Block_IsTransparent(BlockId id) {
+    if (id >= MAX_BLOCK_TYPES) return true;
+    return registry[id].transparent;
+}
+
+uint8_t Block_GetLight(BlockId id) {
+    if (id >= MAX_BLOCK_TYPES) return 0;
+    return registry[id].light;
+}
+
+BlockId Block_Count(void) {
+    return blockCount;
 }
 
 Texture2D Block_GetAtlasTexture(void) {

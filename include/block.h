@@ -1,6 +1,7 @@
 #pragma once
 #include "deps/raylib.h"
 #include <stdint.h>
+#include <stdbool.h>
 
 #define MAX_BLOCK_TYPES 1024
 #define TEXTURE_SIZE 16
@@ -14,7 +15,22 @@ typedef struct {
 
 typedef struct {
     const char *name;
+    const char *tex[6];
+    bool solid;
+    bool transparent;
+    float hardness;
+    BlockId drop;
+    uint8_t light;
+} BlockDef;
+
+typedef struct {
+    const char *name;
     uint16_t tiles[6];
+    bool solid;
+    bool transparent;
+    float hardness;
+    BlockId drop;
+    uint8_t light;
 } BlockType;
 
 enum {
@@ -29,8 +45,15 @@ enum {
     BLOCK_COUNT
 };
 
+#define BLOCK_TEX_ALL(p) { (p), (p), (p), (p), (p), (p) }
+#define BLOCK_TEX_TB(top, side) { (top), (top), (side), (side), (side), (side) }
+
 void Block_InitRegistry(void);
 BlockType *Block_GetType(BlockId id);
 FaceUV Block_GetFaceUV(BlockId id, int face);
+bool Block_IsSolid(BlockId id);
+bool Block_IsTransparent(BlockId id);
+uint8_t Block_GetLight(BlockId id);
+BlockId Block_Count(void);
 void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);
