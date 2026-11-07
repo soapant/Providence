@@ -29,6 +29,14 @@ void Game_Init(GameState *game) {
     memset(game->craftInv, 0, sizeof(game->craftInv));
     memset(&game->cursorStack, 0, sizeof(game->cursorStack));
     World_Init(&game->world);
+    game->mainInv[27] = (ItemStack){ ITEM_BLOCK_STONE, 64 };
+    game->mainInv[28] = (ItemStack){ ITEM_BLOCK_DIRT, 64 };
+    game->mainInv[29] = (ItemStack){ ITEM_BLOCK_GRASS, 64 };
+    game->mainInv[30] = (ItemStack){ ITEM_BLOCK_SAND, 64 };
+    game->mainInv[31] = (ItemStack){ ITEM_BLOCK_OAK_LOG, 64 };
+    game->mainInv[32] = (ItemStack){ ITEM_BLOCK_OAK_LEAVES, 64 };
+    game->mainInv[33] = (ItemStack){ ITEM_BLOCK_PLANKS_OAK, 64 };
+    game->mainInv[34] = (ItemStack){ ITEM_STICK, 64 };
 
     Vector3 savedPos = { 0 };
     float yaw = 0.0f, pitch = 0.0f;

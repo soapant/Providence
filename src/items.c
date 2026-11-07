@@ -17,7 +17,7 @@ static const ItemDef itemDefs[ITEM_COUNT] = {
     [ITEM_BLOCK_OAK_LOG] = { "Oak Log", "assets/block/log_oak_top.png", 64, ITEM_TYPE_BLOCK, 5 },
     [ITEM_BLOCK_OAK_LEAVES] = { "Oak Leaves", "assets/block/leaves_oak.png", 64, ITEM_TYPE_BLOCK, 6 },
     [ITEM_BLOCK_PLANKS_OAK] = { "Oak Planks", "assets/block/planks_oak.png", 64, ITEM_TYPE_BLOCK, 7 },
-    [ITEM_STICK] = { "Stick", "assets/block/stick.png", 64, ITEM_TYPE_MATERIAL, 0 },
+    [ITEM_STICK] = { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, 0 },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
