@@ -2,6 +2,7 @@
 #include "deps/raylib.h"
 #include "world.h"
 #include "player.h"
+#include "items.h"
 
 #define WIDTH 1920
 #define HEIGHT 1080
@@ -15,6 +16,10 @@ typedef struct {
     Vector3 targetBlock;
     Vector3 targetNormal;
     int hotbarSlot;
+    bool invOpen;
+    ItemStack mainInv[36];
+    ItemStack craftInv[9];
+    ItemStack cursorStack;
 } GameState;
 
 void Game_Init(GameState *game);

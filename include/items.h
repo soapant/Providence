@@ -9,6 +9,8 @@
 
 typedef uint16_t ItemId;
 
+typedef struct { ItemId id; uint8_t count; } ItemStack;
+
 typedef enum {
     ITEM_TYPE_NONE = 0,
     ITEM_TYPE_BLOCK,
