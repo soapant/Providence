@@ -68,6 +68,14 @@ void Game_Update(GameState *game) {
     if (IsKeyPressed(KEY_SEVEN)) game->hotbarSlot = 6;
     if (IsKeyPressed(KEY_EIGHT)) game->hotbarSlot = 7;
     if (IsKeyPressed(KEY_NINE)) game->hotbarSlot = 8;
+    if (!game->invOpen) {
+        int wheel = (int)GetMouseWheelMove();
+        if (wheel != 0) {
+            game->hotbarSlot -= wheel;
+            if (game->hotbarSlot < 0) game->hotbarSlot = 8;
+            if (game->hotbarSlot > 8) game->hotbarSlot = 0;
+        }
+    }
 
     if (game->invOpen) {
         Vector2 m = GetMousePosition();
