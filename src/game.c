@@ -9,11 +9,6 @@
 static float lastSaveTime = 0.0f;
 static uint64_t lastSavedEdits = 0;
 
-static const ItemId HOTBAR[7] = {
-    ITEM_BLOCK_STONE, ITEM_BLOCK_DIRT, ITEM_BLOCK_GRASS,
-    ITEM_BLOCK_SAND, ITEM_BLOCK_OAK_LOG, ITEM_BLOCK_OAK_LEAVES, ITEM_BLOCK_PLANKS_OAK
-};
-
 static void Game_Autosave(GameState *game) {
     World_Save(&game->world, game->player.camera.position,
                game->player.yaw, game->player.pitch, SAVE_PATH);
@@ -63,6 +58,8 @@ void Game_Update(GameState *game) {
     if (IsKeyPressed(KEY_FIVE)) game->hotbarSlot = 4;
     if (IsKeyPressed(KEY_SIX)) game->hotbarSlot = 5;
     if (IsKeyPressed(KEY_SEVEN)) game->hotbarSlot = 6;
+    if (IsKeyPressed(KEY_EIGHT)) game->hotbarSlot = 7;
+    if (IsKeyPressed(KEY_NINE)) game->hotbarSlot = 8;
 
     if (game->invOpen) {
         Vector2 m = GetMousePosition();
@@ -156,11 +153,14 @@ void Game_Update(GameState *game) {
         int py = by + (int)game->targetNormal.y;
         int pz = bz + (int)game->targetNormal.z;
 
-        Item *sel = Item_Get(HOTBAR[game->hotbarSlot]);
-        if (sel->type == ITEM_TYPE_BLOCK && sel->blockId != 0
+        ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+        Item *it = Item_Get(sel->id);
+        if (sel->count > 0 && it->type == ITEM_TYPE_BLOCK && it->blockId != 0
             && World_GetBlock(&game->world, px, py, pz) == 0
             && !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
-            World_SetBlock(&game->world, px, py, pz, sel->blockId);
+            World_SetBlock(&game->world, px, py, pz, it->blockId);
+            sel->count--;
+            if (sel->count == 0) sel->id = 0;
         }
     }
 
@@ -193,7 +193,7 @@ void Game_Draw3D(GameState *game) {
 void Game_DrawHotbar(GameState *game) {
     const int slotSize = 64;
     const int padding = 8;
-    const int count = sizeof(HOTBAR) / sizeof(HOTBAR[0]);
+    const int count = 9;
 
     int total = count * slotSize + (count - 1) * padding;
     int startX = (game->w - total) / 2;
@@ -206,20 +206,25 @@ void Game_DrawHotbar(GameState *game) {
 
         DrawRectangle(x, y, slotSize, slotSize, (Color){ 0, 0, 0, 120 });
 
-        ItemUV iuv = Item_GetIconUV(HOTBAR[i]);
-        Rectangle src = {
-            iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE,
-            (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE
-        };
-        Rectangle dst = { (float)x + 4, (float)y + 4, slotSize - 8, slotSize - 8 };
-        DrawTexturePro(atlas, src, dst, (Vector2){ 0, 0 }, 0.0f, WHITE);
+        ItemStack *st = &game->mainInv[27 + i];
+        if (st->count > 0) {
+            ItemUV iuv = Item_GetIconUV(st->id);
+            Rectangle src = {
+                iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE,
+                (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE
+            };
+            Rectangle dst = { (float)x + 4, (float)y + 4, slotSize - 8, slotSize - 8 };
+            DrawTexturePro(atlas, src, dst, (Vector2){ 0, 0 }, 0.0f, WHITE);
+            DrawText(TextFormat("%d", st->count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
+        }
 
         if (i == game->hotbarSlot) {
             DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
         }
     }
 
-    DrawText(Item_Get(HOTBAR[game->hotbarSlot])->name, startX, y - 18, 16, WHITE);
+    ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+    if (sel->count > 0) DrawText(Item_Get(sel->id)->name, startX, y - 18, 16, WHITE);
 }
 
 void Game_DrawInventory(GameState *game) {
