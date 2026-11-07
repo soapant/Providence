@@ -1,0 +1,86 @@
+#include "items.h"
+#include "block.h"
+#include <string.h>
+
+#define TILES_PER_ROW (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE)
+
+static Item registry[MAX_ITEM_TYPES];
+static Texture2D atlasTexture;
+static ItemId itemCount = 0;
+
+static const ItemDef itemDefs[ITEM_COUNT] = {
+    [ITEM_NONE] = { "None", NULL, 1, ITEM_TYPE_NONE, 0 },
+    [ITEM_BLOCK_GRASS] = { "Grass", "assets/block/grass_top.png", 64, ITEM_TYPE_BLOCK, 1 },
+    [ITEM_BLOCK_DIRT] = { "Dirt", "assets/block/dirt.png", 64, ITEM_TYPE_BLOCK, 2 },
+    [ITEM_BLOCK_STONE] = { "Stone", "assets/block/stone.png", 64, ITEM_TYPE_BLOCK, 3 },
+    [ITEM_BLOCK_SAND] = { "Sand", "assets/block/sand.png", 64, ITEM_TYPE_BLOCK, 4 },
+    [ITEM_BLOCK_OAK_LOG] = { "Oak Log", "assets/block/log_oak_top.png", 64, ITEM_TYPE_BLOCK, 5 },
+    [ITEM_BLOCK_OAK_LEAVES] = { "Oak Leaves", "assets/block/leaves_oak.png", 64, ITEM_TYPE_BLOCK, 6 },
+    [ITEM_BLOCK_PLANKS_OAK] = { "Oak Planks", "assets/block/planks_oak.png", 64, ITEM_TYPE_BLOCK, 7 },
+    [ITEM_STICK] = { "Stick", "assets/block/stick.png", 64, ITEM_TYPE_MATERIAL, 0 },
+};
+
+static int FindTile(const char **paths, int *npaths, const char *p) {
+    if (p == NULL) return 0;
+    for (int i = 0; i < *npaths; i++) {
+        if (strcmp(paths[i], p) == 0) return i;
+    }
+    paths[*npaths] = p;
+    return (*npaths)++;
+}
+
+void Item_InitRegistry(void) {
+    memset(registry, 0, sizeof(registry));
+
+    const char *paths[MAX_ITEM_TYPES];
+    int npaths = 0;
+    uint16_t tileIndex[ITEM_COUNT];
+
+    for (int i = 0; i < ITEM_COUNT; i++) {
+        tileIndex[i] = (uint16_t)FindTile(paths, &npaths, itemDefs[i].icon);
+    }
+
+    Image atlasImage = GenImageColor(ITEM_ATLAS_SIZE, ITEM_ATLAS_SIZE, (Color){0, 0, 0, 0});
+    for (int i = 0; i < npaths; i++) {
+        if (paths[i] == NULL) continue;
+        Image tile = LoadImage(paths[i]);
+        ImageDrawImage(&atlasImage, tile, (i % TILES_PER_ROW) * ITEM_ICON_SIZE, (i / TILES_PER_ROW) * ITEM_ICON_SIZE, WHITE);
+        UnloadImage(tile);
+    }
+    atlasTexture = LoadTextureFromImage(atlasImage);
+    UnloadImage(atlasImage);
+
+    for (int i = 0; i < ITEM_COUNT; i++) {
+        registry[i].name = itemDefs[i].name;
+        registry[i].iconTile = tileIndex[i];
+        registry[i].maxStack = itemDefs[i].maxStack;
+        registry[i].type = itemDefs[i].type;
+        registry[i].blockId = itemDefs[i].blockId;
+    }
+    itemCount = ITEM_COUNT;
+}
+
+Item *Item_Get(ItemId id) {
+    if (id >= MAX_ITEM_TYPES) return &registry[0];
+    return &registry[id];
+}
+
+ItemUV Item_GetIconUV(ItemId id) {
+    int tile = registry[id].iconTile;
+    int col = tile % TILES_PER_ROW;
+    int row = tile / TILES_PER_ROW;
+    float size = (float)ITEM_ICON_SIZE / (float)ITEM_ATLAS_SIZE;
+    return (ItemUV){ col * size, row * size, (col + 1) * size, (row + 1) * size };
+}
+
+ItemId Item_Count(void) {
+    return itemCount;
+}
+
+Texture2D Item_GetAtlasTexture(void) {
+    return atlasTexture;
+}
+
+void Item_UnloadRegistry(void) {
+    UnloadTexture(atlasTexture);
+}

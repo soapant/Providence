@@ -1,5 +1,6 @@
 #include "game.h"
 #include "world.h"
+#include "items.h"
 #include "deps/raymath.h"
 
 #define SAVE_PATH "world.save"
@@ -7,9 +8,9 @@
 static float lastSaveTime = 0.0f;
 static uint64_t lastSavedEdits = 0;
 
-static const BlockId HOTBAR[7] = {
-    BLOCK_STONE, BLOCK_DIRT, BLOCK_GRASS,
-    BLOCK_SAND, BLOCK_OAK_LOG, BLOCK_OAK_LEAVES, BLOCK_PLANKS_OAK
+static const ItemId HOTBAR[7] = {
+    ITEM_BLOCK_STONE, ITEM_BLOCK_DIRT, ITEM_BLOCK_GRASS,
+    ITEM_BLOCK_SAND, ITEM_BLOCK_OAK_LOG, ITEM_BLOCK_OAK_LEAVES, ITEM_BLOCK_PLANKS_OAK
 };
 
 static void Game_Autosave(GameState *game) {
@@ -22,6 +23,7 @@ static void Game_Autosave(GameState *game) {
 void Game_Init(GameState *game) {
     InitWindow(WIDTH, HEIGHT, "VoxelGame");
     Block_InitRegistry();
+    Item_InitRegistry();
     game->h = HEIGHT;
     game->w = WIDTH;
     game->hotbarSlot = 0;
@@ -73,9 +75,11 @@ void Game_Update(GameState *game) {
         int py = by + (int)game->targetNormal.y;
         int pz = bz + (int)game->targetNormal.z;
 
-        if (World_GetBlock(&game->world, px, py, pz) == 0
+        Item *sel = Item_Get(HOTBAR[game->hotbarSlot]);
+        if (sel->type == ITEM_TYPE_BLOCK && sel->blockId != 0
+            && World_GetBlock(&game->world, px, py, pz) == 0
             && !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
-            World_SetBlock(&game->world, px, py, pz, HOTBAR[game->hotbarSlot]);
+            World_SetBlock(&game->world, px, py, pz, sel->blockId);
         }
     }
 
@@ -114,17 +118,17 @@ void Game_DrawHotbar(GameState *game) {
     int startX = (game->w - total) / 2;
     int y = game->h - slotSize - 24;
 
-    Texture2D atlas = Block_GetAtlasTexture();
+    Texture2D atlas = Item_GetAtlasTexture();
 
     for (int i = 0; i < count; i++) {
         int x = startX + i * (slotSize + padding);
 
         DrawRectangle(x, y, slotSize, slotSize, (Color){ 0, 0, 0, 120 });
 
-        FaceUV fuv = Block_GetFaceUV(HOTBAR[i], 0);
+        ItemUV iuv = Item_GetIconUV(HOTBAR[i]);
         Rectangle src = {
-            fuv.u0 * ATLAS_SIZE, fuv.v0 * ATLAS_SIZE,
-            (fuv.u1 - fuv.u0) * ATLAS_SIZE, (fuv.v1 - fuv.v0) * ATLAS_SIZE
+            iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE,
+            (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE
         };
         Rectangle dst = { (float)x + 4, (float)y + 4, slotSize - 8, slotSize - 8 };
         DrawTexturePro(atlas, src, dst, (Vector2){ 0, 0 }, 0.0f, WHITE);
@@ -134,7 +138,7 @@ void Game_DrawHotbar(GameState *game) {
         }
     }
 
-    DrawText(Block_GetType(HOTBAR[game->hotbarSlot])->name, startX, y - 18, 16, WHITE);
+    DrawText(Item_Get(HOTBAR[game->hotbarSlot])->name, startX, y - 18, 16, WHITE);
 }
 
 void Game_Draw2D(GameState *game) {

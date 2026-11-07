@@ -917,7 +917,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
 
 void World_Init(World *world) {
     memset(world, 0, sizeof(*world));
-    world->render_distance = 10;
+    world->render_distance = 4;
     world->capacity = 64;
     world->table = calloc((size_t)world->capacity, sizeof(Chunk *));
     world->drawCap = 0;

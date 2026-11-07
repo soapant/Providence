@@ -7,7 +7,7 @@
 #define PLAYER_HEIGHT     1.8f
 #define PLAYER_HALF_WIDTH 0.3f
 #define PLAYER_FOV        90.0f
-#define GRAVITY           20.0f
+#define GRAVITY           25.0f
 #define JUMP_VELOCITY     8.0f
 #define MAX_FALL_SPEED    50.0f
 #define COLLISION_EPS     1e-4f

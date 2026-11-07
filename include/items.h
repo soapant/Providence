@@ -1,0 +1,58 @@
+#pragma once
+#include "deps/raylib.h"
+#include <stdint.h>
+#include <stdbool.h>
+
+#define MAX_ITEM_TYPES 4096
+#define ITEM_ICON_SIZE 16
+#define ITEM_ATLAS_SIZE 256
+
+typedef uint16_t ItemId;
+
+typedef enum {
+    ITEM_TYPE_NONE = 0,
+    ITEM_TYPE_BLOCK,
+    ITEM_TYPE_TOOL,
+    ITEM_TYPE_MATERIAL,
+    ITEM_TYPE_CONSUMABLE,
+} ItemType;
+
+typedef struct {
+    float u0, v0, u1, v1;
+} ItemUV;
+
+typedef struct {
+    const char *name;
+    const char *icon;
+    uint8_t maxStack;
+    ItemType type;
+    uint16_t blockId;
+} ItemDef;
+
+typedef struct {
+    const char *name;
+    uint16_t iconTile;
+    uint8_t maxStack;
+    ItemType type;
+    uint16_t blockId;
+} Item;
+
+enum {
+    ITEM_NONE = 0,
+    ITEM_BLOCK_GRASS,
+    ITEM_BLOCK_DIRT,
+    ITEM_BLOCK_STONE,
+    ITEM_BLOCK_SAND,
+    ITEM_BLOCK_OAK_LOG,
+    ITEM_BLOCK_OAK_LEAVES,
+    ITEM_BLOCK_PLANKS_OAK,
+    ITEM_STICK,
+    ITEM_COUNT
+};
+
+void Item_InitRegistry(void);
+Item *Item_Get(ItemId id);
+ItemUV Item_GetIconUV(ItemId id);
+ItemId Item_Count(void);
+void Item_UnloadRegistry(void);
+Texture2D Item_GetAtlasTexture(void);
