@@ -54,6 +54,57 @@ void Game_Init(GameState *game) {
     lastSavedEdits = game->world.editCounter;
     lastSaveTime = GetTime();
 }
+enum { SLOT_BIND_NONE = 0, SLOT_BIND_INVENTORY, SLOT_BIND_CRAFT_INPUT, SLOT_BIND_CRAFT_OUTPUT };
+
+typedef struct {
+    Rectangle rect;
+    ItemStack *stack;
+    int bind;
+    int index;
+} UISlot;
+
+static int BuildInventorySlots(GameState *game, UISlot *out, int max) {
+    const int slotSize = 64;
+    const int pad = 4;
+    int mainW = 9 * (slotSize + pad) + pad;
+    int panelW = mainW + pad * 2;
+    int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
+    int panelX = (game->w - panelW) / 2;
+    int panelY = (game->h - panelH) / 2;
+    int craftX = panelX + pad;
+    int craftY = panelY + pad + 20;
+    int mainX = panelX + pad;
+    int mainY = craftY + 3 * (slotSize + pad) + 32;
+
+    int n = 0;
+    for (int i = 0; i < 9 && n < max; i++) {
+        out[n].rect = (Rectangle){ (float)(craftX + (i % 3) * (slotSize + pad)), (float)(craftY + (i / 3) * (slotSize + pad)), (float)slotSize, (float)slotSize };
+        out[n].stack = &game->craftInv[i];
+        out[n].bind = SLOT_BIND_CRAFT_INPUT;
+        out[n].index = i;
+        n++;
+    }
+    int outX = craftX + 3 * (slotSize + pad) + 30;
+    int outY = craftY + (3 * slotSize + 2 * pad) / 2 - slotSize / 2;
+    if (n < max) {
+        out[n].rect = (Rectangle){ (float)outX, (float)outY, (float)slotSize, (float)slotSize };
+        out[n].stack = NULL;
+        out[n].bind = SLOT_BIND_CRAFT_OUTPUT;
+        out[n].index = 0;
+        n++;
+    }
+    for (int i = 0; i < 36 && n < max; i++) {
+        int r = i / 9;
+        float y = (float)(mainY + r * (slotSize + pad) + (r >= 3 ? 14 : 0));
+        out[n].rect = (Rectangle){ (float)(mainX + (i % 9) * (slotSize + pad)), y, (float)slotSize, (float)slotSize };
+        out[n].stack = &game->mainInv[i];
+        out[n].bind = SLOT_BIND_INVENTORY;
+        out[n].index = i;
+        n++;
+    }
+    return n;
+}
+
 void Game_Update(GameState *game) {
     if (IsKeyPressed(KEY_E)) {
         game->invOpen = !game->invOpen;
@@ -171,70 +222,74 @@ void Game_Update(GameState *game) {
 
     if (game->invOpen) {
         Vector2 m = GetMousePosition();
-        const int slotSize = 64;
-        const int pad = 4;
-        int mainW = 9 * (slotSize + pad) + pad;
-        int panelW = mainW + pad * 2;
-        int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
-        int panelX = (game->w - panelW) / 2;
-        int panelY = (game->h - panelH) / 2;
-        int craftX = panelX + mainW - 3 * (slotSize + pad) + pad;
-        int craftY = panelY + pad + 20;
-        int mainX = panelX + pad;
-        int mainY = craftY + 3 * (slotSize + pad) + 32;
+        UISlot slots[64];
+        int nslots = BuildInventorySlots(game, slots, 64);
 
-        int hoveredGrid = -1;
-        int hoveredIdx = -1;
-        for (int i = 0; i < 36; i++) {
-            int x = mainX + (i % 9) * (slotSize + pad);
-            int _r = i / 9; int y = mainY + _r * (slotSize + pad) + (_r >= 3 ? 14 : 0);
-            if (m.x >= x && m.x < x + slotSize && m.y >= y && m.y < y + slotSize) { hoveredGrid = 0; hoveredIdx = i; }
-        }
-        for (int i = 0; i < 9; i++) {
-            int x = craftX + (i % 3) * (slotSize + pad);
-            int y = craftY + (i / 3) * (slotSize + pad);
-            if (m.x >= x && m.x < x + slotSize && m.y >= y && m.y < y + slotSize) { hoveredGrid = 1; hoveredIdx = i; }
+        int hovered = -1;
+        for (int i = 0; i < nslots; i++) {
+            if (CheckCollisionPointRec(m, slots[i].rect)) { hovered = i; break; }
         }
 
-        if (hoveredIdx >= 0) {
-            ItemStack *slot = (hoveredGrid == 0) ? &game->mainInv[hoveredIdx] : &game->craftInv[hoveredIdx];
-            if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-                if (game->cursorStack.count == 0) {
-                    game->cursorStack = *slot;
-                    slot->id = 0; slot->count = 0;
-                } else if (slot->count == 0) {
-                    *slot = game->cursorStack;
-                    game->cursorStack.id = 0; game->cursorStack.count = 0;
-                } else if (slot->id == game->cursorStack.id) {
-                    int maxs = Item_Get(slot->id)->maxStack;
-                    int space = maxs - slot->count;
-                    int move = game->cursorStack.count < space ? game->cursorStack.count : space;
-                    slot->count += move;
-                    game->cursorStack.count -= move;
-                    if (game->cursorStack.count == 0) { game->cursorStack.id = 0; }
-                } else {
-                    ItemStack tmp = *slot;
-                    *slot = game->cursorStack;
-                    game->cursorStack = tmp;
+        if (hovered >= 0) {
+            UISlot *sl = &slots[hovered];
+            if (sl->bind == SLOT_BIND_CRAFT_OUTPUT) {
+                const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv);
+                if (r != NULL && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+                    ItemStack res = r->result;
+                    bool canTake = (game->cursorStack.count == 0) ||
+                        (game->cursorStack.id == res.id && game->cursorStack.count + res.count <= Item_Get(res.id)->maxStack);
+                    if (canTake) {
+                        for (int c = 0; c < 9; c++) {
+                            if (game->craftInv[c].count > 0) {
+                                game->craftInv[c].count--;
+                                if (game->craftInv[c].count == 0) game->craftInv[c].id = 0;
+                            }
+                        }
+                        if (game->cursorStack.id == 0) game->cursorStack.id = res.id;
+                        game->cursorStack.count += res.count;
+                    }
                 }
-            } else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-                if (game->cursorStack.count == 0 && slot->count > 0) {
-                    uint8_t half = (slot->count + 1) / 2;
-                    game->cursorStack.id = slot->id;
-                    game->cursorStack.count = half;
-                    slot->count -= half;
-                    if (slot->count == 0) slot->id = 0;
-                } else if (game->cursorStack.count > 0 && (slot->count == 0 || slot->id == game->cursorStack.id)) {
-                    if (slot->count == 0) { slot->id = game->cursorStack.id; slot->count = 0; }
-                    int maxs = Item_Get(game->cursorStack.id)->maxStack;
-                    if (slot->count < maxs) {
-                        slot->count++;
-                        game->cursorStack.count--;
-                        if (game->cursorStack.count == 0) game->cursorStack.id = 0;
+            } else if (sl->stack != NULL) {
+                ItemStack *slot = sl->stack;
+                if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+                    if (game->cursorStack.count == 0) {
+                        game->cursorStack = *slot;
+                        slot->id = 0; slot->count = 0;
+                    } else if (slot->count == 0) {
+                        *slot = game->cursorStack;
+                        game->cursorStack.id = 0; game->cursorStack.count = 0;
+                    } else if (slot->id == game->cursorStack.id) {
+                        int maxs = Item_Get(slot->id)->maxStack;
+                        int space = maxs - slot->count;
+                        int move = game->cursorStack.count < space ? game->cursorStack.count : space;
+                        slot->count += move;
+                        game->cursorStack.count -= move;
+                        if (game->cursorStack.count == 0) { game->cursorStack.id = 0; }
+                    } else {
+                        ItemStack tmp = *slot;
+                        *slot = game->cursorStack;
+                        game->cursorStack = tmp;
+                    }
+                } else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+                    if (game->cursorStack.count == 0 && slot->count > 0) {
+                        uint8_t half = (slot->count + 1) / 2;
+                        game->cursorStack.id = slot->id;
+                        game->cursorStack.count = half;
+                        slot->count -= half;
+                        if (slot->count == 0) slot->id = 0;
+                    } else if (game->cursorStack.count > 0 && (slot->count == 0 || slot->id == game->cursorStack.id)) {
+                        if (slot->count == 0) { slot->id = game->cursorStack.id; slot->count = 0; }
+                        int maxs = Item_Get(game->cursorStack.id)->maxStack;
+                        if (slot->count < maxs) {
+                            slot->count++;
+                            game->cursorStack.count--;
+                            if (game->cursorStack.count == 0) game->cursorStack.id = 0;
+                        }
                     }
                 }
             }
         }
+
         if (IsKeyPressed(KEY_ESCAPE)) { game->invOpen = false; DisableCursor(); }
     }
 
@@ -448,44 +503,41 @@ void Game_DrawInventory(GameState *game) {
     int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
     int panelX = (game->w - panelW) / 2;
     int panelY = (game->h - panelH) / 2;
-    int craftX = panelX + mainW - 3 * (slotSize + pad) + pad;
+    int craftX = panelX + pad;
     int craftY = panelY + pad + 20;
-    int mainX = panelX + pad;
-    int mainY = craftY + 3 * (slotSize + pad) + 32;
+    int outX = craftX + 3 * (slotSize + pad) + 30;
+    int outY = craftY + (3 * slotSize + 2 * pad) / 2 - slotSize / 2;
 
-    for (int i = 0; i < 36; i++) {
-        int x = mainX + (i % 9) * (slotSize + pad);
-        int _r = i / 9; int y = mainY + _r * (slotSize + pad) + (_r >= 3 ? 14 : 0);
-        DrawRectangle(x, y, slotSize, slotSize, (Color){40, 40, 40, 200});
-        DrawRectangleLines(x, y, slotSize, slotSize, LIGHTGRAY);
-        ItemStack *st = &game->mainInv[i];
-        if (st->count > 0) {
-            DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
-            DrawText(TextFormat("%d", st->count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
-        }
-    }
+    UISlot slots[64];
+    int nslots = BuildInventorySlots(game, slots, 64);
 
     DrawText("Crafting", craftX, craftY - 18, 16, WHITE);
-    for (int i = 0; i < 9; i++) {
-        int x = craftX + (i % 3) * (slotSize + pad);
-        int y = craftY + (i / 3) * (slotSize + pad);
-        DrawRectangle(x, y, slotSize, slotSize, (Color){40, 40, 40, 200});
+    DrawText(">", outX - 24, outY + slotSize / 2 - 10, 22, WHITE);
+
+    for (int i = 0; i < nslots; i++) {
+        UISlot *sl = &slots[i];
+        int x = (int)sl->rect.x;
+        int y = (int)sl->rect.y;
+        Color bg = sl->bind == SLOT_BIND_CRAFT_OUTPUT ? (Color){60, 70, 60, 220} : (Color){40, 40, 40, 200};
+        DrawRectangle(x, y, slotSize, slotSize, bg);
         DrawRectangleLines(x, y, slotSize, slotSize, LIGHTGRAY);
-        ItemStack *st = &game->craftInv[i];
-        if (st->count > 0) {
-            Item *it0 = Item_Get(st->id);
-            RenderTexture2D rt = ItemPreview(it0->blockId ? it0->blockId : BLOCK_PLANKS_OAK);
-            Rectangle src = { 0, 0, (float)rt.texture.width, -(float)rt.texture.height };
-            Rectangle dst = { (float)x + 4, (float)y + 4, slotSize - 8, slotSize - 8 };
-            DrawTexturePro(rt.texture, src, dst, (Vector2){0,0}, 0, WHITE);
-            DrawText(TextFormat("%d", st->count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
+
+        if (sl->bind == SLOT_BIND_CRAFT_OUTPUT) {
+            const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv);
+            if (r != NULL) {
+                DrawStackIcon(&r->result, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
+                if (r->result.count > 1) DrawText(TextFormat("%d", r->result.count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
+            }
+        } else if (sl->stack != NULL && sl->stack->count > 0) {
+            DrawStackIcon(sl->stack, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
+            if (sl->stack->count > 1) DrawText(TextFormat("%d", sl->stack->count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
         }
     }
 
     if (game->cursorStack.count > 0) {
         Vector2 m = GetMousePosition();
         DrawStackIcon(&game->cursorStack, m.x + 8, m.y + 8, (float)(slotSize - 8));
-        DrawText(TextFormat("%d", game->cursorStack.count), (int)m.x + slotSize - 10, (int)m.y + slotSize, 14, WHITE);
+        if (game->cursorStack.count > 1) DrawText(TextFormat("%d", game->cursorStack.count), (int)m.x + slotSize - 10, (int)m.y + slotSize, 14, WHITE);
     }
 
     DrawText("E or ESC to close", 24, game->h - 30, 16, WHITE);
