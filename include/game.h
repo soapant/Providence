@@ -8,6 +8,16 @@
 #define HEIGHT 1080
 
 typedef struct {
+    Vector3 pos;
+    Vector3 vel;
+    ItemId id;
+    uint8_t count;
+    float rot;
+    float pickupDelay;
+    bool active;
+} DroppedItem;
+
+typedef struct {
     World world;
     Player player;
     int w;
@@ -20,6 +30,7 @@ typedef struct {
     ItemStack mainInv[36];
     ItemStack craftInv[9];
     ItemStack cursorStack;
+    DroppedItem drops[256];
 } GameState;
 
 void Game_Init(GameState *game);

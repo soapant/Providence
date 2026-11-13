@@ -2,6 +2,8 @@
 #include "world.h"
 #include "items.h"
 #include "deps/raymath.h"
+#include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define SAVE_PATH "world.save"
@@ -28,6 +30,7 @@ void Game_Init(GameState *game) {
     memset(game->mainInv, 0, sizeof(game->mainInv));
     memset(game->craftInv, 0, sizeof(game->craftInv));
     memset(&game->cursorStack, 0, sizeof(game->cursorStack));
+    memset(game->drops, 0, sizeof(game->drops));
     World_Init(&game->world);
     game->mainInv[27] = (ItemStack){ ITEM_BLOCK_STONE, 64 };
     game->mainInv[28] = (ItemStack){ ITEM_BLOCK_DIRT, 64 };
@@ -59,6 +62,66 @@ void Game_Update(GameState *game) {
     if (!game->invOpen) Player_Update(&game->player, &game->world);
     World_Update(&game->world, game->player.camera.position);
 
+    for (int i = 0; i < 256; i++) {
+        if (!game->drops[i].active) continue;
+        float dt = GetFrameTime();
+        game->drops[i].vel.y -= 22.0f * dt;
+        game->drops[i].pos = Vector3Add(game->drops[i].pos, Vector3Scale(game->drops[i].vel, dt));
+        game->drops[i].rot += 150.0f * dt;
+        int dbx = (int)floorf(game->drops[i].pos.x);
+        int dby2 = (int)floorf(game->drops[i].pos.y);
+        int dbz = (int)floorf(game->drops[i].pos.z);
+        if (World_GetBlock(&game->world, dbx, dby2, dbz) != 0) {
+            game->drops[i].pos.y = (float)dby2 + 1.0f + 0.15f;
+        }
+        int dby = (int)floorf(game->drops[i].pos.y - 0.15f);
+        if (World_GetBlock(&game->world, dbx, dby, dbz) != 0) {
+            game->drops[i].pos.y = (float)dby + 1.0f + 0.15f;
+            game->drops[i].vel.y = 0.0f;
+            game->drops[i].vel.x *= 0.85f;
+            game->drops[i].vel.z *= 0.85f;
+        }
+        if (game->drops[i].pos.y < (float)(WORLD_HEIGHT_BASE + 1) + 0.15f) {
+            game->drops[i].pos.y = (float)(WORLD_HEIGHT_BASE + 1) + 0.15f;
+            game->drops[i].vel.y = 0.0f;
+        }
+        game->drops[i].pickupDelay -= dt;
+        if (game->drops[i].pickupDelay > 0) continue;
+        Vector3 d = Vector3Subtract(game->drops[i].pos, game->player.camera.position);
+        float dist = Vector3Length(d);
+        if (dist < 2.6f && fabsf(d.y) < 2.2f) {
+
+            ItemId id = game->drops[i].id;
+            int added = 0;
+
+            for (int s2 = 27; s2 < 36 && !added; s2++) {
+                if (game->mainInv[s2].id == id) {
+                    int maxs = Item_Get(id)->maxStack;
+                    if (game->mainInv[s2].count < maxs) { game->mainInv[s2].count++; added = 1; }
+                }
+            }
+            if (!added) {
+                for (int s2 = 27; s2 < 36 && !added; s2++) {
+                    if (game->mainInv[s2].count == 0) { game->mainInv[s2].id = id; game->mainInv[s2].count = 1; added = 1; }
+                }
+            }
+            if (!added) {
+                for (int s2 = 0; s2 < 27 && !added; s2++) {
+                    if (game->mainInv[s2].id == id) {
+                        int maxs = Item_Get(id)->maxStack;
+                        if (game->mainInv[s2].count < maxs) { game->mainInv[s2].count++; added = 1; }
+                    }
+                }
+            }
+            if (!added) {
+                for (int s2 = 0; s2 < 27 && !added; s2++) {
+                    if (game->mainInv[s2].count == 0) { game->mainInv[s2].id = id; game->mainInv[s2].count = 1; added = 1; }
+                }
+            }
+            if (added) game->drops[i].active = false;
+        }
+    }
+
     if (IsKeyPressed(KEY_ONE)) game->hotbarSlot = 0;
     if (IsKeyPressed(KEY_TWO)) game->hotbarSlot = 1;
     if (IsKeyPressed(KEY_THREE)) game->hotbarSlot = 2;
@@ -74,6 +137,33 @@ void Game_Update(GameState *game) {
             game->hotbarSlot -= wheel;
             if (game->hotbarSlot < 0) game->hotbarSlot = 8;
             if (game->hotbarSlot > 8) game->hotbarSlot = 0;
+        }
+    }
+
+    if (!game->invOpen && IsKeyPressed(KEY_Q)) {
+        ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+        if (sel->count > 0) {
+
+            Vector3 fwd = Vector3Normalize(Vector3Subtract(game->player.camera.target, game->player.camera.position));
+            Vector3 flat = (Vector3){ fwd.x, 0.0f, fwd.z };
+            float flen = Vector3Length(flat);
+            flat = flen > 0.001f ? Vector3Scale(flat, 1.0f / flen) : (Vector3){ 0.0f, 0.0f, 1.0f };
+            Vector3 pos = Vector3Add(game->player.camera.position, (Vector3){ flat.x * 0.9f, -0.2f, flat.z * 0.9f });
+            Vector3 vel = (Vector3){ flat.x * 2.5f, 3.0f, flat.z * 2.5f };
+            for (int i = 0; i < 256; i++) {
+                if (!game->drops[i].active) {
+                    game->drops[i].pos = pos;
+                    game->drops[i].vel = vel;
+                    game->drops[i].id = sel->id;
+                    game->drops[i].count = 1;
+                    game->drops[i].rot = 0;
+                    game->drops[i].pickupDelay = 1.5f;
+                    game->drops[i].active = true;
+                    break;
+                }
+            }
+            sel->count--;
+            if (sel->count == 0) sel->id = 0;
         }
     }
 
@@ -196,6 +286,70 @@ void Game_DrawCursor(GameState *game) {
     DrawRectangle((int)(cx - thickness / 2), (int)(cy - size), (int)thickness, (int)(size * 2), WHITE);
 }
 
+static Model Drop_GetCubeModel(BlockId bid) {
+    static Model models[1024];
+    static bool loaded[1024] = { 0 };
+    if (loaded[bid]) return models[bid];
+
+    const float h = 0.15f;
+    FaceUV fuv = Block_GetFaceUV(bid, 0);
+    float u0 = fuv.u0, v0 = fuv.v0, u1 = fuv.u1, v1 = fuv.v1;
+
+    static const Vector3 corners[8] = {
+        {-h,-h,-h}, { h,-h,-h}, { h, h,-h}, {-h, h,-h},
+        {-h,-h, h}, { h,-h, h}, { h, h, h}, {-h, h, h},
+    };
+    static const int faces[6][4] = {
+        {4,5,6,7},
+        {1,0,3,2},
+        {0,1,5,4},
+        {3,7,6,2},
+        {4,7,3,0},
+        {5,1,2,6},
+    };
+    static const Vector3 normals[6] = {
+        {0,0, 1}, {0,0,-1}, {0,-1,0}, {0, 1,0}, {-1,0,0}, { 1,0,0},
+    };
+
+    Mesh mesh = { 0 };
+    mesh.vertexCount = 24;
+    mesh.triangleCount = 12;
+    mesh.vertices = malloc(24 * 3 * sizeof(float));
+    mesh.normals = malloc(24 * 3 * sizeof(float));
+    mesh.texcoords = malloc(24 * 2 * sizeof(float));
+    mesh.indices = malloc(12 * 3 * sizeof(unsigned short));
+
+    float uvs[4][2] = { {u0,v1}, {u1,v1}, {u1,v0}, {u0,v0} };
+    int vi = 0, ti = 0;
+    for (int f = 0; f < 6; f++) {
+        for (int c = 0; c < 4; c++) {
+            Vector3 p = corners[faces[f][c]];
+            mesh.vertices[vi * 3 + 0] = p.x;
+            mesh.vertices[vi * 3 + 1] = p.y;
+            mesh.vertices[vi * 3 + 2] = p.z;
+            mesh.normals[vi * 3 + 0] = normals[f].x;
+            mesh.normals[vi * 3 + 1] = normals[f].y;
+            mesh.normals[vi * 3 + 2] = normals[f].z;
+            mesh.texcoords[vi * 2 + 0] = uvs[c][0];
+            mesh.texcoords[vi * 2 + 1] = uvs[c][1];
+            vi++;
+        }
+        mesh.indices[ti++] = (unsigned short)(f * 4 + 0);
+        mesh.indices[ti++] = (unsigned short)(f * 4 + 1);
+        mesh.indices[ti++] = (unsigned short)(f * 4 + 2);
+        mesh.indices[ti++] = (unsigned short)(f * 4 + 0);
+        mesh.indices[ti++] = (unsigned short)(f * 4 + 2);
+        mesh.indices[ti++] = (unsigned short)(f * 4 + 3);
+    }
+
+    UploadMesh(&mesh, false);
+    Model model = LoadModelFromMesh(mesh);
+    model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = Block_GetAtlasTexture();
+    models[bid] = model;
+    loaded[bid] = true;
+    return model;
+}
+
 void Game_Draw3D(GameState *game) {
     ClearBackground((Color){0, 150, 200, 255});
     World_Draw(&game->world, game->player.camera);
@@ -203,6 +357,13 @@ void Game_Draw3D(GameState *game) {
     if (game->hasTarget) {
         Vector3 center = Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
         DrawCubeWires(center, 1.01f, 1.01f, 1.01f, WHITE);
+    }
+
+    for (int i = 0; i < 256; i++) {
+        if (!game->drops[i].active) continue;
+        Item *it = Item_Get(game->drops[i].id);
+        BlockId bid = it->blockId ? it->blockId : BLOCK_PLANKS_OAK;
+        DrawModelEx(Drop_GetCubeModel(bid), game->drops[i].pos, (Vector3){1,0,0}, game->drops[i].rot, (Vector3){1,1,1}, WHITE);
     }
 }
 
@@ -259,7 +420,6 @@ void Game_DrawInventory(GameState *game) {
 
     Texture2D atlas = Item_GetAtlasTexture();
 
-    // main grid
     for (int i = 0; i < 36; i++) {
         int x = mainX + (i % 9) * (slotSize + pad);
         int _r = i / 9; int y = mainY + _r * (slotSize + pad) + (_r >= 3 ? 14 : 0);
@@ -275,7 +435,6 @@ void Game_DrawInventory(GameState *game) {
         }
     }
 
-    // craft grid
     DrawText("Crafting", craftX, craftY - 18, 16, WHITE);
     for (int i = 0; i < 9; i++) {
         int x = craftX + (i % 3) * (slotSize + pad);
@@ -292,7 +451,6 @@ void Game_DrawInventory(GameState *game) {
         }
     }
 
-    // cursor stack following mouse
     if (game->cursorStack.count > 0) {
         Vector2 m = GetMousePosition();
         ItemUV iuv = Item_GetIconUV(game->cursorStack.id);
