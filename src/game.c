@@ -362,8 +362,49 @@ void Game_Draw3D(GameState *game) {
     for (int i = 0; i < 256; i++) {
         if (!game->drops[i].active) continue;
         Item *it = Item_Get(game->drops[i].id);
-        BlockId bid = it->blockId ? it->blockId : BLOCK_PLANKS_OAK;
-        DrawModelEx(Drop_GetCubeModel(bid), game->drops[i].pos, (Vector3){1,0,0}, game->drops[i].rot, (Vector3){1,1,1}, WHITE);
+        if (it->blockId != 0) {
+            DrawModelEx(Drop_GetCubeModel(it->blockId), game->drops[i].pos, (Vector3){1,0,0}, game->drops[i].rot, (Vector3){1,1,1}, WHITE);
+        } else {
+            ItemUV iuv = Item_GetIconUV(game->drops[i].id);
+            Rectangle src = { iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE, (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE };
+            DrawBillboardPro(game->player.camera, Item_GetAtlasTexture(), src, game->drops[i].pos, (Vector3){0,1,0}, (Vector2){0.5f,0.5f}, (Vector2){0.5f,0.5f}, 0, WHITE);
+        }
+    }
+}
+
+static RenderTexture2D ItemPreview(BlockId bid) {
+    static RenderTexture2D cache[1024];
+    static bool loaded[1024] = { 0 };
+    if (loaded[bid]) return cache[bid];
+    RenderTexture2D rt = LoadRenderTexture(64, 64);
+    BeginTextureMode(rt);
+    ClearBackground((Color){ 0, 0, 0, 0 });
+    Camera3D cam = { 0 };
+    cam.position = (Vector3){ 0.58f, 0.62f, 0.58f };
+    cam.target = (Vector3){ 0, 0, 0 };
+    cam.up = (Vector3){ 0, 1, 0 };
+    cam.fovy = 35.0f;
+    cam.projection = CAMERA_PERSPECTIVE;
+    BeginMode3D(cam);
+    DrawModelEx(Drop_GetCubeModel(bid), (Vector3){0,0,0}, (Vector3){0,1,0}, 45.0f, (Vector3){1,1,1}, WHITE);
+    EndMode3D();
+    EndTextureMode();
+    cache[bid] = rt;
+    loaded[bid] = true;
+    return rt;
+}
+
+static void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
+    Item *it = Item_Get(st->id);
+    Rectangle dst = { x, y, size, size };
+    if (it->blockId != 0) {
+        RenderTexture2D rt = ItemPreview(it->blockId);
+        Rectangle src = { 0, 0, (float)rt.texture.width, -(float)rt.texture.height };
+        DrawTexturePro(rt.texture, src, dst, (Vector2){0,0}, 0, WHITE);
+    } else {
+        ItemUV iuv = Item_GetIconUV(st->id);
+        Rectangle src = { iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE, (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE };
+        DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0,0}, 0, WHITE);
     }
 }
 
@@ -376,8 +417,6 @@ void Game_DrawHotbar(GameState *game) {
     int startX = (game->w - total) / 2;
     int y = game->h - slotSize - 24;
 
-    Texture2D atlas = Item_GetAtlasTexture();
-
     for (int i = 0; i < count; i++) {
         int x = startX + i * (slotSize + padding);
 
@@ -385,13 +424,7 @@ void Game_DrawHotbar(GameState *game) {
 
         ItemStack *st = &game->mainInv[27 + i];
         if (st->count > 0) {
-            ItemUV iuv = Item_GetIconUV(st->id);
-            Rectangle src = {
-                iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE,
-                (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE
-            };
-            Rectangle dst = { (float)x + 4, (float)y + 4, slotSize - 8, slotSize - 8 };
-            DrawTexturePro(atlas, src, dst, (Vector2){ 0, 0 }, 0.0f, WHITE);
+            DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
             DrawText(TextFormat("%d", st->count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
         }
 
@@ -418,8 +451,6 @@ void Game_DrawInventory(GameState *game) {
     int mainX = panelX + pad;
     int mainY = craftY + 3 * (slotSize + pad) + 32;
 
-    Texture2D atlas = Item_GetAtlasTexture();
-
     for (int i = 0; i < 36; i++) {
         int x = mainX + (i % 9) * (slotSize + pad);
         int _r = i / 9; int y = mainY + _r * (slotSize + pad) + (_r >= 3 ? 14 : 0);
@@ -427,10 +458,7 @@ void Game_DrawInventory(GameState *game) {
         DrawRectangleLines(x, y, slotSize, slotSize, LIGHTGRAY);
         ItemStack *st = &game->mainInv[i];
         if (st->count > 0) {
-            ItemUV iuv = Item_GetIconUV(st->id);
-            Rectangle src = { iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE, (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE };
-            Rectangle dst = { (float)x + 4, (float)y + 4, slotSize - 8, slotSize - 8 };
-            DrawTexturePro(atlas, src, dst, (Vector2){0,0}, 0, WHITE);
+            DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
             DrawText(TextFormat("%d", st->count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
         }
     }
@@ -443,20 +471,18 @@ void Game_DrawInventory(GameState *game) {
         DrawRectangleLines(x, y, slotSize, slotSize, LIGHTGRAY);
         ItemStack *st = &game->craftInv[i];
         if (st->count > 0) {
-            ItemUV iuv = Item_GetIconUV(st->id);
-            Rectangle src = { iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE, (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE };
+            Item *it0 = Item_Get(st->id);
+            RenderTexture2D rt = ItemPreview(it0->blockId ? it0->blockId : BLOCK_PLANKS_OAK);
+            Rectangle src = { 0, 0, (float)rt.texture.width, -(float)rt.texture.height };
             Rectangle dst = { (float)x + 4, (float)y + 4, slotSize - 8, slotSize - 8 };
-            DrawTexturePro(atlas, src, dst, (Vector2){0,0}, 0, WHITE);
+            DrawTexturePro(rt.texture, src, dst, (Vector2){0,0}, 0, WHITE);
             DrawText(TextFormat("%d", st->count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
         }
     }
 
     if (game->cursorStack.count > 0) {
         Vector2 m = GetMousePosition();
-        ItemUV iuv = Item_GetIconUV(game->cursorStack.id);
-        Rectangle src = { iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE, (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE, (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE };
-        Rectangle dst = { m.x + 8, m.y + 8, slotSize - 8, slotSize - 8 };
-        DrawTexturePro(atlas, src, dst, (Vector2){0,0}, 0, WHITE);
+        DrawStackIcon(&game->cursorStack, m.x + 8, m.y + 8, (float)(slotSize - 8));
         DrawText(TextFormat("%d", game->cursorStack.count), (int)m.x + slotSize - 10, (int)m.y + slotSize, 14, WHITE);
     }
 
