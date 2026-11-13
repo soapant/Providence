@@ -1,6 +1,7 @@
 #include "game.h"
 #include "world.h"
 #include "items.h"
+#include "recipes.h"
 #include "deps/raymath.h"
 #include <math.h>
 #include <stdlib.h>
@@ -23,6 +24,7 @@ void Game_Init(GameState *game) {
     SetExitKey(KEY_NULL);
     Block_InitRegistry();
     Item_InitRegistry();
+    Recipes_Init();
     game->h = HEIGHT;
     game->w = WIDTH;
     game->hotbarSlot = 0;
