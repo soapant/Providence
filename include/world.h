@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "block.h"
+#include "items.h"
 
 #define CHUNK_SIZE 16
 #define WORLD_HEIGHT 256
@@ -33,6 +34,7 @@ typedef struct {
     int tickableCount;
     int tickableCap;
     uint8_t *tint;
+    struct BlockState **states;
 } Chunk;
 
 typedef struct Edit {
@@ -47,6 +49,13 @@ typedef struct {
     uint16_t type;
     int8_t priority;
 } ScheduledTick;
+
+typedef struct BlockState {
+    ItemStack *slots;
+    int slotCount;
+    int slotCap;
+    int progress;
+} BlockState;
 
 typedef struct World {
     Chunk **table;
@@ -89,4 +98,9 @@ void World_ScheduleTick(World *world, int x, int y, int z, uint32_t delayTicks);
 void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks);
 void World_ScheduleTickPriority(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks, int priority);
 int World_GetTint(World *world, int x, int y, int z);
+BlockState *World_GetBlockState(World *world, int x, int y, int z);
+BlockState *World_EnsureBlockState(World *world, int x, int y, int z);
+void World_ClearBlockState(World *world, int x, int y, int z);
+ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint);
+void World_Remesh(World *world, int x, int y, int z);

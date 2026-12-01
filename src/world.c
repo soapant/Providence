@@ -264,6 +264,8 @@ static void ScheduleTickLocked(World *world, int x, int y, int z, BlockId type, 
 static void TickRemoveChunkLocked(World *world, int cx, int cz);
 static void SeedChunkTicksLocked(World *world, Chunk *chunk);
 static void ChunkTickableRebuild(Chunk *c);
+static void World_ClearBlockStateLocked(Chunk *c, int lx, int ly, int lz);
+static void BlockStateFree(BlockState *st);
 
 static void EnqueueIfMissing(World *world, int cx, int cz) {
     if (ChunkMap_Find(world, cx, cz) != NULL) return;
@@ -275,6 +277,7 @@ static void EnqueueIfMissing(World *world, int cx, int cz) {
     chunk->blockVersion = 0;
     chunk->tint = malloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
     if (chunk->tint != NULL) memset(chunk->tint, 255, (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
+    chunk->states = calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE, sizeof(BlockState *));
     ChunkMap_Insert(world, chunk);
     QueueJob(world->stream, JOB_TERRAIN, cx, cz);
 }
@@ -317,6 +320,11 @@ static void RescanAround(World *world, int pcx, int pcz) {
         }
         free(c->tickables);
         free(c->tint);
+        if (c->states != NULL) {
+            size_t n = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+            for (size_t i = 0; i < n; i++) BlockStateFree(c->states[i]);
+            free(c->states);
+        }
         free(c);
     }
     free(far);
@@ -906,6 +914,70 @@ int World_GetBlock(World *world, int x, int y, int z) {
     return out;
 }
 
+
+static size_t BlockStateIndex(int lx, int ly, int lz) {
+    return ((size_t)lx * WORLD_HEIGHT + (size_t)ly) * CHUNK_SIZE + (size_t)lz;
+}
+
+static void BlockStateFree(BlockState *st) {
+    if (st == NULL) return;
+    free(st->slots);
+    free(st);
+}
+
+static void World_ClearBlockStateLocked(Chunk *c, int lx, int ly, int lz) {
+    if (c->states == NULL) return;
+    size_t idx = BlockStateIndex(lx, ly, lz);
+    BlockStateFree(c->states[idx]);
+    c->states[idx] = NULL;
+}
+
+BlockState *World_GetBlockState(World *world, int x, int y, int z) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return NULL;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    BlockState *out = NULL;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL)
+        out = c->states[BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
+    WORLD_UNLOCK(world);
+    return out;
+}
+
+BlockState *World_EnsureBlockState(World *world, int x, int y, int z) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return NULL;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    BlockState *out = NULL;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        out = c->states[idx];
+    }
+    WORLD_UNLOCK(world);
+    return out;
+}
+
+void World_ClearBlockState(World *world, int x, int y, int z) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    if (c != NULL && c->state != CHUNK_QUEUED) World_ClearBlockStateLocked(c, LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+    WORLD_UNLOCK(world);
+}
+
+ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count) {
+    if (state == NULL) return NULL;
+    if (state->slotCount == state->slotCap) {
+        int nc = state->slotCap == 0 ? 4 : state->slotCap * 2;
+        ItemStack *ns = realloc(state->slots, (size_t)nc * sizeof(ItemStack));
+        if (ns == NULL) return NULL;
+        state->slots = ns; state->slotCap = nc;
+    }
+    ItemStack *slot = &state->slots[state->slotCount++];
+    slot->id = id; slot->count = count;
+    return slot;
+}
+
 int World_GetTint(World *world, int x, int y, int z) {
     if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return 255;
     WORLD_LOCK(world);
@@ -915,6 +987,14 @@ int World_GetTint(World *world, int x, int y, int z) {
         out = c->tint[((LocalCoord(x) * WORLD_HEIGHT) + (y - WORLD_HEIGHT_BASE)) * CHUNK_SIZE + LocalCoord(z)];
     WORLD_UNLOCK(world);
     return out;
+}
+
+void World_Remesh(World *world, int x, int y, int z) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    if (c != NULL && c->state != CHUNK_QUEUED) { c->blockVersion++; QueueMesh(world, c); }
+    WORLD_UNLOCK(world);
 }
 
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint) {
@@ -1002,6 +1082,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     BlockId oldId = id;
     if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
         oldId = chunk->blocks[lx][ly][lz];
+        World_ClearBlockStateLocked(chunk, lx, ly, lz);
         chunk->blocks[lx][ly][lz] = id;
         chunk->blockVersion++;
         QueueMesh(world, chunk);
@@ -1508,6 +1589,11 @@ void World_Unload(World *world) {
         }
         free(c->tickables);
         free(c->tint);
+        if (c->states != NULL) {
+            size_t n = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+            for (size_t i = 0; i < n; i++) BlockStateFree(c->states[i]);
+            free(c->states);
+        }
         free(c);
     }
     free(world->table);

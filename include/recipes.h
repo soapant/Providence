@@ -5,6 +5,7 @@
 
 typedef enum {
     RECIPE_MACHINE_CRAFTING_TABLE = 0,
+    RECIPE_MACHINE_FURNACE,
 } RecipeMachine;
 
 typedef struct {

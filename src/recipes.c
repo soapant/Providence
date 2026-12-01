@@ -41,6 +41,12 @@ void Recipes_Init(void) {
     r.reqs[3] = (ItemStack){ ITEM_BLOCK_PLANKS_OAK, 1 };
     r.result = (ItemStack){ ITEM_STICK, 4 };
     Recipes_Register(r);
+
+    memset(&r, 0, sizeof(r));
+    r.machine = RECIPE_MACHINE_FURNACE;
+    r.reqs[0] = (ItemStack){ ITEM_BLOCK_SAND, 1 };
+    r.result = (ItemStack){ ITEM_BLOCK_GLASS, 1 };
+    Recipes_Register(r);
 }
 
 void Recipes_Register(Recipe recipe) {

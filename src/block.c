@@ -1,5 +1,8 @@
 #include "block.h"
 #include "world.h"
+#include "game.h"
+#include "gui.h"
+#include "recipes.h"
 #include <string.h>
 
 #define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
@@ -8,6 +11,10 @@ static BlockType registry[MAX_BLOCK_TYPES];
 static Texture2D atlasTexture;
 static BlockId blockCount = 0;
 
+
+static bool CraftingTableInteract(struct World *w, int x, int y, int z, struct GameState *game);
+static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64_t t);
+static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game);
 
 static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_AIR] = { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, BLOCK_AIR, 0 },
@@ -18,6 +25,9 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_OAK_LOG] = { "Oak Log", BLOCK_TEX_TB("assets/block/log_oak_top.png", "assets/block/log_oak.png"), true, false, 2.0f, BLOCK_OAK_LOG, 0 },
     [BLOCK_OAK_LEAVES] = { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, BLOCK_OAK_LEAVES, 0 },
     [BLOCK_PLANKS_OAK] = { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, BLOCK_PLANKS_OAK, 0 },
+    [BLOCK_GLASS] = { "Glass", BLOCK_TEX_ALL("assets/block/glass.png"), true, true, 0.3f, BLOCK_GLASS, 0 },
+    [BLOCK_CRAFTING_TABLE] = { "Crafting Table", BLOCK_TEX_TB("assets/block/crafting_table_top.png", "assets/block/crafting_table_side.png"), true, false, 2.0f, BLOCK_CRAFTING_TABLE, 0, NULL, 0, false, NULL, NULL, false, CraftingTableInteract },
+    [BLOCK_FURNACE] = { "Furnace", BLOCK_TEX_TB("assets/block/furnace_top.png", "assets/block/furnace_side.png"), true, false, 3.5f, BLOCK_FURNACE, 0, FurnaceTick, 1, true, NULL, NULL, false, FurnaceInteract },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
@@ -67,6 +77,7 @@ void Block_InitRegistry(void) {
         registry[b].randomTick = blockDefs[b].randomTick;
         registry[b].onNeighborChanged = blockDefs[b].onNeighborChanged;
         registry[b].tickOnNeighborChange = blockDefs[b].tickOnNeighborChange;
+        registry[b].onInteract = blockDefs[b].onInteract;
     }
     blockCount = BLOCK_COUNT;
 }
@@ -109,4 +120,87 @@ Texture2D Block_GetAtlasTexture(void) {
 
 void Block_UnloadRegistry(void) {
     UnloadTexture(atlasTexture);
+}
+
+
+
+#define FURNACE_TIME 40
+
+static bool CraftingTableInteract(struct World *w, int x, int y, int z, struct GameState *game) {
+    (void)w; (void)x; (void)y; (void)z;
+    game->invOpen = true;
+    game->guiOpen = false;
+    EnableCursor();
+    return true;
+}
+
+static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64_t t) {
+    (void)id; (void)t;
+    BlockState *st = World_GetBlockState(w, x, y, z);
+    if (st == NULL) return;
+    while (st->slotCount < 3) BlockState_AddSlot(st, 0, 0);
+
+    ItemStack *input = &st->slots[0];
+    ItemStack *fuel = &st->slots[1];
+    ItemStack *output = &st->slots[2];
+
+    ItemStack grid[9] = {0};
+    grid[0] = *input;
+    const Recipe *r = Recipes_Match(RECIPE_MACHINE_FURNACE, grid);
+
+    bool hasFuel = fuel->count > 0;
+    bool canOutput = (r != NULL) && (output->count == 0 ||
+        (output->id == r->result.id && output->count + r->result.count <= Item_Get(output->id)->maxStack));
+
+    if (r != NULL && hasFuel && canOutput && input->count > 0) {
+        st->progress++;
+        if (st->progress >= FURNACE_TIME) {
+            st->progress = 0;
+            input->count--; if (input->count == 0) input->id = 0;
+            fuel->count--;  if (fuel->count == 0) fuel->id = 0;
+            if (output->count == 0) { output->id = r->result.id; output->count = r->result.count; }
+            else output->count += r->result.count;
+        }
+    } else {
+        st->progress = 0;
+    }
+    World_Remesh(w, x, y, z);
+}
+
+static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
+    BlockState *st = World_EnsureBlockState(w, x, y, z);
+    if (st != NULL) while (st->slotCount < 3) BlockState_AddSlot(st, 0, 0);
+
+    const int slotSize = 64, pad = 4;
+    int panelW = 9 * (slotSize + pad) + pad + pad * 2;
+    int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
+    int panelX = (game->w - panelW) / 2;
+    int panelY = (game->h - panelH) / 2;
+
+    GuiScreen *scr = &game->gui;
+    GuiScreen_Clear(scr);
+    GuiScreen_Init(scr, panelX, panelY, panelW, panelH, "Furnace");
+
+    int fx = panelX + pad + 250;
+    int fy = panelY + pad + 50;
+    Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[0] : NULL, GUI_SLOT_BLOCK, 0, false);
+    Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[1] : NULL, GUI_SLOT_BLOCK, 1, false);
+    Gui_AddSlot(scr, (Rectangle){ (float)(fx + slotSize + pad + 30), (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[2] : NULL, GUI_SLOT_OUTPUT, 2, true);
+
+    int mainX = panelX + pad;
+    int mainY = fy + 3 * (slotSize + pad) + 32;
+    Gui_AppendInventory(scr, game->mainInv, 36, mainX, mainY, slotSize, pad);
+
+    game->guiOpen = true;
+    game->invOpen = true;
+    game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
+    EnableCursor();
+    return true;
+}
+
+bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *game) {
+    BlockId id = (BlockId)World_GetBlock(world, x, y, z);
+    BlockType *bt = Block_GetType(id);
+    if (bt->onInteract == NULL) return false;
+    return bt->onInteract(world, x, y, z, game);
 }

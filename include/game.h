@@ -3,6 +3,7 @@
 #include "world.h"
 #include "player.h"
 #include "items.h"
+#include "gui.h"
 
 #define WIDTH 1920
 #define HEIGHT 1080
@@ -17,7 +18,7 @@ typedef struct {
     bool active;
 } DroppedItem;
 
-typedef struct {
+typedef struct GameState {
     World world;
     Player player;
     int w;
@@ -27,6 +28,9 @@ typedef struct {
     Vector3 targetNormal;
     int hotbarSlot;
     bool invOpen;
+    bool guiOpen;
+    int guiBlockX, guiBlockY, guiBlockZ;
+    GuiScreen gui;
     ItemStack mainInv[36];
     ItemStack craftInv[9];
     ItemStack cursorStack;
