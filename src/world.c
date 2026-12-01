@@ -844,6 +844,44 @@ static void ApplyEditsToChunk(World *world, Chunk *chunk) {
     }
 }
 
+static void TreeSet(Chunk *chunk, int lx, int iy, int lz, BlockId id, bool onlyAir) {
+    if (lx < 0 || lx >= CHUNK_SIZE || lz < 0 || lz >= CHUNK_SIZE) return;
+    if (iy < 0 || iy >= WORLD_HEIGHT) return;
+    if (onlyAir && chunk->blocks[lx][iy][lz] != BLOCK_AIR) return;
+    chunk->blocks[lx][iy][lz] = id;
+}
+
+static void PlaceTrees(Chunk *chunk) {
+    uint32_t h = NoiseHash(chunk->chunkX, chunk->chunkZ, 1337);
+    if (h % 100 >= 55) return;
+
+    int lx = 2 + (int)(h % (uint32_t)(CHUNK_SIZE - 4));
+    int lz = 2 + (int)((h >> 8) % (uint32_t)(CHUNK_SIZE - 4));
+    int gx = chunk->chunkX * CHUNK_SIZE + lx;
+    int gz = chunk->chunkZ * CHUNK_SIZE + lz;
+    int surface = SurfaceHeight(gx, gz);
+
+    if (chunk->blocks[lx][surface - WORLD_HEIGHT_BASE][lz] != BLOCK_GRASS) return;
+
+    int base = surface + 1 - WORLD_HEIGHT_BASE;
+    int height = 4 + (int)((h >> 16) % 3);
+    int top = base + height - 1;
+
+    for (int k = 0; k < height; k++) TreeSet(chunk, lx, base + k, lz, BLOCK_OAK_LOG, false);
+
+    for (int dy = -2; dy <= 1; dy++) {
+        int ly = top + dy;
+        int r = dy <= -1 ? 2 : 1;
+        for (int dx = -r; dx <= r; dx++)
+            for (int dz = -r; dz <= r; dz++) {
+                if (dx == 0 && dz == 0 && dy < 1) continue;
+                if (r == 2 && (dx == r || dx == -r) && (dz == r || dz == -r)) continue;
+                TreeSet(chunk, lx + dx, ly, lz + dz, BLOCK_OAK_LEAVES, true);
+            }
+    }
+    TreeSet(chunk, lx, top + 1, lz, BLOCK_OAK_LEAVES, true);
+}
+
 static void GenerateTerrainInto(Chunk *chunk) {
     memset(chunk->blocks, 0, sizeof(chunk->blocks));
     for (int x = 0; x < CHUNK_SIZE; x++) {
@@ -873,6 +911,8 @@ static void GenerateTerrainInto(Chunk *chunk) {
             }
         }
     }
+
+    PlaceTrees(chunk);
 }
 
 static void TerrainJob(World *world, int cx, int cz) {
