@@ -316,6 +316,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawText(screen->search[0] ? screen->search : "search...", boxX + 4, boxY + 4, 16, screen->search[0] ? WHITE : GRAY);
     }
 
+    if (screen->onDraw != NULL) screen->onDraw(screen, screen->ctx);
+
     if (cursor != NULL && cursor->count > 0) {
         Vector2 m = mouse;
         DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(SLOT_SIZE - 8));

@@ -56,6 +56,8 @@ struct GuiScreen {
     ItemStack itemList[ITEM_LIST_MAX];
     int itemListCount;
     int itemListScroll;
+    bool showItemList;
+    void (*onDraw)(GuiScreen *screen, void *user);
 };
 
 void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW, int panelH, const char *title);

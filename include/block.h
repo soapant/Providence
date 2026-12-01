@@ -35,6 +35,7 @@ typedef struct {
     BlockNeighborFn onNeighborChanged;
     bool tickOnNeighborChange;
     BlockInteractFn onInteract;
+    const char *machine;
 } BlockDef;
 
 typedef struct {
@@ -52,6 +53,7 @@ typedef struct {
     BlockNeighborFn onNeighborChanged;
     bool tickOnNeighborChange;
     BlockInteractFn onInteract;
+    const char *machine;
 } BlockType;
 
 enum {
@@ -88,3 +90,5 @@ BlockId Block_Count(void);
 void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);
 bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *game);
+void MachineTick(struct World *world, int x, int y, int z, BlockId id, uint64_t tickTime);
+bool MachineInteract(struct World *world, int x, int y, int z, struct GameState *game);
