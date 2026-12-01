@@ -337,12 +337,41 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 static const char SAVE_MAGIC[8] = { 'R','V','G','W','S','A','V','E' };
-#define SAVE_VERSION 1
+#define SAVE_VERSION 2
 #define SAVE_HEADER_SIZE (8 + 4 + 4)
 #define SAVE_RECORD_SIZE (4 + 4 + 4 + 2)
 #define SAVE_PLAYER_SIZE (4 * 5)
+#define SAVE_ITEM_SIZE (2 + 1)
 
-bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const char *path) {
+typedef struct {
+    int32_t x, y, z;
+    int32_t progress;
+    int32_t slotCount;
+    ItemStack *slots;
+} StateRec;
+
+static bool WriteStack(FILE *f, const ItemStack *s) {
+    uint16_t id = s->id;
+    uint8_t count = s->count;
+    return fwrite(&id, 2, 1, f) == 1 && fwrite(&count, 1, 1, f) == 1;
+}
+
+static bool ReadStack(const unsigned char **pp, const unsigned char *end, ItemStack *s) {
+    const unsigned char *p = *pp;
+    if ((size_t)(end - p) < SAVE_ITEM_SIZE) return false;
+    uint16_t id;
+    uint8_t count;
+    memcpy(&id, p, 2); p += 2;
+    count = *p; p += 1;
+    s->id = id; s->count = count;
+    *pp = p;
+    return true;
+}
+
+bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const char *path,
+                const ItemStack *mainInv, int mainInvCount,
+                const ItemStack *craftInv, int craftInvCount,
+                const ItemStack *cursor, int hotbarSlot) {
     char tmpPath[512];
     snprintf(tmpPath, sizeof(tmpPath), "%s.tmp", path);
 
@@ -375,6 +404,43 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
     float pos[5] = { playerPos.x, playerPos.y, playerPos.z, yaw, pitch };
     ok = ok && fwrite(pos, 4, 5, f) == 5;
 
+    int32_t mic = mainInvCount, cic = craftInvCount, hs = hotbarSlot;
+    ok = ok && fwrite(&mic, 4, 1, f) == 1 && fwrite(&cic, 4, 1, f) == 1;
+    for (int i = 0; ok && i < mainInvCount; i++) ok = ok && WriteStack(f, &mainInv[i]);
+    for (int i = 0; ok && i < craftInvCount; i++) ok = ok && WriteStack(f, &craftInv[i]);
+    ItemStack emptyCursor = { 0, 0 };
+    ok = ok && WriteStack(f, cursor != NULL ? cursor : &emptyCursor);
+    ok = ok && fwrite(&hs, 4, 1, f) == 1;
+
+    uint32_t stateCount = 0;
+    size_t perChunk = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+    for (int i = 0; ok && i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c == NULL || c->states == NULL) continue;
+        for (size_t k = 0; k < perChunk; k++) if (c->states[k] != NULL) stateCount++;
+    }
+    ok = ok && fwrite(&stateCount, 4, 1, f) == 1;
+
+    for (int i = 0; ok && i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c == NULL || c->states == NULL) continue;
+        for (size_t k = 0; ok && k < perChunk; k++) {
+            BlockState *st = c->states[k];
+            if (st == NULL) continue;
+            int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
+            int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
+            int lz = (int)(k % CHUNK_SIZE);
+            int32_t x = c->chunkX * CHUNK_SIZE + lx;
+            int32_t y = ly + WORLD_HEIGHT_BASE;
+            int32_t z = c->chunkZ * CHUNK_SIZE + lz;
+            int32_t progress = st->progress;
+            int32_t slotCount = st->slotCount;
+            ok = ok && fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 && fwrite(&z, 4, 1, f) == 1
+                    && fwrite(&progress, 4, 1, f) == 1 && fwrite(&slotCount, 4, 1, f) == 1;
+            for (int s = 0; ok && s < st->slotCount; s++) ok = ok && WriteStack(f, &st->slots[s]);
+        }
+    }
+
     fclose(f);
     WORLD_UNLOCK(world);
 
@@ -385,7 +451,10 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
     return rename(tmpPath, path) == 0;
 }
 
-bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, const char *path) {
+bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, const char *path,
+                ItemStack *mainInv, int mainInvCount,
+                ItemStack *craftInv, int craftInvCount,
+                ItemStack *cursor, int *hotbarSlot) {
     FILE *f = fopen(path, "rb");
     if (f == NULL) return false;
 
@@ -401,6 +470,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
 
     bool ok = true;
     const unsigned char *p = buf;
+    const unsigned char *end = buf + size;
 
     ok = ok && size >= SAVE_HEADER_SIZE;
     ok = ok && memcmp(p, SAVE_MAGIC, 8) == 0;
@@ -409,9 +479,8 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
     uint32_t version = 0, editCount = 0;
     if (ok) { memcpy(&version, p, 4); p += 4; }
     if (ok) { memcpy(&editCount, p, 4); p += 4; }
-    ok = ok && version == SAVE_VERSION;
-    ok = ok && (long)(editCount * SAVE_RECORD_SIZE) <= (long)(size - SAVE_HEADER_SIZE - SAVE_PLAYER_SIZE);
-    ok = ok && (long)size == (long)SAVE_HEADER_SIZE + (long)editCount * SAVE_RECORD_SIZE + SAVE_PLAYER_SIZE;
+    ok = ok && version >= 1 && version <= SAVE_VERSION;
+    ok = ok && (size_t)(end - p) >= (size_t)editCount * SAVE_RECORD_SIZE + SAVE_PLAYER_SIZE;
 
     int32_t xx = 0, yy = 0, zz = 0;
     uint16_t id = 0;
@@ -433,11 +502,71 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
     }
 
     float pos[5] = { 0 };
-    if (ok) {
-        memcpy(pos, p, 20);
+    if (ok && (size_t)(end - p) >= SAVE_PLAYER_SIZE) {
+        memcpy(pos, p, SAVE_PLAYER_SIZE);
+        p += SAVE_PLAYER_SIZE;
+    } else ok = false;
+
+    if (ok && version == 1) {
+        ok = ok && p == end;
+    }
+
+    StateRec *states = NULL;
+    uint32_t stateCount = 0;
+
+    if (ok && version >= 2) {
+        int32_t mic = 0, cic = 0;
+        if ((size_t)(end - p) >= 8) { memcpy(&mic, p, 4); p += 4; memcpy(&cic, p, 4); p += 4; } else ok = false;
+
+        int readMain = mic < mainInvCount ? mic : mainInvCount;
+        for (int i = 0; ok && i < mic; i++) {
+            ItemStack tmp;
+            if (!ReadStack(&p, end, &tmp)) { ok = false; break; }
+            if (i < readMain && mainInv != NULL) mainInv[i] = tmp;
+        }
+        int readCraft = cic < craftInvCount ? cic : craftInvCount;
+        for (int i = 0; ok && i < cic; i++) {
+            ItemStack tmp;
+            if (!ReadStack(&p, end, &tmp)) { ok = false; break; }
+            if (i < readCraft && craftInv != NULL) craftInv[i] = tmp;
+        }
+        if (ok) {
+            ItemStack tmp;
+            if (ReadStack(&p, end, &tmp)) { if (cursor != NULL) *cursor = tmp; } else ok = false;
+        }
+        if (ok && (size_t)(end - p) >= 4) {
+            int32_t hs;
+            memcpy(&hs, p, 4); p += 4;
+            if (hotbarSlot != NULL) *hotbarSlot = hs;
+        } else ok = false;
+
+        if (ok && (size_t)(end - p) >= 4) { memcpy(&stateCount, p, 4); p += 4; } else ok = false;
+
+        if (ok && stateCount > 0) {
+            states = calloc(stateCount, sizeof(StateRec));
+            ok = states != NULL;
+        }
+        for (uint32_t i = 0; ok && i < stateCount; i++) {
+            if ((size_t)(end - p) < 20) { ok = false; break; }
+            memcpy(&states[i].x, p, 4); p += 4;
+            memcpy(&states[i].y, p, 4); p += 4;
+            memcpy(&states[i].z, p, 4); p += 4;
+            memcpy(&states[i].progress, p, 4); p += 4;
+            memcpy(&states[i].slotCount, p, 4); p += 4;
+            if (states[i].slotCount < 0) { ok = false; break; }
+            if (states[i].slotCount > 0) {
+                states[i].slots = calloc((size_t)states[i].slotCount, sizeof(ItemStack));
+                if (states[i].slots == NULL) { ok = false; break; }
+                for (int s = 0; ok && s < states[i].slotCount; s++)
+                    ok = ReadStack(&p, end, &states[i].slots[s]);
+            }
+        }
+        if (ok) ok = ok && p == end;
     }
 
     if (!ok) {
+        for (uint32_t i = 0; i < stateCount; i++) free(states[i].slots);
+        free(states);
         free(edits);
         free(buf);
         return false;
@@ -457,6 +586,17 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
         if (c != NULL && c->state == CHUNK_LOADED) SeedChunkTicksLocked(world, c);
     }
     WORLD_UNLOCK(world);
+
+    for (uint32_t i = 0; i < stateCount; i++) {
+        BlockState *st = World_EnsureBlockState(world, states[i].x, states[i].y, states[i].z);
+        if (st != NULL) {
+            st->progress = states[i].progress;
+            for (int s = 0; s < states[i].slotCount; s++)
+                BlockState_AddSlot(st, states[i].slots[s].id, states[i].slots[s].count);
+        }
+        free(states[i].slots);
+    }
+    free(states);
 
     if (playerPos != NULL) *playerPos = (Vector3){ pos[0], pos[1], pos[2] };
     if (yaw != NULL) *yaw = pos[3];

@@ -21,7 +21,8 @@ static int fogLocFogEnd;
 
 static void Game_Autosave(GameState *game) {
     World_Save(&game->world, game->player.camera.position,
-               game->player.yaw, game->player.pitch, SAVE_PATH);
+               game->player.yaw, game->player.pitch, SAVE_PATH,
+               game->mainInv, 36, game->craftInv, 9, &game->cursorStack, game->hotbarSlot);
     lastSavedEdits = game->world.editCounter;
     lastSaveTime = GetTime();
 }
@@ -52,7 +53,8 @@ void Game_Init(GameState *game) {
 
     Vector3 savedPos = { 0 };
     float yaw = 0.0f, pitch = 0.0f;
-    bool hasSave = World_Load(&game->world, &savedPos, &yaw, &pitch, SAVE_PATH);
+    bool hasSave = World_Load(&game->world, &savedPos, &yaw, &pitch, SAVE_PATH,
+                              game->mainInv, 36, game->craftInv, 9, &game->cursorStack, &game->hotbarSlot);
 
     Player_Init(&game->player, &game->world);
     if (hasSave) {
