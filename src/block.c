@@ -1,4 +1,5 @@
 #include "block.h"
+#include "world.h"
 #include <string.h>
 
 #define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
@@ -6,6 +7,7 @@
 static BlockType registry[MAX_BLOCK_TYPES];
 static Texture2D atlasTexture;
 static BlockId blockCount = 0;
+
 
 static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_AIR] = { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, BLOCK_AIR, 0 },
@@ -16,7 +18,7 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_OAK_LOG] = { "Oak Log", BLOCK_TEX_TB("assets/block/log_oak_top.png", "assets/block/log_oak.png"), true, false, 2.0f, BLOCK_OAK_LOG, 0 },
     [BLOCK_OAK_LEAVES] = { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, BLOCK_OAK_LEAVES, 0 },
     [BLOCK_PLANKS_OAK] = { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, BLOCK_PLANKS_OAK, 0 },
-    [BLOCK_WATER] = { "Water", BLOCK_TEX_ALL("assets/block/water_still.png"), false, true, 0.0f, BLOCK_WATER, 0 },
+    [BLOCK_WATER] = { "Water", BLOCK_TEX_ALL("assets/block/water_still.png"), false, true, 0.0f, BLOCK_WATER, 0, false, 1, true },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
@@ -60,6 +62,12 @@ void Block_InitRegistry(void) {
         registry[b].hardness = blockDefs[b].hardness;
         registry[b].drop = blockDefs[b].drop;
         registry[b].light = blockDefs[b].light;
+        registry[b].tick = blockDefs[b].tick;
+        registry[b].tickInterval = blockDefs[b].tickInterval;
+        registry[b].tickOnPlace = blockDefs[b].tickOnPlace;
+        registry[b].randomTick = blockDefs[b].randomTick;
+        registry[b].onNeighborChanged = blockDefs[b].onNeighborChanged;
+        registry[b].tickOnNeighborChange = blockDefs[b].tickOnNeighborChange;
     }
     blockCount = BLOCK_COUNT;
 }

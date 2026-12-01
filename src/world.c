@@ -260,6 +260,11 @@ static void QueueMesh(World *world, Chunk *chunk) {
 #define WORLD_LOCK(w) PlatformMutexLock(&(w)->stream->mutex)
 #define WORLD_UNLOCK(w) PlatformMutexUnlock(&(w)->stream->mutex)
 
+static void ScheduleTickLocked(World *world, int x, int y, int z, BlockId type, uint32_t delay);
+static void TickRemoveChunkLocked(World *world, int cx, int cz);
+static void SeedChunkTicksLocked(World *world, Chunk *chunk);
+static void ChunkTickableRebuild(Chunk *c);
+
 static void EnqueueIfMissing(World *world, int cx, int cz) {
     if (ChunkMap_Find(world, cx, cz) != NULL) return;
     Chunk *chunk = calloc(1, sizeof(*chunk));
@@ -268,6 +273,8 @@ static void EnqueueIfMissing(World *world, int cx, int cz) {
     chunk->chunkZ = cz;
     chunk->state = CHUNK_QUEUED;
     chunk->blockVersion = 0;
+    chunk->tint = malloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
+    if (chunk->tint != NULL) memset(chunk->tint, 255, (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
     ChunkMap_Insert(world, chunk);
     QueueJob(world->stream, JOB_TERRAIN, cx, cz);
 }
@@ -304,9 +311,12 @@ static void RescanAround(World *world, int pcx, int pcz) {
         if (c->meshing) continue;
         int idx = ChunkMap_FindIndex(world, c->chunkX, c->chunkZ);
         ChunkMap_RemoveAt(world, idx);
+        TickRemoveChunkLocked(world, c->chunkX, c->chunkZ);
         if (c->state == CHUNK_LOADED && c->model.meshes != NULL) {
             UnloadModel(c->model);
         }
+        free(c->tickables);
+        free(c->tint);
         free(c);
     }
     free(far);
@@ -420,9 +430,19 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
         return false;
     }
 
+    bool prevScheduling = world->schedulingEnabled;
+    world->schedulingEnabled = false;
     for (uint32_t i = 0; i < editCount; i++) {
         World_SetBlock(world, edits[i].x, edits[i].y, edits[i].z, edits[i].id);
     }
+    world->schedulingEnabled = prevScheduling;
+
+    WORLD_LOCK(world);
+    for (int i = 0; i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c != NULL && c->state == CHUNK_LOADED) SeedChunkTicksLocked(world, c);
+    }
+    WORLD_UNLOCK(world);
 
     if (playerPos != NULL) *playerPos = (Vector3){ pos[0], pos[1], pos[2] };
     if (yaw != NULL) *yaw = pos[3];
@@ -499,7 +519,7 @@ static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
                             unsigned char *colors, int *vertCount,
                             Vector3 bl, Vector3 br, Vector3 tr, Vector3 tl,
                             Vector3 norm, FaceUV fuv,
-                            int aoBL, int aoBR, int aoTR, int aoTL, float faceShade) {
+                            int aoBL, int aoBR, int aoTR, int aoTL, float faceShade, int tint) {
     float aoShade[4] = { 0.45f, 0.65f, 0.82f, 1.0f };
 
     Vector3 cornerPos[4] = { bl, br, tr, tl };
@@ -507,7 +527,7 @@ static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
     int cornerAO[4] = { aoBL, aoBR, aoTR, aoTL };
     unsigned char cornerCol[4];
     for (int i = 0; i < 4; i++) {
-        cornerCol[i] = (unsigned char)(255.0f * faceShade * aoShade[cornerAO[i]]);
+        cornerCol[i] = (unsigned char)(255.0f * faceShade * aoShade[cornerAO[i]] * (float)tint / 255.0f);
     }
 
     int flip = (aoBL + aoTR) > (aoBR + aoTL);
@@ -560,6 +580,9 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                 bool faceFront  = (BlockAtRel(nb, x, iy, z + 1) == 0) || isWater;
                 bool faceBack   = (BlockAtRel(nb, x, iy, z - 1) == 0) || isWater;
 
+                int tint = 255;
+                if (chunk->tint != NULL) tint = chunk->tint[((x * WORLD_HEIGHT) + iy) * CHUNK_SIZE + z];
+
                 float fx = (float)gx;
                 float fy = (float)y;
                 float fz = (float)gz;
@@ -571,7 +594,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                         (Vector3){0, 1, 0}, Block_GetFaceUV(blockId, 0),
                         AO_XZ(nb, x, iy + 1, z, -1, +1), AO_XZ(nb, x, iy + 1, z, +1, +1),
                         AO_XZ(nb, x, iy + 1, z, +1, -1), AO_XZ(nb, x, iy + 1, z, -1, -1),
-                        1.0f);
+                        1.0f, tint);
                 }
                 if (faceBottom) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
@@ -580,7 +603,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                         (Vector3){0, -1, 0}, Block_GetFaceUV(blockId, 1),
                         AO_XZ(nb, x, iy - 1, z, -1, -1), AO_XZ(nb, x, iy - 1, z, +1, -1),
                         AO_XZ(nb, x, iy - 1, z, +1, +1), AO_XZ(nb, x, iy - 1, z, -1, +1),
-                        0.5f);
+                        0.5f, tint);
                 }
                 if (faceLeft) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
@@ -589,7 +612,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                         (Vector3){-1, 0, 0}, Block_GetFaceUV(blockId, 2),
                         AO_YZ(nb, x - 1, iy, z, -1, -1), AO_YZ(nb, x - 1, iy, z, -1, +1),
                         AO_YZ(nb, x - 1, iy, z, +1, +1), AO_YZ(nb, x - 1, iy, z, +1, -1),
-                        0.72f);
+                        0.72f, tint);
                 }
                 if (faceRight) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
@@ -598,7 +621,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                         (Vector3){1, 0, 0}, Block_GetFaceUV(blockId, 3),
                         AO_YZ(nb, x + 1, iy, z, -1, +1), AO_YZ(nb, x + 1, iy, z, -1, -1),
                         AO_YZ(nb, x + 1, iy, z, +1, -1), AO_YZ(nb, x + 1, iy, z, +1, +1),
-                        0.72f);
+                        0.72f, tint);
                 }
                 if (faceFront) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
@@ -607,7 +630,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                         (Vector3){0, 0, 1}, Block_GetFaceUV(blockId, 4),
                         AO_XY(nb, x, iy, z + 1, -1, -1), AO_XY(nb, x, iy, z + 1, +1, -1),
                         AO_XY(nb, x, iy, z + 1, +1, +1), AO_XY(nb, x, iy, z + 1, -1, +1),
-                        0.88f);
+                        0.88f, tint);
                 }
                 if (faceBack) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
@@ -616,7 +639,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                         (Vector3){0, 0, -1}, Block_GetFaceUV(blockId, 5),
                         AO_XY(nb, x, iy, z - 1, +1, -1), AO_XY(nb, x, iy, z - 1, -1, -1),
                         AO_XY(nb, x, iy, z - 1, -1, +1), AO_XY(nb, x, iy, z - 1, +1, +1),
-                        0.88f);
+                        0.88f, tint);
                 }
             }
         }
@@ -705,6 +728,7 @@ static void TerrainJob(World *world, int cx, int cz) {
         memcpy(target->blocks, tmp->blocks, sizeof(target->blocks));
         target->state = CHUNK_TERRAIN_READY;
         target->meshQueued = false;
+        ChunkTickableRebuild(target);
         QueueMesh(world, target);
         const int dirs[4][2] = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
         for (int i = 0; i < 4; i++) {
@@ -807,8 +831,9 @@ static void WorkerMain(void *arg) {
     }
 }
 
-static void UploadCompletedMesh(Chunk *chunk, CompletedNode *node) {
-    if (chunk->state == CHUNK_LOADED && chunk->model.meshes != NULL) {
+static void UploadCompletedMesh(World *world, Chunk *chunk, CompletedNode *node) {
+    bool wasLoaded = (chunk->state == CHUNK_LOADED);
+    if (wasLoaded && chunk->model.meshes != NULL) {
         UnloadModel(chunk->model);
     }
 
@@ -827,6 +852,7 @@ static void UploadCompletedMesh(Chunk *chunk, CompletedNode *node) {
         chunk->model = (Model){ 0 };
     }
     chunk->state = CHUNK_LOADED;
+    if (!wasLoaded) SeedChunkTicksLocked(world, chunk);
 }
 
 static void FreeCompletedNode(CompletedNode *node) {
@@ -850,7 +876,7 @@ static void DrainCompleted(World *world, int budget) {
         WORLD_LOCK(world);
         Chunk *chunk = ChunkMap_Find(world, node->cx, node->cz);
         if (chunk != NULL && chunk->blockVersion == node->version && chunk->state != CHUNK_QUEUED) {
-            UploadCompletedMesh(chunk, node);
+            UploadCompletedMesh(world, chunk, node);
             uploads++;
         } else {
             free(node->vertices);
@@ -880,21 +906,106 @@ int World_GetBlock(World *world, int x, int y, int z) {
     return out;
 }
 
+int World_GetTint(World *world, int x, int y, int z) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return 255;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    int out = 255;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->tint != NULL)
+        out = c->tint[((LocalCoord(x) * WORLD_HEIGHT) + (y - WORLD_HEIGHT_BASE)) * CHUNK_SIZE + LocalCoord(z)];
+    WORLD_UNLOCK(world);
+    return out;
+}
+
+void World_SetTint(World *world, int x, int y, int z, uint8_t tint) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    if (c != NULL && c->state != CHUNK_QUEUED && c->tint != NULL) {
+        c->tint[((LocalCoord(x) * WORLD_HEIGHT) + (y - WORLD_HEIGHT_BASE)) * CHUNK_SIZE + LocalCoord(z)] = tint;
+        c->blockVersion++;
+        QueueMesh(world, c);
+    }
+    WORLD_UNLOCK(world);
+}
+
+static bool BlockIsTickable(BlockId id) {
+    BlockType *b = Block_GetType(id);
+    return b->tick != NULL || b->randomTick != NULL;
+}
+
+static uint32_t TickKey(int lx, int iy, int lz) {
+    return (uint32_t)(lx | (lz << 4) | (iy << 8));
+}
+
+static int ChunkTickableFind(const Chunk *c, uint32_t key) {
+    for (int i = 0; i < c->tickableCount; i++) if (c->tickables[i] == key) return i;
+    return -1;
+}
+
+static void ChunkTickableAdd(Chunk *c, uint32_t key) {
+    if (ChunkTickableFind(c, key) >= 0) return;
+    if (c->tickableCount == c->tickableCap) {
+        int nc = c->tickableCap == 0 ? 16 : c->tickableCap * 2;
+        uint32_t *nt = realloc(c->tickables, (size_t)nc * sizeof(uint32_t));
+        if (nt == NULL) return;
+        c->tickables = nt; c->tickableCap = nc;
+    }
+    c->tickables[c->tickableCount++] = key;
+}
+
+static void ChunkTickableRemove(Chunk *c, uint32_t key) {
+    int i = ChunkTickableFind(c, key);
+    if (i < 0) return;
+    c->tickables[i] = c->tickables[--c->tickableCount];
+}
+
+static void ChunkTickableRebuild(Chunk *c) {
+    c->tickableCount = 0;
+    for (int x = 0; x < CHUNK_SIZE; x++)
+        for (int iy = 0; iy < WORLD_HEIGHT; iy++)
+            for (int z = 0; z < CHUNK_SIZE; z++)
+                if (BlockIsTickable(c->blocks[x][iy][z])) ChunkTickableAdd(c, TickKey(x, iy, z));
+}
+
+static void ChunkTickableUpdate(Chunk *c, int lx, int iy, int lz, BlockId oldId, BlockId newId) {
+    bool was = BlockIsTickable(oldId), now = BlockIsTickable(newId);
+    uint32_t key = TickKey(lx, iy, lz);
+    if (was && !now) ChunkTickableRemove(c, key);
+    else if (!was && now) ChunkTickableAdd(c, key);
+}
+
+typedef struct {
+    int nx, ny, nz;   // neighbor cell that is being notified
+    int sx, sy, sz;   // source cell that changed
+    BlockId nid;      // neighbor block type
+    BlockId srcid;    // source block type after change
+    BlockNeighborFn fn;
+} NeighborNotify;
+
 void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
     int cx = ChunkCoord(x);
     int cz = ChunkCoord(z);
     int lx = LocalCoord(x);
     int lz = LocalCoord(z);
+    int ly = y - WORLD_HEIGHT_BASE;
+
+    NeighborNotify notes[6];
+    int noteCount = 0;
+    uint64_t now = world->tickTime;
 
     WORLD_LOCK(world);
     RecordEdit(world, x, y, z, id);
 
     Chunk *chunk = ChunkMap_Find(world, cx, cz);
+    BlockId oldId = id;
     if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
-        chunk->blocks[lx][y - WORLD_HEIGHT_BASE][lz] = id;
+        oldId = chunk->blocks[lx][ly][lz];
+        chunk->blocks[lx][ly][lz] = id;
         chunk->blockVersion++;
         QueueMesh(world, chunk);
+        ChunkTickableUpdate(chunk, lx, ly, lz, oldId, id);
     }
 
     if (lx == 0) {
@@ -913,7 +1024,288 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
         Chunk *n = ChunkMap_Find(world, cx, cz + 1);
         if (n != NULL && n->state != CHUNK_QUEUED) QueueMesh(world, n);
     }
+
+    if (world->schedulingEnabled) {
+        BlockType *bt = Block_GetType(id);
+        if (bt->tick != NULL && bt->tickOnPlace) {
+            uint32_t delay = bt->tickInterval > 0 ? bt->tickInterval : 1;
+            ScheduleTickLocked(world, x, y, z, id, delay);
+        }
+
+        static const int D[6][3] = { {1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1} };
+        for (int i = 0; i < 6; i++) {
+            int nx = x + D[i][0], ny = y + D[i][1], nz = z + D[i][2];
+            if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) continue;
+            Chunk *nc = ChunkMap_Find(world, ChunkCoord(nx), ChunkCoord(nz));
+            if (nc == NULL || nc->state == CHUNK_QUEUED) continue;
+            int nlx = LocalCoord(nx), nlz = LocalCoord(nz);
+            int nly = ny - WORLD_HEIGHT_BASE;
+            BlockId nid = nc->blocks[nlx][nly][nlz];
+            BlockType *nbt = Block_GetType(nid);
+            if (nbt->tickOnNeighborChange && nbt->tick != NULL)
+                ScheduleTickLocked(world, nx, ny, nz, nid, 1);
+            if (nbt->onNeighborChanged != NULL) {
+                notes[noteCount++] = (NeighborNotify){ nx, ny, nz, x, y, z, nid, id, nbt->onNeighborChanged };
+            }
+        }
+    }
     WORLD_UNLOCK(world);
+
+    for (int i = 0; i < noteCount; i++) {
+        NeighborNotify *nt = &notes[i];
+        nt->fn(world, nt->nx, nt->ny, nt->nz, nt->sx, nt->sy, nt->sz, nt->srcid, now);
+    }
+}
+
+static bool TickLess(const ScheduledTick *a, const ScheduledTick *b) {
+    if (a->time != b->time) return a->time < b->time;
+    if (a->priority != b->priority) return a->priority < b->priority;
+    return a->order < b->order;
+}
+
+static void TickSiftUp(World *world, int i) {
+    ScheduledTick *h = world->ticks;
+    while (i > 0) {
+        int parent = (i - 1) / 2;
+        if (!TickLess(&h[i], &h[parent])) break;
+        ScheduledTick tmp = h[i]; h[i] = h[parent]; h[parent] = tmp;
+        i = parent;
+    }
+}
+
+static void TickSiftDown(World *world, int i) {
+    ScheduledTick *h = world->ticks;
+    int n = world->tickCount;
+    for (;;) {
+        int l = 2 * i + 1, r = 2 * i + 2, m = i;
+        if (l < n && TickLess(&h[l], &h[m])) m = l;
+        if (r < n && TickLess(&h[r], &h[m])) m = r;
+        if (m == i) break;
+        ScheduledTick tmp = h[i]; h[i] = h[m]; h[m] = tmp;
+        i = m;
+    }
+}
+
+static ScheduledTick TickPopMinLocked(World *world) {
+    ScheduledTick *h = world->ticks;
+    ScheduledTick top = h[0];
+    world->tickCount--;
+    if (world->tickCount > 0) {
+        h[0] = h[world->tickCount];
+        TickSiftDown(world, 0);
+    }
+    return top;
+}
+
+static bool TickScheduledLocked(const World *world, int x, int y, int z, uint16_t type) {
+    for (int i = 0; i < world->tickCount; i++) {
+        const ScheduledTick *t = &world->ticks[i];
+        if (t->x == x && t->y == y && t->z == z && t->type == type) return true;
+    }
+    return false;
+}
+
+static void ScheduleTickLockedPrio(World *world, int x, int y, int z, BlockId type, uint32_t delay, int priority) {
+    if (!world->schedulingEnabled) return;
+    if (type >= MAX_BLOCK_TYPES || Block_GetType(type)->tick == NULL) return;
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
+    if (TickScheduledLocked(world, x, y, z, (uint16_t)type)) return;
+    if (delay < 1) delay = 1;
+    if (priority > 127) priority = 127;
+    if (priority < -128) priority = -128;
+
+    if (world->tickCount == world->tickCap) {
+        int newCap = world->tickCap == 0 ? 64 : world->tickCap * 2;
+        ScheduledTick *nt = realloc(world->ticks, (size_t)newCap * sizeof(ScheduledTick));
+        if (nt == NULL) return;
+        world->ticks = nt;
+        world->tickCap = newCap;
+    }
+    ScheduledTick *t = &world->ticks[world->tickCount];
+    t->x = x; t->y = y; t->z = z;
+    t->time = world->tickTime + delay;
+    t->order = world->tickOrder++;
+    t->type = (uint16_t)type;
+    t->priority = (int8_t)priority;
+    world->tickCount++;
+    TickSiftUp(world, world->tickCount - 1);
+}
+
+static void ScheduleTickLocked(World *world, int x, int y, int z, BlockId type, uint32_t delay) {
+    ScheduleTickLockedPrio(world, x, y, z, type, delay, 0);
+}
+
+static void TickRemoveChunkLocked(World *world, int cx, int cz) {
+    int w = 0;
+    for (int i = 0; i < world->tickCount; i++) {
+        ScheduledTick t = world->ticks[i];
+        if (ChunkCoord(t.x) == cx && ChunkCoord(t.z) == cz) continue;
+        world->ticks[w++] = t;
+    }
+    world->tickCount = w;
+    for (int i = world->tickCount / 2 - 1; i >= 0; i--) TickSiftDown(world, i);
+}
+
+static void SeedChunkTicksLocked(World *world, Chunk *chunk) {
+    ChunkTickableRebuild(chunk);
+    if (!world->schedulingEnabled) return;
+    int baseX = chunk->chunkX * CHUNK_SIZE;
+    int baseZ = chunk->chunkZ * CHUNK_SIZE;
+    for (int x = 0; x < CHUNK_SIZE; x++) {
+        for (int iy = 0; iy < WORLD_HEIGHT; iy++) {
+            for (int z = 0; z < CHUNK_SIZE; z++) {
+                BlockId id = chunk->blocks[x][iy][z];
+                BlockType *bt = Block_GetType(id);
+                if (bt->tick != NULL && bt->tickOnPlace) {
+                    uint32_t delay = bt->tickInterval > 0 ? bt->tickInterval : 1;
+                    ScheduleTickLocked(world, baseX + x, iy + WORLD_HEIGHT_BASE, baseZ + z, id, delay);
+                }
+            }
+        }
+    }
+}
+
+void World_ScheduleTick(World *world, int x, int y, int z, uint32_t delayTicks) {
+    WORLD_LOCK(world);
+    BlockId type = BLOCK_AIR;
+    int ly = y - WORLD_HEIGHT_BASE;
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    if (c != NULL && c->state != CHUNK_QUEUED && ly >= 0 && ly < WORLD_HEIGHT)
+        type = c->blocks[LocalCoord(x)][ly][LocalCoord(z)];
+    ScheduleTickLocked(world, x, y, z, type, delayTicks);
+    WORLD_UNLOCK(world);
+}
+
+void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks) {
+    WORLD_LOCK(world);
+    ScheduleTickLocked(world, x, y, z, type, delayTicks);
+    WORLD_UNLOCK(world);
+}
+
+void World_ScheduleTickPriority(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks, int priority) {
+    WORLD_LOCK(world);
+    ScheduleTickLockedPrio(world, x, y, z, type, delayTicks, priority);
+    WORLD_UNLOCK(world);
+}
+
+
+static uint32_t XorShift32(uint32_t *s) {
+    uint32_t x = *s;
+    if (x == 0) x = 1u;
+    x ^= x << 13; x ^= x >> 17; x ^= x << 5;
+    *s = x;
+    return x;
+}
+
+static void RandomTickPass(World *world, uint64_t now) {
+    WORLD_LOCK(world);
+    int cap = world->capacity > 0 ? world->capacity : 1;
+    Chunk **snap = malloc(sizeof(Chunk *) * (size_t)cap);
+    int cnt = 0;
+    for (int i = 0; i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c != NULL && c->state == CHUNK_LOADED && c->tickableCount > 0) snap[cnt++] = c;
+    }
+    WORLD_UNLOCK(world);
+    if (snap == NULL) return;
+
+    for (int i = 0; i < cnt; i++) {
+        int cx = snap[i]->chunkX, cz = snap[i]->chunkZ;
+        uint32_t rng = NoiseHash(cx, cz, (int)(now & 0x7fffffff));
+        for (int k = 0; k < RANDOM_TICK_SPEED; k++) {
+            BlockRandomTickFn fn = NULL;
+            BlockId id = BLOCK_AIR;
+            int gx = 0, gy = 0, gz = 0;
+
+            WORLD_LOCK(world);
+            Chunk *c = ChunkMap_Find(world, cx, cz);
+            if (c != NULL && c->state == CHUNK_LOADED && c->tickableCount > 0) {
+                int idx = (int)(XorShift32(&rng) % (uint32_t)c->tickableCount);
+                uint32_t key = c->tickables[idx];
+                int lx = (int)(key & 15u), lz = (int)((key >> 4) & 15u), iy = (int)(key >> 8);
+                id = c->blocks[lx][iy][lz];
+                fn = Block_GetType(id)->randomTick;
+                gx = cx * CHUNK_SIZE + lx;
+                gz = cz * CHUNK_SIZE + lz;
+                gy = iy + WORLD_HEIGHT_BASE;
+            }
+            WORLD_UNLOCK(world);
+
+            if (fn != NULL) fn(world, gx, gy, gz, id, now);
+        }
+    }
+    free(snap);
+}
+
+void World_Tick(World *world) {
+    uint64_t now = world->tickTime;
+
+    ScheduledTick *due = NULL;
+    int dueCount = 0, dueCap = 0;
+
+    WORLD_LOCK(world);
+    while (world->tickCount > 0 && world->ticks[0].time <= now && dueCount < MAX_SCHEDULED_PER_TICK) {
+        ScheduledTick t = TickPopMinLocked(world);
+        if (dueCount == dueCap) {
+            int nc = dueCap == 0 ? 64 : dueCap * 2;
+            ScheduledTick *nd = realloc(due, (size_t)nc * sizeof(ScheduledTick));
+            if (nd == NULL) break;
+            due = nd; dueCap = nc;
+        }
+        due[dueCount++] = t;
+    }
+    WORLD_UNLOCK(world);
+
+    for (int i = 0; i < dueCount; i++) {
+        ScheduledTick t = due[i];
+        int cx = ChunkCoord(t.x), cz = ChunkCoord(t.z);
+        int lx = LocalCoord(t.x), lz = LocalCoord(t.z);
+        int ly = t.y - WORLD_HEIGHT_BASE;
+        if (ly < 0 || ly >= WORLD_HEIGHT) continue;
+
+        WORLD_LOCK(world);
+        Chunk *c = ChunkMap_Find(world, cx, cz);
+        bool ok = c != NULL && c->state != CHUNK_QUEUED && c->blocks[lx][ly][lz] == t.type;
+        BlockTickFn fn = NULL;
+        uint16_t interval = 0;
+        if (ok) {
+            BlockType *bt = Block_GetType(t.type);
+            fn = bt->tick;
+            interval = bt->tickInterval;
+        }
+        WORLD_UNLOCK(world);
+        if (fn == NULL) continue;
+
+        fn(world, t.x, t.y, t.z, (BlockId)t.type, now);
+
+        if (interval > 0) {
+            WORLD_LOCK(world);
+            Chunk *c2 = ChunkMap_Find(world, cx, cz);
+            bool still = c2 != NULL && c2->state != CHUNK_QUEUED && c2->blocks[lx][ly][lz] == t.type;
+            WORLD_UNLOCK(world);
+            if (still) World_ScheduleTickFor(world, t.x, t.y, t.z, (BlockId)t.type, interval);
+        }
+    }
+
+    free(due);
+    RandomTickPass(world, now);
+    world->tickTime = now + 1;
+}
+
+void World_AdvanceTicks(World *world, float dt) {
+    if (dt < 0.0f) dt = 0.0f;
+    if (dt > 0.25f) dt = 0.25f;
+    world->tickAccum += dt;
+
+    const int maxTicksPerFrame = 4;
+    int n = 0;
+    while (world->tickAccum >= TICK_DT && n < maxTicksPerFrame) {
+        World_Tick(world);
+        world->tickAccum -= TICK_DT;
+        n++;
+    }
+    float cap = TICK_DT * (float)maxTicksPerFrame;
+    if (world->tickAccum > cap) world->tickAccum = cap;
 }
 
 void World_Init(World *world) {
@@ -933,6 +1325,7 @@ void World_Init(World *world) {
     PlatformMutexInit(&stream->mutex);
     PlatformCondInit(&stream->cond);
     stream->syncFallback = true;
+    world->schedulingEnabled = true;
 
     for (int cx = -2; cx <= 2; cx++) {
         for (int cz = -2; cz <= 2; cz++) {
@@ -967,6 +1360,7 @@ void World_Update(World *world, Vector3 playerPos) {
     }
 
     DrainCompleted(world, 3);
+    World_AdvanceTicks(world, GetFrameTime());
 }
 
 void World_Draw(World *world, Camera3D camera) {
@@ -1112,11 +1506,14 @@ void World_Unload(World *world) {
         if (c->state == CHUNK_LOADED && c->model.meshes != NULL) {
             UnloadModel(c->model);
         }
+        free(c->tickables);
+        free(c->tint);
         free(c);
     }
     free(world->table);
     free(world->drawList);
     free(world->edits);
+    free(world->ticks);
     WORLD_UNLOCK(world);
 
     PlatformMutexDestroy(&stream->mutex);
@@ -1132,6 +1529,13 @@ void World_Unload(World *world) {
     world->editCount = 0;
     world->editCap = 0;
     world->stream = NULL;
+    world->ticks = NULL;
+    world->tickCount = 0;
+    world->tickCap = 0;
+    world->tickAccum = 0.0f;
+    world->tickTime = 0;
+    world->tickOrder = 0;
+    world->schedulingEnabled = false;
 
     Block_UnloadRegistry();
 }

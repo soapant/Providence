@@ -8,6 +8,12 @@
 #define WORLD_HEIGHT 256
 #define WORLD_HEIGHT_BASE (-WORLD_HEIGHT / 2)
 
+#define TICK_HZ 40
+#define TICK_DT (1.0f / (float)TICK_HZ)
+
+#define RANDOM_TICK_SPEED 3
+#define MAX_SCHEDULED_PER_TICK 4096
+
 typedef enum {
     CHUNK_QUEUED = 0,
     CHUNK_TERRAIN_READY,
@@ -23,6 +29,10 @@ typedef struct {
     uint8_t state;
     bool meshQueued;
     bool meshing;
+    uint32_t *tickables;
+    int tickableCount;
+    int tickableCap;
+    uint8_t *tint;
 } Chunk;
 
 typedef struct Edit {
@@ -31,6 +41,14 @@ typedef struct Edit {
 } Edit;
 
 typedef struct {
+    int32_t x, y, z;
+    uint64_t time;
+    uint64_t order;
+    uint16_t type;
+    int8_t priority;
+} ScheduledTick;
+
+typedef struct World {
     Chunk **table;
     int capacity;
     int count;
@@ -45,6 +63,14 @@ typedef struct {
     int editCap;
     uint64_t editCounter;
     struct WorldStream *stream;
+
+    float tickAccum;
+    uint64_t tickTime;
+    ScheduledTick *ticks;
+    int tickCount;
+    int tickCap;
+    uint64_t tickOrder;
+    bool schedulingEnabled;
 } World;
 
 void World_Init(World *world);
@@ -56,3 +82,11 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
 bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, const char *path);
 int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock, Vector3 *outNormal);
 void World_Unload(World *world);
+
+void World_Tick(World *world);
+void World_AdvanceTicks(World *world, float dt);
+void World_ScheduleTick(World *world, int x, int y, int z, uint32_t delayTicks);
+void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks);
+void World_ScheduleTickPriority(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks, int priority);
+int World_GetTint(World *world, int x, int y, int z);
+void World_SetTint(World *world, int x, int y, int z, uint8_t tint);

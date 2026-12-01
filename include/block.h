@@ -9,6 +9,11 @@
 
 typedef uint16_t BlockId;
 
+struct World;
+typedef void (*BlockTickFn)(struct World *world, int x, int y, int z, BlockId id, uint64_t tickTime);
+typedef void (*BlockRandomTickFn)(struct World *world, int x, int y, int z, BlockId id, uint64_t tickTime);
+typedef void (*BlockNeighborFn)(struct World *world, int x, int y, int z, int nx, int ny, int nz, BlockId nid, uint64_t tickTime);
+
 typedef struct {
     float u0, v0, u1, v1;
 } FaceUV;
@@ -21,6 +26,12 @@ typedef struct {
     float hardness;
     BlockId drop;
     uint8_t light;
+    BlockTickFn tick;
+    uint16_t tickInterval;
+    bool tickOnPlace;
+    BlockRandomTickFn randomTick;
+    BlockNeighborFn onNeighborChanged;
+    bool tickOnNeighborChange;
 } BlockDef;
 
 typedef struct {
@@ -31,6 +42,12 @@ typedef struct {
     float hardness;
     BlockId drop;
     uint8_t light;
+    BlockTickFn tick;
+    uint16_t tickInterval;
+    bool tickOnPlace;
+    BlockRandomTickFn randomTick;
+    BlockNeighborFn onNeighborChanged;
+    bool tickOnNeighborChange;
 } BlockType;
 
 enum {
