@@ -94,6 +94,13 @@ ItemId Item_FromName(const char *name) {
     return ITEM_NONE;
 }
 
+ItemId Item_ForBlock(uint16_t blockId) {
+    for (ItemId i = 0; i < itemCount; i++) {
+        if (registry[i].type == ITEM_TYPE_BLOCK && registry[i].blockId == blockId) return i;
+    }
+    return ITEM_NONE;
+}
+
 void Item_UnloadRegistry(void) {
     UnloadTexture(atlasTexture);
 }

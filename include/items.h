@@ -63,4 +63,5 @@ ItemUV Item_GetIconUV(ItemId id);
 ItemId Item_Count(void);
 void Item_UnloadRegistry(void);
 ItemId Item_FromName(const char *name);
+ItemId Item_ForBlock(uint16_t blockId);
 Texture2D Item_GetAtlasTexture(void);

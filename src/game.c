@@ -319,8 +319,39 @@ void Game_Update(GameState *game) {
         }
     }
 
-    if (!game->invOpen && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-        World_SetBlock(&game->world, bx, by, bz, 0);
+    if (!game->invOpen && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+        BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+        BlockType *bt = Block_GetType(target);
+        bool sameTarget = game->breakProgress > 0.0f && game->breakX == bx && game->breakY == by && game->breakZ == bz;
+
+        if (target == BLOCK_AIR) {
+            game->breakProgress = 0.0f;
+        } else {
+            if (!sameTarget) { game->breakX = bx; game->breakY = by; game->breakZ = bz; game->breakProgress = 0.0f; }
+            game->breakProgress += GetFrameTime();
+
+            float need = bt->hardness;
+            if (game->breakProgress >= need) {
+                BlockId dropBlock = bt->drop;
+                ItemId dropItem = dropBlock != BLOCK_AIR ? Item_ForBlock(dropBlock) : ITEM_NONE;
+                World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
+                if (dropItem != ITEM_NONE) {
+                    Vector3 pos = (Vector3){ (float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f };
+                    Vector3 vel = (Vector3){ 0.0f, 3.0f, 0.0f };
+                    for (int i = 0; i < 256; i++) {
+                        if (!game->drops[i].active) {
+                            game->drops[i].pos = pos; game->drops[i].vel = vel;
+                            game->drops[i].id = dropItem; game->drops[i].count = 1;
+                            game->drops[i].rot = 0.0f; game->drops[i].pickupDelay = 0.5f; game->drops[i].active = true;
+                            break;
+                        }
+                    }
+                }
+                game->breakProgress = 0.0f;
+            }
+        }
+    } else {
+        game->breakProgress = 0.0f;
     }
 }
 
