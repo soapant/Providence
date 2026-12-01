@@ -12,12 +12,23 @@
 #endif
 
 static Nob_File_Paths sources = {0};
+static Nob_File_Paths headers = {0};
 
 static bool collect_source(Nob_Walk_Entry entry) {
     if (entry.type == NOB_FILE_REGULAR) {
         Nob_String_View path = nob_sv_from_cstr(entry.path);
         if (nob_sv_ends_with_cstr(path, ".c")) {
             nob_da_append(&sources, strdup(entry.path));
+        }
+    }
+    return true;
+}
+
+static bool collect_header(Nob_Walk_Entry entry) {
+    if (entry.type == NOB_FILE_REGULAR) {
+        Nob_String_View path = nob_sv_from_cstr(entry.path);
+        if (nob_sv_ends_with_cstr(path, ".h")) {
+            nob_da_append(&headers, strdup(entry.path));
         }
     }
     return true;
@@ -45,6 +56,12 @@ int main(int argc, char **argv) {
         return 1;
     }
 
+    headers.count = 0;
+    if (!nob_walk_dir("include", collect_header)) {
+        nob_log(NOB_ERROR, "Failed to walk include directory");
+        return 1;
+    }
+
     if (sources.count == 0) {
         nob_log(NOB_ERROR, "No .c files found in %s/", SRC_FOLDER);
         return 1;
@@ -58,10 +75,16 @@ int main(int argc, char **argv) {
         const char *src = sources.items[i];
         const char *obj = get_obj_path(src);
 
-        if (nob_needs_rebuild1(obj, src)) {
+        Nob_File_Paths inputs = {0};
+        nob_da_append(&inputs, src);
+        for (size_t h = 0; h < headers.count; h++) {
+            nob_da_append(&inputs, headers.items[h]);
+        }
+
+        if (nob_needs_rebuild(obj, inputs.items, inputs.count)) {
             Nob_Cmd cmd = {0};
             nob_cc(&cmd);
-            nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb");
+            nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3");
             nob_cmd_append(&cmd, "-Iinclude");
 #ifndef _WIN32
             nob_cmd_append(&cmd, "-pthread");
