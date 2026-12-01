@@ -552,12 +552,13 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
 
                 int gx = chunkBaseX + x;
                 int gz = chunkBaseZ + z;
-                bool faceTop    = (iy == WORLD_HEIGHT - 1) || (BlockAtRel(nb, x, iy + 1, z) == 0);
-                bool faceBottom = (y != WORLD_HEIGHT_BASE) && (BlockAtRel(nb, x, iy - 1, z) == 0);
-                bool faceLeft   = (BlockAtRel(nb, x - 1, iy, z) == 0);
-                bool faceRight  = (BlockAtRel(nb, x + 1, iy, z) == 0);
-                bool faceFront  = (BlockAtRel(nb, x, iy, z + 1) == 0);
-                bool faceBack   = (BlockAtRel(nb, x, iy, z - 1) == 0);
+                bool isWater = (blockId == BLOCK_WATER);
+                bool faceTop    = (iy == WORLD_HEIGHT - 1) || (BlockAtRel(nb, x, iy + 1, z) == 0) || isWater;
+                bool faceBottom = (y != WORLD_HEIGHT_BASE) && ((BlockAtRel(nb, x, iy - 1, z) == 0) || isWater);
+                bool faceLeft   = (BlockAtRel(nb, x - 1, iy, z) == 0) || isWater;
+                bool faceRight  = (BlockAtRel(nb, x + 1, iy, z) == 0) || isWater;
+                bool faceFront  = (BlockAtRel(nb, x, iy, z + 1) == 0) || isWater;
+                bool faceBack   = (BlockAtRel(nb, x, iy, z - 1) == 0) || isWater;
 
                 float fx = (float)gx;
                 float fy = (float)y;

@@ -3,6 +3,7 @@
 #include "items.h"
 #include "recipes.h"
 #include "deps/raymath.h"
+#include "deps/rlgl.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -42,6 +43,7 @@ void Game_Init(GameState *game) {
     game->mainInv[32] = (ItemStack){ ITEM_BLOCK_OAK_LEAVES, 64 };
     game->mainInv[33] = (ItemStack){ ITEM_BLOCK_PLANKS_OAK, 64 };
     game->mainInv[34] = (ItemStack){ ITEM_STICK, 64 };
+    game->mainInv[35] = (ItemStack){ ITEM_BLOCK_WATER, 64 };
 
     Vector3 savedPos = { 0 };
     float yaw = 0.0f, pitch = 0.0f;
@@ -409,7 +411,13 @@ static Model Drop_GetCubeModel(BlockId bid) {
 
 void Game_Draw3D(GameState *game) {
     ClearBackground((Color){0, 150, 200, 255});
+    Vector3 eye = game->player.camera.position;
+    Vector3 feet = (Vector3){ eye.x, eye.y - 1.62f, eye.z };
+    bool inWater = (World_GetBlock(&game->world, (int)floorf(eye.x), (int)floorf(eye.y), (int)floorf(eye.z)) == BLOCK_WATER)
+                || (World_GetBlock(&game->world, (int)floorf(feet.x), (int)floorf(feet.y), (int)floorf(feet.z)) == BLOCK_WATER);
+    if (inWater) rlDisableColorBlend();
     World_Draw(&game->world, game->player.camera);
+    if (inWater) rlEnableColorBlend();
 
     if (game->hasTarget) {
         Vector3 center = Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});

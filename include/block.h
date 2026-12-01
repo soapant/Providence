@@ -42,6 +42,7 @@ enum {
     BLOCK_OAK_LOG,
     BLOCK_OAK_LEAVES,
     BLOCK_PLANKS_OAK,
+    BLOCK_WATER,
     BLOCK_COUNT
 };
 

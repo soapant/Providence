@@ -1,6 +1,7 @@
 #include "deps/raylib.h"
 #include "deps/raymath.h"
 #include "player.h"
+#include "block.h"
 #include <math.h>
 
 #define EYE_HEIGHT        1.62f
@@ -14,7 +15,9 @@
 
 static bool IsSolidCell(World *world, int x, int y, int z) {
     if (y < WORLD_HEIGHT_BASE) return true;
-    return World_GetBlock(world, x, y, z) != 0;
+    BlockId b = (BlockId)World_GetBlock(world, x, y, z);
+    if (b == BLOCK_WATER) return false;
+    return b != 0;
 }
 
 static bool Player_Collides(World *world, float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
