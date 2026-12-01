@@ -4,12 +4,20 @@
 #include <stdbool.h>
 
 #define MAX_ITEM_TYPES 4096
+
+#define ITEM_USE_LEFT  0
+#define ITEM_USE_RIGHT 1
+
+struct GameState;
+struct Item;
 #define ITEM_ICON_SIZE 16
 #define ITEM_ATLAS_SIZE 256
 
 typedef uint16_t ItemId;
 
 typedef struct { ItemId id; uint8_t count; } ItemStack;
+
+typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack, struct GameState *game, int button, bool holding);
 
 typedef enum {
     ITEM_TYPE_NONE = 0,
@@ -29,14 +37,18 @@ typedef struct {
     uint8_t maxStack;
     ItemType type;
     uint16_t blockId;
+    float hardnessMulti;
+    ItemUseFn onUse;
 } ItemDef;
 
-typedef struct {
+typedef struct Item {
     const char *name;
     uint16_t iconTile;
     uint8_t maxStack;
     ItemType type;
     uint16_t blockId;
+    float hardnessMulti;
+    ItemUseFn onUse;
 } Item;
 
 enum {
@@ -64,4 +76,5 @@ ItemId Item_Count(void);
 void Item_UnloadRegistry(void);
 ItemId Item_FromName(const char *name);
 ItemId Item_ForBlock(uint16_t blockId);
+bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button, bool holding);
 Texture2D Item_GetAtlasTexture(void);

@@ -38,15 +38,6 @@ void Game_Init(GameState *game) {
     memset(&game->cursorStack, 0, sizeof(game->cursorStack));
     memset(game->drops, 0, sizeof(game->drops));
     World_Init(&game->world);
-    game->mainInv[27] = (ItemStack){ ITEM_BLOCK_STONE, 64 };
-    game->mainInv[28] = (ItemStack){ ITEM_BLOCK_DIRT, 64 };
-    game->mainInv[29] = (ItemStack){ ITEM_BLOCK_GRASS, 64 };
-    game->mainInv[30] = (ItemStack){ ITEM_BLOCK_SAND, 64 };
-    game->mainInv[31] = (ItemStack){ ITEM_BLOCK_OAK_LOG, 64 };
-    game->mainInv[32] = (ItemStack){ ITEM_BLOCK_OAK_LEAVES, 64 };
-    game->mainInv[33] = (ItemStack){ ITEM_BLOCK_PLANKS_OAK, 64 };
-    game->mainInv[34] = (ItemStack){ ITEM_STICK, 64 };
-    game->mainInv[35] = (ItemStack){ ITEM_BLOCK_FURNACE, 64 };
 
     Vector3 savedPos = { 0 };
     float yaw = 0.0f, pitch = 0.0f;
@@ -300,6 +291,8 @@ void Game_Update(GameState *game) {
     int bz = (int)game->targetBlock.z;
 
     if (!game->invOpen && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+        ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
+        Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT, false);
         int px = bx + (int)game->targetNormal.x;
         int py = by + (int)game->targetNormal.y;
         int pz = bz + (int)game->targetNormal.z;
@@ -320,6 +313,8 @@ void Game_Update(GameState *game) {
     }
 
     if (!game->invOpen && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+        ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
+        Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT, true);
         BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
         BlockType *bt = Block_GetType(target);
         bool sameTarget = game->breakProgress > 0.0f && game->breakX == bx && game->breakY == by && game->breakZ == bz;
@@ -328,7 +323,11 @@ void Game_Update(GameState *game) {
             game->breakProgress = 0.0f;
         } else {
             if (!sameTarget) { game->breakX = bx; game->breakY = by; game->breakZ = bz; game->breakProgress = 0.0f; }
-            game->breakProgress += GetFrameTime();
+            ItemStack *held = &game->mainInv[27 + game->hotbarSlot];
+            Item *heldItem = Item_Get(held->id);
+            float multi = heldItem->hardnessMulti;
+            if (multi <= 0.0f) multi = 1.0f;
+            game->breakProgress += GetFrameTime() * multi;
 
             float need = bt->hardness;
             if (game->breakProgress >= need) {

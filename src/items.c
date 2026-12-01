@@ -22,7 +22,7 @@ static const ItemDef itemDefs[ITEM_COUNT] = {
     [ITEM_BLOCK_CRAFTING_TABLE] = { "Crafting Table", "assets/block/crafting_table_top.png", 64, ITEM_TYPE_BLOCK, BLOCK_CRAFTING_TABLE },
     [ITEM_BLOCK_FURNACE] = { "Furnace", "assets/block/furnace_front.png", 64, ITEM_TYPE_BLOCK, BLOCK_FURNACE },
     [ITEM_STICK] = { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, 0 },
-    [ITEM_WOODEN_PICKAXE] = { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, 0 },
+    [ITEM_WOODEN_PICKAXE] = { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
@@ -61,6 +61,8 @@ void Item_InitRegistry(void) {
         registry[i].maxStack = itemDefs[i].maxStack;
         registry[i].type = itemDefs[i].type;
         registry[i].blockId = itemDefs[i].blockId;
+        registry[i].hardnessMulti = itemDefs[i].hardnessMulti;
+        registry[i].onUse = itemDefs[i].onUse;
     }
     itemCount = ITEM_COUNT;
 }
@@ -99,6 +101,11 @@ ItemId Item_ForBlock(uint16_t blockId) {
         if (registry[i].type == ITEM_TYPE_BLOCK && registry[i].blockId == blockId) return i;
     }
     return ITEM_NONE;
+}
+
+bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button, bool holding) {
+    if (item == NULL || item->onUse == NULL) return false;
+    return item->onUse(item, stack, game, button, holding);
 }
 
 void Item_UnloadRegistry(void) {
