@@ -48,10 +48,12 @@ enum {
     ITEM_BLOCK_OAK_LOG,
     ITEM_BLOCK_OAK_LEAVES,
     ITEM_BLOCK_PLANKS_OAK,
+    ITEM_BLOCK_COBBLESTONE,
     ITEM_BLOCK_GLASS,
     ITEM_BLOCK_CRAFTING_TABLE,
     ITEM_BLOCK_FURNACE,
     ITEM_STICK,
+    ITEM_WOODEN_PICKAXE,
     ITEM_COUNT
 };
 
@@ -60,4 +62,5 @@ Item *Item_Get(ItemId id);
 ItemUV Item_GetIconUV(ItemId id);
 ItemId Item_Count(void);
 void Item_UnloadRegistry(void);
+ItemId Item_FromName(const char *name);
 Texture2D Item_GetAtlasTexture(void);

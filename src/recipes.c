@@ -1,65 +1,72 @@
 #include "recipes.h"
+#include "items.h"
+#include "json.h"
 #include <string.h>
+#include <strings.h>
 
 static Recipe recipes[MAX_RECIPES];
 static int recipeCount;
-
-void Recipes_Init(void) {
-    recipeCount = 0;
-    memset(recipes, 0, sizeof(recipes));
-
-    Recipe r = { 0 };
-    r.machine = RECIPE_MACHINE_CRAFTING_TABLE;
-    r.shaped = false;
-
-    r.reqs[0] = (ItemStack){ ITEM_BLOCK_OAK_LOG, 1 };
-    r.result = (ItemStack){ ITEM_BLOCK_PLANKS_OAK, 4 };
-    Recipes_Register(r);
-
-    memset(&r, 0, sizeof(r));
-    r.machine = RECIPE_MACHINE_CRAFTING_TABLE;
-    r.reqs[0] = (ItemStack){ ITEM_BLOCK_PLANKS_OAK, 2 };
-    r.result = (ItemStack){ ITEM_STICK, 4 };
-    Recipes_Register(r);
-
-    memset(&r, 0, sizeof(r));
-    r.machine = RECIPE_MACHINE_CRAFTING_TABLE;
-    r.reqs[0] = (ItemStack){ ITEM_BLOCK_OAK_LEAVES, 1 };
-    r.result = (ItemStack){ ITEM_STICK, 1 };
-    Recipes_Register(r);
-
-    memset(&r, 0, sizeof(r));
-    r.machine = RECIPE_MACHINE_CRAFTING_TABLE;
-    r.reqs[0] = (ItemStack){ ITEM_BLOCK_GRASS, 1 };
-    r.result = (ItemStack){ ITEM_BLOCK_DIRT, 4 };
-    Recipes_Register(r);
-
-    memset(&r, 0, sizeof(r));
-    r.machine = RECIPE_MACHINE_CRAFTING_TABLE;
-    r.shaped = true;
-    r.reqs[0] = (ItemStack){ ITEM_BLOCK_PLANKS_OAK, 1 };
-    r.reqs[3] = (ItemStack){ ITEM_BLOCK_PLANKS_OAK, 1 };
-    r.result = (ItemStack){ ITEM_STICK, 4 };
-    Recipes_Register(r);
-
-    memset(&r, 0, sizeof(r));
-    r.machine = RECIPE_MACHINE_FURNACE;
-    r.reqs[0] = (ItemStack){ ITEM_BLOCK_SAND, 1 };
-    r.result = (ItemStack){ ITEM_BLOCK_GLASS, 1 };
-    Recipes_Register(r);
-}
 
 void Recipes_Register(Recipe recipe) {
     if (recipeCount < MAX_RECIPES) recipes[recipeCount++] = recipe;
 }
 
-int Recipes_Count(void) {
-    return recipeCount;
-}
+int Recipes_Count(void) { return recipeCount; }
 
 const Recipe *Recipes_Get(int index) {
     if (index < 0 || index >= recipeCount) return NULL;
     return &recipes[index];
+}
+
+static RecipeMachine MachineFromName(const char *name) {
+    if (name != NULL && (strcasecmp(name, "furnace") == 0)) return RECIPE_MACHINE_FURNACE;
+    return RECIPE_MACHINE_CRAFTING_TABLE;
+}
+
+static ItemStack SlotFromJson(const Json *j) {
+    ItemStack s = { 0, 0 };
+    if (j == NULL || Json_IsNull(j)) return s;
+    const char *item = Json_Str(Json_Get(j, "item"));
+    if (item == NULL) return s;
+    s.id = Item_FromName(item);
+    s.count = (uint8_t)Json_Num(Json_Get(j, "count"), 1);
+    if (s.count == 0) s.id = 0;
+    return s;
+}
+
+void Recipes_LoadFile(const char *path) {
+    recipeCount = 0;
+    memset(recipes, 0, sizeof(recipes));
+
+    Json *root = Json_ParseFile(path);
+    if (root == NULL) return;
+
+    const Json *arr = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "recipes");
+    int n = Json_Len(arr);
+    for (int i = 0; i < n; i++) {
+        const Json *j = Json_At(arr, i);
+        if (j == NULL) continue;
+
+        Recipe r;
+        memset(&r, 0, sizeof(r));
+        r.machine = MachineFromName(Json_Str(Json_Get(j, "machine")));
+        r.shaped = Json_Bool(Json_Get(j, "shaped"), false);
+
+        const Json *reqs = Json_Get(j, "reqs");
+        int rn = Json_Len(reqs);
+        for (int c = 0; c < 9 && c < rn; c++) r.reqs[c] = SlotFromJson(Json_At(reqs, c));
+
+        r.result = SlotFromJson(Json_Get(j, "result"));
+        Recipes_Register(r);
+    }
+
+    Json_Free(root);
+}
+
+void Recipes_Init(void) {
+    recipeCount = 0;
+    memset(recipes, 0, sizeof(recipes));
+    Recipes_LoadFile("assets/recipes.json");
 }
 
 const Recipe *Recipes_MatchShaped(RecipeMachine machine, const ItemStack grid[9]) {

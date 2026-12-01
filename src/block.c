@@ -20,7 +20,8 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_AIR] = { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, BLOCK_AIR, 0 },
     [BLOCK_GRASS] = { "Grass", { "assets/block/grass_top.png", "assets/block/grass_top.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png" }, true, false, 0.6f, BLOCK_DIRT, 0 },
     [BLOCK_DIRT] = { "Dirt", BLOCK_TEX_ALL("assets/block/dirt.png"), true, false, 0.5f, BLOCK_DIRT, 0 },
-    [BLOCK_STONE] = { "Stone", BLOCK_TEX_ALL("assets/block/stone.png"), true, false, 1.5f, BLOCK_STONE, 0 },
+    [BLOCK_STONE] = { "Stone", BLOCK_TEX_ALL("assets/block/stone.png"), true, false, 1.5f, BLOCK_COBBLESTONE, 0 },
+    [BLOCK_COBBLESTONE] = { "Cobblestone", BLOCK_TEX_ALL("assets/block/cobblestone.png"), true, false, 2.0f, BLOCK_COBBLESTONE, 0 },
     [BLOCK_SAND] = { "Sand", BLOCK_TEX_ALL("assets/block/sand.png"), true, false, 0.5f, BLOCK_SAND, 0 },
     [BLOCK_OAK_LOG] = { "Oak Log", BLOCK_TEX_TB("assets/block/log_oak_top.png", "assets/block/log_oak.png"), true, false, 2.0f, BLOCK_OAK_LOG, 0 },
     [BLOCK_OAK_LEAVES] = { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, BLOCK_OAK_LEAVES, 0 },
@@ -182,10 +183,10 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameSta
     GuiScreen_Init(scr, panelX, panelY, panelW, panelH, "Furnace");
 
     int fx = panelX + pad + 250;
-    int fy = panelY + pad + 50;
+    int fy = panelY + pad - 50;
     Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[0] : NULL, GUI_SLOT_BLOCK, 0, false);
     Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[1] : NULL, GUI_SLOT_BLOCK, 1, false);
-    Gui_AddSlot(scr, (Rectangle){ (float)(fx + slotSize + pad + 30), (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[2] : NULL, GUI_SLOT_OUTPUT, 2, true);
+    Gui_AddSlot(scr, (Rectangle){ (float)(fx + slotSize + pad + 20), (float)(fy + slotSize + pad + 30), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[2] : NULL, GUI_SLOT_OUTPUT, 2, true);
 
     int mainX = panelX + pad;
     int mainY = fy + 3 * (slotSize + pad) + 32;

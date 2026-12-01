@@ -1,0 +1,23 @@
+[
+  { "machine": "crafting_table", "shaped": false, "reqs": [ {"item":"Oak Log","count":1} ], "result": {"item":"Oak Planks","count":4} },
+  { "machine": "crafting_table", "shaped": false, "reqs": [ {"item":"Oak Planks","count":2} ], "result": {"item":"Stick","count":4} },
+  { "machine": "crafting_table", "shaped": false, "reqs": [ {"item":"Oak Leaves","count":1} ], "result": {"item":"Stick","count":1} },
+  { "machine": "crafting_table", "shaped": false, "reqs": [ {"item":"Grass","count":1} ], "result": {"item":"Dirt","count":4} },
+  { "machine": "crafting_table", "shaped": true,
+    "reqs": [ {"item":"Oak Planks","count":1}, null, null, {"item":"Oak Planks","count":1}, null, null, null, null, null ],
+    "result": {"item":"Stick","count":4} },
+  { "machine": "crafting_table", "shaped": true,
+    "reqs": [ null, {"item":"Oak Planks","count":1}, null, null, {"item":"Oak Planks","count":1}, null, null, null, null ],
+    "result": {"item":"Stick","count":4} },
+  { "machine": "crafting_table", "shaped": true,
+    "reqs": [ {"item":"Oak Planks","count":1}, {"item":"Oak Planks","count":1}, null, {"item":"Oak Planks","count":1}, {"item":"Oak Planks","count":1}, null, null, null, null ],
+    "result": {"item":"Crafting Table","count":1} },
+  { "machine": "crafting_table", "shaped": true,
+    "reqs": [ {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, null, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1} ],
+    "result": {"item":"Furnace","count":1} },
+  { "machine": "crafting_table", "shaped": true,
+    "reqs": [ {"item":"Oak Planks","count":1}, {"item":"Oak Planks","count":1}, {"item":"Oak Planks","count":1}, null, {"item":"Stick","count":1}, null, null, {"item":"Stick","count":1}, null ],
+    "result": {"item":"Wooden Pickaxe","count":1} },
+  { "machine": "furnace", "shaped": false, "reqs": [ {"item":"Sand","count":1} ], "result": {"item":"Glass","count":1} },
+  { "machine": "furnace", "shaped": false, "reqs": [ {"item":"Cobblestone","count":1} ], "result": {"item":"Stone","count":1} }
+]

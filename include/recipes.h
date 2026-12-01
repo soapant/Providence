@@ -17,6 +17,7 @@ typedef struct {
 
 void Recipes_Init(void);
 void Recipes_Register(Recipe recipe);
+void Recipes_LoadFile(const char *path);
 int Recipes_Count(void);
 const Recipe *Recipes_Get(int index);
 const Recipe *Recipes_MatchShaped(RecipeMachine machine, const ItemStack grid[9]);
