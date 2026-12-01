@@ -64,9 +64,9 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
     const int pad = 4;
     int mainW = 9 * (slotSize + pad) + pad;
     int panelW = mainW + pad * 2;
-    int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
     int panelX = (game->w - panelW) / 2;
-    int panelY = (game->h - panelH) / 2;
+    int panelY = (game->h - panelW) / 2;
+    int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
     int craftX = panelX + pad;
     int craftY = panelY + pad + 20;
     int mainX = panelX + pad;
@@ -78,6 +78,22 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
     int outY = craftY + (3 * slotSize + 2 * pad) / 2 - slotSize / 2;
     Gui_AddSlot(screen, (Rectangle){ (float)outX, (float)outY, (float)slotSize, (float)slotSize }, NULL, GUI_SLOT_CRAFT_OUTPUT, 0, true);
     Gui_AppendInventory(screen, game->mainInv, 36, mainX, mainY, slotSize, pad);
+}
+
+static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
+    const int slotSize = 64;
+    const int pad = 4;
+    int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
+    int x = game->w - width;
+    int y = 0;
+    int gridY = pad + 20;
+    int height = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad + 22 + pad + 16;
+
+    GuiScreen_Init(screen, x, y, width, height, "Items");
+    strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
+    screen->search[sizeof(screen->search) - 1] = 0;
+    screen->searchActive = game->guiSearchActive;
+    Gui_AddItemListPanel(screen, x + pad, y + pad + 20, slotSize, pad);
 }
 
 void Game_Update(GameState *game) {
@@ -206,8 +222,17 @@ void Game_Update(GameState *game) {
             screen = &tmp;
         }
 
+        GuiScreen right;
+        BuildItemListScreen(game, &right);
+
         int hovered = -1;
+        GuiScreen *slScreen = screen;
         GuiSlot *sl = Gui_HitTest(screen, m, &hovered);
+        if (sl == NULL) { sl = Gui_HitTest(&right, m, &hovered); slScreen = &right; }
+
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+            game->guiSearchActive = CheckCollisionPointRec(m, right.searchRect);
+        }
 
         if (sl != NULL) {
             if (sl->bind == GUI_SLOT_CRAFT_OUTPUT) {
@@ -227,33 +252,32 @@ void Game_Update(GameState *game) {
                         game->cursorStack.count += res.count;
                     }
                 }
-            } else if (sl->stack != NULL) {
-                if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !sl->takeOnly) {
-                    GuiSlot_Click(sl, &game->cursorStack);
-                } else if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && sl->takeOnly) {
-                    GuiSlot_Click(sl, &game->cursorStack);
+            } else if (sl->stack != NULL || sl->bind == GUI_SLOT_ITEM_LIST) {
+                if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+                    GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen);
                 } else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && !sl->takeOnly) {
-                    ItemStack *slot = sl->stack;
-                    if (game->cursorStack.count == 0 && slot->count > 0) {
-                        uint8_t half = (slot->count + 1) / 2;
-                        game->cursorStack.id = slot->id;
-                        game->cursorStack.count = half;
-                        slot->count -= half;
-                        if (slot->count == 0) slot->id = 0;
-                    } else if (game->cursorStack.count > 0 && (slot->count == 0 || slot->id == game->cursorStack.id)) {
-                        if (slot->count == 0) { slot->id = game->cursorStack.id; slot->count = 0; }
-                        int maxs = Item_Get(game->cursorStack.id)->maxStack;
-                        if (slot->count < maxs) {
-                            slot->count++;
-                            game->cursorStack.count--;
-                            if (game->cursorStack.count == 0) game->cursorStack.id = 0;
-                        }
-                    }
+                    GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
                 }
             }
         }
 
         if (!game->guiOpen) GuiScreen_Free(&tmp);
+        GuiScreen_Free(&right);
+
+        if (game->guiSearchActive) {
+            int ch;
+            while ((ch = GetCharPressed()) != 0) {
+                if (ch >= 32 && ch < 127) {
+                    int len = (int)strlen(game->guiSearch);
+                    if (len < (int)sizeof(game->guiSearch) - 1) { game->guiSearch[len] = (char)ch; game->guiSearch[len+1] = 0; }
+                }
+            }
+            if (IsKeyPressedRepeat(KEY_BACKSPACE)) {
+                int len = (int)strlen(game->guiSearch);
+                if (len > 0) game->guiSearch[len-1] = 0;
+            }
+        }
+        if (IsKeyPressed(KEY_TAB)) game->guiSearchActive = !game->guiSearchActive;
         if (IsKeyPressed(KEY_ESCAPE)) { game->invOpen = false; DisableCursor(); }
     }
 
@@ -376,7 +400,11 @@ void Game_DrawInventory(GameState *game) {
         screen = &tmp;
     }
 
+    GuiScreen right;
+    BuildItemListScreen(game, &right);
+
     GuiScreen_Draw(screen, &game->cursorStack);
+    GuiScreen_Draw(&right, NULL);
 
     if (screen->slotCount > 0 && !game->guiOpen) {
         for (int i = 0; i < screen->slotCount; i++) {
@@ -394,6 +422,7 @@ void Game_DrawInventory(GameState *game) {
     }
 
     if (!game->guiOpen) GuiScreen_Free(&tmp);
+    GuiScreen_Free(&right);
     DrawText("E or ESC to close", 24, game->h - 30, 16, WHITE);
 }
 

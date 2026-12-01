@@ -31,6 +31,8 @@ typedef struct GameState {
     bool guiOpen;
     int guiBlockX, guiBlockY, guiBlockZ;
     GuiScreen gui;
+    char guiSearch[64];
+    bool guiSearchActive;
     ItemStack mainInv[36];
     ItemStack craftInv[9];
     ItemStack cursorStack;

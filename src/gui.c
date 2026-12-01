@@ -2,6 +2,8 @@
 #include "block.h"
 #include "deps/raymath.h"
 #include <string.h>
+#include <strings.h>
+#include <ctype.h>
 #include <stdlib.h>
 
 #define SLOT_SIZE 64
@@ -30,6 +32,7 @@ int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, i
     }
     GuiSlot *s = &screen->slots[screen->slotCount];
     s->rect = rect; s->stack = stack; s->bind = bind; s->index = index; s->takeOnly = takeOnly;
+    s->user = NULL; s->onHover = NULL; s->onClick = NULL;
     return screen->slotCount++;
 }
 
@@ -61,6 +64,59 @@ int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
     return first;
 }
 
+
+int Gui_AddItemListPanel(GuiScreen *screen, int x, int y, int slotSize, int pad) {
+    screen->itemListCount = 0;
+
+    char needle[64];
+    int sl = 0;
+    for (const char *p = screen->search; *p && sl < (int)sizeof(needle) - 1; p++) needle[sl++] = (char)tolower((unsigned char)*p);
+    needle[sl] = 0;
+
+    int n = Item_Count();
+    for (int i = 1; i < n; i++) {
+        Item *it = Item_Get((ItemId)i);
+        if (it->type == ITEM_TYPE_NONE) continue;
+        if (it->name == NULL || it->name[0] == 0) continue;
+        if (needle[0]) {
+            char hay[64]; int hl = 0;
+            for (const char *p = it->name; *p && hl < (int)sizeof(hay) - 1; p++) hay[hl++] = (char)tolower((unsigned char)*p);
+            hay[hl] = 0;
+            if (strstr(hay, needle) == NULL) continue;
+        }
+        if (screen->itemListCount >= ITEM_LIST_MAX) break;
+        screen->itemList[screen->itemListCount++] = (ItemStack){ (ItemId)i, 1 };
+    }
+
+    int maxScroll = screen->itemListCount > ITEM_LIST_COLS * ITEM_LIST_ROWS
+        ? (screen->itemListCount - ITEM_LIST_COLS * ITEM_LIST_ROWS + ITEM_LIST_COLS - 1) / ITEM_LIST_COLS : 0;
+    if (screen->itemListScroll < 0) screen->itemListScroll = 0;
+    if (screen->itemListScroll > maxScroll) screen->itemListScroll = maxScroll;
+
+    int first = -1;
+    int start = screen->itemListScroll * ITEM_LIST_COLS;
+    int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+    for (int v = 0; v < visible; v++) {
+        int idx = start + v;
+        int r = v / ITEM_LIST_COLS;
+        int c = v % ITEM_LIST_COLS;
+        ItemStack *st = (idx < screen->itemListCount) ? &screen->itemList[idx] : NULL;
+        int sx = x + c * (slotSize + pad);
+        int sy = y + r * (slotSize + pad);
+        int idx2 = Gui_AddSlot(screen, (Rectangle){ (float)sx, (float)sy, (float)slotSize, (float)slotSize }, st, GUI_SLOT_ITEM_LIST, idx, false);
+        if (first < 0) first = idx2;
+    }
+
+    int gridY = y;
+    int boxX = screen->panelX + pad;
+    int boxY = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad;
+    int boxW = screen->panelW - 2 * pad;
+    int boxH = 22;
+    screen->searchRect = (Rectangle){ (float)boxX, (float)boxY, (float)boxW, (float)boxH };
+    screen->showSearch = true;
+    return first;
+}
+
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
     for (int i = 0; i < screen->slotCount; i++) {
         if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) { if (outIndex) *outIndex = i; return &screen->slots[i]; }
@@ -70,9 +126,33 @@ GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
 
 static int MaxStack(ItemId id) { return Item_Get(id)->maxStack; }
 
-void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor) {
-    if (slot == NULL || slot->stack == NULL) return;
+void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *screen) {
+    if (slot == NULL) return;
+    if (slot->onClick != NULL) slot->onClick(slot, button, screen, slot->user);
+    if (slot->stack == NULL) return;
     ItemStack *slotStack = slot->stack;
+
+    if (slot->bind == GUI_SLOT_ITEM_LIST) {
+        if (slotStack->count <= 0) return;
+        int maxs = MaxStack(slotStack->id);
+        if (button == GUI_MOUSE_RIGHT) {
+            if (cursor->count == 0 || cursor->id == slotStack->id) {
+                if (cursor->id == 0) cursor->id = slotStack->id;
+                if (cursor->count < maxs) cursor->count++;
+            }
+        } else {
+            if (cursor->id == slotStack->id && cursor->count < maxs) {
+                int room = maxs - cursor->count;
+                int add = room < 1 ? room : 1;
+                cursor->count += add;
+            } else if (cursor->count == 0) {
+                cursor->id = slotStack->id; cursor->count = 1;
+            } else {
+                cursor->id = slotStack->id; cursor->count = 1;
+            }
+        }
+        return;
+    }
 
     if (slot->takeOnly) {
         if (slot->bind == GUI_SLOT_OUTPUT) {
@@ -82,6 +162,24 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor) {
             } else if (cursor->id == slotStack->id && cursor->count + slotStack->count <= MaxStack(slotStack->id)) {
                 cursor->count += slotStack->count;
                 slotStack->id = 0; slotStack->count = 0;
+            }
+        }
+        return;
+    }
+
+    if (button == GUI_MOUSE_RIGHT) {
+        if (cursor->count == 0 && slotStack->count > 0) {
+            uint8_t half = (uint8_t)((slotStack->count + 1) / 2);
+            cursor->id = slotStack->id; cursor->count = half;
+            slotStack->count = (uint8_t)(slotStack->count - half);
+            if (slotStack->count == 0) slotStack->id = 0;
+        } else if (cursor->count > 0 && (slotStack->count == 0 || slotStack->id == cursor->id)) {
+            int maxs = MaxStack(cursor->id);
+            if (slotStack->count == 0) { slotStack->id = cursor->id; slotStack->count = 0; }
+            if (slotStack->count < maxs) {
+                slotStack->count++;
+                cursor->count = (uint8_t)(cursor->count - 1);
+                if (cursor->count == 0) cursor->id = 0;
             }
         }
         return;
@@ -97,8 +195,8 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor) {
         int maxs = MaxStack(slotStack->id);
         int space = maxs - slotStack->count;
         int move = cursor->count < space ? cursor->count : space;
-        slotStack->count += move;
-        cursor->count -= move;
+        slotStack->count = (uint8_t)(slotStack->count + move);
+        cursor->count = (uint8_t)(cursor->count - move);
         if (cursor->count == 0) cursor->id = 0;
     } else {
         ItemStack tmp = *slotStack;
@@ -192,20 +290,34 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     DrawRectangle(screen->panelX, screen->panelY, screen->panelW, screen->panelH, (Color){0,0,0,150});
     if (screen->title[0]) DrawText(screen->title, screen->panelX + 8, screen->panelY + 6, 16, WHITE);
 
+    Vector2 mouse = GetMousePosition();
+
     for (int i = 0; i < screen->slotCount; i++) {
         GuiSlot *s = &screen->slots[i];
         int x = (int)s->rect.x, y = (int)s->rect.y, w = (int)s->rect.width, h = (int)s->rect.height;
-        Color bg = (s->bind == GUI_SLOT_OUTPUT || s->bind == GUI_SLOT_CRAFT_OUTPUT || s->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE) ? (Color){60,70,60,220} : (Color){40,40,40,200};
+        bool hot = CheckCollisionPointRec(mouse, s->rect);
+        Color bg;
+        if (s->bind == GUI_SLOT_OUTPUT || s->bind == GUI_SLOT_CRAFT_OUTPUT || s->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE) bg = (Color){60,70,60,220};
+        else bg = (Color){40,40,40,200};
         DrawRectangle(x, y, w, h, bg);
-        DrawRectangleLines(x, y, w, h, LIGHTGRAY);
+        DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
         if (s->stack != NULL && s->stack->count > 0) {
             DrawStackIcon(s->stack, (float)x + 4, (float)y + 4, (float)(w - 8));
             if (s->stack->count > 1) DrawText(TextFormat("%d", s->stack->count), x + w - 18, y + h - 16, 14, WHITE);
         }
+        if (hot && s->onHover != NULL) s->onHover(s, screen, s->user);
+    }
+
+    if (screen->showSearch) {
+        Rectangle sr = screen->searchRect;
+        int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width, boxH = (int)sr.height;
+        DrawRectangle(boxX, boxY, boxW, boxH, (Color){20,20,20,220});
+        DrawRectangleLines(boxX, boxY, boxW, boxH, screen->searchActive ? YELLOW : LIGHTGRAY);
+        DrawText(screen->search[0] ? screen->search : "search...", boxX + 4, boxY + 4, 16, screen->search[0] ? WHITE : GRAY);
     }
 
     if (cursor != NULL && cursor->count > 0) {
-        Vector2 m = GetMousePosition();
+        Vector2 m = mouse;
         DrawStackIcon(cursor, m.x + 8, m.y + 8, (float)(SLOT_SIZE - 8));
         if (cursor->count > 1) DrawText(TextFormat("%d", cursor->count), (int)m.x + SLOT_SIZE - 10, (int)m.y + SLOT_SIZE, 14, WHITE);
     }
