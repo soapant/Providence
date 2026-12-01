@@ -29,6 +29,11 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_GLASS] = { "Glass", BLOCK_TEX_ALL("assets/block/glass.png"), true, true, 0.3f, BLOCK_GLASS, 0 },
     [BLOCK_CRAFTING_TABLE] = { "Crafting Table", BLOCK_TEX_TB("assets/block/crafting_table_top.png", "assets/block/crafting_table_side.png"), true, false, 2.0f, BLOCK_CRAFTING_TABLE, 0, NULL, 0, false, NULL, NULL, false, CraftingTableInteract },
     [BLOCK_FURNACE] = { "Furnace", BLOCK_TEX_TB("assets/block/furnace_top.png", "assets/block/furnace_side.png"), true, false, 3.5f, BLOCK_FURNACE, 0, FurnaceTick, 1, true, NULL, NULL, false, FurnaceInteract },
+    [BLOCK_COAL_ORE] = { "Coal Ore", BLOCK_TEX_ALL("assets/block/coal_ore.png"), true, false, 1.5f, BLOCK_COAL_ORE, 0 },
+    [BLOCK_IRON_ORE] = { "Iron Ore", BLOCK_TEX_ALL("assets/block/iron_ore.png"), true, false, 3.0f, BLOCK_IRON_ORE, 0 },
+    [BLOCK_GOLD_ORE] = { "Gold Ore", BLOCK_TEX_ALL("assets/block/gold_ore.png"), true, false, 3.0f, BLOCK_GOLD_ORE, 0 },
+    [BLOCK_DIAMOND_ORE] = { "Diamond Ore", BLOCK_TEX_ALL("assets/block/diamond_ore.png"), true, false, 3.0f, BLOCK_DIAMOND_ORE, 0 },
+    [BLOCK_REDSTONE_ORE] = { "Redstone Ore", BLOCK_TEX_ALL("assets/block/redstone_ore.png"), true, false, 3.0f, BLOCK_REDSTONE_ORE, 0 },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {

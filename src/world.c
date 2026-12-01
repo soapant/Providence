@@ -202,9 +202,14 @@ static int DirtDepth(int x, int z) {
     return 3 + (int)(Hash01(x, 7777, z) * 3.0f);
 }
 
-static bool IsCave(int x, int y, int z) {
-    float c = ValueNoise3((float)x * 0.11f + 500.0f, (float)y * 0.22f + 500.0f, (float)z * 0.11f + 500.0f);
-    return c > 0.82f;
+static bool IsCave(int x, int y, int z, int surface) {
+    float fx = (float)x * 0.08f + 500.0f;
+    float fy = (float)y * 0.12f + 500.0f;
+    float fz = (float)z * 0.08f + 500.0f;
+    float a = ValueNoise3(fx, fy, fz);
+    float b = ValueNoise3(fx + 137.0f, fy + 91.0f, fz + 53.0f);
+    float t = (y >= surface - 2) ? 0.60f : 0.66f;
+    return a > t && b > t;
 }
 
 static void QueueJob(WorldStream *stream, int type, int cx, int cz) {
@@ -709,12 +714,20 @@ static void GenerateTerrainInto(Chunk *chunk) {
             int dirt = DirtDepth(gx, gz);
 
             for (int y = WORLD_HEIGHT_BASE; y <= surface; y++) {
-                if (IsCave(gx, y, gz)) continue;
+                if (IsCave(gx, y, gz, surface)) continue;
 
                 BlockId id;
                 if (y == surface) id = BLOCK_GRASS;
                 else if (y > surface - dirt) id = BLOCK_DIRT;
                 else id = BLOCK_STONE;
+
+                if (id == BLOCK_STONE) {
+                    if (Hash01(gx + 404, y + 404, gz) < 0.004f) id = BLOCK_DIAMOND_ORE;
+                    else if (Hash01(gx, y + 202, gz) < 0.008f) id = BLOCK_GOLD_ORE;
+                    else if (Hash01(gx, y + 202, gz + 303) < 0.015f) id = BLOCK_IRON_ORE;
+                    else if (Hash01(gx + 101, y, gz) < 0.020f) id = BLOCK_COAL_ORE;
+                    else if (Hash01(gx + 505, y, gz + 505) < 0.012f) id = BLOCK_REDSTONE_ORE;
+                }
 
                 chunk->blocks[x][y - WORLD_HEIGHT_BASE][z] = id;
             }

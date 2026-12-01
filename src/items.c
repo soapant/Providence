@@ -23,6 +23,11 @@ static const ItemDef itemDefs[ITEM_COUNT] = {
     [ITEM_BLOCK_FURNACE] = { "Furnace", "assets/block/furnace_front.png", 64, ITEM_TYPE_BLOCK, BLOCK_FURNACE },
     [ITEM_STICK] = { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, 0 },
     [ITEM_WOODEN_PICKAXE] = { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL },
+    [ITEM_BLOCK_COAL_ORE] = { "Coal Ore", "assets/block/coal_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_COAL_ORE },
+    [ITEM_BLOCK_IRON_ORE] = { "Iron Ore", "assets/block/iron_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_IRON_ORE },
+    [ITEM_BLOCK_GOLD_ORE] = { "Gold Ore", "assets/block/gold_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_GOLD_ORE },
+    [ITEM_BLOCK_DIAMOND_ORE] = { "Diamond Ore", "assets/block/diamond_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_DIAMOND_ORE },
+    [ITEM_BLOCK_REDSTONE_ORE] = { "Redstone Ore", "assets/block/redstone_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_REDSTONE_ORE },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
