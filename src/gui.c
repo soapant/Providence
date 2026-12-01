@@ -318,7 +318,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
 
     if (cursor != NULL && cursor->count > 0) {
         Vector2 m = mouse;
-        DrawStackIcon(cursor, m.x + 8, m.y + 8, (float)(SLOT_SIZE - 8));
+        DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(SLOT_SIZE - 8));
         if (cursor->count > 1) DrawText(TextFormat("%d", cursor->count), (int)m.x + SLOT_SIZE - 10, (int)m.y + SLOT_SIZE, 14, WHITE);
     }
 }
