@@ -69,6 +69,7 @@ int  Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x
 int  Gui_AddItemListPanel(GuiScreen *screen, int x, int y, int slotSize, int pad);
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex);
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *screen);
+void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip, int bindFilter);
 void DrawStackIcon(const ItemStack *st, float x, float y, float size);
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor);
 Model Drop_GetCubeModel(BlockId bid);

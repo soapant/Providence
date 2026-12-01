@@ -205,6 +205,35 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
     }
 }
 
+void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip, int bindFilter) {
+    if (src == NULL || src->count == 0 || slots == NULL) return;
+    int maxs = MaxStack(src->id);
+    for (int i = 0; i < n; i++) {
+        GuiSlot *d = &slots[i];
+        if (d == skip || d->stack == NULL || d->takeOnly) continue;
+        if (bindFilter >= 0 && d->bind != bindFilter) continue;
+        if (d->bind == GUI_SLOT_ITEM_LIST || d->bind == GUI_SLOT_CRAFT_OUTPUT || d->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE || d->bind == GUI_SLOT_OUTPUT) continue;
+        if (d->stack->count > 0 && d->stack->id == src->id && d->stack->count < maxs) {
+            int move = maxs - d->stack->count < src->count ? maxs - d->stack->count : src->count;
+            d->stack->count = (uint8_t)(d->stack->count + move);
+            src->count = (uint8_t)(src->count - move);
+            if (src->count == 0) { src->id = 0; return; }
+        }
+    }
+    for (int i = 0; i < n; i++) {
+        GuiSlot *d = &slots[i];
+        if (d == skip || d->stack == NULL || d->takeOnly) continue;
+        if (bindFilter >= 0 && d->bind != bindFilter) continue;
+        if (d->bind == GUI_SLOT_ITEM_LIST || d->bind == GUI_SLOT_CRAFT_OUTPUT || d->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE || d->bind == GUI_SLOT_OUTPUT) continue;
+        if (d->stack->count == 0) {
+            d->stack->id = src->id;
+            d->stack->count = src->count;
+            src->id = 0; src->count = 0;
+            return;
+        }
+    }
+}
+
 Model Drop_GetCubeModel(BlockId bid) {
     static Model models[MAX_BLOCK_TYPES];
     static bool loaded[MAX_BLOCK_TYPES];

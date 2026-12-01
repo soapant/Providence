@@ -101,6 +101,69 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     Gui_AddItemListPanel(screen, x + pad, y + pad + 20, slotSize, pad);
 }
 
+static int ItemMaxStack(ItemId id) { return Item_Get(id)->maxStack; }
+
+static bool CanAddToInventory(const ItemStack *inv, int n, ItemId id, int count) {
+    int room = 0, maxs = ItemMaxStack(id);
+    for (int i = 0; i < n; i++) {
+        if (inv[i].count == 0) room += maxs;
+        else if (inv[i].id == id && inv[i].count < maxs) room += maxs - inv[i].count;
+        if (room >= count) return true;
+    }
+    return room >= count;
+}
+
+static bool AddToInventory(ItemStack *inv, int n, ItemId id, int count) {
+    int maxs = ItemMaxStack(id);
+    for (int i = 0; i < n; i++) {
+        if (inv[i].id == id && inv[i].count < maxs) {
+            int move = maxs - inv[i].count < count ? maxs - inv[i].count : count;
+            inv[i].count = (uint8_t)(inv[i].count + move); count -= move;
+            if (count == 0) return true;
+        }
+    }
+    for (int i = 0; i < n && count > 0; i++) {
+        if (inv[i].count == 0) {
+            int place = maxs < count ? maxs : count;
+            inv[i].id = id; inv[i].count = (uint8_t)place; count -= place;
+        }
+    }
+    return count == 0;
+}
+
+static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
+    if (src == NULL || src->count == 0) return;
+    int maxs = ItemMaxStack(src->id);
+    for (int i = 0; i < n; i++) {
+        if (&dst[i] == src || dst[i].count == 0 || dst[i].id != src->id || dst[i].count >= maxs) continue;
+        int move = maxs - dst[i].count < src->count ? maxs - dst[i].count : src->count;
+        dst[i].count = (uint8_t)(dst[i].count + move); src->count = (uint8_t)(src->count - move);
+        if (src->count == 0) { src->id = 0; return; }
+    }
+    for (int i = 0; i < n; i++) {
+        if (&dst[i] == src || dst[i].count != 0) continue;
+        dst[i].id = src->id; dst[i].count = src->count; src->id = 0; src->count = 0; return;
+    }
+}
+
+static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
+    ItemStack *ss = sl->stack;
+    if (ss == NULL || ss->count == 0) return;
+
+    if (sl->bind == GUI_SLOT_SHARED) {
+        int idx = sl->index;
+        if (game->guiOpen) {
+            Gui_MoveStackInto(ss, screen->slots, screen->slotCount, sl, GUI_SLOT_BLOCK);
+            if (ss->count == 0) return;
+        }
+        if (idx >= 27) MoveRaw(ss, game->mainInv, 27);
+        else MoveRaw(ss, game->mainInv + 27, 9);
+        return;
+    }
+
+    MoveRaw(ss, game->mainInv, 36);
+}
+
 void Game_Update(GameState *game) {
     if (IsKeyPressed(KEY_E)) {
         game->invOpen = !game->invOpen;
@@ -240,19 +303,32 @@ void Game_Update(GameState *game) {
             game->guiSearchActive = hasRight && CheckCollisionPointRec(m, right.searchRect);
         }
 
+        bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+
         if (sl != NULL) {
             if (sl->bind == GUI_SLOT_CRAFT_OUTPUT) {
                 const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv);
                 if (r != NULL && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-                    ItemStack res = r->result;
-                    bool canTake = (game->cursorStack.count == 0) ||
-                        (game->cursorStack.id == res.id && game->cursorStack.count + res.count <= Item_Get(res.id)->maxStack);
-                    if (canTake) {
-                        Recipes_Consume(r, game->craftInv);
-                        if (game->cursorStack.id == 0) game->cursorStack.id = res.id;
-                        game->cursorStack.count += res.count;
+                    if (shift) {
+                        while ((r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv)) != NULL) {
+                            ItemStack res = r->result;
+                            if (!CanAddToInventory(game->mainInv, 36, res.id, res.count)) break;
+                            Recipes_Consume(r, game->craftInv);
+                            AddToInventory(game->mainInv, 36, res.id, res.count);
+                        }
+                    } else {
+                        ItemStack res = r->result;
+                        bool canTake = (game->cursorStack.count == 0) ||
+                            (game->cursorStack.id == res.id && game->cursorStack.count + res.count <= Item_Get(res.id)->maxStack);
+                        if (canTake) {
+                            Recipes_Consume(r, game->craftInv);
+                            if (game->cursorStack.id == 0) game->cursorStack.id = res.id;
+                            game->cursorStack.count += res.count;
+                        }
                     }
                 }
+            } else if (shift && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && sl->bind != GUI_SLOT_ITEM_LIST && sl->stack != NULL && sl->stack->count > 0) {
+                QuickMove(game, sl, screen);
             } else if (sl->stack != NULL || sl->bind == GUI_SLOT_ITEM_LIST) {
                 if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
                     GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen);
