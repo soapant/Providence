@@ -16,7 +16,6 @@
 static bool IsSolidCell(World *world, int x, int y, int z) {
     if (y < WORLD_HEIGHT_BASE) return true;
     BlockId b = (BlockId)World_GetBlock(world, x, y, z);
-    if (b == BLOCK_WATER) return false;
     return b != 0;
 }
 

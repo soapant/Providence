@@ -433,6 +433,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
     bool prevScheduling = world->schedulingEnabled;
     world->schedulingEnabled = false;
     for (uint32_t i = 0; i < editCount; i++) {
+        if (edits[i].id >= BLOCK_COUNT) continue;
         World_SetBlock(world, edits[i].x, edits[i].y, edits[i].z, edits[i].id);
     }
     world->schedulingEnabled = prevScheduling;
@@ -572,13 +573,12 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
 
                 int gx = chunkBaseX + x;
                 int gz = chunkBaseZ + z;
-                bool isWater = (blockId == BLOCK_WATER);
-                bool faceTop    = (iy == WORLD_HEIGHT - 1) || (BlockAtRel(nb, x, iy + 1, z) == 0) || isWater;
-                bool faceBottom = (y != WORLD_HEIGHT_BASE) && ((BlockAtRel(nb, x, iy - 1, z) == 0) || isWater);
-                bool faceLeft   = (BlockAtRel(nb, x - 1, iy, z) == 0) || isWater;
-                bool faceRight  = (BlockAtRel(nb, x + 1, iy, z) == 0) || isWater;
-                bool faceFront  = (BlockAtRel(nb, x, iy, z + 1) == 0) || isWater;
-                bool faceBack   = (BlockAtRel(nb, x, iy, z - 1) == 0) || isWater;
+                bool faceTop    = (iy == WORLD_HEIGHT - 1) || (BlockAtRel(nb, x, iy + 1, z) == 0);
+                bool faceBottom = (y != WORLD_HEIGHT_BASE) && (BlockAtRel(nb, x, iy - 1, z) == 0);
+                bool faceLeft   = BlockAtRel(nb, x - 1, iy, z) == 0;
+                bool faceRight  = BlockAtRel(nb, x + 1, iy, z) == 0;
+                bool faceFront  = BlockAtRel(nb, x, iy, z + 1) == 0;
+                bool faceBack   = BlockAtRel(nb, x, iy, z - 1) == 0;
 
                 int tint = 255;
                 if (chunk->tint != NULL) tint = chunk->tint[((x * WORLD_HEIGHT) + iy) * CHUNK_SIZE + z];

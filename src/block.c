@@ -18,7 +18,6 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_OAK_LOG] = { "Oak Log", BLOCK_TEX_TB("assets/block/log_oak_top.png", "assets/block/log_oak.png"), true, false, 2.0f, BLOCK_OAK_LOG, 0 },
     [BLOCK_OAK_LEAVES] = { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, BLOCK_OAK_LEAVES, 0 },
     [BLOCK_PLANKS_OAK] = { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, BLOCK_PLANKS_OAK, 0 },
-    [BLOCK_WATER] = { "Water", BLOCK_TEX_ALL("assets/block/water_still.png"), false, true, 0.0f, BLOCK_WATER, 0, false, 1, true },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
