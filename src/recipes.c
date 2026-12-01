@@ -112,7 +112,7 @@ const Recipe *Recipes_MatchShapeless(RecipeMachine machine, const ItemStack grid
             for (int g = 0; g < 9; g++) {
                 if (grid[g].id == r->reqs[j].id) have += grid[g].count;
             }
-            if (have != need) { ok = false; break; }
+            if (have < need) { ok = false; break; }
         }
         if (ok) return r;
     }
