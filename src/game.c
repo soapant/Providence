@@ -14,6 +14,11 @@
 static float lastSaveTime = 0.0f;
 static uint64_t lastSavedEdits = 0;
 
+static Shader fogShader;
+static int fogLocViewPos;
+static int fogLocFogStart;
+static int fogLocFogEnd;
+
 static void Game_Autosave(GameState *game) {
     World_Save(&game->world, game->player.camera.position,
                game->player.yaw, game->player.pitch, SAVE_PATH);
@@ -24,6 +29,12 @@ static void Game_Autosave(GameState *game) {
 void Game_Init(GameState *game) {
     InitWindow(WIDTH, HEIGHT, "VoxelGame");
     SetExitKey(KEY_NULL);
+    fogShader = LoadShader("assets/shaders/fog.vs", "assets/shaders/fog.fs");
+    fogLocViewPos = GetShaderLocation(fogShader, "viewPos");
+    fogLocFogStart = GetShaderLocation(fogShader, "fogStart");
+    fogLocFogEnd = GetShaderLocation(fogShader, "fogEnd");
+    Vector4 fogColor = { 0.78f, 0.78f, 0.78f, 1.0f };
+    SetShaderValue(fogShader, GetShaderLocation(fogShader, "fogColor"), &fogColor, SHADER_UNIFORM_VEC4);
     Block_InitRegistry();
     Item_InitRegistry();
     Recipes_Init();
@@ -367,7 +378,15 @@ void Game_DrawCursor(GameState *game) {
 
 void Game_Draw3D(GameState *game) {
     ClearBackground((Color){0, 150, 200, 255});
-    World_Draw(&game->world, game->player.camera);
+
+    float fogEnd = (float)(game->world.render_distance * CHUNK_SIZE);
+    float fogStart = fogEnd - (float)CHUNK_SIZE;
+    Vector3 camPos = game->player.camera.position;
+    SetShaderValue(fogShader, fogLocViewPos, &camPos, SHADER_UNIFORM_VEC3);
+    SetShaderValue(fogShader, fogLocFogStart, &fogStart, SHADER_UNIFORM_FLOAT);
+    SetShaderValue(fogShader, fogLocFogEnd, &fogEnd, SHADER_UNIFORM_FLOAT);
+
+    World_Draw(&game->world, game->player.camera, fogShader);
 
     if (game->hasTarget) {
         Vector3 center = Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
@@ -465,6 +484,7 @@ void Game_Draw2D(GameState *game) {
 }
 
 void Game_Shutdown(GameState *game) {
+    UnloadShader(fogShader);
     GuiScreen_Free(&game->gui);
     Game_Autosave(game);
     World_Unload(&game->world);

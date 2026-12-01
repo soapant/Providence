@@ -84,7 +84,7 @@ typedef struct World {
 
 void World_Init(World *world);
 void World_Update(World *world, Vector3 playerPos);
-void World_Draw(World *world, Camera3D camera);
+void World_Draw(World *world, Camera3D camera, Shader shader);
 int World_GetBlock(World *world, int x, int y, int z);
 void World_SetBlock(World *world, int x, int y, int z, BlockId id);
 bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const char *path);

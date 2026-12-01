@@ -1444,7 +1444,7 @@ void World_Update(World *world, Vector3 playerPos) {
     World_AdvanceTicks(world, GetFrameTime());
 }
 
-void World_Draw(World *world, Camera3D camera) {
+void World_Draw(World *world, Camera3D camera, Shader shader) {
     WORLD_LOCK(world);
     if (world->drawCap < world->capacity) {
         Chunk **drawList = realloc(world->drawList, (size_t)world->capacity * sizeof(Chunk *));
@@ -1502,6 +1502,10 @@ void World_Draw(World *world, Camera3D camera) {
         }
 
         if (visible) {
+            if (shader.id != 0) {
+                for (int m = 0; m < chunk->model.materialCount; m++)
+                    chunk->model.materials[m].shader = shader;
+            }
             DrawModel(chunk->model, (Vector3){0, 0, 0}, 1.0f, WHITE);
         }
     }
