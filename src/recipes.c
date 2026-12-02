@@ -74,9 +74,6 @@ void Machines_Init(void) {
     CopyMachineName(crafting.name, sizeof(crafting.name), "Crafting Table");
     crafting.inputSlots = 9;
     crafting.outputSlots = 1;
-    crafting.fuelSlot = -1;
-    crafting.time = 0;
-    crafting.manual = true;
     Machine_Register(crafting);
 }
 

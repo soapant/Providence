@@ -114,6 +114,5 @@ REGISTER_MACHINE(furnace,
         .name = "Furnace",
         .inputSlots = 1,
         .outputSlots = 1,
-        .manual = false,
     })
 );

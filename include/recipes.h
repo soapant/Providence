@@ -21,10 +21,6 @@ typedef struct {
     char name[RECIPE_MACHINE_NAME_MAX];
     int inputSlots;
     int outputSlots;
-    int fuelSlot;
-    const char *fuelTag;
-    unsigned int time;
-    bool manual;
 } MachineDef;
 
 #define MAX_MACHINES 128

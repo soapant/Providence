@@ -147,66 +147,6 @@ void Block_UnloadRegistry(void) {
 
 
 
-void MachineTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime) {
-    (void)tickTime;
-    BlockType *bt = Block_GetType(id);
-    const char *machineId = bt->machine != NULL ? bt->machine : "";
-    const MachineDef *m = Machine_Find(machineId);
-
-    int inputSlots = m != NULL ? m->inputSlots : 1;
-    int outputSlots = m != NULL ? m->outputSlots : 1;
-    bool hasFuel = m != NULL ? m->fuelSlot >= 0 : false;
-    unsigned int defTime = m != NULL && m->time > 0 ? m->time : 40;
-    int fuelSlot = hasFuel ? inputSlots : -1;
-    int outBase = inputSlots + (hasFuel ? 1 : 0);
-    int totalSlots = outBase + outputSlots;
-
-    BlockState *st = World_GetBlockState(w, x, y, z);
-    if (st == NULL) return;
-    while (st->slotCount < totalSlots) BlockState_AddSlot(st, 0, 0);
-
-    ItemStack grid[9] = {0};
-    for (int i = 0; i < inputSlots && i < 9; i++) grid[i] = st->slots[i];
-    const Recipe *r = Recipes_Match(machineId, grid);
-
-    bool fuelOk = !hasFuel || (fuelSlot >= 0 && st->slots[fuelSlot].count > 0 &&
-        (m == NULL || m->fuelTag == NULL || Item_HasTag(st->slots[fuelSlot].id, m->fuelTag)));
-
-    bool canOutput = false;
-    if (r != NULL) {
-        for (int o = 0; o < outputSlots; o++) {
-            ItemStack *out = &st->slots[outBase + o];
-            int maxs = Item_Get(r->result.id)->maxStack;
-            if (out->count == 0 || (out->id == r->result.id && out->count + r->result.count <= maxs)) { canOutput = true; break; }
-        }
-    }
-
-    if (r != NULL && fuelOk && canOutput) {
-        unsigned int time = r->time > 0 ? r->time : defTime;
-        st->progress++;
-        if ((unsigned int)st->progress >= time) {
-            st->progress = 0;
-            ItemStack inGrid[9] = {0};
-            for (int i = 0; i < inputSlots && i < 9; i++) inGrid[i] = st->slots[i];
-            Recipes_Consume(r, inGrid);
-            for (int i = 0; i < inputSlots && i < 9; i++) st->slots[i] = inGrid[i];
-            if (hasFuel) { st->slots[fuelSlot].count--; if (st->slots[fuelSlot].count == 0) st->slots[fuelSlot].id = 0; }
-            for (int o = 0; o < outputSlots; o++) {
-                ItemStack *out = &st->slots[outBase + o];
-                int maxs = Item_Get(r->result.id)->maxStack;
-                if (out->count == 0 || (out->id == r->result.id && out->count + r->result.count <= maxs)) {
-                    if (out->count == 0) { out->id = r->result.id; out->count = r->result.count; }
-                    else out->count = (uint8_t)(out->count + r->result.count);
-                    break;
-                }
-            }
-        }
-    } else {
-        st->progress = 0;
-    }
-    World_Remesh(w, x, y, z);
-}
-
 bool MachineInteract(struct World *w, int x, int y, int z, struct GameState *game) {
     BlockId id = (BlockId)World_GetBlock(w, x, y, z);
     BlockType *bt = Block_GetType(id);
@@ -215,9 +155,7 @@ bool MachineInteract(struct World *w, int x, int y, int z, struct GameState *gam
 
     int inputSlots = m != NULL ? m->inputSlots : 1;
     int outputSlots = m != NULL ? m->outputSlots : 1;
-    bool hasFuel = m != NULL ? m->fuelSlot >= 0 : false;
-    int fuelSlot = hasFuel ? inputSlots : -1;
-    int outBase = inputSlots + (hasFuel ? 1 : 0);
+    int outBase = inputSlots;
     int totalSlots = outBase + outputSlots;
 
     BlockState *st = World_EnsureBlockState(w, x, y, z);
@@ -227,7 +165,7 @@ bool MachineInteract(struct World *w, int x, int y, int z, struct GameState *gam
     int inCols = inputSlots > 3 ? 3 : (inputSlots > 0 ? inputSlots : 1);
     int inRows = (inputSlots + inCols - 1) / inCols;
     int panelW = inCols * (slotSize + pad) + pad + slotSize + pad + outputSlots * (slotSize + pad) + pad;
-    int panelH = (inRows + (hasFuel ? 1 : 0)) * (slotSize + pad) + pad + 24;
+    int panelH = inRows * (slotSize + pad) + pad + 24;
     int panelX = (game->w - panelW) / 2;
     int panelY = (game->h - panelH) / 2;
 
@@ -241,10 +179,6 @@ bool MachineInteract(struct World *w, int x, int y, int z, struct GameState *gam
         int c = i % inCols, r = i / inCols;
         Gui_AddSlot(scr, (Rectangle){ (float)(gx + c * (slotSize + pad)), (float)(gy + r * (slotSize + pad)), (float)slotSize, (float)slotSize },
             st != NULL ? &st->slots[i] : NULL, GUI_SLOT_BLOCK, i, false);
-    }
-    if (hasFuel) {
-        Gui_AddSlot(scr, (Rectangle){ (float)gx, (float)(gy + inRows * (slotSize + pad)), (float)slotSize, (float)slotSize },
-            st != NULL ? &st->slots[fuelSlot] : NULL, GUI_SLOT_BLOCK, fuelSlot, false);
     }
     int outX = gx + inCols * (slotSize + pad) + slotSize + pad;
     for (int o = 0; o < outputSlots; o++) {
