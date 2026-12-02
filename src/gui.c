@@ -6,6 +6,12 @@
 #include <ctype.h>
 #include <stdlib.h>
 
+static Font uiFont;
+Font Ui_Font(void){ return uiFont; }
+float Ui_Scale(int size){ return (float)size * (float)uiFont.baseSize / 16.0f; }
+void Ui_InitFont(void){ uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 52, NULL, 0); SetTextureFilter(uiFont.texture, TEXTURE_FILTER_BILINEAR); }
+void Ui_UnloadFont(void){ UnloadFont(uiFont); }
+
 #define SLOT_SIZE 64
 #define SLOT_PAD 4
 
@@ -321,7 +327,7 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
 
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     DrawRectangle(screen->panelX, screen->panelY, screen->panelW, screen->panelH, (Color){0,0,0,150});
-    if (screen->title[0]) DrawText(screen->title, screen->panelX + 8, screen->panelY + 6, 16, WHITE);
+    if (screen->title[0]) DrawTextEx(Ui_Font(), screen->title, (Vector2){ (float)(screen->panelX + 8), (float)(screen->panelY + 6) }, Ui_Scale(16), 0, WHITE);
 
     Vector2 mouse = GetMousePosition();
 
@@ -336,7 +342,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
         if (s->stack != NULL && s->stack->count > 0) {
             DrawStackIcon(s->stack, (float)x + 4, (float)y + 4, (float)(w - 8));
-            if (s->stack->count > 1) DrawText(TextFormat("%d", s->stack->count), x + w - 18, y + h - 16, 14, WHITE);
+            if (s->stack->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", s->stack->count), (Vector2){ (float)(x + w - 18), (float)(y + h - 16) }, Ui_Scale(14), 0, WHITE);
         }
         if (hot && s->onHover != NULL) s->onHover(s, screen, s->user);
     }
@@ -349,15 +355,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         Item *it = Item_Get(hotSlot->stack->id);
         const char *name = (it != NULL && it->name != NULL) ? it->name : "?";
         const char *tags = (it != NULL && it->tags != NULL) ? it->tags : "";
-        int nameW = MeasureText(name, 16);
-        int tagsW = tags[0] ? MeasureText(tags, 12) : 0;
+        int nameW = MeasureTextEx(Ui_Font(), name, 16, 0).x;
+        int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 12, 0).x : 0;
         int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
         int boxH = 18 + (tags[0] ? 14 : 0) + 8;
         int bx = (int)mouse.x + 12;
         int by = (int)mouse.y + 12;
         DrawRectangle(bx, by, boxW, boxH, (Color){0,0,0,150});
-        DrawText(name, bx + 4, by + 4, 16, WHITE);
-        if (tags[0]) DrawText(tags, bx + 4, by + 22, 12, LIGHTGRAY);
+        DrawTextEx(Ui_Font(), name, (Vector2){ (float)(bx + 4), (float)(by + 4) }, Ui_Scale(16), 0, WHITE);
+        if (tags[0]) DrawTextEx(Ui_Font(), tags, (Vector2){ (float)(bx + 4), (float)(by + 22) }, Ui_Scale(12), 0, LIGHTGRAY);
     }
 
     if (screen->showSearch) {
@@ -365,7 +371,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width, boxH = (int)sr.height;
         DrawRectangle(boxX, boxY, boxW, boxH, (Color){20,20,20,220});
         DrawRectangleLines(boxX, boxY, boxW, boxH, screen->searchActive ? YELLOW : LIGHTGRAY);
-        DrawText(screen->search[0] ? screen->search : "search...", boxX + 4, boxY + 4, 16, screen->search[0] ? WHITE : GRAY);
+        DrawTextEx(Ui_Font(), screen->search[0] ? screen->search : "search...", (Vector2){ (float)(boxX + 4), (float)(boxY + 4) }, Ui_Scale(16), 0, screen->search[0] ? WHITE : GRAY);
     }
 
     if (screen->onDraw != NULL) screen->onDraw(screen, screen->ctx);
@@ -373,6 +379,6 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     if (cursor != NULL && cursor->count > 0) {
         Vector2 m = mouse;
         DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(SLOT_SIZE - 8));
-        if (cursor->count > 1) DrawText(TextFormat("%d", cursor->count), (int)m.x + SLOT_SIZE - 10, (int)m.y + SLOT_SIZE, 14, WHITE);
+        if (cursor->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", cursor->count), (Vector2){ (float)((int)m.x + SLOT_SIZE - 10), (float)((int)m.y + SLOT_SIZE) }, Ui_Scale(14), 0, WHITE);
     }
 }

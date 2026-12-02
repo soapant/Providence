@@ -65,6 +65,7 @@ void Game_Init(GameState *game) {
     memset(game->craftInv, 0, sizeof(game->craftInv));
     memset(&game->cursorStack, 0, sizeof(game->cursorStack));
     memset(game->drops, 0, sizeof(game->drops));
+    Ui_InitFont();
     World_Init(&game->world);
     game->world.dropFn = GameSpawnDrop;
     game->world.dropCtx = game;
@@ -517,7 +518,7 @@ void Game_DrawHotbar(GameState *game) {
         ItemStack *st = &game->mainInv[27 + i];
         if (st->count > 0) {
             DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
-            DrawText(TextFormat("%d", st->count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
+            DrawTextEx(Ui_Font(), TextFormat("%d", st->count), (Vector2){ (float)(x + slotSize - 18), (float)(y + slotSize - 16) }, Ui_Scale(14), 0, WHITE);
         }
 
         if (i == game->hotbarSlot) {
@@ -526,7 +527,7 @@ void Game_DrawHotbar(GameState *game) {
     }
 
     ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
-    if (sel->count > 0) DrawText(Item_Get(sel->id)->name, startX, y - 18, 16, WHITE);
+    if (sel->count > 0) DrawTextEx(Ui_Font(), Item_Get(sel->id)->name, (Vector2){ (float)(startX), (float)(y - 18) }, Ui_Scale(16), 0, WHITE);
 }
 
 void Game_DrawInventory(GameState *game) {
@@ -556,28 +557,29 @@ void Game_DrawInventory(GameState *game) {
                 const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv);
                 if (r != NULL) {
                     DrawStackIcon(&r->result, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
-                    if (r->result.count > 1) DrawText(TextFormat("%d", r->result.count), x + slotSize - 18, y + slotSize - 16, 14, WHITE);
+                    if (r->result.count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", r->result.count), (Vector2){ (float)(x + slotSize - 18), (float)(y + slotSize - 16) }, Ui_Scale(14), 0, WHITE);
                 }
                 int outX = x, outY = y;
-                DrawText(">", outX - 24, outY + slotSize / 2 - 10, 22, WHITE);
+                DrawTextEx(Ui_Font(), ">", (Vector2){ (float)(outX - 24), (float)(outY + slotSize / 2 - 10) }, Ui_Scale(22), 0, WHITE);
             }
         }
     }
 
     if (!game->guiOpen) GuiScreen_Free(&tmp);
     if (hasRight) GuiScreen_Free(&right);
-    DrawText("E or ESC to close", 24, game->h - 30, 16, WHITE);
+    DrawTextEx(Ui_Font(), "E or ESC to close", (Vector2){ (float)(24), (float)(game->h - 30) }, Ui_Scale(16), 0, WHITE);
 }
 
 void Game_Draw2D(GameState *game) {
     int currentFPS = GetFPS();
-    DrawText(TextFormat("FPS: %i", currentFPS), 10, 10, 20, GREEN);
+    DrawTextEx(Ui_Font(), TextFormat("FPS: %i", currentFPS), (Vector2){ (float)(10), (float)(10) }, Ui_Scale(20), 0, GREEN);
     Game_DrawCursor(game);
     Game_DrawHotbar(game);
     if (game->invOpen) Game_DrawInventory(game);
 }
 
 void Game_Shutdown(GameState *game) {
+    Ui_UnloadFont();
     Game_Autosave(game);
     UnloadShader(fogShader);
     GuiScreen_Free(&game->gui);

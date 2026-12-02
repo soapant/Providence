@@ -1,5 +1,10 @@
 #pragma once
 #include "items.h"
+
+Font Ui_Font(void);
+float Ui_Scale(int size);
+void Ui_InitFont(void);
+void Ui_UnloadFont(void);
 #include "block.h"
 #include "deps/raylib.h"
 #include <stdbool.h>
