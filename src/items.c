@@ -7,6 +7,19 @@
 static Item registry[MAX_ITEM_TYPES];
 static Texture2D atlasTexture;
 static ItemId itemCount = 0;
+static ItemDef pendingItemDefs[MAX_ITEM_TYPES];
+static ItemId pendingItemIds[MAX_ITEM_TYPES];
+static int pendingItemCount = 0;
+
+ItemId Item_Register(ItemDef def) {
+    if (pendingItemCount >= MAX_ITEM_TYPES) return 0;
+    ItemId id = ITEM_COUNT;
+    for (int i = 0; i < pendingItemCount; i++) if (pendingItemIds[i] + 1 > id) id = pendingItemIds[i] + 1;
+    pendingItemIds[pendingItemCount] = id;
+    pendingItemDefs[pendingItemCount] = def;
+    pendingItemCount++;
+    return id;
+}
 
 static const ItemDef itemDefs[ITEM_COUNT] = {
     [ITEM_NONE] = { "None", NULL, 1, ITEM_TYPE_NONE, 0 },
@@ -44,12 +57,22 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
 void Item_InitRegistry(void) {
     memset(registry, 0, sizeof(registry));
 
+    static ItemDef all[MAX_ITEM_TYPES];
+    memset(all, 0, sizeof(all));
+    int allCount = ITEM_COUNT;
+    for (int i = 0; i < ITEM_COUNT; i++) all[i] = itemDefs[i];
+    for (int i = 0; i < pendingItemCount; i++) {
+        ItemId id = pendingItemIds[i];
+        all[id] = pendingItemDefs[i];
+        if ((int)id + 1 > allCount) allCount = (int)id + 1;
+    }
+
     const char *paths[MAX_ITEM_TYPES];
     int npaths = 0;
-    uint16_t tileIndex[ITEM_COUNT];
+    uint16_t tileIndex[MAX_ITEM_TYPES];
 
-    for (int i = 0; i < ITEM_COUNT; i++) {
-        tileIndex[i] = (uint16_t)FindTile(paths, &npaths, itemDefs[i].icon);
+    for (int i = 0; i < allCount; i++) {
+        tileIndex[i] = (uint16_t)FindTile(paths, &npaths, all[i].icon);
     }
 
     Image atlasImage = GenImageColor(ITEM_ATLAS_SIZE, ITEM_ATLAS_SIZE, (Color){0, 0, 0, 0});
@@ -62,17 +85,17 @@ void Item_InitRegistry(void) {
     atlasTexture = LoadTextureFromImage(atlasImage);
     UnloadImage(atlasImage);
 
-    for (int i = 0; i < ITEM_COUNT; i++) {
-        registry[i].name = itemDefs[i].name;
+    for (int i = 0; i < allCount; i++) {
+        registry[i].name = all[i].name;
         registry[i].iconTile = tileIndex[i];
-        registry[i].maxStack = itemDefs[i].maxStack;
-        registry[i].type = itemDefs[i].type;
-        registry[i].blockId = itemDefs[i].blockId;
-        registry[i].hardnessMulti = itemDefs[i].hardnessMulti;
-        registry[i].onUse = itemDefs[i].onUse;
-        registry[i].tags = itemDefs[i].tags;
+        registry[i].maxStack = all[i].maxStack;
+        registry[i].type = all[i].type;
+        registry[i].blockId = all[i].blockId;
+        registry[i].hardnessMulti = all[i].hardnessMulti;
+        registry[i].onUse = all[i].onUse;
+        registry[i].tags = all[i].tags;
     }
-    itemCount = ITEM_COUNT;
+    itemCount = (ItemId)allCount;
 }
 
 Item *Item_Get(ItemId id) {

@@ -341,6 +341,25 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         if (hot && s->onHover != NULL) s->onHover(s, screen, s->user);
     }
 
+    GuiSlot *hotSlot = NULL;
+    for (int i = 0; i < screen->slotCount; i++) {
+        if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) { hotSlot = &screen->slots[i]; break; }
+    }
+    if (hotSlot != NULL && hotSlot->stack != NULL && hotSlot->stack->count > 0 && hotSlot->stack->id != 0) {
+        Item *it = Item_Get(hotSlot->stack->id);
+        const char *name = (it != NULL && it->name != NULL) ? it->name : "?";
+        const char *tags = (it != NULL && it->tags != NULL) ? it->tags : "";
+        int nameW = MeasureText(name, 16);
+        int tagsW = tags[0] ? MeasureText(tags, 12) : 0;
+        int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
+        int boxH = 18 + (tags[0] ? 14 : 0) + 8;
+        int bx = (int)mouse.x + 12;
+        int by = (int)mouse.y + 12;
+        DrawRectangle(bx, by, boxW, boxH, (Color){0,0,0,150});
+        DrawText(name, bx + 4, by + 4, 16, WHITE);
+        if (tags[0]) DrawText(tags, bx + 4, by + 22, 12, LIGHTGRAY);
+    }
+
     if (screen->showSearch) {
         Rectangle sr = screen->searchRect;
         int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width, boxH = (int)sr.height;
