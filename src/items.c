@@ -19,7 +19,6 @@ static const ItemDef itemDefs[ITEM_COUNT] = {
     [ITEM_BLOCK_PLANKS_OAK] = { "Oak Planks", "assets/block/planks_oak.png", 64, ITEM_TYPE_BLOCK, 7, 0.0f, NULL, "fuel" },
     [ITEM_BLOCK_COBBLESTONE] = { "Cobblestone", "assets/block/cobblestone.png", 64, ITEM_TYPE_BLOCK, BLOCK_COBBLESTONE },
     [ITEM_BLOCK_GLASS] = { "Glass", "assets/block/glass.png", 64, ITEM_TYPE_BLOCK, BLOCK_GLASS },
-    [ITEM_BLOCK_CRAFTING_TABLE] = { "Crafting Table", "assets/block/crafting_table_top.png", 64, ITEM_TYPE_BLOCK, BLOCK_CRAFTING_TABLE },
     [ITEM_BLOCK_FURNACE] = { "Furnace", "assets/block/furnace_front.png", 64, ITEM_TYPE_BLOCK, BLOCK_FURNACE },
     [ITEM_STICK] = { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, 0, 0.0f, NULL, "fuel" },
     [ITEM_WOODEN_PICKAXE] = { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL, "fuel" },

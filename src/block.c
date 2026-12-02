@@ -23,7 +23,6 @@ void Block_RegisterAt(BlockId id, BlockDef def) {
 }
 
 
-static bool CraftingTableInteract(struct World *w, int x, int y, int z, struct GameState *game);
 
 static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_AIR] = { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, BLOCK_AIR, 0 },
@@ -36,7 +35,6 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_OAK_LEAVES] = { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, BLOCK_OAK_LEAVES, 0 },
     [BLOCK_PLANKS_OAK] = { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, BLOCK_PLANKS_OAK, 0 },
     [BLOCK_GLASS] = { "Glass", BLOCK_TEX_ALL("assets/block/glass.png"), true, true, 0.3f, BLOCK_GLASS, 0 },
-    [BLOCK_CRAFTING_TABLE] = { "Crafting Table", BLOCK_TEX_TB("assets/block/crafting_table_top.png", "assets/block/crafting_table_side.png"), true, false, 2.0f, BLOCK_CRAFTING_TABLE, 0, NULL, 0, false, NULL, NULL, false, CraftingTableInteract },
     [BLOCK_COAL_ORE] = { "Coal Ore", BLOCK_TEX_ALL("assets/block/coal_ore.png"), true, false, 1.5f, BLOCK_COAL_ORE, 0 },
     [BLOCK_IRON_ORE] = { "Iron Ore", BLOCK_TEX_ALL("assets/block/iron_ore.png"), true, false, 3.0f, BLOCK_IRON_ORE, 0 },
     [BLOCK_GOLD_ORE] = { "Gold Ore", BLOCK_TEX_ALL("assets/block/gold_ore.png"), true, false, 3.0f, BLOCK_GOLD_ORE, 0 },
@@ -148,14 +146,6 @@ void Block_UnloadRegistry(void) {
 }
 
 
-
-static bool CraftingTableInteract(struct World *w, int x, int y, int z, struct GameState *game) {
-    (void)w; (void)x; (void)y; (void)z;
-    game->invOpen = true;
-    game->guiOpen = false;
-    EnableCursor();
-    return true;
-}
 
 void MachineTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime) {
     (void)tickTime;
