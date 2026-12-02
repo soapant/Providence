@@ -28,7 +28,8 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64
 
     const Recipe *r = Recipes_MatchSlots(RECIPE_MACHINE_FURNACE, in, 1);
     bool fuelOk = !ItemStack_IsEmpty(fuel) && Item_HasTag(fuel->id, FURNACE_FUEL_TAG);
-    bool canOutput = r != NULL && ItemStack_CanMerge(out, r->result.id, r->result.count);
+    const ItemStack *res = Recipe_Output(r);
+    bool canOutput = r != NULL && ItemStack_CanMerge(out, res->id, res->count);
 
     if (r != NULL && fuelOk && canOutput) {
         unsigned int time = r->time > 0 ? r->time : FURNACE_TIME;
@@ -37,7 +38,7 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64
             st->progress = 0;
             Recipes_ConsumeSlots(r, in, 1);
             if (--fuel->count == 0) ItemStack_Clear(fuel);
-            ItemStack_Merge(out, r->result.id, r->result.count);
+            ItemStack_Merge(out, res->id, res->count);
         }
     } else if (st->progress != 0) {
         st->progress = 0;

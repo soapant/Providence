@@ -326,23 +326,23 @@ void Game_Update(GameState *game) {
 
         if (sl != NULL) {
             if (sl->bind == GUI_SLOT_CRAFT_OUTPUT) {
-                const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv);
+                const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
                 if (r != NULL && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+                    const ItemStack *res = Recipe_Output(r);
                     if (shift) {
-                        while ((r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv)) != NULL) {
-                            ItemStack res = r->result;
-                            if (!CanAddToInventory(game->mainInv, 36, res.id, res.count)) break;
-                            Recipes_Consume(r, game->craftInv);
-                            AddToInventory(game->mainInv, 36, res.id, res.count);
+                        while ((r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9)) != NULL) {
+                            res = Recipe_Output(r);
+                            if (!CanAddToInventory(game->mainInv, 36, res->id, res->count)) break;
+                            Recipes_Consume(r, game->craftInv, 9);
+                            AddToInventory(game->mainInv, 36, res->id, res->count);
                         }
                     } else {
-                        ItemStack res = r->result;
                         bool canTake = (game->cursorStack.count == 0) ||
-                            (game->cursorStack.id == res.id && game->cursorStack.count + res.count <= Item_Get(res.id)->maxStack);
+                            (game->cursorStack.id == res->id && game->cursorStack.count + res->count <= Item_Get(res->id)->maxStack);
                         if (canTake) {
-                            Recipes_Consume(r, game->craftInv);
-                            if (game->cursorStack.id == 0) game->cursorStack.id = res.id;
-                            game->cursorStack.count += res.count;
+                            Recipes_Consume(r, game->craftInv, 9);
+                            if (game->cursorStack.id == 0) game->cursorStack.id = res->id;
+                            game->cursorStack.count += res->count;
                         }
                     }
                 }
@@ -554,10 +554,11 @@ void Game_DrawInventory(GameState *game) {
         for (int i = 0; i < screen->slotCount; i++) {
             if (screen->slots[i].bind == GUI_SLOT_CRAFT_OUTPUT) {
                 int x = (int)screen->slots[i].rect.x, y = (int)screen->slots[i].rect.y;
-                const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv);
-                if (r != NULL) {
-                    DrawStackIcon(&r->result, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
-                    if (r->result.count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", r->result.count), (Vector2){ (float)(x + slotSize - 18), (float)(y + slotSize - 16) }, Ui_Scale(14), 0, WHITE);
+                const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
+                const ItemStack *res = Recipe_Output(r);
+                if (r != NULL && !ItemStack_IsEmpty(res)) {
+                    DrawStackIcon(res, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
+                    if (res->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", res->count), (Vector2){ (float)(x + slotSize - 18), (float)(y + slotSize - 16) }, Ui_Scale(14), 0, WHITE);
                 }
                 int outX = x, outY = y;
                 DrawTextEx(Ui_Font(), ">", (Vector2){ (float)(outX - 24), (float)(outY + slotSize / 2 - 10) }, Ui_Scale(22), 0, WHITE);

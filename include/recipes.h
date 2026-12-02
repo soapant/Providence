@@ -9,6 +9,8 @@ struct BlockState;
 
 #define MAX_RECIPES 256
 #define RECIPE_MACHINE_NAME_MAX 32
+#define RECIPE_MAX_INPUTS 16
+#define RECIPE_MAX_OUTPUTS 16
 
 #define RECIPE_MACHINE_CRAFTING_TABLE "crafting_table"
 #define RECIPE_MACHINE_FURNACE "furnace"
@@ -16,8 +18,8 @@ struct BlockState;
 typedef struct {
     char machine[RECIPE_MACHINE_NAME_MAX];
     bool shaped;
-    ItemStack reqs[9];
-    ItemStack result;
+    ItemStack inputs[RECIPE_MAX_INPUTS];
+    ItemStack outputs[RECIPE_MAX_OUTPUTS];
     unsigned int time;
 } Recipe;
 
@@ -55,12 +57,13 @@ void Recipes_Register(Recipe recipe);
 void Recipes_LoadFile(const char *path);
 int Recipes_Count(void);
 const Recipe *Recipes_Get(int index);
-const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack grid[9]);
-const Recipe *Recipes_MatchShapeless(const char *machine, const ItemStack grid[9]);
-const Recipe *Recipes_Match(const char *machine, const ItemStack grid[9]);
-void Recipes_Consume(const Recipe *recipe, ItemStack grid[9]);
+const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs, int inputCount);
+const Recipe *Recipes_MatchShapeless(const char *machine, const ItemStack *inputs, int inputCount);
+const Recipe *Recipes_Match(const char *machine, const ItemStack *inputs, int inputCount);
+void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount);
 const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots, int slotCount);
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots, int slotCount);
+const ItemStack *Recipe_Output(const Recipe *recipe);
 
 void Machines_Init(void);
 bool Machine_Register(MachineDef def);

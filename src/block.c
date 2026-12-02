@@ -174,51 +174,7 @@ void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id, BlockId n
     }
 }
 
-bool MachineInteract(struct World *w, int x, int y, int z, struct GameState *game) {
-    BlockId id = (BlockId)World_GetBlock(w, x, y, z);
-    BlockType *bt = Block_GetType(id);
-    const char *machineId = bt->machine != NULL ? bt->machine : "";
-    const MachineDef *m = Machine_Find(machineId);
 
-    int inputSlots = m != NULL ? m->inputSlots : 1;
-    int outputSlots = m != NULL ? m->outputSlots : 1;
-    int outBase = inputSlots;
-    int totalSlots = outBase + outputSlots;
-
-    BlockState *st = World_EnsureBlockState(w, x, y, z);
-    if (st != NULL) while (st->slotCount < totalSlots) BlockState_AddSlot(st, 0, 0);
-
-    const int slotSize = 64, pad = 4;
-    int inCols = inputSlots > 3 ? 3 : (inputSlots > 0 ? inputSlots : 1);
-    int inRows = (inputSlots + inCols - 1) / inCols;
-    int panelW = inCols * (slotSize + pad) + pad + slotSize + pad + outputSlots * (slotSize + pad) + pad;
-    int panelH = inRows * (slotSize + pad) + pad + 24;
-    int panelX = (game->w - panelW) / 2;
-    int panelY = (game->h - panelH) / 2;
-
-    GuiScreen *scr = &game->gui;
-    GuiScreen_Clear(scr);
-    GuiScreen_Init(scr, panelX, panelY, panelW, panelH, m != NULL ? m->name : bt->name);
-
-    int gx = panelX + pad;
-    int gy = panelY + pad + 20;
-    for (int i = 0; i < inputSlots; i++) {
-        int c = i % inCols, r = i / inCols;
-        Gui_AddSlot(scr, (Rectangle){ (float)(gx + c * (slotSize + pad)), (float)(gy + r * (slotSize + pad)), (float)slotSize, (float)slotSize },
-            st != NULL ? &st->slots[i] : NULL, GUI_SLOT_BLOCK, i, false);
-    }
-    int outX = gx + inCols * (slotSize + pad) + slotSize + pad;
-    for (int o = 0; o < outputSlots; o++) {
-        Gui_AddSlot(scr, (Rectangle){ (float)(outX + o * (slotSize + pad)), (float)gy, (float)slotSize, (float)slotSize },
-            st != NULL ? &st->slots[outBase + o] : NULL, GUI_SLOT_OUTPUT, outBase + o, true);
-    }
-
-    game->guiOpen = true;
-    game->invOpen = true;
-    game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
-    EnableCursor();
-    return true;
-}
 
 bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *game) {
     BlockId id = (BlockId)World_GetBlock(world, x, y, z);

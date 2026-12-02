@@ -58,11 +58,18 @@ void Recipes_LoadFile(const char *path) {
         r.shaped = Json_Bool(Json_Get(j, "shaped"), false);
         r.time = (unsigned int)Json_Num(Json_Get(j, "time"), 0);
 
-        const Json *reqs = Json_Get(j, "reqs");
-        int rn = Json_Len(reqs);
-        for (int c = 0; c < 9 && c < rn; c++) r.reqs[c] = SlotFromJson(Json_At(reqs, c));
+        const Json *inputs = Json_Get(j, "inputs");
+        if (inputs == NULL) inputs = Json_Get(j, "reqs");
+        int inN = Json_Len(inputs);
+        for (int c = 0; c < RECIPE_MAX_INPUTS && c < inN; c++) r.inputs[c] = SlotFromJson(Json_At(inputs, c));
 
-        r.result = SlotFromJson(Json_Get(j, "result"));
+        const Json *outputs = Json_Get(j, "outputs");
+        if (outputs != NULL && Json_Len(outputs) > 0) {
+            int outN = Json_Len(outputs);
+            for (int c = 0; c < RECIPE_MAX_OUTPUTS && c < outN; c++) r.outputs[c] = SlotFromJson(Json_At(outputs, c));
+        } else {
+            r.outputs[0] = SlotFromJson(Json_Get(j, "result"));
+        }
         Recipes_Register(r);
     }
 
@@ -134,48 +141,56 @@ const MachineDef *Machine_Get(int index) {
     return &machines[index];
 }
 
-const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack grid[9]) {
+static ItemStack InputAt(const ItemStack *inputs, int inputCount, int i) {
+    if (inputs == NULL || i < 0 || i >= inputCount) return (ItemStack){0};
+    return inputs[i];
+}
+
+const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs, int inputCount) {
     for (int i = 0; i < recipeCount; i++) {
         const Recipe *r = &recipes[i];
         if (!r->shaped || strcasecmp(r->machine, machine) != 0) continue;
         bool ok = true;
-        for (int c = 0; c < 9; c++) {
-            bool reqEmpty = r->reqs[c].count == 0;
-            bool gridEmpty = grid[c].count == 0;
+        for (int c = 0; c < RECIPE_MAX_INPUTS; c++) {
+            ItemStack in = InputAt(inputs, inputCount, c);
+            bool reqEmpty = r->inputs[c].count == 0;
+            bool gridEmpty = in.count == 0;
             if (reqEmpty != gridEmpty) { ok = false; break; }
-            if (!reqEmpty && grid[c].id != r->reqs[c].id) { ok = false; break; }
+            if (!reqEmpty && in.id != r->inputs[c].id) { ok = false; break; }
         }
         if (ok) return r;
     }
     return NULL;
 }
 
-const Recipe *Recipes_MatchShapeless(const char *machine, const ItemStack grid[9]) {
+const Recipe *Recipes_MatchShapeless(const char *machine, const ItemStack *inputs, int inputCount) {
     for (int i = 0; i < recipeCount; i++) {
         const Recipe *r = &recipes[i];
         if (r->shaped || strcasecmp(r->machine, machine) != 0) continue;
 
         bool foreign = false;
-        for (int g = 0; g < 9 && !foreign; g++) {
-            if (grid[g].count == 0) continue;
+        for (int g = 0; g < inputCount && !foreign; g++) {
+            ItemStack in = InputAt(inputs, inputCount, g);
+            if (in.count == 0) continue;
             bool found = false;
-            for (int j = 0; j < 9; j++) {
-                if (r->reqs[j].count > 0 && grid[g].id == r->reqs[j].id) { found = true; break; }
+            for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+                if (r->inputs[j].count > 0 && in.id == r->inputs[j].id) { found = true; break; }
             }
             if (!found) foreign = true;
         }
         if (foreign) continue;
 
         bool ok = true;
-        bool checked[9] = { 0 };
-        for (int j = 0; j < 9; j++) {
-            if (r->reqs[j].count == 0 || checked[j]) continue;
+        bool checked[RECIPE_MAX_INPUTS] = { 0 };
+        for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+            if (r->inputs[j].count == 0 || checked[j]) continue;
             int need = 0, have = 0;
-            for (int k = 0; k < 9; k++) {
-                if (r->reqs[k].id == r->reqs[j].id) { need += r->reqs[k].count; checked[k] = true; }
+            for (int k = 0; k < RECIPE_MAX_INPUTS; k++) {
+                if (r->inputs[k].id == r->inputs[j].id) { need += r->inputs[k].count; checked[k] = true; }
             }
-            for (int g = 0; g < 9; g++) {
-                if (grid[g].id == r->reqs[j].id) have += grid[g].count;
+            for (int g = 0; g < inputCount; g++) {
+                ItemStack in = InputAt(inputs, inputCount, g);
+                if (in.id == r->inputs[j].id) have += in.count;
             }
             if (have < need) { ok = false; break; }
         }
@@ -184,19 +199,14 @@ const Recipe *Recipes_MatchShapeless(const char *machine, const ItemStack grid[9
     return NULL;
 }
 
-const Recipe *Recipes_Match(const char *machine, const ItemStack grid[9]) {
-    const Recipe *r = Recipes_MatchShaped(machine, grid);
+const Recipe *Recipes_Match(const char *machine, const ItemStack *inputs, int inputCount) {
+    const Recipe *r = Recipes_MatchShaped(machine, inputs, inputCount);
     if (r != NULL) return r;
-    return Recipes_MatchShapeless(machine, grid);
+    return Recipes_MatchShapeless(machine, inputs, inputCount);
 }
 
 const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots, int slotCount) {
-    ItemStack grid[9] = {0};
-    if (slots != NULL) {
-        int n = slotCount < 9 ? slotCount : 9;
-        for (int i = 0; i < n; i++) grid[i] = slots[i];
-    }
-    return Recipes_Match(machine, grid);
+    return Recipes_Match(machine, slots, slotCount);
 }
 
 static void ConsumeOne(ItemStack *s, int amount) {
@@ -204,38 +214,42 @@ static void ConsumeOne(ItemStack *s, int amount) {
     else s->count = (uint8_t)(s->count - amount);
 }
 
-void Recipes_Consume(const Recipe *recipe, ItemStack grid[9]) {
-    if (recipe == NULL) return;
+void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
+    if (recipe == NULL || inputs == NULL) return;
 
     if (recipe->shaped) {
-        for (int c = 0; c < 9; c++) {
-            if (recipe->reqs[c].count > 0 && grid[c].count > 0)
-                ConsumeOne(&grid[c], recipe->reqs[c].count);
+        for (int c = 0; c < RECIPE_MAX_INPUTS && c < inputCount; c++) {
+            if (recipe->inputs[c].count > 0 && inputs[c].count > 0)
+                ConsumeOne(&inputs[c], recipe->inputs[c].count);
         }
         return;
     }
 
-    bool drained[9] = { 0 };
-    for (int j = 0; j < 9; j++) {
-        if (recipe->reqs[j].count == 0 || drained[j]) continue;
-        ItemId id = recipe->reqs[j].id;
+    bool drained[RECIPE_MAX_INPUTS] = { 0 };
+    for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+        if (recipe->inputs[j].count == 0 || drained[j]) continue;
+        ItemId id = recipe->inputs[j].id;
         int need = 0;
-        for (int k = 0; k < 9; k++) {
-            if (recipe->reqs[k].id == id && recipe->reqs[k].count > 0) { need += recipe->reqs[k].count; drained[k] = true; }
+        for (int k = 0; k < RECIPE_MAX_INPUTS; k++) {
+            if (recipe->inputs[k].id == id && recipe->inputs[k].count > 0) { need += recipe->inputs[k].count; drained[k] = true; }
         }
-        for (int g = 0; g < 9 && need > 0; g++) {
-            if (grid[g].id != id || grid[g].count == 0) continue;
-            int take = grid[g].count < need ? grid[g].count : need;
-            ConsumeOne(&grid[g], take);
+        for (int g = 0; g < inputCount && need > 0; g++) {
+            if (inputs[g].id != id || inputs[g].count == 0) continue;
+            int take = inputs[g].count < need ? inputs[g].count : need;
+            ConsumeOne(&inputs[g], take);
             need -= take;
         }
     }
 }
 
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots, int slotCount) {
-    ItemStack grid[9] = {0};
-    int n = (slots != NULL && slotCount < 9) ? slotCount : 9;
-    if (slots != NULL) for (int i = 0; i < n; i++) grid[i] = slots[i];
-    Recipes_Consume(recipe, grid);
-    if (slots != NULL) for (int i = 0; i < n; i++) slots[i] = grid[i];
+    Recipes_Consume(recipe, slots, slotCount);
+}
+
+const ItemStack *Recipe_Output(const Recipe *recipe) {
+    static const ItemStack empty = {0};
+    if (recipe == NULL) return &empty;
+    for (int i = 0; i < RECIPE_MAX_OUTPUTS; i++)
+        if (recipe->outputs[i].count > 0) return &recipe->outputs[i];
+    return &empty;
 }

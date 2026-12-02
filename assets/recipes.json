@@ -1,20 +1,236 @@
-[
-  { "machine": "crafting_table", "shaped": false, "reqs": [ {"item":"Oak Log","count":1} ], "result": {"item":"Oak Planks","count":4} },
-  { "machine": "crafting_table", "shaped": false, "reqs": [ {"item":"Oak Planks","count":2} ], "result": {"item":"Stick","count":4} },
-  { "machine": "crafting_table", "shaped": false, "reqs": [ {"item":"Oak Leaves","count":1} ], "result": {"item":"Stick","count":1} },
-  { "machine": "crafting_table", "shaped": false, "reqs": [ {"item":"Grass","count":1} ], "result": {"item":"Dirt","count":4} },
-  { "machine": "crafting_table", "shaped": true,
-    "reqs": [ {"item":"Oak Planks","count":1}, null, null, {"item":"Oak Planks","count":1}, null, null, null, null, null ],
-    "result": {"item":"Stick","count":4} },
-  { "machine": "crafting_table", "shaped": true,
-    "reqs": [ null, {"item":"Oak Planks","count":1}, null, null, {"item":"Oak Planks","count":1}, null, null, null, null ],
-    "result": {"item":"Stick","count":4} },
-  { "machine": "crafting_table", "shaped": true,
-    "reqs": [ {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, null, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1}, {"item":"Cobblestone","count":1} ],
-    "result": {"item":"Furnace","count":1} },
-  { "machine": "crafting_table", "shaped": true,
-    "reqs": [ {"item":"Oak Planks","count":1}, {"item":"Oak Planks","count":1}, {"item":"Oak Planks","count":1}, null, {"item":"Stick","count":1}, null, null, {"item":"Stick","count":1}, null ],
-    "result": {"item":"Wooden Pickaxe","count":1} },
-  { "machine": "furnace", "shaped": false, "reqs": [ {"item":"Sand","count":1} ], "result": {"item":"Glass","count":1} },
-  { "machine": "furnace", "shaped": false, "reqs": [ {"item":"Cobblestone","count":1} ], "result": {"item":"Stone","count":1} }
-]
+{
+  "version": 1,
+  "recipes": [
+    {
+      "machine": "crafting_table",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Oak Log",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Oak Planks",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Oak Planks",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Stick",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Oak Leaves",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Stick",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Grass",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Dirt",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Stick",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        null,
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        null,
+        null,
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Stick",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        null,
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Furnace",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Wooden Pickaxe",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Sand",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Glass",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cobblestone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Stone",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

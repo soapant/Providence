@@ -111,5 +111,4 @@ BlockId Block_Count(void);
 void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);
 bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *game);
-bool MachineInteract(struct World *world, int x, int y, int z, struct GameState *game);
 void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *st);
