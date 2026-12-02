@@ -14,20 +14,23 @@ static const ItemDef itemDefs[ITEM_COUNT] = {
     [ITEM_BLOCK_DIRT] = { "Dirt", "assets/block/dirt.png", 64, ITEM_TYPE_BLOCK, 2 },
     [ITEM_BLOCK_STONE] = { "Stone", "assets/block/stone.png", 64, ITEM_TYPE_BLOCK, 3 },
     [ITEM_BLOCK_SAND] = { "Sand", "assets/block/sand.png", 64, ITEM_TYPE_BLOCK, 4 },
-    [ITEM_BLOCK_OAK_LOG] = { "Oak Log", "assets/block/log_oak_top.png", 64, ITEM_TYPE_BLOCK, 5 },
+    [ITEM_BLOCK_OAK_LOG] = { "Oak Log", "assets/block/log_oak_top.png", 64, ITEM_TYPE_BLOCK, 5, 0.0f, NULL, "fuel" },
     [ITEM_BLOCK_OAK_LEAVES] = { "Oak Leaves", "assets/block/leaves_oak.png", 64, ITEM_TYPE_BLOCK, 6 },
-    [ITEM_BLOCK_PLANKS_OAK] = { "Oak Planks", "assets/block/planks_oak.png", 64, ITEM_TYPE_BLOCK, 7 },
+    [ITEM_BLOCK_PLANKS_OAK] = { "Oak Planks", "assets/block/planks_oak.png", 64, ITEM_TYPE_BLOCK, 7, 0.0f, NULL, "fuel" },
     [ITEM_BLOCK_COBBLESTONE] = { "Cobblestone", "assets/block/cobblestone.png", 64, ITEM_TYPE_BLOCK, BLOCK_COBBLESTONE },
     [ITEM_BLOCK_GLASS] = { "Glass", "assets/block/glass.png", 64, ITEM_TYPE_BLOCK, BLOCK_GLASS },
     [ITEM_BLOCK_CRAFTING_TABLE] = { "Crafting Table", "assets/block/crafting_table_top.png", 64, ITEM_TYPE_BLOCK, BLOCK_CRAFTING_TABLE },
     [ITEM_BLOCK_FURNACE] = { "Furnace", "assets/block/furnace_front.png", 64, ITEM_TYPE_BLOCK, BLOCK_FURNACE },
-    [ITEM_STICK] = { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, 0 },
-    [ITEM_WOODEN_PICKAXE] = { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL },
+    [ITEM_STICK] = { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, 0, 0.0f, NULL, "fuel" },
+    [ITEM_WOODEN_PICKAXE] = { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL, "fuel" },
     [ITEM_BLOCK_COAL_ORE] = { "Coal Ore", "assets/block/coal_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_COAL_ORE },
     [ITEM_BLOCK_IRON_ORE] = { "Iron Ore", "assets/block/iron_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_IRON_ORE },
     [ITEM_BLOCK_GOLD_ORE] = { "Gold Ore", "assets/block/gold_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_GOLD_ORE },
     [ITEM_BLOCK_DIAMOND_ORE] = { "Diamond Ore", "assets/block/diamond_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_DIAMOND_ORE },
     [ITEM_BLOCK_REDSTONE_ORE] = { "Redstone Ore", "assets/block/redstone_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_REDSTONE_ORE },
+    [ITEM_COAL] = { "Coal", "assets/item/coal.png", 64, ITEM_TYPE_MATERIAL, 0, 0.0f, NULL, "fuel,coal" },
+    [ITEM_IRON_INGOT] = { "Iron Ingot", "assets/item/iron_ingot.png", 64, ITEM_TYPE_MATERIAL, 0 },
+    [ITEM_GOLD_INGOT] = { "Gold Ingot", "assets/item/gold_ingot.png", 64, ITEM_TYPE_MATERIAL, 0 },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
@@ -68,6 +71,7 @@ void Item_InitRegistry(void) {
         registry[i].blockId = itemDefs[i].blockId;
         registry[i].hardnessMulti = itemDefs[i].hardnessMulti;
         registry[i].onUse = itemDefs[i].onUse;
+        registry[i].tags = itemDefs[i].tags;
     }
     itemCount = ITEM_COUNT;
 }
@@ -111,6 +115,23 @@ ItemId Item_ForBlock(uint16_t blockId) {
 bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button, bool holding) {
     if (item == NULL || item->onUse == NULL) return false;
     return item->onUse(item, stack, game, button, holding);
+}
+
+bool Item_HasTag(ItemId id, const char *tag) {
+    if (tag == NULL || tag[0] == 0) return false;
+    Item *it = Item_Get(id);
+    const char *tags = it->tags;
+    if (tags == NULL) return false;
+    size_t tl = strlen(tag);
+    const char *p = tags;
+    while (*p) {
+        const char *start = p;
+        while (*p && *p != ',' && *p != ' ') p++;
+        size_t len = (size_t)(p - start);
+        if (len == tl && strncmp(start, tag, tl) == 0) return true;
+        while (*p == ',' || *p == ' ') p++;
+    }
+    return false;
 }
 
 void Item_UnloadRegistry(void) {

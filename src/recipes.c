@@ -88,6 +88,7 @@ void Machines_Init(void) {
     furnace.inputSlots = 1;
     furnace.outputSlots = 1;
     furnace.fuelSlot = 1;
+    furnace.fuelTag = "fuel";
     furnace.time = 40;
     furnace.manual = false;
     Machine_Register(furnace);

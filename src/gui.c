@@ -32,7 +32,7 @@ int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, i
     }
     GuiSlot *s = &screen->slots[screen->slotCount];
     s->rect = rect; s->stack = stack; s->bind = bind; s->index = index; s->takeOnly = takeOnly;
-    s->user = NULL; s->onHover = NULL; s->onClick = NULL;
+    s->user = NULL; s->onHover = NULL; s->onClick = NULL; s->acceptTag = NULL;
     return screen->slotCount++;
 }
 
@@ -132,6 +132,8 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
     if (slot->stack == NULL) return;
     ItemStack *slotStack = slot->stack;
 
+    if (slot->acceptTag != NULL && cursor->count > 0 && !Item_HasTag(cursor->id, slot->acceptTag)) return;
+
     if (slot->bind == GUI_SLOT_ITEM_LIST) {
         if (slotStack->count <= 0) return;
         int maxs = MaxStack(slotStack->id);
@@ -211,6 +213,7 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip, int
     for (int i = 0; i < n; i++) {
         GuiSlot *d = &slots[i];
         if (d == skip || d->stack == NULL || d->takeOnly) continue;
+        if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag)) continue;
         if (bindFilter >= 0 && d->bind != bindFilter) continue;
         if (d->bind == GUI_SLOT_ITEM_LIST || d->bind == GUI_SLOT_CRAFT_OUTPUT || d->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE || d->bind == GUI_SLOT_OUTPUT) continue;
         if (d->stack->count > 0 && d->stack->id == src->id && d->stack->count < maxs) {
@@ -223,6 +226,7 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip, int
     for (int i = 0; i < n; i++) {
         GuiSlot *d = &slots[i];
         if (d == skip || d->stack == NULL || d->takeOnly) continue;
+        if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag)) continue;
         if (bindFilter >= 0 && d->bind != bindFilter) continue;
         if (d->bind == GUI_SLOT_ITEM_LIST || d->bind == GUI_SLOT_CRAFT_OUTPUT || d->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE || d->bind == GUI_SLOT_OUTPUT) continue;
         if (d->stack->count == 0) {

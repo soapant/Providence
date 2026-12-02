@@ -39,6 +39,7 @@ typedef struct {
     uint16_t blockId;
     float hardnessMulti;
     ItemUseFn onUse;
+    const char *tags;
 } ItemDef;
 
 typedef struct Item {
@@ -49,6 +50,7 @@ typedef struct Item {
     uint16_t blockId;
     float hardnessMulti;
     ItemUseFn onUse;
+    const char *tags;
 } Item;
 
 enum {
@@ -71,6 +73,9 @@ enum {
     ITEM_BLOCK_GOLD_ORE,
     ITEM_BLOCK_DIAMOND_ORE,
     ITEM_BLOCK_REDSTONE_ORE,
+    ITEM_COAL,
+    ITEM_IRON_INGOT,
+    ITEM_GOLD_INGOT,
     ITEM_COUNT
 };
 
@@ -82,4 +87,5 @@ void Item_UnloadRegistry(void);
 ItemId Item_FromName(const char *name);
 ItemId Item_ForBlock(uint16_t blockId);
 bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button, bool holding);
+bool Item_HasTag(ItemId id, const char *tag);
 Texture2D Item_GetAtlasTexture(void);

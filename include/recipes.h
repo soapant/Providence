@@ -21,6 +21,7 @@ typedef struct {
     int inputSlots;
     int outputSlots;
     int fuelSlot;
+    const char *fuelTag;
     unsigned int time;
     bool manual;
 } MachineDef;

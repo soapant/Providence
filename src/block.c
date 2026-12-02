@@ -160,7 +160,8 @@ void MachineTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tick
     for (int i = 0; i < inputSlots && i < 9; i++) grid[i] = st->slots[i];
     const Recipe *r = Recipes_Match(machineId, grid);
 
-    bool fuelOk = !hasFuel || (fuelSlot >= 0 && st->slots[fuelSlot].count > 0);
+    bool fuelOk = !hasFuel || (fuelSlot >= 0 && st->slots[fuelSlot].count > 0 &&
+        (m == NULL || m->fuelTag == NULL || Item_HasTag(st->slots[fuelSlot].id, m->fuelTag)));
 
     bool canOutput = false;
     if (r != NULL) {
@@ -216,6 +217,7 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameSta
     int fy = panelY + pad - 50;
     Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[0] : NULL, GUI_SLOT_BLOCK, 0, false);
     Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[1] : NULL, GUI_SLOT_BLOCK, 1, false);
+    scr->slots[scr->slotCount - 1].acceptTag = "fuel";
     Gui_AddSlot(scr, (Rectangle){ (float)(fx + slotSize + pad + 20), (float)(fy + slotSize + pad + 30), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[2] : NULL, GUI_SLOT_OUTPUT, 2, true);
 
     int mainX = panelX + pad;

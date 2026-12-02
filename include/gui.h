@@ -40,6 +40,7 @@ struct GuiSlot {
     void *user;
     GuiSlotHoverFn onHover;
     GuiSlotClickFn onClick;
+    const char *acceptTag;
 };
 
 struct GuiScreen {
