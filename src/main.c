@@ -6,8 +6,9 @@ int main(void) {
     GameState game;
     Game_Init(&game);
     DisableCursor();
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose() && !game.quit) {
         Game_Update(&game);
+        if (WindowShouldClose() || game.quit) break;
         BeginDrawing();
         BeginMode3D(game.player.camera);
         Game_Draw3D(&game);

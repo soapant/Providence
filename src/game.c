@@ -44,6 +44,7 @@ void Game_Init(GameState *game) {
     game->hotbarSlot = 0;
     game->invOpen = false;
     game->guiOpen = false;
+    game->quit = false;
     GuiScreen_Init(&game->gui, 0, 0, 0, 0, NULL);
     memset(game->mainInv, 0, sizeof(game->mainInv));
     memset(game->craftInv, 0, sizeof(game->craftInv));
@@ -170,7 +171,7 @@ void Game_Update(GameState *game) {
         if (game->invOpen) { EnableCursor(); } else { DisableCursor(); game->guiOpen = false; }
     }
 
-    if (!game->invOpen && IsKeyPressed(KEY_ESCAPE)) CloseWindow();
+    if (!game->invOpen && IsKeyPressed(KEY_ESCAPE)) game->quit = true;
     if (!game->invOpen) Player_Update(&game->player, &game->world);
     World_Update(&game->world, game->player.camera.position);
 
@@ -358,7 +359,7 @@ void Game_Update(GameState *game) {
         if (IsKeyPressed(KEY_ESCAPE)) { game->invOpen = false; DisableCursor(); }
     }
 
-    if (game->world.editCounter != lastSavedEdits) {
+    {
         float now = GetTime();
         if (now - lastSaveTime > 2.0f) {
             Game_Autosave(game);
@@ -560,9 +561,9 @@ void Game_Draw2D(GameState *game) {
 }
 
 void Game_Shutdown(GameState *game) {
+    Game_Autosave(game);
     UnloadShader(fogShader);
     GuiScreen_Free(&game->gui);
-    Game_Autosave(game);
     World_Unload(&game->world);
     CloseWindow();
 }

@@ -29,6 +29,7 @@ typedef struct GameState {
     int hotbarSlot;
     bool invOpen;
     bool guiOpen;
+    bool quit;
     int guiBlockX, guiBlockY, guiBlockZ;
     GuiScreen gui;
     char guiSearch[64];
