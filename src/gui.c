@@ -9,7 +9,7 @@
 static Font uiFont;
 Font Ui_Font(void){ return uiFont; }
 float Ui_Scale(int size){ return (float)size * (float)uiFont.baseSize / 16.0f; }
-void Ui_InitFont(void){ uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 52, NULL, 0); SetTextureFilter(uiFont.texture, TEXTURE_FILTER_BILINEAR); }
+void Ui_InitFont(void){ uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 16, NULL, 0); SetTextureFilter(uiFont.texture, TEXTURE_FILTER_BILINEAR); }
 void Ui_UnloadFont(void){ UnloadFont(uiFont); }
 
 #define SLOT_SIZE 64
