@@ -1223,6 +1223,19 @@ ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count) {
     return slot;
 }
 
+bool BlockState_EnsureSlots(BlockState *state, int count) {
+    if (state == NULL || count < 0) return false;
+    while (state->slotCount < count) {
+        if (BlockState_AddSlot(state, 0, 0) == NULL) return false;
+    }
+    return true;
+}
+
+ItemStack *BlockState_Slot(BlockState *state, int index) {
+    if (state == NULL || index < 0 || index >= state->slotCount) return NULL;
+    return &state->slots[index];
+}
+
 BlockKV *BlockState_KVFind(BlockState *state, const char *key) {
     if (state == NULL || key == NULL) return NULL;
     for (int i = 0; i < state->kvCount; i++)

@@ -133,6 +133,8 @@ BlockState *World_EnsureBlockState(World *world, int x, int y, int z);
 void World_ClearBlockState(World *world, int x, int y, int z);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
+bool BlockState_EnsureSlots(BlockState *state, int count);
+ItemStack *BlockState_Slot(BlockState *state, int index);
 
 BlockKV *BlockState_KVFind(BlockState *state, const char *key);
 int32_t BlockState_GetInt(BlockState *state, const char *key, int32_t fallback);

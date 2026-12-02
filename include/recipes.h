@@ -56,6 +56,8 @@ const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack grid[9]);
 const Recipe *Recipes_MatchShapeless(const char *machine, const ItemStack grid[9]);
 const Recipe *Recipes_Match(const char *machine, const ItemStack grid[9]);
 void Recipes_Consume(const Recipe *recipe, ItemStack grid[9]);
+const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots, int slotCount);
+void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots, int slotCount);
 
 void Machines_Init(void);
 bool Machine_Register(MachineDef def);
@@ -68,11 +70,11 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
 #define MACHINE_CTOR
 #endif
 
-#define REGISTER_MACHINE(NAME, BLOCK_ID, BLOCK_DEF, ...)               \
+#define RVG_UNWRAP(...) __VA_ARGS__
+#define REGISTER_MACHINE(NAME, BLOCK_ID, MACHINE_DEF, BLOCK_DEF)       \
     static void NAME##_register(void) {                             \
-        BlockDef _bd = BLOCK_DEF;                                   \
-        Block_RegisterAt((BLOCK_ID), _bd);                          \
-        Machine_Register(((MachineDef){ __VA_ARGS__ }));            \
+        Block_RegisterAt((BLOCK_ID), ((BlockDef){ RVG_UNWRAP BLOCK_DEF })); \
+        Machine_Register(((MachineDef){ RVG_UNWRAP MACHINE_DEF })); \
     }                                                               \
     MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
 const MachineDef *Machine_Find(const char *id);

@@ -1,5 +1,6 @@
 #include "gui.h"
 #include "block.h"
+#include "game.h"
 #include "deps/raymath.h"
 #include <string.h>
 #include <strings.h>
@@ -30,6 +31,10 @@ void GuiScreen_Free(GuiScreen *screen) {
 }
 
 int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, int index, bool takeOnly) {
+    return Gui_AddSlotEx(screen, rect, stack, bind, index, takeOnly, NULL);
+}
+
+int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, int index, bool takeOnly, const char *acceptTag) {
     if (screen->slotCount == screen->slotCap) {
         int nc = screen->slotCap == 0 ? 32 : screen->slotCap * 2;
         GuiSlot *ns = realloc(screen->slots, (size_t)nc * sizeof(GuiSlot));
@@ -38,8 +43,18 @@ int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, i
     }
     GuiSlot *s = &screen->slots[screen->slotCount];
     s->rect = rect; s->stack = stack; s->bind = bind; s->index = index; s->takeOnly = takeOnly;
-    s->user = NULL; s->onHover = NULL; s->onClick = NULL; s->acceptTag = NULL;
+    s->user = NULL; s->onHover = NULL; s->onClick = NULL; s->acceptTag = acceptTag;
     return screen->slotCount++;
+}
+
+void Gui_OpenBlock(struct GameState *game, int x, int y, int z, const char *title, int panelW, int panelH) {
+    int panelX = (game->w - panelW) / 2;
+    int panelY = (game->h - panelH) / 2;
+    GuiScreen_Clear(&game->gui);
+    GuiScreen_Init(&game->gui, panelX, panelY, panelW, panelH, title);
+    game->guiOpen = true;
+    game->invOpen = true;
+    game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
 }
 
 int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows, int slotSize, int pad, ItemStack *base, int bind, int startIndex) {

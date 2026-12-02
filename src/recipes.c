@@ -176,6 +176,15 @@ const Recipe *Recipes_Match(const char *machine, const ItemStack grid[9]) {
     return Recipes_MatchShapeless(machine, grid);
 }
 
+const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots, int slotCount) {
+    ItemStack grid[9] = {0};
+    if (slots != NULL) {
+        int n = slotCount < 9 ? slotCount : 9;
+        for (int i = 0; i < n; i++) grid[i] = slots[i];
+    }
+    return Recipes_Match(machine, grid);
+}
+
 static void ConsumeOne(ItemStack *s, int amount) {
     if (s->count <= (uint8_t)amount) { s->count = 0; s->id = 0; }
     else s->count = (uint8_t)(s->count - amount);
@@ -207,4 +216,12 @@ void Recipes_Consume(const Recipe *recipe, ItemStack grid[9]) {
             need -= take;
         }
     }
+}
+
+void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots, int slotCount) {
+    ItemStack grid[9] = {0};
+    int n = (slots != NULL && slotCount < 9) ? slotCount : 9;
+    if (slots != NULL) for (int i = 0; i < n; i++) grid[i] = slots[i];
+    Recipes_Consume(recipe, grid);
+    if (slots != NULL) for (int i = 0; i < n; i++) slots[i] = grid[i];
 }

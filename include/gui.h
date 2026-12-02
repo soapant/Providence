@@ -70,6 +70,8 @@ void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW, int p
 void GuiScreen_Clear(GuiScreen *screen);
 void GuiScreen_Free(GuiScreen *screen);
 int  Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, int index, bool takeOnly);
+int  Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, int index, bool takeOnly, const char *acceptTag);
+void Gui_OpenBlock(struct GameState *game, int x, int y, int z, const char *title, int panelW, int panelH);
 int  Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows, int slotSize, int pad, ItemStack *base, int bind, int startIndex);
 int  Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x, int y, int slotSize, int pad);
 int  Gui_AddItemListPanel(GuiScreen *screen, int x, int y, int slotSize, int pad);

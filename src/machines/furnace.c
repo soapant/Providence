@@ -15,85 +15,97 @@
 #define FURNACE_FUEL_TAG "fuel"
 #define FURNACE_TIME 40
 
+typedef struct {
+    ItemStack *in;
+    ItemStack *fuel;
+    ItemStack *out;
+} FurnaceSlots;
+
+static bool FurnaceSlots_Get(BlockState *st, FurnaceSlots *s) {
+    if (!BlockState_EnsureSlots(st, FURNACE_TOTAL_SLOTS)) return false;
+    s->in = BlockState_Slot(st, FURNACE_INPUT_SLOT);
+    s->fuel = BlockState_Slot(st, FURNACE_FUEL_SLOT);
+    s->out = BlockState_Slot(st, FURNACE_OUTPUT_SLOT);
+    return s->in != NULL && s->fuel != NULL && s->out != NULL;
+}
+
 static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime) {
     (void)id; (void)tickTime;
-
     BlockState *st = World_GetBlockState(w, x, y, z);
-    if (st == NULL) return;
-    while (st->slotCount < FURNACE_TOTAL_SLOTS) BlockState_AddSlot(st, 0, 0);
+    FurnaceSlots s;
+    if (st == NULL || !FurnaceSlots_Get(st, &s)) return;
 
-    ItemStack grid[9] = {0};
-    grid[0] = st->slots[FURNACE_INPUT_SLOT];
-    const Recipe *r = Recipes_Match(RECIPE_MACHINE_FURNACE, grid);
-
-    bool fuelOk = st->slots[FURNACE_FUEL_SLOT].count > 0 && Item_HasTag(st->slots[FURNACE_FUEL_SLOT].id, FURNACE_FUEL_TAG);
-
+    bool changed = false;
+    const Recipe *r = Recipes_MatchSlots(RECIPE_MACHINE_FURNACE, s.in, 1);
+    bool fuelOk = s.fuel->count > 0 && Item_HasTag(s.fuel->id, FURNACE_FUEL_TAG);
     bool canOutput = false;
     if (r != NULL) {
-        ItemStack *out = &st->slots[FURNACE_OUTPUT_SLOT];
         int maxs = Item_Get(r->result.id)->maxStack;
-        if (out->count == 0 || (out->id == r->result.id && out->count + r->result.count <= maxs)) canOutput = true;
+        canOutput = s.out->count == 0 || (s.out->id == r->result.id && s.out->count + r->result.count <= maxs);
     }
 
     if (r != NULL && fuelOk && canOutput) {
         unsigned int time = r->time > 0 ? r->time : FURNACE_TIME;
         st->progress++;
+        changed = true;
         if ((unsigned int)st->progress >= time) {
             st->progress = 0;
-            ItemStack inGrid[9] = {0};
-            inGrid[0] = st->slots[FURNACE_INPUT_SLOT];
-            Recipes_Consume(r, inGrid);
-            st->slots[FURNACE_INPUT_SLOT] = inGrid[0];
-            st->slots[FURNACE_FUEL_SLOT].count--;
-            if (st->slots[FURNACE_FUEL_SLOT].count == 0) st->slots[FURNACE_FUEL_SLOT].id = 0;
-            ItemStack *out = &st->slots[FURNACE_OUTPUT_SLOT];
-            int maxs = Item_Get(r->result.id)->maxStack;
-            if (out->count == 0) { out->id = r->result.id; out->count = r->result.count; }
-            else if (out->id == r->result.id && out->count + r->result.count <= maxs) out->count = (uint8_t)(out->count + r->result.count);
+            Recipes_ConsumeSlots(r, s.in, 1);
+            if (--s.fuel->count == 0) s.fuel->id = 0;
+            if (s.out->count == 0) { s.out->id = r->result.id; s.out->count = r->result.count; }
+            else s.out->count = (uint8_t)(s.out->count + r->result.count);
         }
-    } else {
+    } else if (st->progress != 0) {
         st->progress = 0;
+        changed = true;
     }
-    World_Remesh(w, x, y, z);
+
+    if (changed) World_Remesh(w, x, y, z);
 }
 
 static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
     BlockState *st = World_EnsureBlockState(w, x, y, z);
-    if (st != NULL) while (st->slotCount < FURNACE_TOTAL_SLOTS) BlockState_AddSlot(st, 0, 0);
+    FurnaceSlots s;
+    if (st == NULL || !FurnaceSlots_Get(st, &s)) return false;
+
+    const MachineDef *m = Machine_Find("furnace");
+    const char *fuelTag = (m != NULL && FURNACE_FUEL_SLOT < m->slotCount && m->slots[FURNACE_FUEL_SLOT].acceptTag != NULL)
+        ? m->slots[FURNACE_FUEL_SLOT].acceptTag : FURNACE_FUEL_TAG;
 
     const int slotSize = 64, pad = 4;
     int panelW = 9 * (slotSize + pad) + pad + pad * 2;
     int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
-    int panelX = (game->w - panelW) / 2;
-    int panelY = (game->h - panelH) / 2;
-
+    Gui_OpenBlock(game, x, y, z, "Furnace", panelW, panelH);
     GuiScreen *scr = &game->gui;
-    GuiScreen_Clear(scr);
-    GuiScreen_Init(scr, panelX, panelY, panelW, panelH, "Furnace");
     scr->showItemList = true;
 
-    int fx = panelX + pad + 250;
-    int fy = panelY + pad - 50;
-    Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[0] : NULL, GUI_SLOT_BLOCK, 0, false);
-    Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[1] : NULL, GUI_SLOT_BLOCK, 1, false);
-    scr->slots[scr->slotCount - 1].acceptTag = FURNACE_FUEL_TAG;
-    { const MachineDef *fm = Machine_Find("furnace");
-      if (fm != NULL && FURNACE_FUEL_SLOT < fm->slotCount) scr->slots[scr->slotCount - 1].acceptTag = fm->slots[FURNACE_FUEL_SLOT].acceptTag != NULL ? fm->slots[FURNACE_FUEL_SLOT].acceptTag : FURNACE_FUEL_TAG; }
-    Gui_AddSlot(scr, (Rectangle){ (float)(fx + slotSize + pad + 20), (float)(fy + slotSize + pad + 30), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[2] : NULL, GUI_SLOT_OUTPUT, 2, true);
+    int fx = scr->panelX + pad + 250;
+    int fy = scr->panelY + pad - 50;
+    Gui_AddSlotEx(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, s.in, GUI_SLOT_BLOCK, FURNACE_INPUT_SLOT, false, NULL);
+    Gui_AddSlotEx(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, s.fuel, GUI_SLOT_BLOCK, FURNACE_FUEL_SLOT, false, fuelTag);
+    Gui_AddSlotEx(scr, (Rectangle){ (float)(fx + slotSize + pad + 20), (float)(fy + slotSize + pad + 30), (float)slotSize, (float)slotSize }, s.out, GUI_SLOT_OUTPUT, FURNACE_OUTPUT_SLOT, true, NULL);
 
-    int mainX = panelX + pad;
+    int mainX = scr->panelX + pad;
     int mainY = fy + 3 * (slotSize + pad) + 32;
     Gui_AppendInventory(scr, game->mainInv, 36, mainX, mainY, slotSize, pad);
-
-    game->guiOpen = true;
-    game->invOpen = true;
-    game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
     return true;
 }
 
 REGISTER_MACHINE(furnace,
     BLOCK_FURNACE,
-    {
+    (
+        .id = "furnace",
+        .name = "Furnace",
+        .inputSlots = 1,
+        .outputSlots = 1,
+        .slotCount = 3,
+        .slots = {
+            [FURNACE_INPUT_SLOT]  = { .role = MACHINE_SLOT_INPUT },
+            [FURNACE_FUEL_SLOT]   = { .role = MACHINE_SLOT_AUX, .acceptTag = FURNACE_FUEL_TAG },
+            [FURNACE_OUTPUT_SLOT] = { .role = MACHINE_SLOT_OUTPUT, .takeOnly = true },
+        }
+    ),
+    (
         .name = "Furnace",
         .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png", "assets/block/furnace_side.png", "assets/block/furnace_front.png"),
         .solid = true,
@@ -104,16 +116,6 @@ REGISTER_MACHINE(furnace,
         .tickOnPlace = true,
         .onInteract = FurnaceInteract,
         .onBroken = MachineOnBroken,
-        .machine = "furnace",
-    },
-    .id = "furnace",
-    .name = "Furnace",
-    .inputSlots = 1,
-    .outputSlots = 1,
-    .slotCount = 3,
-    .slots = {
-        [FURNACE_INPUT_SLOT]  = { .role = MACHINE_SLOT_INPUT },
-        [FURNACE_FUEL_SLOT]   = { .role = MACHINE_SLOT_AUX, .acceptTag = FURNACE_FUEL_TAG },
-        [FURNACE_OUTPUT_SLOT] = { .role = MACHINE_SLOT_OUTPUT, .takeOnly = true },
-    },
+        .machine = "furnace"
+    )
 );
