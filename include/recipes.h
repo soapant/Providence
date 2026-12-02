@@ -4,6 +4,9 @@
 #include "items.h"
 #include "block.h"
 
+struct World;
+struct BlockState;
+
 #define MAX_RECIPES 256
 #define RECIPE_MACHINE_NAME_MAX 32
 
@@ -63,6 +66,8 @@ void Machines_Init(void);
 bool Machine_Register(MachineDef def);
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id, uint8_t count);
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
+struct BlockState *Machine_EnsureState(struct World *w, int x, int y, int z, const MachineDef *m);
+ItemStack *Machine_StateSlot(struct BlockState *st, const MachineDef *m, int slot);
 
 #if defined(__GNUC__)
 #define MACHINE_CTOR __attribute__((constructor))
@@ -73,8 +78,12 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
 #define RVG_UNWRAP(...) __VA_ARGS__
 #define REGISTER_MACHINE(NAME, BLOCK_ID, MACHINE_DEF, BLOCK_DEF)       \
     static void NAME##_register(void) {                             \
-        Block_RegisterAt((BLOCK_ID), ((BlockDef){ RVG_UNWRAP BLOCK_DEF })); \
-        Machine_Register(((MachineDef){ RVG_UNWRAP MACHINE_DEF })); \
+        MachineDef _m = (MachineDef){ RVG_UNWRAP MACHINE_DEF };     \
+        BlockDef _b = (BlockDef){ RVG_UNWRAP BLOCK_DEF };            \
+        if (_b.machine == NULL) _b.machine = _m.id;                   \
+        if (_b.onBroken == NULL) _b.onBroken = MachineOnBroken;      \
+        Block_RegisterAt((BLOCK_ID), _b);                            \
+        Machine_Register(_m);                                        \
     }                                                               \
     MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
 const MachineDef *Machine_Find(const char *id);

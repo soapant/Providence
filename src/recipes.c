@@ -1,6 +1,7 @@
 #include "recipes.h"
 #include "items.h"
 #include "json.h"
+#include "world.h"
 #include <string.h>
 #include <strings.h>
 
@@ -93,6 +94,19 @@ bool Machine_Register(MachineDef def) {
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot) {
     if (m == NULL || slot < 0 || slot >= m->slotCount) return NULL;
     return &m->slots[slot];
+}
+
+struct BlockState *Machine_EnsureState(struct World *w, int x, int y, int z, const MachineDef *m) {
+    if (m == NULL) return NULL;
+    struct BlockState *st = World_EnsureBlockState(w, x, y, z);
+    if (st == NULL) return NULL;
+    BlockState_EnsureSlots(st, m->slotCount);
+    return st;
+}
+
+ItemStack *Machine_StateSlot(struct BlockState *st, const MachineDef *m, int slot) {
+    if (st == NULL || m == NULL || slot < 0 || slot >= m->slotCount) return NULL;
+    return BlockState_Slot(st, slot);
 }
 
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id, uint8_t count) {

@@ -90,3 +90,9 @@ ItemId Item_ForBlock(uint16_t blockId);
 bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button, bool holding);
 bool Item_HasTag(ItemId id, const char *tag);
 Texture2D Item_GetAtlasTexture(void);
+
+bool ItemStack_IsEmpty(const ItemStack *s);
+void ItemStack_Clear(ItemStack *s);
+int  ItemStack_Max(ItemId id);
+bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint8_t count);
+bool ItemStack_Merge(ItemStack *dst, ItemId id, uint8_t count);

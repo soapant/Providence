@@ -1,6 +1,8 @@
 #include "gui.h"
 #include "block.h"
 #include "game.h"
+#include "recipes.h"
+#include "world.h"
 #include "deps/raymath.h"
 #include <string.h>
 #include <strings.h>
@@ -45,6 +47,15 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind,
     s->rect = rect; s->stack = stack; s->bind = bind; s->index = index; s->takeOnly = takeOnly;
     s->user = NULL; s->onHover = NULL; s->onClick = NULL; s->acceptTag = acceptTag;
     return screen->slotCount++;
+}
+
+int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, struct BlockState *st, const struct MachineDef *m, int slotIdx) {
+    if (m == NULL || slotIdx < 0 || slotIdx >= m->slotCount) return -1;
+    const MachineSlot *ms = &m->slots[slotIdx];
+    ItemStack *stack = (st != NULL && slotIdx < st->slotCount) ? &st->slots[slotIdx] : NULL;
+    int bind = ms->role == MACHINE_SLOT_OUTPUT ? GUI_SLOT_OUTPUT : GUI_SLOT_BLOCK;
+    bool takeOnly = ms->takeOnly || ms->role == MACHINE_SLOT_OUTPUT;
+    return Gui_AddSlotEx(screen, rect, stack, bind, slotIdx, takeOnly, ms->acceptTag);
 }
 
 void Gui_OpenBlock(struct GameState *game, int x, int y, int z, const char *title, int panelW, int panelH) {

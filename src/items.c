@@ -156,6 +156,36 @@ bool Item_HasTag(ItemId id, const char *tag) {
     return false;
 }
 
+bool ItemStack_IsEmpty(const ItemStack *s) {
+    return s == NULL || s->id == ITEM_NONE || s->count == 0;
+}
+
+void ItemStack_Clear(ItemStack *s) {
+    if (s == NULL) return;
+    s->id = ITEM_NONE;
+    s->count = 0;
+}
+
+int ItemStack_Max(ItemId id) {
+    if (id == ITEM_NONE) return 0;
+    int m = Item_Get(id)->maxStack;
+    return m > 0 ? m : 1;
+}
+
+bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint8_t count) {
+    if (dst == NULL || id == ITEM_NONE || count == 0) return false;
+    if (ItemStack_IsEmpty(dst)) return count <= (uint8_t)ItemStack_Max(id);
+    if (dst->id != id) return false;
+    return dst->count + count <= (uint8_t)ItemStack_Max(id);
+}
+
+bool ItemStack_Merge(ItemStack *dst, ItemId id, uint8_t count) {
+    if (!ItemStack_CanMerge(dst, id, count)) return false;
+    if (ItemStack_IsEmpty(dst)) dst->id = id;
+    dst->count = (uint8_t)(dst->count + count);
+    return true;
+}
+
 void Item_UnloadRegistry(void) {
     UnloadTexture(atlasTexture);
 }
