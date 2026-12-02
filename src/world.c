@@ -1708,6 +1708,7 @@ void World_Tick(World *world) {
         if (fn == NULL) continue;
 
         fn(world, t.x, t.y, t.z, (BlockId)t.type, now);
+        World_Remesh(world, t.x, t.y, t.z);
 
         if (interval > 0) {
             WORLD_LOCK(world);

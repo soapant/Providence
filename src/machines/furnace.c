@@ -35,7 +35,6 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64
     FurnaceSlots s;
     if (st == NULL || !FurnaceSlots_Get(st, &s)) return;
 
-    bool changed = false;
     const Recipe *r = Recipes_MatchSlots(RECIPE_MACHINE_FURNACE, s.in, 1);
     bool fuelOk = s.fuel->count > 0 && Item_HasTag(s.fuel->id, FURNACE_FUEL_TAG);
     bool canOutput = false;
@@ -47,7 +46,6 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64
     if (r != NULL && fuelOk && canOutput) {
         unsigned int time = r->time > 0 ? r->time : FURNACE_TIME;
         st->progress++;
-        changed = true;
         if ((unsigned int)st->progress >= time) {
             st->progress = 0;
             Recipes_ConsumeSlots(r, s.in, 1);
@@ -57,10 +55,7 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64
         }
     } else if (st->progress != 0) {
         st->progress = 0;
-        changed = true;
     }
-
-    if (changed) World_Remesh(w, x, y, z);
 }
 
 static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
@@ -109,10 +104,9 @@ REGISTER_MACHINE(furnace,
         .name = "Furnace",
         .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png", "assets/block/furnace_side.png", "assets/block/furnace_front.png"),
         .solid = true,
-        .hardness = 3.5f,
         .drop = BLOCK_FURNACE,
-        .tick = FurnaceTick,
         .tickInterval = 1,
+        .tick = FurnaceTick,
         .tickOnPlace = true,
         .onInteract = FurnaceInteract,
         .onBroken = MachineOnBroken,
