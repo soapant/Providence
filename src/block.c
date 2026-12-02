@@ -101,6 +101,9 @@ void Block_InitRegistry(void) {
         registry[b].tickOnNeighborChange = all[b].tickOnNeighborChange;
         registry[b].onInteract = all[b].onInteract;
         registry[b].machine = all[b].machine;
+        registry[b].onPlaced = all[b].onPlaced;
+        registry[b].onBroken = all[b].onBroken;
+        registry[b].onRemoved = all[b].onRemoved;
     }
     blockCount = (BlockId)allCount;
 }

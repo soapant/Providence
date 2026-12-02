@@ -15,6 +15,9 @@ typedef void (*BlockTickFn)(struct World *world, int x, int y, int z, BlockId id
 typedef void (*BlockRandomTickFn)(struct World *world, int x, int y, int z, BlockId id, uint64_t tickTime);
 typedef void (*BlockNeighborFn)(struct World *world, int x, int y, int z, int nx, int ny, int nz, BlockId nid, uint64_t tickTime);
 typedef bool (*BlockInteractFn)(struct World *world, int x, int y, int z, struct GameState *game);
+typedef void (*BlockPlacedFn)(struct World *world, int x, int y, int z, BlockId id, BlockId oldId);
+typedef void (*BlockBrokenFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId);
+typedef void (*BlockRemovedFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId);
 
 typedef struct {
     float u0, v0, u1, v1;
@@ -36,6 +39,9 @@ typedef struct {
     bool tickOnNeighborChange;
     BlockInteractFn onInteract;
     const char *machine;
+    BlockPlacedFn onPlaced;
+    BlockBrokenFn onBroken;
+    BlockRemovedFn onRemoved;
 } BlockDef;
 
 typedef struct {
@@ -54,6 +60,9 @@ typedef struct {
     bool tickOnNeighborChange;
     BlockInteractFn onInteract;
     const char *machine;
+    BlockPlacedFn onPlaced;
+    BlockBrokenFn onBroken;
+    BlockRemovedFn onRemoved;
 } BlockType;
 
 enum {

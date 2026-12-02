@@ -1434,6 +1434,14 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     }
     WORLD_UNLOCK(world);
 
+    if (world->schedulingEnabled && oldId != id) {
+        BlockType *oldBt = Block_GetType(oldId);
+        BlockType *newBt = Block_GetType(id);
+        if (oldBt->onBroken != NULL) oldBt->onBroken(world, x, y, z, oldId, id);
+        if (oldBt->onRemoved != NULL) oldBt->onRemoved(world, x, y, z, oldId, id);
+        if (id != BLOCK_AIR && newBt->onPlaced != NULL) newBt->onPlaced(world, x, y, z, id, oldId);
+    }
+
     for (int i = 0; i < noteCount; i++) {
         NeighborNotify *nt = &notes[i];
         nt->fn(world, nt->nx, nt->ny, nt->nz, nt->sx, nt->sy, nt->sz, nt->srcid, now);
