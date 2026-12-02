@@ -420,6 +420,26 @@ void Game_Update(GameState *game) {
             if (game->breakProgress >= need) {
                 BlockId dropBlock = bt->drop;
                 ItemId dropItem = dropBlock != BLOCK_AIR ? Item_ForBlock(dropBlock) : ITEM_NONE;
+                BlockState *mst = World_GetBlockState(&game->world, bx, by, bz);
+                if (mst != NULL) {
+                    Vector3 cpos = (Vector3){ (float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f };
+                    Vector3 cvel = (Vector3){ 0.0f, 3.0f, 0.0f };
+                    for (int s = 0; s < mst->slotCount; s++) {
+                        ItemId sid = mst->slots[s].id;
+                        int scount = mst->slots[s].count;
+                        if (sid == 0 || scount <= 0) continue;
+                        for (int k = 0; k < scount; k++) {
+                            for (int i = 0; i < 256; i++) {
+                                if (!game->drops[i].active) {
+                                    game->drops[i].pos = cpos; game->drops[i].vel = cvel;
+                                    game->drops[i].id = sid; game->drops[i].count = 1;
+                                    game->drops[i].rot = 0.0f; game->drops[i].pickupDelay = 0.5f; game->drops[i].active = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
                 World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
                 if (dropItem != ITEM_NONE) {
                     Vector3 pos = (Vector3){ (float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f };

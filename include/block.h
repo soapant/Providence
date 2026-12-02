@@ -79,6 +79,7 @@ enum {
 
 #define BLOCK_TEX_ALL(p) { (p), (p), (p), (p), (p), (p) }
 #define BLOCK_TEX_TB(top, side) { (top), (top), (side), (side), (side), (side) }
+#define BLOCK_TEX_TBF(top, side,front) { (top), (top), (front), (side), (side), (side) }
 
 void Block_InitRegistry(void);
 BlockType *Block_GetType(BlockId id);
