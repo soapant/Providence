@@ -27,6 +27,21 @@ static void Game_Autosave(GameState *game) {
     lastSaveTime = GetTime();
 }
 
+static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count, void *ctx) {
+    (void)world;
+    GameState *game = (GameState *)ctx;
+    if (id == ITEM_NONE || count <= 0) return;
+    Vector3 vel = (Vector3){ 0.0f, 3.0f, 0.0f };
+    for (int i = 0; i < 256; i++) {
+        if (!game->drops[i].active) {
+            game->drops[i].pos = pos; game->drops[i].vel = vel;
+            game->drops[i].id = id; game->drops[i].count = (uint8_t)(count > 255 ? 255 : count);
+            game->drops[i].rot = 0.0f; game->drops[i].pickupDelay = 0.5f; game->drops[i].active = true;
+            return;
+        }
+    }
+}
+
 void Game_Init(GameState *game) {
     InitWindow(WIDTH, HEIGHT, "VoxelGame");
     SetExitKey(KEY_NULL);
@@ -51,6 +66,8 @@ void Game_Init(GameState *game) {
     memset(&game->cursorStack, 0, sizeof(game->cursorStack));
     memset(game->drops, 0, sizeof(game->drops));
     World_Init(&game->world);
+    game->world.dropFn = GameSpawnDrop;
+    game->world.dropCtx = game;
 
     Vector3 savedPos = { 0 };
     float yaw = 0.0f, pitch = 0.0f;
@@ -420,26 +437,6 @@ void Game_Update(GameState *game) {
             if (game->breakProgress >= need) {
                 BlockId dropBlock = bt->drop;
                 ItemId dropItem = dropBlock != BLOCK_AIR ? Item_ForBlock(dropBlock) : ITEM_NONE;
-                BlockState *mst = World_GetBlockState(&game->world, bx, by, bz);
-                if (mst != NULL) {
-                    Vector3 cpos = (Vector3){ (float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f };
-                    Vector3 cvel = (Vector3){ 0.0f, 3.0f, 0.0f };
-                    for (int s = 0; s < mst->slotCount; s++) {
-                        ItemId sid = mst->slots[s].id;
-                        int scount = mst->slots[s].count;
-                        if (sid == 0 || scount <= 0) continue;
-                        for (int k = 0; k < scount; k++) {
-                            for (int i = 0; i < 256; i++) {
-                                if (!game->drops[i].active) {
-                                    game->drops[i].pos = cpos; game->drops[i].vel = cvel;
-                                    game->drops[i].id = sid; game->drops[i].count = 1;
-                                    game->drops[i].rot = 0.0f; game->drops[i].pickupDelay = 0.5f; game->drops[i].active = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
                 World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
                 if (dropItem != ITEM_NONE) {
                     Vector3 pos = (Vector3){ (float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f };

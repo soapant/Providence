@@ -102,6 +102,8 @@ typedef struct World {
     int tickCap;
     uint64_t tickOrder;
     bool schedulingEnabled;
+    void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count, void *ctx);
+    void *dropCtx;
 } World;
 
 void World_Init(World *world);
@@ -129,6 +131,7 @@ int World_GetTint(World *world, int x, int y, int z);
 BlockState *World_GetBlockState(World *world, int x, int y, int z);
 BlockState *World_EnsureBlockState(World *world, int x, int y, int z);
 void World_ClearBlockState(World *world, int x, int y, int z);
+void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
 
 BlockKV *BlockState_KVFind(BlockState *state, const char *key);

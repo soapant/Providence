@@ -10,13 +10,14 @@
 typedef uint16_t BlockId;
 
 struct World;
+struct BlockState;
 struct GameState;
 typedef void (*BlockTickFn)(struct World *world, int x, int y, int z, BlockId id, uint64_t tickTime);
 typedef void (*BlockRandomTickFn)(struct World *world, int x, int y, int z, BlockId id, uint64_t tickTime);
 typedef void (*BlockNeighborFn)(struct World *world, int x, int y, int z, int nx, int ny, int nz, BlockId nid, uint64_t tickTime);
 typedef bool (*BlockInteractFn)(struct World *world, int x, int y, int z, struct GameState *game);
 typedef void (*BlockPlacedFn)(struct World *world, int x, int y, int z, BlockId id, BlockId oldId);
-typedef void (*BlockBrokenFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId);
+typedef void (*BlockBrokenFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *state);
 typedef void (*BlockRemovedFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId);
 
 typedef struct {
@@ -102,3 +103,4 @@ void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);
 bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *game);
 bool MachineInteract(struct World *world, int x, int y, int z, struct GameState *game);
+void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *st);

@@ -150,6 +150,18 @@ void Block_UnloadRegistry(void) {
 
 
 
+void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *st) {
+    (void)id; (void)newId;
+    if (st == NULL) return;
+    Vector3 pos = (Vector3){ (float)x + 0.5f, (float)y + 0.5f, (float)z + 0.5f };
+    for (int s = 0; s < st->slotCount; s++) {
+        ItemId sid = st->slots[s].id;
+        int scount = st->slots[s].count;
+        if (sid == 0 || scount <= 0) continue;
+        World_SpawnDrop(w, pos, sid, scount);
+    }
+}
+
 bool MachineInteract(struct World *w, int x, int y, int z, struct GameState *game) {
     BlockId id = (BlockId)World_GetBlock(w, x, y, z);
     BlockType *bt = Block_GetType(id);
