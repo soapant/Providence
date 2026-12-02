@@ -88,42 +88,32 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameSta
     game->guiOpen = true;
     game->invOpen = true;
     game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
-    EnableCursor();
     return true;
 }
 
 REGISTER_MACHINE(furnace,
     BLOCK_FURNACE,
-    ((BlockDef){
+    {
         .name = "Furnace",
         .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png", "assets/block/furnace_side.png", "assets/block/furnace_front.png"),
         .solid = true,
-        .transparent = false,
         .hardness = 3.5f,
         .drop = BLOCK_FURNACE,
-        .light = 0,
         .tick = FurnaceTick,
         .tickInterval = 1,
         .tickOnPlace = true,
-        .randomTick = NULL,
-        .onNeighborChanged = NULL,
-        .tickOnNeighborChange = false,
         .onInteract = FurnaceInteract,
         .onBroken = MachineOnBroken,
-        .onRemoved = NULL,
-        .onPlaced = NULL,
         .machine = "furnace",
-    }),
-    ((MachineDef){
-        .id = "furnace",
-        .name = "Furnace",
-        .inputSlots = 1,
-        .outputSlots = 1,
-        .slotCount = 3,
-        .slots = {
-            [FURNACE_INPUT_SLOT] = { .role = MACHINE_SLOT_INPUT },
-            [FURNACE_FUEL_SLOT]  = { .role = MACHINE_SLOT_AUX, .acceptTag = FURNACE_FUEL_TAG },
-            [FURNACE_OUTPUT_SLOT] = { .role = MACHINE_SLOT_OUTPUT, .takeOnly = true },
-        },
-    })
+    },
+    .id = "furnace",
+    .name = "Furnace",
+    .inputSlots = 1,
+    .outputSlots = 1,
+    .slotCount = 3,
+    .slots = {
+        [FURNACE_INPUT_SLOT]  = { .role = MACHINE_SLOT_INPUT },
+        [FURNACE_FUEL_SLOT]   = { .role = MACHINE_SLOT_AUX, .acceptTag = FURNACE_FUEL_TAG },
+        [FURNACE_OUTPUT_SLOT] = { .role = MACHINE_SLOT_OUTPUT, .takeOnly = true },
+    },
 );

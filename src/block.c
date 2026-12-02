@@ -17,6 +17,7 @@ static BlockId blockCount = 0;
 void Block_RegisterAt(BlockId id, BlockDef def) {
     if (id >= MAX_BLOCK_TYPES) return;
     if (pendingCount >= MAX_BLOCK_TYPES) return;
+    if (def.hardness == 0.0f) def.hardness = 2.0f;
     pendingIds[pendingCount] = id;
     pendingDefs[pendingCount] = def;
     pendingCount++;
@@ -223,5 +224,7 @@ bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *
     BlockId id = (BlockId)World_GetBlock(world, x, y, z);
     BlockType *bt = Block_GetType(id);
     if (bt->onInteract == NULL) return false;
-    return bt->onInteract(world, x, y, z, game);
+    bool r = bt->onInteract(world, x, y, z, game);
+    EnableCursor();
+    return r;
 }

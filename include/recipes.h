@@ -68,10 +68,11 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
 #define MACHINE_CTOR
 #endif
 
-#define REGISTER_MACHINE(NAME, BLOCK_ID, BLOCK_DEF, MACHINE_DEF)    \
+#define REGISTER_MACHINE(NAME, BLOCK_ID, BLOCK_DEF, ...)               \
     static void NAME##_register(void) {                             \
-        Block_RegisterAt((BLOCK_ID), (BLOCK_DEF));                  \
-        Machine_Register((MACHINE_DEF));                            \
+        BlockDef _bd = BLOCK_DEF;                                   \
+        Block_RegisterAt((BLOCK_ID), _bd);                          \
+        Machine_Register(((MachineDef){ __VA_ARGS__ }));            \
     }                                                               \
     MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
 const MachineDef *Machine_Find(const char *id);
