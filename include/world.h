@@ -50,11 +50,33 @@ typedef struct {
     int8_t priority;
 } ScheduledTick;
 
+#define BLOCK_KV_MAX 32
+#define BLOCK_KV_KEY_MAX 32
+#define BLOCK_KV_STR_MAX 64
+
+typedef enum BlockKVType {
+    BLOCK_KV_INT = 0,
+    BLOCK_KV_FLOAT = 1,
+    BLOCK_KV_BOOL = 2,
+    BLOCK_KV_STRING = 3,
+} BlockKVType;
+
+typedef struct BlockKV {
+    char key[BLOCK_KV_KEY_MAX];
+    int type;
+    int32_t i;
+    float f;
+    int b;
+    char s[BLOCK_KV_STR_MAX];
+} BlockKV;
+
 typedef struct BlockState {
     ItemStack *slots;
     int slotCount;
     int slotCap;
     int progress;
+    BlockKV kv[BLOCK_KV_MAX];
+    int kvCount;
 } BlockState;
 
 typedef struct World {
@@ -108,5 +130,16 @@ BlockState *World_GetBlockState(World *world, int x, int y, int z);
 BlockState *World_EnsureBlockState(World *world, int x, int y, int z);
 void World_ClearBlockState(World *world, int x, int y, int z);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
+
+BlockKV *BlockState_KVFind(BlockState *state, const char *key);
+int32_t BlockState_GetInt(BlockState *state, const char *key, int32_t fallback);
+float BlockState_GetFloat(BlockState *state, const char *key, float fallback);
+int BlockState_GetBool(BlockState *state, const char *key, int fallback);
+const char *BlockState_GetString(BlockState *state, const char *key, const char *fallback);
+bool BlockState_SetInt(BlockState *state, const char *key, int32_t value);
+bool BlockState_SetFloat(BlockState *state, const char *key, float value);
+bool BlockState_SetBool(BlockState *state, const char *key, int value);
+bool BlockState_SetString(BlockState *state, const char *key, const char *value);
+bool BlockState_Clear(BlockState *state, const char *key);
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint);
 void World_Remesh(World *world, int x, int y, int z);

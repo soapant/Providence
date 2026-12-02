@@ -337,7 +337,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 static const char SAVE_MAGIC[8] = { 'R','V','G','W','S','A','V','E' };
-#define SAVE_VERSION 2
+#define SAVE_VERSION 3
 #define SAVE_HEADER_SIZE (8 + 4 + 4)
 #define SAVE_RECORD_SIZE (4 + 4 + 4 + 2)
 #define SAVE_PLAYER_SIZE (4 * 5)
@@ -348,6 +348,8 @@ typedef struct {
     int32_t progress;
     int32_t slotCount;
     ItemStack *slots;
+    int32_t kvCount;
+    BlockKV kv[BLOCK_KV_MAX];
 } StateRec;
 
 static bool WriteStack(FILE *f, const ItemStack *s) {
@@ -435,9 +437,21 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
             int32_t z = c->chunkZ * CHUNK_SIZE + lz;
             int32_t progress = st->progress;
             int32_t slotCount = st->slotCount;
+            int32_t kvCount = st->kvCount;
             ok = ok && fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 && fwrite(&z, 4, 1, f) == 1
                     && fwrite(&progress, 4, 1, f) == 1 && fwrite(&slotCount, 4, 1, f) == 1;
             for (int s = 0; ok && s < st->slotCount; s++) ok = ok && WriteStack(f, &st->slots[s]);
+            ok = ok && fwrite(&kvCount, 4, 1, f) == 1;
+            for (int k = 0; ok && k < st->kvCount; k++) {
+                BlockKV *e = &st->kv[k];
+                int32_t type = e->type, b = e->b;
+                ok = ok && fwrite(e->key, 1, BLOCK_KV_KEY_MAX, f) == BLOCK_KV_KEY_MAX
+                        && fwrite(&type, 4, 1, f) == 1
+                        && fwrite(&e->i, 4, 1, f) == 1
+                        && fwrite(&e->f, 4, 1, f) == 1
+                        && fwrite(&b, 4, 1, f) == 1
+                        && fwrite(e->s, 1, BLOCK_KV_STR_MAX, f) == BLOCK_KV_STR_MAX;
+            }
         }
     }
 
@@ -560,6 +574,25 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
                 for (int s = 0; ok && s < states[i].slotCount; s++)
                     ok = ReadStack(&p, end, &states[i].slots[s]);
             }
+            if (ok && version >= 3) {
+                if ((size_t)(end - p) < 4) { ok = false; break; }
+                memcpy(&states[i].kvCount, p, 4); p += 4;
+                if (states[i].kvCount < 0 || states[i].kvCount > BLOCK_KV_MAX) { ok = false; break; }
+                for (int k = 0; ok && k < states[i].kvCount; k++) {
+                    BlockKV *e = &states[i].kv[k];
+                    int32_t type = 0, b = 0;
+                    if ((size_t)(end - p) < BLOCK_KV_KEY_MAX + 4 + 4 + 4 + 4 + BLOCK_KV_STR_MAX) { ok = false; break; }
+                    memcpy(e->key, p, BLOCK_KV_KEY_MAX); p += BLOCK_KV_KEY_MAX;
+                    e->key[BLOCK_KV_KEY_MAX - 1] = '\0';
+                    memcpy(&type, p, 4); p += 4;
+                    memcpy(&e->i, p, 4); p += 4;
+                    memcpy(&e->f, p, 4); p += 4;
+                    memcpy(&b, p, 4); p += 4;
+                    memcpy(e->s, p, BLOCK_KV_STR_MAX); p += BLOCK_KV_STR_MAX;
+                    e->s[BLOCK_KV_STR_MAX - 1] = '\0';
+                    e->type = type; e->b = b;
+                }
+            }
         }
         if (ok) ok = ok && p == end;
     }
@@ -593,6 +626,9 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
             st->progress = states[i].progress;
             for (int s = 0; s < states[i].slotCount; s++)
                 BlockState_AddSlot(st, states[i].slots[s].id, states[i].slots[s].count);
+            int kc = states[i].kvCount < BLOCK_KV_MAX ? states[i].kvCount : BLOCK_KV_MAX;
+            st->kvCount = kc;
+            for (int k = 0; k < kc; k++) st->kv[k] = states[i].kv[k];
         }
         free(states[i].slots);
     }
@@ -1169,6 +1205,79 @@ ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count) {
     ItemStack *slot = &state->slots[state->slotCount++];
     slot->id = id; slot->count = count;
     return slot;
+}
+
+BlockKV *BlockState_KVFind(BlockState *state, const char *key) {
+    if (state == NULL || key == NULL) return NULL;
+    for (int i = 0; i < state->kvCount; i++)
+        if (strncmp(state->kv[i].key, key, BLOCK_KV_KEY_MAX) == 0) return &state->kv[i];
+    return NULL;
+}
+
+static BlockKV *KVSlot(BlockState *state, const char *key) {
+    BlockKV *e = BlockState_KVFind(state, key);
+    if (e != NULL) return e;
+    if (state == NULL || key == NULL || state->kvCount >= BLOCK_KV_MAX) return NULL;
+    e = &state->kv[state->kvCount++];
+    memset(e, 0, sizeof(*e));
+    strncpy(e->key, key, BLOCK_KV_KEY_MAX - 1);
+    return e;
+}
+
+int32_t BlockState_GetInt(BlockState *state, const char *key, int32_t fallback) {
+    BlockKV *e = BlockState_KVFind(state, key);
+    return (e != NULL && e->type == BLOCK_KV_INT) ? e->i : fallback;
+}
+
+float BlockState_GetFloat(BlockState *state, const char *key, float fallback) {
+    BlockKV *e = BlockState_KVFind(state, key);
+    return (e != NULL && e->type == BLOCK_KV_FLOAT) ? e->f : fallback;
+}
+
+int BlockState_GetBool(BlockState *state, const char *key, int fallback) {
+    BlockKV *e = BlockState_KVFind(state, key);
+    return (e != NULL && e->type == BLOCK_KV_BOOL) ? e->b : fallback;
+}
+
+const char *BlockState_GetString(BlockState *state, const char *key, const char *fallback) {
+    BlockKV *e = BlockState_KVFind(state, key);
+    return (e != NULL && e->type == BLOCK_KV_STRING) ? e->s : fallback;
+}
+
+bool BlockState_SetInt(BlockState *state, const char *key, int32_t value) {
+    BlockKV *e = KVSlot(state, key);
+    if (e == NULL) return false;
+    e->type = BLOCK_KV_INT; e->i = value; return true;
+}
+
+bool BlockState_SetFloat(BlockState *state, const char *key, float value) {
+    BlockKV *e = KVSlot(state, key);
+    if (e == NULL) return false;
+    e->type = BLOCK_KV_FLOAT; e->f = value; return true;
+}
+
+bool BlockState_SetBool(BlockState *state, const char *key, int value) {
+    BlockKV *e = KVSlot(state, key);
+    if (e == NULL) return false;
+    e->type = BLOCK_KV_BOOL; e->b = value ? 1 : 0; return true;
+}
+
+bool BlockState_SetString(BlockState *state, const char *key, const char *value) {
+    BlockKV *e = KVSlot(state, key);
+    if (e == NULL) return false;
+    e->type = BLOCK_KV_STRING;
+    memset(e->s, 0, sizeof(e->s));
+    if (value != NULL) strncpy(e->s, value, sizeof(e->s) - 1);
+    return true;
+}
+
+bool BlockState_Clear(BlockState *state, const char *key) {
+    BlockKV *e = BlockState_KVFind(state, key);
+    if (e == NULL) return false;
+    int idx = (int)(e - state->kv);
+    if (idx >= 0 && idx + 1 < state->kvCount) memmove(e, e + 1, (size_t)(state->kvCount - idx - 1) * sizeof(BlockKV));
+    state->kvCount--;
+    return true;
 }
 
 int World_GetTint(World *world, int x, int y, int z) {
