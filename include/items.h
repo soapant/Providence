@@ -80,6 +80,7 @@ enum {
 };
 
 void Item_InitRegistry(void);
+ItemId Item_Register(ItemDef def);
 Item *Item_Get(ItemId id);
 ItemUV Item_GetIconUV(ItemId id);
 ItemId Item_Count(void);

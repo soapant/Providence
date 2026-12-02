@@ -22,6 +22,14 @@ void Block_RegisterAt(BlockId id, BlockDef def) {
     pendingCount++;
 }
 
+BlockId Block_Register(BlockDef def) {
+    BlockId id = 0;
+    for (int i = 0; i < pendingCount; i++) if (pendingIds[i] + 1 > id) id = pendingIds[i] + 1;
+    if (id < BLOCK_COUNT) id = BLOCK_COUNT;
+    Block_RegisterAt(id, def);
+    return id;
+}
+
 
 
 static const BlockDef blockDefs[BLOCK_COUNT] = {

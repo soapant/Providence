@@ -101,6 +101,7 @@ enum {
 
 void Block_InitRegistry(void);
 void Block_RegisterAt(BlockId id, BlockDef def);
+BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);
 FaceUV Block_GetFaceUV(BlockId id, int face);
 bool Block_IsSolid(BlockId id);
