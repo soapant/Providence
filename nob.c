@@ -6,9 +6,9 @@
 #define BUILD_FOLDER "build"
 #define OBJ_FOLDER BUILD_FOLDER "/obj"
 #ifdef _WIN32
-#define BIN_OUTPUT BUILD_FOLDER "/randomvoxelgame.exe"
+#define BIN_OUTPUT BUILD_FOLDER "/providence.exe"
 #else
-#define BIN_OUTPUT BUILD_FOLDER "/randomvoxelgame"
+#define BIN_OUTPUT BUILD_FOLDER "/providence"
 #endif
 
 static Nob_File_Paths sources = {0};
