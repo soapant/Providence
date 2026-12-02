@@ -1,5 +1,6 @@
 #pragma once
 #include "items.h"
+#include "block.h"
 
 #define MAX_RECIPES 256
 #define RECIPE_MACHINE_NAME_MAX 32
@@ -40,6 +41,19 @@ void Recipes_Consume(const Recipe *recipe, ItemStack grid[9]);
 
 void Machines_Init(void);
 bool Machine_Register(MachineDef def);
+
+#if defined(__GNUC__)
+#define MACHINE_CTOR __attribute__((constructor))
+#else
+#define MACHINE_CTOR
+#endif
+
+#define REGISTER_MACHINE(NAME, BLOCK_ID, BLOCK_DEF, MACHINE_DEF)    \
+    static void NAME##_register(void) {                             \
+        Block_RegisterAt((BLOCK_ID), (BLOCK_DEF));                  \
+        Machine_Register((MACHINE_DEF));                            \
+    }                                                               \
+    MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
 const MachineDef *Machine_Find(const char *id);
 int Machine_Count(void);
 const MachineDef *Machine_Get(int index);

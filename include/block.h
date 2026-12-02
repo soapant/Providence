@@ -82,6 +82,7 @@ enum {
 #define BLOCK_TEX_TBF(top, side,front) { (top), (top), (front), (side), (side), (side) }
 
 void Block_InitRegistry(void);
+void Block_RegisterAt(BlockId id, BlockDef def);
 BlockType *Block_GetType(BlockId id);
 FaceUV Block_GetFaceUV(BlockId id, int face);
 bool Block_IsSolid(BlockId id);

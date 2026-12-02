@@ -69,9 +69,6 @@ void Recipes_LoadFile(const char *path) {
 }
 
 void Machines_Init(void) {
-    machineCount = 0;
-    memset(machines, 0, sizeof(machines));
-
     MachineDef crafting = { 0 };
     CopyMachineName(crafting.id, sizeof(crafting.id), RECIPE_MACHINE_CRAFTING_TABLE);
     CopyMachineName(crafting.name, sizeof(crafting.name), "Crafting Table");
@@ -81,17 +78,6 @@ void Machines_Init(void) {
     crafting.time = 0;
     crafting.manual = true;
     Machine_Register(crafting);
-
-    MachineDef furnace = { 0 };
-    CopyMachineName(furnace.id, sizeof(furnace.id), RECIPE_MACHINE_FURNACE);
-    CopyMachineName(furnace.name, sizeof(furnace.name), "Furnace");
-    furnace.inputSlots = 1;
-    furnace.outputSlots = 1;
-    furnace.fuelSlot = 1;
-    furnace.fuelTag = "fuel";
-    furnace.time = 40;
-    furnace.manual = false;
-    Machine_Register(furnace);
 }
 
 void Recipes_Init(void) {

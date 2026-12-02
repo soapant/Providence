@@ -8,12 +8,22 @@
 #define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
 static BlockType registry[MAX_BLOCK_TYPES];
+static BlockDef pendingDefs[MAX_BLOCK_TYPES];
+static BlockId pendingIds[MAX_BLOCK_TYPES];
+static int pendingCount = 0;
 static Texture2D atlasTexture;
 static BlockId blockCount = 0;
 
+void Block_RegisterAt(BlockId id, BlockDef def) {
+    if (id >= MAX_BLOCK_TYPES) return;
+    if (pendingCount >= MAX_BLOCK_TYPES) return;
+    pendingIds[pendingCount] = id;
+    pendingDefs[pendingCount] = def;
+    pendingCount++;
+}
+
 
 static bool CraftingTableInteract(struct World *w, int x, int y, int z, struct GameState *game);
-static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game);
 
 static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_AIR] = { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, BLOCK_AIR, 0 },
@@ -27,7 +37,6 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_PLANKS_OAK] = { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, BLOCK_PLANKS_OAK, 0 },
     [BLOCK_GLASS] = { "Glass", BLOCK_TEX_ALL("assets/block/glass.png"), true, true, 0.3f, BLOCK_GLASS, 0 },
     [BLOCK_CRAFTING_TABLE] = { "Crafting Table", BLOCK_TEX_TB("assets/block/crafting_table_top.png", "assets/block/crafting_table_side.png"), true, false, 2.0f, BLOCK_CRAFTING_TABLE, 0, NULL, 0, false, NULL, NULL, false, CraftingTableInteract },
-    [BLOCK_FURNACE] = { "Furnace", BLOCK_TEX_TBF("assets/block/furnace_top.png", "assets/block/furnace_side.png", "assets/block/furnace_front.png"), true, false, 3.5f, BLOCK_FURNACE, 0, MachineTick, 1, true, NULL, NULL, false, FurnaceInteract, "furnace" },
     [BLOCK_COAL_ORE] = { "Coal Ore", BLOCK_TEX_ALL("assets/block/coal_ore.png"), true, false, 1.5f, BLOCK_COAL_ORE, 0 },
     [BLOCK_IRON_ORE] = { "Iron Ore", BLOCK_TEX_ALL("assets/block/iron_ore.png"), true, false, 3.0f, BLOCK_IRON_ORE, 0 },
     [BLOCK_GOLD_ORE] = { "Gold Ore", BLOCK_TEX_ALL("assets/block/gold_ore.png"), true, false, 3.0f, BLOCK_GOLD_ORE, 0 },
@@ -46,14 +55,24 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
 void Block_InitRegistry(void) {
     memset(registry, 0, sizeof(registry));
 
+    static BlockDef all[MAX_BLOCK_TYPES];
+    memset(all, 0, sizeof(all));
+    int allCount = BLOCK_COUNT;
+    for (int b = 0; b < BLOCK_COUNT; b++) all[b] = blockDefs[b];
+    for (int i = 0; i < pendingCount; i++) {
+        BlockId id = pendingIds[i];
+        all[id] = pendingDefs[i];
+        if ((int)id + 1 > allCount) allCount = (int)id + 1;
+    }
+
     const char *paths[MAX_BLOCK_TYPES * 6];
     int npaths = 0;
 
-    uint16_t tileIndex[BLOCK_COUNT][6];
-    for (int b = 0; b < BLOCK_COUNT; b++) {
+    uint16_t tileIndex[MAX_BLOCK_TYPES][6];
+    for (int b = 0; b < allCount; b++) {
         for (int f = 0; f < 6; f++) {
-            const char *p = blockDefs[b].tex[f];
-            if (p == NULL) p = blockDefs[b].tex[0];
+            const char *p = all[b].tex[f];
+            if (p == NULL) p = all[b].tex[0];
             if (p == NULL) { tileIndex[b][f] = 0; continue; }
             tileIndex[b][f] = (uint16_t)FindTile(paths, &npaths, p);
         }
@@ -68,24 +87,24 @@ void Block_InitRegistry(void) {
     atlasTexture = LoadTextureFromImage(atlasImage);
     UnloadImage(atlasImage);
 
-    for (int b = 0; b < BLOCK_COUNT; b++) {
-        registry[b].name = blockDefs[b].name;
+    for (int b = 0; b < allCount; b++) {
+        registry[b].name = all[b].name;
         for (int f = 0; f < 6; f++) registry[b].tiles[f] = tileIndex[b][f];
-        registry[b].solid = blockDefs[b].solid;
-        registry[b].transparent = blockDefs[b].transparent;
-        registry[b].hardness = blockDefs[b].hardness;
-        registry[b].drop = blockDefs[b].drop;
-        registry[b].light = blockDefs[b].light;
-        registry[b].tick = blockDefs[b].tick;
-        registry[b].tickInterval = blockDefs[b].tickInterval;
-        registry[b].tickOnPlace = blockDefs[b].tickOnPlace;
-        registry[b].randomTick = blockDefs[b].randomTick;
-        registry[b].onNeighborChanged = blockDefs[b].onNeighborChanged;
-        registry[b].tickOnNeighborChange = blockDefs[b].tickOnNeighborChange;
-        registry[b].onInteract = blockDefs[b].onInteract;
-        registry[b].machine = blockDefs[b].machine;
+        registry[b].solid = all[b].solid;
+        registry[b].transparent = all[b].transparent;
+        registry[b].hardness = all[b].hardness;
+        registry[b].drop = all[b].drop;
+        registry[b].light = all[b].light;
+        registry[b].tick = all[b].tick;
+        registry[b].tickInterval = all[b].tickInterval;
+        registry[b].tickOnPlace = all[b].tickOnPlace;
+        registry[b].randomTick = all[b].randomTick;
+        registry[b].onNeighborChanged = all[b].onNeighborChanged;
+        registry[b].tickOnNeighborChange = all[b].tickOnNeighborChange;
+        registry[b].onInteract = all[b].onInteract;
+        registry[b].machine = all[b].machine;
     }
-    blockCount = BLOCK_COUNT;
+    blockCount = (BlockId)allCount;
 }
 
 BlockType *Block_GetType(BlockId id) {
@@ -196,39 +215,6 @@ void MachineTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tick
         st->progress = 0;
     }
     World_Remesh(w, x, y, z);
-}
-
-static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
-    BlockState *st = World_EnsureBlockState(w, x, y, z);
-    if (st != NULL) while (st->slotCount < 3) BlockState_AddSlot(st, 0, 0);
-
-    const int slotSize = 64, pad = 4;
-    int panelW = 9 * (slotSize + pad) + pad + pad * 2;
-    int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
-    int panelX = (game->w - panelW) / 2;
-    int panelY = (game->h - panelH) / 2;
-
-    GuiScreen *scr = &game->gui;
-    GuiScreen_Clear(scr);
-    GuiScreen_Init(scr, panelX, panelY, panelW, panelH, "Furnace");
-    scr->showItemList = true;
-
-    int fx = panelX + pad + 250;
-    int fy = panelY + pad - 50;
-    Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[0] : NULL, GUI_SLOT_BLOCK, 0, false);
-    Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[1] : NULL, GUI_SLOT_BLOCK, 1, false);
-    scr->slots[scr->slotCount - 1].acceptTag = "fuel";
-    Gui_AddSlot(scr, (Rectangle){ (float)(fx + slotSize + pad + 20), (float)(fy + slotSize + pad + 30), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[2] : NULL, GUI_SLOT_OUTPUT, 2, true);
-
-    int mainX = panelX + pad;
-    int mainY = fy + 3 * (slotSize + pad) + 32;
-    Gui_AppendInventory(scr, game->mainInv, 36, mainX, mainY, slotSize, pad);
-
-    game->guiOpen = true;
-    game->invOpen = true;
-    game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
-    EnableCursor();
-    return true;
 }
 
 bool MachineInteract(struct World *w, int x, int y, int z, struct GameState *game) {
