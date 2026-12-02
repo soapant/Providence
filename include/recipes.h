@@ -1,4 +1,6 @@
 #pragma once
+#include <stdbool.h>
+#include <stdint.h>
 #include "items.h"
 #include "block.h"
 
@@ -16,14 +18,34 @@ typedef struct {
     unsigned int time;
 } Recipe;
 
-typedef struct {
+#define MAX_MACHINES 128
+#define MAX_MACHINE_SLOTS 32
+
+typedef enum MachineSlotRole {
+    MACHINE_SLOT_INPUT = 0,
+    MACHINE_SLOT_OUTPUT = 1,
+    MACHINE_SLOT_AUX = 2,
+} MachineSlotRole;
+
+struct MachineDef;
+typedef bool (*MachineSlotAcceptFn)(const struct MachineDef *m, int slot, ItemId id, uint8_t count);
+
+typedef struct MachineSlot {
+    MachineSlotRole role;
+    const char *acceptTag;
+    MachineSlotAcceptFn accept;
+    int max;
+    bool takeOnly;
+} MachineSlot;
+
+typedef struct MachineDef {
     char id[RECIPE_MACHINE_NAME_MAX];
     char name[RECIPE_MACHINE_NAME_MAX];
     int inputSlots;
     int outputSlots;
+    int slotCount;
+    MachineSlot slots[MAX_MACHINE_SLOTS];
 } MachineDef;
-
-#define MAX_MACHINES 128
 
 void Recipes_Init(void);
 void Recipes_Register(Recipe recipe);
@@ -37,6 +59,8 @@ void Recipes_Consume(const Recipe *recipe, ItemStack grid[9]);
 
 void Machines_Init(void);
 bool Machine_Register(MachineDef def);
+bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id, uint8_t count);
+const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
 
 #if defined(__GNUC__)
 #define MACHINE_CTOR __attribute__((constructor))

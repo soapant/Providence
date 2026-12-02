@@ -337,7 +337,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 static const char SAVE_MAGIC[8] = { 'R','V','G','W','S','A','V','E' };
-#define SAVE_VERSION 3
+#define SAVE_VERSION 4
 #define SAVE_HEADER_SIZE (8 + 4 + 4)
 #define SAVE_RECORD_SIZE (4 + 4 + 4 + 2)
 #define SAVE_PLAYER_SIZE (4 * 5)
@@ -350,6 +350,7 @@ typedef struct {
     ItemStack *slots;
     int32_t kvCount;
     BlockKV kv[BLOCK_KV_MAX];
+    int32_t schemaVersion;
 } StateRec;
 
 static bool WriteStack(FILE *f, const ItemStack *s) {
@@ -438,6 +439,13 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
             int32_t progress = st->progress;
             int32_t slotCount = st->slotCount;
             int32_t kvCount = st->kvCount;
+            BlockId saveId = c->blocks[lx][ly][lz];
+            BlockType *saveBt = Block_GetType(saveId);
+            if (world->schedulingEnabled && saveBt->onSave != NULL) {
+                saveBt->onSave(world, x, y, z, saveId, st);
+                kvCount = st->kvCount;
+            }
+            int32_t schemaVersion = saveBt->schemaVersion;
             ok = ok && fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 && fwrite(&z, 4, 1, f) == 1
                     && fwrite(&progress, 4, 1, f) == 1 && fwrite(&slotCount, 4, 1, f) == 1;
             for (int s = 0; ok && s < st->slotCount; s++) ok = ok && WriteStack(f, &st->slots[s]);
@@ -452,6 +460,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
                         && fwrite(&b, 4, 1, f) == 1
                         && fwrite(e->s, 1, BLOCK_KV_STR_MAX, f) == BLOCK_KV_STR_MAX;
             }
+            ok = ok && fwrite(&schemaVersion, 4, 1, f) == 1;
         }
     }
 
@@ -593,6 +602,10 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
                     e->type = type; e->b = b;
                 }
             }
+            if (ok && version >= 4) {
+                if ((size_t)(end - p) < 4) { ok = false; break; }
+                memcpy(&states[i].schemaVersion, p, 4); p += 4;
+            }
         }
         if (ok) ok = ok && p == end;
     }
@@ -629,6 +642,9 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
             int kc = states[i].kvCount < BLOCK_KV_MAX ? states[i].kvCount : BLOCK_KV_MAX;
             st->kvCount = kc;
             for (int k = 0; k < kc; k++) st->kv[k] = states[i].kv[k];
+            BlockId loadId = (BlockId)World_GetBlock(world, states[i].x, states[i].y, states[i].z);
+            BlockType *loadBt = Block_GetType(loadId);
+            if (loadBt->onLoad != NULL) loadBt->onLoad(world, states[i].x, states[i].y, states[i].z, loadId, st, states[i].schemaVersion);
         }
         free(states[i].slots);
     }
@@ -1280,6 +1296,11 @@ bool BlockState_Clear(BlockState *state, const char *key) {
     return true;
 }
 
+void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count) {
+    if (world == NULL || id == ITEM_NONE || count <= 0) return;
+    if (world->dropFn != NULL) { world->dropFn(world, pos, id, count, world->dropCtx); return; }
+}
+
 int World_GetTint(World *world, int x, int y, int z) {
     if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return 255;
     WORLD_LOCK(world);
@@ -1376,6 +1397,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     NeighborNotify notes[6];
     int noteCount = 0;
     uint64_t now = world->tickTime;
+    BlockState *saved = NULL;
 
     WORLD_LOCK(world);
     RecordEdit(world, x, y, z, id);
@@ -1384,7 +1406,11 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     BlockId oldId = id;
     if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
         oldId = chunk->blocks[lx][ly][lz];
-        World_ClearBlockStateLocked(chunk, lx, ly, lz);
+        if (oldId != id && chunk->states != NULL) {
+            size_t sidx = BlockStateIndex(lx, ly, lz);
+            saved = chunk->states[sidx];
+            chunk->states[sidx] = NULL;
+        }
         chunk->blocks[lx][ly][lz] = id;
         chunk->blockVersion++;
         QueueMesh(world, chunk);
@@ -1437,10 +1463,11 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     if (world->schedulingEnabled && oldId != id) {
         BlockType *oldBt = Block_GetType(oldId);
         BlockType *newBt = Block_GetType(id);
-        if (oldBt->onBroken != NULL) oldBt->onBroken(world, x, y, z, oldId, id);
+        if (oldBt->onBroken != NULL) oldBt->onBroken(world, x, y, z, oldId, id, saved);
         if (oldBt->onRemoved != NULL) oldBt->onRemoved(world, x, y, z, oldId, id);
         if (id != BLOCK_AIR && newBt->onPlaced != NULL) newBt->onPlaced(world, x, y, z, id, oldId);
     }
+    if (saved != NULL) BlockStateFree(saved);
 
     for (int i = 0; i < noteCount; i++) {
         NeighborNotify *nt = &notes[i];

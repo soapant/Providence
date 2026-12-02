@@ -90,6 +90,22 @@ bool Machine_Register(MachineDef def) {
     return true;
 }
 
+const MachineSlot *Machine_Slot(const MachineDef *m, int slot) {
+    if (m == NULL || slot < 0 || slot >= m->slotCount) return NULL;
+    return &m->slots[slot];
+}
+
+bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id, uint8_t count) {
+    if (id == ITEM_NONE || count == 0) return true;
+    const MachineSlot *s = Machine_Slot(m, slot);
+    if (s == NULL) return true;
+    if (s->takeOnly) return false;
+    if (s->role == MACHINE_SLOT_OUTPUT) return false;
+    if (s->acceptTag != NULL && !Item_HasTag(id, s->acceptTag)) return false;
+    if (s->accept != NULL && !s->accept(m, slot, id, count)) return false;
+    return true;
+}
+
 const MachineDef *Machine_Find(const char *id) {
     if (id == NULL) return NULL;
     for (int i = 0; i < machineCount; i++)

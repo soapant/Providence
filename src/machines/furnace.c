@@ -77,6 +77,8 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameSta
     Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[0] : NULL, GUI_SLOT_BLOCK, 0, false);
     Gui_AddSlot(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[1] : NULL, GUI_SLOT_BLOCK, 1, false);
     scr->slots[scr->slotCount - 1].acceptTag = FURNACE_FUEL_TAG;
+    { const MachineDef *fm = Machine_Find("furnace");
+      if (fm != NULL && FURNACE_FUEL_SLOT < fm->slotCount) scr->slots[scr->slotCount - 1].acceptTag = fm->slots[FURNACE_FUEL_SLOT].acceptTag != NULL ? fm->slots[FURNACE_FUEL_SLOT].acceptTag : FURNACE_FUEL_TAG; }
     Gui_AddSlot(scr, (Rectangle){ (float)(fx + slotSize + pad + 20), (float)(fy + slotSize + pad + 30), (float)slotSize, (float)slotSize }, st != NULL ? &st->slots[2] : NULL, GUI_SLOT_OUTPUT, 2, true);
 
     int mainX = panelX + pad;
@@ -117,5 +119,11 @@ REGISTER_MACHINE(furnace,
         .name = "Furnace",
         .inputSlots = 1,
         .outputSlots = 1,
+        .slotCount = 3,
+        .slots = {
+            [FURNACE_INPUT_SLOT] = { .role = MACHINE_SLOT_INPUT },
+            [FURNACE_FUEL_SLOT]  = { .role = MACHINE_SLOT_AUX, .acceptTag = FURNACE_FUEL_TAG },
+            [FURNACE_OUTPUT_SLOT] = { .role = MACHINE_SLOT_OUTPUT, .takeOnly = true },
+        },
     })
 );
