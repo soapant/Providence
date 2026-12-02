@@ -104,6 +104,9 @@ void Block_InitRegistry(void) {
         registry[b].onPlaced = all[b].onPlaced;
         registry[b].onBroken = all[b].onBroken;
         registry[b].onRemoved = all[b].onRemoved;
+        registry[b].onSave = all[b].onSave;
+        registry[b].onLoad = all[b].onLoad;
+        registry[b].schemaVersion = all[b].schemaVersion;
     }
     blockCount = (BlockId)allCount;
 }

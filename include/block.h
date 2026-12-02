@@ -19,6 +19,8 @@ typedef bool (*BlockInteractFn)(struct World *world, int x, int y, int z, struct
 typedef void (*BlockPlacedFn)(struct World *world, int x, int y, int z, BlockId id, BlockId oldId);
 typedef void (*BlockBrokenFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *state);
 typedef void (*BlockRemovedFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId);
+typedef void (*BlockSaveFn)(struct World *world, int x, int y, int z, BlockId id, struct BlockState *state);
+typedef void (*BlockLoadFn)(struct World *world, int x, int y, int z, BlockId id, struct BlockState *state, int savedSchemaVersion);
 
 typedef struct {
     float u0, v0, u1, v1;
@@ -43,6 +45,9 @@ typedef struct {
     BlockPlacedFn onPlaced;
     BlockBrokenFn onBroken;
     BlockRemovedFn onRemoved;
+    BlockSaveFn onSave;
+    BlockLoadFn onLoad;
+    int schemaVersion;
 } BlockDef;
 
 typedef struct {
@@ -64,6 +69,9 @@ typedef struct {
     BlockPlacedFn onPlaced;
     BlockBrokenFn onBroken;
     BlockRemovedFn onRemoved;
+    BlockSaveFn onSave;
+    BlockLoadFn onLoad;
+    int schemaVersion;
 } BlockType;
 
 enum {
