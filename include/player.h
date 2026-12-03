@@ -8,6 +8,8 @@ typedef struct {
   float yaw;
   float pitch;
   bool onGround;
+  bool crouching;
+  float eyeHeight;
 } Player;
 
 void Player_Init(Player *player, World *world);

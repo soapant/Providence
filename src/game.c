@@ -324,7 +324,8 @@ void Game_Update(GameState *game) {
     int py = by + (int)game->targetNormal.y;
     int pz = bz + (int)game->targetNormal.z;
 
-    if (!used && Block_Interact(&game->world, bx, by, bz, game)) {
+    bool crouching = game->player.crouching;
+    if (!used && !crouching && Block_Interact(&game->world, bx, by, bz, game)) {
       game->placeCooldown = 0.45f;
       return;
     }

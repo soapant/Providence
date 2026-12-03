@@ -5,7 +5,9 @@
 #include <math.h>
 
 #define EYE_HEIGHT 1.62f
+#define CROUCH_EYE_HEIGHT 1.22f
 #define PLAYER_HEIGHT 1.8f
+#define CROUCH_HEIGHT 1.4f
 #define PLAYER_HALF_WIDTH 0.3f
 #define PLAYER_FOV 90.0f
 #define GRAVITY 25.0f
@@ -40,13 +42,34 @@ static bool Player_Collides(World *world, float minX, float minY, float minZ,
   return false;
 }
 
+static float Player_TargetEyeHeight(const Player *player) {
+  return player->crouching ? CROUCH_EYE_HEIGHT : EYE_HEIGHT;
+}
+
+static float Player_EyeHeight(const Player *player) {
+  return player->eyeHeight > 0.0f ? player->eyeHeight : Player_TargetEyeHeight(player);
+}
+
+static float Player_HeightForEye(float eyeH) {
+  float t = (eyeH - CROUCH_EYE_HEIGHT) / (EYE_HEIGHT - CROUCH_EYE_HEIGHT);
+  if (t < 0.0f) t = 0.0f;
+  if (t > 1.0f) t = 1.0f;
+  return CROUCH_HEIGHT + (PLAYER_HEIGHT - CROUCH_HEIGHT) * t;
+}
+
+static float Player_Height(const Player *player) {
+  return Player_HeightForEye(Player_EyeHeight(player));
+}
+
 bool Player_BlockCollidesWithPlayer(Player *player, int bx, int by, int bz) {
+  float eyeH = Player_EyeHeight(player);
+  float height = Player_Height(player);
   Vector3 eye = player->camera.position;
-  Vector3 feet = (Vector3){eye.x, eye.y - EYE_HEIGHT, eye.z};
+  Vector3 feet = (Vector3){eye.x, eye.y - eyeH, eye.z};
   float minX = feet.x - PLAYER_HALF_WIDTH;
   float maxX = feet.x + PLAYER_HALF_WIDTH;
   float minY = feet.y;
-  float maxY = feet.y + PLAYER_HEIGHT;
+  float maxY = feet.y + height;
   float minZ = feet.z - PLAYER_HALF_WIDTH;
   float maxZ = feet.z + PLAYER_HALF_WIDTH;
   float cellMinX = (float)bx;
@@ -124,6 +147,8 @@ void Player_Init(Player *player, World *world) {
   player->yaw = -90.0f;
   player->pitch = 0.0f;
   player->onGround = true;
+  player->crouching = false;
+  player->eyeHeight = EYE_HEIGHT;
 
   Vector3 direction = {
       cosf(DEG2RAD * player->pitch) * cosf(DEG2RAD * player->yaw),
@@ -162,8 +187,10 @@ void Player_Step(Player *player, World *world, Vector3 move, float speed,
 
 static void Player_StepOnce(Player *player, World *world, Vector3 move,
                             float speed, bool wantJump, float dt) {
+  float eyeH = Player_EyeHeight(player);
+  float height = Player_Height(player);
   Vector3 eye = player->camera.position;
-  Vector3 feet = (Vector3){eye.x, eye.y - EYE_HEIGHT, eye.z};
+  Vector3 feet = (Vector3){eye.x, eye.y - eyeH, eye.z};
 
   Vector3 vel = player->velocity;
   vel.x = move.x * speed;
@@ -181,12 +208,12 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
   bool onGround = false;
   if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
                       feet.z - PLAYER_HALF_WIDTH, feet.x + PLAYER_HALF_WIDTH,
-                      feet.y + PLAYER_HEIGHT, feet.z + PLAYER_HALF_WIDTH)) {
+                      feet.y + height, feet.z + PLAYER_HALF_WIDTH)) {
     if (vel.y <= 0.0f) {
       feet.y = floorf(feet.y) + 1.0f + COLLISION_EPS;
       onGround = true;
     } else {
-      feet.y = floorf(feet.y + PLAYER_HEIGHT) - PLAYER_HEIGHT - COLLISION_EPS;
+      feet.y = floorf(feet.y + height) - height - COLLISION_EPS;
     }
     vel.y = 0.0f;
   }
@@ -194,7 +221,7 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
   feet.x += vel.x * dt;
   if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
                       feet.z - PLAYER_HALF_WIDTH, feet.x + PLAYER_HALF_WIDTH,
-                      feet.y + PLAYER_HEIGHT, feet.z + PLAYER_HALF_WIDTH)) {
+                      feet.y + height, feet.z + PLAYER_HALF_WIDTH)) {
     if (vel.x >= 0.0f) {
       feet.x = floorf(feet.x + PLAYER_HALF_WIDTH) - PLAYER_HALF_WIDTH -
                COLLISION_EPS;
@@ -208,7 +235,7 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
   feet.z += vel.z * dt;
   if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
                       feet.z - PLAYER_HALF_WIDTH, feet.x + PLAYER_HALF_WIDTH,
-                      feet.y + PLAYER_HEIGHT, feet.z + PLAYER_HALF_WIDTH)) {
+                      feet.y + height, feet.z + PLAYER_HALF_WIDTH)) {
     if (vel.z >= 0.0f) {
       feet.z = floorf(feet.z + PLAYER_HALF_WIDTH) - PLAYER_HALF_WIDTH -
                COLLISION_EPS;
@@ -221,7 +248,7 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
 
   player->onGround = onGround;
   player->velocity = vel;
-  player->camera.position = (Vector3){feet.x, feet.y + EYE_HEIGHT, feet.z};
+  player->camera.position = (Vector3){feet.x, feet.y + eyeH, feet.z};
 }
 
 void Player_Update(Player *player, World *world) {
@@ -252,7 +279,32 @@ void Player_UpdateEx(Player *player, World *world, bool ignoreMouseDelta) {
     move = (Vector3){0};
   }
 
-  float speed = IsKeyDown(KEY_LEFT_SHIFT) ? 8.0f : 4.5f;
+  bool wantCrouch = IsKeyDown(KEY_LEFT_CONTROL);
+  if (wantCrouch) {
+    player->crouching = true;
+  } else if (player->crouching) {
+    Vector3 eye = player->camera.position;
+    Vector3 feet = (Vector3){eye.x, eye.y - Player_EyeHeight(player), eye.z};
+    bool blocked = Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
+                                   feet.z - PLAYER_HALF_WIDTH,
+                                   feet.x + PLAYER_HALF_WIDTH, feet.y + PLAYER_HEIGHT,
+                                   feet.z + PLAYER_HALF_WIDTH);
+    if (!blocked) player->crouching = false;
+  }
+
+  float targetEye = Player_TargetEyeHeight(player);
+  float eyeSpeed = 8.0f * dt;
+  if (player->eyeHeight < targetEye) {
+    player->eyeHeight += eyeSpeed;
+    if (player->eyeHeight > targetEye) player->eyeHeight = targetEye;
+  } else if (player->eyeHeight > targetEye) {
+    player->eyeHeight -= eyeSpeed;
+    if (player->eyeHeight < targetEye) player->eyeHeight = targetEye;
+  }
+
+  float speed = 4.5f;
+  if (player->crouching) speed = 2.2f;
+  else if (IsKeyDown(KEY_LEFT_SHIFT)) speed = 8.0f;
   bool wantJump = IsKeyDown(KEY_SPACE);
 
   Player_Step(player, world, move, speed, wantJump, dt);

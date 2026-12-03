@@ -23,7 +23,7 @@ static bool FluidContainerUse(Item *item, ItemStack *stack, struct GameState *ga
   }
   if (tankCount <= 0) tankCount = BLOCK_FLUID_TANKS_MAX;
 
-  if (button == ITEM_USE_LEFT) {
+  if (button == ITEM_USE_RIGHT) {
     for (int t=0;t<tankCount;t++) {
       FluidStack fs={0,0}; uint32_t tcap=0;
       if (!World_BlockStateGetFluid(&game->world,bx,by,bz,t,&fs,&tcap)) continue;
@@ -36,7 +36,7 @@ static bool FluidContainerUse(Item *item, ItemStack *stack, struct GameState *ga
     }
     return false;
   }
-  if (button == ITEM_USE_RIGHT) {
+  if (button == ITEM_USE_LEFT) {
     if (stack->fluidId==0 || stack->fluidAmount==0) return false;
     for (int t=0;t<tankCount;t++) {
       uint32_t moved = World_BlockStateAddFluid(&game->world,bx,by,bz,t,stack->fluidId, stack->fluidAmount);
