@@ -249,8 +249,7 @@ void Game_Update(GameState *game) {
             // 0:+X, 1:+Z, 2:-X, 3:-Z; front faces player (opposite camera forward)
             if (fabsf(fwd.x) > fabsf(fwd.z)) facing = (fwd.x > 0) ? 2 : 0;
             else facing = (fwd.z > 0) ? 3 : 1;
-            BlockState *bst = World_EnsureBlockState(&game->world, px, py, pz);
-            if (bst != NULL) BlockState_SetInt(bst, "facing", facing);
+            World_BlockStateSetInt(&game->world, px, py, pz, "facing", facing);
             World_MarkDirty(&game->world, px, py, pz);
             sel->count--;
             if (sel->count == 0) sel->id = 0;

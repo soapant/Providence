@@ -1255,6 +1255,44 @@ void World_ClearBlockState(World *world, int x, int y, int z) {
     WORLD_UNLOCK(world);
 }
 
+bool World_BlockStateSetInt(World *world, int x, int y, int z, const char *key, int32_t value) {
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    bool ok = false;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        ok = BlockState_SetInt(c->states[idx], key, value);
+    }
+    WORLD_UNLOCK(world);
+    return ok;
+}
+
+int32_t World_BlockStateGetInt(World *world, int x, int y, int z, const char *key, int32_t fallback) {
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    int32_t out = fallback;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        BlockState *st = c->states[BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
+        out = BlockState_GetInt(st, key, fallback);
+    }
+    WORLD_UNLOCK(world);
+    return out;
+}
+
+bool World_BlockStateEnsureSlots(World *world, int x, int y, int z, int count) {
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    bool ok = false;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        ok = BlockState_EnsureSlots(c->states[idx], count);
+    }
+    WORLD_UNLOCK(world);
+    return ok;
+}
+
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count) {
     if (state == NULL) return NULL;
     if (state->slotCount == state->slotCap) {
@@ -1566,6 +1604,81 @@ static void TickSiftDown(World *world, int i) {
     }
 }
 
+static uint64_t TickKeyPos(int x, int y, int z, uint16_t type) {
+    uint64_t h = (uint64_t)(uint32_t)x * 0x9E3779B185EBCA6DULL;
+    h ^= (uint64_t)(uint32_t)y * 0xC2B2AE3D27D4EB4FULL;
+    h ^= (uint64_t)(uint32_t)z * 0x165667B19E3779F9ULL;
+    h ^= (uint64_t)type * 0x27D4EB2F165667C5ULL;
+    if (h == 0) h = 1;
+    return h;
+}
+
+static bool TickSetHas(const World *world, uint64_t key) {
+    if (world->tickSetCap == 0) return false;
+    uint32_t mask = (uint32_t)world->tickSetCap - 1;
+    uint32_t idx = (uint32_t)key & mask;
+    for (uint32_t n = 0; n < (uint32_t)world->tickSetCap; n++, idx = (idx + 1) & mask) {
+        if (world->tickSetOcc[idx] == 0) return false;
+        if (world->tickSetOcc[idx] == 1 && world->tickSet[idx] == key) return true;
+    }
+    return false;
+}
+
+static bool TickSetAdd(World *world, uint64_t key) {
+    if (world->tickSetCap == 0) return false;
+    uint32_t mask = (uint32_t)world->tickSetCap - 1;
+    uint32_t idx = (uint32_t)key & mask;
+    int tomb = -1;
+    for (uint32_t n = 0; n < (uint32_t)world->tickSetCap; n++, idx = (idx + 1) & mask) {
+        uint8_t occ = world->tickSetOcc[idx];
+        if (occ == 1) {
+            if (world->tickSet[idx] == key) return true;
+        } else if (occ == 2) {
+            if (tomb < 0) tomb = (int)idx;
+        } else {
+            if (tomb >= 0) idx = (uint32_t)tomb;
+            world->tickSet[idx] = key;
+            world->tickSetOcc[idx] = 1;
+            return true;
+        }
+    }
+    if (tomb >= 0) { world->tickSet[tomb] = key; world->tickSetOcc[tomb] = 1; return true; }
+    return false;
+}
+
+static void TickSetRemove(World *world, uint64_t key) {
+    if (world->tickSetCap == 0) return;
+    uint32_t mask = (uint32_t)world->tickSetCap - 1;
+    uint32_t idx = (uint32_t)key & mask;
+    for (uint32_t n = 0; n < (uint32_t)world->tickSetCap; n++, idx = (idx + 1) & mask) {
+        uint8_t occ = world->tickSetOcc[idx];
+        if (occ == 0) return;
+        if (occ == 1 && world->tickSet[idx] == key) { world->tickSetOcc[idx] = 2; return; }
+    }
+}
+
+static void TickSetRebuild(World *world) {
+    int need = 1;
+    while (need < (world->tickCount + 1) * 2) need <<= 1;
+    if (need < 64) need = 64;
+    uint64_t *keys = calloc((size_t)need, sizeof(uint64_t));
+    uint8_t *occ = calloc((size_t)need, sizeof(uint8_t));
+    if (keys == NULL || occ == NULL) { free(keys); free(occ); return; }
+    free(world->tickSet); free(world->tickSetOcc);
+    world->tickSet = keys; world->tickSetOcc = occ; world->tickSetCap = need;
+    for (int i = 0; i < world->tickCount; i++) {
+        ScheduledTick *t = &world->ticks[i];
+        TickSetAdd(world, TickKeyPos(t->x, t->y, t->z, t->type));
+    }
+}
+
+static bool TickSetEnsure(World *world, int extra) {
+    int needCount = world->tickCount + extra + 1;
+    if (world->tickSetCap > needCount * 2) return true;
+    TickSetRebuild(world);
+    return world->tickSetCap > needCount;
+}
+
 static ScheduledTick TickPopMinLocked(World *world) {
     ScheduledTick *h = world->ticks;
     ScheduledTick top = h[0];
@@ -1574,22 +1687,17 @@ static ScheduledTick TickPopMinLocked(World *world) {
         h[0] = h[world->tickCount];
         TickSiftDown(world, 0);
     }
+    TickSetRemove(world, TickKeyPos(top.x, top.y, top.z, top.type));
     return top;
-}
-
-static bool TickScheduledLocked(const World *world, int x, int y, int z, uint16_t type) {
-    for (int i = 0; i < world->tickCount; i++) {
-        const ScheduledTick *t = &world->ticks[i];
-        if (t->x == x && t->y == y && t->z == z && t->type == type) return true;
-    }
-    return false;
 }
 
 static void ScheduleTickLockedPrio(World *world, int x, int y, int z, BlockId type, uint32_t delay, int priority) {
     if (!world->schedulingEnabled) return;
     if (type >= MAX_BLOCK_TYPES || Block_GetType(type)->tick == NULL) return;
     if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
-    if (TickScheduledLocked(world, x, y, z, (uint16_t)type)) return;
+    uint64_t key = TickKeyPos(x, y, z, (uint16_t)type);
+    if (TickSetHas(world, key)) return;
+    if (!TickSetEnsure(world, 1)) return;
     if (delay < 1) delay = 1;
     if (priority > 127) priority = 127;
     if (priority < -128) priority = -128;
@@ -1609,6 +1717,7 @@ static void ScheduleTickLockedPrio(World *world, int x, int y, int z, BlockId ty
     t->priority = (int8_t)priority;
     world->tickCount++;
     TickSiftUp(world, world->tickCount - 1);
+    TickSetAdd(world, key);
 }
 
 static void ScheduleTickLocked(World *world, int x, int y, int z, BlockId type, uint32_t delay) {
@@ -1624,6 +1733,7 @@ static void TickRemoveChunkLocked(World *world, int cx, int cz) {
     }
     world->tickCount = w;
     for (int i = world->tickCount / 2 - 1; i >= 0; i--) TickSiftDown(world, i);
+    TickSetRebuild(world);
 }
 
 static void SeedChunkTicksLocked(World *world, Chunk *chunk) {
@@ -2003,6 +2113,8 @@ void World_Unload(World *world) {
     free(world->drawList);
     free(world->edits);
     free(world->ticks);
+    free(world->tickSet);
+    free(world->tickSetOcc);
     WORLD_UNLOCK(world);
 
     PlatformMutexDestroy(&stream->mutex);
@@ -2021,6 +2133,9 @@ void World_Unload(World *world) {
     world->ticks = NULL;
     world->tickCount = 0;
     world->tickCap = 0;
+    world->tickSet = NULL;
+    world->tickSetOcc = NULL;
+    world->tickSetCap = 0;
     world->tickAccum = 0.0f;
     world->tickTime = 0;
     world->tickOrder = 0;
