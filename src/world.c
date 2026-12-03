@@ -518,6 +518,8 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
             ok = ok && fwrite(&x,4,1,f)==1 && fwrite(&y,4,1,f)==1 && fwrite(&z,4,1,f)==1 && fwrite(&aux,2,1,f)==1;
         }
     }
+    uint32_t sectionCount = 0;
+    ok = ok && fwrite(&sectionCount, 4, 1, f) == 1;
 
     fclose(f);
     WORLD_UNLOCK(world);
@@ -681,6 +683,16 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
                 memcpy(&auxRecs[i].y, p, 4); p += 4;
                 memcpy(&auxRecs[i].z, p, 4); p += 4;
                 memcpy(&auxRecs[i].aux, p, 2); p += 2;
+            }
+            if (ok && (size_t)(end - p) >= 4) {
+                uint32_t sectionCount = 0; memcpy(&sectionCount, p, 4); p += 4;
+                for (uint32_t si = 0; ok && si < sectionCount; si++) {
+                    if ((size_t)(end - p) < 8) { ok = false; break; }
+                    uint32_t stype=0, slen=0; memcpy(&stype,p,4); p+=4; memcpy(&slen,p,4); p+=4;
+                    (void)stype;
+                    if ((size_t)(end - p) < slen) { ok = false; break; }
+                    p += slen; // unknown sections skipped
+                }
             }
         }
         if (ok) ok = ok && p == end;

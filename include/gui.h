@@ -38,6 +38,7 @@ struct GuiSlot {
     Rectangle rect;
     ItemStack *stack;
     ItemStack ghost;
+    ItemStack worldCache;
     unsigned flags;
     int index;
     void *user;

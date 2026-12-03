@@ -56,11 +56,36 @@ int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, struct BlockState *st,
     return Gui_AddSlotEx(screen, rect, stack, flags, slotIdx, ms->acceptTag);
 }
 
+static ItemStack GuiSlotRead(GuiSlot *slot) {
+    if (slot == NULL) return (ItemStack){0,0};
+    if (slot->worldBound && slot->world != NULL) {
+        ItemStack out = {0,0};
+        World_BlockStateGetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, &out);
+        slot->worldCache = out;
+        return out;
+    }
+    if (slot->stack != NULL) return *slot->stack;
+    return (ItemStack){0,0};
+}
+
+static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
+    if (slot == NULL) return;
+    if (slot->worldBound && slot->world != NULL) {
+        World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, st);
+        slot->worldCache = st;
+        slot->stack = &slot->worldCache;
+        return;
+    }
+    if (slot->stack != NULL) *slot->stack = st;
+}
+
 int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect, struct World *world, int wx, int wy, int wz, struct BlockState *st, const struct MachineDef *m, int slotIdx) {
     int idx = Gui_AddMachineSlot(screen, rect, st, m, slotIdx);
     if (idx >= 0) {
         GuiSlot *sl = &screen->slots[idx];
         sl->world = world; sl->wx = wx; sl->wy = wy; sl->wz = wz; sl->wslot = slotIdx; sl->worldBound = true;
+        sl->stack = &sl->worldCache;
+        GuiSlotRead(sl);
     }
     return idx;
 }
@@ -106,9 +131,10 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
     if (slot == NULL) return;
     if (slot->onClick != NULL) { slot->onClick(slot, button, screen, slot->user); return; }
 
-    ItemStack *slotStack = slot->stack;
-    if (slot->flags & GUI_SLOT_FLAG_GHOST) slotStack = (slot->ghost.count > 0) ? &slot->ghost : NULL;
-    if (slotStack == NULL) return;
+    ItemStack slotStackVal = GuiSlotRead(slot);
+    ItemStack *slotStack = &slotStackVal;
+    if (slot->flags & GUI_SLOT_FLAG_GHOST) slotStack = (slot->ghost.count > 0) ? &slot->ghost : &slotStackVal;
+    if ((slot->flags & GUI_SLOT_FLAG_GHOST) == 0 && !slot->worldBound && slot->stack == NULL) return;
 
     if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
         if (slotStack->count <= 0) return;
@@ -126,16 +152,15 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
     }
 
     if (slot->flags & GUI_SLOT_FLAG_TAKE_ONLY) {
-        if (slot->stack == NULL || slot->stack->count <= 0) return;
-        ItemStack *src = slot->stack;
+        if (slotStackVal.count <= 0) return;
         bool changed = false;
-        if (cursor->count == 0) { *cursor = *src; src->id = 0; src->count = 0; changed = true; }
-        else if (cursor->id == src->id && cursor->count + src->count <= MaxStack(src->id)) { cursor->count += src->count; src->id = 0; src->count = 0; changed = true; }
-        if (changed && slot->worldBound && slot->world != NULL) World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, *src);
+        if (cursor->count == 0) { *cursor = slotStackVal; slotStackVal = (ItemStack){0,0}; changed = true; }
+        else if (cursor->id == slotStackVal.id && cursor->count + slotStackVal.count <= MaxStack(slotStackVal.id)) { cursor->count += slotStackVal.count; slotStackVal = (ItemStack){0,0}; changed = true; }
+        if (changed) GuiSlotWrite(slot, slotStackVal);
         return;
     }
 
-    ItemStack st = *slotStack;
+    ItemStack st = slotStackVal;
     ItemStack cur = *cursor;
     bool changed = false;
     if (button == GUI_MOUSE_RIGHT) {
@@ -164,15 +189,11 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
             if (move > 0) { st.count = (uint8_t)(st.count + move); cur.count = (uint8_t)(cur.count - move); if (cur.count == 0) cur.id = 0; changed = true; }
         } else { ItemStack tmp = st; st = cur; cur = tmp; changed = true; }
     }
-    if (changed) {
-        *slotStack = st; *cursor = cur;
-        if (slot->worldBound && slot->world != NULL) World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, st);
-    }
+    if (changed) { GuiSlotWrite(slot, st); *cursor = cur; }
 }
 
 static void GuiSlotWriteBack(GuiSlot *slot) {
-    if (slot != NULL && slot->worldBound && slot->world != NULL && slot->stack != NULL)
-        World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, *slot->stack);
+    if (slot != NULL && slot->worldBound) GuiSlotWrite(slot, slot->worldCache);
 }
 
 void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
@@ -180,25 +201,26 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
     int maxs = MaxStack(src->id);
     for (int i = 0; i < n; i++) {
         GuiSlot *d = &slots[i];
-        if (d == skip || d->stack == NULL || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) || (d->flags & GUI_SLOT_FLAG_NO_QUICK) || (d->flags & GUI_SLOT_FLAG_ITEM_LIST)) continue;
+        if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) || (d->flags & GUI_SLOT_FLAG_NO_QUICK) || (d->flags & GUI_SLOT_FLAG_ITEM_LIST)) continue;
         if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag)) continue;
-        if (d->stack->count > 0 && d->stack->id == src->id && d->stack->count < maxs) {
-            int move = maxs - d->stack->count < src->count ? maxs - d->stack->count : src->count;
-            d->stack->count = (uint8_t)(d->stack->count + move);
+        ItemStack dst = GuiSlotRead(d);
+        if (dst.count > 0 && dst.id == src->id && dst.count < maxs) {
+            int move = maxs - dst.count < src->count ? maxs - dst.count : src->count;
+            dst.count = (uint8_t)(dst.count + move);
             src->count = (uint8_t)(src->count - move);
-            GuiSlotWriteBack(d);
+            GuiSlotWrite(d, dst);
             if (src->count == 0) { src->id = 0; return; }
         }
     }
     for (int i = 0; i < n; i++) {
         GuiSlot *d = &slots[i];
-        if (d == skip || d->stack == NULL || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) || (d->flags & GUI_SLOT_FLAG_NO_QUICK) || (d->flags & GUI_SLOT_FLAG_ITEM_LIST)) continue;
+        if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) || (d->flags & GUI_SLOT_FLAG_NO_QUICK) || (d->flags & GUI_SLOT_FLAG_ITEM_LIST)) continue;
         if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag)) continue;
-        if (d->stack->count == 0) {
-            d->stack->id = src->id;
-            d->stack->count = src->count;
+        ItemStack dst = GuiSlotRead(d);
+        if (dst.count == 0) {
+            dst.id = src->id; dst.count = src->count;
             src->id = 0; src->count = 0;
-            GuiSlotWriteBack(d);
+            GuiSlotWrite(d, dst);
             return;
         }
     }
@@ -296,7 +318,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60,70,60,220} : (Color){40,40,40,200};
         DrawRectangle(x, y, w, h, bg);
         DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
-        ItemStack *draw = s->stack;
+        ItemStack drawStack = GuiSlotRead(s);
+        ItemStack *draw = &drawStack;
         bool ghostDraw = false;
         if ((draw == NULL || draw->count == 0) && (s->flags & GUI_SLOT_FLAG_GHOST) && s->ghost.count > 0) { draw = &s->ghost; ghostDraw = true; }
         if (draw != NULL && draw->count > 0) {
@@ -311,8 +334,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     for (int i = 0; i < screen->slotCount; i++) {
         if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) { hotSlot = &screen->slots[i]; break; }
     }
-    if (hotSlot != NULL && hotSlot->stack != NULL && hotSlot->stack->count > 0 && hotSlot->stack->id != 0) {
-        Item *it = Item_Get(hotSlot->stack->id);
+    ItemStack hotStack = hotSlot != NULL ? GuiSlotRead(hotSlot) : (ItemStack){0,0};
+    if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
+        Item *it = Item_Get(hotStack.id);
         const char *name = (it != NULL && it->name != NULL) ? it->name : "?";
         const char *tags = (it != NULL && it->tags != NULL) ? it->tags : "";
         int nameW = MeasureTextEx(Ui_Font(), name, 16, 0).x;
