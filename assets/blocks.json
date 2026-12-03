@@ -1,0 +1,107 @@
+{
+  "blocks": [
+    {
+      "name": "Grass",
+      "texTop": "assets/block/grass_top.png",
+      "texSide": "assets/block/grass_side.png",
+      "solid": true,
+      "transparent": false,
+      "hardness": 0.6,
+      "drop": "Dirt"
+    },
+    {
+      "name": "Dirt",
+      "tex": "assets/block/dirt.png",
+      "solid": true,
+      "hardness": 0.5,
+      "drop": "Dirt"
+    },
+    {
+      "name": "Stone",
+      "tex": "assets/block/stone.png",
+      "solid": true,
+      "hardness": 1.5,
+      "drop": "Cobblestone"
+    },
+    {
+      "name": "Cobblestone",
+      "tex": "assets/block/cobblestone.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Cobblestone"
+    },
+    {
+      "name": "Sand",
+      "tex": "assets/block/sand.png",
+      "solid": true,
+      "hardness": 0.5,
+      "drop": "Sand"
+    },
+    {
+      "name": "Oak Log",
+      "texTop": "assets/block/log_oak_top.png",
+      "texSide": "assets/block/log_oak.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Oak Log"
+    },
+    {
+      "name": "Oak Leaves",
+      "tex": "assets/block/leaves_oak.png",
+      "solid": true,
+      "transparent": true,
+      "hardness": 0.2,
+      "drop": "Oak Leaves"
+    },
+    {
+      "name": "Oak Planks",
+      "tex": "assets/block/planks_oak.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Oak Planks"
+    },
+    {
+      "name": "Glass",
+      "tex": "assets/block/glass.png",
+      "solid": true,
+      "transparent": true,
+      "hardness": 0.3,
+      "drop": "Glass"
+    },
+    {
+      "name": "Coal Ore",
+      "tex": "assets/block/coal_ore.png",
+      "solid": true,
+      "hardness": 1.5,
+      "drop": "Coal Ore"
+    },
+    {
+      "name": "Iron Ore",
+      "tex": "assets/block/iron_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "drop": "Iron Ore"
+    },
+    {
+      "name": "Gold Ore",
+      "tex": "assets/block/gold_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "drop": "Gold Ore"
+    },
+    {
+      "name": "Diamond Ore",
+      "tex": "assets/block/diamond_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "drop": "Diamond Ore"
+    },
+    {
+      "name": "Redstone Ore",
+      "tex": "assets/block/redstone_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "drop": "Redstone Ore"
+    }
+  ]
+}

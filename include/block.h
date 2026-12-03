@@ -91,6 +91,7 @@ bool Block_IsSolid(BlockId id);
 bool Block_IsTransparent(BlockId id);
 uint8_t Block_GetLight(BlockId id);
 BlockId Block_Count(void);
+void Block_LoadManifest(const char *path);
 void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);
 bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *game);

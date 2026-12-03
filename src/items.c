@@ -1,6 +1,8 @@
 #include "items.h"
 #include "block.h"
+#include "json.h"
 #include <string.h>
+#include <stdio.h>
 
 #define TILES_PER_ROW (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE)
 
@@ -128,12 +130,38 @@ ItemUV Item_GetIconUV(ItemId id) {
     return (ItemUV){ col * size, row * size, (col + 1) * size, (row + 1) * size };
 }
 
-ItemId Item_Count(void) {
-    return itemCount;
-}
+ItemId Item_Count(void) { return itemCount; }
+Texture2D Item_GetAtlasTexture(void) { return atlasTexture; }
 
-Texture2D Item_GetAtlasTexture(void) {
-    return atlasTexture;
+void Item_LoadManifest(const char *path){
+    Json *root=Json_ParseFile(path);
+    if(!root){ fprintf(stderr,"WARN: could not load item manifest: %s\n",path); return; }
+    const Json *arr = Json_Type(root)==JSON_ARRAY ? root : Json_Get(root,"items");
+    if(arr && Json_Type(arr)==JSON_ARRAY){
+        int n=Json_Len(arr);
+        for(int i=0;i<n;i++){
+            const Json *j=Json_At(arr,i); if(!j || Json_Type(j)!=JSON_OBJECT) continue;
+            const char *name=Json_Str(Json_Get(j,"name")); if(!name||!name[0]) continue;
+            ItemDef def={0};
+            def.name=name;
+            def.icon=Json_Str(Json_Get(j,"icon"));
+            def.maxStack=(uint8_t)Json_Num(Json_Get(j,"maxStack"),64);
+            const char *type=Json_Str(Json_Get(j,"type"));
+            def.type=ITEM_TYPE_MATERIAL;
+            if(type){
+                if(strcasecmp(type,"block")==0) def.type=ITEM_TYPE_BLOCK;
+                else if(strcasecmp(type,"tool")==0) def.type=ITEM_TYPE_TOOL;
+                else if(strcasecmp(type,"consumable")==0) def.type=ITEM_TYPE_CONSUMABLE;
+            }
+            const char *bn=Json_Str(Json_Get(j,"block"));
+            if(def.type==ITEM_TYPE_BLOCK && bn) def.blockId=Block_FromName(bn);
+            else def.blockId=(uint16_t)Json_Num(Json_Get(j,"blockId"),0);
+            def.hardnessMulti=(float)Json_Num(Json_Get(j,"hardnessMulti"),0.0);
+            def.tags=Json_Str(Json_Get(j,"tags"));
+            Item_Register(def);
+        }
+    }
+    Json_Free(root);
 }
 
 ItemId Item_FromName(const char *name) {

@@ -3,8 +3,10 @@
 #include "game.h"
 #include "gui.h"
 #include "recipes.h"
+#include "json.h"
 #include <string.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 #define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
@@ -170,6 +172,37 @@ bool Block_IsTransparent(BlockId id) { return id >= blockCount || registry[id].t
 uint8_t Block_GetLight(BlockId id) { return id < blockCount ? registry[id].light : 0; }
 BlockId Block_Count(void) { return blockCount; }
 Texture2D Block_GetAtlasTexture(void) { return atlasTexture; }
+
+void Block_LoadManifest(const char *path){
+    Json *root = Json_ParseFile(path);
+    if(!root){ fprintf(stderr,"WARN: could not load block manifest: %s\n", path); return; }
+    const Json *arr = Json_Type(root)==JSON_ARRAY ? root : Json_Get(root,"blocks");
+    if(arr && Json_Type(arr)==JSON_ARRAY){
+        int n=Json_Len(arr);
+        for(int i=0;i<n;i++){
+            const Json *j=Json_At(arr,i);
+            if(!j || Json_Type(j)!=JSON_OBJECT) continue;
+            const char *name=Json_Str(Json_Get(j,"name"));
+            if(!name||!name[0]) continue;
+            BlockDef def={0};
+            def.name=name;
+            def.solid=Json_Bool(Json_Get(j,"solid"), true);
+            def.transparent=Json_Bool(Json_Get(j,"transparent"), false);
+            def.hardness=(float)Json_Num(Json_Get(j,"hardness"), 2.0);
+            def.drop=Json_Str(Json_Get(j,"drop"));
+            def.light=(uint8_t)Json_Num(Json_Get(j,"light"), 0);
+            const char *tex=Json_Str(Json_Get(j,"tex"));
+            const char *top=Json_Str(Json_Get(j,"texTop"));
+            const char *side=Json_Str(Json_Get(j,"texSide"));
+            const char *front=Json_Str(Json_Get(j,"texFront"));
+            if(!top) top=tex; if(!side) side=tex; if(!front) front=side;
+            def.tex[0]=top; def.tex[1]=top; def.tex[2]=side; def.tex[3]=front; def.tex[4]=side; def.tex[5]=side;
+            Block_Register(def);
+        }
+    }
+    Json_Free(root);
+}
+
 void Block_UnloadRegistry(void) { if (atlasTexture.id!=0) UnloadTexture(atlasTexture); atlasTexture.id=0; }
 
 void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *st) {
