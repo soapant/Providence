@@ -317,21 +317,21 @@ void Game_Update(GameState *game) {
        (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && game->placeCooldown <= 0.0f));
   if (placeWant) {
     ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
-    Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT,
+    bool used = Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT,
              IsMouseButtonDown(MOUSE_BUTTON_RIGHT) &&
                  !IsMouseButtonPressed(MOUSE_BUTTON_RIGHT));
     int px = bx + (int)game->targetNormal.x;
     int py = by + (int)game->targetNormal.y;
     int pz = bz + (int)game->targetNormal.z;
 
-    if (Block_Interact(&game->world, bx, by, bz, game)) {
+    if (!used && Block_Interact(&game->world, bx, by, bz, game)) {
       game->placeCooldown = 0.45f;
       return;
     }
 
     ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
     Item *it = Item_Get(sel->id);
-    if (sel->count > 0 && it->type == ITEM_TYPE_BLOCK && it->blockId != 0 &&
+    if (!used && sel->count > 0 && it->type == ITEM_TYPE_BLOCK && it->blockId != 0 &&
         World_GetBlock(&game->world, px, py, pz) == 0 &&
         !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
       World_SetBlock(&game->world, px, py, pz, it->blockId);
