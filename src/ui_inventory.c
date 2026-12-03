@@ -255,7 +255,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       }
       if (fid != ITEM_NONE) slots[si] = (ItemStack){fid,1,0,0};
     }
-    m->buildGuiSlots(&preview, &l, game, m, NULL, 0,0,0, slots, false);
+    m->buildGuiSlots(&preview, &l, game, m, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
     built=true;
   }

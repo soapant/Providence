@@ -76,6 +76,9 @@ struct GuiScreen {
   int itemListScroll;
   bool showItemList;
   void (*onDraw)(GuiScreen *screen, void *user);
+  struct World *boundWorld;
+  int boundX, boundY, boundZ;
+  bool bound;
 };
 
 void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
@@ -87,7 +90,6 @@ int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack,
 int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
                   unsigned flags, int index, const char *acceptTag);
 int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
-                            struct World *world, int wx, int wy, int wz,
                             const struct MachineDef *m, int slotIdx);
 typedef struct GuiLayout {
   int slotSize;
@@ -97,12 +99,11 @@ typedef struct GuiLayout {
   int mainX, mainY;
 } GuiLayout;
 GuiLayout Gui_MakeLayout(int screenW, int screenH);
+void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y, int z);
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
-                        struct World *world, int wx, int wy, int wz,
                         int tank, uint32_t capacity);
 int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
-                                struct World *world, int wx, int wy, int wz,
-                                const struct MachineDef *m, bool bound);
+                                const struct MachineDef *m);
 int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
                     int slotSize, int pad, ItemStack *base, unsigned flags,
                     int startIndex);

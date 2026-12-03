@@ -37,6 +37,13 @@ void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
   }
 }
 
+void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y, int z) {
+  if (!screen) return;
+  screen->boundWorld = world;
+  screen->boundX = x; screen->boundY = y; screen->boundZ = z;
+  screen->bound = world != NULL;
+}
+
 void GuiScreen_Clear(GuiScreen *screen) { screen->slotCount = 0; }
 
 void GuiScreen_Free(GuiScreen *screen) {
@@ -101,7 +108,6 @@ static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
 }
 
 int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
-                            struct World *world, int wx, int wy, int wz,
                             const struct MachineDef *m, int slotIdx) {
   if (m == NULL || slotIdx < 0 || slotIdx >= m->slotCount)
     return -1;
@@ -112,12 +118,12 @@ int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
   if (ms->role == MACHINE_SLOT_OUTPUT)
     flags |= GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_NO_QUICK;
   int idx = Gui_AddSlotEx(screen, rect, NULL, flags, slotIdx, ms->acceptTag);
-  if (idx >= 0) {
+  if (idx >= 0 && screen->bound) {
     GuiSlot *sl = &screen->slots[idx];
-    sl->world = world;
-    sl->wx = wx;
-    sl->wy = wy;
-    sl->wz = wz;
+    sl->world = screen->boundWorld;
+    sl->wx = screen->boundX;
+    sl->wy = screen->boundY;
+    sl->wz = screen->boundZ;
     sl->wslot = slotIdx;
     sl->worldBound = true;
     sl->stack = &sl->worldCache;
@@ -127,33 +133,33 @@ int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
 }
 
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
-                        struct World *world, int wx, int wy, int wz,
                         int tank, uint32_t capacity) {
   int idx = Gui_AddSlotEx(screen, rect, NULL, GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_NO_QUICK, tank, NULL);
-  if (idx >= 0) {
+  if (idx >= 0 && screen->bound) {
     GuiSlot *sl = &screen->slots[idx];
-    sl->world = world;
-    sl->wx = wx; sl->wy = wy; sl->wz = wz;
+    sl->world = screen->boundWorld;
+    sl->wx = screen->boundX; sl->wy = screen->boundY; sl->wz = screen->boundZ;
     sl->fluidTank = tank;
     sl->fluidCapacity = capacity;
+  } else if (idx >= 0) {
+    screen->slots[idx].fluidTank = tank;
+    screen->slots[idx].fluidCapacity = capacity;
   }
   return idx;
 }
 
 int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
-                                struct World *world, int wx, int wy, int wz,
-                                const struct MachineDef *m, bool bound) {
+                                const struct MachineDef *m) {
   if (!screen || !m || m->fluidTankCount <= 0) return 0;
   int n = m->fluidTankCount;
   if (n > BLOCK_FLUID_TANKS_MAX) n = BLOCK_FLUID_TANKS_MAX;
   int wpx = 48, hpx = 160, pad = 12;
   int x0 = l ? l->contentX + 12 : screen->panelX + 12;
   int y0 = l ? l->contentY + 20 : screen->panelY + 40;
-  struct World *bw = bound ? world : NULL;
   for (int i=0;i<n;i++) {
     uint32_t cap = m->fluidTanks[i].capacity;
     Rectangle r = {(float)(x0 + i*(wpx+pad)), (float)y0, (float)wpx, (float)hpx};
-    Gui_AddFluidStorage(screen, r, bw, wx,wy,wz, i, cap);
+    Gui_AddFluidStorage(screen, r, i, cap);
   }
   return n;
 }

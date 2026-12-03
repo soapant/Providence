@@ -63,14 +63,14 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id,
   World_BlockStateEdit(w, x, y, z, FurnaceTickEdit, &ctx);
 }
 
-static void FurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, struct World *w, int x, int y, int z, ItemStack *previewSlots, bool bound) {
+static void FurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
   (void)game; (void)m;
   int fx = l->contentX + 250;
   int fy = l->contentY;
   if (bound) {
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, w, x, y, z, m, FURNACE_INPUT_SLOT);
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, w, x, y, z, m, FURNACE_FUEL_SLOT);
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)(fx + l->slotSize + l->pad + 20), (float)(fy + l->slotSize + l->pad + 30), (float)l->slotSize, (float)l->slotSize}, w, x, y, z, m, FURNACE_OUTPUT_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_INPUT_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_FUEL_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){(float)(fx + l->slotSize + l->pad + 20), (float)(fy + l->slotSize + l->pad + 30), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_OUTPUT_SLOT);
   } else {
     Gui_AddSlotEx(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, &previewSlots[FURNACE_INPUT_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, 0, NULL);
     Gui_AddSlotEx(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, &previewSlots[FURNACE_FUEL_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, 0, FURNACE_FUEL_TAG);
@@ -86,8 +86,9 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z,
   GuiLayout l = Gui_MakeLayout(game->w, game->h);
   GuiScreen_Clear(&game->gui);
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m->name);
+  GuiScreen_BindWorld(&game->gui, w, x, y, z);
   game->gui.showItemList = true;
-  FurnaceBuildGuiSlots(&game->gui, &l, game, m, w, x, y, z, NULL, true);
+  FurnaceBuildGuiSlots(&game->gui, &l, game, m, NULL, true);
   Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
   game->guiOpen = true;
   game->invOpen = true;

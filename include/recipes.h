@@ -58,7 +58,6 @@ typedef struct MachineFluidTankDef {
 typedef struct MachineDef MachineDef;
 typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr, struct GuiLayout *l,
                                        struct GameState *game, const MachineDef *m,
-                                       struct World *w, int x, int y, int z,
                                        ItemStack *previewSlots, bool bound);
 
 typedef struct MachineDef {

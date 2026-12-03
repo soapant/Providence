@@ -9,10 +9,9 @@
 #define DRUM_CAPACITY 8000u
 
 
-static void DrumBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, struct World *w, int x, int y, int z, ItemStack *previewSlots, bool bound) {
-  (void)game; (void)previewSlots; (void)m;
-  Gui_AddFluidStorage(scr, (Rectangle){(float)l->contentX + 100.0f, (float)l->contentY + 30.0f, 48.0f, 160.0f},
-                      bound ? w : NULL, x, y, z, 0, DRUM_CAPACITY);
+static void DrumBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
+  (void)game; (void)previewSlots; (void)m; (void)bound;
+  Gui_AddFluidStorage(scr, (Rectangle){(float)l->contentX + 100.0f, (float)l->contentY + 30.0f, 48.0f, 160.0f}, 0, DRUM_CAPACITY);
 }
 
 static bool DrumInteract(struct World *w, int x, int y, int z, struct GameState *game) {
@@ -21,7 +20,8 @@ static bool DrumInteract(struct World *w, int x, int y, int z, struct GameState 
   GuiLayout l = Gui_MakeLayout(game->w, game->h);
   GuiScreen_Clear(&game->gui);
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m?m->name:"Drum");
-  if (m && m->buildGuiSlots) m->buildGuiSlots(&game->gui, &l, game, m, w, x,y,z, NULL, true);
+  GuiScreen_BindWorld(&game->gui, w, x, y, z);
+  if (m && m->buildGuiSlots) m->buildGuiSlots(&game->gui, &l, game, m, NULL, true);
   Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
   game->guiOpen = true; game->invOpen = true; game->guiBlockX=x; game->guiBlockY=y; game->guiBlockZ=z;
   return true;
