@@ -247,8 +247,12 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       if (oi < RECIPE_MAX_OUTPUTS) slots[si] = r->outputs[oi++];
     }
     for (int si=0; si<sc; si++) {
-      if (slots[si].count==0 && m->slots[si].acceptTag && strcasecmp(m->slots[si].acceptTag,"fuel")==0)
-        slots[si] = (ItemStack){Item_FromName("Coal"),1};
+      if (slots[si].count!=0 || !m->slots[si].acceptTag) continue;
+      ItemId fid = ITEM_NONE;
+      for (int ii=1; ii<(int)Item_Count(); ii++) {
+        if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag)) { fid=(ItemId)ii; break; }
+      }
+      if (fid != ITEM_NONE) slots[si] = (ItemStack){fid,1,0,0};
     }
     m->buildGuiSlots(&preview, &l, game, m, NULL, 0,0,0, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
@@ -355,7 +359,7 @@ void UiInventory_Update(GameState *game) {
         const Recipe *r =
             Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
         const ItemStack *res = Recipe_Output(r);
-        cs->ghost = (r != NULL && res != NULL) ? *res : (ItemStack){0, 0};
+        cs->ghost = (r != NULL && res != NULL) ? *res : (ItemStack){0};
         cs->stack = (cs->ghost.count > 0) ? &cs->ghost : NULL;
       }
     }
@@ -525,9 +529,9 @@ void UiInventory_Draw(GameState *game) {
   if (hasRight)
     BuildItemListScreen(game, &right);
   if (!game->recipeOpen)
-    GuiScreen_Draw(screen, &game->cursorStack);
+    GuiScreen_Draw(screen, hasRight ? NULL : &game->cursorStack);
   if (hasRight) {
-    GuiScreen_Draw(&right, NULL);
+    GuiScreen_Draw(&right, &game->cursorStack);
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
     int maxPage = right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
     int page = right.itemListScroll;

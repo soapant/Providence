@@ -663,8 +663,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 20, 0).x : 0;
     int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
     int boxH = 18 + (tags[0] ? 14 : 0) + 8;
-    int bx = (int)mouse.x;
-    int by = (int)mouse.y + 42;
+    int bx = (int)mouse.x + 30;
+    int by = (int)mouse.y - 10;
     DrawRectangle(bx, by, boxW, boxH, (Color){0, 0, 0, 255});
     DrawTextEx(Ui_Font(), name, (Vector2){(float)(bx + 4), (float)(by + 4)},
                Ui_Scale(20), 0, WHITE);
