@@ -14,13 +14,15 @@
 #define FURNACE_FUEL_TAG "fuel"
 #define FURNACE_TIME 40
 
-static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime) {
-    (void)id; (void)tickTime;
-    const MachineDef *m = Machine_Find(RECIPE_MACHINE_FURNACE);
-    BlockState *st = World_GetBlockState(w, x, y, z);
+typedef struct {
+    const MachineDef *m;
+} FurnaceCtx;
+
+static void FurnaceTickEdit(BlockState *st, void *ud) {
+    FurnaceCtx *ctx = (FurnaceCtx *)ud;
+    const MachineDef *m = ctx->m;
     if (st == NULL || m == NULL) return;
     BlockState_EnsureSlots(st, m->slotCount);
-
     ItemStack *in = BlockState_Slot(st, FURNACE_INPUT_SLOT);
     ItemStack *fuel = BlockState_Slot(st, FURNACE_FUEL_SLOT);
     ItemStack *out = BlockState_Slot(st, FURNACE_OUTPUT_SLOT);
@@ -43,6 +45,14 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64
     } else if (st->progress != 0) {
         st->progress = 0;
     }
+}
+
+static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime) {
+    (void)id; (void)tickTime;
+    const MachineDef *m = Machine_Find(RECIPE_MACHINE_FURNACE);
+    if (m == NULL) return;
+    FurnaceCtx ctx = { m };
+    World_BlockStateEdit(w, x, y, z, FurnaceTickEdit, &ctx);
 }
 
 static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {

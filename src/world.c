@@ -1293,6 +1293,86 @@ bool World_BlockStateEnsureSlots(World *world, int x, int y, int z, int count) {
     return ok;
 }
 
+bool World_BlockStateGetSlot(World *world, int x, int y, int z, int slot, ItemStack *out) {
+    if (out != NULL) *out = (ItemStack){0,0};
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    bool ok = false;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        BlockState *st = c->states[BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
+        if (st != NULL && slot >= 0 && slot < st->slotCount) { if (out) *out = st->slots[slot]; ok = true; }
+    }
+    WORLD_UNLOCK(world);
+    return ok;
+}
+
+bool World_BlockStateSetSlot(World *world, int x, int y, int z, int slot, ItemStack stack) {
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    bool ok = false;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        BlockState *st = c->states[idx];
+        if (slot >= 0) {
+            while (st->slotCount <= slot) { if (BlockState_AddSlot(st,0,0)==NULL) break; }
+            if (slot < st->slotCount) { st->slots[slot] = stack; ok = true; }
+        }
+    }
+    WORLD_UNLOCK(world);
+    return ok;
+}
+
+int World_BlockStateSlotCount(World *world, int x, int y, int z) {
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    int out = 0;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        BlockState *st = c->states[BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
+        if (st != NULL) out = st->slotCount;
+    }
+    WORLD_UNLOCK(world);
+    return out;
+}
+
+bool World_BlockStateSetProgress(World *world, int x, int y, int z, int progress) {
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    bool ok = false;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        c->states[idx]->progress = progress;
+        ok = true;
+    }
+    WORLD_UNLOCK(world);
+    return ok;
+}
+
+int World_BlockStateGetProgress(World *world, int x, int y, int z) {
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    int out = 0;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        BlockState *st = c->states[BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
+        if (st != NULL) out = st->progress;
+    }
+    WORLD_UNLOCK(world);
+    return out;
+}
+
+void World_BlockStateEdit(World *world, int x, int y, int z, void (*fn)(BlockState *st, void *ud), void *ud) {
+    if (fn == NULL) return;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        fn(c->states[idx], ud);
+    }
+    WORLD_UNLOCK(world);
+}
+
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count) {
     if (state == NULL) return NULL;
     if (state->slotCount == state->slotCap) {
