@@ -395,7 +395,14 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width, boxH = (int)sr.height;
         DrawRectangle(boxX, boxY, boxW, boxH, (Color){20,20,20,220});
         DrawRectangleLines(boxX, boxY, boxW, boxH, screen->searchActive ? YELLOW : LIGHTGRAY);
-        DrawTextEx(Ui_Font(), screen->search[0] ? screen->search : "search...", (Vector2){ (float)(boxX + 4), (float)(boxY) + 3 }, Ui_Scale(32), 0, screen->search[0] ? WHITE : GRAY);
+        const char *txt = screen->search[0] ? screen->search : "search...";
+        Vector2 tpos = { (float)(boxX + 4), (float)(boxY) + 3 };
+        float tsize = Ui_Scale(32);
+        DrawTextEx(Ui_Font(), txt, tpos, tsize, 0, screen->search[0] ? WHITE : GRAY);
+        if (screen->searchActive) {
+            float tw = screen->search[0] ? MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x : 0.0f;
+            DrawRectangle((int)(tpos.x + tw + 2), (int)tpos.y + 6, 2, (int)tsize / 1.5, WHITE);
+        }
     }
 
     if (screen->onDraw != NULL) screen->onDraw(screen, screen->ctx);
