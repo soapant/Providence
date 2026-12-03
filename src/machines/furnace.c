@@ -63,23 +63,19 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id,
   World_BlockStateEdit(w, x, y, z, FurnaceTickEdit, &ctx);
 }
 
-static void FurnaceBuildGui(GuiScreen *scr, struct GameState *game, const MachineDef *m, struct World *w, int x, int y, int z, ItemStack *preview, bool bound) {
-  GuiLayout l = Gui_MakeLayout(game->w, game->h);
-  GuiScreen_Clear(scr);
-  GuiScreen_Init(scr, l.panelX, l.panelY, l.panelW, l.panelH, m->name);
-  scr->showItemList = !bound;
-  int fx = l.contentX + 250;
-  int fy = l.contentY;
+static void FurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, struct World *w, int x, int y, int z, ItemStack *previewSlots, bool bound) {
+  (void)game; (void)m;
+  int fx = l->contentX + 250;
+  int fy = l->contentY;
   if (bound) {
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + l.slotSize + l.pad), (float)l.slotSize, (float)l.slotSize}, w, x, y, z, m, FURNACE_INPUT_SLOT);
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l.slotSize + l.pad)), (float)l.slotSize, (float)l.slotSize}, w, x, y, z, m, FURNACE_FUEL_SLOT);
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)(fx + l.slotSize + l.pad + 20), (float)(fy + l.slotSize + l.pad + 30), (float)l.slotSize, (float)l.slotSize}, w, x, y, z, m, FURNACE_OUTPUT_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, w, x, y, z, m, FURNACE_INPUT_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, w, x, y, z, m, FURNACE_FUEL_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){(float)(fx + l->slotSize + l->pad + 20), (float)(fy + l->slotSize + l->pad + 30), (float)l->slotSize, (float)l->slotSize}, w, x, y, z, m, FURNACE_OUTPUT_SLOT);
   } else {
-    Gui_AddSlotEx(scr, (Rectangle){(float)fx, (float)(fy + l.slotSize + l.pad), (float)l.slotSize, (float)l.slotSize}, &preview[FURNACE_INPUT_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, 0, NULL);
-    Gui_AddSlotEx(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l.slotSize + l.pad)), (float)l.slotSize, (float)l.slotSize}, &preview[FURNACE_FUEL_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, 0, FURNACE_FUEL_TAG);
-    Gui_AddSlotEx(scr, (Rectangle){(float)(fx + l.slotSize + l.pad + 20), (float)(fy + l.slotSize + l.pad + 30), (float)l.slotSize, (float)l.slotSize}, &preview[FURNACE_OUTPUT_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 0, NULL);
+    Gui_AddSlotEx(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, &previewSlots[FURNACE_INPUT_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, 0, NULL);
+    Gui_AddSlotEx(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, &previewSlots[FURNACE_FUEL_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, 0, FURNACE_FUEL_TAG);
+    Gui_AddSlotEx(scr, (Rectangle){(float)(fx + l->slotSize + l->pad + 20), (float)(fy + l->slotSize + l->pad + 30), (float)l->slotSize, (float)l->slotSize}, &previewSlots[FURNACE_OUTPUT_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 0, NULL);
   }
-  Gui_AppendInventory(scr, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
 }
 
 static bool FurnaceInteract(struct World *w, int x, int y, int z,
@@ -87,21 +83,16 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z,
   const MachineDef *m = Machine_Find(RECIPE_MACHINE_FURNACE);
   if (m == NULL || !World_BlockStateEnsureSlots(w, x, y, z, m->slotCount))
     return false;
-  FurnaceBuildGui(&game->gui, game, m, w, x, y, z, NULL, true);
+  GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  GuiScreen_Clear(&game->gui);
+  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m->name);
+  game->gui.showItemList = true;
+  FurnaceBuildGuiSlots(&game->gui, &l, game, m, w, x, y, z, NULL, true);
+  Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
   game->guiOpen = true;
   game->invOpen = true;
   game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
   return true;
-}
-
-static void FurnaceBuildRecipeGui(struct GuiScreen *scr, struct GameState *game, const Recipe *r, ItemStack *slots, int slotCount) {
-  const MachineDef *m = Machine_Find(RECIPE_MACHINE_FURNACE);
-  if (!m || !r || !slots || slotCount < m->slotCount) return;
-  memset(slots, 0, (size_t)slotCount*sizeof(ItemStack));
-  slots[FURNACE_INPUT_SLOT] = r->inputs[0];
-  slots[FURNACE_OUTPUT_SLOT] = *Recipe_Output(r);
-  slots[FURNACE_FUEL_SLOT] = (ItemStack){Item_FromName("Coal"), 1};
-  FurnaceBuildGui(scr, game, m, NULL, 0,0,0, slots, false);
 }
 
 REGISTER_MACHINE(furnace, "Furnace",
@@ -115,7 +106,7 @@ REGISTER_MACHINE(furnace, "Furnace",
                           [FURNACE_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
                                                    .takeOnly = true},
                       },
-                  .buildRecipeGui = FurnaceBuildRecipeGui),
+                  .buildGuiSlots = FurnaceBuildGuiSlots),
                  (.name = "Furnace",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
                                        "assets/block/furnace_side.png",

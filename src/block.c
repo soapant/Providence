@@ -97,6 +97,10 @@ BlockId Block_Register(BlockDef def) {
         d->onLoad = def.onLoad;
       if (def.schemaVersion)
         d->schemaVersion = def.schemaVersion;
+      if (def.fluidPortCount > 0) {
+        d->fluidPortCount = def.fluidPortCount > 4 ? 4 : def.fluidPortCount;
+        for (int fp=0; fp<d->fluidPortCount; fp++) d->fluidPorts[fp] = def.fluidPorts[fp];
+      }
       return i;
     }
   }
@@ -174,6 +178,8 @@ void Block_InitRegistry(void) {
     registry[b].onSave = d->onSave;
     registry[b].onLoad = d->onLoad;
     registry[b].schemaVersion = d->schemaVersion;
+    registry[b].fluidPortCount = d->fluidPortCount;
+    for (int fp=0; fp<4; fp++) registry[b].fluidPorts[fp] = d->fluidPorts[fp];
   }
   for (BlockId b = 0; b < blockCount; b++) {
     const char *dn = defs[b].drop;

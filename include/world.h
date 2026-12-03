@@ -16,6 +16,12 @@
 #define RANDOM_TICK_SPEED 3
 #define MAX_SCHEDULED_PER_TICK 4096
 
+typedef struct World World;
+struct BlockState;
+typedef bool (*WorldSaveSectionWriteFn)(World *world, uint32_t *type, uint32_t *len, unsigned char **data, void *ud);
+typedef bool (*WorldSaveSectionReadFn)(World *world, const unsigned char *data, uint32_t len, void *ud);
+bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write, WorldSaveSectionReadFn read, void *ud);
+
 typedef enum {
   CHUNK_QUEUED = 0,
   CHUNK_TERRAIN_READY,
@@ -153,6 +159,7 @@ void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type,
 void World_ScheduleTickPriority(World *world, int x, int y, int z, BlockId type,
                                 uint32_t delayTicks, int priority);
 int World_GetTint(World *world, int x, int y, int z);
+/* Legacy/raw access: prefer World_BlockState* APIs for new code. */
 BlockState *World_GetBlockState(World *world, int x, int y, int z);
 BlockState *World_EnsureBlockState(World *world, int x, int y, int z);
 void World_ClearBlockState(World *world, int x, int y, int z);

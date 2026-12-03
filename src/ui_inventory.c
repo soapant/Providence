@@ -227,13 +227,25 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
 
   DrawRectangle(0,0,w,h,(Color){0,0,0,120});
   const MachineDef *m = Machine_Find(r->machine);
+  GuiLayout l = Gui_MakeLayout(w,h);
   GuiScreen preview={0};
   ItemStack slots[MAX_MACHINE_SLOTS] = {0};
+  GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
   bool built=false;
-  if (m && m->buildRecipeGui) { m->buildRecipeGui(&preview, game, r, slots, m->slotCount > 0 ? m->slotCount : MAX_MACHINE_SLOTS); built=true; }
+  if (m && m->buildGuiSlots) {
+    if (strcasecmp(r->machine, RECIPE_MACHINE_FURNACE)==0) {
+      if (m->slotCount <= MAX_MACHINE_SLOTS) {
+        memset(slots,0,(size_t)m->slotCount*sizeof(ItemStack));
+        slots[0]=r->inputs[0];
+        slots[2]=*Recipe_Output(r);
+        slots[1]=(ItemStack){Item_FromName("Coal"),1};
+      }
+    }
+    m->buildGuiSlots(&preview, &l, game, m, NULL, 0,0,0, slots, false);
+    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
+    built=true;
+  }
   if (!built && strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE)==0) {
-    GuiLayout l = Gui_MakeLayout(w,h);
-    GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,"Crafting");
     int craftGroupW = 3 * (l.slotSize + l.pad) + l.slotSize;
     int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
     int craftY = l.contentY;
@@ -246,8 +258,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     built=true;
   }
   if (!built) {
-    int pw=760,ph=420,px=(w-pw)/2,py=(h-ph)/2;
-    GuiScreen_Init(&preview,px,py,pw,ph,r->machine);
+    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
   }
 
   

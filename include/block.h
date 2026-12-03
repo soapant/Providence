@@ -39,6 +39,14 @@ typedef struct {
 } FaceUV;
 
 typedef struct {
+  int tank;
+  uint32_t capacity;
+  bool canFill;
+  bool canDrain;
+  const char *fluidTag;
+} BlockFluidPort;
+
+typedef struct {
   const char *name;
   const char *tex[6];
   bool solid;
@@ -60,6 +68,8 @@ typedef struct {
   BlockSaveFn onSave;
   BlockLoadFn onLoad;
   int schemaVersion;
+  int fluidPortCount;
+  BlockFluidPort fluidPorts[4];
 } BlockDef;
 
 typedef struct {
@@ -84,6 +94,8 @@ typedef struct {
   BlockSaveFn onSave;
   BlockLoadFn onLoad;
   int schemaVersion;
+  int fluidPortCount;
+  BlockFluidPort fluidPorts[4];
 } BlockType;
 
 #define BLOCK_AIR ((BlockId)0)

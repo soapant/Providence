@@ -3,11 +3,13 @@
 #include <stdint.h>
 #include "items.h"
 #include "block.h"
+#include "world.h"
 
 struct World;
 struct BlockState;
 struct GameState;
 struct GuiScreen;
+struct GuiLayout;
 
 #define MAX_RECIPES 256
 #define RECIPE_MACHINE_NAME_MAX 32
@@ -46,7 +48,19 @@ typedef struct MachineSlot {
   bool takeOnly;
 } MachineSlot;
 
-typedef void (*MachineBuildRecipeGuiFn)(struct GuiScreen *scr, struct GameState *game, const Recipe *r, ItemStack *slots, int slotCount);
+typedef struct MachineFluidTankDef {
+  uint32_t capacity;
+  bool input;
+  bool output;
+  const char *fluidTag;
+} MachineFluidTankDef;
+
+typedef struct MachineDef MachineDef;
+typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr, struct GuiLayout *l,
+                                       struct GameState *game, const MachineDef *m,
+                                       struct World *w, int x, int y, int z,
+                                       ItemStack *previewSlots, bool bound);
+
 typedef struct MachineDef {
   char id[RECIPE_MACHINE_NAME_MAX];
   char name[RECIPE_MACHINE_NAME_MAX];
@@ -54,7 +68,9 @@ typedef struct MachineDef {
   int outputSlots;
   int slotCount;
   MachineSlot slots[MAX_MACHINE_SLOTS];
-  MachineBuildRecipeGuiFn buildRecipeGui;
+  int fluidTankCount;
+  MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
+  MachineBuildGuiSlotsFn buildGuiSlots;
 } MachineDef;
 
 void Recipes_Init(void);
