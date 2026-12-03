@@ -56,6 +56,15 @@ int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, struct BlockState *st,
     return Gui_AddSlotEx(screen, rect, stack, flags, slotIdx, ms->acceptTag);
 }
 
+int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect, struct World *world, int wx, int wy, int wz, struct BlockState *st, const struct MachineDef *m, int slotIdx) {
+    int idx = Gui_AddMachineSlot(screen, rect, st, m, slotIdx);
+    if (idx >= 0) {
+        GuiSlot *sl = &screen->slots[idx];
+        sl->world = world; sl->wx = wx; sl->wy = wy; sl->wz = wz; sl->wslot = slotIdx; sl->worldBound = true;
+    }
+    return idx;
+}
+
 int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows, int slotSize, int pad, ItemStack *base, unsigned flags, int startIndex) {
     int first = -1;
     for (int r = 0; r < rows; r++) {
@@ -119,47 +128,51 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
     if (slot->flags & GUI_SLOT_FLAG_TAKE_ONLY) {
         if (slot->stack == NULL || slot->stack->count <= 0) return;
         ItemStack *src = slot->stack;
-        if (cursor->count == 0) { *cursor = *src; src->id = 0; src->count = 0; }
-        else if (cursor->id == src->id && cursor->count + src->count <= MaxStack(src->id)) { cursor->count += src->count; src->id = 0; src->count = 0; }
+        bool changed = false;
+        if (cursor->count == 0) { *cursor = *src; src->id = 0; src->count = 0; changed = true; }
+        else if (cursor->id == src->id && cursor->count + src->count <= MaxStack(src->id)) { cursor->count += src->count; src->id = 0; src->count = 0; changed = true; }
+        if (changed && slot->worldBound && slot->world != NULL) World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, *src);
         return;
     }
 
+    ItemStack st = *slotStack;
+    ItemStack cur = *cursor;
+    bool changed = false;
     if (button == GUI_MOUSE_RIGHT) {
-        if (cursor->count == 0 && slotStack->count > 0) {
-            uint8_t half = (uint8_t)((slotStack->count + 1) / 2);
-            cursor->id = slotStack->id; cursor->count = half;
-            slotStack->count = (uint8_t)(slotStack->count - half);
-            if (slotStack->count == 0) slotStack->id = 0;
-        } else if (cursor->count > 0 && (slotStack->count == 0 || slotStack->id == cursor->id)) {
-            int maxs = MaxStack(cursor->id);
-            if (slotStack->count == 0) { slotStack->id = cursor->id; slotStack->count = 0; }
-            if (slotStack->count < maxs) {
-                slotStack->count++;
-                cursor->count = (uint8_t)(cursor->count - 1);
-                if (cursor->count == 0) cursor->id = 0;
+        if (cur.count == 0 && st.count > 0) {
+            uint8_t half = (uint8_t)((st.count + 1) / 2);
+            cur.id = st.id; cur.count = half;
+            st.count = (uint8_t)(st.count - half);
+            if (st.count == 0) st.id = 0;
+            changed = true;
+        } else if (cur.count > 0 && (st.count == 0 || st.id == cur.id)) {
+            int maxs = MaxStack(cur.id);
+            if (st.count == 0) { st.id = cur.id; st.count = 0; }
+            if (st.count < maxs) {
+                st.count++; cur.count = (uint8_t)(cur.count - 1);
+                if (cur.count == 0) cur.id = 0;
+                changed = true;
             }
         }
-        return;
-    }
-
-    if (cursor->count == 0) {
-        *cursor = *slotStack;
-        slotStack->id = 0; slotStack->count = 0;
-    } else if (slotStack->count == 0) {
-        *slotStack = *cursor;
-        cursor->id = 0; cursor->count = 0;
-    } else if (slotStack->id == cursor->id) {
-        int maxs = MaxStack(slotStack->id);
-        int space = maxs - slotStack->count;
-        int move = cursor->count < space ? cursor->count : space;
-        slotStack->count = (uint8_t)(slotStack->count + move);
-        cursor->count = (uint8_t)(cursor->count - move);
-        if (cursor->count == 0) cursor->id = 0;
     } else {
-        ItemStack tmp = *slotStack;
-        *slotStack = *cursor;
-        *cursor = tmp;
+        if (cur.count == 0) { cur = st; st = (ItemStack){0,0}; changed = true; }
+        else if (st.count == 0) { st = cur; cur = (ItemStack){0,0}; changed = true; }
+        else if (st.id == cur.id) {
+            int maxs = MaxStack(st.id);
+            int space = maxs - st.count;
+            int move = cur.count < space ? cur.count : space;
+            if (move > 0) { st.count = (uint8_t)(st.count + move); cur.count = (uint8_t)(cur.count - move); if (cur.count == 0) cur.id = 0; changed = true; }
+        } else { ItemStack tmp = st; st = cur; cur = tmp; changed = true; }
     }
+    if (changed) {
+        *slotStack = st; *cursor = cur;
+        if (slot->worldBound && slot->world != NULL) World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, st);
+    }
+}
+
+static void GuiSlotWriteBack(GuiSlot *slot) {
+    if (slot != NULL && slot->worldBound && slot->world != NULL && slot->stack != NULL)
+        World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, *slot->stack);
 }
 
 void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
@@ -173,6 +186,7 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
             int move = maxs - d->stack->count < src->count ? maxs - d->stack->count : src->count;
             d->stack->count = (uint8_t)(d->stack->count + move);
             src->count = (uint8_t)(src->count - move);
+            GuiSlotWriteBack(d);
             if (src->count == 0) { src->id = 0; return; }
         }
     }
@@ -184,6 +198,7 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
             d->stack->id = src->id;
             d->stack->count = src->count;
             src->id = 0; src->count = 0;
+            GuiSlotWriteBack(d);
             return;
         }
     }

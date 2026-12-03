@@ -75,9 +75,9 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameSta
 
     int fx = scr->panelX + pad + 250;
     int fy = scr->panelY + pad - 50;
-    Gui_AddMachineSlot(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, st, m, FURNACE_INPUT_SLOT);
-    Gui_AddMachineSlot(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, st, m, FURNACE_FUEL_SLOT);
-    Gui_AddMachineSlot(scr, (Rectangle){ (float)(fx + slotSize + pad + 20), (float)(fy + slotSize + pad + 30), (float)slotSize, (float)slotSize }, st, m, FURNACE_OUTPUT_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){ (float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize }, w, x, y, z, st, m, FURNACE_INPUT_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){ (float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize }, w, x, y, z, st, m, FURNACE_FUEL_SLOT);
+    Gui_AddMachineSlotBound(scr, (Rectangle){ (float)(fx + slotSize + pad + 20), (float)(fy + slotSize + pad + 30), (float)slotSize, (float)slotSize }, w, x, y, z, st, m, FURNACE_OUTPUT_SLOT);
 
     int mainX = scr->panelX + pad;
     int mainY = fy + 3 * (slotSize + pad) + 32;

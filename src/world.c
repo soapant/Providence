@@ -282,6 +282,7 @@ static void EnqueueIfMissing(World *world, int cx, int cz) {
     chunk->blockVersion = 0;
     chunk->tint = malloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
     if (chunk->tint != NULL) memset(chunk->tint, 255, (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
+    chunk->aux = calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE, sizeof(uint16_t));
     chunk->states = calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE, sizeof(BlockState *));
     ChunkMap_Insert(world, chunk);
     QueueJob(world->stream, JOB_TERRAIN, cx, cz);
@@ -325,6 +326,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
         }
         free(c->tickables);
         free(c->tint);
+        free(c->aux);
         if (c->states != NULL) {
             size_t n = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
             for (size_t i = 0; i < n; i++) BlockStateFree(c->states[i]);
@@ -337,7 +339,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 static const char SAVE_MAGIC[8] = { 'R','V','G','W','S','A','V','E' };
-#define SAVE_VERSION 5
+#define SAVE_VERSION 6
 #define SAVE_HEADER_SIZE (8 + 4 + 4)
 #define SAVE_RECORD_SIZE_V4 (4 + 4 + 4 + 2)
 #define SAVE_PLAYER_SIZE (4 * 5)
@@ -494,6 +496,29 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
         }
     }
 
+    uint32_t auxCount = 0;
+    for (int i = 0; ok && i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c == NULL || c->aux == NULL) continue;
+        for (size_t k = 0; k < perChunk; k++) if (c->aux[k] != 0) auxCount++;
+    }
+    ok = ok && fwrite(&auxCount, 4, 1, f) == 1;
+    for (int i = 0; ok && i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c == NULL || c->aux == NULL) continue;
+        for (size_t k = 0; ok && k < perChunk; k++) {
+            uint16_t aux = c->aux[k];
+            if (aux == 0) continue;
+            int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
+            int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
+            int lz = (int)(k % CHUNK_SIZE);
+            int32_t x = c->chunkX * CHUNK_SIZE + lx;
+            int32_t y = ly + WORLD_HEIGHT_BASE;
+            int32_t z = c->chunkZ * CHUNK_SIZE + lz;
+            ok = ok && fwrite(&x,4,1,f)==1 && fwrite(&y,4,1,f)==1 && fwrite(&z,4,1,f)==1 && fwrite(&aux,2,1,f)==1;
+        }
+    }
+
     fclose(f);
     WORLD_UNLOCK(world);
 
@@ -571,6 +596,9 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
 
     StateRec *states = NULL;
     uint32_t stateCount = 0;
+    typedef struct { int32_t x,y,z; uint16_t aux; } AuxRec;
+    AuxRec *auxRecs = NULL;
+    uint32_t auxCount = 0;
 
     if (ok && version >= 2) {
         int32_t mic = 0, cic = 0;
@@ -643,12 +671,24 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
                 memcpy(&states[i].schemaVersion, p, 4); p += 4;
             }
         }
+        if (ok && version >= 6) {
+            if ((size_t)(end - p) < 4) ok = false;
+            else { memcpy(&auxCount, p, 4); p += 4; }
+            if (ok && auxCount > 0) { auxRecs = calloc(auxCount, sizeof(AuxRec)); ok = auxRecs != NULL; }
+            for (uint32_t i = 0; ok && i < auxCount; i++) {
+                if ((size_t)(end - p) < 14) { ok = false; break; }
+                memcpy(&auxRecs[i].x, p, 4); p += 4;
+                memcpy(&auxRecs[i].y, p, 4); p += 4;
+                memcpy(&auxRecs[i].z, p, 4); p += 4;
+                memcpy(&auxRecs[i].aux, p, 2); p += 2;
+            }
+        }
         if (ok) ok = ok && p == end;
     }
 
     if (!ok) {
         for (uint32_t i = 0; i < stateCount; i++) free(states[i].slots);
-        free(states);
+        free(states); free(auxRecs);
         free(edits);
         free(buf);
         return false;
@@ -685,6 +725,8 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
         free(states[i].slots);
     }
     free(states);
+    for (uint32_t i = 0; i < auxCount; i++) World_SetAux(world, auxRecs[i].x, auxRecs[i].y, auxRecs[i].z, auxRecs[i].aux);
+    free(auxRecs);
 
     if (playerPos != NULL) *playerPos = (Vector3){ pos[0], pos[1], pos[2] };
     if (yaw != NULL) *yaw = pos[3];
@@ -1500,6 +1542,29 @@ void World_MarkDirty(World *world, int x, int y, int z) {
     World_Remesh(world, x, y, z);
 }
 
+uint16_t World_GetAux(World *world, int x, int y, int z) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return 0;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    uint16_t out = 0;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->aux != NULL)
+        out = c->aux[((LocalCoord(x) * WORLD_HEIGHT) + (y - WORLD_HEIGHT_BASE)) * CHUNK_SIZE + LocalCoord(z)];
+    WORLD_UNLOCK(world);
+    return out;
+}
+
+void World_SetAux(World *world, int x, int y, int z, uint16_t aux) {
+    if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    if (c != NULL && c->state != CHUNK_QUEUED) {
+        if (c->aux == NULL) c->aux = calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE, sizeof(uint16_t));
+        if (c->aux != NULL)
+            c->aux[((LocalCoord(x) * WORLD_HEIGHT) + (y - WORLD_HEIGHT_BASE)) * CHUNK_SIZE + LocalCoord(z)] = aux;
+    }
+    WORLD_UNLOCK(world);
+}
+
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint) {
     if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
     WORLD_LOCK(world);
@@ -1591,6 +1656,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
             saved = chunk->states[sidx];
             chunk->states[sidx] = NULL;
         }
+        if (oldId != id && chunk->aux != NULL) chunk->aux[((lx * WORLD_HEIGHT) + ly) * CHUNK_SIZE + lz] = 0;
         chunk->blocks[lx][ly][lz] = id;
         chunk->blockVersion++;
         QueueMesh(world, chunk);
@@ -2182,6 +2248,7 @@ void World_Unload(World *world) {
         }
         free(c->tickables);
         free(c->tint);
+        free(c->aux);
         if (c->states != NULL) {
             size_t n = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
             for (size_t i = 0; i < n; i++) BlockStateFree(c->states[i]);

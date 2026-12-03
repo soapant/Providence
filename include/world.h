@@ -34,6 +34,7 @@ typedef struct {
     int tickableCount;
     int tickableCap;
     uint8_t *tint;
+    uint16_t *aux;
     struct BlockState **states;
 } Chunk;
 
@@ -161,3 +162,5 @@ bool BlockState_Clear(BlockState *state, const char *key);
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint);
 void World_Remesh(World *world, int x, int y, int z);
 void World_MarkDirty(World *world, int x, int y, int z);
+uint16_t World_GetAux(World *world, int x, int y, int z);
+void World_SetAux(World *world, int x, int y, int z, uint16_t aux);

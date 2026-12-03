@@ -44,6 +44,9 @@ struct GuiSlot {
     GuiSlotHoverFn onHover;
     GuiSlotClickFn onClick;
     const char *acceptTag;
+    struct World *world;
+    int wx, wy, wz, wslot;
+    bool worldBound;
 };
 
 struct GuiScreen {
@@ -70,6 +73,7 @@ void GuiScreen_Free(GuiScreen *screen);
 int  Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned flags, int index);
 int  Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned flags, int index, const char *acceptTag);
 int  Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, struct BlockState *st, const struct MachineDef *m, int slotIdx);
+int  Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect, struct World *world, int wx, int wy, int wz, struct BlockState *st, const struct MachineDef *m, int slotIdx);
 int  Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows, int slotSize, int pad, ItemStack *base, unsigned flags, int startIndex);
 int  Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x, int y, int slotSize, int pad);
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex);
