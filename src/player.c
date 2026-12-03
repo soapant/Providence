@@ -225,6 +225,10 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
 }
 
 void Player_Update(Player *player, World *world) {
+  Player_UpdateEx(player, world, false);
+}
+
+void Player_UpdateEx(Player *player, World *world, bool ignoreMouseDelta) {
   float dt = GetFrameTime();
 
   Vector3 forward = {cosf(DEG2RAD * player->yaw), 0.0f,
@@ -254,8 +258,10 @@ void Player_Update(Player *player, World *world) {
   Player_Step(player, world, move, speed, wantJump, dt);
 
   Vector2 mouseDelta = GetMouseDelta();
-  player->yaw += mouseDelta.x * 0.15f;
-  player->pitch -= mouseDelta.y * 0.15f;
+  if (!ignoreMouseDelta) {
+    player->yaw += mouseDelta.x * 0.15f;
+    player->pitch -= mouseDelta.y * 0.15f;
+  }
 
   if (player->pitch > 89.0f)
     player->pitch = 89.0f;

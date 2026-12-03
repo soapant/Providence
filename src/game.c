@@ -90,6 +90,7 @@ void Game_Init(GameState *game) {
   game->recipeItem = 0;
   game->recipeIndex = 0;
   game->recipeMode = 0;
+  game->skipMouseDelta = false;
   game->placeCooldown = 0.0f;
   Ui_InitFont();
   World_Init(&game->world);
@@ -118,8 +119,11 @@ void Game_Update(GameState *game) {
       game->invOpen = !game->invOpen;
       if (game->invOpen) {
         EnableCursor();
+        game->skipMouseDelta = true;
       } else {
         DisableCursor();
+        GetMouseDelta();
+        game->skipMouseDelta = true;
         game->guiOpen = false;
         game->guiSearchActive = false;
         game->recipeOpen = false;
@@ -129,8 +133,10 @@ void Game_Update(GameState *game) {
 
   if (!game->invOpen && IsKeyPressed(KEY_ESCAPE))
     game->quit = true;
-  if (!game->invOpen)
-    Player_Update(&game->player, &game->world);
+  if (!game->invOpen) {
+    Player_UpdateEx(&game->player, &game->world, game->skipMouseDelta);
+    game->skipMouseDelta = false;
+  }
   World_Update(&game->world, game->player.camera.position);
 
   for (int i = 0; i < 256; i++) {

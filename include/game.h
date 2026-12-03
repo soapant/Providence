@@ -49,6 +49,7 @@ typedef struct GameState {
   ItemId recipeItem;
   int recipeIndex;
   int recipeMode; 
+  bool skipMouseDelta;
 } GameState;
 
 void Game_Init(GameState *game);
