@@ -10,8 +10,9 @@
 
 
 static void DrumBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, struct World *w, int x, int y, int z, ItemStack *previewSlots, bool bound) {
-  (void)game; (void)previewSlots;
-  Gui_AddMachineFluidStorages(scr, l, bound ? w : NULL, x,y,z, m, bound);
+  (void)game; (void)previewSlots; (void)m;
+  Gui_AddFluidStorage(scr, (Rectangle){(float)l->contentX + 100.0f, (float)l->contentY + 30.0f, 48.0f, 160.0f},
+                      bound ? w : NULL, x, y, z, 0, DRUM_CAPACITY);
 }
 
 static bool DrumInteract(struct World *w, int x, int y, int z, struct GameState *game) {
