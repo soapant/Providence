@@ -1,0 +1,34 @@
+#pragma once
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+#define MAX_FLUID_TYPES 256
+
+typedef uint16_t FluidId;
+
+typedef struct {
+    FluidId id;
+    uint32_t amount;
+} FluidStack;
+
+typedef struct {
+    const char *name;
+} FluidDef;
+
+typedef struct {
+    const char *name;
+} Fluid;
+
+enum {
+    FLUID_NONE = 0,
+    FLUID_COUNT
+};
+
+void Fluid_InitRegistry(void);
+FluidId Fluid_Register(FluidDef def);
+Fluid *Fluid_Get(FluidId id);
+FluidId Fluid_FromName(const char *name);
+FluidId Fluid_Count(void);
+
+static inline bool FluidStack_IsEmpty(const FluidStack *s) { return s == NULL || s->id == FLUID_NONE || s->amount == 0; }

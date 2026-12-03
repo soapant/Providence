@@ -187,10 +187,6 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
     if (changed) { GuiSlotWrite(slot, st); *cursor = cur; }
 }
 
-static void GuiSlotWriteBack(GuiSlot *slot) {
-    if (slot != NULL && slot->worldBound) GuiSlotWrite(slot, slot->worldCache);
-}
-
 void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
     if (src == NULL || src->count == 0 || slots == NULL) return;
     int maxs = MaxStack(src->id);

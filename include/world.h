@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include "block.h"
 #include "items.h"
+#include "fluids.h"
 
 #define CHUNK_SIZE 16
 #define WORLD_HEIGHT 256
@@ -71,6 +72,14 @@ typedef struct BlockKV {
     char s[BLOCK_KV_STR_MAX];
 } BlockKV;
 
+#define BLOCK_FLUID_TANKS_MAX 4
+
+typedef struct BlockFluidTank {
+    FluidId id;
+    uint32_t amount;
+    uint32_t capacity;
+} BlockFluidTank;
+
 typedef struct BlockState {
     ItemStack *slots;
     int slotCount;
@@ -78,6 +87,8 @@ typedef struct BlockState {
     int progress;
     BlockKV kv[BLOCK_KV_MAX];
     int kvCount;
+    BlockFluidTank fluids[BLOCK_FLUID_TANKS_MAX];
+    int fluidCount;
 } BlockState;
 
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime, void *ctx);
@@ -149,6 +160,11 @@ int World_BlockStateSlotCount(World *world, int x, int y, int z);
 bool World_BlockStateSetProgress(World *world, int x, int y, int z, int progress);
 int World_BlockStateGetProgress(World *world, int x, int y, int z);
 void World_BlockStateEdit(World *world, int x, int y, int z, void (*fn)(BlockState *st, void *ud), void *ud);
+bool World_BlockStateEnsureFluids(World *world, int x, int y, int z, int count);
+bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank, FluidStack *out, uint32_t *capacity);
+bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount, uint32_t capacity);
+uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount);
+uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);

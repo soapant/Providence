@@ -339,7 +339,8 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 static const char SAVE_MAGIC[8] = { 'R','V','G','W','S','A','V','E' };
-#define SAVE_VERSION 6
+#define SAVE_VERSION 7
+#define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_HEADER_SIZE (8 + 4 + 4)
 #define SAVE_RECORD_SIZE_V4 (4 + 4 + 4 + 2)
 #define SAVE_PLAYER_SIZE (4 * 5)
@@ -518,8 +519,39 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
             ok = ok && fwrite(&x,4,1,f)==1 && fwrite(&y,4,1,f)==1 && fwrite(&z,4,1,f)==1 && fwrite(&aux,2,1,f)==1;
         }
     }
-    uint32_t sectionCount = 0;
+    uint32_t fluidStateCount = 0;
+    for (int i = 0; ok && i < world->capacity; i++) {
+        Chunk *c = world->table[i];
+        if (c == NULL || c->states == NULL) continue;
+        for (size_t k = 0; k < perChunk; k++) if (c->states[k] != NULL && c->states[k]->fluidCount > 0) fluidStateCount++;
+    }
+    uint32_t sectionCount = fluidStateCount > 0 ? 1 : 0;
     ok = ok && fwrite(&sectionCount, 4, 1, f) == 1;
+    if (ok && fluidStateCount > 0) {
+        uint32_t stype = SAVE_SECTION_BLOCK_FLUIDS;
+        uint32_t slen = 4 + fluidStateCount * (4+4+4+4 + (uint32_t)BLOCK_FLUID_TANKS_MAX * (2+4+4));
+        ok = ok && fwrite(&stype,4,1,f)==1 && fwrite(&slen,4,1,f)==1 && fwrite(&fluidStateCount,4,1,f)==1;
+        for (int i = 0; ok && i < world->capacity; i++) {
+            Chunk *c = world->table[i];
+            if (c == NULL || c->states == NULL) continue;
+            for (size_t k = 0; ok && k < perChunk; k++) {
+                BlockState *st = c->states[k];
+                if (st == NULL || st->fluidCount <= 0) continue;
+                int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
+                int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
+                int lz = (int)(k % CHUNK_SIZE);
+                int32_t x = c->chunkX * CHUNK_SIZE + lx;
+                int32_t y = ly + WORLD_HEIGHT_BASE;
+                int32_t z = c->chunkZ * CHUNK_SIZE + lz;
+                int32_t fc = st->fluidCount;
+                ok = ok && fwrite(&x,4,1,f)==1 && fwrite(&y,4,1,f)==1 && fwrite(&z,4,1,f)==1 && fwrite(&fc,4,1,f)==1;
+                for (int t = 0; ok && t < BLOCK_FLUID_TANKS_MAX; t++) {
+                    uint16_t fid = st->fluids[t].id; uint32_t amt = st->fluids[t].amount, cap = st->fluids[t].capacity;
+                    ok = ok && fwrite(&fid,2,1,f)==1 && fwrite(&amt,4,1,f)==1 && fwrite(&cap,4,1,f)==1;
+                }
+            }
+        }
+    }
 
     fclose(f);
     WORLD_UNLOCK(world);
@@ -559,7 +591,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
     uint32_t version = 0, editCount = 0;
     if (ok) { memcpy(&version, p, 4); p += 4; }
     if (ok) { memcpy(&editCount, p, 4); p += 4; }
-    ok = ok && version >= 1 && version <= SAVE_VERSION;
+    ok = ok && version >= 1 && version <= 7;
     if (version <= 4) ok = ok && (size_t)(end - p) >= (size_t)editCount * SAVE_RECORD_SIZE_V4 + SAVE_PLAYER_SIZE;
 
     Edit *edits = NULL;
@@ -601,6 +633,9 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
     typedef struct { int32_t x,y,z; uint16_t aux; } AuxRec;
     AuxRec *auxRecs = NULL;
     uint32_t auxCount = 0;
+    typedef struct { int32_t x,y,z,fluidCount; uint16_t id[BLOCK_FLUID_TANKS_MAX]; uint32_t amt[BLOCK_FLUID_TANKS_MAX], cap[BLOCK_FLUID_TANKS_MAX]; } FluidRec;
+    FluidRec *fluidRecs = NULL;
+    uint32_t fluidRecCount = 0;
 
     if (ok && version >= 2) {
         int32_t mic = 0, cic = 0;
@@ -689,9 +724,21 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
                 for (uint32_t si = 0; ok && si < sectionCount; si++) {
                     if ((size_t)(end - p) < 8) { ok = false; break; }
                     uint32_t stype=0, slen=0; memcpy(&stype,p,4); p+=4; memcpy(&slen,p,4); p+=4;
-                    (void)stype;
                     if ((size_t)(end - p) < slen) { ok = false; break; }
-                    p += slen; // unknown sections skipped
+                    const unsigned char *sp = p, *se = p + slen;
+                    if (stype == SAVE_SECTION_BLOCK_FLUIDS) {
+                        uint32_t fsc = 0;
+                        if ((size_t)(se-sp) >= 4) { memcpy(&fsc, sp, 4); sp += 4; }
+                        if (ok && fsc > 0) { fluidRecs = calloc(fsc, sizeof(FluidRec)); ok = fluidRecs != NULL; fluidRecCount = fsc; }
+                        for (uint32_t fi = 0; ok && fi < fsc; fi++) {
+                            if ((size_t)(se-sp) < 16 + (size_t)BLOCK_FLUID_TANKS_MAX*10) { ok = false; break; }
+                            memcpy(&fluidRecs[fi].x,sp,4);sp+=4; memcpy(&fluidRecs[fi].y,sp,4);sp+=4; memcpy(&fluidRecs[fi].z,sp,4);sp+=4; memcpy(&fluidRecs[fi].fluidCount,sp,4);sp+=4;
+                            for (int t = 0; t < BLOCK_FLUID_TANKS_MAX; t++) {
+                                memcpy(&fluidRecs[fi].id[t],sp,2);sp+=2; memcpy(&fluidRecs[fi].amt[t],sp,4);sp+=4; memcpy(&fluidRecs[fi].cap[t],sp,4);sp+=4;
+                            }
+                        }
+                    }
+                    p += slen;
                 }
             }
         }
@@ -700,7 +747,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
 
     if (!ok) {
         for (uint32_t i = 0; i < stateCount; i++) free(states[i].slots);
-        free(states); free(auxRecs);
+        free(states); free(auxRecs); free(fluidRecs);
         free(edits);
         free(buf);
         return false;
@@ -739,6 +786,14 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
     free(states);
     for (uint32_t i = 0; i < auxCount; i++) World_SetAux(world, auxRecs[i].x, auxRecs[i].y, auxRecs[i].z, auxRecs[i].aux);
     free(auxRecs);
+    for (uint32_t i = 0; i < fluidRecCount; i++) {
+        BlockState *fst = World_EnsureBlockState(world, fluidRecs[i].x, fluidRecs[i].y, fluidRecs[i].z);
+        if (fst != NULL) {
+            fst->fluidCount = fluidRecs[i].fluidCount < BLOCK_FLUID_TANKS_MAX ? fluidRecs[i].fluidCount : BLOCK_FLUID_TANKS_MAX;
+            for (int t = 0; t < BLOCK_FLUID_TANKS_MAX; t++) { fst->fluids[t].id = fluidRecs[i].id[t]; fst->fluids[t].amount = fluidRecs[i].amt[t]; fst->fluids[t].capacity = fluidRecs[i].cap[t]; }
+        }
+    }
+    free(fluidRecs);
 
     if (playerPos != NULL) *playerPos = (Vector3){ pos[0], pos[1], pos[2] };
     if (yaw != NULL) *yaw = pos[3];
@@ -1413,6 +1468,104 @@ int World_BlockStateGetProgress(World *world, int x, int y, int z) {
     }
     WORLD_UNLOCK(world);
     return out;
+}
+
+static bool BlockStateEnsureFluids(BlockState *st, int count) {
+    if (st == NULL || count < 0 || count > BLOCK_FLUID_TANKS_MAX) return false;
+    if (count > st->fluidCount) st->fluidCount = count;
+    return true;
+}
+
+bool World_BlockStateEnsureFluids(World *world, int x, int y, int z, int count) {
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    bool ok = false;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        ok = BlockStateEnsureFluids(c->states[idx], count);
+    }
+    WORLD_UNLOCK(world);
+    return ok;
+}
+
+bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank, FluidStack *out, uint32_t *capacity) {
+    if (out != NULL) *out = (FluidStack){0,0};
+    if (capacity != NULL) *capacity = 0;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    bool ok = false;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        BlockState *st = c->states[BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
+        if (st != NULL && tank >= 0 && tank < st->fluidCount) {
+            if (out) *out = (FluidStack){ st->fluids[tank].id, st->fluids[tank].amount };
+            if (capacity) *capacity = st->fluids[tank].capacity;
+            ok = true;
+        }
+    }
+    WORLD_UNLOCK(world);
+    return ok;
+}
+
+bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount, uint32_t capacity) {
+    if (tank < 0 || tank >= BLOCK_FLUID_TANKS_MAX) return false;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    bool ok = false;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        BlockState *st = c->states[idx];
+        BlockStateEnsureFluids(st, tank + 1);
+        BlockFluidTank *t = &st->fluids[tank];
+        t->id = id; t->amount = amount; t->capacity = capacity;
+        if (t->amount == 0) t->id = FLUID_NONE;
+        if (t->capacity > 0 && t->amount > t->capacity) t->amount = t->capacity;
+        ok = true;
+    }
+    WORLD_UNLOCK(world);
+    return ok;
+}
+
+uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount) {
+    if (id == FLUID_NONE || amount == 0 || tank < 0 || tank >= BLOCK_FLUID_TANKS_MAX) return 0;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    uint32_t moved = 0;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        size_t idx = BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
+        if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
+        BlockState *st = c->states[idx];
+        BlockStateEnsureFluids(st, tank + 1);
+        BlockFluidTank *t = &st->fluids[tank];
+        if (t->capacity > 0 && (t->id == FLUID_NONE || t->amount == 0 || t->id == id)) {
+            uint32_t space = t->capacity > t->amount ? t->capacity - t->amount : 0;
+            moved = amount < space ? amount : space;
+            if (moved > 0) { t->id = id; t->amount += moved; }
+        }
+    }
+    WORLD_UNLOCK(world);
+    return moved;
+}
+
+uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount) {
+    if (amount == 0 || tank < 0 || tank >= BLOCK_FLUID_TANKS_MAX) return 0;
+    WORLD_LOCK(world);
+    Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+    uint32_t moved = 0;
+    if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+        BlockState *st = c->states[BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
+        if (st != NULL && tank < st->fluidCount) {
+            BlockFluidTank *t = &st->fluids[tank];
+            if (t->amount > 0 && (id == FLUID_NONE || t->id == id)) {
+                moved = amount < t->amount ? amount : t->amount;
+                t->amount -= moved;
+                if (t->amount == 0) t->id = FLUID_NONE;
+            }
+        }
+    }
+    WORLD_UNLOCK(world);
+    return moved;
 }
 
 void World_BlockStateEdit(World *world, int x, int y, int z, void (*fn)(BlockState *st, void *ud), void *ud) {
