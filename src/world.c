@@ -1,4 +1,5 @@
 #include "world.h"
+#include "recipes.h"
 #include "platform.h"
 #include "deps/raymath.h"
 #include <stdlib.h>
@@ -1064,6 +1065,25 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
     SaveSectionDef *sd=NULL;
     for (int di=0; di<gSaveSectionCount; di++) if (gSaveSections[di].type==pendingTypes[si]) { sd=&gSaveSections[di]; break; }
     if (sd && sd->read) sd->read(world, pendingData[si], pendingLens[si], sd->ud);
+  }
+  for (int i=0;i<world->capacity;i++) {
+    Chunk *c = world->table[i];
+    if (!c || !c->states) continue;
+    for (int lx=0;lx<CHUNK_SIZE;lx++) for (int ly=0;ly<WORLD_HEIGHT;ly++) for (int lz=0;lz<CHUNK_SIZE;lz++) {
+      BlockState *st = c->states[(size_t)lx * WORLD_HEIGHT * CHUNK_SIZE + (size_t)ly * CHUNK_SIZE + (size_t)lz];
+      if (!st || st->fluidCount <= 0) continue;
+      BlockId bid = c->blocks[lx][ly][lz];
+      BlockType *bt = Block_GetType(bid);
+      const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+      int defCount = m ? m->fluidTankCount : bt->fluidPortCount;
+      if (defCount > BLOCK_FLUID_TANKS_MAX) defCount = BLOCK_FLUID_TANKS_MAX;
+      for (int t=0;t<st->fluidCount && t<defCount;t++) {
+        uint32_t cap = 0;
+        if (m && t < m->fluidTankCount) cap = m->fluidTanks[t].capacity;
+        else if (t < bt->fluidPortCount) cap = bt->fluidPorts[t].capacity;
+        if (cap > 0 && st->fluids[t].capacity == 0) st->fluids[t].capacity = cap;
+      }
+    }
   }
 
   if (playerPos != NULL)
@@ -2398,8 +2418,22 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
       oldBt->onBroken(world, x, y, z, oldId, id, saved);
     if (oldBt->onRemoved != NULL)
       oldBt->onRemoved(world, x, y, z, oldId, id);
-    if (id != BLOCK_AIR && newBt->onPlaced != NULL)
-      newBt->onPlaced(world, x, y, z, id, oldId);
+    if (id != BLOCK_AIR) {
+      const MachineDef *m = newBt->machine ? Machine_Find(newBt->machine) : NULL;
+      int ftc = m ? m->fluidTankCount : newBt->fluidPortCount;
+      if (ftc > 0) {
+        if (ftc > BLOCK_FLUID_TANKS_MAX) ftc = BLOCK_FLUID_TANKS_MAX;
+        World_BlockStateEnsureFluids(world, x, y, z, ftc);
+        for (int t=0;t<ftc;t++) {
+          uint32_t cap = m && t < m->fluidTankCount ? m->fluidTanks[t].capacity : (t < newBt->fluidPortCount ? newBt->fluidPorts[t].capacity : 0);
+          FluidStack fs; uint32_t cur=0;
+          if (cap > 0 && World_BlockStateGetFluid(world,x,y,z,t,&fs,&cur) && cur==0)
+            World_BlockStateSetFluid(world,x,y,z,t,fs.id,fs.amount,cap);
+        }
+      }
+      if (newBt->onPlaced != NULL)
+        newBt->onPlaced(world, x, y, z, id, oldId);
+    }
   }
   if (saved != NULL)
     BlockStateFree(saved);
