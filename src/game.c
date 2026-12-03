@@ -203,6 +203,14 @@ void Game_Update(GameState *game) {
     }
 
     UiInventory_Update(game);
+    if (game->guiOpen) {
+        BlockId gb = (BlockId)World_GetBlock(&game->world, game->guiBlockX, game->guiBlockY, game->guiBlockZ);
+        BlockType *gbt = Block_GetType(gb);
+        if (gb == BLOCK_AIR || gbt == NULL || gbt->onInteract == NULL) {
+            game->guiOpen = false;
+            GuiScreen_Clear(&game->gui);
+        }
+    }
 
     {
         float now = GetTime();

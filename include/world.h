@@ -80,6 +80,8 @@ typedef struct BlockState {
     int kvCount;
 } BlockState;
 
+typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime, void *ctx);
+
 typedef struct World {
     Chunk **table;
     int capacity;
@@ -108,6 +110,8 @@ typedef struct World {
     bool schedulingEnabled;
     void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count, void *ctx);
     void *dropCtx;
+    WorldPostTickFn postTickFn;
+    void *postTickCtx;
 } World;
 
 void World_Init(World *world);
@@ -128,6 +132,7 @@ void World_Unload(World *world);
 
 void World_Tick(World *world);
 void World_AdvanceTicks(World *world, float dt);
+void World_SetPostTickHook(World *world, WorldPostTickFn fn, void *ctx);
 void World_ScheduleTick(World *world, int x, int y, int z, uint32_t delayTicks);
 void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks);
 void World_ScheduleTickPriority(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks, int priority);

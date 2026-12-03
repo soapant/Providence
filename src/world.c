@@ -2037,7 +2037,14 @@ void World_Tick(World *world) {
 
     free(due);
     RandomTickPass(world, now);
+    if (world->postTickFn != NULL) world->postTickFn(world, now, world->postTickCtx);
     world->tickTime = now + 1;
+}
+
+void World_SetPostTickHook(World *world, WorldPostTickFn fn, void *ctx) {
+    if (world == NULL) return;
+    world->postTickFn = fn;
+    world->postTickCtx = ctx;
 }
 
 void World_AdvanceTicks(World *world, float dt) {
@@ -2295,6 +2302,8 @@ void World_Unload(World *world) {
     world->tickSet = NULL;
     world->tickSetOcc = NULL;
     world->tickSetCap = 0;
+    world->postTickFn = NULL;
+    world->postTickCtx = NULL;
     world->tickAccum = 0.0f;
     world->tickTime = 0;
     world->tickOrder = 0;

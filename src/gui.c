@@ -46,16 +46,6 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned 
     return screen->slotCount++;
 }
 
-int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, struct BlockState *st, const struct MachineDef *m, int slotIdx) {
-    if (m == NULL || slotIdx < 0 || slotIdx >= m->slotCount) return -1;
-    const MachineSlot *ms = &m->slots[slotIdx];
-    ItemStack *stack = (st != NULL && slotIdx < st->slotCount) ? &st->slots[slotIdx] : NULL;
-    unsigned flags = 0;
-    if (ms->takeOnly || ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_TAKE_ONLY;
-    if (ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_NO_QUICK;
-    return Gui_AddSlotEx(screen, rect, stack, flags, slotIdx, ms->acceptTag);
-}
-
 static ItemStack GuiSlotRead(GuiSlot *slot) {
     if (slot == NULL) return (ItemStack){0,0};
     if (slot->worldBound && slot->world != NULL) {
@@ -79,8 +69,13 @@ static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
     if (slot->stack != NULL) *slot->stack = st;
 }
 
-int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect, struct World *world, int wx, int wy, int wz, struct BlockState *st, const struct MachineDef *m, int slotIdx) {
-    int idx = Gui_AddMachineSlot(screen, rect, st, m, slotIdx);
+int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect, struct World *world, int wx, int wy, int wz, const struct MachineDef *m, int slotIdx) {
+    if (m == NULL || slotIdx < 0 || slotIdx >= m->slotCount) return -1;
+    const MachineSlot *ms = &m->slots[slotIdx];
+    unsigned flags = 0;
+    if (ms->takeOnly || ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_TAKE_ONLY;
+    if (ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_NO_QUICK;
+    int idx = Gui_AddSlotEx(screen, rect, NULL, flags, slotIdx, ms->acceptTag);
     if (idx >= 0) {
         GuiSlot *sl = &screen->slots[idx];
         sl->world = world; sl->wx = wx; sl->wy = wy; sl->wz = wz; sl->wslot = slotIdx; sl->worldBound = true;
