@@ -92,31 +92,24 @@ static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
 }
 
 static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
-  const int slotSize = 64, pad = 4;
-  int mainW = 9 * (slotSize + pad) + pad;
-  int panelW = mainW + pad * 2;
-  int panelX = (game->w - panelW) / 2;
-  int panelY = (game->h - panelW) / 2;
-  int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 100;
-  int craftGroupW = 3 * (slotSize + pad) + slotSize;
-  int craftX = panelX + (panelW - craftGroupW) / 2 + 30;
-  int craftY = panelY + pad + 20;
-  int mainX = panelX + pad;
-  int mainY = craftY + 3 * (slotSize + pad) + 32;
-  GuiScreen_Init(screen, panelX, panelY, panelW, panelH, "Crafting");
+  GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  GuiScreen_Init(screen, l.panelX, l.panelY, l.panelW, l.panelH, "Crafting");
   screen->showItemList = true;
-  Gui_AddSlotGrid(screen, craftX, craftY, 3, 3, slotSize, pad, game->craftInv,
+  int craftGroupW = 3 * (l.slotSize + l.pad) + l.slotSize;
+  int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
+  int craftY = l.contentY;
+  Gui_AddSlotGrid(screen, craftX, craftY, 3, 3, l.slotSize, l.pad, game->craftInv,
                   GUI_SLOT_FLAG_NONE, 0);
-  int outX = craftX + 3 * (slotSize + pad) + 30;
-  int outY = craftY + (3 * slotSize + 2 * pad) / 2 - slotSize / 2;
+  int outX = craftX + 3 * (l.slotSize + l.pad) + 30;
+  int outY = craftY + (3 * l.slotSize + 2 * l.pad) / 2 - l.slotSize / 2;
   Gui_AddSlotEx(
       screen,
-      (Rectangle){(float)outX, (float)outY, (float)slotSize, (float)slotSize},
+      (Rectangle){(float)outX, (float)outY, (float)l.slotSize, (float)l.slotSize},
       NULL,
       GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_GHOST |
           GUI_SLOT_FLAG_NO_QUICK,
       0, NULL);
-  Gui_AppendInventory(screen, game->mainInv, 36, mainX, mainY, slotSize, pad);
+  Gui_AppendInventory(screen, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
 }
 
 static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
@@ -239,20 +232,17 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   bool built=false;
   if (m && m->buildRecipeGui) { m->buildRecipeGui(&preview, game, r, slots, m->slotCount > 0 ? m->slotCount : MAX_MACHINE_SLOTS); built=true; }
   if (!built && strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE)==0) {
-    const int slotSize=64,pad=4;
-    int mainW=9*(slotSize+pad)+pad, panelW=mainW+pad*2;
-    int panelX=(w-panelW)/2, panelY=(h-panelW)/2;
-    int panelH=4*(slotSize+pad)+3*(slotSize+pad)+pad*2+100;
-    int craftGroupW=3*(slotSize+pad)+slotSize;
-    int craftX=panelX+(panelW-craftGroupW)/2+30, craftY=panelY+pad+20;
-    int mainX=panelX+pad, mainY=craftY+3*(slotSize+pad)+32;
-    GuiScreen_Init(&preview,panelX,panelY,panelW,panelH,"Crafting");
+    GuiLayout l = Gui_MakeLayout(w,h);
+    GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,"Crafting");
+    int craftGroupW = 3 * (l.slotSize + l.pad) + l.slotSize;
+    int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
+    int craftY = l.contentY;
     for(int i=0;i<9;i++) slots[i]=r->inputs[i];
     slots[9]=*Recipe_Output(r);
-    for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(slotSize+pad)),(float)(craftY+yy*(slotSize+pad)),(float)slotSize,(float)slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
-    int outX=craftX+3*(slotSize+pad)+30, outY=craftY+(3*slotSize+2*pad)/2-slotSize/2;
-    Gui_AddSlotEx(&preview,(Rectangle){(float)outX,(float)outY,(float)slotSize,(float)slotSize}, &slots[9], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 9, NULL);
-    Gui_AppendInventory(&preview, game->mainInv, 36, mainX, mainY, slotSize, pad);
+    for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(l.slotSize+l.pad)),(float)(craftY+yy*(l.slotSize+l.pad)),(float)l.slotSize,(float)l.slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
+    int outX=craftX+3*(l.slotSize+l.pad)+30, outY=craftY+(3*l.slotSize+2*l.pad)/2-l.slotSize/2;
+    Gui_AddSlotEx(&preview,(Rectangle){(float)outX,(float)outY,(float)l.slotSize,(float)l.slotSize}, &slots[9], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 9, NULL);
+    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
     built=true;
   }
   if (!built) {

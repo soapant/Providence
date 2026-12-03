@@ -166,6 +166,22 @@ int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
   return first;
 }
 
+GuiLayout Gui_MakeLayout(int screenW, int screenH) {
+  GuiLayout l;
+  l.slotSize = 64;
+  l.pad = 4;
+  int mainW = 9 * (l.slotSize + l.pad) + l.pad;
+  l.panelW = mainW + l.pad * 2;
+  l.panelH = 4 * (l.slotSize + l.pad) + 3 * (l.slotSize + l.pad) + l.pad * 2 + 100;
+  l.panelX = (screenW - l.panelW) / 2;
+  l.panelY = (screenH - l.panelW) / 2;
+  l.contentX = l.panelX + l.pad;
+  l.contentY = l.panelY + l.pad + 20;
+  l.mainX = l.panelX + l.pad;
+  l.mainY = l.contentY + 3 * (l.slotSize + l.pad) + 32;
+  return l;
+}
+
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
   for (int i = 0; i < screen->slotCount; i++) {
     if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) {

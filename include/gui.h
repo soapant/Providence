@@ -89,6 +89,14 @@ int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
                     int startIndex);
 int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
                         int y, int slotSize, int pad);
+typedef struct GuiLayout {
+  int slotSize;
+  int pad;
+  int panelX, panelY, panelW, panelH;
+  int contentX, contentY;
+  int mainX, mainY;
+} GuiLayout;
+GuiLayout Gui_MakeLayout(int screenW, int screenH);
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex);
 ItemStack Gui_GetSlotStack(GuiSlot *slot);
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
