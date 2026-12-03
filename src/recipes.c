@@ -157,8 +157,10 @@ const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs, 
         for (int y = 0; y < gridH; y++) for (int x = 0; x < gridW; x++) {
             int c = y * gridW + x;
             if (c < RECIPE_MAX_INPUTS && r->inputs[c].count > 0) {
-                if (x < rminx) rminx = x; if (x > rmaxx) rmaxx = x;
-                if (y < rminy) rminy = y; if (y > rmaxy) rmaxy = y;
+                if (x < rminx) rminx = x;
+                if (x > rmaxx) rmaxx = x;
+                if (y < rminy) rminy = y;
+                if (y > rmaxy) rmaxy = y;
             }
         }
         if (rmaxx < 0) continue;
@@ -167,8 +169,10 @@ const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs, 
         for (int y = 0; y < gridH; y++) for (int x = 0; x < gridW; x++) {
             ItemStack in = InputAt(inputs, inputCount, y * gridW + x);
             if (in.count > 0) {
-                if (x < imin) imin = x; if (x > imax) imax = x;
-                if (y < jmin) jmin = y; if (y > jmax) jmax = y;
+                if (x < imin) imin = x;
+                if (x > imax) imax = x;
+                if (y < jmin) jmin = y;
+                if (y > jmax) jmax = y;
             }
         }
         if (imax < 0) continue;
@@ -250,16 +254,20 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
         for (int y = 0; y < gridH; y++) for (int x = 0; x < gridW; x++) {
             int c = y * gridW + x;
             if (c < RECIPE_MAX_INPUTS && recipe->inputs[c].count > 0) {
-                if (x < rminx) rminx = x; if (x > rmaxx) rmaxx = x;
-                if (y < rminy) rminy = y; if (y > rmaxy) rmaxy = y;
+                if (x < rminx) rminx = x;
+                if (x > rmaxx) rmaxx = x;
+                if (y < rminy) rminy = y;
+                if (y > rmaxy) rmaxy = y;
             }
         }
         int imin = gridW, jmin = gridH, imax = -1, jmax = -1;
         for (int y = 0; y < gridH; y++) for (int x = 0; x < gridW; x++) {
             ItemStack in = InputAt(inputs, inputCount, y * gridW + x);
             if (in.count > 0) {
-                if (x < imin) imin = x; if (x > imax) imax = x;
-                if (y < jmin) jmin = y; if (y > jmax) jmax = y;
+                if (x < imin) imin = x;
+                if (x > imax) imax = x;
+                if (y < jmin) jmin = y;
+                if (y > jmax) jmax = y;
             }
         }
         int rw = (rmaxx >= 0 && imax >= 0) ? rmaxx - rminx + 1 : 0;

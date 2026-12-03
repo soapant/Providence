@@ -57,8 +57,6 @@ output         = base_output * providence_out
 input          = base_input  / providence_in
 ```
 
-Speed and yield are independent.
-
 ### Logistics
 
 One transport abstraction (a graph of endpoints and edges) is used twice, with one IO contract per machine.
@@ -67,7 +65,6 @@ One transport abstraction (a graph of endpoints and edges) is used twice, with o
 - **Late:** an AE2-style smart layer on the same graph, with filters, priority, cells, patterns, autocrafting, requests, fluid routing and scale.
 
 ### Science and tech
-
 A merged Factorio and GTNH model with **one science pack per era** as currency: steam, electricity, MV, HV, EV, IV, LuV, ZPM, UV, Providence. Complex chemistry is kept.
 
 - **Three gates, all required:** tech unlocked, voltage tier reached, and Providence level.
@@ -76,7 +73,6 @@ A merged Factorio and GTNH model with **one science pack per era** as currency: 
 - Science purchases Providence tiers (plus materials and the previous ingot), and Providence scales science production in turn.
 
 ### Ores and materials
-
 One ore per metal. The canonical chain is:
 
 `ore → crushed/dust → [wash] → dust → ingot`, plus `molten → cast` and byproducts.

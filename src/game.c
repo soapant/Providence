@@ -8,6 +8,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include <limits.h>
 
 #define SAVE_PATH "world.save"
@@ -101,10 +102,10 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
 
     GuiScreen_Init(screen, panelX, panelY, panelW, panelH, "Crafting");
     screen->showItemList = true;
-    Gui_AddSlotGrid(screen, craftX, craftY, 3, 3, slotSize, pad, game->craftInv, GUI_SLOT_CRAFT_INPUT, 0);
+    Gui_AddSlotGrid(screen, craftX, craftY, 3, 3, slotSize, pad, game->craftInv, GUI_SLOT_FLAG_NONE, 0);
     int outX = craftX + 3 * (slotSize + pad) + 30;
     int outY = craftY + (3 * slotSize + 2 * pad) / 2 - slotSize / 2;
-    Gui_AddSlot(screen, (Rectangle){ (float)outX, (float)outY, (float)slotSize, (float)slotSize }, NULL, GUI_SLOT_CRAFT_OUTPUT, 0, true);
+    Gui_AddSlotEx(screen, (Rectangle){ (float)outX, (float)outY, (float)slotSize, (float)slotSize }, NULL, GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, 0, NULL);
     Gui_AppendInventory(screen, game->mainInv, 36, mainX, mainY, slotSize, pad);
 }
 
@@ -115,13 +116,41 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     int x = game->w - width;
     int y = 0;
     int gridY = pad;
-    int height = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad + 22 + pad + 16;
+    int height = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad + 42 + pad + 16;
 
     GuiScreen_Init(screen, x, y, width, height, "Items");
     strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
     screen->search[sizeof(screen->search) - 1] = 0;
     screen->searchActive = game->guiSearchActive;
-    Gui_AddItemListPanel(screen, x + pad, y + pad, slotSize, pad);
+    screen->showSearch = true;
+    screen->searchRect = (Rectangle){ (float)(x + pad), (float)(y + gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad), (float)(width - 2 * pad), 42.0f };
+
+    char needle[64]; int slen = 0;
+    for (const char *p = screen->search; *p && slen < (int)sizeof(needle)-1; p++) needle[slen++] = (char)tolower((unsigned char)*p);
+    needle[slen] = 0;
+    screen->itemListCount = 0;
+    int n = Item_Count();
+    for (int i = 1; i < n; i++) {
+        Item *it = Item_Get((ItemId)i);
+        if (it->type == ITEM_TYPE_NONE || it->name == NULL || it->name[0] == 0) continue;
+        if (needle[0]) {
+            char hay[64]; int hl=0; for (const char *p=it->name; *p && hl < (int)sizeof(hay)-1; p++) hay[hl++] = (char)tolower((unsigned char)*p); hay[hl]=0;
+            if (strstr(hay, needle) == NULL) continue;
+        }
+        if (screen->itemListCount >= ITEM_LIST_MAX) break;
+        screen->itemList[screen->itemListCount++] = (ItemStack){ (ItemId)i, 1 };
+    }
+    int maxScroll = screen->itemListCount > ITEM_LIST_COLS * ITEM_LIST_ROWS ? (screen->itemListCount - ITEM_LIST_COLS*ITEM_LIST_ROWS + ITEM_LIST_COLS - 1) / ITEM_LIST_COLS : 0;
+    if (screen->itemListScroll < 0) screen->itemListScroll = 0;
+    if (screen->itemListScroll > maxScroll) screen->itemListScroll = maxScroll;
+    int start = screen->itemListScroll * ITEM_LIST_COLS;
+    int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+    for (int v = 0; v < visible; v++) {
+        int idx = start + v;
+        int r = v / ITEM_LIST_COLS, c = v % ITEM_LIST_COLS;
+        ItemStack *st = (idx < screen->itemListCount) ? &screen->itemList[idx] : NULL;
+        Gui_AddSlot(screen, (Rectangle){ (float)(x + pad + c*(slotSize+pad)), (float)(y + gridY + r*(slotSize+pad)), (float)slotSize, (float)slotSize }, st, GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK, idx);
+    }
 }
 
 static int ItemMaxStack(ItemId id) { return Item_Get(id)->maxStack; }
@@ -173,18 +202,17 @@ static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
     ItemStack *ss = sl->stack;
     if (ss == NULL || ss->count == 0) return;
 
-    if (sl->bind == GUI_SLOT_SHARED) {
-        int idx = sl->index;
+    if (sl->index >= 0 && sl->index < 36 && sl->stack == &game->mainInv[sl->index]) {
         if (game->guiOpen) {
-            Gui_MoveStackInto(ss, screen->slots, screen->slotCount, sl, GUI_SLOT_BLOCK);
+            Gui_MoveStackInto(ss, screen->slots, screen->slotCount, sl);
             if (ss->count == 0) return;
         }
-        if (idx >= 27) MoveRaw(ss, game->mainInv, 27);
+        if (sl->index >= 27) MoveRaw(ss, game->mainInv, 27);
         else MoveRaw(ss, game->mainInv + 27, 9);
         return;
     }
 
-    MoveRaw(ss, game->mainInv, 36);
+    Gui_MoveStackInto(ss, screen->slots, screen->slotCount, sl);
 }
 
 void Game_Update(GameState *game) {
@@ -335,8 +363,22 @@ void Game_Update(GameState *game) {
         if (game->dragBtn == 2 && !rightHeld) { game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL; }
         if (game->dragBtn == 3 && !leftHeld) { game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL; }
 
+        // update crafting preview
+        if (!game->guiOpen) {
+            for (int i = 0; i < screen->slotCount; i++) {
+                GuiSlot *cs = &screen->slots[i];
+                if ((cs->flags & GUI_SLOT_FLAG_GHOST) && (cs->flags & GUI_SLOT_FLAG_OUTPUT)) {
+                    const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
+                    const ItemStack *res = Recipe_Output(r);
+                    cs->ghost = (r != NULL && res != NULL) ? *res : (ItemStack){0,0};
+                    cs->stack = (cs->ghost.count > 0) ? &cs->ghost : NULL;
+                }
+            }
+        }
+
         if (sl != NULL) {
-            if (sl->bind == GUI_SLOT_CRAFT_OUTPUT) {
+            bool isCraftOut = (!game->guiOpen) && (sl->flags & GUI_SLOT_FLAG_GHOST) && (sl->flags & GUI_SLOT_FLAG_OUTPUT);
+            if (isCraftOut) {
                 const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
                 if (r != NULL && leftPressed) {
                     const ItemStack *res = Recipe_Output(r);
@@ -357,7 +399,7 @@ void Game_Update(GameState *game) {
                         }
                     }
                 }
-            } else if (shift && leftHeld && sl->bind != GUI_SLOT_ITEM_LIST && sl->stack != NULL && sl->stack->count > 0) {
+            } else if (shift && leftHeld && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && sl->stack != NULL && sl->stack->count > 0) {
                 bool seen = false;
                 for (int di = 0; di < game->dragCount; di++) if (game->dragStacks[di] == sl->stack) { seen = true; break; }
                 if (!seen && game->dragCount < 128) {
@@ -366,7 +408,7 @@ void Game_Update(GameState *game) {
                     QuickMove(game, sl, screen);
                 }
             } else if (game->dragBtn == 2 && rightHeld && !rightPressed) {
-                if (sl->stack != NULL && !sl->takeOnly && sl->bind != GUI_SLOT_ITEM_LIST && sl->bind != GUI_SLOT_CRAFT_OUTPUT && game->cursorStack.count > 0) {
+                if (sl->stack != NULL && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY) && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && game->cursorStack.count > 0) {
                     int _maxs = Item_Get(game->cursorStack.id)->maxStack;
                     if ((sl->stack->count == 0 || sl->stack->id == game->cursorStack.id) && sl->stack->count < _maxs) {
                         bool _seen = false;
@@ -379,11 +421,11 @@ void Game_Update(GameState *game) {
                         }
                     }
                 }
-            } else if (sl->stack != NULL || sl->bind == GUI_SLOT_ITEM_LIST) {
+            } else if (sl->stack != NULL || (sl->flags & GUI_SLOT_FLAG_ITEM_LIST)) {
                 if (leftPressed) {
                     GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen);
                     game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL;
-                } else if (rightPressed && !sl->takeOnly) {
+                } else if (rightPressed && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY)) {
                     GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
                     if (game->cursorStack.count > 0) { game->dragBtn = 2; game->dragCount = 0; game->dragOrigin = NULL; }
                     else { game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL; }
@@ -587,8 +629,6 @@ void Game_DrawHotbar(GameState *game) {
 
 void Game_DrawInventory(GameState *game) {
     DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 150});
-    const int slotSize = 64;
-
     GuiScreen tmp;
     GuiScreen *screen;
     if (game->guiOpen) {
@@ -607,16 +647,9 @@ void Game_DrawInventory(GameState *game) {
 
     if (screen->slotCount > 0 && !game->guiOpen) {
         for (int i = 0; i < screen->slotCount; i++) {
-            if (screen->slots[i].bind == GUI_SLOT_CRAFT_OUTPUT) {
-                int x = (int)screen->slots[i].rect.x, y = (int)screen->slots[i].rect.y;
-                const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
-                const ItemStack *res = Recipe_Output(r);
-                if (r != NULL && !ItemStack_IsEmpty(res)) {
-                    DrawStackIcon(res, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
-                    if (res->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", res->count), (Vector2){ (float)(x + slotSize - 18), (float)(y + slotSize - 16) }, Ui_Scale(14), 0, WHITE);
-                }
-                int outX = x, outY = y;
-                DrawTextEx(Ui_Font(), ">", (Vector2){ (float)(outX - 24), (float)(outY + slotSize / 2 - 10) }, Ui_Scale(22), 0, WHITE);
+            GuiSlot *cs = &screen->slots[i];
+            if ((cs->flags & GUI_SLOT_FLAG_GHOST) && (cs->flags & GUI_SLOT_FLAG_OUTPUT)) {
+                DrawTextEx(Ui_Font(), ">", (Vector2){ cs->rect.x - 24, cs->rect.y + cs->rect.height / 2 - 10 }, Ui_Scale(22), 0, WHITE);
             }
         }
     }

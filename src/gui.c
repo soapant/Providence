@@ -1,12 +1,9 @@
 #include "gui.h"
 #include "block.h"
-#include "game.h"
-#include "recipes.h"
 #include "world.h"
+#include "recipes.h"
 #include "deps/raymath.h"
 #include <string.h>
-#include <strings.h>
-#include <ctype.h>
 #include <stdlib.h>
 
 static Font uiFont;
@@ -32,11 +29,11 @@ void GuiScreen_Free(GuiScreen *screen) {
     screen->slots = NULL; screen->slotCount = 0; screen->slotCap = 0;
 }
 
-int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, int index, bool takeOnly) {
-    return Gui_AddSlotEx(screen, rect, stack, bind, index, takeOnly, NULL);
+int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned flags, int index) {
+    return Gui_AddSlotEx(screen, rect, stack, flags, index, NULL);
 }
 
-int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind, int index, bool takeOnly, const char *acceptTag) {
+int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned flags, int index, const char *acceptTag) {
     if (screen->slotCount == screen->slotCap) {
         int nc = screen->slotCap == 0 ? 32 : screen->slotCap * 2;
         GuiSlot *ns = realloc(screen->slots, (size_t)nc * sizeof(GuiSlot));
@@ -44,8 +41,8 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, int bind,
         screen->slots = ns; screen->slotCap = nc;
     }
     GuiSlot *s = &screen->slots[screen->slotCount];
-    s->rect = rect; s->stack = stack; s->bind = bind; s->index = index; s->takeOnly = takeOnly;
-    s->user = NULL; s->onHover = NULL; s->onClick = NULL; s->acceptTag = acceptTag;
+    memset(s, 0, sizeof(*s));
+    s->rect = rect; s->stack = stack; s->flags = flags; s->index = index; s->acceptTag = acceptTag;
     return screen->slotCount++;
 }
 
@@ -53,28 +50,19 @@ int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, struct BlockState *st,
     if (m == NULL || slotIdx < 0 || slotIdx >= m->slotCount) return -1;
     const MachineSlot *ms = &m->slots[slotIdx];
     ItemStack *stack = (st != NULL && slotIdx < st->slotCount) ? &st->slots[slotIdx] : NULL;
-    int bind = ms->role == MACHINE_SLOT_OUTPUT ? GUI_SLOT_OUTPUT : GUI_SLOT_BLOCK;
-    bool takeOnly = ms->takeOnly || ms->role == MACHINE_SLOT_OUTPUT;
-    return Gui_AddSlotEx(screen, rect, stack, bind, slotIdx, takeOnly, ms->acceptTag);
+    unsigned flags = 0;
+    if (ms->takeOnly || ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_TAKE_ONLY;
+    if (ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_NO_QUICK;
+    return Gui_AddSlotEx(screen, rect, stack, flags, slotIdx, ms->acceptTag);
 }
 
-void Gui_OpenBlock(struct GameState *game, int x, int y, int z, const char *title, int panelW, int panelH) {
-    int panelX = (game->w - panelW) / 2;
-    int panelY = (game->h - panelH) / 2;
-    GuiScreen_Clear(&game->gui);
-    GuiScreen_Init(&game->gui, panelX, panelY, panelW, panelH, title);
-    game->guiOpen = true;
-    game->invOpen = true;
-    game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
-}
-
-int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows, int slotSize, int pad, ItemStack *base, int bind, int startIndex) {
+int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows, int slotSize, int pad, ItemStack *base, unsigned flags, int startIndex) {
     int first = -1;
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++) {
             int i = r * cols + c;
             ItemStack *st = base != NULL ? &base[i] : NULL;
-            int idx = Gui_AddSlot(screen, (Rectangle){ (float)(x + c * (slotSize + pad)), (float)(y + r * (slotSize + pad)), (float)slotSize, (float)slotSize }, st, bind, startIndex + i, false);
+            int idx = Gui_AddSlot(screen, (Rectangle){ (float)(x + c * (slotSize + pad)), (float)(y + r * (slotSize + pad)), (float)slotSize, (float)slotSize }, st, flags, startIndex + i);
             if (first < 0) first = idx;
         }
     }
@@ -90,62 +78,9 @@ int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
         int r = i / cols;
         int c = i % cols;
         float sy = (float)(y + r * (slotSize + pad) + (r >= baseRows ? slotSize / 2 : 0));
-        int idx = Gui_AddSlot(screen, (Rectangle){ (float)(x + c * (slotSize + pad)), sy, (float)slotSize, (float)slotSize }, &mainInv[i], GUI_SLOT_SHARED, i, false);
+        int idx = Gui_AddSlot(screen, (Rectangle){ (float)(x + c * (slotSize + pad)), sy, (float)slotSize, (float)slotSize }, &mainInv[i], GUI_SLOT_FLAG_NONE, i);
         if (first < 0) first = idx;
     }
-    return first;
-}
-
-
-int Gui_AddItemListPanel(GuiScreen *screen, int x, int y, int slotSize, int pad) {
-    screen->itemListCount = 0;
-
-    char needle[64];
-    int sl = 0;
-    for (const char *p = screen->search; *p && sl < (int)sizeof(needle) - 1; p++) needle[sl++] = (char)tolower((unsigned char)*p);
-    needle[sl] = 0;
-
-    int n = Item_Count();
-    for (int i = 1; i < n; i++) {
-        Item *it = Item_Get((ItemId)i);
-        if (it->type == ITEM_TYPE_NONE) continue;
-        if (it->name == NULL || it->name[0] == 0) continue;
-        if (needle[0]) {
-            char hay[64]; int hl = 0;
-            for (const char *p = it->name; *p && hl < (int)sizeof(hay) - 1; p++) hay[hl++] = (char)tolower((unsigned char)*p);
-            hay[hl] = 0;
-            if (strstr(hay, needle) == NULL) continue;
-        }
-        if (screen->itemListCount >= ITEM_LIST_MAX) break;
-        screen->itemList[screen->itemListCount++] = (ItemStack){ (ItemId)i, 1 };
-    }
-
-    int maxScroll = screen->itemListCount > ITEM_LIST_COLS * ITEM_LIST_ROWS
-        ? (screen->itemListCount - ITEM_LIST_COLS * ITEM_LIST_ROWS + ITEM_LIST_COLS - 1) / ITEM_LIST_COLS : 0;
-    if (screen->itemListScroll < 0) screen->itemListScroll = 0;
-    if (screen->itemListScroll > maxScroll) screen->itemListScroll = maxScroll;
-
-    int first = -1;
-    int start = screen->itemListScroll * ITEM_LIST_COLS;
-    int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
-    for (int v = 0; v < visible; v++) {
-        int idx = start + v;
-        int r = v / ITEM_LIST_COLS;
-        int c = v % ITEM_LIST_COLS;
-        ItemStack *st = (idx < screen->itemListCount) ? &screen->itemList[idx] : NULL;
-        int sx = x + c * (slotSize + pad);
-        int sy = y + r * (slotSize + pad);
-        int idx2 = Gui_AddSlot(screen, (Rectangle){ (float)sx, (float)sy, (float)slotSize, (float)slotSize }, st, GUI_SLOT_ITEM_LIST, idx, false);
-        if (first < 0) first = idx2;
-    }
-
-    int gridY = y;
-    int boxX = screen->panelX + pad;
-    int boxY = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad;
-    int boxW = screen->panelW - 2 * pad;
-    int boxH = 42;
-    screen->searchRect = (Rectangle){ (float)boxX, (float)boxY, (float)boxW, (float)boxH };
-    screen->showSearch = true;
     return first;
 }
 
@@ -160,13 +95,13 @@ static int MaxStack(ItemId id) { return Item_Get(id)->maxStack; }
 
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *screen) {
     if (slot == NULL) return;
-    if (slot->onClick != NULL) slot->onClick(slot, button, screen, slot->user);
-    if (slot->stack == NULL) return;
+    if (slot->onClick != NULL) { slot->onClick(slot, button, screen, slot->user); return; }
+
     ItemStack *slotStack = slot->stack;
+    if (slot->flags & GUI_SLOT_FLAG_GHOST) slotStack = (slot->ghost.count > 0) ? &slot->ghost : NULL;
+    if (slotStack == NULL) return;
 
-    if (slot->acceptTag != NULL && cursor->count > 0 && !Item_HasTag(cursor->id, slot->acceptTag)) return;
-
-    if (slot->bind == GUI_SLOT_ITEM_LIST) {
+    if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
         if (slotStack->count <= 0) return;
         int maxs = MaxStack(slotStack->id);
         if (button == GUI_MOUSE_RIGHT) {
@@ -175,29 +110,17 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
                 if (cursor->count < maxs) cursor->count++;
             }
         } else {
-            if (cursor->id == slotStack->id && cursor->count < maxs) {
-                int room = maxs - cursor->count;
-                int add = room < 1 ? room : 1;
-                cursor->count += add;
-            } else if (cursor->count == 0) {
-                cursor->id = slotStack->id; cursor->count = 1;
-            } else {
-                cursor->id = slotStack->id; cursor->count = 1;
-            }
+            if (cursor->id == slotStack->id && cursor->count < maxs) cursor->count += 1;
+            else { cursor->id = slotStack->id; cursor->count = 1; }
         }
         return;
     }
 
-    if (slot->takeOnly) {
-        if (slot->bind == GUI_SLOT_OUTPUT) {
-            if (cursor->count == 0 && slotStack->count > 0) {
-                *cursor = *slotStack;
-                slotStack->id = 0; slotStack->count = 0;
-            } else if (cursor->id == slotStack->id && cursor->count + slotStack->count <= MaxStack(slotStack->id)) {
-                cursor->count += slotStack->count;
-                slotStack->id = 0; slotStack->count = 0;
-            }
-        }
+    if (slot->flags & GUI_SLOT_FLAG_TAKE_ONLY) {
+        if (slot->stack == NULL || slot->stack->count <= 0) return;
+        ItemStack *src = slot->stack;
+        if (cursor->count == 0) { *cursor = *src; src->id = 0; src->count = 0; }
+        else if (cursor->id == src->id && cursor->count + src->count <= MaxStack(src->id)) { cursor->count += src->count; src->id = 0; src->count = 0; }
         return;
     }
 
@@ -239,15 +162,13 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
     }
 }
 
-void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip, int bindFilter) {
+void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
     if (src == NULL || src->count == 0 || slots == NULL) return;
     int maxs = MaxStack(src->id);
     for (int i = 0; i < n; i++) {
         GuiSlot *d = &slots[i];
-        if (d == skip || d->stack == NULL || d->takeOnly) continue;
+        if (d == skip || d->stack == NULL || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) || (d->flags & GUI_SLOT_FLAG_NO_QUICK) || (d->flags & GUI_SLOT_FLAG_ITEM_LIST)) continue;
         if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag)) continue;
-        if (bindFilter >= 0 && d->bind != bindFilter) continue;
-        if (d->bind == GUI_SLOT_ITEM_LIST || d->bind == GUI_SLOT_CRAFT_OUTPUT || d->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE || d->bind == GUI_SLOT_OUTPUT) continue;
         if (d->stack->count > 0 && d->stack->id == src->id && d->stack->count < maxs) {
             int move = maxs - d->stack->count < src->count ? maxs - d->stack->count : src->count;
             d->stack->count = (uint8_t)(d->stack->count + move);
@@ -257,10 +178,8 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip, int
     }
     for (int i = 0; i < n; i++) {
         GuiSlot *d = &slots[i];
-        if (d == skip || d->stack == NULL || d->takeOnly) continue;
+        if (d == skip || d->stack == NULL || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) || (d->flags & GUI_SLOT_FLAG_NO_QUICK) || (d->flags & GUI_SLOT_FLAG_ITEM_LIST)) continue;
         if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag)) continue;
-        if (bindFilter >= 0 && d->bind != bindFilter) continue;
-        if (d->bind == GUI_SLOT_ITEM_LIST || d->bind == GUI_SLOT_CRAFT_OUTPUT || d->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE || d->bind == GUI_SLOT_OUTPUT) continue;
         if (d->stack->count == 0) {
             d->stack->id = src->id;
             d->stack->count = src->count;
@@ -270,7 +189,7 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip, int
     }
 }
 
-Model Drop_GetCubeModel(BlockId bid) {
+Model Drop_GetCubeModel(uint16_t bid) {
     static Model models[MAX_BLOCK_TYPES];
     static bool loaded[MAX_BLOCK_TYPES];
     if (loaded[bid]) return models[bid];
@@ -359,14 +278,16 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         GuiSlot *s = &screen->slots[i];
         int x = (int)s->rect.x, y = (int)s->rect.y, w = (int)s->rect.width, h = (int)s->rect.height;
         bool hot = CheckCollisionPointRec(mouse, s->rect);
-        Color bg;
-        if (s->bind == GUI_SLOT_OUTPUT || s->bind == GUI_SLOT_CRAFT_OUTPUT || s->bind == GUI_SLOT_CRAFT_OUTPUT_TABLE) bg = (Color){60,70,60,220};
-        else bg = (Color){40,40,40,200};
+        Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60,70,60,220} : (Color){40,40,40,200};
         DrawRectangle(x, y, w, h, bg);
         DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
-        if (s->stack != NULL && s->stack->count > 0) {
-            DrawStackIcon(s->stack, (float)x + 4, (float)y + 4, (float)(w - 8));
-            if (s->stack->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", s->stack->count), (Vector2){ (float)(x + w - 14), (float)(y + h - 16) }, Ui_Scale(20), 0, WHITE);
+        ItemStack *draw = s->stack;
+        bool ghostDraw = false;
+        if ((draw == NULL || draw->count == 0) && (s->flags & GUI_SLOT_FLAG_GHOST) && s->ghost.count > 0) { draw = &s->ghost; ghostDraw = true; }
+        if (draw != NULL && draw->count > 0) {
+            DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8));
+            if (ghostDraw) DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255,255,255,40});
+            if (draw->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", draw->count), (Vector2){ (float)(x + w - 14), (float)(y + h - 16) }, Ui_Scale(20), 0, WHITE);
         }
         if (hot && s->onHover != NULL) s->onHover(s, screen, s->user);
     }

@@ -53,7 +53,13 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameSta
     const int slotSize = 64, pad = 4;
     int panelW = 9 * (slotSize + pad) + pad + pad * 2;
     int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
-    Gui_OpenBlock(game, x, y, z, m->name, panelW, panelH);
+    int panelX = (game->w - panelW) / 2;
+    int panelY = (game->h - panelH) / 2;
+    GuiScreen_Clear(&game->gui);
+    GuiScreen_Init(&game->gui, panelX, panelY, panelW, panelH, m->name);
+    game->guiOpen = true;
+    game->invOpen = true;
+    game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
     GuiScreen *scr = &game->gui;
     scr->showItemList = true;
 
