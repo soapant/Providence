@@ -49,7 +49,6 @@ static const BlockDef blockDefs[BLOCK_COUNT] = {
     [BLOCK_GOLD_ORE] = { "Gold Ore", BLOCK_TEX_ALL("assets/block/gold_ore.png"), true, false, 3.0f, BLOCK_GOLD_ORE, 0 },
     [BLOCK_DIAMOND_ORE] = { "Diamond Ore", BLOCK_TEX_ALL("assets/block/diamond_ore.png"), true, false, 3.0f, BLOCK_DIAMOND_ORE, 0 },
     [BLOCK_REDSTONE_ORE] = { "Redstone Ore", BLOCK_TEX_ALL("assets/block/redstone_ore.png"), true, false, 3.0f, BLOCK_REDSTONE_ORE, 0 },
-    [BLOCK_TANK] = { "Tank", BLOCK_TEX_ALL("assets/block/glass.png"), true, true, 2.0f, BLOCK_TANK, 0 },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
