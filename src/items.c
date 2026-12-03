@@ -119,6 +119,8 @@ Item *Item_Get(ItemId id) {
 }
 
 ItemUV Item_GetIconUV(ItemId id) {
+  if (id >= itemCount)
+    id = 0;
   int tile = registry[id].iconTile;
   int col = tile % TILES_PER_ROW;
   int row = tile / TILES_PER_ROW;

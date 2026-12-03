@@ -388,12 +388,12 @@ static bool WriteStr(FILE *f, const char *s) {
 static bool ReadStr(const unsigned char **pp, const unsigned char *end,
                     char *out, size_t cap) {
   const unsigned char *p = *pp;
-  if ((size_t)(end - p) < 2)
+  if (p > end || (size_t)(end - p) < 2)
     return false;
   uint16_t len = 0;
   memcpy(&len, p, 2);
   p += 2;
-  if ((size_t)(end - p) < len)
+  if (p > end || (size_t)(end - p) < len)
     return false;
   size_t n = len < cap - 1 ? len : cap - 1;
   if (n > 0)
@@ -685,6 +685,10 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
 
   for (uint32_t i = 0; ok && i < editCount; i++) {
     int32_t xx = 0, yy = 0, zz = 0;
+    if (p > end || (size_t)(end - p) < 12) {
+      ok = false;
+      break;
+    }
     memcpy(&xx, p, 4);
     p += 4;
     memcpy(&yy, p, 4);
@@ -785,8 +789,11 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
       int32_t hs;
       memcpy(&hs, p, 4);
       p += 4;
-      if (hotbarSlot != NULL)
+      if (hotbarSlot != NULL) {
+        if (hs < 0) hs = 0;
+        if (hs > 8) hs = 8;
         *hotbarSlot = hs;
+      }
     } else
       ok = false;
 

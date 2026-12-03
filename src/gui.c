@@ -346,6 +346,8 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
 Model Drop_GetCubeModel(uint16_t bid) {
   static Model models[MAX_BLOCK_TYPES];
   static bool loaded[MAX_BLOCK_TYPES];
+  if (bid >= MAX_BLOCK_TYPES)
+    bid = 0;
   if (loaded[bid])
     return models[bid];
 
@@ -410,6 +412,8 @@ Model Drop_GetCubeModel(uint16_t bid) {
 static RenderTexture2D ItemPreview(BlockId bid) {
   static RenderTexture2D cache[MAX_BLOCK_TYPES];
   static bool loaded[MAX_BLOCK_TYPES];
+  if (bid >= MAX_BLOCK_TYPES)
+    bid = 0;
   if (loaded[bid])
     return cache[bid];
   RenderTexture2D rt = LoadRenderTexture(64, 64);
