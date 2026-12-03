@@ -147,16 +147,42 @@ static ItemStack InputAt(const ItemStack *inputs, int inputCount, int i) {
 }
 
 const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs, int inputCount) {
+    int gridW = (inputCount == 9) ? 3 : inputCount;
+    int gridH = (inputCount == 9) ? 3 : 1;
     for (int i = 0; i < recipeCount; i++) {
         const Recipe *r = &recipes[i];
         if (!r->shaped || strcasecmp(r->machine, machine) != 0) continue;
+
+        int rminx = gridW, rminy = gridH, rmaxx = -1, rmaxy = -1;
+        for (int y = 0; y < gridH; y++) for (int x = 0; x < gridW; x++) {
+            int c = y * gridW + x;
+            if (c < RECIPE_MAX_INPUTS && r->inputs[c].count > 0) {
+                if (x < rminx) rminx = x; if (x > rmaxx) rmaxx = x;
+                if (y < rminy) rminy = y; if (y > rmaxy) rmaxy = y;
+            }
+        }
+        if (rmaxx < 0) continue;
+
+        int imin = gridW, jmin = gridH, imax = -1, jmax = -1;
+        for (int y = 0; y < gridH; y++) for (int x = 0; x < gridW; x++) {
+            ItemStack in = InputAt(inputs, inputCount, y * gridW + x);
+            if (in.count > 0) {
+                if (x < imin) imin = x; if (x > imax) imax = x;
+                if (y < jmin) jmin = y; if (y > jmax) jmax = y;
+            }
+        }
+        if (imax < 0) continue;
+
+        int rw = rmaxx - rminx + 1, rh = rmaxy - rminy + 1;
+        if (rw != imax - imin + 1 || rh != jmax - jmin + 1) continue;
+
         bool ok = true;
-        for (int c = 0; c < RECIPE_MAX_INPUTS; c++) {
-            ItemStack in = InputAt(inputs, inputCount, c);
-            bool reqEmpty = r->inputs[c].count == 0;
-            bool gridEmpty = in.count == 0;
-            if (reqEmpty != gridEmpty) { ok = false; break; }
-            if (!reqEmpty && in.id != r->inputs[c].id) { ok = false; break; }
+        for (int dy = 0; dy < rh && ok; dy++) for (int dx = 0; dx < rw; dx++) {
+            ItemStack in = InputAt(inputs, inputCount, (jmin + dy) * gridW + (imin + dx));
+            ItemStack req = r->inputs[(rminy + dy) * gridW + (rminx + dx)];
+            bool reqE = req.count == 0, inE = in.count == 0;
+            if (reqE != inE) { ok = false; break; }
+            if (!reqE && in.id != req.id) { ok = false; break; }
         }
         if (ok) return r;
     }
@@ -218,9 +244,31 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
     if (recipe == NULL || inputs == NULL) return;
 
     if (recipe->shaped) {
-        for (int c = 0; c < RECIPE_MAX_INPUTS && c < inputCount; c++) {
-            if (recipe->inputs[c].count > 0 && inputs[c].count > 0)
-                ConsumeOne(&inputs[c], recipe->inputs[c].count);
+        int gridW = (inputCount == 9) ? 3 : inputCount;
+        int gridH = (inputCount == 9) ? 3 : 1;
+        int rminx = gridW, rminy = gridH, rmaxx = -1, rmaxy = -1;
+        for (int y = 0; y < gridH; y++) for (int x = 0; x < gridW; x++) {
+            int c = y * gridW + x;
+            if (c < RECIPE_MAX_INPUTS && recipe->inputs[c].count > 0) {
+                if (x < rminx) rminx = x; if (x > rmaxx) rmaxx = x;
+                if (y < rminy) rminy = y; if (y > rmaxy) rmaxy = y;
+            }
+        }
+        int imin = gridW, jmin = gridH, imax = -1, jmax = -1;
+        for (int y = 0; y < gridH; y++) for (int x = 0; x < gridW; x++) {
+            ItemStack in = InputAt(inputs, inputCount, y * gridW + x);
+            if (in.count > 0) {
+                if (x < imin) imin = x; if (x > imax) imax = x;
+                if (y < jmin) jmin = y; if (y > jmax) jmax = y;
+            }
+        }
+        int rw = (rmaxx >= 0 && imax >= 0) ? rmaxx - rminx + 1 : 0;
+        int rh = (rmaxx >= 0 && imax >= 0) ? rmaxy - rminy + 1 : 0;
+        for (int dy = 0; dy < rh; dy++) for (int dx = 0; dx < rw; dx++) {
+            ItemStack req = recipe->inputs[(rminy + dy) * gridW + (rminx + dx)];
+            int gi = (jmin + dy) * gridW + (imin + dx);
+            if (req.count > 0 && gi < inputCount && inputs[gi].count > 0)
+                ConsumeOne(&inputs[gi], req.count);
         }
         return;
     }

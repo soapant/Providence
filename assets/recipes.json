@@ -22,38 +22,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Oak Planks",
-          "count": 2
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Stick",
-          "count": 4
-        }
-      ]
-    },
-    {
-      "machine": "crafting_table",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Oak Leaves",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Stick",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "machine": "crafting_table",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Grass",
           "count": 1
         }
