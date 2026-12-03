@@ -65,15 +65,16 @@ static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id,
 
 static void FurnaceBuildGui(GuiScreen *scr, struct GameState *game, const MachineDef *m, struct World *w, int x, int y, int z, ItemStack *preview, bool bound) {
   const int slotSize = 64, pad = 4;
-  int panelW = 9 * (slotSize + pad) + pad + pad * 2;
-  int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
+  int mainW = 9 * (slotSize + pad) + pad;
+  int panelW = mainW + pad * 2;
+  int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 100;
   int panelX = (game->w - panelW) / 2;
-  int panelY = (game->h - panelH) / 2;
+  int panelY = (game->h - panelW) / 2;
   GuiScreen_Clear(scr);
   GuiScreen_Init(scr, panelX, panelY, panelW, panelH, m->name);
   scr->showItemList = !bound;
   int fx = scr->panelX + pad + 250;
-  int fy = scr->panelY + pad - 50;
+  int fy = scr->panelY + pad + 20;
   if (bound) {
     Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + slotSize + pad), (float)slotSize, (float)slotSize}, w, x, y, z, m, FURNACE_INPUT_SLOT);
     Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + 2 * (slotSize + pad)), (float)slotSize, (float)slotSize}, w, x, y, z, m, FURNACE_FUEL_SLOT);

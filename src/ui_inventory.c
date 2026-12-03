@@ -242,7 +242,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     const int slotSize=64,pad=4;
     int mainW=9*(slotSize+pad)+pad, panelW=mainW+pad*2;
     int panelX=(w-panelW)/2, panelY=(h-panelW)/2;
-    int panelH=4*(slotSize+pad)+3*(slotSize+pad)+pad*2+60;
+    int panelH=4*(slotSize+pad)+3*(slotSize+pad)+pad*2+100;
     int craftGroupW=3*(slotSize+pad)+slotSize;
     int craftX=panelX+(panelW-craftGroupW)/2+30, craftY=panelY+pad+20;
     int mainX=panelX+pad, mainY=craftY+3*(slotSize+pad)+32;
