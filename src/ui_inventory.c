@@ -257,8 +257,11 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   int x = preview.panelX + 2;
   DrawTextEx(Ui_Font(), mname, (Vector2){(float)x,(float)tabY-24}, Ui_Scale(18),0,WHITE);
   Rectangle mrect = {(float)x,(float)tabY-2,48,48};
-  DrawRectangleRec(mrect,(Color){40,40,40,220}); DrawRectangleLinesEx(mrect,2,YELLOW);
+  DrawRectangleRec(mrect,(Color){40,40,40,220}); DrawRectangleLinesEx(mrect,2, count>1?YELLOW:GRAY);
   if (machineItem != ITEM_NONE) { ItemStack mst={machineItem,1}; DrawStackIcon(&mst,mrect.x+4,mrect.y+4,40); }
+  if (count > 1 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(GetMousePosition(), mrect)) {
+    game->recipeIndex = (game->recipeIndex + 1) % count;
+  }
 
   GuiScreen_Draw(&preview, NULL);
   GuiScreen_Free(&preview);
