@@ -1,4 +1,5 @@
 #pragma once
+#include "deps/raylib.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -14,10 +15,13 @@ typedef struct {
 
 typedef struct {
     const char *name;
+    const char *texture;
 } FluidDef;
 
 typedef struct {
     const char *name;
+    Texture2D texture;
+    bool hasTexture;
 } Fluid;
 
 enum {
@@ -30,5 +34,6 @@ FluidId Fluid_Register(FluidDef def);
 Fluid *Fluid_Get(FluidId id);
 FluidId Fluid_FromName(const char *name);
 FluidId Fluid_Count(void);
+void Fluid_UnloadRegistry(void);
 
 static inline bool FluidStack_IsEmpty(const FluidStack *s) { return s == NULL || s->id == FLUID_NONE || s->amount == 0; }

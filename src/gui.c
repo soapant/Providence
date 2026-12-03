@@ -2,6 +2,7 @@
 #include "block.h"
 #include "world.h"
 #include "recipes.h"
+#include "fluids.h"
 #include "deps/raymath.h"
 #include <string.h>
 #include <stdlib.h>
@@ -132,6 +133,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *scre
     if ((slot->flags & GUI_SLOT_FLAG_GHOST) == 0 && !slot->worldBound && slot->stack == NULL) return;
 
     if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
+        if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST) return;
         if (slotStack->count <= 0) return;
         int maxs = MaxStack(slotStack->id);
         if (button == GUI_MOUSE_RIGHT) {
@@ -314,9 +316,18 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         bool ghostDraw = false;
         if ((draw == NULL || draw->count == 0) && (s->flags & GUI_SLOT_FLAG_GHOST) && s->ghost.count > 0) { draw = &s->ghost; ghostDraw = true; }
         if (draw != NULL && draw->count > 0) {
-            DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8));
-            if (ghostDraw) DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255,255,255,40});
-            if (draw->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", draw->count), (Vector2){ (float)(x + w - 14), (float)(y + h - 16) }, Ui_Scale(20), 0, WHITE);
+            if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
+                Fluid *fl = Fluid_Get((FluidId)draw->id);
+                if (fl && fl->hasTexture) {
+                    Rectangle src = {0,0,(float)fl->texture.width,(float)fl->texture.height};
+                    Rectangle dst = {(float)x+4,(float)y+4,(float)(w-8),(float)(h-8)};
+                    DrawTexturePro(fl->texture, src, dst, (Vector2){0,0}, 0, WHITE);
+                }
+            } else {
+                DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8));
+                if (ghostDraw) DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255,255,255,40});
+                if (draw->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", draw->count), (Vector2){ (float)(x + w - 14), (float)(y + h - 16) }, Ui_Scale(20), 0, WHITE);
+            }
         }
         if (hot && s->onHover != NULL) s->onHover(s, screen, s->user);
     }
@@ -327,9 +338,17 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
     ItemStack hotStack = hotSlot != NULL ? GuiSlotRead(hotSlot) : (ItemStack){0,0};
     if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
-        Item *it = Item_Get(hotStack.id);
-        const char *name = (it != NULL && it->name != NULL) ? it->name : "?";
-        const char *tags = (it != NULL && it->tags != NULL) ? it->tags : "";
+        const char *name = "?";
+        const char *tags = "";
+        if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
+            Fluid *fl = Fluid_Get((FluidId)hotStack.id);
+            name = (fl && fl->name) ? fl->name : "?";
+            tags = "fluid";
+        } else {
+            Item *it = Item_Get(hotStack.id);
+            name = (it != NULL && it->name != NULL) ? it->name : "?";
+            tags = (it != NULL && it->tags != NULL) ? it->tags : "";
+        }
         int nameW = MeasureTextEx(Ui_Font(), name, 16, 0).x;
         int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 12, 0).x : 0;
         int boxW = (nameW > tagsW ? nameW : tagsW) + 8;

@@ -19,6 +19,7 @@ void Ui_UnloadFont(void);
 #define GUI_SLOT_FLAG_GHOST      (1u << 2)
 #define GUI_SLOT_FLAG_NO_QUICK   (1u << 3)
 #define GUI_SLOT_FLAG_ITEM_LIST  (1u << 4)
+#define GUI_SLOT_FLAG_FLUID_LIST (1u << 5)
 
 #define GUI_MOUSE_LEFT   0
 #define GUI_MOUSE_RIGHT  1
@@ -27,6 +28,8 @@ void Ui_UnloadFont(void);
 #define ITEM_LIST_COLS 9
 #define ITEM_LIST_ROWS 15
 #define ITEM_LIST_MAX  (ITEM_LIST_COLS * ITEM_LIST_ROWS)
+#define ITEM_LIST_ENTRY_ITEM  0
+#define ITEM_LIST_ENTRY_FLUID 1
 
 typedef struct GuiSlot GuiSlot;
 typedef struct GuiScreen GuiScreen;
@@ -62,6 +65,7 @@ struct GuiScreen {
     bool showSearch;
     Rectangle searchRect;
     ItemStack itemList[ITEM_LIST_MAX];
+    unsigned char itemListKind[ITEM_LIST_MAX];
     int itemListCount;
     int itemListScroll;
     bool showItemList;

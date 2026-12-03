@@ -8,7 +8,16 @@ static FluidId pendingIds[MAX_FLUID_TYPES];
 static int pendingCount = 0;
 static FluidId fluidCount = FLUID_COUNT;
 
+static void Fluid_UnloadTextures(void) {
+    for (FluidId i = 0; i < fluidCount; i++) {
+        if (registry[i].hasTexture) { UnloadTexture(registry[i].texture); registry[i].hasTexture = false; }
+    }
+}
+
+void Fluid_UnloadRegistry(void) { Fluid_UnloadTextures(); }
+
 void Fluid_InitRegistry(void) {
+    Fluid_UnloadTextures();
     memset(registry, 0, sizeof(registry));
     registry[FLUID_NONE].name = "none";
     fluidCount = FLUID_COUNT;
@@ -16,6 +25,10 @@ void Fluid_InitRegistry(void) {
         FluidId id = pendingIds[i];
         if (id >= MAX_FLUID_TYPES) continue;
         registry[id].name = pendingDefs[i].name;
+        if (pendingDefs[i].texture != NULL) {
+            registry[id].texture = LoadTexture(pendingDefs[i].texture);
+            registry[id].hasTexture = registry[id].texture.id != 0;
+        }
         if (id + 1 > fluidCount) fluidCount = id + 1;
     }
 }

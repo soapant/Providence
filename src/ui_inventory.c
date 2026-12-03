@@ -1,6 +1,7 @@
 #include "ui_inventory.h"
 #include "gui.h"
 #include "recipes.h"
+#include "fluids.h"
 #include <string.h>
 #include <ctype.h>
 
@@ -105,6 +106,19 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
             if (strstr(hay, needle) == NULL) continue;
         }
         if (screen->itemListCount >= ITEM_LIST_MAX) break;
+        screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_ITEM;
+        screen->itemList[screen->itemListCount++] = (ItemStack){ (ItemId)i, 1 };
+    }
+    int fn = Fluid_Count();
+    for (int i = 1; i < fn; i++) {
+        Fluid *fl = Fluid_Get((FluidId)i);
+        if (fl == NULL || fl->name == NULL || fl->name[0] == 0) continue;
+        if (needle[0]) {
+            char hay[64]; int hl=0; for (const char *p=fl->name; *p && hl < (int)sizeof(hay)-1; p++) hay[hl++] = (char)tolower((unsigned char)*p); hay[hl]=0;
+            if (strstr(hay, needle) == NULL) continue;
+        }
+        if (screen->itemListCount >= ITEM_LIST_MAX) break;
+        screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_FLUID;
         screen->itemList[screen->itemListCount++] = (ItemStack){ (ItemId)i, 1 };
     }
     int maxScroll = screen->itemListCount > ITEM_LIST_COLS * ITEM_LIST_ROWS ? (screen->itemListCount - ITEM_LIST_COLS*ITEM_LIST_ROWS + ITEM_LIST_COLS - 1) / ITEM_LIST_COLS : 0;
@@ -115,7 +129,9 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     for (int v = 0; v < visible; v++) {
         int idx = start + v, r = v / ITEM_LIST_COLS, c = v % ITEM_LIST_COLS;
         ItemStack *st = (idx < screen->itemListCount) ? &screen->itemList[idx] : NULL;
-        Gui_AddSlot(screen, (Rectangle){ (float)(x + pad + c*(slotSize+pad)), (float)(y + gridY + r*(slotSize+pad)), (float)slotSize, (float)slotSize }, st, GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK, idx);
+        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+        if (idx < screen->itemListCount && screen->itemListKind[idx] == ITEM_LIST_ENTRY_FLUID) flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        Gui_AddSlot(screen, (Rectangle){ (float)(x + pad + c*(slotSize+pad)), (float)(y + gridY + r*(slotSize+pad)), (float)slotSize, (float)slotSize }, st, flags, idx);
     }
 }
 
