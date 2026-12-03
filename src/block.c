@@ -29,20 +29,6 @@ static void EnsureBuiltins(void){
     builtinsReady = true;
     static const BlockDef builtins[] = {
         { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, NULL, 0 },
-        { "Grass", { "assets/block/grass_top.png", "assets/block/grass_top.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png" }, true, false, 0.6f, "Dirt", 0 },
-        { "Dirt", BLOCK_TEX_ALL("assets/block/dirt.png"), true, false, 0.5f, "Dirt", 0 },
-        { "Stone", BLOCK_TEX_ALL("assets/block/stone.png"), true, false, 1.5f, "Cobblestone", 0 },
-        { "Cobblestone", BLOCK_TEX_ALL("assets/block/cobblestone.png"), true, false, 2.0f, "Cobblestone", 0 },
-        { "Sand", BLOCK_TEX_ALL("assets/block/sand.png"), true, false, 0.5f, "Sand", 0 },
-        { "Oak Log", BLOCK_TEX_TB("assets/block/log_oak_top.png", "assets/block/log_oak.png"), true, false, 2.0f, "Oak Log", 0 },
-        { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, "Oak Leaves", 0 },
-        { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, "Oak Planks", 0 },
-        { "Glass", BLOCK_TEX_ALL("assets/block/glass.png"), true, true, 0.3f, "Glass", 0 },
-        { "Coal Ore", BLOCK_TEX_ALL("assets/block/coal_ore.png"), true, false, 1.5f, "Coal Ore", 0 },
-        { "Iron Ore", BLOCK_TEX_ALL("assets/block/iron_ore.png"), true, false, 3.0f, "Iron Ore", 0 },
-        { "Gold Ore", BLOCK_TEX_ALL("assets/block/gold_ore.png"), true, false, 3.0f, "Gold Ore", 0 },
-        { "Diamond Ore", BLOCK_TEX_ALL("assets/block/diamond_ore.png"), true, false, 3.0f, "Diamond Ore", 0 },
-        { "Redstone Ore", BLOCK_TEX_ALL("assets/block/redstone_ore.png"), true, false, 3.0f, "Redstone Ore", 0 },
     };
     int n=(int)(sizeof(builtins)/sizeof(builtins[0]));
     for(int i=0;i<n && blockCount<MAX_BLOCK_TYPES;i++){
@@ -60,9 +46,24 @@ BlockId Block_Register(BlockDef def) {
     if (def.hardness == 0.0f) def.hardness = 2.0f;
     for (BlockId i = 0; i < blockCount; i++) {
         if (defs[i].name && strcmp(defs[i].name, def.name) == 0) {
-            BlockDef c={0}; memcpy(&c,&def,sizeof(c)); CopyDefStrings(&c,def);
-            /* preserve id slot, replace def; callbacks/data updated */
-            defs[i]=c;
+            BlockDef *d=&defs[i];
+            if(def.tex[0]) for(int f=0;f<6;f++){ if(d->tex[f]) free(d->tex[f]); d->tex[f]=StrDupOrNull(def.tex[f]); }
+            d->solid=def.solid; d->transparent=def.transparent; d->hardness=def.hardness; d->light=def.light;
+            if(def.drop){ if(d->drop) free(d->drop); d->drop=StrDupOrNull(def.drop); }
+            if(def.tick) d->tick=def.tick;
+            if(def.tickInterval) d->tickInterval=def.tickInterval;
+            d->tickOnPlace = d->tickOnPlace || def.tickOnPlace;
+            if(def.randomTick) d->randomTick=def.randomTick;
+            if(def.onNeighborChanged) d->onNeighborChanged=def.onNeighborChanged;
+            d->tickOnNeighborChange = d->tickOnNeighborChange || def.tickOnNeighborChange;
+            if(def.onInteract) d->onInteract=def.onInteract;
+            if(def.machine){ if(d->machine) free(d->machine); d->machine=StrDupOrNull(def.machine); }
+            if(def.onPlaced) d->onPlaced=def.onPlaced;
+            if(def.onBroken) d->onBroken=def.onBroken;
+            if(def.onRemoved) d->onRemoved=def.onRemoved;
+            if(def.onSave) d->onSave=def.onSave;
+            if(def.onLoad) d->onLoad=def.onLoad;
+            if(def.schemaVersion) d->schemaVersion=def.schemaVersion;
             return i;
         }
     }
