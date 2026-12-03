@@ -5,28 +5,32 @@
       "icon": "assets/block/grass_top.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Grass"
+      "block": "Grass",
+      "displayName": "Grass"
     },
     {
       "name": "Dirt",
       "icon": "assets/block/dirt.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Dirt"
+      "block": "Dirt",
+      "displayName": "Dirt"
     },
     {
       "name": "Stone",
       "icon": "assets/block/stone.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Stone"
+      "block": "Stone",
+      "displayName": "Stone"
     },
     {
       "name": "Sand",
       "icon": "assets/block/sand.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Sand"
+      "block": "Sand",
+      "displayName": "Sand"
     },
     {
       "name": "Oak Log",
@@ -34,14 +38,16 @@
       "maxStack": 64,
       "type": "block",
       "block": "Oak Log",
-      "tags": "fuel"
+      "tags": "fuel",
+      "displayName": "Oak Log"
     },
     {
       "name": "Oak Leaves",
       "icon": "assets/block/leaves_oak.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Oak Leaves"
+      "block": "Oak Leaves",
+      "displayName": "Oak Leaves"
     },
     {
       "name": "Oak Planks",
@@ -49,42 +55,48 @@
       "maxStack": 64,
       "type": "block",
       "block": "Oak Planks",
-      "tags": "fuel"
+      "tags": "fuel",
+      "displayName": "Oak Planks"
     },
     {
       "name": "Cobblestone",
       "icon": "assets/block/cobblestone.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Cobblestone"
+      "block": "Cobblestone",
+      "displayName": "Cobblestone"
     },
     {
       "name": "Glass",
       "icon": "assets/block/glass.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Glass"
+      "block": "Glass",
+      "displayName": "Glass"
     },
     {
       "name": "Furnace",
       "icon": "assets/block/furnace_front.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Furnace"
+      "block": "Furnace",
+      "displayName": "Furnace"
     },
     {
       "name": "Drum",
       "icon": "assets/block/storage/drums/drum/top.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Drum"
+      "block": "Drum",
+      "displayName": "Drum"
     },
     {
       "name": "Stick",
       "icon": "assets/item/stick.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "fuel"
+      "tags": "fuel",
+      "displayName": "Stick"
     },
     {
       "name": "Wooden Pickaxe",
@@ -92,7 +104,8 @@
       "maxStack": 1,
       "type": "tool",
       "hardnessMulti": 2.0,
-      "tags": "fuel"
+      "tags": "fuel",
+      "displayName": "Wooden Pickaxe"
     },
     {
       "name": "Wooden Axe",
@@ -100,7 +113,8 @@
       "maxStack": 1,
       "type": "tool",
       "hardnessMulti": 2.0,
-      "tags": "fuel"
+      "tags": "fuel",
+      "displayName": "Wooden Axe"
     },
     {
       "name": "Wooden Shovel",
@@ -108,7 +122,8 @@
       "maxStack": 1,
       "type": "tool",
       "hardnessMulti": 2.0,
-      "tags": "fuel"
+      "tags": "fuel",
+      "displayName": "Wooden Shovel"
     },
     {
       "name": "Wooden Sword",
@@ -116,7 +131,8 @@
       "maxStack": 1,
       "type": "tool",
       "hardnessMulti": 1.5,
-      "tags": "fuel"
+      "tags": "fuel",
+      "displayName": "Wooden Sword"
     },
     {
       "name": "Wooden Hoe",
@@ -124,96 +140,110 @@
       "maxStack": 1,
       "type": "tool",
       "hardnessMulti": 2.0,
-      "tags": "fuel"
+      "tags": "fuel",
+      "displayName": "Wooden Hoe"
     },
     {
       "name": "Stone Pickaxe",
       "icon": "assets/item/stone_pickaxe.png",
       "maxStack": 1,
       "type": "tool",
-      "hardnessMulti": 4.0
+      "hardnessMulti": 4.0,
+      "displayName": "Stone Pickaxe"
     },
     {
       "name": "Stone Axe",
       "icon": "assets/item/stone_axe.png",
       "maxStack": 1,
       "type": "tool",
-      "hardnessMulti": 4.0
+      "hardnessMulti": 4.0,
+      "displayName": "Stone Axe"
     },
     {
       "name": "Stone Shovel",
       "icon": "assets/item/stone_shovel.png",
       "maxStack": 1,
       "type": "tool",
-      "hardnessMulti": 4.0
+      "hardnessMulti": 4.0,
+      "displayName": "Stone Shovel"
     },
     {
       "name": "Stone Sword",
       "icon": "assets/item/stone_sword.png",
       "maxStack": 1,
       "type": "tool",
-      "hardnessMulti": 2.0
+      "hardnessMulti": 2.0,
+      "displayName": "Stone Sword"
     },
     {
       "name": "Stone Hoe",
       "icon": "assets/item/stone_hoe.png",
       "maxStack": 1,
       "type": "tool",
-      "hardnessMulti": 4.0
+      "hardnessMulti": 4.0,
+      "displayName": "Stone Hoe"
     },
     {
       "name": "Coal Ore",
       "icon": "assets/block/coal_ore.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Coal Ore"
+      "block": "Coal Ore",
+      "displayName": "Coal Ore"
     },
     {
       "name": "Iron Ore",
       "icon": "assets/block/iron_ore.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Iron Ore"
+      "block": "Iron Ore",
+      "displayName": "Iron Ore"
     },
     {
       "name": "Gold Ore",
       "icon": "assets/block/gold_ore.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Gold Ore"
+      "block": "Gold Ore",
+      "displayName": "Gold Ore"
     },
     {
       "name": "Diamond Ore",
       "icon": "assets/block/diamond_ore.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Diamond Ore"
+      "block": "Diamond Ore",
+      "displayName": "Diamond Ore"
     },
     {
       "name": "Redstone Ore",
       "icon": "assets/block/redstone_ore.png",
       "maxStack": 64,
       "type": "block",
-      "block": "Redstone Ore"
+      "block": "Redstone Ore",
+      "displayName": "Redstone Ore"
     },
     {
       "name": "Coal",
       "icon": "assets/item/coal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "fuel,coal"
+      "tags": "fuel,coal",
+      "displayName": "Coal"
     },
     {
       "name": "Iron Ingot",
       "icon": "assets/item/iron_ingot.png",
       "maxStack": 64,
-      "type": "material"
+      "type": "material",
+      "displayName": "Iron Ingot"
     },
     {
       "name": "Gold Ingot",
       "icon": "assets/item/gold_ingot.png",
       "maxStack": 64,
-      "type": "material"
+      "type": "material",
+      "displayName": "Gold Ingot"
     }
   ]
 }

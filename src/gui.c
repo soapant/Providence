@@ -346,8 +346,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
             tags = (fl && fl->tooltip && fl->tooltip[0]) ? fl->tooltip : "fluid";
         } else {
             Item *it = Item_Get(hotStack.id);
-            name = (it != NULL && it->name != NULL) ? it->name : "?";
-            tags = (it != NULL && it->tags != NULL) ? it->tags : "";
+            name = (it != NULL && it->displayName) ? it->displayName : (it && it->name) ? it->name : "?";
+            const char *tt = (it && it->tooltip && it->tooltip[0]) ? it->tooltip : NULL;
+            tags = tt ? tt : (it != NULL && it->tags != NULL) ? it->tags : "";
         }
         int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
         int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 20, 0).x : 0;

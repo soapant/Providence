@@ -18,8 +18,10 @@ ItemId Item_Register(ItemDef def) {
     if (pendingItemCount >= MAX_ITEM_TYPES) return ITEM_NONE;
     ItemDef copy = def;
     copy.name = def.name ? strdup(def.name) : NULL;
+    copy.displayName = def.displayName ? strdup(def.displayName) : copy.name;
     copy.icon = def.icon ? strdup(def.icon) : NULL;
     copy.tags = def.tags ? strdup(def.tags) : NULL;
+    copy.tooltip = def.tooltip ? strdup(def.tooltip) : NULL;
     pendingItemDefs[pendingItemCount++] = copy;
     return ITEM_NONE;
 }
@@ -68,6 +70,7 @@ void Item_InitRegistry(void) {
 
     for (int i = 0; i < allCount; i++) {
         registry[i].name = all[i].def.name;
+        registry[i].displayName = all[i].def.displayName ? all[i].def.displayName : all[i].def.name;
         registry[i].iconTile = tileIndex[i];
         registry[i].maxStack = all[i].def.maxStack;
         registry[i].type = all[i].def.type;
@@ -75,6 +78,7 @@ void Item_InitRegistry(void) {
         registry[i].hardnessMulti = all[i].def.hardnessMulti;
         registry[i].onUse = all[i].def.onUse;
         registry[i].tags = all[i].def.tags;
+        registry[i].tooltip = all[i].def.tooltip;
     }
     itemCount = (ItemId)allCount;
 }
@@ -106,8 +110,10 @@ void Item_LoadManifest(const char *path){
             const char *name=Json_Str(Json_Get(j,"name")); if(!name||!name[0]) continue;
             ItemDef def={0};
             def.name=name;
+            def.displayName=Json_Str(Json_Get(j,"displayName"));
             def.icon=Json_Str(Json_Get(j,"icon"));
             def.maxStack=(uint8_t)Json_Num(Json_Get(j,"maxStack"),64);
+            def.tooltip=Json_Str(Json_Get(j,"tooltip"));
             const char *type=Json_Str(Json_Get(j,"type"));
             def.type=ITEM_TYPE_MATERIAL;
             if(type){

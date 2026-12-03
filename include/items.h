@@ -33,6 +33,7 @@ typedef struct {
 
 typedef struct {
     const char *name;
+    const char *displayName;
     const char *icon;
     uint8_t maxStack;
     ItemType type;
@@ -40,10 +41,12 @@ typedef struct {
     float hardnessMulti;
     ItemUseFn onUse;
     const char *tags;
+    const char *tooltip;
 } ItemDef;
 
 typedef struct Item {
     const char *name;
+    const char *displayName;
     uint16_t iconTile;
     uint8_t maxStack;
     ItemType type;
@@ -51,6 +54,7 @@ typedef struct Item {
     float hardnessMulti;
     ItemUseFn onUse;
     const char *tags;
+    const char *tooltip;
 } Item;
 
 #define ITEM_NONE ((ItemId)0)
