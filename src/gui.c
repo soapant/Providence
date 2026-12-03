@@ -391,7 +391,10 @@ Model Drop_GetCubeModel(uint16_t bid) {
 
   int vi = 0, ti = 0;
   for (int f = 0; f < 6; f++) {
-    FaceUV fuv2 = Block_GetFaceUV(bid, f);
+    int uvFace = f;
+    if (f == 0) uvFace = 3;
+    else if (f == 3) uvFace = 2;
+    FaceUV fuv2 = Block_GetFaceUV(bid, uvFace);
     float uvs[4][2] = {{fuv2.u0, fuv2.v1},
                        {fuv2.u1, fuv2.v1},
                        {fuv2.u1, fuv2.v0},
