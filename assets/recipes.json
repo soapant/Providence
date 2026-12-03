@@ -133,6 +133,38 @@
       ]
     },
     {
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Sand",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Glass",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cobblestone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Stone",
+          "count": 1
+        }
+      ]
+    },
+    {
       "machine": "crafting_table",
       "shaped": true,
       "inputs": [
@@ -169,33 +201,295 @@
       ]
     },
     {
-      "machine": "furnace",
-      "shaped": false,
+      "machine": "crafting_table",
+      "shaped": true,
       "inputs": [
         {
-          "item": "Sand",
+          "item": "Oak Planks",
           "count": 1
-        }
+        },
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null
       ],
       "outputs": [
         {
-          "item": "Glass",
+          "item": "Wooden Axe",
           "count": 1
         }
       ]
     },
     {
-      "machine": "furnace",
-      "shaped": false,
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Wooden Shovel",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Wooden Sword",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        {
+          "item": "Oak Planks",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Wooden Hoe",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
       "inputs": [
         {
           "item": "Cobblestone",
           "count": 1
-        }
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null
       ],
       "outputs": [
         {
-          "item": "Stone",
+          "item": "Stone Pickaxe",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        null,
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Stone Axe",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Stone Shovel",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Stone Sword",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        {
+          "item": "Cobblestone",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null,
+        null,
+        {
+          "item": "Stick",
+          "count": 1
+        },
+        null
+      ],
+      "outputs": [
+        {
+          "item": "Stone Hoe",
           "count": 1
         }
       ]

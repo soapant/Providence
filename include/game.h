@@ -36,6 +36,7 @@ typedef struct GameState {
     bool guiSearchActive;
     int breakX, breakY, breakZ;
     float breakProgress;
+    float placeCooldown;
     ItemStack mainInv[36];
     ItemStack craftInv[9];
     ItemStack cursorStack;

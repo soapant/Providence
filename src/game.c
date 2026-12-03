@@ -67,6 +67,7 @@ void Game_Init(GameState *game) {
     memset(&game->cursorStack, 0, sizeof(game->cursorStack));
     memset(game->drops, 0, sizeof(game->drops));
     game->dragBtn = 0; game->dragCount = 0; memset(game->dragStacks, 0, sizeof(game->dragStacks)); game->dragOrigin = NULL;
+    game->placeCooldown = 0.0f;
     Ui_InitFont();
     World_Init(&game->world);
     game->world.dropFn = GameSpawnDrop;
@@ -428,14 +429,17 @@ void Game_Update(GameState *game) {
     int by = (int)game->targetBlock.y;
     int bz = (int)game->targetBlock.z;
 
-    if (!game->invOpen && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+    if (game->placeCooldown > 0.0f) game->placeCooldown -= GetFrameTime();
+    bool placeWant = !game->invOpen && (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) || (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && game->placeCooldown <= 0.0f));
+    if (placeWant) {
         ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
-        Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT, false);
+        Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT, IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && !IsMouseButtonPressed(MOUSE_BUTTON_RIGHT));
         int px = bx + (int)game->targetNormal.x;
         int py = by + (int)game->targetNormal.y;
         int pz = bz + (int)game->targetNormal.z;
 
         if (Block_Interact(&game->world, bx, by, bz, game)) {
+            game->placeCooldown = 0.45f;
             return;
         }
 
@@ -447,6 +451,9 @@ void Game_Update(GameState *game) {
             World_SetBlock(&game->world, px, py, pz, it->blockId);
             sel->count--;
             if (sel->count == 0) sel->id = 0;
+            game->placeCooldown = 0.25f;
+        } else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+            game->placeCooldown = 0.0f;
         }
     }
 
