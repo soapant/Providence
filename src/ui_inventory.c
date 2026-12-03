@@ -72,23 +72,24 @@ static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
 }
 
 static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
-  ItemStack *ss = sl->stack;
-  if (ss == NULL || ss->count == 0)
-    return;
+  ItemStack ss = Gui_GetSlotStack(sl);
+  if (ss.count == 0) return;
   if (sl->index >= 0 && sl->index < 36 &&
       sl->stack == &game->mainInv[sl->index]) {
     if (game->guiOpen) {
-      Gui_MoveStackInto(ss, screen->slots, screen->slotCount, sl);
-      if (ss->count == 0)
+      Gui_MoveStackInto(sl, screen->slots, screen->slotCount, sl);
+      ss = Gui_GetSlotStack(sl);
+      if (ss.count == 0)
         return;
     }
+    ItemStack *raw = sl->stack;
     if (sl->index >= 27)
-      MoveRaw(ss, game->mainInv, 27);
+      MoveRaw(raw, game->mainInv, 27);
     else
-      MoveRaw(ss, game->mainInv + 27, 9);
+      MoveRaw(raw, game->mainInv + 27, 9);
     return;
   }
-  Gui_MoveStackInto(ss, screen->slots, screen->slotCount, sl);
+  Gui_MoveStackInto(sl, screen->slots, screen->slotCount, sl);
 }
 
 static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
@@ -382,18 +383,21 @@ void UiInventory_Update(GameState *game) {
           }
         }
       }
-    } else if (shift && leftHeld && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) &&
-               sl->stack != NULL && sl->stack->count > 0) {
-      bool seen = false;
-      for (int di = 0; di < game->dragCount; di++)
-        if (game->dragStacks[di] == sl->stack) {
-          seen = true;
-          break;
+    } else if (shift && leftHeld && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST)) {
+      ItemStack slStack = Gui_GetSlotStack(sl);
+      ItemStack *seenPtr = sl->worldBound ? &sl->worldCache : sl->stack;
+      if (slStack.count > 0 && seenPtr != NULL) {
+        bool seen = false;
+        for (int di = 0; di < game->dragCount; di++)
+          if (game->dragStacks[di] == seenPtr) {
+            seen = true;
+            break;
+          }
+        if (!seen && game->dragCount < 128) {
+          game->dragStacks[game->dragCount++] = seenPtr;
+          game->dragBtn = 3;
+          QuickMove(game, sl, screen);
         }
-      if (!seen && game->dragCount < 128) {
-        game->dragStacks[game->dragCount++] = sl->stack;
-        game->dragBtn = 3;
-        QuickMove(game, sl, screen);
       }
     } else if (game->dragBtn == 2 && rightHeld && !rightPressed) {
       if (sl->stack != NULL && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY) &&
