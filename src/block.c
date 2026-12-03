@@ -125,6 +125,14 @@ BlockType *Block_GetType(BlockId id) {
     return &registry[id];
 }
 
+BlockId Block_FromName(const char *name) {
+    if (name == NULL) return BLOCK_AIR;
+    for (BlockId i = 0; i < blockCount; i++) {
+        if (registry[i].name != NULL && strcmp(registry[i].name, name) == 0) return i;
+    }
+    return BLOCK_AIR;
+}
+
 FaceUV Block_GetFaceUV(BlockId id, int face) {
     int tile = registry[id].tiles[face];
     int col = tile % TILES_PER_ROW;

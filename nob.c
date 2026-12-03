@@ -41,10 +41,10 @@ static const char *get_obj_path(const char *src) {
 int main(int argc, char **argv) {
     NOB_GO_REBUILD_URSELF(argc, argv);
     bool do_run = false;
+    bool do_test = false;
     if (argc == 2) {
-        if (strcmp("-run", argv[1]) == 0) {
-            do_run = true;
-        }
+        if (strcmp("-run", argv[1]) == 0) do_run = true;
+        if (strcmp("-test", argv[1]) == 0) do_test = true;
     }
 
     if (!nob_mkdir_if_not_exists(BUILD_FOLDER)) return 1;
@@ -141,6 +141,53 @@ int main(int argc, char **argv) {
 #ifdef _WIN32
     if (!nob_copy_file("external/raylib.dll", BUILD_FOLDER "/raylib.dll")) return 1;
 #endif
+
+    if (do_test) {
+        Nob_File_Paths test_srcs = {0};
+        if (!nob_mkdir_if_not_exists("build/tests")) return 1;
+        Nob_File_Paths children = {0};
+        if (nob_read_entire_dir("tests", &children)) {
+            for (size_t c = 0; c < children.count; c++) {
+                const char *p = children.items[c];
+                if (nob_sv_ends_with_cstr(nob_sv_from_cstr(p), ".c"))
+                    nob_da_append(&test_srcs, strdup(nob_temp_sprintf("tests/%s", p)));
+            }
+        }
+        for (size_t i = 0; i < test_srcs.count; i++) {
+            const char *src = test_srcs.items[i];
+            Nob_String_View name = nob_sv_from_cstr(nob_path_name(src));
+            name.count -= 2;
+            const char *bin = nob_temp_sprintf("build/tests/%.*s", (int)name.count, name.data);
+            Nob_Cmd cmd = {0};
+            nob_cc(&cmd);
+            nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Iinclude");
+#ifndef _WIN32
+            nob_cmd_append(&cmd, "-pthread");
+#endif
+            nob_cmd_append(&cmd, "-o", bin, src);
+            bool is_save = strstr(src, "test_save") != NULL;
+            if (is_save) {
+                for (size_t j = 0; j < objs.count; j++) {
+                    const char *o = objs.items[j];
+                    if (strstr(o, "/main.c.o") != NULL || strstr(o, "\\main.c.o") != NULL) continue;
+                    nob_cmd_append(&cmd, o);
+                }
+                nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
+#ifndef _WIN32
+                nob_cmd_append(&cmd, nob_temp_sprintf("-Wl,-rpath,%s/external", nob_get_current_dir_temp()));
+                nob_cmd_append(&cmd, "-pthread");
+#endif
+            } else {
+                nob_cmd_append(&cmd, "src/recipes.c", "src/json.c");
+            }
+            nob_cmd_append(&cmd, "-lm", "-O3");
+            if (!nob_cmd_run(&cmd)) return 1;
+            Nob_Cmd run = {0};
+            nob_cmd_append(&run, bin);
+            if (!nob_cmd_run(&run)) return 1;
+        }
+        nob_log(NOB_INFO, "Tests passed.");
+    }
 
     if (do_run) {
         Nob_Cmd run_cmd = {0};

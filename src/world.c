@@ -337,11 +337,11 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 static const char SAVE_MAGIC[8] = { 'R','V','G','W','S','A','V','E' };
-#define SAVE_VERSION 4
+#define SAVE_VERSION 5
 #define SAVE_HEADER_SIZE (8 + 4 + 4)
-#define SAVE_RECORD_SIZE (4 + 4 + 4 + 2)
+#define SAVE_RECORD_SIZE_V4 (4 + 4 + 4 + 2)
 #define SAVE_PLAYER_SIZE (4 * 5)
-#define SAVE_ITEM_SIZE (2 + 1)
+#define SAVE_ITEM_SIZE_V4 (2 + 1)
 
 typedef struct {
     int32_t x, y, z;
@@ -353,21 +353,50 @@ typedef struct {
     int32_t schemaVersion;
 } StateRec;
 
-static bool WriteStack(FILE *f, const ItemStack *s) {
-    uint16_t id = s->id;
-    uint8_t count = s->count;
-    return fwrite(&id, 2, 1, f) == 1 && fwrite(&count, 1, 1, f) == 1;
+static bool WriteStr(FILE *f, const char *s) {
+    if (s == NULL) s = "";
+    uint16_t len = (uint16_t)strlen(s);
+    return fwrite(&len, 2, 1, f) == 1 && fwrite(s, 1, len, f) == len;
 }
 
-static bool ReadStack(const unsigned char **pp, const unsigned char *end, ItemStack *s) {
+static bool ReadStr(const unsigned char **pp, const unsigned char *end, char *out, size_t cap) {
     const unsigned char *p = *pp;
-    if ((size_t)(end - p) < SAVE_ITEM_SIZE) return false;
-    uint16_t id;
-    uint8_t count;
+    if ((size_t)(end - p) < 2) return false;
+    uint16_t len = 0;
+    memcpy(&len, p, 2); p += 2;
+    if ((size_t)(end - p) < len) return false;
+    size_t n = len < cap - 1 ? len : cap - 1;
+    if (n > 0) memcpy(out, p, n);
+    out[n] = 0;
+    p += len;
+    *pp = p;
+    return true;
+}
+
+static bool WriteStack(FILE *f, const ItemStack *s) {
+    const char *name = (s != NULL && s->id != ITEM_NONE) ? Item_Get(s->id)->name : "";
+    uint8_t count = (s != NULL) ? s->count : 0;
+    return WriteStr(f, name) && fwrite(&count, 1, 1, f) == 1;
+}
+
+static bool ReadStackV4(const unsigned char **pp, const unsigned char *end, ItemStack *s) {
+    const unsigned char *p = *pp;
+    if ((size_t)(end - p) < SAVE_ITEM_SIZE_V4) return false;
+    uint16_t id; uint8_t count;
     memcpy(&id, p, 2); p += 2;
     count = *p; p += 1;
     s->id = id; s->count = count;
     *pp = p;
+    return true;
+}
+
+static bool ReadStack(const unsigned char **pp, const unsigned char *end, ItemStack *s) {
+    char name[64];
+    if (!ReadStr(pp, end, name, sizeof(name))) return false;
+    if ((size_t)(end - *pp) < 1) return false;
+    uint8_t count = **pp; (*pp)++;
+    s->id = name[0] ? Item_FromName(name) : ITEM_NONE;
+    s->count = (s->id == ITEM_NONE) ? 0 : count;
     return true;
 }
 
@@ -397,11 +426,12 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const c
         int32_t x = world->edits[i].x;
         int32_t y = world->edits[i].y;
         int32_t z = world->edits[i].z;
-        uint16_t id = world->edits[i].id;
+        BlockType *bt = Block_GetType(world->edits[i].id);
+        const char *name = (bt != NULL && bt->name != NULL) ? bt->name : "Air";
         ok = ok && fwrite(&x, 4, 1, f) == 1
                 && fwrite(&y, 4, 1, f) == 1
                 && fwrite(&z, 4, 1, f) == 1
-                && fwrite(&id, 2, 1, f) == 1;
+                && WriteStr(f, name);
     }
 
     float pos[5] = { playerPos.x, playerPos.y, playerPos.z, yaw, pitch };
@@ -503,10 +533,8 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
     if (ok) { memcpy(&version, p, 4); p += 4; }
     if (ok) { memcpy(&editCount, p, 4); p += 4; }
     ok = ok && version >= 1 && version <= SAVE_VERSION;
-    ok = ok && (size_t)(end - p) >= (size_t)editCount * SAVE_RECORD_SIZE + SAVE_PLAYER_SIZE;
+    if (version <= 4) ok = ok && (size_t)(end - p) >= (size_t)editCount * SAVE_RECORD_SIZE_V4 + SAVE_PLAYER_SIZE;
 
-    int32_t xx = 0, yy = 0, zz = 0;
-    uint16_t id = 0;
     Edit *edits = NULL;
     if (ok && editCount > 0) {
         edits = malloc((size_t)editCount * sizeof(Edit));
@@ -514,14 +542,21 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
     }
 
     for (uint32_t i = 0; ok && i < editCount; i++) {
+        int32_t xx = 0, yy = 0, zz = 0;
         memcpy(&xx, p, 4); p += 4;
         memcpy(&yy, p, 4); p += 4;
         memcpy(&zz, p, 4); p += 4;
-        memcpy(&id, p, 2); p += 2;
-        edits[i].x = xx;
-        edits[i].y = yy;
-        edits[i].z = zz;
-        edits[i].id = (BlockId)id;
+        edits[i].x = xx; edits[i].y = yy; edits[i].z = zz;
+        if (version >= 5) {
+            char bname[64];
+            ok = ReadStr(&p, end, bname, sizeof(bname));
+            edits[i].id = ok ? Block_FromName(bname) : BLOCK_AIR;
+        } else {
+            uint16_t bid = 0;
+            if ((size_t)(end - p) < 2) { ok = false; break; }
+            memcpy(&bid, p, 2); p += 2;
+            edits[i].id = (BlockId)bid;
+        }
     }
 
     float pos[5] = { 0 };
@@ -541,21 +576,22 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
         int32_t mic = 0, cic = 0;
         if ((size_t)(end - p) >= 8) { memcpy(&mic, p, 4); p += 4; memcpy(&cic, p, 4); p += 4; } else ok = false;
 
+        bool (*readS)(const unsigned char **, const unsigned char *, ItemStack *) = (version >= 5) ? ReadStack : ReadStackV4;
         int readMain = mic < mainInvCount ? mic : mainInvCount;
         for (int i = 0; ok && i < mic; i++) {
             ItemStack tmp;
-            if (!ReadStack(&p, end, &tmp)) { ok = false; break; }
+            if (!readS(&p, end, &tmp)) { ok = false; break; }
             if (i < readMain && mainInv != NULL) mainInv[i] = tmp;
         }
         int readCraft = cic < craftInvCount ? cic : craftInvCount;
         for (int i = 0; ok && i < cic; i++) {
             ItemStack tmp;
-            if (!ReadStack(&p, end, &tmp)) { ok = false; break; }
+            if (!readS(&p, end, &tmp)) { ok = false; break; }
             if (i < readCraft && craftInv != NULL) craftInv[i] = tmp;
         }
         if (ok) {
             ItemStack tmp;
-            if (ReadStack(&p, end, &tmp)) { if (cursor != NULL) *cursor = tmp; } else ok = false;
+            if (readS(&p, end, &tmp)) { if (cursor != NULL) *cursor = tmp; } else ok = false;
         }
         if (ok && (size_t)(end - p) >= 4) {
             int32_t hs;
@@ -581,7 +617,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, cons
                 states[i].slots = calloc((size_t)states[i].slotCount, sizeof(ItemStack));
                 if (states[i].slots == NULL) { ok = false; break; }
                 for (int s = 0; ok && s < states[i].slotCount; s++)
-                    ok = ReadStack(&p, end, &states[i].slots[s]);
+                    ok = readS(&p, end, &states[i].slots[s]);
             }
             if (ok && version >= 3) {
                 if ((size_t)(end - p) < 4) { ok = false; break; }
