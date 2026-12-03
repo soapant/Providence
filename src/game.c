@@ -110,14 +110,14 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
     int x = game->w - width;
     int y = 0;
-    int gridY = pad + 20;
+    int gridY = pad;
     int height = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad + 22 + pad + 16;
 
     GuiScreen_Init(screen, x, y, width, height, "Items");
     strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
     screen->search[sizeof(screen->search) - 1] = 0;
     screen->searchActive = game->guiSearchActive;
-    Gui_AddItemListPanel(screen, x + pad, y + pad + 20, slotSize, pad);
+    Gui_AddItemListPanel(screen, x + pad, y + pad, slotSize, pad);
 }
 
 static int ItemMaxStack(ItemId id) { return Item_Get(id)->maxStack; }
