@@ -1,10 +1,12 @@
 #pragma once
 #include "items.h"
+#include "fluids.h"
 #include "deps/raylib.h"
 #include <stdbool.h>
 
 struct MachineDef;
 struct BlockState;
+struct World;
 
 Font Ui_Font(void);
 float Ui_Scale(int size);
@@ -20,6 +22,7 @@ void Ui_UnloadFont(void);
 #define GUI_SLOT_FLAG_NO_QUICK (1u << 3)
 #define GUI_SLOT_FLAG_ITEM_LIST (1u << 4)
 #define GUI_SLOT_FLAG_FLUID_LIST (1u << 5)
+#define GUI_SLOT_FLAG_FLUID_TANK (1u << 6)
 
 #define GUI_MOUSE_LEFT 0
 #define GUI_MOUSE_RIGHT 1
@@ -52,6 +55,8 @@ struct GuiSlot {
   struct World *world;
   int wx, wy, wz, wslot;
   bool worldBound;
+  int fluidTank;
+  uint32_t fluidCapacity;
 };
 
 struct GuiScreen {
@@ -84,11 +89,6 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
 int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
                             struct World *world, int wx, int wy, int wz,
                             const struct MachineDef *m, int slotIdx);
-int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
-                    int slotSize, int pad, ItemStack *base, unsigned flags,
-                    int startIndex);
-int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
-                        int y, int slotSize, int pad);
 typedef struct GuiLayout {
   int slotSize;
   int pad;
@@ -97,6 +97,17 @@ typedef struct GuiLayout {
   int mainX, mainY;
 } GuiLayout;
 GuiLayout Gui_MakeLayout(int screenW, int screenH);
+int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
+                        struct World *world, int wx, int wy, int wz,
+                        int tank, uint32_t capacity);
+int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
+                                struct World *world, int wx, int wy, int wz,
+                                const struct MachineDef *m, bool bound);
+int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
+                    int slotSize, int pad, ItemStack *base, unsigned flags,
+                    int startIndex);
+int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
+                        int y, int slotSize, int pad);
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex);
 ItemStack Gui_GetSlotStack(GuiSlot *slot);
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,

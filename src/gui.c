@@ -6,6 +6,7 @@
 #include "deps/raymath.h"
 #include <string.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 static Font uiFont;
 
@@ -125,6 +126,38 @@ int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
   return idx;
 }
 
+int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
+                        struct World *world, int wx, int wy, int wz,
+                        int tank, uint32_t capacity) {
+  int idx = Gui_AddSlotEx(screen, rect, NULL, GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_NO_QUICK, tank, NULL);
+  if (idx >= 0) {
+    GuiSlot *sl = &screen->slots[idx];
+    sl->world = world;
+    sl->wx = wx; sl->wy = wy; sl->wz = wz;
+    sl->fluidTank = tank;
+    sl->fluidCapacity = capacity;
+  }
+  return idx;
+}
+
+int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
+                                struct World *world, int wx, int wy, int wz,
+                                const struct MachineDef *m, bool bound) {
+  if (!screen || !m || m->fluidTankCount <= 0) return 0;
+  int n = m->fluidTankCount;
+  if (n > BLOCK_FLUID_TANKS_MAX) n = BLOCK_FLUID_TANKS_MAX;
+  int wpx = 48, hpx = 160, pad = 12;
+  int x0 = l ? l->contentX + 12 : screen->panelX + 12;
+  int y0 = l ? l->contentY + 20 : screen->panelY + 40;
+  struct World *bw = bound ? world : NULL;
+  for (int i=0;i<n;i++) {
+    uint32_t cap = m->fluidTanks[i].capacity;
+    Rectangle r = {(float)(x0 + i*(wpx+pad)), (float)y0, (float)wpx, (float)hpx};
+    Gui_AddFluidStorage(screen, r, bw, wx,wy,wz, i, cap);
+  }
+  return n;
+}
+
 int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
                     int slotSize, int pad, ItemStack *base, unsigned flags,
                     int startIndex) {
@@ -212,6 +245,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       slot->stack == NULL)
     return;
 
+  if (slot->flags & GUI_SLOT_FLAG_FLUID_TANK) return;
   if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
     if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST)
       return;
@@ -497,7 +531,29 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       draw = &s->ghost;
       ghostDraw = true;
     }
-    if (draw != NULL && draw->count > 0) {
+    if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
+      FluidStack fs = {0,0}; uint32_t cap = s->fluidCapacity;
+      if (s->world) World_BlockStateGetFluid(s->world, s->wx, s->wy, s->wz, s->fluidTank, &fs, &cap);
+      if (cap == 0) cap = s->fluidCapacity;
+      if (fs.amount > 0 && cap > 0) {
+        Fluid *fl = Fluid_Get(fs.id);
+        float fill = (float)fs.amount / (float)cap;
+        if (fill > 1.0f) fill = 1.0f;
+        int innerH = h - 8;
+        int fillH = (int)(innerH * fill);
+        if (fl && fl->hasTexture) {
+          int frameH = 16, frames = fl->texture.height / frameH; if (frames <= 0) frames = 1;
+          int frame = 0;
+          if (frames > 1) { int cycle = frames*2-2; int t=((int)(GetTime()*8.0))%cycle; frame = t<frames?t:cycle-t; }
+          Rectangle src = {0,(float)(frame*frameH),(float)fl->texture.width,(float)frameH};
+          Rectangle dst = {(float)x+4,(float)(y+4+innerH-fillH),(float)(w-8),(float)fillH};
+          DrawTexturePro(fl->texture, src, dst, (Vector2){0,0}, 0, WHITE);
+        } else {
+          DrawRectangle(x+4, y+4+innerH-fillH, w-8, fillH, (Color){60,120,200,220});
+        }
+      }
+      DrawRectangleLines(x+4, y+4, w-8, h-8, (Color){80,80,80,180});
+    } else if (draw != NULL && draw->count > 0) {
       if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
         Fluid *fl = Fluid_Get((FluidId)draw->id);
         if (fl && fl->hasTexture) {
@@ -537,7 +593,28 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   }
   ItemStack hotStack =
       hotSlot != NULL ? Gui_GetSlotStack(hotSlot) : (ItemStack){0, 0};
-  if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
+  if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
+    FluidStack fs={0,0}; uint32_t cap=hotSlot->fluidCapacity;
+    if (hotSlot->world) World_BlockStateGetFluid(hotSlot->world, hotSlot->wx, hotSlot->wy, hotSlot->wz, hotSlot->fluidTank, &fs, &cap);
+    if (cap==0) cap=hotSlot->fluidCapacity;
+    const char *name = "Empty";
+    char amtBuf[64];
+    if (fs.id != FLUID_NONE && fs.amount > 0) {
+      Fluid *fl = Fluid_Get(fs.id);
+      name = (fl && fl->displayName) ? fl->displayName : (fl&&fl->name)?fl->name:"Fluid";
+    }
+    snprintf(amtBuf, sizeof(amtBuf), "%u / %u mB", (unsigned)fs.amount, (unsigned)cap);
+    int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
+    int tagsW = MeasureTextEx(Ui_Font(), amtBuf, 20, 0).x;
+    int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
+    int boxH = 44;
+    int tx = (int)mouse.x + 12;
+    int ty = (int)mouse.y - 16;
+    DrawRectangle(tx, ty, boxW, boxH, (Color){20, 20, 20, 230});
+    DrawRectangleLines(tx, ty, boxW, boxH, GRAY);
+    DrawTextEx(Ui_Font(), name, (Vector2){(float)tx + 4, (float)ty + 2}, Ui_Scale(20), 0, WHITE);
+    DrawTextEx(Ui_Font(), amtBuf, (Vector2){(float)tx + 4, (float)ty + 22}, Ui_Scale(20), 0, LIGHTGRAY);
+  } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
     const char *tags = "";
     if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {

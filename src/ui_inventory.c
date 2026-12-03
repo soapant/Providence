@@ -234,13 +234,21 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
   bool built=false;
   if (m && m->buildGuiSlots) {
-    if (strcasecmp(r->machine, RECIPE_MACHINE_FURNACE)==0) {
-      if (m->slotCount <= MAX_MACHINE_SLOTS) {
-        memset(slots,0,(size_t)m->slotCount*sizeof(ItemStack));
-        slots[0]=r->inputs[0];
-        slots[2]=*Recipe_Output(r);
-        slots[1]=(ItemStack){Item_FromName("Coal"),1};
-      }
+    int sc = m->slotCount < MAX_MACHINE_SLOTS ? m->slotCount : MAX_MACHINE_SLOTS;
+    memset(slots,0,(size_t)sc*sizeof(ItemStack));
+    for (int si=0, ii=0; si<sc && ii<RECIPE_MAX_INPUTS; si++) {
+      if (m->slots[si].role == MACHINE_SLOT_OUTPUT) continue;
+      while (ii < RECIPE_MAX_INPUTS && r->inputs[ii].count==0) ii++;
+      if (ii < RECIPE_MAX_INPUTS) slots[si] = r->inputs[ii++];
+    }
+    for (int si=0, oi=0; si<sc && oi<RECIPE_MAX_OUTPUTS; si++) {
+      if (m->slots[si].role != MACHINE_SLOT_OUTPUT) continue;
+      while (oi < RECIPE_MAX_OUTPUTS && r->outputs[oi].count==0) oi++;
+      if (oi < RECIPE_MAX_OUTPUTS) slots[si] = r->outputs[oi++];
+    }
+    for (int si=0; si<sc; si++) {
+      if (slots[si].count==0 && m->slots[si].acceptTag && strcasecmp(m->slots[si].acceptTag,"fuel")==0)
+        slots[si] = (ItemStack){Item_FromName("Coal"),1};
     }
     m->buildGuiSlots(&preview, &l, game, m, NULL, 0,0,0, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
