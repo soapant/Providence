@@ -261,24 +261,12 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   }
 
   
-  int tabY = preview.panelY - 36;
-  int tabX = preview.panelX + 12;
-  for (int i=0;i<count;i++) {
-    const Recipe *rr = Recipes_Get(indices[i]);
-    const char *mn = rr ? rr->machine : "?";
-    int tw = MeasureTextEx(Ui_Font(), mn, Ui_Scale(16), 0).x + 16;
-    Rectangle tr = {(float)tabX, (float)tabY, (float)tw, 28};
-    bool sel = i == game->recipeIndex;
-    DrawRectangleRec(tr, sel ? (Color){90,90,90,255} : (Color){45,45,45,255});
-    DrawRectangleLinesEx(tr, 1, sel ? YELLOW : GRAY);
-    DrawTextEx(Ui_Font(), mn, (Vector2){tr.x+8, tr.y+5}, Ui_Scale(16), 0, WHITE);
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(GetMousePosition(), tr)) game->recipeIndex = i;
-    tabX += tw + 6;
-  }
+  int tabY = preview.panelY - 52;
   const char *mname = (m && m->name[0]) ? m->name : r->machine;
   ItemId machineItem = Item_FromName(mname);
-  DrawTextEx(Ui_Font(), mname, (Vector2){(float)preview.panelX+12,(float)tabY-24}, Ui_Scale(18),0,WHITE);
-  Rectangle mrect = {(float)preview.panelX+12,(float)tabY-2,48,48};
+  int x = preview.panelX + 2;
+  DrawTextEx(Ui_Font(), mname, (Vector2){(float)x,(float)tabY-24}, Ui_Scale(18),0,WHITE);
+  Rectangle mrect = {(float)x,(float)tabY-2,48,48};
   DrawRectangleRec(mrect,(Color){40,40,40,220}); DrawRectangleLinesEx(mrect,2,YELLOW);
   if (machineItem != ITEM_NONE) { ItemStack mst={machineItem,1}; DrawStackIcon(&mst,mrect.x+4,mrect.y+4,40); }
 
