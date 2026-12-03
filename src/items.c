@@ -37,7 +37,6 @@ typedef struct {
   const char *tags;
 } ItemSeed;
 
-/* Item seeds moved to assets/items.json manifest */
 static int FindTile(const char **paths, int *npaths, const char *p) {
   if (p == NULL)
     return 0;

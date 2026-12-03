@@ -27,7 +27,7 @@ void Ui_UnloadFont(void);
 
 #define ITEM_LIST_COLS 9
 #define ITEM_LIST_ROWS 15
-#define ITEM_LIST_MAX (ITEM_LIST_COLS * ITEM_LIST_ROWS)
+#define ITEM_LIST_MAX 4096 * 4
 #define ITEM_LIST_ENTRY_ITEM 0
 #define ITEM_LIST_ENTRY_FLUID 1
 
