@@ -2,6 +2,7 @@
 #include "game.h"
 
 int main(void) {
+  SetTraceLogLevel(LOG_WARNING);
   GameState game;
   Game_Init(&game);
   DisableCursor();
