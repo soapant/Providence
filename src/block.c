@@ -31,7 +31,7 @@ static void EnsureBuiltins(void) {
     return;
   builtinsReady = true;
   static const BlockDef builtins[] = {
-      {"Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, NULL, 0},
+      {"Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, NULL, 0,0,0,false,NULL,NULL,false,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0},
   };
   int n = (int)(sizeof(builtins) / sizeof(builtins[0]));
   for (int i = 0; i < n && blockCount < MAX_BLOCK_TYPES; i++) {
@@ -55,7 +55,7 @@ BlockId Block_Register(BlockDef def) {
       if (def.tex[0])
         for (int f = 0; f < 6; f++) {
           if (d->tex[f])
-            free(d->tex[f]);
+            free((void*)d->tex[f]);
           d->tex[f] = StrDupOrNull(def.tex[f]);
         }
       d->solid = def.solid;
@@ -64,7 +64,7 @@ BlockId Block_Register(BlockDef def) {
       d->light = def.light;
       if (def.drop) {
         if (d->drop)
-          free(d->drop);
+          free((void*)d->drop);
         d->drop = StrDupOrNull(def.drop);
       }
       if (def.tick)
@@ -82,7 +82,7 @@ BlockId Block_Register(BlockDef def) {
         d->onInteract = def.onInteract;
       if (def.machine) {
         if (d->machine)
-          free(d->machine);
+          free((void*)d->machine);
         d->machine = StrDupOrNull(def.machine);
       }
       if (def.onPlaced)
@@ -198,7 +198,7 @@ BlockId Block_FromName(const char *name) {
   for (BlockId i = 0; i < blockCount; i++)
     if (registry[i].name && strcmp(registry[i].name, name) == 0)
       return i;
-  / for (BlockId i = 0; i < blockCount;
+  for (BlockId i = 0; i < blockCount;
          i++) if (defs[i].name && strcmp(defs[i].name, name) == 0) return i;
   return BLOCK_AIR;
 }
