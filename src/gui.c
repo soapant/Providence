@@ -195,8 +195,6 @@ Model Drop_GetCubeModel(uint16_t bid) {
     if (loaded[bid]) return models[bid];
 
     const float h = 0.15f;
-    FaceUV fuv = Block_GetFaceUV(bid, 0);
-    float u0 = fuv.u0, v0 = fuv.v0, u1 = fuv.u1, v1 = fuv.v1;
 
     static const Vector3 corners[8] = {
         {-h,-h,-h}, { h,-h,-h}, { h, h,-h}, {-h, h,-h},
@@ -216,9 +214,10 @@ Model Drop_GetCubeModel(uint16_t bid) {
     mesh.texcoords = malloc(24 * 2 * sizeof(float));
     mesh.indices = malloc(12 * 3 * sizeof(unsigned short));
 
-    float uvs[4][2] = { {u0,v1}, {u1,v1}, {u1,v0}, {u0,v0} };
     int vi = 0, ti = 0;
     for (int f = 0; f < 6; f++) {
+        FaceUV fuv2 = Block_GetFaceUV(bid, f);
+        float uvs[4][2] = { {fuv2.u0,fuv2.v1}, {fuv2.u1,fuv2.v1}, {fuv2.u1,fuv2.v0}, {fuv2.u0,fuv2.v0} };
         for (int c = 0; c < 4; c++) {
             Vector3 p = corners[faces[f][c]];
             mesh.vertices[vi*3+0]=p.x; mesh.vertices[vi*3+1]=p.y; mesh.vertices[vi*3+2]=p.z;
@@ -249,6 +248,7 @@ static RenderTexture2D ItemPreview(BlockId bid) {
     cam.target = (Vector3){0,0,0}; cam.up = (Vector3){0,1,0};
     cam.fovy = 35.0f; cam.projection = CAMERA_PERSPECTIVE;
     BeginMode3D(cam);
+    // show front face (+Z in block model, tex face 4) toward camera
     DrawModelEx(Drop_GetCubeModel(bid), (Vector3){0,0,0}, (Vector3){0,1,0}, 45.0f, (Vector3){1,1,1}, WHITE);
     EndMode3D();
     EndTextureMode();

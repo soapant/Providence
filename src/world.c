@@ -718,6 +718,12 @@ static void RecordEdit(World *world, int x, int y, int z, BlockId id) {
     e->id = id;
 }
 
+static void BlockStateFree(BlockState *st) {
+    if (st == NULL) return;
+    free(st->slots);
+    free(st);
+}
+
 static int BlockAtRel(const Chunk *nb[3][3], int rx, int iy, int rz) {
     if (iy < 0 || iy >= WORLD_HEIGHT) return 0;
     int cx = rx < 0 ? 0 : (rx >= CHUNK_SIZE ? 2 : 1);
@@ -755,6 +761,10 @@ static int AO_XY(const Chunk *nb[3][3], int x, int iy, int z, int ox, int oy) {
     int c = SolidAt(nb, x + ox, iy + oy, z);
     if (s1 && s2) return 0;
     return 3 - (s1 + s2 + c);
+}
+
+static size_t BlockStateIndex(int lx, int ly, int lz) {
+    return ((size_t)lx * WORLD_HEIGHT + (size_t)ly) * CHUNK_SIZE + (size_t)lz;
 }
 
 static void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
@@ -828,6 +838,15 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                 float fy = (float)y;
                 float fz = (float)gz;
 
+                int facing = 0;
+                if (chunk->states != NULL) {
+                    BlockState *bst = chunk->states[BlockStateIndex(x, iy, z)];
+                    if (bst != NULL) facing = BlockState_GetInt(bst, "facing", 0) & 3;
+                }
+                // facing: 0=front tex faces +X, 1=+Z, 2=-X, 3=-Z. table[world L,R,F,B]
+                static const int faceRot[4][4] = { {2,3,4,5}, {4,5,3,2}, {3,2,5,4}, {5,4,2,3} };
+                int tfLeft = faceRot[facing][0], tfRight = faceRot[facing][1], tfFront = faceRot[facing][2], tfBack = faceRot[facing][3];
+
                 if (faceTop) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
@@ -850,7 +869,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx, fy, fz}, (Vector3){fx, fy, fz + 1.0f},
                         (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz},
-                        (Vector3){-1, 0, 0}, Block_GetFaceUV(blockId, 2),
+                        (Vector3){-1, 0, 0}, Block_GetFaceUV(blockId, tfLeft),
                         AO_YZ(nb, x - 1, iy, z, -1, -1), AO_YZ(nb, x - 1, iy, z, -1, +1),
                         AO_YZ(nb, x - 1, iy, z, +1, +1), AO_YZ(nb, x - 1, iy, z, +1, -1),
                         0.72f, tint);
@@ -859,7 +878,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz},
                         (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
-                        (Vector3){1, 0, 0}, Block_GetFaceUV(blockId, 3),
+                        (Vector3){1, 0, 0}, Block_GetFaceUV(blockId, tfRight),
                         AO_YZ(nb, x + 1, iy, z, -1, +1), AO_YZ(nb, x + 1, iy, z, -1, -1),
                         AO_YZ(nb, x + 1, iy, z, +1, -1), AO_YZ(nb, x + 1, iy, z, +1, +1),
                         0.72f, tint);
@@ -868,7 +887,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz + 1.0f},
                         (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz + 1.0f},
-                        (Vector3){0, 0, 1}, Block_GetFaceUV(blockId, 4),
+                        (Vector3){0, 0, 1}, Block_GetFaceUV(blockId, tfFront),
                         AO_XY(nb, x, iy, z + 1, -1, -1), AO_XY(nb, x, iy, z + 1, +1, -1),
                         AO_XY(nb, x, iy, z + 1, +1, +1), AO_XY(nb, x, iy, z + 1, -1, +1),
                         0.88f, tint);
@@ -877,7 +896,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                     PushFace(vertices, normals, texcoords, colors, &vertCount,
                         (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx, fy, fz},
                         (Vector3){fx, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz},
-                        (Vector3){0, 0, -1}, Block_GetFaceUV(blockId, 5),
+                        (Vector3){0, 0, -1}, Block_GetFaceUV(blockId, tfBack),
                         AO_XY(nb, x, iy, z - 1, +1, -1), AO_XY(nb, x, iy, z - 1, -1, -1),
                         AO_XY(nb, x, iy, z - 1, -1, +1), AO_XY(nb, x, iy, z - 1, +1, +1),
                         0.88f, tint);
@@ -1195,16 +1214,6 @@ int World_GetBlock(World *world, int x, int y, int z) {
     return out;
 }
 
-
-static size_t BlockStateIndex(int lx, int ly, int lz) {
-    return ((size_t)lx * WORLD_HEIGHT + (size_t)ly) * CHUNK_SIZE + (size_t)lz;
-}
-
-static void BlockStateFree(BlockState *st) {
-    if (st == NULL) return;
-    free(st->slots);
-    free(st);
-}
 
 static void World_ClearBlockStateLocked(Chunk *c, int lx, int ly, int lz) {
     if (c->states == NULL) return;

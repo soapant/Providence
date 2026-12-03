@@ -491,6 +491,16 @@ void Game_Update(GameState *game) {
             && World_GetBlock(&game->world, px, py, pz) == 0
             && !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
             World_SetBlock(&game->world, px, py, pz, it->blockId);
+            // facing: front faces the player (opposite of camera horizontal dir)
+            Vector3 fwd = Vector3Subtract(game->player.camera.target, game->player.camera.position);
+            fwd.y = 0;
+            int facing = 0;
+            // 0:+X, 1:+Z, 2:-X, 3:-Z; front faces player (opposite camera forward)
+            if (fabsf(fwd.x) > fabsf(fwd.z)) facing = (fwd.x > 0) ? 2 : 0;
+            else facing = (fwd.z > 0) ? 3 : 1;
+            BlockState *bst = World_EnsureBlockState(&game->world, px, py, pz);
+            if (bst != NULL) BlockState_SetInt(bst, "facing", facing);
+            World_MarkDirty(&game->world, px, py, pz);
             sel->count--;
             if (sel->count == 0) sel->id = 0;
             game->placeCooldown = 0.25f;
