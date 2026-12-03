@@ -4,55 +4,58 @@
 
 #define TILES_PER_ROW (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE)
 
+#include <stdlib.h>
+
 static Item registry[MAX_ITEM_TYPES];
 static Texture2D atlasTexture;
 static ItemId itemCount = 0;
 static ItemDef pendingItemDefs[MAX_ITEM_TYPES];
-static ItemId pendingItemIds[MAX_ITEM_TYPES];
 static int pendingItemCount = 0;
 
 ItemId Item_Register(ItemDef def) {
-    if (pendingItemCount >= MAX_ITEM_TYPES) return 0;
-    ItemId id = ITEM_COUNT;
-    for (int i = 0; i < pendingItemCount; i++) if (pendingItemIds[i] + 1 > id) id = pendingItemIds[i] + 1;
-    pendingItemIds[pendingItemCount] = id;
-    pendingItemDefs[pendingItemCount] = def;
-    pendingItemCount++;
-    return id;
+    if (pendingItemCount >= MAX_ITEM_TYPES) return ITEM_NONE;
+    ItemDef copy = def;
+    copy.name = def.name ? strdup(def.name) : NULL;
+    copy.icon = def.icon ? strdup(def.icon) : NULL;
+    copy.tags = def.tags ? strdup(def.tags) : NULL;
+    pendingItemDefs[pendingItemCount++] = copy;
+    return ITEM_NONE;
 }
 
-static const ItemDef itemDefs[ITEM_COUNT] = {
-    [ITEM_NONE] = { "None", NULL, 1, ITEM_TYPE_NONE, 0 },
-    [ITEM_BLOCK_GRASS] = { "Grass", "assets/block/grass_top.png", 64, ITEM_TYPE_BLOCK, 1 },
-    [ITEM_BLOCK_DIRT] = { "Dirt", "assets/block/dirt.png", 64, ITEM_TYPE_BLOCK, 2 },
-    [ITEM_BLOCK_STONE] = { "Stone", "assets/block/stone.png", 64, ITEM_TYPE_BLOCK, 3 },
-    [ITEM_BLOCK_SAND] = { "Sand", "assets/block/sand.png", 64, ITEM_TYPE_BLOCK, 4 },
-    [ITEM_BLOCK_OAK_LOG] = { "Oak Log", "assets/block/log_oak_top.png", 64, ITEM_TYPE_BLOCK, 5, 0.0f, NULL, "fuel" },
-    [ITEM_BLOCK_OAK_LEAVES] = { "Oak Leaves", "assets/block/leaves_oak.png", 64, ITEM_TYPE_BLOCK, 6 },
-    [ITEM_BLOCK_PLANKS_OAK] = { "Oak Planks", "assets/block/planks_oak.png", 64, ITEM_TYPE_BLOCK, 7, 0.0f, NULL, "fuel" },
-    [ITEM_BLOCK_COBBLESTONE] = { "Cobblestone", "assets/block/cobblestone.png", 64, ITEM_TYPE_BLOCK, BLOCK_COBBLESTONE },
-    [ITEM_BLOCK_GLASS] = { "Glass", "assets/block/glass.png", 64, ITEM_TYPE_BLOCK, BLOCK_GLASS },
-    [ITEM_BLOCK_FURNACE] = { "Furnace", "assets/block/furnace_front.png", 64, ITEM_TYPE_BLOCK, BLOCK_FURNACE },
-    [ITEM_STICK] = { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, 0, 0.0f, NULL, "fuel" },
-    [ITEM_WOODEN_PICKAXE] = { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL, "fuel" },
-    [ITEM_WOODEN_AXE] = { "Wooden Axe", "assets/item/wood_axe.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL, "fuel" },
-    [ITEM_WOODEN_SHOVEL] = { "Wooden Shovel", "assets/item/wood_shovel.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL, "fuel" },
-    [ITEM_WOODEN_SWORD] = { "Wooden Sword", "assets/item/wood_sword.png", 1, ITEM_TYPE_TOOL, 0, 1.5f, NULL, "fuel" },
-    [ITEM_WOODEN_HOE] = { "Wooden Hoe", "assets/item/wood_hoe.png", 1, ITEM_TYPE_TOOL, 0, 2.0f, NULL, "fuel" },
-    [ITEM_STONE_PICKAXE] = { "Stone Pickaxe", "assets/item/stone_pickaxe.png", 1, ITEM_TYPE_TOOL, 0, 4.0f },
-    [ITEM_STONE_AXE] = { "Stone Axe", "assets/item/stone_axe.png", 1, ITEM_TYPE_TOOL, 0, 4.0f },
-    [ITEM_STONE_SHOVEL] = { "Stone Shovel", "assets/item/stone_shovel.png", 1, ITEM_TYPE_TOOL, 0, 4.0f },
-    [ITEM_STONE_SWORD] = { "Stone Sword", "assets/item/stone_sword.png", 1, ITEM_TYPE_TOOL, 0, 2.0f },
-    [ITEM_STONE_HOE] = { "Stone Hoe", "assets/item/stone_hoe.png", 1, ITEM_TYPE_TOOL, 0, 4.0f },
-    [ITEM_BLOCK_COAL_ORE] = { "Coal Ore", "assets/block/coal_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_COAL_ORE },
-    [ITEM_BLOCK_IRON_ORE] = { "Iron Ore", "assets/block/iron_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_IRON_ORE },
-    [ITEM_BLOCK_GOLD_ORE] = { "Gold Ore", "assets/block/gold_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_GOLD_ORE },
-    [ITEM_BLOCK_DIAMOND_ORE] = { "Diamond Ore", "assets/block/diamond_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_DIAMOND_ORE },
-    [ITEM_BLOCK_REDSTONE_ORE] = { "Redstone Ore", "assets/block/redstone_ore.png", 64, ITEM_TYPE_BLOCK, BLOCK_REDSTONE_ORE },
-    [ITEM_BLOCK_DRUM] = { "Drum", "assets/block/glass.png", 64, ITEM_TYPE_BLOCK, BLOCK_DRUM },
-    [ITEM_COAL] = { "Coal", "assets/item/coal.png", 64, ITEM_TYPE_MATERIAL, 0, 0.0f, NULL, "fuel,coal" },
-    [ITEM_IRON_INGOT] = { "Iron Ingot", "assets/item/iron_ingot.png", 64, ITEM_TYPE_MATERIAL, 0 },
-    [ITEM_GOLD_INGOT] = { "Gold Ingot", "assets/item/gold_ingot.png", 64, ITEM_TYPE_MATERIAL, 0 },
+typedef struct { const char *name; const char *icon; uint8_t maxStack; ItemType type; const char *blockName; float hardnessMulti; const char *tags; } ItemSeed;
+
+static const ItemSeed itemSeeds[] = {
+    { "None", NULL, 1, ITEM_TYPE_NONE, NULL, 0, NULL },
+    { "Grass", "assets/block/grass_top.png", 64, ITEM_TYPE_BLOCK, "Grass", 0, NULL },
+    { "Dirt", "assets/block/dirt.png", 64, ITEM_TYPE_BLOCK, "Dirt", 0, NULL },
+    { "Stone", "assets/block/stone.png", 64, ITEM_TYPE_BLOCK, "Stone", 0, NULL },
+    { "Sand", "assets/block/sand.png", 64, ITEM_TYPE_BLOCK, "Sand", 0, NULL },
+    { "Oak Log", "assets/block/log_oak_top.png", 64, ITEM_TYPE_BLOCK, "Oak Log", 0, "fuel" },
+    { "Oak Leaves", "assets/block/leaves_oak.png", 64, ITEM_TYPE_BLOCK, "Oak Leaves", 0, NULL },
+    { "Oak Planks", "assets/block/planks_oak.png", 64, ITEM_TYPE_BLOCK, "Oak Planks", 0, "fuel" },
+    { "Cobblestone", "assets/block/cobblestone.png", 64, ITEM_TYPE_BLOCK, "Cobblestone", 0, NULL },
+    { "Glass", "assets/block/glass.png", 64, ITEM_TYPE_BLOCK, "Glass", 0, NULL },
+    { "Furnace", "assets/block/furnace_front.png", 64, ITEM_TYPE_BLOCK, "Furnace", 0, NULL },
+    { "Drum", "assets/block/storage/drums/drum/top.png", 64, ITEM_TYPE_BLOCK, "Drum", 0, NULL },
+    { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, NULL, 0, "fuel" },
+    { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, "fuel" },
+    { "Wooden Axe", "assets/item/wood_axe.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, "fuel" },
+    { "Wooden Shovel", "assets/item/wood_shovel.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, "fuel" },
+    { "Wooden Sword", "assets/item/wood_sword.png", 1, ITEM_TYPE_TOOL, NULL, 1.5f, "fuel" },
+    { "Wooden Hoe", "assets/item/wood_hoe.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, "fuel" },
+    { "Stone Pickaxe", "assets/item/stone_pickaxe.png", 1, ITEM_TYPE_TOOL, NULL, 4.0f, NULL },
+    { "Stone Axe", "assets/item/stone_axe.png", 1, ITEM_TYPE_TOOL, NULL, 4.0f, NULL },
+    { "Stone Shovel", "assets/item/stone_shovel.png", 1, ITEM_TYPE_TOOL, NULL, 4.0f, NULL },
+    { "Stone Sword", "assets/item/stone_sword.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, NULL },
+    { "Stone Hoe", "assets/item/stone_hoe.png", 1, ITEM_TYPE_TOOL, NULL, 4.0f, NULL },
+    { "Coal Ore", "assets/block/coal_ore.png", 64, ITEM_TYPE_BLOCK, "Coal Ore", 0, NULL },
+    { "Iron Ore", "assets/block/iron_ore.png", 64, ITEM_TYPE_BLOCK, "Iron Ore", 0, NULL },
+    { "Gold Ore", "assets/block/gold_ore.png", 64, ITEM_TYPE_BLOCK, "Gold Ore", 0, NULL },
+    { "Diamond Ore", "assets/block/diamond_ore.png", 64, ITEM_TYPE_BLOCK, "Diamond Ore", 0, NULL },
+    { "Redstone Ore", "assets/block/redstone_ore.png", 64, ITEM_TYPE_BLOCK, "Redstone Ore", 0, NULL },
+    { "Coal", "assets/item/coal.png", 64, ITEM_TYPE_MATERIAL, NULL, 0, "fuel,coal" },
+    { "Iron Ingot", "assets/item/iron_ingot.png", 64, ITEM_TYPE_MATERIAL, NULL, 0, NULL },
+    { "Gold Ingot", "assets/item/gold_ingot.png", 64, ITEM_TYPE_MATERIAL, NULL, 0, NULL },
 };
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
@@ -67,23 +70,27 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
 void Item_InitRegistry(void) {
     memset(registry, 0, sizeof(registry));
 
-    static ItemDef all[MAX_ITEM_TYPES];
-    memset(all, 0, sizeof(all));
-    int allCount = ITEM_COUNT;
-    for (int i = 0; i < ITEM_COUNT; i++) all[i] = itemDefs[i];
-    for (int i = 0; i < pendingItemCount; i++) {
-        ItemId id = pendingItemIds[i];
-        all[id] = pendingItemDefs[i];
-        if ((int)id + 1 > allCount) allCount = (int)id + 1;
+    typedef struct { ItemDef def; const char *blockName; } ItemBuild;
+    static ItemBuild all[MAX_ITEM_TYPES];
+    int allCount = 0;
+    for (int i = 0; i < (int)(sizeof(itemSeeds)/sizeof(itemSeeds[0])) && allCount < MAX_ITEM_TYPES; i++) {
+        all[allCount].def = (ItemDef){ itemSeeds[i].name, itemSeeds[i].icon, itemSeeds[i].maxStack, itemSeeds[i].type, 0, itemSeeds[i].hardnessMulti, NULL, itemSeeds[i].tags };
+        all[allCount].blockName = itemSeeds[i].blockName;
+        allCount++;
+    }
+    for (int i = 0; i < pendingItemCount && allCount < MAX_ITEM_TYPES; i++) {
+        ItemDef d = pendingItemDefs[i];
+        bool merged = false;
+        for (int j = 0; j < allCount; j++) {
+            if (all[j].def.name && d.name && strcmp(all[j].def.name, d.name) == 0) { all[j].def = d; all[j].blockName = NULL; merged = true; break; }
+        }
+        if (!merged) { all[allCount].def = d; all[allCount].blockName = NULL; allCount++; }
     }
 
     const char *paths[MAX_ITEM_TYPES];
     int npaths = 0;
     uint16_t tileIndex[MAX_ITEM_TYPES];
-
-    for (int i = 0; i < allCount; i++) {
-        tileIndex[i] = (uint16_t)FindTile(paths, &npaths, all[i].icon);
-    }
+    for (int i = 0; i < allCount; i++) tileIndex[i] = (uint16_t)FindTile(paths, &npaths, all[i].def.icon);
 
     Image atlasImage = GenImageColor(ITEM_ATLAS_SIZE, ITEM_ATLAS_SIZE, (Color){0, 0, 0, 0});
     for (int i = 0; i < npaths; i++) {
@@ -96,14 +103,14 @@ void Item_InitRegistry(void) {
     UnloadImage(atlasImage);
 
     for (int i = 0; i < allCount; i++) {
-        registry[i].name = all[i].name;
+        registry[i].name = all[i].def.name;
         registry[i].iconTile = tileIndex[i];
-        registry[i].maxStack = all[i].maxStack;
-        registry[i].type = all[i].type;
-        registry[i].blockId = all[i].blockId;
-        registry[i].hardnessMulti = all[i].hardnessMulti;
-        registry[i].onUse = all[i].onUse;
-        registry[i].tags = all[i].tags;
+        registry[i].maxStack = all[i].def.maxStack;
+        registry[i].type = all[i].def.type;
+        registry[i].blockId = all[i].blockName ? Block_FromName(all[i].blockName) : all[i].def.blockId;
+        registry[i].hardnessMulti = all[i].def.hardnessMulti;
+        registry[i].onUse = all[i].def.onUse;
+        registry[i].tags = all[i].def.tags;
     }
     itemCount = (ItemId)allCount;
 }

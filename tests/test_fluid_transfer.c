@@ -12,7 +12,7 @@ int main(void){
     Block_InitRegistry(); Item_InitRegistry(); Recipes_Init(); Fluid_InitRegistry();
     FluidId water = Fluid_Register((FluidDef){"water"});
     World w; World_Init(&w);
-    World_SetBlock(&w,0,-20,0,BLOCK_DIRT); World_SetBlock(&w,1,-20,0,BLOCK_DIRT);
+    World_SetBlock(&w,0,-20,0,gBlockDirt); World_SetBlock(&w,1,-20,0,gBlockDirt);
     World_BlockStateEnsureFluids(&w,0,-20,0,1); World_BlockStateSetFluid(&w,0,-20,0,0,water,500,1000);
     World_BlockStateEnsureFluids(&w,1,-20,0,1); World_BlockStateSetFluid(&w,1,-20,0,0,FLUID_NONE,0,1000);
     uint32_t moved = World_BlockStateTransferFluid(&w,0,-20,0,0,1,-20,0,0,300);

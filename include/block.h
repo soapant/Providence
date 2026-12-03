@@ -32,7 +32,7 @@ typedef struct {
     bool solid;
     bool transparent;
     float hardness;
-    BlockId drop;
+    const char *drop;
     uint8_t light;
     BlockTickFn tick;
     uint16_t tickInterval;
@@ -74,34 +74,15 @@ typedef struct {
     int schemaVersion;
 } BlockType;
 
-enum {
-    BLOCK_AIR = 0,
-    BLOCK_GRASS,
-    BLOCK_DIRT,
-    BLOCK_STONE,
-    BLOCK_SAND,
-    BLOCK_OAK_LOG,
-    BLOCK_OAK_LEAVES,
-    BLOCK_PLANKS_OAK,
-    BLOCK_GLASS,
-    BLOCK_CRAFTING_TABLE,
-    BLOCK_FURNACE,
-    BLOCK_COBBLESTONE,
-    BLOCK_COAL_ORE,
-    BLOCK_IRON_ORE,
-    BLOCK_GOLD_ORE,
-    BLOCK_DIAMOND_ORE,
-    BLOCK_REDSTONE_ORE,
-    BLOCK_DRUM,
-    BLOCK_COUNT
-};
+#define BLOCK_AIR ((BlockId)0)
+
+extern BlockId gBlockAir,gBlockGrass,gBlockDirt,gBlockStone,gBlockCobblestone,gBlockSand,gBlockOakLog,gBlockOakLeaves,gBlockPlanksOak,gBlockGlass,gBlockCraftingTable,gBlockFurnace,gBlockCoalOre,gBlockIronOre,gBlockGoldOre,gBlockDiamondOre,gBlockRedstoneOre,gBlockDrum;
 
 #define BLOCK_TEX_ALL(p) { (p), (p), (p), (p), (p), (p) }
 #define BLOCK_TEX_TB(top, side) { (top), (top), (side), (side), (side), (side) }
 #define BLOCK_TEX_TBF(top, side,front) { (top), (top), (side), (front), (side), (side) }
 
 void Block_InitRegistry(void);
-void Block_RegisterAt(BlockId id, BlockDef def);
 BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);
 BlockId Block_FromName(const char *name);

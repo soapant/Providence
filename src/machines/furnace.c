@@ -85,7 +85,7 @@ static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameSta
 }
 
 REGISTER_MACHINE(furnace,
-    BLOCK_FURNACE,
+    "Furnace",
     (
         .id = "furnace",
         .name = "Furnace",
@@ -102,7 +102,7 @@ REGISTER_MACHINE(furnace,
         .name = "Furnace",
         .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png", "assets/block/furnace_side.png", "assets/block/furnace_front.png"),
         .solid = true,
-        .drop = BLOCK_FURNACE,
+        .drop = "Furnace",
         .tickInterval = 1,
         .tick = FurnaceTick,
         .tickOnPlace = true,

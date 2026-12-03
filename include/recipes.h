@@ -79,13 +79,14 @@ ItemStack *Machine_StateSlot(struct BlockState *st, const MachineDef *m, int slo
 #endif
 
 #define RVG_UNWRAP(...) __VA_ARGS__
-#define REGISTER_MACHINE(NAME, BLOCK_ID, MACHINE_DEF, BLOCK_DEF)       \
+#define REGISTER_MACHINE(NAME, BLOCK_NAME, MACHINE_DEF, BLOCK_DEF)       \
     static void NAME##_register(void) {                             \
         MachineDef _m = (MachineDef){ RVG_UNWRAP MACHINE_DEF };     \
         BlockDef _b = (BlockDef){ RVG_UNWRAP BLOCK_DEF };            \
+        if (_b.name == NULL) _b.name = (BLOCK_NAME);                 \
         if (_b.machine == NULL) _b.machine = _m.id;                   \
         if (_b.onBroken == NULL) _b.onBroken = MachineOnBroken;      \
-        Block_RegisterAt((BLOCK_ID), _b);                            \
+        Block_Register(_b);                                          \
         Machine_Register(_m);                                        \
     }                                                               \
     MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }

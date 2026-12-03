@@ -13,7 +13,7 @@ static void DrumOnPlaced(struct World *w, int x, int y, int z, BlockId id, Block
 }
 
 REGISTER_MACHINE(drum,
-    BLOCK_DRUM,
+    "Drum",
     (
         .id = "drum",
         .name = "Drum",
@@ -26,7 +26,7 @@ REGISTER_MACHINE(drum,
         .tex = BLOCK_TEX_TB("assets/block/storage/drums/drum/top.png","assets/block/storage/drums/drum/side.png"),
         .solid = true,
         .transparent = true,
-        .drop = BLOCK_DRUM,
+        .drop = "Drum",
         .onPlaced = DrumOnPlaced
     )
 );

@@ -4,52 +4,73 @@
 #include "gui.h"
 #include "recipes.h"
 #include <string.h>
+#include <stdlib.h>
 
 #define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
 static BlockType registry[MAX_BLOCK_TYPES];
-static BlockDef pendingDefs[MAX_BLOCK_TYPES];
-static BlockId pendingIds[MAX_BLOCK_TYPES];
-static int pendingCount = 0;
+static BlockDef defs[MAX_BLOCK_TYPES];
 static Texture2D atlasTexture;
 static BlockId blockCount = 0;
+static bool builtinsReady = false;
 
-void Block_RegisterAt(BlockId id, BlockDef def) {
-    if (id >= MAX_BLOCK_TYPES) return;
-    if (pendingCount >= MAX_BLOCK_TYPES) return;
-    if (def.hardness == 0.0f) def.hardness = 2.0f;
-    pendingIds[pendingCount] = id;
-    pendingDefs[pendingCount] = def;
-    pendingCount++;
+BlockId gBlockAir=0,gBlockGrass=0,gBlockDirt=0,gBlockStone=0,gBlockCobblestone=0,gBlockSand=0,gBlockOakLog=0,gBlockOakLeaves=0,gBlockPlanksOak=0,gBlockGlass=0,gBlockCraftingTable=0,gBlockFurnace=0,gBlockCoalOre=0,gBlockIronOre=0,gBlockGoldOre=0,gBlockDiamondOre=0,gBlockRedstoneOre=0,gBlockDrum=0;
+
+static char *StrDupOrNull(const char *s){ return s ? strdup(s) : NULL; }
+static void CopyDefStrings(BlockDef *dst, BlockDef src){
+    dst->name = StrDupOrNull(src.name);
+    dst->drop = StrDupOrNull(src.drop);
+    dst->machine = StrDupOrNull(src.machine);
+    for(int f=0;f<6;f++) dst->tex[f]=StrDupOrNull(src.tex[f]);
+}
+
+static void EnsureBuiltins(void){
+    if(builtinsReady) return;
+    builtinsReady = true;
+    static const BlockDef builtins[] = {
+        { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, NULL, 0 },
+        { "Grass", { "assets/block/grass_top.png", "assets/block/grass_top.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png" }, true, false, 0.6f, "Dirt", 0 },
+        { "Dirt", BLOCK_TEX_ALL("assets/block/dirt.png"), true, false, 0.5f, "Dirt", 0 },
+        { "Stone", BLOCK_TEX_ALL("assets/block/stone.png"), true, false, 1.5f, "Cobblestone", 0 },
+        { "Cobblestone", BLOCK_TEX_ALL("assets/block/cobblestone.png"), true, false, 2.0f, "Cobblestone", 0 },
+        { "Sand", BLOCK_TEX_ALL("assets/block/sand.png"), true, false, 0.5f, "Sand", 0 },
+        { "Oak Log", BLOCK_TEX_TB("assets/block/log_oak_top.png", "assets/block/log_oak.png"), true, false, 2.0f, "Oak Log", 0 },
+        { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, "Oak Leaves", 0 },
+        { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, "Oak Planks", 0 },
+        { "Glass", BLOCK_TEX_ALL("assets/block/glass.png"), true, true, 0.3f, "Glass", 0 },
+        { "Coal Ore", BLOCK_TEX_ALL("assets/block/coal_ore.png"), true, false, 1.5f, "Coal Ore", 0 },
+        { "Iron Ore", BLOCK_TEX_ALL("assets/block/iron_ore.png"), true, false, 3.0f, "Iron Ore", 0 },
+        { "Gold Ore", BLOCK_TEX_ALL("assets/block/gold_ore.png"), true, false, 3.0f, "Gold Ore", 0 },
+        { "Diamond Ore", BLOCK_TEX_ALL("assets/block/diamond_ore.png"), true, false, 3.0f, "Diamond Ore", 0 },
+        { "Redstone Ore", BLOCK_TEX_ALL("assets/block/redstone_ore.png"), true, false, 3.0f, "Redstone Ore", 0 },
+    };
+    int n=(int)(sizeof(builtins)/sizeof(builtins[0]));
+    for(int i=0;i<n && blockCount<MAX_BLOCK_TYPES;i++){
+        BlockDef d=builtins[i];
+        BlockDef c={0};
+        memcpy(&c,&d,sizeof(c));
+        CopyDefStrings(&c,d);
+        defs[blockCount++]=c;
+    }
 }
 
 BlockId Block_Register(BlockDef def) {
-    BlockId id = 0;
-    for (int i = 0; i < pendingCount; i++) if (pendingIds[i] + 1 > id) id = pendingIds[i] + 1;
-    if (id < BLOCK_COUNT) id = BLOCK_COUNT;
-    Block_RegisterAt(id, def);
-    return id;
+    EnsureBuiltins();
+    if (def.name == NULL) return BLOCK_AIR;
+    if (def.hardness == 0.0f) def.hardness = 2.0f;
+    for (BlockId i = 0; i < blockCount; i++) {
+        if (defs[i].name && strcmp(defs[i].name, def.name) == 0) {
+            BlockDef c={0}; memcpy(&c,&def,sizeof(c)); CopyDefStrings(&c,def);
+            /* preserve id slot, replace def; callbacks/data updated */
+            defs[i]=c;
+            return i;
+        }
+    }
+    if (blockCount >= MAX_BLOCK_TYPES) return BLOCK_AIR;
+    BlockDef c={0}; memcpy(&c,&def,sizeof(c)); CopyDefStrings(&c,def);
+    defs[blockCount]=c;
+    return blockCount++;
 }
-
-
-
-static const BlockDef blockDefs[BLOCK_COUNT] = {
-    [BLOCK_AIR] = { "Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, BLOCK_AIR, 0 },
-    [BLOCK_GRASS] = { "Grass", { "assets/block/grass_top.png", "assets/block/grass_top.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png", "assets/block/grass_side.png" }, true, false, 0.6f, BLOCK_DIRT, 0 },
-    [BLOCK_DIRT] = { "Dirt", BLOCK_TEX_ALL("assets/block/dirt.png"), true, false, 0.5f, BLOCK_DIRT, 0 },
-    [BLOCK_STONE] = { "Stone", BLOCK_TEX_ALL("assets/block/stone.png"), true, false, 1.5f, BLOCK_COBBLESTONE, 0 },
-    [BLOCK_COBBLESTONE] = { "Cobblestone", BLOCK_TEX_ALL("assets/block/cobblestone.png"), true, false, 2.0f, BLOCK_COBBLESTONE, 0 },
-    [BLOCK_SAND] = { "Sand", BLOCK_TEX_ALL("assets/block/sand.png"), true, false, 0.5f, BLOCK_SAND, 0 },
-    [BLOCK_OAK_LOG] = { "Oak Log", BLOCK_TEX_TB("assets/block/log_oak_top.png", "assets/block/log_oak.png"), true, false, 2.0f, BLOCK_OAK_LOG, 0 },
-    [BLOCK_OAK_LEAVES] = { "Oak Leaves", BLOCK_TEX_ALL("assets/block/leaves_oak.png"), true, true, 0.2f, BLOCK_OAK_LEAVES, 0 },
-    [BLOCK_PLANKS_OAK] = { "Oak Planks", BLOCK_TEX_ALL("assets/block/planks_oak.png"), true, false, 2.0f, BLOCK_PLANKS_OAK, 0 },
-    [BLOCK_GLASS] = { "Glass", BLOCK_TEX_ALL("assets/block/glass.png"), true, true, 0.3f, BLOCK_GLASS, 0 },
-    [BLOCK_COAL_ORE] = { "Coal Ore", BLOCK_TEX_ALL("assets/block/coal_ore.png"), true, false, 1.5f, BLOCK_COAL_ORE, 0 },
-    [BLOCK_IRON_ORE] = { "Iron Ore", BLOCK_TEX_ALL("assets/block/iron_ore.png"), true, false, 3.0f, BLOCK_IRON_ORE, 0 },
-    [BLOCK_GOLD_ORE] = { "Gold Ore", BLOCK_TEX_ALL("assets/block/gold_ore.png"), true, false, 3.0f, BLOCK_GOLD_ORE, 0 },
-    [BLOCK_DIAMOND_ORE] = { "Diamond Ore", BLOCK_TEX_ALL("assets/block/diamond_ore.png"), true, false, 3.0f, BLOCK_DIAMOND_ORE, 0 },
-    [BLOCK_REDSTONE_ORE] = { "Redstone Ore", BLOCK_TEX_ALL("assets/block/redstone_ore.png"), true, false, 3.0f, BLOCK_REDSTONE_ORE, 0 },
-};
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
     for (int i = 0; i < *npaths; i++) {
@@ -59,116 +80,97 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
     return (*npaths)++;
 }
 
-void Block_InitRegistry(void) {
-    memset(registry, 0, sizeof(registry));
+static void SetGlobals(void) {
+    gBlockAir = Block_FromName("Air");
+    gBlockGrass = Block_FromName("Grass");
+    gBlockDirt = Block_FromName("Dirt");
+    gBlockStone = Block_FromName("Stone");
+    gBlockCobblestone = Block_FromName("Cobblestone");
+    gBlockSand = Block_FromName("Sand");
+    gBlockOakLog = Block_FromName("Oak Log");
+    gBlockOakLeaves = Block_FromName("Oak Leaves");
+    gBlockPlanksOak = Block_FromName("Oak Planks");
+    gBlockGlass = Block_FromName("Glass");
+    gBlockCraftingTable = Block_FromName("Crafting Table");
+    gBlockFurnace = Block_FromName("Furnace");
+    gBlockCoalOre = Block_FromName("Coal Ore");
+    gBlockIronOre = Block_FromName("Iron Ore");
+    gBlockGoldOre = Block_FromName("Gold Ore");
+    gBlockDiamondOre = Block_FromName("Diamond Ore");
+    gBlockRedstoneOre = Block_FromName("Redstone Ore");
+    gBlockDrum = Block_FromName("Drum");
+}
 
-    static BlockDef all[MAX_BLOCK_TYPES];
-    memset(all, 0, sizeof(all));
-    int allCount = BLOCK_COUNT;
-    for (int b = 0; b < BLOCK_COUNT; b++) all[b] = blockDefs[b];
-    for (int i = 0; i < pendingCount; i++) {
-        BlockId id = pendingIds[i];
-        all[id] = pendingDefs[i];
-        if ((int)id + 1 > allCount) allCount = (int)id + 1;
-    }
+void Block_InitRegistry(void) {
+    EnsureBuiltins();
+    memset(registry, 0, sizeof(registry));
 
     const char *paths[MAX_BLOCK_TYPES * 6];
     int npaths = 0;
-
     uint16_t tileIndex[MAX_BLOCK_TYPES][6];
-    for (int b = 0; b < allCount; b++) {
+    for (BlockId b = 0; b < blockCount; b++) {
         for (int f = 0; f < 6; f++) {
-            const char *p = all[b].tex[f];
-            if (p == NULL) p = all[b].tex[0];
+            const char *p = defs[b].tex[f];
+            if (p == NULL) p = defs[b].tex[0];
             if (p == NULL) { tileIndex[b][f] = 0; continue; }
             tileIndex[b][f] = (uint16_t)FindTile(paths, &npaths, p);
         }
     }
 
-    Image atlasImage = GenImageColor(ATLAS_SIZE, ATLAS_SIZE, (Color){0, 0, 0, 0 });
+    Image atlasImage = GenImageColor(ATLAS_SIZE, ATLAS_SIZE, (Color){0, 0, 0, 0});
     for (int i = 0; i < npaths; i++) {
         Image tile = LoadImage(paths[i]);
         ImageDrawImage(&atlasImage, tile, (i % TILES_PER_ROW) * TEXTURE_SIZE, (i / TILES_PER_ROW) * TEXTURE_SIZE, WHITE);
         UnloadImage(tile);
     }
+    if (atlasTexture.id != 0) UnloadTexture(atlasTexture);
     atlasTexture = LoadTextureFromImage(atlasImage);
     UnloadImage(atlasImage);
 
-    for (int b = 0; b < allCount; b++) {
-        registry[b].name = all[b].name;
+    for (BlockId b = 0; b < blockCount; b++) {
+        BlockDef *d = &defs[b];
+        registry[b].name = d->name;
         for (int f = 0; f < 6; f++) registry[b].tiles[f] = tileIndex[b][f];
-        registry[b].solid = all[b].solid;
-        registry[b].transparent = all[b].transparent;
-        registry[b].hardness = all[b].hardness;
-        registry[b].drop = all[b].drop;
-        registry[b].light = all[b].light;
-        registry[b].tick = all[b].tick;
-        registry[b].tickInterval = all[b].tickInterval;
-        registry[b].tickOnPlace = all[b].tickOnPlace;
-        registry[b].randomTick = all[b].randomTick;
-        registry[b].onNeighborChanged = all[b].onNeighborChanged;
-        registry[b].tickOnNeighborChange = all[b].tickOnNeighborChange;
-        registry[b].onInteract = all[b].onInteract;
-        registry[b].machine = all[b].machine;
-        registry[b].onPlaced = all[b].onPlaced;
-        registry[b].onBroken = all[b].onBroken;
-        registry[b].onRemoved = all[b].onRemoved;
-        registry[b].onSave = all[b].onSave;
-        registry[b].onLoad = all[b].onLoad;
-        registry[b].schemaVersion = all[b].schemaVersion;
+        registry[b].solid = d->solid;
+        registry[b].transparent = d->transparent;
+        registry[b].hardness = d->hardness;
+        registry[b].drop = BLOCK_AIR;
+        registry[b].light = d->light;
+        registry[b].tick = d->tick;
+        registry[b].tickInterval = d->tickInterval;
+        registry[b].tickOnPlace = d->tickOnPlace;
+        registry[b].randomTick = d->randomTick;
+        registry[b].onNeighborChanged = d->onNeighborChanged;
+        registry[b].tickOnNeighborChange = d->tickOnNeighborChange;
+        registry[b].onInteract = d->onInteract;
+        registry[b].machine = d->machine;
+        registry[b].onPlaced = d->onPlaced;
+        registry[b].onBroken = d->onBroken;
+        registry[b].onRemoved = d->onRemoved;
+        registry[b].onSave = d->onSave;
+        registry[b].onLoad = d->onLoad;
+        registry[b].schemaVersion = d->schemaVersion;
     }
-    blockCount = (BlockId)allCount;
-}
-
-BlockType *Block_GetType(BlockId id) {
-    if (id >= MAX_BLOCK_TYPES) return &registry[0];
-    return &registry[id];
-}
-
-BlockId Block_FromName(const char *name) {
-    if (name == NULL) return BLOCK_AIR;
-    for (BlockId i = 0; i < blockCount; i++) {
-        if (registry[i].name != NULL && strcmp(registry[i].name, name) == 0) return i;
+    for (BlockId b = 0; b < blockCount; b++) {
+        const char *dn = defs[b].drop;
+        if (dn == NULL || dn[0] == 0) registry[b].drop = b;
+        else {
+            BlockId did = Block_FromName(dn);
+            registry[b].drop = (did != BLOCK_AIR || strcmp(dn, "Air") == 0) ? did : b;
+        }
     }
-    return BLOCK_AIR;
+    SetGlobals();
 }
 
-FaceUV Block_GetFaceUV(BlockId id, int face) {
-    int tile = registry[id].tiles[face];
-    int col = tile % TILES_PER_ROW;
-    int row = tile / TILES_PER_ROW;
-    float size = (float)TEXTURE_SIZE / (float)ATLAS_SIZE;
-    return (FaceUV){ col * size, row * size, (col + 1) * size, (row + 1) * size };
-}
-
-bool Block_IsSolid(BlockId id) {
-    if (id >= MAX_BLOCK_TYPES) return false;
-    return registry[id].solid;
-}
-
-bool Block_IsTransparent(BlockId id) {
-    if (id >= MAX_BLOCK_TYPES) return true;
-    return registry[id].transparent;
-}
-
-uint8_t Block_GetLight(BlockId id) {
-    if (id >= MAX_BLOCK_TYPES) return 0;
-    return registry[id].light;
-}
-
-BlockId Block_Count(void) {
-    return blockCount;
-}
-
-Texture2D Block_GetAtlasTexture(void) {
-    return atlasTexture;
-}
-
-void Block_UnloadRegistry(void) {
-    UnloadTexture(atlasTexture);
-}
-
-
+BlockType *Block_GetType(BlockId id) { if (id >= blockCount) return &registry[0]; return &registry[id]; }
+BlockId Block_FromName(const char *name) { if(!name) return BLOCK_AIR; for(BlockId i=0;i<blockCount;i++) if(registry[i].name && strcmp(registry[i].name,name)==0) return i; /* fallback defs during init */ for(BlockId i=0;i<blockCount;i++) if(defs[i].name && strcmp(defs[i].name,name)==0) return i; return BLOCK_AIR; }
+FaceUV Block_GetFaceUV(BlockId id, int face) { if (id >= blockCount) id = 0; int tile = registry[id].tiles[face]; int col = tile % TILES_PER_ROW; int row = tile / TILES_PER_ROW; float size = (float)TEXTURE_SIZE / (float)ATLAS_SIZE; return (FaceUV){ col * size, row * size, (col + 1) * size, (row + 1) * size }; }
+bool Block_IsSolid(BlockId id) { return id < blockCount && registry[id].solid; }
+bool Block_IsTransparent(BlockId id) { return id >= blockCount || registry[id].transparent; }
+uint8_t Block_GetLight(BlockId id) { return id < blockCount ? registry[id].light : 0; }
+BlockId Block_Count(void) { return blockCount; }
+Texture2D Block_GetAtlasTexture(void) { return atlasTexture; }
+void Block_UnloadRegistry(void) { if (atlasTexture.id!=0) UnloadTexture(atlasTexture); atlasTexture.id=0; }
 
 void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *st) {
     (void)id; (void)newId;
@@ -181,8 +183,6 @@ void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id, BlockId n
         World_SpawnDrop(w, pos, sid, scount);
     }
 }
-
-
 
 bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *game) {
     BlockId id = (BlockId)World_GetBlock(world, x, y, z);

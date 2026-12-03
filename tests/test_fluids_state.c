@@ -15,7 +15,7 @@ int main(void){
     assert(water != FLUID_NONE);
     World w; World_Init(&w);
     int x=1,y=-20,z=2;
-    World_SetBlock(&w,x,y,z,BLOCK_DIRT);
+    World_SetBlock(&w,x,y,z,gBlockDirt);
     assert(World_BlockStateEnsureFluids(&w,x,y,z,1));
     assert(World_BlockStateSetFluid(&w,x,y,z,0,FLUID_NONE,0,1000));
     assert(World_BlockStateAddFluid(&w,x,y,z,0,water,400)==400);

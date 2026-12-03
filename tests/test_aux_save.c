@@ -12,7 +12,7 @@ int main(void){
     Block_InitRegistry(); Item_InitRegistry(); Recipes_Init();
     World w; World_Init(&w);
     int x=3,y=-20,z=4;
-    World_SetBlock(&w,x,y,z,BLOCK_DIRT);
+    World_SetBlock(&w,x,y,z,gBlockDirt);
     World_SetAux(&w,x,y,z,0xABCD);
     assert(World_GetAux(&w,x,y,z)==0xABCD);
     const char *path="/tmp/providence_aux_test.sav";
