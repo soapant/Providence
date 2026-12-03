@@ -353,8 +353,6 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
 
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     DrawRectangle(screen->panelX, screen->panelY, screen->panelW, screen->panelH, (Color){0,0,0,150});
-    if (screen->title[0]) DrawTextEx(Ui_Font(), screen->title, (Vector2){ (float)(screen->panelX + 8), (float)(screen->panelY + 6) }, Ui_Scale(16), 0, WHITE);
-
     Vector2 mouse = GetMousePosition();
 
     for (int i = 0; i < screen->slotCount; i++) {
@@ -368,7 +366,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
         if (s->stack != NULL && s->stack->count > 0) {
             DrawStackIcon(s->stack, (float)x + 4, (float)y + 4, (float)(w - 8));
-            if (s->stack->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", s->stack->count), (Vector2){ (float)(x + w - 18), (float)(y + h - 16) }, Ui_Scale(14), 0, WHITE);
+            if (s->stack->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", s->stack->count), (Vector2){ (float)(x + w - 14), (float)(y + h - 16) }, Ui_Scale(20), 0, WHITE);
         }
         if (hot && s->onHover != NULL) s->onHover(s, screen, s->user);
     }
@@ -397,7 +395,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width, boxH = (int)sr.height;
         DrawRectangle(boxX, boxY, boxW, boxH, (Color){20,20,20,220});
         DrawRectangleLines(boxX, boxY, boxW, boxH, screen->searchActive ? YELLOW : LIGHTGRAY);
-        DrawTextEx(Ui_Font(), screen->search[0] ? screen->search : "search...", (Vector2){ (float)(boxX + 4), (float)(boxY + 4) }, Ui_Scale(16), 0, screen->search[0] ? WHITE : GRAY);
+        DrawTextEx(Ui_Font(), screen->search[0] ? screen->search : "search...", (Vector2){ (float)(boxX + 4), (float)(boxY) }, Ui_Scale(22), 0, screen->search[0] ? WHITE : GRAY);
     }
 
     if (screen->onDraw != NULL) screen->onDraw(screen, screen->ctx);

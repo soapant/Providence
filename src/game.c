@@ -518,7 +518,7 @@ void Game_DrawHotbar(GameState *game) {
         ItemStack *st = &game->mainInv[27 + i];
         if (st->count > 0) {
             DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
-            DrawTextEx(Ui_Font(), TextFormat("%d", st->count), (Vector2){ (float)(x + slotSize - 18), (float)(y + slotSize - 16) }, Ui_Scale(14), 0, WHITE);
+            DrawTextEx(Ui_Font(), TextFormat("%d", st->count), (Vector2){ (float)(x + slotSize - 18), (float)(y + slotSize - 16) }, Ui_Scale(20), 0, WHITE);
         }
 
         if (i == game->hotbarSlot) {
