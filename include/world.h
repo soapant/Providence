@@ -165,6 +165,7 @@ bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank, Fluid
 bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount, uint32_t capacity);
 uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount);
 uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount);
+uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz, int sTank, int dx, int dy, int dz, int dTank, uint32_t amount);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);

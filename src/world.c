@@ -1568,6 +1568,38 @@ uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank
     return moved;
 }
 
+uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz, int sTank, int dx, int dy, int dz, int dTank, uint32_t amount) {
+    if (amount == 0 || sTank < 0 || dTank < 0 || sTank >= BLOCK_FLUID_TANKS_MAX || dTank >= BLOCK_FLUID_TANKS_MAX) return 0;
+    WORLD_LOCK(world);
+    Chunk *sc = ChunkMap_Find(world, ChunkCoord(sx), ChunkCoord(sz));
+    Chunk *dc = ChunkMap_Find(world, ChunkCoord(dx), ChunkCoord(dz));
+    uint32_t moved = 0;
+    if (sc != NULL && dc != NULL && sc->state != CHUNK_QUEUED && dc->state != CHUNK_QUEUED && sc->states != NULL && dc->states != NULL) {
+        BlockState *ss = sc->states[BlockStateIndex(LocalCoord(sx), sy - WORLD_HEIGHT_BASE, LocalCoord(sz))];
+        size_t didx = BlockStateIndex(LocalCoord(dx), dy - WORLD_HEIGHT_BASE, LocalCoord(dz));
+        if (dc->states[didx] == NULL) dc->states[didx] = calloc(1, sizeof(BlockState));
+        BlockState *ds = dc->states[didx];
+        if (ss != NULL && ds != NULL && sTank < ss->fluidCount) {
+            BlockStateEnsureFluids(ds, dTank + 1);
+            BlockFluidTank *src = &ss->fluids[sTank];
+            BlockFluidTank *dst = &ds->fluids[dTank];
+            if (src->amount > 0 && dst->capacity > 0 && (dst->id == FLUID_NONE || dst->amount == 0 || dst->id == src->id)) {
+                uint32_t space = dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
+                moved = amount < src->amount ? amount : src->amount;
+                if (moved > space) moved = space;
+                if (moved > 0) {
+                    dst->id = src->id;
+                    dst->amount += moved;
+                    src->amount -= moved;
+                    if (src->amount == 0) src->id = FLUID_NONE;
+                }
+            }
+        }
+    }
+    WORLD_UNLOCK(world);
+    return moved;
+}
+
 void World_BlockStateEdit(World *world, int x, int y, int z, void (*fn)(BlockState *st, void *ud), void *ud) {
     if (fn == NULL) return;
     WORLD_LOCK(world);
