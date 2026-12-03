@@ -165,7 +165,7 @@ int main(int argc, char **argv) {
             nob_cmd_append(&cmd, "-pthread");
 #endif
             nob_cmd_append(&cmd, "-o", bin, src);
-            bool link_game = strstr(src, "test_recipes") == NULL;
+            bool link_game = strstr(src, "test_recipes") == NULL || strstr(src, "test_recipe_validation") != NULL;
             if (link_game) {
                 for (size_t j = 0; j < objs.count; j++) {
                     const char *o = objs.items[j];
@@ -178,7 +178,10 @@ int main(int argc, char **argv) {
                 nob_cmd_append(&cmd, "-pthread");
 #endif
             } else {
-                nob_cmd_append(&cmd, "src/recipes.c", "src/json.c");
+                nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "-Lexternal", "-lraylib");
+#ifndef _WIN32
+                nob_cmd_append(&cmd, nob_temp_sprintf("-Wl,-rpath,%s/external", nob_get_current_dir_temp()));
+#endif
             }
             nob_cmd_append(&cmd, "-lm", "-O3");
             if (!nob_cmd_run(&cmd)) return 1;

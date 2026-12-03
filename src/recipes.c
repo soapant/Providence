@@ -2,8 +2,10 @@
 #include "items.h"
 #include "json.h"
 #include "world.h"
+#include "deps/raylib.h"
 #include <string.h>
 #include <strings.h>
+#include <stdio.h>
 
 static Recipe recipes[MAX_RECIPES];
 static int recipeCount;
@@ -28,15 +30,17 @@ static void CopyMachineName(char *dst, size_t cap, const char *src) {
     dst[cap - 1] = 0;
 }
 
-static ItemStack SlotFromJson(const Json *j) {
-    ItemStack s = { 0, 0 };
-    if (j == NULL || Json_IsNull(j)) return s;
+static bool SlotFromJson(const Json *j, ItemStack *out, const char *path, int recipeIndex, const char *field) {
+    *out = (ItemStack){0,0};
+    if (j == NULL || Json_IsNull(j)) return true;
     const char *item = Json_Str(Json_Get(j, "item"));
-    if (item == NULL) return s;
-    s.id = Item_FromName(item);
-    s.count = (uint8_t)Json_Num(Json_Get(j, "count"), 1);
-    if (s.count == 0) s.id = 0;
-    return s;
+    if (item == NULL) { TraceLog(LOG_WARNING, "[recipes] %s[%d].%s missing item name", path, recipeIndex, field); return false; }
+    ItemId id = Item_FromName(item);
+    if (id == ITEM_NONE) { TraceLog(LOG_WARNING, "[recipes] %s[%d].%s unknown item '%s'", path, recipeIndex, field, item); return false; }
+    int count = (int)Json_Num(Json_Get(j, "count"), 1);
+    if (count <= 0 || count > 255) { TraceLog(LOG_WARNING, "[recipes] %s[%d].%s invalid count %d for '%s'", path, recipeIndex, field, count, item); return false; }
+    out->id = id; out->count = (uint8_t)count;
+    return true;
 }
 
 void Recipes_LoadFile(const char *path) {
@@ -44,7 +48,7 @@ void Recipes_LoadFile(const char *path) {
     memset(recipes, 0, sizeof(recipes));
 
     Json *root = Json_ParseFile(path);
-    if (root == NULL) return;
+    if (root == NULL) { TraceLog(LOG_WARNING, "[recipes] failed to parse %s", path); return; }
 
     const Json *arr = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "recipes");
     int n = Json_Len(arr);
@@ -54,23 +58,33 @@ void Recipes_LoadFile(const char *path) {
 
         Recipe r;
         memset(&r, 0, sizeof(r));
-        CopyMachineName(r.machine, sizeof(r.machine), Json_Str(Json_Get(j, "machine")));
+        const char *machine = Json_Str(Json_Get(j, "machine"));
+        CopyMachineName(r.machine, sizeof(r.machine), machine);
+        bool ok = true;
+        if (Machine_Find(r.machine) == NULL) { TraceLog(LOG_WARNING, "[recipes] %s[%d] unknown machine '%s'", path, i, r.machine); ok = false; }
         r.shaped = Json_Bool(Json_Get(j, "shaped"), false);
         r.time = (unsigned int)Json_Num(Json_Get(j, "time"), 0);
-
         const Json *inputs = Json_Get(j, "inputs");
         if (inputs == NULL) inputs = Json_Get(j, "reqs");
         int inN = Json_Len(inputs);
-        for (int c = 0; c < RECIPE_MAX_INPUTS && c < inN; c++) r.inputs[c] = SlotFromJson(Json_At(inputs, c));
+        if (inN > RECIPE_MAX_INPUTS) { TraceLog(LOG_WARNING, "[recipes] %s[%d] too many inputs (%d>%d)", path, i, inN, RECIPE_MAX_INPUTS); ok = false; }
+        for (int c = 0; c < RECIPE_MAX_INPUTS && c < inN && ok; c++) ok = SlotFromJson(Json_At(inputs, c), &r.inputs[c], path, i, "inputs");
 
         const Json *outputs = Json_Get(j, "outputs");
+        int outN = 0;
         if (outputs != NULL && Json_Len(outputs) > 0) {
-            int outN = Json_Len(outputs);
-            for (int c = 0; c < RECIPE_MAX_OUTPUTS && c < outN; c++) r.outputs[c] = SlotFromJson(Json_At(outputs, c));
+            outN = Json_Len(outputs);
+            if (outN > RECIPE_MAX_OUTPUTS) { TraceLog(LOG_WARNING, "[recipes] %s[%d] too many outputs (%d>%d)", path, i, outN, RECIPE_MAX_OUTPUTS); ok = false; }
+            for (int c = 0; c < RECIPE_MAX_OUTPUTS && c < outN && ok; c++) ok = SlotFromJson(Json_At(outputs, c), &r.outputs[c], path, i, "outputs");
         } else {
-            r.outputs[0] = SlotFromJson(Json_Get(j, "result"));
+            ok = SlotFromJson(Json_Get(j, "result"), &r.outputs[0], path, i, "result") && r.outputs[0].id != ITEM_NONE;
+            if (!ok) TraceLog(LOG_WARNING, "[recipes] %s[%d] missing valid output", path, i);
         }
-        Recipes_Register(r);
+        bool hasIn=false, hasOut=false;
+        for(int c=0;c<RECIPE_MAX_INPUTS;c++) if(r.inputs[c].id!=ITEM_NONE) hasIn=true;
+        for(int c=0;c<RECIPE_MAX_OUTPUTS;c++) if(r.outputs[c].id!=ITEM_NONE) hasOut=true;
+        if (!hasIn || !hasOut) { TraceLog(LOG_WARNING, "[recipes] %s[%d] skipped: empty inputs/outputs", path, i); ok=false; }
+        if (ok) Recipes_Register(r);
     }
 
     Json_Free(root);
@@ -93,7 +107,12 @@ void Recipes_Init(void) {
 }
 
 bool Machine_Register(MachineDef def) {
-    if (machineCount >= MAX_MACHINES) return false;
+    if (machineCount >= MAX_MACHINES) { TraceLog(LOG_WARNING, "[machines] registry full, cannot register '%s'", def.id); return false; }
+    if (def.id[0] == 0) { TraceLog(LOG_WARNING, "[machines] missing id"); return false; }
+    for (int i = 0; i < machineCount; i++) {
+        if (strcasecmp(machines[i].id, def.id) == 0) { TraceLog(LOG_WARNING, "[machines] duplicate id '%s'", def.id); return false; }
+    }
+    if (def.slotCount < 0 || def.slotCount > MAX_MACHINE_SLOTS) { TraceLog(LOG_WARNING, "[machines] invalid slotCount %d for '%s'", def.slotCount, def.id); return false; }
     machines[machineCount++] = def;
     return true;
 }

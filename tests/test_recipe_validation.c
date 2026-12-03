@@ -1,0 +1,17 @@
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <stdio.h>
+#include "recipes.h"
+#include "items.h"
+#include "block.h"
+
+int main(void){
+    InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
+    Block_InitRegistry(); Item_InitRegistry(); Recipes_Init();
+    assert(Recipes_Count() > 0);
+    MachineDef m={0}; snprintf(m.id,sizeof(m.id),"crafting_table"); m.slotCount=1;
+    assert(!Machine_Register(m));
+    CloseWindow();
+    printf("ok\n");
+    return 0;
+}
