@@ -143,7 +143,7 @@ int Gui_AddItemListPanel(GuiScreen *screen, int x, int y, int slotSize, int pad)
     int boxX = screen->panelX + pad;
     int boxY = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad;
     int boxW = screen->panelW - 2 * pad;
-    int boxH = 22;
+    int boxH = 42;
     screen->searchRect = (Rectangle){ (float)boxX, (float)boxY, (float)boxW, (float)boxH };
     screen->showSearch = true;
     return first;
@@ -395,7 +395,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width, boxH = (int)sr.height;
         DrawRectangle(boxX, boxY, boxW, boxH, (Color){20,20,20,220});
         DrawRectangleLines(boxX, boxY, boxW, boxH, screen->searchActive ? YELLOW : LIGHTGRAY);
-        DrawTextEx(Ui_Font(), screen->search[0] ? screen->search : "search...", (Vector2){ (float)(boxX + 4), (float)(boxY) }, Ui_Scale(22), 0, screen->search[0] ? WHITE : GRAY);
+        DrawTextEx(Ui_Font(), screen->search[0] ? screen->search : "search...", (Vector2){ (float)(boxX + 4), (float)(boxY) + 3 }, Ui_Scale(32), 0, screen->search[0] ? WHITE : GRAY);
     }
 
     if (screen->onDraw != NULL) screen->onDraw(screen, screen->ctx);
