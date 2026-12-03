@@ -97,6 +97,12 @@ typedef struct BlockState {
   int fluidCount;
 } BlockState;
 
+typedef struct PendingFluidState {
+  int32_t x, y, z;
+  int16_t fluidCount;
+  BlockFluidTank fluids[BLOCK_FLUID_TANKS_MAX];
+} PendingFluidState;
+
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
 
@@ -131,6 +137,9 @@ typedef struct World {
   void *dropCtx;
   WorldPostTickFn postTickFn;
   void *postTickCtx;
+  PendingFluidState *pendingFluids;
+  int pendingFluidCount;
+  int pendingFluidCap;
 } World;
 
 void World_Init(World *world);
