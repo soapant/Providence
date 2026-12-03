@@ -550,8 +550,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     DrawRectangleLines(boxX, boxY, boxW, boxH,
                        screen->searchActive ? YELLOW : LIGHTGRAY);
     const char *txt = screen->search[0] ? screen->search : "search...";
-    Vector2 tpos = {(float)(boxX + 4), (float)(boxY) + 3};
-    float tsize = Ui_Scale(32);
+    Vector2 tpos = {(float)(boxX + 4), (float)(boxY) - 1};
+    float tsize = Ui_Scale(26);
     DrawTextEx(Ui_Font(), txt, tpos, tsize, 0,
                screen->search[0] ? WHITE : GRAY);
     if (screen->searchActive) {

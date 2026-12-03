@@ -122,9 +122,10 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
 static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   const int slotSize = 64, pad = 4;
   int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
-  int x = game->w - width, y = 0, gridY = pad;
+  int x = game->w - width, y = 0, gridY = pad + 28;
   int height = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad + 42 + pad + 16;
   GuiScreen_Init(screen, x, y, width, height, "Items");
+  screen->itemListScroll = game->gui.itemListScroll;
   strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
   screen->search[sizeof(screen->search) - 1] = 0;
   screen->searchActive = game->guiSearchActive;
@@ -132,7 +133,7 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   screen->searchRect =
       (Rectangle){(float)(x + pad),
                   (float)(y + gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad),
-                  (float)(width - 2 * pad), 42.0f};
+                  (float)(width - 2 * pad), 22.0f};
   char needle[64];
   int slen = 0;
   for (const char *p = screen->search; *p && slen < (int)sizeof(needle) - 1;
@@ -178,17 +179,14 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_FLUID;
     screen->itemList[screen->itemListCount++] = (ItemStack){(ItemId)i, 1};
   }
-  int maxScroll = screen->itemListCount > ITEM_LIST_COLS * ITEM_LIST_ROWS
-                      ? (screen->itemListCount -
-                         ITEM_LIST_COLS * ITEM_LIST_ROWS + ITEM_LIST_COLS - 1) /
-                            ITEM_LIST_COLS
-                      : 0;
-  if (screen->itemListScroll < 0)
-    screen->itemListScroll = 0;
-  if (screen->itemListScroll > maxScroll)
-    screen->itemListScroll = maxScroll;
-  int start = screen->itemListScroll * ITEM_LIST_COLS;
   int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+  int maxPage = screen->itemListCount > 0 ? (screen->itemListCount - 1) / visible : 0;
+  int page = screen->itemListScroll;
+  if (page < 0) page = 0;
+  if (page > maxPage) page = maxPage;
+  screen->itemListScroll = page;
+  game->gui.itemListScroll = page;
+  int start = page * visible;
   for (int v = 0; v < visible; v++) {
     int idx = start + v, r = v / ITEM_LIST_COLS, c = v % ITEM_LIST_COLS;
     ItemStack *st =
@@ -230,6 +228,16 @@ void UiInventory_Update(GameState *game) {
     slScreen = &right;
   }
 
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && hasRight) {
+    int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+    int maxPage = right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
+    Rectangle leftArrow = {(float)(right.panelX + 8), (float)(right.panelY + 4), 24, 20};
+    Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32), (float)(right.panelY + 4), 24, 20};
+    if (CheckCollisionPointRec(m, leftArrow)) game->gui.itemListScroll--;
+    else if (CheckCollisionPointRec(m, rightArrow)) game->gui.itemListScroll++;
+    if (game->gui.itemListScroll < 0) game->gui.itemListScroll = 0;
+    if (game->gui.itemListScroll > maxPage) game->gui.itemListScroll = maxPage;
+  }
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
     game->guiSearchActive =
         hasRight && CheckCollisionPointRec(m, right.searchRect);
@@ -398,8 +406,21 @@ void UiInventory_Draw(GameState *game) {
   if (hasRight)
     BuildItemListScreen(game, &right);
   GuiScreen_Draw(screen, &game->cursorStack);
-  if (hasRight)
+  if (hasRight) {
     GuiScreen_Draw(&right, NULL);
+    int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+    int maxPage = right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
+    int page = right.itemListScroll;
+    Rectangle leftArrow = {(float)(right.panelX + 8), (float)(right.panelY + 4), 24, 20};
+    Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32), (float)(right.panelY + 4), 24, 20};
+    Color lc = CheckCollisionPointRec(GetMousePosition(), leftArrow) ? YELLOW : WHITE;
+    Color rc = CheckCollisionPointRec(GetMousePosition(), rightArrow) ? YELLOW : WHITE;
+    DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x+4, leftArrow.y}, Ui_Scale(20), 0, page>0?lc:GRAY);
+    DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x+4, rightArrow.y}, Ui_Scale(20), 0, page<maxPage?rc:GRAY);
+    const char *pt = TextFormat("%d/%d", page+1, maxPage+1);
+    Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(18), 0);
+    DrawTextEx(Ui_Font(), pt, (Vector2){right.panelX + (right.panelW-ts.x)/2, right.panelY + 5}, Ui_Scale(18), 0, WHITE);
+  }
   if (screen->slotCount > 0 && !game->guiOpen) {
     for (int i = 0; i < screen->slotCount; i++) {
       GuiSlot *cs = &screen->slots[i];
