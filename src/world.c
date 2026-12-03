@@ -324,7 +324,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
     }
   }
 
-  Chunk **far = malloc(sizeof(Chunk *) *
+  Chunk **farChunks = malloc(sizeof(Chunk *) *
                        (size_t)(world->capacity > 0 ? world->capacity : 1));
   int farCount = 0;
   for (int i = 0; i < world->capacity; i++) {
@@ -332,11 +332,11 @@ static void RescanAround(World *world, int pcx, int pcz) {
     if (c == NULL)
       continue;
     if (ChebyshevDistance(c->chunkX, c->chunkZ, pcx, pcz) > rd + 1) {
-      far[farCount++] = c;
+      farChunks[farCount++] = c;
     }
   }
   for (int i = 0; i < farCount; i++) {
-    Chunk *c = far[i];
+    Chunk *c = farChunks[i];
     if (c->meshing)
       continue;
     int idx = ChunkMap_FindIndex(world, c->chunkX, c->chunkZ);
@@ -356,7 +356,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
     }
     free(c);
   }
-  free(far);
+  free(farChunks);
   WORLD_UNLOCK(world);
 }
 

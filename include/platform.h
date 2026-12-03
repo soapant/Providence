@@ -2,6 +2,9 @@
 #include <stdbool.h>
 
 #if defined(_WIN32)
+#define WIN32_LEAN_AND_MEAN
+#define NOGDI
+#define NOUSER
 #include <windows.h>
 #else
 #include <pthread.h>
