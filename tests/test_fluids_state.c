@@ -10,12 +10,12 @@
 
 int main(void){
     InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
-    Block_InitRegistry(); Item_InitRegistry(); Recipes_Init(); Fluid_InitRegistry();
+    Block_LoadManifest("assets/blocks.json"); Block_InitRegistry(); Item_LoadManifest("assets/items.json"); Item_InitRegistry(); Recipes_Init(); Fluid_InitRegistry();
     FluidId water = Fluid_Register((FluidDef){"water"});
     assert(water != FLUID_NONE);
     World w; World_Init(&w);
     int x=1,y=-20,z=2;
-    World_SetBlock(&w,x,y,z,gBlockDirt);
+    World_SetBlock(&w,x,y,z,Block_FromName("Dirt"));
     assert(World_BlockStateEnsureFluids(&w,x,y,z,1));
     assert(World_BlockStateSetFluid(&w,x,y,z,0,FLUID_NONE,0,1000));
     assert(World_BlockStateAddFluid(&w,x,y,z,0,water,400)==400);

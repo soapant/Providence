@@ -1077,13 +1077,13 @@ static void PlaceTrees(Chunk *chunk) {
     int gz = chunk->chunkZ * CHUNK_SIZE + lz;
     int surface = SurfaceHeight(gx, gz);
 
-    if ((BlockId)chunk->blocks[lx][surface - WORLD_HEIGHT_BASE][lz] != gBlockGrass) return;
+    if ((BlockId)chunk->blocks[lx][surface - WORLD_HEIGHT_BASE][lz] != Block_FromName("Grass")) return;
 
     int base = surface + 1 - WORLD_HEIGHT_BASE;
     int height = 4 + (int)((h >> 16) % 3);
     int top = base + height - 1;
 
-    for (int k = 0; k < height; k++) TreeSet(chunk, lx, base + k, lz, gBlockOakLog, false);
+    for (int k = 0; k < height; k++) TreeSet(chunk, lx, base + k, lz, Block_FromName("Oak Log"), false);
 
     for (int dy = -2; dy <= 1; dy++) {
         int ly = top + dy;
@@ -1092,10 +1092,10 @@ static void PlaceTrees(Chunk *chunk) {
             for (int dz = -r; dz <= r; dz++) {
                 if (dx == 0 && dz == 0 && dy < 1) continue;
                 if (r == 2 && (dx == r || dx == -r) && (dz == r || dz == -r)) continue;
-                TreeSet(chunk, lx + dx, ly, lz + dz, gBlockOakLeaves, true);
+                TreeSet(chunk, lx + dx, ly, lz + dz, Block_FromName("Oak Leaves"), true);
             }
     }
-    TreeSet(chunk, lx, top + 1, lz, gBlockOakLeaves, true);
+    TreeSet(chunk, lx, top + 1, lz, Block_FromName("Oak Leaves"), true);
 }
 
 static void GenerateTerrainInto(Chunk *chunk) {
@@ -1111,16 +1111,16 @@ static void GenerateTerrainInto(Chunk *chunk) {
                 if (IsCave(gx, y, gz, surface)) continue;
 
                 BlockId id;
-                if (y == surface) id = gBlockGrass;
-                else if (y > surface - dirt) id = gBlockDirt;
-                else id = gBlockStone;
+                if (y == surface) id = Block_FromName("Grass");
+                else if (y > surface - dirt) id = Block_FromName("Dirt");
+                else id = Block_FromName("Stone");
 
-                if (id == gBlockStone) {
-                    if (Hash01(gx + 404, y + 404, gz) < 0.004f) id = gBlockDiamondOre;
-                    else if (Hash01(gx, y + 202, gz) < 0.008f) id = gBlockGoldOre;
-                    else if (Hash01(gx, y + 202, gz + 303) < 0.015f) id = gBlockIronOre;
-                    else if (Hash01(gx + 101, y, gz) < 0.020f) id = gBlockCoalOre;
-                    else if (Hash01(gx + 505, y, gz + 505) < 0.012f) id = gBlockRedstoneOre;
+                if (id == Block_FromName("Stone")) {
+                    if (Hash01(gx + 404, y + 404, gz) < 0.004f) id = Block_FromName("Diamond Ore");
+                    else if (Hash01(gx, y + 202, gz) < 0.008f) id = Block_FromName("Gold Ore");
+                    else if (Hash01(gx, y + 202, gz + 303) < 0.015f) id = Block_FromName("Iron Ore");
+                    else if (Hash01(gx + 101, y, gz) < 0.020f) id = Block_FromName("Coal Ore");
+                    else if (Hash01(gx + 505, y, gz + 505) < 0.012f) id = Block_FromName("Redstone Ore");
                 }
 
                 chunk->blocks[x][y - WORLD_HEIGHT_BASE][z] = id;

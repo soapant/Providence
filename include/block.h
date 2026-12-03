@@ -76,7 +76,6 @@ typedef struct {
 
 #define BLOCK_AIR ((BlockId)0)
 
-extern BlockId gBlockAir,gBlockGrass,gBlockDirt,gBlockStone,gBlockCobblestone,gBlockSand,gBlockOakLog,gBlockOakLeaves,gBlockPlanksOak,gBlockGlass,gBlockCraftingTable,gBlockFurnace,gBlockCoalOre,gBlockIronOre,gBlockGoldOre,gBlockDiamondOre,gBlockRedstoneOre,gBlockDrum;
 
 #define BLOCK_TEX_ALL(p) { (p), (p), (p), (p), (p), (p) }
 #define BLOCK_TEX_TB(top, side) { (top), (top), (side), (side), (side), (side) }

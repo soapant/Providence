@@ -16,8 +16,6 @@ static Texture2D atlasTexture;
 static BlockId blockCount = 0;
 static bool builtinsReady = false;
 
-BlockId gBlockAir=0,gBlockGrass=0,gBlockDirt=0,gBlockStone=0,gBlockCobblestone=0,gBlockSand=0,gBlockOakLog=0,gBlockOakLeaves=0,gBlockPlanksOak=0,gBlockGlass=0,gBlockCraftingTable=0,gBlockFurnace=0,gBlockCoalOre=0,gBlockIronOre=0,gBlockGoldOre=0,gBlockDiamondOre=0,gBlockRedstoneOre=0,gBlockDrum=0;
-
 static char *StrDupOrNull(const char *s){ return s ? strdup(s) : NULL; }
 static void CopyDefStrings(BlockDef *dst, BlockDef src){
     dst->name = StrDupOrNull(src.name);
@@ -82,27 +80,6 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
     return (*npaths)++;
 }
 
-static void SetGlobals(void) {
-    gBlockAir = Block_FromName("Air");
-    gBlockGrass = Block_FromName("Grass");
-    gBlockDirt = Block_FromName("Dirt");
-    gBlockStone = Block_FromName("Stone");
-    gBlockCobblestone = Block_FromName("Cobblestone");
-    gBlockSand = Block_FromName("Sand");
-    gBlockOakLog = Block_FromName("Oak Log");
-    gBlockOakLeaves = Block_FromName("Oak Leaves");
-    gBlockPlanksOak = Block_FromName("Oak Planks");
-    gBlockGlass = Block_FromName("Glass");
-    gBlockCraftingTable = Block_FromName("Crafting Table");
-    gBlockFurnace = Block_FromName("Furnace");
-    gBlockCoalOre = Block_FromName("Coal Ore");
-    gBlockIronOre = Block_FromName("Iron Ore");
-    gBlockGoldOre = Block_FromName("Gold Ore");
-    gBlockDiamondOre = Block_FromName("Diamond Ore");
-    gBlockRedstoneOre = Block_FromName("Redstone Ore");
-    gBlockDrum = Block_FromName("Drum");
-}
-
 void Block_InitRegistry(void) {
     EnsureBuiltins();
     memset(registry, 0, sizeof(registry));
@@ -161,7 +138,6 @@ void Block_InitRegistry(void) {
             registry[b].drop = (did != BLOCK_AIR || strcmp(dn, "Air") == 0) ? did : b;
         }
     }
-    SetGlobals();
 }
 
 BlockType *Block_GetType(BlockId id) { if (id >= blockCount) return &registry[0]; return &registry[id]; }

@@ -11,7 +11,7 @@ static void TickFn(World *w,int x,int y,int z,BlockId id,uint64_t t){ (void)w;(v
 
 int main(void){
     InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
-    Block_InitRegistry(); Item_InitRegistry(); Recipes_Init();
+    Block_LoadManifest("assets/blocks.json"); Block_InitRegistry(); Item_LoadManifest("assets/items.json"); Item_InitRegistry(); Recipes_Init();
     BlockDef def={0}; def.name="TickTest"; def.solid=true; def.tick=TickFn; def.tickInterval=0;
     BlockId id=Block_Register(def); Block_InitRegistry();
     World w; World_Init(&w);

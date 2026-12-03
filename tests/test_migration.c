@@ -15,7 +15,7 @@ static void wf(FILE *f, float v){ fwrite(&v,4,1,f); }
 
 int main(void){
     InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
-    Block_InitRegistry(); Item_InitRegistry(); Recipes_Init();
+    Block_LoadManifest("assets/blocks.json"); Block_InitRegistry(); Item_LoadManifest("assets/items.json"); Item_InitRegistry(); Recipes_Init();
     FILE *f=fopen("/tmp/pv4.save","wb");
     fwrite("RVGWSAVE",1,8,f);
     w32(f,4); w32(f,1);

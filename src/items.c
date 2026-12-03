@@ -26,40 +26,7 @@ ItemId Item_Register(ItemDef def) {
 
 typedef struct { const char *name; const char *icon; uint8_t maxStack; ItemType type; const char *blockName; float hardnessMulti; const char *tags; } ItemSeed;
 
-static const ItemSeed itemSeeds[] = {
-    { "None", NULL, 1, ITEM_TYPE_NONE, NULL, 0, NULL },
-    { "Grass", "assets/block/grass_top.png", 64, ITEM_TYPE_BLOCK, "Grass", 0, NULL },
-    { "Dirt", "assets/block/dirt.png", 64, ITEM_TYPE_BLOCK, "Dirt", 0, NULL },
-    { "Stone", "assets/block/stone.png", 64, ITEM_TYPE_BLOCK, "Stone", 0, NULL },
-    { "Sand", "assets/block/sand.png", 64, ITEM_TYPE_BLOCK, "Sand", 0, NULL },
-    { "Oak Log", "assets/block/log_oak_top.png", 64, ITEM_TYPE_BLOCK, "Oak Log", 0, "fuel" },
-    { "Oak Leaves", "assets/block/leaves_oak.png", 64, ITEM_TYPE_BLOCK, "Oak Leaves", 0, NULL },
-    { "Oak Planks", "assets/block/planks_oak.png", 64, ITEM_TYPE_BLOCK, "Oak Planks", 0, "fuel" },
-    { "Cobblestone", "assets/block/cobblestone.png", 64, ITEM_TYPE_BLOCK, "Cobblestone", 0, NULL },
-    { "Glass", "assets/block/glass.png", 64, ITEM_TYPE_BLOCK, "Glass", 0, NULL },
-    { "Furnace", "assets/block/furnace_front.png", 64, ITEM_TYPE_BLOCK, "Furnace", 0, NULL },
-    { "Drum", "assets/block/storage/drums/drum/top.png", 64, ITEM_TYPE_BLOCK, "Drum", 0, NULL },
-    { "Stick", "assets/item/stick.png", 64, ITEM_TYPE_MATERIAL, NULL, 0, "fuel" },
-    { "Wooden Pickaxe", "assets/item/wood_pickaxe.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, "fuel" },
-    { "Wooden Axe", "assets/item/wood_axe.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, "fuel" },
-    { "Wooden Shovel", "assets/item/wood_shovel.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, "fuel" },
-    { "Wooden Sword", "assets/item/wood_sword.png", 1, ITEM_TYPE_TOOL, NULL, 1.5f, "fuel" },
-    { "Wooden Hoe", "assets/item/wood_hoe.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, "fuel" },
-    { "Stone Pickaxe", "assets/item/stone_pickaxe.png", 1, ITEM_TYPE_TOOL, NULL, 4.0f, NULL },
-    { "Stone Axe", "assets/item/stone_axe.png", 1, ITEM_TYPE_TOOL, NULL, 4.0f, NULL },
-    { "Stone Shovel", "assets/item/stone_shovel.png", 1, ITEM_TYPE_TOOL, NULL, 4.0f, NULL },
-    { "Stone Sword", "assets/item/stone_sword.png", 1, ITEM_TYPE_TOOL, NULL, 2.0f, NULL },
-    { "Stone Hoe", "assets/item/stone_hoe.png", 1, ITEM_TYPE_TOOL, NULL, 4.0f, NULL },
-    { "Coal Ore", "assets/block/coal_ore.png", 64, ITEM_TYPE_BLOCK, "Coal Ore", 0, NULL },
-    { "Iron Ore", "assets/block/iron_ore.png", 64, ITEM_TYPE_BLOCK, "Iron Ore", 0, NULL },
-    { "Gold Ore", "assets/block/gold_ore.png", 64, ITEM_TYPE_BLOCK, "Gold Ore", 0, NULL },
-    { "Diamond Ore", "assets/block/diamond_ore.png", 64, ITEM_TYPE_BLOCK, "Diamond Ore", 0, NULL },
-    { "Redstone Ore", "assets/block/redstone_ore.png", 64, ITEM_TYPE_BLOCK, "Redstone Ore", 0, NULL },
-    { "Coal", "assets/item/coal.png", 64, ITEM_TYPE_MATERIAL, NULL, 0, "fuel,coal" },
-    { "Iron Ingot", "assets/item/iron_ingot.png", 64, ITEM_TYPE_MATERIAL, NULL, 0, NULL },
-    { "Gold Ingot", "assets/item/gold_ingot.png", 64, ITEM_TYPE_MATERIAL, NULL, 0, NULL },
-};
-
+/* Item seeds moved to assets/items.json manifest */
 static int FindTile(const char **paths, int *npaths, const char *p) {
     if (p == NULL) return 0;
     for (int i = 0; i < *npaths; i++) {
@@ -75,11 +42,6 @@ void Item_InitRegistry(void) {
     typedef struct { ItemDef def; const char *blockName; } ItemBuild;
     static ItemBuild all[MAX_ITEM_TYPES];
     int allCount = 0;
-    for (int i = 0; i < (int)(sizeof(itemSeeds)/sizeof(itemSeeds[0])) && allCount < MAX_ITEM_TYPES; i++) {
-        all[allCount].def = (ItemDef){ itemSeeds[i].name, itemSeeds[i].icon, itemSeeds[i].maxStack, itemSeeds[i].type, 0, itemSeeds[i].hardnessMulti, NULL, itemSeeds[i].tags };
-        all[allCount].blockName = itemSeeds[i].blockName;
-        allCount++;
-    }
     for (int i = 0; i < pendingItemCount && allCount < MAX_ITEM_TYPES; i++) {
         ItemDef d = pendingItemDefs[i];
         bool merged = false;

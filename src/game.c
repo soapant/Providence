@@ -55,10 +55,10 @@ void Game_Init(GameState *game) {
     fogLocFogEnd = GetShaderLocation(fogShader, "fogEnd");
     Vector4 fogColor = { 0.78f, 0.78f, 0.78f, 1.0f };
     SetShaderValue(fogShader, GetShaderLocation(fogShader, "fogColor"), &fogColor, SHADER_UNIFORM_VEC4);
-    Block_InitRegistry();
     Block_LoadManifest("assets/blocks.json");
-    Item_InitRegistry();
+    Block_InitRegistry();
     Item_LoadManifest("assets/items.json");
+    Item_InitRegistry();
     Recipes_Init();
     Fluid_InitRegistry();
     Fluid_LoadManifest("assets/fluids.json");
