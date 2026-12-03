@@ -67,7 +67,7 @@ int main(void) {
 
   ItemStack grid[9] = {0};
   grid[4] = (ItemStack){plank, 1};
-  grid[7] = (ItemStack){plank, 1}; // offset
+  grid[7] = (ItemStack){plank, 1}; 
   const Recipe *m = Recipes_Match("crafting_table", grid, 9);
   assert(m != NULL);
   Recipes_Consume(m, grid, 9);

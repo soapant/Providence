@@ -70,7 +70,7 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
   return screen->slotCount++;
 }
 
-static ItemStack GuiSlotRead(GuiSlot *slot) {
+ItemStack Gui_GetSlotStack(GuiSlot *slot) {
   if (slot == NULL)
     return (ItemStack){0, 0};
   if (slot->worldBound && slot->world != NULL) {
@@ -120,7 +120,7 @@ int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
     sl->wslot = slotIdx;
     sl->worldBound = true;
     sl->stack = &sl->worldCache;
-    GuiSlotRead(sl);
+    Gui_GetSlotStack(sl);
   }
   return idx;
 }
@@ -188,7 +188,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
     return;
   }
 
-  ItemStack slotStackVal = GuiSlotRead(slot);
+  ItemStack slotStackVal = Gui_GetSlotStack(slot);
   ItemStack *slotStack = &slotStackVal;
   if (slot->flags & GUI_SLOT_FLAG_GHOST)
     slotStack = (slot->ghost.count > 0) ? &slot->ghost : &slotStackVal;
@@ -311,7 +311,7 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
       continue;
     if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag))
       continue;
-    ItemStack dst = GuiSlotRead(d);
+    ItemStack dst = Gui_GetSlotStack(d);
     if (dst.count > 0 && dst.id == src->id && dst.count < maxs) {
       int move = maxs - dst.count < src->count ? maxs - dst.count : src->count;
       dst.count = (uint8_t)(dst.count + move);
@@ -331,7 +331,7 @@ void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
       continue;
     if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag))
       continue;
-    ItemStack dst = GuiSlotRead(d);
+    ItemStack dst = Gui_GetSlotStack(d);
     if (dst.count == 0) {
       dst.id = src->id;
       dst.count = src->count;
@@ -422,7 +422,7 @@ static RenderTexture2D ItemPreview(BlockId bid) {
   cam.fovy = 35.0f;
   cam.projection = CAMERA_PERSPECTIVE;
   BeginMode3D(cam);
-  // show front face (+Z in block model, tex face 4) toward camera
+  
   DrawModelEx(Drop_GetCubeModel(bid), (Vector3){0, 0, 0}, (Vector3){0, 1, 0},
               45.0f, (Vector3){1, 1, 1}, WHITE);
   EndMode3D();
@@ -462,7 +462,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                                                  : (Color){40, 40, 40, 200};
     DrawRectangle(x, y, w, h, bg);
     DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
-    ItemStack drawStack = GuiSlotRead(s);
+    ItemStack drawStack = Gui_GetSlotStack(s);
     ItemStack *draw = &drawStack;
     bool ghostDraw = false;
     if ((draw == NULL || draw->count == 0) &&
@@ -509,7 +509,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
   }
   ItemStack hotStack =
-      hotSlot != NULL ? GuiSlotRead(hotSlot) : (ItemStack){0, 0};
+      hotSlot != NULL ? Gui_GetSlotStack(hotSlot) : (ItemStack){0, 0};
   if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
     const char *tags = "";

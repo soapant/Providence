@@ -39,8 +39,8 @@ int main(void) {
   World_ScheduleTickFor(&w, 0, -30, 0, id, 1);
   World_Tick(&w);
   World_Tick(&w);
-  assert(gN == 1); // tick fired once; no implicit reschedule/remesh contract
-                   // tested indirectly
+  assert(gN == 1); 
+                   
   World_Unload(&w);
   CloseWindow();
   printf("ok\n");

@@ -148,6 +148,9 @@ void Machines_Init(void) {
   CopyMachineName(crafting.name, sizeof(crafting.name), "Crafting Table");
   crafting.inputSlots = 9;
   crafting.outputSlots = 1;
+  crafting.slotCount = 10;
+  for(int i=0;i<9;i++) crafting.slots[i].role=MACHINE_SLOT_INPUT;
+  crafting.slots[9].role=MACHINE_SLOT_OUTPUT; crafting.slots[9].takeOnly=true;
   Machine_Register(crafting);
 }
 
@@ -477,4 +480,24 @@ const ItemStack *Recipe_Output(const Recipe *recipe) {
     if (recipe->outputs[i].count > 0)
       return &recipe->outputs[i];
   return &empty;
+}
+
+int Recipes_FindByOutput(ItemId id, int *outIndices, int max) {
+  int n=0;
+  for (int i=0;i<recipeCount && n<max;i++) {
+    for (int o=0;o<RECIPE_MAX_OUTPUTS;o++) {
+      if (recipes[i].outputs[o].id==id && recipes[i].outputs[o].count>0) { outIndices[n++]=i; break; }
+    }
+  }
+  return n;
+}
+
+int Recipes_FindByInput(ItemId id, int *outIndices, int max) {
+  int n=0;
+  for (int i=0;i<recipeCount && n<max;i++) {
+    for (int o=0;o<RECIPE_MAX_INPUTS;o++) {
+      if (recipes[i].inputs[o].id==id && recipes[i].inputs[o].count>0) { outIndices[n++]=i; break; }
+    }
+  }
+  return n;
 }

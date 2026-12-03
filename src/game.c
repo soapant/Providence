@@ -84,6 +84,10 @@ void Game_Init(GameState *game) {
   game->dragCount = 0;
   memset(game->dragStacks, 0, sizeof(game->dragStacks));
   game->dragOrigin = NULL;
+  game->recipeOpen = false;
+  game->recipeItem = 0;
+  game->recipeIndex = 0;
+  game->recipeMode = 0;
   game->placeCooldown = 0.0f;
   Ui_InitFont();
   World_Init(&game->world);
@@ -106,13 +110,18 @@ void Game_Init(GameState *game) {
 
 void Game_Update(GameState *game) {
   if (IsKeyPressed(KEY_E) && !(game->invOpen && game->guiSearchActive)) {
-    game->invOpen = !game->invOpen;
-    if (game->invOpen) {
-      EnableCursor();
+    if (game->invOpen && game->recipeOpen) {
+      game->recipeOpen = false;
     } else {
-      DisableCursor();
-      game->guiOpen = false;
-      game->guiSearchActive = false;
+      game->invOpen = !game->invOpen;
+      if (game->invOpen) {
+        EnableCursor();
+      } else {
+        DisableCursor();
+        game->guiOpen = false;
+        game->guiSearchActive = false;
+        game->recipeOpen = false;
+      }
     }
   }
 
@@ -318,12 +327,12 @@ void Game_Update(GameState *game) {
         World_GetBlock(&game->world, px, py, pz) == 0 &&
         !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
       World_SetBlock(&game->world, px, py, pz, it->blockId);
-      // facing: front faces the player (opposite of camera horizontal dir)
+      
       Vector3 fwd = Vector3Subtract(game->player.camera.target,
                                     game->player.camera.position);
       fwd.y = 0;
       int facing = 0;
-      // 0:+X, 1:+Z, 2:-X, 3:-Z; front faces player (opposite camera forward)
+      
       if (fabsf(fwd.x) > fabsf(fwd.z))
         facing = (fwd.x > 0) ? 2 : 0;
       else

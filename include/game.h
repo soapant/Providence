@@ -45,6 +45,10 @@ typedef struct GameState {
   int dragCount;
   ItemStack *dragStacks[128];
   ItemStack *dragOrigin;
+  bool recipeOpen;
+  ItemId recipeItem;
+  int recipeIndex;
+  int recipeMode; 
 } GameState;
 
 void Game_Init(GameState *game);

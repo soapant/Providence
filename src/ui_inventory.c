@@ -203,6 +203,85 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   }
 }
 
+
+#define RECIPE_VIEW_MAX 128
+static int RecipeView_Indices(GameState *game, int *out, int max) {
+  if (game->recipeItem == ITEM_NONE) return 0;
+  return game->recipeMode == 0 ? Recipes_FindByOutput(game->recipeItem, out, max)
+                               : Recipes_FindByInput(game->recipeItem, out, max);
+}
+
+static void RecipeView_Open(GameState *game, ItemId id, int mode) {
+  game->recipeOpen = true;
+  game->recipeItem = id;
+  game->recipeMode = mode;
+  game->recipeIndex = 0;
+}
+
+static void RecipeView_Draw(GameState *game, int w, int h) {
+  if (!game->recipeOpen || game->recipeItem == ITEM_NONE) return;
+  int indices[RECIPE_VIEW_MAX];
+  int count = RecipeView_Indices(game, indices, RECIPE_VIEW_MAX);
+  if (count <= 0) { game->recipeOpen = false; return; }
+  if (game->recipeIndex < 0) game->recipeIndex = 0;
+  if (game->recipeIndex >= count) game->recipeIndex = count - 1;
+  const Recipe *r = Recipes_Get(indices[game->recipeIndex]);
+  if (!r) return;
+
+  DrawRectangle(0,0,w,h,(Color){0,0,0,120});
+  const MachineDef *m = Machine_Find(r->machine);
+  GuiScreen preview={0};
+  ItemStack slots[MAX_MACHINE_SLOTS] = {0};
+  bool built=false;
+  if (m && m->buildRecipeGui) { m->buildRecipeGui(&preview, game, r, slots, m->slotCount > 0 ? m->slotCount : MAX_MACHINE_SLOTS); built=true; }
+  if (!built && strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE)==0) {
+    const int slotSize=64,pad=4;
+    int mainW=9*(slotSize+pad)+pad, panelW=mainW+pad*2;
+    int panelX=(w-panelW)/2, panelY=(h-panelW)/2;
+    int panelH=4*(slotSize+pad)+3*(slotSize+pad)+pad*2+60;
+    int craftGroupW=3*(slotSize+pad)+slotSize;
+    int craftX=panelX+(panelW-craftGroupW)/2+30, craftY=panelY+pad+20;
+    int mainX=panelX+pad, mainY=craftY+3*(slotSize+pad)+32;
+    GuiScreen_Init(&preview,panelX,panelY,panelW,panelH,"Crafting");
+    for(int i=0;i<9;i++) slots[i]=r->inputs[i];
+    slots[9]=*Recipe_Output(r);
+    for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(slotSize+pad)),(float)(craftY+yy*(slotSize+pad)),(float)slotSize,(float)slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
+    int outX=craftX+3*(slotSize+pad)+30, outY=craftY+(3*slotSize+2*pad)/2-slotSize/2;
+    Gui_AddSlotEx(&preview,(Rectangle){(float)outX,(float)outY,(float)slotSize,(float)slotSize}, &slots[9], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 9, NULL);
+    Gui_AppendInventory(&preview, game->mainInv, 36, mainX, mainY, slotSize, pad);
+    built=true;
+  }
+  if (!built) {
+    int pw=760,ph=420,px=(w-pw)/2,py=(h-ph)/2;
+    GuiScreen_Init(&preview,px,py,pw,ph,r->machine);
+  }
+
+  
+  int tabY = preview.panelY - 36;
+  int tabX = preview.panelX + 12;
+  for (int i=0;i<count;i++) {
+    const Recipe *rr = Recipes_Get(indices[i]);
+    const char *mn = rr ? rr->machine : "?";
+    int tw = MeasureTextEx(Ui_Font(), mn, Ui_Scale(16), 0).x + 16;
+    Rectangle tr = {(float)tabX, (float)tabY, (float)tw, 28};
+    bool sel = i == game->recipeIndex;
+    DrawRectangleRec(tr, sel ? (Color){90,90,90,255} : (Color){45,45,45,255});
+    DrawRectangleLinesEx(tr, 1, sel ? YELLOW : GRAY);
+    DrawTextEx(Ui_Font(), mn, (Vector2){tr.x+8, tr.y+5}, Ui_Scale(16), 0, WHITE);
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(GetMousePosition(), tr)) game->recipeIndex = i;
+    tabX += tw + 6;
+  }
+  const char *mname = (m && m->name[0]) ? m->name : r->machine;
+  ItemId machineItem = Item_FromName(mname);
+  DrawTextEx(Ui_Font(), mname, (Vector2){(float)preview.panelX+12,(float)tabY-24}, Ui_Scale(18),0,WHITE);
+  Rectangle mrect = {(float)preview.panelX+12,(float)tabY-2,48,48};
+  DrawRectangleRec(mrect,(Color){40,40,40,220}); DrawRectangleLinesEx(mrect,2,YELLOW);
+  if (machineItem != ITEM_NONE) { ItemStack mst={machineItem,1}; DrawStackIcon(&mst,mrect.x+4,mrect.y+4,40); }
+
+  GuiScreen_Draw(&preview, NULL);
+  GuiScreen_Free(&preview);
+  DrawTextEx(Ui_Font(),"R: recipe  U: uses  ESC: close",(Vector2){12,(float)(h-28)},Ui_Scale(14),0,GRAY);
+}
 void UiInventory_Update(GameState *game) {
   if (!game->invOpen)
     return;
@@ -383,9 +462,23 @@ void UiInventory_Update(GameState *game) {
   }
   if (IsKeyPressed(KEY_TAB))
     game->guiSearchActive = !game->guiSearchActive;
+  if (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U)) {
+    int mode = IsKeyPressed(KEY_U) ? 1 : 0;
+    ItemId rid = ITEM_NONE;
+    if (game->recipeOpen && game->recipeItem != ITEM_NONE) rid = game->recipeItem;
+    if (sl != NULL) {
+      if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
+        if (sl->index >= 0 && sl->index < slScreen->itemListCount) rid = slScreen->itemList[sl->index].id;
+      } else {
+        ItemStack st = Gui_GetSlotStack(sl);
+        if (st.count > 0) rid = st.id;
+      }
+    }
+    if (rid != ITEM_NONE) RecipeView_Open(game, rid, mode);
+  }
   if (IsKeyPressed(KEY_ESCAPE)) {
-    game->invOpen = false;
-    DisableCursor();
+    if (game->recipeOpen) game->recipeOpen = false;
+    else { game->invOpen = false; DisableCursor(); }
   }
 }
 
@@ -405,7 +498,8 @@ void UiInventory_Draw(GameState *game) {
   bool hasRight = screen->showItemList;
   if (hasRight)
     BuildItemListScreen(game, &right);
-  GuiScreen_Draw(screen, &game->cursorStack);
+  if (!game->recipeOpen)
+    GuiScreen_Draw(screen, &game->cursorStack);
   if (hasRight) {
     GuiScreen_Draw(&right, NULL);
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
@@ -421,7 +515,7 @@ void UiInventory_Draw(GameState *game) {
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(18), 0);
     DrawTextEx(Ui_Font(), pt, (Vector2){right.panelX + (right.panelW-ts.x)/2, right.panelY + 5}, Ui_Scale(18), 0, WHITE);
   }
-  if (screen->slotCount > 0 && !game->guiOpen) {
+  if (!game->recipeOpen && screen->slotCount > 0 && !game->guiOpen) {
     for (int i = 0; i < screen->slotCount; i++) {
       GuiSlot *cs = &screen->slots[i];
       if ((cs->flags & GUI_SLOT_FLAG_GHOST) &&
@@ -432,6 +526,8 @@ void UiInventory_Draw(GameState *game) {
             Ui_Scale(22), 0, WHITE);
     }
   }
+  if (game->recipeOpen)
+    RecipeView_Draw(game, game->w, game->h);
   if (!game->guiOpen)
     GuiScreen_Free(&tmp);
   if (hasRight)

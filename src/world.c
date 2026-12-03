@@ -1205,7 +1205,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
           if (bst != NULL)
             facing = BlockState_GetInt(bst, "facing", 0) & 3;
         }
-        // facing: 0=front tex faces +X, 1=+Z, 2=-X, 3=-Z. table[world L,R,F,B]
+        
         static const int faceRot[4][4] = {
             {2, 3, 4, 5}, {4, 5, 3, 2}, {3, 2, 5, 4}, {5, 4, 2, 3}};
         int tfLeft = faceRot[facing][0], tfRight = faceRot[facing][1],
@@ -2264,10 +2264,10 @@ static void ChunkTickableUpdate(Chunk *c, int lx, int iy, int lz, BlockId oldId,
 }
 
 typedef struct {
-  int nx, ny, nz; // neighbor cell that is being notified
-  int sx, sy, sz; // source cell that changed
-  BlockId nid;    // neighbor block type
-  BlockId srcid;  // source block type after change
+  int nx, ny, nz; 
+  int sx, sy, sz; 
+  BlockId nid;    
+  BlockId srcid;  
   BlockNeighborFn fn;
 } NeighborNotify;
 

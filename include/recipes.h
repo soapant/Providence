@@ -6,6 +6,8 @@
 
 struct World;
 struct BlockState;
+struct GameState;
+struct GuiScreen;
 
 #define MAX_RECIPES 256
 #define RECIPE_MACHINE_NAME_MAX 32
@@ -44,6 +46,7 @@ typedef struct MachineSlot {
   bool takeOnly;
 } MachineSlot;
 
+typedef void (*MachineBuildRecipeGuiFn)(struct GuiScreen *scr, struct GameState *game, const Recipe *r, ItemStack *slots, int slotCount);
 typedef struct MachineDef {
   char id[RECIPE_MACHINE_NAME_MAX];
   char name[RECIPE_MACHINE_NAME_MAX];
@@ -51,6 +54,7 @@ typedef struct MachineDef {
   int outputSlots;
   int slotCount;
   MachineSlot slots[MAX_MACHINE_SLOTS];
+  MachineBuildRecipeGuiFn buildRecipeGui;
 } MachineDef;
 
 void Recipes_Init(void);
@@ -70,6 +74,8 @@ const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots,
                           int slotCount);
 const ItemStack *Recipe_Output(const Recipe *recipe);
+int Recipes_FindByOutput(ItemId id, int *outIndices, int max);
+int Recipes_FindByInput(ItemId id, int *outIndices, int max);
 
 void Machines_Init(void);
 bool Machine_Register(MachineDef def);
