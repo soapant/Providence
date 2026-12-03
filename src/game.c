@@ -90,7 +90,8 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
     int panelX = (game->w - panelW) / 2;
     int panelY = (game->h - panelW) / 2;
     int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
-    int craftX = panelX + pad;
+    int craftGroupW = 3 * (slotSize + pad) + slotSize;
+    int craftX = panelX + (panelW - craftGroupW) / 2 + 30;
     int craftY = panelY + pad + 20;
     int mainX = panelX + pad;
     int mainY = craftY + 3 * (slotSize + pad) + 32;
@@ -368,7 +369,7 @@ void Game_Update(GameState *game) {
                     if (len < (int)sizeof(game->guiSearch) - 1) { game->guiSearch[len] = (char)ch; game->guiSearch[len+1] = 0; }
                 }
             }
-            if (IsKeyPressedRepeat(KEY_BACKSPACE)) {
+            if (IsKeyPressed(KEY_BACKSPACE) || IsKeyPressedRepeat(KEY_BACKSPACE)) {
                 int len = (int)strlen(game->guiSearch);
                 if (len > 0) game->guiSearch[len-1] = 0;
             }
