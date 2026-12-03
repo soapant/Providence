@@ -148,3 +148,4 @@ bool BlockState_SetString(BlockState *state, const char *key, const char *value)
 bool BlockState_Clear(BlockState *state, const char *key);
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint);
 void World_Remesh(World *world, int x, int y, int z);
+void World_MarkDirty(World *world, int x, int y, int z);

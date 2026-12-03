@@ -165,8 +165,8 @@ int main(int argc, char **argv) {
             nob_cmd_append(&cmd, "-pthread");
 #endif
             nob_cmd_append(&cmd, "-o", bin, src);
-            bool is_save = strstr(src, "test_save") != NULL;
-            if (is_save) {
+            bool link_game = strstr(src, "test_save") != NULL || strstr(src, "test_migration") != NULL || strstr(src, "test_machine_tick") != NULL;
+            if (link_game) {
                 for (size_t j = 0; j < objs.count; j++) {
                     const char *o = objs.items[j];
                     if (strstr(o, "/main.c.o") != NULL || strstr(o, "\\main.c.o") != NULL) continue;

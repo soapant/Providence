@@ -1369,6 +1369,10 @@ void World_Remesh(World *world, int x, int y, int z) {
     WORLD_UNLOCK(world);
 }
 
+void World_MarkDirty(World *world, int x, int y, int z) {
+    World_Remesh(world, x, y, z);
+}
+
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint) {
     if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) return;
     WORLD_LOCK(world);
@@ -1744,7 +1748,6 @@ void World_Tick(World *world) {
         if (fn == NULL) continue;
 
         fn(world, t.x, t.y, t.z, (BlockId)t.type, now);
-        World_Remesh(world, t.x, t.y, t.z);
 
         if (interval > 0) {
             WORLD_LOCK(world);
