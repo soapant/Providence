@@ -65,6 +65,7 @@ void Game_Init(GameState *game) {
     memset(game->craftInv, 0, sizeof(game->craftInv));
     memset(&game->cursorStack, 0, sizeof(game->cursorStack));
     memset(game->drops, 0, sizeof(game->drops));
+    game->dragBtn = 0; game->dragCount = 0; memset(game->dragStacks, 0, sizeof(game->dragStacks)); game->dragOrigin = NULL;
     Ui_InitFont();
     World_Init(&game->world);
     game->world.dropFn = GameSpawnDrop;
@@ -324,11 +325,18 @@ void Game_Update(GameState *game) {
         }
 
         bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+        bool leftHeld = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
+        bool rightHeld = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
+        bool leftPressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+        bool rightPressed = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
+
+        if (game->dragBtn == 2 && !rightHeld) { game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL; }
+        if (game->dragBtn == 3 && !leftHeld) { game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL; }
 
         if (sl != NULL) {
             if (sl->bind == GUI_SLOT_CRAFT_OUTPUT) {
                 const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
-                if (r != NULL && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+                if (r != NULL && leftPressed) {
                     const ItemStack *res = Recipe_Output(r);
                     if (shift) {
                         while ((r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9)) != NULL) {
@@ -347,13 +355,36 @@ void Game_Update(GameState *game) {
                         }
                     }
                 }
-            } else if (shift && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && sl->bind != GUI_SLOT_ITEM_LIST && sl->stack != NULL && sl->stack->count > 0) {
-                QuickMove(game, sl, screen);
+            } else if (shift && leftHeld && sl->bind != GUI_SLOT_ITEM_LIST && sl->stack != NULL && sl->stack->count > 0) {
+                bool seen = false;
+                for (int di = 0; di < game->dragCount; di++) if (game->dragStacks[di] == sl->stack) { seen = true; break; }
+                if (!seen && game->dragCount < 128) {
+                    game->dragStacks[game->dragCount++] = sl->stack;
+                    game->dragBtn = 3;
+                    QuickMove(game, sl, screen);
+                }
+            } else if (game->dragBtn == 2 && rightHeld && !rightPressed) {
+                if (sl->stack != NULL && !sl->takeOnly && sl->bind != GUI_SLOT_ITEM_LIST && sl->bind != GUI_SLOT_CRAFT_OUTPUT && game->cursorStack.count > 0) {
+                    int _maxs = Item_Get(game->cursorStack.id)->maxStack;
+                    if ((sl->stack->count == 0 || sl->stack->id == game->cursorStack.id) && sl->stack->count < _maxs) {
+                        bool _seen = false;
+                        for (int _di = 0; _di < game->dragCount; _di++) if (game->dragStacks[_di] == sl->stack) { _seen = true; break; }
+                        if (!_seen && game->dragCount < 128) {
+                            if (sl->stack->count == 0) sl->stack->id = game->cursorStack.id;
+                            sl->stack->count++; game->cursorStack.count--;
+                            if (game->cursorStack.count == 0) game->cursorStack.id = ITEM_NONE;
+                            game->dragStacks[game->dragCount++] = sl->stack;
+                        }
+                    }
+                }
             } else if (sl->stack != NULL || sl->bind == GUI_SLOT_ITEM_LIST) {
-                if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+                if (leftPressed) {
                     GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen);
-                } else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && !sl->takeOnly) {
+                    game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL;
+                } else if (rightPressed && !sl->takeOnly) {
                     GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
+                    if (game->cursorStack.count > 0) { game->dragBtn = 2; game->dragCount = 0; game->dragOrigin = NULL; }
+                    else { game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL; }
                 }
             }
         }
