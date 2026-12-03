@@ -361,7 +361,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 7
+#define SAVE_VERSION 8
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 
 typedef struct SaveSectionDef {
@@ -493,7 +493,9 @@ static bool WriteStack(FILE *f, const ItemStack *s) {
   const char *name =
       (s != NULL && s->id != ITEM_NONE) ? Item_Get(s->id)->name : "";
   uint8_t count = (s != NULL) ? s->count : 0;
-  return WriteStr(f, name) && fwrite(&count, 1, 1, f) == 1;
+  const char *fname = (s && s->fluidId!=0) ? Fluid_Get(s->fluidId)->name : "";
+  uint32_t famt = s ? s->fluidAmount : 0;
+  return WriteStr(f, name) && fwrite(&count, 1, 1, f) == 1 && WriteStr(f, fname) && fwrite(&famt,4,1,f)==1;
 }
 
 static bool ReadStackV4(const unsigned char **pp, const unsigned char *end,
@@ -509,7 +511,21 @@ static bool ReadStackV4(const unsigned char **pp, const unsigned char *end,
   p += 1;
   s->id = id;
   s->count = count;
+  s->fluidId = 0;
+  s->fluidAmount = 0;
   *pp = p;
+  return true;
+}
+
+static bool ReadStackV7(const unsigned char **pp, const unsigned char *end,
+                       ItemStack *s) {
+  char name[64];
+  if (!ReadStr(pp, end, name, sizeof(name))) return false;
+  if ((size_t)(end - *pp) < 1) return false;
+  uint8_t count = **pp; (*pp)++;
+  s->id = name[0] ? Item_FromName(name) : ITEM_NONE;
+  s->count = (s->id == ITEM_NONE) ? 0 : count;
+  s->fluidId = 0; s->fluidAmount = 0;
   return true;
 }
 
@@ -522,8 +538,15 @@ static bool ReadStack(const unsigned char **pp, const unsigned char *end,
     return false;
   uint8_t count = **pp;
   (*pp)++;
+  char fname[64] = {0};
+  uint32_t famt = 0;
+  if (!ReadStr(pp, end, fname, sizeof(fname))) return false;
+  if ((size_t)(end - *pp) < 4) return false;
+  memcpy(&famt, *pp, 4); (*pp)+=4;
   s->id = name[0] ? Item_FromName(name) : ITEM_NONE;
   s->count = (s->id == ITEM_NONE) ? 0 : count;
+  s->fluidId = (fname[0] && s->id!=ITEM_NONE) ? Fluid_FromName(fname) : 0;
+  s->fluidAmount = (s->fluidId!=0) ? famt : 0;
   return true;
 }
 
@@ -568,7 +591,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
     ok = ok && WriteStack(f, &mainInv[i]);
   for (int i = 0; ok && i < craftInvCount; i++)
     ok = ok && WriteStack(f, &craftInv[i]);
-  ItemStack emptyCursor = {0, 0};
+  ItemStack emptyCursor = {0};
   ok = ok && WriteStack(f, cursor != NULL ? cursor : &emptyCursor);
   ok = ok && fwrite(&hs, 4, 1, f) == 1;
 
@@ -733,7 +756,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
     memcpy(&editCount, p, 4);
     p += 4;
   }
-  ok = ok && version >= 1 && version <= 7;
+  ok = ok && version >= 1 && version <= 8;
   if (version <= 4)
     ok = ok && (size_t)(end - p) >=
                    (size_t)editCount * SAVE_RECORD_SIZE_V4 + SAVE_PLAYER_SIZE;
@@ -812,7 +835,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
       ok = false;
 
     bool (*readS)(const unsigned char **, const unsigned char *, ItemStack *) =
-        (version >= 5) ? ReadStack : ReadStackV4;
+        (version >= 8) ? ReadStack : (version >= 5 ? ReadStackV7 : ReadStackV4);
     int readMain = mic < mainInvCount ? mic : mainInvCount;
     for (int i = 0; ok && i < mic; i++) {
       ItemStack tmp;
@@ -1730,7 +1753,7 @@ bool World_BlockStateEnsureSlots(World *world, int x, int y, int z, int count) {
 bool World_BlockStateGetSlot(World *world, int x, int y, int z, int slot,
                              ItemStack *out) {
   if (out != NULL)
-    *out = (ItemStack){0, 0};
+    *out = (ItemStack){0};
   WORLD_LOCK(world);
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   bool ok = false;

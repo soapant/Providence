@@ -26,6 +26,7 @@ typedef struct {
   const char *tooltip;
   Texture2D texture;
   bool hasTexture;
+  Color color;
 } Fluid;
 
 enum { FLUID_NONE = 0, FLUID_COUNT };

@@ -45,13 +45,42 @@ void Fluid_UnloadRegistry(void) {
   fluidCount = FLUID_COUNT;
 }
 
+static Color FluidColorFromTexture(const char *path) {
+  if (!path) return (Color){255,255,255,255};
+  Image img = LoadImage(path);
+  if (img.data == NULL) return (Color){255,255,255,255};
+  ImageFormat(&img, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+  unsigned char *px = (unsigned char*)img.data;
+  int n = img.width * img.height;
+  double bestScore = -1.0;
+  int br=255,bg=255,bb=255;
+  long ar=0,ag=0,ab=0,ac=0;
+  for (int i=0;i<n;i++) {
+    unsigned char r=px[i*4], g=px[i*4+1], b=px[i*4+2], a=px[i*4+3];
+    if (a < 16) continue;
+    ar+=r; ag+=g; ab+=b; ac++;
+    int mx = r>g?(r>b?r:b):(g>b?g:b);
+    int mn = r<g?(r<b?r:b):(g<b?g:b);
+    double sat = mx==0 ? 0.0 : (double)(mx-mn)/(double)mx;
+    double lum = (0.2126*r + 0.7152*g + 0.0722*b)/255.0;
+    double score = sat*0.75 + lum*0.25;
+    if (score > bestScore) { bestScore = score; br=r; bg=g; bb=b; }
+  }
+  UnloadImage(img);
+  if (ac > 0 && bestScore < 0.05) { br=(int)(ar/ac); bg=(int)(ag/ac); bb=(int)(ab/ac); }
+  if (br<30 && bg<30 && bb<30 && ac>0) { br=(int)(ar/ac); bg=(int)(ag/ac); bb=(int)(ab/ac); }
+  return (Color){(unsigned char)br,(unsigned char)bg,(unsigned char)bb,255};
+}
+
 static void ApplyDefToRegistry(FluidId id, FluidDef def) {
   if (id >= MAX_FLUID_TYPES)
     return;
   registry[id].name = def.name;
   registry[id].displayName = def.displayName ? def.displayName : def.name;
   registry[id].tooltip = def.tooltip;
+  registry[id].color = (Color){255,255,255,255};
   if (def.texture != NULL) {
+    registry[id].color = FluidColorFromTexture(def.texture);
     registry[id].texture = LoadTexture(def.texture);
     registry[id].hasTexture = registry[id].texture.id != 0;
   }
@@ -66,6 +95,7 @@ void Fluid_InitRegistry(void) {
   registry[FLUID_NONE].name = "none";
   registry[FLUID_NONE].displayName = "None";
   registry[FLUID_NONE].tooltip = NULL;
+  registry[FLUID_NONE].color = (Color){255,255,255,255};
   fluidCount = FLUID_COUNT;
   for (int i = 0; i < pendingCount; i++) {
     FluidId id = pendingIds[i];
@@ -104,7 +134,9 @@ FluidId Fluid_Register(FluidDef def) {
   registry[id].name = owned.name;
   registry[id].displayName = owned.displayName;
   registry[id].tooltip = owned.tooltip;
+  registry[id].color = (Color){255,255,255,255};
   if (owned.texture != NULL) {
+    registry[id].color = FluidColorFromTexture(owned.texture);
     registry[id].texture = LoadTexture(owned.texture);
     registry[id].hasTexture = registry[id].texture.id != 0;
   }

@@ -250,6 +250,16 @@
       "maxStack": 64,
       "block": "Crafting Table",
       "displayName": "Crafting Table"
+    },
+    {
+      "name": "Fluid Cell",
+      "icon": "assets/item/fluid_cell.png",
+      "maxStack": 1,
+      "displayName": "Fluid Cell",
+      "overlayIcon": "assets/item/fluid_cell_overlay.png",
+      "fluidCapacity": 1000,
+      "tags": "fluid_container",
+      "tooltip": "Holds fluids"
     }
   ]
 }

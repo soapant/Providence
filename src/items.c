@@ -13,16 +13,20 @@ static Texture2D atlasTexture;
 static ItemId itemCount = 0;
 static ItemDef pendingItemDefs[MAX_ITEM_TYPES];
 static int pendingItemCount = 0;
+static char *itemOwnedStrings[MAX_ITEM_TYPES * 4];
+static int itemOwnedStringCount = 0;
+static char *ItemOwnStr(const char *s){ if(!s) return NULL; char *d=strdup(s); if(d && itemOwnedStringCount < MAX_ITEM_TYPES*4) itemOwnedStrings[itemOwnedStringCount++]=d; return d; }
 
 ItemId Item_Register(ItemDef def) {
   if (pendingItemCount >= MAX_ITEM_TYPES)
     return ITEM_NONE;
   ItemDef copy = def;
-  copy.name = def.name ? strdup(def.name) : NULL;
-  copy.displayName = def.displayName ? strdup(def.displayName) : copy.name;
-  copy.icon = def.icon ? strdup(def.icon) : NULL;
-  copy.tags = def.tags ? strdup(def.tags) : NULL;
-  copy.tooltip = def.tooltip ? strdup(def.tooltip) : NULL;
+  copy.name = ItemOwnStr(def.name);
+  copy.displayName = def.displayName ? ItemOwnStr(def.displayName) : copy.name;
+  copy.icon = ItemOwnStr(def.icon);
+  copy.overlayIcon = ItemOwnStr(def.overlayIcon);
+  copy.tags = ItemOwnStr(def.tags);
+  copy.tooltip = ItemOwnStr(def.tooltip);
   pendingItemDefs[pendingItemCount++] = copy;
   return ITEM_NONE;
 }
@@ -50,6 +54,9 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
 
 void Item_InitRegistry(void) {
   memset(registry, 0, sizeof(registry));
+  registry[0].name = "none";
+  registry[0].displayName = "None";
+  registry[0].maxStack = 0;
 
   typedef struct {
     ItemDef def;
@@ -63,7 +70,13 @@ void Item_InitRegistry(void) {
     bool merged = false;
     for (int j = 0; j < allCount; j++) {
       if (all[j].def.name && d.name && strcmp(all[j].def.name, d.name) == 0) {
+        ItemUseFn prevUse = all[j].def.onUse;
+        uint32_t prevCap = all[j].def.fluidCapacity;
+        const char *prevOverlay = all[j].def.overlayIcon;
         all[j].def = d;
+        if (all[j].def.onUse == NULL) all[j].def.onUse = prevUse;
+        if (all[j].def.fluidCapacity == 0) all[j].def.fluidCapacity = prevCap;
+        if (all[j].def.overlayIcon == NULL) all[j].def.overlayIcon = prevOverlay;
         all[j].blockName = NULL;
         merged = true;
         break;
@@ -76,11 +89,14 @@ void Item_InitRegistry(void) {
     }
   }
 
-  const char *paths[MAX_ITEM_TYPES];
+  const char *paths[MAX_ITEM_TYPES*2];
   int npaths = 0;
   uint16_t tileIndex[MAX_ITEM_TYPES];
-  for (int i = 0; i < allCount; i++)
+  uint16_t overlayIndex[MAX_ITEM_TYPES];
+  for (int i=0;i<allCount;i++) {
     tileIndex[i] = (uint16_t)FindTile(paths, &npaths, all[i].def.icon);
+    overlayIndex[i] = all[i].def.overlayIcon ? (uint16_t)FindTile(paths,&npaths,all[i].def.overlayIcon) : 0;
+  }
 
   Image atlasImage =
       GenImageColor(ITEM_ATLAS_SIZE, ITEM_ATLAS_SIZE, (Color){0, 0, 0, 0});
@@ -96,24 +112,28 @@ void Item_InitRegistry(void) {
   UnloadImage(atlasImage);
 
   for (int i = 0; i < allCount; i++) {
-    registry[i].name = all[i].def.name;
-    registry[i].displayName =
+    int ri = i + 1;
+    registry[ri].name = all[i].def.name;
+    registry[ri].displayName =
         all[i].def.displayName ? all[i].def.displayName : all[i].def.name;
-    registry[i].iconTile = tileIndex[i];
-    registry[i].maxStack = all[i].def.maxStack;
-    registry[i].type = all[i].def.type;
-    registry[i].blockId = all[i].blockName ? Block_FromName(all[i].blockName)
+    registry[ri].iconTile = tileIndex[i];
+    registry[ri].overlayTile = overlayIndex[i];
+    registry[ri].hasOverlay = all[i].def.overlayIcon != NULL;
+    registry[ri].maxStack = all[i].def.maxStack;
+    registry[ri].type = all[i].def.type;
+    registry[ri].blockId = all[i].blockName ? Block_FromName(all[i].blockName)
                                            : all[i].def.blockId;
-    registry[i].hardnessMulti = all[i].def.hardnessMulti;
-    registry[i].onUse = all[i].def.onUse;
-    registry[i].tags = all[i].def.tags;
-    registry[i].tooltip = all[i].def.tooltip;
+    registry[ri].hardnessMulti = all[i].def.hardnessMulti;
+    registry[ri].onUse = all[i].def.onUse;
+    registry[ri].tags = all[i].def.tags;
+    registry[ri].tooltip = all[i].def.tooltip;
+    registry[ri].fluidCapacity = all[i].def.fluidCapacity;
   }
-  itemCount = (ItemId)allCount;
+  itemCount = (ItemId)(allCount + 1);
 }
 
 Item *Item_Get(ItemId id) {
-  if (id >= MAX_ITEM_TYPES)
+  if (id >= itemCount)
     return &registry[0];
   return &registry[id];
 }
@@ -153,8 +173,10 @@ void Item_LoadManifest(const char *path) {
       def.name = name;
       def.displayName = Json_Str(Json_Get(j, "displayName"));
       def.icon = Json_Str(Json_Get(j, "icon"));
+      def.overlayIcon = Json_Str(Json_Get(j, "overlayIcon"));
       def.maxStack = (uint8_t)Json_Num(Json_Get(j, "maxStack"), 64);
       def.tooltip = Json_Str(Json_Get(j, "tooltip"));
+      def.fluidCapacity = (uint32_t)Json_Num(Json_Get(j, "fluidCapacity"), 0);
       const char *bn = Json_Str(Json_Get(j, "block"));
       const char *type = Json_Str(Json_Get(j, "type"));
       def.type = ITEM_TYPE_MATERIAL;
@@ -236,6 +258,8 @@ void ItemStack_Clear(ItemStack *s) {
     return;
   s->id = ITEM_NONE;
   s->count = 0;
+  s->fluidId = 0;
+  s->fluidAmount = 0;
 }
 
 int ItemStack_Max(ItemId id) {
@@ -252,14 +276,20 @@ bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint8_t count) {
     return count <= (uint8_t)ItemStack_Max(id);
   if (dst->id != id)
     return false;
+  Item *it = Item_Get(id);
+  if (it && it->fluidCapacity > 0) return false;
+  if (dst->fluidId != 0 || dst->fluidAmount != 0) return false;
   return dst->count + count <= (uint8_t)ItemStack_Max(id);
 }
 
 bool ItemStack_Merge(ItemStack *dst, ItemId id, uint8_t count) {
   if (!ItemStack_CanMerge(dst, id, count))
     return false;
-  if (ItemStack_IsEmpty(dst))
+  if (ItemStack_IsEmpty(dst)) {
     dst->id = id;
+    dst->fluidId = 0;
+    dst->fluidAmount = 0;
+  }
   dst->count = (uint8_t)(dst->count + count);
   return true;
 }

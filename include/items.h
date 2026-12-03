@@ -14,10 +14,13 @@ struct Item;
 #define ITEM_ATLAS_SIZE 256
 
 typedef uint16_t ItemId;
+typedef uint16_t FluidId;
 
 typedef struct {
   ItemId id;
   uint8_t count;
+  FluidId fluidId;
+  uint32_t fluidAmount;
 } ItemStack;
 
 typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack,
@@ -39,6 +42,7 @@ typedef struct {
   const char *name;
   const char *displayName;
   const char *icon;
+  const char *overlayIcon;
   uint8_t maxStack;
   ItemType type;
   uint16_t blockId;
@@ -46,12 +50,15 @@ typedef struct {
   ItemUseFn onUse;
   const char *tags;
   const char *tooltip;
+  uint32_t fluidCapacity;
 } ItemDef;
 
 typedef struct Item {
   const char *name;
   const char *displayName;
   uint16_t iconTile;
+  uint16_t overlayTile;
+  bool hasOverlay;
   uint8_t maxStack;
   ItemType type;
   uint16_t blockId;
@@ -59,6 +66,7 @@ typedef struct Item {
   ItemUseFn onUse;
   const char *tags;
   const char *tooltip;
+  uint32_t fluidCapacity;
 } Item;
 
 #define ITEM_NONE ((ItemId)0)

@@ -362,6 +362,18 @@ void UiInventory_Update(GameState *game) {
   }
 
   if (sl != NULL) {
+    if ((sl->flags & GUI_SLOT_FLAG_FLUID_LIST) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !ItemStack_IsEmpty(&game->cursorStack)) {
+      Item *cit = Item_Get(game->cursorStack.id);
+      if (cit && cit->fluidCapacity > 0) {
+        ItemStack fs = Gui_GetSlotStack(sl);
+        FluidId fid = (FluidId)fs.id;
+        if (fid != FLUID_NONE && (game->cursorStack.fluidId == 0 || game->cursorStack.fluidId == fid)) {
+          uint32_t space = cit->fluidCapacity - game->cursorStack.fluidAmount;
+          uint32_t move = space > cit->fluidCapacity ? cit->fluidCapacity : space;
+          if (move > 0) { game->cursorStack.fluidId = fid; game->cursorStack.fluidAmount += move; }
+        }
+      }
+    }
     bool isCraftOut = (!game->guiOpen) && (sl->flags & GUI_SLOT_FLAG_GHOST) &&
                       (sl->flags & GUI_SLOT_FLAG_OUTPUT);
     if (isCraftOut) {

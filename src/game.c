@@ -64,6 +64,8 @@ void Game_Init(GameState *game) {
                  SHADER_UNIFORM_VEC4);
   Block_LoadManifest("assets/blocks.json");
   Block_InitRegistry();
+  void FluidCell_RegisterItem(void);
+  FluidCell_RegisterItem();
   Item_LoadManifest("assets/items.json");
   Item_InitRegistry();
   Recipes_Init();

@@ -323,7 +323,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       changed = true;
     } else if (st.count == 0) {
       st = cur;
-      cur = (ItemStack){0, 0};
+      cur = (ItemStack){0};
       changed = true;
     } else if (st.id == cur.id) {
       int maxs = MaxStack(st.id);
@@ -493,6 +493,13 @@ static RenderTexture2D ItemPreview(BlockId bid) {
   return rt;
 }
 
+static ItemUV ItemUV_FromTile(int tile) {
+  int col = tile % (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE);
+  int row = tile / (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE);
+  float s = (float)ITEM_ICON_SIZE / (float)ITEM_ATLAS_SIZE;
+  return (ItemUV){col*s,row*s,(col+1)*s,(row+1)*s};
+}
+
 void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
   Item *it = Item_Get(st->id);
   Rectangle dst = {x, y, size, size};
@@ -506,6 +513,13 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
                      (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE,
                      (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE};
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, WHITE);
+  }
+  if (it->hasOverlay && st->fluidId != 0 && st->fluidAmount > 0) {
+    Fluid *fl = Fluid_Get(st->fluidId);
+    ItemUV ouv = ItemUV_FromTile(it->overlayTile);
+    Rectangle src = {ouv.u0*ITEM_ATLAS_SIZE, ouv.v0*ITEM_ATLAS_SIZE, (ouv.u1-ouv.u0)*ITEM_ATLAS_SIZE, (ouv.v1-ouv.v0)*ITEM_ATLAS_SIZE};
+    Color c = fl ? fl->color : WHITE;
+    DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0,0}, 0, c);
   }
 }
 
@@ -592,7 +606,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
   }
   ItemStack hotStack =
-      hotSlot != NULL ? Gui_GetSlotStack(hotSlot) : (ItemStack){0, 0};
+      hotSlot != NULL ? Gui_GetSlotStack(hotSlot) : (ItemStack){0};
   if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
     FluidStack fs={0,0}; uint32_t cap=hotSlot->fluidCapacity;
     if (hotSlot->world) World_BlockStateGetFluid(hotSlot->world, hotSlot->wx, hotSlot->wy, hotSlot->wz, hotSlot->fluidTank, &fs, &cap);
@@ -616,6 +630,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     DrawTextEx(Ui_Font(), amtBuf, (Vector2){(float)tx + 4, (float)ty + 22}, Ui_Scale(20), 0, LIGHTGRAY);
   } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
+    char extra[96]; extra[0]=0;
     const char *tags = "";
     if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
       Fluid *fl = Fluid_Get((FluidId)hotStack.id);
@@ -628,9 +643,20 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       name = (it != NULL && it->displayName) ? it->displayName
              : (it && it->name)              ? it->name
                                              : "?";
-      const char *tt =
-          (it && it->tooltip && it->tooltip[0]) ? it->tooltip : NULL;
-      tags = tt ? tt : (it != NULL && it->tags != NULL) ? it->tags : "";
+      if (it && it->fluidCapacity > 0) {
+        if (hotStack.fluidId && hotStack.fluidAmount > 0) {
+          Fluid *fl = Fluid_Get(hotStack.fluidId);
+          const char *fn = (fl && fl->displayName) ? fl->displayName : (fl&&fl->name)?fl->name:"Fluid";
+          snprintf(extra, sizeof(extra), "%s %u/%u mB", fn, (unsigned)hotStack.fluidAmount, (unsigned)it->fluidCapacity);
+        } else {
+          snprintf(extra, sizeof(extra), "Empty 0/%u mB", (unsigned)it->fluidCapacity);
+        }
+        tags = extra;
+      } else {
+        const char *tt =
+            (it && it->tooltip && it->tooltip[0]) ? it->tooltip : NULL;
+        tags = tt ? tt : (it != NULL && it->tags != NULL) ? it->tags : "";
+      }
     }
     int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
     int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 20, 0).x : 0;
