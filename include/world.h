@@ -17,39 +17,39 @@
 #define MAX_SCHEDULED_PER_TICK 4096
 
 typedef enum {
-    CHUNK_QUEUED = 0,
-    CHUNK_TERRAIN_READY,
-    CHUNK_LOADED,
+  CHUNK_QUEUED = 0,
+  CHUNK_TERRAIN_READY,
+  CHUNK_LOADED,
 } ChunkState;
 
 typedef struct {
-    BlockId blocks[CHUNK_SIZE][WORLD_HEIGHT][CHUNK_SIZE];
-    int chunkX;
-    int chunkZ;
-    Model model;
-    uint64_t blockVersion;
-    uint8_t state;
-    bool meshQueued;
-    bool meshing;
-    uint32_t *tickables;
-    int tickableCount;
-    int tickableCap;
-    uint8_t *tint;
-    uint16_t *aux;
-    struct BlockState **states;
+  BlockId blocks[CHUNK_SIZE][WORLD_HEIGHT][CHUNK_SIZE];
+  int chunkX;
+  int chunkZ;
+  Model model;
+  uint64_t blockVersion;
+  uint8_t state;
+  bool meshQueued;
+  bool meshing;
+  uint32_t *tickables;
+  int tickableCount;
+  int tickableCap;
+  uint8_t *tint;
+  uint16_t *aux;
+  struct BlockState **states;
 } Chunk;
 
 typedef struct Edit {
-    int x, y, z;
-    BlockId id;
+  int x, y, z;
+  BlockId id;
 } Edit;
 
 typedef struct {
-    int32_t x, y, z;
-    uint64_t time;
-    uint64_t order;
-    uint16_t type;
-    int8_t priority;
+  int32_t x, y, z;
+  uint64_t time;
+  uint64_t order;
+  uint16_t type;
+  int8_t priority;
 } ScheduledTick;
 
 #define BLOCK_KV_MAX 32
@@ -57,72 +57,74 @@ typedef struct {
 #define BLOCK_KV_STR_MAX 64
 
 typedef enum BlockKVType {
-    BLOCK_KV_INT = 0,
-    BLOCK_KV_FLOAT = 1,
-    BLOCK_KV_BOOL = 2,
-    BLOCK_KV_STRING = 3,
+  BLOCK_KV_INT = 0,
+  BLOCK_KV_FLOAT = 1,
+  BLOCK_KV_BOOL = 2,
+  BLOCK_KV_STRING = 3,
 } BlockKVType;
 
 typedef struct BlockKV {
-    char key[BLOCK_KV_KEY_MAX];
-    int type;
-    int32_t i;
-    float f;
-    int b;
-    char s[BLOCK_KV_STR_MAX];
+  char key[BLOCK_KV_KEY_MAX];
+  int type;
+  int32_t i;
+  float f;
+  int b;
+  char s[BLOCK_KV_STR_MAX];
 } BlockKV;
 
 #define BLOCK_FLUID_TANKS_MAX 4
 
 typedef struct BlockFluidTank {
-    FluidId id;
-    uint32_t amount;
-    uint32_t capacity;
+  FluidId id;
+  uint32_t amount;
+  uint32_t capacity;
 } BlockFluidTank;
 
 typedef struct BlockState {
-    ItemStack *slots;
-    int slotCount;
-    int slotCap;
-    int progress;
-    BlockKV kv[BLOCK_KV_MAX];
-    int kvCount;
-    BlockFluidTank fluids[BLOCK_FLUID_TANKS_MAX];
-    int fluidCount;
+  ItemStack *slots;
+  int slotCount;
+  int slotCap;
+  int progress;
+  BlockKV kv[BLOCK_KV_MAX];
+  int kvCount;
+  BlockFluidTank fluids[BLOCK_FLUID_TANKS_MAX];
+  int fluidCount;
 } BlockState;
 
-typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime, void *ctx);
+typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
+                                void *ctx);
 
 typedef struct World {
-    Chunk **table;
-    int capacity;
-    int count;
-    int render_distance;
-    Chunk **drawList;
-    int drawCap;
-    int lastPlayerCX;
-    int lastPlayerCZ;
-    bool hasPlayerChunk;
-    Edit *edits;
-    int editCount;
-    int editCap;
-    uint64_t editCounter;
-    struct WorldStream *stream;
+  Chunk **table;
+  int capacity;
+  int count;
+  int render_distance;
+  Chunk **drawList;
+  int drawCap;
+  int lastPlayerCX;
+  int lastPlayerCZ;
+  bool hasPlayerChunk;
+  Edit *edits;
+  int editCount;
+  int editCap;
+  uint64_t editCounter;
+  struct WorldStream *stream;
 
-    float tickAccum;
-    uint64_t tickTime;
-    ScheduledTick *ticks;
-    int tickCount;
-    int tickCap;
-    uint64_t tickOrder;
-    uint64_t *tickSet;
-    uint8_t *tickSetOcc;
-    int tickSetCap;
-    bool schedulingEnabled;
-    void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count, void *ctx);
-    void *dropCtx;
-    WorldPostTickFn postTickFn;
-    void *postTickCtx;
+  float tickAccum;
+  uint64_t tickTime;
+  ScheduledTick *ticks;
+  int tickCount;
+  int tickCap;
+  uint64_t tickOrder;
+  uint64_t *tickSet;
+  uint8_t *tickSetOcc;
+  int tickSetCap;
+  bool schedulingEnabled;
+  void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count,
+                 void *ctx);
+  void *dropCtx;
+  WorldPostTickFn postTickFn;
+  void *postTickCtx;
 } World;
 
 void World_Init(World *world);
@@ -130,42 +132,57 @@ void World_Update(World *world, Vector3 playerPos);
 void World_Draw(World *world, Camera3D camera, Shader shader);
 int World_GetBlock(World *world, int x, int y, int z);
 void World_SetBlock(World *world, int x, int y, int z, BlockId id);
-bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch, const char *path,
-                const ItemStack *mainInv, int mainInvCount,
+bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
+                const char *path, const ItemStack *mainInv, int mainInvCount,
                 const ItemStack *craftInv, int craftInvCount,
                 const ItemStack *cursor, int hotbarSlot);
-bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch, const char *path,
-                ItemStack *mainInv, int mainInvCount,
-                ItemStack *craftInv, int craftInvCount,
-                ItemStack *cursor, int *hotbarSlot);
-int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock, Vector3 *outNormal);
+bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
+                const char *path, ItemStack *mainInv, int mainInvCount,
+                ItemStack *craftInv, int craftInvCount, ItemStack *cursor,
+                int *hotbarSlot);
+int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock,
+                  Vector3 *outNormal);
 void World_Unload(World *world);
 
 void World_Tick(World *world);
 void World_AdvanceTicks(World *world, float dt);
 void World_SetPostTickHook(World *world, WorldPostTickFn fn, void *ctx);
 void World_ScheduleTick(World *world, int x, int y, int z, uint32_t delayTicks);
-void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks);
-void World_ScheduleTickPriority(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks, int priority);
+void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type,
+                           uint32_t delayTicks);
+void World_ScheduleTickPriority(World *world, int x, int y, int z, BlockId type,
+                                uint32_t delayTicks, int priority);
 int World_GetTint(World *world, int x, int y, int z);
 BlockState *World_GetBlockState(World *world, int x, int y, int z);
 BlockState *World_EnsureBlockState(World *world, int x, int y, int z);
 void World_ClearBlockState(World *world, int x, int y, int z);
-bool World_BlockStateSetInt(World *world, int x, int y, int z, const char *key, int32_t value);
-int32_t World_BlockStateGetInt(World *world, int x, int y, int z, const char *key, int32_t fallback);
+bool World_BlockStateSetInt(World *world, int x, int y, int z, const char *key,
+                            int32_t value);
+int32_t World_BlockStateGetInt(World *world, int x, int y, int z,
+                               const char *key, int32_t fallback);
 bool World_BlockStateEnsureSlots(World *world, int x, int y, int z, int count);
-bool World_BlockStateGetSlot(World *world, int x, int y, int z, int slot, ItemStack *out);
-bool World_BlockStateSetSlot(World *world, int x, int y, int z, int slot, ItemStack stack);
+bool World_BlockStateGetSlot(World *world, int x, int y, int z, int slot,
+                             ItemStack *out);
+bool World_BlockStateSetSlot(World *world, int x, int y, int z, int slot,
+                             ItemStack stack);
 int World_BlockStateSlotCount(World *world, int x, int y, int z);
-bool World_BlockStateSetProgress(World *world, int x, int y, int z, int progress);
+bool World_BlockStateSetProgress(World *world, int x, int y, int z,
+                                 int progress);
 int World_BlockStateGetProgress(World *world, int x, int y, int z);
-void World_BlockStateEdit(World *world, int x, int y, int z, void (*fn)(BlockState *st, void *ud), void *ud);
+void World_BlockStateEdit(World *world, int x, int y, int z,
+                          void (*fn)(BlockState *st, void *ud), void *ud);
 bool World_BlockStateEnsureFluids(World *world, int x, int y, int z, int count);
-bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank, FluidStack *out, uint32_t *capacity);
-bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount, uint32_t capacity);
-uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount);
-uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank, FluidId id, uint32_t amount);
-uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz, int sTank, int dx, int dy, int dz, int dTank, uint32_t amount);
+bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank,
+                              FluidStack *out, uint32_t *capacity);
+bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank,
+                              FluidId id, uint32_t amount, uint32_t capacity);
+uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
+                                  FluidId id, uint32_t amount);
+uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z,
+                                     int tank, FluidId id, uint32_t amount);
+uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
+                                       int sTank, int dx, int dy, int dz,
+                                       int dTank, uint32_t amount);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);
@@ -175,11 +192,13 @@ BlockKV *BlockState_KVFind(BlockState *state, const char *key);
 int32_t BlockState_GetInt(BlockState *state, const char *key, int32_t fallback);
 float BlockState_GetFloat(BlockState *state, const char *key, float fallback);
 int BlockState_GetBool(BlockState *state, const char *key, int fallback);
-const char *BlockState_GetString(BlockState *state, const char *key, const char *fallback);
+const char *BlockState_GetString(BlockState *state, const char *key,
+                                 const char *fallback);
 bool BlockState_SetInt(BlockState *state, const char *key, int32_t value);
 bool BlockState_SetFloat(BlockState *state, const char *key, float value);
 bool BlockState_SetBool(BlockState *state, const char *key, int value);
-bool BlockState_SetString(BlockState *state, const char *key, const char *value);
+bool BlockState_SetString(BlockState *state, const char *key,
+                          const char *value);
 bool BlockState_Clear(BlockState *state, const char *key);
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint);
 void World_Remesh(World *world, int x, int y, int z);

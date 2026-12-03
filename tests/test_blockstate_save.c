@@ -8,35 +8,56 @@
 #include "block.h"
 #include "recipes.h"
 
-int main(void){
-    InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
-    Block_LoadManifest("assets/blocks.json"); Block_InitRegistry(); Item_LoadManifest("assets/items.json"); Item_InitRegistry(); Recipes_Init();
-    World w; World_Init(&w);
-    int x=3,y=-20,z=4;
-    World_SetBlock(&w,x,y,z,Block_FromName("Furnace"));
-    BlockState *st = World_EnsureBlockState(&w,x,y,z);
-    BlockState_EnsureSlots(st,3);
-    st->slots[0]=(ItemStack){Item_FromName("Cobblestone"),5};
-    st->slots[1]=(ItemStack){Item_FromName("Coal"),2};
-    st->progress=7;
-    BlockState_SetInt(st,"facing",2);
+int main(void) {
+  InitWindow(1, 1, "t");
+  SetTraceLogLevel(LOG_NONE);
+  Block_LoadManifest("assets/blocks.json");
+  Block_InitRegistry();
+  Item_LoadManifest("assets/items.json");
+  Item_InitRegistry();
+  Recipes_Init();
+  World w;
+  World_Init(&w);
+  int x = 3, y = -20, z = 4;
+  World_SetBlock(&w, x, y, z, Block_FromName("Furnace"));
+  BlockState *st = World_EnsureBlockState(&w, x, y, z);
+  BlockState_EnsureSlots(st, 3);
+  st->slots[0] = (ItemStack){Item_FromName("Cobblestone"), 5};
+  st->slots[1] = (ItemStack){Item_FromName("Coal"), 2};
+  st->progress = 7;
+  BlockState_SetInt(st, "facing", 2);
 
-    ItemStack mainInv[36]; memset(mainInv,0,sizeof(mainInv));
-    ItemStack craftInv[9]; memset(craftInv,0,sizeof(craftInv));
-    ItemStack cursor={0,0};
-    assert(World_Save(&w,(Vector3){0,1,0},0,0,"/tmp/pvbs.save",mainInv,36,craftInv,9,&cursor,0));
+  ItemStack mainInv[36];
+  memset(mainInv, 0, sizeof(mainInv));
+  ItemStack craftInv[9];
+  memset(craftInv, 0, sizeof(craftInv));
+  ItemStack cursor = {0, 0};
+  assert(World_Save(&w, (Vector3){0, 1, 0}, 0, 0, "/tmp/pvbs.save", mainInv, 36,
+                    craftInv, 9, &cursor, 0));
 
-    World w2; World_Init(&w2);
-    ItemStack m2[36]; memset(m2,0,sizeof(m2)); ItemStack c2[9]; memset(c2,0,sizeof(c2)); ItemStack cur2={0,0}; int hs=0; Vector3 pos; float yaw,pitch;
-    assert(World_Load(&w2,&pos,&yaw,&pitch,"/tmp/pvbs.save",m2,36,c2,9,&cur2,&hs));
-    BlockState *st2 = World_GetBlockState(&w2,x,y,z);
-    assert(st2 && st2->slotCount>=3);
-    assert(st2->slots[0].id==Item_FromName("Cobblestone") && st2->slots[0].count==5);
-    assert(st2->slots[1].id==Item_FromName("Coal") && st2->slots[1].count==2);
-    assert(st2->progress==7);
-    assert(BlockState_GetInt(st2,"facing",-1)==2);
-    unlink("/tmp/pvbs.save");
-    World_Unload(&w2); World_Unload(&w); CloseWindow();
-    printf("ok\n");
-    return 0;
+  World w2;
+  World_Init(&w2);
+  ItemStack m2[36];
+  memset(m2, 0, sizeof(m2));
+  ItemStack c2[9];
+  memset(c2, 0, sizeof(c2));
+  ItemStack cur2 = {0, 0};
+  int hs = 0;
+  Vector3 pos;
+  float yaw, pitch;
+  assert(World_Load(&w2, &pos, &yaw, &pitch, "/tmp/pvbs.save", m2, 36, c2, 9,
+                    &cur2, &hs));
+  BlockState *st2 = World_GetBlockState(&w2, x, y, z);
+  assert(st2 && st2->slotCount >= 3);
+  assert(st2->slots[0].id == Item_FromName("Cobblestone") &&
+         st2->slots[0].count == 5);
+  assert(st2->slots[1].id == Item_FromName("Coal") && st2->slots[1].count == 2);
+  assert(st2->progress == 7);
+  assert(BlockState_GetInt(st2, "facing", -1) == 2);
+  unlink("/tmp/pvbs.save");
+  World_Unload(&w2);
+  World_Unload(&w);
+  CloseWindow();
+  printf("ok\n");
+  return 0;
 }

@@ -12,74 +12,86 @@ typedef uint16_t BlockId;
 struct World;
 struct BlockState;
 struct GameState;
-typedef void (*BlockTickFn)(struct World *world, int x, int y, int z, BlockId id, uint64_t tickTime);
-typedef void (*BlockRandomTickFn)(struct World *world, int x, int y, int z, BlockId id, uint64_t tickTime);
-typedef void (*BlockNeighborFn)(struct World *world, int x, int y, int z, int nx, int ny, int nz, BlockId nid, uint64_t tickTime);
-typedef bool (*BlockInteractFn)(struct World *world, int x, int y, int z, struct GameState *game);
-typedef void (*BlockPlacedFn)(struct World *world, int x, int y, int z, BlockId id, BlockId oldId);
-typedef void (*BlockBrokenFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *state);
-typedef void (*BlockRemovedFn)(struct World *world, int x, int y, int z, BlockId id, BlockId newId);
-typedef void (*BlockSaveFn)(struct World *world, int x, int y, int z, BlockId id, struct BlockState *state);
-typedef void (*BlockLoadFn)(struct World *world, int x, int y, int z, BlockId id, struct BlockState *state, int savedSchemaVersion);
+typedef void (*BlockTickFn)(struct World *world, int x, int y, int z,
+                            BlockId id, uint64_t tickTime);
+typedef void (*BlockRandomTickFn)(struct World *world, int x, int y, int z,
+                                  BlockId id, uint64_t tickTime);
+typedef void (*BlockNeighborFn)(struct World *world, int x, int y, int z,
+                                int nx, int ny, int nz, BlockId nid,
+                                uint64_t tickTime);
+typedef bool (*BlockInteractFn)(struct World *world, int x, int y, int z,
+                                struct GameState *game);
+typedef void (*BlockPlacedFn)(struct World *world, int x, int y, int z,
+                              BlockId id, BlockId oldId);
+typedef void (*BlockBrokenFn)(struct World *world, int x, int y, int z,
+                              BlockId id, BlockId newId,
+                              struct BlockState *state);
+typedef void (*BlockRemovedFn)(struct World *world, int x, int y, int z,
+                               BlockId id, BlockId newId);
+typedef void (*BlockSaveFn)(struct World *world, int x, int y, int z,
+                            BlockId id, struct BlockState *state);
+typedef void (*BlockLoadFn)(struct World *world, int x, int y, int z,
+                            BlockId id, struct BlockState *state,
+                            int savedSchemaVersion);
 
 typedef struct {
-    float u0, v0, u1, v1;
+  float u0, v0, u1, v1;
 } FaceUV;
 
 typedef struct {
-    const char *name;
-    const char *tex[6];
-    bool solid;
-    bool transparent;
-    float hardness;
-    const char *drop;
-    uint8_t light;
-    BlockTickFn tick;
-    uint16_t tickInterval;
-    bool tickOnPlace;
-    BlockRandomTickFn randomTick;
-    BlockNeighborFn onNeighborChanged;
-    bool tickOnNeighborChange;
-    BlockInteractFn onInteract;
-    const char *machine;
-    BlockPlacedFn onPlaced;
-    BlockBrokenFn onBroken;
-    BlockRemovedFn onRemoved;
-    BlockSaveFn onSave;
-    BlockLoadFn onLoad;
-    int schemaVersion;
+  const char *name;
+  const char *tex[6];
+  bool solid;
+  bool transparent;
+  float hardness;
+  const char *drop;
+  uint8_t light;
+  BlockTickFn tick;
+  uint16_t tickInterval;
+  bool tickOnPlace;
+  BlockRandomTickFn randomTick;
+  BlockNeighborFn onNeighborChanged;
+  bool tickOnNeighborChange;
+  BlockInteractFn onInteract;
+  const char *machine;
+  BlockPlacedFn onPlaced;
+  BlockBrokenFn onBroken;
+  BlockRemovedFn onRemoved;
+  BlockSaveFn onSave;
+  BlockLoadFn onLoad;
+  int schemaVersion;
 } BlockDef;
 
 typedef struct {
-    const char *name;
-    uint16_t tiles[6];
-    bool solid;
-    bool transparent;
-    float hardness;
-    BlockId drop;
-    uint8_t light;
-    BlockTickFn tick;
-    uint16_t tickInterval;
-    bool tickOnPlace;
-    BlockRandomTickFn randomTick;
-    BlockNeighborFn onNeighborChanged;
-    bool tickOnNeighborChange;
-    BlockInteractFn onInteract;
-    const char *machine;
-    BlockPlacedFn onPlaced;
-    BlockBrokenFn onBroken;
-    BlockRemovedFn onRemoved;
-    BlockSaveFn onSave;
-    BlockLoadFn onLoad;
-    int schemaVersion;
+  const char *name;
+  uint16_t tiles[6];
+  bool solid;
+  bool transparent;
+  float hardness;
+  BlockId drop;
+  uint8_t light;
+  BlockTickFn tick;
+  uint16_t tickInterval;
+  bool tickOnPlace;
+  BlockRandomTickFn randomTick;
+  BlockNeighborFn onNeighborChanged;
+  bool tickOnNeighborChange;
+  BlockInteractFn onInteract;
+  const char *machine;
+  BlockPlacedFn onPlaced;
+  BlockBrokenFn onBroken;
+  BlockRemovedFn onRemoved;
+  BlockSaveFn onSave;
+  BlockLoadFn onLoad;
+  int schemaVersion;
 } BlockType;
 
 #define BLOCK_AIR ((BlockId)0)
 
-
-#define BLOCK_TEX_ALL(p) { (p), (p), (p), (p), (p), (p) }
-#define BLOCK_TEX_TB(top, side) { (top), (top), (side), (side), (side), (side) }
-#define BLOCK_TEX_TBF(top, side,front) { (top), (top), (side), (front), (side), (side) }
+#define BLOCK_TEX_ALL(p) {(p), (p), (p), (p), (p), (p)}
+#define BLOCK_TEX_TB(top, side) {(top), (top), (side), (side), (side), (side)}
+#define BLOCK_TEX_TBF(top, side, front)                                        \
+  {(top), (top), (side), (front), (side), (side)}
 
 void Block_InitRegistry(void);
 BlockId Block_Register(BlockDef def);
@@ -93,5 +105,7 @@ BlockId Block_Count(void);
 void Block_LoadManifest(const char *path);
 void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);
-bool Block_Interact(struct World *world, int x, int y, int z, struct GameState *game);
-void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id, BlockId newId, struct BlockState *st);
+bool Block_Interact(struct World *world, int x, int y, int z,
+                    struct GameState *game);
+void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id,
+                     BlockId newId, struct BlockState *st);

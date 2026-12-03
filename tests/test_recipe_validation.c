@@ -5,13 +5,20 @@
 #include "items.h"
 #include "block.h"
 
-int main(void){
-    InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
-    Block_LoadManifest("assets/blocks.json"); Block_InitRegistry(); Item_LoadManifest("assets/items.json"); Item_InitRegistry(); Recipes_Init();
-    assert(Recipes_Count() > 0);
-    MachineDef m={0}; snprintf(m.id,sizeof(m.id),"crafting_table"); m.slotCount=1;
-    assert(!Machine_Register(m));
-    CloseWindow();
-    printf("ok\n");
-    return 0;
+int main(void) {
+  InitWindow(1, 1, "t");
+  SetTraceLogLevel(LOG_NONE);
+  Block_LoadManifest("assets/blocks.json");
+  Block_InitRegistry();
+  Item_LoadManifest("assets/items.json");
+  Item_InitRegistry();
+  Recipes_Init();
+  assert(Recipes_Count() > 0);
+  MachineDef m = {0};
+  snprintf(m.id, sizeof(m.id), "crafting_table");
+  m.slotCount = 1;
+  assert(!Machine_Register(m));
+  CloseWindow();
+  printf("ok\n");
+  return 0;
 }

@@ -29,5 +29,6 @@ void PlatformCondDestroy(PlatformCond *cond);
 void PlatformCondWait(PlatformCond *cond, PlatformMutex *mutex);
 void PlatformCondSignal(PlatformCond *cond);
 
-bool PlatformThreadCreate(PlatformThread *thread, PlatformThreadFunc func, void *arg);
+bool PlatformThreadCreate(PlatformThread *thread, PlatformThreadFunc func,
+                          void *arg);
 void PlatformThreadJoin(PlatformThread thread);

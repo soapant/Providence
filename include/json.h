@@ -2,12 +2,12 @@
 #include <stdbool.h>
 
 typedef enum {
-    JSON_NULL = 0,
-    JSON_BOOL,
-    JSON_NUM,
-    JSON_STRING,
-    JSON_ARRAY,
-    JSON_OBJECT
+  JSON_NULL = 0,
+  JSON_BOOL,
+  JSON_NUM,
+  JSON_STRING,
+  JSON_ARRAY,
+  JSON_OBJECT
 } JsonType;
 
 typedef struct Json Json;

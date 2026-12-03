@@ -7,19 +7,42 @@
 #include "recipes.h"
 
 static int gTicks = 0;
-static void TickFn(World *w,int x,int y,int z,BlockId id,uint64_t t){ (void)w;(void)x;(void)y;(void)z;(void)id;(void)t; gTicks++; }
 
-int main(void){
-    InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
-    Block_LoadManifest("assets/blocks.json"); Block_InitRegistry(); Item_LoadManifest("assets/items.json"); Item_InitRegistry(); Recipes_Init();
-    BlockDef def={0}; def.name="TickTest"; def.solid=true; def.tick=TickFn; def.tickInterval=0;
-    BlockId id=Block_Register(def); Block_InitRegistry();
-    World w; World_Init(&w);
-    World_SetBlock(&w,1,-30,1,id);
-    World_ScheduleTickFor(&w,1,-30,1,id,1);
-    World_ScheduleTickFor(&w,1,-30,1,id,1);
-    World_Tick(&w);
-    World_Tick(&w);
-    assert(gTicks==1);
-    World_Unload(&w); CloseWindow(); printf("ok\n"); return 0;
+static void TickFn(World *w, int x, int y, int z, BlockId id, uint64_t t) {
+  (void)w;
+  (void)x;
+  (void)y;
+  (void)z;
+  (void)id;
+  (void)t;
+  gTicks++;
+}
+
+int main(void) {
+  InitWindow(1, 1, "t");
+  SetTraceLogLevel(LOG_NONE);
+  Block_LoadManifest("assets/blocks.json");
+  Block_InitRegistry();
+  Item_LoadManifest("assets/items.json");
+  Item_InitRegistry();
+  Recipes_Init();
+  BlockDef def = {0};
+  def.name = "TickTest";
+  def.solid = true;
+  def.tick = TickFn;
+  def.tickInterval = 0;
+  BlockId id = Block_Register(def);
+  Block_InitRegistry();
+  World w;
+  World_Init(&w);
+  World_SetBlock(&w, 1, -30, 1, id);
+  World_ScheduleTickFor(&w, 1, -30, 1, id, 1);
+  World_ScheduleTickFor(&w, 1, -30, 1, id, 1);
+  World_Tick(&w);
+  World_Tick(&w);
+  assert(gTicks == 1);
+  World_Unload(&w);
+  CloseWindow();
+  printf("ok\n");
+  return 0;
 }

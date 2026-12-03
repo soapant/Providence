@@ -13,75 +13,85 @@ void Ui_UnloadFont(void);
 
 #define GUI_TITLE_MAX 64
 
-#define GUI_SLOT_FLAG_NONE       0u
-#define GUI_SLOT_FLAG_TAKE_ONLY  (1u << 0)
-#define GUI_SLOT_FLAG_OUTPUT     (1u << 1)
-#define GUI_SLOT_FLAG_GHOST      (1u << 2)
-#define GUI_SLOT_FLAG_NO_QUICK   (1u << 3)
-#define GUI_SLOT_FLAG_ITEM_LIST  (1u << 4)
+#define GUI_SLOT_FLAG_NONE 0u
+#define GUI_SLOT_FLAG_TAKE_ONLY (1u << 0)
+#define GUI_SLOT_FLAG_OUTPUT (1u << 1)
+#define GUI_SLOT_FLAG_GHOST (1u << 2)
+#define GUI_SLOT_FLAG_NO_QUICK (1u << 3)
+#define GUI_SLOT_FLAG_ITEM_LIST (1u << 4)
 #define GUI_SLOT_FLAG_FLUID_LIST (1u << 5)
 
-#define GUI_MOUSE_LEFT   0
-#define GUI_MOUSE_RIGHT  1
+#define GUI_MOUSE_LEFT 0
+#define GUI_MOUSE_RIGHT 1
 #define GUI_MOUSE_MIDDLE 2
 
 #define ITEM_LIST_COLS 9
 #define ITEM_LIST_ROWS 15
-#define ITEM_LIST_MAX  (ITEM_LIST_COLS * ITEM_LIST_ROWS)
-#define ITEM_LIST_ENTRY_ITEM  0
+#define ITEM_LIST_MAX (ITEM_LIST_COLS * ITEM_LIST_ROWS)
+#define ITEM_LIST_ENTRY_ITEM 0
 #define ITEM_LIST_ENTRY_FLUID 1
 
 typedef struct GuiSlot GuiSlot;
 typedef struct GuiScreen GuiScreen;
 
 typedef void (*GuiSlotHoverFn)(GuiSlot *slot, GuiScreen *screen, void *user);
-typedef void (*GuiSlotClickFn)(GuiSlot *slot, int button, GuiScreen *screen, void *user);
+typedef void (*GuiSlotClickFn)(GuiSlot *slot, int button, GuiScreen *screen,
+                               void *user);
 
 struct GuiSlot {
-    Rectangle rect;
-    ItemStack *stack;
-    ItemStack ghost;
-    ItemStack worldCache;
-    unsigned flags;
-    int index;
-    void *user;
-    GuiSlotHoverFn onHover;
-    GuiSlotClickFn onClick;
-    const char *acceptTag;
-    struct World *world;
-    int wx, wy, wz, wslot;
-    bool worldBound;
+  Rectangle rect;
+  ItemStack *stack;
+  ItemStack ghost;
+  ItemStack worldCache;
+  unsigned flags;
+  int index;
+  void *user;
+  GuiSlotHoverFn onHover;
+  GuiSlotClickFn onClick;
+  const char *acceptTag;
+  struct World *world;
+  int wx, wy, wz, wslot;
+  bool worldBound;
 };
 
 struct GuiScreen {
-    GuiSlot *slots;
-    int slotCount;
-    int slotCap;
-    int panelX, panelY, panelW, panelH;
-    char title[GUI_TITLE_MAX];
-    void *ctx;
-    char search[64];
-    bool searchActive;
-    bool showSearch;
-    Rectangle searchRect;
-    ItemStack itemList[ITEM_LIST_MAX];
-    unsigned char itemListKind[ITEM_LIST_MAX];
-    int itemListCount;
-    int itemListScroll;
-    bool showItemList;
-    void (*onDraw)(GuiScreen *screen, void *user);
+  GuiSlot *slots;
+  int slotCount;
+  int slotCap;
+  int panelX, panelY, panelW, panelH;
+  char title[GUI_TITLE_MAX];
+  void *ctx;
+  char search[64];
+  bool searchActive;
+  bool showSearch;
+  Rectangle searchRect;
+  ItemStack itemList[ITEM_LIST_MAX];
+  unsigned char itemListKind[ITEM_LIST_MAX];
+  int itemListCount;
+  int itemListScroll;
+  bool showItemList;
+  void (*onDraw)(GuiScreen *screen, void *user);
 };
 
-void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW, int panelH, const char *title);
+void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
+                    int panelH, const char *title);
 void GuiScreen_Clear(GuiScreen *screen);
 void GuiScreen_Free(GuiScreen *screen);
-int  Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned flags, int index);
-int  Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned flags, int index, const char *acceptTag);
-int  Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect, struct World *world, int wx, int wy, int wz, const struct MachineDef *m, int slotIdx);
-int  Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows, int slotSize, int pad, ItemStack *base, unsigned flags, int startIndex);
-int  Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x, int y, int slotSize, int pad);
+int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack,
+                unsigned flags, int index);
+int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
+                  unsigned flags, int index, const char *acceptTag);
+int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
+                            struct World *world, int wx, int wy, int wz,
+                            const struct MachineDef *m, int slotIdx);
+int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
+                    int slotSize, int pad, ItemStack *base, unsigned flags,
+                    int startIndex);
+int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
+                        int y, int slotSize, int pad);
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex);
-void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *screen);
+void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
+                   GuiScreen *screen);
 void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip);
 void DrawStackIcon(const ItemStack *st, float x, float y, float size);
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor);

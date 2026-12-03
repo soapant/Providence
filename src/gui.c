@@ -8,379 +8,564 @@
 #include <stdlib.h>
 
 static Font uiFont;
-Font Ui_Font(void){ return uiFont; }
-float Ui_Scale(int size){ return (float)size; }
-void Ui_InitFont(void){ uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 32, NULL, 0); SetTextureFilter(uiFont.texture, TEXTURE_FILTER_BILINEAR); }
-void Ui_UnloadFont(void){ UnloadFont(uiFont); }
+
+Font Ui_Font(void) { return uiFont; }
+
+float Ui_Scale(int size) { return (float)size; }
+
+void Ui_InitFont(void) {
+  uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 32, NULL, 0);
+  SetTextureFilter(uiFont.texture, TEXTURE_FILTER_BILINEAR);
+}
+
+void Ui_UnloadFont(void) { UnloadFont(uiFont); }
 
 #define SLOT_SIZE 64
 #define SLOT_PAD 4
 
-void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW, int panelH, const char *title) {
-    memset(screen, 0, sizeof(*screen));
-    screen->panelX = panelX; screen->panelY = panelY;
-    screen->panelW = panelW; screen->panelH = panelH;
-    if (title != NULL) { strncpy(screen->title, title, GUI_TITLE_MAX - 1); screen->title[GUI_TITLE_MAX - 1] = 0; }
+void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
+                    int panelH, const char *title) {
+  memset(screen, 0, sizeof(*screen));
+  screen->panelX = panelX;
+  screen->panelY = panelY;
+  screen->panelW = panelW;
+  screen->panelH = panelH;
+  if (title != NULL) {
+    strncpy(screen->title, title, GUI_TITLE_MAX - 1);
+    screen->title[GUI_TITLE_MAX - 1] = 0;
+  }
 }
 
 void GuiScreen_Clear(GuiScreen *screen) { screen->slotCount = 0; }
 
 void GuiScreen_Free(GuiScreen *screen) {
-    free(screen->slots);
-    screen->slots = NULL; screen->slotCount = 0; screen->slotCap = 0;
+  free(screen->slots);
+  screen->slots = NULL;
+  screen->slotCount = 0;
+  screen->slotCap = 0;
 }
 
-int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned flags, int index) {
-    return Gui_AddSlotEx(screen, rect, stack, flags, index, NULL);
+int Gui_AddSlot(GuiScreen *screen, Rectangle rect, ItemStack *stack,
+                unsigned flags, int index) {
+  return Gui_AddSlotEx(screen, rect, stack, flags, index, NULL);
 }
 
-int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack, unsigned flags, int index, const char *acceptTag) {
-    if (screen->slotCount == screen->slotCap) {
-        int nc = screen->slotCap == 0 ? 32 : screen->slotCap * 2;
-        GuiSlot *ns = realloc(screen->slots, (size_t)nc * sizeof(GuiSlot));
-        if (ns == NULL) return -1;
-        screen->slots = ns; screen->slotCap = nc;
-    }
-    GuiSlot *s = &screen->slots[screen->slotCount];
-    memset(s, 0, sizeof(*s));
-    s->rect = rect; s->stack = stack; s->flags = flags; s->index = index; s->acceptTag = acceptTag;
-    return screen->slotCount++;
+int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
+                  unsigned flags, int index, const char *acceptTag) {
+  if (screen->slotCount == screen->slotCap) {
+    int nc = screen->slotCap == 0 ? 32 : screen->slotCap * 2;
+    GuiSlot *ns = realloc(screen->slots, (size_t)nc * sizeof(GuiSlot));
+    if (ns == NULL)
+      return -1;
+    screen->slots = ns;
+    screen->slotCap = nc;
+  }
+  GuiSlot *s = &screen->slots[screen->slotCount];
+  memset(s, 0, sizeof(*s));
+  s->rect = rect;
+  s->stack = stack;
+  s->flags = flags;
+  s->index = index;
+  s->acceptTag = acceptTag;
+  return screen->slotCount++;
 }
 
 static ItemStack GuiSlotRead(GuiSlot *slot) {
-    if (slot == NULL) return (ItemStack){0,0};
-    if (slot->worldBound && slot->world != NULL) {
-        ItemStack out = {0,0};
-        World_BlockStateGetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, &out);
-        slot->worldCache = out;
-        return out;
-    }
-    if (slot->stack != NULL) return *slot->stack;
-    return (ItemStack){0,0};
+  if (slot == NULL)
+    return (ItemStack){0, 0};
+  if (slot->worldBound && slot->world != NULL) {
+    ItemStack out = {0, 0};
+    World_BlockStateGetSlot(slot->world, slot->wx, slot->wy, slot->wz,
+                            slot->wslot, &out);
+    slot->worldCache = out;
+    return out;
+  }
+  if (slot->stack != NULL)
+    return *slot->stack;
+  return (ItemStack){0, 0};
 }
 
 static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
-    if (slot == NULL) return;
-    if (slot->worldBound && slot->world != NULL) {
-        World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz, slot->wslot, st);
-        slot->worldCache = st;
-        slot->stack = &slot->worldCache;
-        return;
-    }
-    if (slot->stack != NULL) *slot->stack = st;
+  if (slot == NULL)
+    return;
+  if (slot->worldBound && slot->world != NULL) {
+    World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz,
+                            slot->wslot, st);
+    slot->worldCache = st;
+    slot->stack = &slot->worldCache;
+    return;
+  }
+  if (slot->stack != NULL)
+    *slot->stack = st;
 }
 
-int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect, struct World *world, int wx, int wy, int wz, const struct MachineDef *m, int slotIdx) {
-    if (m == NULL || slotIdx < 0 || slotIdx >= m->slotCount) return -1;
-    const MachineSlot *ms = &m->slots[slotIdx];
-    unsigned flags = 0;
-    if (ms->takeOnly || ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_TAKE_ONLY;
-    if (ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_NO_QUICK;
-    int idx = Gui_AddSlotEx(screen, rect, NULL, flags, slotIdx, ms->acceptTag);
-    if (idx >= 0) {
-        GuiSlot *sl = &screen->slots[idx];
-        sl->world = world; sl->wx = wx; sl->wy = wy; sl->wz = wz; sl->wslot = slotIdx; sl->worldBound = true;
-        sl->stack = &sl->worldCache;
-        GuiSlotRead(sl);
-    }
-    return idx;
+int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
+                            struct World *world, int wx, int wy, int wz,
+                            const struct MachineDef *m, int slotIdx) {
+  if (m == NULL || slotIdx < 0 || slotIdx >= m->slotCount)
+    return -1;
+  const MachineSlot *ms = &m->slots[slotIdx];
+  unsigned flags = 0;
+  if (ms->takeOnly || ms->role == MACHINE_SLOT_OUTPUT)
+    flags |= GUI_SLOT_FLAG_TAKE_ONLY;
+  if (ms->role == MACHINE_SLOT_OUTPUT)
+    flags |= GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_NO_QUICK;
+  int idx = Gui_AddSlotEx(screen, rect, NULL, flags, slotIdx, ms->acceptTag);
+  if (idx >= 0) {
+    GuiSlot *sl = &screen->slots[idx];
+    sl->world = world;
+    sl->wx = wx;
+    sl->wy = wy;
+    sl->wz = wz;
+    sl->wslot = slotIdx;
+    sl->worldBound = true;
+    sl->stack = &sl->worldCache;
+    GuiSlotRead(sl);
+  }
+  return idx;
 }
 
-int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows, int slotSize, int pad, ItemStack *base, unsigned flags, int startIndex) {
-    int first = -1;
-    for (int r = 0; r < rows; r++) {
-        for (int c = 0; c < cols; c++) {
-            int i = r * cols + c;
-            ItemStack *st = base != NULL ? &base[i] : NULL;
-            int idx = Gui_AddSlot(screen, (Rectangle){ (float)(x + c * (slotSize + pad)), (float)(y + r * (slotSize + pad)), (float)slotSize, (float)slotSize }, st, flags, startIndex + i);
-            if (first < 0) first = idx;
-        }
+int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
+                    int slotSize, int pad, ItemStack *base, unsigned flags,
+                    int startIndex) {
+  int first = -1;
+  for (int r = 0; r < rows; r++) {
+    for (int c = 0; c < cols; c++) {
+      int i = r * cols + c;
+      ItemStack *st = base != NULL ? &base[i] : NULL;
+      int idx = Gui_AddSlot(screen,
+                            (Rectangle){(float)(x + c * (slotSize + pad)),
+                                        (float)(y + r * (slotSize + pad)),
+                                        (float)slotSize, (float)slotSize},
+                            st, flags, startIndex + i);
+      if (first < 0)
+        first = idx;
     }
-    return first;
+  }
+  return first;
 }
 
-int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x, int y, int slotSize, int pad) {
-    int first = -1;
-    int cols = 9;
-    int rows = count / cols;
-    int baseRows = rows > 3 ? rows - 1 : rows;
-    for (int i = 0; i < count; i++) {
-        int r = i / cols;
-        int c = i % cols;
-        float sy = (float)(y + r * (slotSize + pad) + (r >= baseRows ? slotSize / 2 : 0));
-        int idx = Gui_AddSlot(screen, (Rectangle){ (float)(x + c * (slotSize + pad)), sy, (float)slotSize, (float)slotSize }, &mainInv[i], GUI_SLOT_FLAG_NONE, i);
-        if (first < 0) first = idx;
-    }
-    return first;
+int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
+                        int y, int slotSize, int pad) {
+  int first = -1;
+  int cols = 9;
+  int rows = count / cols;
+  int baseRows = rows > 3 ? rows - 1 : rows;
+  for (int i = 0; i < count; i++) {
+    int r = i / cols;
+    int c = i % cols;
+    float sy =
+        (float)(y + r * (slotSize + pad) + (r >= baseRows ? slotSize / 2 : 0));
+    int idx = Gui_AddSlot(screen,
+                          (Rectangle){(float)(x + c * (slotSize + pad)), sy,
+                                      (float)slotSize, (float)slotSize},
+                          &mainInv[i], GUI_SLOT_FLAG_NONE, i);
+    if (first < 0)
+      first = idx;
+  }
+  return first;
 }
 
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
-    for (int i = 0; i < screen->slotCount; i++) {
-        if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) { if (outIndex) *outIndex = i; return &screen->slots[i]; }
+  for (int i = 0; i < screen->slotCount; i++) {
+    if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) {
+      if (outIndex)
+        *outIndex = i;
+      return &screen->slots[i];
     }
-    return NULL;
+  }
+  return NULL;
 }
 
 static int MaxStack(ItemId id) { return Item_Get(id)->maxStack; }
 
-void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button, GuiScreen *screen) {
-    if (slot == NULL) return;
-    if (slot->onClick != NULL) { slot->onClick(slot, button, screen, slot->user); return; }
+void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
+                   GuiScreen *screen) {
+  if (slot == NULL)
+    return;
+  if (slot->onClick != NULL) {
+    slot->onClick(slot, button, screen, slot->user);
+    return;
+  }
 
-    ItemStack slotStackVal = GuiSlotRead(slot);
-    ItemStack *slotStack = &slotStackVal;
-    if (slot->flags & GUI_SLOT_FLAG_GHOST) slotStack = (slot->ghost.count > 0) ? &slot->ghost : &slotStackVal;
-    if ((slot->flags & GUI_SLOT_FLAG_GHOST) == 0 && !slot->worldBound && slot->stack == NULL) return;
+  ItemStack slotStackVal = GuiSlotRead(slot);
+  ItemStack *slotStack = &slotStackVal;
+  if (slot->flags & GUI_SLOT_FLAG_GHOST)
+    slotStack = (slot->ghost.count > 0) ? &slot->ghost : &slotStackVal;
+  if ((slot->flags & GUI_SLOT_FLAG_GHOST) == 0 && !slot->worldBound &&
+      slot->stack == NULL)
+    return;
 
-    if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
-        if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST) return;
-        if (slotStack->count <= 0) return;
-        int maxs = MaxStack(slotStack->id);
-        if (button == GUI_MOUSE_RIGHT) {
-            if (cursor->count == 0 || cursor->id == slotStack->id) {
-                if (cursor->id == 0) cursor->id = slotStack->id;
-                if (cursor->count < maxs) cursor->count++;
-            }
-        } else {
-            if (cursor->id == slotStack->id && cursor->count < maxs) cursor->count += 1;
-            else { cursor->id = slotStack->id; cursor->count = 1; }
-        }
-        return;
-    }
-
-    if (slot->flags & GUI_SLOT_FLAG_TAKE_ONLY) {
-        if (slotStackVal.count <= 0) return;
-        bool changed = false;
-        if (cursor->count == 0) { *cursor = slotStackVal; slotStackVal = (ItemStack){0,0}; changed = true; }
-        else if (cursor->id == slotStackVal.id && cursor->count + slotStackVal.count <= MaxStack(slotStackVal.id)) { cursor->count += slotStackVal.count; slotStackVal = (ItemStack){0,0}; changed = true; }
-        if (changed) GuiSlotWrite(slot, slotStackVal);
-        return;
-    }
-
-    ItemStack st = slotStackVal;
-    ItemStack cur = *cursor;
-    bool changed = false;
+  if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
+    if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST)
+      return;
+    if (slotStack->count <= 0)
+      return;
+    int maxs = MaxStack(slotStack->id);
     if (button == GUI_MOUSE_RIGHT) {
-        if (cur.count == 0 && st.count > 0) {
-            uint8_t half = (uint8_t)((st.count + 1) / 2);
-            cur.id = st.id; cur.count = half;
-            st.count = (uint8_t)(st.count - half);
-            if (st.count == 0) st.id = 0;
-            changed = true;
-        } else if (cur.count > 0 && (st.count == 0 || st.id == cur.id)) {
-            int maxs = MaxStack(cur.id);
-            if (st.count == 0) { st.id = cur.id; st.count = 0; }
-            if (st.count < maxs) {
-                st.count++; cur.count = (uint8_t)(cur.count - 1);
-                if (cur.count == 0) cur.id = 0;
-                changed = true;
-            }
-        }
+      if (cursor->count == 0 || cursor->id == slotStack->id) {
+        if (cursor->id == 0)
+          cursor->id = slotStack->id;
+        if (cursor->count < maxs)
+          cursor->count++;
+      }
     } else {
-        if (cur.count == 0) { cur = st; st = (ItemStack){0,0}; changed = true; }
-        else if (st.count == 0) { st = cur; cur = (ItemStack){0,0}; changed = true; }
-        else if (st.id == cur.id) {
-            int maxs = MaxStack(st.id);
-            int space = maxs - st.count;
-            int move = cur.count < space ? cur.count : space;
-            if (move > 0) { st.count = (uint8_t)(st.count + move); cur.count = (uint8_t)(cur.count - move); if (cur.count == 0) cur.id = 0; changed = true; }
-        } else { ItemStack tmp = st; st = cur; cur = tmp; changed = true; }
+      if (cursor->id == slotStack->id && cursor->count < maxs)
+        cursor->count += 1;
+      else {
+        cursor->id = slotStack->id;
+        cursor->count = 1;
+      }
     }
-    if (changed) { GuiSlotWrite(slot, st); *cursor = cur; }
+    return;
+  }
+
+  if (slot->flags & GUI_SLOT_FLAG_TAKE_ONLY) {
+    if (slotStackVal.count <= 0)
+      return;
+    bool changed = false;
+    if (cursor->count == 0) {
+      *cursor = slotStackVal;
+      slotStackVal = (ItemStack){0, 0};
+      changed = true;
+    } else if (cursor->id == slotStackVal.id &&
+               cursor->count + slotStackVal.count <=
+                   MaxStack(slotStackVal.id)) {
+      cursor->count += slotStackVal.count;
+      slotStackVal = (ItemStack){0, 0};
+      changed = true;
+    }
+    if (changed)
+      GuiSlotWrite(slot, slotStackVal);
+    return;
+  }
+
+  ItemStack st = slotStackVal;
+  ItemStack cur = *cursor;
+  bool changed = false;
+  if (button == GUI_MOUSE_RIGHT) {
+    if (cur.count == 0 && st.count > 0) {
+      uint8_t half = (uint8_t)((st.count + 1) / 2);
+      cur.id = st.id;
+      cur.count = half;
+      st.count = (uint8_t)(st.count - half);
+      if (st.count == 0)
+        st.id = 0;
+      changed = true;
+    } else if (cur.count > 0 && (st.count == 0 || st.id == cur.id)) {
+      int maxs = MaxStack(cur.id);
+      if (st.count == 0) {
+        st.id = cur.id;
+        st.count = 0;
+      }
+      if (st.count < maxs) {
+        st.count++;
+        cur.count = (uint8_t)(cur.count - 1);
+        if (cur.count == 0)
+          cur.id = 0;
+        changed = true;
+      }
+    }
+  } else {
+    if (cur.count == 0) {
+      cur = st;
+      st = (ItemStack){0, 0};
+      changed = true;
+    } else if (st.count == 0) {
+      st = cur;
+      cur = (ItemStack){0, 0};
+      changed = true;
+    } else if (st.id == cur.id) {
+      int maxs = MaxStack(st.id);
+      int space = maxs - st.count;
+      int move = cur.count < space ? cur.count : space;
+      if (move > 0) {
+        st.count = (uint8_t)(st.count + move);
+        cur.count = (uint8_t)(cur.count - move);
+        if (cur.count == 0)
+          cur.id = 0;
+        changed = true;
+      }
+    } else {
+      ItemStack tmp = st;
+      st = cur;
+      cur = tmp;
+      changed = true;
+    }
+  }
+  if (changed) {
+    GuiSlotWrite(slot, st);
+    *cursor = cur;
+  }
 }
 
 void Gui_MoveStackInto(ItemStack *src, GuiSlot *slots, int n, GuiSlot *skip) {
-    if (src == NULL || src->count == 0 || slots == NULL) return;
-    int maxs = MaxStack(src->id);
-    for (int i = 0; i < n; i++) {
-        GuiSlot *d = &slots[i];
-        if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) || (d->flags & GUI_SLOT_FLAG_NO_QUICK) || (d->flags & GUI_SLOT_FLAG_ITEM_LIST)) continue;
-        if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag)) continue;
-        ItemStack dst = GuiSlotRead(d);
-        if (dst.count > 0 && dst.id == src->id && dst.count < maxs) {
-            int move = maxs - dst.count < src->count ? maxs - dst.count : src->count;
-            dst.count = (uint8_t)(dst.count + move);
-            src->count = (uint8_t)(src->count - move);
-            GuiSlotWrite(d, dst);
-            if (src->count == 0) { src->id = 0; return; }
-        }
+  if (src == NULL || src->count == 0 || slots == NULL)
+    return;
+  int maxs = MaxStack(src->id);
+  for (int i = 0; i < n; i++) {
+    GuiSlot *d = &slots[i];
+    if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
+        (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
+        (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
+      continue;
+    if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag))
+      continue;
+    ItemStack dst = GuiSlotRead(d);
+    if (dst.count > 0 && dst.id == src->id && dst.count < maxs) {
+      int move = maxs - dst.count < src->count ? maxs - dst.count : src->count;
+      dst.count = (uint8_t)(dst.count + move);
+      src->count = (uint8_t)(src->count - move);
+      GuiSlotWrite(d, dst);
+      if (src->count == 0) {
+        src->id = 0;
+        return;
+      }
     }
-    for (int i = 0; i < n; i++) {
-        GuiSlot *d = &slots[i];
-        if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) || (d->flags & GUI_SLOT_FLAG_NO_QUICK) || (d->flags & GUI_SLOT_FLAG_ITEM_LIST)) continue;
-        if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag)) continue;
-        ItemStack dst = GuiSlotRead(d);
-        if (dst.count == 0) {
-            dst.id = src->id; dst.count = src->count;
-            src->id = 0; src->count = 0;
-            GuiSlotWrite(d, dst);
-            return;
-        }
+  }
+  for (int i = 0; i < n; i++) {
+    GuiSlot *d = &slots[i];
+    if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
+        (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
+        (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
+      continue;
+    if (d->acceptTag != NULL && !Item_HasTag(src->id, d->acceptTag))
+      continue;
+    ItemStack dst = GuiSlotRead(d);
+    if (dst.count == 0) {
+      dst.id = src->id;
+      dst.count = src->count;
+      src->id = 0;
+      src->count = 0;
+      GuiSlotWrite(d, dst);
+      return;
     }
+  }
 }
 
 Model Drop_GetCubeModel(uint16_t bid) {
-    static Model models[MAX_BLOCK_TYPES];
-    static bool loaded[MAX_BLOCK_TYPES];
-    if (loaded[bid]) return models[bid];
+  static Model models[MAX_BLOCK_TYPES];
+  static bool loaded[MAX_BLOCK_TYPES];
+  if (loaded[bid])
+    return models[bid];
 
-    const float h = 0.15f;
+  const float h = 0.15f;
 
-    static const Vector3 corners[8] = {
-        {-h,-h,-h}, { h,-h,-h}, { h, h,-h}, {-h, h,-h},
-        {-h,-h, h}, { h,-h, h}, { h, h, h}, {-h, h, h},
-    };
-    static const int faces[6][4] = {
-        {4,5,6,7}, {1,0,3,2}, {0,1,5,4}, {3,7,6,2}, {4,7,3,0}, {5,1,2,6},
-    };
-    static const Vector3 normals[6] = {
-        {0,0,1},{0,0,-1},{0,-1,0},{0,1,0},{-1,0,0},{1,0,0},
-    };
+  static const Vector3 corners[8] = {
+      {-h, -h, -h}, {h, -h, -h}, {h, h, -h}, {-h, h, -h},
+      {-h, -h, h},  {h, -h, h},  {h, h, h},  {-h, h, h},
+  };
+  static const int faces[6][4] = {
+      {4, 5, 6, 7}, {1, 0, 3, 2}, {0, 1, 5, 4},
+      {3, 7, 6, 2}, {4, 7, 3, 0}, {5, 1, 2, 6},
+  };
+  static const Vector3 normals[6] = {
+      {0, 0, 1}, {0, 0, -1}, {0, -1, 0}, {0, 1, 0}, {-1, 0, 0}, {1, 0, 0},
+  };
 
-    Mesh mesh = {0};
-    mesh.vertexCount = 24; mesh.triangleCount = 12;
-    mesh.vertices = malloc(24 * 3 * sizeof(float));
-    mesh.normals = malloc(24 * 3 * sizeof(float));
-    mesh.texcoords = malloc(24 * 2 * sizeof(float));
-    mesh.indices = malloc(12 * 3 * sizeof(unsigned short));
+  Mesh mesh = {0};
+  mesh.vertexCount = 24;
+  mesh.triangleCount = 12;
+  mesh.vertices = malloc(24 * 3 * sizeof(float));
+  mesh.normals = malloc(24 * 3 * sizeof(float));
+  mesh.texcoords = malloc(24 * 2 * sizeof(float));
+  mesh.indices = malloc(12 * 3 * sizeof(unsigned short));
 
-    int vi = 0, ti = 0;
-    for (int f = 0; f < 6; f++) {
-        FaceUV fuv2 = Block_GetFaceUV(bid, f);
-        float uvs[4][2] = { {fuv2.u0,fuv2.v1}, {fuv2.u1,fuv2.v1}, {fuv2.u1,fuv2.v0}, {fuv2.u0,fuv2.v0} };
-        for (int c = 0; c < 4; c++) {
-            Vector3 p = corners[faces[f][c]];
-            mesh.vertices[vi*3+0]=p.x; mesh.vertices[vi*3+1]=p.y; mesh.vertices[vi*3+2]=p.z;
-            mesh.normals[vi*3+0]=normals[f].x; mesh.normals[vi*3+1]=normals[f].y; mesh.normals[vi*3+2]=normals[f].z;
-            mesh.texcoords[vi*2+0]=uvs[c][0]; mesh.texcoords[vi*2+1]=uvs[c][1];
-            vi++;
-        }
-        mesh.indices[ti++]=(unsigned short)(f*4+0); mesh.indices[ti++]=(unsigned short)(f*4+1); mesh.indices[ti++]=(unsigned short)(f*4+2);
-        mesh.indices[ti++]=(unsigned short)(f*4+0); mesh.indices[ti++]=(unsigned short)(f*4+2); mesh.indices[ti++]=(unsigned short)(f*4+3);
+  int vi = 0, ti = 0;
+  for (int f = 0; f < 6; f++) {
+    FaceUV fuv2 = Block_GetFaceUV(bid, f);
+    float uvs[4][2] = {{fuv2.u0, fuv2.v1},
+                       {fuv2.u1, fuv2.v1},
+                       {fuv2.u1, fuv2.v0},
+                       {fuv2.u0, fuv2.v0}};
+    for (int c = 0; c < 4; c++) {
+      Vector3 p = corners[faces[f][c]];
+      mesh.vertices[vi * 3 + 0] = p.x;
+      mesh.vertices[vi * 3 + 1] = p.y;
+      mesh.vertices[vi * 3 + 2] = p.z;
+      mesh.normals[vi * 3 + 0] = normals[f].x;
+      mesh.normals[vi * 3 + 1] = normals[f].y;
+      mesh.normals[vi * 3 + 2] = normals[f].z;
+      mesh.texcoords[vi * 2 + 0] = uvs[c][0];
+      mesh.texcoords[vi * 2 + 1] = uvs[c][1];
+      vi++;
     }
+    mesh.indices[ti++] = (unsigned short)(f * 4 + 0);
+    mesh.indices[ti++] = (unsigned short)(f * 4 + 1);
+    mesh.indices[ti++] = (unsigned short)(f * 4 + 2);
+    mesh.indices[ti++] = (unsigned short)(f * 4 + 0);
+    mesh.indices[ti++] = (unsigned short)(f * 4 + 2);
+    mesh.indices[ti++] = (unsigned short)(f * 4 + 3);
+  }
 
-    UploadMesh(&mesh, false);
-    Model model = LoadModelFromMesh(mesh);
-    model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture = Block_GetAtlasTexture();
-    models[bid] = model; loaded[bid] = true;
-    return model;
+  UploadMesh(&mesh, false);
+  Model model = LoadModelFromMesh(mesh);
+  model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture =
+      Block_GetAtlasTexture();
+  models[bid] = model;
+  loaded[bid] = true;
+  return model;
 }
 
 static RenderTexture2D ItemPreview(BlockId bid) {
-    static RenderTexture2D cache[MAX_BLOCK_TYPES];
-    static bool loaded[MAX_BLOCK_TYPES];
-    if (loaded[bid]) return cache[bid];
-    RenderTexture2D rt = LoadRenderTexture(64, 64);
-    BeginTextureMode(rt);
-    ClearBackground((Color){0,0,0,0});
-    Camera3D cam = {0};
-    cam.position = (Vector3){0.58f,0.62f,0.58f};
-    cam.target = (Vector3){0,0,0}; cam.up = (Vector3){0,1,0};
-    cam.fovy = 35.0f; cam.projection = CAMERA_PERSPECTIVE;
-    BeginMode3D(cam);
-    // show front face (+Z in block model, tex face 4) toward camera
-    DrawModelEx(Drop_GetCubeModel(bid), (Vector3){0,0,0}, (Vector3){0,1,0}, 45.0f, (Vector3){1,1,1}, WHITE);
-    EndMode3D();
-    EndTextureMode();
-    cache[bid] = rt; loaded[bid] = true;
-    return rt;
+  static RenderTexture2D cache[MAX_BLOCK_TYPES];
+  static bool loaded[MAX_BLOCK_TYPES];
+  if (loaded[bid])
+    return cache[bid];
+  RenderTexture2D rt = LoadRenderTexture(64, 64);
+  BeginTextureMode(rt);
+  ClearBackground((Color){0, 0, 0, 0});
+  Camera3D cam = {0};
+  cam.position = (Vector3){0.58f, 0.62f, 0.58f};
+  cam.target = (Vector3){0, 0, 0};
+  cam.up = (Vector3){0, 1, 0};
+  cam.fovy = 35.0f;
+  cam.projection = CAMERA_PERSPECTIVE;
+  BeginMode3D(cam);
+  // show front face (+Z in block model, tex face 4) toward camera
+  DrawModelEx(Drop_GetCubeModel(bid), (Vector3){0, 0, 0}, (Vector3){0, 1, 0},
+              45.0f, (Vector3){1, 1, 1}, WHITE);
+  EndMode3D();
+  EndTextureMode();
+  cache[bid] = rt;
+  loaded[bid] = true;
+  return rt;
 }
 
 void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
-    Item *it = Item_Get(st->id);
-    Rectangle dst = { x, y, size, size };
-    if (it->blockId != 0) {
-        RenderTexture2D rt = ItemPreview(it->blockId);
-        Rectangle src = { 0, 0, (float)rt.texture.width, -(float)rt.texture.height };
-        DrawTexturePro(rt.texture, src, dst, (Vector2){0,0}, 0, WHITE);
-    } else {
-        ItemUV iuv = Item_GetIconUV(st->id);
-        Rectangle src = { iuv.u0*ITEM_ATLAS_SIZE, iuv.v0*ITEM_ATLAS_SIZE, (iuv.u1-iuv.u0)*ITEM_ATLAS_SIZE, (iuv.v1-iuv.v0)*ITEM_ATLAS_SIZE };
-        DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0,0}, 0, WHITE);
-    }
+  Item *it = Item_Get(st->id);
+  Rectangle dst = {x, y, size, size};
+  if (it->blockId != 0) {
+    RenderTexture2D rt = ItemPreview(it->blockId);
+    Rectangle src = {0, 0, (float)rt.texture.width, -(float)rt.texture.height};
+    DrawTexturePro(rt.texture, src, dst, (Vector2){0, 0}, 0, WHITE);
+  } else {
+    ItemUV iuv = Item_GetIconUV(st->id);
+    Rectangle src = {iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE,
+                     (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE,
+                     (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE};
+    DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, WHITE);
+  }
 }
 
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
-    DrawRectangle(screen->panelX, screen->panelY, screen->panelW, screen->panelH, (Color){0,0,0,150});
-    Vector2 mouse = GetMousePosition();
+  DrawRectangle(screen->panelX, screen->panelY, screen->panelW, screen->panelH,
+                (Color){0, 0, 0, 150});
+  Vector2 mouse = GetMousePosition();
 
-    for (int i = 0; i < screen->slotCount; i++) {
-        GuiSlot *s = &screen->slots[i];
-        int x = (int)s->rect.x, y = (int)s->rect.y, w = (int)s->rect.width, h = (int)s->rect.height;
-        bool hot = CheckCollisionPointRec(mouse, s->rect);
-        Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60,70,60,220} : (Color){40,40,40,200};
-        DrawRectangle(x, y, w, h, bg);
-        DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
-        ItemStack drawStack = GuiSlotRead(s);
-        ItemStack *draw = &drawStack;
-        bool ghostDraw = false;
-        if ((draw == NULL || draw->count == 0) && (s->flags & GUI_SLOT_FLAG_GHOST) && s->ghost.count > 0) { draw = &s->ghost; ghostDraw = true; }
-        if (draw != NULL && draw->count > 0) {
-            if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
-                Fluid *fl = Fluid_Get((FluidId)draw->id);
-                if (fl && fl->hasTexture) {
-                    Rectangle src = {0,0,(float)fl->texture.width,(float)fl->texture.height};
-                    Rectangle dst = {(float)x+4,(float)y+4,(float)(w-8),(float)(h-8)};
-                    DrawTexturePro(fl->texture, src, dst, (Vector2){0,0}, 0, WHITE);
-                }
-            } else {
-                DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8));
-                if (ghostDraw) DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255,255,255,40});
-                if (draw->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", draw->count), (Vector2){ (float)(x + w - 14), (float)(y + h - 16) }, Ui_Scale(20), 0, WHITE);
-            }
+  for (int i = 0; i < screen->slotCount; i++) {
+    GuiSlot *s = &screen->slots[i];
+    int x = (int)s->rect.x, y = (int)s->rect.y, w = (int)s->rect.width,
+        h = (int)s->rect.height;
+    bool hot = CheckCollisionPointRec(mouse, s->rect);
+    Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60, 70, 60, 220}
+                                                 : (Color){40, 40, 40, 200};
+    DrawRectangle(x, y, w, h, bg);
+    DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
+    ItemStack drawStack = GuiSlotRead(s);
+    ItemStack *draw = &drawStack;
+    bool ghostDraw = false;
+    if ((draw == NULL || draw->count == 0) &&
+        (s->flags & GUI_SLOT_FLAG_GHOST) && s->ghost.count > 0) {
+      draw = &s->ghost;
+      ghostDraw = true;
+    }
+    if (draw != NULL && draw->count > 0) {
+      if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
+        Fluid *fl = Fluid_Get((FluidId)draw->id);
+        if (fl && fl->hasTexture) {
+          Rectangle src = {0, 0, (float)fl->texture.width,
+                           (float)fl->texture.height};
+          Rectangle dst = {(float)x + 4, (float)y + 4, (float)(w - 8),
+                           (float)(h - 8)};
+          DrawTexturePro(fl->texture, src, dst, (Vector2){0, 0}, 0, WHITE);
         }
-        if (hot && s->onHover != NULL) s->onHover(s, screen, s->user);
+      } else {
+        DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8));
+        if (ghostDraw)
+          DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
+        if (draw->count > 1)
+          DrawTextEx(Ui_Font(), TextFormat("%d", draw->count),
+                     (Vector2){(float)(x + w - 14), (float)(y + h - 16)},
+                     Ui_Scale(20), 0, WHITE);
+      }
     }
+    if (hot && s->onHover != NULL)
+      s->onHover(s, screen, s->user);
+  }
 
-    GuiSlot *hotSlot = NULL;
-    for (int i = 0; i < screen->slotCount; i++) {
-        if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) { hotSlot = &screen->slots[i]; break; }
+  GuiSlot *hotSlot = NULL;
+  for (int i = 0; i < screen->slotCount; i++) {
+    if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) {
+      hotSlot = &screen->slots[i];
+      break;
     }
-    ItemStack hotStack = hotSlot != NULL ? GuiSlotRead(hotSlot) : (ItemStack){0,0};
-    if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
-        const char *name = "?";
-        const char *tags = "";
-        if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
-            Fluid *fl = Fluid_Get((FluidId)hotStack.id);
-            name = (fl && fl->displayName) ? fl->displayName : (fl && fl->name) ? fl->name : "?";
-            tags = (fl && fl->tooltip && fl->tooltip[0]) ? fl->tooltip : "fluid";
-        } else {
-            Item *it = Item_Get(hotStack.id);
-            name = (it != NULL && it->displayName) ? it->displayName : (it && it->name) ? it->name : "?";
-            const char *tt = (it && it->tooltip && it->tooltip[0]) ? it->tooltip : NULL;
-            tags = tt ? tt : (it != NULL && it->tags != NULL) ? it->tags : "";
-        }
-        int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
-        int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 20, 0).x : 0;
-        int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
-        int boxH = 18 + (tags[0] ? 14 : 0) + 8;
-        int bx = (int)mouse.x + 12;
-        int by = (int)mouse.y + 12;
-        DrawRectangle(bx, by, boxW, boxH, (Color){0,0,0,255});
-        DrawTextEx(Ui_Font(), name, (Vector2){ (float)(bx + 4), (float)(by + 4) }, Ui_Scale(20), 0, WHITE);
-        if (tags[0]) DrawTextEx(Ui_Font(), tags, (Vector2){ (float)(bx + 4), (float)(by + 22) }, Ui_Scale(20), 0, LIGHTGRAY);
+  }
+  ItemStack hotStack =
+      hotSlot != NULL ? GuiSlotRead(hotSlot) : (ItemStack){0, 0};
+  if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
+    const char *name = "?";
+    const char *tags = "";
+    if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
+      Fluid *fl = Fluid_Get((FluidId)hotStack.id);
+      name = (fl && fl->displayName) ? fl->displayName
+             : (fl && fl->name)      ? fl->name
+                                     : "?";
+      tags = (fl && fl->tooltip && fl->tooltip[0]) ? fl->tooltip : "fluid";
+    } else {
+      Item *it = Item_Get(hotStack.id);
+      name = (it != NULL && it->displayName) ? it->displayName
+             : (it && it->name)              ? it->name
+                                             : "?";
+      const char *tt =
+          (it && it->tooltip && it->tooltip[0]) ? it->tooltip : NULL;
+      tags = tt ? tt : (it != NULL && it->tags != NULL) ? it->tags : "";
     }
+    int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
+    int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 20, 0).x : 0;
+    int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
+    int boxH = 18 + (tags[0] ? 14 : 0) + 8;
+    int bx = (int)mouse.x + 12;
+    int by = (int)mouse.y + 12;
+    DrawRectangle(bx, by, boxW, boxH, (Color){0, 0, 0, 255});
+    DrawTextEx(Ui_Font(), name, (Vector2){(float)(bx + 4), (float)(by + 4)},
+               Ui_Scale(20), 0, WHITE);
+    if (tags[0])
+      DrawTextEx(Ui_Font(), tags, (Vector2){(float)(bx + 4), (float)(by + 22)},
+                 Ui_Scale(20), 0, LIGHTGRAY);
+  }
 
-    if (screen->showSearch) {
-        Rectangle sr = screen->searchRect;
-        int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width, boxH = (int)sr.height;
-        DrawRectangle(boxX, boxY, boxW, boxH, (Color){20,20,20,220});
-        DrawRectangleLines(boxX, boxY, boxW, boxH, screen->searchActive ? YELLOW : LIGHTGRAY);
-        const char *txt = screen->search[0] ? screen->search : "search...";
-        Vector2 tpos = { (float)(boxX + 4), (float)(boxY) + 3 };
-        float tsize = Ui_Scale(32);
-        DrawTextEx(Ui_Font(), txt, tpos, tsize, 0, screen->search[0] ? WHITE : GRAY);
-        if (screen->searchActive) {
-            float tw = screen->search[0] ? MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x : 0.0f;
-            DrawRectangle((int)(tpos.x + tw + 2), (int)tpos.y + 6, 2, (int)tsize / 1.5, WHITE);
-        }
+  if (screen->showSearch) {
+    Rectangle sr = screen->searchRect;
+    int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width,
+        boxH = (int)sr.height;
+    DrawRectangle(boxX, boxY, boxW, boxH, (Color){20, 20, 20, 220});
+    DrawRectangleLines(boxX, boxY, boxW, boxH,
+                       screen->searchActive ? YELLOW : LIGHTGRAY);
+    const char *txt = screen->search[0] ? screen->search : "search...";
+    Vector2 tpos = {(float)(boxX + 4), (float)(boxY) + 3};
+    float tsize = Ui_Scale(32);
+    DrawTextEx(Ui_Font(), txt, tpos, tsize, 0,
+               screen->search[0] ? WHITE : GRAY);
+    if (screen->searchActive) {
+      float tw = screen->search[0]
+                     ? MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x
+                     : 0.0f;
+      DrawRectangle((int)(tpos.x + tw + 2), (int)tpos.y + 6, 2,
+                    (int)tsize / 1.5, WHITE);
     }
+  }
 
-    if (screen->onDraw != NULL) screen->onDraw(screen, screen->ctx);
+  if (screen->onDraw != NULL)
+    screen->onDraw(screen, screen->ctx);
 
-    if (cursor != NULL && cursor->count > 0) {
-        Vector2 m = mouse;
-        DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(SLOT_SIZE - 8));
-        if (cursor->count > 1) DrawTextEx(Ui_Font(), TextFormat("%d", cursor->count), (Vector2){ (float)((int)m.x + SLOT_SIZE - 10), (float)((int)m.y + SLOT_SIZE) }, Ui_Scale(14), 0, WHITE);
-    }
+  if (cursor != NULL && cursor->count > 0) {
+    Vector2 m = mouse;
+    DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(SLOT_SIZE - 8));
+    if (cursor->count > 1)
+      DrawTextEx(Ui_Font(), TextFormat("%d", cursor->count),
+                 (Vector2){(float)((int)m.x + SLOT_SIZE - 10),
+                           (float)((int)m.y + SLOT_SIZE)},
+                 Ui_Scale(14), 0, WHITE);
+  }
 }

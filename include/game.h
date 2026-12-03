@@ -9,42 +9,42 @@
 #define HEIGHT 1080
 
 typedef struct {
-    Vector3 pos;
-    Vector3 vel;
-    ItemId id;
-    uint8_t count;
-    float rot;
-    float pickupDelay;
-    bool active;
+  Vector3 pos;
+  Vector3 vel;
+  ItemId id;
+  uint8_t count;
+  float rot;
+  float pickupDelay;
+  bool active;
 } DroppedItem;
 
 typedef struct GameState {
-    World world;
-    Player player;
-    int w;
-    int h;
-    bool hasTarget;
-    Vector3 targetBlock;
-    Vector3 targetNormal;
-    int hotbarSlot;
-    bool invOpen;
-    bool guiOpen;
-    bool quit;
-    int guiBlockX, guiBlockY, guiBlockZ;
-    GuiScreen gui;
-    char guiSearch[64];
-    bool guiSearchActive;
-    int breakX, breakY, breakZ;
-    float breakProgress;
-    float placeCooldown;
-    ItemStack mainInv[36];
-    ItemStack craftInv[9];
-    ItemStack cursorStack;
-    DroppedItem drops[256];
-    int dragBtn;
-    int dragCount;
-    ItemStack *dragStacks[128];
-    ItemStack *dragOrigin;
+  World world;
+  Player player;
+  int w;
+  int h;
+  bool hasTarget;
+  Vector3 targetBlock;
+  Vector3 targetNormal;
+  int hotbarSlot;
+  bool invOpen;
+  bool guiOpen;
+  bool quit;
+  int guiBlockX, guiBlockY, guiBlockZ;
+  GuiScreen gui;
+  char guiSearch[64];
+  bool guiSearchActive;
+  int breakX, breakY, breakZ;
+  float breakProgress;
+  float placeCooldown;
+  ItemStack mainInv[36];
+  ItemStack craftInv[9];
+  ItemStack cursorStack;
+  DroppedItem drops[256];
+  int dragBtn;
+  int dragCount;
+  ItemStack *dragStacks[128];
+  ItemStack *dragOrigin;
 } GameState;
 
 void Game_Init(GameState *game);

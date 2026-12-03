@@ -5,7 +5,7 @@
 
 #define MAX_ITEM_TYPES 4096
 
-#define ITEM_USE_LEFT  0
+#define ITEM_USE_LEFT 0
 #define ITEM_USE_RIGHT 1
 
 struct GameState;
@@ -15,46 +15,50 @@ struct Item;
 
 typedef uint16_t ItemId;
 
-typedef struct { ItemId id; uint8_t count; } ItemStack;
+typedef struct {
+  ItemId id;
+  uint8_t count;
+} ItemStack;
 
-typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack, struct GameState *game, int button, bool holding);
+typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack,
+                          struct GameState *game, int button, bool holding);
 
 typedef enum {
-    ITEM_TYPE_NONE = 0,
-    ITEM_TYPE_BLOCK,
-    ITEM_TYPE_TOOL,
-    ITEM_TYPE_MATERIAL,
-    ITEM_TYPE_CONSUMABLE,
+  ITEM_TYPE_NONE = 0,
+  ITEM_TYPE_BLOCK,
+  ITEM_TYPE_TOOL,
+  ITEM_TYPE_MATERIAL,
+  ITEM_TYPE_CONSUMABLE,
 } ItemType;
 
 typedef struct {
-    float u0, v0, u1, v1;
+  float u0, v0, u1, v1;
 } ItemUV;
 
 typedef struct {
-    const char *name;
-    const char *displayName;
-    const char *icon;
-    uint8_t maxStack;
-    ItemType type;
-    uint16_t blockId;
-    float hardnessMulti;
-    ItemUseFn onUse;
-    const char *tags;
-    const char *tooltip;
+  const char *name;
+  const char *displayName;
+  const char *icon;
+  uint8_t maxStack;
+  ItemType type;
+  uint16_t blockId;
+  float hardnessMulti;
+  ItemUseFn onUse;
+  const char *tags;
+  const char *tooltip;
 } ItemDef;
 
 typedef struct Item {
-    const char *name;
-    const char *displayName;
-    uint16_t iconTile;
-    uint8_t maxStack;
-    ItemType type;
-    uint16_t blockId;
-    float hardnessMulti;
-    ItemUseFn onUse;
-    const char *tags;
-    const char *tooltip;
+  const char *name;
+  const char *displayName;
+  uint16_t iconTile;
+  uint8_t maxStack;
+  ItemType type;
+  uint16_t blockId;
+  float hardnessMulti;
+  ItemUseFn onUse;
+  const char *tags;
+  const char *tooltip;
 } Item;
 
 #define ITEM_NONE ((ItemId)0)
@@ -68,12 +72,13 @@ void Item_LoadManifest(const char *path);
 void Item_UnloadRegistry(void);
 ItemId Item_FromName(const char *name);
 ItemId Item_ForBlock(uint16_t blockId);
-bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button, bool holding);
+bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button,
+              bool holding);
 bool Item_HasTag(ItemId id, const char *tag);
 Texture2D Item_GetAtlasTexture(void);
 
 bool ItemStack_IsEmpty(const ItemStack *s);
 void ItemStack_Clear(ItemStack *s);
-int  ItemStack_Max(ItemId id);
+int ItemStack_Max(ItemId id);
 bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint8_t count);
 bool ItemStack_Merge(ItemStack *dst, ItemId id, uint8_t count);
