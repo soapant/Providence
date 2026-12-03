@@ -244,6 +244,12 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Gold Ingot"
+    },
+    {
+      "name": "Crafting Table",
+      "maxStack": 64,
+      "block": "Crafting Table",
+      "displayName": "Crafting Table"
     }
   ]
 }

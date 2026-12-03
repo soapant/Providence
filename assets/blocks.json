@@ -102,6 +102,16 @@
       "solid": true,
       "hardness": 3.0,
       "drop": "Redstone Ore"
+    },
+    {
+      "name": "Crafting Table",
+      "solid": true,
+      "opaque": true,
+      "render": "cube",
+      "texTop": "assets/block/crafting_table_top.png",
+      "texBottom": "assets/block/crafting_table_bottom.png",
+      "texSide": "assets/block/crafting_table_side.png",
+      "texFront": "assets/block/crafting_table_front.png"
     }
   ]
 }

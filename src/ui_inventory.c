@@ -252,15 +252,21 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
 
   
   int tabY = preview.panelY - 52;
-  const char *mname = (m && m->name[0]) ? m->name : r->machine;
-  ItemId machineItem = Item_FromName(mname);
-  int x = preview.panelX + 2;
-  DrawTextEx(Ui_Font(), mname, (Vector2){(float)x,(float)tabY-24}, Ui_Scale(18),0,WHITE);
-  Rectangle mrect = {(float)x,(float)tabY-2,48,48};
-  DrawRectangleRec(mrect,(Color){40,40,40,220}); DrawRectangleLinesEx(mrect,2, count>1?YELLOW:GRAY);
-  if (machineItem != ITEM_NONE) { ItemStack mst={machineItem,1}; DrawStackIcon(&mst,mrect.x+4,mrect.y+4,40); }
-  if (count > 1 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(GetMousePosition(), mrect)) {
-    game->recipeIndex = (game->recipeIndex + 1) % count;
+  const char *selName = (m && m->name[0]) ? m->name : r->machine;
+  DrawTextEx(Ui_Font(), selName, (Vector2){(float)preview.panelX+2,(float)tabY-24}, Ui_Scale(18),0,WHITE);
+  int tabX = preview.panelX + 2;
+  for (int i=0;i<count;i++) {
+    const Recipe *rr = Recipes_Get(indices[i]);
+    const MachineDef *rm = rr ? Machine_Find(rr->machine) : NULL;
+    const char *mn = (rm && rm->name[0]) ? rm->name : (rr ? rr->machine : "?");
+    ItemId mi = Item_FromName(mn);
+    Rectangle mrect = {(float)tabX,(float)tabY-2,48,48};
+    bool sel = (i == game->recipeIndex);
+    DrawRectangleRec(mrect,(Color){40,40,40,220});
+    DrawRectangleLinesEx(mrect, 2, sel ? YELLOW : GRAY);
+    if (mi != ITEM_NONE) { ItemStack mst={mi,1}; DrawStackIcon(&mst,mrect.x+4,mrect.y+4,40); }
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(GetMousePosition(), mrect)) game->recipeIndex = i;
+    tabX += 54;
   }
 
   GuiScreen_Draw(&preview, NULL);

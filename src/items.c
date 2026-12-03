@@ -155,6 +155,7 @@ void Item_LoadManifest(const char *path) {
       def.icon = Json_Str(Json_Get(j, "icon"));
       def.maxStack = (uint8_t)Json_Num(Json_Get(j, "maxStack"), 64);
       def.tooltip = Json_Str(Json_Get(j, "tooltip"));
+      const char *bn = Json_Str(Json_Get(j, "block"));
       const char *type = Json_Str(Json_Get(j, "type"));
       def.type = ITEM_TYPE_MATERIAL;
       if (type) {
@@ -164,8 +165,9 @@ void Item_LoadManifest(const char *path) {
           def.type = ITEM_TYPE_TOOL;
         else if (strcasecmp(type, "consumable") == 0)
           def.type = ITEM_TYPE_CONSUMABLE;
+      } else if (bn) {
+        def.type = ITEM_TYPE_BLOCK;
       }
-      const char *bn = Json_Str(Json_Get(j, "block"));
       if (def.type == ITEM_TYPE_BLOCK && bn)
         def.blockId = Block_FromName(bn);
       else

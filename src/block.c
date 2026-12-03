@@ -268,16 +268,15 @@ void Block_LoadManifest(const char *path) {
         def.light = (uint8_t)Json_Num(Json_Get(j, "light"), def.light);
       const char *tex = Json_Str(Json_Get(j, "tex"));
       const char *top = Json_Str(Json_Get(j, "texTop"));
+      const char *bottom = Json_Str(Json_Get(j, "texBottom"));
       const char *side = Json_Str(Json_Get(j, "texSide"));
       const char *front = Json_Str(Json_Get(j, "texFront"));
-      if (tex || top || side || front) {
-        if (!top)
-          top = tex;
-        if (!side)
-          side = tex;
-        if (!front)
-          front = side;
-        def.tex[0] = top;
+      if (tex || top || bottom || side || front) {
+        if (!top) top = tex;
+        if (!bottom) bottom = top ? top : tex;
+        if (!side) side = tex;
+        if (!front) front = side;
+        def.tex[0] = bottom;
         def.tex[1] = top;
         def.tex[2] = side;
         def.tex[3] = front;
