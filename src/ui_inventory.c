@@ -97,7 +97,7 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
   int panelW = mainW + pad * 2;
   int panelX = (game->w - panelW) / 2;
   int panelY = (game->h - panelW) / 2;
-  int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 60;
+  int panelH = 4 * (slotSize + pad) + 3 * (slotSize + pad) + pad * 2 + 100;
   int craftGroupW = 3 * (slotSize + pad) + slotSize;
   int craftX = panelX + (panelW - craftGroupW) / 2 + 30;
   int craftY = panelY + pad + 20;
