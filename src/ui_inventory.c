@@ -7,13 +7,16 @@
 
 static int ItemMaxStack(ItemId id) { return Item_Get(id)->maxStack; }
 
-static bool CanAddToInventory(const ItemStack *inv, int n, ItemId id,
-                              int count) {
-  int room = 0, maxs = ItemMaxStack(id);
+static bool StacksMatch(ItemStack a, ItemStack b) {
+  return a.id == b.id && a.fluidId == b.fluidId && a.fluidAmount == b.fluidAmount;
+}
+
+static bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item) {
+  int room = 0, maxs = ItemMaxStack(item.id), count = item.count;
   for (int i = 0; i < n; i++) {
     if (inv[i].count == 0)
       room += maxs;
-    else if (inv[i].id == id && inv[i].count < maxs)
+    else if (StacksMatch(inv[i], item) && inv[i].count < maxs)
       room += maxs - inv[i].count;
     if (room >= count)
       return true;
@@ -21,10 +24,10 @@ static bool CanAddToInventory(const ItemStack *inv, int n, ItemId id,
   return room >= count;
 }
 
-static bool AddToInventory(ItemStack *inv, int n, ItemId id, int count) {
-  int maxs = ItemMaxStack(id);
+static bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
+  int maxs = ItemMaxStack(item.id), count = item.count;
   for (int i = 0; i < n; i++) {
-    if (inv[i].id == id && inv[i].count < maxs) {
+    if (StacksMatch(inv[i], item) && inv[i].count < maxs) {
       int move = maxs - inv[i].count < count ? maxs - inv[i].count : count;
       inv[i].count = (uint8_t)(inv[i].count + move);
       count -= move;
@@ -35,7 +38,7 @@ static bool AddToInventory(ItemStack *inv, int n, ItemId id, int count) {
   for (int i = 0; i < n && count > 0; i++) {
     if (inv[i].count == 0) {
       int place = maxs < count ? maxs : count;
-      inv[i].id = id;
+      inv[i] = item;
       inv[i].count = (uint8_t)place;
       count -= place;
     }
@@ -48,7 +51,7 @@ static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
     return;
   int maxs = ItemMaxStack(src->id);
   for (int i = 0; i < n; i++) {
-    if (&dst[i] == src || dst[i].count == 0 || dst[i].id != src->id ||
+    if (&dst[i] == src || dst[i].count == 0 || !StacksMatch(dst[i], *src) ||
         dst[i].count >= maxs)
       continue;
     int move =
@@ -56,17 +59,15 @@ static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
     dst[i].count = (uint8_t)(dst[i].count + move);
     src->count = (uint8_t)(src->count - move);
     if (src->count == 0) {
-      src->id = 0;
+      *src = (ItemStack){0,0,0,0};
       return;
     }
   }
   for (int i = 0; i < n; i++) {
     if (&dst[i] == src || dst[i].count != 0)
       continue;
-    dst[i].id = src->id;
-    dst[i].count = src->count;
-    src->id = 0;
-    src->count = 0;
+    dst[i] = *src;
+    *src = (ItemStack){0,0,0,0};
     return;
   }
 }
@@ -389,21 +390,22 @@ void UiInventory_Update(GameState *game) {
           while ((r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE,
                                     game->craftInv, 9)) != NULL) {
             res = Recipe_Output(r);
-            if (!CanAddToInventory(game->mainInv, 36, res->id, res->count))
+            if (!CanAddToInventory(game->mainInv, 36, *res))
               break;
             Recipes_Consume(r, game->craftInv, 9);
-            AddToInventory(game->mainInv, 36, res->id, res->count);
+            AddToInventory(game->mainInv, 36, *res);
           }
         } else {
           bool canTake = (game->cursorStack.count == 0) ||
-                         (game->cursorStack.id == res->id &&
+                         (StacksMatch(game->cursorStack, *res) &&
                           game->cursorStack.count + res->count <=
                               Item_Get(res->id)->maxStack);
           if (canTake) {
             Recipes_Consume(r, game->craftInv, 9);
             if (game->cursorStack.id == 0)
-              game->cursorStack.id = res->id;
-            game->cursorStack.count += res->count;
+              game->cursorStack = *res;
+            else
+              game->cursorStack.count += res->count;
           }
         }
       }
@@ -428,7 +430,7 @@ void UiInventory_Update(GameState *game) {
           !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) &&
           game->cursorStack.count > 0) {
         int _maxs = Item_Get(game->cursorStack.id)->maxStack;
-        if ((sl->stack->count == 0 || sl->stack->id == game->cursorStack.id) &&
+        if ((sl->stack->count == 0 || StacksMatch(*sl->stack, game->cursorStack)) &&
             sl->stack->count < _maxs) {
           bool _seen = false;
           for (int _di = 0; _di < game->dragCount; _di++)
@@ -438,11 +440,11 @@ void UiInventory_Update(GameState *game) {
             }
           if (!_seen && game->dragCount < 128) {
             if (sl->stack->count == 0)
-              sl->stack->id = game->cursorStack.id;
+              *sl->stack = (ItemStack){game->cursorStack.id, 0, game->cursorStack.fluidId, game->cursorStack.fluidAmount};
             sl->stack->count++;
             game->cursorStack.count--;
             if (game->cursorStack.count == 0)
-              game->cursorStack.id = ITEM_NONE;
+              game->cursorStack = (ItemStack){0,0,0,0};
             game->dragStacks[game->dragCount++] = sl->stack;
           }
         }
