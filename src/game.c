@@ -517,6 +517,19 @@ void Game_Draw3D(GameState *game) {
     if (game->hasTarget) {
         Vector3 center = Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
         DrawCubeWires(center, 1.01f, 1.01f, 1.01f, WHITE);
+        if (game->breakProgress > 0.0f) {
+            int bx = (int)game->targetBlock.x, by = (int)game->targetBlock.y, bz = (int)game->targetBlock.z;
+            if (bx == game->breakX && by == game->breakY && bz == game->breakZ) {
+                BlockType *bt = Block_GetType((BlockId)World_GetBlock(&game->world, bx, by, bz));
+                float need = bt->hardness > 0.0f ? bt->hardness : 1.0f;
+                float t = game->breakProgress / need;
+                if (t > 1.0f) t = 1.0f;
+                unsigned char a = (unsigned char)(t * 140.0f);
+                DrawCube(center, 1.02f, 1.02f, 1.02f, (Color){0, 0, 0, a});
+                float s = 1.02f + t * 0.04f;
+                DrawCubeWires(center, s, s, s, (Color){255, 255, 255, (unsigned char)(80 + t * 120)});
+            }
+        }
     }
 
     for (int i = 0; i < 256; i++) {
