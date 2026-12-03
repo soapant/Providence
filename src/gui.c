@@ -474,10 +474,17 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
         Fluid *fl = Fluid_Get((FluidId)draw->id);
         if (fl && fl->hasTexture) {
-          Rectangle src = {0, 0, (float)fl->texture.width,
-                           (float)fl->texture.height};
-          Rectangle dst = {(float)x + 4, (float)y + 4, (float)(w - 8),
-                           (float)(h - 8)};
+          int frameH = 16;
+          int frames = fl->texture.height / frameH;
+          if (frames <= 0) frames = 1;
+          int frame = 0;
+          if (frames > 1) {
+            int cycle = frames * 2 - 2;
+            int t = ((int)(GetTime() * 8.0)) % cycle;
+            frame = t < frames ? t : cycle - t;
+          }
+          Rectangle src = {0, (float)(frame * frameH), (float)fl->texture.width, (float)frameH};
+          Rectangle dst = {(float)x + 4, (float)y + 4, (float)(w - 8), (float)(h - 8)};
           DrawTexturePro(fl->texture, src, dst, (Vector2){0, 0}, 0, WHITE);
         }
       } else {
