@@ -342,22 +342,22 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         const char *tags = "";
         if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
             Fluid *fl = Fluid_Get((FluidId)hotStack.id);
-            name = (fl && fl->name) ? fl->name : "?";
-            tags = "fluid";
+            name = (fl && fl->displayName) ? fl->displayName : (fl && fl->name) ? fl->name : "?";
+            tags = (fl && fl->tooltip && fl->tooltip[0]) ? fl->tooltip : "fluid";
         } else {
             Item *it = Item_Get(hotStack.id);
             name = (it != NULL && it->name != NULL) ? it->name : "?";
             tags = (it != NULL && it->tags != NULL) ? it->tags : "";
         }
-        int nameW = MeasureTextEx(Ui_Font(), name, 16, 0).x;
-        int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 12, 0).x : 0;
+        int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
+        int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 20, 0).x : 0;
         int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
         int boxH = 18 + (tags[0] ? 14 : 0) + 8;
         int bx = (int)mouse.x + 12;
         int by = (int)mouse.y + 12;
-        DrawRectangle(bx, by, boxW, boxH, (Color){0,0,0,150});
-        DrawTextEx(Ui_Font(), name, (Vector2){ (float)(bx + 4), (float)(by + 4) }, Ui_Scale(16), 0, WHITE);
-        if (tags[0]) DrawTextEx(Ui_Font(), tags, (Vector2){ (float)(bx + 4), (float)(by + 22) }, Ui_Scale(12), 0, LIGHTGRAY);
+        DrawRectangle(bx, by, boxW, boxH, (Color){0,0,0,255});
+        DrawTextEx(Ui_Font(), name, (Vector2){ (float)(bx + 4), (float)(by + 4) }, Ui_Scale(20), 0, WHITE);
+        if (tags[0]) DrawTextEx(Ui_Font(), tags, (Vector2){ (float)(bx + 4), (float)(by + 22) }, Ui_Scale(20), 0, LIGHTGRAY);
     }
 
     if (screen->showSearch) {

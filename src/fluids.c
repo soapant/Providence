@@ -1,47 +1,94 @@
 #include "fluids.h"
+#include "json.h"
+#include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <stdio.h>
+#include <ctype.h>
 
 static Fluid registry[MAX_FLUID_TYPES];
 static FluidDef pendingDefs[MAX_FLUID_TYPES];
 static FluidId pendingIds[MAX_FLUID_TYPES];
 static int pendingCount = 0;
 static FluidId fluidCount = FLUID_COUNT;
+static char *ownedStrings[MAX_FLUID_TYPES * 3];
+static int ownedStringCount = 0;
+
+static char *OwnStr(const char *s) {
+    if (s == NULL) return NULL;
+    char *d = strdup(s);
+    if (d != NULL && ownedStringCount < (int)(sizeof(ownedStrings) / sizeof(ownedStrings[0]))) ownedStrings[ownedStringCount++] = d;
+    return d;
+}
 
 static void Fluid_UnloadTextures(void) {
-    for (FluidId i = 0; i < fluidCount; i++) {
+    for (FluidId i = 0; i < fluidCount && i < MAX_FLUID_TYPES; i++) {
         if (registry[i].hasTexture) { UnloadTexture(registry[i].texture); registry[i].hasTexture = false; }
     }
 }
 
-void Fluid_UnloadRegistry(void) { Fluid_UnloadTextures(); }
+void Fluid_UnloadRegistry(void) {
+    Fluid_UnloadTextures();
+    for (int i = 0; i < ownedStringCount; i++) free(ownedStrings[i]);
+    ownedStringCount = 0;
+    memset(registry, 0, sizeof(registry));
+    memset(pendingDefs, 0, sizeof(pendingDefs));
+    memset(pendingIds, 0, sizeof(pendingIds));
+    pendingCount = 0;
+    fluidCount = FLUID_COUNT;
+}
+
+static void ApplyDefToRegistry(FluidId id, FluidDef def) {
+    if (id >= MAX_FLUID_TYPES) return;
+    registry[id].name = def.name;
+    registry[id].displayName = def.displayName ? def.displayName : def.name;
+    registry[id].tooltip = def.tooltip;
+    if (def.texture != NULL) {
+        registry[id].texture = LoadTexture(def.texture);
+        registry[id].hasTexture = registry[id].texture.id != 0;
+    }
+}
 
 void Fluid_InitRegistry(void) {
     Fluid_UnloadTextures();
-    memset(registry, 0, sizeof(registry));
+    for (int i = 0; i < fluidCount && i < MAX_FLUID_TYPES; i++) {
+        registry[i].texture = (Texture2D){0};
+        registry[i].hasTexture = false;
+    }
     registry[FLUID_NONE].name = "none";
+    registry[FLUID_NONE].displayName = "None";
+    registry[FLUID_NONE].tooltip = NULL;
     fluidCount = FLUID_COUNT;
     for (int i = 0; i < pendingCount; i++) {
         FluidId id = pendingIds[i];
-        if (id >= MAX_FLUID_TYPES) continue;
-        registry[id].name = pendingDefs[i].name;
-        if (pendingDefs[i].texture != NULL) {
-            registry[id].texture = LoadTexture(pendingDefs[i].texture);
-            registry[id].hasTexture = registry[id].texture.id != 0;
-        }
+        if (id == FLUID_NONE || id >= MAX_FLUID_TYPES) continue;
+        ApplyDefToRegistry(id, pendingDefs[i]);
         if (id + 1 > fluidCount) fluidCount = id + 1;
     }
 }
 
 FluidId Fluid_Register(FluidDef def) {
     if (def.name == NULL) return FLUID_NONE;
-    FluidId id = Fluid_FromName(def.name);
-    if (id != FLUID_NONE) return id;
-    for (int i = 0; i < pendingCount; i++) if (pendingIds[i] == 0 || (pendingDefs[i].name && strcasecmp(pendingDefs[i].name, def.name) == 0)) { pendingDefs[i]=def; pendingIds[i]=i; return i; }
-    id = fluidCount;
+    FluidId existing = Fluid_FromName(def.name);
+    if (existing != FLUID_NONE) return existing;
+    for (int i = 0; i < pendingCount; i++) {
+        if (pendingDefs[i].name != NULL && strcasecmp(pendingDefs[i].name, def.name) == 0) return pendingIds[i];
+    }
+    FluidId id = fluidCount;
     if (id >= MAX_FLUID_TYPES) return FLUID_NONE;
-    if (pendingCount < MAX_FLUID_TYPES) { pendingIds[pendingCount]=id; pendingDefs[pendingCount]=def; pendingCount++; }
-    registry[id].name = def.name;
+    FluidDef owned = def;
+    owned.name = OwnStr(def.name);
+    owned.displayName = def.displayName ? OwnStr(def.displayName) : owned.name;
+    owned.texture = def.texture ? OwnStr(def.texture) : NULL;
+    owned.tooltip = def.tooltip ? OwnStr(def.tooltip) : NULL;
+    if (pendingCount < MAX_FLUID_TYPES) { pendingIds[pendingCount] = id; pendingDefs[pendingCount] = owned; pendingCount++; }
+    registry[id].name = owned.name;
+    registry[id].displayName = owned.displayName;
+    registry[id].tooltip = owned.tooltip;
+    if (owned.texture != NULL) {
+        registry[id].texture = LoadTexture(owned.texture);
+        registry[id].hasTexture = registry[id].texture.id != 0;
+    }
     fluidCount = id + 1;
     return id;
 }
@@ -61,3 +108,24 @@ FluidId Fluid_FromName(const char *name) {
 }
 
 FluidId Fluid_Count(void) { return fluidCount; }
+
+void Fluid_LoadManifest(const char *path) {
+    Json *root = Json_ParseFile(path);
+    if (root == NULL) { fprintf(stderr, "WARN: could not load fluid manifest: %s\n", path); return; }
+    const Json *arr = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "fluids");
+    if (arr == NULL || Json_Type(arr) != JSON_ARRAY) { Json_Free(root); return; }
+    int n = Json_Len(arr);
+    for (int i = 0; i < n; i++) {
+        const Json *j = Json_At(arr, i);
+        if (j == NULL || Json_Type(j) != JSON_OBJECT) continue;
+        const char *name = Json_Str(Json_Get(j, "name"));
+        if (name == NULL || name[0] == 0) continue;
+        const char *display = Json_Str(Json_Get(j, "displayName"));
+        const char *tex = Json_Str(Json_Get(j, "texture"));
+        const char *tooltip = Json_Str(Json_Get(j, "tooltip"));
+        char texBuf[256];
+        if (tex == NULL || tex[0] == 0) { snprintf(texBuf, sizeof(texBuf), "assets/fluid/%s.png", name); tex = texBuf; }
+        Fluid_Register((FluidDef){ name, display, tex, tooltip });
+    }
+    Json_Free(root);
+}

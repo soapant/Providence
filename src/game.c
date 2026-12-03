@@ -59,8 +59,7 @@ void Game_Init(GameState *game) {
     Item_InitRegistry();
     Recipes_Init();
     Fluid_InitRegistry();
-    Fluid_Register((FluidDef){"water", "assets/block/water_still.png"});
-    Fluid_Register((FluidDef){"lava", "assets/block/lava_still.png"});
+    Fluid_LoadManifest("assets/fluids.json");
     game->h = HEIGHT;
     game->w = WIDTH;
     game->hotbarSlot = 0;

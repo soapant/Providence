@@ -1,0 +1,1540 @@
+{
+  "fluids": [
+    {
+      "name": "lava",
+      "displayName": "Lava",
+      "texture": "assets/block/lava_still.png",
+      "tooltip": "Molten rock"
+    },
+    {
+      "name": "1_2_dichloroethane",
+      "displayName": "1 2 Dichloroethane",
+      "texture": "assets/fluid/1_2_dichloroethane.png",
+      "tooltip": "C2H4Cl2"
+    },
+    {
+      "name": "1_3_butadiene",
+      "displayName": "1 3 Butadiene",
+      "texture": "assets/fluid/1_3_butadiene.png",
+      "tooltip": "C4H6"
+    },
+    {
+      "name": "1_4_dioxane",
+      "displayName": "1 4 Dioxane",
+      "texture": "assets/fluid/1_4_dioxane.png",
+      "tooltip": "C4H8O2"
+    },
+    {
+      "name": "1_butanol",
+      "displayName": "1 Butanol",
+      "texture": "assets/fluid/1_butanol.png",
+      "tooltip": "C4H9OH"
+    },
+    {
+      "name": "1_pentanol",
+      "displayName": "1 Pentanol",
+      "texture": "assets/fluid/1_pentanol.png",
+      "tooltip": "C5H11OH"
+    },
+    {
+      "name": "1_propanol",
+      "displayName": "1 Propanol",
+      "texture": "assets/fluid/1_propanol.png",
+      "tooltip": "C3H7OH"
+    },
+    {
+      "name": "acetaldehyde",
+      "displayName": "Acetaldehyde",
+      "texture": "assets/fluid/acetaldehyde.png",
+      "tooltip": "CH3CHO"
+    },
+    {
+      "name": "acetic_acid",
+      "displayName": "Acetic Acid",
+      "texture": "assets/fluid/acetic_acid.png",
+      "tooltip": "CH3COOH"
+    },
+    {
+      "name": "acetone",
+      "displayName": "Acetone",
+      "texture": "assets/fluid/acetone.png",
+      "tooltip": "C3H6O"
+    },
+    {
+      "name": "acetonitrile",
+      "displayName": "Acetonitrile",
+      "texture": "assets/fluid/acetonitrile.png",
+      "tooltip": "CH3CN"
+    },
+    {
+      "name": "acetylene",
+      "displayName": "Acetylene",
+      "texture": "assets/fluid/acetylene.png",
+      "tooltip": "C2H2"
+    },
+    {
+      "name": "actinium",
+      "displayName": "Actinium",
+      "texture": "assets/fluid/actinium.png",
+      "tooltip": "Actinium (Ac)"
+    },
+    {
+      "name": "allyl_alcohol",
+      "displayName": "Allyl Alcohol",
+      "texture": "assets/fluid/allyl_alcohol.png",
+      "tooltip": "C3H6O"
+    },
+    {
+      "name": "ammonia",
+      "displayName": "Ammonia",
+      "texture": "assets/fluid/ammonia.png",
+      "tooltip": "NH3"
+    },
+    {
+      "name": "aniline",
+      "displayName": "Aniline",
+      "texture": "assets/fluid/aniline.png",
+      "tooltip": "C6H5NH2"
+    },
+    {
+      "name": "argon",
+      "displayName": "Argon",
+      "texture": "assets/fluid/argon.png",
+      "tooltip": "Argon (Ar)"
+    },
+    {
+      "name": "arsenic",
+      "displayName": "Arsenic",
+      "texture": "assets/fluid/arsenic.png",
+      "tooltip": "Arsenic (As)"
+    },
+    {
+      "name": "arsine",
+      "displayName": "Arsine",
+      "texture": "assets/fluid/arsine.png",
+      "tooltip": "AsH3"
+    },
+    {
+      "name": "benzene",
+      "displayName": "Benzene",
+      "texture": "assets/fluid/benzene.png",
+      "tooltip": "C6H6"
+    },
+    {
+      "name": "benzyl_alcohol",
+      "displayName": "Benzyl Alcohol",
+      "texture": "assets/fluid/benzyl_alcohol.png",
+      "tooltip": "C7H8O"
+    },
+    {
+      "name": "berkelium",
+      "displayName": "Berkelium",
+      "texture": "assets/fluid/berkelium.png",
+      "tooltip": "Berkelium (Bk)"
+    },
+    {
+      "name": "boron_trifluoride",
+      "displayName": "Boron Trifluoride",
+      "texture": "assets/fluid/boron_trifluoride.png",
+      "tooltip": "BF3"
+    },
+    {
+      "name": "bromine",
+      "displayName": "Bromine",
+      "texture": "assets/fluid/bromine.png",
+      "tooltip": "Bromine (Br)"
+    },
+    {
+      "name": "bromoethane",
+      "displayName": "Bromoethane",
+      "texture": "assets/fluid/bromoethane.png",
+      "tooltip": "C2H5Br"
+    },
+    {
+      "name": "bromomethane",
+      "displayName": "Bromomethane",
+      "texture": "assets/fluid/bromomethane.png",
+      "tooltip": "CH3Br"
+    },
+    {
+      "name": "butane",
+      "displayName": "Butane",
+      "texture": "assets/fluid/butane.png",
+      "tooltip": "C4H10"
+    },
+    {
+      "name": "butyric_acid",
+      "displayName": "Butyric Acid",
+      "texture": "assets/fluid/butyric_acid.png",
+      "tooltip": "C4H8O2"
+    },
+    {
+      "name": "cadmium",
+      "displayName": "Cadmium",
+      "texture": "assets/fluid/cadmium.png",
+      "tooltip": "Cadmium (Cd)"
+    },
+    {
+      "name": "californium",
+      "displayName": "Californium",
+      "texture": "assets/fluid/californium.png",
+      "tooltip": "Californium (Cf)"
+    },
+    {
+      "name": "carbon_dioxide",
+      "displayName": "Carbon Dioxide",
+      "texture": "assets/fluid/carbon_dioxide.png",
+      "tooltip": "CO2"
+    },
+    {
+      "name": "carbon_disulfide",
+      "displayName": "Carbon Disulfide",
+      "texture": "assets/fluid/carbon_disulfide.png",
+      "tooltip": "CS2"
+    },
+    {
+      "name": "carbon_monoxide",
+      "displayName": "Carbon Monoxide",
+      "texture": "assets/fluid/carbon_monoxide.png",
+      "tooltip": "CO"
+    },
+    {
+      "name": "carbon_tetrachloride",
+      "displayName": "Carbon Tetrachloride",
+      "texture": "assets/fluid/carbon_tetrachloride.png",
+      "tooltip": "CCl4"
+    },
+    {
+      "name": "chlorine_dioxide",
+      "displayName": "Chlorine Dioxide",
+      "texture": "assets/fluid/chlorine_dioxide.png",
+      "tooltip": "ClO2"
+    },
+    {
+      "name": "chlorodifluoromethane",
+      "displayName": "Chlorodifluoromethane",
+      "texture": "assets/fluid/chlorodifluoromethane.png",
+      "tooltip": "CHClF2"
+    },
+    {
+      "name": "chloroethane",
+      "displayName": "Chloroethane",
+      "texture": "assets/fluid/chloroethane.png",
+      "tooltip": "C2H5Cl"
+    },
+    {
+      "name": "chloroform",
+      "displayName": "Chloroform",
+      "texture": "assets/fluid/chloroform.png",
+      "tooltip": "CHCl3"
+    },
+    {
+      "name": "chloromethane",
+      "displayName": "Chloromethane",
+      "texture": "assets/fluid/chloromethane.png",
+      "tooltip": "CH3Cl"
+    },
+    {
+      "name": "curium",
+      "displayName": "Curium",
+      "texture": "assets/fluid/curium.png",
+      "tooltip": "Curium (Cm)"
+    },
+    {
+      "name": "cyclohexane",
+      "displayName": "Cyclohexane",
+      "texture": "assets/fluid/cyclohexane.png",
+      "tooltip": "C6H12"
+    },
+    {
+      "name": "decane",
+      "displayName": "Decane",
+      "texture": "assets/fluid/decane.png",
+      "tooltip": "C10H22"
+    },
+    {
+      "name": "dichlorodifluoromethane",
+      "displayName": "Dichlorodifluoromethane",
+      "texture": "assets/fluid/dichlorodifluoromethane.png",
+      "tooltip": "CCl2F2"
+    },
+    {
+      "name": "dichloromethane",
+      "displayName": "Dichloromethane",
+      "texture": "assets/fluid/dichloromethane.png",
+      "tooltip": "CH2Cl2"
+    },
+    {
+      "name": "diethyl_ether",
+      "displayName": "Diethyl Ether",
+      "texture": "assets/fluid/diethyl_ether.png",
+      "tooltip": "C4H10O"
+    },
+    {
+      "name": "dimethyl_sulfoxide",
+      "displayName": "Dimethyl Sulfoxide",
+      "texture": "assets/fluid/dimethyl_sulfoxide.png",
+      "tooltip": "(CH3)2SO"
+    },
+    {
+      "name": "dimethylamine",
+      "displayName": "Dimethylamine",
+      "texture": "assets/fluid/dimethylamine.png",
+      "tooltip": "(CH3)2NH"
+    },
+    {
+      "name": "dimethylformamide",
+      "displayName": "Dimethylformamide",
+      "texture": "assets/fluid/dimethylformamide.png",
+      "tooltip": "HCON(CH3)2"
+    },
+    {
+      "name": "dysprosium",
+      "displayName": "Dysprosium",
+      "texture": "assets/fluid/dysprosium.png",
+      "tooltip": "Dysprosium (Dy)"
+    },
+    {
+      "name": "einsteinium",
+      "displayName": "Einsteinium",
+      "texture": "assets/fluid/einsteinium.png",
+      "tooltip": "Einsteinium (Es)"
+    },
+    {
+      "name": "erbium",
+      "displayName": "Erbium",
+      "texture": "assets/fluid/erbium.png",
+      "tooltip": "Erbium (Er)"
+    },
+    {
+      "name": "ethane",
+      "displayName": "Ethane",
+      "texture": "assets/fluid/ethane.png",
+      "tooltip": "C2H6"
+    },
+    {
+      "name": "ethanol",
+      "displayName": "Ethanol",
+      "texture": "assets/fluid/ethanol.png",
+      "tooltip": "C2H5OH"
+    },
+    {
+      "name": "ethylamine",
+      "displayName": "Ethylamine",
+      "texture": "assets/fluid/ethylamine.png",
+      "tooltip": "C2H5NH2"
+    },
+    {
+      "name": "ethylene",
+      "displayName": "Ethylene",
+      "texture": "assets/fluid/ethylene.png",
+      "tooltip": "C2H4"
+    },
+    {
+      "name": "ethylene_glycol",
+      "displayName": "Ethylene Glycol",
+      "texture": "assets/fluid/ethylene_glycol.png",
+      "tooltip": "C2H6O2"
+    },
+    {
+      "name": "europium",
+      "displayName": "Europium",
+      "texture": "assets/fluid/europium.png",
+      "tooltip": "Europium (Eu)"
+    },
+    {
+      "name": "fermium",
+      "displayName": "Fermium",
+      "texture": "assets/fluid/fermium.png",
+      "tooltip": "Fermium (Fm)"
+    },
+    {
+      "name": "flerovium",
+      "displayName": "Flerovium",
+      "texture": "assets/fluid/flerovium.png",
+      "tooltip": "Flerovium"
+    },
+    {
+      "name": "fluorine",
+      "displayName": "Fluorine",
+      "texture": "assets/fluid/fluorine.png",
+      "tooltip": "Fluorine (F)"
+    },
+    {
+      "name": "formaldehyde",
+      "displayName": "Formaldehyde",
+      "texture": "assets/fluid/formaldehyde.png",
+      "tooltip": "CH2O"
+    },
+    {
+      "name": "formic_acid",
+      "displayName": "Formic Acid",
+      "texture": "assets/fluid/formic_acid.png",
+      "tooltip": "HCOOH"
+    },
+    {
+      "name": "germane",
+      "displayName": "Germane",
+      "texture": "assets/fluid/germane.png",
+      "tooltip": "GeH4"
+    },
+    {
+      "name": "germanium",
+      "displayName": "Germanium",
+      "texture": "assets/fluid/germanium.png",
+      "tooltip": "Germanium (Ge)"
+    },
+    {
+      "name": "glycerol",
+      "displayName": "Glycerol",
+      "texture": "assets/fluid/glycerol.png",
+      "tooltip": "C3H8O3"
+    },
+    {
+      "name": "helium",
+      "displayName": "Helium",
+      "texture": "assets/fluid/helium.png",
+      "tooltip": "Helium (He)"
+    },
+    {
+      "name": "heptane",
+      "displayName": "Heptane",
+      "texture": "assets/fluid/heptane.png",
+      "tooltip": "C7H16"
+    },
+    {
+      "name": "hexafluorobenzene",
+      "displayName": "Hexafluorobenzene",
+      "texture": "assets/fluid/hexafluorobenzene.png",
+      "tooltip": "C6F6"
+    },
+    {
+      "name": "hexane",
+      "displayName": "Hexane",
+      "texture": "assets/fluid/hexane.png",
+      "tooltip": "C6H14"
+    },
+    {
+      "name": "holmium",
+      "displayName": "Holmium",
+      "texture": "assets/fluid/holmium.png",
+      "tooltip": "Holmium (Ho)"
+    },
+    {
+      "name": "hydrochloric_acid",
+      "displayName": "Hydrochloric Acid",
+      "texture": "assets/fluid/hydrochloric_acid.png",
+      "tooltip": "HCl"
+    },
+    {
+      "name": "hydrogen",
+      "displayName": "Hydrogen",
+      "texture": "assets/fluid/hydrogen.png",
+      "tooltip": "Hydrogen (H)"
+    },
+    {
+      "name": "hydrogen_bromide",
+      "displayName": "Hydrogen Bromide",
+      "texture": "assets/fluid/hydrogen_bromide.png",
+      "tooltip": "HBr"
+    },
+    {
+      "name": "hydrogen_chloride",
+      "displayName": "Hydrogen Chloride",
+      "texture": "assets/fluid/hydrogen_chloride.png",
+      "tooltip": "HCl"
+    },
+    {
+      "name": "hydrogen_cyanide",
+      "displayName": "Hydrogen Cyanide",
+      "texture": "assets/fluid/hydrogen_cyanide.png",
+      "tooltip": "HCN"
+    },
+    {
+      "name": "hydrogen_fluoride",
+      "displayName": "Hydrogen Fluoride",
+      "texture": "assets/fluid/hydrogen_fluoride.png",
+      "tooltip": "HF"
+    },
+    {
+      "name": "hydrogen_iodide",
+      "displayName": "Hydrogen Iodide",
+      "texture": "assets/fluid/hydrogen_iodide.png",
+      "tooltip": "HI"
+    },
+    {
+      "name": "hydrogen_peroxide",
+      "displayName": "Hydrogen Peroxide",
+      "texture": "assets/fluid/hydrogen_peroxide.png",
+      "tooltip": "H2O2"
+    },
+    {
+      "name": "hydrogen_sulfide",
+      "displayName": "Hydrogen Sulfide",
+      "texture": "assets/fluid/hydrogen_sulfide.png",
+      "tooltip": "H2S"
+    },
+    {
+      "name": "iodine",
+      "displayName": "Iodine",
+      "texture": "assets/fluid/iodine.png",
+      "tooltip": "Iodine (I)"
+    },
+    {
+      "name": "isobutane",
+      "displayName": "Isobutane",
+      "texture": "assets/fluid/isobutane.png",
+      "tooltip": "C4H10"
+    },
+    {
+      "name": "isobutanol",
+      "displayName": "Isobutanol",
+      "texture": "assets/fluid/isobutanol.png",
+      "tooltip": "C4H9OH"
+    },
+    {
+      "name": "isopropanol",
+      "displayName": "Isopropanol",
+      "texture": "assets/fluid/isopropanol.png",
+      "tooltip": "C3H8O"
+    },
+    {
+      "name": "krypton",
+      "displayName": "Krypton",
+      "texture": "assets/fluid/krypton.png",
+      "tooltip": "Krypton (Kr)"
+    },
+    {
+      "name": "lutetium",
+      "displayName": "Lutetium",
+      "texture": "assets/fluid/lutetium.png",
+      "tooltip": "Lutetium (Lu)"
+    },
+    {
+      "name": "manganese",
+      "displayName": "Manganese",
+      "texture": "assets/fluid/manganese.png",
+      "tooltip": "Manganese (Mn)"
+    },
+    {
+      "name": "mendelevium",
+      "displayName": "Mendelevium",
+      "texture": "assets/fluid/mendelevium.png",
+      "tooltip": "Mendelevium (Md)"
+    },
+    {
+      "name": "methane",
+      "displayName": "Methane",
+      "texture": "assets/fluid/methane.png",
+      "tooltip": "CH4"
+    },
+    {
+      "name": "methanol",
+      "displayName": "Methanol",
+      "texture": "assets/fluid/methanol.png",
+      "tooltip": "CH3OH"
+    },
+    {
+      "name": "methyl_ethyl_ketone",
+      "displayName": "Methyl Ethyl Ketone",
+      "texture": "assets/fluid/methyl_ethyl_ketone.png",
+      "tooltip": "C4H8O"
+    },
+    {
+      "name": "methylamine",
+      "displayName": "Methylamine",
+      "texture": "assets/fluid/methylamine.png",
+      "tooltip": "CH3NH2"
+    },
+    {
+      "name": "molten_aluminum",
+      "displayName": "Molten Aluminum",
+      "texture": "assets/fluid/molten_aluminum.png",
+      "tooltip": "Molten Aluminum (Al)"
+    },
+    {
+      "name": "molten_aluminum_bronze",
+      "displayName": "Molten Aluminum Bronze",
+      "texture": "assets/fluid/molten_aluminum_bronze.png",
+      "tooltip": "Molten Aluminum Bronze"
+    },
+    {
+      "name": "molten_americium",
+      "displayName": "Molten Americium",
+      "texture": "assets/fluid/molten_americium.png",
+      "tooltip": "Molten Americium (Am)"
+    },
+    {
+      "name": "molten_annealed_copper",
+      "displayName": "Molten Annealed Copper",
+      "texture": "assets/fluid/molten_annealed_copper.png",
+      "tooltip": "Molten Annealed Copper"
+    },
+    {
+      "name": "molten_antimony",
+      "displayName": "Molten Antimony",
+      "texture": "assets/fluid/molten_antimony.png",
+      "tooltip": "Molten Antimony (Sb)"
+    },
+    {
+      "name": "molten_astatine",
+      "displayName": "Molten Astatine",
+      "texture": "assets/fluid/molten_astatine.png",
+      "tooltip": "Molten Astatine (At)"
+    },
+    {
+      "name": "molten_awakened_draconium",
+      "displayName": "Molten Awakened Draconium",
+      "texture": "assets/fluid/molten_awakened_draconium.png",
+      "tooltip": "Molten Awakened Draconium"
+    },
+    {
+      "name": "molten_barium",
+      "displayName": "Molten Barium",
+      "texture": "assets/fluid/molten_barium.png",
+      "tooltip": "Molten Barium (Ba)"
+    },
+    {
+      "name": "molten_beryllium",
+      "displayName": "Molten Beryllium",
+      "texture": "assets/fluid/molten_beryllium.png",
+      "tooltip": "Molten Beryllium (Be)"
+    },
+    {
+      "name": "molten_beryllium_copper",
+      "displayName": "Molten Beryllium Copper",
+      "texture": "assets/fluid/molten_beryllium_copper.png",
+      "tooltip": "Molten Beryllium Copper"
+    },
+    {
+      "name": "molten_bismuth",
+      "displayName": "Molten Bismuth",
+      "texture": "assets/fluid/molten_bismuth.png",
+      "tooltip": "Molten Bismuth (Bi)"
+    },
+    {
+      "name": "molten_blaze_alloy",
+      "displayName": "Molten Blaze Alloy",
+      "texture": "assets/fluid/molten_blaze_alloy.png",
+      "tooltip": "Molten Blaze Alloy"
+    },
+    {
+      "name": "molten_bohrium",
+      "displayName": "Molten Bohrium",
+      "texture": "assets/fluid/molten_bohrium.png",
+      "tooltip": "Molten Bohrium"
+    },
+    {
+      "name": "molten_boron",
+      "displayName": "Molten Boron",
+      "texture": "assets/fluid/molten_boron.png",
+      "tooltip": "Molten Boron"
+    },
+    {
+      "name": "molten_brass",
+      "displayName": "Molten Brass",
+      "texture": "assets/fluid/molten_brass.png",
+      "tooltip": "Molten Brass"
+    },
+    {
+      "name": "molten_bronze",
+      "displayName": "Molten Bronze",
+      "texture": "assets/fluid/molten_bronze.png",
+      "tooltip": "Molten Bronze"
+    },
+    {
+      "name": "molten_calcium",
+      "displayName": "Molten Calcium",
+      "texture": "assets/fluid/molten_calcium.png",
+      "tooltip": "Molten Calcium (Ca)"
+    },
+    {
+      "name": "molten_carbon",
+      "displayName": "Molten Carbon",
+      "texture": "assets/fluid/molten_carbon.png",
+      "tooltip": "Molten Carbon"
+    },
+    {
+      "name": "molten_cast_iron",
+      "displayName": "Molten Cast Iron",
+      "texture": "assets/fluid/molten_cast_iron.png",
+      "tooltip": "Molten Cast Iron"
+    },
+    {
+      "name": "molten_cerium",
+      "displayName": "Molten Cerium",
+      "texture": "assets/fluid/molten_cerium.png",
+      "tooltip": "Molten Cerium (Ce)"
+    },
+    {
+      "name": "molten_cesium",
+      "displayName": "Molten Cesium",
+      "texture": "assets/fluid/molten_cesium.png",
+      "tooltip": "Molten Cesium (Cs)"
+    },
+    {
+      "name": "molten_chromium",
+      "displayName": "Molten Chromium",
+      "texture": "assets/fluid/molten_chromium.png",
+      "tooltip": "Molten Chromium (Cr)"
+    },
+    {
+      "name": "molten_cobalt",
+      "displayName": "Molten Cobalt",
+      "texture": "assets/fluid/molten_cobalt.png",
+      "tooltip": "Molten Cobalt (Co)"
+    },
+    {
+      "name": "molten_constantan",
+      "displayName": "Molten Constantan",
+      "texture": "assets/fluid/molten_constantan.png",
+      "tooltip": "Molten Constantan"
+    },
+    {
+      "name": "molten_copernicium",
+      "displayName": "Molten Copernicium",
+      "texture": "assets/fluid/molten_copernicium.png",
+      "tooltip": "Molten Copernicium"
+    },
+    {
+      "name": "molten_copper",
+      "displayName": "Molten Copper",
+      "texture": "assets/fluid/molten_copper.png",
+      "tooltip": "Molten Copper (Cu)"
+    },
+    {
+      "name": "molten_cupronickel",
+      "displayName": "Molten Cupronickel",
+      "texture": "assets/fluid/molten_cupronickel.png",
+      "tooltip": "Molten Cupronickel"
+    },
+    {
+      "name": "molten_dark_steel",
+      "displayName": "Molten Dark Steel",
+      "texture": "assets/fluid/molten_dark_steel.png",
+      "tooltip": "Molten Dark Steel"
+    },
+    {
+      "name": "molten_darmstadtium",
+      "displayName": "Molten Darmstadtium",
+      "texture": "assets/fluid/molten_darmstadtium.png",
+      "tooltip": "Molten Darmstadtium"
+    },
+    {
+      "name": "molten_draconium",
+      "displayName": "Molten Draconium",
+      "texture": "assets/fluid/molten_draconium.png",
+      "tooltip": "Molten Draconium"
+    },
+    {
+      "name": "molten_dubnium",
+      "displayName": "Molten Dubnium",
+      "texture": "assets/fluid/molten_dubnium.png",
+      "tooltip": "Molten Dubnium"
+    },
+    {
+      "name": "molten_duralumin",
+      "displayName": "Molten Duralumin",
+      "texture": "assets/fluid/molten_duralumin.png",
+      "tooltip": "Molten Duralumin"
+    },
+    {
+      "name": "molten_electrum",
+      "displayName": "Molten Electrum",
+      "texture": "assets/fluid/molten_electrum.png",
+      "tooltip": "Molten Electrum"
+    },
+    {
+      "name": "molten_electrum_flux",
+      "displayName": "Molten Electrum Flux",
+      "texture": "assets/fluid/molten_electrum_flux.png",
+      "tooltip": "Molten Electrum Flux"
+    },
+    {
+      "name": "molten_enderium",
+      "displayName": "Molten Enderium",
+      "texture": "assets/fluid/molten_enderium.png",
+      "tooltip": "Molten Enderium"
+    },
+    {
+      "name": "molten_gadolinium",
+      "displayName": "Molten Gadolinium",
+      "texture": "assets/fluid/molten_gadolinium.png",
+      "tooltip": "Molten Gadolinium (Gd)"
+    },
+    {
+      "name": "molten_galinstan",
+      "displayName": "Molten Galinstan",
+      "texture": "assets/fluid/molten_galinstan.png",
+      "tooltip": "Molten Galinstan"
+    },
+    {
+      "name": "molten_gallium",
+      "displayName": "Molten Gallium",
+      "texture": "assets/fluid/molten_gallium.png",
+      "tooltip": "Molten Gallium (Ga)"
+    },
+    {
+      "name": "molten_gold",
+      "displayName": "Molten Gold",
+      "texture": "assets/fluid/molten_gold.png",
+      "tooltip": "Molten Gold (Au)"
+    },
+    {
+      "name": "molten_hafnium",
+      "displayName": "Molten Hafnium",
+      "texture": "assets/fluid/molten_hafnium.png",
+      "tooltip": "Molten Hafnium (Hf)"
+    },
+    {
+      "name": "molten_hassium",
+      "displayName": "Molten Hassium",
+      "texture": "assets/fluid/molten_hassium.png",
+      "tooltip": "Molten Hassium"
+    },
+    {
+      "name": "molten_indium",
+      "displayName": "Molten Indium",
+      "texture": "assets/fluid/molten_indium.png",
+      "tooltip": "Molten Indium (In)"
+    },
+    {
+      "name": "molten_invar",
+      "displayName": "Molten Invar",
+      "texture": "assets/fluid/molten_invar.png",
+      "tooltip": "Molten Invar"
+    },
+    {
+      "name": "molten_iridium",
+      "displayName": "Molten Iridium",
+      "texture": "assets/fluid/molten_iridium.png",
+      "tooltip": "Molten Iridium (Ir)"
+    },
+    {
+      "name": "molten_kanthal",
+      "displayName": "Molten Kanthal",
+      "texture": "assets/fluid/molten_kanthal.png",
+      "tooltip": "Molten Kanthal"
+    },
+    {
+      "name": "molten_lanthanum",
+      "displayName": "Molten Lanthanum",
+      "texture": "assets/fluid/molten_lanthanum.png",
+      "tooltip": "Molten Lanthanum (La)"
+    },
+    {
+      "name": "molten_lawrencium",
+      "displayName": "Molten Lawrencium",
+      "texture": "assets/fluid/molten_lawrencium.png",
+      "tooltip": "Molten Lawrencium"
+    },
+    {
+      "name": "molten_lead",
+      "displayName": "Molten Lead",
+      "texture": "assets/fluid/molten_lead.png",
+      "tooltip": "Molten Lead (Pb)"
+    },
+    {
+      "name": "molten_lithium",
+      "displayName": "Molten Lithium",
+      "texture": "assets/fluid/molten_lithium.png",
+      "tooltip": "Molten Lithium (Li)"
+    },
+    {
+      "name": "molten_livermorium",
+      "displayName": "Molten Livermorium",
+      "texture": "assets/fluid/molten_livermorium.png",
+      "tooltip": "Molten Livermorium"
+    },
+    {
+      "name": "molten_lumium",
+      "displayName": "Molten Lumium",
+      "texture": "assets/fluid/molten_lumium.png",
+      "tooltip": "Molten Lumium"
+    },
+    {
+      "name": "molten_magnalium",
+      "displayName": "Molten Magnalium",
+      "texture": "assets/fluid/molten_magnalium.png",
+      "tooltip": "Molten Magnalium"
+    },
+    {
+      "name": "molten_magnesium",
+      "displayName": "Molten Magnesium",
+      "texture": "assets/fluid/molten_magnesium.png",
+      "tooltip": "Molten Magnesium (Mg)"
+    },
+    {
+      "name": "molten_manganese_bronze",
+      "displayName": "Molten Manganese Bronze",
+      "texture": "assets/fluid/molten_manganese_bronze.png",
+      "tooltip": "Molten Manganese Bronze"
+    },
+    {
+      "name": "molten_meitnerium",
+      "displayName": "Molten Meitnerium",
+      "texture": "assets/fluid/molten_meitnerium.png",
+      "tooltip": "Molten Meitnerium"
+    },
+    {
+      "name": "molten_mercury",
+      "displayName": "Molten Mercury",
+      "texture": "assets/fluid/molten_mercury.png",
+      "tooltip": "Molten Mercury (Hg)"
+    },
+    {
+      "name": "molten_mithril",
+      "displayName": "Molten Mithril",
+      "texture": "assets/fluid/molten_mithril.png",
+      "tooltip": "Molten Mithril"
+    },
+    {
+      "name": "molten_molybdenum",
+      "displayName": "Molten Molybdenum",
+      "texture": "assets/fluid/molten_molybdenum.png",
+      "tooltip": "Molten Molybdenum (Mo)"
+    },
+    {
+      "name": "molten_moscovium",
+      "displayName": "Molten Moscovium",
+      "texture": "assets/fluid/molten_moscovium.png",
+      "tooltip": "Molten Moscovium"
+    },
+    {
+      "name": "molten_naquadah",
+      "displayName": "Molten Naquadah",
+      "texture": "assets/fluid/molten_naquadah.png",
+      "tooltip": "Molten Naquadah"
+    },
+    {
+      "name": "molten_neodymium",
+      "displayName": "Molten Neodymium",
+      "texture": "assets/fluid/molten_neodymium.png",
+      "tooltip": "Molten Neodymium (Nd)"
+    },
+    {
+      "name": "molten_neptunium",
+      "displayName": "Molten Neptunium",
+      "texture": "assets/fluid/molten_neptunium.png",
+      "tooltip": "Molten Neptunium (Np)"
+    },
+    {
+      "name": "molten_nichrome",
+      "displayName": "Molten Nichrome",
+      "texture": "assets/fluid/molten_nichrome.png",
+      "tooltip": "Molten Nichrome"
+    },
+    {
+      "name": "molten_nickel",
+      "displayName": "Molten Nickel",
+      "texture": "assets/fluid/molten_nickel.png",
+      "tooltip": "Molten Nickel (Ni)"
+    },
+    {
+      "name": "molten_nihonium",
+      "displayName": "Molten Nihonium",
+      "texture": "assets/fluid/molten_nihonium.png",
+      "tooltip": "Molten Nihonium"
+    },
+    {
+      "name": "molten_niobium",
+      "displayName": "Molten Niobium",
+      "texture": "assets/fluid/molten_niobium.png",
+      "tooltip": "Molten Niobium (Nb)"
+    },
+    {
+      "name": "molten_nobelium",
+      "displayName": "Molten Nobelium",
+      "texture": "assets/fluid/molten_nobelium.png",
+      "tooltip": "Molten Nobelium"
+    },
+    {
+      "name": "molten_nordic_gold",
+      "displayName": "Molten Nordic Gold",
+      "texture": "assets/fluid/molten_nordic_gold.png",
+      "tooltip": "Molten Nordic Gold"
+    },
+    {
+      "name": "molten_osmium",
+      "displayName": "Molten Osmium",
+      "texture": "assets/fluid/molten_osmium.png",
+      "tooltip": "Molten Osmium (Os)"
+    },
+    {
+      "name": "molten_palladium",
+      "displayName": "Molten Palladium",
+      "texture": "assets/fluid/molten_palladium.png",
+      "tooltip": "Molten Palladium (Pd)"
+    },
+    {
+      "name": "molten_pewter",
+      "displayName": "Molten Pewter",
+      "texture": "assets/fluid/molten_pewter.png",
+      "tooltip": "Molten Pewter"
+    },
+    {
+      "name": "molten_phosphorus",
+      "displayName": "Molten Phosphorus",
+      "texture": "assets/fluid/molten_phosphorus.png",
+      "tooltip": "Molten Phosphorus (P)"
+    },
+    {
+      "name": "molten_pig_iron",
+      "displayName": "Molten Pig Iron",
+      "texture": "assets/fluid/molten_pig_iron.png",
+      "tooltip": "Molten Pig Iron"
+    },
+    {
+      "name": "molten_platinum",
+      "displayName": "Molten Platinum",
+      "texture": "assets/fluid/molten_platinum.png",
+      "tooltip": "Molten Platinum (Pt)"
+    },
+    {
+      "name": "molten_plutonium",
+      "displayName": "Molten Plutonium",
+      "texture": "assets/fluid/molten_plutonium.png",
+      "tooltip": "Molten Plutonium (Pu)"
+    },
+    {
+      "name": "molten_potassium",
+      "displayName": "Molten Potassium",
+      "texture": "assets/fluid/molten_potassium.png",
+      "tooltip": "Molten Potassium (K)"
+    },
+    {
+      "name": "molten_red_hot_iron",
+      "displayName": "Molten Red Hot Iron",
+      "texture": "assets/fluid/molten_red_hot_iron.png",
+      "tooltip": "Molten Red Hot Iron"
+    },
+    {
+      "name": "molten_rhodium",
+      "displayName": "Molten Rhodium",
+      "texture": "assets/fluid/molten_rhodium.png",
+      "tooltip": "Molten Rhodium (Rh)"
+    },
+    {
+      "name": "molten_roentgenium",
+      "displayName": "Molten Roentgenium",
+      "texture": "assets/fluid/molten_roentgenium.png",
+      "tooltip": "Molten Roentgenium"
+    },
+    {
+      "name": "molten_rose_gold",
+      "displayName": "Molten Rose Gold",
+      "texture": "assets/fluid/molten_rose_gold.png",
+      "tooltip": "Molten Rose Gold"
+    },
+    {
+      "name": "molten_rubidium",
+      "displayName": "Molten Rubidium",
+      "texture": "assets/fluid/molten_rubidium.png",
+      "tooltip": "Molten Rubidium"
+    },
+    {
+      "name": "molten_ruthenium",
+      "displayName": "Molten Ruthenium",
+      "texture": "assets/fluid/molten_ruthenium.png",
+      "tooltip": "Molten Ruthenium (Ru)"
+    },
+    {
+      "name": "molten_rutherfordium",
+      "displayName": "Molten Rutherfordium",
+      "texture": "assets/fluid/molten_rutherfordium.png",
+      "tooltip": "Molten Rutherfordium"
+    },
+    {
+      "name": "molten_samarium",
+      "displayName": "Molten Samarium",
+      "texture": "assets/fluid/molten_samarium.png",
+      "tooltip": "Molten Samarium (Sm)"
+    },
+    {
+      "name": "molten_signalum",
+      "displayName": "Molten Signalum",
+      "texture": "assets/fluid/molten_signalum.png",
+      "tooltip": "Molten Signalum"
+    },
+    {
+      "name": "molten_silicon",
+      "displayName": "Molten Silicon",
+      "texture": "assets/fluid/molten_silicon.png",
+      "tooltip": "Molten Silicon (Si)"
+    },
+    {
+      "name": "molten_silicon_bronze",
+      "displayName": "Molten Silicon Bronze",
+      "texture": "assets/fluid/molten_silicon_bronze.png",
+      "tooltip": "Molten Silicon Bronze"
+    },
+    {
+      "name": "molten_silver",
+      "displayName": "Molten Silver",
+      "texture": "assets/fluid/molten_silver.png",
+      "tooltip": "Molten Silver (Ag)"
+    },
+    {
+      "name": "molten_sodium",
+      "displayName": "Molten Sodium",
+      "texture": "assets/fluid/molten_sodium.png",
+      "tooltip": "Molten Sodium (Na)"
+    },
+    {
+      "name": "molten_solder",
+      "displayName": "Molten Solder",
+      "texture": "assets/fluid/molten_solder.png",
+      "tooltip": "Molten Solder"
+    },
+    {
+      "name": "molten_stainless_steel",
+      "displayName": "Molten Stainless Steel",
+      "texture": "assets/fluid/molten_stainless_steel.png",
+      "tooltip": "Molten Stainless Steel"
+    },
+    {
+      "name": "molten_steel",
+      "displayName": "Molten Steel",
+      "texture": "assets/fluid/molten_steel.png",
+      "tooltip": "Molten Steel"
+    },
+    {
+      "name": "molten_strontium",
+      "displayName": "Molten Strontium",
+      "texture": "assets/fluid/molten_strontium.png",
+      "tooltip": "Molten Strontium (Sr)"
+    },
+    {
+      "name": "molten_sulfur",
+      "displayName": "Molten Sulfur",
+      "texture": "assets/fluid/molten_sulfur.png",
+      "tooltip": "Molten Sulfur (S)"
+    },
+    {
+      "name": "molten_superheated_steel",
+      "displayName": "Molten Superheated Steel",
+      "texture": "assets/fluid/molten_superheated_steel.png",
+      "tooltip": "Molten Superheated Steel"
+    },
+    {
+      "name": "molten_tantalum",
+      "displayName": "Molten Tantalum",
+      "texture": "assets/fluid/molten_tantalum.png",
+      "tooltip": "Molten Tantalum (Ta)"
+    },
+    {
+      "name": "molten_tellurium",
+      "displayName": "Molten Tellurium",
+      "texture": "assets/fluid/molten_tellurium.png",
+      "tooltip": "Molten Tellurium (Te)"
+    },
+    {
+      "name": "molten_tennessine",
+      "displayName": "Molten Tennessine",
+      "texture": "assets/fluid/molten_tennessine.png",
+      "tooltip": "Molten Tennessine"
+    },
+    {
+      "name": "molten_thallium",
+      "displayName": "Molten Thallium",
+      "texture": "assets/fluid/molten_thallium.png",
+      "tooltip": "Molten Thallium (Tl)"
+    },
+    {
+      "name": "molten_thorium",
+      "displayName": "Molten Thorium",
+      "texture": "assets/fluid/molten_thorium.png",
+      "tooltip": "Molten Thorium (Th)"
+    },
+    {
+      "name": "molten_tin",
+      "displayName": "Molten Tin",
+      "texture": "assets/fluid/molten_tin.png",
+      "tooltip": "Molten Tin (Sn)"
+    },
+    {
+      "name": "molten_titanium",
+      "displayName": "Molten Titanium",
+      "texture": "assets/fluid/molten_titanium.png",
+      "tooltip": "Molten Titanium (Ti)"
+    },
+    {
+      "name": "molten_titanium_nitride",
+      "displayName": "Molten Titanium Nitride",
+      "texture": "assets/fluid/molten_titanium_nitride.png",
+      "tooltip": "Molten Titanium Nitride"
+    },
+    {
+      "name": "molten_tungsten",
+      "displayName": "Molten Tungsten",
+      "texture": "assets/fluid/molten_tungsten.png",
+      "tooltip": "Molten Tungsten (W)"
+    },
+    {
+      "name": "molten_tungsten_carbide",
+      "displayName": "Molten Tungsten Carbide",
+      "texture": "assets/fluid/molten_tungsten_carbide.png",
+      "tooltip": "Molten Tungsten Carbide"
+    },
+    {
+      "name": "molten_uranium",
+      "displayName": "Molten Uranium",
+      "texture": "assets/fluid/molten_uranium.png",
+      "tooltip": "Molten Uranium (U)"
+    },
+    {
+      "name": "molten_vanadium",
+      "displayName": "Molten Vanadium",
+      "texture": "assets/fluid/molten_vanadium.png",
+      "tooltip": "Molten Vanadium (V)"
+    },
+    {
+      "name": "molten_vibranium",
+      "displayName": "Molten Vibranium",
+      "texture": "assets/fluid/molten_vibranium.png",
+      "tooltip": "Molten Vibranium"
+    },
+    {
+      "name": "molten_white_gold",
+      "displayName": "Molten White Gold",
+      "texture": "assets/fluid/molten_white_gold.png",
+      "tooltip": "Molten White Gold"
+    },
+    {
+      "name": "molten_woods_metal",
+      "displayName": "Molten Woods Metal",
+      "texture": "assets/fluid/molten_woods_metal.png",
+      "tooltip": "Molten Woods Metal"
+    },
+    {
+      "name": "molten_ytterbium",
+      "displayName": "Molten Ytterbium",
+      "texture": "assets/fluid/molten_ytterbium.png",
+      "tooltip": "Molten Ytterbium (Yb)"
+    },
+    {
+      "name": "molten_zinc",
+      "displayName": "Molten Zinc",
+      "texture": "assets/fluid/molten_zinc.png",
+      "tooltip": "Molten Zinc (Zn)"
+    },
+    {
+      "name": "molten_zirconium",
+      "displayName": "Molten Zirconium",
+      "texture": "assets/fluid/molten_zirconium.png",
+      "tooltip": "Molten Zirconium (Zr)"
+    },
+    {
+      "name": "neon",
+      "displayName": "Neon",
+      "texture": "assets/fluid/neon.png",
+      "tooltip": "Neon (Ne)"
+    },
+    {
+      "name": "nitric_acid",
+      "displayName": "Nitric Acid",
+      "texture": "assets/fluid/nitric_acid.png",
+      "tooltip": "HNO3"
+    },
+    {
+      "name": "nitric_oxide",
+      "displayName": "Nitric Oxide",
+      "texture": "assets/fluid/nitric_oxide.png",
+      "tooltip": "NO"
+    },
+    {
+      "name": "nitrogen",
+      "displayName": "Nitrogen",
+      "texture": "assets/fluid/nitrogen.png",
+      "tooltip": "Nitrogen (N)"
+    },
+    {
+      "name": "nitrogen_dioxide",
+      "displayName": "Nitrogen Dioxide",
+      "texture": "assets/fluid/nitrogen_dioxide.png",
+      "tooltip": "NO2"
+    },
+    {
+      "name": "nitrous_oxide",
+      "displayName": "Nitrous Oxide",
+      "texture": "assets/fluid/nitrous_oxide.png",
+      "tooltip": "N2O"
+    },
+    {
+      "name": "nonane",
+      "displayName": "Nonane",
+      "texture": "assets/fluid/nonane.png",
+      "tooltip": "C9H20"
+    },
+    {
+      "name": "octane",
+      "displayName": "Octane",
+      "texture": "assets/fluid/octane.png",
+      "tooltip": "C8H18"
+    },
+    {
+      "name": "oganesson",
+      "displayName": "Oganesson",
+      "texture": "assets/fluid/oganesson.png",
+      "tooltip": "Oganesson (Og)"
+    },
+    {
+      "name": "oleum",
+      "displayName": "Oleum",
+      "texture": "assets/fluid/oleum.png",
+      "tooltip": "H2SO4\u00b7xSO3"
+    },
+    {
+      "name": "oxygen",
+      "displayName": "Oxygen",
+      "texture": "assets/fluid/oxygen.png",
+      "tooltip": "Oxygen (O)"
+    },
+    {
+      "name": "pentane",
+      "displayName": "Pentane",
+      "texture": "assets/fluid/pentane.png",
+      "tooltip": "C5H12"
+    },
+    {
+      "name": "phosgene",
+      "displayName": "Phosgene",
+      "texture": "assets/fluid/phosgene.png",
+      "tooltip": "COCl2"
+    },
+    {
+      "name": "phosphine",
+      "displayName": "Phosphine",
+      "texture": "assets/fluid/phosphine.png",
+      "tooltip": "PH3"
+    },
+    {
+      "name": "phosphoric_acid",
+      "displayName": "Phosphoric Acid",
+      "texture": "assets/fluid/phosphoric_acid.png",
+      "tooltip": "H3PO4"
+    },
+    {
+      "name": "polonium",
+      "displayName": "Polonium",
+      "texture": "assets/fluid/polonium.png",
+      "tooltip": "Polonium (Po)"
+    },
+    {
+      "name": "praseodymium",
+      "displayName": "Praseodymium",
+      "texture": "assets/fluid/praseodymium.png",
+      "tooltip": "Praseodymium (Pr)"
+    },
+    {
+      "name": "promethium",
+      "displayName": "Promethium",
+      "texture": "assets/fluid/promethium.png",
+      "tooltip": "Promethium (Pm)"
+    },
+    {
+      "name": "propane",
+      "displayName": "Propane",
+      "texture": "assets/fluid/propane.png",
+      "tooltip": "C3H8"
+    },
+    {
+      "name": "propionic_acid",
+      "displayName": "Propionic Acid",
+      "texture": "assets/fluid/propionic_acid.png",
+      "tooltip": "C3H6O2"
+    },
+    {
+      "name": "propylene",
+      "displayName": "Propylene",
+      "texture": "assets/fluid/propylene.png",
+      "tooltip": "C3H6"
+    },
+    {
+      "name": "propylene_glycol",
+      "displayName": "Propylene Glycol",
+      "texture": "assets/fluid/propylene_glycol.png",
+      "tooltip": "C3H8O2"
+    },
+    {
+      "name": "protactinium",
+      "displayName": "Protactinium",
+      "texture": "assets/fluid/protactinium.png",
+      "tooltip": "Protactinium (Pa)"
+    },
+    {
+      "name": "pyridine",
+      "displayName": "Pyridine",
+      "texture": "assets/fluid/pyridine.png",
+      "tooltip": "C5H5N"
+    },
+    {
+      "name": "radon",
+      "displayName": "Radon",
+      "texture": "assets/fluid/radon.png",
+      "tooltip": "Radon (Rn)"
+    },
+    {
+      "name": "rhenium",
+      "displayName": "Rhenium",
+      "texture": "assets/fluid/rhenium.png",
+      "tooltip": "Rhenium (Re)"
+    },
+    {
+      "name": "scandium",
+      "displayName": "Scandium",
+      "texture": "assets/fluid/scandium.png",
+      "tooltip": "Scandium (Sc)"
+    },
+    {
+      "name": "seaborgium",
+      "displayName": "Seaborgium",
+      "texture": "assets/fluid/seaborgium.png",
+      "tooltip": "Seaborgium"
+    },
+    {
+      "name": "selenium",
+      "displayName": "Selenium",
+      "texture": "assets/fluid/selenium.png",
+      "tooltip": "Selenium (Se)"
+    },
+    {
+      "name": "silane",
+      "displayName": "Silane",
+      "texture": "assets/fluid/silane.png",
+      "tooltip": "SiH4"
+    },
+    {
+      "name": "styrene",
+      "displayName": "Styrene",
+      "texture": "assets/fluid/styrene.png",
+      "tooltip": "C8H8"
+    },
+    {
+      "name": "sulfur_dioxide",
+      "displayName": "Sulfur Dioxide",
+      "texture": "assets/fluid/sulfur_dioxide.png",
+      "tooltip": "SO2"
+    },
+    {
+      "name": "sulfur_hexafluoride",
+      "displayName": "Sulfur Hexafluoride",
+      "texture": "assets/fluid/sulfur_hexafluoride.png",
+      "tooltip": "SF6"
+    },
+    {
+      "name": "sulfur_trioxide",
+      "displayName": "Sulfur Trioxide",
+      "texture": "assets/fluid/sulfur_trioxide.png",
+      "tooltip": "SO3"
+    },
+    {
+      "name": "sulfuric_acid",
+      "displayName": "Sulfuric Acid",
+      "texture": "assets/fluid/sulfuric_acid.png",
+      "tooltip": "H2SO4"
+    },
+    {
+      "name": "technetium",
+      "displayName": "Technetium",
+      "texture": "assets/fluid/technetium.png",
+      "tooltip": "Technetium (Tc)"
+    },
+    {
+      "name": "terbium",
+      "displayName": "Terbium",
+      "texture": "assets/fluid/terbium.png",
+      "tooltip": "Terbium (Tb)"
+    },
+    {
+      "name": "tert_butanol",
+      "displayName": "Tert Butanol",
+      "texture": "assets/fluid/tert_butanol.png",
+      "tooltip": "C4H9OH"
+    },
+    {
+      "name": "tetrachloroethylene",
+      "displayName": "Tetrachloroethylene",
+      "texture": "assets/fluid/tetrachloroethylene.png",
+      "tooltip": "C2Cl4"
+    },
+    {
+      "name": "tetrafluoroethane",
+      "displayName": "Tetrafluoroethane",
+      "texture": "assets/fluid/tetrafluoroethane.png",
+      "tooltip": "C2H2F4"
+    },
+    {
+      "name": "tetrahydrofuran",
+      "displayName": "Tetrahydrofuran",
+      "texture": "assets/fluid/tetrahydrofuran.png",
+      "tooltip": "C4H8O"
+    },
+    {
+      "name": "thulium",
+      "displayName": "Thulium",
+      "texture": "assets/fluid/thulium.png",
+      "tooltip": "Thulium (Tm)"
+    },
+    {
+      "name": "toluene",
+      "displayName": "Toluene",
+      "texture": "assets/fluid/toluene.png",
+      "tooltip": "C7H8"
+    },
+    {
+      "name": "trichloroethylene",
+      "displayName": "Trichloroethylene",
+      "texture": "assets/fluid/trichloroethylene.png",
+      "tooltip": "C2HCl3"
+    },
+    {
+      "name": "trichlorofluoromethane",
+      "displayName": "Trichlorofluoromethane",
+      "texture": "assets/fluid/trichlorofluoromethane.png",
+      "tooltip": "CCl3F"
+    },
+    {
+      "name": "triethylamine",
+      "displayName": "Triethylamine",
+      "texture": "assets/fluid/triethylamine.png",
+      "tooltip": "C6H15N"
+    },
+    {
+      "name": "trimethylamine",
+      "displayName": "Trimethylamine",
+      "texture": "assets/fluid/trimethylamine.png",
+      "tooltip": "(CH3)3N"
+    },
+    {
+      "name": "vinyl_chloride",
+      "displayName": "Vinyl Chloride",
+      "texture": "assets/fluid/vinyl_chloride.png",
+      "tooltip": "C2H3Cl"
+    },
+    {
+      "name": "water",
+      "displayName": "Water",
+      "texture": "assets/fluid/water.png",
+      "tooltip": "H2O"
+    },
+    {
+      "name": "xenon",
+      "displayName": "Xenon",
+      "texture": "assets/fluid/xenon.png",
+      "tooltip": "Xenon (Xe)"
+    },
+    {
+      "name": "xylene",
+      "displayName": "Xylene",
+      "texture": "assets/fluid/xylene.png",
+      "tooltip": "C8H10"
+    },
+    {
+      "name": "yttrium",
+      "displayName": "Yttrium",
+      "texture": "assets/fluid/yttrium.png",
+      "tooltip": "Yttrium (Y)"
+    }
+  ]
+}

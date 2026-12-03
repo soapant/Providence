@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#define MAX_FLUID_TYPES 256
+#define MAX_FLUID_TYPES 1028
 
 typedef uint16_t FluidId;
 
@@ -15,11 +15,15 @@ typedef struct {
 
 typedef struct {
     const char *name;
+    const char *displayName;
     const char *texture;
+    const char *tooltip;
 } FluidDef;
 
 typedef struct {
     const char *name;
+    const char *displayName;
+    const char *tooltip;
     Texture2D texture;
     bool hasTexture;
 } Fluid;
@@ -34,6 +38,7 @@ FluidId Fluid_Register(FluidDef def);
 Fluid *Fluid_Get(FluidId id);
 FluidId Fluid_FromName(const char *name);
 FluidId Fluid_Count(void);
+void Fluid_LoadManifest(const char *path);
 void Fluid_UnloadRegistry(void);
 
 static inline bool FluidStack_IsEmpty(const FluidStack *s) { return s == NULL || s->id == FLUID_NONE || s->amount == 0; }
