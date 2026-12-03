@@ -184,9 +184,9 @@ static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
 }
 
 void Game_Update(GameState *game) {
-    if (IsKeyPressed(KEY_E)) {
+    if (IsKeyPressed(KEY_E) && !(game->invOpen && game->guiSearchActive)) {
         game->invOpen = !game->invOpen;
-        if (game->invOpen) { EnableCursor(); } else { DisableCursor(); game->guiOpen = false; }
+        if (game->invOpen) { EnableCursor(); } else { DisableCursor(); game->guiOpen = false; game->guiSearchActive = false; }
     }
 
     if (!game->invOpen && IsKeyPressed(KEY_ESCAPE)) game->quit = true;
