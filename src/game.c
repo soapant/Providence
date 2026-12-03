@@ -8,6 +8,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 
 #define SAVE_PATH "world.save"
 
@@ -454,12 +455,13 @@ void Game_Update(GameState *game) {
         Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT, true);
         BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
         BlockType *bt = Block_GetType(target);
-        bool sameTarget = game->breakProgress > 0.0f && game->breakX == bx && game->breakY == by && game->breakZ == bz;
+        bool sameCoords = game->breakX == bx && game->breakY == by && game->breakZ == bz;
 
         if (target == BLOCK_AIR) {
             game->breakProgress = 0.0f;
+        } else if (!sameCoords) {
+            game->breakX = bx; game->breakY = by; game->breakZ = bz; game->breakProgress = 0.0f;
         } else {
-            if (!sameTarget) { game->breakX = bx; game->breakY = by; game->breakZ = bz; game->breakProgress = 0.0f; }
             ItemStack *held = &game->mainInv[27 + game->hotbarSlot];
             Item *heldItem = Item_Get(held->id);
             float multi = heldItem->hardnessMulti;
@@ -484,6 +486,7 @@ void Game_Update(GameState *game) {
                     }
                 }
                 game->breakProgress = 0.0f;
+                game->breakX = game->breakY = game->breakZ = INT_MIN;
             }
         }
     } else {
