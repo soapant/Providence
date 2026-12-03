@@ -607,6 +607,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   }
   ItemStack hotStack =
       hotSlot != NULL ? Gui_GetSlotStack(hotSlot) : (ItemStack){0};
+
   if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
     FluidStack fs={0,0}; uint32_t cap=hotSlot->fluidCapacity;
     if (hotSlot->world) World_BlockStateGetFluid(hotSlot->world, hotSlot->wx, hotSlot->wy, hotSlot->wz, hotSlot->fluidTank, &fs, &cap);
@@ -662,8 +663,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 20, 0).x : 0;
     int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
     int boxH = 18 + (tags[0] ? 14 : 0) + 8;
-    int bx = (int)mouse.x + 12;
-    int by = (int)mouse.y + 12;
+    int bx = (int)mouse.x;
+    int by = (int)mouse.y + 42;
     DrawRectangle(bx, by, boxW, boxH, (Color){0, 0, 0, 255});
     DrawTextEx(Ui_Font(), name, (Vector2){(float)(bx + 4), (float)(by + 4)},
                Ui_Scale(20), 0, WHITE);
