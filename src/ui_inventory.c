@@ -212,6 +212,10 @@ static int RecipeView_Indices(GameState *game, int *out, int max) {
 }
 
 static void RecipeView_Open(GameState *game, ItemId id, int mode) {
+  int indices[RECIPE_VIEW_MAX];
+  int count = mode == 0 ? Recipes_FindByOutput(id, indices, RECIPE_VIEW_MAX)
+                        : Recipes_FindByInput(id, indices, RECIPE_VIEW_MAX);
+  if (count <= 0) return;
   game->recipeOpen = true;
   game->recipeItem = id;
   game->recipeMode = mode;
