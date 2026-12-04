@@ -858,7 +858,11 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
     remove(tmpPath);
     return false;
   }
-  return rename(tmpPath, path) == 0;
+  if (!Platform_ReplaceFile(tmpPath, path)) {
+    remove(tmpPath);
+    return false;
+  }
+  return true;
 }
 
 bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,

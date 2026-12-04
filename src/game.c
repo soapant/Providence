@@ -24,11 +24,14 @@ static int fogLocFogStart;
 static int fogLocFogEnd;
 
 static void Game_Autosave(GameState *game) {
-  World_Save(&game->world, game->player.camera.position, game->player.yaw,
-             game->player.pitch, SAVE_PATH, game->mainInv, 36, game->craftInv,
-             9, &game->cursorStack, game->hotbarSlot);
-  lastSavedEdits = game->world.editCounter;
-  lastSaveTime = GetTime();
+  if (World_Save(&game->world, game->player.camera.position, game->player.yaw,
+                 game->player.pitch, SAVE_PATH, game->mainInv, 36,
+                 game->craftInv, 9, &game->cursorStack, game->hotbarSlot)) {
+    lastSavedEdits = game->world.editCounter;
+    lastSaveTime = GetTime();
+  } else {
+    TraceLog(LOG_WARNING, "[save] failed to save %s", SAVE_PATH);
+  }
 }
 
 static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count,

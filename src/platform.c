@@ -58,6 +58,11 @@ void PlatformThreadJoin(PlatformThread thread) {
   CloseHandle(thread);
 }
 
+bool Platform_ReplaceFile(const char *src, const char *dst) {
+  return MoveFileExA(src, dst,
+                     MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
+}
+
 #else
 
 void PlatformMutexInit(PlatformMutex *mutex) {
@@ -111,5 +116,9 @@ bool PlatformThreadCreate(PlatformThread *thread, PlatformThreadFunc func,
 }
 
 void PlatformThreadJoin(PlatformThread thread) { pthread_join(thread, NULL); }
+
+bool Platform_ReplaceFile(const char *src, const char *dst) {
+  return rename(src, dst) == 0;
+}
 
 #endif

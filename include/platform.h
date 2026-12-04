@@ -35,3 +35,5 @@ void PlatformCondSignal(PlatformCond *cond);
 bool PlatformThreadCreate(PlatformThread *thread, PlatformThreadFunc func,
                           void *arg);
 void PlatformThreadJoin(PlatformThread thread);
+
+bool Platform_ReplaceFile(const char *src, const char *dst);
