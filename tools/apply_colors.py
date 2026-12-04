@@ -134,37 +134,40 @@ def load_colors(csv_path):
 def main():
     ap = argparse.ArgumentParser(
         description='Apply molten color CSV to a base PNG, generating one file per color.',
-        usage='python3 tools/apply_colors.py <base.png> [--csv core/colors.csv] [--out-dir DIR]',
+        usage='python3 tools/apply_colors.py <base.png> [base2.png ...] [--csv core/colors.csv] [--out-dir DIR] [--override]',
     )
-    ap.add_argument('png', nargs='?', help='Input base PNG file')
+    ap.add_argument('pngs', nargs='*', help='Input base PNG file(s)')
     ap.add_argument('--csv', default=os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'core', 'colors.csv')), help='Color CSV (default: core/colors.csv)')
-    ap.add_argument('--out-dir', default=None, help='Output directory (default: sibling of input PNG directory)')
+    ap.add_argument('--out-dir', default=None, help='Output directory (default: same directory as each input PNG)')
+    ap.add_argument('--override', action='store_true', help='Overwrite existing output PNGs instead of skipping')
     args = ap.parse_args()
 
-    if not args.png:
+    if not args.pngs:
         ap.print_usage()
         raise SystemExit(2)
 
-    png = args.png
-    csv_path = args.csv
-    png_dir = os.path.dirname(png) or '.'
-    out_dir = args.out_dir or os.path.join(os.path.dirname(png_dir), os.path.basename(png_dir))
-    os.makedirs(out_dir, exist_ok=True)
+    colors = load_colors(args.csv)
+    for png in args.pngs:
+        png_dir = os.path.dirname(png) or '.'
+        out_dir = args.out_dir or png_dir
+        os.makedirs(out_dir, exist_ok=True)
 
-    w, h, rgba = read_png_rgba(png)
-    colors = load_colors(csv_path)
-    base = os.path.basename(png)
-    stem, ext = os.path.splitext(base)
-    ext = ext or '.png'
+        w, h, rgba = read_png_rgba(png)
+        base = os.path.basename(png)
+        stem, ext = os.path.splitext(base)
+        ext = ext or '.png'
 
-    for name, rgb in colors:
-        if 'base' in stem:
-            out_name = stem.replace('base', name) + ext
-        else:
-            out_name = f'{stem}_{name}{ext}'
-        out_path = os.path.join(out_dir, out_name)
-        write_png_rgba(out_path, w, h, apply_color(rgba, rgb))
-        print(out_path)
+        for name, rgb in colors:
+            if 'base' in stem:
+                out_name = stem.replace('base', name) + ext
+            else:
+                out_name = f'{stem}_{name}{ext}'
+            out_path = os.path.join(out_dir, out_name)
+            if os.path.exists(out_path) and not args.override:
+                print(f'skip {out_path}')
+                continue
+            write_png_rgba(out_path, w, h, apply_color(rgba, rgb))
+            print(out_path)
 
 
 if __name__ == '__main__':
