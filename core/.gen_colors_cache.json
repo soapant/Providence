@@ -160,6 +160,13 @@
     ],
     "hex": "#bdc0c3"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/molten_coal.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#383a3d"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_cobalt.png": {
     "base_sig": [
       1796292789,
@@ -1090,6 +1097,13 @@
       182
     ],
     "hex": "#bdc0c3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/concentrated_coal.png": {
+    "base_sig": [
+      1796348139,
+      182
+    ],
+    "hex": "#383a3d"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/concentrated_cobalt.png": {
     "base_sig": [
@@ -2022,6 +2036,13 @@
     ],
     "hex": "#bdc0c3"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/crushed_coal.png": {
+    "base_sig": [
+      1796345889,
+      5934
+    ],
+    "hex": "#383a3d"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/crushed_cobalt.png": {
     "base_sig": [
       1796345889,
@@ -2658,6 +2679,13 @@
       874
     ],
     "hex": "#bdc0c3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/crushed_purified_coal.png": {
+    "base_sig": [
+      1796355928,
+      874
+    ],
+    "hex": "#383a3d"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/crushed_purified_cobalt.png": {
     "base_sig": [
@@ -3610,6 +3638,13 @@
       5814
     ],
     "hex": "#bdc0c3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/crushed_refined_coal.png": {
+    "base_sig": [
+      1796355928,
+      5814
+    ],
+    "hex": "#383a3d"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/crushed_refined_cobalt.png": {
     "base_sig": [
@@ -4815,6 +4850,13 @@
     ],
     "hex": "#bdc0c3"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/crystal_coal.png": {
+    "base_sig": [
+      1796348565,
+      175
+    ],
+    "hex": "#383a3d"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/crystal_cobalt.png": {
     "base_sig": [
       1796348565,
@@ -5746,6 +5788,13 @@
     ],
     "hex": "#bdc0c3"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/dust_coal.png": {
+    "base_sig": [
+      1796345892,
+      326
+    ],
+    "hex": "#383a3d"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/dust_cobalt.png": {
     "base_sig": [
       1796345892,
@@ -6088,6 +6137,13 @@
       331
     ],
     "hex": "#bdc0c3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/dust_impure_coal.png": {
+    "base_sig": [
+      1796345891,
+      331
+    ],
+    "hex": "#383a3d"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/dust_impure_cobalt.png": {
     "base_sig": [
@@ -7314,6 +7370,13 @@
     ],
     "hex": "#bdc0c3"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/dust_pure_coal.png": {
+    "base_sig": [
+      1796355928,
+      821
+    ],
+    "hex": "#383a3d"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/dust_pure_cobalt.png": {
     "base_sig": [
       1796355928,
@@ -8539,6 +8602,13 @@
     ],
     "hex": "#bdc0c3"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/powder_coal.png": {
+    "base_sig": [
+      1796348570,
+      370
+    ],
+    "hex": "#383a3d"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/powder_cobalt.png": {
     "base_sig": [
       1796348570,
@@ -9469,6 +9539,13 @@
       4842
     ],
     "hex": "#bdc0c3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/raw_ore_coal.png": {
+    "base_sig": [
+      1796345889,
+      4842
+    ],
+    "hex": "#383a3d"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/raw_ore_cobalt.png": {
     "base_sig": [
@@ -10401,6 +10478,13 @@
     ],
     "hex": "#bdc0c3"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/shard_coal.png": {
+    "base_sig": [
+      1796348565,
+      238
+    ],
+    "hex": "#383a3d"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/shard_cobalt.png": {
     "base_sig": [
       1796348565,
@@ -11331,6 +11415,13 @@
       447
     ],
     "hex": "#bdc0c3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/sludge_coal.png": {
+    "base_sig": [
+      1796348570,
+      447
+    ],
+    "hex": "#383a3d"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/sludge_cobalt.png": {
     "base_sig": [

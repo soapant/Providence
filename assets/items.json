@@ -184,68 +184,6 @@
       "displayName": "Stone Hoe"
     },
     {
-      "name": "Coal Ore",
-      "icon": "assets/block/coal_ore.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Coal Ore",
-      "displayName": "Coal Ore"
-    },
-    {
-      "name": "Iron Ore",
-      "icon": "assets/block/iron_ore.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Iron Ore",
-      "displayName": "Iron Ore"
-    },
-    {
-      "name": "Gold Ore",
-      "icon": "assets/block/gold_ore.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Gold Ore",
-      "displayName": "Gold Ore"
-    },
-    {
-      "name": "Diamond Ore",
-      "icon": "assets/block/diamond_ore.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Diamond Ore",
-      "displayName": "Diamond Ore"
-    },
-    {
-      "name": "Redstone Ore",
-      "icon": "assets/block/redstone_ore.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Redstone Ore",
-      "displayName": "Redstone Ore"
-    },
-    {
-      "name": "Coal",
-      "icon": "assets/item/coal.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "fuel,coal",
-      "displayName": "Coal"
-    },
-    {
-      "name": "Iron Ingot",
-      "icon": "assets/item/iron_ingot.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Iron Ingot"
-    },
-    {
-      "name": "Gold Ingot",
-      "icon": "assets/item/gold_ingot.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Gold Ingot"
-    },
-    {
       "name": "Crafting Table",
       "maxStack": 64,
       "block": "Crafting Table",
@@ -260,6 +198,111 @@
       "fluidCapacity": 1000,
       "tags": "fluid_container",
       "tooltip": "Holds fluids"
+    },
+    {
+      "name": "EV Science",
+      "icon": "assets/item/science/ev_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "EV Science"
+    },
+    {
+      "name": "HV Science",
+      "icon": "assets/item/science/hv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "HV Science"
+    },
+    {
+      "name": "IV Science",
+      "icon": "assets/item/science/iv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "IV Science"
+    },
+    {
+      "name": "LuV Science",
+      "icon": "assets/item/science/luv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "LuV Science"
+    },
+    {
+      "name": "LV Science",
+      "icon": "assets/item/science/lv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "LV Science"
+    },
+    {
+      "name": "MAX Science",
+      "icon": "assets/item/science/max_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "MAX Science"
+    },
+    {
+      "name": "MV Science",
+      "icon": "assets/item/science/mv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "MV Science"
+    },
+    {
+      "name": "OpV Science",
+      "icon": "assets/item/science/opv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "OpV Science"
+    },
+    {
+      "name": "UEV Science",
+      "icon": "assets/item/science/uev_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "UEV Science"
+    },
+    {
+      "name": "UHV Science",
+      "icon": "assets/item/science/uhv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "UHV Science"
+    },
+    {
+      "name": "UIV Science",
+      "icon": "assets/item/science/uiv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "UIV Science"
+    },
+    {
+      "name": "UMV Science",
+      "icon": "assets/item/science/umv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "UMV Science"
+    },
+    {
+      "name": "UV Science",
+      "icon": "assets/item/science/uv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "UV Science"
+    },
+    {
+      "name": "UXV Science",
+      "icon": "assets/item/science/uxv_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "UXV Science"
+    },
+    {
+      "name": "ZPM Science",
+      "icon": "assets/item/science/zpm_science.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "ZPM Science"
     }
   ]
 }

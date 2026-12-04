@@ -10945,6 +10945,102 @@
       "tags": "ore,iron,sludge"
     },
     {
+      "name": "Concentrated Coal",
+      "displayName": "Concentrated Coal",
+      "icon": "assets/item/ores/concentrated_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,concentrated"
+    },
+    {
+      "name": "Crushed Coal",
+      "displayName": "Crushed Coal",
+      "icon": "assets/item/ores/crushed_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,crushed"
+    },
+    {
+      "name": "Purified Crushed Coal",
+      "displayName": "Purified Crushed Coal",
+      "icon": "assets/item/ores/crushed_purified_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Coal",
+      "displayName": "Refined Crushed Coal",
+      "icon": "assets/item/ores/crushed_refined_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,crushed_refined"
+    },
+    {
+      "name": "Coal Crystal",
+      "displayName": "Coal Crystal",
+      "icon": "assets/item/ores/crystal_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,crystal"
+    },
+    {
+      "name": "Coal Dust",
+      "displayName": "Coal Dust",
+      "icon": "assets/item/ores/dust_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,dust"
+    },
+    {
+      "name": "Impure Coal Dust",
+      "displayName": "Impure Coal Dust",
+      "icon": "assets/item/ores/dust_impure_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,dust_impure"
+    },
+    {
+      "name": "Pure Coal Dust",
+      "displayName": "Pure Coal Dust",
+      "icon": "assets/item/ores/dust_pure_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,dust_pure"
+    },
+    {
+      "name": "Coal Powder",
+      "displayName": "Coal Powder",
+      "icon": "assets/item/ores/powder_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,powder"
+    },
+    {
+      "name": "Raw Coal Ore",
+      "displayName": "Raw Coal Ore",
+      "icon": "assets/item/ores/raw_ore_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,raw_ore"
+    },
+    {
+      "name": "Coal Shard",
+      "displayName": "Coal Shard",
+      "icon": "assets/item/ores/shard_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,shard"
+    },
+    {
+      "name": "Coal Sludge",
+      "displayName": "Coal Sludge",
+      "icon": "assets/item/ores/sludge_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,sludge"
+    },
+    {
       "name": "Concentrated Wrought Iron",
       "displayName": "Concentrated Wrought Iron",
       "icon": "assets/item/ores/concentrated_wrought_iron.png",
