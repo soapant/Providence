@@ -104,6 +104,7 @@ int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
                         int tank, uint32_t capacity);
 int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
                                 const struct MachineDef *m);
+bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int z, const struct MachineDef *m);
 int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
                     int slotSize, int pad, ItemStack *base, unsigned flags,
                     int startIndex);

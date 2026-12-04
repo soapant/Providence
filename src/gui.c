@@ -3,6 +3,7 @@
 #include "world.h"
 #include "recipes.h"
 #include "fluids.h"
+#include "game.h"
 #include "deps/raymath.h"
 #include <string.h>
 #include <stdlib.h>
@@ -162,6 +163,21 @@ int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
     Gui_AddFluidStorage(screen, r, i, cap);
   }
   return n;
+}
+
+bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int z, const struct MachineDef *m) {
+  if (!game || !w || !m) return false;
+  if (m->slotCount > 0) World_BlockStateEnsureSlots(w, x, y, z, m->slotCount);
+  if (m->fluidTankCount > 0) World_BlockStateEnsureFluids(w, x, y, z, m->fluidTankCount);
+  GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  GuiScreen_Clear(&game->gui);
+  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m->name);
+  GuiScreen_BindWorld(&game->gui, w, x, y, z);
+  game->gui.showItemList = true;
+  if (m->buildGuiSlots) m->buildGuiSlots(&game->gui, &l, game, m, NULL, true);
+  Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
+  game->guiOpen = true; game->invOpen = true; game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
+  return true;
 }
 
 int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,

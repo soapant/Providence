@@ -1,36 +1,23 @@
 #include "block.h"
 #include "recipes.h"
-#include "world.h"
 #include "gui.h"
 #include "game.h"
-#include "items.h"
-#include "fluids.h"
 
 #define DRUM_CAPACITY 8000u
 
-
 static void DrumBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
   (void)game; (void)previewSlots; (void)m; (void)bound;
-  Gui_AddFluidStorage(scr, (Rectangle){(float)l->contentX + 100.0f, (float)l->contentY + 30.0f, 48.0f, 160.0f}, 0, DRUM_CAPACITY);
+  Gui_AddMachineFluidStorages(scr, l, m);
 }
 
 static bool DrumInteract(struct World *w, int x, int y, int z, struct GameState *game) {
   const MachineDef *m = Machine_Find("drum");
-  World_BlockStateEnsureFluids(w,x,y,z,1);
-  GuiLayout l = Gui_MakeLayout(game->w, game->h);
-  GuiScreen_Clear(&game->gui);
-  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m?m->name:"Drum");
-  GuiScreen_BindWorld(&game->gui, w, x, y, z);
-  if (m && m->buildGuiSlots) m->buildGuiSlots(&game->gui, &l, game, m, NULL, true);
-  Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
-  game->guiOpen = true; game->invOpen = true; game->guiBlockX=x; game->guiBlockY=y; game->guiBlockZ=z;
-  return true;
+  return Gui_OpenMachine(game, w, x, y, z, m);
 }
 
 REGISTER_MACHINE(
     drum, "Drum",
-    (.id = "drum", .name = "Drum", .inputSlots = 0, .outputSlots = 0,
-     .slotCount = 0, .fluidTankCount = 1,
+    (.id = "drum", .name = "Drum", .fluidTankCount = 1,
      .fluidTanks = {{.capacity=DRUM_CAPACITY,.input=true,.output=true}},
      .buildGuiSlots = DrumBuildGuiSlots),
     (.name = "Drum",
