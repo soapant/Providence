@@ -376,42 +376,46 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
   if (src.count == 0) return;
   int maxs = MaxStack(src.id);
   bool srcIsInv = !srcSlot->worldBound && (srcSlot->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 && (srcSlot->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
-  for (int i = 0; i < n; i++) {
-    GuiSlot *d = &slots[i];
-    if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
-        (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
-        (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
-      continue;
-    bool dIsInv = !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
-    if (srcIsInv && dIsInv) continue;
-    if (d->acceptTag != NULL && !Item_HasTag(src.id, d->acceptTag))
-      continue;
-    ItemStack dst = Gui_GetSlotStack(d);
-    if (dst.count > 0 && dst.id == src.id && dst.fluidId == src.fluidId && dst.fluidAmount == src.fluidAmount && dst.count < maxs) {
-      int move = maxs - dst.count < src.count ? maxs - dst.count : src.count;
-      dst.count = (uint8_t)(dst.count + move);
-      src.count = (uint8_t)(src.count - move);
-      GuiSlotWrite(d, dst);
-      if (src.count == 0) { src = (ItemStack){0,0,0,0}; GuiSlotWrite(srcSlot, src); return; }
+  for (int pass = 0; pass < 2; pass++) {
+    for (int i = 0; i < n; i++) {
+      GuiSlot *d = &slots[i];
+      if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
+          (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
+          (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
+        continue;
+      bool dIsInv = !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
+      if (srcIsInv && dIsInv) continue;
+      if (!srcIsInv && pass == 0 && !dIsInv) continue;
+      if (d->acceptTag != NULL && !Item_HasTag(src.id, d->acceptTag))
+        continue;
+      ItemStack dst = Gui_GetSlotStack(d);
+      if (dst.count > 0 && dst.id == src.id && dst.fluidId == src.fluidId && dst.fluidAmount == src.fluidAmount && dst.count < maxs) {
+        int move = maxs - dst.count < src.count ? maxs - dst.count : src.count;
+        dst.count = (uint8_t)(dst.count + move);
+        src.count = (uint8_t)(src.count - move);
+        GuiSlotWrite(d, dst);
+        if (src.count == 0) { src = (ItemStack){0,0,0,0}; GuiSlotWrite(srcSlot, src); return; }
+      }
     }
-  }
-  for (int i = 0; i < n; i++) {
-    GuiSlot *d = &slots[i];
-    if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
-        (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
-        (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
-      continue;
-    bool dIsInv = !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
-    if (srcIsInv && dIsInv) continue;
-    if (d->acceptTag != NULL && !Item_HasTag(src.id, d->acceptTag))
-      continue;
-    ItemStack dst = Gui_GetSlotStack(d);
-    if (dst.count == 0) {
-      dst = src;
-      src = (ItemStack){0,0,0,0};
-      GuiSlotWrite(d, dst);
-      GuiSlotWrite(srcSlot, src);
-      return;
+    for (int i = 0; i < n; i++) {
+      GuiSlot *d = &slots[i];
+      if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
+          (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
+          (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
+        continue;
+      bool dIsInv = !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
+      if (srcIsInv && dIsInv) continue;
+      if (!srcIsInv && pass == 0 && !dIsInv) continue;
+      if (d->acceptTag != NULL && !Item_HasTag(src.id, d->acceptTag))
+        continue;
+      ItemStack dst = Gui_GetSlotStack(d);
+      if (dst.count == 0) {
+        dst = src;
+        src = (ItemStack){0,0,0,0};
+        GuiSlotWrite(d, dst);
+        GuiSlotWrite(srcSlot, src);
+        return;
+      }
     }
   }
   GuiSlotWrite(srcSlot, src);
