@@ -10847,6 +10847,1926 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,zirconium,sludge"
+    },
+    {
+      "name": "Concentrated Iron",
+      "displayName": "Concentrated Iron",
+      "icon": "assets/item/ores/concentrated_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,concentrated"
+    },
+    {
+      "name": "Crushed Iron",
+      "displayName": "Crushed Iron",
+      "icon": "assets/item/ores/crushed_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,crushed"
+    },
+    {
+      "name": "Purified Crushed Iron",
+      "displayName": "Purified Crushed Iron",
+      "icon": "assets/item/ores/crushed_purified_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Iron",
+      "displayName": "Refined Crushed Iron",
+      "icon": "assets/item/ores/crushed_refined_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,crushed_refined"
+    },
+    {
+      "name": "Iron Crystal",
+      "displayName": "Iron Crystal",
+      "icon": "assets/item/ores/crystal_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,crystal"
+    },
+    {
+      "name": "Iron Dust",
+      "displayName": "Iron Dust",
+      "icon": "assets/item/ores/dust_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,dust"
+    },
+    {
+      "name": "Impure Iron Dust",
+      "displayName": "Impure Iron Dust",
+      "icon": "assets/item/ores/dust_impure_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,dust_impure"
+    },
+    {
+      "name": "Pure Iron Dust",
+      "displayName": "Pure Iron Dust",
+      "icon": "assets/item/ores/dust_pure_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,dust_pure"
+    },
+    {
+      "name": "Iron Powder",
+      "displayName": "Iron Powder",
+      "icon": "assets/item/ores/powder_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,powder"
+    },
+    {
+      "name": "Raw Iron Ore",
+      "displayName": "Raw Iron Ore",
+      "icon": "assets/item/ores/raw_ore_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,raw_ore"
+    },
+    {
+      "name": "Iron Shard",
+      "displayName": "Iron Shard",
+      "icon": "assets/item/ores/shard_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,shard"
+    },
+    {
+      "name": "Iron Sludge",
+      "displayName": "Iron Sludge",
+      "icon": "assets/item/ores/sludge_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,sludge"
+    },
+    {
+      "name": "Concentrated Wrought Iron",
+      "displayName": "Concentrated Wrought Iron",
+      "icon": "assets/item/ores/concentrated_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,concentrated"
+    },
+    {
+      "name": "Crushed Wrought Iron",
+      "displayName": "Crushed Wrought Iron",
+      "icon": "assets/item/ores/crushed_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,crushed"
+    },
+    {
+      "name": "Purified Crushed Wrought Iron",
+      "displayName": "Purified Crushed Wrought Iron",
+      "icon": "assets/item/ores/crushed_purified_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Wrought Iron",
+      "displayName": "Refined Crushed Wrought Iron",
+      "icon": "assets/item/ores/crushed_refined_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,crushed_refined"
+    },
+    {
+      "name": "Wrought Iron Crystal",
+      "displayName": "Wrought Iron Crystal",
+      "icon": "assets/item/ores/crystal_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,crystal"
+    },
+    {
+      "name": "Wrought Iron Dust",
+      "displayName": "Wrought Iron Dust",
+      "icon": "assets/item/ores/dust_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,dust"
+    },
+    {
+      "name": "Impure Wrought Iron Dust",
+      "displayName": "Impure Wrought Iron Dust",
+      "icon": "assets/item/ores/dust_impure_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,dust_impure"
+    },
+    {
+      "name": "Pure Wrought Iron Dust",
+      "displayName": "Pure Wrought Iron Dust",
+      "icon": "assets/item/ores/dust_pure_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,dust_pure"
+    },
+    {
+      "name": "Wrought Iron Powder",
+      "displayName": "Wrought Iron Powder",
+      "icon": "assets/item/ores/powder_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,powder"
+    },
+    {
+      "name": "Raw Wrought Iron Ore",
+      "displayName": "Raw Wrought Iron Ore",
+      "icon": "assets/item/ores/raw_ore_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,raw_ore"
+    },
+    {
+      "name": "Wrought Iron Shard",
+      "displayName": "Wrought Iron Shard",
+      "icon": "assets/item/ores/shard_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,shard"
+    },
+    {
+      "name": "Wrought Iron Sludge",
+      "displayName": "Wrought Iron Sludge",
+      "icon": "assets/item/ores/sludge_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,sludge"
+    },
+    {
+      "name": "Concentrated Damascus Steel",
+      "displayName": "Concentrated Damascus Steel",
+      "icon": "assets/item/ores/concentrated_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,concentrated"
+    },
+    {
+      "name": "Crushed Damascus Steel",
+      "displayName": "Crushed Damascus Steel",
+      "icon": "assets/item/ores/crushed_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,crushed"
+    },
+    {
+      "name": "Purified Crushed Damascus Steel",
+      "displayName": "Purified Crushed Damascus Steel",
+      "icon": "assets/item/ores/crushed_purified_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Damascus Steel",
+      "displayName": "Refined Crushed Damascus Steel",
+      "icon": "assets/item/ores/crushed_refined_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,crushed_refined"
+    },
+    {
+      "name": "Damascus Steel Crystal",
+      "displayName": "Damascus Steel Crystal",
+      "icon": "assets/item/ores/crystal_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,crystal"
+    },
+    {
+      "name": "Damascus Steel Dust",
+      "displayName": "Damascus Steel Dust",
+      "icon": "assets/item/ores/dust_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,dust"
+    },
+    {
+      "name": "Impure Damascus Steel Dust",
+      "displayName": "Impure Damascus Steel Dust",
+      "icon": "assets/item/ores/dust_impure_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,dust_impure"
+    },
+    {
+      "name": "Pure Damascus Steel Dust",
+      "displayName": "Pure Damascus Steel Dust",
+      "icon": "assets/item/ores/dust_pure_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,dust_pure"
+    },
+    {
+      "name": "Damascus Steel Powder",
+      "displayName": "Damascus Steel Powder",
+      "icon": "assets/item/ores/powder_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,powder"
+    },
+    {
+      "name": "Raw Damascus Steel Ore",
+      "displayName": "Raw Damascus Steel Ore",
+      "icon": "assets/item/ores/raw_ore_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,raw_ore"
+    },
+    {
+      "name": "Damascus Steel Shard",
+      "displayName": "Damascus Steel Shard",
+      "icon": "assets/item/ores/shard_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,shard"
+    },
+    {
+      "name": "Damascus Steel Sludge",
+      "displayName": "Damascus Steel Sludge",
+      "icon": "assets/item/ores/sludge_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,sludge"
+    },
+    {
+      "name": "Concentrated Orichalcum",
+      "displayName": "Concentrated Orichalcum",
+      "icon": "assets/item/ores/concentrated_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,concentrated"
+    },
+    {
+      "name": "Crushed Orichalcum",
+      "displayName": "Crushed Orichalcum",
+      "icon": "assets/item/ores/crushed_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,crushed"
+    },
+    {
+      "name": "Purified Crushed Orichalcum",
+      "displayName": "Purified Crushed Orichalcum",
+      "icon": "assets/item/ores/crushed_purified_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Orichalcum",
+      "displayName": "Refined Crushed Orichalcum",
+      "icon": "assets/item/ores/crushed_refined_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,crushed_refined"
+    },
+    {
+      "name": "Orichalcum Crystal",
+      "displayName": "Orichalcum Crystal",
+      "icon": "assets/item/ores/crystal_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,crystal"
+    },
+    {
+      "name": "Orichalcum Dust",
+      "displayName": "Orichalcum Dust",
+      "icon": "assets/item/ores/dust_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,dust"
+    },
+    {
+      "name": "Impure Orichalcum Dust",
+      "displayName": "Impure Orichalcum Dust",
+      "icon": "assets/item/ores/dust_impure_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,dust_impure"
+    },
+    {
+      "name": "Pure Orichalcum Dust",
+      "displayName": "Pure Orichalcum Dust",
+      "icon": "assets/item/ores/dust_pure_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,dust_pure"
+    },
+    {
+      "name": "Orichalcum Powder",
+      "displayName": "Orichalcum Powder",
+      "icon": "assets/item/ores/powder_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,powder"
+    },
+    {
+      "name": "Raw Orichalcum Ore",
+      "displayName": "Raw Orichalcum Ore",
+      "icon": "assets/item/ores/raw_ore_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,raw_ore"
+    },
+    {
+      "name": "Orichalcum Shard",
+      "displayName": "Orichalcum Shard",
+      "icon": "assets/item/ores/shard_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,shard"
+    },
+    {
+      "name": "Orichalcum Sludge",
+      "displayName": "Orichalcum Sludge",
+      "icon": "assets/item/ores/sludge_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,sludge"
+    },
+    {
+      "name": "Concentrated Praseodymium",
+      "displayName": "Concentrated Praseodymium",
+      "icon": "assets/item/ores/concentrated_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,concentrated"
+    },
+    {
+      "name": "Crushed Praseodymium",
+      "displayName": "Crushed Praseodymium",
+      "icon": "assets/item/ores/crushed_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,crushed"
+    },
+    {
+      "name": "Purified Crushed Praseodymium",
+      "displayName": "Purified Crushed Praseodymium",
+      "icon": "assets/item/ores/crushed_purified_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Praseodymium",
+      "displayName": "Refined Crushed Praseodymium",
+      "icon": "assets/item/ores/crushed_refined_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,crushed_refined"
+    },
+    {
+      "name": "Praseodymium Crystal",
+      "displayName": "Praseodymium Crystal",
+      "icon": "assets/item/ores/crystal_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,crystal"
+    },
+    {
+      "name": "Praseodymium Dust",
+      "displayName": "Praseodymium Dust",
+      "icon": "assets/item/ores/dust_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,dust"
+    },
+    {
+      "name": "Impure Praseodymium Dust",
+      "displayName": "Impure Praseodymium Dust",
+      "icon": "assets/item/ores/dust_impure_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,dust_impure"
+    },
+    {
+      "name": "Pure Praseodymium Dust",
+      "displayName": "Pure Praseodymium Dust",
+      "icon": "assets/item/ores/dust_pure_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,dust_pure"
+    },
+    {
+      "name": "Praseodymium Powder",
+      "displayName": "Praseodymium Powder",
+      "icon": "assets/item/ores/powder_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,powder"
+    },
+    {
+      "name": "Raw Praseodymium Ore",
+      "displayName": "Raw Praseodymium Ore",
+      "icon": "assets/item/ores/raw_ore_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,raw_ore"
+    },
+    {
+      "name": "Praseodymium Shard",
+      "displayName": "Praseodymium Shard",
+      "icon": "assets/item/ores/shard_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,shard"
+    },
+    {
+      "name": "Praseodymium Sludge",
+      "displayName": "Praseodymium Sludge",
+      "icon": "assets/item/ores/sludge_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,sludge"
+    },
+    {
+      "name": "Concentrated Promethium",
+      "displayName": "Concentrated Promethium",
+      "icon": "assets/item/ores/concentrated_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,concentrated"
+    },
+    {
+      "name": "Crushed Promethium",
+      "displayName": "Crushed Promethium",
+      "icon": "assets/item/ores/crushed_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,crushed"
+    },
+    {
+      "name": "Purified Crushed Promethium",
+      "displayName": "Purified Crushed Promethium",
+      "icon": "assets/item/ores/crushed_purified_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Promethium",
+      "displayName": "Refined Crushed Promethium",
+      "icon": "assets/item/ores/crushed_refined_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,crushed_refined"
+    },
+    {
+      "name": "Promethium Crystal",
+      "displayName": "Promethium Crystal",
+      "icon": "assets/item/ores/crystal_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,crystal"
+    },
+    {
+      "name": "Promethium Dust",
+      "displayName": "Promethium Dust",
+      "icon": "assets/item/ores/dust_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,dust"
+    },
+    {
+      "name": "Impure Promethium Dust",
+      "displayName": "Impure Promethium Dust",
+      "icon": "assets/item/ores/dust_impure_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,dust_impure"
+    },
+    {
+      "name": "Pure Promethium Dust",
+      "displayName": "Pure Promethium Dust",
+      "icon": "assets/item/ores/dust_pure_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,dust_pure"
+    },
+    {
+      "name": "Promethium Powder",
+      "displayName": "Promethium Powder",
+      "icon": "assets/item/ores/powder_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,powder"
+    },
+    {
+      "name": "Raw Promethium Ore",
+      "displayName": "Raw Promethium Ore",
+      "icon": "assets/item/ores/raw_ore_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,raw_ore"
+    },
+    {
+      "name": "Promethium Shard",
+      "displayName": "Promethium Shard",
+      "icon": "assets/item/ores/shard_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,shard"
+    },
+    {
+      "name": "Promethium Sludge",
+      "displayName": "Promethium Sludge",
+      "icon": "assets/item/ores/sludge_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,sludge"
+    },
+    {
+      "name": "Concentrated Europium",
+      "displayName": "Concentrated Europium",
+      "icon": "assets/item/ores/concentrated_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,concentrated"
+    },
+    {
+      "name": "Crushed Europium",
+      "displayName": "Crushed Europium",
+      "icon": "assets/item/ores/crushed_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,crushed"
+    },
+    {
+      "name": "Purified Crushed Europium",
+      "displayName": "Purified Crushed Europium",
+      "icon": "assets/item/ores/crushed_purified_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Europium",
+      "displayName": "Refined Crushed Europium",
+      "icon": "assets/item/ores/crushed_refined_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,crushed_refined"
+    },
+    {
+      "name": "Europium Crystal",
+      "displayName": "Europium Crystal",
+      "icon": "assets/item/ores/crystal_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,crystal"
+    },
+    {
+      "name": "Europium Dust",
+      "displayName": "Europium Dust",
+      "icon": "assets/item/ores/dust_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,dust"
+    },
+    {
+      "name": "Impure Europium Dust",
+      "displayName": "Impure Europium Dust",
+      "icon": "assets/item/ores/dust_impure_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,dust_impure"
+    },
+    {
+      "name": "Pure Europium Dust",
+      "displayName": "Pure Europium Dust",
+      "icon": "assets/item/ores/dust_pure_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,dust_pure"
+    },
+    {
+      "name": "Europium Powder",
+      "displayName": "Europium Powder",
+      "icon": "assets/item/ores/powder_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,powder"
+    },
+    {
+      "name": "Raw Europium Ore",
+      "displayName": "Raw Europium Ore",
+      "icon": "assets/item/ores/raw_ore_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,raw_ore"
+    },
+    {
+      "name": "Europium Shard",
+      "displayName": "Europium Shard",
+      "icon": "assets/item/ores/shard_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,shard"
+    },
+    {
+      "name": "Europium Sludge",
+      "displayName": "Europium Sludge",
+      "icon": "assets/item/ores/sludge_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,sludge"
+    },
+    {
+      "name": "Concentrated Terbium",
+      "displayName": "Concentrated Terbium",
+      "icon": "assets/item/ores/concentrated_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,concentrated"
+    },
+    {
+      "name": "Crushed Terbium",
+      "displayName": "Crushed Terbium",
+      "icon": "assets/item/ores/crushed_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,crushed"
+    },
+    {
+      "name": "Purified Crushed Terbium",
+      "displayName": "Purified Crushed Terbium",
+      "icon": "assets/item/ores/crushed_purified_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Terbium",
+      "displayName": "Refined Crushed Terbium",
+      "icon": "assets/item/ores/crushed_refined_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,crushed_refined"
+    },
+    {
+      "name": "Terbium Crystal",
+      "displayName": "Terbium Crystal",
+      "icon": "assets/item/ores/crystal_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,crystal"
+    },
+    {
+      "name": "Terbium Dust",
+      "displayName": "Terbium Dust",
+      "icon": "assets/item/ores/dust_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,dust"
+    },
+    {
+      "name": "Impure Terbium Dust",
+      "displayName": "Impure Terbium Dust",
+      "icon": "assets/item/ores/dust_impure_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,dust_impure"
+    },
+    {
+      "name": "Pure Terbium Dust",
+      "displayName": "Pure Terbium Dust",
+      "icon": "assets/item/ores/dust_pure_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,dust_pure"
+    },
+    {
+      "name": "Terbium Powder",
+      "displayName": "Terbium Powder",
+      "icon": "assets/item/ores/powder_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,powder"
+    },
+    {
+      "name": "Raw Terbium Ore",
+      "displayName": "Raw Terbium Ore",
+      "icon": "assets/item/ores/raw_ore_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,raw_ore"
+    },
+    {
+      "name": "Terbium Shard",
+      "displayName": "Terbium Shard",
+      "icon": "assets/item/ores/shard_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,shard"
+    },
+    {
+      "name": "Terbium Sludge",
+      "displayName": "Terbium Sludge",
+      "icon": "assets/item/ores/sludge_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,sludge"
+    },
+    {
+      "name": "Concentrated Dysprosium",
+      "displayName": "Concentrated Dysprosium",
+      "icon": "assets/item/ores/concentrated_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,concentrated"
+    },
+    {
+      "name": "Crushed Dysprosium",
+      "displayName": "Crushed Dysprosium",
+      "icon": "assets/item/ores/crushed_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,crushed"
+    },
+    {
+      "name": "Purified Crushed Dysprosium",
+      "displayName": "Purified Crushed Dysprosium",
+      "icon": "assets/item/ores/crushed_purified_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Dysprosium",
+      "displayName": "Refined Crushed Dysprosium",
+      "icon": "assets/item/ores/crushed_refined_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,crushed_refined"
+    },
+    {
+      "name": "Dysprosium Crystal",
+      "displayName": "Dysprosium Crystal",
+      "icon": "assets/item/ores/crystal_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,crystal"
+    },
+    {
+      "name": "Dysprosium Dust",
+      "displayName": "Dysprosium Dust",
+      "icon": "assets/item/ores/dust_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,dust"
+    },
+    {
+      "name": "Impure Dysprosium Dust",
+      "displayName": "Impure Dysprosium Dust",
+      "icon": "assets/item/ores/dust_impure_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,dust_impure"
+    },
+    {
+      "name": "Pure Dysprosium Dust",
+      "displayName": "Pure Dysprosium Dust",
+      "icon": "assets/item/ores/dust_pure_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,dust_pure"
+    },
+    {
+      "name": "Dysprosium Powder",
+      "displayName": "Dysprosium Powder",
+      "icon": "assets/item/ores/powder_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,powder"
+    },
+    {
+      "name": "Raw Dysprosium Ore",
+      "displayName": "Raw Dysprosium Ore",
+      "icon": "assets/item/ores/raw_ore_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,raw_ore"
+    },
+    {
+      "name": "Dysprosium Shard",
+      "displayName": "Dysprosium Shard",
+      "icon": "assets/item/ores/shard_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,shard"
+    },
+    {
+      "name": "Dysprosium Sludge",
+      "displayName": "Dysprosium Sludge",
+      "icon": "assets/item/ores/sludge_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,sludge"
+    },
+    {
+      "name": "Concentrated Holmium",
+      "displayName": "Concentrated Holmium",
+      "icon": "assets/item/ores/concentrated_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,concentrated"
+    },
+    {
+      "name": "Crushed Holmium",
+      "displayName": "Crushed Holmium",
+      "icon": "assets/item/ores/crushed_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,crushed"
+    },
+    {
+      "name": "Purified Crushed Holmium",
+      "displayName": "Purified Crushed Holmium",
+      "icon": "assets/item/ores/crushed_purified_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Holmium",
+      "displayName": "Refined Crushed Holmium",
+      "icon": "assets/item/ores/crushed_refined_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,crushed_refined"
+    },
+    {
+      "name": "Holmium Crystal",
+      "displayName": "Holmium Crystal",
+      "icon": "assets/item/ores/crystal_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,crystal"
+    },
+    {
+      "name": "Holmium Dust",
+      "displayName": "Holmium Dust",
+      "icon": "assets/item/ores/dust_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,dust"
+    },
+    {
+      "name": "Impure Holmium Dust",
+      "displayName": "Impure Holmium Dust",
+      "icon": "assets/item/ores/dust_impure_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,dust_impure"
+    },
+    {
+      "name": "Pure Holmium Dust",
+      "displayName": "Pure Holmium Dust",
+      "icon": "assets/item/ores/dust_pure_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,dust_pure"
+    },
+    {
+      "name": "Holmium Powder",
+      "displayName": "Holmium Powder",
+      "icon": "assets/item/ores/powder_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,powder"
+    },
+    {
+      "name": "Raw Holmium Ore",
+      "displayName": "Raw Holmium Ore",
+      "icon": "assets/item/ores/raw_ore_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,raw_ore"
+    },
+    {
+      "name": "Holmium Shard",
+      "displayName": "Holmium Shard",
+      "icon": "assets/item/ores/shard_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,shard"
+    },
+    {
+      "name": "Holmium Sludge",
+      "displayName": "Holmium Sludge",
+      "icon": "assets/item/ores/sludge_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,sludge"
+    },
+    {
+      "name": "Concentrated Erbium",
+      "displayName": "Concentrated Erbium",
+      "icon": "assets/item/ores/concentrated_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,concentrated"
+    },
+    {
+      "name": "Crushed Erbium",
+      "displayName": "Crushed Erbium",
+      "icon": "assets/item/ores/crushed_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,crushed"
+    },
+    {
+      "name": "Purified Crushed Erbium",
+      "displayName": "Purified Crushed Erbium",
+      "icon": "assets/item/ores/crushed_purified_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Erbium",
+      "displayName": "Refined Crushed Erbium",
+      "icon": "assets/item/ores/crushed_refined_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,crushed_refined"
+    },
+    {
+      "name": "Erbium Crystal",
+      "displayName": "Erbium Crystal",
+      "icon": "assets/item/ores/crystal_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,crystal"
+    },
+    {
+      "name": "Erbium Dust",
+      "displayName": "Erbium Dust",
+      "icon": "assets/item/ores/dust_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,dust"
+    },
+    {
+      "name": "Impure Erbium Dust",
+      "displayName": "Impure Erbium Dust",
+      "icon": "assets/item/ores/dust_impure_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,dust_impure"
+    },
+    {
+      "name": "Pure Erbium Dust",
+      "displayName": "Pure Erbium Dust",
+      "icon": "assets/item/ores/dust_pure_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,dust_pure"
+    },
+    {
+      "name": "Erbium Powder",
+      "displayName": "Erbium Powder",
+      "icon": "assets/item/ores/powder_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,powder"
+    },
+    {
+      "name": "Raw Erbium Ore",
+      "displayName": "Raw Erbium Ore",
+      "icon": "assets/item/ores/raw_ore_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,raw_ore"
+    },
+    {
+      "name": "Erbium Shard",
+      "displayName": "Erbium Shard",
+      "icon": "assets/item/ores/shard_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,shard"
+    },
+    {
+      "name": "Erbium Sludge",
+      "displayName": "Erbium Sludge",
+      "icon": "assets/item/ores/sludge_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,sludge"
+    },
+    {
+      "name": "Concentrated Thulium",
+      "displayName": "Concentrated Thulium",
+      "icon": "assets/item/ores/concentrated_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,concentrated"
+    },
+    {
+      "name": "Crushed Thulium",
+      "displayName": "Crushed Thulium",
+      "icon": "assets/item/ores/crushed_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,crushed"
+    },
+    {
+      "name": "Purified Crushed Thulium",
+      "displayName": "Purified Crushed Thulium",
+      "icon": "assets/item/ores/crushed_purified_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Thulium",
+      "displayName": "Refined Crushed Thulium",
+      "icon": "assets/item/ores/crushed_refined_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,crushed_refined"
+    },
+    {
+      "name": "Thulium Crystal",
+      "displayName": "Thulium Crystal",
+      "icon": "assets/item/ores/crystal_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,crystal"
+    },
+    {
+      "name": "Thulium Dust",
+      "displayName": "Thulium Dust",
+      "icon": "assets/item/ores/dust_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,dust"
+    },
+    {
+      "name": "Impure Thulium Dust",
+      "displayName": "Impure Thulium Dust",
+      "icon": "assets/item/ores/dust_impure_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,dust_impure"
+    },
+    {
+      "name": "Pure Thulium Dust",
+      "displayName": "Pure Thulium Dust",
+      "icon": "assets/item/ores/dust_pure_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,dust_pure"
+    },
+    {
+      "name": "Thulium Powder",
+      "displayName": "Thulium Powder",
+      "icon": "assets/item/ores/powder_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,powder"
+    },
+    {
+      "name": "Raw Thulium Ore",
+      "displayName": "Raw Thulium Ore",
+      "icon": "assets/item/ores/raw_ore_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,raw_ore"
+    },
+    {
+      "name": "Thulium Shard",
+      "displayName": "Thulium Shard",
+      "icon": "assets/item/ores/shard_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,shard"
+    },
+    {
+      "name": "Thulium Sludge",
+      "displayName": "Thulium Sludge",
+      "icon": "assets/item/ores/sludge_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,sludge"
+    },
+    {
+      "name": "Concentrated Protactinium",
+      "displayName": "Concentrated Protactinium",
+      "icon": "assets/item/ores/concentrated_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,concentrated"
+    },
+    {
+      "name": "Crushed Protactinium",
+      "displayName": "Crushed Protactinium",
+      "icon": "assets/item/ores/crushed_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,crushed"
+    },
+    {
+      "name": "Purified Crushed Protactinium",
+      "displayName": "Purified Crushed Protactinium",
+      "icon": "assets/item/ores/crushed_purified_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Protactinium",
+      "displayName": "Refined Crushed Protactinium",
+      "icon": "assets/item/ores/crushed_refined_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,crushed_refined"
+    },
+    {
+      "name": "Protactinium Crystal",
+      "displayName": "Protactinium Crystal",
+      "icon": "assets/item/ores/crystal_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,crystal"
+    },
+    {
+      "name": "Protactinium Dust",
+      "displayName": "Protactinium Dust",
+      "icon": "assets/item/ores/dust_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,dust"
+    },
+    {
+      "name": "Impure Protactinium Dust",
+      "displayName": "Impure Protactinium Dust",
+      "icon": "assets/item/ores/dust_impure_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,dust_impure"
+    },
+    {
+      "name": "Pure Protactinium Dust",
+      "displayName": "Pure Protactinium Dust",
+      "icon": "assets/item/ores/dust_pure_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,dust_pure"
+    },
+    {
+      "name": "Protactinium Powder",
+      "displayName": "Protactinium Powder",
+      "icon": "assets/item/ores/powder_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,powder"
+    },
+    {
+      "name": "Raw Protactinium Ore",
+      "displayName": "Raw Protactinium Ore",
+      "icon": "assets/item/ores/raw_ore_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,raw_ore"
+    },
+    {
+      "name": "Protactinium Shard",
+      "displayName": "Protactinium Shard",
+      "icon": "assets/item/ores/shard_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,shard"
+    },
+    {
+      "name": "Protactinium Sludge",
+      "displayName": "Protactinium Sludge",
+      "icon": "assets/item/ores/sludge_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,sludge"
+    },
+    {
+      "name": "Concentrated Diamond",
+      "displayName": "Concentrated Diamond",
+      "icon": "assets/item/ores/concentrated_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,concentrated"
+    },
+    {
+      "name": "Crushed Diamond",
+      "displayName": "Crushed Diamond",
+      "icon": "assets/item/ores/crushed_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,crushed"
+    },
+    {
+      "name": "Purified Crushed Diamond",
+      "displayName": "Purified Crushed Diamond",
+      "icon": "assets/item/ores/crushed_purified_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Diamond",
+      "displayName": "Refined Crushed Diamond",
+      "icon": "assets/item/ores/crushed_refined_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,crushed_refined"
+    },
+    {
+      "name": "Diamond Crystal",
+      "displayName": "Diamond Crystal",
+      "icon": "assets/item/ores/crystal_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,crystal"
+    },
+    {
+      "name": "Diamond Dust",
+      "displayName": "Diamond Dust",
+      "icon": "assets/item/ores/dust_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,dust"
+    },
+    {
+      "name": "Impure Diamond Dust",
+      "displayName": "Impure Diamond Dust",
+      "icon": "assets/item/ores/dust_impure_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,dust_impure"
+    },
+    {
+      "name": "Pure Diamond Dust",
+      "displayName": "Pure Diamond Dust",
+      "icon": "assets/item/ores/dust_pure_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,dust_pure"
+    },
+    {
+      "name": "Diamond Powder",
+      "displayName": "Diamond Powder",
+      "icon": "assets/item/ores/powder_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,powder"
+    },
+    {
+      "name": "Raw Diamond Ore",
+      "displayName": "Raw Diamond Ore",
+      "icon": "assets/item/ores/raw_ore_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,raw_ore"
+    },
+    {
+      "name": "Diamond Shard",
+      "displayName": "Diamond Shard",
+      "icon": "assets/item/ores/shard_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,shard"
+    },
+    {
+      "name": "Diamond Sludge",
+      "displayName": "Diamond Sludge",
+      "icon": "assets/item/ores/sludge_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,sludge"
+    },
+    {
+      "name": "Concentrated Lapis",
+      "displayName": "Concentrated Lapis",
+      "icon": "assets/item/ores/concentrated_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,concentrated"
+    },
+    {
+      "name": "Crushed Lapis",
+      "displayName": "Crushed Lapis",
+      "icon": "assets/item/ores/crushed_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,crushed"
+    },
+    {
+      "name": "Purified Crushed Lapis",
+      "displayName": "Purified Crushed Lapis",
+      "icon": "assets/item/ores/crushed_purified_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Lapis",
+      "displayName": "Refined Crushed Lapis",
+      "icon": "assets/item/ores/crushed_refined_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,crushed_refined"
+    },
+    {
+      "name": "Lapis Crystal",
+      "displayName": "Lapis Crystal",
+      "icon": "assets/item/ores/crystal_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,crystal"
+    },
+    {
+      "name": "Lapis Dust",
+      "displayName": "Lapis Dust",
+      "icon": "assets/item/ores/dust_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,dust"
+    },
+    {
+      "name": "Impure Lapis Dust",
+      "displayName": "Impure Lapis Dust",
+      "icon": "assets/item/ores/dust_impure_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,dust_impure"
+    },
+    {
+      "name": "Pure Lapis Dust",
+      "displayName": "Pure Lapis Dust",
+      "icon": "assets/item/ores/dust_pure_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,dust_pure"
+    },
+    {
+      "name": "Lapis Powder",
+      "displayName": "Lapis Powder",
+      "icon": "assets/item/ores/powder_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,powder"
+    },
+    {
+      "name": "Raw Lapis Ore",
+      "displayName": "Raw Lapis Ore",
+      "icon": "assets/item/ores/raw_ore_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,raw_ore"
+    },
+    {
+      "name": "Lapis Shard",
+      "displayName": "Lapis Shard",
+      "icon": "assets/item/ores/shard_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,shard"
+    },
+    {
+      "name": "Lapis Sludge",
+      "displayName": "Lapis Sludge",
+      "icon": "assets/item/ores/sludge_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,sludge"
+    },
+    {
+      "name": "Concentrated Emerald",
+      "displayName": "Concentrated Emerald",
+      "icon": "assets/item/ores/concentrated_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,concentrated"
+    },
+    {
+      "name": "Crushed Emerald",
+      "displayName": "Crushed Emerald",
+      "icon": "assets/item/ores/crushed_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,crushed"
+    },
+    {
+      "name": "Purified Crushed Emerald",
+      "displayName": "Purified Crushed Emerald",
+      "icon": "assets/item/ores/crushed_purified_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Emerald",
+      "displayName": "Refined Crushed Emerald",
+      "icon": "assets/item/ores/crushed_refined_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,crushed_refined"
+    },
+    {
+      "name": "Emerald Crystal",
+      "displayName": "Emerald Crystal",
+      "icon": "assets/item/ores/crystal_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,crystal"
+    },
+    {
+      "name": "Emerald Dust",
+      "displayName": "Emerald Dust",
+      "icon": "assets/item/ores/dust_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,dust"
+    },
+    {
+      "name": "Impure Emerald Dust",
+      "displayName": "Impure Emerald Dust",
+      "icon": "assets/item/ores/dust_impure_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,dust_impure"
+    },
+    {
+      "name": "Pure Emerald Dust",
+      "displayName": "Pure Emerald Dust",
+      "icon": "assets/item/ores/dust_pure_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,dust_pure"
+    },
+    {
+      "name": "Emerald Powder",
+      "displayName": "Emerald Powder",
+      "icon": "assets/item/ores/powder_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,powder"
+    },
+    {
+      "name": "Raw Emerald Ore",
+      "displayName": "Raw Emerald Ore",
+      "icon": "assets/item/ores/raw_ore_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,raw_ore"
+    },
+    {
+      "name": "Emerald Shard",
+      "displayName": "Emerald Shard",
+      "icon": "assets/item/ores/shard_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,shard"
+    },
+    {
+      "name": "Emerald Sludge",
+      "displayName": "Emerald Sludge",
+      "icon": "assets/item/ores/sludge_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,sludge"
+    },
+    {
+      "name": "Concentrated Obsidian",
+      "displayName": "Concentrated Obsidian",
+      "icon": "assets/item/ores/concentrated_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,concentrated"
+    },
+    {
+      "name": "Crushed Obsidian",
+      "displayName": "Crushed Obsidian",
+      "icon": "assets/item/ores/crushed_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,crushed"
+    },
+    {
+      "name": "Purified Crushed Obsidian",
+      "displayName": "Purified Crushed Obsidian",
+      "icon": "assets/item/ores/crushed_purified_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Obsidian",
+      "displayName": "Refined Crushed Obsidian",
+      "icon": "assets/item/ores/crushed_refined_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,crushed_refined"
+    },
+    {
+      "name": "Obsidian Crystal",
+      "displayName": "Obsidian Crystal",
+      "icon": "assets/item/ores/crystal_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,crystal"
+    },
+    {
+      "name": "Obsidian Dust",
+      "displayName": "Obsidian Dust",
+      "icon": "assets/item/ores/dust_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,dust"
+    },
+    {
+      "name": "Impure Obsidian Dust",
+      "displayName": "Impure Obsidian Dust",
+      "icon": "assets/item/ores/dust_impure_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,dust_impure"
+    },
+    {
+      "name": "Pure Obsidian Dust",
+      "displayName": "Pure Obsidian Dust",
+      "icon": "assets/item/ores/dust_pure_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,dust_pure"
+    },
+    {
+      "name": "Obsidian Powder",
+      "displayName": "Obsidian Powder",
+      "icon": "assets/item/ores/powder_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,powder"
+    },
+    {
+      "name": "Raw Obsidian Ore",
+      "displayName": "Raw Obsidian Ore",
+      "icon": "assets/item/ores/raw_ore_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,raw_ore"
+    },
+    {
+      "name": "Obsidian Shard",
+      "displayName": "Obsidian Shard",
+      "icon": "assets/item/ores/shard_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,shard"
+    },
+    {
+      "name": "Obsidian Sludge",
+      "displayName": "Obsidian Sludge",
+      "icon": "assets/item/ores/sludge_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,sludge"
+    },
+    {
+      "name": "Concentrated Amethyst",
+      "displayName": "Concentrated Amethyst",
+      "icon": "assets/item/ores/concentrated_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,concentrated"
+    },
+    {
+      "name": "Crushed Amethyst",
+      "displayName": "Crushed Amethyst",
+      "icon": "assets/item/ores/crushed_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,crushed"
+    },
+    {
+      "name": "Purified Crushed Amethyst",
+      "displayName": "Purified Crushed Amethyst",
+      "icon": "assets/item/ores/crushed_purified_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Amethyst",
+      "displayName": "Refined Crushed Amethyst",
+      "icon": "assets/item/ores/crushed_refined_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,crushed_refined"
+    },
+    {
+      "name": "Amethyst Crystal",
+      "displayName": "Amethyst Crystal",
+      "icon": "assets/item/ores/crystal_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,crystal"
+    },
+    {
+      "name": "Amethyst Dust",
+      "displayName": "Amethyst Dust",
+      "icon": "assets/item/ores/dust_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,dust"
+    },
+    {
+      "name": "Impure Amethyst Dust",
+      "displayName": "Impure Amethyst Dust",
+      "icon": "assets/item/ores/dust_impure_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,dust_impure"
+    },
+    {
+      "name": "Pure Amethyst Dust",
+      "displayName": "Pure Amethyst Dust",
+      "icon": "assets/item/ores/dust_pure_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,dust_pure"
+    },
+    {
+      "name": "Amethyst Powder",
+      "displayName": "Amethyst Powder",
+      "icon": "assets/item/ores/powder_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,powder"
+    },
+    {
+      "name": "Raw Amethyst Ore",
+      "displayName": "Raw Amethyst Ore",
+      "icon": "assets/item/ores/raw_ore_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,raw_ore"
+    },
+    {
+      "name": "Amethyst Shard",
+      "displayName": "Amethyst Shard",
+      "icon": "assets/item/ores/shard_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,shard"
+    },
+    {
+      "name": "Amethyst Sludge",
+      "displayName": "Amethyst Sludge",
+      "icon": "assets/item/ores/sludge_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,sludge"
+    },
+    {
+      "name": "Concentrated Quartz",
+      "displayName": "Concentrated Quartz",
+      "icon": "assets/item/ores/concentrated_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,concentrated"
+    },
+    {
+      "name": "Crushed Quartz",
+      "displayName": "Crushed Quartz",
+      "icon": "assets/item/ores/crushed_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,crushed"
+    },
+    {
+      "name": "Purified Crushed Quartz",
+      "displayName": "Purified Crushed Quartz",
+      "icon": "assets/item/ores/crushed_purified_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Quartz",
+      "displayName": "Refined Crushed Quartz",
+      "icon": "assets/item/ores/crushed_refined_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,crushed_refined"
+    },
+    {
+      "name": "Quartz Crystal",
+      "displayName": "Quartz Crystal",
+      "icon": "assets/item/ores/crystal_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,crystal"
+    },
+    {
+      "name": "Quartz Dust",
+      "displayName": "Quartz Dust",
+      "icon": "assets/item/ores/dust_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,dust"
+    },
+    {
+      "name": "Impure Quartz Dust",
+      "displayName": "Impure Quartz Dust",
+      "icon": "assets/item/ores/dust_impure_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,dust_impure"
+    },
+    {
+      "name": "Pure Quartz Dust",
+      "displayName": "Pure Quartz Dust",
+      "icon": "assets/item/ores/dust_pure_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,dust_pure"
+    },
+    {
+      "name": "Quartz Powder",
+      "displayName": "Quartz Powder",
+      "icon": "assets/item/ores/powder_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,powder"
+    },
+    {
+      "name": "Raw Quartz Ore",
+      "displayName": "Raw Quartz Ore",
+      "icon": "assets/item/ores/raw_ore_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,raw_ore"
+    },
+    {
+      "name": "Quartz Shard",
+      "displayName": "Quartz Shard",
+      "icon": "assets/item/ores/shard_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,shard"
+    },
+    {
+      "name": "Quartz Sludge",
+      "displayName": "Quartz Sludge",
+      "icon": "assets/item/ores/sludge_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,sludge"
+    },
+    {
+      "name": "Concentrated Redstone",
+      "displayName": "Concentrated Redstone",
+      "icon": "assets/item/ores/concentrated_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,concentrated"
+    },
+    {
+      "name": "Crushed Redstone",
+      "displayName": "Crushed Redstone",
+      "icon": "assets/item/ores/crushed_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,crushed"
+    },
+    {
+      "name": "Purified Crushed Redstone",
+      "displayName": "Purified Crushed Redstone",
+      "icon": "assets/item/ores/crushed_purified_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Redstone",
+      "displayName": "Refined Crushed Redstone",
+      "icon": "assets/item/ores/crushed_refined_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,crushed_refined"
+    },
+    {
+      "name": "Redstone Crystal",
+      "displayName": "Redstone Crystal",
+      "icon": "assets/item/ores/crystal_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,crystal"
+    },
+    {
+      "name": "Redstone Dust",
+      "displayName": "Redstone Dust",
+      "icon": "assets/item/ores/dust_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,dust"
+    },
+    {
+      "name": "Impure Redstone Dust",
+      "displayName": "Impure Redstone Dust",
+      "icon": "assets/item/ores/dust_impure_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,dust_impure"
+    },
+    {
+      "name": "Pure Redstone Dust",
+      "displayName": "Pure Redstone Dust",
+      "icon": "assets/item/ores/dust_pure_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,dust_pure"
+    },
+    {
+      "name": "Redstone Powder",
+      "displayName": "Redstone Powder",
+      "icon": "assets/item/ores/powder_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,powder"
+    },
+    {
+      "name": "Raw Redstone Ore",
+      "displayName": "Raw Redstone Ore",
+      "icon": "assets/item/ores/raw_ore_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,raw_ore"
+    },
+    {
+      "name": "Redstone Shard",
+      "displayName": "Redstone Shard",
+      "icon": "assets/item/ores/shard_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,shard"
+    },
+    {
+      "name": "Redstone Sludge",
+      "displayName": "Redstone Sludge",
+      "icon": "assets/item/ores/sludge_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,sludge"
     }
   ]
 }
