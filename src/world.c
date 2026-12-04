@@ -2228,8 +2228,9 @@ bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
   return ok;
 }
 
-bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
-                               uint32_t amount, uint32_t capacity) {
+bool World_BlockStateSetEnergyEx(World *world, int x, int y, int z, int storage,
+                                 uint32_t amount, uint32_t capacity,
+                                 uint32_t maxReceive, uint32_t maxExtract) {
   if (storage < 0 || storage >= BLOCK_ENERGY_STORAGES_MAX) return false;
   WORLD_LOCK(world);
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
@@ -2242,15 +2243,22 @@ bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
       if (c->states[idx] == NULL) c->states[idx] = calloc(1, sizeof(BlockState));
       BlockState *st = c->states[idx];
       BlockStateEnsureEnergy(st, storage + 1);
-      st->energy[storage].amount = amount;
-      st->energy[storage].capacity = capacity;
-      if (st->energy[storage].capacity > 0 && st->energy[storage].amount > st->energy[storage].capacity)
-        st->energy[storage].amount = st->energy[storage].capacity;
+      BlockEnergyStorage *e = &st->energy[storage];
+      e->amount = amount;
+      e->capacity = capacity;
+      e->maxReceive = maxReceive;
+      e->maxExtract = maxExtract;
+      if (e->capacity > 0 && e->amount > e->capacity) e->amount = e->capacity;
       ok = true;
     }
   }
   WORLD_UNLOCK(world);
   return ok;
+}
+
+bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
+                               uint32_t amount, uint32_t capacity) {
+  return World_BlockStateSetEnergyEx(world, x, y, z, storage, amount, capacity, 0, 0);
 }
 
 uint32_t World_BlockStateAddEnergy(World *world, int x, int y, int z, int storage, uint32_t amount) {
@@ -2264,6 +2272,7 @@ uint32_t World_BlockStateAddEnergy(World *world, int x, int y, int z, int storag
       BlockEnergyStorage *e = &st->energy[storage];
       uint32_t space = e->capacity > e->amount ? e->capacity - e->amount : 0;
       moved = amount < space ? amount : space;
+      if (e->maxReceive > 0 && moved > e->maxReceive) moved = e->maxReceive;
       e->amount += moved;
     }
   }
@@ -2281,7 +2290,41 @@ uint32_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z, int sto
     if (st && storage < st->energyCount) {
       BlockEnergyStorage *e = &st->energy[storage];
       moved = amount < e->amount ? amount : e->amount;
+      if (e->maxExtract > 0 && moved > e->maxExtract) moved = e->maxExtract;
       e->amount -= moved;
+    }
+  }
+  WORLD_UNLOCK(world);
+  return moved;
+}
+
+uint32_t World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
+                                        int sStorage, int dx, int dy, int dz,
+                                        int dStorage, uint32_t amount) {
+  if (amount == 0 || sStorage < 0 || dStorage < 0 ||
+      sStorage >= BLOCK_ENERGY_STORAGES_MAX || dStorage >= BLOCK_ENERGY_STORAGES_MAX)
+    return 0;
+  WORLD_LOCK(world);
+  Chunk *sc = ChunkMap_Find(world, ChunkCoord(sx), ChunkCoord(sz));
+  Chunk *dc = ChunkMap_Find(world, ChunkCoord(dx), ChunkCoord(dz));
+  uint32_t moved = 0;
+  if (sc && dc && sc->state != CHUNK_QUEUED && dc->state != CHUNK_QUEUED &&
+      sc->states && dc->states) {
+    BlockState *ss = sc->states[BlockStateIndex(LocalCoord(sx), sy - WORLD_HEIGHT_BASE, LocalCoord(sz))];
+    size_t didx = BlockStateIndex(LocalCoord(dx), dy - WORLD_HEIGHT_BASE, LocalCoord(dz));
+    if (dc->states[didx] == NULL) dc->states[didx] = calloc(1, sizeof(BlockState));
+    BlockState *ds = dc->states[didx];
+    if (ss && ds && sStorage < ss->energyCount) {
+      BlockStateEnsureEnergy(ds, dStorage + 1);
+      BlockEnergyStorage *src = &ss->energy[sStorage];
+      BlockEnergyStorage *dst = &ds->energy[dStorage];
+      uint32_t srcAvail = src->amount;
+      if (src->maxExtract > 0 && srcAvail > src->maxExtract) srcAvail = src->maxExtract;
+      uint32_t space = dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
+      if (dst->maxReceive > 0 && space > dst->maxReceive) space = dst->maxReceive;
+      moved = amount < srcAvail ? amount : srcAvail;
+      if (moved > space) moved = space;
+      if (moved > 0) { src->amount -= moved; dst->amount += moved; }
     }
   }
   WORLD_UNLOCK(world);
@@ -2654,13 +2697,15 @@ void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
     EnergyCapability ec = {world, x, y, z, etc};
     EnergyCap_Ensure(&ec, etc);
     for (int e = 0; e < etc; e++) {
-      uint32_t cap =
-          m && e < m->energyStorageCount
-              ? m->energyStorages[e].capacity
-              : (e < bt->energyPortCount ? bt->energyPorts[e].capacity : 0);
+      uint32_t cap = 0, mr = 0, me = 0;
+      if (m && e < m->energyStorageCount) {
+        cap = m->energyStorages[e].capacity; mr = m->energyStorages[e].maxReceive; me = m->energyStorages[e].maxExtract;
+      } else if (e < bt->energyPortCount) {
+        cap = bt->energyPorts[e].capacity; mr = bt->energyPorts[e].maxReceive; me = bt->energyPorts[e].maxExtract;
+      }
       uint32_t amount = 0, curCap = 0;
       if (cap > 0 && EnergyCap_Get(&ec, e, &amount, &curCap) && curCap == 0)
-        EnergyCap_Set(&ec, e, amount, cap);
+        EnergyCap_SetEx(&ec, e, amount, cap, mr, me);
     }
   }
   if (m != NULL && m->slotCount > 0)

@@ -238,10 +238,16 @@ bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
                                uint32_t *amount, uint32_t *capacity);
 bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
                                uint32_t amount, uint32_t capacity);
+bool World_BlockStateSetEnergyEx(World *world, int x, int y, int z, int storage,
+                                 uint32_t amount, uint32_t capacity,
+                                 uint32_t maxReceive, uint32_t maxExtract);
 uint32_t World_BlockStateAddEnergy(World *world, int x, int y, int z, int storage,
                                    uint32_t amount);
 uint32_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z, int storage,
                                       uint32_t amount);
+uint32_t World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
+                                        int sStorage, int dx, int dy, int dz,
+                                        int dStorage, uint32_t amount);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);

@@ -43,8 +43,27 @@ int main(void) {
 
   EnergyCapability ec={0};
   assert(!World_GetEnergyCapability(&w,x,y,z,&ec));
+  int ex=1,ey=-20,ez=0;
+  World_SetBlock(&w,ex,ey,ez,drum);
+  World_SetBlock(&w,ex+1,ey,ez,drum);
+  World_EnsureBlockRuntimeState(&w,ex,ey,ez,drum);
+  World_EnsureBlockRuntimeState(&w,ex+1,ey,ez,drum);
+  assert(World_BlockStateEnsureEnergy(&w,ex,ey,ez,1));
+  assert(World_BlockStateEnsureEnergy(&w,ex+1,ey,ez,1));
+  assert(World_BlockStateSetEnergyEx(&w,ex,ey,ez,0,100,1000,30,50));
+  assert(World_BlockStateSetEnergyEx(&w,ex+1,ey,ez,0,0,1000,40,60));
+  assert(World_BlockStateAddEnergy(&w,ex+1,ey,ez,0,200)==40);
+  uint32_t ea=0,ecap=0;
+  assert(World_BlockStateGetEnergy(&w,ex+1,ey,ez,0,&ea,&ecap) && ea==40 && ecap==1000);
+  assert(World_BlockStateRemoveEnergy(&w,ex,ey,ez,0,100)==50);
+  assert(World_BlockStateGetEnergy(&w,ex,ey,ez,0,&ea,&ecap) && ea==50);
+  assert(World_BlockStateTransferEnergy(&w,ex,ey,ez,0,ex+1,ey,ez,0,100)==40);
+  assert(World_BlockStateGetEnergy(&w,ex,ey,ez,0,&ea,&ecap) && ea==10);
+  assert(World_BlockStateGetEnergy(&w,ex+1,ey,ez,0,&ea,&ecap) && ea==80);
 
   const char *path="/tmp/pv_cap.save";
+  assert(World_BlockStateEnsureEnergy(&w,x,y,z,1));
+  assert(World_BlockStateSetEnergyEx(&w,x,y,z,0,77,500,10,20));
   assert(World_Save(&w,(Vector3){0,0,0},0,0,path,NULL,0,NULL,0,NULL,0));
   World_Unload(&w);
   World w2; World_Init(&w2);
@@ -56,6 +75,7 @@ int main(void) {
   assert(World_GetFluidCapability(&w2,x,y,z,&fc2));
   assert(FluidCap_Get(&fc2,0,&fs,&cap));
   assert(fs.id==water && fs.amount==300 && cap>0);
+  assert(World_BlockStateGetEnergy(&w2,x,y,z,0,&ea,&ecap) && ea==77 && ecap==500);
 
   unlink(path);
   World_Unload(&w2); CloseWindow();

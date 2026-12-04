@@ -59,3 +59,5 @@ bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint32_t *amount, u
 uint32_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint32_t amount);
 uint32_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint32_t amount);
 bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity);
+bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity, uint32_t maxReceive, uint32_t maxExtract);
+uint32_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint32_t amount);

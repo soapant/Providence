@@ -193,22 +193,18 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot) {
   return &m->slots[slot];
 }
 
-struct BlockState *Machine_EnsureState(struct World *w, int x, int y, int z,
-                                       const MachineDef *m) {
-  if (w == NULL || m == NULL)
-    return NULL;
-  BlockId bid = (BlockId)World_GetBlock(w, x, y, z);
-  if (bid == BLOCK_AIR)
-    return NULL;
-  World_EnsureBlockRuntimeState(w, x, y, z, bid);
-  return World_GetBlockState(w, x, y, z);
+int MachineCtx_GetProgress(MachineContext *ctx) {
+  return (ctx && ctx->state) ? ctx->state->progress : 0;
 }
 
-ItemStack *Machine_StateSlot(struct BlockState *st, const MachineDef *m,
-                             int slot) {
-  if (st == NULL || m == NULL || slot < 0 || slot >= m->slotCount)
+void MachineCtx_SetProgress(MachineContext *ctx, int progress) {
+  if (ctx && ctx->state) ctx->state->progress = progress;
+}
+
+ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot) {
+  if (!ctx || !ctx->state || !ctx->def || slot < 0 || slot >= ctx->def->slotCount)
     return NULL;
-  return BlockState_Slot(st, slot);
+  return BlockState_Slot(ctx->state, slot);
 }
 
 typedef struct {

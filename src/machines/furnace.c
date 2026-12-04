@@ -15,9 +15,9 @@
 
 static void FurnaceTickEdit(MachineContext *ctx, void *ud) {
   (void)ud;
-  ItemStack *in = BlockState_Slot(ctx->state, FURNACE_INPUT_SLOT);
-  ItemStack *fuel = BlockState_Slot(ctx->state, FURNACE_FUEL_SLOT);
-  ItemStack *out = BlockState_Slot(ctx->state, FURNACE_OUTPUT_SLOT);
+  ItemStack *in = MachineCtx_Slot(ctx, FURNACE_INPUT_SLOT);
+  ItemStack *fuel = MachineCtx_Slot(ctx, FURNACE_FUEL_SLOT);
+  ItemStack *out = MachineCtx_Slot(ctx, FURNACE_OUTPUT_SLOT);
   if (!in || !fuel || !out) return;
 
   const Recipe *r = Recipes_MatchSlots(RECIPE_MACHINE_FURNACE, in, 1);
@@ -27,15 +27,17 @@ static void FurnaceTickEdit(MachineContext *ctx, void *ud) {
 
   if (r && fuelOk && canOutput) {
     unsigned int time = r->time > 0 ? r->time : FURNACE_TIME;
-    ctx->state->progress++;
-    if ((unsigned int)ctx->state->progress >= time) {
-      ctx->state->progress = 0;
+    int prog = MachineCtx_GetProgress(ctx) + 1;
+    if ((unsigned int)prog >= time) {
+      MachineCtx_SetProgress(ctx, 0);
       Recipes_ConsumeSlots(r, in, 1);
       if (--fuel->count == 0) ItemStack_Clear(fuel);
       ItemStack_Merge(out, res->id, res->count);
+    } else {
+      MachineCtx_SetProgress(ctx, prog);
     }
-  } else if (ctx->state->progress != 0) {
-    ctx->state->progress = 0;
+  } else if (MachineCtx_GetProgress(ctx) != 0) {
+    MachineCtx_SetProgress(ctx, 0);
   }
 }
 

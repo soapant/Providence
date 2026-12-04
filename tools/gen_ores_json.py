@@ -7,8 +7,6 @@ import os
 
 
 FORM_NAMES = {
-    "calcined": "Calcined {c}",
-    "clump": "{c} Clump",
     "concentrated": "Concentrated {c}",
     "crushed": "Crushed {c}",
     "crushed_purified": "Purified Crushed {c}",

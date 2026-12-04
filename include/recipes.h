@@ -122,10 +122,9 @@ bool Machine_Register(MachineDef def);
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
                         uint8_t count);
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
-struct BlockState *Machine_EnsureState(struct World *w, int x, int y, int z,
-                                       const MachineDef *m);
-ItemStack *Machine_StateSlot(struct BlockState *st, const MachineDef *m,
-                             int slot);
+int MachineCtx_GetProgress(MachineContext *ctx);
+void MachineCtx_SetProgress(MachineContext *ctx, int progress);
+ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 
 #if defined(__GNUC__)
 #define MACHINE_CTOR __attribute__((constructor))

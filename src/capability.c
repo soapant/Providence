@@ -84,6 +84,13 @@ uint32_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint32_t amo
 bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity) {
   return cap && cap->world && World_BlockStateSetEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount,capacity);
 }
+bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity, uint32_t maxReceive, uint32_t maxExtract) {
+  return cap && cap->world && World_BlockStateSetEnergyEx(cap->world, cap->x,cap->y,cap->z,storage,amount,capacity,maxReceive,maxExtract);
+}
+uint32_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint32_t amount) {
+  if (!src || !dst || !src->world || src->world != dst->world) return 0;
+  return World_BlockStateTransferEnergy(src->world, src->x,src->y,src->z,srcStorage, dst->x,dst->y,dst->z,dstStorage, amount);
+}
 
 static bool FluidPortAllowsSide(const BlockType *bt, const MachineDef *m, int tank, BlockDir side) {
   if (side < 0 || side >= BLOCK_DIR_COUNT) return false;
