@@ -489,7 +489,12 @@ void Game_DrawHotbar(GameState *game) {
 
   for (int i = 0; i < count; i++) {
     int x = startX + i * (slotSize + padding);
-    DrawRectangle(x, y, slotSize, slotSize, (Color){0, 0, 0, 120});
+    Texture2D slotTex = Ui_TexSlot();
+    if (slotTex.id != 0) {
+      Ui_DrawPanelTex(slotTex, (Rectangle){(float)x,(float)y,(float)slotSize,(float)slotSize}, WHITE);
+    } else {
+      DrawRectangle(x, y, slotSize, slotSize, (Color){0, 0, 0, 120});
+    }
 
     ItemStack *st = &game->mainInv[27 + i];
     if (st->count > 0) {
@@ -549,9 +554,9 @@ static void DrawTargetInfo(GameState *game) {
   }
 
   float iconSize = 40.0f;
-  float pad = 8.0f;
+  float pad = 10.0f;
   float textXOff = pad + iconSize + 8.0f;
-  float w = 180.0f;
+  float w = 220.0f;
   for (int i=0;i<lineCount;i++) {
     float tw = MeasureTextEx(Ui_Font(), lines[i], Ui_Scale(i==0?20:16), 0).x;
     float need = textXOff + tw + pad;
@@ -562,8 +567,8 @@ static void DrawTargetInfo(GameState *game) {
   if (h < pad + iconSize + pad) h = pad + iconSize + pad;
   int x = game->w/2 - (int)(w/2);
   int y = 18;
-  DrawRectangle(x, y, (int)w, (int)h, (Color){0,0,0,150});
-  DrawRectangleLines(x, y, (int)w, (int)h, (Color){90,90,90,220});
+  Texture2D bg = Ui_TexTargetInfoPanel();
+  Ui_DrawPanelTex(bg, (Rectangle){(float)x,(float)y,w,h}, WHITE);
 
   ItemId iconItem = Item_ForBlock(bid);
   if (iconItem != ITEM_NONE) {

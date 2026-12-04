@@ -11,17 +11,54 @@
 #include <stdio.h>
 
 static Font uiFont;
+static Texture2D uiSlotTex;
+static Texture2D uiMainPanelTex;
+static Texture2D uiTargetInfoPanelTex;
+static bool uiTexLoaded = false;
 
 Font Ui_Font(void) { return uiFont; }
 
 float Ui_Scale(int size) { return (float)size; }
 
+static Texture2D UiLoadTex(const char *path) {
+  Texture2D t = LoadTexture(path);
+  if (t.id != 0) SetTextureFilter(t, TEXTURE_FILTER_POINT);
+  return t;
+}
+
 void Ui_InitFont(void) {
   uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 32, NULL, 0);
   SetTextureFilter(uiFont.texture, TEXTURE_FILTER_BILINEAR);
+  if (!uiTexLoaded) {
+    uiSlotTex = UiLoadTex("assets/ui/slot.png");
+    uiMainPanelTex = UiLoadTex("assets/ui/main_panel.png");
+    uiTargetInfoPanelTex = UiLoadTex("assets/ui/target_info_panel.png");
+    uiTexLoaded = true;
+  }
 }
 
-void Ui_UnloadFont(void) { UnloadFont(uiFont); }
+void Ui_UnloadFont(void) {
+  UnloadFont(uiFont);
+  if (uiTexLoaded) {
+    if (uiSlotTex.id) UnloadTexture(uiSlotTex);
+    if (uiMainPanelTex.id) UnloadTexture(uiMainPanelTex);
+    if (uiTargetInfoPanelTex.id) UnloadTexture(uiTargetInfoPanelTex);
+    uiSlotTex = (Texture2D){0};
+    uiMainPanelTex = (Texture2D){0};
+    uiTargetInfoPanelTex = (Texture2D){0};
+    uiTexLoaded = false;
+  }
+}
+
+Texture2D Ui_TexSlot(void) { return uiSlotTex; }
+Texture2D Ui_TexMainPanel(void) { return uiMainPanelTex; }
+Texture2D Ui_TexTargetInfoPanel(void) { return uiTargetInfoPanelTex; }
+
+void Ui_DrawPanelTex(Texture2D tex, Rectangle dst, Color tint) {
+  if (tex.id == 0) { DrawRectangleRec(dst, (Color){0,0,0,150}); return; }
+  Rectangle src = {0,0,(float)tex.width,(float)tex.height};
+  DrawTexturePro(tex, src, dst, (Vector2){0,0}, 0, tint);
+}
 
 #define SLOT_SIZE 64
 #define SLOT_PAD 4
@@ -557,8 +594,10 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
 }
 
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
-  DrawRectangle(screen->panelX, screen->panelY, screen->panelW, screen->panelH,
-                (Color){0, 0, 0, 150});
+  Rectangle panel = {(float)screen->panelX,(float)screen->panelY,(float)screen->panelW,(float)screen->panelH};
+  bool rightItemList = (screen->title[0] && strcmp(screen->title, "Items") == 0);
+  if (!rightItemList)
+    Ui_DrawPanelTex(Ui_TexMainPanel(), panel, WHITE);
   Vector2 mouse = GetMousePosition();
 
   for (int i = 0; i < screen->slotCount; i++) {
@@ -566,9 +605,14 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int x = (int)s->rect.x, y = (int)s->rect.y, w = (int)s->rect.width,
         h = (int)s->rect.height;
     bool hot = CheckCollisionPointRec(mouse, s->rect);
-    Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60, 70, 60, 220}
-                                                 : (Color){40, 40, 40, 200};
-    DrawRectangle(x, y, w, h, bg);
+    Texture2D slotTex = Ui_TexSlot();
+    if (slotTex.id != 0) {
+      Ui_DrawPanelTex(slotTex, s->rect, WHITE);
+    } else {
+      Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60, 70, 60, 220}
+                                                   : (Color){40, 40, 40, 200};
+      DrawRectangle(x, y, w, h, bg);
+    }
     DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
     ItemStack drawStack = Gui_GetSlotStack(s);
     ItemStack *draw = &drawStack;
