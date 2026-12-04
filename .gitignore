@@ -2,7 +2,7 @@ nob
 tags
 nob.exe
 nob.exe.old
-*.py
+metric.py
 build/
 world.save
 world.save.tmp
