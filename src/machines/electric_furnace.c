@@ -18,42 +18,7 @@ static void ElectricFurnaceEdit(MachineContext *ctx, void *ud) {
   ItemStack *in = MachineCtx_Slot(ctx, EF_IN_SLOT);
   ItemStack *out = MachineCtx_Slot(ctx, EF_OUT_SLOT);
   if (!in || !out) return;
-
-  const Recipe *r = Recipes_MatchSlots("electric_furnace", in, 1);
-  if (!r || r->energyType != RECIPE_ENERGY_EU) {
-    if (MachineCtx_GetProgress(ctx) != 0) MachineCtx_SetProgress(ctx, 0);
-    return;
-  }
-  if (r->minTier > ctx->def->voltageTier) {
-    if (MachineCtx_GetProgress(ctx) != 0) MachineCtx_SetProgress(ctx, 0);
-    return;
-  }
-  const ItemStack *res = Recipe_Output(r);
-  if (!res || res->count == 0 || !ItemStack_CanMerge(out, res->id, res->count)) {
-    return;
-  }
-
-  if (!ctx->state || ctx->state->energyCount <= 0) return;
-  BlockEnergyStorage *e = &ctx->state->energy[0];
-
-  int steps = VoltageTier_OverclockSteps((VoltageTier)ctx->def->voltageTier, (VoltageTier)r->minTier);
-  uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
-  uint32_t baseTime = r->time > 0 ? r->time : 100u;
-  uint32_t fullTime = VoltageTier_OcMinTicks(baseTime, steps);
-  if (euPerTick64 == 0) euPerTick64 = r->euPerTick;
-  if (euPerTick64 > UINT32_MAX) euPerTick64 = UINT32_MAX;
-  uint32_t euPerTick = (uint32_t)euPerTick64;
-
-  if (e->amount < euPerTick) return;
-  e->amount -= euPerTick;
-  int prog = MachineCtx_GetProgress(ctx) + 1;
-  if ((uint32_t)prog >= fullTime) {
-    MachineCtx_SetProgress(ctx, 0);
-    Recipes_ConsumeSlots(r, in, 1);
-    ItemStack_Merge(out, res->id, res->count);
-  } else {
-    MachineCtx_SetProgress(ctx, prog);
-  }
+  Machine_TickEuRecipe(ctx, in, 1, out, 100);
 }
 
 static void ElectricFurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime, const MachineDef *m) {

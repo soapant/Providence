@@ -142,6 +142,57 @@ int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 
+static inline const Recipe *Machine_FindRecipe(const MachineContext *ctx, const ItemStack *inputs, int inputCount,
+                                               RecipeEnergyType energyType) {
+  if (!ctx || !ctx->def) return NULL;
+  const Recipe *r = Recipes_MatchSlots(ctx->def->id, inputs, inputCount);
+  if (!r) return NULL;
+  if (r->energyType != energyType) return NULL;
+  if (energyType == RECIPE_ENERGY_EU) {
+    if (r->minTier > ctx->def->voltageTier) return NULL;
+  }
+  return r;
+}
+
+static inline bool Machine_CanOutputRecipe(const Recipe *r, const ItemStack *output) {
+  const ItemStack *res = Recipe_Output(r);
+  return res && res->count > 0 && ItemStack_CanMerge(output, res->id, res->count);
+}
+
+static inline bool Machine_TickEuRecipe(MachineContext *ctx, ItemStack *inputs, int inputCount,
+                                        ItemStack *output, uint32_t defaultTime) {
+  if (!ctx || !ctx->state || !inputs || !output) return false;
+  const Recipe *r = Machine_FindRecipe(ctx, inputs, inputCount, RECIPE_ENERGY_EU);
+  if (!r) {
+    if (ctx->state) ctx->state->progress = 0;
+    return false;
+  }
+  if (!Machine_CanOutputRecipe(r, output)) {
+    return false;
+  }
+  if (ctx->state->energyCount <= 0) return false;
+  BlockEnergyStorage *e = &ctx->state->energy[0];
+
+  int steps = VoltageTier_OverclockSteps((VoltageTier)ctx->def->voltageTier, (VoltageTier)r->minTier);
+  uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
+  uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
+  uint32_t fullTime = VoltageTier_OcMinTicks(baseTime, steps);
+  if (euPerTick64 == 0) euPerTick64 = r->euPerTick;
+  if (euPerTick64 > UINT32_MAX) euPerTick64 = UINT32_MAX;
+  uint32_t euPerTick = (uint32_t)euPerTick64;
+
+  if (e->amount < euPerTick) return false;
+  e->amount -= euPerTick;
+  ctx->state->progress += 1;
+  if ((uint32_t)ctx->state->progress >= fullTime) {
+    ctx->state->progress = 0;
+    Recipes_ConsumeSlots(r, inputs, inputCount);
+    const ItemStack *res = Recipe_Output(r);
+    ItemStack_Merge(output, res->id, res->count);
+  }
+  return true;
+}
+
 #if defined(__GNUC__)
 #define MACHINE_CTOR __attribute__((constructor))
 #else
