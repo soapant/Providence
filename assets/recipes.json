@@ -149,22 +149,6 @@
       ]
     },
     {
-      "machine": "furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Cobblestone",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Stone",
-          "count": 1
-        }
-      ]
-    },
-    {
       "machine": "crafting_table",
       "shaped": true,
       "inputs": [

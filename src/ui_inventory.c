@@ -544,11 +544,11 @@ void UiInventory_Draw(GameState *game) {
     Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32), (float)(right.panelY + 4), 24, 20};
     Color lc = CheckCollisionPointRec(GetMousePosition(), leftArrow) ? YELLOW : WHITE;
     Color rc = CheckCollisionPointRec(GetMousePosition(), rightArrow) ? YELLOW : WHITE;
-    DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x+4, leftArrow.y}, Ui_Scale(34), 0, maxPage>0?lc:GRAY);
-    DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x+4, rightArrow.y}, Ui_Scale(34), 0, maxPage>0?rc:GRAY);
+    DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x+4, leftArrow.y - 8}, Ui_Scale(34), 0, maxPage>0?lc:GRAY);
+    DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x+4, rightArrow.y - 8}, Ui_Scale(34), 0, maxPage>0?rc:GRAY);
     const char *pt = TextFormat("%d/%d", page+1, maxPage+1);
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(18), 0);
-    DrawTextEx(Ui_Font(), pt, (Vector2){right.panelX + (right.panelW-ts.x)/2, right.panelY + 5}, Ui_Scale(18), 0, WHITE);
+    DrawTextEx(Ui_Font(), pt, (Vector2){right.panelX + (right.panelW-ts.x)/2 - 6, right.panelY}, Ui_Scale(26), 0, WHITE);
   }
   if (!game->recipeOpen && screen->slotCount > 0 && !game->guiOpen) {
     for (int i = 0; i < screen->slotCount; i++) {
