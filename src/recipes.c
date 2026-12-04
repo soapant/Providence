@@ -226,6 +226,16 @@ void Recipes_Init(void) {
   Recipes_LoadFile("assets/recipes.json");
 }
 
+void Recipes_Shutdown(void) {
+  recipeCount = 0;
+  memset(recipes, 0, sizeof(recipes));
+}
+
+void Machines_Shutdown(void) {
+  machineCount = 0;
+  memset(machines, 0, sizeof(machines));
+}
+
 bool Machine_Register(MachineDef def) {
   if (machineCount >= MAX_MACHINES) {
     TraceLog(LOG_WARNING, "[machines] registry full, cannot register '%s'",

@@ -115,6 +115,8 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
                   void (*fn)(MachineContext *ctx, void *ud), void *ud);
 
 void Recipes_Init(void);
+void Recipes_Shutdown(void);
+void Machines_Shutdown(void);
 void Recipes_Register(Recipe recipe);
 void Recipes_LoadFile(const char *path);
 int Recipes_Count(void);

@@ -583,10 +583,14 @@ void Game_Draw2D(GameState *game) {
 }
 
 void Game_Shutdown(GameState *game) {
-  Ui_UnloadFont();
   Game_Autosave(game);
-  UnloadShader(fogShader);
-  GuiScreen_Free(&game->gui);
   World_Unload(&game->world);
+  GuiScreen_Free(&game->gui);
+  Recipes_Shutdown();
+  Machines_Shutdown();
+  Fluid_UnloadRegistry();
+  Item_UnloadRegistry();
+  Ui_UnloadFont();
+  UnloadShader(fogShader);
   CloseWindow();
 }
