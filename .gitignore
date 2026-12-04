@@ -6,3 +6,4 @@ metric.py
 build/
 world.save
 world.save.tmp
+/nob.exe

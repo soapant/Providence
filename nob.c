@@ -201,7 +201,7 @@ int main(int argc, char **argv) {
     nob_cmd_append(&cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
     nob_cmd_append(&cmd, "-lraylib");
     nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
-    nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt");
+    nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
 #else
     nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
     nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
