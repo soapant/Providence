@@ -16,6 +16,7 @@ Texture2D Ui_TexSlot(void);
 Texture2D Ui_TexMainPanel(void);
 Texture2D Ui_TexTargetInfoPanel(void);
 void Ui_DrawPanelTex(Texture2D tex, Rectangle dst, Color tint);
+Color Ui_Tint(bool highlighted);
 
 #define GUI_TITLE_MAX 64
 

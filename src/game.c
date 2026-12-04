@@ -489,11 +489,14 @@ void Game_DrawHotbar(GameState *game) {
 
   for (int i = 0; i < count; i++) {
     int x = startX + i * (slotSize + padding);
+    bool selected = (i == game->hotbarSlot);
     Texture2D slotTex = Ui_TexSlot();
+    Color tint = Ui_Tint(selected);
     if (slotTex.id != 0) {
-      Ui_DrawPanelTex(slotTex, (Rectangle){(float)x,(float)y,(float)slotSize,(float)slotSize}, WHITE);
+      Ui_DrawPanelTex(slotTex, (Rectangle){(float)x,(float)y,(float)slotSize,(float)slotSize}, tint);
     } else {
       DrawRectangle(x, y, slotSize, slotSize, (Color){0, 0, 0, 120});
+      if (selected) DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
     }
 
     ItemStack *st = &game->mainInv[27 + i];
@@ -503,10 +506,6 @@ void Game_DrawHotbar(GameState *game) {
           Ui_Font(), TextFormat("%d", st->count),
           (Vector2){(float)(x + slotSize - 18), (float)(y + slotSize - 16)},
           Ui_Scale(20), 0, WHITE);
-    }
-
-    if (i == game->hotbarSlot) {
-      DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
     }
   }
 

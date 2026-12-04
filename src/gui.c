@@ -64,6 +64,10 @@ void Ui_DrawPanelTex(Texture2D tex, Rectangle dst, Color tint) {
   DrawTexturePro(tex, src, dst, (Vector2){0,0}, 0, tint);
 }
 
+Color Ui_Tint(bool highlighted) {
+  return highlighted ? (Color){105, 105, 105, 255} : WHITE;
+}
+
 #define SLOT_SIZE 64
 #define SLOT_PAD 4
 
@@ -610,14 +614,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         h = (int)s->rect.height;
     bool hot = CheckCollisionPointRec(mouse, s->rect);
     Texture2D slotTex = Ui_TexSlot();
+    Color tint = Ui_Tint(hot);
     if (slotTex.id != 0) {
-      Ui_DrawPanelTex(slotTex, s->rect, WHITE);
+      Ui_DrawPanelTex(slotTex, s->rect, tint);
     } else {
       Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60, 70, 60, 220}
                                                    : (Color){40, 40, 40, 200};
       DrawRectangle(x, y, w, h, bg);
+      DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
     }
-    DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
     ItemStack drawStack = Gui_GetSlotStack(s);
     ItemStack *draw = &drawStack;
     bool ghostDraw = false;
@@ -758,12 +763,14 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     Rectangle sr = screen->searchRect;
     int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width,
         boxH = (int)sr.height;
+    Color tint = Ui_Tint(screen->searchActive);
     if (uiSearchBoxTex.id != 0)
-      Ui_DrawPanelTex(uiSearchBoxTex, sr, WHITE);
-    else
+      Ui_DrawPanelTex(uiSearchBoxTex, sr, tint);
+    else {
       DrawRectangle(boxX, boxY, boxW, boxH, (Color){20, 20, 20, 220});
-    DrawRectangleLines(boxX, boxY, boxW, boxH,
-                       screen->searchActive ? YELLOW : LIGHTGRAY);
+      DrawRectangleLines(boxX, boxY, boxW, boxH,
+                         screen->searchActive ? YELLOW : LIGHTGRAY);
+    }
     const char *txt = screen->search[0] ? screen->search : "search...";
     Vector2 tpos = {(float)(boxX + 4), (float)(boxY) - 1};
     float tsize = Ui_Scale(26);
