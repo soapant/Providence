@@ -811,51 +811,96 @@ void World_SetTint(World *world, int x, int y, int z, uint8_t tint) {
 }
 
 
-void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
-                                     BlockId id) {
-  if (id == BLOCK_AIR)
-    return;
+static void EnsureRuntimeStateForBlockState(BlockState **slotRef, BlockId id) {
+  if (!slotRef || id == BLOCK_AIR) return;
   BlockType *bt = Block_GetType(id);
-  const MachineDef *m =
-      (bt != NULL && bt->machine != NULL) ? Machine_Find(bt->machine) : NULL;
+  const MachineDef *m = (bt != NULL && bt->machine != NULL) ? Machine_Find(bt->machine) : NULL;
   int ftc = m ? m->fluidTankCount : (bt ? bt->fluidPortCount : 0);
+  int etc = m ? m->energyStorageCount : (bt ? bt->energyPortCount : 0);
+  int sc = m ? m->slotCount : 0;
+  if (ftc <= 0 && etc <= 0 && sc <= 0) return;
+  if (*slotRef == NULL) {
+    *slotRef = (BlockState *)calloc(1, sizeof(BlockState));
+    if (*slotRef == NULL) return;
+  }
+  BlockState *st = *slotRef;
   if (ftc > 0) {
-    if (ftc > BLOCK_FLUID_TANKS_MAX)
-      ftc = BLOCK_FLUID_TANKS_MAX;
-    FluidCapability fc = {world, x, y, z, ftc};
-    FluidCap_Ensure(&fc, ftc);
+    if (ftc > BLOCK_FLUID_TANKS_MAX) ftc = BLOCK_FLUID_TANKS_MAX;
+    BlockStateEnsureFluids(st, ftc);
     for (int t = 0; t < ftc; t++) {
-      uint32_t cap =
-          m && t < m->fluidTankCount
-              ? m->fluidTanks[t].capacity
-              : (t < bt->fluidPortCount ? bt->fluidPorts[t].capacity : 0);
-      FluidStack fs;
-      uint32_t cur = 0;
-      if (cap > 0 && FluidCap_Get(&fc, t, &fs, &cur) && cur == 0)
-        FluidCap_Set(&fc, t, fs.id, fs.amount, cap);
+      uint32_t cap = m && t < m->fluidTankCount ? m->fluidTanks[t].capacity : (t < bt->fluidPortCount ? bt->fluidPorts[t].capacity : 0);
+      if (cap > 0 && st->fluids[t].capacity == 0) st->fluids[t].capacity = cap;
     }
   }
-  int etc = m ? m->energyStorageCount : (bt ? bt->energyPortCount : 0);
   if (etc > 0) {
-    if (etc > BLOCK_ENERGY_STORAGES_MAX)
-      etc = BLOCK_ENERGY_STORAGES_MAX;
-    EnergyCapability ec = {world, x, y, z, etc};
-    EnergyCap_Ensure(&ec, etc);
+    if (etc > BLOCK_ENERGY_STORAGES_MAX) etc = BLOCK_ENERGY_STORAGES_MAX;
+    BlockStateEnsureEnergy(st, etc);
     for (int e = 0; e < etc; e++) {
       uint64_t cap = 0, mr = 0, me = 0;
       if (m && e < m->energyStorageCount) {
         cap = m->energyStorages[e].capacity; mr = m->energyStorages[e].maxReceive; me = m->energyStorages[e].maxExtract;
-        if (cap == 0) {
-          cap = VoltageTier_EuPerTick((VoltageTier)m->voltageTier) * 32ull;
-        }
+        if (cap == 0) cap = VoltageTier_EuPerTick((VoltageTier)m->voltageTier) * 32ull;
       } else if (e < bt->energyPortCount) {
         cap = bt->energyPorts[e].capacity; mr = bt->energyPorts[e].maxReceive; me = bt->energyPorts[e].maxExtract;
       }
-      uint64_t amount = 0, curCap = 0;
-      if (cap > 0 && EnergyCap_Get(&ec, e, &amount, &curCap) && curCap == 0)
-        EnergyCap_SetEx(&ec, e, amount, (uint64_t)cap, (uint64_t)mr, (uint64_t)me);
+      if (cap > 0 && st->energy[e].capacity == 0) {
+        st->energy[e].capacity = cap;
+        st->energy[e].maxReceive = mr;
+        st->energy[e].maxExtract = me;
+      }
     }
   }
-  if (m != NULL && m->slotCount > 0)
-    World_BlockStateEnsureSlots(world, x, y, z, m->slotCount);
+  if (sc > 0 && st->slotCount < sc) {
+    ItemStack *nslots = (ItemStack *)realloc(st->slots, (size_t)sc * sizeof(ItemStack));
+    if (nslots) {
+      for (int i = st->slotCount; i < sc; i++) nslots[i] = (ItemStack){ITEM_NONE, 0, 0, 0};
+      st->slots = nslots;
+      st->slotCount = sc;
+    }
+  }
+}
+
+void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
+                                     BlockId id) {
+  if (!world || id == BLOCK_AIR) return;
+  WORLD_LOCK(world);
+  Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+  if (c != NULL && c->state == CHUNK_LOADED) {
+    int lx = LocalCoord(x), ly = y - WORLD_HEIGHT_BASE, lz = LocalCoord(z);
+    if (ly >= 0 && ly < WORLD_HEIGHT) {
+      size_t idx = BlockStateIndex(lx, ly, lz);
+      if (c->states == NULL) c->states = (BlockState **)calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE, sizeof(BlockState *));
+      if (c->states != NULL) EnsureRuntimeStateForBlockState(&c->states[idx], id);
+    }
+  }
+  WORLD_UNLOCK(world);
+}
+
+void World_EnsureRuntimeStateLoaded(World *world) {
+  if (!world) return;
+  WORLD_LOCK(world);
+  for (int i = 0; i < world->capacity; i++) {
+    Chunk *c = world->table[i];
+    if (!c || c->state != CHUNK_LOADED) continue;
+    size_t per = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+    for (int lx = 0; lx < CHUNK_SIZE; lx++) {
+      for (int ly = 0; ly < WORLD_HEIGHT; ly++) {
+        for (int lz = 0; lz < CHUNK_SIZE; lz++) {
+          BlockId id = c->blocks[lx][ly][lz];
+          if (id == BLOCK_AIR) continue;
+          BlockType *bt = Block_GetType(id);
+          const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+          int ftc = m ? m->fluidTankCount : (bt ? bt->fluidPortCount : 0);
+          int etc = m ? m->energyStorageCount : (bt ? bt->energyPortCount : 0);
+          int sc = m ? m->slotCount : 0;
+          if (ftc <= 0 && etc <= 0 && sc <= 0) continue;
+          if (c->states == NULL) c->states = (BlockState **)calloc(per, sizeof(BlockState *));
+          if (c->states == NULL) break;
+          size_t idx = BlockStateIndex(lx, ly, lz);
+          EnsureRuntimeStateForBlockState(&c->states[idx], id);
+        }
+      }
+    }
+  }
+  WORLD_UNLOCK(world);
 }

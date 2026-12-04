@@ -3,6 +3,7 @@
 #include "world.h"
 #include "recipes.h"
 #include "capability.h"
+#include "energy_tier.h"
 #include "platform.h"
 #include "deps/raymath.h"
 #include <stdlib.h>
@@ -74,3 +75,4 @@ void World_ApplyPendingFluids(World *world);
 void World_ApplyPendingEnergy(World *world);
 void World_ApplyPendingBlockStates(World *world);
 void World_InitSaveSections(void);
+void World_EnsureRuntimeStateLoaded(World *world);

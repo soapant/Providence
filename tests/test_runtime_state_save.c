@@ -1,0 +1,93 @@
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include "world.h"
+#include "items.h"
+#include "block.h"
+#include "recipes.h"
+#include "fluids.h"
+#include "capability.h"
+
+static void InitGame(void) {
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "t");
+  SetTraceLogLevel(LOG_NONE);
+  Block_LoadManifest("assets/blocks.json");
+  Block_InitRegistry();
+  Item_LoadManifest("assets/ores.json");
+  Item_LoadManifest("assets/items.json");
+  Item_InitRegistry();
+  Recipes_Init();
+  Fluid_InitRegistry();
+  Fluid_LoadManifest("assets/fluids.json");
+}
+
+int main(void) {
+  InitGame();
+  World w; World_Init(&w);
+  w.render_distance = 2;
+  for (int i = 0; i < 120; i++) World_Update(&w, (Vector3){0,0,0});
+
+  int bx = 2, by = -20, bz = 3;
+  BlockId gen = Block_FromName("Burner Generator");
+  assert(gen != BLOCK_AIR);
+  World_SetBlock(&w, bx, by, bz, gen);
+
+  ItemStack mainInv[36]; memset(mainInv, 0, sizeof(mainInv));
+  ItemStack craftInv[9]; memset(craftInv, 0, sizeof(craftInv));
+  ItemStack cursor = {0};
+  BlockState *st = World_GetBlockState(&w, bx, by, bz);
+  assert(st);
+  BlockState_EnsureSlots(st, 1);
+  st->slots[0] = (ItemStack){Item_FromName("Stick"), 7, 0, 0};
+  st->progress = 42;
+
+  EnergyCapability ec = {0};
+  assert(World_GetEnergyCapability(&w, bx, by, bz, &ec));
+  assert(EnergyCap_Ensure(&ec, 1));
+  assert(EnergyCap_SetEx(&ec, 0, 123, 2000, 0, 8));
+
+  /* also persist a fluid tank state through section */
+  assert(World_BlockStateEnsureFluids(&w, bx, by, bz, 1));
+  assert(World_BlockStateSetFluid(&w, bx, by, bz, 0, Fluid_FromName("water"), 321, 1000));
+
+  bool ok = World_Save(&w, (Vector3){1,2,3}, 0.1f, 0.2f, "test_runtime_state.save",
+                       mainInv, 36, craftInv, 9, &cursor, 0);
+  assert(ok);
+
+  World_Unload(&w);
+  World_Init(&w);
+  w.render_distance = 2;
+  for (int i = 0; i < 120; i++) World_Update(&w, (Vector3){0,0,0});
+
+  ItemStack m2[36]; memset(m2,0,sizeof(m2));
+  ItemStack c2[9]; memset(c2,0,sizeof(c2));
+  ItemStack cur2 = {0}; int hs=0; Vector3 pos; float yaw,pitch;
+  ok = World_Load(&w, &pos, &yaw, &pitch, "test_runtime_state.save", m2,36,c2,9,&cur2,&hs);
+  assert(ok);
+
+  BlockState *st2 = World_GetBlockState(&w, bx, by, bz);
+  assert(st2);
+  assert(st2->progress == 42);
+  assert(st2->slotCount >= 1);
+  assert(st2->slots[0].id == Item_FromName("Stick"));
+  assert(st2->slots[0].count == 7);
+
+  uint64_t amount=0, cap=0;
+  assert(World_BlockStateGetEnergy(&w,bx,by,bz,0,&amount,&cap));
+  assert(amount == 123);
+  assert(cap == 2000);
+
+  FluidStack fs = {0}; uint32_t fcap = 0;
+  assert(World_BlockStateGetFluid(&w,bx,by,bz,0,&fs,&fcap));
+  assert(fs.id == Fluid_FromName("water"));
+  assert(fs.amount == 321);
+  assert(fcap == 1000);
+
+  remove("test_runtime_state.save");
+  World_Unload(&w);
+  CloseWindow();
+  printf("ok\n");
+  return 0;
+}

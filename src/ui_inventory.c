@@ -115,7 +115,7 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
 }
 
 static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
-  const int slotSize = 64, pad = 4;
+  const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
   int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
   int x = game->w - width, y = 0, gridY = pad + 28;
   int height = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad + 42 + pad + 16;

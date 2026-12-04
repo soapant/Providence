@@ -72,8 +72,6 @@ Color Ui_Tint(bool highlighted) {
   return highlighted ? (Color){105, 105, 105, 255} : WHITE;
 }
 
-#define SLOT_SIZE 64
-#define SLOT_PAD 4
 
 void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
                     int panelH, const char *title) {
@@ -809,11 +807,11 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
 
   if (cursor != NULL && cursor->count > 0) {
     Vector2 m = mouse;
-    DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(SLOT_SIZE - 8));
+    DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(GUI_SLOT_SIZE - 8));
     if (cursor->count > 1)
       DrawTextEx(Ui_Font(), TextFormat("%d", cursor->count),
-                 (Vector2){(float)((int)m.x + SLOT_SIZE - 10),
-                           (float)((int)m.y + SLOT_SIZE)},
+                 (Vector2){(float)((int)m.x + GUI_SLOT_SIZE - 10),
+                           (float)((int)m.y + GUI_SLOT_SIZE)},
                  Ui_Scale(14), 0, WHITE);
   }
 }

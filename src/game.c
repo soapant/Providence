@@ -467,7 +467,7 @@ void Game_Draw3D(GameState *game) {
 }
 
 void Game_DrawHotbar(GameState *game) {
-  const int slotSize = 64;
+  const int slotSize = GUI_SLOT_SIZE;
   const int padding = 8;
   const int count = 9;
 

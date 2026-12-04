@@ -20,6 +20,9 @@ Color Ui_Tint(bool highlighted);
 
 #define GUI_TITLE_MAX 64
 
+#define GUI_SLOT_SIZE 64
+#define GUI_SLOT_PAD 4
+
 #define GUI_SLOT_FLAG_NONE 0u
 #define GUI_SLOT_FLAG_TAKE_ONLY (1u << 0)
 #define GUI_SLOT_FLAG_OUTPUT (1u << 1)

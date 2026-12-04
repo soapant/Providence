@@ -926,22 +926,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   World_ApplyPendingFluids(world);
   World_ApplyPendingEnergy(world);
   World_ApplyPendingBlockStates(world);
-  for (int i = 0; i < world->capacity; i++) {
-    Chunk *c = world->table[i];
-    if (!c)
-      continue;
-    for (int lx = 0; lx < CHUNK_SIZE; lx++)
-      for (int ly = 0; ly < WORLD_HEIGHT; ly++)
-        for (int lz = 0; lz < CHUNK_SIZE; lz++) {
-          BlockId bid = c->blocks[lx][ly][lz];
-          if (bid == BLOCK_AIR)
-            continue;
-          int wx = c->chunkX * CHUNK_SIZE + lx;
-          int wy = ly + WORLD_HEIGHT_BASE;
-          int wz = c->chunkZ * CHUNK_SIZE + lz;
-          World_EnsureBlockRuntimeState(world, wx, wy, wz, bid);
-        }
-  }
+  World_EnsureRuntimeStateLoaded(world);
 
   if (playerPos != NULL)
     *playerPos = (Vector3){pos[0], pos[1], pos[2]};
