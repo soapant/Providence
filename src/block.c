@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <math.h>
 
 #define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
@@ -338,4 +339,85 @@ bool Block_Interact(struct World *world, int x, int y, int z,
   bool r = bt->onInteract(world, x, y, z, game);
   EnableCursor();
   return r;
+}
+
+int BlockFacing_Normalize(int facing) { return facing & 3; }
+
+BlockFacing BlockFacing_FromForward(Vector3 forward) {
+  if (fabsf(forward.x) > fabsf(forward.z))
+    return forward.x > 0.0f ? BLOCK_FACING_POS_X : BLOCK_FACING_NEG_X;
+  return forward.z > 0.0f ? BLOCK_FACING_POS_Z : BLOCK_FACING_NEG_Z;
+}
+
+void BlockFacing_ToXZ(BlockFacing facing, int *dx, int *dz) {
+  static const int dxs[4] = {-1, 0, 1, 0};
+  static const int dzs[4] = {0, -1, 0, 1};
+  int f = BlockFacing_Normalize((int)facing);
+  if (dx)
+    *dx = dxs[f];
+  if (dz)
+    *dz = dzs[f];
+}
+
+BlockFacing BlockFacing_Opposite(BlockFacing facing) {
+  static const BlockFacing opp[4] = {BLOCK_FACING_POS_X, BLOCK_FACING_POS_Z,
+                                     BLOCK_FACING_NEG_X, BLOCK_FACING_NEG_Z};
+  return opp[BlockFacing_Normalize((int)facing)];
+}
+
+BlockFacing BlockFacing_RotateY(BlockFacing facing, int steps) {
+  static const int order[4] = {0, 3, 2, 1}; /* NEG_X, POS_Z, POS_X, NEG_Z */
+  int f = BlockFacing_Normalize((int)facing);
+  int idx = 0;
+  for (int i = 0; i < 4; i++)
+    if (order[i] == f) {
+      idx = i;
+      break;
+    }
+  int nidx = (idx + steps) % 4;
+  if (nidx < 0)
+    nidx += 4;
+  return (BlockFacing)order[nidx];
+}
+
+int BlockFacing_TextureFace(BlockFacing facing, int geomFace) {
+  static const int faceRot[4][4] = {
+      {2, 3, 4, 5}, {4, 5, 3, 2}, {3, 2, 5, 4}, {5, 4, 2, 3}};
+  if (geomFace < 2 || geomFace > 5)
+    return geomFace;
+  return faceRot[BlockFacing_Normalize((int)facing)][geomFace - 2];
+}
+
+int BlockDir_IsHorizontal(BlockDir dir) { return dir >= BLOCK_DIR_NEG_X; }
+
+void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz) {
+  int ox = 0, oy = 0, oz = 0;
+  switch (dir) {
+  case BLOCK_DIR_NEG_Y:
+    oy = -1;
+    break;
+  case BLOCK_DIR_POS_Y:
+    oy = 1;
+    break;
+  case BLOCK_DIR_NEG_X:
+    ox = -1;
+    break;
+  case BLOCK_DIR_POS_X:
+    ox = 1;
+    break;
+  case BLOCK_DIR_NEG_Z:
+    oz = -1;
+    break;
+  case BLOCK_DIR_POS_Z:
+    oz = 1;
+    break;
+  default:
+    break;
+  }
+  if (dx)
+    *dx = ox;
+  if (dy)
+    *dy = oy;
+  if (dz)
+    *dz = oz;
 }

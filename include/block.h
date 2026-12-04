@@ -9,6 +9,24 @@
 
 typedef uint16_t BlockId;
 
+typedef enum BlockFacing {
+  BLOCK_FACING_NEG_X = 0,
+  BLOCK_FACING_NEG_Z = 1,
+  BLOCK_FACING_POS_X = 2,
+  BLOCK_FACING_POS_Z = 3,
+  BLOCK_FACING_COUNT = 4
+} BlockFacing;
+
+typedef enum BlockDir {
+  BLOCK_DIR_NEG_Y = 0,
+  BLOCK_DIR_POS_Y = 1,
+  BLOCK_DIR_NEG_X = 2,
+  BLOCK_DIR_POS_X = 3,
+  BLOCK_DIR_NEG_Z = 4,
+  BLOCK_DIR_POS_Z = 5,
+  BLOCK_DIR_COUNT = 6
+} BlockDir;
+
 struct World;
 struct BlockState;
 struct GameState;
@@ -140,3 +158,13 @@ bool Block_Interact(struct World *world, int x, int y, int z,
                     struct GameState *game);
 void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id,
                      BlockId newId, struct BlockState *st);
+
+int BlockFacing_Normalize(int facing);
+BlockFacing BlockFacing_FromForward(Vector3 forward);
+void BlockFacing_ToXZ(BlockFacing facing, int *dx, int *dz);
+BlockFacing BlockFacing_Opposite(BlockFacing facing);
+BlockFacing BlockFacing_RotateY(BlockFacing facing, int steps);
+int BlockFacing_TextureFace(BlockFacing facing, int geomFace);
+
+int BlockDir_IsHorizontal(BlockDir dir);
+void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz);

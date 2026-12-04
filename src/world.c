@@ -576,6 +576,7 @@ static void World_ApplyPendingBlockStates(World *world) {
       BlockId loadId = (BlockId)World_GetBlock(world, ps->x,ps->y,ps->z);
       BlockType *loadBt = Block_GetType(loadId);
       if (loadBt && loadBt->onLoad) loadBt->onLoad(world, ps->x,ps->y,ps->z, loadId, st, ps->schemaVersion);
+      World_EnsureBlockRuntimeState(world, ps->x, ps->y, ps->z, loadId);
       World_MarkDirty(world, ps->x,ps->y,ps->z);
       free(ps->slots);
       ps->slots = NULL;
@@ -1204,6 +1205,8 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
       if (loadBt->onLoad != NULL)
         loadBt->onLoad(world, states[i].x, states[i].y, states[i].z, loadId, st,
                        states[i].schemaVersion);
+      World_EnsureBlockRuntimeState(world, states[i].x, states[i].y, states[i].z,
+                                    loadId);
       World_MarkDirty(world, states[i].x, states[i].y, states[i].z);
     } else {
       if (world->pendingBlockStateCount == world->pendingBlockStateCap) {
@@ -1237,31 +1240,21 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   World_ApplyPendingFluids(world);
   World_ApplyPendingEnergy(world);
   World_ApplyPendingBlockStates(world);
-  for (int i=0;i<world->capacity;i++) {
+  for (int i = 0; i < world->capacity; i++) {
     Chunk *c = world->table[i];
-    if (!c) continue;
-    for (int lx=0;lx<CHUNK_SIZE;lx++) for (int ly=0;ly<WORLD_HEIGHT;ly++) for (int lz=0;lz<CHUNK_SIZE;lz++) {
-      BlockId bid = c->blocks[lx][ly][lz];
-      if (bid == BLOCK_AIR) continue;
-      BlockType *bt = Block_GetType(bid);
-      const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
-      int defCount = m ? m->fluidTankCount : (bt ? bt->fluidPortCount : 0);
-      if (defCount <= 0) continue;
-      if (defCount > BLOCK_FLUID_TANKS_MAX) defCount = BLOCK_FLUID_TANKS_MAX;
-      if (!c->states) c->states = calloc((size_t)CHUNK_SIZE*WORLD_HEIGHT*CHUNK_SIZE, sizeof(BlockState*));
-      if (!c->states) continue;
-      size_t idx = (size_t)lx * WORLD_HEIGHT * CHUNK_SIZE + (size_t)ly * CHUNK_SIZE + (size_t)lz;
-      BlockState *st = c->states[idx];
-      if (!st) { st = calloc(1,sizeof(BlockState)); c->states[idx]=st; }
-      if (!st) continue;
-      if (st->fluidCount < defCount) st->fluidCount = defCount;
-      for (int t=0;t<defCount;t++) {
-        uint32_t cap = 0;
-        if (m && t < m->fluidTankCount) cap = m->fluidTanks[t].capacity;
-        else if (bt && t < bt->fluidPortCount) cap = bt->fluidPorts[t].capacity;
-        if (cap > 0 && st->fluids[t].capacity == 0) st->fluids[t].capacity = cap;
-      }
-    }
+    if (!c)
+      continue;
+    for (int lx = 0; lx < CHUNK_SIZE; lx++)
+      for (int ly = 0; ly < WORLD_HEIGHT; ly++)
+        for (int lz = 0; lz < CHUNK_SIZE; lz++) {
+          BlockId bid = c->blocks[lx][ly][lz];
+          if (bid == BLOCK_AIR)
+            continue;
+          int wx = c->chunkX * CHUNK_SIZE + lx;
+          int wy = ly + WORLD_HEIGHT_BASE;
+          int wz = c->chunkZ * CHUNK_SIZE + lz;
+          World_EnsureBlockRuntimeState(world, wx, wy, wz, bid);
+        }
   }
 
   if (playerPos != NULL)
@@ -1436,13 +1429,14 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         if (chunk->states != NULL) {
           BlockState *bst = chunk->states[BlockStateIndex(x, iy, z)];
           if (bst != NULL)
-            facing = BlockState_GetInt(bst, "facing", 0) & 3;
+            facing = BlockState_GetInt(bst, BLOCK_FACING_KEY, 0);
         }
-        
-        static const int faceRot[4][4] = {
-            {2, 3, 4, 5}, {4, 5, 3, 2}, {3, 2, 5, 4}, {5, 4, 2, 3}};
-        int tfLeft = faceRot[facing][0], tfRight = faceRot[facing][1],
-            tfFront = faceRot[facing][2], tfBack = faceRot[facing][3];
+        facing = BlockFacing_Normalize(facing);
+
+        int tfLeft = BlockFacing_TextureFace((BlockFacing)facing, 2);
+        int tfRight = BlockFacing_TextureFace((BlockFacing)facing, 3);
+        int tfFront = BlockFacing_TextureFace((BlockFacing)facing, 4);
+        int tfBack = BlockFacing_TextureFace((BlockFacing)facing, 5);
 
         if (faceTop) {
           PushFace(vertices, normals, texcoords, colors, &vertCount,
@@ -1936,6 +1930,17 @@ int32_t World_BlockStateGetInt(World *world, int x, int y, int z,
   }
   WORLD_UNLOCK(world);
   return out;
+}
+
+int World_GetBlockFacing(World *world, int x, int y, int z) {
+  return BlockFacing_Normalize(
+      (int)World_BlockStateGetInt(world, x, y, z, BLOCK_FACING_KEY, 0));
+}
+
+void World_SetBlockFacing(World *world, int x, int y, int z, int facing) {
+  World_BlockStateSetInt(world, x, y, z, BLOCK_FACING_KEY,
+                         BlockFacing_Normalize(facing));
+  World_MarkDirty(world, x, y, z);
 }
 
 bool World_BlockStateEnsureSlots(World *world, int x, int y, int z, int count) {
@@ -2614,6 +2619,50 @@ typedef struct {
   BlockNeighborFn fn;
 } NeighborNotify;
 
+void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
+                                     BlockId id) {
+  if (id == BLOCK_AIR)
+    return;
+  BlockType *bt = Block_GetType(id);
+  const MachineDef *m =
+      (bt != NULL && bt->machine != NULL) ? Machine_Find(bt->machine) : NULL;
+  int ftc = m ? m->fluidTankCount : (bt ? bt->fluidPortCount : 0);
+  if (ftc > 0) {
+    if (ftc > BLOCK_FLUID_TANKS_MAX)
+      ftc = BLOCK_FLUID_TANKS_MAX;
+    FluidCapability fc = {world, x, y, z, ftc};
+    FluidCap_Ensure(&fc, ftc);
+    for (int t = 0; t < ftc; t++) {
+      uint32_t cap =
+          m && t < m->fluidTankCount
+              ? m->fluidTanks[t].capacity
+              : (t < bt->fluidPortCount ? bt->fluidPorts[t].capacity : 0);
+      FluidStack fs;
+      uint32_t cur = 0;
+      if (cap > 0 && FluidCap_Get(&fc, t, &fs, &cur) && cur == 0)
+        FluidCap_Set(&fc, t, fs.id, fs.amount, cap);
+    }
+  }
+  int etc = m ? m->energyStorageCount : (bt ? bt->energyPortCount : 0);
+  if (etc > 0) {
+    if (etc > BLOCK_ENERGY_STORAGES_MAX)
+      etc = BLOCK_ENERGY_STORAGES_MAX;
+    EnergyCapability ec = {world, x, y, z, etc};
+    EnergyCap_Ensure(&ec, etc);
+    for (int e = 0; e < etc; e++) {
+      uint32_t cap =
+          m && e < m->energyStorageCount
+              ? m->energyStorages[e].capacity
+              : (e < bt->energyPortCount ? bt->energyPorts[e].capacity : 0);
+      uint32_t amount = 0, curCap = 0;
+      if (cap > 0 && EnergyCap_Get(&ec, e, &amount, &curCap) && curCap == 0)
+        EnergyCap_Set(&ec, e, amount, cap);
+    }
+  }
+  if (m != NULL && m->slotCount > 0)
+    World_BlockStateEnsureSlots(world, x, y, z, m->slotCount);
+}
+
 void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
   if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
     return;
@@ -2707,19 +2756,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     if (oldBt->onRemoved != NULL)
       oldBt->onRemoved(world, x, y, z, oldId, id);
     if (id != BLOCK_AIR) {
-      const MachineDef *m = newBt->machine ? Machine_Find(newBt->machine) : NULL;
-      int ftc = m ? m->fluidTankCount : newBt->fluidPortCount;
-      if (ftc > 0) {
-        if (ftc > BLOCK_FLUID_TANKS_MAX) ftc = BLOCK_FLUID_TANKS_MAX;
-        FluidCapability fc={world,x,y,z,ftc};
-        FluidCap_Ensure(&fc, ftc);
-        for (int t=0;t<ftc;t++) {
-          uint32_t cap = m && t < m->fluidTankCount ? m->fluidTanks[t].capacity : (t < newBt->fluidPortCount ? newBt->fluidPorts[t].capacity : 0);
-          FluidStack fs; uint32_t cur=0;
-          if (cap > 0 && FluidCap_Get(&fc,t,&fs,&cur) && cur==0)
-            FluidCap_Set(&fc,t,fs.id,fs.amount,cap);
-        }
-      }
+      World_EnsureBlockRuntimeState(world, x, y, z, id);
       if (newBt->onPlaced != NULL)
         newBt->onPlaced(world, x, y, z, id, oldId);
     }

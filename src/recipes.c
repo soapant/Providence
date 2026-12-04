@@ -195,13 +195,13 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot) {
 
 struct BlockState *Machine_EnsureState(struct World *w, int x, int y, int z,
                                        const MachineDef *m) {
-  if (m == NULL)
+  if (w == NULL || m == NULL)
     return NULL;
-  struct BlockState *st = World_EnsureBlockState(w, x, y, z);
-  if (st == NULL)
+  BlockId bid = (BlockId)World_GetBlock(w, x, y, z);
+  if (bid == BLOCK_AIR)
     return NULL;
-  BlockState_EnsureSlots(st, m->slotCount);
-  return st;
+  World_EnsureBlockRuntimeState(w, x, y, z, bid);
+  return World_GetBlockState(w, x, y, z);
 }
 
 ItemStack *Machine_StateSlot(struct BlockState *st, const MachineDef *m,

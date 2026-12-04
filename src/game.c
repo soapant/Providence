@@ -339,15 +339,9 @@ void Game_Update(GameState *game) {
       
       Vector3 fwd = Vector3Subtract(game->player.camera.target,
                                     game->player.camera.position);
-      fwd.y = 0;
-      int facing = 0;
-      
-      if (fabsf(fwd.x) > fabsf(fwd.z))
-        facing = (fwd.x > 0) ? 2 : 0;
-      else
-        facing = (fwd.z > 0) ? 3 : 1;
-      World_BlockStateSetInt(&game->world, px, py, pz, "facing", facing);
-      World_MarkDirty(&game->world, px, py, pz);
+      fwd.y = 0.0f;
+      World_SetBlockFacing(&game->world, px, py, pz,
+                           (int)BlockFacing_FromForward(fwd));
       sel->count--;
       if (sel->count == 0)
         sel->id = 0;

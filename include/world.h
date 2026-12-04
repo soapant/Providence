@@ -61,6 +61,7 @@ typedef struct {
 #define BLOCK_KV_MAX 32
 #define BLOCK_KV_KEY_MAX 32
 #define BLOCK_KV_STR_MAX 64
+#define BLOCK_FACING_KEY "facing"
 
 typedef enum BlockKVType {
   BLOCK_KV_INT = 0,
@@ -179,6 +180,7 @@ void World_Update(World *world, Vector3 playerPos);
 void World_Draw(World *world, Camera3D camera, Shader shader);
 int World_GetBlock(World *world, int x, int y, int z);
 void World_SetBlock(World *world, int x, int y, int z, BlockId id);
+void World_EnsureBlockRuntimeState(World *world, int x, int y, int z, BlockId id);
 bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
                 const char *path, const ItemStack *mainInv, int mainInvCount,
                 const ItemStack *craftInv, int craftInvCount,
@@ -260,5 +262,7 @@ bool BlockState_Clear(BlockState *state, const char *key);
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint);
 void World_Remesh(World *world, int x, int y, int z);
 void World_MarkDirty(World *world, int x, int y, int z);
+int World_GetBlockFacing(World *world, int x, int y, int z);
+void World_SetBlockFacing(World *world, int x, int y, int z, int facing);
 uint16_t World_GetAux(World *world, int x, int y, int z);
 void World_SetAux(World *world, int x, int y, int z, uint16_t aux);
