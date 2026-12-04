@@ -41,7 +41,6 @@ int main(void) {
   assert(FluidCap_Remove(&fc,0,water,200)==200);
   assert(FluidCap_Get(&fc,0,&fs,&cap) && fs.amount==300);
 
-  /* energy cap API on non-energy block should fail */
   EnergyCapability ec={0};
   assert(!World_GetEnergyCapability(&w,x,y,z,&ec));
 
