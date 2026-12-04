@@ -48,13 +48,13 @@ void Json_Free(Json *j) {
   free(j);
 }
 
-static void skipWs(Parser *ps) {
+static void SkipWs(Parser *ps) {
   while (*ps->p && isspace((unsigned char)*ps->p))
     ps->p++;
 }
 
-static bool expect(Parser *ps, char c) {
-  skipWs(ps);
+static bool Expect(Parser *ps, char c) {
+  SkipWs(ps);
   if (*ps->p != c) {
     ps->ok = false;
     return false;
@@ -64,7 +64,7 @@ static bool expect(Parser *ps, char c) {
 }
 
 static char *parseStringRaw(Parser *ps) {
-  skipWs(ps);
+  SkipWs(ps);
   if (*ps->p != '"') {
     ps->ok = false;
     return NULL;
@@ -153,7 +153,7 @@ static Json *parseString(Parser *ps) {
 }
 
 static Json *parseNumber(Parser *ps) {
-  skipWs(ps);
+  SkipWs(ps);
   const char *start = ps->p;
   if (*ps->p == '-' || *ps->p == '+')
     ps->p++;
@@ -182,7 +182,7 @@ static Json *parseNumber(Parser *ps) {
   return j;
 }
 
-static void arrayPush(Json *arr, Json *item) {
+static void ArrayPush(Json *arr, Json *item) {
   if (arr->count >= arr->cap) {
     int ncap = arr->cap ? arr->cap * 2 : 8;
     Json **ni = realloc(arr->items, sizeof(Json *) * ncap);
@@ -196,7 +196,7 @@ static void arrayPush(Json *arr, Json *item) {
   arr->items[arr->count++] = item;
 }
 
-static void objectPut(Json *obj, char *key, Json *value) {
+static void ObjectPut(Json *obj, char *key, Json *value) {
   if (obj->kvCount >= obj->kvCap) {
     int ncap = obj->kvCap ? obj->kvCap * 2 : 8;
     char **nk = realloc(obj->keys, sizeof(char *) * ncap);
@@ -222,7 +222,7 @@ static Json *parseArray(Parser *ps) {
     return NULL;
   }
   ps->p++;
-  skipWs(ps);
+  SkipWs(ps);
   if (*ps->p == ']') {
     ps->p++;
     return arr;
@@ -234,8 +234,8 @@ static Json *parseArray(Parser *ps) {
       Json_Free(arr);
       return NULL;
     }
-    arrayPush(arr, item);
-    skipWs(ps);
+    ArrayPush(arr, item);
+    SkipWs(ps);
     if (*ps->p == ',') {
       ps->p++;
       continue;
@@ -259,7 +259,7 @@ static Json *parseObject(Parser *ps) {
     return NULL;
   }
   ps->p++;
-  skipWs(ps);
+  SkipWs(ps);
   if (*ps->p == '}') {
     ps->p++;
     return obj;
@@ -271,7 +271,7 @@ static Json *parseObject(Parser *ps) {
       Json_Free(obj);
       return NULL;
     }
-    if (!expect(ps, ':')) {
+    if (!Expect(ps, ':')) {
       free(key);
       Json_Free(obj);
       return NULL;
@@ -283,8 +283,8 @@ static Json *parseObject(Parser *ps) {
       Json_Free(obj);
       return NULL;
     }
-    objectPut(obj, key, value);
-    skipWs(ps);
+    ObjectPut(obj, key, value);
+    SkipWs(ps);
     if (*ps->p == ',') {
       ps->p++;
       continue;
@@ -301,7 +301,7 @@ static Json *parseObject(Parser *ps) {
   return NULL;
 }
 
-static bool matchLit(Parser *ps, const char *lit) {
+static bool MatchLit(Parser *ps, const char *lit) {
   size_t n = strlen(lit);
   if (strncmp(ps->p, lit, n) == 0) {
     ps->p += n;
@@ -312,7 +312,7 @@ static bool matchLit(Parser *ps, const char *lit) {
 }
 
 static Json *parseValue(Parser *ps) {
-  skipWs(ps);
+  SkipWs(ps);
   char c = *ps->p;
   if (c == '"')
     return parseString(ps);
@@ -321,7 +321,7 @@ static Json *parseValue(Parser *ps) {
   if (c == '[')
     return parseArray(ps);
   if (c == 't') {
-    if (matchLit(ps, "true")) {
+    if (MatchLit(ps, "true")) {
       Json *j = Json_New(JSON_BOOL);
       if (j)
         j->boolean = true;
@@ -330,7 +330,7 @@ static Json *parseValue(Parser *ps) {
     return NULL;
   }
   if (c == 'f') {
-    if (matchLit(ps, "false")) {
+    if (MatchLit(ps, "false")) {
       Json *j = Json_New(JSON_BOOL);
       if (j)
         j->boolean = false;
@@ -339,7 +339,7 @@ static Json *parseValue(Parser *ps) {
     return NULL;
   }
   if (c == 'n') {
-    if (matchLit(ps, "null"))
+    if (MatchLit(ps, "null"))
       return Json_New(JSON_NULL);
     return NULL;
   }
@@ -354,7 +354,7 @@ Json *Json_Parse(const char *text) {
     return NULL;
   Parser ps = {text, true};
   Json *j = parseValue(&ps);
-  skipWs(&ps);
+  SkipWs(&ps);
   if (!ps.ok) {
     Json_Free(j);
     return NULL;

@@ -579,10 +579,17 @@ static ItemUV ItemUV_FromTile(int tile) {
   int col = tile % (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE);
   int row = tile / (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE);
   float s = (float)ITEM_ICON_SIZE / (float)ITEM_ATLAS_SIZE;
-  return (ItemUV){col*s,row*s,(col+1)*s,(row+1)*s};
+  return (ItemUV){col * s, row * s, (col + 1) * s, (row + 1) * s};
+}
+
+static Rectangle ItemUV_ToSrcRect(ItemUV uv) {
+  return (Rectangle){uv.u0 * ITEM_ATLAS_SIZE, uv.v0 * ITEM_ATLAS_SIZE,
+                     (uv.u1 - uv.u0) * ITEM_ATLAS_SIZE,
+                     (uv.v1 - uv.v0) * ITEM_ATLAS_SIZE};
 }
 
 void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
+  if (st == NULL || st->id == ITEM_NONE) return;
   Item *it = Item_Get(st->id);
   Rectangle dst = {x, y, size, size};
   if (it->blockId != 0) {
@@ -590,18 +597,27 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
     Rectangle src = {0, 0, (float)rt.texture.width, -(float)rt.texture.height};
     DrawTexturePro(rt.texture, src, dst, (Vector2){0, 0}, 0, WHITE);
   } else {
-    ItemUV iuv = Item_GetIconUV(st->id);
-    Rectangle src = {iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE,
-                     (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE,
-                     (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE};
+    Rectangle src = ItemUV_ToSrcRect(Item_GetIconUV(st->id));
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, WHITE);
   }
   if (it->hasOverlay && st->fluidId != 0 && st->fluidAmount > 0) {
     Fluid *fl = Fluid_Get(st->fluidId);
-    ItemUV ouv = ItemUV_FromTile(it->overlayTile);
-    Rectangle src = {ouv.u0*ITEM_ATLAS_SIZE, ouv.v0*ITEM_ATLAS_SIZE, (ouv.u1-ouv.u0)*ITEM_ATLAS_SIZE, (ouv.v1-ouv.v0)*ITEM_ATLAS_SIZE};
+    Rectangle src = ItemUV_ToSrcRect(ItemUV_FromTile(it->overlayTile));
     Color c = fl ? fl->color : WHITE;
-    DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0,0}, 0, c);
+    DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, c);
+  }
+}
+
+void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos, float rot) {
+  if (st == NULL || st->id == ITEM_NONE) return;
+  Item *it = Item_Get(st->id);
+  if (it->blockId != 0) {
+    DrawModelEx(Drop_GetCubeModel(it->blockId), pos, (Vector3){1, 0, 0}, rot,
+                (Vector3){1, 1, 1}, WHITE);
+  } else {
+    Rectangle src = ItemUV_ToSrcRect(Item_GetIconUV(st->id));
+    DrawBillboardPro(camera, Item_GetAtlasTexture(), src, pos, (Vector3){0, 1, 0},
+                     (Vector2){0.5f, 0.5f}, (Vector2){0.5f, 0.5f}, 0, WHITE);
   }
 }
 

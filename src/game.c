@@ -461,20 +461,8 @@ void Game_Draw3D(GameState *game) {
   for (int i = 0; i < 256; i++) {
     if (!game->drops[i].active)
       continue;
-    Item *it = Item_Get(game->drops[i].id);
-    if (it->blockId != 0) {
-      DrawModelEx(Drop_GetCubeModel(it->blockId), game->drops[i].pos,
-                  (Vector3){1, 0, 0}, game->drops[i].rot, (Vector3){1, 1, 1},
-                  WHITE);
-    } else {
-      ItemUV iuv = Item_GetIconUV(game->drops[i].id);
-      Rectangle src = {iuv.u0 * ITEM_ATLAS_SIZE, iuv.v0 * ITEM_ATLAS_SIZE,
-                       (iuv.u1 - iuv.u0) * ITEM_ATLAS_SIZE,
-                       (iuv.v1 - iuv.v0) * ITEM_ATLAS_SIZE};
-      DrawBillboardPro(game->player.camera, Item_GetAtlasTexture(), src,
-                       game->drops[i].pos, (Vector3){0, 1, 0},
-                       (Vector2){0.5f, 0.5f}, (Vector2){0.5f, 0.5f}, 0, WHITE);
-    }
+    ItemStack dropStack = {game->drops[i].id, game->drops[i].count, 0, 0};
+    DrawItemWorld(&dropStack, game->player.camera, game->drops[i].pos, game->drops[i].rot);
   }
 }
 
