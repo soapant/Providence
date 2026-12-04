@@ -2197,8 +2197,16 @@ bool World_BlockStateEnsureEnergy(World *world, int x, int y, int z, int count) 
 
 bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
                                uint32_t *amount, uint32_t *capacity) {
+  return World_BlockStateGetEnergyEx(world,x,y,z,storage,amount,capacity,NULL,NULL);
+}
+
+bool World_BlockStateGetEnergyEx(World *world, int x, int y, int z, int storage,
+                                 uint32_t *amount, uint32_t *capacity,
+                                 uint32_t *maxReceive, uint32_t *maxExtract) {
   if (amount) *amount = 0;
   if (capacity) *capacity = 0;
+  if (maxReceive) *maxReceive = 0;
+  if (maxExtract) *maxExtract = 0;
   if (storage < 0 || storage >= BLOCK_ENERGY_STORAGES_MAX) return false;
   WORLD_LOCK(world);
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
@@ -2208,6 +2216,8 @@ bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
     if (st && storage < st->energyCount) {
       if (amount) *amount = st->energy[storage].amount;
       if (capacity) *capacity = st->energy[storage].capacity;
+      if (maxReceive) *maxReceive = st->energy[storage].maxReceive;
+      if (maxExtract) *maxExtract = st->energy[storage].maxExtract;
       ok = true;
     }
   }

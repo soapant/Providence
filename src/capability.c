@@ -2,6 +2,11 @@
 #include "world.h"
 #include "block.h"
 #include "recipes.h"
+#include <stdbool.h>
+
+static BlockFacing CapFacing(struct World *world, int x, int y, int z) {
+  return (BlockFacing)BlockFacing_Normalize(World_GetBlockFacing(world, x, y, z));
+}
 
 bool World_GetFluidCapability(struct World *world, int x, int y, int z, FluidCapability *out) {
   if (out) *out = (FluidCapability){0};
@@ -120,13 +125,51 @@ static bool EnergyPortAllowsSide(const BlockType *bt, const MachineDef *m, int s
   return false;
 }
 
+static bool EnergyCanReceive(const BlockType *bt, const MachineDef *m, int storage) {
+  if (m != NULL) {
+    if (storage < 0 || storage >= m->energyStorageCount) return false;
+    return m->energyStorages[storage].input;
+  }
+  if (bt == NULL) return false;
+  for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canReceive;
+  return false;
+}
+
+static bool EnergyCanExtract(const BlockType *bt, const MachineDef *m, int storage) {
+  if (m != NULL) {
+    if (storage < 0 || storage >= m->energyStorageCount) return false;
+    return m->energyStorages[storage].output;
+  }
+  if (bt == NULL) return false;
+  for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canExtract;
+  return false;
+}
+
+uint32_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint32_t amount, BlockDir srcSide, BlockDir dstSide) {
+  if (!src || !dst || !src->world || src->world != dst->world) return 0;
+  if (amount == 0) return 0;
+  if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 || dstSide >= BLOCK_DIR_COUNT) return 0;
+  BlockId sbid = (BlockId)World_GetBlock(src->world, src->x, src->y, src->z);
+  BlockId dbid = (BlockId)World_GetBlock(dst->world, dst->x, dst->y, dst->z);
+  BlockType *sbt = Block_GetType(sbid);
+  BlockType *dbt = Block_GetType(dbid);
+  const MachineDef *sm = (sbt && sbt->machine) ? Machine_Find(sbt->machine) : NULL;
+  const MachineDef *dm = (dbt && dbt->machine) ? Machine_Find(dbt->machine) : NULL;
+  BlockDir sLocal = BlockDir_WorldToLocal(srcSide, CapFacing(src->world, src->x, src->y, src->z));
+  BlockDir dLocal = BlockDir_WorldToLocal(dstSide, CapFacing(dst->world, dst->x, dst->y, dst->z));
+  if (!EnergyPortAllowsSide(sbt, sm, srcStorage, sLocal) || !EnergyPortAllowsSide(dbt, dm, dstStorage, dLocal)) return 0;
+  if (!EnergyCanExtract(sbt, sm, srcStorage) || !EnergyCanReceive(dbt, dm, dstStorage)) return 0;
+  return World_BlockStateTransferEnergy(src->world, src->x,src->y,src->z,srcStorage, dst->x,dst->y,dst->z,dstStorage, amount);
+}
+
 bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, FluidCapability *out) {
   if (!World_GetFluidCapability(world, x, y, z, out)) return false;
   BlockId bid = (BlockId)World_GetBlock(world,x,y,z);
   BlockType *bt = Block_GetType(bid);
   const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  BlockDir local = BlockDir_WorldToLocal(side, CapFacing(world,x,y,z));
   for (int t = 0; t < out->tankCount; t++) {
-    if (FluidPortAllowsSide(bt, m, t, side)) return true;
+    if (FluidPortAllowsSide(bt, m, t, local)) return true;
   }
   *out = (FluidCapability){0};
   return false;
@@ -142,8 +185,9 @@ bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z, B
   BlockId bid = (BlockId)World_GetBlock(world,x,y,z);
   BlockType *bt = Block_GetType(bid);
   const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  BlockDir local = BlockDir_WorldToLocal(side, CapFacing(world,x,y,z));
   for (int s = 0; s < out->storageCount; s++) {
-    if (EnergyPortAllowsSide(bt, m, s, side)) return true;
+    if (EnergyPortAllowsSide(bt, m, s, local)) return true;
   }
   *out = (EnergyCapability){0};
   return false;
@@ -154,7 +198,8 @@ bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank, BlockDir side
   BlockId bid = (BlockId)World_GetBlock(cap->world, cap->x, cap->y, cap->z);
   BlockType *bt = Block_GetType(bid);
   const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
-  return FluidPortAllowsSide(bt, m, tank, side);
+  BlockDir local = BlockDir_WorldToLocal(side, CapFacing(cap->world, cap->x, cap->y, cap->z));
+  return FluidPortAllowsSide(bt, m, tank, local);
 }
 
 bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, BlockDir side) {
@@ -162,5 +207,6 @@ bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, Block
   BlockId bid = (BlockId)World_GetBlock(cap->world, cap->x, cap->y, cap->z);
   BlockType *bt = Block_GetType(bid);
   const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
-  return EnergyPortAllowsSide(bt, m, storage, side);
+  BlockDir local = BlockDir_WorldToLocal(side, CapFacing(cap->world, cap->x, cap->y, cap->z));
+  return EnergyPortAllowsSide(bt, m, storage, local);
 }

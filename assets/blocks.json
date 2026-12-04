@@ -112,6 +112,26 @@
       "texBottom": "assets/block/crafting_table_bottom.png",
       "texSide": "assets/block/crafting_table_side.png",
       "texFront": "assets/block/crafting_table_front.png"
+    },
+    {
+      "name": "Burner Generator",
+      "solid": true,
+      "opaque": true,
+      "render": "cube",
+      "texTop": "assets/block/furnace_top.png",
+      "texBottom": "assets/block/furnace_top.png",
+      "texSide": "assets/block/furnace_side.png",
+      "texFront": "assets/block/furnace_front.png"
+    },
+    {
+      "name": "Electric Furnace",
+      "solid": true,
+      "opaque": true,
+      "render": "cube",
+      "texTop": "assets/block/furnace_top.png",
+      "texBottom": "assets/block/furnace_top.png",
+      "texSide": "assets/block/furnace_side.png",
+      "texFront": "assets/block/furnace_front.png"
     }
   ]
 }

@@ -236,6 +236,9 @@ uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
 bool World_BlockStateEnsureEnergy(World *world, int x, int y, int z, int count);
 bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
                                uint32_t *amount, uint32_t *capacity);
+bool World_BlockStateGetEnergyEx(World *world, int x, int y, int z, int storage,
+                                 uint32_t *amount, uint32_t *capacity,
+                                 uint32_t *maxReceive, uint32_t *maxExtract);
 bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
                                uint32_t amount, uint32_t capacity);
 bool World_BlockStateSetEnergyEx(World *world, int x, int y, int z, int storage,
@@ -252,6 +255,7 @@ void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);
 ItemStack *BlockState_Slot(BlockState *state, int index);
+bool BlockState_EnsureEnergy(BlockState *state, int count);
 
 BlockKV *BlockState_KVFind(BlockState *state, const char *key);
 int32_t BlockState_GetInt(BlockState *state, const char *key, int32_t fallback);

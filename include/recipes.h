@@ -4,6 +4,7 @@
 #include "items.h"
 #include "block.h"
 #include "world.h"
+#include "energy_tier.h"
 
 struct World;
 struct BlockState;

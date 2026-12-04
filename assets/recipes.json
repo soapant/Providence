@@ -477,6 +477,28 @@
           "count": 1
         }
       ]
+    },
+    {
+      "machine": "electric_furnace",
+      "shaped": false,
+      "time": 100,
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      },
+      "inputs": [
+        {
+          "item": "Sand",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Glass",
+          "count": 1
+        }
+      ]
     }
   ]
 }

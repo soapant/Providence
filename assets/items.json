@@ -200,6 +200,22 @@
       "tooltip": "Holds fluids"
     },
     {
+      "name": "Burner Generator",
+      "icon": "assets/block/furnace_front.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Burner Generator",
+      "displayName": "Burner Generator"
+    },
+    {
+      "name": "Electric Furnace",
+      "icon": "assets/block/furnace_front.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Electric Furnace",
+      "displayName": "Electric Furnace"
+    },
+    {
       "name": "EV Science",
       "icon": "assets/item/science/ev_science.png",
       "maxStack": 64,
