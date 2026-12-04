@@ -13,17 +13,11 @@
 #define EF_SLOT_COUNT 2
 
 
-static void ElectricFurnaceEdit(MachineContext *ctx, void *ud) {
-  (void)ud;
+static void ElectricFurnaceTick(MachineContext *ctx) {
   ItemStack *in = MachineCtx_Slot(ctx, EF_IN_SLOT);
   ItemStack *out = MachineCtx_Slot(ctx, EF_OUT_SLOT);
   if (!in || !out) return;
   Machine_TickEuRecipe(ctx, in, 1, out, 100);
-}
-
-static void ElectricFurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime, const MachineDef *m) {
-  (void)id; (void)tickTime;
-  Machine_Edit(w, x, y, z, m, ElectricFurnaceEdit, NULL);
 }
 
 static void ElectricFurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {

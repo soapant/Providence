@@ -20,8 +20,7 @@ typedef struct BurnerGenState {
 } BurnerGenState;
 
 
-static void BurnerEdit(MachineContext *ctx, void *ud) {
-  (void)ud;
+static void BurnerGenTick(MachineContext *ctx) {
   ItemStack *fuel = MachineCtx_Slot(ctx, BURN_FUEL_SLOT);
   if (!fuel || !ctx->state) return;
   if (ctx->state->energyCount <= 0) return;
@@ -46,11 +45,6 @@ static void BurnerEdit(MachineContext *ctx, void *ud) {
   }
 }
 
-static void BurnerGenTickFn(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime, const MachineDef *m) {
-  (void)id; (void)tickTime;
-  Machine_Edit(w, x, y, z, m, BurnerEdit, NULL);
-}
-
 static void BurnerBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
   (void)game;
   int fx = l->contentX + 250;
@@ -71,7 +65,7 @@ REGISTER_MACHINE(burner_generator, "Burner Generator",
                   },
                   .energyStorageCount = 1,
                   .energyStorages = {{.capacity = 0, .maxReceive = 0, .maxExtract = 8, .input = false, .output = true, .sides = BLOCK_SIDE_ALL}},
-                  .buildGuiSlots = BurnerBuildGuiSlots, .tickFn = BurnerGenTickFn),
+                  .buildGuiSlots = BurnerBuildGuiSlots, .tickFn = BurnerGenTick),
                  (.name = "Burner Generator",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
                                        "assets/block/furnace_side.png",

@@ -74,11 +74,12 @@ typedef struct MachineEnergyStorageDef {
 } MachineEnergyStorageDef;
 
 typedef struct MachineDef MachineDef;
+typedef struct MachineContext MachineContext;
 typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr, struct GuiLayout *l,
                                        struct GameState *game, const MachineDef *m,
                                        ItemStack *previewSlots, bool bound);
 
-typedef void (*MachineTickFn)(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime, const struct MachineDef *m);
+typedef void (*MachineTickFn)(MachineContext *ctx);
 
 typedef enum MachineKind {
   MACHINE_KIND_PRIMITIVE = 0,
@@ -202,10 +203,14 @@ static inline bool Machine_TickEuRecipe(MachineContext *ctx, ItemStack *inputs, 
 #define RVG_UNWRAP(...) __VA_ARGS__
 #define REGISTER_MACHINE(NAME, BLOCK_NAME, MACHINE_DEF, BLOCK_DEF)             \
   static MachineDef NAME##_def;                                                \
+  static void NAME##_tickEdit(MachineContext *ctx, void *ud) {                 \
+    (void)ud;                                                                  \
+    if (NAME##_def.tickFn) NAME##_def.tickFn(ctx);                            \
+  }                                                                            \
   static void NAME##_tickWrap(struct World *w, int x, int y, int z,            \
                               BlockId id, uint64_t tickTime, void *def) {      \
-    MachineTickFn _fn = (MachineTickFn)(void*)NAME##_def.tickFn;               \
-    if (_fn) _fn(w, x, y, z, id, tickTime, (const MachineDef*)def);            \
+    (void)id; (void)tickTime;                                                  \
+    Machine_Edit(w, x, y, z, (const MachineDef *)def, NAME##_tickEdit, NULL);  \
   }                                                                            \
   static void NAME##_register(void) {                                          \
     NAME##_def = (MachineDef){RVG_UNWRAP MACHINE_DEF};                         \
