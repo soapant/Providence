@@ -14,28 +14,7 @@
 #define FURNACE_TIME 40
 
 static void FurnaceTick(MachineContext *ctx) {
-  ItemStack *in = MachineCtx_Slot(ctx, FURNACE_INPUT_SLOT);
-  ItemStack *fuel = MachineCtx_Slot(ctx, FURNACE_FUEL_SLOT);
-  ItemStack *out = MachineCtx_Slot(ctx, FURNACE_OUTPUT_SLOT);
-  if (!in || !fuel || !out) return;
-
-  const Recipe *r = Machine_FindRecipe(ctx, in, 1, RECIPE_ENERGY_NONE);
-  bool fuelOk = !ItemStack_IsEmpty(fuel);
-  if (!r || !fuelOk || !Machine_CanOutputRecipe(r, out)) {
-    if (MachineCtx_GetProgress(ctx) != 0) MachineCtx_SetProgress(ctx, 0);
-    return;
-  }
-  unsigned int time = r->time > 0 ? r->time : FURNACE_TIME;
-  int prog = MachineCtx_GetProgress(ctx) + 1;
-  if ((unsigned int)prog >= time) {
-    MachineCtx_SetProgress(ctx, 0);
-    Recipes_ConsumeSlots(r, in, 1);
-    if (--fuel->count == 0) ItemStack_Clear(fuel);
-    const ItemStack *res = Recipe_Output(r);
-    ItemStack_Merge(out, res->id, res->count);
-  } else {
-    MachineCtx_SetProgress(ctx, prog);
-  }
+  Machine_ProcessRecipe(ctx, FURNACE_FUEL_SLOT, FURNACE_FUEL_TAG, FURNACE_TIME);
 }
 
 static void FurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {

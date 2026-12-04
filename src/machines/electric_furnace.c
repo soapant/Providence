@@ -14,10 +14,7 @@
 
 
 static void ElectricFurnaceTick(MachineContext *ctx) {
-  ItemStack *in = MachineCtx_Slot(ctx, EF_IN_SLOT);
-  ItemStack *out = MachineCtx_Slot(ctx, EF_OUT_SLOT);
-  if (!in || !out) return;
-  Machine_TickEuRecipe(ctx, in, 1, out, 100);
+  Machine_ProcessRecipe(ctx, -1, NULL, 100);
 }
 
 static void ElectricFurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {

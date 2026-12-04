@@ -11902,7 +11902,7 @@
       "icon": "assets/item/ores/dust_coal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,coal,dust"
+      "tags": "ore,coal,dust,fuel"
     },
     {
       "name": "Impure Coal Dust",

@@ -160,38 +160,103 @@ static inline bool Machine_CanOutputRecipe(const Recipe *r, const ItemStack *out
   return res && res->count > 0 && ItemStack_CanMerge(output, res->id, res->count);
 }
 
-static inline bool Machine_TickEuRecipe(MachineContext *ctx, ItemStack *inputs, int inputCount,
-                                        ItemStack *output, uint32_t defaultTime) {
-  if (!ctx || !ctx->state || !inputs || !output) return false;
-  const Recipe *r = Machine_FindRecipe(ctx, inputs, inputCount, RECIPE_ENERGY_EU);
+static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
+                                         uint32_t defaultTime) {
+  if (!ctx || !ctx->def || !ctx->state) return false;
+  ItemStack inputs[MAX_MACHINE_SLOTS];
+  int inputSlots[MAX_MACHINE_SLOTS];
+  int outputSlots[MAX_MACHINE_SLOTS];
+  int inN = 0, outN = 0;
+  for (int i = 0; i < ctx->def->slotCount && i < MAX_MACHINE_SLOTS; i++) {
+    if (ctx->def->slots[i].role == MACHINE_SLOT_INPUT) inputSlots[inN++] = i;
+    else if (ctx->def->slots[i].role == MACHINE_SLOT_OUTPUT) outputSlots[outN++] = i;
+  }
+  if (outN <= 0) return false;
+  for (int i = 0; i < inN; i++) {
+    ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
+    inputs[i] = s ? *s : (ItemStack){0};
+  }
+  ItemStack *out = MachineCtx_Slot(ctx, outputSlots[0]);
+  if (!out) return false;
+
+  const Recipe *r = Recipes_MatchSlots(ctx->def->id, inputs, inN);
   if (!r) {
-    if (ctx->state) ctx->state->progress = 0;
+    if (ctx->state->progress != 0) ctx->state->progress = 0;
     return false;
   }
-  if (!Machine_CanOutputRecipe(r, output)) {
+  if (r->energyType == RECIPE_ENERGY_EU && r->minTier > ctx->def->voltageTier) {
+    if (ctx->state->progress != 0) ctx->state->progress = 0;
     return false;
   }
-  if (ctx->state->energyCount <= 0) return false;
-  BlockEnergyStorage *e = &ctx->state->energy[0];
+  if (!Machine_CanOutputRecipe(r, out)) return false;
 
-  int steps = VoltageTier_OverclockSteps((VoltageTier)ctx->def->voltageTier, (VoltageTier)r->minTier);
-  uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
-  uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
-  uint32_t fullTime = VoltageTier_OcMinTicks(baseTime, steps);
-  if (euPerTick64 == 0) euPerTick64 = r->euPerTick;
-  if (euPerTick64 > UINT32_MAX) euPerTick64 = UINT32_MAX;
-  uint32_t euPerTick = (uint32_t)euPerTick64;
-
-  if (e->amount < euPerTick) return false;
-  e->amount -= euPerTick;
-  ctx->state->progress += 1;
-  if ((uint32_t)ctx->state->progress >= fullTime) {
-    ctx->state->progress = 0;
-    Recipes_ConsumeSlots(r, inputs, inputCount);
-    const ItemStack *res = Recipe_Output(r);
-    ItemStack_Merge(output, res->id, res->count);
+  ItemStack *fuel = NULL;
+  if (fuelSlot >= 0) {
+    fuel = MachineCtx_Slot(ctx, fuelSlot);
+    if (!fuel) return false;
   }
-  return true;
+  if (r->energyType == RECIPE_ENERGY_NONE) {
+    if (fuelTag != NULL) {
+      if (!fuel || ItemStack_IsEmpty(fuel) || !Item_HasTag(fuel->id, fuelTag)) {
+        if (ctx->state->progress != 0) ctx->state->progress = 0;
+        return false;
+      }
+    }
+    uint32_t fullTime = r->time > 0 ? r->time : defaultTime;
+    if (fullTime == 0) fullTime = 1;
+    ctx->state->progress += 1;
+    if ((uint32_t)ctx->state->progress >= fullTime) {
+      ctx->state->progress = 0;
+      for (int i = 0; i < inN; i++) {
+        ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
+        if (s) inputs[i] = *s;
+      }
+      Recipes_ConsumeSlots(r, inputs, inN);
+      for (int i = 0; i < inN; i++) {
+        ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
+        if (s) *s = inputs[i];
+      }
+      if (fuel && fuelTag != NULL) {
+        if (--fuel->count == 0) ItemStack_Clear(fuel);
+      }
+      const ItemStack *res = Recipe_Output(r);
+      ItemStack_Merge(out, res->id, res->count);
+    }
+    return true;
+  }
+
+  if (r->energyType == RECIPE_ENERGY_EU) {
+    if (ctx->state->energyCount <= 0) return false;
+    BlockEnergyStorage *e = &ctx->state->energy[0];
+    int steps = VoltageTier_OverclockSteps((VoltageTier)ctx->def->voltageTier, (VoltageTier)r->minTier);
+    uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
+    uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
+    uint32_t fullTime = VoltageTier_OcMinTicks(baseTime, steps);
+    if (euPerTick64 == 0) euPerTick64 = r->euPerTick;
+    if (euPerTick64 > UINT32_MAX) euPerTick64 = UINT32_MAX;
+    uint32_t euPerTick = (uint32_t)euPerTick64;
+    if (e->amount < euPerTick) return false;
+    e->amount -= euPerTick;
+    ctx->state->progress += 1;
+    if ((uint32_t)ctx->state->progress >= fullTime) {
+      ctx->state->progress = 0;
+      for (int i = 0; i < inN; i++) {
+        ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
+        if (s) inputs[i] = *s;
+      }
+      Recipes_ConsumeSlots(r, inputs, inN);
+      for (int i = 0; i < inN; i++) {
+        ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
+        if (s) *s = inputs[i];
+      }
+      const ItemStack *res = Recipe_Output(r);
+      ItemStack_Merge(out, res->id, res->count);
+    }
+    return true;
+  }
+
+  if (ctx->state->progress != 0) ctx->state->progress = 0;
+  return false;
 }
 
 #if defined(__GNUC__)
