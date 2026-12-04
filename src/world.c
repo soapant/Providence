@@ -2278,7 +2278,7 @@ bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
   return World_BlockStateSetEnergyEx(world, x, y, z, storage, amount, capacity, 0, 0);
 }
 
-uint64_t World_BlockStateAddEnergy(World *world, int x, int y, int z, int storage, uint64_t amount) {
+uint64_t World_BlockStateAddEnergyInternal(World *world, int x, int y, int z, int storage, uint64_t amount) {
   if (amount == 0 || storage < 0 || storage >= BLOCK_ENERGY_STORAGES_MAX) return 0;
   WORLD_LOCK(world);
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
@@ -2297,7 +2297,7 @@ uint64_t World_BlockStateAddEnergy(World *world, int x, int y, int z, int storag
   return moved;
 }
 
-uint64_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z, int storage, uint64_t amount) {
+uint64_t World_BlockStateRemoveEnergyInternal(World *world, int x, int y, int z, int storage, uint64_t amount) {
   if (amount == 0 || storage < 0 || storage >= BLOCK_ENERGY_STORAGES_MAX) return 0;
   WORLD_LOCK(world);
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
@@ -2315,9 +2315,9 @@ uint64_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z, int sto
   return moved;
 }
 
-uint64_t World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
-                                        int sStorage, int dx, int dy, int dz,
-                                        int dStorage, uint64_t amount) {
+uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy, int sz,
+                                                int sStorage, int dx, int dy, int dz,
+                                                int dStorage, uint64_t amount) {
   if (amount == 0 || sStorage < 0 || dStorage < 0 ||
       sStorage >= BLOCK_ENERGY_STORAGES_MAX || dStorage >= BLOCK_ENERGY_STORAGES_MAX)
     return 0;
@@ -2346,6 +2346,44 @@ uint64_t World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
   }
   WORLD_UNLOCK(world);
   return moved;
+}
+
+static bool World_EnergyCanReceive(World *world, int x, int y, int z, int storage) {
+  BlockId bid = (BlockId)World_GetBlock(world, x, y, z);
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  if (m != NULL) return storage >= 0 && storage < m->energyStorageCount && m->energyStorages[storage].input;
+  if (bt == NULL) return false;
+  for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canReceive;
+  return false;
+}
+
+static bool World_EnergyCanExtract(World *world, int x, int y, int z, int storage) {
+  BlockId bid = (BlockId)World_GetBlock(world, x, y, z);
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  if (m != NULL) return storage >= 0 && storage < m->energyStorageCount && m->energyStorages[storage].output;
+  if (bt == NULL) return false;
+  for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canExtract;
+  return false;
+}
+
+uint64_t World_BlockStateAddEnergy(World *world, int x, int y, int z, int storage, uint64_t amount) {
+  if (!World_EnergyCanReceive(world, x, y, z, storage)) return 0;
+  return World_BlockStateAddEnergyInternal(world, x, y, z, storage, amount);
+}
+
+uint64_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z, int storage, uint64_t amount) {
+  if (!World_EnergyCanExtract(world, x, y, z, storage)) return 0;
+  return World_BlockStateRemoveEnergyInternal(world, x, y, z, storage, amount);
+}
+
+uint64_t World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
+                                        int sStorage, int dx, int dy, int dz,
+                                        int dStorage, uint64_t amount) {
+  if (!World_EnergyCanExtract(world, sx, sy, sz, sStorage)) return 0;
+  if (!World_EnergyCanReceive(world, dx, dy, dz, dStorage)) return 0;
+  return World_BlockStateTransferEnergyInternal(world, sx, sy, sz, sStorage, dx, dy, dz, dStorage, amount);
 }
 
 uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,

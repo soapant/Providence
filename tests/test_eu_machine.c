@@ -34,29 +34,28 @@ int main(void) {
   World_SetBlockFacing(&w,gx,gy,gz,BLOCK_FACING_NEG_Z);
   World_SetBlockFacing(&w,fx,fy,fz,BLOCK_FACING_NEG_Z);
 
-  /* fuel burner */
   BlockState *gs = World_EnsureBlockState(&w,gx,gy,gz);
   assert(gs);
   BlockState_EnsureSlots(gs,1);
   gs->slots[0] = (ItemStack){Item_FromName("Stick"), 1};
 
-  /* input sand into electric furnace */
   BlockState *fs = World_EnsureBlockState(&w,fx,fy,fz);
   assert(fs);
   BlockState_EnsureSlots(fs,2);
   fs->slots[0] = (ItemStack){Item_FromName("Sand"), 1};
   fs->slots[1] = (ItemStack){0,0};
 
-  /* run generator to produce energy */
   for(int i=0;i<120;i++) World_Tick(&w);
   uint64_t ga=0,gc=0;
   assert(World_BlockStateGetEnergy(&w,gx,gy,gz,0,&ga,&gc));
   assert(ga > 0);
   assert(gc == (uint32_t)VoltageTier_EuPerTick(VOLT_ULV) * 32u);
 
-  /* transfer energy manually per tick (no conduit yet); rates are enforced */
+  EnergyCapability gec={0}, fec={0};
+  assert(World_GetEnergyCapability(&w,gx,gy,gz,&gec));
+  assert(World_GetEnergyCapability(&w,fx,fy,fz,&fec));
   for(int i=0;i<200;i++) {
-    World_BlockStateTransferEnergy(&w,gx,gy,gz,0,fx,fy,fz,0, 8);
+    EnergyCap_TransferOnSide(&gec,0,&fec,0,8,BLOCK_DIR_POS_X,BLOCK_DIR_NEG_X);
     World_Tick(&w);
   }
   fs = World_GetBlockState(&w,fx,fy,fz);

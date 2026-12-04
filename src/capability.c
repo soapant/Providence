@@ -80,11 +80,41 @@ bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount, u
   if (capacity) *capacity = 0;
   return cap && cap->world && World_BlockStateGetEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount,capacity);
 }
+static bool EnergyCanReceive(const BlockType *bt, const MachineDef *m, int storage) {
+  if (m != NULL) {
+    if (storage < 0 || storage >= m->energyStorageCount) return false;
+    return m->energyStorages[storage].input;
+  }
+  if (bt == NULL) return false;
+  for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canReceive;
+  return false;
+}
+
+static bool EnergyCanExtract(const BlockType *bt, const MachineDef *m, int storage) {
+  if (m != NULL) {
+    if (storage < 0 || storage >= m->energyStorageCount) return false;
+    return m->energyStorages[storage].output;
+  }
+  if (bt == NULL) return false;
+  for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canExtract;
+  return false;
+}
+
 uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint64_t amount) {
-  return cap && cap->world ? World_BlockStateAddEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount) : 0;
+  if (!cap || !cap->world) return 0;
+  BlockId bid = (BlockId)World_GetBlock(cap->world, cap->x, cap->y, cap->z);
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  if (!EnergyCanReceive(bt, m, storage)) return 0;
+  return World_BlockStateAddEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount);
 }
 uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint64_t amount) {
-  return cap && cap->world ? World_BlockStateRemoveEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount) : 0;
+  if (!cap || !cap->world) return 0;
+  BlockId bid = (BlockId)World_GetBlock(cap->world, cap->x, cap->y, cap->z);
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  if (!EnergyCanExtract(bt, m, storage)) return 0;
+  return World_BlockStateRemoveEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount);
 }
 bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity) {
   return cap && cap->world && World_BlockStateSetEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount,capacity);
@@ -125,25 +155,6 @@ static bool EnergyPortAllowsSide(const BlockType *bt, const MachineDef *m, int s
   return false;
 }
 
-static bool EnergyCanReceive(const BlockType *bt, const MachineDef *m, int storage) {
-  if (m != NULL) {
-    if (storage < 0 || storage >= m->energyStorageCount) return false;
-    return m->energyStorages[storage].input;
-  }
-  if (bt == NULL) return false;
-  for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canReceive;
-  return false;
-}
-
-static bool EnergyCanExtract(const BlockType *bt, const MachineDef *m, int storage) {
-  if (m != NULL) {
-    if (storage < 0 || storage >= m->energyStorageCount) return false;
-    return m->energyStorages[storage].output;
-  }
-  if (bt == NULL) return false;
-  for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canExtract;
-  return false;
-}
 
 uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount, BlockDir srcSide, BlockDir dstSide) {
   if (!src || !dst || !src->world || src->world != dst->world) return 0;
