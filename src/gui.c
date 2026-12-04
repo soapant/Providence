@@ -15,6 +15,7 @@ static Texture2D uiSlotTex;
 static Texture2D uiMainPanelTex;
 static Texture2D uiTargetInfoPanelTex;
 static Texture2D uiSearchBoxTex;
+static Texture2D uiTooltipTex;
 static bool uiTexLoaded = false;
 
 Font Ui_Font(void) { return uiFont; }
@@ -35,6 +36,7 @@ void Ui_InitFont(void) {
     uiMainPanelTex = UiLoadTex("assets/ui/main_panel.png");
     uiTargetInfoPanelTex = UiLoadTex("assets/ui/target_info_panel.png");
     uiSearchBoxTex = UiLoadTex("assets/ui/item_panel_search_box.png");
+    uiTooltipTex = UiLoadTex("assets/ui/tooltip.png");
     uiTexLoaded = true;
   }
 }
@@ -46,10 +48,12 @@ void Ui_UnloadFont(void) {
     if (uiMainPanelTex.id) UnloadTexture(uiMainPanelTex);
     if (uiTargetInfoPanelTex.id) UnloadTexture(uiTargetInfoPanelTex);
     if (uiSearchBoxTex.id) UnloadTexture(uiSearchBoxTex);
+    if (uiTooltipTex.id) UnloadTexture(uiTooltipTex);
     uiSlotTex = (Texture2D){0};
     uiMainPanelTex = (Texture2D){0};
     uiTargetInfoPanelTex = (Texture2D){0};
     uiSearchBoxTex = (Texture2D){0};
+    uiTooltipTex = (Texture2D){0};
     uiTexLoaded = false;
   }
 }
@@ -711,8 +715,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int boxH = 44;
     int tx = (int)mouse.x + 12;
     int ty = (int)mouse.y - 16;
-    DrawRectangle(tx, ty, boxW, boxH, (Color){20, 20, 20, 230});
-    DrawRectangleLines(tx, ty, boxW, boxH, GRAY);
+    Ui_DrawPanelTex(uiTooltipTex, (Rectangle){(float)tx,(float)ty,(float)boxW,(float)boxH}, WHITE);
     DrawTextEx(Ui_Font(), name, (Vector2){(float)tx + 4, (float)ty + 2}, Ui_Scale(20), 0, WHITE);
     DrawTextEx(Ui_Font(), amtBuf, (Vector2){(float)tx + 4, (float)ty + 22}, Ui_Scale(20), 0, LIGHTGRAY);
   } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
@@ -751,7 +754,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int boxH = 18 + (tags[0] ? 14 : 0) + 8;
     int bx = (int)mouse.x + 30;
     int by = (int)mouse.y - 10;
-    DrawRectangle(bx, by, boxW, boxH, (Color){0, 0, 0, 255});
+    Ui_DrawPanelTex(uiTooltipTex, (Rectangle){(float)bx,(float)by,(float)boxW,(float)boxH}, WHITE);
     DrawTextEx(Ui_Font(), name, (Vector2){(float)(bx + 4), (float)(by + 4)},
                Ui_Scale(20), 0, WHITE);
     if (tags[0])
