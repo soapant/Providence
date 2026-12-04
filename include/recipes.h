@@ -80,6 +80,12 @@ typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr, struct GuiLayout *
 
 typedef void (*MachineTickFn)(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime, const struct MachineDef *m);
 
+typedef enum MachineKind {
+  MACHINE_KIND_PRIMITIVE = 0,
+  MACHINE_KIND_EU_CONSUMER = 1,
+  MACHINE_KIND_EU_PRODUCER = 2,
+} MachineKind;
+
 typedef struct MachineDef {
   char id[RECIPE_MACHINE_NAME_MAX];
   char name[RECIPE_MACHINE_NAME_MAX];
@@ -91,6 +97,8 @@ typedef struct MachineDef {
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
   int energyStorageCount;
   MachineEnergyStorageDef energyStorages[4];
+  MachineKind kind;
+  uint8_t voltageTier;
   MachineBuildGuiSlotsFn buildGuiSlots;
   MachineTickFn tickFn;
 } MachineDef;
