@@ -4,6 +4,7 @@
 #include "gui.h"
 #include "game.h"
 #include "items.h"
+#include "capability.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -81,19 +82,8 @@ static void FurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState 
 static bool FurnaceInteract(struct World *w, int x, int y, int z,
                             struct GameState *game) {
   const MachineDef *m = Machine_Find(RECIPE_MACHINE_FURNACE);
-  if (m == NULL || !World_BlockStateEnsureSlots(w, x, y, z, m->slotCount))
-    return false;
-  GuiLayout l = Gui_MakeLayout(game->w, game->h);
-  GuiScreen_Clear(&game->gui);
-  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m->name);
-  GuiScreen_BindWorld(&game->gui, w, x, y, z);
-  game->gui.showItemList = true;
-  FurnaceBuildGuiSlots(&game->gui, &l, game, m, NULL, true);
-  Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
-  game->guiOpen = true;
-  game->invOpen = true;
-  game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
-  return true;
+  if (m == NULL) return false;
+  return Gui_OpenMachine(game, w, x, y, z, m);
 }
 
 REGISTER_MACHINE(furnace, "Furnace",

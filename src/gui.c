@@ -4,6 +4,7 @@
 #include "recipes.h"
 #include "fluids.h"
 #include "game.h"
+#include "capability.h"
 #include "deps/raymath.h"
 #include <string.h>
 #include <stdlib.h>
@@ -84,8 +85,8 @@ ItemStack Gui_GetSlotStack(GuiSlot *slot) {
     return (ItemStack){0, 0};
   if (slot->worldBound && slot->world != NULL) {
     ItemStack out = {0, 0};
-    World_BlockStateGetSlot(slot->world, slot->wx, slot->wy, slot->wz,
-                            slot->wslot, &out);
+    ItemCapability ic = {slot->world, slot->wx, slot->wy, slot->wz, 0};
+    ItemCap_Get(&ic, slot->wslot, &out);
     slot->worldCache = out;
     return out;
   }
@@ -98,8 +99,8 @@ static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
   if (slot == NULL)
     return;
   if (slot->worldBound && slot->world != NULL) {
-    World_BlockStateSetSlot(slot->world, slot->wx, slot->wy, slot->wz,
-                            slot->wslot, st);
+    ItemCapability ic = {slot->world, slot->wx, slot->wy, slot->wz, 0};
+    ItemCap_Set(&ic, slot->wslot, st);
     slot->worldCache = st;
     slot->stack = &slot->worldCache;
     return;
@@ -566,7 +567,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
     if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
       FluidStack fs = {0,0}; uint32_t cap = s->fluidCapacity;
-      if (s->world) World_BlockStateGetFluid(s->world, s->wx, s->wy, s->wz, s->fluidTank, &fs, &cap);
+      if (s->world) { FluidCapability fc={s->world,s->wx,s->wy,s->wz,0}; FluidCap_Get(&fc, s->fluidTank, &fs, &cap); }
       if (cap == 0) cap = s->fluidCapacity;
       if (fs.amount > 0 && cap > 0) {
         Fluid *fl = Fluid_Get(fs.id);
@@ -629,7 +630,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
 
   if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
     FluidStack fs={0,0}; uint32_t cap=hotSlot->fluidCapacity;
-    if (hotSlot->world) World_BlockStateGetFluid(hotSlot->world, hotSlot->wx, hotSlot->wy, hotSlot->wz, hotSlot->fluidTank, &fs, &cap);
+    if (hotSlot->world) { FluidCapability fc={hotSlot->world,hotSlot->wx,hotSlot->wy,hotSlot->wz,0}; FluidCap_Get(&fc, hotSlot->fluidTank, &fs, &cap); }
     if (cap==0) cap=hotSlot->fluidCapacity;
     const char *name = "Empty";
     char amtBuf[64];
