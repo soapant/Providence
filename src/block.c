@@ -31,7 +31,7 @@ static void EnsureBuiltins(void) {
     return;
   builtinsReady = true;
   static const BlockDef builtins[] = {
-      {"Air", BLOCK_TEX_ALL(NULL), false, true, 0.0f, NULL, 0,0,0,false,NULL,NULL,false,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0},
+      {.name="Air", .tex=BLOCK_TEX_ALL(NULL), .solid=false, .transparent=true, .hardness=0.0f},
   };
   int n = (int)(sizeof(builtins) / sizeof(builtins[0]));
   for (int i = 0; i < n && blockCount < MAX_BLOCK_TYPES; i++) {
@@ -69,6 +69,10 @@ BlockId Block_Register(BlockDef def) {
       }
       if (def.tick)
         d->tick = def.tick;
+      if (def.tickDef)
+        d->tickDef = def.tickDef;
+      if (def.tickDefData)
+        d->tickDefData = def.tickDefData;
       if (def.tickInterval)
         d->tickInterval = def.tickInterval;
       d->tickOnPlace = d->tickOnPlace || def.tickOnPlace;
@@ -169,6 +173,8 @@ void Block_InitRegistry(void) {
     registry[b].drop = BLOCK_AIR;
     registry[b].light = d->light;
     registry[b].tick = d->tick;
+    registry[b].tickDef = d->tickDef;
+    registry[b].tickDefData = d->tickDefData;
     registry[b].tickInterval = d->tickInterval;
     registry[b].tickOnPlace = d->tickOnPlace;
     registry[b].randomTick = d->randomTick;

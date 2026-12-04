@@ -14,6 +14,8 @@ struct BlockState;
 struct GameState;
 typedef void (*BlockTickFn)(struct World *world, int x, int y, int z,
                             BlockId id, uint64_t tickTime);
+typedef void (*BlockTickDefFn)(struct World *world, int x, int y, int z,
+                               BlockId id, uint64_t tickTime, void *def);
 typedef void (*BlockRandomTickFn)(struct World *world, int x, int y, int z,
                                   BlockId id, uint64_t tickTime);
 typedef void (*BlockNeighborFn)(struct World *world, int x, int y, int z,
@@ -64,6 +66,8 @@ typedef struct {
   const char *drop;
   uint8_t light;
   BlockTickFn tick;
+  BlockTickDefFn tickDef;
+  void *tickDefData;
   uint16_t tickInterval;
   bool tickOnPlace;
   BlockRandomTickFn randomTick;
@@ -92,6 +96,8 @@ typedef struct {
   BlockId drop;
   uint8_t light;
   BlockTickFn tick;
+  BlockTickDefFn tickDef;
+  void *tickDefData;
   uint16_t tickInterval;
   bool tickOnPlace;
   BlockRandomTickFn randomTick;

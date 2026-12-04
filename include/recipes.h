@@ -68,6 +68,8 @@ typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr, struct GuiLayout *
                                        struct GameState *game, const MachineDef *m,
                                        ItemStack *previewSlots, bool bound);
 
+typedef void (*MachineTickFn)(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime, const struct MachineDef *m);
+
 typedef struct MachineDef {
   char id[RECIPE_MACHINE_NAME_MAX];
   char name[RECIPE_MACHINE_NAME_MAX];
@@ -80,7 +82,18 @@ typedef struct MachineDef {
   int energyStorageCount;
   MachineEnergyStorageDef energyStorages[4];
   MachineBuildGuiSlotsFn buildGuiSlots;
+  MachineTickFn tickFn;
 } MachineDef;
+
+typedef struct MachineContext {
+  struct World *world;
+  int x, y, z;
+  struct BlockState *state;
+  const MachineDef *def;
+} MachineContext;
+
+bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
+                  void (*fn)(MachineContext *ctx, void *ud), void *ud);
 
 void Recipes_Init(void);
 void Recipes_Register(Recipe recipe);
@@ -120,17 +133,27 @@ ItemStack *Machine_StateSlot(struct BlockState *st, const MachineDef *m,
 
 #define RVG_UNWRAP(...) __VA_ARGS__
 #define REGISTER_MACHINE(NAME, BLOCK_NAME, MACHINE_DEF, BLOCK_DEF)             \
+  static MachineDef NAME##_def;                                                \
+  static void NAME##_tickWrap(struct World *w, int x, int y, int z,            \
+                              BlockId id, uint64_t tickTime, void *def) {      \
+    MachineTickFn _fn = (MachineTickFn)(void*)NAME##_def.tickFn;               \
+    if (_fn) _fn(w, x, y, z, id, tickTime, (const MachineDef*)def);            \
+  }                                                                            \
   static void NAME##_register(void) {                                          \
-    MachineDef _m = (MachineDef){RVG_UNWRAP MACHINE_DEF};                      \
+    NAME##_def = (MachineDef){RVG_UNWRAP MACHINE_DEF};                         \
     BlockDef _b = (BlockDef){RVG_UNWRAP BLOCK_DEF};                            \
     if (_b.name == NULL)                                                       \
       _b.name = (BLOCK_NAME);                                                  \
     if (_b.machine == NULL)                                                    \
-      _b.machine = _m.id;                                                      \
+      _b.machine = NAME##_def.id;                                              \
     if (_b.onBroken == NULL)                                                   \
       _b.onBroken = MachineOnBroken;                                           \
+    if (NAME##_def.tickFn) {                                                   \
+      _b.tickDef = NAME##_tickWrap;                                            \
+      _b.tickDefData = &NAME##_def;                                            \
+    }                                                                          \
     Block_Register(_b);                                                        \
-    Machine_Register(_m);                                                      \
+    Machine_Register(NAME##_def);                                              \
   }                                                                            \
   MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
 const MachineDef *Machine_Find(const char *id);

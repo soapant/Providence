@@ -134,6 +134,15 @@ int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
   return idx;
 }
 
+int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, const struct MachineDef *m, int slotIdx, ItemStack *previewSlots, bool bound) {
+  if (bound) return Gui_AddMachineSlotBound(screen, rect, m, slotIdx);
+  if (!m || slotIdx < 0 || slotIdx >= m->slotCount) return -1;
+  const MachineSlot *ms = &m->slots[slotIdx];
+  unsigned flags = GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_NO_QUICK;
+  if (ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_OUTPUT;
+  return Gui_AddSlotEx(screen, rect, previewSlots ? &previewSlots[slotIdx] : NULL, flags, 0, ms->acceptTag);
+}
+
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
                         int tank, uint32_t capacity) {
   int idx = Gui_AddSlotEx(screen, rect, NULL, GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_NO_QUICK, tank, NULL);

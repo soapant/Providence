@@ -1,14 +1,11 @@
 #include "block.h"
 #include "recipes.h"
-#include "world.h"
 #include "gui.h"
 #include "game.h"
 #include "items.h"
-#include "capability.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <string.h>
 
 #define FURNACE_INPUT_SLOT 0
 #define FURNACE_FUEL_SLOT 1
@@ -16,74 +13,48 @@
 #define FURNACE_FUEL_TAG "fuel"
 #define FURNACE_TIME 40
 
-typedef struct {
-  const MachineDef *m;
-} FurnaceCtx;
-
-static void FurnaceTickEdit(BlockState *st, void *ud) {
-  FurnaceCtx *ctx = (FurnaceCtx *)ud;
-  const MachineDef *m = ctx->m;
-  if (st == NULL || m == NULL)
-    return;
-  BlockState_EnsureSlots(st, m->slotCount);
-  ItemStack *in = BlockState_Slot(st, FURNACE_INPUT_SLOT);
-  ItemStack *fuel = BlockState_Slot(st, FURNACE_FUEL_SLOT);
-  ItemStack *out = BlockState_Slot(st, FURNACE_OUTPUT_SLOT);
-  if (in == NULL || fuel == NULL || out == NULL)
-    return;
+static void FurnaceTickEdit(MachineContext *ctx, void *ud) {
+  (void)ud;
+  ItemStack *in = BlockState_Slot(ctx->state, FURNACE_INPUT_SLOT);
+  ItemStack *fuel = BlockState_Slot(ctx->state, FURNACE_FUEL_SLOT);
+  ItemStack *out = BlockState_Slot(ctx->state, FURNACE_OUTPUT_SLOT);
+  if (!in || !fuel || !out) return;
 
   const Recipe *r = Recipes_MatchSlots(RECIPE_MACHINE_FURNACE, in, 1);
-  bool fuelOk =
-      !ItemStack_IsEmpty(fuel) && Item_HasTag(fuel->id, FURNACE_FUEL_TAG);
+  bool fuelOk = !ItemStack_IsEmpty(fuel) && Item_HasTag(fuel->id, FURNACE_FUEL_TAG);
   const ItemStack *res = Recipe_Output(r);
-  bool canOutput = r != NULL && ItemStack_CanMerge(out, res->id, res->count);
+  bool canOutput = r && ItemStack_CanMerge(out, res->id, res->count);
 
-  if (r != NULL && fuelOk && canOutput) {
+  if (r && fuelOk && canOutput) {
     unsigned int time = r->time > 0 ? r->time : FURNACE_TIME;
-    st->progress++;
-    if ((unsigned int)st->progress >= time) {
-      st->progress = 0;
+    ctx->state->progress++;
+    if ((unsigned int)ctx->state->progress >= time) {
+      ctx->state->progress = 0;
       Recipes_ConsumeSlots(r, in, 1);
-      if (--fuel->count == 0)
-        ItemStack_Clear(fuel);
+      if (--fuel->count == 0) ItemStack_Clear(fuel);
       ItemStack_Merge(out, res->id, res->count);
     }
-  } else if (st->progress != 0) {
-    st->progress = 0;
+  } else if (ctx->state->progress != 0) {
+    ctx->state->progress = 0;
   }
 }
 
-static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id,
-                        uint64_t tickTime) {
-  (void)id;
-  (void)tickTime;
-  const MachineDef *m = Machine_Find(RECIPE_MACHINE_FURNACE);
-  if (m == NULL)
-    return;
-  FurnaceCtx ctx = {m};
-  World_BlockStateEdit(w, x, y, z, FurnaceTickEdit, &ctx);
+static void FurnaceTick(struct World *w, int x, int y, int z, BlockId id, uint64_t tickTime, const MachineDef *m) {
+  (void)id; (void)tickTime;
+  Machine_Edit(w, x, y, z, m, FurnaceTickEdit, NULL);
 }
 
 static void FurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
-  (void)game; (void)m;
+  (void)game;
   int fx = l->contentX + 250;
   int fy = l->contentY;
-  if (bound) {
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_INPUT_SLOT);
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_FUEL_SLOT);
-    Gui_AddMachineSlotBound(scr, (Rectangle){(float)(fx + l->slotSize + l->pad + 20), (float)(fy + l->slotSize + l->pad + 30), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_OUTPUT_SLOT);
-  } else {
-    Gui_AddSlotEx(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, &previewSlots[FURNACE_INPUT_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, 0, NULL);
-    Gui_AddSlotEx(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, &previewSlots[FURNACE_FUEL_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, 0, FURNACE_FUEL_TAG);
-    Gui_AddSlotEx(scr, (Rectangle){(float)(fx + l->slotSize + l->pad + 20), (float)(fy + l->slotSize + l->pad + 30), (float)l->slotSize, (float)l->slotSize}, &previewSlots[FURNACE_OUTPUT_SLOT], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 0, NULL);
-  }
+  Gui_AddMachineSlot(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_INPUT_SLOT, previewSlots, bound);
+  Gui_AddMachineSlot(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_FUEL_SLOT, previewSlots, bound);
+  Gui_AddMachineSlot(scr, (Rectangle){(float)(fx + l->slotSize + l->pad + 20), (float)(fy + l->slotSize + l->pad + 30), (float)l->slotSize, (float)l->slotSize}, m, FURNACE_OUTPUT_SLOT, previewSlots, bound);
 }
 
-static bool FurnaceInteract(struct World *w, int x, int y, int z,
-                            struct GameState *game) {
-  const MachineDef *m = Machine_Find(RECIPE_MACHINE_FURNACE);
-  if (m == NULL) return false;
-  return Gui_OpenMachine(game, w, x, y, z, m);
+static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
+  return Gui_OpenMachine(game, w, x, y, z, Machine_Find(RECIPE_MACHINE_FURNACE));
 }
 
 REGISTER_MACHINE(furnace, "Furnace",
@@ -97,11 +68,10 @@ REGISTER_MACHINE(furnace, "Furnace",
                           [FURNACE_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
                                                    .takeOnly = true},
                       },
-                  .buildGuiSlots = FurnaceBuildGuiSlots),
+                  .buildGuiSlots = FurnaceBuildGuiSlots, .tickFn = FurnaceTick),
                  (.name = "Furnace",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
                                        "assets/block/furnace_side.png",
                                        "assets/block/furnace_front.png"),
                   .solid = true, .drop = "Furnace", .tickInterval = 1,
-                  .tick = FurnaceTick, .tickOnPlace = true,
-                  .onInteract = FurnaceInteract));
+                  .tickOnPlace = true, .onInteract = FurnaceInteract));

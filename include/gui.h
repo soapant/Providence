@@ -91,6 +91,7 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
                   unsigned flags, int index, const char *acceptTag);
 int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
                             const struct MachineDef *m, int slotIdx);
+int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, const struct MachineDef *m, int slotIdx, ItemStack *previewSlots, bool bound);
 typedef struct GuiLayout {
   int slotSize;
   int pad;

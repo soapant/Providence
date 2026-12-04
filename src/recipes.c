@@ -2,6 +2,7 @@
 #include "items.h"
 #include "json.h"
 #include "world.h"
+#include "capability.h"
 #include "deps/raylib.h"
 #include <string.h>
 #include <strings.h>
@@ -208,6 +209,30 @@ ItemStack *Machine_StateSlot(struct BlockState *st, const MachineDef *m,
   if (st == NULL || m == NULL || slot < 0 || slot >= m->slotCount)
     return NULL;
   return BlockState_Slot(st, slot);
+}
+
+typedef struct {
+  struct World *world;
+  int x, y, z;
+  const MachineDef *m;
+  void (*fn)(MachineContext *ctx, void *ud);
+  void *ud;
+} MachineEditWrap;
+
+static void MachineEditThunk(BlockState *st, void *ud) {
+  MachineEditWrap *w = (MachineEditWrap*)ud;
+  if (!st || !w || !w->m) return;
+  BlockState_EnsureSlots(st, w->m->slotCount);
+  MachineContext ctx = {w->world, w->x, w->y, w->z, st, w->m};
+  w->fn(&ctx, w->ud);
+}
+
+bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
+                  void (*fn)(MachineContext *ctx, void *ud), void *ud) {
+  if (!w || !m || !fn) return false;
+  MachineEditWrap wrap = {w, x, y, z, m, fn, ud};
+  World_BlockStateEdit(w, x, y, z, MachineEditThunk, &wrap);
+  return true;
 }
 
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,

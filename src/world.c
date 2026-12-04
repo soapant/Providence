@@ -2506,7 +2506,7 @@ void World_SetTint(World *world, int x, int y, int z, uint8_t tint) {
 
 static bool BlockIsTickable(BlockId id) {
   BlockType *b = Block_GetType(id);
-  return b->tick != NULL || b->randomTick != NULL;
+  return b->tick != NULL || b->tickDef != NULL || b->randomTick != NULL;
 }
 
 static uint32_t TickKey(int lx, int iy, int lz) {
@@ -2625,7 +2625,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
 
   if (world->schedulingEnabled) {
     BlockType *bt = Block_GetType(id);
-    if (bt->tick != NULL && bt->tickOnPlace) {
+    if ((bt->tick != NULL || bt->tickDef != NULL) && bt->tickOnPlace) {
       uint32_t delay = bt->tickInterval > 0 ? bt->tickInterval : 1;
       ScheduleTickLocked(world, x, y, z, id, delay);
     }
@@ -2643,7 +2643,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
       int nly = ny - WORLD_HEIGHT_BASE;
       BlockId nid = nc->blocks[nlx][nly][nlz];
       BlockType *nbt = Block_GetType(nid);
-      if (nbt->tickOnNeighborChange && nbt->tick != NULL)
+      if (nbt->tickOnNeighborChange && (nbt->tick != NULL || nbt->tickDef != NULL))
         ScheduleTickLocked(world, nx, ny, nz, nid, 1);
       if (nbt->onNeighborChanged != NULL) {
         notes[noteCount++] = (NeighborNotify){
@@ -2847,7 +2847,8 @@ static void ScheduleTickLockedPrio(World *world, int x, int y, int z,
                                    BlockId type, uint32_t delay, int priority) {
   if (!world->schedulingEnabled)
     return;
-  if (type >= MAX_BLOCK_TYPES || Block_GetType(type)->tick == NULL)
+  BlockType *bt = (type < MAX_BLOCK_TYPES) ? Block_GetType(type) : NULL;
+  if (bt == NULL || (bt->tick == NULL && bt->tickDef == NULL))
     return;
   if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
     return;
@@ -2915,7 +2916,7 @@ static void SeedChunkTicksLocked(World *world, Chunk *chunk) {
       for (int z = 0; z < CHUNK_SIZE; z++) {
         BlockId id = chunk->blocks[x][iy][z];
         BlockType *bt = Block_GetType(id);
-        if (bt->tick != NULL && bt->tickOnPlace) {
+        if ((bt->tick != NULL || bt->tickDef != NULL) && bt->tickOnPlace) {
           uint32_t delay = bt->tickInterval > 0 ? bt->tickInterval : 1;
           ScheduleTickLocked(world, baseX + x, iy + WORLD_HEIGHT_BASE,
                              baseZ + z, id, delay);
@@ -3041,17 +3042,23 @@ void World_Tick(World *world) {
     bool ok = c != NULL && c->state != CHUNK_QUEUED &&
               c->blocks[lx][ly][lz] == t.type;
     BlockTickFn fn = NULL;
+    BlockTickDefFn fnDef = NULL;
+    void *fnDefData = NULL;
     uint16_t interval = 0;
     if (ok) {
       BlockType *bt = Block_GetType(t.type);
       fn = bt->tick;
+      fnDef = bt->tickDef;
+      fnDefData = bt->tickDefData;
       interval = bt->tickInterval;
     }
     WORLD_UNLOCK(world);
-    if (fn == NULL)
+    if (fnDef != NULL)
+      fnDef(world, t.x, t.y, t.z, (BlockId)t.type, now, fnDefData);
+    else if (fn != NULL)
+      fn(world, t.x, t.y, t.z, (BlockId)t.type, now);
+    else
       continue;
-
-    fn(world, t.x, t.y, t.z, (BlockId)t.type, now);
 
     if (interval > 0) {
       WORLD_LOCK(world);
