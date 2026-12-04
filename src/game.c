@@ -67,6 +67,7 @@ void Game_Init(GameState *game) {
                  SHADER_UNIFORM_VEC4);
   Block_LoadManifest("assets/blocks.json");
   Block_InitRegistry();
+  Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/items.json");
   Item_InitRegistry();
   void FluidContainer_AttachHandlers(void);

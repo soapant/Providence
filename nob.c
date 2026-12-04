@@ -88,6 +88,9 @@ static bool gen_textures(void) {
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i])) return false;
   }
+  Nob_Cmd cmd = {0};
+  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py");
+  if (!nob_cmd_run(&cmd)) return false;
   return true;
 }
 

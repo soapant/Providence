@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+import argparse
+import csv
+import hashlib
+import json
+import os
+
+
+FORM_NAMES = {
+    "calcined": "Calcined {c}",
+    "clump": "{c} Clump",
+    "concentrated": "Concentrated {c}",
+    "crushed": "Crushed {c}",
+    "crushed_purified": "Purified Crushed {c}",
+    "crushed_refined": "Refined Crushed {c}",
+    "crystal": "{c} Crystal",
+    "dust": "{c} Dust",
+    "dust_impure": "Impure {c} Dust",
+    "dust_pure": "Pure {c} Dust",
+    "powder": "{c} Powder",
+    "raw_ore": "Raw {c} Ore",
+    "shard": "{c} Shard",
+    "sludge": "{c} Sludge",
+}
+
+
+def load_colors(csv_path):
+    colors = []
+    with open(csv_path, newline="") as f:
+        r = csv.DictReader(f)
+        for row in r:
+            name = (row.get("name") or row.get("Name") or "").strip()
+            if not name:
+                continue
+            colors.append(name)
+    return colors
+
+
+def color_display(name):
+    return " ".join(part.capitalize() for part in name.split("_") if part)
+
+
+def form_key_from_base(filename):
+    stem, ext = os.path.splitext(filename)
+    if ext.lower() != ".png" or not stem.endswith("_base"):
+        return None
+    return stem[:-5]
+
+
+def form_display(form_key, color_name):
+    c = color_display(color_name)
+    tmpl = FORM_NAMES.get(form_key)
+    if tmpl:
+        return tmpl.format(c=c)
+    return f"{c} {form_key.replace('_', ' ').title()}"
+
+
+def build_items(colors, ores_dir, project_root):
+    bases = []
+    for name in sorted(os.listdir(ores_dir)):
+        fk = form_key_from_base(name)
+        if fk is not None:
+            bases.append((fk, name))
+    items = []
+    ores_dir_abs = os.path.abspath(ores_dir)
+    for color in colors:
+        cdisp = color_display(color)
+        for form_key, base_file in bases:
+            display = form_display(form_key, color)
+            icon_abs = os.path.join(ores_dir_abs, base_file.replace("_base", f"_{color}"))
+            icon = os.path.relpath(icon_abs, project_root).replace("\\", "/")
+            tags = f"ore,{color},{form_key}"
+            items.append({
+                "name": display,
+                "displayName": display,
+                "icon": icon,
+                "maxStack": 64,
+                "type": "material",
+                "tags": tags,
+            })
+    return items
+
+
+def inputs_signature(colors, ores_dir, base_files):
+    h = hashlib.sha256()
+    h.update(json.dumps(colors, sort_keys=True).encode("utf-8"))
+    h.update(b"\0")
+    for fn in base_files:
+        p = os.path.join(ores_dir, fn)
+        st = os.stat(p)
+        h.update(fn.encode("utf-8"))
+        h.update(str(st.st_mtime_ns if hasattr(st, "st_mtime_ns") else int(st.st_mtime)).encode("utf-8"))
+        h.update(str(st.st_size).encode("utf-8"))
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "colors.csv")))
+    ap.add_argument("--ores-dir", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "item", "ores")))
+    ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "ores.json")))
+    ap.add_argument("--cache", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", ".gen_ores_cache.json")))
+    ap.add_argument("--force", action="store_true")
+    args = ap.parse_args()
+
+    colors = load_colors(args.csv)
+    base_files = sorted([n for n in os.listdir(args.ores_dir) if form_key_from_base(n)])
+    valid_forms = {form_key_from_base(n) for n in base_files}
+    color_set = set(colors)
+
+    removed = 0
+    for name in os.listdir(args.ores_dir):
+        if not name.lower().endswith(".png"):
+            continue
+        if form_key_from_base(name):
+            continue
+        stem, _ = os.path.splitext(name)
+        matched_form = None
+        for color in sorted(color_set, key=len, reverse=True):
+            suffix = f"_{color}"
+            if stem.endswith(suffix):
+                matched_form = stem[: -len(suffix)]
+                break
+        if matched_form and matched_form not in valid_forms:
+            os.remove(os.path.join(args.ores_dir, name))
+            removed += 1
+            print(f"removed {os.path.join(args.ores_dir, name)}")
+    if removed:
+        print(f"removed {removed} orphan pngs")
+
+    sig = inputs_signature(colors, args.ores_dir, base_files)
+
+    if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
+        try:
+            with open(args.cache, "r", encoding="utf-8") as f:
+                cache = json.load(f)
+            if cache.get("sig") == sig:
+                print(f"skip {args.out}")
+                return
+        except Exception:
+            pass
+
+    project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
+    items = build_items(colors, args.ores_dir, project_root)
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    tmp = args.out + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"items": items}, f, indent=2)
+        f.write("\n")
+    os.replace(tmp, args.out)
+
+    os.makedirs(os.path.dirname(args.cache) or ".", exist_ok=True)
+    with open(args.cache, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"sig": sig, "count": len(items)}, f, indent=2)
+        f.write("\n")
+    print(args.out)
+
+
+if __name__ == "__main__":
+    main()
