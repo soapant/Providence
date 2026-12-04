@@ -1,5 +1,6 @@
 #include "world.h"
 #include "recipes.h"
+#include "capability.h"
 #include "platform.h"
 #include "deps/raymath.h"
 #include <stdlib.h>
@@ -2710,12 +2711,13 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
       int ftc = m ? m->fluidTankCount : newBt->fluidPortCount;
       if (ftc > 0) {
         if (ftc > BLOCK_FLUID_TANKS_MAX) ftc = BLOCK_FLUID_TANKS_MAX;
-        World_BlockStateEnsureFluids(world, x, y, z, ftc);
+        FluidCapability fc={world,x,y,z,ftc};
+        FluidCap_Ensure(&fc, ftc);
         for (int t=0;t<ftc;t++) {
           uint32_t cap = m && t < m->fluidTankCount ? m->fluidTanks[t].capacity : (t < newBt->fluidPortCount ? newBt->fluidPorts[t].capacity : 0);
           FluidStack fs; uint32_t cur=0;
-          if (cap > 0 && World_BlockStateGetFluid(world,x,y,z,t,&fs,&cur) && cur==0)
-            World_BlockStateSetFluid(world,x,y,z,t,fs.id,fs.amount,cap);
+          if (cap > 0 && FluidCap_Get(&fc,t,&fs,&cur) && cur==0)
+            FluidCap_Set(&fc,t,fs.id,fs.amount,cap);
         }
       }
       if (newBt->onPlaced != NULL)

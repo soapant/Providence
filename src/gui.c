@@ -177,8 +177,8 @@ int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
 
 bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int z, const struct MachineDef *m) {
   if (!game || !w || !m) return false;
-  if (m->slotCount > 0) World_BlockStateEnsureSlots(w, x, y, z, m->slotCount);
-  if (m->fluidTankCount > 0) World_BlockStateEnsureFluids(w, x, y, z, m->fluidTankCount);
+  if (m->slotCount > 0) { ItemCapability ic={w,x,y,z,m->slotCount}; ItemCap_Ensure(&ic, m->slotCount); }
+  if (m->fluidTankCount > 0) { FluidCapability fc={w,x,y,z,m->fluidTankCount}; FluidCap_Ensure(&fc, m->fluidTankCount); }
   GuiLayout l = Gui_MakeLayout(game->w, game->h);
   GuiScreen_Clear(&game->gui);
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m->name);

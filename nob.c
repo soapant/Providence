@@ -189,8 +189,9 @@ int main(int argc, char **argv) {
         nob_cmd_append(&cmd, "-pthread");
 #endif
       } else {
-        nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "-Lexternal",
-                       "-lraylib");
+        nob_cmd_append(&cmd, "src/recipes.c", "src/json.c");
+        nob_cmd_append(&cmd, "tests/stubs/world_blockstate_edit_stub.c");
+        nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
 #ifndef _WIN32
         nob_cmd_append(&cmd, nob_temp_sprintf("-Wl,-rpath,%s/external",
                                               nob_get_current_dir_temp()));

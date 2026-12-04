@@ -6,6 +6,7 @@
 #include "block.h"
 
 int main(void) {
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
   SetTraceLogLevel(LOG_NONE);
   Block_LoadManifest("assets/blocks.json");

@@ -36,16 +36,19 @@ bool World_GetItemCapability(struct World *world, int x, int y, int z, ItemCapab
 bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyCapability *out);
 
 int FluidCap_TankCount(const FluidCapability *cap);
+bool FluidCap_Ensure(const FluidCapability *cap, int count);
 bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out, uint32_t *capacity);
 bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, uint32_t amount, uint32_t capacity);
 uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id, uint32_t amount);
 uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id, uint32_t amount);
 
 int ItemCap_SlotCount(const ItemCapability *cap);
+bool ItemCap_Ensure(const ItemCapability *cap, int count);
 bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out);
 bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack);
 
 int EnergyCap_StorageCount(const EnergyCapability *cap);
+bool EnergyCap_Ensure(const EnergyCapability *cap, int count);
 bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint32_t *amount, uint32_t *capacity);
 uint32_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint32_t amount);
 uint32_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint32_t amount);

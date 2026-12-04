@@ -45,6 +45,7 @@ bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyC
 }
 
 int FluidCap_TankCount(const FluidCapability *cap) { return cap ? cap->tankCount : 0; }
+bool FluidCap_Ensure(const FluidCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureFluids(cap->world, cap->x,cap->y,cap->z,count); }
 bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out, uint32_t *capacity) {
   return cap && cap->world && World_BlockStateGetFluid(cap->world, cap->x,cap->y,cap->z,tank,out,capacity);
 }
@@ -59,6 +60,7 @@ uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id, uint3
 }
 
 int ItemCap_SlotCount(const ItemCapability *cap) { return cap ? cap->slotCount : 0; }
+bool ItemCap_Ensure(const ItemCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureSlots(cap->world, cap->x,cap->y,cap->z,count); }
 bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out) {
   return cap && cap->world && World_BlockStateGetSlot(cap->world, cap->x,cap->y,cap->z,slot,out);
 }
@@ -67,6 +69,7 @@ bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack) {
 }
 
 int EnergyCap_StorageCount(const EnergyCapability *cap) { return cap ? cap->storageCount : 0; }
+bool EnergyCap_Ensure(const EnergyCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureEnergy(cap->world, cap->x,cap->y,cap->z,count); }
 bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint32_t *amount, uint32_t *capacity) {
   if (amount) *amount = 0;
   if (capacity) *capacity = 0;
