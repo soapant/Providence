@@ -188,6 +188,9 @@ void BlockFacing_ToXZ(BlockFacing facing, int *dx, int *dz);
 BlockFacing BlockFacing_Opposite(BlockFacing facing);
 BlockFacing BlockFacing_RotateY(BlockFacing facing, int steps);
 int BlockFacing_TextureFace(BlockFacing facing, int geomFace);
+BlockDir BlockDir_RotateY(BlockDir dir, int steps);
+BlockDir BlockDir_LocalToWorld(BlockDir local, BlockFacing facing);
+BlockDir BlockDir_WorldToLocal(BlockDir world, BlockFacing facing);
 
 int BlockDir_IsHorizontal(BlockDir dir);
 void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz);

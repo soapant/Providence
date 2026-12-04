@@ -390,6 +390,62 @@ int BlockFacing_TextureFace(BlockFacing facing, int geomFace) {
 
 int BlockDir_IsHorizontal(BlockDir dir) { return dir >= BLOCK_DIR_NEG_X; }
 
+BlockDir BlockDir_RotateY(BlockDir dir, int steps) {
+  if (dir == BLOCK_DIR_NEG_Y || dir == BLOCK_DIR_POS_Y) return dir;
+  /* order around Y: NEG_X, POS_Z, POS_X, NEG_Z (same as BlockFacing) */
+  static const BlockDir order[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_POS_Z, BLOCK_DIR_POS_X, BLOCK_DIR_NEG_Z};
+  int idx = 0;
+  for (int i = 0; i < 4; i++) if (order[i] == dir) { idx = i; break; }
+  int n = (idx + steps) % 4;
+  if (n < 0) n += 4;
+  return order[n];
+}
+
+BlockDir BlockDir_LocalToWorld(BlockDir local, BlockFacing facing) {
+  if (local == BLOCK_DIR_NEG_Y || local == BLOCK_DIR_POS_Y) return local;
+  /* facing is the block's front direction in world space (texture face mapping uses same basis).
+     local NEG_Z is treated as "front" to match texture/front conventions. */
+  int steps = 0;
+  switch (BlockFacing_Normalize((int)facing)) {
+    case BLOCK_FACING_NEG_X: steps = 0; break; /* front local NEG_Z maps to world NEG_X? need consistent basis */
+    case BLOCK_FACING_POS_Z: steps = 1; break;
+    case BLOCK_FACING_POS_X: steps = 2; break;
+    case BLOCK_FACING_NEG_Z: steps = 3; break;
+    default: steps = 0; break;
+  }
+  /* We define local frame: front=NEG_Z, right=POS_X, back=POS_Z, left=NEG_X at facing NEG_Z? */
+  /* Easier: derive rotation by mapping local front (NEG_Z) to facing direction. */
+  static const BlockDir frontOrder[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z, BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
+  /* find which rotation maps NEG_Z (local front) to actual facing direction */
+  BlockFacing f = (BlockFacing)BlockFacing_Normalize((int)facing);
+  BlockDir frontWorld = BLOCK_DIR_NEG_Z;
+  if (f == BLOCK_FACING_NEG_X) frontWorld = BLOCK_DIR_NEG_X;
+  else if (f == BLOCK_FACING_NEG_Z) frontWorld = BLOCK_DIR_NEG_Z;
+  else if (f == BLOCK_FACING_POS_X) frontWorld = BLOCK_DIR_POS_X;
+  else if (f == BLOCK_FACING_POS_Z) frontWorld = BLOCK_DIR_POS_Z;
+  /* steps from NEG_Z to frontWorld in order NEG_X,NEG_Z,POS_X,POS_Z */
+  int from = 1, to = 1;
+  for (int i=0;i<4;i++){ if(frontOrder[i]==BLOCK_DIR_NEG_Z) from=i; if(frontOrder[i]==frontWorld) to=i; }
+  int rot = to - from;
+  return BlockDir_RotateY(local, rot);
+}
+
+BlockDir BlockDir_WorldToLocal(BlockDir world, BlockFacing facing) {
+  if (world == BLOCK_DIR_NEG_Y || world == BLOCK_DIR_POS_Y) return world;
+  /* inverse of LocalToWorld */
+  static const BlockDir frontOrder[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z, BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
+  BlockFacing f = (BlockFacing)BlockFacing_Normalize((int)facing);
+  BlockDir frontWorld = BLOCK_DIR_NEG_Z;
+  if (f == BLOCK_FACING_NEG_X) frontWorld = BLOCK_DIR_NEG_X;
+  else if (f == BLOCK_FACING_NEG_Z) frontWorld = BLOCK_DIR_NEG_Z;
+  else if (f == BLOCK_FACING_POS_X) frontWorld = BLOCK_DIR_POS_X;
+  else if (f == BLOCK_FACING_POS_Z) frontWorld = BLOCK_DIR_POS_Z;
+  int from = 1, to = 1;
+  for (int i=0;i<4;i++){ if(frontOrder[i]==BLOCK_DIR_NEG_Z) from=i; if(frontOrder[i]==frontWorld) to=i; }
+  int rot = to - from;
+  return BlockDir_RotateY(world, -rot);
+}
+
 void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz) {
   int ox = 0, oy = 0, oz = 0;
   switch (dir) {

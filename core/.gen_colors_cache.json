@@ -8441,6 +8441,944 @@
     ],
     "hex": "#a7a9ab"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_aluminum.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b7d4ea"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_aluminum_bronze.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#ddd8ce"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_americium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#7f8285"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_amethyst.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#9b72cf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_annealed_copper.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#e0d0c6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_antimony.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d0d3d7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_astatine.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#576d49"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_awakened_draconium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#bbb5c0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_barium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#bebdba"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_beryllium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cccfd3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_beryllium_copper.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#dccdc4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_bismuth.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d1ccd0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_blaze_alloy.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b8af97"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_bohrium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#caacb2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_boron.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#819269"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_brass.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cecac1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_bronze.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cbb4a4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_calcium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c7cacd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_carbon.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#4a4f55"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_cast_iron.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b0b5c1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_cerium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#afaeac"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_cesium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d7d5cf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_chromium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#bdc0c3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_coal.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#383a3d"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_cobalt.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#92a8b1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_constantan.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d4beb2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_copernicium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cfcfcf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_copper.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cdbcb5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_cupronickel.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c3baad"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_damascus_steel.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#8e949c"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_dark_steel.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#5f6670"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_darmstadtium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#becadb"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_diamond.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#9ce6f0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_draconium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a39ea5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_dubnium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a1acbc"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_duralumin.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cfd6dc"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_dysprosium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b6b5b0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_electrum.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#edeae2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_electrum_flux.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d0cdbd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_emerald.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#4ec970"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_enderium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b2cebc"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_erbium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b7b3b4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_europium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c4c0b8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_gadolinium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b4b2ad"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_galinstan.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#dddfe2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_gallium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#bfc7cf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_gold.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#e6e4db"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_hafnium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#abadaf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_hassium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a5aed7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_holmium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b9b6b0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_indium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#dde0e3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_invar.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c4c2b7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_iridium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#dae0e9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_iron.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c8c8cc"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_kanthal.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c6a687"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_lanthanum.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c5c4c0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_lapis.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#3b5998"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_lawrencium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#aeaeae"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_lead.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#7f8ea3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_lithium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d9dcde"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_livermorium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#7a6f8d"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_lumium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#beb19f"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_magnalium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d8dbde"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_magnesium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#dadddf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_manganese_bronze.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a69489"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_meitnerium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c6f1f1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_mercury.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c6d1da"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_mithril.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#8db8ad"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_molybdenum.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#adb2b6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_moscovium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#92a3af"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_naquadah.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b0a6cb"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_neodymium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b7b5b2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_neptunium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#707477"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_nichrome.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#8e7054"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_nickel.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#97b0c5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_nihonium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c1cbe2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_niobium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a4a7aa"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_nobelium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b6b6b6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_nordic_gold.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#bab8b1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_obsidian.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#231f2e"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_orichalcum.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c99e67"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_osmium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c2c3c8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_palladium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#657278"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_pewter.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cdcbc6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_phosphorus.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#eae9c5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_pig_iron.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#af9b8a"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_platinum.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c7c9d6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_plutonium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#9aa199"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_potassium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d2d5d8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_praseodymium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b8c4b0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_promethium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b7b9bc"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_protactinium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#9ea3a8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_quartz.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#ece8e1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_red_hot_iron.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#dfccc2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_redstone.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c93b2b"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_rhodium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#e3e5e7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_roentgenium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#ece3cf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_rose_gold.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#e0d1c9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_rubidium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c8c8be"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_ruthenium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cfd3d6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_rutherfordium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c9baa3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_samarium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#9e9d9a"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_signalum.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cf736c"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_silicon.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c7c7c7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_silicon_bronze.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#dfd7ca"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_silver.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d2bdba"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_sodium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d5d8db"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_solder.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#cfd2d5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_stainless_steel.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#e0e2e3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_steel.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d7dbdd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_strontium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#dfdfd9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_sulfur.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d2d0aa"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_superheated_steel.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#ebe8d9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_tantalum.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a7aaac"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_tellurium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d0d0d0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_tennessine.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#60845e"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_terbium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b8bab9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_thallium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#8f969d"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_thorium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c8cbcf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_thulium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#b2b6b8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_tin.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#bba6a7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_titanium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d5dcf1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_titanium_nitride.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#f2eddc"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_tungsten.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#8f9aa3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_tungsten_carbide.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#696c71"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_uranium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#afd0b7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_vanadium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a8adb2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_vibranium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#92a1a0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_white_gold.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d5d1c4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_woods_metal.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#d0d3d6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_wrought_iron.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#c2c5c9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_ytterbium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a19e99"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_zinc.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#acb2cd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/ingot_zirconium.png": {
+    "base_sig": [
+      1796402847,
+      189
+    ],
+    "hex": "#a7a9ab"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/powder_aluminum.png": {
     "base_sig": [
       1796348570,

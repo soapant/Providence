@@ -65,6 +65,14 @@
       "tags": "ore,aluminum,dust_pure"
     },
     {
+      "name": "Aluminum Ingot",
+      "displayName": "Aluminum Ingot",
+      "icon": "assets/item/ores/ingot_aluminum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,aluminum,ingot"
+    },
+    {
       "name": "Aluminum Powder",
       "displayName": "Aluminum Powder",
       "icon": "assets/item/ores/powder_aluminum.png",
@@ -159,6 +167,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,aluminum_bronze,dust_pure"
+    },
+    {
+      "name": "Aluminum Bronze Ingot",
+      "displayName": "Aluminum Bronze Ingot",
+      "icon": "assets/item/ores/ingot_aluminum_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,aluminum_bronze,ingot"
     },
     {
       "name": "Aluminum Bronze Powder",
@@ -257,6 +273,14 @@
       "tags": "ore,americium,dust_pure"
     },
     {
+      "name": "Americium Ingot",
+      "displayName": "Americium Ingot",
+      "icon": "assets/item/ores/ingot_americium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,americium,ingot"
+    },
+    {
       "name": "Americium Powder",
       "displayName": "Americium Powder",
       "icon": "assets/item/ores/powder_americium.png",
@@ -351,6 +375,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,annealed_copper,dust_pure"
+    },
+    {
+      "name": "Annealed Copper Ingot",
+      "displayName": "Annealed Copper Ingot",
+      "icon": "assets/item/ores/ingot_annealed_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,annealed_copper,ingot"
     },
     {
       "name": "Annealed Copper Powder",
@@ -449,6 +481,14 @@
       "tags": "ore,antimony,dust_pure"
     },
     {
+      "name": "Antimony Ingot",
+      "displayName": "Antimony Ingot",
+      "icon": "assets/item/ores/ingot_antimony.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,antimony,ingot"
+    },
+    {
       "name": "Antimony Powder",
       "displayName": "Antimony Powder",
       "icon": "assets/item/ores/powder_antimony.png",
@@ -543,6 +583,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,astatine,dust_pure"
+    },
+    {
+      "name": "Astatine Ingot",
+      "displayName": "Astatine Ingot",
+      "icon": "assets/item/ores/ingot_astatine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,astatine,ingot"
     },
     {
       "name": "Astatine Powder",
@@ -641,6 +689,14 @@
       "tags": "ore,awakened_draconium,dust_pure"
     },
     {
+      "name": "Awakened Draconium Ingot",
+      "displayName": "Awakened Draconium Ingot",
+      "icon": "assets/item/ores/ingot_awakened_draconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,awakened_draconium,ingot"
+    },
+    {
       "name": "Awakened Draconium Powder",
       "displayName": "Awakened Draconium Powder",
       "icon": "assets/item/ores/powder_awakened_draconium.png",
@@ -735,6 +791,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,barium,dust_pure"
+    },
+    {
+      "name": "Barium Ingot",
+      "displayName": "Barium Ingot",
+      "icon": "assets/item/ores/ingot_barium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,barium,ingot"
     },
     {
       "name": "Barium Powder",
@@ -833,6 +897,14 @@
       "tags": "ore,beryllium,dust_pure"
     },
     {
+      "name": "Beryllium Ingot",
+      "displayName": "Beryllium Ingot",
+      "icon": "assets/item/ores/ingot_beryllium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,beryllium,ingot"
+    },
+    {
       "name": "Beryllium Powder",
       "displayName": "Beryllium Powder",
       "icon": "assets/item/ores/powder_beryllium.png",
@@ -927,6 +999,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,beryllium_copper,dust_pure"
+    },
+    {
+      "name": "Beryllium Copper Ingot",
+      "displayName": "Beryllium Copper Ingot",
+      "icon": "assets/item/ores/ingot_beryllium_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,beryllium_copper,ingot"
     },
     {
       "name": "Beryllium Copper Powder",
@@ -1025,6 +1105,14 @@
       "tags": "ore,bismuth,dust_pure"
     },
     {
+      "name": "Bismuth Ingot",
+      "displayName": "Bismuth Ingot",
+      "icon": "assets/item/ores/ingot_bismuth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,bismuth,ingot"
+    },
+    {
       "name": "Bismuth Powder",
       "displayName": "Bismuth Powder",
       "icon": "assets/item/ores/powder_bismuth.png",
@@ -1119,6 +1207,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,blaze_alloy,dust_pure"
+    },
+    {
+      "name": "Blaze Alloy Ingot",
+      "displayName": "Blaze Alloy Ingot",
+      "icon": "assets/item/ores/ingot_blaze_alloy.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,blaze_alloy,ingot"
     },
     {
       "name": "Blaze Alloy Powder",
@@ -1217,6 +1313,14 @@
       "tags": "ore,bohrium,dust_pure"
     },
     {
+      "name": "Bohrium Ingot",
+      "displayName": "Bohrium Ingot",
+      "icon": "assets/item/ores/ingot_bohrium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,bohrium,ingot"
+    },
+    {
       "name": "Bohrium Powder",
       "displayName": "Bohrium Powder",
       "icon": "assets/item/ores/powder_bohrium.png",
@@ -1311,6 +1415,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,boron,dust_pure"
+    },
+    {
+      "name": "Boron Ingot",
+      "displayName": "Boron Ingot",
+      "icon": "assets/item/ores/ingot_boron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,boron,ingot"
     },
     {
       "name": "Boron Powder",
@@ -1409,6 +1521,14 @@
       "tags": "ore,brass,dust_pure"
     },
     {
+      "name": "Brass Ingot",
+      "displayName": "Brass Ingot",
+      "icon": "assets/item/ores/ingot_brass.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,brass,ingot"
+    },
+    {
       "name": "Brass Powder",
       "displayName": "Brass Powder",
       "icon": "assets/item/ores/powder_brass.png",
@@ -1503,6 +1623,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,bronze,dust_pure"
+    },
+    {
+      "name": "Bronze Ingot",
+      "displayName": "Bronze Ingot",
+      "icon": "assets/item/ores/ingot_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,bronze,ingot"
     },
     {
       "name": "Bronze Powder",
@@ -1601,6 +1729,14 @@
       "tags": "ore,calcium,dust_pure"
     },
     {
+      "name": "Calcium Ingot",
+      "displayName": "Calcium Ingot",
+      "icon": "assets/item/ores/ingot_calcium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,calcium,ingot"
+    },
+    {
       "name": "Calcium Powder",
       "displayName": "Calcium Powder",
       "icon": "assets/item/ores/powder_calcium.png",
@@ -1695,6 +1831,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,carbon,dust_pure"
+    },
+    {
+      "name": "Carbon Ingot",
+      "displayName": "Carbon Ingot",
+      "icon": "assets/item/ores/ingot_carbon.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,carbon,ingot"
     },
     {
       "name": "Carbon Powder",
@@ -1793,6 +1937,14 @@
       "tags": "ore,cast_iron,dust_pure"
     },
     {
+      "name": "Cast Iron Ingot",
+      "displayName": "Cast Iron Ingot",
+      "icon": "assets/item/ores/ingot_cast_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,cast_iron,ingot"
+    },
+    {
       "name": "Cast Iron Powder",
       "displayName": "Cast Iron Powder",
       "icon": "assets/item/ores/powder_cast_iron.png",
@@ -1887,6 +2039,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,cerium,dust_pure"
+    },
+    {
+      "name": "Cerium Ingot",
+      "displayName": "Cerium Ingot",
+      "icon": "assets/item/ores/ingot_cerium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,cerium,ingot"
     },
     {
       "name": "Cerium Powder",
@@ -1985,6 +2145,14 @@
       "tags": "ore,cesium,dust_pure"
     },
     {
+      "name": "Cesium Ingot",
+      "displayName": "Cesium Ingot",
+      "icon": "assets/item/ores/ingot_cesium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,cesium,ingot"
+    },
+    {
       "name": "Cesium Powder",
       "displayName": "Cesium Powder",
       "icon": "assets/item/ores/powder_cesium.png",
@@ -2079,6 +2247,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,chromium,dust_pure"
+    },
+    {
+      "name": "Chromium Ingot",
+      "displayName": "Chromium Ingot",
+      "icon": "assets/item/ores/ingot_chromium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,chromium,ingot"
     },
     {
       "name": "Chromium Powder",
@@ -2177,6 +2353,14 @@
       "tags": "ore,cobalt,dust_pure"
     },
     {
+      "name": "Cobalt Ingot",
+      "displayName": "Cobalt Ingot",
+      "icon": "assets/item/ores/ingot_cobalt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,cobalt,ingot"
+    },
+    {
       "name": "Cobalt Powder",
       "displayName": "Cobalt Powder",
       "icon": "assets/item/ores/powder_cobalt.png",
@@ -2271,6 +2455,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,constantan,dust_pure"
+    },
+    {
+      "name": "Constantan Ingot",
+      "displayName": "Constantan Ingot",
+      "icon": "assets/item/ores/ingot_constantan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,constantan,ingot"
     },
     {
       "name": "Constantan Powder",
@@ -2369,6 +2561,14 @@
       "tags": "ore,copernicium,dust_pure"
     },
     {
+      "name": "Copernicium Ingot",
+      "displayName": "Copernicium Ingot",
+      "icon": "assets/item/ores/ingot_copernicium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,copernicium,ingot"
+    },
+    {
       "name": "Copernicium Powder",
       "displayName": "Copernicium Powder",
       "icon": "assets/item/ores/powder_copernicium.png",
@@ -2463,6 +2663,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,copper,dust_pure"
+    },
+    {
+      "name": "Copper Ingot",
+      "displayName": "Copper Ingot",
+      "icon": "assets/item/ores/ingot_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,copper,ingot"
     },
     {
       "name": "Copper Powder",
@@ -2561,6 +2769,14 @@
       "tags": "ore,cupronickel,dust_pure"
     },
     {
+      "name": "Cupronickel Ingot",
+      "displayName": "Cupronickel Ingot",
+      "icon": "assets/item/ores/ingot_cupronickel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,cupronickel,ingot"
+    },
+    {
       "name": "Cupronickel Powder",
       "displayName": "Cupronickel Powder",
       "icon": "assets/item/ores/powder_cupronickel.png",
@@ -2655,6 +2871,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,dark_steel,dust_pure"
+    },
+    {
+      "name": "Dark Steel Ingot",
+      "displayName": "Dark Steel Ingot",
+      "icon": "assets/item/ores/ingot_dark_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dark_steel,ingot"
     },
     {
       "name": "Dark Steel Powder",
@@ -2753,6 +2977,14 @@
       "tags": "ore,darmstadtium,dust_pure"
     },
     {
+      "name": "Darmstadtium Ingot",
+      "displayName": "Darmstadtium Ingot",
+      "icon": "assets/item/ores/ingot_darmstadtium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,darmstadtium,ingot"
+    },
+    {
       "name": "Darmstadtium Powder",
       "displayName": "Darmstadtium Powder",
       "icon": "assets/item/ores/powder_darmstadtium.png",
@@ -2847,6 +3079,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,draconium,dust_pure"
+    },
+    {
+      "name": "Draconium Ingot",
+      "displayName": "Draconium Ingot",
+      "icon": "assets/item/ores/ingot_draconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,draconium,ingot"
     },
     {
       "name": "Draconium Powder",
@@ -2945,6 +3185,14 @@
       "tags": "ore,dubnium,dust_pure"
     },
     {
+      "name": "Dubnium Ingot",
+      "displayName": "Dubnium Ingot",
+      "icon": "assets/item/ores/ingot_dubnium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dubnium,ingot"
+    },
+    {
       "name": "Dubnium Powder",
       "displayName": "Dubnium Powder",
       "icon": "assets/item/ores/powder_dubnium.png",
@@ -3039,6 +3287,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,duralumin,dust_pure"
+    },
+    {
+      "name": "Duralumin Ingot",
+      "displayName": "Duralumin Ingot",
+      "icon": "assets/item/ores/ingot_duralumin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,duralumin,ingot"
     },
     {
       "name": "Duralumin Powder",
@@ -3137,6 +3393,14 @@
       "tags": "ore,electrum,dust_pure"
     },
     {
+      "name": "Electrum Ingot",
+      "displayName": "Electrum Ingot",
+      "icon": "assets/item/ores/ingot_electrum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,electrum,ingot"
+    },
+    {
       "name": "Electrum Powder",
       "displayName": "Electrum Powder",
       "icon": "assets/item/ores/powder_electrum.png",
@@ -3231,6 +3495,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,electrum_flux,dust_pure"
+    },
+    {
+      "name": "Electrum Flux Ingot",
+      "displayName": "Electrum Flux Ingot",
+      "icon": "assets/item/ores/ingot_electrum_flux.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,electrum_flux,ingot"
     },
     {
       "name": "Electrum Flux Powder",
@@ -3329,6 +3601,14 @@
       "tags": "ore,enderium,dust_pure"
     },
     {
+      "name": "Enderium Ingot",
+      "displayName": "Enderium Ingot",
+      "icon": "assets/item/ores/ingot_enderium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,enderium,ingot"
+    },
+    {
       "name": "Enderium Powder",
       "displayName": "Enderium Powder",
       "icon": "assets/item/ores/powder_enderium.png",
@@ -3423,6 +3703,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,gadolinium,dust_pure"
+    },
+    {
+      "name": "Gadolinium Ingot",
+      "displayName": "Gadolinium Ingot",
+      "icon": "assets/item/ores/ingot_gadolinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,gadolinium,ingot"
     },
     {
       "name": "Gadolinium Powder",
@@ -3521,6 +3809,14 @@
       "tags": "ore,galinstan,dust_pure"
     },
     {
+      "name": "Galinstan Ingot",
+      "displayName": "Galinstan Ingot",
+      "icon": "assets/item/ores/ingot_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,galinstan,ingot"
+    },
+    {
       "name": "Galinstan Powder",
       "displayName": "Galinstan Powder",
       "icon": "assets/item/ores/powder_galinstan.png",
@@ -3615,6 +3911,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,gallium,dust_pure"
+    },
+    {
+      "name": "Gallium Ingot",
+      "displayName": "Gallium Ingot",
+      "icon": "assets/item/ores/ingot_gallium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,gallium,ingot"
     },
     {
       "name": "Gallium Powder",
@@ -3713,6 +4017,14 @@
       "tags": "ore,gold,dust_pure"
     },
     {
+      "name": "Gold Ingot",
+      "displayName": "Gold Ingot",
+      "icon": "assets/item/ores/ingot_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,gold,ingot"
+    },
+    {
       "name": "Gold Powder",
       "displayName": "Gold Powder",
       "icon": "assets/item/ores/powder_gold.png",
@@ -3807,6 +4119,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,hafnium,dust_pure"
+    },
+    {
+      "name": "Hafnium Ingot",
+      "displayName": "Hafnium Ingot",
+      "icon": "assets/item/ores/ingot_hafnium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,hafnium,ingot"
     },
     {
       "name": "Hafnium Powder",
@@ -3905,6 +4225,14 @@
       "tags": "ore,hassium,dust_pure"
     },
     {
+      "name": "Hassium Ingot",
+      "displayName": "Hassium Ingot",
+      "icon": "assets/item/ores/ingot_hassium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,hassium,ingot"
+    },
+    {
       "name": "Hassium Powder",
       "displayName": "Hassium Powder",
       "icon": "assets/item/ores/powder_hassium.png",
@@ -3999,6 +4327,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,indium,dust_pure"
+    },
+    {
+      "name": "Indium Ingot",
+      "displayName": "Indium Ingot",
+      "icon": "assets/item/ores/ingot_indium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,indium,ingot"
     },
     {
       "name": "Indium Powder",
@@ -4097,6 +4433,14 @@
       "tags": "ore,invar,dust_pure"
     },
     {
+      "name": "Invar Ingot",
+      "displayName": "Invar Ingot",
+      "icon": "assets/item/ores/ingot_invar.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,invar,ingot"
+    },
+    {
       "name": "Invar Powder",
       "displayName": "Invar Powder",
       "icon": "assets/item/ores/powder_invar.png",
@@ -4191,6 +4535,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,iridium,dust_pure"
+    },
+    {
+      "name": "Iridium Ingot",
+      "displayName": "Iridium Ingot",
+      "icon": "assets/item/ores/ingot_iridium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iridium,ingot"
     },
     {
       "name": "Iridium Powder",
@@ -4289,6 +4641,14 @@
       "tags": "ore,kanthal,dust_pure"
     },
     {
+      "name": "Kanthal Ingot",
+      "displayName": "Kanthal Ingot",
+      "icon": "assets/item/ores/ingot_kanthal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,kanthal,ingot"
+    },
+    {
       "name": "Kanthal Powder",
       "displayName": "Kanthal Powder",
       "icon": "assets/item/ores/powder_kanthal.png",
@@ -4383,6 +4743,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,lanthanum,dust_pure"
+    },
+    {
+      "name": "Lanthanum Ingot",
+      "displayName": "Lanthanum Ingot",
+      "icon": "assets/item/ores/ingot_lanthanum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lanthanum,ingot"
     },
     {
       "name": "Lanthanum Powder",
@@ -4481,6 +4849,14 @@
       "tags": "ore,lawrencium,dust_pure"
     },
     {
+      "name": "Lawrencium Ingot",
+      "displayName": "Lawrencium Ingot",
+      "icon": "assets/item/ores/ingot_lawrencium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lawrencium,ingot"
+    },
+    {
       "name": "Lawrencium Powder",
       "displayName": "Lawrencium Powder",
       "icon": "assets/item/ores/powder_lawrencium.png",
@@ -4575,6 +4951,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,lead,dust_pure"
+    },
+    {
+      "name": "Lead Ingot",
+      "displayName": "Lead Ingot",
+      "icon": "assets/item/ores/ingot_lead.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lead,ingot"
     },
     {
       "name": "Lead Powder",
@@ -4673,6 +5057,14 @@
       "tags": "ore,lithium,dust_pure"
     },
     {
+      "name": "Lithium Ingot",
+      "displayName": "Lithium Ingot",
+      "icon": "assets/item/ores/ingot_lithium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lithium,ingot"
+    },
+    {
       "name": "Lithium Powder",
       "displayName": "Lithium Powder",
       "icon": "assets/item/ores/powder_lithium.png",
@@ -4767,6 +5159,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,livermorium,dust_pure"
+    },
+    {
+      "name": "Livermorium Ingot",
+      "displayName": "Livermorium Ingot",
+      "icon": "assets/item/ores/ingot_livermorium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,livermorium,ingot"
     },
     {
       "name": "Livermorium Powder",
@@ -4865,6 +5265,14 @@
       "tags": "ore,lumium,dust_pure"
     },
     {
+      "name": "Lumium Ingot",
+      "displayName": "Lumium Ingot",
+      "icon": "assets/item/ores/ingot_lumium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lumium,ingot"
+    },
+    {
       "name": "Lumium Powder",
       "displayName": "Lumium Powder",
       "icon": "assets/item/ores/powder_lumium.png",
@@ -4959,6 +5367,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,magnalium,dust_pure"
+    },
+    {
+      "name": "Magnalium Ingot",
+      "displayName": "Magnalium Ingot",
+      "icon": "assets/item/ores/ingot_magnalium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,magnalium,ingot"
     },
     {
       "name": "Magnalium Powder",
@@ -5057,6 +5473,14 @@
       "tags": "ore,magnesium,dust_pure"
     },
     {
+      "name": "Magnesium Ingot",
+      "displayName": "Magnesium Ingot",
+      "icon": "assets/item/ores/ingot_magnesium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,magnesium,ingot"
+    },
+    {
       "name": "Magnesium Powder",
       "displayName": "Magnesium Powder",
       "icon": "assets/item/ores/powder_magnesium.png",
@@ -5151,6 +5575,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,manganese_bronze,dust_pure"
+    },
+    {
+      "name": "Manganese Bronze Ingot",
+      "displayName": "Manganese Bronze Ingot",
+      "icon": "assets/item/ores/ingot_manganese_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,manganese_bronze,ingot"
     },
     {
       "name": "Manganese Bronze Powder",
@@ -5249,6 +5681,14 @@
       "tags": "ore,meitnerium,dust_pure"
     },
     {
+      "name": "Meitnerium Ingot",
+      "displayName": "Meitnerium Ingot",
+      "icon": "assets/item/ores/ingot_meitnerium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,meitnerium,ingot"
+    },
+    {
       "name": "Meitnerium Powder",
       "displayName": "Meitnerium Powder",
       "icon": "assets/item/ores/powder_meitnerium.png",
@@ -5343,6 +5783,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,mercury,dust_pure"
+    },
+    {
+      "name": "Mercury Ingot",
+      "displayName": "Mercury Ingot",
+      "icon": "assets/item/ores/ingot_mercury.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,mercury,ingot"
     },
     {
       "name": "Mercury Powder",
@@ -5441,6 +5889,14 @@
       "tags": "ore,mithril,dust_pure"
     },
     {
+      "name": "Mithril Ingot",
+      "displayName": "Mithril Ingot",
+      "icon": "assets/item/ores/ingot_mithril.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,mithril,ingot"
+    },
+    {
       "name": "Mithril Powder",
       "displayName": "Mithril Powder",
       "icon": "assets/item/ores/powder_mithril.png",
@@ -5535,6 +5991,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,molybdenum,dust_pure"
+    },
+    {
+      "name": "Molybdenum Ingot",
+      "displayName": "Molybdenum Ingot",
+      "icon": "assets/item/ores/ingot_molybdenum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,molybdenum,ingot"
     },
     {
       "name": "Molybdenum Powder",
@@ -5633,6 +6097,14 @@
       "tags": "ore,moscovium,dust_pure"
     },
     {
+      "name": "Moscovium Ingot",
+      "displayName": "Moscovium Ingot",
+      "icon": "assets/item/ores/ingot_moscovium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,moscovium,ingot"
+    },
+    {
       "name": "Moscovium Powder",
       "displayName": "Moscovium Powder",
       "icon": "assets/item/ores/powder_moscovium.png",
@@ -5727,6 +6199,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,naquadah,dust_pure"
+    },
+    {
+      "name": "Naquadah Ingot",
+      "displayName": "Naquadah Ingot",
+      "icon": "assets/item/ores/ingot_naquadah.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,naquadah,ingot"
     },
     {
       "name": "Naquadah Powder",
@@ -5825,6 +6305,14 @@
       "tags": "ore,neodymium,dust_pure"
     },
     {
+      "name": "Neodymium Ingot",
+      "displayName": "Neodymium Ingot",
+      "icon": "assets/item/ores/ingot_neodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,neodymium,ingot"
+    },
+    {
       "name": "Neodymium Powder",
       "displayName": "Neodymium Powder",
       "icon": "assets/item/ores/powder_neodymium.png",
@@ -5919,6 +6407,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,neptunium,dust_pure"
+    },
+    {
+      "name": "Neptunium Ingot",
+      "displayName": "Neptunium Ingot",
+      "icon": "assets/item/ores/ingot_neptunium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,neptunium,ingot"
     },
     {
       "name": "Neptunium Powder",
@@ -6017,6 +6513,14 @@
       "tags": "ore,nichrome,dust_pure"
     },
     {
+      "name": "Nichrome Ingot",
+      "displayName": "Nichrome Ingot",
+      "icon": "assets/item/ores/ingot_nichrome.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,nichrome,ingot"
+    },
+    {
       "name": "Nichrome Powder",
       "displayName": "Nichrome Powder",
       "icon": "assets/item/ores/powder_nichrome.png",
@@ -6111,6 +6615,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,nickel,dust_pure"
+    },
+    {
+      "name": "Nickel Ingot",
+      "displayName": "Nickel Ingot",
+      "icon": "assets/item/ores/ingot_nickel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,nickel,ingot"
     },
     {
       "name": "Nickel Powder",
@@ -6209,6 +6721,14 @@
       "tags": "ore,nihonium,dust_pure"
     },
     {
+      "name": "Nihonium Ingot",
+      "displayName": "Nihonium Ingot",
+      "icon": "assets/item/ores/ingot_nihonium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,nihonium,ingot"
+    },
+    {
       "name": "Nihonium Powder",
       "displayName": "Nihonium Powder",
       "icon": "assets/item/ores/powder_nihonium.png",
@@ -6303,6 +6823,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,niobium,dust_pure"
+    },
+    {
+      "name": "Niobium Ingot",
+      "displayName": "Niobium Ingot",
+      "icon": "assets/item/ores/ingot_niobium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,niobium,ingot"
     },
     {
       "name": "Niobium Powder",
@@ -6401,6 +6929,14 @@
       "tags": "ore,nobelium,dust_pure"
     },
     {
+      "name": "Nobelium Ingot",
+      "displayName": "Nobelium Ingot",
+      "icon": "assets/item/ores/ingot_nobelium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,nobelium,ingot"
+    },
+    {
       "name": "Nobelium Powder",
       "displayName": "Nobelium Powder",
       "icon": "assets/item/ores/powder_nobelium.png",
@@ -6495,6 +7031,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,nordic_gold,dust_pure"
+    },
+    {
+      "name": "Nordic Gold Ingot",
+      "displayName": "Nordic Gold Ingot",
+      "icon": "assets/item/ores/ingot_nordic_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,nordic_gold,ingot"
     },
     {
       "name": "Nordic Gold Powder",
@@ -6593,6 +7137,14 @@
       "tags": "ore,osmium,dust_pure"
     },
     {
+      "name": "Osmium Ingot",
+      "displayName": "Osmium Ingot",
+      "icon": "assets/item/ores/ingot_osmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,osmium,ingot"
+    },
+    {
       "name": "Osmium Powder",
       "displayName": "Osmium Powder",
       "icon": "assets/item/ores/powder_osmium.png",
@@ -6687,6 +7239,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,palladium,dust_pure"
+    },
+    {
+      "name": "Palladium Ingot",
+      "displayName": "Palladium Ingot",
+      "icon": "assets/item/ores/ingot_palladium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,palladium,ingot"
     },
     {
       "name": "Palladium Powder",
@@ -6785,6 +7345,14 @@
       "tags": "ore,pewter,dust_pure"
     },
     {
+      "name": "Pewter Ingot",
+      "displayName": "Pewter Ingot",
+      "icon": "assets/item/ores/ingot_pewter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,pewter,ingot"
+    },
+    {
       "name": "Pewter Powder",
       "displayName": "Pewter Powder",
       "icon": "assets/item/ores/powder_pewter.png",
@@ -6879,6 +7447,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,phosphorus,dust_pure"
+    },
+    {
+      "name": "Phosphorus Ingot",
+      "displayName": "Phosphorus Ingot",
+      "icon": "assets/item/ores/ingot_phosphorus.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,phosphorus,ingot"
     },
     {
       "name": "Phosphorus Powder",
@@ -6977,6 +7553,14 @@
       "tags": "ore,pig_iron,dust_pure"
     },
     {
+      "name": "Pig Iron Ingot",
+      "displayName": "Pig Iron Ingot",
+      "icon": "assets/item/ores/ingot_pig_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,pig_iron,ingot"
+    },
+    {
       "name": "Pig Iron Powder",
       "displayName": "Pig Iron Powder",
       "icon": "assets/item/ores/powder_pig_iron.png",
@@ -7071,6 +7655,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,platinum,dust_pure"
+    },
+    {
+      "name": "Platinum Ingot",
+      "displayName": "Platinum Ingot",
+      "icon": "assets/item/ores/ingot_platinum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,platinum,ingot"
     },
     {
       "name": "Platinum Powder",
@@ -7169,6 +7761,14 @@
       "tags": "ore,plutonium,dust_pure"
     },
     {
+      "name": "Plutonium Ingot",
+      "displayName": "Plutonium Ingot",
+      "icon": "assets/item/ores/ingot_plutonium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,plutonium,ingot"
+    },
+    {
       "name": "Plutonium Powder",
       "displayName": "Plutonium Powder",
       "icon": "assets/item/ores/powder_plutonium.png",
@@ -7263,6 +7863,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,potassium,dust_pure"
+    },
+    {
+      "name": "Potassium Ingot",
+      "displayName": "Potassium Ingot",
+      "icon": "assets/item/ores/ingot_potassium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,potassium,ingot"
     },
     {
       "name": "Potassium Powder",
@@ -7361,6 +7969,14 @@
       "tags": "ore,red_hot_iron,dust_pure"
     },
     {
+      "name": "Red Hot Iron Ingot",
+      "displayName": "Red Hot Iron Ingot",
+      "icon": "assets/item/ores/ingot_red_hot_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,red_hot_iron,ingot"
+    },
+    {
       "name": "Red Hot Iron Powder",
       "displayName": "Red Hot Iron Powder",
       "icon": "assets/item/ores/powder_red_hot_iron.png",
@@ -7455,6 +8071,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,rhodium,dust_pure"
+    },
+    {
+      "name": "Rhodium Ingot",
+      "displayName": "Rhodium Ingot",
+      "icon": "assets/item/ores/ingot_rhodium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,rhodium,ingot"
     },
     {
       "name": "Rhodium Powder",
@@ -7553,6 +8177,14 @@
       "tags": "ore,roentgenium,dust_pure"
     },
     {
+      "name": "Roentgenium Ingot",
+      "displayName": "Roentgenium Ingot",
+      "icon": "assets/item/ores/ingot_roentgenium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,roentgenium,ingot"
+    },
+    {
       "name": "Roentgenium Powder",
       "displayName": "Roentgenium Powder",
       "icon": "assets/item/ores/powder_roentgenium.png",
@@ -7647,6 +8279,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,rose_gold,dust_pure"
+    },
+    {
+      "name": "Rose Gold Ingot",
+      "displayName": "Rose Gold Ingot",
+      "icon": "assets/item/ores/ingot_rose_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,rose_gold,ingot"
     },
     {
       "name": "Rose Gold Powder",
@@ -7745,6 +8385,14 @@
       "tags": "ore,rubidium,dust_pure"
     },
     {
+      "name": "Rubidium Ingot",
+      "displayName": "Rubidium Ingot",
+      "icon": "assets/item/ores/ingot_rubidium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,rubidium,ingot"
+    },
+    {
       "name": "Rubidium Powder",
       "displayName": "Rubidium Powder",
       "icon": "assets/item/ores/powder_rubidium.png",
@@ -7839,6 +8487,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ruthenium,dust_pure"
+    },
+    {
+      "name": "Ruthenium Ingot",
+      "displayName": "Ruthenium Ingot",
+      "icon": "assets/item/ores/ingot_ruthenium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ruthenium,ingot"
     },
     {
       "name": "Ruthenium Powder",
@@ -7937,6 +8593,14 @@
       "tags": "ore,rutherfordium,dust_pure"
     },
     {
+      "name": "Rutherfordium Ingot",
+      "displayName": "Rutherfordium Ingot",
+      "icon": "assets/item/ores/ingot_rutherfordium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,rutherfordium,ingot"
+    },
+    {
       "name": "Rutherfordium Powder",
       "displayName": "Rutherfordium Powder",
       "icon": "assets/item/ores/powder_rutherfordium.png",
@@ -8031,6 +8695,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,samarium,dust_pure"
+    },
+    {
+      "name": "Samarium Ingot",
+      "displayName": "Samarium Ingot",
+      "icon": "assets/item/ores/ingot_samarium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,samarium,ingot"
     },
     {
       "name": "Samarium Powder",
@@ -8129,6 +8801,14 @@
       "tags": "ore,signalum,dust_pure"
     },
     {
+      "name": "Signalum Ingot",
+      "displayName": "Signalum Ingot",
+      "icon": "assets/item/ores/ingot_signalum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,signalum,ingot"
+    },
+    {
       "name": "Signalum Powder",
       "displayName": "Signalum Powder",
       "icon": "assets/item/ores/powder_signalum.png",
@@ -8223,6 +8903,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,silicon,dust_pure"
+    },
+    {
+      "name": "Silicon Ingot",
+      "displayName": "Silicon Ingot",
+      "icon": "assets/item/ores/ingot_silicon.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,silicon,ingot"
     },
     {
       "name": "Silicon Powder",
@@ -8321,6 +9009,14 @@
       "tags": "ore,silicon_bronze,dust_pure"
     },
     {
+      "name": "Silicon Bronze Ingot",
+      "displayName": "Silicon Bronze Ingot",
+      "icon": "assets/item/ores/ingot_silicon_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,silicon_bronze,ingot"
+    },
+    {
       "name": "Silicon Bronze Powder",
       "displayName": "Silicon Bronze Powder",
       "icon": "assets/item/ores/powder_silicon_bronze.png",
@@ -8415,6 +9111,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,silver,dust_pure"
+    },
+    {
+      "name": "Silver Ingot",
+      "displayName": "Silver Ingot",
+      "icon": "assets/item/ores/ingot_silver.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,silver,ingot"
     },
     {
       "name": "Silver Powder",
@@ -8513,6 +9217,14 @@
       "tags": "ore,sodium,dust_pure"
     },
     {
+      "name": "Sodium Ingot",
+      "displayName": "Sodium Ingot",
+      "icon": "assets/item/ores/ingot_sodium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,sodium,ingot"
+    },
+    {
       "name": "Sodium Powder",
       "displayName": "Sodium Powder",
       "icon": "assets/item/ores/powder_sodium.png",
@@ -8607,6 +9319,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,solder,dust_pure"
+    },
+    {
+      "name": "Solder Ingot",
+      "displayName": "Solder Ingot",
+      "icon": "assets/item/ores/ingot_solder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,solder,ingot"
     },
     {
       "name": "Solder Powder",
@@ -8705,6 +9425,14 @@
       "tags": "ore,stainless_steel,dust_pure"
     },
     {
+      "name": "Stainless Steel Ingot",
+      "displayName": "Stainless Steel Ingot",
+      "icon": "assets/item/ores/ingot_stainless_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,stainless_steel,ingot"
+    },
+    {
       "name": "Stainless Steel Powder",
       "displayName": "Stainless Steel Powder",
       "icon": "assets/item/ores/powder_stainless_steel.png",
@@ -8799,6 +9527,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,steel,dust_pure"
+    },
+    {
+      "name": "Steel Ingot",
+      "displayName": "Steel Ingot",
+      "icon": "assets/item/ores/ingot_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,steel,ingot"
     },
     {
       "name": "Steel Powder",
@@ -8897,6 +9633,14 @@
       "tags": "ore,strontium,dust_pure"
     },
     {
+      "name": "Strontium Ingot",
+      "displayName": "Strontium Ingot",
+      "icon": "assets/item/ores/ingot_strontium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,strontium,ingot"
+    },
+    {
       "name": "Strontium Powder",
       "displayName": "Strontium Powder",
       "icon": "assets/item/ores/powder_strontium.png",
@@ -8991,6 +9735,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,sulfur,dust_pure"
+    },
+    {
+      "name": "Sulfur Ingot",
+      "displayName": "Sulfur Ingot",
+      "icon": "assets/item/ores/ingot_sulfur.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,sulfur,ingot"
     },
     {
       "name": "Sulfur Powder",
@@ -9089,6 +9841,14 @@
       "tags": "ore,superheated_steel,dust_pure"
     },
     {
+      "name": "Superheated Steel Ingot",
+      "displayName": "Superheated Steel Ingot",
+      "icon": "assets/item/ores/ingot_superheated_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,superheated_steel,ingot"
+    },
+    {
       "name": "Superheated Steel Powder",
       "displayName": "Superheated Steel Powder",
       "icon": "assets/item/ores/powder_superheated_steel.png",
@@ -9183,6 +9943,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,tantalum,dust_pure"
+    },
+    {
+      "name": "Tantalum Ingot",
+      "displayName": "Tantalum Ingot",
+      "icon": "assets/item/ores/ingot_tantalum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,tantalum,ingot"
     },
     {
       "name": "Tantalum Powder",
@@ -9281,6 +10049,14 @@
       "tags": "ore,tellurium,dust_pure"
     },
     {
+      "name": "Tellurium Ingot",
+      "displayName": "Tellurium Ingot",
+      "icon": "assets/item/ores/ingot_tellurium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,tellurium,ingot"
+    },
+    {
       "name": "Tellurium Powder",
       "displayName": "Tellurium Powder",
       "icon": "assets/item/ores/powder_tellurium.png",
@@ -9375,6 +10151,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,tennessine,dust_pure"
+    },
+    {
+      "name": "Tennessine Ingot",
+      "displayName": "Tennessine Ingot",
+      "icon": "assets/item/ores/ingot_tennessine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,tennessine,ingot"
     },
     {
       "name": "Tennessine Powder",
@@ -9473,6 +10257,14 @@
       "tags": "ore,thallium,dust_pure"
     },
     {
+      "name": "Thallium Ingot",
+      "displayName": "Thallium Ingot",
+      "icon": "assets/item/ores/ingot_thallium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thallium,ingot"
+    },
+    {
       "name": "Thallium Powder",
       "displayName": "Thallium Powder",
       "icon": "assets/item/ores/powder_thallium.png",
@@ -9567,6 +10359,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,thorium,dust_pure"
+    },
+    {
+      "name": "Thorium Ingot",
+      "displayName": "Thorium Ingot",
+      "icon": "assets/item/ores/ingot_thorium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thorium,ingot"
     },
     {
       "name": "Thorium Powder",
@@ -9665,6 +10465,14 @@
       "tags": "ore,tin,dust_pure"
     },
     {
+      "name": "Tin Ingot",
+      "displayName": "Tin Ingot",
+      "icon": "assets/item/ores/ingot_tin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,tin,ingot"
+    },
+    {
       "name": "Tin Powder",
       "displayName": "Tin Powder",
       "icon": "assets/item/ores/powder_tin.png",
@@ -9759,6 +10567,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,titanium,dust_pure"
+    },
+    {
+      "name": "Titanium Ingot",
+      "displayName": "Titanium Ingot",
+      "icon": "assets/item/ores/ingot_titanium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,titanium,ingot"
     },
     {
       "name": "Titanium Powder",
@@ -9857,6 +10673,14 @@
       "tags": "ore,titanium_nitride,dust_pure"
     },
     {
+      "name": "Titanium Nitride Ingot",
+      "displayName": "Titanium Nitride Ingot",
+      "icon": "assets/item/ores/ingot_titanium_nitride.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,titanium_nitride,ingot"
+    },
+    {
       "name": "Titanium Nitride Powder",
       "displayName": "Titanium Nitride Powder",
       "icon": "assets/item/ores/powder_titanium_nitride.png",
@@ -9951,6 +10775,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,tungsten,dust_pure"
+    },
+    {
+      "name": "Tungsten Ingot",
+      "displayName": "Tungsten Ingot",
+      "icon": "assets/item/ores/ingot_tungsten.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,tungsten,ingot"
     },
     {
       "name": "Tungsten Powder",
@@ -10049,6 +10881,14 @@
       "tags": "ore,tungsten_carbide,dust_pure"
     },
     {
+      "name": "Tungsten Carbide Ingot",
+      "displayName": "Tungsten Carbide Ingot",
+      "icon": "assets/item/ores/ingot_tungsten_carbide.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,tungsten_carbide,ingot"
+    },
+    {
       "name": "Tungsten Carbide Powder",
       "displayName": "Tungsten Carbide Powder",
       "icon": "assets/item/ores/powder_tungsten_carbide.png",
@@ -10143,6 +10983,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,uranium,dust_pure"
+    },
+    {
+      "name": "Uranium Ingot",
+      "displayName": "Uranium Ingot",
+      "icon": "assets/item/ores/ingot_uranium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,uranium,ingot"
     },
     {
       "name": "Uranium Powder",
@@ -10241,6 +11089,14 @@
       "tags": "ore,vanadium,dust_pure"
     },
     {
+      "name": "Vanadium Ingot",
+      "displayName": "Vanadium Ingot",
+      "icon": "assets/item/ores/ingot_vanadium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,vanadium,ingot"
+    },
+    {
       "name": "Vanadium Powder",
       "displayName": "Vanadium Powder",
       "icon": "assets/item/ores/powder_vanadium.png",
@@ -10335,6 +11191,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,vibranium,dust_pure"
+    },
+    {
+      "name": "Vibranium Ingot",
+      "displayName": "Vibranium Ingot",
+      "icon": "assets/item/ores/ingot_vibranium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,vibranium,ingot"
     },
     {
       "name": "Vibranium Powder",
@@ -10433,6 +11297,14 @@
       "tags": "ore,white_gold,dust_pure"
     },
     {
+      "name": "White Gold Ingot",
+      "displayName": "White Gold Ingot",
+      "icon": "assets/item/ores/ingot_white_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,white_gold,ingot"
+    },
+    {
       "name": "White Gold Powder",
       "displayName": "White Gold Powder",
       "icon": "assets/item/ores/powder_white_gold.png",
@@ -10527,6 +11399,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,woods_metal,dust_pure"
+    },
+    {
+      "name": "Woods Metal Ingot",
+      "displayName": "Woods Metal Ingot",
+      "icon": "assets/item/ores/ingot_woods_metal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,woods_metal,ingot"
     },
     {
       "name": "Woods Metal Powder",
@@ -10625,6 +11505,14 @@
       "tags": "ore,ytterbium,dust_pure"
     },
     {
+      "name": "Ytterbium Ingot",
+      "displayName": "Ytterbium Ingot",
+      "icon": "assets/item/ores/ingot_ytterbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ytterbium,ingot"
+    },
+    {
       "name": "Ytterbium Powder",
       "displayName": "Ytterbium Powder",
       "icon": "assets/item/ores/powder_ytterbium.png",
@@ -10719,6 +11607,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,zinc,dust_pure"
+    },
+    {
+      "name": "Zinc Ingot",
+      "displayName": "Zinc Ingot",
+      "icon": "assets/item/ores/ingot_zinc.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,zinc,ingot"
     },
     {
       "name": "Zinc Powder",
@@ -10817,6 +11713,14 @@
       "tags": "ore,zirconium,dust_pure"
     },
     {
+      "name": "Zirconium Ingot",
+      "displayName": "Zirconium Ingot",
+      "icon": "assets/item/ores/ingot_zirconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,zirconium,ingot"
+    },
+    {
       "name": "Zirconium Powder",
       "displayName": "Zirconium Powder",
       "icon": "assets/item/ores/powder_zirconium.png",
@@ -10911,6 +11815,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,iron,dust_pure"
+    },
+    {
+      "name": "Iron Ingot",
+      "displayName": "Iron Ingot",
+      "icon": "assets/item/ores/ingot_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,iron,ingot"
     },
     {
       "name": "Iron Powder",
@@ -11009,6 +11921,14 @@
       "tags": "ore,coal,dust_pure"
     },
     {
+      "name": "Coal Ingot",
+      "displayName": "Coal Ingot",
+      "icon": "assets/item/ores/ingot_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,coal,ingot"
+    },
+    {
       "name": "Coal Powder",
       "displayName": "Coal Powder",
       "icon": "assets/item/ores/powder_coal.png",
@@ -11103,6 +12023,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,wrought_iron,dust_pure"
+    },
+    {
+      "name": "Wrought Iron Ingot",
+      "displayName": "Wrought Iron Ingot",
+      "icon": "assets/item/ores/ingot_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,wrought_iron,ingot"
     },
     {
       "name": "Wrought Iron Powder",
@@ -11201,6 +12129,14 @@
       "tags": "ore,damascus_steel,dust_pure"
     },
     {
+      "name": "Damascus Steel Ingot",
+      "displayName": "Damascus Steel Ingot",
+      "icon": "assets/item/ores/ingot_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,damascus_steel,ingot"
+    },
+    {
       "name": "Damascus Steel Powder",
       "displayName": "Damascus Steel Powder",
       "icon": "assets/item/ores/powder_damascus_steel.png",
@@ -11295,6 +12231,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,orichalcum,dust_pure"
+    },
+    {
+      "name": "Orichalcum Ingot",
+      "displayName": "Orichalcum Ingot",
+      "icon": "assets/item/ores/ingot_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,orichalcum,ingot"
     },
     {
       "name": "Orichalcum Powder",
@@ -11393,6 +12337,14 @@
       "tags": "ore,praseodymium,dust_pure"
     },
     {
+      "name": "Praseodymium Ingot",
+      "displayName": "Praseodymium Ingot",
+      "icon": "assets/item/ores/ingot_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,praseodymium,ingot"
+    },
+    {
       "name": "Praseodymium Powder",
       "displayName": "Praseodymium Powder",
       "icon": "assets/item/ores/powder_praseodymium.png",
@@ -11487,6 +12439,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,promethium,dust_pure"
+    },
+    {
+      "name": "Promethium Ingot",
+      "displayName": "Promethium Ingot",
+      "icon": "assets/item/ores/ingot_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,promethium,ingot"
     },
     {
       "name": "Promethium Powder",
@@ -11585,6 +12545,14 @@
       "tags": "ore,europium,dust_pure"
     },
     {
+      "name": "Europium Ingot",
+      "displayName": "Europium Ingot",
+      "icon": "assets/item/ores/ingot_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,europium,ingot"
+    },
+    {
       "name": "Europium Powder",
       "displayName": "Europium Powder",
       "icon": "assets/item/ores/powder_europium.png",
@@ -11679,6 +12647,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,terbium,dust_pure"
+    },
+    {
+      "name": "Terbium Ingot",
+      "displayName": "Terbium Ingot",
+      "icon": "assets/item/ores/ingot_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,terbium,ingot"
     },
     {
       "name": "Terbium Powder",
@@ -11777,6 +12753,14 @@
       "tags": "ore,dysprosium,dust_pure"
     },
     {
+      "name": "Dysprosium Ingot",
+      "displayName": "Dysprosium Ingot",
+      "icon": "assets/item/ores/ingot_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dysprosium,ingot"
+    },
+    {
       "name": "Dysprosium Powder",
       "displayName": "Dysprosium Powder",
       "icon": "assets/item/ores/powder_dysprosium.png",
@@ -11871,6 +12855,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,holmium,dust_pure"
+    },
+    {
+      "name": "Holmium Ingot",
+      "displayName": "Holmium Ingot",
+      "icon": "assets/item/ores/ingot_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,holmium,ingot"
     },
     {
       "name": "Holmium Powder",
@@ -11969,6 +12961,14 @@
       "tags": "ore,erbium,dust_pure"
     },
     {
+      "name": "Erbium Ingot",
+      "displayName": "Erbium Ingot",
+      "icon": "assets/item/ores/ingot_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,erbium,ingot"
+    },
+    {
       "name": "Erbium Powder",
       "displayName": "Erbium Powder",
       "icon": "assets/item/ores/powder_erbium.png",
@@ -12063,6 +13063,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,thulium,dust_pure"
+    },
+    {
+      "name": "Thulium Ingot",
+      "displayName": "Thulium Ingot",
+      "icon": "assets/item/ores/ingot_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,thulium,ingot"
     },
     {
       "name": "Thulium Powder",
@@ -12161,6 +13169,14 @@
       "tags": "ore,protactinium,dust_pure"
     },
     {
+      "name": "Protactinium Ingot",
+      "displayName": "Protactinium Ingot",
+      "icon": "assets/item/ores/ingot_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,protactinium,ingot"
+    },
+    {
       "name": "Protactinium Powder",
       "displayName": "Protactinium Powder",
       "icon": "assets/item/ores/powder_protactinium.png",
@@ -12255,6 +13271,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,diamond,dust_pure"
+    },
+    {
+      "name": "Diamond Ingot",
+      "displayName": "Diamond Ingot",
+      "icon": "assets/item/ores/ingot_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,diamond,ingot"
     },
     {
       "name": "Diamond Powder",
@@ -12353,6 +13377,14 @@
       "tags": "ore,lapis,dust_pure"
     },
     {
+      "name": "Lapis Ingot",
+      "displayName": "Lapis Ingot",
+      "icon": "assets/item/ores/ingot_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,lapis,ingot"
+    },
+    {
       "name": "Lapis Powder",
       "displayName": "Lapis Powder",
       "icon": "assets/item/ores/powder_lapis.png",
@@ -12447,6 +13479,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,emerald,dust_pure"
+    },
+    {
+      "name": "Emerald Ingot",
+      "displayName": "Emerald Ingot",
+      "icon": "assets/item/ores/ingot_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,emerald,ingot"
     },
     {
       "name": "Emerald Powder",
@@ -12545,6 +13585,14 @@
       "tags": "ore,obsidian,dust_pure"
     },
     {
+      "name": "Obsidian Ingot",
+      "displayName": "Obsidian Ingot",
+      "icon": "assets/item/ores/ingot_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,obsidian,ingot"
+    },
+    {
       "name": "Obsidian Powder",
       "displayName": "Obsidian Powder",
       "icon": "assets/item/ores/powder_obsidian.png",
@@ -12639,6 +13687,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,amethyst,dust_pure"
+    },
+    {
+      "name": "Amethyst Ingot",
+      "displayName": "Amethyst Ingot",
+      "icon": "assets/item/ores/ingot_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,amethyst,ingot"
     },
     {
       "name": "Amethyst Powder",
@@ -12737,6 +13793,14 @@
       "tags": "ore,quartz,dust_pure"
     },
     {
+      "name": "Quartz Ingot",
+      "displayName": "Quartz Ingot",
+      "icon": "assets/item/ores/ingot_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,quartz,ingot"
+    },
+    {
       "name": "Quartz Powder",
       "displayName": "Quartz Powder",
       "icon": "assets/item/ores/powder_quartz.png",
@@ -12831,6 +13895,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,redstone,dust_pure"
+    },
+    {
+      "name": "Redstone Ingot",
+      "displayName": "Redstone Ingot",
+      "icon": "assets/item/ores/ingot_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,redstone,ingot"
     },
     {
       "name": "Redstone Powder",
