@@ -11,7 +11,7 @@
 #define EF_IN_SLOT 0
 #define EF_OUT_SLOT 1
 #define EF_SLOT_COUNT 2
-#define EF_BUFFER_CAP 2048u
+
 
 static void ElectricFurnaceEdit(MachineContext *ctx, void *ud) {
   (void)ud;
@@ -82,7 +82,7 @@ REGISTER_MACHINE(electric_furnace, "Electric Furnace",
                     [EF_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
                   },
                   .energyStorageCount = 1,
-                  .energyStorages = {{.capacity = EF_BUFFER_CAP, .maxReceive = 8, .maxExtract = 0, .input = true, .output = false, .sides = BLOCK_SIDE_ALL}},
+                  .energyStorages = {{.capacity = 0, .maxReceive = 8, .maxExtract = 0, .input = true, .output = false, .sides = BLOCK_SIDE_ALL}},
                   .buildGuiSlots = ElectricFurnaceBuildGuiSlots, .tickFn = ElectricFurnaceTick),
                  (.name = "Electric Furnace",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",

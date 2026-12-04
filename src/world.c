@@ -2697,6 +2697,10 @@ void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
       uint32_t cap = 0, mr = 0, me = 0;
       if (m && e < m->energyStorageCount) {
         cap = m->energyStorages[e].capacity; mr = m->energyStorages[e].maxReceive; me = m->energyStorages[e].maxExtract;
+        if (cap == 0) {
+          uint64_t autoCap = VoltageTier_EuPerTick((VoltageTier)m->voltageTier) * 32ull;
+          cap = (autoCap > UINT32_MAX) ? UINT32_MAX : (uint32_t)autoCap;
+        }
       } else if (e < bt->energyPortCount) {
         cap = bt->energyPorts[e].capacity; mr = bt->energyPorts[e].maxReceive; me = bt->energyPorts[e].maxExtract;
       }

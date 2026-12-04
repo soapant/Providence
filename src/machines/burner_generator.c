@@ -11,7 +11,6 @@
 #define BURN_FUEL_SLOT 0
 #define BURN_SLOT_COUNT 1
 #define BURN_FUEL_TAG "fuel"
-#define BURN_BUFFER_CAP 2000u
 #define BURN_GEN_EU_PER_TICK 2u
 #define BURN_BURN_TICKS 200u
 
@@ -71,7 +70,7 @@ REGISTER_MACHINE(burner_generator, "Burner Generator",
                     [BURN_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX, .acceptTag = BURN_FUEL_TAG},
                   },
                   .energyStorageCount = 1,
-                  .energyStorages = {{.capacity = BURN_BUFFER_CAP, .maxReceive = 0, .maxExtract = 8, .input = false, .output = true, .sides = BLOCK_SIDE_ALL}},
+                  .energyStorages = {{.capacity = 0, .maxReceive = 0, .maxExtract = 8, .input = false, .output = true, .sides = BLOCK_SIDE_ALL}},
                   .buildGuiSlots = BurnerBuildGuiSlots, .tickFn = BurnerGenTickFn),
                  (.name = "Burner Generator",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
