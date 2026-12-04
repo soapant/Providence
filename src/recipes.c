@@ -7,6 +7,7 @@
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
+#include "energy_tier.h"
 
 static Recipe recipes[MAX_RECIPES];
 static int recipeCount;
@@ -62,6 +63,66 @@ static bool SlotFromJson(const Json *j, ItemStack *out, const char *path,
   return true;
 }
 
+static bool RecipeEnergyFromJson(const Json *j, Recipe *r, const char *path,
+                                 int recipeIndex) {
+  r->energyType = RECIPE_ENERGY_NONE;
+  r->euPerTick = 0;
+  r->minTier = 0;
+  const Json *e = Json_Get(j, "energy");
+  if (e == NULL || Json_IsNull(e)) return true;
+  if (Json_Type(e) != JSON_OBJECT) {
+    TraceLog(LOG_WARNING, "[recipes] %s[%d].energy must be object", path, recipeIndex);
+    return false;
+  }
+  const char *type = Json_Str(Json_Get(e, "type"));
+  if (type == NULL || strcasecmp(type, "eu") == 0) {
+    r->energyType = RECIPE_ENERGY_EU;
+  } else if (strcasecmp(type, "none") == 0) {
+    r->energyType = RECIPE_ENERGY_NONE;
+  } else {
+    TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.type unknown '%s'", path, recipeIndex, type);
+    return false;
+  }
+  double eu = Json_Num(Json_Get(e, "euPerTick"), 0);
+  if (r->energyType == RECIPE_ENERGY_EU) {
+    if (eu <= 0 || eu > 4294967295.0) {
+      TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.euPerTick invalid", path, recipeIndex);
+      return false;
+    }
+    r->euPerTick = (uint32_t)eu;
+  } else {
+    r->euPerTick = (eu > 0 && eu <= 4294967295.0) ? (uint32_t)eu : 0;
+  }
+  const Json *mt = Json_Get(e, "minTier");
+  if (mt && !Json_IsNull(mt)) {
+    if (Json_Type(mt) == JSON_STRING) {
+      const VoltageTierDef *def = VoltageTier_Find(Json_Str(mt));
+      if (!def) {
+        TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier unknown '%s'", path, recipeIndex, Json_Str(mt));
+        return false;
+      }
+      r->minTier = (uint8_t)def->tier;
+    } else if (Json_Type(mt) == JSON_NUM) {
+      int t = (int)Json_Num(mt, -1);
+      if (t < 0 || t >= VOLT_COUNT) {
+        TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier invalid", path, recipeIndex);
+        return false;
+      }
+      r->minTier = (uint8_t)t;
+    } else {
+      TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier invalid", path, recipeIndex);
+      return false;
+    }
+  } else {
+    r->minTier = 0;
+  }
+  if (r->energyType == RECIPE_ENERGY_NONE) {
+    r->euPerTick = 0;
+    r->minTier = 0;
+  }
+  return true;
+}
+
 void Recipes_LoadFile(const char *path) {
   recipeCount = 0;
   memset(recipes, 0, sizeof(recipes));
@@ -92,6 +153,9 @@ void Recipes_LoadFile(const char *path) {
     }
     r.shaped = Json_Bool(Json_Get(j, "shaped"), false);
     r.time = (unsigned int)Json_Num(Json_Get(j, "time"), 0);
+    if (!RecipeEnergyFromJson(j, &r, path, i)) {
+      ok = false;
+    }
     const Json *inputs = Json_Get(j, "inputs");
     if (inputs == NULL)
       inputs = Json_Get(j, "reqs");

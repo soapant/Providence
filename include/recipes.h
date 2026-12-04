@@ -19,12 +19,20 @@ struct GuiLayout;
 #define RECIPE_MACHINE_CRAFTING_TABLE "crafting_table"
 #define RECIPE_MACHINE_FURNACE "furnace"
 
+typedef enum RecipeEnergyType {
+  RECIPE_ENERGY_NONE = 0,
+  RECIPE_ENERGY_EU = 1,
+} RecipeEnergyType;
+
 typedef struct {
   char machine[RECIPE_MACHINE_NAME_MAX];
   bool shaped;
   ItemStack inputs[RECIPE_MAX_INPUTS];
   ItemStack outputs[RECIPE_MAX_OUTPUTS];
   unsigned int time;
+  RecipeEnergyType energyType;
+  uint32_t euPerTick;
+  uint8_t minTier;
 } Recipe;
 
 #define MAX_MACHINES 128
