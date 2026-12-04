@@ -119,6 +119,16 @@ typedef struct PendingEnergyState {
   BlockEnergyStorage energy[BLOCK_ENERGY_STORAGES_MAX];
 } PendingEnergyState;
 
+typedef struct PendingBlockState {
+  int32_t x, y, z;
+  int32_t progress;
+  int32_t slotCount;
+  ItemStack *slots;
+  int32_t kvCount;
+  BlockKV kv[BLOCK_KV_MAX];
+  int32_t schemaVersion;
+} PendingBlockState;
+
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
 
@@ -159,6 +169,9 @@ typedef struct World {
   PendingEnergyState *pendingEnergy;
   int pendingEnergyCount;
   int pendingEnergyCap;
+  PendingBlockState *pendingBlockStates;
+  int pendingBlockStateCount;
+  int pendingBlockStateCap;
 } World;
 
 void World_Init(World *world);

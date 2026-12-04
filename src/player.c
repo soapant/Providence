@@ -163,6 +163,8 @@ void Player_SetPose(Player *player, Vector3 position, float yaw, float pitch) {
   player->pitch = pitch;
   player->velocity = (Vector3){0};
   player->onGround = false;
+  player->crouching = false;
+  player->eyeHeight = EYE_HEIGHT;
 
   Vector3 direction = {
       cosf(DEG2RAD * player->pitch) * cosf(DEG2RAD * player->yaw),

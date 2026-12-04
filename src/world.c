@@ -560,6 +560,33 @@ static void World_ApplyPendingEnergy(World *world) {
   if (remain == 0) { free(world->pendingEnergy); world->pendingEnergy=NULL; world->pendingEnergyCap=0; }
 }
 
+static void World_ApplyPendingBlockStates(World *world) {
+  if (!world->pendingBlockStates || world->pendingBlockStateCount <= 0) return;
+  int remain = 0;
+  for (int i=0;i<world->pendingBlockStateCount;i++) {
+    PendingBlockState *ps = &world->pendingBlockStates[i];
+    BlockState *st = World_EnsureBlockState(world, ps->x,ps->y,ps->z);
+    if (st) {
+      st->progress = ps->progress;
+      for (int s=0;s<ps->slotCount;s++) BlockState_AddSlot(st, ps->slots[s].id, ps->slots[s].count);
+      int kc = ps->kvCount < BLOCK_KV_MAX ? ps->kvCount : BLOCK_KV_MAX;
+      st->kvCount = kc;
+      for (int k=0;k<kc;k++) st->kv[k] = ps->kv[k];
+      BlockId loadId = (BlockId)World_GetBlock(world, ps->x,ps->y,ps->z);
+      BlockType *loadBt = Block_GetType(loadId);
+      if (loadBt && loadBt->onLoad) loadBt->onLoad(world, ps->x,ps->y,ps->z, loadId, st, ps->schemaVersion);
+      World_MarkDirty(world, ps->x,ps->y,ps->z);
+      free(ps->slots);
+      ps->slots = NULL;
+    } else {
+      if (remain != i) world->pendingBlockStates[remain] = *ps;
+      remain++;
+    }
+  }
+  world->pendingBlockStateCount = remain;
+  if (remain == 0) { free(world->pendingBlockStates); world->pendingBlockStates=NULL; world->pendingBlockStateCap=0; }
+}
+
 static void World_InitSaveSections(void) {
   gSaveSectionCount = 0;
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_FLUIDS, SaveWriteBlockFluids, SaveReadBlockFluids, NULL);
@@ -1176,6 +1203,23 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
       if (loadBt->onLoad != NULL)
         loadBt->onLoad(world, states[i].x, states[i].y, states[i].z, loadId, st,
                        states[i].schemaVersion);
+      World_MarkDirty(world, states[i].x, states[i].y, states[i].z);
+    } else {
+      if (world->pendingBlockStateCount == world->pendingBlockStateCap) {
+        int nc = world->pendingBlockStateCap == 0 ? 16 : world->pendingBlockStateCap * 2;
+        PendingBlockState *np = realloc(world->pendingBlockStates, (size_t)nc * sizeof(PendingBlockState));
+        if (np) { world->pendingBlockStates = np; world->pendingBlockStateCap = nc; }
+      }
+      if (world->pendingBlockStateCount < world->pendingBlockStateCap) {
+        PendingBlockState *ps = &world->pendingBlockStates[world->pendingBlockStateCount++];
+        memset(ps, 0, sizeof(*ps));
+        ps->x=states[i].x; ps->y=states[i].y; ps->z=states[i].z;
+        ps->progress=states[i].progress; ps->slotCount=states[i].slotCount; ps->slots=states[i].slots; ps->kvCount=states[i].kvCount; ps->schemaVersion=states[i].schemaVersion;
+        int kc = ps->kvCount < BLOCK_KV_MAX ? ps->kvCount : BLOCK_KV_MAX;
+        for (int k=0;k<kc;k++) ps->kv[k]=states[i].kv[k];
+        states[i].slots = NULL;
+        continue;
+      }
     }
     free(states[i].slots);
   }
@@ -1191,6 +1235,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   }
   World_ApplyPendingFluids(world);
   World_ApplyPendingEnergy(world);
+  World_ApplyPendingBlockStates(world);
   for (int i=0;i<world->capacity;i++) {
     Chunk *c = world->table[i];
     if (!c) continue;
@@ -1631,7 +1676,7 @@ static void TerrainJob(World *world, int cx, int cz) {
     }
   }
   WORLD_UNLOCK(world);
-  if (target != NULL) { World_ApplyPendingFluids(world); World_ApplyPendingEnergy(world); }
+  if (target != NULL) { World_ApplyPendingFluids(world); World_ApplyPendingEnergy(world); World_ApplyPendingBlockStates(world); }
   free(tmp);
 }
 
@@ -3160,6 +3205,7 @@ void World_Update(World *world, Vector3 playerPos) {
   DrainCompleted(world, 3);
   World_ApplyPendingFluids(world);
   World_ApplyPendingEnergy(world);
+  World_ApplyPendingBlockStates(world);
   World_AdvanceTicks(world, GetFrameTime());
 }
 
@@ -3332,6 +3378,8 @@ void World_Unload(World *world) {
     }
     free(c);
   }
+  for (int i=0;i<world->pendingBlockStateCount;i++) free(world->pendingBlockStates[i].slots);
+  free(world->pendingBlockStates);
   free(world->table);
   free(world->drawList);
   free(world->edits);
