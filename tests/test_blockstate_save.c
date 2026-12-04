@@ -24,7 +24,7 @@ int main(void) {
   BlockState *st = World_EnsureBlockState(&w, x, y, z);
   BlockState_EnsureSlots(st, 3);
   st->slots[0] = (ItemStack){Item_FromName("Cobblestone"), 5};
-  st->slots[1] = (ItemStack){Item_FromName("Coal"), 2};
+  st->slots[1] = (ItemStack){Item_FromName("Stick"), 2};
   st->progress = 7;
   BlockState_SetInt(st, "facing", 2);
 
@@ -52,7 +52,7 @@ int main(void) {
   assert(st2 && st2->slotCount >= 3);
   assert(st2->slots[0].id == Item_FromName("Cobblestone") &&
          st2->slots[0].count == 5);
-  assert(st2->slots[1].id == Item_FromName("Coal") && st2->slots[1].count == 2);
+  assert(st2->slots[1].id == Item_FromName("Stick") && st2->slots[1].count == 2);
   assert(st2->progress == 7);
   assert(BlockState_GetInt(st2, "facing", -1) == 2);
   unlink("/tmp/pvbs.save");

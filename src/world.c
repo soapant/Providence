@@ -1628,19 +1628,6 @@ static void GenerateTerrainInto(Chunk *chunk) {
         else
           id = Block_FromName("Stone");
 
-        if (id == Block_FromName("Stone")) {
-          if (Hash01(gx + 404, y + 404, gz) < 0.004f)
-            id = Block_FromName("Diamond Ore");
-          else if (Hash01(gx, y + 202, gz) < 0.008f)
-            id = Block_FromName("Gold Ore");
-          else if (Hash01(gx, y + 202, gz + 303) < 0.015f)
-            id = Block_FromName("Iron Ore");
-          else if (Hash01(gx + 101, y, gz) < 0.020f)
-            id = Block_FromName("Coal Ore");
-          else if (Hash01(gx + 505, y, gz + 505) < 0.012f)
-            id = Block_FromName("Redstone Ore");
-        }
-
         chunk->blocks[x][y - WORLD_HEIGHT_BASE][z] = id;
       }
     }

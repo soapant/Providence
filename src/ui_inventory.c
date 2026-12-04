@@ -328,10 +328,13 @@ void UiInventory_Update(GameState *game) {
     int maxPage = right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
     Rectangle leftArrow = {(float)(right.panelX + 8), (float)(right.panelY + 4), 24, 20};
     Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32), (float)(right.panelY + 4), 24, 20};
-    if (CheckCollisionPointRec(m, leftArrow)) game->gui.itemListScroll--;
-    else if (CheckCollisionPointRec(m, rightArrow)) game->gui.itemListScroll++;
-    if (game->gui.itemListScroll < 0) game->gui.itemListScroll = 0;
-    if (game->gui.itemListScroll > maxPage) game->gui.itemListScroll = maxPage;
+    if (CheckCollisionPointRec(m, leftArrow)) {
+      game->gui.itemListScroll--;
+      if (game->gui.itemListScroll < 0) game->gui.itemListScroll = maxPage;
+    } else if (CheckCollisionPointRec(m, rightArrow)) {
+      game->gui.itemListScroll++;
+      if (game->gui.itemListScroll > maxPage) game->gui.itemListScroll = 0;
+    }
   }
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
     game->guiSearchActive =
@@ -541,8 +544,8 @@ void UiInventory_Draw(GameState *game) {
     Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32), (float)(right.panelY + 4), 24, 20};
     Color lc = CheckCollisionPointRec(GetMousePosition(), leftArrow) ? YELLOW : WHITE;
     Color rc = CheckCollisionPointRec(GetMousePosition(), rightArrow) ? YELLOW : WHITE;
-    DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x+4, leftArrow.y}, Ui_Scale(20), 0, page>0?lc:GRAY);
-    DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x+4, rightArrow.y}, Ui_Scale(20), 0, page<maxPage?rc:GRAY);
+    DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x+4, leftArrow.y}, Ui_Scale(34), 0, maxPage>0?lc:GRAY);
+    DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x+4, rightArrow.y}, Ui_Scale(34), 0, maxPage>0?rc:GRAY);
     const char *pt = TextFormat("%d/%d", page+1, maxPage+1);
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(18), 0);
     DrawTextEx(Ui_Font(), pt, (Vector2){right.panelX + (right.panelW-ts.x)/2, right.panelY + 5}, Ui_Scale(18), 0, WHITE);
