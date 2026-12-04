@@ -362,8 +362,9 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 8
+#define SAVE_VERSION 9
 #define SAVE_SECTION_BLOCK_FLUIDS 1
+#define SAVE_SECTION_BLOCK_ENERGY 2
 
 typedef struct SaveSectionDef {
   uint32_t type;
@@ -453,6 +454,76 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data, uint32_
   return true;
 }
 
+static bool SaveWriteBlockEnergy(World *world, uint32_t *type, uint32_t *len, unsigned char **data, void *ud) {
+  (void)ud;
+  *type = SAVE_SECTION_BLOCK_ENERGY; *len = 0; *data = NULL;
+  uint32_t esc = 0;
+  size_t perChunk = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+  for (int i=0;i<world->capacity;i++) {
+    Chunk *c=world->table[i]; if (!c || !c->states) continue;
+    for (size_t k=0;k<perChunk;k++) if (c->states[k] && c->states[k]->energyCount>0) esc++;
+  }
+  if (esc == 0) return true;
+  uint32_t slen = 4 + esc * (4+4+4+4 + (uint32_t)BLOCK_ENERGY_STORAGES_MAX*(4+4+4+4));
+  unsigned char *buf = (unsigned char*)malloc(slen);
+  if (!buf) return false;
+  unsigned char *p=buf;
+  memcpy(p,&esc,4); p+=4;
+  for (int i=0;i<world->capacity;i++) {
+    Chunk *c=world->table[i]; if (!c || !c->states) continue;
+    for (size_t k=0;k<perChunk;k++) {
+      BlockState *st=c->states[k];
+      if (!st || st->energyCount<=0) continue;
+      int lx=(int)(k/((size_t)WORLD_HEIGHT*CHUNK_SIZE));
+      int ly=(int)((k/CHUNK_SIZE)%WORLD_HEIGHT);
+      int lz=(int)(k%CHUNK_SIZE);
+      int32_t x=c->chunkX*CHUNK_SIZE+lx, y=ly+WORLD_HEIGHT_BASE, z=c->chunkZ*CHUNK_SIZE+lz, ec=st->energyCount;
+      memcpy(p,&x,4);p+=4; memcpy(p,&y,4);p+=4; memcpy(p,&z,4);p+=4; memcpy(p,&ec,4);p+=4;
+      for (int t=0;t<BLOCK_ENERGY_STORAGES_MAX;t++) {
+        uint32_t amt=st->energy[t].amount, cap=st->energy[t].capacity, mr=st->energy[t].maxReceive, me=st->energy[t].maxExtract;
+        memcpy(p,&amt,4);p+=4; memcpy(p,&cap,4);p+=4; memcpy(p,&mr,4);p+=4; memcpy(p,&me,4);p+=4;
+      }
+    }
+  }
+  *data=buf; *len=slen; return true;
+}
+
+static bool SaveReadBlockEnergy(World *world, const unsigned char *data, uint32_t len, void *ud) {
+  (void)ud;
+  if (len < 4) return false;
+  const unsigned char *sp=data,*se=data+len;
+  uint32_t esc=0; memcpy(&esc,sp,4); sp+=4;
+  for (uint32_t ei=0; ei<esc; ei++) {
+    if ((size_t)(se-sp) < 16 + (size_t)BLOCK_ENERGY_STORAGES_MAX*16) return false;
+    int32_t x,y,z,ec; memcpy(&x,sp,4);sp+=4; memcpy(&y,sp,4);sp+=4; memcpy(&z,sp,4);sp+=4; memcpy(&ec,sp,4);sp+=4;
+    BlockState *st = World_EnsureBlockState(world,x,y,z);
+    if (st) {
+      st->energyCount = ec < BLOCK_ENERGY_STORAGES_MAX ? ec : BLOCK_ENERGY_STORAGES_MAX;
+      for (int t=0;t<BLOCK_ENERGY_STORAGES_MAX;t++) {
+        memcpy(&st->energy[t].amount,sp,4);sp+=4; memcpy(&st->energy[t].capacity,sp,4);sp+=4;
+        memcpy(&st->energy[t].maxReceive,sp,4);sp+=4; memcpy(&st->energy[t].maxExtract,sp,4);sp+=4;
+      }
+    } else {
+      if (world->pendingEnergyCount == world->pendingEnergyCap) {
+        int nc = world->pendingEnergyCap==0 ? 16 : world->pendingEnergyCap*2;
+        PendingEnergyState *np = realloc(world->pendingEnergy, (size_t)nc*sizeof(PendingEnergyState));
+        if (np) { world->pendingEnergy=np; world->pendingEnergyCap=nc; }
+      }
+      if (world->pendingEnergyCount < world->pendingEnergyCap) {
+        PendingEnergyState *ps = &world->pendingEnergy[world->pendingEnergyCount++];
+        ps->x=x; ps->y=y; ps->z=z; ps->energyCount=(int16_t)(ec < BLOCK_ENERGY_STORAGES_MAX ? ec : BLOCK_ENERGY_STORAGES_MAX);
+        for (int t=0;t<BLOCK_ENERGY_STORAGES_MAX;t++) {
+          memcpy(&ps->energy[t].amount,sp,4);sp+=4; memcpy(&ps->energy[t].capacity,sp,4);sp+=4;
+          memcpy(&ps->energy[t].maxReceive,sp,4);sp+=4; memcpy(&ps->energy[t].maxExtract,sp,4);sp+=4;
+        }
+      } else {
+        sp += (size_t)BLOCK_ENERGY_STORAGES_MAX*16;
+      }
+    }
+  }
+  return true;
+}
+
 static void World_ApplyPendingFluids(World *world) {
   if (!world->pendingFluids || world->pendingFluidCount <= 0) return;
   int remain = 0;
@@ -471,9 +542,28 @@ static void World_ApplyPendingFluids(World *world) {
   if (remain == 0) { free(world->pendingFluids); world->pendingFluids=NULL; world->pendingFluidCap=0; }
 }
 
+static void World_ApplyPendingEnergy(World *world) {
+  if (!world->pendingEnergy || world->pendingEnergyCount <= 0) return;
+  int remain = 0;
+  for (int i=0;i<world->pendingEnergyCount;i++) {
+    PendingEnergyState *ps = &world->pendingEnergy[i];
+    BlockState *st = World_EnsureBlockState(world, ps->x,ps->y,ps->z);
+    if (st) {
+      st->energyCount = ps->energyCount;
+      for (int t=0;t<BLOCK_ENERGY_STORAGES_MAX;t++) st->energy[t] = ps->energy[t];
+    } else {
+      if (remain != i) world->pendingEnergy[remain] = *ps;
+      remain++;
+    }
+  }
+  world->pendingEnergyCount = remain;
+  if (remain == 0) { free(world->pendingEnergy); world->pendingEnergy=NULL; world->pendingEnergyCap=0; }
+}
+
 static void World_InitSaveSections(void) {
   gSaveSectionCount = 0;
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_FLUIDS, SaveWriteBlockFluids, SaveReadBlockFluids, NULL);
+  World_RegisterSaveSection(SAVE_SECTION_BLOCK_ENERGY, SaveWriteBlockEnergy, SaveReadBlockEnergy, NULL);
 }
 
 bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write, WorldSaveSectionReadFn read, void *ud) {
@@ -790,7 +880,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
     memcpy(&editCount, p, 4);
     p += 4;
   }
-  ok = ok && version >= 1 && version <= 8;
+  ok = ok && version >= 1 && version <= 9;
   if (version <= 4)
     ok = ok && (size_t)(end - p) >=
                    (size_t)editCount * SAVE_RECORD_SIZE_V4 + SAVE_PLAYER_SIZE;
@@ -1100,6 +1190,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
     if (sd && sd->read) sd->read(world, pendingData[si], pendingLens[si], sd->ud);
   }
   World_ApplyPendingFluids(world);
+  World_ApplyPendingEnergy(world);
   for (int i=0;i<world->capacity;i++) {
     Chunk *c = world->table[i];
     if (!c) continue;
@@ -1540,7 +1631,7 @@ static void TerrainJob(World *world, int cx, int cz) {
     }
   }
   WORLD_UNLOCK(world);
-  if (target != NULL) World_ApplyPendingFluids(world);
+  if (target != NULL) { World_ApplyPendingFluids(world); World_ApplyPendingEnergy(world); }
   free(tmp);
 }
 
@@ -3061,6 +3152,7 @@ void World_Update(World *world, Vector3 playerPos) {
 
   DrainCompleted(world, 3);
   World_ApplyPendingFluids(world);
+  World_ApplyPendingEnergy(world);
   World_AdvanceTicks(world, GetFrameTime());
 }
 
@@ -3240,6 +3332,7 @@ void World_Unload(World *world) {
   free(world->tickSet);
   free(world->tickSetOcc);
   free(world->pendingFluids);
+  free(world->pendingEnergy);
   WORLD_UNLOCK(world);
 
   PlatformMutexDestroy(&stream->mutex);

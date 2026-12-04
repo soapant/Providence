@@ -113,6 +113,12 @@ typedef struct PendingFluidState {
   BlockFluidTank fluids[BLOCK_FLUID_TANKS_MAX];
 } PendingFluidState;
 
+typedef struct PendingEnergyState {
+  int32_t x, y, z;
+  int16_t energyCount;
+  BlockEnergyStorage energy[BLOCK_ENERGY_STORAGES_MAX];
+} PendingEnergyState;
+
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
 
@@ -150,6 +156,9 @@ typedef struct World {
   PendingFluidState *pendingFluids;
   int pendingFluidCount;
   int pendingFluidCap;
+  PendingEnergyState *pendingEnergy;
+  int pendingEnergyCount;
+  int pendingEnergyCap;
 } World;
 
 void World_Init(World *world);
