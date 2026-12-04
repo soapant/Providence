@@ -533,9 +533,9 @@ static void DrawTargetInfo(GameState *game) {
       snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%u", (it&&it->name)?it->name:"item", st->slots[i].count);
     }
     for (int i = 0; i < st->energyCount && lineCount < 16; i++) {
-      uint32_t a = st->energy[i].amount, c = st->energy[i].capacity;
+      uint64_t a = st->energy[i].amount, c = st->energy[i].capacity;
       if (c == 0 && a == 0) continue;
-      snprintf(lines[lineCount++], sizeof(lines[0]), "EU: %u/%u", a, c);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "EU: %llu/%llu", (unsigned long long)a, (unsigned long long)c);
     }
     for (int i = 0; i < st->fluidCount && lineCount < 16; i++) {
       FluidStack fs = {st->fluids[i].id, st->fluids[i].amount};

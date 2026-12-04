@@ -90,9 +90,9 @@ typedef struct {
 
 typedef struct {
   int storage;
-  uint32_t capacity;
-  uint32_t maxReceive;
-  uint32_t maxExtract;
+  uint64_t capacity;
+  uint64_t maxReceive;
+  uint64_t maxExtract;
   bool canReceive;
   bool canExtract;
   uint8_t sides;

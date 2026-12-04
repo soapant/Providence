@@ -49,7 +49,7 @@ int main(void) {
 
   /* run generator to produce energy */
   for(int i=0;i<120;i++) World_Tick(&w);
-  uint32_t ga=0,gc=0;
+  uint64_t ga=0,gc=0;
   assert(World_BlockStateGetEnergy(&w,gx,gy,gz,0,&ga,&gc));
   assert(ga > 0);
   assert(gc == (uint32_t)VoltageTier_EuPerTick(VOLT_ULV) * 32u);

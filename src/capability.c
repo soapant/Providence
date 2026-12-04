@@ -75,24 +75,24 @@ bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack) {
 
 int EnergyCap_StorageCount(const EnergyCapability *cap) { return cap ? cap->storageCount : 0; }
 bool EnergyCap_Ensure(const EnergyCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureEnergy(cap->world, cap->x,cap->y,cap->z,count); }
-bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint32_t *amount, uint32_t *capacity) {
+bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount, uint64_t *capacity) {
   if (amount) *amount = 0;
   if (capacity) *capacity = 0;
   return cap && cap->world && World_BlockStateGetEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount,capacity);
 }
-uint32_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint32_t amount) {
+uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint64_t amount) {
   return cap && cap->world ? World_BlockStateAddEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount) : 0;
 }
-uint32_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint32_t amount) {
+uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint64_t amount) {
   return cap && cap->world ? World_BlockStateRemoveEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount) : 0;
 }
-bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity) {
+bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity) {
   return cap && cap->world && World_BlockStateSetEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount,capacity);
 }
-bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity, uint32_t maxReceive, uint32_t maxExtract) {
+bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity, uint64_t maxReceive, uint64_t maxExtract) {
   return cap && cap->world && World_BlockStateSetEnergyEx(cap->world, cap->x,cap->y,cap->z,storage,amount,capacity,maxReceive,maxExtract);
 }
-uint32_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint32_t amount) {
+uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount) {
   if (!src || !dst || !src->world || src->world != dst->world) return 0;
   return World_BlockStateTransferEnergy(src->world, src->x,src->y,src->z,srcStorage, dst->x,dst->y,dst->z,dstStorage, amount);
 }
@@ -145,7 +145,7 @@ static bool EnergyCanExtract(const BlockType *bt, const MachineDef *m, int stora
   return false;
 }
 
-uint32_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint32_t amount, BlockDir srcSide, BlockDir dstSide) {
+uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount, BlockDir srcSide, BlockDir dstSide) {
   if (!src || !dst || !src->world || src->world != dst->world) return 0;
   if (amount == 0) return 0;
   if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 || dstSide >= BLOCK_DIR_COUNT) return 0;

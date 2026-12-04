@@ -55,10 +55,10 @@ bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack);
 
 int EnergyCap_StorageCount(const EnergyCapability *cap);
 bool EnergyCap_Ensure(const EnergyCapability *cap, int count);
-bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint32_t *amount, uint32_t *capacity);
-uint32_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint32_t amount);
-uint32_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint32_t amount);
-bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity);
-bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity, uint32_t maxReceive, uint32_t maxExtract);
-uint32_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint32_t amount);
-uint32_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint32_t amount, BlockDir srcSide, BlockDir dstSide);
+bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount, uint64_t *capacity);
+uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint64_t amount);
+uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint64_t amount);
+bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity);
+bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity, uint64_t maxReceive, uint64_t maxExtract);
+uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount);
+uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount, BlockDir srcSide, BlockDir dstSide);

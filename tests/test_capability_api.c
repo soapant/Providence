@@ -53,7 +53,7 @@ int main(void) {
   assert(World_BlockStateSetEnergyEx(&w,ex,ey,ez,0,100,1000,30,50));
   assert(World_BlockStateSetEnergyEx(&w,ex+1,ey,ez,0,0,1000,40,60));
   assert(World_BlockStateAddEnergy(&w,ex+1,ey,ez,0,200)==40);
-  uint32_t ea=0,ecap=0;
+  uint64_t ea=0,ecap=0;
   assert(World_BlockStateGetEnergy(&w,ex+1,ey,ez,0,&ea,&ecap) && ea==40 && ecap==1000);
   assert(World_BlockStateRemoveEnergy(&w,ex,ey,ez,0,100)==50);
   assert(World_BlockStateGetEnergy(&w,ex,ey,ez,0,&ea,&ecap) && ea==50);

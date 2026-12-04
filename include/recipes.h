@@ -65,9 +65,9 @@ typedef struct MachineFluidTankDef {
 } MachineFluidTankDef;
 
 typedef struct MachineEnergyStorageDef {
-  uint32_t capacity;
-  uint32_t maxReceive;
-  uint32_t maxExtract;
+  uint64_t capacity;
+  uint64_t maxReceive;
+  uint64_t maxExtract;
   bool input;
   bool output;
   uint8_t sides;
@@ -234,7 +234,7 @@ static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, cons
     uint32_t fullTime = VoltageTier_OcMinTicks(baseTime, steps);
     if (euPerTick64 == 0) euPerTick64 = r->euPerTick;
     if (euPerTick64 > UINT32_MAX) euPerTick64 = UINT32_MAX;
-    uint32_t euPerTick = (uint32_t)euPerTick64;
+    uint64_t euPerTick = euPerTick64;
     if (e->amount < euPerTick) return false;
     e->amount -= euPerTick;
     ctx->state->progress += 1;
