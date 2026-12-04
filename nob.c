@@ -38,11 +38,64 @@ static const char *get_obj_path(const char *src) {
   return nob_temp_sprintf(OBJ_FOLDER "/%s.o", nob_path_name(src));
 }
 
+typedef struct {
+  const char *dir;
+  const char *suffix;   // e.g. "_base.png"; NULL means exact file name in `name`
+  const char *name;     // exact file name when suffix is NULL
+  const char *prefix;   // prefix passed to apply_colors.py, may be ""
+  bool override;
+  bool drop_stem;       // pass --drop-stem to apply_colors.py
+} GenTextureStep;
+
+static bool gen_textures_run_step(const GenTextureStep *step) {
+  Nob_File_Paths files = {0};
+  Nob_File_Paths children = {0};
+  if (!nob_read_entire_dir(step->dir, &children)) {
+    nob_log(NOB_ERROR, "Failed to read dir: %s", step->dir);
+    return false;
+  }
+  for (size_t i = 0; i < children.count; i++) {
+    const char *child = children.items[i];
+    if (strcmp(child, ".") == 0 || strcmp(child, "..") == 0) continue;
+    bool match = false;
+    if (step->suffix) {
+      match = nob_sv_ends_with_cstr(nob_sv_from_cstr(child), step->suffix);
+    } else if (step->name) {
+      match = strcmp(child, step->name) == 0;
+    }
+    if (!match) continue;
+    nob_da_append(&files, nob_temp_sprintf("%s/%s", step->dir, child));
+  }
+  if (files.count == 0) {
+    nob_log(NOB_INFO, "gen-textures: no matches in %s", step->dir);
+    return true;
+  }
+  Nob_Cmd cmd = {0};
+  nob_cmd_append(&cmd, "python3", "tools/apply_colors.py");
+  for (size_t i = 0; i < files.count; i++) nob_cmd_append(&cmd, files.items[i]);
+  if (step->override) nob_cmd_append(&cmd, "--override");
+  if (step->prefix && step->prefix[0]) nob_cmd_append(&cmd, "--prefix", step->prefix);
+  if (step->drop_stem) nob_cmd_append(&cmd, "--drop-stem");
+  if (!nob_cmd_run(&cmd)) return false;
+  return true;
+}
+
+static bool gen_textures(void) {
+  static const GenTextureStep steps[] = {
+      {.dir = "assets/item/ores", .suffix = "_base.png", .prefix = "", .override = true, .drop_stem = false},
+      {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "molten_", .override = true, .drop_stem = true},
+  };
+  for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
+    if (!gen_textures_run_step(&steps[i])) return false;
+  }
+  return true;
+}
+
 static void print_usage(const char *prog) {
   nob_log(NOB_INFO, "Usage: %s [options]", prog);
   nob_log(NOB_INFO, "  -r, --run           Build and run");
   nob_log(NOB_INFO, "  -t, --test          Build and run tests");
-  nob_log(NOB_INFO, "  -g, --gen-textures  Generate textures (not implemented)");
+  nob_log(NOB_INFO, "  -g, --gen-textures  Generate textures");
   nob_log(NOB_INFO, "  -h, --help          Show this help");
 }
 
@@ -229,7 +282,7 @@ int main(int argc, char **argv) {
   }
 
   if (do_gen_textures) {
-    (void)do_gen_textures;
+    if (!gen_textures()) return 1;
   }
 
   if (do_run) {
