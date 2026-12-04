@@ -1,0 +1,52 @@
+#pragma once
+#include <stdint.h>
+#include <stdbool.h>
+#include "items.h"
+#include "fluids.h"
+
+struct World;
+
+typedef enum CapabilityKind {
+  CAP_ITEM = 0,
+  CAP_FLUID = 1,
+  CAP_ENERGY = 2,
+  CAP_COUNT
+} CapabilityKind;
+
+typedef struct FluidCapability {
+  struct World *world;
+  int x, y, z;
+  int tankCount;
+} FluidCapability;
+
+typedef struct ItemCapability {
+  struct World *world;
+  int x, y, z;
+  int slotCount;
+} ItemCapability;
+
+typedef struct EnergyCapability {
+  struct World *world;
+  int x, y, z;
+  int storageCount;
+} EnergyCapability;
+
+bool World_GetFluidCapability(struct World *world, int x, int y, int z, FluidCapability *out);
+bool World_GetItemCapability(struct World *world, int x, int y, int z, ItemCapability *out);
+bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyCapability *out);
+
+int FluidCap_TankCount(const FluidCapability *cap);
+bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out, uint32_t *capacity);
+bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, uint32_t amount, uint32_t capacity);
+uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id, uint32_t amount);
+uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id, uint32_t amount);
+
+int ItemCap_SlotCount(const ItemCapability *cap);
+bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out);
+bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack);
+
+int EnergyCap_StorageCount(const EnergyCapability *cap);
+bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint32_t *amount, uint32_t *capacity);
+uint32_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint32_t amount);
+uint32_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint32_t amount);
+bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity);

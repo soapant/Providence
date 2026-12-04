@@ -101,6 +101,10 @@ BlockId Block_Register(BlockDef def) {
         d->fluidPortCount = def.fluidPortCount > 4 ? 4 : def.fluidPortCount;
         for (int fp=0; fp<d->fluidPortCount; fp++) d->fluidPorts[fp] = def.fluidPorts[fp];
       }
+      if (def.energyPortCount > 0) {
+        d->energyPortCount = def.energyPortCount > 4 ? 4 : def.energyPortCount;
+        for (int ep=0; ep<d->energyPortCount; ep++) d->energyPorts[ep] = def.energyPorts[ep];
+      }
       return i;
     }
   }
@@ -180,6 +184,8 @@ void Block_InitRegistry(void) {
     registry[b].schemaVersion = d->schemaVersion;
     registry[b].fluidPortCount = d->fluidPortCount;
     for (int fp=0; fp<4; fp++) registry[b].fluidPorts[fp] = d->fluidPorts[fp];
+    registry[b].energyPortCount = d->energyPortCount;
+    for (int ep=0; ep<4; ep++) registry[b].energyPorts[ep] = d->energyPorts[ep];
   }
   for (BlockId b = 0; b < blockCount; b++) {
     const char *dn = defs[b].drop;

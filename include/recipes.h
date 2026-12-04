@@ -55,6 +55,14 @@ typedef struct MachineFluidTankDef {
   const char *fluidTag;
 } MachineFluidTankDef;
 
+typedef struct MachineEnergyStorageDef {
+  uint32_t capacity;
+  uint32_t maxReceive;
+  uint32_t maxExtract;
+  bool input;
+  bool output;
+} MachineEnergyStorageDef;
+
 typedef struct MachineDef MachineDef;
 typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr, struct GuiLayout *l,
                                        struct GameState *game, const MachineDef *m,
@@ -69,6 +77,8 @@ typedef struct MachineDef {
   MachineSlot slots[MAX_MACHINE_SLOTS];
   int fluidTankCount;
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
+  int energyStorageCount;
+  MachineEnergyStorageDef energyStorages[4];
   MachineBuildGuiSlotsFn buildGuiSlots;
 } MachineDef;
 

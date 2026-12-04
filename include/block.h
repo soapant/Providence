@@ -47,6 +47,15 @@ typedef struct {
 } BlockFluidPort;
 
 typedef struct {
+  int storage;
+  uint32_t capacity;
+  uint32_t maxReceive;
+  uint32_t maxExtract;
+  bool canReceive;
+  bool canExtract;
+} BlockEnergyPort;
+
+typedef struct {
   const char *name;
   const char *tex[6];
   bool solid;
@@ -70,6 +79,8 @@ typedef struct {
   int schemaVersion;
   int fluidPortCount;
   BlockFluidPort fluidPorts[4];
+  int energyPortCount;
+  BlockEnergyPort energyPorts[4];
 } BlockDef;
 
 typedef struct {
@@ -96,6 +107,8 @@ typedef struct {
   int schemaVersion;
   int fluidPortCount;
   BlockFluidPort fluidPorts[4];
+  int energyPortCount;
+  BlockEnergyPort energyPorts[4];
 } BlockType;
 
 #define BLOCK_AIR ((BlockId)0)

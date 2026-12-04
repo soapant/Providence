@@ -79,12 +79,20 @@ typedef struct BlockKV {
 } BlockKV;
 
 #define BLOCK_FLUID_TANKS_MAX 4
+#define BLOCK_ENERGY_STORAGES_MAX 4
 
 typedef struct BlockFluidTank {
   FluidId id;
   uint32_t amount;
   uint32_t capacity;
 } BlockFluidTank;
+
+typedef struct BlockEnergyStorage {
+  uint32_t amount;
+  uint32_t capacity;
+  uint32_t maxReceive;
+  uint32_t maxExtract;
+} BlockEnergyStorage;
 
 typedef struct BlockState {
   ItemStack *slots;
@@ -95,6 +103,8 @@ typedef struct BlockState {
   int kvCount;
   BlockFluidTank fluids[BLOCK_FLUID_TANKS_MAX];
   int fluidCount;
+  BlockEnergyStorage energy[BLOCK_ENERGY_STORAGES_MAX];
+  int energyCount;
 } BlockState;
 
 typedef struct PendingFluidState {
@@ -199,6 +209,15 @@ uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z,
 uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
                                        int sTank, int dx, int dy, int dz,
                                        int dTank, uint32_t amount);
+bool World_BlockStateEnsureEnergy(World *world, int x, int y, int z, int count);
+bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
+                               uint32_t *amount, uint32_t *capacity);
+bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
+                               uint32_t amount, uint32_t capacity);
+uint32_t World_BlockStateAddEnergy(World *world, int x, int y, int z, int storage,
+                                   uint32_t amount);
+uint32_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z, int storage,
+                                      uint32_t amount);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);
