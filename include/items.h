@@ -11,7 +11,7 @@
 struct GameState;
 struct Item;
 #define ITEM_ICON_SIZE 16
-#define ITEM_ATLAS_SIZE 256
+#define ITEM_ATLAS_SIZE 4096
 
 typedef uint16_t ItemId;
 typedef uint16_t FluidId;
