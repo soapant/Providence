@@ -14,6 +14,7 @@ static Font uiFont;
 static Texture2D uiSlotTex;
 static Texture2D uiMainPanelTex;
 static Texture2D uiTargetInfoPanelTex;
+static Texture2D uiSearchBoxTex;
 static bool uiTexLoaded = false;
 
 Font Ui_Font(void) { return uiFont; }
@@ -33,6 +34,7 @@ void Ui_InitFont(void) {
     uiSlotTex = UiLoadTex("assets/ui/slot.png");
     uiMainPanelTex = UiLoadTex("assets/ui/main_panel.png");
     uiTargetInfoPanelTex = UiLoadTex("assets/ui/target_info_panel.png");
+    uiSearchBoxTex = UiLoadTex("assets/ui/item_panel_search_box.png");
     uiTexLoaded = true;
   }
 }
@@ -43,9 +45,11 @@ void Ui_UnloadFont(void) {
     if (uiSlotTex.id) UnloadTexture(uiSlotTex);
     if (uiMainPanelTex.id) UnloadTexture(uiMainPanelTex);
     if (uiTargetInfoPanelTex.id) UnloadTexture(uiTargetInfoPanelTex);
+    if (uiSearchBoxTex.id) UnloadTexture(uiSearchBoxTex);
     uiSlotTex = (Texture2D){0};
     uiMainPanelTex = (Texture2D){0};
     uiTargetInfoPanelTex = (Texture2D){0};
+    uiSearchBoxTex = (Texture2D){0};
     uiTexLoaded = false;
   }
 }
@@ -754,7 +758,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     Rectangle sr = screen->searchRect;
     int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width,
         boxH = (int)sr.height;
-    DrawRectangle(boxX, boxY, boxW, boxH, (Color){20, 20, 20, 220});
+    if (uiSearchBoxTex.id != 0)
+      Ui_DrawPanelTex(uiSearchBoxTex, sr, WHITE);
+    else
+      DrawRectangle(boxX, boxY, boxW, boxH, (Color){20, 20, 20, 220});
     DrawRectangleLines(boxX, boxY, boxW, boxH,
                        screen->searchActive ? YELLOW : LIGHTGRAY);
     const char *txt = screen->search[0] ? screen->search : "search...";
