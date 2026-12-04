@@ -12,6 +12,7 @@
 #include <string.h>
 #include <ctype.h>
 #include <limits.h>
+#include <stdio.h>
 
 #define SAVE_PATH "world.save"
 
@@ -513,10 +514,76 @@ void Game_DrawHotbar(GameState *game) {
 
 void Game_DrawInventory(GameState *game) { UiInventory_Draw(game); }
 
+static void DrawTargetInfo(GameState *game) {
+  if (!game->hasTarget) return;
+  int bx=(int)game->targetBlock.x, by=(int)game->targetBlock.y, bz=(int)game->targetBlock.z;
+  BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+  if (bid == BLOCK_AIR) return;
+  BlockType *bt = Block_GetType(bid);
+  const char *name = (bt && bt->name) ? bt->name : "Unknown";
+
+  char lines[16][96];
+  int lineCount = 0;
+  snprintf(lines[lineCount++], sizeof(lines[0]), "%s", name);
+  BlockState *st = World_GetBlockState(&game->world, bx, by, bz);
+  if (st) {
+    for (int i = 0; i < st->slotCount && lineCount < 16; i++) {
+      if (st->slots[i].id == 0 || st->slots[i].count == 0) continue;
+      Item *it = Item_Get(st->slots[i].id);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%u", (it&&it->name)?it->name:"item", st->slots[i].count);
+    }
+    for (int i = 0; i < st->energyCount && lineCount < 16; i++) {
+      uint32_t a = st->energy[i].amount, c = st->energy[i].capacity;
+      if (c == 0 && a == 0) continue;
+      snprintf(lines[lineCount++], sizeof(lines[0]), "EU: %u/%u", a, c);
+    }
+    for (int i = 0; i < st->fluidCount && lineCount < 16; i++) {
+      FluidStack fs = {st->fluids[i].id, st->fluids[i].amount};
+      uint32_t cap = st->fluids[i].capacity;
+      if (cap == 0 && fs.amount == 0 && fs.id == 0) continue;
+      Fluid *fl = Fluid_Get(fs.id);
+      const char *fn = (fl && fl->name) ? fl->name : (fs.id==0?"Empty":"fluid");
+      snprintf(lines[lineCount++], sizeof(lines[0]), "%s: %u/%u", fn, fs.amount, cap);
+    }
+    if (st->progress > 0 && lineCount < 16) snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d", st->progress);
+  }
+
+  float iconSize = 40.0f;
+  float pad = 8.0f;
+  float textXOff = pad + iconSize + 8.0f;
+  float w = 180.0f;
+  for (int i=0;i<lineCount;i++) {
+    float tw = MeasureTextEx(Ui_Font(), lines[i], Ui_Scale(i==0?20:16), 0).x;
+    float need = textXOff + tw + pad;
+    if (need > w) w = need;
+  }
+  float lineH0 = 24.0f, lineH = 18.0f;
+  float h = pad + lineH0 + (lineCount > 1 ? (lineCount-1)*lineH : 0) + pad;
+  if (h < pad + iconSize + pad) h = pad + iconSize + pad;
+  int x = game->w/2 - (int)(w/2);
+  int y = 18;
+  DrawRectangle(x, y, (int)w, (int)h, (Color){0,0,0,150});
+  DrawRectangleLines(x, y, (int)w, (int)h, (Color){90,90,90,220});
+
+  ItemId iconItem = Item_ForBlock(bid);
+  if (iconItem != ITEM_NONE) {
+    ItemStack ist = {iconItem, 1, 0, 0};
+    DrawStackIcon(&ist, (float)x + pad, (float)y + pad, iconSize);
+  }
+  Color title = WHITE;
+  DrawTextEx(Ui_Font(), lines[0], (Vector2){(float)x + textXOff, (float)y + pad}, Ui_Scale(20), 0, title);
+  float yy = (float)y + pad + lineH0;
+  for (int i=1;i<lineCount;i++) {
+    DrawTextEx(Ui_Font(), lines[i], (Vector2){(float)x + textXOff, yy}, Ui_Scale(16), 0, LIGHTGRAY);
+    yy += lineH;
+  }
+}
+
 void Game_Draw2D(GameState *game) {
   int currentFPS = GetFPS();
   DrawTextEx(Ui_Font(), TextFormat("FPS: %i", currentFPS),
              (Vector2){(float)(10), (float)(10)}, Ui_Scale(20), 0, GREEN);
+  DrawTargetInfo(game);
   Game_DrawCursor(game);
   Game_DrawHotbar(game);
   if (game->invOpen)
