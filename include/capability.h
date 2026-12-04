@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include "items.h"
 #include "fluids.h"
+#include "block.h"
 
 struct World;
 
@@ -34,6 +35,11 @@ typedef struct EnergyCapability {
 bool World_GetFluidCapability(struct World *world, int x, int y, int z, FluidCapability *out);
 bool World_GetItemCapability(struct World *world, int x, int y, int z, ItemCapability *out);
 bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyCapability *out);
+bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, FluidCapability *out);
+bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, ItemCapability *out);
+bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, EnergyCapability *out);
+bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank, BlockDir side);
+bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, BlockDir side);
 
 int FluidCap_TankCount(const FluidCapability *cap);
 bool FluidCap_Ensure(const FluidCapability *cap, int count);

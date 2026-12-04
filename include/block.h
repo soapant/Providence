@@ -27,6 +27,27 @@ typedef enum BlockDir {
   BLOCK_DIR_COUNT = 6
 } BlockDir;
 
+#define BLOCK_SIDE_NONE 0u
+#define BLOCK_SIDE_NEG_Y (1u << BLOCK_DIR_NEG_Y)
+#define BLOCK_SIDE_POS_Y (1u << BLOCK_DIR_POS_Y)
+#define BLOCK_SIDE_NEG_X (1u << BLOCK_DIR_NEG_X)
+#define BLOCK_SIDE_POS_X (1u << BLOCK_DIR_POS_X)
+#define BLOCK_SIDE_NEG_Z (1u << BLOCK_DIR_NEG_Z)
+#define BLOCK_SIDE_POS_Z (1u << BLOCK_DIR_POS_Z)
+#define BLOCK_SIDE_ALL                                                         \
+  (BLOCK_SIDE_NEG_Y | BLOCK_SIDE_POS_Y | BLOCK_SIDE_NEG_X | BLOCK_SIDE_POS_X | \
+   BLOCK_SIDE_NEG_Z | BLOCK_SIDE_POS_Z)
+
+static inline uint8_t BlockSide_FromDir(BlockDir dir) {
+  return (dir >= 0 && dir < BLOCK_DIR_COUNT) ? (uint8_t)(1u << dir) : 0u;
+}
+
+static inline bool BlockSide_Has(uint8_t sides, BlockDir dir) {
+  if (sides == 0)
+    return true;
+  return (sides & BlockSide_FromDir(dir)) != 0;
+}
+
 struct World;
 struct BlockState;
 struct GameState;
@@ -64,6 +85,7 @@ typedef struct {
   bool canFill;
   bool canDrain;
   const char *fluidTag;
+  uint8_t sides;
 } BlockFluidPort;
 
 typedef struct {
@@ -73,6 +95,7 @@ typedef struct {
   uint32_t maxExtract;
   bool canReceive;
   bool canExtract;
+  uint8_t sides;
 } BlockEnergyPort;
 
 typedef struct {

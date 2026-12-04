@@ -84,3 +84,76 @@ uint32_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint32_t amo
 bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint32_t amount, uint32_t capacity) {
   return cap && cap->world && World_BlockStateSetEnergy(cap->world, cap->x,cap->y,cap->z,storage,amount,capacity);
 }
+
+static bool FluidPortAllowsSide(const BlockType *bt, const MachineDef *m, int tank, BlockDir side) {
+  if (side < 0 || side >= BLOCK_DIR_COUNT) return false;
+  if (m != NULL) {
+    if (tank < 0 || tank >= m->fluidTankCount) return false;
+    return BlockSide_Has(m->fluidTanks[tank].sides, side);
+  }
+  if (bt == NULL) return false;
+  for (int i = 0; i < bt->fluidPortCount; i++) {
+    if (bt->fluidPorts[i].tank == tank)
+      return BlockSide_Has(bt->fluidPorts[i].sides, side);
+  }
+  return false;
+}
+
+static bool EnergyPortAllowsSide(const BlockType *bt, const MachineDef *m, int storage, BlockDir side) {
+  if (side < 0 || side >= BLOCK_DIR_COUNT) return false;
+  if (m != NULL) {
+    if (storage < 0 || storage >= m->energyStorageCount) return false;
+    return BlockSide_Has(m->energyStorages[storage].sides, side);
+  }
+  if (bt == NULL) return false;
+  for (int i = 0; i < bt->energyPortCount; i++) {
+    if (bt->energyPorts[i].storage == storage)
+      return BlockSide_Has(bt->energyPorts[i].sides, side);
+  }
+  return false;
+}
+
+bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, FluidCapability *out) {
+  if (!World_GetFluidCapability(world, x, y, z, out)) return false;
+  BlockId bid = (BlockId)World_GetBlock(world,x,y,z);
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  for (int t = 0; t < out->tankCount; t++) {
+    if (FluidPortAllowsSide(bt, m, t, side)) return true;
+  }
+  *out = (FluidCapability){0};
+  return false;
+}
+
+bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, ItemCapability *out) {
+  (void)side;
+  return World_GetItemCapability(world, x, y, z, out);
+}
+
+bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, EnergyCapability *out) {
+  if (!World_GetEnergyCapability(world, x, y, z, out)) return false;
+  BlockId bid = (BlockId)World_GetBlock(world,x,y,z);
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  for (int s = 0; s < out->storageCount; s++) {
+    if (EnergyPortAllowsSide(bt, m, s, side)) return true;
+  }
+  *out = (EnergyCapability){0};
+  return false;
+}
+
+bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank, BlockDir side) {
+  if (!cap || !cap->world) return false;
+  BlockId bid = (BlockId)World_GetBlock(cap->world, cap->x, cap->y, cap->z);
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  return FluidPortAllowsSide(bt, m, tank, side);
+}
+
+bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, BlockDir side) {
+  if (!cap || !cap->world) return false;
+  BlockId bid = (BlockId)World_GetBlock(cap->world, cap->x, cap->y, cap->z);
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  return EnergyPortAllowsSide(bt, m, storage, side);
+}

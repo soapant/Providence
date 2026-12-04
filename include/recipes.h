@@ -53,6 +53,7 @@ typedef struct MachineFluidTankDef {
   bool input;
   bool output;
   const char *fluidTag;
+  uint8_t sides;
 } MachineFluidTankDef;
 
 typedef struct MachineEnergyStorageDef {
@@ -61,6 +62,7 @@ typedef struct MachineEnergyStorageDef {
   uint32_t maxExtract;
   bool input;
   bool output;
+  uint8_t sides;
 } MachineEnergyStorageDef;
 
 typedef struct MachineDef MachineDef;
