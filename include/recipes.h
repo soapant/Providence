@@ -18,7 +18,6 @@ struct GuiLayout;
 #define RECIPE_MAX_OUTPUTS 16
 
 #define RECIPE_MACHINE_CRAFTING_TABLE "crafting_table"
-#define RECIPE_MACHINE_FURNACE "furnace"
 
 typedef enum RecipeEnergyType {
   RECIPE_ENERGY_NONE = 0,

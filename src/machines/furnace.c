@@ -20,7 +20,7 @@ static void FurnaceTickEdit(MachineContext *ctx, void *ud) {
   ItemStack *out = MachineCtx_Slot(ctx, FURNACE_OUTPUT_SLOT);
   if (!in || !fuel || !out) return;
 
-  const Recipe *r = Recipes_MatchSlots(RECIPE_MACHINE_FURNACE, in, 1);
+  const Recipe *r = Recipes_MatchSlots("furnace", in, 1);
   bool fuelOk = !ItemStack_IsEmpty(fuel) && Item_HasTag(fuel->id, FURNACE_FUEL_TAG);
   const ItemStack *res = Recipe_Output(r);
   bool canOutput = r && ItemStack_CanMerge(out, res->id, res->count);
@@ -56,7 +56,7 @@ static void FurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState 
 }
 
 static bool FurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
-  return Gui_OpenMachine(game, w, x, y, z, Machine_Find(RECIPE_MACHINE_FURNACE));
+  return Gui_OpenMachine(game, w, x, y, z, Machine_Find("furnace"));
 }
 
 REGISTER_MACHINE(furnace, "Furnace",
