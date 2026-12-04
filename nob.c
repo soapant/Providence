@@ -38,15 +38,35 @@ static const char *get_obj_path(const char *src) {
   return nob_temp_sprintf(OBJ_FOLDER "/%s.o", nob_path_name(src));
 }
 
+static void print_usage(const char *prog) {
+  nob_log(NOB_INFO, "Usage: %s [options]", prog);
+  nob_log(NOB_INFO, "  -r, --run           Build and run");
+  nob_log(NOB_INFO, "  -t, --test          Build and run tests");
+  nob_log(NOB_INFO, "  -g, --gen-textures  Generate textures (not implemented)");
+  nob_log(NOB_INFO, "  -h, --help          Show this help");
+}
+
 int main(int argc, char **argv) {
   NOB_GO_REBUILD_URSELF(argc, argv);
   bool do_run = false;
   bool do_test = false;
-  if (argc == 2) {
-    if (strcmp("-run", argv[1]) == 0)
+  bool do_gen_textures = false;
+  for (int i = 1; i < argc; i++) {
+    const char *arg = argv[i];
+    if (strcmp("-r", arg) == 0 || strcmp("--run", arg) == 0)
       do_run = true;
-    if (strcmp("-test", argv[1]) == 0)
+    else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0)
       do_test = true;
+    else if (strcmp("-g", arg) == 0 || strcmp("--gen-textures", arg) == 0)
+      do_gen_textures = true;
+    else if (strcmp("-h", arg) == 0 || strcmp("--help", arg) == 0) {
+      print_usage(argv[0]);
+      return 0;
+    } else {
+      nob_log(NOB_ERROR, "Unknown argument: %s", arg);
+      print_usage(argv[0]);
+      return 1;
+    }
   }
 
   if (!nob_mkdir_if_not_exists(BUILD_FOLDER))
@@ -206,6 +226,10 @@ int main(int argc, char **argv) {
         return 1;
     }
     nob_log(NOB_INFO, "Tests passed.");
+  }
+
+  if (do_gen_textures) {
+    (void)do_gen_textures;
   }
 
   if (do_run) {

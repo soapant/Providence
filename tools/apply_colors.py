@@ -134,12 +134,13 @@ def load_colors(csv_path):
 def main():
     ap = argparse.ArgumentParser(
         description='Apply molten color CSV to a base PNG, generating one file per color.',
-        usage='python3 tools/apply_colors.py <base.png> [base2.png ...] [--csv core/colors.csv] [--out-dir DIR] [--override]',
+        usage='python3 tools/apply_colors.py <base.png> [base2.png ...] [--csv core/colors.csv] [--out-dir DIR] [--override] [--prefix PREFIX]',
     )
     ap.add_argument('pngs', nargs='*', help='Input base PNG file(s)')
     ap.add_argument('--csv', default=os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'core', 'colors.csv')), help='Color CSV (default: core/colors.csv)')
     ap.add_argument('--out-dir', default=None, help='Output directory (default: same directory as each input PNG)')
     ap.add_argument('--override', action='store_true', help='Overwrite existing output PNGs instead of skipping')
+    ap.add_argument('--prefix', default='', help='Prefix added before generated name part (e.g. --prefix molten_)')
     args = ap.parse_args()
 
     if not args.pngs:
@@ -159,9 +160,10 @@ def main():
 
         for name, rgb in colors:
             if 'base' in stem:
-                out_name = stem.replace('base', name) + ext
+                name_part = stem.replace('base', name)
             else:
-                out_name = f'{stem}_{name}{ext}'
+                name_part = f'{stem}_{name}'
+            out_name = f'{args.prefix}{name_part}{ext}'
             out_path = os.path.join(out_dir, out_name)
             if os.path.exists(out_path) and not args.override:
                 print(f'skip {out_path}')
