@@ -40,11 +40,11 @@ static const char *get_obj_path(const char *src) {
 
 typedef struct {
   const char *dir;
-  const char *suffix;   // e.g. "_base.png"; NULL means exact file name in `name`
-  const char *name;     // exact file name when suffix is NULL
-  const char *prefix;   // prefix passed to apply_colors.py, may be ""
+  const char *suffix;   
+  const char *name;     
+  const char *prefix;   
   bool override;
-  bool drop_stem;       // pass --drop-stem to apply_colors.py
+  bool drop_stem;      
 } GenTextureStep;
 
 static bool gen_textures_run_step(const GenTextureStep *step) {
@@ -197,13 +197,15 @@ int main(int argc, char **argv) {
     for (size_t i = 0; i < objs.count; ++i) {
       nob_cmd_append(&cmd, objs.items[i]);
     }
+#ifdef _WIN32
+    nob_cmd_append(&cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
+    nob_cmd_append(&cmd, "-lraylib");
+    nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
+    nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt");
+#else
     nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
-#ifndef _WIN32
     nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
     nob_cmd_append(&cmd, "-pthread");
-#endif
-#ifdef _WIN32
-    nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm");
 #endif
     nob_cmd_append(&cmd, "-lm");
     nob_cmd_append(&cmd, "-O3");
@@ -215,11 +217,6 @@ int main(int argc, char **argv) {
   } else {
     nob_log(NOB_INFO, "Binaries are up to date.");
   }
-
-#ifdef _WIN32
-  if (!nob_copy_file("external/raylib.dll", BUILD_FOLDER "/raylib.dll"))
-    return 1;
-#endif
 
   if (do_test) {
     Nob_File_Paths test_srcs = {0};
