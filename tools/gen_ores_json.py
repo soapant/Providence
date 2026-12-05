@@ -67,7 +67,7 @@ def build_items(colors, ores_dir, project_root):
             display = form_display(form_key, color)
             icon_abs = os.path.join(ores_dir_abs, base_file.replace("_base", f"_{color}"))
             icon = os.path.relpath(icon_abs, project_root).replace("\\", "/")
-            tags = f"ore,{color},{form_key}"
+            tags = f"ore,{form_key}"
             items.append({
                 "name": display,
                 "displayName": display,
