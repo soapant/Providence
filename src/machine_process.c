@@ -1,6 +1,81 @@
-#include "recipes.h"
-#include "items.h"
-#include <string.h>
+#include "world_internal.h"
+
+int MachineCtx_GetProgress(MachineContext *ctx) {
+  return (ctx && ctx->state) ? ctx->state->progress : 0;
+}
+
+void MachineCtx_SetProgress(MachineContext *ctx, int progress) {
+  if (ctx && ctx->state) ctx->state->progress = progress;
+}
+
+ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot) {
+  if (!ctx || !ctx->state || !ctx->def || slot < 0 || slot >= ctx->def->slotCount)
+    return NULL;
+  return BlockState_Slot(ctx->state, slot);
+}
+
+static bool BlockState_CopyInto(BlockState *dst, const BlockState *src) {
+  if (!BlockState_EnsureSlots(dst, src->slotCount))
+    return false;
+  dst->slotCount = src->slotCount;
+  for (int i = 0; i < src->slotCount; i++)
+    dst->slots[i] = src->slots[i];
+  dst->progress = src->progress;
+  dst->kvCount = src->kvCount;
+  memcpy(dst->kv, src->kv, sizeof(dst->kv));
+  dst->fluidCount = src->fluidCount;
+  memcpy(dst->fluids, src->fluids, sizeof(dst->fluids));
+  dst->energyCount = src->energyCount;
+  memcpy(dst->energy, src->energy, sizeof(dst->energy));
+  return true;
+}
+
+bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
+                  void (*fn)(MachineContext *ctx, void *ud), void *ud) {
+  if (!w || !m || !fn)
+    return false;
+  if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+    return false;
+
+  BlockState snapshot = {0};
+  BlockId blockBefore = BLOCK_AIR;
+
+  WORLD_LOCK(w);
+  Chunk *c = ChunkMap_Find(w, ChunkCoord(x), ChunkCoord(z));
+  BlockState *live = NULL;
+  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+    int lx = LocalCoord(x), ly = y - WORLD_HEIGHT_BASE, lz = LocalCoord(z);
+    live = c->states[BlockStateIndex(lx, ly, lz)];
+    blockBefore = c->blocks[lx][ly][lz];
+  }
+  bool ok = live != NULL && BlockState_CopyInto(&snapshot, live);
+  WORLD_UNLOCK(w);
+  if (!ok) {
+    free(snapshot.slots);
+    return false;
+  }
+
+  if (!BlockState_EnsureSlots(&snapshot, m->slotCount)) {
+    free(snapshot.slots);
+    return false;
+  }
+  MachineContext ctx = {w, x, y, z, &snapshot, m};
+  fn(&ctx, ud);
+
+  WORLD_LOCK(w);
+  c = ChunkMap_Find(w, ChunkCoord(x), ChunkCoord(z));
+  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+    int lx = LocalCoord(x), ly = y - WORLD_HEIGHT_BASE, lz = LocalCoord(z);
+    if (c->blocks[lx][ly][lz] == blockBefore) {
+      BlockState *st = c->states[BlockStateIndex(lx, ly, lz)];
+      if (st != NULL)
+        BlockState_CopyInto(st, &snapshot);
+    }
+  }
+  WORLD_UNLOCK(w);
+  free(snapshot.slots);
+  return true;
+}
 
 #define MACHINE_RNG_KEY "__rng"
 

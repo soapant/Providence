@@ -411,44 +411,6 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot) {
   return &m->slots[slot];
 }
 
-int MachineCtx_GetProgress(MachineContext *ctx) {
-  return (ctx && ctx->state) ? ctx->state->progress : 0;
-}
-
-void MachineCtx_SetProgress(MachineContext *ctx, int progress) {
-  if (ctx && ctx->state) ctx->state->progress = progress;
-}
-
-ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot) {
-  if (!ctx || !ctx->state || !ctx->def || slot < 0 || slot >= ctx->def->slotCount)
-    return NULL;
-  return BlockState_Slot(ctx->state, slot);
-}
-
-typedef struct {
-  struct World *world;
-  int x, y, z;
-  const MachineDef *m;
-  void (*fn)(MachineContext *ctx, void *ud);
-  void *ud;
-} MachineEditWrap;
-
-static void MachineEditThunk(BlockState *st, void *ud) {
-  MachineEditWrap *w = (MachineEditWrap*)ud;
-  if (!st || !w || !w->m) return;
-  BlockState_EnsureSlots(st, w->m->slotCount);
-  MachineContext ctx = {w->world, w->x, w->y, w->z, st, w->m};
-  w->fn(&ctx, w->ud);
-}
-
-bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
-                  void (*fn)(MachineContext *ctx, void *ud), void *ud) {
-  if (!w || !m || !fn) return false;
-  MachineEditWrap wrap = {w, x, y, z, m, fn, ud};
-  World_BlockStateEdit(w, x, y, z, MachineEditThunk, &wrap);
-  return true;
-}
-
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
                         uint64_t count) {
   if (id == ITEM_NONE || count == 0)
