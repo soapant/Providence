@@ -142,6 +142,7 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
   screen->search[sizeof(screen->search) - 1] = 0;
   screen->searchActive = game->guiSearchActive;
+  screen->searchSelectAll = game->guiSearchActive && game->guiSearchSelectAll;
   screen->showSearch = true;
   screen->searchRect =
       (Rectangle){(float)(x + pad),
@@ -354,9 +355,11 @@ void UiInventory_Update(GameState *game) {
       if (game->gui.itemListScroll > maxPage) game->gui.itemListScroll = 0;
     }
   }
-  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     game->guiSearchActive =
         hasRight && CheckCollisionPointRec(m, right.searchRect);
+    game->guiSearchSelectAll = false;
+  }
   bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
   bool leftHeld = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
   bool rightHeld = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
@@ -535,9 +538,16 @@ void UiInventory_Update(GameState *game) {
     GuiScreen_Free(&right);
 
   if (game->guiSearchActive) {
+    if ((IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL)) &&
+        IsKeyPressed(KEY_A))
+      game->guiSearchSelectAll = true;
     int ch;
     while ((ch = GetCharPressed()) != 0) {
       if (ch >= 32 && ch < 127) {
+        if (game->guiSearchSelectAll) {
+          game->guiSearch[0] = 0;
+          game->guiSearchSelectAll = false;
+        }
         int len = (int)strlen(game->guiSearch);
         if (len < (int)sizeof(game->guiSearch) - 1) {
           game->guiSearch[len] = (char)ch;
@@ -546,13 +556,22 @@ void UiInventory_Update(GameState *game) {
       }
     }
     if (IsKeyPressed(KEY_BACKSPACE) || IsKeyPressedRepeat(KEY_BACKSPACE)) {
-      int len = (int)strlen(game->guiSearch);
-      if (len > 0)
-        game->guiSearch[len - 1] = 0;
+      if (game->guiSearchSelectAll) {
+        game->guiSearch[0] = 0;
+        game->guiSearchSelectAll = false;
+      } else {
+        int len = (int)strlen(game->guiSearch);
+        if (len > 0)
+          game->guiSearch[len - 1] = 0;
+      }
     }
+  } else {
+    game->guiSearchSelectAll = false;
   }
-  if (IsKeyPressed(KEY_TAB))
+  if (IsKeyPressed(KEY_TAB)) {
     game->guiSearchActive = !game->guiSearchActive;
+    game->guiSearchSelectAll = false;
+  }
   if (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U)) {
     int mode = IsKeyPressed(KEY_U) ? 1 : 0;
     ItemId rid = ITEM_NONE;
@@ -623,7 +642,4 @@ void UiInventory_Draw(GameState *game) {
     GuiScreen_Free(&tmp);
   if (hasRight)
     GuiScreen_Free(&right);
-  DrawTextEx(Ui_Font(), "E or ESC to close",
-             (Vector2){(float)(24), (float)(game->h - 30)}, Ui_Scale(16), 0,
-             WHITE);
 }

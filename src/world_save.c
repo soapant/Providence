@@ -254,7 +254,8 @@ void World_ApplyPendingBlockStates(World *world) {
     if (st) {
       world->stateChanges++;
       st->progress = ps->progress;
-      for (int s=0;s<ps->slotCount;s++) BlockState_AddSlot(st, ps->slots[s].id, ps->slots[s].count);
+      BlockState_EnsureSlots(st, ps->slotCount);
+      for (int s=0;s<ps->slotCount;s++) st->slots[s] = ps->slots[s];
       int kc = ps->kvCount < BLOCK_KV_MAX ? ps->kvCount : BLOCK_KV_MAX;
       st->kvCount = kc;
       for (int k=0;k<kc;k++) st->kv[k] = ps->kv[k];
@@ -881,8 +882,9 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
         World_EnsureBlockState(world, states[i].x, states[i].y, states[i].z);
     if (st != NULL) {
       st->progress = states[i].progress;
+      BlockState_EnsureSlots(st, states[i].slotCount);
       for (int s = 0; s < states[i].slotCount; s++)
-        BlockState_AddSlot(st, states[i].slots[s].id, states[i].slots[s].count);
+        st->slots[s] = states[i].slots[s];
       int kc =
           states[i].kvCount < BLOCK_KV_MAX ? states[i].kvCount : BLOCK_KV_MAX;
       st->kvCount = kc;

@@ -76,6 +76,7 @@ struct GuiScreen {
   void *ctx;
   char search[64];
   bool searchActive;
+  bool searchSelectAll;
   bool showSearch;
   Rectangle searchRect;
   ItemStack itemList[ITEM_LIST_MAX];

@@ -34,6 +34,7 @@ typedef struct GameState {
   GuiScreen gui;
   char guiSearch[64];
   bool guiSearchActive;
+  bool guiSearchSelectAll;
   int breakX, breakY, breakZ;
   float breakProgress;
   float placeCooldown;

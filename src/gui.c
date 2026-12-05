@@ -734,14 +734,18 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     DrawTextEx(Ui_Font(), amtBuf, (Vector2){(float)tx + 4, (float)ty + 22}, Ui_Scale(20), 0, LIGHTGRAY);
   } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
-    char extra[96]; extra[0]=0;
-    const char *tags = "";
+    const char *lines[4];
+    int lineCount = 0;
+    char extra[96]; extra[0] = 0;
+    char tagLine[192]; tagLine[0] = 0;
+    bool showTags = IsKeyDown(KEY_TAB);
     if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
       Fluid *fl = Fluid_Get((FluidId)hotStack.id);
       name = (fl && fl->displayName) ? fl->displayName
              : (fl && fl->name)      ? fl->name
                                      : "?";
-      tags = (fl && fl->tooltip && fl->tooltip[0]) ? fl->tooltip : "";
+      if (fl && fl->tooltip && fl->tooltip[0])
+        lines[lineCount++] = fl->tooltip;
     } else {
       Item *it = Item_Get(hotStack.id);
       name = (it != NULL && it->displayName) ? it->displayName
@@ -755,22 +759,30 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         } else {
           snprintf(extra, sizeof(extra), "Empty 0/%u mB", (unsigned)it->fluidCapacity);
         }
-        tags = extra;
-      } else {
-        tags = (it && it->tooltip && it->tooltip[0]) ? it->tooltip : "";
+        lines[lineCount++] = extra;
       }
+      if (showTags && it && it->tags && it->tags[0]) {
+        snprintf(tagLine, sizeof(tagLine), "tags: %s", it->tags);
+        lines[lineCount++] = tagLine;
+      }
+      if (it && it->tooltip && it->tooltip[0])
+        lines[lineCount++] = it->tooltip;
     }
-    int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
-    int tagsW = tags[0] ? MeasureTextEx(Ui_Font(), tags, 20, 0).x : 0;
-    int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
-    int boxH = 18 + (tags[0] ? 14 : 0) + 8;
+    int boxW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
+    for (int i = 0; i < lineCount; i++) {
+      int lw = MeasureTextEx(Ui_Font(), lines[i], 20, 0).x;
+      if (lw > boxW) boxW = lw;
+    }
+    boxW += 8;
+    int boxH = 22 + lineCount * 18 + 4;
     int bx = (int)mouse.x + 30;
     int by = (int)mouse.y - 10;
     Ui_DrawPanelTex(uiTooltipTex, (Rectangle){(float)bx,(float)by,(float)boxW,(float)boxH}, WHITE);
     DrawTextEx(Ui_Font(), name, (Vector2){(float)(bx + 4), (float)(by + 4)},
                Ui_Scale(20), 0, WHITE);
-    if (tags[0])
-      DrawTextEx(Ui_Font(), tags, (Vector2){(float)(bx + 4), (float)(by + 22)},
+    for (int i = 0; i < lineCount; i++)
+      DrawTextEx(Ui_Font(), lines[i],
+                 (Vector2){(float)(bx + 4), (float)(by + 22 + i * 18)},
                  Ui_Scale(20), 0, LIGHTGRAY);
   }
 
@@ -789,9 +801,14 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     const char *txt = screen->search[0] ? screen->search : "search...";
     Vector2 tpos = {(float)(boxX + 4), (float)(boxY) - 1};
     float tsize = Ui_Scale(26);
+    if (screen->searchActive && screen->searchSelectAll && screen->search[0]) {
+      float selW = MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x;
+      DrawRectangle((int)tpos.x, (int)tpos.y + 4, (int)selW, (int)(tsize * 0.8f),
+                    (Color){60, 120, 200, 180});
+    }
     DrawTextEx(Ui_Font(), txt, tpos, tsize, 0,
                screen->search[0] ? WHITE : GRAY);
-    if (screen->searchActive) {
+    if (screen->searchActive && !screen->searchSelectAll) {
       float tw = screen->search[0]
                      ? MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x
                      : 0.0f;

@@ -152,6 +152,7 @@ void Game_Init(GameState *game) {
   game->recipeIndex = 0;
   game->recipeMode = 0;
   game->skipMouseDelta = false;
+  game->guiSearchSelectAll = false;
   game->placeCooldown = 0.0f;
   Ui_InitFont();
   World_Init(&game->world);
