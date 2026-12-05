@@ -465,11 +465,14 @@ void UiInventory_Update(GameState *game) {
         game->dragCount = 0;
         game->dragOrigin = NULL;
       } else if (rightPressed && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY)) {
+        uint8_t cursorBefore = game->cursorStack.count;
         GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
         if (game->cursorStack.count > 0) {
           game->dragBtn = 2;
           game->dragCount = 0;
           game->dragOrigin = NULL;
+          if (cursorBefore > 0 && sl->stack != NULL && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST))
+            game->dragStacks[game->dragCount++] = sl->stack;
         } else {
           game->dragBtn = 0;
           game->dragCount = 0;
