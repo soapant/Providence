@@ -48,7 +48,22 @@ typedef struct {
   bool drop_stem;
 } GenTextureStep;
 
-static bool gen_textures_run_step(const GenTextureStep *step) {
+static bool gen_force_clean_dir(const char *dir) {
+  Nob_File_Paths children = {0};
+  if (!nob_read_entire_dir(dir, &children)) return false;
+  for (size_t i = 0; i < children.count; i++) {
+    const char *child = children.items[i];
+    if (strcmp(child, ".") == 0 || strcmp(child, "..") == 0) continue;
+    const char *path = nob_temp_sprintf("%s/%s", dir, child);
+    if (!nob_sv_ends_with_cstr(nob_sv_from_cstr(child), ".png")) continue;
+    if (nob_sv_ends_with_cstr(nob_sv_from_cstr(child), "_base.png")) continue;
+    nob_log(NOB_INFO, "force: deleting %s", path);
+    if (!nob_delete_file(path)) return false;
+  }
+  return true;
+}
+
+static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   Nob_File_Paths files = {0};
   Nob_File_Paths children = {0};
   if (!nob_read_entire_dir(step->dir, &children)) {
@@ -76,26 +91,43 @@ static bool gen_textures_run_step(const GenTextureStep *step) {
   for (size_t i = 0; i < files.count; i++) nob_cmd_append(&cmd, files.items[i]);
   if (step->csv && step->csv[0]) nob_cmd_append(&cmd, "--csv", step->csv);
   if (step->override) nob_cmd_append(&cmd, "--override");
+  if (force) nob_cmd_append(&cmd, "--force");
   if (step->prefix && step->prefix[0]) nob_cmd_append(&cmd, "--prefix", step->prefix);
   if (step->drop_stem) nob_cmd_append(&cmd, "--drop-stem");
   if (!nob_cmd_run(&cmd)) return false;
   return true;
 }
 
-static bool gen_textures(void) {
+static bool gen_textures(bool force) {
+  if (force) {
+    const char *dirs[] = {"assets/fluid", "assets/item/ores"};
+    for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
+      if (!gen_force_clean_dir(dirs[i])) return false;
+    }
+    if (nob_file_exists("assets/ores.json")) {
+      nob_log(NOB_INFO, "force: deleting assets/ores.json");
+      if (!nob_delete_file("assets/ores.json")) return false;
+    }
+    if (nob_file_exists("assets/fluids.json")) {
+      nob_log(NOB_INFO, "force: deleting assets/fluids.json");
+      if (!nob_delete_file("assets/fluids.json")) return false;
+    }
+  }
   static const GenTextureStep steps[] = {
       {.dir = "assets/item/ores", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false},
       {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "", .csv = "core/fluid_data.csv", .override = true, .drop_stem = true},
       {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "molten_", .csv = "core/material_data.csv", .override = true, .drop_stem = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
-    if (!gen_textures_run_step(&steps[i])) return false;
+    if (!gen_textures_run_step(&steps[i], force)) return false;
   }
   Nob_Cmd cmd = {0};
   nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py");
+  if (force) nob_cmd_append(&cmd, "--force");
   if (!nob_cmd_run(&cmd)) return false;
   cmd.count = 0;
   nob_cmd_append(&cmd, "python3", "tools/gen_fluids_json.py");
+  if (force) nob_cmd_append(&cmd, "--force");
   if (!nob_cmd_run(&cmd)) return false;
   return true;
 }
@@ -105,6 +137,7 @@ static void print_usage(const char *prog) {
   nob_log(NOB_INFO, "  -r, --run           Build and run");
   nob_log(NOB_INFO, "  -t, --test          Build and run tests");
   nob_log(NOB_INFO, "  -g, --gen-textures  Generate textures");
+  nob_log(NOB_INFO, "  -f, --force         Force regenerate (with -g: delete generated textures/json)");
   nob_log(NOB_INFO, "  -h, --help          Show this help");
 }
 
@@ -113,6 +146,7 @@ int main(int argc, char **argv) {
   bool do_run = false;
   bool do_test = false;
   bool do_gen_textures = false;
+  bool do_force = false;
   for (int i = 1; i < argc; i++) {
     const char *arg = argv[i];
     if (strcmp("-r", arg) == 0 || strcmp("--run", arg) == 0)
@@ -121,6 +155,8 @@ int main(int argc, char **argv) {
       do_test = true;
     else if (strcmp("-g", arg) == 0 || strcmp("--gen-textures", arg) == 0)
       do_gen_textures = true;
+    else if (strcmp("-f", arg) == 0 || strcmp("--force", arg) == 0)
+      do_force = true;
     else if (strcmp("-h", arg) == 0 || strcmp("--help", arg) == 0) {
       print_usage(argv[0]);
       return 0;
@@ -288,7 +324,7 @@ int main(int argc, char **argv) {
   }
 
   if (do_gen_textures) {
-    if (!gen_textures()) return 1;
+    if (!gen_textures(do_force)) return 1;
   }
 
   if (do_run) {

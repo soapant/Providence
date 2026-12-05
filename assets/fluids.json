@@ -862,679 +862,679 @@
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",
-      "tooltip": "Molten Aluminum (Al)"
+      "tooltip": ""
     },
     {
       "name": "molten_aluminum_bronze",
       "displayName": "Molten Aluminum Bronze",
       "texture": "assets/fluid/molten_aluminum_bronze.png",
-      "tooltip": "Molten Aluminum Bronze"
+      "tooltip": ""
     },
     {
       "name": "molten_americium",
       "displayName": "Molten Americium",
       "texture": "assets/fluid/molten_americium.png",
-      "tooltip": "Molten Americium (Am)"
+      "tooltip": ""
     },
     {
       "name": "molten_annealed_copper",
       "displayName": "Molten Annealed Copper",
       "texture": "assets/fluid/molten_annealed_copper.png",
-      "tooltip": "Molten Annealed Copper"
+      "tooltip": ""
     },
     {
       "name": "molten_antimony",
       "displayName": "Molten Antimony",
       "texture": "assets/fluid/molten_antimony.png",
-      "tooltip": "Molten Antimony (Sb)"
+      "tooltip": ""
     },
     {
       "name": "molten_astatine",
       "displayName": "Molten Astatine",
       "texture": "assets/fluid/molten_astatine.png",
-      "tooltip": "Molten Astatine (At)"
+      "tooltip": ""
     },
     {
       "name": "molten_awakened_draconium",
       "displayName": "Molten Awakened Draconium",
       "texture": "assets/fluid/molten_awakened_draconium.png",
-      "tooltip": "Molten Awakened Draconium"
+      "tooltip": ""
     },
     {
       "name": "molten_barium",
       "displayName": "Molten Barium",
       "texture": "assets/fluid/molten_barium.png",
-      "tooltip": "Molten Barium (Ba)"
+      "tooltip": ""
     },
     {
       "name": "molten_beryllium",
       "displayName": "Molten Beryllium",
       "texture": "assets/fluid/molten_beryllium.png",
-      "tooltip": "Molten Beryllium (Be)"
+      "tooltip": ""
     },
     {
       "name": "molten_beryllium_copper",
       "displayName": "Molten Beryllium Copper",
       "texture": "assets/fluid/molten_beryllium_copper.png",
-      "tooltip": "Molten Beryllium Copper"
+      "tooltip": ""
     },
     {
       "name": "molten_bismuth",
       "displayName": "Molten Bismuth",
       "texture": "assets/fluid/molten_bismuth.png",
-      "tooltip": "Molten Bismuth (Bi)"
+      "tooltip": ""
     },
     {
       "name": "molten_blaze_alloy",
       "displayName": "Molten Blaze Alloy",
       "texture": "assets/fluid/molten_blaze_alloy.png",
-      "tooltip": "Molten Blaze Alloy"
+      "tooltip": ""
     },
     {
       "name": "molten_bohrium",
       "displayName": "Molten Bohrium",
       "texture": "assets/fluid/molten_bohrium.png",
-      "tooltip": "Molten Bohrium"
+      "tooltip": ""
     },
     {
       "name": "molten_boron",
       "displayName": "Molten Boron",
       "texture": "assets/fluid/molten_boron.png",
-      "tooltip": "Molten Boron"
+      "tooltip": ""
     },
     {
       "name": "molten_brass",
       "displayName": "Molten Brass",
       "texture": "assets/fluid/molten_brass.png",
-      "tooltip": "Molten Brass"
+      "tooltip": ""
     },
     {
       "name": "molten_bronze",
       "displayName": "Molten Bronze",
       "texture": "assets/fluid/molten_bronze.png",
-      "tooltip": "Molten Bronze"
+      "tooltip": ""
     },
     {
       "name": "molten_calcium",
       "displayName": "Molten Calcium",
       "texture": "assets/fluid/molten_calcium.png",
-      "tooltip": "Molten Calcium (Ca)"
+      "tooltip": ""
     },
     {
       "name": "molten_carbon",
       "displayName": "Molten Carbon",
       "texture": "assets/fluid/molten_carbon.png",
-      "tooltip": "Molten Carbon"
+      "tooltip": ""
     },
     {
       "name": "molten_cast_iron",
       "displayName": "Molten Cast Iron",
       "texture": "assets/fluid/molten_cast_iron.png",
-      "tooltip": "Molten Cast Iron"
+      "tooltip": ""
     },
     {
       "name": "molten_cerium",
       "displayName": "Molten Cerium",
       "texture": "assets/fluid/molten_cerium.png",
-      "tooltip": "Molten Cerium (Ce)"
+      "tooltip": ""
     },
     {
       "name": "molten_cesium",
       "displayName": "Molten Cesium",
       "texture": "assets/fluid/molten_cesium.png",
-      "tooltip": "Molten Cesium (Cs)"
+      "tooltip": ""
     },
     {
       "name": "molten_chromium",
       "displayName": "Molten Chromium",
       "texture": "assets/fluid/molten_chromium.png",
-      "tooltip": "Molten Chromium (Cr)"
+      "tooltip": ""
     },
     {
       "name": "molten_cobalt",
       "displayName": "Molten Cobalt",
       "texture": "assets/fluid/molten_cobalt.png",
-      "tooltip": "Molten Cobalt (Co)"
+      "tooltip": ""
     },
     {
       "name": "molten_constantan",
       "displayName": "Molten Constantan",
       "texture": "assets/fluid/molten_constantan.png",
-      "tooltip": "Molten Constantan"
+      "tooltip": ""
     },
     {
       "name": "molten_copernicium",
       "displayName": "Molten Copernicium",
       "texture": "assets/fluid/molten_copernicium.png",
-      "tooltip": "Molten Copernicium"
+      "tooltip": ""
     },
     {
       "name": "molten_copper",
       "displayName": "Molten Copper",
       "texture": "assets/fluid/molten_copper.png",
-      "tooltip": "Molten Copper (Cu)"
+      "tooltip": ""
     },
     {
       "name": "molten_cupronickel",
       "displayName": "Molten Cupronickel",
       "texture": "assets/fluid/molten_cupronickel.png",
-      "tooltip": "Molten Cupronickel"
+      "tooltip": ""
     },
     {
       "name": "molten_dark_steel",
       "displayName": "Molten Dark Steel",
       "texture": "assets/fluid/molten_dark_steel.png",
-      "tooltip": "Molten Dark Steel"
+      "tooltip": ""
     },
     {
       "name": "molten_darmstadtium",
       "displayName": "Molten Darmstadtium",
       "texture": "assets/fluid/molten_darmstadtium.png",
-      "tooltip": "Molten Darmstadtium"
+      "tooltip": ""
     },
     {
       "name": "molten_draconium",
       "displayName": "Molten Draconium",
       "texture": "assets/fluid/molten_draconium.png",
-      "tooltip": "Molten Draconium"
+      "tooltip": ""
     },
     {
       "name": "molten_dubnium",
       "displayName": "Molten Dubnium",
       "texture": "assets/fluid/molten_dubnium.png",
-      "tooltip": "Molten Dubnium"
+      "tooltip": ""
     },
     {
       "name": "molten_duralumin",
       "displayName": "Molten Duralumin",
       "texture": "assets/fluid/molten_duralumin.png",
-      "tooltip": "Molten Duralumin"
+      "tooltip": ""
     },
     {
       "name": "molten_electrum",
       "displayName": "Molten Electrum",
       "texture": "assets/fluid/molten_electrum.png",
-      "tooltip": "Molten Electrum"
+      "tooltip": ""
     },
     {
       "name": "molten_electrum_flux",
       "displayName": "Molten Electrum Flux",
       "texture": "assets/fluid/molten_electrum_flux.png",
-      "tooltip": "Molten Electrum Flux"
+      "tooltip": ""
     },
     {
       "name": "molten_enderium",
       "displayName": "Molten Enderium",
       "texture": "assets/fluid/molten_enderium.png",
-      "tooltip": "Molten Enderium"
+      "tooltip": ""
     },
     {
       "name": "molten_gadolinium",
       "displayName": "Molten Gadolinium",
       "texture": "assets/fluid/molten_gadolinium.png",
-      "tooltip": "Molten Gadolinium (Gd)"
+      "tooltip": ""
     },
     {
       "name": "molten_galinstan",
       "displayName": "Molten Galinstan",
       "texture": "assets/fluid/molten_galinstan.png",
-      "tooltip": "Molten Galinstan"
+      "tooltip": ""
     },
     {
       "name": "molten_gallium",
       "displayName": "Molten Gallium",
       "texture": "assets/fluid/molten_gallium.png",
-      "tooltip": "Molten Gallium (Ga)"
+      "tooltip": ""
     },
     {
       "name": "molten_gold",
       "displayName": "Molten Gold",
       "texture": "assets/fluid/molten_gold.png",
-      "tooltip": "Molten Gold (Au)"
+      "tooltip": ""
     },
     {
       "name": "molten_hafnium",
       "displayName": "Molten Hafnium",
       "texture": "assets/fluid/molten_hafnium.png",
-      "tooltip": "Molten Hafnium (Hf)"
+      "tooltip": ""
     },
     {
       "name": "molten_hassium",
       "displayName": "Molten Hassium",
       "texture": "assets/fluid/molten_hassium.png",
-      "tooltip": "Molten Hassium"
+      "tooltip": ""
     },
     {
       "name": "molten_indium",
       "displayName": "Molten Indium",
       "texture": "assets/fluid/molten_indium.png",
-      "tooltip": "Molten Indium (In)"
+      "tooltip": ""
     },
     {
       "name": "molten_invar",
       "displayName": "Molten Invar",
       "texture": "assets/fluid/molten_invar.png",
-      "tooltip": "Molten Invar"
+      "tooltip": ""
     },
     {
       "name": "molten_iridium",
       "displayName": "Molten Iridium",
       "texture": "assets/fluid/molten_iridium.png",
-      "tooltip": "Molten Iridium (Ir)"
+      "tooltip": ""
     },
     {
       "name": "molten_kanthal",
       "displayName": "Molten Kanthal",
       "texture": "assets/fluid/molten_kanthal.png",
-      "tooltip": "Molten Kanthal"
+      "tooltip": ""
     },
     {
       "name": "molten_lanthanum",
       "displayName": "Molten Lanthanum",
       "texture": "assets/fluid/molten_lanthanum.png",
-      "tooltip": "Molten Lanthanum (La)"
+      "tooltip": ""
     },
     {
       "name": "molten_lawrencium",
       "displayName": "Molten Lawrencium",
       "texture": "assets/fluid/molten_lawrencium.png",
-      "tooltip": "Molten Lawrencium"
+      "tooltip": ""
     },
     {
       "name": "molten_lead",
       "displayName": "Molten Lead",
       "texture": "assets/fluid/molten_lead.png",
-      "tooltip": "Molten Lead (Pb)"
+      "tooltip": ""
     },
     {
       "name": "molten_lithium",
       "displayName": "Molten Lithium",
       "texture": "assets/fluid/molten_lithium.png",
-      "tooltip": "Molten Lithium (Li)"
+      "tooltip": ""
     },
     {
       "name": "molten_livermorium",
       "displayName": "Molten Livermorium",
       "texture": "assets/fluid/molten_livermorium.png",
-      "tooltip": "Molten Livermorium"
+      "tooltip": ""
     },
     {
       "name": "molten_lumium",
       "displayName": "Molten Lumium",
       "texture": "assets/fluid/molten_lumium.png",
-      "tooltip": "Molten Lumium"
+      "tooltip": ""
     },
     {
       "name": "molten_magnalium",
       "displayName": "Molten Magnalium",
       "texture": "assets/fluid/molten_magnalium.png",
-      "tooltip": "Molten Magnalium"
+      "tooltip": ""
     },
     {
       "name": "molten_magnesium",
       "displayName": "Molten Magnesium",
       "texture": "assets/fluid/molten_magnesium.png",
-      "tooltip": "Molten Magnesium (Mg)"
+      "tooltip": ""
     },
     {
       "name": "molten_manganese_bronze",
       "displayName": "Molten Manganese Bronze",
       "texture": "assets/fluid/molten_manganese_bronze.png",
-      "tooltip": "Molten Manganese Bronze"
+      "tooltip": ""
     },
     {
       "name": "molten_meitnerium",
       "displayName": "Molten Meitnerium",
       "texture": "assets/fluid/molten_meitnerium.png",
-      "tooltip": "Molten Meitnerium"
+      "tooltip": ""
     },
     {
       "name": "molten_mercury",
       "displayName": "Molten Mercury",
       "texture": "assets/fluid/molten_mercury.png",
-      "tooltip": "Molten Mercury (Hg)"
+      "tooltip": ""
     },
     {
       "name": "molten_mithril",
       "displayName": "Molten Mithril",
       "texture": "assets/fluid/molten_mithril.png",
-      "tooltip": "Molten Mithril"
+      "tooltip": ""
     },
     {
       "name": "molten_molybdenum",
       "displayName": "Molten Molybdenum",
       "texture": "assets/fluid/molten_molybdenum.png",
-      "tooltip": "Molten Molybdenum (Mo)"
+      "tooltip": ""
     },
     {
       "name": "molten_moscovium",
       "displayName": "Molten Moscovium",
       "texture": "assets/fluid/molten_moscovium.png",
-      "tooltip": "Molten Moscovium"
+      "tooltip": ""
     },
     {
       "name": "molten_naquadah",
       "displayName": "Molten Naquadah",
       "texture": "assets/fluid/molten_naquadah.png",
-      "tooltip": "Molten Naquadah"
+      "tooltip": ""
     },
     {
       "name": "molten_neodymium",
       "displayName": "Molten Neodymium",
       "texture": "assets/fluid/molten_neodymium.png",
-      "tooltip": "Molten Neodymium (Nd)"
+      "tooltip": ""
     },
     {
       "name": "molten_neptunium",
       "displayName": "Molten Neptunium",
       "texture": "assets/fluid/molten_neptunium.png",
-      "tooltip": "Molten Neptunium (Np)"
+      "tooltip": ""
     },
     {
       "name": "molten_nichrome",
       "displayName": "Molten Nichrome",
       "texture": "assets/fluid/molten_nichrome.png",
-      "tooltip": "Molten Nichrome"
+      "tooltip": ""
     },
     {
       "name": "molten_nickel",
       "displayName": "Molten Nickel",
       "texture": "assets/fluid/molten_nickel.png",
-      "tooltip": "Molten Nickel (Ni)"
+      "tooltip": ""
     },
     {
       "name": "molten_nihonium",
       "displayName": "Molten Nihonium",
       "texture": "assets/fluid/molten_nihonium.png",
-      "tooltip": "Molten Nihonium"
+      "tooltip": ""
     },
     {
       "name": "molten_niobium",
       "displayName": "Molten Niobium",
       "texture": "assets/fluid/molten_niobium.png",
-      "tooltip": "Molten Niobium (Nb)"
+      "tooltip": ""
     },
     {
       "name": "molten_nobelium",
       "displayName": "Molten Nobelium",
       "texture": "assets/fluid/molten_nobelium.png",
-      "tooltip": "Molten Nobelium"
+      "tooltip": ""
     },
     {
       "name": "molten_nordic_gold",
       "displayName": "Molten Nordic Gold",
       "texture": "assets/fluid/molten_nordic_gold.png",
-      "tooltip": "Molten Nordic Gold"
+      "tooltip": ""
     },
     {
       "name": "molten_osmium",
       "displayName": "Molten Osmium",
       "texture": "assets/fluid/molten_osmium.png",
-      "tooltip": "Molten Osmium (Os)"
+      "tooltip": ""
     },
     {
       "name": "molten_palladium",
       "displayName": "Molten Palladium",
       "texture": "assets/fluid/molten_palladium.png",
-      "tooltip": "Molten Palladium (Pd)"
+      "tooltip": ""
     },
     {
       "name": "molten_pewter",
       "displayName": "Molten Pewter",
       "texture": "assets/fluid/molten_pewter.png",
-      "tooltip": "Molten Pewter"
+      "tooltip": ""
     },
     {
       "name": "molten_phosphorus",
       "displayName": "Molten Phosphorus",
       "texture": "assets/fluid/molten_phosphorus.png",
-      "tooltip": "Molten Phosphorus (P)"
+      "tooltip": ""
     },
     {
       "name": "molten_pig_iron",
       "displayName": "Molten Pig Iron",
       "texture": "assets/fluid/molten_pig_iron.png",
-      "tooltip": "Molten Pig Iron"
+      "tooltip": ""
     },
     {
       "name": "molten_platinum",
       "displayName": "Molten Platinum",
       "texture": "assets/fluid/molten_platinum.png",
-      "tooltip": "Molten Platinum (Pt)"
+      "tooltip": ""
     },
     {
       "name": "molten_plutonium",
       "displayName": "Molten Plutonium",
       "texture": "assets/fluid/molten_plutonium.png",
-      "tooltip": "Molten Plutonium (Pu)"
+      "tooltip": ""
     },
     {
       "name": "molten_potassium",
       "displayName": "Molten Potassium",
       "texture": "assets/fluid/molten_potassium.png",
-      "tooltip": "Molten Potassium (K)"
+      "tooltip": ""
     },
     {
       "name": "molten_red_hot_iron",
       "displayName": "Molten Red Hot Iron",
       "texture": "assets/fluid/molten_red_hot_iron.png",
-      "tooltip": "Molten Red Hot Iron"
+      "tooltip": ""
     },
     {
       "name": "molten_rhodium",
       "displayName": "Molten Rhodium",
       "texture": "assets/fluid/molten_rhodium.png",
-      "tooltip": "Molten Rhodium (Rh)"
+      "tooltip": ""
     },
     {
       "name": "molten_roentgenium",
       "displayName": "Molten Roentgenium",
       "texture": "assets/fluid/molten_roentgenium.png",
-      "tooltip": "Molten Roentgenium"
+      "tooltip": ""
     },
     {
       "name": "molten_rose_gold",
       "displayName": "Molten Rose Gold",
       "texture": "assets/fluid/molten_rose_gold.png",
-      "tooltip": "Molten Rose Gold"
+      "tooltip": ""
     },
     {
       "name": "molten_rubidium",
       "displayName": "Molten Rubidium",
       "texture": "assets/fluid/molten_rubidium.png",
-      "tooltip": "Molten Rubidium"
+      "tooltip": ""
     },
     {
       "name": "molten_ruthenium",
       "displayName": "Molten Ruthenium",
       "texture": "assets/fluid/molten_ruthenium.png",
-      "tooltip": "Molten Ruthenium (Ru)"
+      "tooltip": ""
     },
     {
       "name": "molten_rutherfordium",
       "displayName": "Molten Rutherfordium",
       "texture": "assets/fluid/molten_rutherfordium.png",
-      "tooltip": "Molten Rutherfordium"
+      "tooltip": ""
     },
     {
       "name": "molten_samarium",
       "displayName": "Molten Samarium",
       "texture": "assets/fluid/molten_samarium.png",
-      "tooltip": "Molten Samarium (Sm)"
+      "tooltip": ""
     },
     {
       "name": "molten_signalum",
       "displayName": "Molten Signalum",
       "texture": "assets/fluid/molten_signalum.png",
-      "tooltip": "Molten Signalum"
+      "tooltip": ""
     },
     {
       "name": "molten_silicon",
       "displayName": "Molten Silicon",
       "texture": "assets/fluid/molten_silicon.png",
-      "tooltip": "Molten Silicon (Si)"
+      "tooltip": ""
     },
     {
       "name": "molten_silicon_bronze",
       "displayName": "Molten Silicon Bronze",
       "texture": "assets/fluid/molten_silicon_bronze.png",
-      "tooltip": "Molten Silicon Bronze"
+      "tooltip": ""
     },
     {
       "name": "molten_silver",
       "displayName": "Molten Silver",
       "texture": "assets/fluid/molten_silver.png",
-      "tooltip": "Molten Silver (Ag)"
+      "tooltip": ""
     },
     {
       "name": "molten_sodium",
       "displayName": "Molten Sodium",
       "texture": "assets/fluid/molten_sodium.png",
-      "tooltip": "Molten Sodium (Na)"
+      "tooltip": ""
     },
     {
       "name": "molten_solder",
       "displayName": "Molten Solder",
       "texture": "assets/fluid/molten_solder.png",
-      "tooltip": "Molten Solder"
+      "tooltip": ""
     },
     {
       "name": "molten_stainless_steel",
       "displayName": "Molten Stainless Steel",
       "texture": "assets/fluid/molten_stainless_steel.png",
-      "tooltip": "Molten Stainless Steel"
+      "tooltip": ""
     },
     {
       "name": "molten_steel",
       "displayName": "Molten Steel",
       "texture": "assets/fluid/molten_steel.png",
-      "tooltip": "Molten Steel"
+      "tooltip": ""
     },
     {
       "name": "molten_strontium",
       "displayName": "Molten Strontium",
       "texture": "assets/fluid/molten_strontium.png",
-      "tooltip": "Molten Strontium (Sr)"
+      "tooltip": ""
     },
     {
       "name": "molten_sulfur",
       "displayName": "Molten Sulfur",
       "texture": "assets/fluid/molten_sulfur.png",
-      "tooltip": "Molten Sulfur (S)"
+      "tooltip": ""
     },
     {
       "name": "molten_superheated_steel",
       "displayName": "Molten Superheated Steel",
       "texture": "assets/fluid/molten_superheated_steel.png",
-      "tooltip": "Molten Superheated Steel"
+      "tooltip": ""
     },
     {
       "name": "molten_tantalum",
       "displayName": "Molten Tantalum",
       "texture": "assets/fluid/molten_tantalum.png",
-      "tooltip": "Molten Tantalum (Ta)"
+      "tooltip": ""
     },
     {
       "name": "molten_tellurium",
       "displayName": "Molten Tellurium",
       "texture": "assets/fluid/molten_tellurium.png",
-      "tooltip": "Molten Tellurium (Te)"
+      "tooltip": ""
     },
     {
       "name": "molten_tennessine",
       "displayName": "Molten Tennessine",
       "texture": "assets/fluid/molten_tennessine.png",
-      "tooltip": "Molten Tennessine"
+      "tooltip": ""
     },
     {
       "name": "molten_thallium",
       "displayName": "Molten Thallium",
       "texture": "assets/fluid/molten_thallium.png",
-      "tooltip": "Molten Thallium (Tl)"
+      "tooltip": ""
     },
     {
       "name": "molten_thorium",
       "displayName": "Molten Thorium",
       "texture": "assets/fluid/molten_thorium.png",
-      "tooltip": "Molten Thorium (Th)"
+      "tooltip": ""
     },
     {
       "name": "molten_tin",
       "displayName": "Molten Tin",
       "texture": "assets/fluid/molten_tin.png",
-      "tooltip": "Molten Tin (Sn)"
+      "tooltip": ""
     },
     {
       "name": "molten_titanium",
       "displayName": "Molten Titanium",
       "texture": "assets/fluid/molten_titanium.png",
-      "tooltip": "Molten Titanium (Ti)"
+      "tooltip": ""
     },
     {
       "name": "molten_titanium_nitride",
       "displayName": "Molten Titanium Nitride",
       "texture": "assets/fluid/molten_titanium_nitride.png",
-      "tooltip": "Molten Titanium Nitride"
+      "tooltip": ""
     },
     {
       "name": "molten_tungsten",
       "displayName": "Molten Tungsten",
       "texture": "assets/fluid/molten_tungsten.png",
-      "tooltip": "Molten Tungsten (W)"
+      "tooltip": ""
     },
     {
       "name": "molten_tungsten_carbide",
       "displayName": "Molten Tungsten Carbide",
       "texture": "assets/fluid/molten_tungsten_carbide.png",
-      "tooltip": "Molten Tungsten Carbide"
+      "tooltip": ""
     },
     {
       "name": "molten_uranium",
       "displayName": "Molten Uranium",
       "texture": "assets/fluid/molten_uranium.png",
-      "tooltip": "Molten Uranium (U)"
+      "tooltip": ""
     },
     {
       "name": "molten_vanadium",
       "displayName": "Molten Vanadium",
       "texture": "assets/fluid/molten_vanadium.png",
-      "tooltip": "Molten Vanadium (V)"
+      "tooltip": ""
     },
     {
       "name": "molten_vibranium",
       "displayName": "Molten Vibranium",
       "texture": "assets/fluid/molten_vibranium.png",
-      "tooltip": "Molten Vibranium"
+      "tooltip": ""
     },
     {
       "name": "molten_white_gold",
       "displayName": "Molten White Gold",
       "texture": "assets/fluid/molten_white_gold.png",
-      "tooltip": "Molten White Gold"
+      "tooltip": ""
     },
     {
       "name": "molten_woods_metal",
       "displayName": "Molten Woods Metal",
       "texture": "assets/fluid/molten_woods_metal.png",
-      "tooltip": "Molten Woods Metal"
+      "tooltip": ""
     },
     {
       "name": "molten_ytterbium",
       "displayName": "Molten Ytterbium",
       "texture": "assets/fluid/molten_ytterbium.png",
-      "tooltip": "Molten Ytterbium (Yb)"
+      "tooltip": ""
     },
     {
       "name": "molten_zinc",
       "displayName": "Molten Zinc",
       "texture": "assets/fluid/molten_zinc.png",
-      "tooltip": "Molten Zinc (Zn)"
+      "tooltip": ""
     },
     {
       "name": "molten_zirconium",
       "displayName": "Molten Zirconium",
       "texture": "assets/fluid/molten_zirconium.png",
-      "tooltip": "Molten Zirconium (Zr)"
+      "tooltip": ""
     },
     {
       "name": "molten_iron",
