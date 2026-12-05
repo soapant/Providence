@@ -460,10 +460,57 @@ void UiInventory_Update(GameState *game) {
       }
     } else if (sl->stack != NULL || (sl->flags & GUI_SLOT_FLAG_ITEM_LIST)) {
       if (leftPressed) {
-        GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen);
-        game->dragBtn = 0;
-        game->dragCount = 0;
-        game->dragOrigin = NULL;
+        static double lastClickTime = 0.0;
+        static GuiSlot *lastClickSlot = NULL;
+        static ItemId lastClickId = ITEM_NONE;
+        double now = GetTime();
+        bool dbl = (now - lastClickTime) <= 0.35 && lastClickSlot == sl && game->cursorStack.count > 0 &&
+                   game->cursorStack.id == lastClickId;
+        if (dbl && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && !(sl->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
+          int maxs = ItemMaxStack(game->cursorStack.id);
+          for (int pass = 0; pass < 2 && game->cursorStack.count < maxs; pass++) {
+            GuiScreen *screens[2] = {screen, hasRight ? &right : NULL};
+            for (int si = 0; si < 2 && game->cursorStack.count < maxs; si++) {
+              GuiScreen *sc = screens[si];
+              if (!sc) continue;
+              for (int i = 0; i < sc->slotCount && game->cursorStack.count < maxs; i++) {
+                GuiSlot *d = &sc->slots[i];
+                if ((d->flags & GUI_SLOT_FLAG_ITEM_LIST) || (d->flags & GUI_SLOT_FLAG_FLUID_TANK) ||
+                    (d->flags & GUI_SLOT_FLAG_GHOST)) continue;
+                if (d == sl) continue;
+                ItemStack dv = Gui_GetSlotStack(d);
+                if (dv.count <= 0 || !StacksMatch(dv, game->cursorStack)) continue;
+                bool full = dv.count >= maxs;
+                if ((pass == 0 && full) || (pass == 1 && !full)) continue;
+                int move = maxs - game->cursorStack.count;
+                if (move > dv.count) move = dv.count;
+                dv.count = (uint8_t)(dv.count - move);
+                if (dv.count == 0) ItemStack_Clear(&dv);
+                if (d->worldBound && d->world) World_BlockStateSetSlot(d->world, d->wx, d->wy, d->wz, d->wslot, dv);
+                else if (d->stack) *d->stack = dv;
+                game->cursorStack.count = (uint8_t)(game->cursorStack.count + move);
+              }
+            }
+          }
+          if (game->cursorStack.count < maxs) {
+            ItemStack dv = Gui_GetSlotStack(sl);
+            if (dv.count > 0 && StacksMatch(dv, game->cursorStack)) {
+              int move = maxs - game->cursorStack.count;
+              if (move > dv.count) move = dv.count;
+              dv.count = (uint8_t)(dv.count - move);
+              if (dv.count == 0) ItemStack_Clear(&dv);
+              if (sl->worldBound && sl->world) World_BlockStateSetSlot(sl->world, sl->wx, sl->wy, sl->wz, sl->wslot, dv);
+              else if (sl->stack) *sl->stack = dv;
+              game->cursorStack.count = (uint8_t)(game->cursorStack.count + move);
+            }
+          }
+          lastClickTime = 0.0; lastClickSlot = NULL; lastClickId = ITEM_NONE;
+          game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL;
+        } else {
+          GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen);
+          lastClickTime = now; lastClickSlot = sl; lastClickId = game->cursorStack.id;
+          game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL;
+        }
       } else if (rightPressed && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY)) {
         uint8_t cursorBefore = game->cursorStack.count;
         GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
