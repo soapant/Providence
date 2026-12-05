@@ -492,7 +492,10 @@ void Game_DrawHotbar(GameState *game) {
       DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
       DrawTextEx(
           Ui_Font(), TextFormat("%d", st->count),
-          (Vector2){(float)(x + slotSize - 18), (float)(y + slotSize - 16)},
+          (Vector2){
+              (float)(x + slotSize - (st->count <= 10 ? 15 : 18)),
+              (float)(y + slotSize - 20)
+          },
           Ui_Scale(20), 0, WHITE);
     }
   }

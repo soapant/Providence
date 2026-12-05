@@ -808,8 +808,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(GUI_SLOT_SIZE - 8));
     if (cursor->count > 1)
       DrawTextEx(Ui_Font(), TextFormat("%d", cursor->count),
-                 (Vector2){(float)((int)m.x + GUI_SLOT_SIZE - 10),
-                           (float)((int)m.y + GUI_SLOT_SIZE)},
-                 Ui_Scale(14), 0, WHITE);
+                 (Vector2){(float)((int)m.x + GUI_SLOT_SIZE - 25),
+                           (float)((int)m.y + GUI_SLOT_SIZE) - 25},
+                 Ui_Scale(20), 0, WHITE);
   }
 }
