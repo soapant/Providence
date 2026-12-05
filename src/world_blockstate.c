@@ -917,6 +917,104 @@ void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
   WORLD_UNLOCK(world);
 }
 
+static DetachedChunk *DetachedChunk_Find(World *world, int cx, int cz) {
+  for (int i = 0; i < world->detachedChunkCount; i++)
+    if (world->detachedChunks[i].cx == cx && world->detachedChunks[i].cz == cz)
+      return &world->detachedChunks[i];
+  return NULL;
+}
+
+static DetachedChunk *DetachedChunk_GetOrCreate(World *world, int cx, int cz) {
+  DetachedChunk *dc = DetachedChunk_Find(world, cx, cz);
+  if (dc != NULL)
+    return dc;
+  if (world->detachedChunkCount == world->detachedChunkCap) {
+    int nc = world->detachedChunkCap == 0 ? 8 : world->detachedChunkCap * 2;
+    DetachedChunk *nd =
+        realloc(world->detachedChunks, (size_t)nc * sizeof(DetachedChunk));
+    if (nd == NULL)
+      return NULL;
+    world->detachedChunks = nd;
+    world->detachedChunkCap = nc;
+  }
+  dc = &world->detachedChunks[world->detachedChunkCount++];
+  dc->cx = cx;
+  dc->cz = cz;
+  dc->entries = NULL;
+  dc->count = 0;
+  dc->cap = 0;
+  return dc;
+}
+
+void World_DetachChunkStatesLocked(World *world, Chunk *chunk) {
+  if (world == NULL || chunk == NULL || chunk->states == NULL)
+    return;
+  size_t per = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+  DetachedChunk *dc = NULL;
+  for (size_t k = 0; k < per; k++) {
+    BlockState *st = chunk->states[k];
+    if (st == NULL)
+      continue;
+    if (dc == NULL) {
+      dc = DetachedChunk_GetOrCreate(world, chunk->chunkX, chunk->chunkZ);
+      if (dc == NULL)
+        return;
+    }
+    if (dc->count == dc->cap) {
+      int nc = dc->cap == 0 ? 8 : dc->cap * 2;
+      DetachedBlockState *ne =
+          realloc(dc->entries, (size_t)nc * sizeof(DetachedBlockState));
+      if (ne == NULL)
+        return;
+      dc->entries = ne;
+      dc->cap = nc;
+    }
+    int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
+    int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
+    int lz = (int)(k % CHUNK_SIZE);
+    dc->entries[dc->count].index = (int32_t)k;
+    dc->entries[dc->count].id = chunk->blocks[lx][ly][lz];
+    dc->entries[dc->count].state = st;
+    dc->count++;
+    chunk->states[k] = NULL;
+  }
+}
+
+void World_ReattachChunkStatesLocked(World *world, Chunk *chunk) {
+  if (world == NULL || chunk == NULL || world->detachedChunkCount == 0)
+    return;
+  for (int i = 0; i < world->detachedChunkCount; i++) {
+    DetachedChunk *dc = &world->detachedChunks[i];
+    if (dc->cx != chunk->chunkX || dc->cz != chunk->chunkZ)
+      continue;
+    size_t per = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+    if (chunk->states == NULL)
+      chunk->states = calloc(per, sizeof(BlockState *));
+    if (chunk->states == NULL)
+      return;
+    for (int e = 0; e < dc->count; e++)
+      chunk->states[dc->entries[e].index] = dc->entries[e].state;
+    free(dc->entries);
+    world->detachedChunks[i] = world->detachedChunks[--world->detachedChunkCount];
+    return;
+  }
+}
+
+void World_DetachedStatesFreeLocked(World *world) {
+  if (world == NULL)
+    return;
+  for (int i = 0; i < world->detachedChunkCount; i++) {
+    DetachedChunk *dc = &world->detachedChunks[i];
+    for (int e = 0; e < dc->count; e++)
+      BlockStateFree(dc->entries[e].state);
+    free(dc->entries);
+  }
+  free(world->detachedChunks);
+  world->detachedChunks = NULL;
+  world->detachedChunkCount = 0;
+  world->detachedChunkCap = 0;
+}
+
 void World_EnsureChunkRuntimeStateLocked(Chunk *c) {
   if (c == NULL) return;
   size_t per = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;

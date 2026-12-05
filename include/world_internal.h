@@ -76,3 +76,6 @@ void World_ApplyPendingEnergy(World *world);
 void World_ApplyPendingBlockStates(World *world);
 void World_InitSaveSections(void);
 void World_EnsureChunkRuntimeStateLocked(Chunk *c);
+void World_DetachChunkStatesLocked(World *world, Chunk *chunk);
+void World_ReattachChunkStatesLocked(World *world, Chunk *chunk);
+void World_DetachedStatesFreeLocked(World *world);

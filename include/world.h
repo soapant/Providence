@@ -131,6 +131,19 @@ typedef struct PendingBlockState {
   int32_t schemaVersion;
 } PendingBlockState;
 
+typedef struct DetachedBlockState {
+  int32_t index;
+  BlockId id;
+  BlockState *state;
+} DetachedBlockState;
+
+typedef struct DetachedChunk {
+  int32_t cx, cz;
+  DetachedBlockState *entries;
+  int count;
+  int cap;
+} DetachedChunk;
+
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
 
@@ -178,6 +191,9 @@ typedef struct World {
   PendingBlockState *pendingBlockStates;
   int pendingBlockStateCount;
   int pendingBlockStateCap;
+  DetachedChunk *detachedChunks;
+  int detachedChunkCount;
+  int detachedChunkCap;
 } World;
 
 void World_Init(World *world);

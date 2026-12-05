@@ -252,27 +252,12 @@ static void EnqueueIfMissing(World *world, int cx, int cz) {
   chunk->states = calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE,
                          sizeof(BlockState *));
   ChunkMap_Insert(world, chunk);
+  World_ReattachChunkStatesLocked(world, chunk);
   QueueJob(world->stream, JOB_TERRAIN, cx, cz);
 }
 
-static void RescanAround(World *world, int pcx, int pcz) {
-  WORLD_LOCK(world);
+static void PruneFarChunksLocked(World *world, int pcx, int pcz) {
   int rd = world->render_distance;
-  for (int r = 0; r <= rd; r++) {
-    if (r == 0) {
-      EnqueueIfMissing(world, pcx, pcz);
-      continue;
-    }
-    for (int x = -r; x <= r; x++) {
-      EnqueueIfMissing(world, pcx + x, pcz - r);
-      EnqueueIfMissing(world, pcx + x, pcz + r);
-    }
-    for (int z = -r + 1; z <= r - 1; z++) {
-      EnqueueIfMissing(world, pcx - r, pcz + z);
-      EnqueueIfMissing(world, pcx + r, pcz + z);
-    }
-  }
-
   Chunk **farChunks = malloc(sizeof(Chunk *) *
                        (size_t)(world->capacity > 0 ? world->capacity : 1));
   int farCount = 0;
@@ -294,6 +279,7 @@ static void RescanAround(World *world, int pcx, int pcz) {
     if (c->state == CHUNK_LOADED && c->model.meshes != NULL) {
       UnloadModel(c->model);
     }
+    World_DetachChunkStatesLocked(world, c);
     free(c->tickables);
     free(c->tint);
     free(c->aux);
@@ -306,6 +292,26 @@ static void RescanAround(World *world, int pcx, int pcz) {
     free(c);
   }
   free(farChunks);
+}
+
+static void RescanAround(World *world, int pcx, int pcz) {
+  WORLD_LOCK(world);
+  int rd = world->render_distance;
+  for (int r = 0; r <= rd; r++) {
+    if (r == 0) {
+      EnqueueIfMissing(world, pcx, pcz);
+      continue;
+    }
+    for (int x = -r; x <= r; x++) {
+      EnqueueIfMissing(world, pcx + x, pcz - r);
+      EnqueueIfMissing(world, pcx + x, pcz + r);
+    }
+    for (int z = -r + 1; z <= r - 1; z++) {
+      EnqueueIfMissing(world, pcx - r, pcz + z);
+      EnqueueIfMissing(world, pcx + r, pcz + z);
+    }
+  }
+  PruneFarChunksLocked(world, pcx, pcz);
   WORLD_UNLOCK(world);
 }
 
@@ -1155,6 +1161,9 @@ void World_Update(World *world, Vector3 playerPos) {
   }
 
   DrainCompleted(world, 3);
+  WORLD_LOCK(world);
+  PruneFarChunksLocked(world, pcx, pcz);
+  WORLD_UNLOCK(world);
   World_ApplyPendingFluids(world);
   World_ApplyPendingEnergy(world);
   World_ApplyPendingBlockStates(world);
@@ -1332,6 +1341,7 @@ void World_Unload(World *world) {
   }
   for (int i=0;i<world->pendingBlockStateCount;i++) free(world->pendingBlockStates[i].slots);
   free(world->pendingBlockStates);
+  World_DetachedStatesFreeLocked(world);
   free(world->table);
   free(world->drawList);
   free(world->edits);

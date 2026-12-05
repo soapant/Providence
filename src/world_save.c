@@ -50,6 +50,17 @@ static bool SaveBuf_U32(SaveBuf *b, uint32_t v) { return SaveBuf_Put(b, &v, size
 static bool SaveBuf_I32(SaveBuf *b, int32_t v) { return SaveBuf_Put(b, &v, sizeof(v)); }
 static bool SaveBuf_U64(SaveBuf *b, uint64_t v) { return SaveBuf_Put(b, &v, sizeof(v)); }
 
+static void DetachedStatePos(const DetachedChunk *dc,
+                             const DetachedBlockState *de, int32_t *x,
+                             int32_t *y, int32_t *z) {
+  int lx = (int)((size_t)de->index / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
+  int ly = (int)(((size_t)de->index / CHUNK_SIZE) % WORLD_HEIGHT);
+  int lz = (int)((size_t)de->index % CHUNK_SIZE);
+  *x = dc->cx * CHUNK_SIZE + lx;
+  *y = ly + WORLD_HEIGHT_BASE;
+  *z = dc->cz * CHUNK_SIZE + lz;
+}
+
 static SaveCursor SaveCursor_Init(const unsigned char *data, uint32_t len) {
   SaveCursor c = {0}; c.p = data; c.end = data ? data + len : NULL; c.ok = (data != NULL || len == 0); return c;
 }
@@ -69,6 +80,20 @@ static bool SaveCursor_U64(SaveCursor *c, uint64_t *v) { return SaveCursor_Take(
  * - Per-block runtime state evolution should prefer section/versioned handlers over
  *   ad-hoc edits in World_Save/World_Load. */
 
+static bool SaveBuf_WriteFluidState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
+                                    BlockState *st) {
+  SaveBuf_I32(b, x);
+  SaveBuf_I32(b, y);
+  SaveBuf_I32(b, z);
+  SaveBuf_I32(b, (int32_t)st->fluidCount);
+  for (int t = 0; t < BLOCK_FLUID_TANKS_MAX; t++) {
+    SaveBuf_U16(b, st->fluids[t].id);
+    SaveBuf_U32(b, st->fluids[t].amount);
+    SaveBuf_U32(b, st->fluids[t].capacity);
+  }
+  return b->ok;
+}
+
 static bool SaveWriteBlockFluids(World *world, uint32_t *type, uint32_t *len, unsigned char **data, void *ud) {
   (void)ud;
   *type = SAVE_SECTION_BLOCK_FLUIDS; *len = 0; *data = NULL;
@@ -79,6 +104,11 @@ static bool SaveWriteBlockFluids(World *world, uint32_t *type, uint32_t *len, un
     Chunk *c = world->table[i];
     if (!c || !c->states) continue;
     for (size_t k = 0; k < perChunk; k++) if (c->states[k] && c->states[k]->fluidCount > 0) fluidStateCount++;
+  }
+  for (int d = 0; d < world->detachedChunkCount; d++) {
+    DetachedChunk *dc = &world->detachedChunks[d];
+    for (int e = 0; e < dc->count; e++)
+      if (dc->entries[e].state->fluidCount > 0) fluidStateCount++;
   }
   if (fluidStateCount == 0) return true;
   SaveBuf_U32(&b, fluidStateCount);
@@ -91,15 +121,19 @@ static bool SaveWriteBlockFluids(World *world, uint32_t *type, uint32_t *len, un
       int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
       int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
       int lz = (int)(k % CHUNK_SIZE);
-      SaveBuf_I32(&b, (int32_t)(c->chunkX * CHUNK_SIZE + lx));
-      SaveBuf_I32(&b, (int32_t)(ly + WORLD_HEIGHT_BASE));
-      SaveBuf_I32(&b, (int32_t)(c->chunkZ * CHUNK_SIZE + lz));
-      SaveBuf_I32(&b, (int32_t)st->fluidCount);
-      for (int t = 0; t < BLOCK_FLUID_TANKS_MAX; t++) {
-        SaveBuf_U16(&b, st->fluids[t].id);
-        SaveBuf_U32(&b, st->fluids[t].amount);
-        SaveBuf_U32(&b, st->fluids[t].capacity);
-      }
+      SaveBuf_WriteFluidState(&b, (int32_t)(c->chunkX * CHUNK_SIZE + lx),
+                              (int32_t)(ly + WORLD_HEIGHT_BASE),
+                              (int32_t)(c->chunkZ * CHUNK_SIZE + lz), st);
+    }
+  }
+  for (int d = 0; d < world->detachedChunkCount && b.ok; d++) {
+    DetachedChunk *dc = &world->detachedChunks[d];
+    for (int e = 0; e < dc->count && b.ok; e++) {
+      DetachedBlockState *de = &dc->entries[e];
+      if (de->state->fluidCount <= 0) continue;
+      int32_t x = 0, y = 0, z = 0;
+      DetachedStatePos(dc, de, &x, &y, &z);
+      SaveBuf_WriteFluidState(&b, x, y, z, de->state);
     }
   }
   if (!b.ok) { SaveBuf_Free(&b); return false; }
@@ -138,6 +172,21 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data, uint32_
   return c.ok;
 }
 
+static bool SaveBuf_WriteEnergyState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
+                                     BlockState *st) {
+  SaveBuf_I32(b, x);
+  SaveBuf_I32(b, y);
+  SaveBuf_I32(b, z);
+  SaveBuf_I32(b, (int32_t)st->energyCount);
+  for (int t = 0; t < BLOCK_ENERGY_STORAGES_MAX; t++) {
+    SaveBuf_U64(b, st->energy[t].amount);
+    SaveBuf_U64(b, st->energy[t].capacity);
+    SaveBuf_U64(b, st->energy[t].maxReceive);
+    SaveBuf_U64(b, st->energy[t].maxExtract);
+  }
+  return b->ok;
+}
+
 static bool SaveWriteBlockEnergy(World *world, uint32_t *type, uint32_t *len, unsigned char **data, void *ud) {
   (void)ud;
   *type = SAVE_SECTION_BLOCK_ENERGY; *len = 0; *data = NULL;
@@ -147,6 +196,11 @@ static bool SaveWriteBlockEnergy(World *world, uint32_t *type, uint32_t *len, un
   for (int i = 0; i < world->capacity; i++) {
     Chunk *c = world->table[i]; if (!c || !c->states) continue;
     for (size_t k = 0; k < perChunk; k++) if (c->states[k] && c->states[k]->energyCount > 0) esc++;
+  }
+  for (int d = 0; d < world->detachedChunkCount; d++) {
+    DetachedChunk *dc = &world->detachedChunks[d];
+    for (int e = 0; e < dc->count; e++)
+      if (dc->entries[e].state->energyCount > 0) esc++;
   }
   if (esc == 0) return true;
   SaveBuf_U32(&b, esc);
@@ -158,16 +212,19 @@ static bool SaveWriteBlockEnergy(World *world, uint32_t *type, uint32_t *len, un
       int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
       int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
       int lz = (int)(k % CHUNK_SIZE);
-      SaveBuf_I32(&b, (int32_t)(c->chunkX * CHUNK_SIZE + lx));
-      SaveBuf_I32(&b, (int32_t)(ly + WORLD_HEIGHT_BASE));
-      SaveBuf_I32(&b, (int32_t)(c->chunkZ * CHUNK_SIZE + lz));
-      SaveBuf_I32(&b, (int32_t)st->energyCount);
-      for (int t = 0; t < BLOCK_ENERGY_STORAGES_MAX; t++) {
-        SaveBuf_U64(&b, st->energy[t].amount);
-        SaveBuf_U64(&b, st->energy[t].capacity);
-        SaveBuf_U64(&b, st->energy[t].maxReceive);
-        SaveBuf_U64(&b, st->energy[t].maxExtract);
-      }
+      SaveBuf_WriteEnergyState(&b, (int32_t)(c->chunkX * CHUNK_SIZE + lx),
+                               (int32_t)(ly + WORLD_HEIGHT_BASE),
+                               (int32_t)(c->chunkZ * CHUNK_SIZE + lz), st);
+    }
+  }
+  for (int d = 0; d < world->detachedChunkCount && b.ok; d++) {
+    DetachedChunk *dc = &world->detachedChunks[d];
+    for (int e = 0; e < dc->count && b.ok; e++) {
+      DetachedBlockState *de = &dc->entries[e];
+      if (de->state->energyCount <= 0) continue;
+      int32_t x = 0, y = 0, z = 0;
+      DetachedStatePos(dc, de, &x, &y, &z);
+      SaveBuf_WriteEnergyState(&b, x, y, z, de->state);
     }
   }
   if (!b.ok) { SaveBuf_Free(&b); return false; }
@@ -389,6 +446,35 @@ static bool ReadStack(const unsigned char **pp, const unsigned char *end,
   return true;
 }
 
+static bool SaveWriteStateRecord(FILE *f, World *world, int32_t x, int32_t y,
+                                 int32_t z, BlockId saveId, BlockState *st) {
+  int32_t progress = st->progress;
+  int32_t slotCount = st->slotCount;
+  int32_t kvCount = st->kvCount;
+  BlockType *saveBt = Block_GetType(saveId);
+  if (world->schedulingEnabled && saveBt->onSave != NULL) {
+    saveBt->onSave(world, x, y, z, saveId, st);
+    kvCount = st->kvCount;
+  }
+  int32_t schemaVersion = saveBt->schemaVersion;
+  bool ok = fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
+            fwrite(&z, 4, 1, f) == 1 && fwrite(&progress, 4, 1, f) == 1 &&
+            fwrite(&slotCount, 4, 1, f) == 1;
+  for (int s = 0; ok && s < st->slotCount; s++)
+    ok = ok && WriteStack(f, &st->slots[s]);
+  ok = ok && fwrite(&kvCount, 4, 1, f) == 1;
+  for (int k = 0; ok && k < st->kvCount; k++) {
+    BlockKV *e = &st->kv[k];
+    int32_t type = e->type, b = e->b;
+    ok = ok && fwrite(e->key, 1, BLOCK_KV_KEY_MAX, f) == BLOCK_KV_KEY_MAX &&
+         fwrite(&type, 4, 1, f) == 1 && fwrite(&e->i, 4, 1, f) == 1 &&
+         fwrite(&e->f, 4, 1, f) == 1 && fwrite(&b, 4, 1, f) == 1 &&
+         fwrite(e->s, 1, BLOCK_KV_STR_MAX, f) == BLOCK_KV_STR_MAX;
+  }
+  ok = ok && fwrite(&schemaVersion, 4, 1, f) == 1;
+  return ok;
+}
+
 bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
                 const char *path, const ItemStack *mainInv, int mainInvCount,
                 const ItemStack *craftInv, int craftInvCount,
@@ -444,6 +530,8 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
       if (c->states[k] != NULL)
         stateCount++;
   }
+  for (int d = 0; d < world->detachedChunkCount; d++)
+    stateCount += (uint32_t)world->detachedChunks[d].count;
   ok = ok && fwrite(&stateCount, 4, 1, f) == 1;
 
   for (int i = 0; ok && i < world->capacity; i++) {
@@ -457,34 +545,19 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
       int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
       int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
       int lz = (int)(k % CHUNK_SIZE);
-      int32_t x = c->chunkX * CHUNK_SIZE + lx;
-      int32_t y = ly + WORLD_HEIGHT_BASE;
-      int32_t z = c->chunkZ * CHUNK_SIZE + lz;
-      int32_t progress = st->progress;
-      int32_t slotCount = st->slotCount;
-      int32_t kvCount = st->kvCount;
-      BlockId saveId = c->blocks[lx][ly][lz];
-      BlockType *saveBt = Block_GetType(saveId);
-      if (world->schedulingEnabled && saveBt->onSave != NULL) {
-        saveBt->onSave(world, x, y, z, saveId, st);
-        kvCount = st->kvCount;
-      }
-      int32_t schemaVersion = saveBt->schemaVersion;
-      ok = ok && fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
-           fwrite(&z, 4, 1, f) == 1 && fwrite(&progress, 4, 1, f) == 1 &&
-           fwrite(&slotCount, 4, 1, f) == 1;
-      for (int s = 0; ok && s < st->slotCount; s++)
-        ok = ok && WriteStack(f, &st->slots[s]);
-      ok = ok && fwrite(&kvCount, 4, 1, f) == 1;
-      for (int k = 0; ok && k < st->kvCount; k++) {
-        BlockKV *e = &st->kv[k];
-        int32_t type = e->type, b = e->b;
-        ok = ok && fwrite(e->key, 1, BLOCK_KV_KEY_MAX, f) == BLOCK_KV_KEY_MAX &&
-             fwrite(&type, 4, 1, f) == 1 && fwrite(&e->i, 4, 1, f) == 1 &&
-             fwrite(&e->f, 4, 1, f) == 1 && fwrite(&b, 4, 1, f) == 1 &&
-             fwrite(e->s, 1, BLOCK_KV_STR_MAX, f) == BLOCK_KV_STR_MAX;
-      }
-      ok = ok && fwrite(&schemaVersion, 4, 1, f) == 1;
+      ok = SaveWriteStateRecord(f, world, c->chunkX * CHUNK_SIZE + lx,
+                                ly + WORLD_HEIGHT_BASE,
+                                c->chunkZ * CHUNK_SIZE + lz,
+                                c->blocks[lx][ly][lz], st);
+    }
+  }
+  for (int d = 0; ok && d < world->detachedChunkCount; d++) {
+    DetachedChunk *dc = &world->detachedChunks[d];
+    for (int e = 0; ok && e < dc->count; e++) {
+      DetachedBlockState *de = &dc->entries[e];
+      int32_t x = 0, y = 0, z = 0;
+      DetachedStatePos(dc, de, &x, &y, &z);
+      ok = SaveWriteStateRecord(f, world, x, y, z, de->id, de->state);
     }
   }
 
