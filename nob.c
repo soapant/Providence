@@ -40,11 +40,12 @@ static const char *get_obj_path(const char *src) {
 
 typedef struct {
   const char *dir;
-  const char *suffix;   
-  const char *name;     
-  const char *prefix;   
+  const char *suffix;
+  const char *name;
+  const char *prefix;
+  const char *csv;
   bool override;
-  bool drop_stem;      
+  bool drop_stem;
 } GenTextureStep;
 
 static bool gen_textures_run_step(const GenTextureStep *step) {
@@ -73,6 +74,7 @@ static bool gen_textures_run_step(const GenTextureStep *step) {
   Nob_Cmd cmd = {0};
   nob_cmd_append(&cmd, "python3", "tools/apply_colors.py");
   for (size_t i = 0; i < files.count; i++) nob_cmd_append(&cmd, files.items[i]);
+  if (step->csv && step->csv[0]) nob_cmd_append(&cmd, "--csv", step->csv);
   if (step->override) nob_cmd_append(&cmd, "--override");
   if (step->prefix && step->prefix[0]) nob_cmd_append(&cmd, "--prefix", step->prefix);
   if (step->drop_stem) nob_cmd_append(&cmd, "--drop-stem");
@@ -82,8 +84,8 @@ static bool gen_textures_run_step(const GenTextureStep *step) {
 
 static bool gen_textures(void) {
   static const GenTextureStep steps[] = {
-      {.dir = "assets/item/ores", .suffix = "_base.png", .prefix = "", .override = true, .drop_stem = false},
-      {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "molten_", .override = true, .drop_stem = true},
+      {.dir = "assets/item/ores", .suffix = "_base.png", .prefix = "", .csv = "core/material_colors.csv", .override = true, .drop_stem = false},
+      {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "", .csv = "core/fluid_colors.csv", .override = true, .drop_stem = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i])) return false;

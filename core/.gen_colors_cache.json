@@ -1,4 +1,634 @@
 {
+  "/home/win/Programming/Projects/Providence/assets/fluid/1_2_dichloroethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bbc9b3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/1_3_butadiene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#caac91"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/1_4_dioxane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c2c0cf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/1_butanol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#aac2c7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/1_pentanol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c0c2bb"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/1_propanol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3c9c6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/acetaldehyde.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cfc9a4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/acetic_acid.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cbbe98"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/acetone.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b9bbcf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/acetonitrile.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#abc9cd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/acetylene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d0b386"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/actinium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c3c3c3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/allyl_alcohol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cdc4a4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/ammonia.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bcccd5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/aniline.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#af9485"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/argon.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b9a7ce"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/arsenic.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a7a7a7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/arsine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b9bfb7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/benzene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c5c0c9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/benzyl_alcohol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7b3a4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/berkelium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b1b1b1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/boron_trifluoride.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7cca9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/bromine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3918b"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/bromoethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c0ac9c"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/bromomethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b7a49c"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/butane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c4a981"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/butyric_acid.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bbb394"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/cadmium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a7a7a7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/californium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b1b1b1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/carbon_dioxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c8d3d6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/carbon_disulfide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cdbe89"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/carbon_monoxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#afb3b7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/carbon_tetrachloride.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#aec7bd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/chlorine_dioxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c0c08e"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/chlorodifluoromethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b1cdca"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/chloroethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c8cea9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/chloroform.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b2c9bc"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/chloromethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c6cca3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/curium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b1b1b1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/cyclohexane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c1c7c8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/decane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bba279"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/dichlorodifluoromethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3ccc6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/dichloromethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3c7c0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/diethyl_ether.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bec0cd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/dimethyl_sulfoxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c9c098"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/dimethylamine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b7b3c9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/dimethylformamide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3c7c2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/dysprosium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a7a7a7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/einsteinium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b1b1b1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/erbium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#aeaeae"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/ethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cdc29c"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/ethanol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#afc7d0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/ethylamine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3c6d2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/ethylene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d4c295"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/ethylene_glycol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#90c7af"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/europium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c5c5c5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/fermium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b1b1b1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/flerovium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d3bebb"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/fluorine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c3c8ac"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/formaldehyde.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cbd1d5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/formic_acid.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cdc29c"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/germane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c2c4c7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/germanium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#989898"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/glycerol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cfc29c"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/helium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#ba857a"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/heptane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cbbe90"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hexafluorobenzene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7cd90"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hexane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cec29d"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/holmium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a2a2a2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrochloric_acid.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7cca4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrogen.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b9b5b7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrogen_bromide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c2b2a7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrogen_chloride.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c9d0a5"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrogen_cyanide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bfc4c8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrogen_fluoride.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cbd2aa"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrogen_iodide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#ada2a8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrogen_peroxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c6d3d6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/hydrogen_sulfide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c9d0a6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/iodine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#85708e"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/isobutane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cab790"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/isobutanol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3c0c7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/isopropanol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#aec6d0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/krypton.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#7da6a0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/lutetium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b5cea4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/manganese.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7c7c7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/mendelevium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b1b1b1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/methane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cbc2af"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/methanol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3c9d4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/methyl_ethyl_ketone.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cfbeaf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/methylamine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bbbbcd"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_aluminum.png": {
     "base_sig": [
       1796292789,
@@ -936,6 +1566,370 @@
       6292
     ],
     "hex": "#a7a9ab"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/neon.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b9b5b7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/nitric_acid.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7b379"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/nitric_oxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b6c0c8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/nitrogen.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c2a9a6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/nitrogen_dioxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a5867e"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/nitrous_oxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c1c2d0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/nonane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c2aa7d"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/octane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7b381"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/oganesson.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#828fae"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/oleum.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b39c79"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/oxygen.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bcd6ef"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/pentane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d0c9a8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/phosgene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c2ca9d"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/phosphine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d3d1bb"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/phosphoric_acid.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d0ccc0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/polonium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a2a2a2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/praseodymium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#ac83b9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/promethium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#9e897f"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/propane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cdb38e"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/propionic_acid.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cbc2a4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/propylene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d0be95"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/propylene_glycol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3cfcb"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/protactinium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3b3b3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/pyridine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cbbe98"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/radon.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#af9e91"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/rhenium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#937fb0"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/scandium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#9b9b9b"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/seaborgium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d3bebb"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/selenium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c1c1c1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/silane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c1c7cc"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/styrene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cec499"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/sulfur_dioxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cecd9d"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/sulfur_hexafluoride.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cdc695"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/sulfur_trioxide.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#d0c295"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/sulfuric_acid.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#cbbe89"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/technetium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b9b9b9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/terbium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b2b2b2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/tert_butanol.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bbcdd4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/tetrachloroethylene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#9fb3ac"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/tetrafluoroethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#bbd2d4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/tetrahydrofuran.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3b9cd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/thulium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a2bad2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/toluene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c9bb8e"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/trichloroethylene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a7beb7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/trichlorofluoromethane.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c2c9a4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/triethylamine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3bbc2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/trimethylamine.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#b3b1c9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/vinyl_chloride.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7cca4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/water.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a7c2d4"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/xenon.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c6c3ca"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/xylene.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#c7b385"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/yttrium.png": {
+    "base_sig": [
+      1796292789,
+      6292
+    ],
+    "hex": "#a4a4a4"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/concentrated_aluminum.png": {
     "base_sig": [
