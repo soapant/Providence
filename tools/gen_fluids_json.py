@@ -87,7 +87,7 @@ def main():
             "name": f"molten_{name}",
             "displayName": f"Molten {mat_display}",
             "texture": f"assets/fluid/molten_{name}.png",
-            "tooltip": r["tooltip"],
+            "tooltip": r.get("tooltip", ""),
         })
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
