@@ -741,7 +741,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       name = (fl && fl->displayName) ? fl->displayName
              : (fl && fl->name)      ? fl->name
                                      : "?";
-      tags = (fl && fl->tooltip && fl->tooltip[0]) ? fl->tooltip : "fluid";
+      tags = (fl && fl->tooltip && fl->tooltip[0]) ? fl->tooltip : "";
     } else {
       Item *it = Item_Get(hotStack.id);
       name = (it != NULL && it->displayName) ? it->displayName
