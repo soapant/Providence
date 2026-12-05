@@ -69,41 +69,6 @@
       "drop": "Glass"
     },
     {
-      "name": "Coal Ore",
-      "tex": "assets/block/coal_ore.png",
-      "solid": true,
-      "hardness": 1.5,
-      "drop": "Coal Ore"
-    },
-    {
-      "name": "Iron Ore",
-      "tex": "assets/block/iron_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "drop": "Iron Ore"
-    },
-    {
-      "name": "Gold Ore",
-      "tex": "assets/block/gold_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "drop": "Gold Ore"
-    },
-    {
-      "name": "Diamond Ore",
-      "tex": "assets/block/diamond_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "drop": "Diamond Ore"
-    },
-    {
-      "name": "Redstone Ore",
-      "tex": "assets/block/redstone_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "drop": "Redstone Ore"
-    },
-    {
       "name": "Crafting Table",
       "solid": true,
       "opaque": true,
