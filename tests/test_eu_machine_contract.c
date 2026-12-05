@@ -34,11 +34,11 @@ int main(void) {
   World_SetBlock(&w,gx+1,gy,gz,ef);
   uint64_t a=0,c=0,mr=0,me=0;
   assert(World_BlockStateGetEnergyEx(&w,gx,gy,gz,0,&a,&c,&mr,&me));
-  assert(c == 2000);
-  assert(me == 8);
+  assert(c == VoltageTier_EuPerTick(VOLT_ULV) * 32ull);
+  assert(me == VoltageTier_EuPerTick(VOLT_ULV));
   assert(World_BlockStateGetEnergyEx(&w,gx+1,gy,gz,0,&a,&c,&mr,&me));
   assert(c == VoltageTier_EuPerTick(VOLT_ULV) * 32ull);
-  assert(mr == 8);
+  assert(mr == VoltageTier_EuPerTick(VOLT_ULV));
 
   /* tier gate: recipe minTier above machine tier should not run */
   BlockState *fs = World_EnsureBlockState(&w,gx+1,gy,gz);

@@ -49,7 +49,7 @@ int main(void) {
   uint64_t ga=0,gc=0;
   assert(World_BlockStateGetEnergy(&w,gx,gy,gz,0,&ga,&gc));
   assert(ga > 0);
-  assert(gc == 2000);
+  assert(gc == VoltageTier_EuPerTick(VOLT_ULV) * 32ull);
 
   EnergyCapability gec={0}, fec={0};
   assert(World_GetEnergyCapability(&w,gx,gy,gz,&gec));
