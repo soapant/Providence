@@ -206,7 +206,7 @@ int main(int argc, char **argv) {
     if (nob_needs_rebuild(obj, inputs.items, inputs.count)) {
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3");
+      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Wno-missing-field-initializers");
       nob_cmd_append(&cmd, "-Iinclude");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
@@ -253,7 +253,7 @@ int main(int argc, char **argv) {
     nob_cmd_append(&cmd, "-pthread");
 #endif
     nob_cmd_append(&cmd, "-lm");
-    nob_cmd_append(&cmd, "-O3");
+    nob_cmd_append(&cmd, "-O3","-Wno-missing-field-initializers");
 
     if (!nob_cmd_run(&cmd)) {
       return 1;
