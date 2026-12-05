@@ -241,7 +241,7 @@ int main(int argc, char **argv) {
           nob_temp_sprintf("build/tests/%.*s", (int)name.count, name.data);
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Iinclude");
+      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Iinclude","-Wno-missing-field-initializers");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
 #endif
