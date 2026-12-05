@@ -25,7 +25,7 @@ int main(void) {
   w.render_distance=2;
   for(int i=0;i<300;i++) World_Update(&w,(Vector3){0,0,0});
 
-  /* auto cap derivation */
+  /* auto cap derivation / configured caps */
   int gx=0,gy=-20,gz=0;
   BlockId gen = Block_FromName("Burner Generator");
   BlockId ef = Block_FromName("Electric Furnace");
@@ -34,7 +34,7 @@ int main(void) {
   World_SetBlock(&w,gx+1,gy,gz,ef);
   uint64_t a=0,c=0,mr=0,me=0;
   assert(World_BlockStateGetEnergyEx(&w,gx,gy,gz,0,&a,&c,&mr,&me));
-  assert(c == VoltageTier_EuPerTick(VOLT_ULV) * 32ull);
+  assert(c == 2000);
   assert(me == 8);
   assert(World_BlockStateGetEnergyEx(&w,gx+1,gy,gz,0,&a,&c,&mr,&me));
   assert(c == VoltageTier_EuPerTick(VOLT_ULV) * 32ull);
