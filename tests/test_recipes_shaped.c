@@ -23,6 +23,13 @@ bool Item_HasTag(ItemId id, const char *tag) {
   (void)tag;
   return false;
 }
+
+ItemId Item_Count(void) { return (ItemId)fakeCount; }
+
+FluidId Fluid_FromName(const char *name) {
+  (void)name;
+  return FLUID_NONE;
+}
 typedef struct World World;
 typedef struct BlockState BlockState;
 
@@ -57,12 +64,14 @@ int main(void) {
   memset(fakeItems, 0, sizeof(fakeItems));
   fakeCount = 1;
   ItemId plank = addItem("Oak Planks"), stick = addItem("Stick");
+  Machines_Init();
   Recipe r = {0};
   strcpy(r.machine, "crafting_table");
   r.shaped = true;
-  r.inputs[0] = (ItemStack){plank, 1};
-  r.inputs[3] = (ItemStack){plank, 1};
-  r.outputs[0] = (ItemStack){stick, 4};
+  r.inputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 1};
+  r.inputs[3] = (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 1};
+  r.outputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = stick, .amount = 4};
+  r.outputChance[0] = 100;
   Recipes_Register(r);
 
   ItemStack grid[9] = {0};

@@ -1,0 +1,237 @@
+#include "recipes.h"
+#include "items.h"
+#include <string.h>
+
+#define MACHINE_RNG_KEY "__rng"
+
+static uint32_t Machine_RngNext(MachineContext *ctx) {
+  uint32_t s = (uint32_t)BlockState_GetInt(ctx->state, MACHINE_RNG_KEY, 0);
+  if (s == 0)
+    s = ((uint32_t)ctx->x * 73856093u) ^ ((uint32_t)ctx->y * 19349663u) ^
+        ((uint32_t)ctx->z * 83492791u);
+  s ^= s << 13;
+  s ^= s >> 17;
+  s ^= s << 5;
+  BlockState_SetInt(ctx->state, MACHINE_RNG_KEY, (int32_t)s);
+  return s;
+}
+
+static bool Machine_RollChance(MachineContext *ctx, uint8_t chance) {
+  if (chance >= 100)
+    return true;
+  if (chance == 0)
+    return false;
+  return (Machine_RngNext(ctx) % 100u) < (uint32_t)chance;
+}
+
+static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
+                               const int *outputSlots, int outN,
+                               const int *outTanks, int outTankN,
+                               bool chanced, bool commit) {
+  ItemStack itemTmp[MAX_MACHINE_SLOTS];
+  BlockFluidTank fluidTmp[BLOCK_FLUID_TANKS_MAX];
+  for (int i = 0; i < outN; i++) {
+    ItemStack *s = MachineCtx_Slot(ctx, outputSlots[i]);
+    if (s == NULL)
+      return false;
+    itemTmp[i] = *s;
+  }
+  for (int i = 0; i < outTankN; i++)
+    fluidTmp[i] = ctx->state->fluids[outTanks[i]];
+
+  for (int o = 0; o < RECIPE_MAX_OUTPUTS; o++) {
+    const Ingredient *ing = &r->outputs[o];
+    if (ing->amount == 0)
+      continue;
+    bool isChanced = r->outputChance[o] < 100;
+    if (isChanced != chanced)
+      continue;
+    if (isChanced && !Machine_RollChance(ctx, r->outputChance[o]))
+      continue;
+    bool placed = false;
+    if (ing->kind == INGREDIENT_FLUID) {
+      for (int t = 0; t < outTankN && !placed; t++) {
+        BlockFluidTank *tank = &fluidTmp[t];
+        if (tank->amount > 0 && tank->id != ing->fluid)
+          continue;
+        uint64_t space =
+            tank->capacity > tank->amount ? tank->capacity - tank->amount : 0;
+        if (space < ing->amount)
+          continue;
+        tank->id = ing->fluid;
+        tank->amount += (uint32_t)ing->amount;
+        placed = true;
+      }
+    } else {
+      ItemStack out = {ing->item, ing->amount, 0, 0};
+      for (int i = 0; i < outN && !placed; i++) {
+        if (ItemStack_CanMerge(&itemTmp[i], out.id, out.count)) {
+          ItemStack_Merge(&itemTmp[i], out.id, out.count);
+          placed = true;
+        }
+      }
+    }
+    if (!placed && !isChanced)
+      return false;
+  }
+
+  if (commit) {
+    for (int i = 0; i < outN; i++)
+      *MachineCtx_Slot(ctx, outputSlots[i]) = itemTmp[i];
+    for (int i = 0; i < outTankN; i++)
+      ctx->state->fluids[outTanks[i]] = fluidTmp[i];
+  }
+  return true;
+}
+
+static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
+                                 const int *inputSlots, int inN,
+                                 const int *outputSlots, int outN,
+                                 const int *inTanks, int inTankN,
+                                 const int *outTanks, int outTankN,
+                                 ItemStack *fuel, const char *fuelTag) {
+  if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false,
+                          false))
+    return false;
+  Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false, true);
+  Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, true, true);
+
+  ItemStack items[MAX_MACHINE_SLOTS];
+  for (int i = 0; i < inN; i++)
+    items[i] = *MachineCtx_Slot(ctx, inputSlots[i]);
+  Recipes_Consume(r, items, inN);
+  for (int i = 0; i < inN; i++)
+    *MachineCtx_Slot(ctx, inputSlots[i]) = items[i];
+
+  for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+    const Ingredient *ing = &r->inputs[j];
+    if (ing->kind != INGREDIENT_FLUID || ing->amount == 0)
+      continue;
+    uint64_t need = ing->amount;
+    for (int t = 0; t < inTankN && need > 0; t++) {
+      BlockFluidTank *tank = &ctx->state->fluids[inTanks[t]];
+      if (tank->id != ing->fluid || tank->amount == 0)
+        continue;
+      uint32_t take = tank->amount < need ? tank->amount : (uint32_t)need;
+      tank->amount -= take;
+      if (tank->amount == 0)
+        tank->id = FLUID_NONE;
+      need -= take;
+    }
+  }
+
+  if (fuel && fuelTag != NULL) {
+    if (--fuel->count == 0)
+      ItemStack_Clear(fuel);
+  }
+  ctx->state->progress = 0;
+  return true;
+}
+
+bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
+                           uint32_t defaultTime) {
+  if (!ctx || !ctx->def || !ctx->state)
+    return false;
+  const MachineDef *m = ctx->def;
+
+  int inputSlots[MAX_MACHINE_SLOTS];
+  int outputSlots[MAX_MACHINE_SLOTS];
+  int inN = 0, outN = 0;
+  for (int i = 0; i < m->slotCount && i < MAX_MACHINE_SLOTS; i++) {
+    if (m->slots[i].role == MACHINE_SLOT_INPUT) inputSlots[inN++] = i;
+    else if (m->slots[i].role == MACHINE_SLOT_OUTPUT) outputSlots[outN++] = i;
+  }
+  if (outN <= 0)
+    return false;
+
+  int inTanks[BLOCK_FLUID_TANKS_MAX];
+  int outTanks[BLOCK_FLUID_TANKS_MAX];
+  int inTankN = 0, outTankN = 0;
+  int tankCount = m->fluidTankCount < ctx->state->fluidCount
+                      ? m->fluidTankCount
+                      : ctx->state->fluidCount;
+  for (int i = 0; i < tankCount && i < BLOCK_FLUID_TANKS_MAX; i++) {
+    if (m->fluidTanks[i].input) inTanks[inTankN++] = i;
+    if (m->fluidTanks[i].output) outTanks[outTankN++] = i;
+  }
+
+  ItemStack inputs[MAX_MACHINE_SLOTS];
+  for (int i = 0; i < inN; i++) {
+    ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
+    inputs[i] = s ? *s : (ItemStack){0};
+  }
+  FluidStack fluids[BLOCK_FLUID_TANKS_MAX];
+  for (int i = 0; i < inTankN; i++)
+    fluids[i] = (FluidStack){ctx->state->fluids[inTanks[i]].id,
+                             ctx->state->fluids[inTanks[i]].amount};
+
+  const Recipe *r = Recipes_MatchExtended(m->id, inputs, inN, fluids, inTankN);
+  if (!r) {
+    if (ctx->state->progress != 0)
+      ctx->state->progress = 0;
+    return false;
+  }
+  if (r->energyType == RECIPE_ENERGY_EU && r->minTier > m->voltageTier) {
+    if (ctx->state->progress != 0)
+      ctx->state->progress = 0;
+    return false;
+  }
+  if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false,
+                          false))
+    return false;
+
+  ItemStack *fuel = NULL;
+  if (fuelSlot >= 0) {
+    fuel = MachineCtx_Slot(ctx, fuelSlot);
+    if (!fuel)
+      return false;
+  }
+
+  if (r->energyType == RECIPE_ENERGY_NONE) {
+    if (fuelTag != NULL) {
+      if (!fuel || ItemStack_IsEmpty(fuel) || !Item_HasTag(fuel->id, fuelTag)) {
+        if (ctx->state->progress != 0)
+          ctx->state->progress = 0;
+        return false;
+      }
+    }
+    uint32_t fullTime = r->time > 0 ? r->time : defaultTime;
+    if (fullTime == 0)
+      fullTime = 1;
+    ctx->state->progress += 1;
+    if ((uint32_t)ctx->state->progress >= fullTime)
+      return Machine_FinishRecipe(ctx, r, inputSlots, inN, outputSlots, outN,
+                                  inTanks, inTankN, outTanks, outTankN, fuel,
+                                  fuelTag);
+    return true;
+  }
+
+  if (r->energyType == RECIPE_ENERGY_EU) {
+    BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
+    if (!e)
+      return false;
+    int steps = VoltageTier_OverclockSteps((VoltageTier)m->voltageTier,
+                                           (VoltageTier)r->minTier);
+    uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
+    uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
+    uint32_t fullTime = VoltageTier_OcMinTicks(baseTime, steps);
+    if (euPerTick64 == 0)
+      euPerTick64 = r->euPerTick;
+    if (euPerTick64 > UINT32_MAX)
+      euPerTick64 = UINT32_MAX;
+    uint64_t euPerTick = euPerTick64;
+    if (e->amount < euPerTick)
+      return false;
+    e->amount -= euPerTick;
+    ctx->state->progress += 1;
+    if ((uint32_t)ctx->state->progress >= fullTime)
+      return Machine_FinishRecipe(ctx, r, inputSlots, inN, outputSlots, outN,
+                                  inTanks, inTankN, outTanks, outTankN, NULL,
+                                  NULL);
+    return true;
+  }
+
+  if (ctx->state->progress != 0)
+    ctx->state->progress = 0;
+  return false;
+}

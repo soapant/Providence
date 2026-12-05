@@ -16,6 +16,8 @@ struct GuiLayout;
 #define RECIPE_MACHINE_NAME_MAX 32
 #define RECIPE_MAX_INPUTS 16
 #define RECIPE_MAX_OUTPUTS 16
+#define RECIPE_MAX_TAGS 4
+#define RECIPE_TAG_LEN 32
 
 #define RECIPE_MACHINE_CRAFTING_TABLE "crafting_table"
 
@@ -24,16 +26,48 @@ typedef enum RecipeEnergyType {
   RECIPE_ENERGY_EU = 1,
 } RecipeEnergyType;
 
+typedef enum IngredientKind {
+  INGREDIENT_ITEM = 0,
+  INGREDIENT_TAG = 1,
+  INGREDIENT_FLUID = 2,
+} IngredientKind;
+
+typedef struct {
+  uint8_t kind;
+  ItemId item;
+  FluidId fluid;
+  uint64_t amount;
+  int tagCount;
+  char tags[RECIPE_MAX_TAGS][RECIPE_TAG_LEN];
+} Ingredient;
+
 typedef struct {
   char machine[RECIPE_MACHINE_NAME_MAX];
   bool shaped;
-  ItemStack inputs[RECIPE_MAX_INPUTS];
-  ItemStack outputs[RECIPE_MAX_OUTPUTS];
+  Ingredient inputs[RECIPE_MAX_INPUTS];
+  Ingredient outputs[RECIPE_MAX_OUTPUTS];
+  uint8_t outputChance[RECIPE_MAX_OUTPUTS];
   unsigned int time;
   RecipeEnergyType energyType;
   uint32_t euPerTick;
   uint8_t minTier;
 } Recipe;
+
+static inline bool Ingredient_IsEmpty(const Ingredient *ing) {
+  return ing == NULL || ing->amount == 0;
+}
+
+static inline bool Ingredient_MatchesItem(const Ingredient *ing, ItemId id) {
+  if (ing == NULL || id == ITEM_NONE)
+    return false;
+  if (ing->kind == INGREDIENT_ITEM)
+    return ing->item == id;
+  if (ing->kind == INGREDIENT_TAG)
+    for (int i = 0; i < ing->tagCount; i++)
+      if (Item_HasTag(id, ing->tags[i]))
+        return true;
+  return false;
+}
 
 #define MAX_MACHINES 128
 #define MAX_MACHINE_SLOTS 32
@@ -130,11 +164,54 @@ const Recipe *Recipes_Match(const char *machine, const ItemStack *inputs,
 void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount);
 const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,
                                  int slotCount);
+const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
+                                    int itemCount, const FluidStack *fluids,
+                                    int fluidCount);
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots,
                           int slotCount);
-const ItemStack *Recipe_Output(const Recipe *recipe);
+const Ingredient *Recipe_Output(const Recipe *recipe);
+ItemId Recipe_FindItemForTag(const char *tag);
 int Recipes_FindByOutput(ItemId id, int *outIndices, int max);
 int Recipes_FindByInput(ItemId id, int *outIndices, int max);
+
+static inline bool Ingredient_ToStack(const Ingredient *ing, ItemStack *out) {
+  if (out)
+    *out = (ItemStack){0};
+  if (ing == NULL || out == NULL || ing->amount == 0)
+    return false;
+  out->count = ing->amount;
+  if (ing->kind == INGREDIENT_ITEM) {
+    out->id = ing->item;
+    return true;
+  }
+  if (ing->kind == INGREDIENT_TAG) {
+    for (int i = 0; i < ing->tagCount; i++) {
+      ItemId id = Recipe_FindItemForTag(ing->tags[i]);
+      if (id != ITEM_NONE) {
+        out->id = id;
+        return true;
+      }
+    }
+    out->count = 0;
+    return false;
+  }
+  if (ing->kind == INGREDIENT_FLUID) {
+    for (ItemId i = 1; i < Item_Count(); i++) {
+      Item *it = Item_Get(i);
+      if (it != NULL && it->fluidCapacity > 0) {
+        out->id = i;
+        out->count = 1;
+        out->fluidId = ing->fluid;
+        out->fluidAmount = ing->amount;
+        return true;
+      }
+    }
+    out->count = 0;
+    return false;
+  }
+  out->count = 0;
+  return false;
+}
 
 void Machines_Init(void);
 bool Machine_Register(MachineDef def);
@@ -158,8 +235,11 @@ static inline const Recipe *Machine_FindRecipe(const MachineContext *ctx, const 
 }
 
 static inline bool Machine_CanOutputRecipe(const Recipe *r, const ItemStack *output) {
-  const ItemStack *res = Recipe_Output(r);
-  return res && res->count > 0 && ItemStack_CanMerge(output, res->id, res->count);
+  const Ingredient *res = Recipe_Output(r);
+  ItemStack st;
+  if (res == NULL || res->amount == 0 || !Ingredient_ToStack(res, &st))
+    return false;
+  return ItemStack_CanMerge(output, st.id, st.count);
 }
 
 static inline BlockEnergyStorage *MachineCtx_Energy(MachineContext *ctx, int storage) {
@@ -169,128 +249,8 @@ static inline BlockEnergyStorage *MachineCtx_Energy(MachineContext *ctx, int sto
   return &ctx->state->energy[storage];
 }
 
-static inline bool Machine_OutputsFit(MachineContext *ctx, const Recipe *r,
-                                      const int *outputSlots, int outN,
-                                      bool commit) {
-  ItemStack tmp[MAX_MACHINE_SLOTS];
-  if (outN > MAX_MACHINE_SLOTS) return false;
-  for (int i = 0; i < outN; i++) {
-    ItemStack *s = MachineCtx_Slot(ctx, outputSlots[i]);
-    if (!s) return false;
-    tmp[i] = *s;
-  }
-  for (int o = 0; o < RECIPE_MAX_OUTPUTS; o++) {
-    ItemStack res = r->outputs[o];
-    if (res.id == ITEM_NONE || res.count == 0) continue;
-    bool placed = false;
-    for (int i = 0; i < outN && !placed; i++) {
-      if (ItemStack_CanMerge(&tmp[i], res.id, res.count)) {
-        ItemStack_Merge(&tmp[i], res.id, res.count);
-        placed = true;
-      }
-    }
-    if (!placed) return false;
-  }
-  if (commit)
-    for (int i = 0; i < outN; i++)
-      *MachineCtx_Slot(ctx, outputSlots[i]) = tmp[i];
-  return true;
-}
-
-static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
-                                         uint32_t defaultTime) {
-  if (!ctx || !ctx->def || !ctx->state) return false;
-  ItemStack inputs[MAX_MACHINE_SLOTS];
-  int inputSlots[MAX_MACHINE_SLOTS];
-  int outputSlots[MAX_MACHINE_SLOTS];
-  int inN = 0, outN = 0;
-  for (int i = 0; i < ctx->def->slotCount && i < MAX_MACHINE_SLOTS; i++) {
-    if (ctx->def->slots[i].role == MACHINE_SLOT_INPUT) inputSlots[inN++] = i;
-    else if (ctx->def->slots[i].role == MACHINE_SLOT_OUTPUT) outputSlots[outN++] = i;
-  }
-  if (outN <= 0) return false;
-  for (int i = 0; i < inN; i++) {
-    ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
-    inputs[i] = s ? *s : (ItemStack){0};
-  }
-
-  const Recipe *r = Recipes_MatchSlots(ctx->def->id, inputs, inN);
-  if (!r) {
-    if (ctx->state->progress != 0) ctx->state->progress = 0;
-    return false;
-  }
-  if (r->energyType == RECIPE_ENERGY_EU && r->minTier > ctx->def->voltageTier) {
-    if (ctx->state->progress != 0) ctx->state->progress = 0;
-    return false;
-  }
-  if (!Machine_OutputsFit(ctx, r, outputSlots, outN, false)) return false;
-
-  ItemStack *fuel = NULL;
-  if (fuelSlot >= 0) {
-    fuel = MachineCtx_Slot(ctx, fuelSlot);
-    if (!fuel) return false;
-  }
-  if (r->energyType == RECIPE_ENERGY_NONE) {
-    if (fuelTag != NULL) {
-      if (!fuel || ItemStack_IsEmpty(fuel) || !Item_HasTag(fuel->id, fuelTag)) {
-        if (ctx->state->progress != 0) ctx->state->progress = 0;
-        return false;
-      }
-    }
-    uint32_t fullTime = r->time > 0 ? r->time : defaultTime;
-    if (fullTime == 0) fullTime = 1;
-    ctx->state->progress += 1;
-    if ((uint32_t)ctx->state->progress >= fullTime) {
-      if (!Machine_OutputsFit(ctx, r, outputSlots, outN, true)) return false;
-      ctx->state->progress = 0;
-      for (int i = 0; i < inN; i++) {
-        ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
-        if (s) inputs[i] = *s;
-      }
-      Recipes_ConsumeSlots(r, inputs, inN);
-      for (int i = 0; i < inN; i++) {
-        ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
-        if (s) *s = inputs[i];
-      }
-      if (fuel && fuelTag != NULL) {
-        if (--fuel->count == 0) ItemStack_Clear(fuel);
-      }
-    }
-    return true;
-  }
-
-  if (r->energyType == RECIPE_ENERGY_EU) {
-    BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
-    if (!e) return false;
-    int steps = VoltageTier_OverclockSteps((VoltageTier)ctx->def->voltageTier, (VoltageTier)r->minTier);
-    uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
-    uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
-    uint32_t fullTime = VoltageTier_OcMinTicks(baseTime, steps);
-    if (euPerTick64 == 0) euPerTick64 = r->euPerTick;
-    if (euPerTick64 > UINT32_MAX) euPerTick64 = UINT32_MAX;
-    uint64_t euPerTick = euPerTick64;
-    if (e->amount < euPerTick) return false;
-    e->amount -= euPerTick;
-    ctx->state->progress += 1;
-    if ((uint32_t)ctx->state->progress >= fullTime) {
-      if (!Machine_OutputsFit(ctx, r, outputSlots, outN, true)) return false;
-      ctx->state->progress = 0;
-      for (int i = 0; i < inN; i++) {
-        ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
-        if (s) inputs[i] = *s;
-      }
-      Recipes_ConsumeSlots(r, inputs, inN);
-      for (int i = 0; i < inN; i++) {
-        ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
-        if (s) *s = inputs[i];
-      }
-    }
-    return true;
-  }
-
-  if (ctx->state->progress != 0) ctx->state->progress = 0;
-  return false;
-}
+bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
+                           uint32_t defaultTime);
 
 #if defined(__GNUC__)
 #define MACHINE_CTOR __attribute__((constructor))
