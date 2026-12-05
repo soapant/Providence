@@ -9,13 +9,15 @@
 #include <stdio.h>
 #include <math.h>
 
-#define TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
+#define MIN_TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
 static BlockType registry[MAX_BLOCK_TYPES];
 static BlockDef defs[MAX_BLOCK_TYPES];
 static Texture2D atlasTexture;
 static BlockId blockCount = 0;
 static bool builtinsReady = false;
+static int atlasTilesPerRow = MIN_TILES_PER_ROW;
+static int atlasPixelSize = ATLAS_SIZE;
 
 static char *StrDupOrNull(const char *s) { return s ? strdup(s) : NULL; }
 
@@ -153,11 +155,17 @@ void Block_InitRegistry(void) {
     }
   }
 
-  Image atlasImage = GenImageColor(ATLAS_SIZE, ATLAS_SIZE, (Color){0, 0, 0, 0});
+  int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
+  if (tilesPerRow < MIN_TILES_PER_ROW)
+    tilesPerRow = MIN_TILES_PER_ROW;
+  atlasTilesPerRow = tilesPerRow;
+  atlasPixelSize = tilesPerRow * TEXTURE_SIZE;
+  Image atlasImage =
+      GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
   for (int i = 0; i < npaths; i++) {
     Image tile = LoadImage(paths[i]);
-    ImageDrawImage(&atlasImage, tile, (i % TILES_PER_ROW) * TEXTURE_SIZE,
-                   (i / TILES_PER_ROW) * TEXTURE_SIZE, WHITE);
+    ImageDrawImage(&atlasImage, tile, (i % tilesPerRow) * TEXTURE_SIZE,
+                   (i / tilesPerRow) * TEXTURE_SIZE, WHITE);
     UnloadImage(tile);
   }
   if (atlasTexture.id != 0)
@@ -228,9 +236,9 @@ FaceUV Block_GetFaceUV(BlockId id, int face) {
   if (id >= blockCount)
     id = 0;
   int tile = registry[id].tiles[face];
-  int col = tile % TILES_PER_ROW;
-  int row = tile / TILES_PER_ROW;
-  float size = (float)TEXTURE_SIZE / (float)ATLAS_SIZE;
+  int col = tile % atlasTilesPerRow;
+  int row = tile / atlasTilesPerRow;
+  float size = (float)TEXTURE_SIZE / (float)atlasPixelSize;
   return (FaceUV){col * size, row * size, (col + 1) * size, (row + 1) * size};
 }
 

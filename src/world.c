@@ -310,13 +310,123 @@ static void RescanAround(World *world, int pcx, int pcz) {
 }
 
 
+typedef struct {
+  int *items;
+  int count;
+  int cap;
+} EditBucket;
+
+typedef struct {
+  int cx, cz;
+  bool used;
+  EditBucket bucket;
+} EditBucketSlot;
+
+struct EditIndex {
+  EditBucketSlot *slots;
+  int capacity;
+  int count;
+};
+
+static void EditBucket_Push(EditBucket *b, int index) {
+  if (b->count == b->cap) {
+    int nc = b->cap == 0 ? 8 : b->cap * 2;
+    int *ni = realloc(b->items, (size_t)nc * sizeof(int));
+    if (ni == NULL)
+      return;
+    b->items = ni;
+    b->cap = nc;
+  }
+  b->items[b->count++] = index;
+}
+
+static void EditIndex_Rehash(struct EditIndex *ei, int newCap) {
+  EditBucketSlot *old = ei->slots;
+  int oldCap = ei->capacity;
+  EditBucketSlot *slots = calloc((size_t)newCap, sizeof(EditBucketSlot));
+  if (slots == NULL)
+    return;
+  ei->slots = slots;
+  ei->capacity = newCap;
+  uint32_t mask = (uint32_t)newCap - 1;
+  for (int i = 0; i < oldCap; i++) {
+    if (!old[i].used)
+      continue;
+    uint32_t idx = ChunkMap_Hash(old[i].cx, old[i].cz) & mask;
+    while (ei->slots[idx].used)
+      idx = (idx + 1) & mask;
+    ei->slots[idx] = old[i];
+  }
+  free(old);
+}
+
+static EditBucket *EditIndex_Find(struct EditIndex *ei, int cx, int cz) {
+  if (ei == NULL || ei->capacity == 0)
+    return NULL;
+  uint32_t mask = (uint32_t)ei->capacity - 1;
+  uint32_t idx = ChunkMap_Hash(cx, cz) & mask;
+  for (;;) {
+    EditBucketSlot *s = &ei->slots[idx];
+    if (!s->used)
+      return NULL;
+    if (s->cx == cx && s->cz == cz)
+      return &s->bucket;
+    idx = (idx + 1) & mask;
+  }
+}
+
+static EditBucket *EditIndex_FindOrCreate(struct EditIndex *ei, int cx, int cz) {
+  if (ei == NULL)
+    return NULL;
+  if (ei->capacity == 0 || (ei->count + 1) * 10 >= ei->capacity * 7) {
+    int nc = ei->capacity == 0 ? 64 : ei->capacity * 2;
+    EditIndex_Rehash(ei, nc);
+    if (ei->capacity == 0)
+      return NULL;
+  }
+  uint32_t mask = (uint32_t)ei->capacity - 1;
+  uint32_t idx = ChunkMap_Hash(cx, cz) & mask;
+  for (;;) {
+    EditBucketSlot *s = &ei->slots[idx];
+    if (!s->used) {
+      s->used = true;
+      s->cx = cx;
+      s->cz = cz;
+      s->bucket = (EditBucket){0};
+      ei->count++;
+      return &s->bucket;
+    }
+    if (s->cx == cx && s->cz == cz)
+      return &s->bucket;
+    idx = (idx + 1) & mask;
+  }
+}
+
+static void EditIndex_Free(struct EditIndex *ei) {
+  if (ei == NULL)
+    return;
+  for (int i = 0; i < ei->capacity; i++)
+    if (ei->slots[i].used)
+      free(ei->slots[i].bucket.items);
+  free(ei->slots);
+  free(ei);
+}
+
 void RecordEdit(World *world, int x, int y, int z, BlockId id) {
   world->editCounter++;
-  for (int i = 0; i < world->editCount; i++) {
-    Edit *e = &world->edits[i];
-    if (e->x == x && e->y == y && e->z == z) {
-      e->id = id;
-      return;
+  if (world->editIndex == NULL)
+    world->editIndex = calloc(1, sizeof(*world->editIndex));
+  EditBucket *bucket =
+      world->editIndex
+          ? EditIndex_FindOrCreate(world->editIndex, ChunkCoord(x), ChunkCoord(z))
+          : NULL;
+  if (bucket != NULL) {
+    for (int i = 0; i < bucket->count; i++) {
+      Edit *e = &world->edits[bucket->items[i]];
+      if (e->x == x && e->y == y && e->z == z) {
+        e->id = id;
+        return;
+      }
     }
   }
   if (world->editCount == world->editCap) {
@@ -332,6 +442,8 @@ void RecordEdit(World *world, int x, int y, int z, BlockId id) {
   e->y = y;
   e->z = z;
   e->id = id;
+  if (bucket != NULL)
+    EditBucket_Push(bucket, world->editCount - 1);
 }
 
 
@@ -574,15 +686,16 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
 }
 
 static void ApplyEditsToChunk(World *world, Chunk *chunk) {
-  for (int i = 0; i < world->editCount; i++) {
-    Edit *e = &world->edits[i];
-    if (ChunkCoord(e->x) == chunk->chunkX &&
-        ChunkCoord(e->z) == chunk->chunkZ) {
-      if (e->y < WORLD_HEIGHT_BASE || e->y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
-        continue;
-      chunk->blocks[LocalCoord(e->x)][e->y - WORLD_HEIGHT_BASE]
-                   [LocalCoord(e->z)] = e->id;
-    }
+  EditBucket *bucket =
+      EditIndex_Find(world->editIndex, chunk->chunkX, chunk->chunkZ);
+  if (bucket == NULL)
+    return;
+  for (int i = 0; i < bucket->count; i++) {
+    Edit *e = &world->edits[bucket->items[i]];
+    if (e->y < WORLD_HEIGHT_BASE || e->y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+      continue;
+    chunk->blocks[LocalCoord(e->x)][e->y - WORLD_HEIGHT_BASE]
+                 [LocalCoord(e->z)] = e->id;
   }
 }
 
@@ -672,6 +785,7 @@ static void TerrainJob(World *world, int cx, int cz) {
   tmp->chunkZ = cz;
   GenerateTerrainInto(tmp);
 
+  bool chunkReady = false;
   WORLD_LOCK(world);
   ApplyEditsToChunk(world, tmp);
   Chunk *target = ChunkMap_Find(world, cx, cz);
@@ -688,9 +802,10 @@ static void TerrainJob(World *world, int cx, int cz) {
         QueueMesh(world, n);
       }
     }
+    chunkReady = true;
   }
   WORLD_UNLOCK(world);
-  if (target != NULL) { World_ApplyPendingFluids(world); World_ApplyPendingEnergy(world); World_ApplyPendingBlockStates(world); }
+  if (chunkReady) { World_ApplyPendingFluids(world); World_ApplyPendingEnergy(world); World_ApplyPendingBlockStates(world); }
   free(tmp);
 }
 
@@ -1220,6 +1335,8 @@ void World_Unload(World *world) {
   free(world->table);
   free(world->drawList);
   free(world->edits);
+  EditIndex_Free(world->editIndex);
+  free(world->randomSnap);
   free(world->ticks);
   free(world->tickSet);
   free(world->tickSetOcc);
@@ -1239,6 +1356,10 @@ void World_Unload(World *world) {
   world->edits = NULL;
   world->editCount = 0;
   world->editCap = 0;
+  world->editIndex = NULL;
+  world->randomSnap = NULL;
+  world->randomSnapCap = 0;
+  world->stateChanges = 0;
   world->stream = NULL;
   world->ticks = NULL;
   world->tickCount = 0;

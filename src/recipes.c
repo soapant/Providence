@@ -406,7 +406,7 @@ const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs,
           ok = false;
           break;
         }
-        if (!reqE && in.id != req.id) {
+        if (!reqE && (in.id != req.id || in.count < req.count)) {
           ok = false;
           break;
         }

@@ -75,4 +75,4 @@ void World_ApplyPendingFluids(World *world);
 void World_ApplyPendingEnergy(World *world);
 void World_ApplyPendingBlockStates(World *world);
 void World_InitSaveSections(void);
-void World_EnsureRuntimeStateLoaded(World *world);
+void World_EnsureChunkRuntimeStateLocked(Chunk *c);

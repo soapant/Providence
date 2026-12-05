@@ -278,6 +278,7 @@ void TickRemoveChunkLocked(World *world, int cx, int cz) {
 
 void SeedChunkTicksLocked(World *world, Chunk *chunk) {
   ChunkTickableRebuild(chunk);
+  World_EnsureChunkRuntimeStateLocked(chunk);
   if (!world->schedulingEnabled)
     return;
   int baseX = chunk->chunkX * CHUNK_SIZE;
@@ -337,7 +338,18 @@ static uint32_t XorShift32(uint32_t *s) {
 static void RandomTickPass(World *world, uint64_t now) {
   WORLD_LOCK(world);
   int cap = world->capacity > 0 ? world->capacity : 1;
-  Chunk **snap = malloc(sizeof(Chunk *) * (size_t)cap);
+  if (world->randomSnapCap < cap) {
+    Chunk **ns = realloc(world->randomSnap, sizeof(Chunk *) * (size_t)cap);
+    if (ns != NULL) {
+      world->randomSnap = ns;
+      world->randomSnapCap = cap;
+    }
+  }
+  Chunk **snap = world->randomSnap;
+  if (snap == NULL) {
+    WORLD_UNLOCK(world);
+    return;
+  }
   int cnt = 0;
   for (int i = 0; i < world->capacity; i++) {
     Chunk *c = world->table[i];
@@ -345,8 +357,6 @@ static void RandomTickPass(World *world, uint64_t now) {
       snap[cnt++] = c;
   }
   WORLD_UNLOCK(world);
-  if (snap == NULL)
-    return;
 
   for (int i = 0; i < cnt; i++) {
     int cx = snap[i]->chunkX, cz = snap[i]->chunkZ;
@@ -375,7 +385,6 @@ static void RandomTickPass(World *world, uint64_t now) {
         fn(world, gx, gy, gz, id, now);
     }
   }
-  free(snap);
 }
 
 void World_Tick(World *world) {

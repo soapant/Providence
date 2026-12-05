@@ -18,6 +18,59 @@
 
 static float lastSaveTime = 0.0f;
 static uint64_t lastSavedEdits = 0;
+static uint64_t lastSavedStateChanges = 0;
+static ItemStack lastMainInv[36];
+static ItemStack lastCraftInv[9];
+static ItemStack lastCursor;
+static int lastHotbar = 0;
+static Vector3 lastSavedPos = {0};
+static float lastSavedYaw = 0.0f;
+static float lastSavedPitch = 0.0f;
+static bool saveSnapshotValid = false;
+
+static bool SameStack(ItemStack a, ItemStack b) {
+  return a.id == b.id && a.count == b.count && a.fluidId == b.fluidId &&
+         a.fluidAmount == b.fluidAmount;
+}
+
+static bool Game_SaveDirty(GameState *game) {
+  if (!saveSnapshotValid)
+    return true;
+  if (game->world.editCounter != lastSavedEdits)
+    return true;
+  if (game->world.stateChanges != lastSavedStateChanges)
+    return true;
+  if (game->hotbarSlot != lastHotbar)
+    return true;
+  if (!SameStack(game->cursorStack, lastCursor))
+    return true;
+  for (int i = 0; i < 36; i++)
+    if (!SameStack(game->mainInv[i], lastMainInv[i]))
+      return true;
+  for (int i = 0; i < 9; i++)
+    if (!SameStack(game->craftInv[i], lastCraftInv[i]))
+      return true;
+  Vector3 p = game->player.camera.position;
+  if (p.x != lastSavedPos.x || p.y != lastSavedPos.y || p.z != lastSavedPos.z)
+    return true;
+  if (game->player.yaw != lastSavedYaw || game->player.pitch != lastSavedPitch)
+    return true;
+  return false;
+}
+
+static void Game_SaveSnapshot(GameState *game) {
+  lastSavedEdits = game->world.editCounter;
+  lastSavedStateChanges = game->world.stateChanges;
+  lastHotbar = game->hotbarSlot;
+  lastCursor = game->cursorStack;
+  memcpy(lastMainInv, game->mainInv, sizeof(lastMainInv));
+  memcpy(lastCraftInv, game->craftInv, sizeof(lastCraftInv));
+  lastSavedPos = game->player.camera.position;
+  lastSavedYaw = game->player.yaw;
+  lastSavedPitch = game->player.pitch;
+  saveSnapshotValid = true;
+  lastSaveTime = GetTime();
+}
 
 static Shader fogShader;
 static int fogLocViewPos;
@@ -25,11 +78,14 @@ static int fogLocFogStart;
 static int fogLocFogEnd;
 
 static void Game_Autosave(GameState *game) {
+  if (!Game_SaveDirty(game)) {
+    lastSaveTime = GetTime();
+    return;
+  }
   if (World_Save(&game->world, game->player.camera.position, game->player.yaw,
                  game->player.pitch, SAVE_PATH, game->mainInv, 36,
                  game->craftInv, 9, &game->cursorStack, game->hotbarSlot)) {
-    lastSavedEdits = game->world.editCounter;
-    lastSaveTime = GetTime();
+    Game_SaveSnapshot(game);
   } else {
     TraceLog(LOG_WARNING, "[save] failed to save %s", SAVE_PATH);
   }
@@ -112,8 +168,7 @@ void Game_Init(GameState *game) {
   if (hasSave) {
     Player_SetPose(&game->player, savedPos, yaw, pitch);
   }
-  lastSavedEdits = game->world.editCounter;
-  lastSaveTime = GetTime();
+  Game_SaveSnapshot(game);
 }
 
 void Game_Update(GameState *game) {

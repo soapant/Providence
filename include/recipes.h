@@ -162,6 +162,41 @@ static inline bool Machine_CanOutputRecipe(const Recipe *r, const ItemStack *out
   return res && res->count > 0 && ItemStack_CanMerge(output, res->id, res->count);
 }
 
+static inline BlockEnergyStorage *MachineCtx_Energy(MachineContext *ctx, int storage) {
+  if (!ctx || !ctx->state || !ctx->def) return NULL;
+  if (storage < 0 || storage >= ctx->def->energyStorageCount) return NULL;
+  if (storage >= ctx->state->energyCount) return NULL;
+  return &ctx->state->energy[storage];
+}
+
+static inline bool Machine_OutputsFit(MachineContext *ctx, const Recipe *r,
+                                      const int *outputSlots, int outN,
+                                      bool commit) {
+  ItemStack tmp[MAX_MACHINE_SLOTS];
+  if (outN > MAX_MACHINE_SLOTS) return false;
+  for (int i = 0; i < outN; i++) {
+    ItemStack *s = MachineCtx_Slot(ctx, outputSlots[i]);
+    if (!s) return false;
+    tmp[i] = *s;
+  }
+  for (int o = 0; o < RECIPE_MAX_OUTPUTS; o++) {
+    ItemStack res = r->outputs[o];
+    if (res.id == ITEM_NONE || res.count == 0) continue;
+    bool placed = false;
+    for (int i = 0; i < outN && !placed; i++) {
+      if (ItemStack_CanMerge(&tmp[i], res.id, res.count)) {
+        ItemStack_Merge(&tmp[i], res.id, res.count);
+        placed = true;
+      }
+    }
+    if (!placed) return false;
+  }
+  if (commit)
+    for (int i = 0; i < outN; i++)
+      *MachineCtx_Slot(ctx, outputSlots[i]) = tmp[i];
+  return true;
+}
+
 static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
                                          uint32_t defaultTime) {
   if (!ctx || !ctx->def || !ctx->state) return false;
@@ -178,8 +213,6 @@ static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, cons
     ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
     inputs[i] = s ? *s : (ItemStack){0};
   }
-  ItemStack *out = MachineCtx_Slot(ctx, outputSlots[0]);
-  if (!out) return false;
 
   const Recipe *r = Recipes_MatchSlots(ctx->def->id, inputs, inN);
   if (!r) {
@@ -190,7 +223,7 @@ static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, cons
     if (ctx->state->progress != 0) ctx->state->progress = 0;
     return false;
   }
-  if (!Machine_CanOutputRecipe(r, out)) return false;
+  if (!Machine_OutputsFit(ctx, r, outputSlots, outN, false)) return false;
 
   ItemStack *fuel = NULL;
   if (fuelSlot >= 0) {
@@ -208,6 +241,7 @@ static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, cons
     if (fullTime == 0) fullTime = 1;
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime) {
+      if (!Machine_OutputsFit(ctx, r, outputSlots, outN, true)) return false;
       ctx->state->progress = 0;
       for (int i = 0; i < inN; i++) {
         ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
@@ -221,15 +255,13 @@ static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, cons
       if (fuel && fuelTag != NULL) {
         if (--fuel->count == 0) ItemStack_Clear(fuel);
       }
-      const ItemStack *res = Recipe_Output(r);
-      ItemStack_Merge(out, res->id, res->count);
     }
     return true;
   }
 
   if (r->energyType == RECIPE_ENERGY_EU) {
-    if (ctx->state->energyCount <= 0) return false;
-    BlockEnergyStorage *e = &ctx->state->energy[0];
+    BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
+    if (!e) return false;
     int steps = VoltageTier_OverclockSteps((VoltageTier)ctx->def->voltageTier, (VoltageTier)r->minTier);
     uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
@@ -241,6 +273,7 @@ static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, cons
     e->amount -= euPerTick;
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime) {
+      if (!Machine_OutputsFit(ctx, r, outputSlots, outN, true)) return false;
       ctx->state->progress = 0;
       for (int i = 0; i < inN; i++) {
         ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
@@ -251,8 +284,6 @@ static inline bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, cons
         ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
         if (s) *s = inputs[i];
       }
-      const ItemStack *res = Recipe_Output(r);
-      ItemStack_Merge(out, res->id, res->count);
     }
     return true;
   }

@@ -214,6 +214,7 @@ void World_ApplyPendingFluids(World *world) {
     PendingFluidState *ps = &world->pendingFluids[i];
     BlockState *st = World_EnsureBlockState(world, ps->x,ps->y,ps->z);
     if (st) {
+      world->stateChanges++;
       st->fluidCount = ps->fluidCount;
       for (int t=0;t<BLOCK_FLUID_TANKS_MAX;t++) st->fluids[t] = ps->fluids[t];
     } else {
@@ -232,6 +233,7 @@ void World_ApplyPendingEnergy(World *world) {
     PendingEnergyState *ps = &world->pendingEnergy[i];
     BlockState *st = World_EnsureBlockState(world, ps->x,ps->y,ps->z);
     if (st) {
+      world->stateChanges++;
       st->energyCount = ps->energyCount;
       for (int t=0;t<BLOCK_ENERGY_STORAGES_MAX;t++) st->energy[t] = ps->energy[t];
     } else {
@@ -250,6 +252,7 @@ void World_ApplyPendingBlockStates(World *world) {
     PendingBlockState *ps = &world->pendingBlockStates[i];
     BlockState *st = World_EnsureBlockState(world, ps->x,ps->y,ps->z);
     if (st) {
+      world->stateChanges++;
       st->progress = ps->progress;
       for (int s=0;s<ps->slotCount;s++) BlockState_AddSlot(st, ps->slots[s].id, ps->slots[s].count);
       int kc = ps->kvCount < BLOCK_KV_MAX ? ps->kvCount : BLOCK_KV_MAX;
@@ -926,7 +929,6 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   World_ApplyPendingFluids(world);
   World_ApplyPendingEnergy(world);
   World_ApplyPendingBlockStates(world);
-  World_EnsureRuntimeStateLoaded(world);
 
   if (playerPos != NULL)
     *playerPos = (Vector3){pos[0], pos[1], pos[2]};

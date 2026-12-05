@@ -18,6 +18,7 @@
 
 typedef struct World World;
 struct BlockState;
+struct EditIndex;
 typedef bool (*WorldSaveSectionWriteFn)(World *world, uint32_t *type, uint32_t *len, unsigned char **data, void *ud);
 typedef bool (*WorldSaveSectionReadFn)(World *world, const unsigned char *data, uint32_t len, void *ud);
 bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write, WorldSaveSectionReadFn read, void *ud);
@@ -147,10 +148,14 @@ typedef struct World {
   int editCount;
   int editCap;
   uint64_t editCounter;
+  struct EditIndex *editIndex;
   struct WorldStream *stream;
 
   float tickAccum;
   uint64_t tickTime;
+  uint64_t stateChanges;
+  Chunk **randomSnap;
+  int randomSnapCap;
   ScheduledTick *ticks;
   int tickCount;
   int tickCap;
