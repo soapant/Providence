@@ -1,0 +1,135 @@
+name,hex,hue_shift,saturation,brightness,displayName,tooltip
+aluminum,#b7d4ea,205.88,21.79,91.76,Aluminum,Molten Aluminum (Al)
+aluminum_bronze,#ddd8ce,40.0,6.79,86.67,Aluminum Bronze,Molten Aluminum Bronze
+americium,#7f8285,210.0,4.51,52.16,Americium,Molten Americium (Am)
+annealed_copper,#e0d0c6,23.08,11.61,87.84,Annealed Copper,Molten Annealed Copper
+antimony,#d0d3d7,214.29,3.26,84.31,Antimony,Molten Antimony (Sb)
+astatine,#576d49,96.67,33.03,42.75,Astatine,Molten Astatine (At)
+awakened_draconium,#bbb5c0,272.73,5.73,75.29,Awakened Draconium,Molten Awakened Draconium
+barium,#bebdba,45.0,2.11,74.51,Barium,Molten Barium (Ba)
+beryllium,#cccfd3,214.29,3.32,82.75,Beryllium,Molten Beryllium (Be)
+beryllium_copper,#dccdc4,22.5,10.91,86.27,Beryllium Copper,Molten Beryllium Copper
+bismuth,#d1ccd0,312.0,2.39,81.96,Bismuth,Molten Bismuth (Bi)
+blaze_alloy,#b8af97,43.64,17.93,72.16,Blaze Alloy,Molten Blaze Alloy
+bohrium,#caacb2,348.0,14.85,79.22,Bohrium,Molten Bohrium
+boron,#819269,84.88,28.08,57.25,Boron,Molten Boron
+brass,#cecac1,41.54,6.31,80.78,Brass,Molten Brass
+bronze,#cbb4a4,24.62,19.21,79.61,Bronze,Molten Bronze
+calcium,#c7cacd,210.0,2.93,80.39,Calcium,Molten Calcium (Ca)
+carbon,#4a4f55,212.73,12.94,33.33,Carbon,Molten Carbon
+cast_iron,#b0b5c1,222.35,8.81,75.69,Cast Iron,Molten Cast Iron
+cerium,#afaeac,40.0,1.71,68.63,Cerium,Molten Cerium (Ce)
+cesium,#d7d5cf,45.0,3.72,84.31,Cesium,Molten Cesium (Cs)
+chromium,#bdc0c3,210.0,3.08,76.47,Chromium,Molten Chromium (Cr)
+cobalt,#92a8b1,197.42,17.51,69.41,Cobalt,Molten Cobalt (Co)
+constantan,#d4beb2,21.18,16.04,83.14,Constantan,Molten Constantan
+copernicium,#cfcfcf,0.0,0.0,81.18,Copernicium,Molten Copernicium
+copper,#cdbcb5,17.5,11.71,80.39,Copper,Molten Copper (Cu)
+cupronickel,#c3baad,35.45,11.28,76.47,Cupronickel,Molten Cupronickel
+dark_steel,#5f6670,215.29,15.18,43.92,Dark Steel,Molten Dark Steel
+darmstadtium,#becadb,215.17,13.24,85.88,Darmstadtium,Molten Darmstadtium
+draconium,#a39ea5,282.86,4.24,64.71,Draconium,Molten Draconium
+dubnium,#a1acbc,215.56,14.36,73.73,Dubnium,Molten Dubnium
+duralumin,#cfd6dc,207.69,5.91,86.27,Duralumin,Molten Duralumin
+electrum,#edeae2,43.64,4.64,92.94,Electrum,Molten Electrum
+electrum_flux,#d0cdbd,50.53,9.13,81.57,Electrum Flux,Molten Electrum Flux
+enderium,#b2cebc,141.43,13.59,80.78,Enderium,Molten Enderium
+gadolinium,#b4b2ad,42.86,3.89,70.59,Gadolinium,Molten Gadolinium (Gd)
+galinstan,#dddfe2,216.0,2.21,88.63,Galinstan,Molten Galinstan
+gallium,#bfc7cf,210.00,7.73,81.18,Gallium,Molten Gallium (Ga)
+gold,#e6e4db,49.09,4.78,90.2,Gold,Molten Gold (Au)
+hafnium,#abadaf,210.0,2.29,68.63,Hafnium,Molten Hafnium (Hf)
+hassium,#a5aed7,229.2,23.26,84.31,Hassium,Molten Hassium
+indium,#dde0e3,210.0,2.64,89.02,Indium,Molten Indium (In)
+invar,#c4c2b7,50.77,6.63,76.86,Invar,Molten Invar
+iridium,#dae0e9,216.0,6.44,91.37,Iridium,Molten Iridium (Ir)
+kanthal,#c6a687,29.52,31.82,77.65,Kanthal,Molten Kanthal
+lanthanum,#c5c4c0,48.0,2.54,77.25,Lanthanum,Molten Lanthanum (La)
+lawrencium,#aeaeae,0.0,0.0,68.24,Lawrencium,Molten Lawrencium
+lead,#7f8ea3,215.00,22.09,63.92,Lead,Molten Lead (Pb)
+lithium,#d9dcde,204.0,2.25,87.06,Lithium,Molten Lithium (Li)
+livermorium,#7a6f8d,262.00,21.28,55.29,Livermorium,Molten Livermorium
+lumium,#beb19f,34.84,16.32,74.51,Lumium,Molten Lumium
+magnalium,#d8dbde,210.0,2.7,87.06,Magnalium,Molten Magnalium
+magnesium,#dadddf,204.0,2.24,87.45,Magnesium,Molten Magnesium (Mg)
+manganese_bronze,#a69489,22.76,17.47,65.1,Manganese Bronze,Molten Manganese Bronze
+meitnerium,#c6f1f1,180.0,17.84,94.51,Meitnerium,Molten Meitnerium
+mercury,#c6d1da,207.0,9.17,85.49,Mercury,Molten Mercury (Hg)
+mithril,#8db8ad,164.65,23.37,72.16,Mithril,Molten Mithril
+molybdenum,#adb2b6,206.67,4.95,71.37,Molybdenum,Molten Molybdenum (Mo)
+moscovium,#92a3af,204.83,16.57,68.63,Moscovium,Molten Moscovium
+naquadah,#b0a6cb,256.22,18.23,79.61,Naquadah,Molten Naquadah
+neodymium,#b7b5b2,36.0,2.73,71.76,Neodymium,Molten Neodymium (Nd)
+neptunium,#707477,205.71,5.88,46.67,Neptunium,Molten Neptunium (Np)
+nichrome,#8e7054,28.97,40.85,55.69,Nichrome,Molten Nichrome
+nickel,#97b0c5,207.39,23.35,77.25,Nickel,Molten Nickel (Ni)
+nihonium,#c1cbe2,221.82,14.6,88.63,Nihonium,Molten Nihonium
+niobium,#a4a7aa,210.0,3.53,66.67,Niobium,Molten Niobium (Nb)
+nobelium,#b6b6b6,0.0,0.0,71.37,Nobelium,Molten Nobelium
+nordic_gold,#bab8b1,46.67,4.84,72.94,Nordic Gold,Molten Nordic Gold
+osmium,#c2c3c8,230.0,3.0,78.43,Osmium,Molten Osmium (Os)
+palladium,#657278,198.95,15.83,47.06,Palladium,Molten Palladium (Pd)
+pewter,#cdcbc6,42.86,3.41,80.39,Pewter,Molten Pewter
+phosphorus,#eae9c5,58.38,15.81,91.76,Phosphorus,Molten Phosphorus (P)
+pig_iron,#af9b8a,27.57,21.14,68.63,Pig Iron,Molten Pig Iron
+platinum,#c7c9d6,232.0,7.01,83.92,Platinum,Molten Platinum (Pt)
+plutonium,#9aa199,112.5,4.97,63.14,Plutonium,Molten Plutonium (Pu)
+potassium,#d2d5d8,210.0,2.78,84.71,Potassium,Molten Potassium (K)
+red_hot_iron,#dfccc2,20.69,13.0,87.45,Red Hot Iron,Molten Red Hot Iron
+rhodium,#e3e5e7,210.0,1.73,90.59,Rhodium,Molten Rhodium (Rh)
+roentgenium,#ece3cf,41.38,12.29,92.55,Roentgenium,Molten Roentgenium
+rose_gold,#e0d1c9,20.87,10.27,87.84,Rose Gold,Molten Rose Gold
+rubidium,#c8c8be,60.0,5.0,78.43,Rubidium,Molten Rubidium
+ruthenium,#cfd3d6,205.71,3.27,83.92,Ruthenium,Molten Ruthenium (Ru)
+rutherfordium,#c9baa3,36.32,18.91,78.82,Rutherfordium,Molten Rutherfordium
+samarium,#9e9d9a,45.0,2.53,61.96,Samarium,Molten Samarium (Sm)
+signalum,#cf736c,4.24,47.83,81.18,Signalum,Molten Signalum
+silicon,#c7c7c7,0.0,0.0,78.04,Silicon,Molten Silicon (Si)
+silicon_bronze,#dfd7ca,37.14,9.42,87.45,Silicon Bronze,Molten Silicon Bronze
+silver,#d2bdba,7.5,11.43,82.35,Silver,Molten Silver (Ag)
+sodium,#d5d8db,210.0,2.74,85.88,Sodium,Molten Sodium (Na)
+solder,#cfd2d5,210.0,2.82,83.53,Solder,Molten Solder
+stainless_steel,#e0e2e3,200.0,1.32,89.02,Stainless Steel,Molten Stainless Steel
+steel,#d7dbdd,200.0,2.71,86.67,Steel,Molten Steel
+strontium,#dfdfd9,60.0,2.69,87.45,Strontium,Molten Strontium (Sr)
+sulfur,#d2d0aa,57.0,19.05,82.35,Sulfur,Molten Sulfur (S)
+superheated_steel,#ebe8d9,50.0,7.66,92.16,Superheated Steel,Molten Superheated Steel
+tantalum,#a7aaac,204.0,2.91,67.45,Tantalum,Molten Tantalum (Ta)
+tellurium,#d0d0d0,0.0,0.0,81.57,Tellurium,Molten Tellurium (Te)
+tennessine,#60845e,116.84,28.79,51.76,Tennessine,Molten Tennessine
+thallium,#8f969d,210.00,8.92,61.57,Thallium,Molten Thallium (Tl)
+thorium,#c8cbcf,214.29,3.38,81.18,Thorium,Molten Thorium (Th)
+tin,#bba6a7,357.14,11.23,73.33,Tin,Molten Tin (Sn)
+titanium,#d5dcf1,225.0,11.62,94.51,Titanium,Molten Titanium (Ti)
+titanium_nitride,#f2eddc,46.36,9.09,94.9,Titanium Nitride,Molten Titanium Nitride
+tungsten,#8f9aa3,207.00,12.27,63.92,Tungsten,Molten Tungsten (W)
+tungsten_carbide,#696c71,217.5,7.08,44.31,Tungsten Carbide,Molten Tungsten Carbide
+uranium,#afd0b7,134.55,15.87,81.57,Uranium,Molten Uranium (U)
+vanadium,#a8adb2,210.0,5.62,69.8,Vanadium,Molten Vanadium (V)
+vibranium,#92a1a0,176.0,9.32,63.14,Vibranium,Molten Vibranium
+white_gold,#d5d1c4,45.88,7.98,83.53,White Gold,Molten White Gold
+woods_metal,#d0d3d6,210.0,2.8,83.92,Woods Metal,Molten Woods Metal
+ytterbium,#a19e99,37.5,4.97,63.14,Ytterbium,Molten Ytterbium (Yb)
+zinc,#acb2cd,229.09,16.1,80.39,Zinc,Molten Zinc (Zn)
+zirconium,#a7a9ab,210.0,2.34,67.06,Zirconium,Molten Zirconium (Zr)
+iron,#c8c8cc,240.0,1.96,80.0,Iron,
+coal,#383a3d,214.29,8.33,23.92,Coal,
+wrought_iron,#c2c5c9,214.29,3.48,78.82,Wrought Iron,
+damascus_steel,#8e949c,214.29,8.97,61.18,Damascus Steel,
+orichalcum,#c99e67,33.67,48.76,78.82,Orichalcum,
+praseodymium,#b8c4b0,96.0,10.2,76.86,Praseodymium,
+promethium,#b7b9bc,216.0,2.66,73.73,Promethium,
+europium,#c4c0b8,40.0,6.12,76.86,Europium,
+terbium,#b8bab9,150.0,1.08,72.94,Terbium,
+dysprosium,#b6b5b0,50.0,3.3,71.37,Dysprosium,
+holmium,#b9b6b0,40.0,4.86,72.55,Holmium,
+erbium,#b7b3b4,345.0,2.19,71.76,Erbium,
+thulium,#b2b6b8,200.0,3.26,72.16,Thulium,
+protactinium,#9ea3a8,210.0,5.95,65.88,Protactinium,
+diamond,#9ce6f0,187.14,35.0,94.12,Diamond,
+lapis,#3b5998,220.65,61.18,59.61,Lapis,
+emerald,#4ec970,136.59,61.19,78.82,Emerald,
+obsidian,#231f2e,256.0,32.61,18.04,Obsidian,
+amethyst,#9b72cf,266.45,44.93,81.18,Amethyst,
+quartz,#ece8e1,38.18,4.66,92.55,Quartz,
+redstone,#c93b2b,6.08,78.61,78.82,Redstone,

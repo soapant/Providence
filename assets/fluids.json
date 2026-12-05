@@ -547,6 +547,318 @@
       "tooltip": "CH3NH2"
     },
     {
+      "name": "neon",
+      "displayName": "Neon",
+      "texture": "assets/fluid/neon.png",
+      "tooltip": "Neon (Ne)"
+    },
+    {
+      "name": "nitric_acid",
+      "displayName": "Nitric Acid",
+      "texture": "assets/fluid/nitric_acid.png",
+      "tooltip": "HNO3"
+    },
+    {
+      "name": "nitric_oxide",
+      "displayName": "Nitric Oxide",
+      "texture": "assets/fluid/nitric_oxide.png",
+      "tooltip": "NO"
+    },
+    {
+      "name": "nitrogen",
+      "displayName": "Nitrogen",
+      "texture": "assets/fluid/nitrogen.png",
+      "tooltip": "Nitrogen (N)"
+    },
+    {
+      "name": "nitrogen_dioxide",
+      "displayName": "Nitrogen Dioxide",
+      "texture": "assets/fluid/nitrogen_dioxide.png",
+      "tooltip": "NO2"
+    },
+    {
+      "name": "nitrous_oxide",
+      "displayName": "Nitrous Oxide",
+      "texture": "assets/fluid/nitrous_oxide.png",
+      "tooltip": "N2O"
+    },
+    {
+      "name": "nonane",
+      "displayName": "Nonane",
+      "texture": "assets/fluid/nonane.png",
+      "tooltip": "C9H20"
+    },
+    {
+      "name": "octane",
+      "displayName": "Octane",
+      "texture": "assets/fluid/octane.png",
+      "tooltip": "C8H18"
+    },
+    {
+      "name": "oganesson",
+      "displayName": "Oganesson",
+      "texture": "assets/fluid/oganesson.png",
+      "tooltip": "Oganesson (Og)"
+    },
+    {
+      "name": "oleum",
+      "displayName": "Oleum",
+      "texture": "assets/fluid/oleum.png",
+      "tooltip": "H2SO4\u00b7xSO3"
+    },
+    {
+      "name": "oxygen",
+      "displayName": "Oxygen",
+      "texture": "assets/fluid/oxygen.png",
+      "tooltip": "Oxygen (O)"
+    },
+    {
+      "name": "pentane",
+      "displayName": "Pentane",
+      "texture": "assets/fluid/pentane.png",
+      "tooltip": "C5H12"
+    },
+    {
+      "name": "phosgene",
+      "displayName": "Phosgene",
+      "texture": "assets/fluid/phosgene.png",
+      "tooltip": "COCl2"
+    },
+    {
+      "name": "phosphine",
+      "displayName": "Phosphine",
+      "texture": "assets/fluid/phosphine.png",
+      "tooltip": "PH3"
+    },
+    {
+      "name": "phosphoric_acid",
+      "displayName": "Phosphoric Acid",
+      "texture": "assets/fluid/phosphoric_acid.png",
+      "tooltip": "H3PO4"
+    },
+    {
+      "name": "polonium",
+      "displayName": "Polonium",
+      "texture": "assets/fluid/polonium.png",
+      "tooltip": "Polonium (Po)"
+    },
+    {
+      "name": "praseodymium",
+      "displayName": "Praseodymium",
+      "texture": "assets/fluid/praseodymium.png",
+      "tooltip": "Praseodymium (Pr)"
+    },
+    {
+      "name": "promethium",
+      "displayName": "Promethium",
+      "texture": "assets/fluid/promethium.png",
+      "tooltip": "Promethium (Pm)"
+    },
+    {
+      "name": "propane",
+      "displayName": "Propane",
+      "texture": "assets/fluid/propane.png",
+      "tooltip": "C3H8"
+    },
+    {
+      "name": "propionic_acid",
+      "displayName": "Propionic Acid",
+      "texture": "assets/fluid/propionic_acid.png",
+      "tooltip": "C3H6O2"
+    },
+    {
+      "name": "propylene",
+      "displayName": "Propylene",
+      "texture": "assets/fluid/propylene.png",
+      "tooltip": "C3H6"
+    },
+    {
+      "name": "propylene_glycol",
+      "displayName": "Propylene Glycol",
+      "texture": "assets/fluid/propylene_glycol.png",
+      "tooltip": "C3H8O2"
+    },
+    {
+      "name": "protactinium",
+      "displayName": "Protactinium",
+      "texture": "assets/fluid/protactinium.png",
+      "tooltip": "Protactinium (Pa)"
+    },
+    {
+      "name": "pyridine",
+      "displayName": "Pyridine",
+      "texture": "assets/fluid/pyridine.png",
+      "tooltip": "C5H5N"
+    },
+    {
+      "name": "radon",
+      "displayName": "Radon",
+      "texture": "assets/fluid/radon.png",
+      "tooltip": "Radon (Rn)"
+    },
+    {
+      "name": "rhenium",
+      "displayName": "Rhenium",
+      "texture": "assets/fluid/rhenium.png",
+      "tooltip": "Rhenium (Re)"
+    },
+    {
+      "name": "scandium",
+      "displayName": "Scandium",
+      "texture": "assets/fluid/scandium.png",
+      "tooltip": "Scandium (Sc)"
+    },
+    {
+      "name": "seaborgium",
+      "displayName": "Seaborgium",
+      "texture": "assets/fluid/seaborgium.png",
+      "tooltip": "Seaborgium"
+    },
+    {
+      "name": "selenium",
+      "displayName": "Selenium",
+      "texture": "assets/fluid/selenium.png",
+      "tooltip": "Selenium (Se)"
+    },
+    {
+      "name": "silane",
+      "displayName": "Silane",
+      "texture": "assets/fluid/silane.png",
+      "tooltip": "SiH4"
+    },
+    {
+      "name": "styrene",
+      "displayName": "Styrene",
+      "texture": "assets/fluid/styrene.png",
+      "tooltip": "C8H8"
+    },
+    {
+      "name": "sulfur_dioxide",
+      "displayName": "Sulfur Dioxide",
+      "texture": "assets/fluid/sulfur_dioxide.png",
+      "tooltip": "SO2"
+    },
+    {
+      "name": "sulfur_hexafluoride",
+      "displayName": "Sulfur Hexafluoride",
+      "texture": "assets/fluid/sulfur_hexafluoride.png",
+      "tooltip": "SF6"
+    },
+    {
+      "name": "sulfur_trioxide",
+      "displayName": "Sulfur Trioxide",
+      "texture": "assets/fluid/sulfur_trioxide.png",
+      "tooltip": "SO3"
+    },
+    {
+      "name": "sulfuric_acid",
+      "displayName": "Sulfuric Acid",
+      "texture": "assets/fluid/sulfuric_acid.png",
+      "tooltip": "H2SO4"
+    },
+    {
+      "name": "technetium",
+      "displayName": "Technetium",
+      "texture": "assets/fluid/technetium.png",
+      "tooltip": "Technetium (Tc)"
+    },
+    {
+      "name": "terbium",
+      "displayName": "Terbium",
+      "texture": "assets/fluid/terbium.png",
+      "tooltip": "Terbium (Tb)"
+    },
+    {
+      "name": "tert_butanol",
+      "displayName": "Tert Butanol",
+      "texture": "assets/fluid/tert_butanol.png",
+      "tooltip": "C4H9OH"
+    },
+    {
+      "name": "tetrachloroethylene",
+      "displayName": "Tetrachloroethylene",
+      "texture": "assets/fluid/tetrachloroethylene.png",
+      "tooltip": "C2Cl4"
+    },
+    {
+      "name": "tetrafluoroethane",
+      "displayName": "Tetrafluoroethane",
+      "texture": "assets/fluid/tetrafluoroethane.png",
+      "tooltip": "C2H2F4"
+    },
+    {
+      "name": "tetrahydrofuran",
+      "displayName": "Tetrahydrofuran",
+      "texture": "assets/fluid/tetrahydrofuran.png",
+      "tooltip": "C4H8O"
+    },
+    {
+      "name": "thulium",
+      "displayName": "Thulium",
+      "texture": "assets/fluid/thulium.png",
+      "tooltip": "Thulium (Tm)"
+    },
+    {
+      "name": "toluene",
+      "displayName": "Toluene",
+      "texture": "assets/fluid/toluene.png",
+      "tooltip": "C7H8"
+    },
+    {
+      "name": "trichloroethylene",
+      "displayName": "Trichloroethylene",
+      "texture": "assets/fluid/trichloroethylene.png",
+      "tooltip": "C2HCl3"
+    },
+    {
+      "name": "trichlorofluoromethane",
+      "displayName": "Trichlorofluoromethane",
+      "texture": "assets/fluid/trichlorofluoromethane.png",
+      "tooltip": "CCl3F"
+    },
+    {
+      "name": "triethylamine",
+      "displayName": "Triethylamine",
+      "texture": "assets/fluid/triethylamine.png",
+      "tooltip": "C6H15N"
+    },
+    {
+      "name": "trimethylamine",
+      "displayName": "Trimethylamine",
+      "texture": "assets/fluid/trimethylamine.png",
+      "tooltip": "(CH3)3N"
+    },
+    {
+      "name": "vinyl_chloride",
+      "displayName": "Vinyl Chloride",
+      "texture": "assets/fluid/vinyl_chloride.png",
+      "tooltip": "C2H3Cl"
+    },
+    {
+      "name": "water",
+      "displayName": "Water",
+      "texture": "assets/fluid/water.png",
+      "tooltip": "H2O"
+    },
+    {
+      "name": "xenon",
+      "displayName": "Xenon",
+      "texture": "assets/fluid/xenon.png",
+      "tooltip": "Xenon (Xe)"
+    },
+    {
+      "name": "xylene",
+      "displayName": "Xylene",
+      "texture": "assets/fluid/xylene.png",
+      "tooltip": "C8H10"
+    },
+    {
+      "name": "yttrium",
+      "displayName": "Yttrium",
+      "texture": "assets/fluid/yttrium.png",
+      "tooltip": "Yttrium (Y)"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",
@@ -1225,316 +1537,130 @@
       "tooltip": "Molten Zirconium (Zr)"
     },
     {
-      "name": "neon",
-      "displayName": "Neon",
-      "texture": "assets/fluid/neon.png",
-      "tooltip": "Neon (Ne)"
+      "name": "molten_iron",
+      "displayName": "Molten Iron",
+      "texture": "assets/fluid/molten_iron.png",
+      "tooltip": ""
     },
     {
-      "name": "nitric_acid",
-      "displayName": "Nitric Acid",
-      "texture": "assets/fluid/nitric_acid.png",
-      "tooltip": "HNO3"
+      "name": "molten_coal",
+      "displayName": "Molten Coal",
+      "texture": "assets/fluid/molten_coal.png",
+      "tooltip": ""
     },
     {
-      "name": "nitric_oxide",
-      "displayName": "Nitric Oxide",
-      "texture": "assets/fluid/nitric_oxide.png",
-      "tooltip": "NO"
+      "name": "molten_wrought_iron",
+      "displayName": "Molten Wrought Iron",
+      "texture": "assets/fluid/molten_wrought_iron.png",
+      "tooltip": ""
     },
     {
-      "name": "nitrogen",
-      "displayName": "Nitrogen",
-      "texture": "assets/fluid/nitrogen.png",
-      "tooltip": "Nitrogen (N)"
+      "name": "molten_damascus_steel",
+      "displayName": "Molten Damascus Steel",
+      "texture": "assets/fluid/molten_damascus_steel.png",
+      "tooltip": ""
     },
     {
-      "name": "nitrogen_dioxide",
-      "displayName": "Nitrogen Dioxide",
-      "texture": "assets/fluid/nitrogen_dioxide.png",
-      "tooltip": "NO2"
+      "name": "molten_orichalcum",
+      "displayName": "Molten Orichalcum",
+      "texture": "assets/fluid/molten_orichalcum.png",
+      "tooltip": ""
     },
     {
-      "name": "nitrous_oxide",
-      "displayName": "Nitrous Oxide",
-      "texture": "assets/fluid/nitrous_oxide.png",
-      "tooltip": "N2O"
+      "name": "molten_praseodymium",
+      "displayName": "Molten Praseodymium",
+      "texture": "assets/fluid/molten_praseodymium.png",
+      "tooltip": ""
     },
     {
-      "name": "nonane",
-      "displayName": "Nonane",
-      "texture": "assets/fluid/nonane.png",
-      "tooltip": "C9H20"
+      "name": "molten_promethium",
+      "displayName": "Molten Promethium",
+      "texture": "assets/fluid/molten_promethium.png",
+      "tooltip": ""
     },
     {
-      "name": "octane",
-      "displayName": "Octane",
-      "texture": "assets/fluid/octane.png",
-      "tooltip": "C8H18"
+      "name": "molten_europium",
+      "displayName": "Molten Europium",
+      "texture": "assets/fluid/molten_europium.png",
+      "tooltip": ""
     },
     {
-      "name": "oganesson",
-      "displayName": "Oganesson",
-      "texture": "assets/fluid/oganesson.png",
-      "tooltip": "Oganesson (Og)"
+      "name": "molten_terbium",
+      "displayName": "Molten Terbium",
+      "texture": "assets/fluid/molten_terbium.png",
+      "tooltip": ""
     },
     {
-      "name": "oleum",
-      "displayName": "Oleum",
-      "texture": "assets/fluid/oleum.png",
-      "tooltip": "H2SO4\u00b7xSO3"
+      "name": "molten_dysprosium",
+      "displayName": "Molten Dysprosium",
+      "texture": "assets/fluid/molten_dysprosium.png",
+      "tooltip": ""
     },
     {
-      "name": "oxygen",
-      "displayName": "Oxygen",
-      "texture": "assets/fluid/oxygen.png",
-      "tooltip": "Oxygen (O)"
+      "name": "molten_holmium",
+      "displayName": "Molten Holmium",
+      "texture": "assets/fluid/molten_holmium.png",
+      "tooltip": ""
     },
     {
-      "name": "pentane",
-      "displayName": "Pentane",
-      "texture": "assets/fluid/pentane.png",
-      "tooltip": "C5H12"
+      "name": "molten_erbium",
+      "displayName": "Molten Erbium",
+      "texture": "assets/fluid/molten_erbium.png",
+      "tooltip": ""
     },
     {
-      "name": "phosgene",
-      "displayName": "Phosgene",
-      "texture": "assets/fluid/phosgene.png",
-      "tooltip": "COCl2"
+      "name": "molten_thulium",
+      "displayName": "Molten Thulium",
+      "texture": "assets/fluid/molten_thulium.png",
+      "tooltip": ""
     },
     {
-      "name": "phosphine",
-      "displayName": "Phosphine",
-      "texture": "assets/fluid/phosphine.png",
-      "tooltip": "PH3"
+      "name": "molten_protactinium",
+      "displayName": "Molten Protactinium",
+      "texture": "assets/fluid/molten_protactinium.png",
+      "tooltip": ""
     },
     {
-      "name": "phosphoric_acid",
-      "displayName": "Phosphoric Acid",
-      "texture": "assets/fluid/phosphoric_acid.png",
-      "tooltip": "H3PO4"
+      "name": "molten_diamond",
+      "displayName": "Molten Diamond",
+      "texture": "assets/fluid/molten_diamond.png",
+      "tooltip": ""
     },
     {
-      "name": "polonium",
-      "displayName": "Polonium",
-      "texture": "assets/fluid/polonium.png",
-      "tooltip": "Polonium (Po)"
+      "name": "molten_lapis",
+      "displayName": "Molten Lapis",
+      "texture": "assets/fluid/molten_lapis.png",
+      "tooltip": ""
     },
     {
-      "name": "praseodymium",
-      "displayName": "Praseodymium",
-      "texture": "assets/fluid/praseodymium.png",
-      "tooltip": "Praseodymium (Pr)"
+      "name": "molten_emerald",
+      "displayName": "Molten Emerald",
+      "texture": "assets/fluid/molten_emerald.png",
+      "tooltip": ""
     },
     {
-      "name": "promethium",
-      "displayName": "Promethium",
-      "texture": "assets/fluid/promethium.png",
-      "tooltip": "Promethium (Pm)"
+      "name": "molten_obsidian",
+      "displayName": "Molten Obsidian",
+      "texture": "assets/fluid/molten_obsidian.png",
+      "tooltip": ""
     },
     {
-      "name": "propane",
-      "displayName": "Propane",
-      "texture": "assets/fluid/propane.png",
-      "tooltip": "C3H8"
+      "name": "molten_amethyst",
+      "displayName": "Molten Amethyst",
+      "texture": "assets/fluid/molten_amethyst.png",
+      "tooltip": ""
     },
     {
-      "name": "propionic_acid",
-      "displayName": "Propionic Acid",
-      "texture": "assets/fluid/propionic_acid.png",
-      "tooltip": "C3H6O2"
+      "name": "molten_quartz",
+      "displayName": "Molten Quartz",
+      "texture": "assets/fluid/molten_quartz.png",
+      "tooltip": ""
     },
     {
-      "name": "propylene",
-      "displayName": "Propylene",
-      "texture": "assets/fluid/propylene.png",
-      "tooltip": "C3H6"
-    },
-    {
-      "name": "propylene_glycol",
-      "displayName": "Propylene Glycol",
-      "texture": "assets/fluid/propylene_glycol.png",
-      "tooltip": "C3H8O2"
-    },
-    {
-      "name": "protactinium",
-      "displayName": "Protactinium",
-      "texture": "assets/fluid/protactinium.png",
-      "tooltip": "Protactinium (Pa)"
-    },
-    {
-      "name": "pyridine",
-      "displayName": "Pyridine",
-      "texture": "assets/fluid/pyridine.png",
-      "tooltip": "C5H5N"
-    },
-    {
-      "name": "radon",
-      "displayName": "Radon",
-      "texture": "assets/fluid/radon.png",
-      "tooltip": "Radon (Rn)"
-    },
-    {
-      "name": "rhenium",
-      "displayName": "Rhenium",
-      "texture": "assets/fluid/rhenium.png",
-      "tooltip": "Rhenium (Re)"
-    },
-    {
-      "name": "scandium",
-      "displayName": "Scandium",
-      "texture": "assets/fluid/scandium.png",
-      "tooltip": "Scandium (Sc)"
-    },
-    {
-      "name": "seaborgium",
-      "displayName": "Seaborgium",
-      "texture": "assets/fluid/seaborgium.png",
-      "tooltip": "Seaborgium"
-    },
-    {
-      "name": "selenium",
-      "displayName": "Selenium",
-      "texture": "assets/fluid/selenium.png",
-      "tooltip": "Selenium (Se)"
-    },
-    {
-      "name": "silane",
-      "displayName": "Silane",
-      "texture": "assets/fluid/silane.png",
-      "tooltip": "SiH4"
-    },
-    {
-      "name": "styrene",
-      "displayName": "Styrene",
-      "texture": "assets/fluid/styrene.png",
-      "tooltip": "C8H8"
-    },
-    {
-      "name": "sulfur_dioxide",
-      "displayName": "Sulfur Dioxide",
-      "texture": "assets/fluid/sulfur_dioxide.png",
-      "tooltip": "SO2"
-    },
-    {
-      "name": "sulfur_hexafluoride",
-      "displayName": "Sulfur Hexafluoride",
-      "texture": "assets/fluid/sulfur_hexafluoride.png",
-      "tooltip": "SF6"
-    },
-    {
-      "name": "sulfur_trioxide",
-      "displayName": "Sulfur Trioxide",
-      "texture": "assets/fluid/sulfur_trioxide.png",
-      "tooltip": "SO3"
-    },
-    {
-      "name": "sulfuric_acid",
-      "displayName": "Sulfuric Acid",
-      "texture": "assets/fluid/sulfuric_acid.png",
-      "tooltip": "H2SO4"
-    },
-    {
-      "name": "technetium",
-      "displayName": "Technetium",
-      "texture": "assets/fluid/technetium.png",
-      "tooltip": "Technetium (Tc)"
-    },
-    {
-      "name": "terbium",
-      "displayName": "Terbium",
-      "texture": "assets/fluid/terbium.png",
-      "tooltip": "Terbium (Tb)"
-    },
-    {
-      "name": "tert_butanol",
-      "displayName": "Tert Butanol",
-      "texture": "assets/fluid/tert_butanol.png",
-      "tooltip": "C4H9OH"
-    },
-    {
-      "name": "tetrachloroethylene",
-      "displayName": "Tetrachloroethylene",
-      "texture": "assets/fluid/tetrachloroethylene.png",
-      "tooltip": "C2Cl4"
-    },
-    {
-      "name": "tetrafluoroethane",
-      "displayName": "Tetrafluoroethane",
-      "texture": "assets/fluid/tetrafluoroethane.png",
-      "tooltip": "C2H2F4"
-    },
-    {
-      "name": "tetrahydrofuran",
-      "displayName": "Tetrahydrofuran",
-      "texture": "assets/fluid/tetrahydrofuran.png",
-      "tooltip": "C4H8O"
-    },
-    {
-      "name": "thulium",
-      "displayName": "Thulium",
-      "texture": "assets/fluid/thulium.png",
-      "tooltip": "Thulium (Tm)"
-    },
-    {
-      "name": "toluene",
-      "displayName": "Toluene",
-      "texture": "assets/fluid/toluene.png",
-      "tooltip": "C7H8"
-    },
-    {
-      "name": "trichloroethylene",
-      "displayName": "Trichloroethylene",
-      "texture": "assets/fluid/trichloroethylene.png",
-      "tooltip": "C2HCl3"
-    },
-    {
-      "name": "trichlorofluoromethane",
-      "displayName": "Trichlorofluoromethane",
-      "texture": "assets/fluid/trichlorofluoromethane.png",
-      "tooltip": "CCl3F"
-    },
-    {
-      "name": "triethylamine",
-      "displayName": "Triethylamine",
-      "texture": "assets/fluid/triethylamine.png",
-      "tooltip": "C6H15N"
-    },
-    {
-      "name": "trimethylamine",
-      "displayName": "Trimethylamine",
-      "texture": "assets/fluid/trimethylamine.png",
-      "tooltip": "(CH3)3N"
-    },
-    {
-      "name": "vinyl_chloride",
-      "displayName": "Vinyl Chloride",
-      "texture": "assets/fluid/vinyl_chloride.png",
-      "tooltip": "C2H3Cl"
-    },
-    {
-      "name": "water",
-      "displayName": "Water",
-      "texture": "assets/fluid/water.png",
-      "tooltip": "H2O"
-    },
-    {
-      "name": "xenon",
-      "displayName": "Xenon",
-      "texture": "assets/fluid/xenon.png",
-      "tooltip": "Xenon (Xe)"
-    },
-    {
-      "name": "xylene",
-      "displayName": "Xylene",
-      "texture": "assets/fluid/xylene.png",
-      "tooltip": "C8H10"
-    },
-    {
-      "name": "yttrium",
-      "displayName": "Yttrium",
-      "texture": "assets/fluid/yttrium.png",
-      "tooltip": "Yttrium (Y)"
+      "name": "molten_redstone",
+      "displayName": "Molten Redstone",
+      "texture": "assets/fluid/molten_redstone.png",
+      "tooltip": ""
     }
   ]
 }
