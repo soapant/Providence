@@ -97,7 +97,11 @@ void GuiScreen_Clear(GuiScreen *screen) { screen->slotCount = 0; }
 
 void GuiScreen_Free(GuiScreen *screen) {
   free(screen->slots);
+  free(screen->itemList);
+  free(screen->itemListKind);
   screen->slots = NULL;
+  screen->itemList = NULL;
+  screen->itemListKind = NULL;
   screen->slotCount = 0;
   screen->slotCap = 0;
 }
@@ -305,7 +309,7 @@ GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
   return NULL;
 }
 
-static int MaxStack(ItemId id) { return Item_Get(id)->maxStack; }
+static uint64_t MaxStack(ItemId id) { return (uint64_t)Item_Get(id)->maxStack; }
 
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
                    GuiScreen *screen) {
@@ -330,7 +334,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       return;
     if (slotStack->count <= 0)
       return;
-    int maxs = MaxStack(slotStack->id);
+    uint64_t maxs = MaxStack(slotStack->id);
     if (button == GUI_MOUSE_RIGHT) {
       if (cursor->count == 0 || (cursor->id == slotStack->id && cursor->fluidId == slotStack->fluidId && cursor->fluidAmount == slotStack->fluidAmount)) {
         if (cursor->id == 0)
@@ -373,21 +377,21 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
   bool changed = false;
   if (button == GUI_MOUSE_RIGHT) {
     if (cur.count == 0 && st.count > 0) {
-      uint8_t half = (uint8_t)((st.count + 1) / 2);
+      uint64_t half = (st.count + 1) / 2;
       cur = st;
       cur.count = half;
-      st.count = (uint8_t)(st.count - half);
+      st.count -= half;
       if (st.count == 0)
         st = (ItemStack){0,0,0,0};
       changed = true;
     } else if (cur.count > 0 && (st.count == 0 || (st.id == cur.id && st.fluidId == cur.fluidId && st.fluidAmount == cur.fluidAmount))) {
-      int maxs = MaxStack(cur.id);
+      uint64_t maxs = MaxStack(cur.id);
       if (st.count == 0) {
         st = (ItemStack){cur.id, 0, cur.fluidId, cur.fluidAmount};
       }
       if (st.count < maxs) {
         st.count++;
-        cur.count = (uint8_t)(cur.count - 1);
+        cur.count--;
         if (cur.count == 0)
           cur = (ItemStack){0,0,0,0};
         changed = true;
@@ -403,12 +407,12 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       cur = (ItemStack){0};
       changed = true;
     } else if (st.id == cur.id && st.fluidId == cur.fluidId && st.fluidAmount == cur.fluidAmount) {
-      int maxs = MaxStack(st.id);
-      int space = maxs - st.count;
-      int move = cur.count < space ? cur.count : space;
+      uint64_t maxs = MaxStack(st.id);
+      uint64_t space = maxs - st.count;
+      uint64_t move = cur.count < space ? cur.count : space;
       if (move > 0) {
-        st.count = (uint8_t)(st.count + move);
-        cur.count = (uint8_t)(cur.count - move);
+        st.count += move;
+        cur.count -= move;
         if (cur.count == 0)
           cur = (ItemStack){0,0,0,0};
         changed = true;
@@ -430,7 +434,7 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
   if (srcSlot == NULL || slots == NULL) return;
   ItemStack src = Gui_GetSlotStack(srcSlot);
   if (src.count == 0) return;
-  int maxs = MaxStack(src.id);
+  uint64_t maxs = MaxStack(src.id);
   bool srcIsInv = !srcSlot->worldBound && (srcSlot->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 && (srcSlot->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
   for (int pass = 0; pass < 2; pass++) {
     for (int i = 0; i < n; i++) {
@@ -446,9 +450,10 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
         continue;
       ItemStack dst = Gui_GetSlotStack(d);
       if (dst.count > 0 && dst.id == src.id && dst.fluidId == src.fluidId && dst.fluidAmount == src.fluidAmount && dst.count < maxs) {
-        int move = maxs - dst.count < src.count ? maxs - dst.count : src.count;
-        dst.count = (uint8_t)(dst.count + move);
-        src.count = (uint8_t)(src.count - move);
+        uint64_t move =
+            maxs - dst.count < src.count ? maxs - dst.count : src.count;
+        dst.count += move;
+        src.count -= move;
         GuiSlotWrite(d, dst);
         if (src.count == 0) { src = (ItemStack){0,0,0,0}; GuiSlotWrite(srcSlot, src); return; }
       }
@@ -693,7 +698,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         if (ghostDraw)
           DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
         if (draw->count > 1)
-          DrawTextEx(Ui_Font(), TextFormat("%d", draw->count),
+          DrawTextEx(Ui_Font(),
+                     TextFormat("%llu", (unsigned long long)draw->count),
                      (Vector2){(float)(x + w - 14), (float)(y + h - 16)},
                      Ui_Scale(20), 0, WHITE);
       }
@@ -824,7 +830,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     Vector2 m = mouse;
     DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(GUI_SLOT_SIZE - 8));
     if (cursor->count > 1)
-      DrawTextEx(Ui_Font(), TextFormat("%d", cursor->count),
+      DrawTextEx(Ui_Font(),
+                 TextFormat("%llu", (unsigned long long)cursor->count),
                  (Vector2){(float)((int)m.x + GUI_SLOT_SIZE - 25),
                            (float)((int)m.y + GUI_SLOT_SIZE) - 25},
                  Ui_Scale(20), 0, WHITE);

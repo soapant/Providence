@@ -1,7 +1,7 @@
 #include "world_internal.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 10
+#define SAVE_VERSION 11
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_SECTION_BLOCK_ENERGY 2
 
@@ -388,10 +388,10 @@ static bool ReadStr(const unsigned char **pp, const unsigned char *end,
 static bool WriteStack(FILE *f, const ItemStack *s) {
   const char *name =
       (s != NULL && s->id != ITEM_NONE) ? Item_Get(s->id)->name : "";
-  uint8_t count = (s != NULL) ? s->count : 0;
+  uint64_t count = (s != NULL) ? s->count : 0;
   const char *fname = (s && s->fluidId!=0) ? Fluid_Get(s->fluidId)->name : "";
-  uint32_t famt = s ? s->fluidAmount : 0;
-  return WriteStr(f, name) && fwrite(&count, 1, 1, f) == 1 && WriteStr(f, fname) && fwrite(&famt,4,1,f)==1;
+  uint64_t famt = s ? s->fluidAmount : 0;
+  return WriteStr(f, name) && fwrite(&count, sizeof(count), 1, f) == 1 && WriteStr(f, fname) && fwrite(&famt,sizeof(famt),1,f)==1;
 }
 
 static bool ReadStackV4(const unsigned char **pp, const unsigned char *end,
@@ -443,6 +443,31 @@ static bool ReadStack(const unsigned char **pp, const unsigned char *end,
   s->count = (s->id == ITEM_NONE) ? 0 : count;
   s->fluidId = (fname[0] && s->id!=ITEM_NONE) ? Fluid_FromName(fname) : 0;
   s->fluidAmount = (s->fluidId!=0) ? famt : 0;
+  return true;
+}
+
+static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
+                         ItemStack *s) {
+  char name[64];
+  if (!ReadStr(pp, end, name, sizeof(name)))
+    return false;
+  if ((size_t)(end - *pp) < sizeof(uint64_t))
+    return false;
+  uint64_t count = 0;
+  memcpy(&count, *pp, sizeof(count));
+  (*pp) += sizeof(count);
+  char fname[64] = {0};
+  if (!ReadStr(pp, end, fname, sizeof(fname)))
+    return false;
+  if ((size_t)(end - *pp) < sizeof(uint64_t))
+    return false;
+  uint64_t famt = 0;
+  memcpy(&famt, *pp, sizeof(famt));
+  (*pp) += sizeof(famt);
+  s->id = name[0] ? Item_FromName(name) : ITEM_NONE;
+  s->count = (s->id == ITEM_NONE) ? 0 : count;
+  s->fluidId = (fname[0] && s->id != ITEM_NONE) ? Fluid_FromName(fname) : 0;
+  s->fluidAmount = (s->fluidId != 0) ? famt : 0;
   return true;
 }
 
@@ -751,7 +776,9 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
       ok = false;
 
     bool (*readS)(const unsigned char **, const unsigned char *, ItemStack *) =
-        (version >= 8) ? ReadStack : (version >= 5 ? ReadStackV7 : ReadStackV4);
+        (version >= 11) ? ReadStackV11
+                        : (version >= 8 ? ReadStack
+                                        : (version >= 5 ? ReadStackV7 : ReadStackV4));
     int readMain = mic < mainInvCount ? mic : mainInvCount;
     for (int i = 0; ok && i < mic; i++) {
       ItemStack tmp;

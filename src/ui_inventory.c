@@ -4,15 +4,16 @@
 #include "fluids.h"
 #include <string.h>
 #include <ctype.h>
+#include <stdlib.h>
 
-static int ItemMaxStack(ItemId id) { return Item_Get(id)->maxStack; }
+static uint64_t ItemMaxStack(ItemId id) { return (uint64_t)Item_Get(id)->maxStack; }
 
 static bool StacksMatch(ItemStack a, ItemStack b) {
   return a.id == b.id && a.fluidId == b.fluidId && a.fluidAmount == b.fluidAmount;
 }
 
 static bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item) {
-  int room = 0, maxs = ItemMaxStack(item.id), count = item.count;
+  uint64_t room = 0, maxs = ItemMaxStack(item.id), count = item.count;
   for (int i = 0; i < n; i++) {
     if (inv[i].count == 0)
       room += maxs;
@@ -25,11 +26,11 @@ static bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item) {
 }
 
 static bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
-  int maxs = ItemMaxStack(item.id), count = item.count;
+  uint64_t maxs = ItemMaxStack(item.id), count = item.count;
   for (int i = 0; i < n; i++) {
     if (StacksMatch(inv[i], item) && inv[i].count < maxs) {
-      int move = maxs - inv[i].count < count ? maxs - inv[i].count : count;
-      inv[i].count = (uint8_t)(inv[i].count + move);
+      uint64_t move = maxs - inv[i].count < count ? maxs - inv[i].count : count;
+      inv[i].count += move;
       count -= move;
       if (count == 0)
         return true;
@@ -37,9 +38,9 @@ static bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
   }
   for (int i = 0; i < n && count > 0; i++) {
     if (inv[i].count == 0) {
-      int place = maxs < count ? maxs : count;
+      uint64_t place = maxs < count ? maxs : count;
       inv[i] = item;
-      inv[i].count = (uint8_t)place;
+      inv[i].count = place;
       count -= place;
     }
   }
@@ -49,15 +50,15 @@ static bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
 static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
   if (src == NULL || src->count == 0)
     return;
-  int maxs = ItemMaxStack(src->id);
+  uint64_t maxs = ItemMaxStack(src->id);
   for (int i = 0; i < n; i++) {
     if (&dst[i] == src || dst[i].count == 0 || !StacksMatch(dst[i], *src) ||
         dst[i].count >= maxs)
       continue;
-    int move =
+    uint64_t move =
         maxs - dst[i].count < src->count ? maxs - dst[i].count : src->count;
-    dst[i].count = (uint8_t)(dst[i].count + move);
-    src->count = (uint8_t)(src->count - move);
+    dst[i].count += move;
+    src->count -= move;
     if (src->count == 0) {
       *src = (ItemStack){0,0,0,0};
       return;
@@ -154,9 +155,14 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
        p++)
     needle[slen++] = (char)tolower((unsigned char)*p);
   needle[slen] = 0;
+  if (screen->itemList == NULL)
+    screen->itemList = malloc(sizeof(ItemStack) * ITEM_LIST_MAX);
+  if (screen->itemListKind == NULL)
+    screen->itemListKind = malloc(sizeof(unsigned char) * ITEM_LIST_MAX);
+  bool hasList = screen->itemList != NULL && screen->itemListKind != NULL;
   screen->itemListCount = 0;
   int n = Item_Count();
-  for (int i = 1; i < n; i++) {
+  for (int i = 1; hasList && i < n; i++) {
     Item *it = Item_Get((ItemId)i);
     if (it->type == ITEM_TYPE_NONE || it->name == NULL || it->name[0] == 0)
       continue;
@@ -175,7 +181,7 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     screen->itemList[screen->itemListCount++] = (ItemStack){(ItemId)i, 1};
   }
   int fn = Fluid_Count();
-  for (int i = 1; i < fn; i++) {
+  for (int i = 1; hasList && i < fn; i++) {
     Fluid *fl = Fluid_Get((FluidId)i);
     if (fl == NULL || fl->name == NULL || fl->name[0] == 0)
       continue;
@@ -441,7 +447,7 @@ void UiInventory_Update(GameState *game) {
       if (sl->stack != NULL && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY) &&
           !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) &&
           game->cursorStack.count > 0) {
-        int _maxs = Item_Get(game->cursorStack.id)->maxStack;
+        uint64_t _maxs = (uint64_t)Item_Get(game->cursorStack.id)->maxStack;
         if ((sl->stack->count == 0 || StacksMatch(*sl->stack, game->cursorStack)) &&
             sl->stack->count < _maxs) {
           bool _seen = false;
@@ -470,7 +476,7 @@ void UiInventory_Update(GameState *game) {
         bool dbl = (now - lastClickTime) <= 0.35 && lastClickSlot == sl && game->cursorStack.count > 0 &&
                    game->cursorStack.id == lastClickId;
         if (dbl && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && !(sl->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
-          int maxs = ItemMaxStack(game->cursorStack.id);
+          uint64_t maxs = ItemMaxStack(game->cursorStack.id);
           for (int pass = 0; pass < 2 && game->cursorStack.count < maxs; pass++) {
             GuiScreen *screens[2] = {screen, hasRight ? &right : NULL};
             for (int si = 0; si < 2 && game->cursorStack.count < maxs; si++) {
@@ -485,26 +491,26 @@ void UiInventory_Update(GameState *game) {
                 if (dv.count <= 0 || !StacksMatch(dv, game->cursorStack)) continue;
                 bool full = dv.count >= maxs;
                 if ((pass == 0 && full) || (pass == 1 && !full)) continue;
-                int move = maxs - game->cursorStack.count;
+                uint64_t move = maxs - game->cursorStack.count;
                 if (move > dv.count) move = dv.count;
-                dv.count = (uint8_t)(dv.count - move);
+                dv.count -= move;
                 if (dv.count == 0) ItemStack_Clear(&dv);
                 if (d->worldBound && d->world) World_BlockStateSetSlot(d->world, d->wx, d->wy, d->wz, d->wslot, dv);
                 else if (d->stack) *d->stack = dv;
-                game->cursorStack.count = (uint8_t)(game->cursorStack.count + move);
+                game->cursorStack.count += move;
               }
             }
           }
           if (game->cursorStack.count < maxs) {
             ItemStack dv = Gui_GetSlotStack(sl);
             if (dv.count > 0 && StacksMatch(dv, game->cursorStack)) {
-              int move = maxs - game->cursorStack.count;
+              uint64_t move = maxs - game->cursorStack.count;
               if (move > dv.count) move = dv.count;
-              dv.count = (uint8_t)(dv.count - move);
+              dv.count -= move;
               if (dv.count == 0) ItemStack_Clear(&dv);
               if (sl->worldBound && sl->world) World_BlockStateSetSlot(sl->world, sl->wx, sl->wy, sl->wz, sl->wslot, dv);
               else if (sl->stack) *sl->stack = dv;
-              game->cursorStack.count = (uint8_t)(game->cursorStack.count + move);
+              game->cursorStack.count += move;
             }
           }
           lastClickTime = 0.0; lastClickSlot = NULL; lastClickId = ITEM_NONE;
@@ -515,7 +521,7 @@ void UiInventory_Update(GameState *game) {
           game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL;
         }
       } else if (rightPressed && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY)) {
-        uint8_t cursorBefore = game->cursorStack.count;
+        uint64_t cursorBefore = game->cursorStack.count;
         GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
         if (game->cursorStack.count > 0) {
           game->dragBtn = 2;

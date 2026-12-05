@@ -79,8 +79,8 @@ struct GuiScreen {
   bool searchSelectAll;
   bool showSearch;
   Rectangle searchRect;
-  ItemStack itemList[ITEM_LIST_MAX];
-  unsigned char itemListKind[ITEM_LIST_MAX];
+  ItemStack *itemList;
+  unsigned char *itemListKind;
   int itemListCount;
   int itemListScroll;
   bool showItemList;

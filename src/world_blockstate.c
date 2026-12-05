@@ -639,7 +639,7 @@ void World_BlockStateEdit(World *world, int x, int y, int z,
   WORLD_UNLOCK(world);
 }
 
-ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count) {
+ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint64_t count) {
   if (state == NULL)
     return NULL;
   if (state->slotCount == state->slotCap) {

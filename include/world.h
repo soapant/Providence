@@ -280,7 +280,7 @@ uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy, in
                                                 int sStorage, int dx, int dy, int dz,
                                                 int dStorage, uint64_t amount);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
-ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint8_t count);
+ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint64_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);
 ItemStack *BlockState_Slot(BlockState *state, int index);
 bool BlockState_EnsureEnergy(BlockState *state, int count);

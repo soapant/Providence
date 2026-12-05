@@ -18,9 +18,9 @@ typedef uint16_t FluidId;
 
 typedef struct {
   ItemId id;
-  uint8_t count;
+  uint64_t count;
   FluidId fluidId;
-  uint32_t fluidAmount;
+  uint64_t fluidAmount;
 } ItemStack;
 
 typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack,
@@ -88,5 +88,5 @@ Texture2D Item_GetAtlasTexture(void);
 bool ItemStack_IsEmpty(const ItemStack *s);
 void ItemStack_Clear(ItemStack *s);
 int ItemStack_Max(ItemId id);
-bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint8_t count);
-bool ItemStack_Merge(ItemStack *dst, ItemId id, uint8_t count);
+bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count);
+bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count);

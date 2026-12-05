@@ -12,7 +12,7 @@ typedef struct {
   Vector3 pos;
   Vector3 vel;
   ItemId id;
-  uint8_t count;
+  uint64_t count;
   float rot;
   float pickupDelay;
   bool active;

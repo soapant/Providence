@@ -52,14 +52,14 @@ static bool SlotFromJson(const Json *j, ItemStack *out, const char *path,
              recipeIndex, field, item);
     return false;
   }
-  int count = (int)Json_Num(Json_Get(j, "count"), 1);
-  if (count <= 0 || count > 255) {
-    TraceLog(LOG_WARNING, "[recipes] %s[%d].%s invalid count %d for '%s'", path,
+  double count = Json_Num(Json_Get(j, "count"), 1);
+  if (count < 1 || count > 9.0e15) {
+    TraceLog(LOG_WARNING, "[recipes] %s[%d].%s invalid count %.0f for '%s'", path,
              recipeIndex, field, count, item);
     return false;
   }
   out->id = id;
-  out->count = (uint8_t)count;
+  out->count = (uint64_t)count;
   return true;
 }
 
@@ -306,7 +306,7 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
 }
 
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
-                        uint8_t count) {
+                        uint64_t count) {
   if (id == ITEM_NONE || count == 0)
     return true;
   const MachineSlot *s = Machine_Slot(m, slot);
@@ -447,7 +447,7 @@ const Recipe *Recipes_MatchShapeless(const char *machine,
     for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
       if (r->inputs[j].count == 0 || checked[j])
         continue;
-      int need = 0, have = 0;
+      uint64_t need = 0, have = 0;
       for (int k = 0; k < RECIPE_MAX_INPUTS; k++) {
         if (r->inputs[k].id == r->inputs[j].id) {
           need += r->inputs[k].count;
@@ -483,12 +483,12 @@ const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,
   return Recipes_Match(machine, slots, slotCount);
 }
 
-static void ConsumeOne(ItemStack *s, int amount) {
-  if (s->count <= (uint8_t)amount) {
+static void ConsumeOne(ItemStack *s, uint64_t amount) {
+  if (s->count <= amount) {
     s->count = 0;
     s->id = 0;
   } else
-    s->count = (uint8_t)(s->count - amount);
+    s->count -= amount;
 }
 
 void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
@@ -545,7 +545,7 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
     if (recipe->inputs[j].count == 0 || drained[j])
       continue;
     ItemId id = recipe->inputs[j].id;
-    int need = 0;
+    uint64_t need = 0;
     for (int k = 0; k < RECIPE_MAX_INPUTS; k++) {
       if (recipe->inputs[k].id == id && recipe->inputs[k].count > 0) {
         need += recipe->inputs[k].count;
@@ -555,7 +555,7 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
     for (int g = 0; g < inputCount && need > 0; g++) {
       if (inputs[g].id != id || inputs[g].count == 0)
         continue;
-      int take = inputs[g].count < need ? inputs[g].count : need;
+      uint64_t take = inputs[g].count < need ? inputs[g].count : need;
       ConsumeOne(&inputs[g], take);
       need -= take;
     }

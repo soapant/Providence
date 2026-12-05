@@ -269,20 +269,23 @@ int ItemStack_Max(ItemId id) {
   return m > 0 ? m : 1;
 }
 
-bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint8_t count) {
+bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count) {
   if (dst == NULL || id == ITEM_NONE || count == 0)
     return false;
+  uint64_t max = (uint64_t)ItemStack_Max(id);
   if (ItemStack_IsEmpty(dst))
-    return count <= (uint8_t)ItemStack_Max(id);
+    return count <= max;
   if (dst->id != id)
     return false;
   Item *it = Item_Get(id);
   if (it && it->fluidCapacity > 0) return false;
   if (dst->fluidId != 0 || dst->fluidAmount != 0) return false;
-  return dst->count + count <= (uint8_t)ItemStack_Max(id);
+  if (dst->count >= max)
+    return false;
+  return count <= max - dst->count;
 }
 
-bool ItemStack_Merge(ItemStack *dst, ItemId id, uint8_t count) {
+bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count) {
   if (!ItemStack_CanMerge(dst, id, count))
     return false;
   if (ItemStack_IsEmpty(dst)) {
@@ -290,7 +293,7 @@ bool ItemStack_Merge(ItemStack *dst, ItemId id, uint8_t count) {
     dst->fluidId = 0;
     dst->fluidAmount = 0;
   }
-  dst->count = (uint8_t)(dst->count + count);
+  dst->count += count;
   return true;
 }
 

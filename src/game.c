@@ -103,7 +103,7 @@ static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count,
       game->drops[i].pos = pos;
       game->drops[i].vel = vel;
       game->drops[i].id = id;
-      game->drops[i].count = (uint8_t)(count > 255 ? 255 : count);
+      game->drops[i].count = (uint64_t)count;
       game->drops[i].rot = 0.0f;
       game->drops[i].pickupDelay = 0.5f;
       game->drops[i].active = true;
@@ -238,7 +238,7 @@ void Game_Update(GameState *game) {
 
       for (int s2 = 27; s2 < 36 && !added; s2++) {
         if (game->mainInv[s2].id == id) {
-          int maxs = Item_Get(id)->maxStack;
+          uint64_t maxs = (uint64_t)Item_Get(id)->maxStack;
           if (game->mainInv[s2].count < maxs) {
             game->mainInv[s2].count++;
             added = 1;
@@ -257,7 +257,7 @@ void Game_Update(GameState *game) {
       if (!added) {
         for (int s2 = 0; s2 < 27 && !added; s2++) {
           if (game->mainInv[s2].id == id) {
-            int maxs = Item_Get(id)->maxStack;
+            uint64_t maxs = (uint64_t)Item_Get(id)->maxStack;
             if (game->mainInv[s2].count < maxs) {
               game->mainInv[s2].count++;
               added = 1;
@@ -547,7 +547,8 @@ void Game_DrawHotbar(GameState *game) {
     if (st->count > 0) {
       DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
       DrawTextEx(
-          Ui_Font(), TextFormat("%d", st->count),
+          Ui_Font(),
+          TextFormat("%llu", (unsigned long long)st->count),
           (Vector2){
               (float)(x + slotSize - (st->count <= 10 ? 15 : 18)),
               (float)(y + slotSize - 20)
@@ -581,7 +582,7 @@ static void DrawTargetInfo(GameState *game) {
     for (int i = 0; i < st->slotCount && lineCount < 16; i++) {
       if (st->slots[i].id == 0 || st->slots[i].count == 0) continue;
       Item *it = Item_Get(st->slots[i].id);
-      snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%u", (it&&it->name)?it->name:"item", st->slots[i].count);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%llu", (it&&it->name)?it->name:"item", (unsigned long long)st->slots[i].count);
     }
     for (int i = 0; i < st->energyCount && lineCount < 16; i++) {
       uint64_t a = st->energy[i].amount, c = st->energy[i].capacity;

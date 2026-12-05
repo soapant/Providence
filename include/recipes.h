@@ -46,7 +46,7 @@ typedef enum MachineSlotRole {
 
 struct MachineDef;
 typedef bool (*MachineSlotAcceptFn)(const struct MachineDef *m, int slot,
-                                    ItemId id, uint8_t count);
+                                    ItemId id, uint64_t count);
 
 typedef struct MachineSlot {
   MachineSlotRole role;
@@ -139,7 +139,7 @@ int Recipes_FindByInput(ItemId id, int *outIndices, int max);
 void Machines_Init(void);
 bool Machine_Register(MachineDef def);
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
-                        uint8_t count);
+                        uint64_t count);
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
 int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
