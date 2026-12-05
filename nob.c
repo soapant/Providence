@@ -275,6 +275,8 @@ int main(int argc, char **argv) {
           nob_da_append(&test_srcs, strdup(nob_temp_sprintf("tests/%s", p)));
       }
     }
+    Nob_Procs test_procs = {0};
+    size_t test_max_procs = nob_nprocs() ? nob_nprocs() : 4;
     for (size_t i = 0; i < test_srcs.count; i++) {
       const char *src = test_srcs.items[i];
       Nob_String_View name = nob_sv_from_cstr(nob_path_name(src));
@@ -297,29 +299,41 @@ int main(int argc, char **argv) {
             continue;
           nob_cmd_append(&cmd, o);
         }
-        nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
-#ifndef _WIN32
-        nob_cmd_append(&cmd, nob_temp_sprintf("-Wl,-rpath,%s/external",
-                                              nob_get_current_dir_temp()));
-        nob_cmd_append(&cmd, "-pthread");
-#endif
       } else {
         nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "src/energy_tier.c");
         nob_cmd_append(&cmd, "tests/stubs/world_blockstate_edit_stub.c");
-        nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
-#ifndef _WIN32
-        nob_cmd_append(&cmd, nob_temp_sprintf("-Wl,-rpath,%s/external",
-                                              nob_get_current_dir_temp()));
-#endif
       }
+#ifdef _WIN32
+      nob_cmd_append(&cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
+      nob_cmd_append(&cmd, "-lraylib");
+      nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
+      nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
+#else
+      nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
+      nob_cmd_append(&cmd, nob_temp_sprintf("-Wl,-rpath,%s/external",
+                                            nob_get_current_dir_temp()));
+      nob_cmd_append(&cmd, "-pthread");
+#endif
       nob_cmd_append(&cmd, "-lm", "-O3");
-      if (!nob_cmd_run(&cmd))
-        return 1;
-      Nob_Cmd run = {0};
-      nob_cmd_append(&run, bin);
-      if (!nob_cmd_run(&run))
+      if (!nob_cmd_run(&cmd, .async = &test_procs, .max_procs = test_max_procs))
         return 1;
     }
+    if (!nob_procs_wait_and_reset(&test_procs))
+      return 1;
+    for (size_t i = 0; i < test_srcs.count; i++) {
+      const char *src = test_srcs.items[i];
+      Nob_String_View name = nob_sv_from_cstr(nob_path_name(src));
+      name.count -= 2;
+      const char *bin =
+          nob_temp_sprintf("build/tests/%.*s", (int)name.count, name.data);
+      nob_log(NOB_INFO, "Running %s", bin);
+      Nob_Cmd run = {0};
+      nob_cmd_append(&run, bin);
+      if (!nob_cmd_run(&run, .async = &test_procs, .max_procs = test_max_procs))
+        return 1;
+    }
+    if (!nob_procs_wait_and_reset(&test_procs))
+      return 1;
     nob_log(NOB_INFO, "Tests passed.");
   }
 

@@ -578,17 +578,24 @@ static RenderTexture2D ItemPreview(BlockId bid) {
   return rt;
 }
 
+static int ItemAtlasSize(void) {
+  Texture2D atlas = Item_GetAtlasTexture();
+  return atlas.width > 0 ? atlas.width : ITEM_ATLAS_SIZE;
+}
+
 static ItemUV ItemUV_FromTile(int tile) {
-  int col = tile % (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE);
-  int row = tile / (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE);
-  float s = (float)ITEM_ICON_SIZE / (float)ITEM_ATLAS_SIZE;
+  int size = ItemAtlasSize();
+  int perRow = size / ITEM_ICON_SIZE;
+  int col = tile % perRow;
+  int row = tile / perRow;
+  float s = (float)ITEM_ICON_SIZE / (float)size;
   return (ItemUV){col * s, row * s, (col + 1) * s, (row + 1) * s};
 }
 
 static Rectangle ItemUV_ToSrcRect(ItemUV uv) {
-  return (Rectangle){uv.u0 * ITEM_ATLAS_SIZE, uv.v0 * ITEM_ATLAS_SIZE,
-                     (uv.u1 - uv.u0) * ITEM_ATLAS_SIZE,
-                     (uv.v1 - uv.v0) * ITEM_ATLAS_SIZE};
+  int size = ItemAtlasSize();
+  return (Rectangle){uv.u0 * size, uv.v0 * size, (uv.u1 - uv.u0) * size,
+                     (uv.v1 - uv.v0) * size};
 }
 
 void DrawStackIcon(const ItemStack *st, float x, float y, float size) {

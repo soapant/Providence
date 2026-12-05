@@ -4,12 +4,15 @@
 #include <string.h>
 #include <stdio.h>
 
-#define TILES_PER_ROW (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE)
+#define MIN_TILES_PER_ROW (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE)
 
 #include <stdlib.h>
+#include <math.h>
 
 static Item registry[MAX_ITEM_TYPES];
 static Texture2D atlasTexture;
+static int atlasTilesPerRow = MIN_TILES_PER_ROW;
+static int atlasPixelSize = ITEM_ATLAS_SIZE;
 static ItemId itemCount = 0;
 static ItemDef pendingItemDefs[MAX_ITEM_TYPES];
 static int pendingItemCount = 0;
@@ -98,14 +101,19 @@ void Item_InitRegistry(void) {
     overlayIndex[i] = all[i].def.overlayIcon ? (uint16_t)FindTile(paths,&npaths,all[i].def.overlayIcon) : 0;
   }
 
+  int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
+  if (tilesPerRow < 16)
+    tilesPerRow = 16;
+  atlasTilesPerRow = tilesPerRow;
+  atlasPixelSize = tilesPerRow * ITEM_ICON_SIZE;
   Image atlasImage =
-      GenImageColor(ITEM_ATLAS_SIZE, ITEM_ATLAS_SIZE, (Color){0, 0, 0, 0});
+      GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
   for (int i = 0; i < npaths; i++) {
     if (paths[i] == NULL)
       continue;
     Image tile = LoadImage(paths[i]);
-    ImageDrawImage(&atlasImage, tile, (i % TILES_PER_ROW) * ITEM_ICON_SIZE,
-                   (i / TILES_PER_ROW) * ITEM_ICON_SIZE, WHITE);
+    ImageDrawImage(&atlasImage, tile, (i % tilesPerRow) * ITEM_ICON_SIZE,
+                   (i / tilesPerRow) * ITEM_ICON_SIZE, WHITE);
     UnloadImage(tile);
   }
   atlasTexture = LoadTextureFromImage(atlasImage);
@@ -142,9 +150,9 @@ ItemUV Item_GetIconUV(ItemId id) {
   if (id >= itemCount)
     id = 0;
   int tile = registry[id].iconTile;
-  int col = tile % TILES_PER_ROW;
-  int row = tile / TILES_PER_ROW;
-  float size = (float)ITEM_ICON_SIZE / (float)ITEM_ATLAS_SIZE;
+  int col = tile % atlasTilesPerRow;
+  int row = tile / atlasTilesPerRow;
+  float size = (float)ITEM_ICON_SIZE / (float)atlasPixelSize;
   return (ItemUV){col * size, row * size, (col + 1) * size, (row + 1) * size};
 }
 
