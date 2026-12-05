@@ -75,6 +75,10 @@ static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
 static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
   ItemStack ss = Gui_GetSlotStack(sl);
   if (ss.count == 0) return;
+  if (!game->guiOpen && sl->stack >= game->craftInv && sl->stack < game->craftInv + 9) {
+    MoveRaw(sl->stack, game->mainInv, 36);
+    return;
+  }
   if (sl->index >= 0 && sl->index < 36 &&
       sl->stack == &game->mainInv[sl->index]) {
     if (game->guiOpen) {
@@ -91,6 +95,19 @@ static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
     return;
   }
   Gui_MoveStackInto(sl, screen->slots, screen->slotCount, sl);
+}
+
+static void UpdateCraftingOutput(GuiScreen *screen, GameState *game) {
+  if (game->guiOpen) return;
+  for (int i = 0; i < screen->slotCount; i++) {
+    GuiSlot *cs = &screen->slots[i];
+    if ((cs->flags & GUI_SLOT_FLAG_GHOST) && (cs->flags & GUI_SLOT_FLAG_OUTPUT)) {
+      const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
+      const ItemStack *res = Recipe_Output(r);
+      cs->ghost = (r != NULL && res != NULL) ? *res : (ItemStack){0};
+      cs->stack = (cs->ghost.count > 0) ? &cs->ghost : NULL;
+    }
+  }
 }
 
 static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
@@ -112,6 +129,7 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
           GUI_SLOT_FLAG_NO_QUICK,
       0, NULL);
   Gui_AppendInventory(screen, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
+  UpdateCraftingOutput(screen, game);
 }
 
 static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
@@ -355,19 +373,7 @@ void UiInventory_Update(GameState *game) {
     game->dragOrigin = NULL;
   }
 
-  if (!game->guiOpen) {
-    for (int i = 0; i < screen->slotCount; i++) {
-      GuiSlot *cs = &screen->slots[i];
-      if ((cs->flags & GUI_SLOT_FLAG_GHOST) &&
-          (cs->flags & GUI_SLOT_FLAG_OUTPUT)) {
-        const Recipe *r =
-            Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
-        const ItemStack *res = Recipe_Output(r);
-        cs->ghost = (r != NULL && res != NULL) ? *res : (ItemStack){0};
-        cs->stack = (cs->ghost.count > 0) ? &cs->ghost : NULL;
-      }
-    }
-  }
+  UpdateCraftingOutput(screen, game);
 
   if (sl != NULL) {
     if ((sl->flags & GUI_SLOT_FLAG_FLUID_LIST) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !ItemStack_IsEmpty(&game->cursorStack)) {
