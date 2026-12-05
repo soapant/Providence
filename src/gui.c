@@ -757,9 +757,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         }
         tags = extra;
       } else {
-        const char *tt =
-            (it && it->tooltip && it->tooltip[0]) ? it->tooltip : NULL;
-        tags = tt ? tt : (it != NULL && it->tags != NULL) ? it->tags : "";
+        tags = (it && it->tooltip && it->tooltip[0]) ? it->tooltip : "";
       }
     }
     int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
