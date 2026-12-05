@@ -95,7 +95,7 @@ def inputs_signature(colors, ores_dir, base_files):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "colors.csv")))
+    ap.add_argument("--csv", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_colors.csv")))
     ap.add_argument("--ores-dir", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "item", "ores")))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "ores.json")))
     ap.add_argument("--cache", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", ".gen_ores_cache.json")))

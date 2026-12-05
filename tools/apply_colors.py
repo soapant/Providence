@@ -200,10 +200,10 @@ def load_colors(csv_path):
 def main():
     ap = argparse.ArgumentParser(
         description='Apply molten color CSV to a base PNG, generating one file per color.',
-        usage='python3 tools/apply_colors.py <base.png> [base2.png ...] [--csv core/colors.csv] [--out-dir DIR] [--override] [--prefix PREFIX] [--drop-stem] [--force]',
+        usage='python3 tools/apply_colors.py <base.png> [base2.png ...] [--csv core/material_colors.csv] [--out-dir DIR] [--override] [--prefix PREFIX] [--drop-stem] [--force]',
     )
     ap.add_argument('pngs', nargs='*', help='Input base PNG file(s)')
-    ap.add_argument('--csv', default=os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'core', 'colors.csv')), help='Color CSV (default: core/colors.csv)')
+    ap.add_argument('--csv', default=os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'core', 'material_colors.csv')), help='Color CSV (default: core/material_colors.csv)')
     ap.add_argument('--out-dir', default=None, help='Output directory (default: same directory as each input PNG)')
     ap.add_argument('--override', action='store_true', help='Overwrite existing output PNGs instead of skipping')
     ap.add_argument('--force', action='store_true', help='Regenerate outputs even when cache indicates they are up to date')
