@@ -89,6 +89,33 @@ static void CableBurn(World *world, int x, int y, int z) {
   World_SetBlock(world, x, y, z, BLOCK_AIR);
 }
 
+static void CableDestroyBlock(World *world, int x, int y, int z) {
+  World_ClearBlockState(world, x, y, z);
+  World_SetBlock(world, x, y, z, BLOCK_AIR);
+}
+
+static uint64_t CableTransferLoss(BlockId srcId, uint64_t moved) {
+  uint64_t loss = (uint64_t)CableLossForBlock(srcId) *
+                  (uint64_t)Block_GetCableAmps(srcId);
+  return loss < moved ? loss : moved;
+}
+
+static bool CableDeductEnergy(World *world, int x, int y, int z,
+                              uint64_t loss, uint64_t *amountOut) {
+  uint64_t amt = 0, cap = 0, mr = 0, me = 0;
+  if (amountOut != NULL)
+    *amountOut = 0;
+  if (!World_BlockStateGetEnergyEx(world, x, y, z, 0, &amt, &cap, &mr, &me))
+    return false;
+  uint64_t ded = loss < amt ? loss : amt;
+  uint64_t newAmt = amt - ded;
+  if (!World_BlockStateSetEnergyEx(world, x, y, z, 0, newAmt, cap, mr, me))
+    return false;
+  if (amountOut != NULL)
+    *amountOut = newAmt;
+  return true;
+}
+
 static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t tickTime) {
   (void)tickTime;
   EnergyCapability self = {0};
@@ -109,66 +136,60 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
     if (nid == BLOCK_AIR) continue;
     EnergyCapability nb = {0};
     if (!World_GetEnergyCapabilityOnSide(world, nx, ny, nz, sideFromN[i], &nb)) continue;
-
-    /* overvoltage from non-cable neighbor (tier too high for this cable) */
-    if (Block_GetShape(nid) != BLOCK_SHAPE_CABLE) {
-      VoltageTier nt = CableNeighborTier(world, nx, ny, nz, nid);
-      if (VoltageTier_EuPerTick(nt) > cableMaxV) { CableBurn(world, x, y, z); return; }
-      if (cableMaxV > VoltageTier_EuPerTick(nt)) {
-        World_ClearBlockState(world, nx, ny, nz);
-        World_SetBlock(world, nx, ny, nz, BLOCK_AIR);
-        return;
-      }
-    }
+    bool nbIsCable = Block_GetShape(nid) == BLOCK_SHAPE_CABLE;
+    uint64_t nbMaxV = nbIsCable ? CableMaxVoltageForBlock(nid)
+                                 : VoltageTier_EuPerTick(CableNeighborTier(world, nx, ny, nz, nid));
 
     if (limit > 0) {
       uint64_t moved = EnergyCap_TransferOnSide(&nb, 0, &self, 0, limit, sideFromN[i], sideToN[i]);
-      if (moved > 0) { a += moved; if (limit > moved) limit -= moved; else limit = 0; }
+      if (moved > 0) {
+        a += moved;
+        if (limit > moved) limit -= moved; else limit = 0;
+        if (nbMaxV > cableMaxV) { CableBurn(world, x, y, z); return; }
+        if (nbIsCable) {
+          uint64_t loss = CableTransferLoss(nid, moved);
+          if (loss > 0) {
+            uint64_t newA = a;
+            if (CableDeductEnergy(world, x, y, z, loss, &newA))
+              a = newA;
+            else
+              a -= loss;
+          }
+        }
+      }
       if (a > 0 && limit > 0) {
         uint64_t want = limit < a ? limit : a;
         uint64_t pushed = EnergyCap_TransferOnSide(&self, 0, &nb, 0, want, sideToN[i], sideFromN[i]);
         if (pushed > 0) {
-          a -= pushed; if (limit > pushed) limit -= pushed; else limit = 0;
-          if (Block_GetShape(nid) != BLOCK_SHAPE_CABLE) {
-            uint64_t loss = (uint64_t)CableLossForBlock(id) * (uint64_t)Block_GetCableAmps(id);
-            uint64_t lossEff = loss < pushed ? loss : pushed;
-            if (lossEff > 0) {
-              uint64_t ra=0,rc=0,rmr=0,rme=0;
-              if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&ra,&rc,&rmr,&rme) && ra>0) {
-                uint64_t newRa = ra > lossEff ? ra - lossEff : 0;
-                World_BlockStateSetEnergyEx(world,nx,ny,nz,0,newRa,rc,rmr,rme);
-              }
-            }
-          }
+          a -= pushed;
+          if (limit > pushed) limit -= pushed; else limit = 0;
+          if (cableMaxV > nbMaxV) { CableDestroyBlock(world, nx, ny, nz); return; }
+          uint64_t loss = CableTransferLoss(id, pushed);
+          if (loss > 0)
+            CableDeductEnergy(world, nx, ny, nz, loss, NULL);
         }
       }
     }
-    if (Block_GetShape(nid) == BLOCK_SHAPE_CABLE) {
-      /* overvoltage between cables (different max tiers) */
-      if (CableMaxVoltageForBlock(nid) > cableMaxV) { CableBurn(world, x, y, z); return; }
+    if (nbIsCable && limit > 0) {
       uint64_t na=0,nc2=0,nmr=0,nme=0;
       if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&na,&nc2,&nmr,&nme)) {
         uint64_t nr = nmr < nme ? nmr : nme;
         uint64_t rate = mr < me ? mr : me;
         if (nr < rate) rate = nr;
+        if (rate > limit) rate = limit;
         if (a > na && rate > 0) {
-          uint64_t delta = (a - na) / 2;
-          if (delta > rate) delta = rate; /* clamp; do not burn on normal gradient */
+          uint64_t diff = a - na;
+          uint64_t delta = diff / 2 + (diff & 1u ? 1u : 0u);
+          if (delta > rate) delta = rate;
           if (delta > 0) {
             uint64_t moved = EnergyCap_TransferOnSide(&self,0,&nb,0,delta,sideToN[i],sideFromN[i]);
             if (moved > 0) {
               a -= moved;
-              uint64_t lossA = (uint64_t)CableLossForBlock(id) * (uint64_t)Block_GetCableAmps(id);
-              uint64_t lossB = (uint64_t)CableLossForBlock(nid) * (uint64_t)Block_GetCableAmps(nid);
-              uint64_t loss = lossA > lossB ? lossA : lossB;
-              if (loss > moved) loss = moved;
-              if (loss > 0) {
-                uint64_t da=0,dc=0,dmr=0,dme=0;
-                if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&da,&dc,&dmr,&dme) && da>0) {
-                  uint64_t newA = da > loss ? da - loss : 0;
-                  World_BlockStateSetEnergyEx(world,nx,ny,nz,0,newA,dc,dmr,dme);
-                }
-              }
+              if (limit > moved) limit -= moved; else limit = 0;
+              if (cableMaxV > nbMaxV) { CableDestroyBlock(world, nx, ny, nz); return; }
+              uint64_t loss = CableTransferLoss(id, moved);
+              if (loss > 0)
+                CableDeductEnergy(world, nx, ny, nz, loss, NULL);
             }
           }
         }
@@ -210,7 +231,7 @@ bool Cable_Register(CableDef def) {
   _b.cableAmps = stored.amps;
   _b.cableMaxTier = (uint8_t)stored.maxTier;
   _b.cableThickness = stored.amps > 0 ? Cable_ThicknessForAmps(stored.amps) : 0.0f;
-  uint64_t cableRate = (uint64_t)stored.amps * (uint64_t)VoltageTier_EuPerTick(stored.maxTier) / 2;
+  uint64_t cableRate = (uint64_t)stored.amps * (uint64_t)VoltageTier_EuPerTick(stored.maxTier);
   _b.energyPortCount = 1;
   _b.energyPorts[0].storage = 0;
   _b.energyPorts[0].capacity = cableRate;
@@ -228,7 +249,7 @@ bool Cable_Register(CableDef def) {
     char tags[32];
     snprintf(tags, sizeof(tags), "cable_%u", stored.amps);
     char euText[32];
-    uint64_t maxEu = VoltageTier_EuPerTick(stored.maxTier);
+    uint64_t maxEu = (uint64_t)stored.amps * VoltageTier_EuPerTick(stored.maxTier);
     CableFormatNumber(maxEu, euText, sizeof(euText));
     const char *tierName = VoltageTier_Name(stored.maxTier);
     static const char *tierColors[VOLT_COUNT] = {
