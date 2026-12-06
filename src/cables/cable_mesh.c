@@ -1,5 +1,15 @@
 #include "cable.h"
 #include "world_internal.h"
+#include "recipes.h"
+
+static bool CableConnectsTo(BlockId nid) {
+  if (nid == BLOCK_AIR) return false;
+  BlockType *bt = Block_GetType(nid);
+  if (bt->shape == BLOCK_SHAPE_CABLE) return true;
+  const MachineDef *m = (bt->machine) ? Machine_Find(bt->machine) : NULL;
+  if (m != NULL) return m->energyStorageCount > 0;
+  return bt->energyPortCount > 0;
+}
 
 static void PushCableBox(Vector3 *vertices, Vector3 *normals, float *texcoords,
                          unsigned char *colors, int *vertCount, float x0,
@@ -52,7 +62,7 @@ void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
   const float hi = 1.0f - lo;
   bool connects[6];
   for (int d = 0; d < 6; d++)
-    connects[d] = BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d]) != 0;
+    connects[d] = CableConnectsTo(BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d]));
 
   FaceUV endUV = Block_GetFaceUV(blockId, 1);
   FaceUV sideUV = Block_GetFaceUV(blockId, 2);
