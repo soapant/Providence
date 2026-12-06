@@ -16,9 +16,9 @@ static int atlasPixelSize = ITEM_ATLAS_SIZE;
 static ItemId itemCount = 0;
 static ItemDef pendingItemDefs[MAX_ITEM_TYPES];
 static int pendingItemCount = 0;
-static char *itemOwnedStrings[MAX_ITEM_TYPES * 4];
+static char *itemOwnedStrings[MAX_ITEM_TYPES * 8];
 static int itemOwnedStringCount = 0;
-static char *ItemOwnStr(const char *s){ if(!s) return NULL; char *d=strdup(s); if(d && itemOwnedStringCount < MAX_ITEM_TYPES*4) itemOwnedStrings[itemOwnedStringCount++]=d; return d; }
+static char *ItemOwnStr(const char *s){ if(!s) return NULL; char *d=strdup(s); if(d && itemOwnedStringCount < MAX_ITEM_TYPES*8) itemOwnedStrings[itemOwnedStringCount++]=d; return d; }
 
 ItemId Item_Register(ItemDef def) {
   if (pendingItemCount >= MAX_ITEM_TYPES)
@@ -28,6 +28,7 @@ ItemId Item_Register(ItemDef def) {
   copy.displayName = def.displayName ? ItemOwnStr(def.displayName) : copy.name;
   copy.icon = ItemOwnStr(def.icon);
   copy.overlayIcon = ItemOwnStr(def.overlayIcon);
+  copy.slotIcon = ItemOwnStr(def.slotIcon);
   copy.tags = ItemOwnStr(def.tags);
   copy.tooltip = ItemOwnStr(def.tooltip);
   pendingItemDefs[pendingItemCount++] = copy;
@@ -76,10 +77,12 @@ void Item_InitRegistry(void) {
         ItemUseFn prevUse = all[j].def.onUse;
         uint32_t prevCap = all[j].def.fluidCapacity;
         const char *prevOverlay = all[j].def.overlayIcon;
+        const char *prevSlotIcon = all[j].def.slotIcon;
         all[j].def = d;
         if (all[j].def.onUse == NULL) all[j].def.onUse = prevUse;
         if (all[j].def.fluidCapacity == 0) all[j].def.fluidCapacity = prevCap;
         if (all[j].def.overlayIcon == NULL) all[j].def.overlayIcon = prevOverlay;
+        if (all[j].def.slotIcon == NULL) all[j].def.slotIcon = prevSlotIcon;
         all[j].blockName = NULL;
         merged = true;
         break;
@@ -92,13 +95,15 @@ void Item_InitRegistry(void) {
     }
   }
 
-  const char *paths[MAX_ITEM_TYPES*2];
+  const char *paths[MAX_ITEM_TYPES*3];
   int npaths = 0;
   uint16_t tileIndex[MAX_ITEM_TYPES];
   uint16_t overlayIndex[MAX_ITEM_TYPES];
+  uint16_t slotIndex[MAX_ITEM_TYPES];
   for (int i=0;i<allCount;i++) {
     tileIndex[i] = (uint16_t)FindTile(paths, &npaths, all[i].def.icon);
     overlayIndex[i] = all[i].def.overlayIcon ? (uint16_t)FindTile(paths,&npaths,all[i].def.overlayIcon) : 0;
+    slotIndex[i] = all[i].def.slotIcon ? (uint16_t)FindTile(paths,&npaths,all[i].def.slotIcon) : 0;
   }
 
   int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
@@ -112,8 +117,15 @@ void Item_InitRegistry(void) {
     if (paths[i] == NULL)
       continue;
     Image tile = LoadImage(paths[i]);
-    ImageDrawImage(&atlasImage, tile, (i % tilesPerRow) * ITEM_ICON_SIZE,
-                   (i / tilesPerRow) * ITEM_ICON_SIZE, WHITE);
+    int tileX = (i % tilesPerRow) * ITEM_ICON_SIZE;
+    int tileY = (i / tilesPerRow) * ITEM_ICON_SIZE;
+    int offX = (ITEM_ICON_SIZE - tile.width) / 2;
+    int offY = (ITEM_ICON_SIZE - tile.height) / 2;
+    if (offX < 0)
+      offX = 0;
+    if (offY < 0)
+      offY = 0;
+    ImageDrawImage(&atlasImage, tile, tileX + offX, tileY + offY, WHITE);
     UnloadImage(tile);
   }
   atlasTexture = LoadTextureFromImage(atlasImage);
@@ -127,6 +139,8 @@ void Item_InitRegistry(void) {
     registry[ri].iconTile = tileIndex[i];
     registry[ri].overlayTile = overlayIndex[i];
     registry[ri].hasOverlay = all[i].def.overlayIcon != NULL;
+    registry[ri].slotIconTile = slotIndex[i];
+    registry[ri].hasSlotIcon = all[i].def.slotIcon != NULL;
     registry[ri].maxStack = all[i].def.maxStack;
     registry[ri].type = all[i].def.type;
     registry[ri].blockId = all[i].blockName ? Block_FromName(all[i].blockName)
@@ -144,6 +158,16 @@ Item *Item_Get(ItemId id) {
   if (id >= itemCount)
     return &registry[0];
   return &registry[id];
+}
+
+ItemUV Item_GetSlotIconUV(ItemId id) {
+  if (id >= itemCount)
+    id = 0;
+  int tile = registry[id].slotIconTile;
+  int col = tile % atlasTilesPerRow;
+  int row = tile / atlasTilesPerRow;
+  float size = (float)ITEM_ICON_SIZE / (float)atlasPixelSize;
+  return (ItemUV){col * size, row * size, (col + 1) * size, (row + 1) * size};
 }
 
 ItemUV Item_GetIconUV(ItemId id) {
@@ -182,6 +206,9 @@ void Item_LoadManifest(const char *path) {
       def.displayName = Json_Str(Json_Get(j, "displayName"));
       def.icon = Json_Str(Json_Get(j, "icon"));
       def.overlayIcon = Json_Str(Json_Get(j, "overlayIcon"));
+      def.slotIcon = Json_Str(Json_Get(j, "slotIcon"));
+      if (def.slotIcon == NULL)
+        def.slotIcon = Json_Str(Json_Get(j, "slotTex"));
       def.maxStack = (uint8_t)Json_Num(Json_Get(j, "maxStack"), 64);
       def.tooltip = Json_Str(Json_Get(j, "tooltip"));
       def.fluidCapacity = (uint32_t)Json_Num(Json_Get(j, "fluidCapacity"), 0);

@@ -224,6 +224,7 @@
     {
       "name": "Cable",
       "icon": "assets/item/cables/cable_side_base.png",
+      "slotIcon": "assets/item/cables/cable_item_base.png",
       "maxStack": 64,
       "type": "block",
       "block": "Cable",

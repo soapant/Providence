@@ -36,6 +36,7 @@ bool Cable_Register(CableDef def) {
   _b.shape = BLOCK_SHAPE_CABLE;
   _b.hardness = def.hardness > 0.0f ? def.hardness : 0.5f;
   _b.drop = def.drop != NULL ? def.drop : def.name;
+  _b.slotTex = def.slotTex != NULL ? def.slotTex : def.sideTex;
   Block_Register(_b);
   return true;
 }

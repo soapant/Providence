@@ -133,6 +133,7 @@ typedef struct {
   BlockFluidPort fluidPorts[4];
   int energyPortCount;
   BlockEnergyPort energyPorts[4];
+  const char *slotTex;
 } BlockDef;
 
 typedef struct {
@@ -164,6 +165,8 @@ typedef struct {
   BlockFluidPort fluidPorts[4];
   int energyPortCount;
   BlockEnergyPort energyPorts[4];
+  uint16_t slotTile;
+  bool hasSlotTex;
 } BlockType;
 
 #define BLOCK_AIR ((BlockId)0)
@@ -178,6 +181,8 @@ BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);
 BlockId Block_FromName(const char *name);
 FaceUV Block_GetFaceUV(BlockId id, int face);
+FaceUV Block_GetSlotUV(BlockId id);
+bool Block_HasSlotTex(BlockId id);
 bool Block_IsSolid(BlockId id);
 bool Block_IsTransparent(BlockId id);
 BlockShape Block_GetShape(BlockId id);

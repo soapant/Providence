@@ -11,6 +11,7 @@ typedef struct {
   const char *sideTex;
   const char *drop;
   float hardness;
+  const char *slotTex;
 } CableDef;
 
 bool Cable_Register(CableDef def);

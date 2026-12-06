@@ -9,6 +9,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <math.h>
 
 static Font uiFont;
 static Texture2D uiSlotTex;
@@ -601,8 +602,24 @@ static Rectangle ItemUV_ToSrcRect(ItemUV uv) {
 void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
   if (st == NULL || st->id == ITEM_NONE) return;
   Item *it = Item_Get(st->id);
-  Rectangle dst = {x, y, size, size};
-  if (it->blockId != 0) {
+  float snapped = size >= (float)ITEM_ICON_SIZE
+                      ? floorf(size / (float)ITEM_ICON_SIZE) *
+                            (float)ITEM_ICON_SIZE
+                      : size;
+  float inset = (size - snapped) / 2.0f;
+  Rectangle dst = {x + inset, y + inset, snapped, snapped};
+  if (it->hasSlotIcon) {
+    Rectangle src = ItemUV_ToSrcRect(ItemUV_FromTile(it->slotIconTile));
+    DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, WHITE);
+  } else if (it->blockId != 0 && Block_HasSlotTex(it->blockId)) {
+    Texture2D atlas = Block_GetAtlasTexture();
+    FaceUV uv = Block_GetSlotUV(it->blockId);
+    Rectangle src = {uv.u0 * (float)atlas.width,
+                     uv.v0 * (float)atlas.height,
+                     (uv.u1 - uv.u0) * (float)atlas.width,
+                     (uv.v1 - uv.v0) * (float)atlas.height};
+    DrawTexturePro(atlas, src, dst, (Vector2){0, 0}, 0, WHITE);
+  } else if (it->blockId != 0) {
     RenderTexture2D rt = ItemPreview(it->blockId);
     Rectangle src = {0, 0, (float)rt.texture.width, -(float)rt.texture.height};
     DrawTexturePro(rt.texture, src, dst, (Vector2){0, 0}, 0, WHITE);

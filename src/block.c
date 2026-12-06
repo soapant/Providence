@@ -25,6 +25,7 @@ static void CopyDefStrings(BlockDef *dst, BlockDef src) {
   dst->name = StrDupOrNull(src.name);
   dst->drop = StrDupOrNull(src.drop);
   dst->machine = StrDupOrNull(src.machine);
+  dst->slotTex = StrDupOrNull(src.slotTex);
   for (int f = 0; f < 6; f++)
     dst->tex[f] = StrDupOrNull(src.tex[f]);
 }
@@ -67,6 +68,11 @@ BlockId Block_Register(BlockDef def) {
       d->transparent = def.transparent;
       if (def.shape != BLOCK_SHAPE_CUBE)
         d->shape = def.shape;
+      if (def.slotTex && def.slotTex != d->slotTex) {
+        if (d->slotTex)
+          free((void*)d->slotTex);
+        d->slotTex = StrDupOrNull(def.slotTex);
+      }
       d->hardness = def.hardness;
       d->light = def.light;
       if (def.drop && def.drop != d->drop) {
@@ -141,9 +147,10 @@ void Block_InitRegistry(void) {
   EnsureBuiltins();
   memset(registry, 0, sizeof(registry));
 
-  const char *paths[MAX_BLOCK_TYPES * 6];
+  const char *paths[MAX_BLOCK_TYPES * 7];
   int npaths = 0;
   uint16_t tileIndex[MAX_BLOCK_TYPES][6];
+  uint16_t slotTileIndex[MAX_BLOCK_TYPES];
   for (BlockId b = 0; b < blockCount; b++) {
     for (int f = 0; f < 6; f++) {
       const char *p = defs[b].tex[f];
@@ -155,6 +162,7 @@ void Block_InitRegistry(void) {
       }
       tileIndex[b][f] = (uint16_t)FindTile(paths, &npaths, p);
     }
+    slotTileIndex[b] = defs[b].slotTex ? (uint16_t)FindTile(paths, &npaths, defs[b].slotTex) : tileIndex[b][1];
   }
 
   int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
@@ -166,8 +174,15 @@ void Block_InitRegistry(void) {
       GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
   for (int i = 0; i < npaths; i++) {
     Image tile = LoadImage(paths[i]);
-    ImageDrawImage(&atlasImage, tile, (i % tilesPerRow) * TEXTURE_SIZE,
-                   (i / tilesPerRow) * TEXTURE_SIZE, WHITE);
+    int tileX = (i % tilesPerRow) * TEXTURE_SIZE;
+    int tileY = (i / tilesPerRow) * TEXTURE_SIZE;
+    int offX = (TEXTURE_SIZE - tile.width) / 2;
+    int offY = (TEXTURE_SIZE - tile.height) / 2;
+    if (offX < 0)
+      offX = 0;
+    if (offY < 0)
+      offY = 0;
+    ImageDrawImage(&atlasImage, tile, tileX + offX, tileY + offY, WHITE);
     UnloadImage(tile);
   }
   if (atlasTexture.id != 0)
@@ -206,6 +221,8 @@ void Block_InitRegistry(void) {
     for (int fp=0; fp<4; fp++) registry[b].fluidPorts[fp] = d->fluidPorts[fp];
     registry[b].energyPortCount = d->energyPortCount;
     for (int ep=0; ep<4; ep++) registry[b].energyPorts[ep] = d->energyPorts[ep];
+    registry[b].slotTile = slotTileIndex[b];
+    registry[b].hasSlotTex = d->slotTex != NULL;
   }
   for (BlockId b = 0; b < blockCount; b++) {
     const char *dn = defs[b].drop;
@@ -257,6 +274,20 @@ BlockShape Block_GetShape(BlockId id) {
 
 bool Block_IsCable(BlockId id) { return Block_GetShape(id) == BLOCK_SHAPE_CABLE; }
 
+bool Block_HasSlotTex(BlockId id) {
+  return id < blockCount && registry[id].hasSlotTex;
+}
+
+FaceUV Block_GetSlotUV(BlockId id) {
+  if (id >= blockCount)
+    id = 0;
+  int tile = registry[id].slotTile;
+  int col = tile % atlasTilesPerRow;
+  int row = tile / atlasTilesPerRow;
+  float size = (float)TEXTURE_SIZE / (float)atlasPixelSize;
+  return (FaceUV){col * size, row * size, (col + 1) * size, (row + 1) * size};
+}
+
 uint8_t Block_GetLight(BlockId id) {
   return id < blockCount ? registry[id].light : 0;
 }
@@ -305,6 +336,11 @@ void Block_LoadManifest(const char *path) {
         def.shape = BLOCK_SHAPE_CABLE;
       else if (shapeName != NULL && strcmp(shapeName, "cube") == 0)
         def.shape = BLOCK_SHAPE_CUBE;
+      const char *slotTexName = Json_Str(Json_Get(j, "slotTex"));
+      if (slotTexName == NULL)
+        slotTexName = Json_Str(Json_Get(j, "slotIcon"));
+      if (slotTexName != NULL)
+        def.slotTex = slotTexName;
       if (Json_Get(j, "hardness"))
         def.hardness = (float)Json_Num(Json_Get(j, "hardness"), def.hardness);
       if (Json_Get(j, "drop"))

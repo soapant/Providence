@@ -51,6 +51,7 @@ typedef struct {
   const char *tags;
   const char *tooltip;
   uint32_t fluidCapacity;
+  const char *slotIcon;
 } ItemDef;
 
 typedef struct Item {
@@ -67,6 +68,8 @@ typedef struct Item {
   const char *tags;
   const char *tooltip;
   uint32_t fluidCapacity;
+  uint16_t slotIconTile;
+  bool hasSlotIcon;
 } Item;
 
 #define ITEM_NONE ((ItemId)0)
@@ -75,6 +78,7 @@ void Item_InitRegistry(void);
 ItemId Item_Register(ItemDef def);
 Item *Item_Get(ItemId id);
 ItemUV Item_GetIconUV(ItemId id);
+ItemUV Item_GetSlotIconUV(ItemId id);
 ItemId Item_Count(void);
 void Item_LoadManifest(const char *path);
 void Item_UnloadRegistry(void);
