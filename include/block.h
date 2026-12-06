@@ -27,6 +27,12 @@ typedef enum BlockDir {
   BLOCK_DIR_COUNT = 6
 } BlockDir;
 
+typedef enum BlockShape {
+  BLOCK_SHAPE_CUBE = 0,
+  BLOCK_SHAPE_CABLE = 1,
+  BLOCK_SHAPE_COUNT = 2
+} BlockShape;
+
 #define BLOCK_SIDE_NONE 0u
 #define BLOCK_SIDE_NEG_Y (1u << BLOCK_DIR_NEG_Y)
 #define BLOCK_SIDE_POS_Y (1u << BLOCK_DIR_POS_Y)
@@ -103,6 +109,7 @@ typedef struct {
   const char *tex[6];
   bool solid;
   bool transparent;
+  BlockShape shape;
   float hardness;
   const char *drop;
   uint8_t light;
@@ -133,6 +140,7 @@ typedef struct {
   uint16_t tiles[6];
   bool solid;
   bool transparent;
+  BlockShape shape;
   float hardness;
   BlockId drop;
   uint8_t light;
@@ -172,6 +180,8 @@ BlockId Block_FromName(const char *name);
 FaceUV Block_GetFaceUV(BlockId id, int face);
 bool Block_IsSolid(BlockId id);
 bool Block_IsTransparent(BlockId id);
+BlockShape Block_GetShape(BlockId id);
+bool Block_IsCable(BlockId id);
 uint8_t Block_GetLight(BlockId id);
 BlockId Block_Count(void);
 void Block_LoadManifest(const char *path);

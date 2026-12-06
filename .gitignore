@@ -8,3 +8,4 @@ world.save
 world.save.tmp
 /nob.exe
 /tools/__pycache__
+/docs

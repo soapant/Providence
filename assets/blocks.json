@@ -97,6 +97,18 @@
       "texBottom": "assets/block/furnace_top.png",
       "texSide": "assets/block/furnace_side.png",
       "texFront": "assets/block/furnace_front.png"
+    },
+    {
+      "name": "Cable",
+      "shape": "cable",
+      "solid": true,
+      "transparent": true,
+      "hardness": 0.5,
+      "drop": "Cable",
+      "texTop": "assets/item/cables/cable_end_base.png",
+      "texBottom": "assets/item/cables/cable_end_base.png",
+      "texSide": "assets/item/cables/cable_side_base.png",
+      "texFront": "assets/item/cables/cable_side_base.png"
     }
   ]
 }

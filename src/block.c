@@ -65,6 +65,8 @@ BlockId Block_Register(BlockDef def) {
         }
       d->solid = def.solid;
       d->transparent = def.transparent;
+      if (def.shape != BLOCK_SHAPE_CUBE)
+        d->shape = def.shape;
       d->hardness = def.hardness;
       d->light = def.light;
       if (def.drop && def.drop != d->drop) {
@@ -180,6 +182,7 @@ void Block_InitRegistry(void) {
       registry[b].tiles[f] = tileIndex[b][f];
     registry[b].solid = d->solid;
     registry[b].transparent = d->transparent;
+    registry[b].shape = d->shape;
     registry[b].hardness = d->hardness;
     registry[b].drop = BLOCK_AIR;
     registry[b].light = d->light;
@@ -248,6 +251,12 @@ bool Block_IsTransparent(BlockId id) {
   return id >= blockCount || registry[id].transparent;
 }
 
+BlockShape Block_GetShape(BlockId id) {
+  return id < blockCount ? registry[id].shape : BLOCK_SHAPE_CUBE;
+}
+
+bool Block_IsCable(BlockId id) { return Block_GetShape(id) == BLOCK_SHAPE_CABLE; }
+
 uint8_t Block_GetLight(BlockId id) {
   return id < blockCount ? registry[id].light : 0;
 }
@@ -289,6 +298,13 @@ void Block_LoadManifest(const char *path) {
       if (Json_Get(j, "transparent"))
         def.transparent =
             Json_Bool(Json_Get(j, "transparent"), def.transparent);
+      const char *shapeName = Json_Str(Json_Get(j, "shape"));
+      if (shapeName == NULL)
+        shapeName = Json_Str(Json_Get(j, "render"));
+      if (shapeName != NULL && strcmp(shapeName, "cable") == 0)
+        def.shape = BLOCK_SHAPE_CABLE;
+      else if (shapeName != NULL && strcmp(shapeName, "cube") == 0)
+        def.shape = BLOCK_SHAPE_CUBE;
       if (Json_Get(j, "hardness"))
         def.hardness = (float)Json_Num(Json_Get(j, "hardness"), def.hardness);
       if (Json_Get(j, "drop"))
