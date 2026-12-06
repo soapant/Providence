@@ -1,5 +1,6 @@
 #pragma once
 #include "deps/raylib.h"
+#include "energy_tier.h"
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -103,6 +104,8 @@ typedef struct {
   bool canReceive;
   bool canExtract;
   uint8_t sides;
+  VoltageTier tier;
+  bool hasTier;
 } BlockEnergyPort;
 
 typedef struct {
@@ -210,6 +213,7 @@ bool Block_IsCable(BlockId id);
 uint32_t Block_GetConnectKindMask(BlockId id);
 float Block_GetConnectThickness(BlockId id);
 uint32_t Block_GetEnergyLossPerBlock(BlockId id);
+VoltageTier Block_GetEnergyStorageTier(BlockId id, int storage);
 BlockId Connectable_Register(const ConnectableDef *def);
 uint16_t Block_GetCableAmps(BlockId id);
 uint8_t Block_GetCableMaxTier(BlockId id);

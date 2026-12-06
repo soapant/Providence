@@ -74,11 +74,8 @@ static uint64_t CableMaxVoltageForBlock(BlockId id) {
 }
 
 static VoltageTier CableNeighborTier(World *world, int x, int y, int z, BlockId nid) {
-  BlockType *bt = Block_GetType(nid);
-  if (!bt) return VOLT_ULV;
-  const MachineDef *m = bt->machine ? Machine_Find(bt->machine) : NULL;
-  if (m) return (VoltageTier)m->voltageTier;
-  /* fallback: infer from max IO/capacity */
+  VoltageTier t = Block_GetEnergyStorageTier(nid, 0);
+  if ((int)t >= 0) return t;
   uint64_t a=0,c=0,mr=0,me=0;
   if (World_BlockStateGetEnergyEx(world,x,y,z,0,&a,&c,&mr,&me)) {
     uint64_t v = mr > me ? mr : me;
@@ -248,6 +245,8 @@ bool Cable_Register(CableDef def) {
   _b.energyPorts[0].canReceive = true;
   _b.energyPorts[0].canExtract = true;
   _b.energyPorts[0].sides = BLOCK_SIDE_ALL;
+  _b.energyPorts[0].tier = stored.maxTier;
+  _b.energyPorts[0].hasTier = true;
   _b.tick = CableTick;
   _b.tickInterval = 1;
   _b.tickOnPlace = true;

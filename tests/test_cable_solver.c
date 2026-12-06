@@ -39,6 +39,11 @@ int main(void) {
   BlockId cable8 = Block_FromName("Antimony Cable 8A");
   BlockId annealed8 = Block_FromName("Annealed Copper Cable 8A");
   BlockId tin1 = Block_FromName("Antimony Cable 1A");
+  assert(Block_GetEnergyStorageTier(annealed8, 0) == VOLT_EV);
+  assert(Block_GetEnergyStorageTier(cable8, 0) == VOLT_ULV);
+  assert(Block_GetEnergyStorageTier(furnace, 0) == VOLT_ULV);
+  assert(Block_GetEnergyStorageTier(burner, 0) == VOLT_ULV);
+  assert((int)Block_GetEnergyStorageTier(BLOCK_AIR, 0) < 0);
   assert(burner != BLOCK_AIR && furnace != BLOCK_AIR);
   assert(cable8 != BLOCK_AIR && annealed8 != BLOCK_AIR && tin1 != BLOCK_AIR);
 

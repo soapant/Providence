@@ -880,6 +880,8 @@ static void EnsureRuntimeStateForBlockState(BlockState **slotRef, BlockId id) {
       uint64_t cap = 0, mr = 0, me = 0;
       if (m && e < m->energyStorageCount) {
         uint64_t v = VoltageTier_EuPerTick((VoltageTier)m->voltageTier);
+        if (m->energyStorages[e].hasTier)
+          v = VoltageTier_EuPerTick(m->energyStorages[e].tier);
         cap = m->energyStorages[e].capacity; mr = m->energyStorages[e].maxReceive; me = m->energyStorages[e].maxExtract;
         if (cap == 0) cap = v * 32ull;
         if (mr == 0) mr = v;

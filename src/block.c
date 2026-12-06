@@ -343,6 +343,22 @@ uint32_t Block_GetEnergyLossPerBlock(BlockId id) {
   return id < blockCount ? registry[id].energyLossPerBlock : 0;
 }
 
+VoltageTier Block_GetEnergyStorageTier(BlockId id, int storage) {
+  BlockType *bt = Block_GetType(id);
+  if (!bt || storage < 0)
+    return (VoltageTier)-1;
+  const MachineDef *m = bt->machine ? Machine_Find(bt->machine) : NULL;
+  if (m != NULL) {
+    if (storage < m->energyStorageCount &&
+        m->energyStorages[storage].hasTier)
+      return m->energyStorages[storage].tier;
+    return (VoltageTier)m->voltageTier;
+  }
+  if (storage < bt->energyPortCount && bt->energyPorts[storage].hasTier)
+    return bt->energyPorts[storage].tier;
+  return (VoltageTier)-1;
+}
+
 BlockId Connectable_Register(const ConnectableDef *def) {
   if (def == NULL || def->block.name == NULL)
     return BLOCK_AIR;

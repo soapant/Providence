@@ -105,6 +105,8 @@ typedef struct MachineEnergyStorageDef {
   bool input;
   bool output;
   uint8_t sides;
+  VoltageTier tier;
+  bool hasTier;
 } MachineEnergyStorageDef;
 
 typedef struct MachineDef MachineDef;
