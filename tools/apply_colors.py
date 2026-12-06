@@ -209,6 +209,7 @@ def main():
     ap.add_argument('--force', action='store_true', help='Regenerate outputs even when cache indicates they are up to date')
     ap.add_argument('--prefix', default='', help='Prefix added before generated name part (e.g. --prefix molten_)')
     ap.add_argument('--drop-stem', action='store_true', help='When base is in stem, output <prefix><name><ext> instead of <prefix><stem-with-base-replaced><ext>')
+    ap.add_argument('--name-prefix', action='store_true', help='Output <prefix><name>_<stem-without-base><ext> instead of <prefix><stem-with-base-replaced><ext>')
     args = ap.parse_args()
 
     if not args.pngs:
@@ -239,7 +240,10 @@ def main():
         ext = ext or '.png'
 
         for name, hexcol, rgb in colors:
-            if 'base' in stem:
+            if args.name_prefix:
+                clean_stem = stem.replace('_base', '').replace('base', '').strip('_')
+                name_part = f'{name}_{clean_stem}' if clean_stem else name
+            elif 'base' in stem:
                 name_part = name if args.drop_stem else stem.replace('base', name)
             else:
                 name_part = f'{stem}_{name}'

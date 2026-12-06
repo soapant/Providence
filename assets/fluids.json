@@ -3,8 +3,7 @@
     {
       "name": "lava",
       "displayName": "Lava",
-      "texture": "assets/block/lava_still.png",
-      "tooltip": "Molten rock"
+      "texture": "assets/block/lava_still.png"
     },
     {
       "name": "1_2_dichloroethane",
