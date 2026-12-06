@@ -1,6 +1,7 @@
 #pragma once
 
 #include "world.h"
+#include "cable.h"
 #include "recipes.h"
 #include "capability.h"
 #include "energy_tier.h"
@@ -79,3 +80,8 @@ void World_EnsureChunkRuntimeStateLocked(Chunk *c);
 void World_DetachChunkStatesLocked(World *world, Chunk *chunk);
 void World_ReattachChunkStatesLocked(World *world, Chunk *chunk);
 void World_DetachedStatesFreeLocked(World *world);
+int BlockAtRel(const Chunk *nb[3][3], int rx, int iy, int rz);
+void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
+              unsigned char *colors, int *vertCount, Vector3 bl, Vector3 br,
+              Vector3 tr, Vector3 tl, Vector3 norm, FaceUV fuv, int aoBL,
+              int aoBR, int aoTR, int aoTL, float faceShade, int tint);

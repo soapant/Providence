@@ -1,0 +1,105 @@
+#include "cable.h"
+#include "world_internal.h"
+
+static void PushCableBox(Vector3 *vertices, Vector3 *normals, float *texcoords,
+                         unsigned char *colors, int *vertCount, float x0,
+                         float y0, float z0, float x1, float y1, float z1,
+                         const bool draw[6], const FaceUV fuv[6], int tint) {
+  static const float shade[6] = {0.5f, 1.0f, 0.72f, 0.72f, 0.88f, 0.88f};
+  if (draw[BLOCK_DIR_POS_Y])
+    PushFace(vertices, normals, texcoords, colors, vertCount,
+             (Vector3){x0, y1, z1}, (Vector3){x1, y1, z1},
+             (Vector3){x1, y1, z0}, (Vector3){x0, y1, z0}, (Vector3){0, 1, 0},
+             fuv[BLOCK_DIR_POS_Y], 3, 3, 3, 3, shade[BLOCK_DIR_POS_Y], tint);
+  if (draw[BLOCK_DIR_NEG_Y])
+    PushFace(vertices, normals, texcoords, colors, vertCount,
+             (Vector3){x0, y0, z0}, (Vector3){x1, y0, z0},
+             (Vector3){x1, y0, z1}, (Vector3){x0, y0, z1}, (Vector3){0, -1, 0},
+             fuv[BLOCK_DIR_NEG_Y], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_Y], tint);
+  if (draw[BLOCK_DIR_NEG_X])
+    PushFace(vertices, normals, texcoords, colors, vertCount,
+             (Vector3){x0, y0, z0}, (Vector3){x0, y0, z1},
+             (Vector3){x0, y1, z1}, (Vector3){x0, y1, z0}, (Vector3){-1, 0, 0},
+             fuv[BLOCK_DIR_NEG_X], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_X], tint);
+  if (draw[BLOCK_DIR_POS_X])
+    PushFace(vertices, normals, texcoords, colors, vertCount,
+             (Vector3){x1, y0, z1}, (Vector3){x1, y0, z0},
+             (Vector3){x1, y1, z0}, (Vector3){x1, y1, z1}, (Vector3){1, 0, 0},
+             fuv[BLOCK_DIR_POS_X], 3, 3, 3, 3, shade[BLOCK_DIR_POS_X], tint);
+  if (draw[BLOCK_DIR_POS_Z])
+    PushFace(vertices, normals, texcoords, colors, vertCount,
+             (Vector3){x0, y0, z1}, (Vector3){x1, y0, z1},
+             (Vector3){x1, y1, z1}, (Vector3){x0, y1, z1}, (Vector3){0, 0, 1},
+             fuv[BLOCK_DIR_POS_Z], 3, 3, 3, 3, shade[BLOCK_DIR_POS_Z], tint);
+  if (draw[BLOCK_DIR_NEG_Z])
+    PushFace(vertices, normals, texcoords, colors, vertCount,
+             (Vector3){x1, y0, z0}, (Vector3){x0, y0, z0},
+             (Vector3){x0, y1, z0}, (Vector3){x1, y1, z0}, (Vector3){0, 0, -1},
+             fuv[BLOCK_DIR_NEG_Z], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_Z], tint);
+}
+
+void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
+                      unsigned char *colors, int *vertCount,
+                      const Chunk *nb[3][3], int x, int iy, int z,
+                      BlockId blockId, float fx, float fy, float fz, int tint) {
+  static const int ddx[6] = {0, 0, -1, 1, 0, 0};
+  static const int ddy[6] = {-1, 1, 0, 0, 0, 0};
+  static const int ddz[6] = {0, 0, 0, 0, -1, 1};
+  static const int opposite[6] = {1, 0, 3, 2, 5, 4};
+  const float lo = 5.0f / 16.0f;
+  const float hi = 11.0f / 16.0f;
+  bool connects[6];
+  for (int d = 0; d < 6; d++)
+    connects[d] = BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d]) != 0;
+
+  FaceUV endUV = Block_GetFaceUV(blockId, 1);
+  FaceUV sideUV = Block_GetFaceUV(blockId, 2);
+
+  bool anyConnect = false;
+  for (int d = 0; d < 6; d++)
+    anyConnect = anyConnect || connects[d];
+  bool coreDraw[6];
+  FaceUV coreUV[6];
+  for (int d = 0; d < 6; d++) {
+    coreDraw[d] = !connects[d];
+    coreUV[d] = (!anyConnect || connects[opposite[d]]) ? endUV : sideUV;
+  }
+  PushCableBox(vertices, normals, texcoords, colors, vertCount, fx + lo,
+               fy + lo, fz + lo, fx + hi, fy + hi, fz + hi, coreDraw, coreUV,
+               tint);
+
+  for (int d = 0; d < 6; d++) {
+    if (!connects[d])
+      continue;
+    float x0 = fx + lo, y0 = fy + lo, z0 = fz + lo;
+    float x1 = fx + hi, y1 = fy + hi, z1 = fz + hi;
+    if (d == BLOCK_DIR_NEG_Y) {
+      y0 = fy;
+      y1 = fy + lo;
+    } else if (d == BLOCK_DIR_POS_Y) {
+      y0 = fy + hi;
+      y1 = fy + 1.0f;
+    } else if (d == BLOCK_DIR_NEG_X) {
+      x0 = fx;
+      x1 = fx + lo;
+    } else if (d == BLOCK_DIR_POS_X) {
+      x0 = fx + hi;
+      x1 = fx + 1.0f;
+    } else if (d == BLOCK_DIR_NEG_Z) {
+      z0 = fz;
+      z1 = fz + lo;
+    } else if (d == BLOCK_DIR_POS_Z) {
+      z0 = fz + hi;
+      z1 = fz + 1.0f;
+    }
+    bool draw[6] = {true, true, true, true, true, true};
+    draw[d] = false;
+    draw[opposite[d]] = false;
+    FaceUV armUV[6];
+    for (int a = 0; a < 6; a++)
+      armUV[a] = sideUV;
+    PushCableBox(vertices, normals, texcoords, colors, vertCount, x0, y0, z0,
+                 x1, y1, z1, draw, armUV, tint);
+  }
+}
+
