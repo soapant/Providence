@@ -114,23 +114,14 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
     if (Block_GetShape(nid) != BLOCK_SHAPE_CABLE) {
       VoltageTier nt = CableNeighborTier(world, nx, ny, nz, nid);
       if (VoltageTier_EuPerTick(nt) > cableMaxV) { CableBurn(world, x, y, z); return; }
+      if (cableMaxV > VoltageTier_EuPerTick(nt)) {
+        World_ClearBlockState(world, nx, ny, nz);
+        World_SetBlock(world, nx, ny, nz, BLOCK_AIR);
+        return;
+      }
     }
 
     if (limit > 0) {
-      /* overamp: burn if possible transfer exceeds remaining amp budget */
-      if (Block_GetShape(nid) != BLOCK_SHAPE_CABLE) {
-        uint64_t na=0,nc2=0,nmr=0,nme=0;
-        if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&na,&nc2,&nmr,&nme)) {
-          uint64_t srcAvail = na < nme ? na : nme;
-          uint64_t dstSpace = c > a ? c - a : 0; if (mr > 0 && dstSpace > mr) dstSpace = mr;
-          uint64_t possibleIn = srcAvail < dstSpace ? srcAvail : dstSpace;
-          if (possibleIn > limit) { CableBurn(world, x, y, z); return; }
-          uint64_t srcAvailOut = a < me ? a : me;
-          uint64_t dstSpaceOut = nc2 > na ? nc2 - na : 0; if (nmr > 0 && dstSpaceOut > nmr) dstSpaceOut = nmr;
-          uint64_t possibleOut = srcAvailOut < dstSpaceOut ? srcAvailOut : dstSpaceOut;
-          if (possibleOut > limit) { CableBurn(world, x, y, z); return; }
-        }
-      }
       uint64_t moved = EnergyCap_TransferOnSide(&nb, 0, &self, 0, limit, sideFromN[i], sideToN[i]);
       if (moved > 0) { a += moved; if (limit > moved) limit -= moved; else limit = 0; }
       if (a > 0 && limit > 0) {
@@ -140,10 +131,13 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
           a -= pushed; if (limit > pushed) limit -= pushed; else limit = 0;
           if (Block_GetShape(nid) != BLOCK_SHAPE_CABLE) {
             uint64_t loss = (uint64_t)CableLossForBlock(id) * (uint64_t)Block_GetCableAmps(id);
-            if (loss > 0 && a > 0) {
-              uint64_t newA = a > loss ? a - loss : 0;
-              World_BlockStateSetEnergyEx(world,x,y,z,0,newA,c,mr,me);
-              a = newA;
+            uint64_t lossEff = loss < pushed ? loss : pushed;
+            if (lossEff > 0) {
+              uint64_t ra=0,rc=0,rmr=0,rme=0;
+              if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&ra,&rc,&rmr,&rme) && ra>0) {
+                uint64_t newRa = ra > lossEff ? ra - lossEff : 0;
+                World_BlockStateSetEnergyEx(world,nx,ny,nz,0,newRa,rc,rmr,rme);
+              }
             }
           }
         }
@@ -167,6 +161,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
               uint64_t lossA = (uint64_t)CableLossForBlock(id) * (uint64_t)Block_GetCableAmps(id);
               uint64_t lossB = (uint64_t)CableLossForBlock(nid) * (uint64_t)Block_GetCableAmps(nid);
               uint64_t loss = lossA > lossB ? lossA : lossB;
+              if (loss > moved) loss = moved;
               if (loss > 0) {
                 uint64_t da=0,dc=0,dmr=0,dme=0;
                 if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&da,&dc,&dmr,&dme) && da>0) {
