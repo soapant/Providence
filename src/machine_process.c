@@ -21,13 +21,43 @@ static bool BlockState_CopyInto(BlockState *dst, const BlockState *src) {
   for (int i = 0; i < src->slotCount; i++)
     dst->slots[i] = src->slots[i];
   dst->progress = src->progress;
-  dst->kvCount = src->kvCount;
-  memcpy(dst->kv, src->kv, sizeof(dst->kv));
-  dst->fluidCount = src->fluidCount;
-  memcpy(dst->fluids, src->fluids, sizeof(dst->fluids));
-  dst->energyCount = src->energyCount;
-  memcpy(dst->energy, src->energy, sizeof(dst->energy));
+  int kvn = src->kvCount < 0 ? 0 : src->kvCount > BLOCK_KV_MAX ? BLOCK_KV_MAX : src->kvCount;
+  dst->kvCount = kvn;
+  memcpy(dst->kv, src->kv, sizeof(BlockKV) * (size_t)kvn);
+  int fluidn = src->fluidCount < 0 ? 0 : src->fluidCount > BLOCK_FLUID_TANKS_MAX ? BLOCK_FLUID_TANKS_MAX : src->fluidCount;
+  dst->fluidCount = fluidn;
+  memcpy(dst->fluids, src->fluids, sizeof(BlockFluidTank) * (size_t)fluidn);
+  int energyn = src->energyCount < 0 ? 0 : src->energyCount > BLOCK_ENERGY_STORAGES_MAX ? BLOCK_ENERGY_STORAGES_MAX : src->energyCount;
+  dst->energyCount = energyn;
+  memcpy(dst->energy, src->energy, sizeof(BlockEnergyStorage) * (size_t)energyn);
   return true;
+}
+
+static _Thread_local BlockState snapshotPool[8];
+static _Thread_local int snapshotPoolDepth;
+
+static BlockState *SnapshotAcquire(bool *pooled) {
+  if (snapshotPoolDepth < 8) {
+    BlockState *s = &snapshotPool[snapshotPoolDepth++];
+    s->slotCount = 0;
+    s->progress = 0;
+    s->kvCount = 0;
+    s->fluidCount = 0;
+    s->energyCount = 0;
+    *pooled = true;
+    return s;
+  }
+  *pooled = false;
+  return calloc(1, sizeof(BlockState));
+}
+
+static void SnapshotRelease(BlockState *s, bool pooled) {
+  if (pooled) {
+    snapshotPoolDepth--;
+    return;
+  }
+  free(s->slots);
+  free(s);
 }
 
 bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
@@ -37,7 +67,10 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
   if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
     return false;
 
-  BlockState snapshot = {0};
+  bool pooled = false;
+  BlockState *snapshot = SnapshotAcquire(&pooled);
+  if (snapshot == NULL)
+    return false;
   BlockId blockBefore = BLOCK_AIR;
 
   WORLD_LOCK(w);
@@ -54,18 +87,18 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
     if (live != NULL)
       blockBefore = detachedId;
   }
-  bool ok = live != NULL && BlockState_CopyInto(&snapshot, live);
+  bool ok = live != NULL && BlockState_CopyInto(snapshot, live);
   WORLD_UNLOCK(w);
   if (!ok) {
-    free(snapshot.slots);
+    SnapshotRelease(snapshot, pooled);
     return false;
   }
 
-  if (!BlockState_EnsureSlots(&snapshot, m->slotCount)) {
-    free(snapshot.slots);
+  if (!BlockState_EnsureSlots(snapshot, m->slotCount)) {
+    SnapshotRelease(snapshot, pooled);
     return false;
   }
-  MachineContext ctx = {w, x, y, z, &snapshot, m};
+  MachineContext ctx = {w, x, y, z, snapshot, m};
   fn(&ctx, ud);
 
   WORLD_LOCK(w);
@@ -76,7 +109,7 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
     if (c->blocks[lx][ly][lz] == blockBefore) {
       BlockState *st = c->states[BlockStateIndex(lx, ly, lz)];
       if (st != NULL) {
-        BlockState_CopyInto(st, &snapshot);
+        BlockState_CopyInto(st, snapshot);
         wrote = true;
       }
     }
@@ -85,10 +118,10 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
     BlockId detachedId = BLOCK_AIR;
     BlockState *dst = World_FindDetachedStateLocked(w, x, y, z, &detachedId);
     if (dst != NULL && detachedId == blockBefore)
-      BlockState_CopyInto(dst, &snapshot);
+      BlockState_CopyInto(dst, snapshot);
   }
   WORLD_UNLOCK(w);
-  free(snapshot.slots);
+  SnapshotRelease(snapshot, pooled);
   return true;
 }
 

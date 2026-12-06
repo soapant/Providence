@@ -38,3 +38,17 @@ bool VoltageTier_CanOverclock(VoltageTier tier);
 int VoltageTier_OverclockSteps(VoltageTier machineTier, VoltageTier recipeTier);
 uint64_t VoltageTier_OcEuPerTick(VoltageTier recipeTier, int steps);
 uint32_t VoltageTier_OcMinTicks(uint32_t baseTicks, int steps);
+
+typedef struct {
+  uint64_t voltage;
+  uint32_t amperage;
+} EnergyPacket;
+
+EnergyPacket EnergyPacket_Make(uint64_t voltage, uint32_t amperage);
+EnergyPacket EnergyPacket_ForTier(VoltageTier tier, uint32_t amperage);
+bool EnergyPacket_IsEmpty(const EnergyPacket *packet);
+uint64_t EnergyPacket_Power(const EnergyPacket *packet);
+uint32_t EnergyPacket_AmpsForEu(uint64_t euPerTick, uint64_t voltage);
+VoltageTier VoltageTier_FromVoltage(uint64_t voltage);
+EnergyPacket EnergyPacket_WithAmps(const EnergyPacket *packet,
+                                   uint32_t amperage);
