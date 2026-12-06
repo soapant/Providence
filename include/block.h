@@ -3,7 +3,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define MAX_BLOCK_TYPES 1024
 #define TEXTURE_SIZE 16
 #define ATLAS_SIZE 256
 

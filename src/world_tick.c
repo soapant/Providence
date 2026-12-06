@@ -218,7 +218,7 @@ void ScheduleTickLockedPrio(World *world, int x, int y, int z,
                                    BlockId type, uint32_t delay, int priority) {
   if (!world->schedulingEnabled)
     return;
-  BlockType *bt = (type < MAX_BLOCK_TYPES) ? Block_GetType(type) : NULL;
+  BlockType *bt = (type < Block_Count()) ? Block_GetType(type) : NULL;
   if (bt == NULL || (bt->tick == NULL && bt->tickDef == NULL))
     return;
   if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)

@@ -14,5 +14,10 @@ Third-party assets and licenses
   Author: VortexSo4
   Licensed under the Mozilla Public License 2.0.
 
+- include/deps/stb_ds.h (dynamic arrays and hash tables):
+  Source: https://github.com/nothings/stb
+  Author: Sean Barrett
+  License: Public Domain / MIT. See include/deps/stb_ds.h header.
+
 All other project code and original assets are licensed under MPL-2.0 unless
 otherwise noted. See LICENSE.md.

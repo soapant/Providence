@@ -317,7 +317,7 @@ int main(int argc, char **argv) {
           nob_cmd_append(&cmd, o);
         }
       } else {
-        nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "src/energy_tier.c");
+        nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "src/energy_tier.c", "src/stb_ds_impl.c");
         nob_cmd_append(&cmd, "tests/stubs/world_blockstate_edit_stub.c");
       }
 #ifdef _WIN32

@@ -1,6 +1,7 @@
 #include "items.h"
 #include "block.h"
 #include "json.h"
+#include "deps/stb_ds.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -9,20 +10,17 @@
 #include <stdlib.h>
 #include <math.h>
 
-static Item registry[MAX_ITEM_TYPES];
+static Item *registry;
 static Texture2D atlasTexture;
 static int atlasTilesPerRow = MIN_TILES_PER_ROW;
 static int atlasPixelSize = ITEM_ATLAS_SIZE;
 static ItemId itemCount = 0;
-static ItemDef pendingItemDefs[MAX_ITEM_TYPES];
+static ItemDef *pendingItemDefs;
 static int pendingItemCount = 0;
-static char *itemOwnedStrings[MAX_ITEM_TYPES * 8];
-static int itemOwnedStringCount = 0;
-static char *ItemOwnStr(const char *s){ if(!s) return NULL; char *d=strdup(s); if(d && itemOwnedStringCount < MAX_ITEM_TYPES*8) itemOwnedStrings[itemOwnedStringCount++]=d; return d; }
+static char **itemOwnedStrings;
+static char *ItemOwnStr(const char *s){ if(!s) return NULL; char *d=strdup(s); if(d) arrpush(itemOwnedStrings, d); return d; }
 
 ItemId Item_Register(ItemDef def) {
-  if (pendingItemCount >= MAX_ITEM_TYPES)
-    return ITEM_NONE;
   ItemDef copy = def;
   copy.name = ItemOwnStr(def.name);
   copy.displayName = def.displayName ? ItemOwnStr(def.displayName) : copy.name;
@@ -31,7 +29,8 @@ ItemId Item_Register(ItemDef def) {
   copy.slotIcon = ItemOwnStr(def.slotIcon);
   copy.tags = ItemOwnStr(def.tags);
   copy.tooltip = ItemOwnStr(def.tooltip);
-  pendingItemDefs[pendingItemCount++] = copy;
+  arrpush(pendingItemDefs, copy);
+  pendingItemCount = (int)arrlen(pendingItemDefs);
   return ITEM_NONE;
 }
 
@@ -57,7 +56,8 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
 }
 
 void Item_InitRegistry(void) {
-  memset(registry, 0, sizeof(registry));
+  arrsetlen(registry, pendingItemCount + 1);
+  memset(registry, 0, sizeof(Item) * (size_t)(pendingItemCount + 1));
   registry[0].name = "none";
   registry[0].displayName = "None";
   registry[0].maxStack = 0;
@@ -67,9 +67,9 @@ void Item_InitRegistry(void) {
     const char *blockName;
   } ItemBuild;
 
-  static ItemBuild all[MAX_ITEM_TYPES];
+  ItemBuild *all = NULL;
   int allCount = 0;
-  for (int i = 0; i < pendingItemCount && allCount < MAX_ITEM_TYPES; i++) {
+  for (int i = 0; i < pendingItemCount; i++) {
     ItemDef d = pendingItemDefs[i];
     bool merged = false;
     for (int j = 0; j < allCount; j++) {
@@ -89,16 +89,17 @@ void Item_InitRegistry(void) {
       }
     }
     if (!merged) {
-      all[allCount].def = d;
-      all[allCount].blockName = NULL;
+      ItemBuild entry = {d, NULL};
+      arrpush(all, entry);
       allCount++;
     }
   }
 
-  static const char *paths[MAX_ITEM_TYPES*3];
-  static uint16_t tileIndex[MAX_ITEM_TYPES];
-  static uint16_t overlayIndex[MAX_ITEM_TYPES];
-  static uint16_t slotIndex[MAX_ITEM_TYPES];
+  size_t allocCount = (size_t)(allCount > 0 ? allCount : 1);
+  const char **paths = malloc(sizeof(char *) * (allocCount * 3 + 16));
+  uint16_t *tileIndex = malloc(sizeof(uint16_t) * allocCount);
+  uint16_t *overlayIndex = malloc(sizeof(uint16_t) * allocCount);
+  uint16_t *slotIndex = malloc(sizeof(uint16_t) * allocCount);
   int npaths = 0;
   for (int i=0;i<allCount;i++) {
     tileIndex[i] = (uint16_t)FindTile(paths, &npaths, all[i].def.icon);
@@ -159,10 +160,17 @@ void Item_InitRegistry(void) {
     registry[ri].tooltip = all[i].def.tooltip;
     registry[ri].fluidCapacity = all[i].def.fluidCapacity;
   }
+  free(paths);
+  free(tileIndex);
+  free(overlayIndex);
+  free(slotIndex);
+  arrfree(all);
   itemCount = (ItemId)(allCount + 1);
 }
 
 Item *Item_Get(ItemId id) {
+  if (registry == NULL)
+    arrsetlen(registry, 1);
   if (id >= itemCount)
     return &registry[0];
   return &registry[id];

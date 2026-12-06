@@ -4,13 +4,14 @@
 #include "world.h"
 #include "capability.h"
 #include "deps/raylib.h"
+#include "deps/stb_ds.h"
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "energy_tier.h"
 
-static Recipe recipes[MAX_RECIPES];
+static Recipe *recipes;
 static int recipeCount;
 
 static MachineDef machines[MAX_MACHINES];
@@ -53,10 +54,9 @@ static int Machine_FindIndex(const char *id) {
 }
 
 void Recipes_Register(Recipe recipe) {
-  if (recipeCount >= MAX_RECIPES)
-    return;
   int index = recipeCount;
-  recipes[recipeCount++] = recipe;
+  arrpush(recipes, recipe);
+  recipeCount = (int)arrlen(recipes);
   int mi = Machine_FindIndex(recipe.machine);
   if (mi >= 0)
     RecipeBucket_Push(&machineBuckets[mi], index);
@@ -241,8 +241,8 @@ static bool RecipeHasFluid(const Recipe *r) {
 }
 
 void Recipes_LoadFile(const char *path) {
+  arrsetlen(recipes, 0);
   recipeCount = 0;
-  memset(recipes, 0, sizeof(recipes));
   for (int i = 0; i < MAX_MACHINES; i++)
     RecipeBucket_Reset(&machineBuckets[i]);
 
@@ -369,8 +369,8 @@ void Recipes_Init(void) {
 }
 
 void Recipes_Shutdown(void) {
+  arrsetlen(recipes, 0);
   recipeCount = 0;
-  memset(recipes, 0, sizeof(recipes));
   for (int i = 0; i < MAX_MACHINES; i++)
     RecipeBucket_Reset(&machineBuckets[i]);
 }

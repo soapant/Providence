@@ -12,7 +12,6 @@ struct GameState;
 struct GuiScreen;
 struct GuiLayout;
 
-#define MAX_RECIPES 256
 #define RECIPE_MACHINE_NAME_MAX 32
 #define RECIPE_MAX_INPUTS 16
 #define RECIPE_MAX_OUTPUTS 16

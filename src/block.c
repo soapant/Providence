@@ -4,6 +4,7 @@
 #include "gui.h"
 #include "recipes.h"
 #include "json.h"
+#include "deps/stb_ds.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -11,8 +12,8 @@
 
 #define MIN_TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
-static BlockType registry[MAX_BLOCK_TYPES];
-static BlockDef defs[MAX_BLOCK_TYPES];
+static BlockType *registry;
+static BlockDef *defs;
 static Texture2D atlasTexture;
 static BlockId blockCount = 0;
 static bool builtinsReady = false;
@@ -38,12 +39,15 @@ static void EnsureBuiltins(void) {
       {.name="Air", .tex=BLOCK_TEX_ALL(NULL), .solid=false, .transparent=true, .hardness=0.0f},
   };
   int n = (int)(sizeof(builtins) / sizeof(builtins[0]));
-  for (int i = 0; i < n && blockCount < MAX_BLOCK_TYPES; i++) {
+  for (int i = 0; i < n; i++) {
     BlockDef d = builtins[i];
     BlockDef c = {0};
     memcpy(&c, &d, sizeof(c));
     CopyDefStrings(&c, d);
-    defs[blockCount++] = c;
+    arrpush(defs, c);
+    BlockType empty = {0};
+    arrpush(registry, empty);
+    blockCount = (BlockId)arrlen(defs);
   }
 }
 
@@ -130,13 +134,14 @@ BlockId Block_Register(BlockDef def) {
       return i;
     }
   }
-  if (blockCount >= MAX_BLOCK_TYPES)
-    return BLOCK_AIR;
   BlockDef c = {0};
   memcpy(&c, &def, sizeof(c));
   CopyDefStrings(&c, def);
-  defs[blockCount] = c;
-  return blockCount++;
+  arrpush(defs, c);
+  BlockType empty = {0};
+  arrpush(registry, empty);
+  blockCount = (BlockId)arrlen(defs);
+  return (BlockId)(blockCount - 1);
 }
 
 static int FindTile(const char **paths, int *npaths, const char *p) {
@@ -150,12 +155,16 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
 
 void Block_InitRegistry(void) {
   EnsureBuiltins();
-  memset(registry, 0, sizeof(registry));
+  arrsetlen(registry, blockCount);
+  memset(registry, 0, sizeof(BlockType) * (size_t)blockCount);
 
-  const char *paths[MAX_BLOCK_TYPES * 7];
+  const char **paths =
+      malloc(sizeof(char *) * ((size_t)blockCount * 7 + 16));
   int npaths = 0;
-  uint16_t tileIndex[MAX_BLOCK_TYPES][6];
-  uint16_t slotTileIndex[MAX_BLOCK_TYPES];
+  uint16_t(*tileIndex)[6] =
+      malloc(sizeof(uint16_t[6]) * (size_t)(blockCount > 0 ? blockCount : 1));
+  uint16_t *slotTileIndex =
+      malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
   for (BlockId b = 0; b < blockCount; b++) {
     for (int f = 0; f < 6; f++) {
       const char *p = defs[b].tex[f];
@@ -240,6 +249,9 @@ void Block_InitRegistry(void) {
     registry[b].cableMaxTier = d->cableMaxTier;
     registry[b].cableThickness = d->cableThickness;
   }
+  free(paths);
+  free(tileIndex);
+  free(slotTileIndex);
   for (BlockId b = 0; b < blockCount; b++) {
     const char *dn = defs[b].drop;
     if (dn == NULL || dn[0] == 0)
@@ -252,6 +264,8 @@ void Block_InitRegistry(void) {
 }
 
 BlockType *Block_GetType(BlockId id) {
+  if (registry == NULL)
+    arrsetlen(registry, 1);
   if (id >= blockCount)
     return &registry[0];
   return &registry[id];

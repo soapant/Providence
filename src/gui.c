@@ -6,6 +6,7 @@
 #include "game.h"
 #include "capability.h"
 #include "deps/raymath.h"
+#include "deps/stb_ds.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -562,10 +563,17 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
 }
 
 Model Drop_GetCubeModel(uint16_t bid) {
-  static Model models[MAX_BLOCK_TYPES];
-  static bool loaded[MAX_BLOCK_TYPES];
-  if (bid >= MAX_BLOCK_TYPES)
+  static Model *models;
+  static bool *loaded;
+  if (bid >= Block_Count())
     bid = 0;
+  if ((size_t)arrlen(models) <= (size_t)bid) {
+    size_t old = arrlenu(models);
+    arrsetlen(models, (size_t)bid + 1);
+    arrsetlen(loaded, (size_t)bid + 1);
+    memset(&models[old], 0, sizeof(Model) * ((size_t)bid + 1 - old));
+    memset(&loaded[old], 0, sizeof(bool) * ((size_t)bid + 1 - old));
+  }
   if (loaded[bid])
     return models[bid];
 
@@ -631,10 +639,17 @@ Model Drop_GetCubeModel(uint16_t bid) {
 }
 
 static RenderTexture2D ItemPreview(BlockId bid) {
-  static RenderTexture2D cache[MAX_BLOCK_TYPES];
-  static bool loaded[MAX_BLOCK_TYPES];
-  if (bid >= MAX_BLOCK_TYPES)
+  static RenderTexture2D *cache;
+  static bool *loaded;
+  if (bid >= Block_Count())
     bid = 0;
+  if ((size_t)arrlen(cache) <= (size_t)bid) {
+    size_t old = arrlenu(cache);
+    arrsetlen(cache, (size_t)bid + 1);
+    arrsetlen(loaded, (size_t)bid + 1);
+    memset(&cache[old], 0, sizeof(RenderTexture2D) * ((size_t)bid + 1 - old));
+    memset(&loaded[old], 0, sizeof(bool) * ((size_t)bid + 1 - old));
+  }
   if (loaded[bid])
     return cache[bid];
   RenderTexture2D rt = LoadRenderTexture(64, 64);
