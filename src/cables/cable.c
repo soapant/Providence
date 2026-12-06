@@ -5,6 +5,29 @@
 static CableDef cables[MAX_CABLES];
 static int cableCount;
 
+static const CableRating ratings[] = {
+    {1, 2.0f / 16.0f},  {2, 4.0f / 16.0f},  {4, 6.0f / 16.0f},
+    {8, 8.0f / 16.0f},  {16, 10.0f / 16.0f}, {32, 12.0f / 16.0f},
+    {64, 14.0f / 16.0f},
+};
+
+int Cable_RatingCount(void) {
+  return (int)(sizeof(ratings) / sizeof(ratings[0]));
+}
+
+const CableRating *Cable_GetRating(int index) {
+  if (index < 0 || index >= Cable_RatingCount())
+    return NULL;
+  return &ratings[index];
+}
+
+float Cable_ThicknessForAmps(uint16_t amps) {
+  for (int i = 0; i < Cable_RatingCount(); i++)
+    if (ratings[i].amps == amps)
+      return ratings[i].thickness;
+  return 0.0f;
+}
+
 const CableDef *Cable_Find(const char *name) {
   if (name == NULL)
     return NULL;

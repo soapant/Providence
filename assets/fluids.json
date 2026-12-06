@@ -360,6 +360,12 @@
       "tooltip": "Fluorine (F)"
     },
     {
+      "name": "galinstan",
+      "displayName": "Galinstan",
+      "texture": "assets/fluid/galinstan.png",
+      "tooltip": "Ga-In-Sn"
+    },
+    {
       "name": "formaldehyde",
       "displayName": "Formaldehyde",
       "texture": "assets/fluid/formaldehyde.png",
@@ -526,6 +532,12 @@
       "displayName": "Methane",
       "texture": "assets/fluid/methane.png",
       "tooltip": "CH4"
+    },
+    {
+      "name": "mercury",
+      "displayName": "Mercury",
+      "texture": "assets/fluid/mercury.png",
+      "tooltip": "Mercury (Hg)"
     },
     {
       "name": "methanol",
@@ -1074,12 +1086,6 @@
       "tooltip": ""
     },
     {
-      "name": "molten_galinstan",
-      "displayName": "Molten Galinstan",
-      "texture": "assets/fluid/molten_galinstan.png",
-      "tooltip": ""
-    },
-    {
       "name": "molten_gallium",
       "displayName": "Molten Gallium",
       "texture": "assets/fluid/molten_gallium.png",
@@ -1185,12 +1191,6 @@
       "name": "molten_meitnerium",
       "displayName": "Molten Meitnerium",
       "texture": "assets/fluid/molten_meitnerium.png",
-      "tooltip": ""
-    },
-    {
-      "name": "molten_mercury",
-      "displayName": "Molten Mercury",
-      "texture": "assets/fluid/molten_mercury.png",
       "tooltip": ""
     },
     {

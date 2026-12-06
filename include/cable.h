@@ -1,5 +1,6 @@
 #pragma once
 #include "block.h"
+#include "energy_tier.h"
 #include "world.h"
 #include <stdbool.h>
 
@@ -12,7 +13,18 @@ typedef struct {
   const char *drop;
   float hardness;
   const char *slotTex;
+  uint16_t amps;
+  VoltageTier maxTier;
 } CableDef;
+
+typedef struct {
+  uint16_t amps;
+  float thickness;
+} CableRating;
+
+int Cable_RatingCount(void);
+const CableRating *Cable_GetRating(int index);
+float Cable_ThicknessForAmps(uint16_t amps);
 
 bool Cable_Register(CableDef def);
 const CableDef *Cable_Find(const char *name);
