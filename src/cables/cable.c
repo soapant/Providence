@@ -87,6 +87,9 @@ bool Cable_Register(CableDef def) {
   _b.cableAmps = stored.amps;
   _b.cableMaxTier = (uint8_t)stored.maxTier;
   _b.cableThickness = stored.amps > 0 ? Cable_ThicknessForAmps(stored.amps) : 0.0f;
+  _b.energyPortCount = 1;
+  _b.energyPorts[0].storage = 0;
+  _b.energyPorts[0].capacity = (uint64_t)stored.amps * (uint64_t)VoltageTier_EuPerTick(stored.maxTier) / 2;
   BlockId bid = Block_Register(_b);
 
   if (bid != BLOCK_AIR) {
