@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
+#include <ctype.h>
 
 static Font uiFont;
 static Texture2D uiSlotTex;
@@ -71,6 +72,83 @@ void Ui_DrawPanelTex(Texture2D tex, Rectangle dst, Color tint) {
 
 Color Ui_Tint(bool highlighted) {
   return highlighted ? (Color){105, 105, 105, 255} : WHITE;
+}
+
+static int Ui_HexNibble(char c) {
+  if (c >= '0' && c <= '9') return c - '0';
+  if (c >= 'a' && c <= 'f') return 10 + c - 'a';
+  if (c >= 'A' && c <= 'F') return 10 + c - 'A';
+  return -1;
+}
+
+static bool Ui_ParseColorMarkup(const char *p, Color *out, size_t *adv) {
+  if (p[0] != '^' || p[1] == '\0') return false;
+  if ((p[1] == 'r' || p[1] == 'R') && (p[2] == '\0' || p[2] == ' ' || !isxdigit((unsigned char)p[2]) || !isxdigit((unsigned char)p[3]) || !isxdigit((unsigned char)p[4]) || !isxdigit((unsigned char)p[5]) || !isxdigit((unsigned char)p[6]) || !isxdigit((unsigned char)p[7]))) {
+    /* ^r reset: handled by caller */
+  }
+  if (p[1] == 'r' || p[1] == 'R') {
+    /* treat ^r as reset marker only when not followed by 5 more hex chars making a color */
+    int n1=Ui_HexNibble(p[2]), n2=Ui_HexNibble(p[3]), n3=Ui_HexNibble(p[4]), n4=Ui_HexNibble(p[5]), n5=Ui_HexNibble(p[6]), n6=Ui_HexNibble(p[7]);
+    if (!(n1>=0&&n2>=0&&n3>=0&&n4>=0&&n5>=0&&n6>=0)) { *adv = 2; return true; }
+  }
+  int r1=Ui_HexNibble(p[1]), r2=Ui_HexNibble(p[2]), g1=Ui_HexNibble(p[3]), g2=Ui_HexNibble(p[4]), b1=Ui_HexNibble(p[5]), b2=Ui_HexNibble(p[6]);
+  if (r1<0||r2<0||g1<0||g2<0||b1<0||b2<0) return false;
+  out->r = (unsigned char)(r1*16+r2);
+  out->g = (unsigned char)(g1*16+g2);
+  out->b = (unsigned char)(b1*16+b2);
+  out->a = 255;
+  *adv = 7;
+  return true;
+}
+
+static float Ui_MeasureTextMarkup(const char *text, float fontSize) {
+  if (!text) return 0.0f;
+  float w = 0.0f;
+  char buf[512];
+  int bi = 0;
+  for (const char *p = text; *p; ) {
+    if (*p == '^' && (p[1] == 'r' || p[1] == 'R')) {
+      int n1=Ui_HexNibble(p[2]), n2=Ui_HexNibble(p[3]), n3=Ui_HexNibble(p[4]), n4=Ui_HexNibble(p[5]), n5=Ui_HexNibble(p[6]), n6=Ui_HexNibble(p[7]);
+      bool isColor = (n1>=0&&n2>=0&&n3>=0&&n4>=0&&n5>=0&&n6>=0);
+      if (!isColor) { if (bi>0){ buf[bi]=0; w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; bi=0;} p+=2; continue; }
+    }
+    if (*p == '^') {
+      size_t adv=0; Color dummy;
+      if (Ui_ParseColorMarkup(p, &dummy, &adv)) { if (bi>0){ buf[bi]=0; w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; bi=0;} p+=adv; continue; }
+    }
+    if (bi < (int)sizeof(buf)-1) buf[bi++] = *p;
+    p++;
+  }
+  if (bi>0) { buf[bi]=0; w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; }
+  return w;
+}
+
+static void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize, Color base) {
+  if (!text) return;
+  Color cur = base;
+  char buf[512];
+  int bi = 0;
+  float x = pos.x;
+  for (const char *p = text; *p; ) {
+    if (*p == '^' && (p[1] == 'r' || p[1] == 'R')) {
+      int n1=Ui_HexNibble(p[2]), n2=Ui_HexNibble(p[3]), n3=Ui_HexNibble(p[4]), n4=Ui_HexNibble(p[5]), n5=Ui_HexNibble(p[6]), n6=Ui_HexNibble(p[7]);
+      bool isColor = (n1>=0&&n2>=0&&n3>=0&&n4>=0&&n5>=0&&n6>=0);
+      if (!isColor) {
+        if (bi>0){ buf[bi]=0; DrawTextEx(Ui_Font(), buf, (Vector2){x,pos.y}, fontSize, 0, cur); x += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; bi=0; }
+        cur = base; p += 2; continue;
+      }
+    }
+    if (*p == '^') {
+      size_t adv=0; Color next = cur;
+      if (Ui_ParseColorMarkup(p, &next, &adv)) {
+        if (bi>0){ buf[bi]=0; DrawTextEx(Ui_Font(), buf, (Vector2){x,pos.y}, fontSize, 0, cur); x += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; bi=0; }
+        cur = next; p += adv; continue;
+      }
+    }
+    if (bi < (int)sizeof(buf)-1) buf[bi++] = *p;
+    p++;
+  }
+  if (bi>0) { buf[bi]=0; DrawTextEx(Ui_Font(), buf, (Vector2){x,pos.y}, fontSize, 0, cur); }
 }
 
 
@@ -753,15 +831,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       name = (fl && fl->displayName) ? fl->displayName : (fl&&fl->name)?fl->name:"Fluid";
     }
     snprintf(amtBuf, sizeof(amtBuf), "%u / %u mB", (unsigned)fs.amount, (unsigned)cap);
-    int nameW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
-    int tagsW = MeasureTextEx(Ui_Font(), amtBuf, 20, 0).x;
+    int nameW = (int)Ui_MeasureTextMarkup(name, Ui_Scale(20));
+    int tagsW = (int)Ui_MeasureTextMarkup(amtBuf, Ui_Scale(20));
     int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
     int boxH = 44;
     int tx = (int)mouse.x + 12;
     int ty = (int)mouse.y - 16;
     Ui_DrawPanelTex(uiTooltipTex, (Rectangle){(float)tx,(float)ty,(float)boxW,(float)boxH}, WHITE);
-    DrawTextEx(Ui_Font(), name, (Vector2){(float)tx + 4, (float)ty + 2}, Ui_Scale(20), 0, WHITE);
-    DrawTextEx(Ui_Font(), amtBuf, (Vector2){(float)tx + 4, (float)ty + 22}, Ui_Scale(20), 0, LIGHTGRAY);
+    Ui_DrawTextMarkup(name, (Vector2){(float)tx + 4, (float)ty + 2}, Ui_Scale(20), WHITE);
+    Ui_DrawTextMarkup(amtBuf, (Vector2){(float)tx + 4, (float)ty + 22}, Ui_Scale(20), LIGHTGRAY);
   } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
     const char *lines[4];
@@ -798,9 +876,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       if (it && it->tooltip && it->tooltip[0])
         lines[lineCount++] = it->tooltip;
     }
-    int boxW = MeasureTextEx(Ui_Font(), name, 20, 0).x;
+    int boxW = (int)Ui_MeasureTextMarkup(name, Ui_Scale(20));
     for (int i = 0; i < lineCount; i++) {
-      int lw = MeasureTextEx(Ui_Font(), lines[i], 20, 0).x;
+      int lw = (int)Ui_MeasureTextMarkup(lines[i], Ui_Scale(20));
       if (lw > boxW) boxW = lw;
     }
     boxW += 8;
@@ -808,12 +886,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int bx = (int)mouse.x + 30;
     int by = (int)mouse.y - 10;
     Ui_DrawPanelTex(uiTooltipTex, (Rectangle){(float)bx,(float)by,(float)boxW,(float)boxH}, WHITE);
-    DrawTextEx(Ui_Font(), name, (Vector2){(float)(bx + 4), (float)(by + 4)},
-               Ui_Scale(20), 0, WHITE);
+    Ui_DrawTextMarkup(name, (Vector2){(float)(bx + 4), (float)(by + 4)}, Ui_Scale(20), WHITE);
     for (int i = 0; i < lineCount; i++)
-      DrawTextEx(Ui_Font(), lines[i],
-                 (Vector2){(float)(bx + 4), (float)(by + 22 + i * 18)},
-                 Ui_Scale(20), 0, LIGHTGRAY);
+      Ui_DrawTextMarkup(lines[i], (Vector2){(float)(bx + 4), (float)(by + 22 + i * 18)}, Ui_Scale(20), LIGHTGRAY);
   }
 
   if (screen->showSearch) {
