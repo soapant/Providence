@@ -11,10 +11,9 @@
 #define FURNACE_FUEL_SLOT 1
 #define FURNACE_OUTPUT_SLOT 2
 #define FURNACE_FUEL_TAG "fuel"
-#define FURNACE_TIME 40
 
 static void FurnaceTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, FURNACE_FUEL_SLOT, FURNACE_FUEL_TAG, FURNACE_TIME);
+  Machine_ProcessRecipe(ctx, FURNACE_FUEL_SLOT, FURNACE_FUEL_TAG, 40);
 }
 
 static void FurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {

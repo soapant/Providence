@@ -13,7 +13,7 @@
 #define EF_SLOT_COUNT 2
 
 static void ElectricFurnaceTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 100);
+  Machine_ProcessRecipe(ctx, -1, NULL, 20);
 }
 
 static void ElectricFurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {

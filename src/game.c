@@ -628,7 +628,7 @@ static void DrawTargetInfo(GameState *game) {
   DrawTextEx(Ui_Font(), lines[0], (Vector2){(float)x + textXOff, (float)y + pad}, Ui_Scale(20), 0, title);
   float yy = (float)y + pad + lineH0;
   for (int i=1;i<lineCount;i++) {
-    DrawTextEx(Ui_Font(), lines[i], (Vector2){(float)x + textXOff, yy}, Ui_Scale(16), 0, LIGHTGRAY);
+    DrawTextEx(Ui_Font(), lines[i], (Vector2){(float)x + textXOff, yy}, Ui_Scale(20), 0, LIGHTGRAY);
     yy += lineH;
   }
 }
