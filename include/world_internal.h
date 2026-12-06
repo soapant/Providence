@@ -2,6 +2,7 @@
 
 #include "world.h"
 #include "cable.h"
+#include "deps/stb_ds.h"
 #include "recipes.h"
 #include "capability.h"
 #include "energy_tier.h"
