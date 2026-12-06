@@ -188,8 +188,13 @@ bool Cable_Register(CableDef def) {
     CableFormatNumber(maxEu, euText, sizeof(euText));
     const char *tierName = VoltageTier_Name(stored.maxTier);
     char tooltip[96];
-    snprintf(tooltip, sizeof(tooltip), "%s EU/t (%s) | Loss: %u EU/m",
-             euText, tierName ? tierName : "?", stored.euLossPerBlock);
+    if (stored.euLossPerBlock == 0) {
+        snprintf(tooltip, sizeof(tooltip), "%s EU/t (%s) | Superconductor",
+                 euText, tierName ? tierName : "?");
+    } else {
+        snprintf(tooltip, sizeof(tooltip), "%s EU/t (%s) | Loss: %u EU/m",
+                 euText, tierName ? tierName : "?", stored.euLossPerBlock);
+    }
     ItemDef idef = {0};
     idef.name = stored.name;
     idef.displayName = stored.name;
