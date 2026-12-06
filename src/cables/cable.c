@@ -56,8 +56,15 @@ static void CableFormatNumber(uint64_t value, char *out, size_t outSize) {
   out[oi] = '\0';
 }
 
+static uint32_t CableLossForBlock(BlockId id) {
+  BlockType *bt = Block_GetType(id);
+  if (!bt || bt->shape != BLOCK_SHAPE_CABLE) return 0;
+  const CableDef *cd = Cable_Find(bt->name);
+  return cd ? cd->euLossPerBlock : 0;
+}
+
 static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t tickTime) {
-  (void)id; (void)tickTime;
+  (void)tickTime;
   EnergyCapability self = {0};
   if (!World_GetEnergyCapability(world, x, y, z, &self)) return;
   uint64_t a=0,c=0,mr=0,me=0;
@@ -79,8 +86,15 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
       uint64_t moved = EnergyCap_TransferOnSide(&nb, 0, &self, 0, limit, sideFromN[i], sideToN[i]);
       if (moved > 0) { a += moved; if (limit > moved) limit -= moved; else limit = 0; }
       if (a > 0 && limit > 0) {
-        uint64_t pushed = EnergyCap_TransferOnSide(&self, 0, &nb, 0, limit < a ? limit : a, sideToN[i], sideFromN[i]);
-        if (pushed > 0) { a -= pushed; if (limit > pushed) limit -= pushed; else limit = 0; }
+        uint64_t want = limit < a ? limit : a;
+        uint64_t pushed = EnergyCap_TransferOnSide(&self, 0, &nb, 0, want, sideToN[i], sideFromN[i]);
+        if (pushed > 0) {
+          a -= pushed; if (limit > pushed) limit -= pushed; else limit = 0;
+          if (Block_GetShape(nid) != BLOCK_SHAPE_CABLE) {
+            uint64_t loss = (uint64_t)CableLossForBlock(id) * (uint64_t)Block_GetCableAmps(id);
+            if (loss > 0 && a > 0) a = (a > loss) ? (a - loss) : 0;
+          }
+        }
       }
     }
     if (Block_GetShape(nid) == BLOCK_SHAPE_CABLE) {
@@ -94,7 +108,24 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
           if (delta > rate) delta = rate;
           if (delta > 0) {
             uint64_t moved = EnergyCap_TransferOnSide(&self,0,&nb,0,delta,sideToN[i],sideFromN[i]);
-            if (moved > 0) a -= moved;
+            if (moved > 0) {
+              a -= moved;
+              uint64_t lossA = (uint64_t)CableLossForBlock(id) * (uint64_t)Block_GetCableAmps(id);
+              uint64_t lossB = (uint64_t)CableLossForBlock(nid) * (uint64_t)Block_GetCableAmps(nid);
+              uint64_t loss = lossA > lossB ? lossA : lossB;
+              if (loss > 0) {
+                /* burn loss from destination side by removing from source remainder accounting */
+                /* simple: reduce moved energy effect by shrinking sender reserve via no-op here; actual loss applied below */
+              }
+              /* apply loss to destination cable after transfer */
+              if (loss > 0) {
+                uint64_t da=0,dc=0,dmr=0,dme=0;
+                if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&da,&dc,&dmr,&dme) && da>0) {
+                  uint64_t newA = da > loss ? da - loss : 0;
+                  World_BlockStateSetEnergyEx(world,nx,ny,nz,0,newA,dc,dmr,dme);
+                }
+              }
+            }
           }
         }
       }
@@ -157,7 +188,8 @@ bool Cable_Register(CableDef def) {
     CableFormatNumber(maxEu, euText, sizeof(euText));
     const char *tierName = VoltageTier_Name(stored.maxTier);
     char tooltip[96];
-    snprintf(tooltip, sizeof(tooltip), "%s EU/t (%s)",euText, tierName != NULL ? tierName : "?");
+    snprintf(tooltip, sizeof(tooltip), "%s EU/t (%s) | Loss: %u EU/m",
+             euText, tierName ? tierName : "?", stored.euLossPerBlock);
     ItemDef idef = {0};
     idef.name = stored.name;
     idef.displayName = stored.name;
@@ -182,7 +214,7 @@ const CableDef *Cable_Get(int index) {
 
 static bool Cable_RegisterVariant(const char *material,
                                   const char *displayName, VoltageTier maxTier,
-                                  const CableRating *rating) {
+                                  const CableRating *rating, uint32_t euLossPerBlock) {
   char name[64];
   char endTex[128];
   char sideTex[128];
@@ -198,6 +230,7 @@ static bool Cable_RegisterVariant(const char *material,
   def.hardness = 0.5f;
   def.amps = rating->amps;
   def.maxTier = maxTier;
+  def.euLossPerBlock = euLossPerBlock;
   return Cable_Register(def);
 }
 
@@ -236,9 +269,9 @@ bool Cable_RegisterMaterials(const char *csvPath) {
       line[--len] = '\0';
     if (len == 0)
       continue;
-    char *fields[7];
-    if (CableSplitCsv(line, fields, 7) < 7)
-      continue;
+    char *fields[8];
+    int n = CableSplitCsv(line, fields, 8);
+    if (n < 7) continue;
     const char *tierName = fields[6];
     while (*tierName == ' ' || *tierName == '\t')
       tierName++;
@@ -251,9 +284,11 @@ bool Cable_RegisterMaterials(const char *csvPath) {
       continue;
     }
     const char *displayName = fields[5][0] != '\0' ? fields[5] : fields[0];
+    uint32_t loss = 0;
+    if (n >= 8 && fields[7]) loss = (uint32_t)strtoul(fields[7], NULL, 10);
     for (int i = 0; i < Cable_RatingCount(); i++)
       if (Cable_RegisterVariant(fields[0], displayName, tier->tier,
-                                Cable_GetRating(i)))
+                                Cable_GetRating(i), loss))
         any = true;
   }
   fclose(f);

@@ -15,6 +15,7 @@ typedef struct {
   const char *slotTex;
   uint16_t amps;
   VoltageTier maxTier;
+  uint32_t euLossPerBlock;
 } CableDef;
 
 typedef struct {
