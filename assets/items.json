@@ -220,15 +220,6 @@
       "icon": "assets/item/sciences/science_base.png",
       "maxStack": 64,
       "displayName": "Science"
-    },
-    {
-      "name": "Cable",
-      "icon": "assets/item/cables/cable_side_base.png",
-      "slotIcon": "assets/item/cables/cable_item_base.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Cable",
-      "displayName": "Cable"
     }
   ]
 }

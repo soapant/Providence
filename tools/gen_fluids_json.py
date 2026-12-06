@@ -55,7 +55,6 @@ def main():
             "name": "lava",
             "displayName": "Lava",
             "texture": "assets/block/lava_still.png",
-            "tooltip": "Molten rock",
         }
     ]
 
