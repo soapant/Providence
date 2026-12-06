@@ -1086,6 +1086,12 @@
       "tooltip": ""
     },
     {
+      "name": "molten_galinstan",
+      "displayName": "Molten Galinstan",
+      "texture": "assets/fluid/molten_galinstan.png",
+      "tooltip": ""
+    },
+    {
       "name": "molten_gallium",
       "displayName": "Molten Gallium",
       "texture": "assets/fluid/molten_gallium.png",

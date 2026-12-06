@@ -102,7 +102,7 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
 
 static bool gen_textures(bool force) {
   if (force) {
-    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables"};
+    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
       if (!gen_force_clean_dir(dirs[i])) return false;
     }
@@ -114,9 +114,14 @@ static bool gen_textures(bool force) {
       nob_log(NOB_INFO, "force: deleting assets/fluids.json");
       if (!nob_delete_file("assets/fluids.json")) return false;
     }
+    if (nob_file_exists("assets/misc.json")) {
+      nob_log(NOB_INFO, "force: deleting assets/misc.json");
+      if (!nob_delete_file("assets/misc.json")) return false;
+    }
   }
   static const GenTextureStep steps[] = {
       {.dir = "assets/item/ores", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false},
+      {.dir = "assets/item/misc", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = true},
       {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "", .csv = "core/fluid_data.csv", .override = true, .drop_stem = true},
       {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "molten_", .csv = "core/material_data.csv", .override = true, .drop_stem = true},
       {.dir = "assets/item/cables", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = true},
@@ -126,6 +131,15 @@ static bool gen_textures(bool force) {
   }
   Nob_Cmd cmd = {0};
   nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py");
+  if (force) nob_cmd_append(&cmd, "--force");
+  if (!nob_cmd_run(&cmd)) return false;
+  cmd.count = 0;
+  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py",
+                 "--ores-dir", "assets/item/misc",
+                 "--out", "assets/misc.json",
+                 "--cache", "core/.gen_misc_cache.json",
+                 "--tag", "misc",
+                 "--name-style", "color_form");
   if (force) nob_cmd_append(&cmd, "--force");
   if (!nob_cmd_run(&cmd)) return false;
   cmd.count = 0;

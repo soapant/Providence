@@ -95,11 +95,11 @@ void Item_InitRegistry(void) {
     }
   }
 
-  const char *paths[MAX_ITEM_TYPES*3];
+  static const char *paths[MAX_ITEM_TYPES*3];
+  static uint16_t tileIndex[MAX_ITEM_TYPES];
+  static uint16_t overlayIndex[MAX_ITEM_TYPES];
+  static uint16_t slotIndex[MAX_ITEM_TYPES];
   int npaths = 0;
-  uint16_t tileIndex[MAX_ITEM_TYPES];
-  uint16_t overlayIndex[MAX_ITEM_TYPES];
-  uint16_t slotIndex[MAX_ITEM_TYPES];
   for (int i=0;i<allCount;i++) {
     tileIndex[i] = (uint16_t)FindTile(paths, &npaths, all[i].def.icon);
     overlayIndex[i] = all[i].def.overlayIcon ? (uint16_t)FindTile(paths,&npaths,all[i].def.overlayIcon) : 0;

@@ -19,6 +19,35 @@ FORM_NAMES = {
     "raw_ore": "Raw {c} Ore",
     "shard": "{c} Shard",
     "sludge": "{c} Sludge",
+    "gear": "{c} Gear",
+    "gear_small": "Small {c} Gear",
+    "plate": "{c} Plate",
+    "plate_double": "Double {c} Plate",
+    "plate_dense": "Dense {c} Plate",
+    "rod": "{c} Rod",
+    "rod_long": "Long {c} Rod",
+    "bolt": "{c} Bolt",
+    "screw": "{c} Screw",
+    "ring": "{c} Ring",
+    "round": "{c} Round",
+    "spring": "{c} Spring",
+    "spring_small": "Small {c} Spring",
+    "foil": "{c} Foil",
+    "nugget": "{c} Nugget",
+    "ingot": "{c} Ingot",
+    "ingot_double": "Double {c} Ingot",
+    "ingot_hot": "Hot {c} Ingot",
+    "rotor": "{c} Rotor",
+    "turbine_blade": "{c} Turbine Blade",
+    "wire_fine": "Fine {c} Wire",
+    "lens": "{c} Lens",
+    "gem": "{c} Gem",
+    "gem_chipped": "Chipped {c} Gem",
+    "gem_flawed": "Flawed {c} Gem",
+    "gem_flawless": "Flawless {c} Gem",
+    "gem_exquisite": "Exquisite {c} Gem",
+    "dust_small": "Small {c} Dust",
+    "dust_tiny": "Tiny {c} Dust",
 }
 
 
@@ -53,7 +82,7 @@ def form_display(form_key, color_name):
     return f"{c} {form_key.replace('_', ' ').title()}"
 
 
-def build_items(colors, ores_dir, project_root):
+def build_items(colors, ores_dir, project_root, tag_prefix="ore", name_style="color_form"):
     bases = []
     for name in sorted(os.listdir(ores_dir)):
         fk = form_key_from_base(name)
@@ -65,9 +94,10 @@ def build_items(colors, ores_dir, project_root):
         cdisp = color_display(color)
         for form_key, base_file in bases:
             display = form_display(form_key, color)
-            icon_abs = os.path.join(ores_dir_abs, base_file.replace("_base", f"_{color}"))
+            icon_name = f"{color}_{form_key}.png" if name_style == "color_form" else base_file.replace("_base", f"_{color}")
+            icon_abs = os.path.join(ores_dir_abs, icon_name)
             icon = os.path.relpath(icon_abs, project_root).replace("\\", "/")
-            tags = f"ore,{form_key}"
+            tags = f"{tag_prefix},{form_key}"
             items.append({
                 "name": display,
                 "displayName": display,
@@ -99,6 +129,8 @@ def main():
     ap.add_argument("--ores-dir", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "item", "ores")))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "ores.json")))
     ap.add_argument("--cache", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", ".gen_ores_cache.json")))
+    ap.add_argument("--tag", default="ore")
+    ap.add_argument("--name-style", choices=["color_form", "form_color"], default="form_color")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
@@ -117,8 +149,12 @@ def main():
         matched_form = None
         for color in sorted(color_set, key=len, reverse=True):
             suffix = f"_{color}"
+            prefix = f"{color}_"
             if stem.endswith(suffix):
                 matched_form = stem[: -len(suffix)]
+                break
+            if stem.startswith(prefix):
+                matched_form = stem[len(prefix):]
                 break
         if matched_form and matched_form not in valid_forms:
             os.remove(os.path.join(args.ores_dir, name))
@@ -127,7 +163,7 @@ def main():
     if removed:
         print(f"removed {removed} orphan pngs")
 
-    sig = inputs_signature(colors, args.ores_dir, base_files)
+    sig = inputs_signature(colors, args.ores_dir, base_files) + "|" + args.tag + "|" + args.name_style
 
     if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
         try:
@@ -140,7 +176,7 @@ def main():
             pass
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-    items = build_items(colors, args.ores_dir, project_root)
+    items = build_items(colors, args.ores_dir, project_root, tag_prefix=args.tag, name_style=args.name_style)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     tmp = args.out + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:

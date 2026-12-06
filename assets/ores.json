@@ -73,6 +73,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Aluminum Ingot",
+      "displayName": "Double Aluminum Ingot",
+      "icon": "assets/item/ores/ingot_double_aluminum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Aluminum Ingot",
+      "displayName": "Hot Aluminum Ingot",
+      "icon": "assets/item/ores/ingot_hot_aluminum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Aluminum Powder",
       "displayName": "Aluminum Powder",
       "icon": "assets/item/ores/powder_aluminum.png",
@@ -175,6 +191,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Aluminum Bronze Ingot",
+      "displayName": "Double Aluminum Bronze Ingot",
+      "icon": "assets/item/ores/ingot_double_aluminum_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Aluminum Bronze Ingot",
+      "displayName": "Hot Aluminum Bronze Ingot",
+      "icon": "assets/item/ores/ingot_hot_aluminum_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Aluminum Bronze Powder",
@@ -281,6 +313,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Americium Ingot",
+      "displayName": "Double Americium Ingot",
+      "icon": "assets/item/ores/ingot_double_americium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Americium Ingot",
+      "displayName": "Hot Americium Ingot",
+      "icon": "assets/item/ores/ingot_hot_americium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Americium Powder",
       "displayName": "Americium Powder",
       "icon": "assets/item/ores/powder_americium.png",
@@ -383,6 +431,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Annealed Copper Ingot",
+      "displayName": "Double Annealed Copper Ingot",
+      "icon": "assets/item/ores/ingot_double_annealed_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Annealed Copper Ingot",
+      "displayName": "Hot Annealed Copper Ingot",
+      "icon": "assets/item/ores/ingot_hot_annealed_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Annealed Copper Powder",
@@ -489,6 +553,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Antimony Ingot",
+      "displayName": "Double Antimony Ingot",
+      "icon": "assets/item/ores/ingot_double_antimony.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Antimony Ingot",
+      "displayName": "Hot Antimony Ingot",
+      "icon": "assets/item/ores/ingot_hot_antimony.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Antimony Powder",
       "displayName": "Antimony Powder",
       "icon": "assets/item/ores/powder_antimony.png",
@@ -591,6 +671,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Astatine Ingot",
+      "displayName": "Double Astatine Ingot",
+      "icon": "assets/item/ores/ingot_double_astatine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Astatine Ingot",
+      "displayName": "Hot Astatine Ingot",
+      "icon": "assets/item/ores/ingot_hot_astatine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Astatine Powder",
@@ -697,6 +793,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Awakened Draconium Ingot",
+      "displayName": "Double Awakened Draconium Ingot",
+      "icon": "assets/item/ores/ingot_double_awakened_draconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Awakened Draconium Ingot",
+      "displayName": "Hot Awakened Draconium Ingot",
+      "icon": "assets/item/ores/ingot_hot_awakened_draconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Awakened Draconium Powder",
       "displayName": "Awakened Draconium Powder",
       "icon": "assets/item/ores/powder_awakened_draconium.png",
@@ -799,6 +911,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Barium Ingot",
+      "displayName": "Double Barium Ingot",
+      "icon": "assets/item/ores/ingot_double_barium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Barium Ingot",
+      "displayName": "Hot Barium Ingot",
+      "icon": "assets/item/ores/ingot_hot_barium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Barium Powder",
@@ -905,6 +1033,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Beryllium Ingot",
+      "displayName": "Double Beryllium Ingot",
+      "icon": "assets/item/ores/ingot_double_beryllium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Beryllium Ingot",
+      "displayName": "Hot Beryllium Ingot",
+      "icon": "assets/item/ores/ingot_hot_beryllium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Beryllium Powder",
       "displayName": "Beryllium Powder",
       "icon": "assets/item/ores/powder_beryllium.png",
@@ -1007,6 +1151,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Beryllium Copper Ingot",
+      "displayName": "Double Beryllium Copper Ingot",
+      "icon": "assets/item/ores/ingot_double_beryllium_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Beryllium Copper Ingot",
+      "displayName": "Hot Beryllium Copper Ingot",
+      "icon": "assets/item/ores/ingot_hot_beryllium_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Beryllium Copper Powder",
@@ -1113,6 +1273,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Bismuth Ingot",
+      "displayName": "Double Bismuth Ingot",
+      "icon": "assets/item/ores/ingot_double_bismuth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Bismuth Ingot",
+      "displayName": "Hot Bismuth Ingot",
+      "icon": "assets/item/ores/ingot_hot_bismuth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Bismuth Powder",
       "displayName": "Bismuth Powder",
       "icon": "assets/item/ores/powder_bismuth.png",
@@ -1215,6 +1391,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Blaze Alloy Ingot",
+      "displayName": "Double Blaze Alloy Ingot",
+      "icon": "assets/item/ores/ingot_double_blaze_alloy.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Blaze Alloy Ingot",
+      "displayName": "Hot Blaze Alloy Ingot",
+      "icon": "assets/item/ores/ingot_hot_blaze_alloy.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Blaze Alloy Powder",
@@ -1321,6 +1513,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Bohrium Ingot",
+      "displayName": "Double Bohrium Ingot",
+      "icon": "assets/item/ores/ingot_double_bohrium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Bohrium Ingot",
+      "displayName": "Hot Bohrium Ingot",
+      "icon": "assets/item/ores/ingot_hot_bohrium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Bohrium Powder",
       "displayName": "Bohrium Powder",
       "icon": "assets/item/ores/powder_bohrium.png",
@@ -1423,6 +1631,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Boron Ingot",
+      "displayName": "Double Boron Ingot",
+      "icon": "assets/item/ores/ingot_double_boron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Boron Ingot",
+      "displayName": "Hot Boron Ingot",
+      "icon": "assets/item/ores/ingot_hot_boron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Boron Powder",
@@ -1529,6 +1753,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Brass Ingot",
+      "displayName": "Double Brass Ingot",
+      "icon": "assets/item/ores/ingot_double_brass.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Brass Ingot",
+      "displayName": "Hot Brass Ingot",
+      "icon": "assets/item/ores/ingot_hot_brass.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Brass Powder",
       "displayName": "Brass Powder",
       "icon": "assets/item/ores/powder_brass.png",
@@ -1631,6 +1871,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Bronze Ingot",
+      "displayName": "Double Bronze Ingot",
+      "icon": "assets/item/ores/ingot_double_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Bronze Ingot",
+      "displayName": "Hot Bronze Ingot",
+      "icon": "assets/item/ores/ingot_hot_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Bronze Powder",
@@ -1737,6 +1993,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Calcium Ingot",
+      "displayName": "Double Calcium Ingot",
+      "icon": "assets/item/ores/ingot_double_calcium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Calcium Ingot",
+      "displayName": "Hot Calcium Ingot",
+      "icon": "assets/item/ores/ingot_hot_calcium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Calcium Powder",
       "displayName": "Calcium Powder",
       "icon": "assets/item/ores/powder_calcium.png",
@@ -1839,6 +2111,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Carbon Ingot",
+      "displayName": "Double Carbon Ingot",
+      "icon": "assets/item/ores/ingot_double_carbon.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Carbon Ingot",
+      "displayName": "Hot Carbon Ingot",
+      "icon": "assets/item/ores/ingot_hot_carbon.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Carbon Powder",
@@ -1945,6 +2233,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Cast Iron Ingot",
+      "displayName": "Double Cast Iron Ingot",
+      "icon": "assets/item/ores/ingot_double_cast_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Cast Iron Ingot",
+      "displayName": "Hot Cast Iron Ingot",
+      "icon": "assets/item/ores/ingot_hot_cast_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Cast Iron Powder",
       "displayName": "Cast Iron Powder",
       "icon": "assets/item/ores/powder_cast_iron.png",
@@ -2047,6 +2351,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Cerium Ingot",
+      "displayName": "Double Cerium Ingot",
+      "icon": "assets/item/ores/ingot_double_cerium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Cerium Ingot",
+      "displayName": "Hot Cerium Ingot",
+      "icon": "assets/item/ores/ingot_hot_cerium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Cerium Powder",
@@ -2153,6 +2473,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Cesium Ingot",
+      "displayName": "Double Cesium Ingot",
+      "icon": "assets/item/ores/ingot_double_cesium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Cesium Ingot",
+      "displayName": "Hot Cesium Ingot",
+      "icon": "assets/item/ores/ingot_hot_cesium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Cesium Powder",
       "displayName": "Cesium Powder",
       "icon": "assets/item/ores/powder_cesium.png",
@@ -2255,6 +2591,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Chromium Ingot",
+      "displayName": "Double Chromium Ingot",
+      "icon": "assets/item/ores/ingot_double_chromium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Chromium Ingot",
+      "displayName": "Hot Chromium Ingot",
+      "icon": "assets/item/ores/ingot_hot_chromium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Chromium Powder",
@@ -2361,6 +2713,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Cobalt Ingot",
+      "displayName": "Double Cobalt Ingot",
+      "icon": "assets/item/ores/ingot_double_cobalt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Cobalt Ingot",
+      "displayName": "Hot Cobalt Ingot",
+      "icon": "assets/item/ores/ingot_hot_cobalt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Cobalt Powder",
       "displayName": "Cobalt Powder",
       "icon": "assets/item/ores/powder_cobalt.png",
@@ -2463,6 +2831,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Constantan Ingot",
+      "displayName": "Double Constantan Ingot",
+      "icon": "assets/item/ores/ingot_double_constantan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Constantan Ingot",
+      "displayName": "Hot Constantan Ingot",
+      "icon": "assets/item/ores/ingot_hot_constantan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Constantan Powder",
@@ -2569,6 +2953,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Copernicium Ingot",
+      "displayName": "Double Copernicium Ingot",
+      "icon": "assets/item/ores/ingot_double_copernicium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Copernicium Ingot",
+      "displayName": "Hot Copernicium Ingot",
+      "icon": "assets/item/ores/ingot_hot_copernicium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Copernicium Powder",
       "displayName": "Copernicium Powder",
       "icon": "assets/item/ores/powder_copernicium.png",
@@ -2671,6 +3071,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Copper Ingot",
+      "displayName": "Double Copper Ingot",
+      "icon": "assets/item/ores/ingot_double_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Copper Ingot",
+      "displayName": "Hot Copper Ingot",
+      "icon": "assets/item/ores/ingot_hot_copper.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Copper Powder",
@@ -2777,6 +3193,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Cupronickel Ingot",
+      "displayName": "Double Cupronickel Ingot",
+      "icon": "assets/item/ores/ingot_double_cupronickel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Cupronickel Ingot",
+      "displayName": "Hot Cupronickel Ingot",
+      "icon": "assets/item/ores/ingot_hot_cupronickel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Cupronickel Powder",
       "displayName": "Cupronickel Powder",
       "icon": "assets/item/ores/powder_cupronickel.png",
@@ -2879,6 +3311,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Dark Steel Ingot",
+      "displayName": "Double Dark Steel Ingot",
+      "icon": "assets/item/ores/ingot_double_dark_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Dark Steel Ingot",
+      "displayName": "Hot Dark Steel Ingot",
+      "icon": "assets/item/ores/ingot_hot_dark_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Dark Steel Powder",
@@ -2985,6 +3433,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Darmstadtium Ingot",
+      "displayName": "Double Darmstadtium Ingot",
+      "icon": "assets/item/ores/ingot_double_darmstadtium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Darmstadtium Ingot",
+      "displayName": "Hot Darmstadtium Ingot",
+      "icon": "assets/item/ores/ingot_hot_darmstadtium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Darmstadtium Powder",
       "displayName": "Darmstadtium Powder",
       "icon": "assets/item/ores/powder_darmstadtium.png",
@@ -3087,6 +3551,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Draconium Ingot",
+      "displayName": "Double Draconium Ingot",
+      "icon": "assets/item/ores/ingot_double_draconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Draconium Ingot",
+      "displayName": "Hot Draconium Ingot",
+      "icon": "assets/item/ores/ingot_hot_draconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Draconium Powder",
@@ -3193,6 +3673,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Dubnium Ingot",
+      "displayName": "Double Dubnium Ingot",
+      "icon": "assets/item/ores/ingot_double_dubnium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Dubnium Ingot",
+      "displayName": "Hot Dubnium Ingot",
+      "icon": "assets/item/ores/ingot_hot_dubnium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Dubnium Powder",
       "displayName": "Dubnium Powder",
       "icon": "assets/item/ores/powder_dubnium.png",
@@ -3295,6 +3791,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Duralumin Ingot",
+      "displayName": "Double Duralumin Ingot",
+      "icon": "assets/item/ores/ingot_double_duralumin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Duralumin Ingot",
+      "displayName": "Hot Duralumin Ingot",
+      "icon": "assets/item/ores/ingot_hot_duralumin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Duralumin Powder",
@@ -3401,6 +3913,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Electrum Ingot",
+      "displayName": "Double Electrum Ingot",
+      "icon": "assets/item/ores/ingot_double_electrum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Electrum Ingot",
+      "displayName": "Hot Electrum Ingot",
+      "icon": "assets/item/ores/ingot_hot_electrum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Electrum Powder",
       "displayName": "Electrum Powder",
       "icon": "assets/item/ores/powder_electrum.png",
@@ -3503,6 +4031,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Electrum Flux Ingot",
+      "displayName": "Double Electrum Flux Ingot",
+      "icon": "assets/item/ores/ingot_double_electrum_flux.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Electrum Flux Ingot",
+      "displayName": "Hot Electrum Flux Ingot",
+      "icon": "assets/item/ores/ingot_hot_electrum_flux.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Electrum Flux Powder",
@@ -3609,6 +4153,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Enderium Ingot",
+      "displayName": "Double Enderium Ingot",
+      "icon": "assets/item/ores/ingot_double_enderium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Enderium Ingot",
+      "displayName": "Hot Enderium Ingot",
+      "icon": "assets/item/ores/ingot_hot_enderium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Enderium Powder",
       "displayName": "Enderium Powder",
       "icon": "assets/item/ores/powder_enderium.png",
@@ -3713,6 +4273,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Gadolinium Ingot",
+      "displayName": "Double Gadolinium Ingot",
+      "icon": "assets/item/ores/ingot_double_gadolinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Gadolinium Ingot",
+      "displayName": "Hot Gadolinium Ingot",
+      "icon": "assets/item/ores/ingot_hot_gadolinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Gadolinium Powder",
       "displayName": "Gadolinium Powder",
       "icon": "assets/item/ores/powder_gadolinium.png",
@@ -3740,6 +4316,126 @@
       "name": "Gadolinium Sludge",
       "displayName": "Gadolinium Sludge",
       "icon": "assets/item/ores/sludge_gadolinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,sludge"
+    },
+    {
+      "name": "Concentrated Galinstan",
+      "displayName": "Concentrated Galinstan",
+      "icon": "assets/item/ores/concentrated_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,concentrated"
+    },
+    {
+      "name": "Crushed Galinstan",
+      "displayName": "Crushed Galinstan",
+      "icon": "assets/item/ores/crushed_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,crushed"
+    },
+    {
+      "name": "Purified Crushed Galinstan",
+      "displayName": "Purified Crushed Galinstan",
+      "icon": "assets/item/ores/crushed_purified_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,crushed_purified"
+    },
+    {
+      "name": "Refined Crushed Galinstan",
+      "displayName": "Refined Crushed Galinstan",
+      "icon": "assets/item/ores/crushed_refined_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,crushed_refined"
+    },
+    {
+      "name": "Galinstan Crystal",
+      "displayName": "Galinstan Crystal",
+      "icon": "assets/item/ores/crystal_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,crystal"
+    },
+    {
+      "name": "Galinstan Dust",
+      "displayName": "Galinstan Dust",
+      "icon": "assets/item/ores/dust_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dust"
+    },
+    {
+      "name": "Impure Galinstan Dust",
+      "displayName": "Impure Galinstan Dust",
+      "icon": "assets/item/ores/dust_impure_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dust_impure"
+    },
+    {
+      "name": "Pure Galinstan Dust",
+      "displayName": "Pure Galinstan Dust",
+      "icon": "assets/item/ores/dust_pure_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,dust_pure"
+    },
+    {
+      "name": "Galinstan Ingot",
+      "displayName": "Galinstan Ingot",
+      "icon": "assets/item/ores/ingot_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Galinstan Ingot",
+      "displayName": "Double Galinstan Ingot",
+      "icon": "assets/item/ores/ingot_double_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Galinstan Ingot",
+      "displayName": "Hot Galinstan Ingot",
+      "icon": "assets/item/ores/ingot_hot_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
+      "name": "Galinstan Powder",
+      "displayName": "Galinstan Powder",
+      "icon": "assets/item/ores/powder_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,powder"
+    },
+    {
+      "name": "Raw Galinstan Ore",
+      "displayName": "Raw Galinstan Ore",
+      "icon": "assets/item/ores/raw_ore_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,raw_ore"
+    },
+    {
+      "name": "Galinstan Shard",
+      "displayName": "Galinstan Shard",
+      "icon": "assets/item/ores/shard_galinstan.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,shard"
+    },
+    {
+      "name": "Galinstan Sludge",
+      "displayName": "Galinstan Sludge",
+      "icon": "assets/item/ores/sludge_galinstan.png",
       "maxStack": 64,
       "type": "material",
       "tags": "ore,sludge"
@@ -3815,6 +4511,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Gallium Ingot",
+      "displayName": "Double Gallium Ingot",
+      "icon": "assets/item/ores/ingot_double_gallium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Gallium Ingot",
+      "displayName": "Hot Gallium Ingot",
+      "icon": "assets/item/ores/ingot_hot_gallium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Gallium Powder",
@@ -3921,6 +4633,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Gold Ingot",
+      "displayName": "Double Gold Ingot",
+      "icon": "assets/item/ores/ingot_double_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Gold Ingot",
+      "displayName": "Hot Gold Ingot",
+      "icon": "assets/item/ores/ingot_hot_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Gold Powder",
       "displayName": "Gold Powder",
       "icon": "assets/item/ores/powder_gold.png",
@@ -4023,6 +4751,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Hafnium Ingot",
+      "displayName": "Double Hafnium Ingot",
+      "icon": "assets/item/ores/ingot_double_hafnium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Hafnium Ingot",
+      "displayName": "Hot Hafnium Ingot",
+      "icon": "assets/item/ores/ingot_hot_hafnium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Hafnium Powder",
@@ -4129,6 +4873,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Hassium Ingot",
+      "displayName": "Double Hassium Ingot",
+      "icon": "assets/item/ores/ingot_double_hassium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Hassium Ingot",
+      "displayName": "Hot Hassium Ingot",
+      "icon": "assets/item/ores/ingot_hot_hassium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Hassium Powder",
       "displayName": "Hassium Powder",
       "icon": "assets/item/ores/powder_hassium.png",
@@ -4231,6 +4991,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Indium Ingot",
+      "displayName": "Double Indium Ingot",
+      "icon": "assets/item/ores/ingot_double_indium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Indium Ingot",
+      "displayName": "Hot Indium Ingot",
+      "icon": "assets/item/ores/ingot_hot_indium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Indium Powder",
@@ -4337,6 +5113,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Invar Ingot",
+      "displayName": "Double Invar Ingot",
+      "icon": "assets/item/ores/ingot_double_invar.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Invar Ingot",
+      "displayName": "Hot Invar Ingot",
+      "icon": "assets/item/ores/ingot_hot_invar.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Invar Powder",
       "displayName": "Invar Powder",
       "icon": "assets/item/ores/powder_invar.png",
@@ -4439,6 +5231,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Iridium Ingot",
+      "displayName": "Double Iridium Ingot",
+      "icon": "assets/item/ores/ingot_double_iridium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Iridium Ingot",
+      "displayName": "Hot Iridium Ingot",
+      "icon": "assets/item/ores/ingot_hot_iridium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Iridium Powder",
@@ -4545,6 +5353,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Kanthal Ingot",
+      "displayName": "Double Kanthal Ingot",
+      "icon": "assets/item/ores/ingot_double_kanthal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Kanthal Ingot",
+      "displayName": "Hot Kanthal Ingot",
+      "icon": "assets/item/ores/ingot_hot_kanthal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Kanthal Powder",
       "displayName": "Kanthal Powder",
       "icon": "assets/item/ores/powder_kanthal.png",
@@ -4647,6 +5471,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Lanthanum Ingot",
+      "displayName": "Double Lanthanum Ingot",
+      "icon": "assets/item/ores/ingot_double_lanthanum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Lanthanum Ingot",
+      "displayName": "Hot Lanthanum Ingot",
+      "icon": "assets/item/ores/ingot_hot_lanthanum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Lanthanum Powder",
@@ -4753,6 +5593,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Lawrencium Ingot",
+      "displayName": "Double Lawrencium Ingot",
+      "icon": "assets/item/ores/ingot_double_lawrencium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Lawrencium Ingot",
+      "displayName": "Hot Lawrencium Ingot",
+      "icon": "assets/item/ores/ingot_hot_lawrencium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Lawrencium Powder",
       "displayName": "Lawrencium Powder",
       "icon": "assets/item/ores/powder_lawrencium.png",
@@ -4855,6 +5711,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Lead Ingot",
+      "displayName": "Double Lead Ingot",
+      "icon": "assets/item/ores/ingot_double_lead.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Lead Ingot",
+      "displayName": "Hot Lead Ingot",
+      "icon": "assets/item/ores/ingot_hot_lead.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Lead Powder",
@@ -4961,6 +5833,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Lithium Ingot",
+      "displayName": "Double Lithium Ingot",
+      "icon": "assets/item/ores/ingot_double_lithium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Lithium Ingot",
+      "displayName": "Hot Lithium Ingot",
+      "icon": "assets/item/ores/ingot_hot_lithium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Lithium Powder",
       "displayName": "Lithium Powder",
       "icon": "assets/item/ores/powder_lithium.png",
@@ -5063,6 +5951,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Livermorium Ingot",
+      "displayName": "Double Livermorium Ingot",
+      "icon": "assets/item/ores/ingot_double_livermorium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Livermorium Ingot",
+      "displayName": "Hot Livermorium Ingot",
+      "icon": "assets/item/ores/ingot_hot_livermorium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Livermorium Powder",
@@ -5169,6 +6073,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Lumium Ingot",
+      "displayName": "Double Lumium Ingot",
+      "icon": "assets/item/ores/ingot_double_lumium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Lumium Ingot",
+      "displayName": "Hot Lumium Ingot",
+      "icon": "assets/item/ores/ingot_hot_lumium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Lumium Powder",
       "displayName": "Lumium Powder",
       "icon": "assets/item/ores/powder_lumium.png",
@@ -5271,6 +6191,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Magnalium Ingot",
+      "displayName": "Double Magnalium Ingot",
+      "icon": "assets/item/ores/ingot_double_magnalium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Magnalium Ingot",
+      "displayName": "Hot Magnalium Ingot",
+      "icon": "assets/item/ores/ingot_hot_magnalium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Magnalium Powder",
@@ -5377,6 +6313,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Magnesium Ingot",
+      "displayName": "Double Magnesium Ingot",
+      "icon": "assets/item/ores/ingot_double_magnesium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Magnesium Ingot",
+      "displayName": "Hot Magnesium Ingot",
+      "icon": "assets/item/ores/ingot_hot_magnesium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Magnesium Powder",
       "displayName": "Magnesium Powder",
       "icon": "assets/item/ores/powder_magnesium.png",
@@ -5479,6 +6431,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Manganese Bronze Ingot",
+      "displayName": "Double Manganese Bronze Ingot",
+      "icon": "assets/item/ores/ingot_double_manganese_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Manganese Bronze Ingot",
+      "displayName": "Hot Manganese Bronze Ingot",
+      "icon": "assets/item/ores/ingot_hot_manganese_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Manganese Bronze Powder",
@@ -5585,6 +6553,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Meitnerium Ingot",
+      "displayName": "Double Meitnerium Ingot",
+      "icon": "assets/item/ores/ingot_double_meitnerium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Meitnerium Ingot",
+      "displayName": "Hot Meitnerium Ingot",
+      "icon": "assets/item/ores/ingot_hot_meitnerium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Meitnerium Powder",
       "displayName": "Meitnerium Powder",
       "icon": "assets/item/ores/powder_meitnerium.png",
@@ -5687,6 +6671,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Mithril Ingot",
+      "displayName": "Double Mithril Ingot",
+      "icon": "assets/item/ores/ingot_double_mithril.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Mithril Ingot",
+      "displayName": "Hot Mithril Ingot",
+      "icon": "assets/item/ores/ingot_hot_mithril.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Mithril Powder",
@@ -5793,6 +6793,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Molybdenum Ingot",
+      "displayName": "Double Molybdenum Ingot",
+      "icon": "assets/item/ores/ingot_double_molybdenum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Molybdenum Ingot",
+      "displayName": "Hot Molybdenum Ingot",
+      "icon": "assets/item/ores/ingot_hot_molybdenum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Molybdenum Powder",
       "displayName": "Molybdenum Powder",
       "icon": "assets/item/ores/powder_molybdenum.png",
@@ -5895,6 +6911,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Moscovium Ingot",
+      "displayName": "Double Moscovium Ingot",
+      "icon": "assets/item/ores/ingot_double_moscovium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Moscovium Ingot",
+      "displayName": "Hot Moscovium Ingot",
+      "icon": "assets/item/ores/ingot_hot_moscovium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Moscovium Powder",
@@ -6001,6 +7033,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Naquadah Ingot",
+      "displayName": "Double Naquadah Ingot",
+      "icon": "assets/item/ores/ingot_double_naquadah.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Naquadah Ingot",
+      "displayName": "Hot Naquadah Ingot",
+      "icon": "assets/item/ores/ingot_hot_naquadah.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Naquadah Powder",
       "displayName": "Naquadah Powder",
       "icon": "assets/item/ores/powder_naquadah.png",
@@ -6103,6 +7151,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Neodymium Ingot",
+      "displayName": "Double Neodymium Ingot",
+      "icon": "assets/item/ores/ingot_double_neodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Neodymium Ingot",
+      "displayName": "Hot Neodymium Ingot",
+      "icon": "assets/item/ores/ingot_hot_neodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Neodymium Powder",
@@ -6209,6 +7273,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Neptunium Ingot",
+      "displayName": "Double Neptunium Ingot",
+      "icon": "assets/item/ores/ingot_double_neptunium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Neptunium Ingot",
+      "displayName": "Hot Neptunium Ingot",
+      "icon": "assets/item/ores/ingot_hot_neptunium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Neptunium Powder",
       "displayName": "Neptunium Powder",
       "icon": "assets/item/ores/powder_neptunium.png",
@@ -6311,6 +7391,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Nichrome Ingot",
+      "displayName": "Double Nichrome Ingot",
+      "icon": "assets/item/ores/ingot_double_nichrome.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Nichrome Ingot",
+      "displayName": "Hot Nichrome Ingot",
+      "icon": "assets/item/ores/ingot_hot_nichrome.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Nichrome Powder",
@@ -6417,6 +7513,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Nickel Ingot",
+      "displayName": "Double Nickel Ingot",
+      "icon": "assets/item/ores/ingot_double_nickel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Nickel Ingot",
+      "displayName": "Hot Nickel Ingot",
+      "icon": "assets/item/ores/ingot_hot_nickel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Nickel Powder",
       "displayName": "Nickel Powder",
       "icon": "assets/item/ores/powder_nickel.png",
@@ -6519,6 +7631,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Nihonium Ingot",
+      "displayName": "Double Nihonium Ingot",
+      "icon": "assets/item/ores/ingot_double_nihonium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Nihonium Ingot",
+      "displayName": "Hot Nihonium Ingot",
+      "icon": "assets/item/ores/ingot_hot_nihonium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Nihonium Powder",
@@ -6625,6 +7753,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Niobium Ingot",
+      "displayName": "Double Niobium Ingot",
+      "icon": "assets/item/ores/ingot_double_niobium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Niobium Ingot",
+      "displayName": "Hot Niobium Ingot",
+      "icon": "assets/item/ores/ingot_hot_niobium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Niobium Powder",
       "displayName": "Niobium Powder",
       "icon": "assets/item/ores/powder_niobium.png",
@@ -6727,6 +7871,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Nobelium Ingot",
+      "displayName": "Double Nobelium Ingot",
+      "icon": "assets/item/ores/ingot_double_nobelium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Nobelium Ingot",
+      "displayName": "Hot Nobelium Ingot",
+      "icon": "assets/item/ores/ingot_hot_nobelium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Nobelium Powder",
@@ -6833,6 +7993,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Nordic Gold Ingot",
+      "displayName": "Double Nordic Gold Ingot",
+      "icon": "assets/item/ores/ingot_double_nordic_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Nordic Gold Ingot",
+      "displayName": "Hot Nordic Gold Ingot",
+      "icon": "assets/item/ores/ingot_hot_nordic_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Nordic Gold Powder",
       "displayName": "Nordic Gold Powder",
       "icon": "assets/item/ores/powder_nordic_gold.png",
@@ -6935,6 +8111,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Osmium Ingot",
+      "displayName": "Double Osmium Ingot",
+      "icon": "assets/item/ores/ingot_double_osmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Osmium Ingot",
+      "displayName": "Hot Osmium Ingot",
+      "icon": "assets/item/ores/ingot_hot_osmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Osmium Powder",
@@ -7041,6 +8233,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Palladium Ingot",
+      "displayName": "Double Palladium Ingot",
+      "icon": "assets/item/ores/ingot_double_palladium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Palladium Ingot",
+      "displayName": "Hot Palladium Ingot",
+      "icon": "assets/item/ores/ingot_hot_palladium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Palladium Powder",
       "displayName": "Palladium Powder",
       "icon": "assets/item/ores/powder_palladium.png",
@@ -7143,6 +8351,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Pewter Ingot",
+      "displayName": "Double Pewter Ingot",
+      "icon": "assets/item/ores/ingot_double_pewter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Pewter Ingot",
+      "displayName": "Hot Pewter Ingot",
+      "icon": "assets/item/ores/ingot_hot_pewter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Pewter Powder",
@@ -7249,6 +8473,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Phosphorus Ingot",
+      "displayName": "Double Phosphorus Ingot",
+      "icon": "assets/item/ores/ingot_double_phosphorus.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Phosphorus Ingot",
+      "displayName": "Hot Phosphorus Ingot",
+      "icon": "assets/item/ores/ingot_hot_phosphorus.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Phosphorus Powder",
       "displayName": "Phosphorus Powder",
       "icon": "assets/item/ores/powder_phosphorus.png",
@@ -7351,6 +8591,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Pig Iron Ingot",
+      "displayName": "Double Pig Iron Ingot",
+      "icon": "assets/item/ores/ingot_double_pig_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Pig Iron Ingot",
+      "displayName": "Hot Pig Iron Ingot",
+      "icon": "assets/item/ores/ingot_hot_pig_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Pig Iron Powder",
@@ -7457,6 +8713,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Platinum Ingot",
+      "displayName": "Double Platinum Ingot",
+      "icon": "assets/item/ores/ingot_double_platinum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Platinum Ingot",
+      "displayName": "Hot Platinum Ingot",
+      "icon": "assets/item/ores/ingot_hot_platinum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Platinum Powder",
       "displayName": "Platinum Powder",
       "icon": "assets/item/ores/powder_platinum.png",
@@ -7559,6 +8831,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Plutonium Ingot",
+      "displayName": "Double Plutonium Ingot",
+      "icon": "assets/item/ores/ingot_double_plutonium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Plutonium Ingot",
+      "displayName": "Hot Plutonium Ingot",
+      "icon": "assets/item/ores/ingot_hot_plutonium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Plutonium Powder",
@@ -7665,6 +8953,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Potassium Ingot",
+      "displayName": "Double Potassium Ingot",
+      "icon": "assets/item/ores/ingot_double_potassium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Potassium Ingot",
+      "displayName": "Hot Potassium Ingot",
+      "icon": "assets/item/ores/ingot_hot_potassium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Potassium Powder",
       "displayName": "Potassium Powder",
       "icon": "assets/item/ores/powder_potassium.png",
@@ -7767,6 +9071,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Red Hot Iron Ingot",
+      "displayName": "Double Red Hot Iron Ingot",
+      "icon": "assets/item/ores/ingot_double_red_hot_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Red Hot Iron Ingot",
+      "displayName": "Hot Red Hot Iron Ingot",
+      "icon": "assets/item/ores/ingot_hot_red_hot_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Red Hot Iron Powder",
@@ -7873,6 +9193,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Rhodium Ingot",
+      "displayName": "Double Rhodium Ingot",
+      "icon": "assets/item/ores/ingot_double_rhodium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Rhodium Ingot",
+      "displayName": "Hot Rhodium Ingot",
+      "icon": "assets/item/ores/ingot_hot_rhodium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Rhodium Powder",
       "displayName": "Rhodium Powder",
       "icon": "assets/item/ores/powder_rhodium.png",
@@ -7975,6 +9311,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Roentgenium Ingot",
+      "displayName": "Double Roentgenium Ingot",
+      "icon": "assets/item/ores/ingot_double_roentgenium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Roentgenium Ingot",
+      "displayName": "Hot Roentgenium Ingot",
+      "icon": "assets/item/ores/ingot_hot_roentgenium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Roentgenium Powder",
@@ -8081,6 +9433,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Rose Gold Ingot",
+      "displayName": "Double Rose Gold Ingot",
+      "icon": "assets/item/ores/ingot_double_rose_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Rose Gold Ingot",
+      "displayName": "Hot Rose Gold Ingot",
+      "icon": "assets/item/ores/ingot_hot_rose_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Rose Gold Powder",
       "displayName": "Rose Gold Powder",
       "icon": "assets/item/ores/powder_rose_gold.png",
@@ -8183,6 +9551,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Rubidium Ingot",
+      "displayName": "Double Rubidium Ingot",
+      "icon": "assets/item/ores/ingot_double_rubidium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Rubidium Ingot",
+      "displayName": "Hot Rubidium Ingot",
+      "icon": "assets/item/ores/ingot_hot_rubidium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Rubidium Powder",
@@ -8289,6 +9673,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Ruthenium Ingot",
+      "displayName": "Double Ruthenium Ingot",
+      "icon": "assets/item/ores/ingot_double_ruthenium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Ruthenium Ingot",
+      "displayName": "Hot Ruthenium Ingot",
+      "icon": "assets/item/ores/ingot_hot_ruthenium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Ruthenium Powder",
       "displayName": "Ruthenium Powder",
       "icon": "assets/item/ores/powder_ruthenium.png",
@@ -8391,6 +9791,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Rutherfordium Ingot",
+      "displayName": "Double Rutherfordium Ingot",
+      "icon": "assets/item/ores/ingot_double_rutherfordium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Rutherfordium Ingot",
+      "displayName": "Hot Rutherfordium Ingot",
+      "icon": "assets/item/ores/ingot_hot_rutherfordium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Rutherfordium Powder",
@@ -8497,6 +9913,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Samarium Ingot",
+      "displayName": "Double Samarium Ingot",
+      "icon": "assets/item/ores/ingot_double_samarium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Samarium Ingot",
+      "displayName": "Hot Samarium Ingot",
+      "icon": "assets/item/ores/ingot_hot_samarium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Samarium Powder",
       "displayName": "Samarium Powder",
       "icon": "assets/item/ores/powder_samarium.png",
@@ -8599,6 +10031,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Signalum Ingot",
+      "displayName": "Double Signalum Ingot",
+      "icon": "assets/item/ores/ingot_double_signalum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Signalum Ingot",
+      "displayName": "Hot Signalum Ingot",
+      "icon": "assets/item/ores/ingot_hot_signalum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Signalum Powder",
@@ -8705,6 +10153,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Silicon Ingot",
+      "displayName": "Double Silicon Ingot",
+      "icon": "assets/item/ores/ingot_double_silicon.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Silicon Ingot",
+      "displayName": "Hot Silicon Ingot",
+      "icon": "assets/item/ores/ingot_hot_silicon.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Silicon Powder",
       "displayName": "Silicon Powder",
       "icon": "assets/item/ores/powder_silicon.png",
@@ -8807,6 +10271,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Silicon Bronze Ingot",
+      "displayName": "Double Silicon Bronze Ingot",
+      "icon": "assets/item/ores/ingot_double_silicon_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Silicon Bronze Ingot",
+      "displayName": "Hot Silicon Bronze Ingot",
+      "icon": "assets/item/ores/ingot_hot_silicon_bronze.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Silicon Bronze Powder",
@@ -8913,6 +10393,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Silver Ingot",
+      "displayName": "Double Silver Ingot",
+      "icon": "assets/item/ores/ingot_double_silver.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Silver Ingot",
+      "displayName": "Hot Silver Ingot",
+      "icon": "assets/item/ores/ingot_hot_silver.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Silver Powder",
       "displayName": "Silver Powder",
       "icon": "assets/item/ores/powder_silver.png",
@@ -9015,6 +10511,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Sodium Ingot",
+      "displayName": "Double Sodium Ingot",
+      "icon": "assets/item/ores/ingot_double_sodium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Sodium Ingot",
+      "displayName": "Hot Sodium Ingot",
+      "icon": "assets/item/ores/ingot_hot_sodium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Sodium Powder",
@@ -9121,6 +10633,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Solder Ingot",
+      "displayName": "Double Solder Ingot",
+      "icon": "assets/item/ores/ingot_double_solder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Solder Ingot",
+      "displayName": "Hot Solder Ingot",
+      "icon": "assets/item/ores/ingot_hot_solder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Solder Powder",
       "displayName": "Solder Powder",
       "icon": "assets/item/ores/powder_solder.png",
@@ -9223,6 +10751,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Stainless Steel Ingot",
+      "displayName": "Double Stainless Steel Ingot",
+      "icon": "assets/item/ores/ingot_double_stainless_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Stainless Steel Ingot",
+      "displayName": "Hot Stainless Steel Ingot",
+      "icon": "assets/item/ores/ingot_hot_stainless_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Stainless Steel Powder",
@@ -9329,6 +10873,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Steel Ingot",
+      "displayName": "Double Steel Ingot",
+      "icon": "assets/item/ores/ingot_double_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Steel Ingot",
+      "displayName": "Hot Steel Ingot",
+      "icon": "assets/item/ores/ingot_hot_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Steel Powder",
       "displayName": "Steel Powder",
       "icon": "assets/item/ores/powder_steel.png",
@@ -9431,6 +10991,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Strontium Ingot",
+      "displayName": "Double Strontium Ingot",
+      "icon": "assets/item/ores/ingot_double_strontium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Strontium Ingot",
+      "displayName": "Hot Strontium Ingot",
+      "icon": "assets/item/ores/ingot_hot_strontium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Strontium Powder",
@@ -9537,6 +11113,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Sulfur Ingot",
+      "displayName": "Double Sulfur Ingot",
+      "icon": "assets/item/ores/ingot_double_sulfur.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Sulfur Ingot",
+      "displayName": "Hot Sulfur Ingot",
+      "icon": "assets/item/ores/ingot_hot_sulfur.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Sulfur Powder",
       "displayName": "Sulfur Powder",
       "icon": "assets/item/ores/powder_sulfur.png",
@@ -9639,6 +11231,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Superheated Steel Ingot",
+      "displayName": "Double Superheated Steel Ingot",
+      "icon": "assets/item/ores/ingot_double_superheated_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Superheated Steel Ingot",
+      "displayName": "Hot Superheated Steel Ingot",
+      "icon": "assets/item/ores/ingot_hot_superheated_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Superheated Steel Powder",
@@ -9745,6 +11353,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Tantalum Ingot",
+      "displayName": "Double Tantalum Ingot",
+      "icon": "assets/item/ores/ingot_double_tantalum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Tantalum Ingot",
+      "displayName": "Hot Tantalum Ingot",
+      "icon": "assets/item/ores/ingot_hot_tantalum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Tantalum Powder",
       "displayName": "Tantalum Powder",
       "icon": "assets/item/ores/powder_tantalum.png",
@@ -9847,6 +11471,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Tellurium Ingot",
+      "displayName": "Double Tellurium Ingot",
+      "icon": "assets/item/ores/ingot_double_tellurium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Tellurium Ingot",
+      "displayName": "Hot Tellurium Ingot",
+      "icon": "assets/item/ores/ingot_hot_tellurium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Tellurium Powder",
@@ -9953,6 +11593,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Tennessine Ingot",
+      "displayName": "Double Tennessine Ingot",
+      "icon": "assets/item/ores/ingot_double_tennessine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Tennessine Ingot",
+      "displayName": "Hot Tennessine Ingot",
+      "icon": "assets/item/ores/ingot_hot_tennessine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Tennessine Powder",
       "displayName": "Tennessine Powder",
       "icon": "assets/item/ores/powder_tennessine.png",
@@ -10055,6 +11711,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Thallium Ingot",
+      "displayName": "Double Thallium Ingot",
+      "icon": "assets/item/ores/ingot_double_thallium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Thallium Ingot",
+      "displayName": "Hot Thallium Ingot",
+      "icon": "assets/item/ores/ingot_hot_thallium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Thallium Powder",
@@ -10161,6 +11833,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Thorium Ingot",
+      "displayName": "Double Thorium Ingot",
+      "icon": "assets/item/ores/ingot_double_thorium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Thorium Ingot",
+      "displayName": "Hot Thorium Ingot",
+      "icon": "assets/item/ores/ingot_hot_thorium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Thorium Powder",
       "displayName": "Thorium Powder",
       "icon": "assets/item/ores/powder_thorium.png",
@@ -10263,6 +11951,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Tin Ingot",
+      "displayName": "Double Tin Ingot",
+      "icon": "assets/item/ores/ingot_double_tin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Tin Ingot",
+      "displayName": "Hot Tin Ingot",
+      "icon": "assets/item/ores/ingot_hot_tin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Tin Powder",
@@ -10369,6 +12073,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Titanium Ingot",
+      "displayName": "Double Titanium Ingot",
+      "icon": "assets/item/ores/ingot_double_titanium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Titanium Ingot",
+      "displayName": "Hot Titanium Ingot",
+      "icon": "assets/item/ores/ingot_hot_titanium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Titanium Powder",
       "displayName": "Titanium Powder",
       "icon": "assets/item/ores/powder_titanium.png",
@@ -10471,6 +12191,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Titanium Nitride Ingot",
+      "displayName": "Double Titanium Nitride Ingot",
+      "icon": "assets/item/ores/ingot_double_titanium_nitride.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Titanium Nitride Ingot",
+      "displayName": "Hot Titanium Nitride Ingot",
+      "icon": "assets/item/ores/ingot_hot_titanium_nitride.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Titanium Nitride Powder",
@@ -10577,6 +12313,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Tungsten Ingot",
+      "displayName": "Double Tungsten Ingot",
+      "icon": "assets/item/ores/ingot_double_tungsten.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Tungsten Ingot",
+      "displayName": "Hot Tungsten Ingot",
+      "icon": "assets/item/ores/ingot_hot_tungsten.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Tungsten Powder",
       "displayName": "Tungsten Powder",
       "icon": "assets/item/ores/powder_tungsten.png",
@@ -10679,6 +12431,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Tungsten Carbide Ingot",
+      "displayName": "Double Tungsten Carbide Ingot",
+      "icon": "assets/item/ores/ingot_double_tungsten_carbide.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Tungsten Carbide Ingot",
+      "displayName": "Hot Tungsten Carbide Ingot",
+      "icon": "assets/item/ores/ingot_hot_tungsten_carbide.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Tungsten Carbide Powder",
@@ -10785,6 +12553,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Uranium Ingot",
+      "displayName": "Double Uranium Ingot",
+      "icon": "assets/item/ores/ingot_double_uranium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Uranium Ingot",
+      "displayName": "Hot Uranium Ingot",
+      "icon": "assets/item/ores/ingot_hot_uranium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Uranium Powder",
       "displayName": "Uranium Powder",
       "icon": "assets/item/ores/powder_uranium.png",
@@ -10887,6 +12671,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Vanadium Ingot",
+      "displayName": "Double Vanadium Ingot",
+      "icon": "assets/item/ores/ingot_double_vanadium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Vanadium Ingot",
+      "displayName": "Hot Vanadium Ingot",
+      "icon": "assets/item/ores/ingot_hot_vanadium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Vanadium Powder",
@@ -10993,6 +12793,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Vibranium Ingot",
+      "displayName": "Double Vibranium Ingot",
+      "icon": "assets/item/ores/ingot_double_vibranium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Vibranium Ingot",
+      "displayName": "Hot Vibranium Ingot",
+      "icon": "assets/item/ores/ingot_hot_vibranium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Vibranium Powder",
       "displayName": "Vibranium Powder",
       "icon": "assets/item/ores/powder_vibranium.png",
@@ -11095,6 +12911,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double White Gold Ingot",
+      "displayName": "Double White Gold Ingot",
+      "icon": "assets/item/ores/ingot_double_white_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot White Gold Ingot",
+      "displayName": "Hot White Gold Ingot",
+      "icon": "assets/item/ores/ingot_hot_white_gold.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "White Gold Powder",
@@ -11201,6 +13033,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Woods Metal Ingot",
+      "displayName": "Double Woods Metal Ingot",
+      "icon": "assets/item/ores/ingot_double_woods_metal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Woods Metal Ingot",
+      "displayName": "Hot Woods Metal Ingot",
+      "icon": "assets/item/ores/ingot_hot_woods_metal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Woods Metal Powder",
       "displayName": "Woods Metal Powder",
       "icon": "assets/item/ores/powder_woods_metal.png",
@@ -11303,6 +13151,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Ytterbium Ingot",
+      "displayName": "Double Ytterbium Ingot",
+      "icon": "assets/item/ores/ingot_double_ytterbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Ytterbium Ingot",
+      "displayName": "Hot Ytterbium Ingot",
+      "icon": "assets/item/ores/ingot_hot_ytterbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Ytterbium Powder",
@@ -11409,6 +13273,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Zinc Ingot",
+      "displayName": "Double Zinc Ingot",
+      "icon": "assets/item/ores/ingot_double_zinc.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Zinc Ingot",
+      "displayName": "Hot Zinc Ingot",
+      "icon": "assets/item/ores/ingot_hot_zinc.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Zinc Powder",
       "displayName": "Zinc Powder",
       "icon": "assets/item/ores/powder_zinc.png",
@@ -11511,6 +13391,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Zirconium Ingot",
+      "displayName": "Double Zirconium Ingot",
+      "icon": "assets/item/ores/ingot_double_zirconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Zirconium Ingot",
+      "displayName": "Hot Zirconium Ingot",
+      "icon": "assets/item/ores/ingot_hot_zirconium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Zirconium Powder",
@@ -11617,6 +13513,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Iron Ingot",
+      "displayName": "Double Iron Ingot",
+      "icon": "assets/item/ores/ingot_double_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Iron Ingot",
+      "displayName": "Hot Iron Ingot",
+      "icon": "assets/item/ores/ingot_hot_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Iron Powder",
       "displayName": "Iron Powder",
       "icon": "assets/item/ores/powder_iron.png",
@@ -11719,6 +13631,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Coal Ingot",
+      "displayName": "Double Coal Ingot",
+      "icon": "assets/item/ores/ingot_double_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Coal Ingot",
+      "displayName": "Hot Coal Ingot",
+      "icon": "assets/item/ores/ingot_hot_coal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Coal Powder",
@@ -11825,6 +13753,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Wrought Iron Ingot",
+      "displayName": "Double Wrought Iron Ingot",
+      "icon": "assets/item/ores/ingot_double_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Wrought Iron Ingot",
+      "displayName": "Hot Wrought Iron Ingot",
+      "icon": "assets/item/ores/ingot_hot_wrought_iron.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Wrought Iron Powder",
       "displayName": "Wrought Iron Powder",
       "icon": "assets/item/ores/powder_wrought_iron.png",
@@ -11927,6 +13871,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Damascus Steel Ingot",
+      "displayName": "Double Damascus Steel Ingot",
+      "icon": "assets/item/ores/ingot_double_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Damascus Steel Ingot",
+      "displayName": "Hot Damascus Steel Ingot",
+      "icon": "assets/item/ores/ingot_hot_damascus_steel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Damascus Steel Powder",
@@ -12033,6 +13993,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Orichalcum Ingot",
+      "displayName": "Double Orichalcum Ingot",
+      "icon": "assets/item/ores/ingot_double_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Orichalcum Ingot",
+      "displayName": "Hot Orichalcum Ingot",
+      "icon": "assets/item/ores/ingot_hot_orichalcum.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Orichalcum Powder",
       "displayName": "Orichalcum Powder",
       "icon": "assets/item/ores/powder_orichalcum.png",
@@ -12135,6 +14111,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Praseodymium Ingot",
+      "displayName": "Double Praseodymium Ingot",
+      "icon": "assets/item/ores/ingot_double_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Praseodymium Ingot",
+      "displayName": "Hot Praseodymium Ingot",
+      "icon": "assets/item/ores/ingot_hot_praseodymium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Praseodymium Powder",
@@ -12241,6 +14233,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Promethium Ingot",
+      "displayName": "Double Promethium Ingot",
+      "icon": "assets/item/ores/ingot_double_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Promethium Ingot",
+      "displayName": "Hot Promethium Ingot",
+      "icon": "assets/item/ores/ingot_hot_promethium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Promethium Powder",
       "displayName": "Promethium Powder",
       "icon": "assets/item/ores/powder_promethium.png",
@@ -12343,6 +14351,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Europium Ingot",
+      "displayName": "Double Europium Ingot",
+      "icon": "assets/item/ores/ingot_double_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Europium Ingot",
+      "displayName": "Hot Europium Ingot",
+      "icon": "assets/item/ores/ingot_hot_europium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Europium Powder",
@@ -12449,6 +14473,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Terbium Ingot",
+      "displayName": "Double Terbium Ingot",
+      "icon": "assets/item/ores/ingot_double_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Terbium Ingot",
+      "displayName": "Hot Terbium Ingot",
+      "icon": "assets/item/ores/ingot_hot_terbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Terbium Powder",
       "displayName": "Terbium Powder",
       "icon": "assets/item/ores/powder_terbium.png",
@@ -12551,6 +14591,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Dysprosium Ingot",
+      "displayName": "Double Dysprosium Ingot",
+      "icon": "assets/item/ores/ingot_double_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Dysprosium Ingot",
+      "displayName": "Hot Dysprosium Ingot",
+      "icon": "assets/item/ores/ingot_hot_dysprosium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Dysprosium Powder",
@@ -12657,6 +14713,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Holmium Ingot",
+      "displayName": "Double Holmium Ingot",
+      "icon": "assets/item/ores/ingot_double_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Holmium Ingot",
+      "displayName": "Hot Holmium Ingot",
+      "icon": "assets/item/ores/ingot_hot_holmium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Holmium Powder",
       "displayName": "Holmium Powder",
       "icon": "assets/item/ores/powder_holmium.png",
@@ -12759,6 +14831,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Erbium Ingot",
+      "displayName": "Double Erbium Ingot",
+      "icon": "assets/item/ores/ingot_double_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Erbium Ingot",
+      "displayName": "Hot Erbium Ingot",
+      "icon": "assets/item/ores/ingot_hot_erbium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Erbium Powder",
@@ -12865,6 +14953,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Thulium Ingot",
+      "displayName": "Double Thulium Ingot",
+      "icon": "assets/item/ores/ingot_double_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Thulium Ingot",
+      "displayName": "Hot Thulium Ingot",
+      "icon": "assets/item/ores/ingot_hot_thulium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Thulium Powder",
       "displayName": "Thulium Powder",
       "icon": "assets/item/ores/powder_thulium.png",
@@ -12967,6 +15071,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Protactinium Ingot",
+      "displayName": "Double Protactinium Ingot",
+      "icon": "assets/item/ores/ingot_double_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Protactinium Ingot",
+      "displayName": "Hot Protactinium Ingot",
+      "icon": "assets/item/ores/ingot_hot_protactinium.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Protactinium Powder",
@@ -13073,6 +15193,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Diamond Ingot",
+      "displayName": "Double Diamond Ingot",
+      "icon": "assets/item/ores/ingot_double_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Diamond Ingot",
+      "displayName": "Hot Diamond Ingot",
+      "icon": "assets/item/ores/ingot_hot_diamond.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Diamond Powder",
       "displayName": "Diamond Powder",
       "icon": "assets/item/ores/powder_diamond.png",
@@ -13175,6 +15311,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Lapis Ingot",
+      "displayName": "Double Lapis Ingot",
+      "icon": "assets/item/ores/ingot_double_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Lapis Ingot",
+      "displayName": "Hot Lapis Ingot",
+      "icon": "assets/item/ores/ingot_hot_lapis.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Lapis Powder",
@@ -13281,6 +15433,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Emerald Ingot",
+      "displayName": "Double Emerald Ingot",
+      "icon": "assets/item/ores/ingot_double_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Emerald Ingot",
+      "displayName": "Hot Emerald Ingot",
+      "icon": "assets/item/ores/ingot_hot_emerald.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Emerald Powder",
       "displayName": "Emerald Powder",
       "icon": "assets/item/ores/powder_emerald.png",
@@ -13383,6 +15551,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Obsidian Ingot",
+      "displayName": "Double Obsidian Ingot",
+      "icon": "assets/item/ores/ingot_double_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Obsidian Ingot",
+      "displayName": "Hot Obsidian Ingot",
+      "icon": "assets/item/ores/ingot_hot_obsidian.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Obsidian Powder",
@@ -13489,6 +15673,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Amethyst Ingot",
+      "displayName": "Double Amethyst Ingot",
+      "icon": "assets/item/ores/ingot_double_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Amethyst Ingot",
+      "displayName": "Hot Amethyst Ingot",
+      "icon": "assets/item/ores/ingot_hot_amethyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Amethyst Powder",
       "displayName": "Amethyst Powder",
       "icon": "assets/item/ores/powder_amethyst.png",
@@ -13593,6 +15793,22 @@
       "tags": "ore,ingot"
     },
     {
+      "name": "Double Quartz Ingot",
+      "displayName": "Double Quartz Ingot",
+      "icon": "assets/item/ores/ingot_double_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Quartz Ingot",
+      "displayName": "Hot Quartz Ingot",
+      "icon": "assets/item/ores/ingot_hot_quartz.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
+    },
+    {
       "name": "Quartz Powder",
       "displayName": "Quartz Powder",
       "icon": "assets/item/ores/powder_quartz.png",
@@ -13695,6 +15911,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "ore,ingot"
+    },
+    {
+      "name": "Double Redstone Ingot",
+      "displayName": "Double Redstone Ingot",
+      "icon": "assets/item/ores/ingot_double_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_double"
+    },
+    {
+      "name": "Hot Redstone Ingot",
+      "displayName": "Hot Redstone Ingot",
+      "icon": "assets/item/ores/ingot_hot_redstone.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ore,ingot_hot"
     },
     {
       "name": "Redstone Powder",

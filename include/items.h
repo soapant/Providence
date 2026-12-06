@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define MAX_ITEM_TYPES 4096
+#define MAX_ITEM_TYPES 16384
 
 #define ITEM_USE_LEFT 0
 #define ITEM_USE_RIGHT 1

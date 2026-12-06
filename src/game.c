@@ -127,6 +127,7 @@ void Game_Init(GameState *game) {
   Cable_RegisterMaterials("core/material_data.csv");
   Block_InitRegistry();
   Item_LoadManifest("assets/ores.json");
+  Item_LoadManifest("assets/misc.json");
   Item_LoadManifest("assets/items.json");
   Item_InitRegistry();
   void FluidContainer_AttachHandlers(void);
