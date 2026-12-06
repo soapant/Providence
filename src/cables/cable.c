@@ -1,4 +1,6 @@
 #include "cable.h"
+#include "capability.h"
+#include "world.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -54,6 +56,52 @@ static void CableFormatNumber(uint64_t value, char *out, size_t outSize) {
   out[oi] = '\0';
 }
 
+static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t tickTime) {
+  (void)id; (void)tickTime;
+  EnergyCapability self = {0};
+  if (!World_GetEnergyCapability(world, x, y, z, &self)) return;
+  uint64_t a=0,c=0,mr=0,me=0;
+  if (!World_BlockStateGetEnergyEx(world,x,y,z,0,&a,&c,&mr,&me)) return;
+  uint64_t limit = mr < me ? mr : me;
+  static const int dx[6] = {-1, 1, 0, 0, 0, 0};
+  static const int dy[6] = {0, 0, -1, 1, 0, 0};
+  static const int dz[6] = {0, 0, 0, 0, -1, 1};
+  static const BlockDir sideToN[6] = {BLOCK_DIR_NEG_X, BLOCK_DIR_POS_X, BLOCK_DIR_NEG_Y, BLOCK_DIR_POS_Y, BLOCK_DIR_NEG_Z, BLOCK_DIR_POS_Z};
+  static const BlockDir sideFromN[6] = {BLOCK_DIR_POS_X, BLOCK_DIR_NEG_X, BLOCK_DIR_POS_Y, BLOCK_DIR_NEG_Y, BLOCK_DIR_POS_Z, BLOCK_DIR_NEG_Z};
+  for (int i = 0; i < 6; i++) {
+    int nx=x+dx[i], ny=y+dy[i], nz=z+dz[i];
+    if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) continue;
+    BlockId nid = (BlockId)World_GetBlock(world, nx, ny, nz);
+    if (nid == BLOCK_AIR) continue;
+    EnergyCapability nb = {0};
+    if (!World_GetEnergyCapabilityOnSide(world, nx, ny, nz, sideFromN[i], &nb)) continue;
+    if (limit > 0) {
+      uint64_t moved = EnergyCap_TransferOnSide(&nb, 0, &self, 0, limit, sideFromN[i], sideToN[i]);
+      if (moved > 0) { a += moved; if (limit > moved) limit -= moved; else limit = 0; }
+      if (a > 0 && limit > 0) {
+        uint64_t pushed = EnergyCap_TransferOnSide(&self, 0, &nb, 0, limit < a ? limit : a, sideToN[i], sideFromN[i]);
+        if (pushed > 0) { a -= pushed; if (limit > pushed) limit -= pushed; else limit = 0; }
+      }
+    }
+    if (Block_GetShape(nid) == BLOCK_SHAPE_CABLE) {
+      uint64_t na=0,nc2=0,nmr=0,nme=0;
+      if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&na,&nc2,&nmr,&nme)) {
+        uint64_t nr = nmr < nme ? nmr : nme;
+        uint64_t rate = mr < me ? mr : me;
+        if (nr < rate) rate = nr;
+        if (a > na && rate > 0) {
+          uint64_t delta = (a - na) / 2;
+          if (delta > rate) delta = rate;
+          if (delta > 0) {
+            uint64_t moved = EnergyCap_TransferOnSide(&self,0,&nb,0,delta,sideToN[i],sideFromN[i]);
+            if (moved > 0) a -= moved;
+          }
+        }
+      }
+    }
+  }
+}
+
 bool Cable_Register(CableDef def) {
   if (def.name == NULL || def.endTex == NULL || def.sideTex == NULL)
     return false;
@@ -87,9 +135,18 @@ bool Cable_Register(CableDef def) {
   _b.cableAmps = stored.amps;
   _b.cableMaxTier = (uint8_t)stored.maxTier;
   _b.cableThickness = stored.amps > 0 ? Cable_ThicknessForAmps(stored.amps) : 0.0f;
+  uint64_t cableRate = (uint64_t)stored.amps * (uint64_t)VoltageTier_EuPerTick(stored.maxTier) / 2;
   _b.energyPortCount = 1;
   _b.energyPorts[0].storage = 0;
-  _b.energyPorts[0].capacity = (uint64_t)stored.amps * (uint64_t)VoltageTier_EuPerTick(stored.maxTier) / 2;
+  _b.energyPorts[0].capacity = cableRate;
+  _b.energyPorts[0].maxReceive = cableRate;
+  _b.energyPorts[0].maxExtract = cableRate;
+  _b.energyPorts[0].canReceive = true;
+  _b.energyPorts[0].canExtract = true;
+  _b.energyPorts[0].sides = BLOCK_SIDE_ALL;
+  _b.tick = CableTick;
+  _b.tickInterval = 1;
+  _b.tickOnPlace = true;
   BlockId bid = Block_Register(_b);
 
   if (bid != BLOCK_AIR) {
