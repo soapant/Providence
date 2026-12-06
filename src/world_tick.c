@@ -266,7 +266,9 @@ void TickRemoveChunkLocked(World *world, int cx, int cz) {
   int w = 0;
   for (int i = 0; i < world->tickCount; i++) {
     ScheduledTick t = world->ticks[i];
-    if (ChunkCoord(t.x) == cx && ChunkCoord(t.z) == cz)
+    if (ChunkCoord(t.x) == cx && ChunkCoord(t.z) == cz &&
+        !World_DetachedStateExistsLocked(world, t.x, t.y, t.z,
+                                         (BlockId)t.type))
       continue;
     world->ticks[w++] = t;
   }
@@ -419,8 +421,10 @@ void World_Tick(World *world) {
 
     WORLD_LOCK(world);
     Chunk *c = ChunkMap_Find(world, cx, cz);
-    bool ok = c != NULL && c->state != CHUNK_QUEUED &&
-              c->blocks[lx][ly][lz] == t.type;
+    bool ok = (c != NULL && c->state != CHUNK_QUEUED &&
+               c->blocks[lx][ly][lz] == t.type) ||
+              World_DetachedStateExistsLocked(world, t.x, t.y, t.z,
+                                              (BlockId)t.type);
     BlockTickFn fn = NULL;
     BlockTickDefFn fnDef = NULL;
     void *fnDefData = NULL;
@@ -443,8 +447,10 @@ void World_Tick(World *world) {
     if (interval > 0) {
       WORLD_LOCK(world);
       Chunk *c2 = ChunkMap_Find(world, cx, cz);
-      bool still = c2 != NULL && c2->state != CHUNK_QUEUED &&
-                   c2->blocks[lx][ly][lz] == t.type;
+      bool still = (c2 != NULL && c2->state != CHUNK_QUEUED &&
+                    c2->blocks[lx][ly][lz] == t.type) ||
+                   World_DetachedStateExistsLocked(world, t.x, t.y, t.z,
+                                                    (BlockId)t.type);
       WORLD_UNLOCK(world);
       if (still)
         World_ScheduleTickFor(world, t.x, t.y, t.z, (BlockId)t.type, interval);

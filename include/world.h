@@ -144,6 +144,17 @@ typedef struct DetachedChunk {
   int cap;
 } DetachedChunk;
 
+typedef struct SaveStateRef {
+  int32_t x, y, z;
+  BlockId id;
+  BlockState *state;
+} SaveStateRef;
+
+typedef struct SaveAuxRef {
+  int32_t x, y, z;
+  uint16_t aux;
+} SaveAuxRef;
+
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
 
@@ -194,6 +205,10 @@ typedef struct World {
   DetachedChunk *detachedChunks;
   int detachedChunkCount;
   int detachedChunkCap;
+  SaveStateRef *saveStates;
+  int saveStateCount;
+  SaveAuxRef *saveAuxRefs;
+  int saveAuxCount;
 } World;
 
 void World_Init(World *world);

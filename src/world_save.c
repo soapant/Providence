@@ -1,4 +1,5 @@
 #include "world_internal.h"
+#include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
 #define SAVE_VERSION 11
@@ -61,6 +62,65 @@ static void DetachedStatePos(const DetachedChunk *dc,
   *z = dc->cz * CHUNK_SIZE + lz;
 }
 
+static void World_CollectSaveRefs(World *world) {
+  arrsetlen(world->saveStates, 0);
+  arrsetlen(world->saveAuxRefs, 0);
+  size_t perChunk = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+  for (int i = 0; i < world->capacity; i++) {
+    Chunk *c = world->table[i];
+    if (c == NULL)
+      continue;
+    if (c->states != NULL) {
+      for (size_t k = 0; k < perChunk; k++) {
+        BlockState *st = c->states[k];
+        if (st == NULL)
+          continue;
+        int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
+        int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
+        int lz = (int)(k % CHUNK_SIZE);
+        SaveStateRef ref = {c->chunkX * CHUNK_SIZE + lx,
+                            ly + WORLD_HEIGHT_BASE,
+                            c->chunkZ * CHUNK_SIZE + lz, c->blocks[lx][ly][lz],
+                            st};
+        arrpush(world->saveStates, ref);
+      }
+    }
+    if (c->aux != NULL) {
+      for (size_t k = 0; k < perChunk; k++) {
+        uint16_t aux = c->aux[k];
+        if (aux == 0)
+          continue;
+        int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
+        int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
+        int lz = (int)(k % CHUNK_SIZE);
+        SaveAuxRef ref = {c->chunkX * CHUNK_SIZE + lx,
+                          ly + WORLD_HEIGHT_BASE,
+                          c->chunkZ * CHUNK_SIZE + lz, aux};
+        arrpush(world->saveAuxRefs, ref);
+      }
+    }
+  }
+  for (int d = 0; d < world->detachedChunkCount; d++) {
+    DetachedChunk *dc = &world->detachedChunks[d];
+    for (int e = 0; e < dc->count; e++) {
+      DetachedBlockState *de = &dc->entries[e];
+      int32_t x = 0, y = 0, z = 0;
+      DetachedStatePos(dc, de, &x, &y, &z);
+      SaveStateRef ref = {x, y, z, de->id, de->state};
+      arrpush(world->saveStates, ref);
+    }
+  }
+  world->saveStateCount = (int)arrlen(world->saveStates);
+  world->saveAuxCount = (int)arrlen(world->saveAuxRefs);
+}
+
+static void World_FreeSaveRefs(World *world) {
+  arrfree(world->saveStates);
+  arrfree(world->saveAuxRefs);
+  world->saveStateCount = 0;
+  world->saveAuxCount = 0;
+}
+
 static SaveCursor SaveCursor_Init(const unsigned char *data, uint32_t len) {
   SaveCursor c = {0}; c.p = data; c.end = data ? data + len : NULL; c.ok = (data != NULL || len == 0); return c;
 }
@@ -99,42 +159,16 @@ static bool SaveWriteBlockFluids(World *world, uint32_t *type, uint32_t *len, un
   *type = SAVE_SECTION_BLOCK_FLUIDS; *len = 0; *data = NULL;
   SaveBuf b; SaveBuf_Init(&b);
   uint32_t fluidStateCount = 0;
-  size_t perChunk = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
-  for (int i = 0; i < world->capacity; i++) {
-    Chunk *c = world->table[i];
-    if (!c || !c->states) continue;
-    for (size_t k = 0; k < perChunk; k++) if (c->states[k] && c->states[k]->fluidCount > 0) fluidStateCount++;
-  }
-  for (int d = 0; d < world->detachedChunkCount; d++) {
-    DetachedChunk *dc = &world->detachedChunks[d];
-    for (int e = 0; e < dc->count; e++)
-      if (dc->entries[e].state->fluidCount > 0) fluidStateCount++;
-  }
+  for (int i = 0; i < world->saveStateCount; i++)
+    if (world->saveStates[i].state->fluidCount > 0)
+      fluidStateCount++;
   if (fluidStateCount == 0) return true;
   SaveBuf_U32(&b, fluidStateCount);
-  for (int i = 0; i < world->capacity && b.ok; i++) {
-    Chunk *c = world->table[i];
-    if (!c || !c->states) continue;
-    for (size_t k = 0; k < perChunk && b.ok; k++) {
-      BlockState *st = c->states[k];
-      if (!st || st->fluidCount <= 0) continue;
-      int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
-      int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
-      int lz = (int)(k % CHUNK_SIZE);
-      SaveBuf_WriteFluidState(&b, (int32_t)(c->chunkX * CHUNK_SIZE + lx),
-                              (int32_t)(ly + WORLD_HEIGHT_BASE),
-                              (int32_t)(c->chunkZ * CHUNK_SIZE + lz), st);
-    }
-  }
-  for (int d = 0; d < world->detachedChunkCount && b.ok; d++) {
-    DetachedChunk *dc = &world->detachedChunks[d];
-    for (int e = 0; e < dc->count && b.ok; e++) {
-      DetachedBlockState *de = &dc->entries[e];
-      if (de->state->fluidCount <= 0) continue;
-      int32_t x = 0, y = 0, z = 0;
-      DetachedStatePos(dc, de, &x, &y, &z);
-      SaveBuf_WriteFluidState(&b, x, y, z, de->state);
-    }
+  for (int i = 0; i < world->saveStateCount && b.ok; i++) {
+    SaveStateRef *ref = &world->saveStates[i];
+    if (ref->state->fluidCount <= 0)
+      continue;
+    SaveBuf_WriteFluidState(&b, ref->x, ref->y, ref->z, ref->state);
   }
   if (!b.ok) { SaveBuf_Free(&b); return false; }
   *data = b.data; *len = (uint32_t)b.len; return true;
@@ -192,40 +226,16 @@ static bool SaveWriteBlockEnergy(World *world, uint32_t *type, uint32_t *len, un
   *type = SAVE_SECTION_BLOCK_ENERGY; *len = 0; *data = NULL;
   SaveBuf b; SaveBuf_Init(&b);
   uint32_t esc = 0;
-  size_t perChunk = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
-  for (int i = 0; i < world->capacity; i++) {
-    Chunk *c = world->table[i]; if (!c || !c->states) continue;
-    for (size_t k = 0; k < perChunk; k++) if (c->states[k] && c->states[k]->energyCount > 0) esc++;
-  }
-  for (int d = 0; d < world->detachedChunkCount; d++) {
-    DetachedChunk *dc = &world->detachedChunks[d];
-    for (int e = 0; e < dc->count; e++)
-      if (dc->entries[e].state->energyCount > 0) esc++;
-  }
+  for (int i = 0; i < world->saveStateCount; i++)
+    if (world->saveStates[i].state->energyCount > 0)
+      esc++;
   if (esc == 0) return true;
   SaveBuf_U32(&b, esc);
-  for (int i = 0; i < world->capacity && b.ok; i++) {
-    Chunk *c = world->table[i]; if (!c || !c->states) continue;
-    for (size_t k = 0; k < perChunk && b.ok; k++) {
-      BlockState *st = c->states[k];
-      if (!st || st->energyCount <= 0) continue;
-      int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
-      int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
-      int lz = (int)(k % CHUNK_SIZE);
-      SaveBuf_WriteEnergyState(&b, (int32_t)(c->chunkX * CHUNK_SIZE + lx),
-                               (int32_t)(ly + WORLD_HEIGHT_BASE),
-                               (int32_t)(c->chunkZ * CHUNK_SIZE + lz), st);
-    }
-  }
-  for (int d = 0; d < world->detachedChunkCount && b.ok; d++) {
-    DetachedChunk *dc = &world->detachedChunks[d];
-    for (int e = 0; e < dc->count && b.ok; e++) {
-      DetachedBlockState *de = &dc->entries[e];
-      if (de->state->energyCount <= 0) continue;
-      int32_t x = 0, y = 0, z = 0;
-      DetachedStatePos(dc, de, &x, &y, &z);
-      SaveBuf_WriteEnergyState(&b, x, y, z, de->state);
-    }
+  for (int i = 0; i < world->saveStateCount && b.ok; i++) {
+    SaveStateRef *ref = &world->saveStates[i];
+    if (ref->state->energyCount <= 0)
+      continue;
+    SaveBuf_WriteEnergyState(&b, ref->x, ref->y, ref->z, ref->state);
   }
   if (!b.ok) { SaveBuf_Free(&b); return false; }
   *data = b.data; *len = (uint32_t)b.len; return true;
@@ -545,74 +555,24 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   ok = ok && WriteStack(f, cursor != NULL ? cursor : &emptyCursor);
   ok = ok && fwrite(&hs, 4, 1, f) == 1;
 
-  uint32_t stateCount = 0;
-  size_t perChunk = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
-  for (int i = 0; ok && i < world->capacity; i++) {
-    Chunk *c = world->table[i];
-    if (c == NULL || c->states == NULL)
-      continue;
-    for (size_t k = 0; k < perChunk; k++)
-      if (c->states[k] != NULL)
-        stateCount++;
-  }
-  for (int d = 0; d < world->detachedChunkCount; d++)
-    stateCount += (uint32_t)world->detachedChunks[d].count;
+  World_CollectSaveRefs(world);
+  uint32_t stateCount = (uint32_t)world->saveStateCount;
   ok = ok && fwrite(&stateCount, 4, 1, f) == 1;
 
-  for (int i = 0; ok && i < world->capacity; i++) {
-    Chunk *c = world->table[i];
-    if (c == NULL || c->states == NULL)
-      continue;
-    for (size_t k = 0; ok && k < perChunk; k++) {
-      BlockState *st = c->states[k];
-      if (st == NULL)
-        continue;
-      int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
-      int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
-      int lz = (int)(k % CHUNK_SIZE);
-      ok = SaveWriteStateRecord(f, world, c->chunkX * CHUNK_SIZE + lx,
-                                ly + WORLD_HEIGHT_BASE,
-                                c->chunkZ * CHUNK_SIZE + lz,
-                                c->blocks[lx][ly][lz], st);
-    }
-  }
-  for (int d = 0; ok && d < world->detachedChunkCount; d++) {
-    DetachedChunk *dc = &world->detachedChunks[d];
-    for (int e = 0; ok && e < dc->count; e++) {
-      DetachedBlockState *de = &dc->entries[e];
-      int32_t x = 0, y = 0, z = 0;
-      DetachedStatePos(dc, de, &x, &y, &z);
-      ok = SaveWriteStateRecord(f, world, x, y, z, de->id, de->state);
-    }
+  for (int i = 0; ok && i < world->saveStateCount; i++) {
+    SaveStateRef *ref = &world->saveStates[i];
+    ok = SaveWriteStateRecord(f, world, ref->x, ref->y, ref->z, ref->id,
+                             ref->state);
   }
 
-  uint32_t auxCount = 0;
-  for (int i = 0; ok && i < world->capacity; i++) {
-    Chunk *c = world->table[i];
-    if (c == NULL || c->aux == NULL)
-      continue;
-    for (size_t k = 0; k < perChunk; k++)
-      if (c->aux[k] != 0)
-        auxCount++;
-  }
+  uint32_t auxCount = (uint32_t)world->saveAuxCount;
   ok = ok && fwrite(&auxCount, 4, 1, f) == 1;
-  for (int i = 0; ok && i < world->capacity; i++) {
-    Chunk *c = world->table[i];
-    if (c == NULL || c->aux == NULL)
-      continue;
-    for (size_t k = 0; ok && k < perChunk; k++) {
-      uint16_t aux = c->aux[k];
-      if (aux == 0)
-        continue;
-      int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
-      int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
-      int lz = (int)(k % CHUNK_SIZE);
-      int32_t x = c->chunkX * CHUNK_SIZE + lx;
-      int32_t y = ly + WORLD_HEIGHT_BASE;
-      int32_t z = c->chunkZ * CHUNK_SIZE + lz;
-      ok = ok && fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
-           fwrite(&z, 4, 1, f) == 1 && fwrite(&aux, 2, 1, f) == 1;
-    }
+  for (int i = 0; ok && i < world->saveAuxCount; i++) {
+    SaveAuxRef *ref = &world->saveAuxRefs[i];
+    int32_t x = ref->x, y = ref->y, z = ref->z;
+    uint16_t aux = ref->aux;
+    ok = ok && fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
+         fwrite(&z, 4, 1, f) == 1 && fwrite(&aux, 2, 1, f) == 1;
   }
   uint32_t sectionCount = 0;
   unsigned char *sectionData[MAX_SAVE_SECTIONS] = {0};
@@ -634,6 +594,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
     ok = ok && fwrite(&sectionTypes[si],4,1,f)==1 && fwrite(&sectionLens[si],4,1,f)==1 && fwrite(sectionData[si],1,sectionLens[si],f)==sectionLens[si];
   }
   for (uint32_t si=0; si<sectionCount; si++) free(sectionData[si]);
+  World_FreeSaveRefs(world);
 
   fclose(f);
   WORLD_UNLOCK(world);

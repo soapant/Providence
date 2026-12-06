@@ -949,6 +949,33 @@ static DetachedChunk *DetachedChunk_GetOrCreate(World *world, int cx, int cz) {
   return dc;
 }
 
+BlockState *World_FindDetachedStateLocked(World *world, int x, int y, int z,
+                                          BlockId *outId) {
+  if (world == NULL || y < WORLD_HEIGHT_BASE ||
+      y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+    return NULL;
+  DetachedChunk *dc = DetachedChunk_Find(world, ChunkCoord(x), ChunkCoord(z));
+  if (dc == NULL)
+    return NULL;
+  int32_t idx = (int32_t)BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE,
+                                         LocalCoord(z));
+  for (int e = 0; e < dc->count; e++) {
+    if (dc->entries[e].index == idx) {
+      if (outId != NULL)
+        *outId = dc->entries[e].id;
+      return dc->entries[e].state;
+    }
+  }
+  return NULL;
+}
+
+bool World_DetachedStateExistsLocked(World *world, int x, int y, int z,
+                                     BlockId id) {
+  BlockId did = BLOCK_AIR;
+  BlockState *st = World_FindDetachedStateLocked(world, x, y, z, &did);
+  return st != NULL && did == id;
+}
+
 void World_DetachChunkStatesLocked(World *world, Chunk *chunk) {
   if (world == NULL || chunk == NULL || chunk->states == NULL)
     return;

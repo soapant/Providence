@@ -275,11 +275,11 @@ static void PruneFarChunksLocked(World *world, int pcx, int pcz) {
       continue;
     int idx = ChunkMap_FindIndex(world, c->chunkX, c->chunkZ);
     ChunkMap_RemoveAt(world, idx);
+    World_DetachChunkStatesLocked(world, c);
     TickRemoveChunkLocked(world, c->chunkX, c->chunkZ);
     if (c->state == CHUNK_LOADED && c->model.meshes != NULL) {
       UnloadModel(c->model);
     }
-    World_DetachChunkStatesLocked(world, c);
     free(c->tickables);
     free(c->tint);
     free(c->aux);

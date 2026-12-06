@@ -48,6 +48,12 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
     live = c->states[BlockStateIndex(lx, ly, lz)];
     blockBefore = c->blocks[lx][ly][lz];
   }
+  if (live == NULL) {
+    BlockId detachedId = BLOCK_AIR;
+    live = World_FindDetachedStateLocked(w, x, y, z, &detachedId);
+    if (live != NULL)
+      blockBefore = detachedId;
+  }
   bool ok = live != NULL && BlockState_CopyInto(&snapshot, live);
   WORLD_UNLOCK(w);
   if (!ok) {
@@ -64,13 +70,22 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
 
   WORLD_LOCK(w);
   c = ChunkMap_Find(w, ChunkCoord(x), ChunkCoord(z));
+  bool wrote = false;
   if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
     int lx = LocalCoord(x), ly = y - WORLD_HEIGHT_BASE, lz = LocalCoord(z);
     if (c->blocks[lx][ly][lz] == blockBefore) {
       BlockState *st = c->states[BlockStateIndex(lx, ly, lz)];
-      if (st != NULL)
+      if (st != NULL) {
         BlockState_CopyInto(st, &snapshot);
+        wrote = true;
+      }
     }
+  }
+  if (!wrote) {
+    BlockId detachedId = BLOCK_AIR;
+    BlockState *dst = World_FindDetachedStateLocked(w, x, y, z, &detachedId);
+    if (dst != NULL && detachedId == blockBefore)
+      BlockState_CopyInto(dst, &snapshot);
   }
   WORLD_UNLOCK(w);
   free(snapshot.slots);

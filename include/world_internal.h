@@ -80,6 +80,10 @@ void World_EnsureChunkRuntimeStateLocked(Chunk *c);
 void World_DetachChunkStatesLocked(World *world, Chunk *chunk);
 void World_ReattachChunkStatesLocked(World *world, Chunk *chunk);
 void World_DetachedStatesFreeLocked(World *world);
+BlockState *World_FindDetachedStateLocked(World *world, int x, int y, int z,
+                                          BlockId *outId);
+bool World_DetachedStateExistsLocked(World *world, int x, int y, int z,
+                                     BlockId id);
 int BlockAtRel(const Chunk *nb[3][3], int rx, int iy, int rz);
 void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
               unsigned char *colors, int *vertCount, Vector3 bl, Vector3 br,

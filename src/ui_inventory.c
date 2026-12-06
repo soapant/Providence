@@ -134,6 +134,70 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
   UpdateCraftingOutput(screen, game);
 }
 
+static ItemStack *cachedItemList;
+static unsigned char *cachedItemKind;
+static int cachedItemCount;
+static int cachedItemCap;
+static char cachedItemSearch[64];
+static bool cachedItemValid;
+
+static void RebuildItemListCache(const char *search) {
+  int needed = Item_Count() + Fluid_Count();
+  if (needed > cachedItemCap) {
+    free(cachedItemList);
+    free(cachedItemKind);
+    cachedItemList = malloc(sizeof(ItemStack) * (size_t)(needed > 0 ? needed : 1));
+    cachedItemKind = malloc(sizeof(unsigned char) * (size_t)(needed > 0 ? needed : 1));
+    cachedItemCap = needed;
+    cachedItemValid = false;
+  }
+  if (cachedItemValid && strcmp(cachedItemSearch, search) == 0)
+    return;
+  char needle[64];
+  int slen = 0;
+  for (const char *p = search; *p && slen < (int)sizeof(needle) - 1; p++)
+    needle[slen++] = (char)tolower((unsigned char)*p);
+  needle[slen] = 0;
+  cachedItemCount = 0;
+  int n = Item_Count();
+  for (int i = 1; i < n; i++) {
+    Item *it = Item_Get((ItemId)i);
+    if (it->type == ITEM_TYPE_NONE || it->name == NULL || it->name[0] == 0)
+      continue;
+    if (needle[0]) {
+      char hay[64];
+      int hl = 0;
+      for (const char *p = it->name; *p && hl < (int)sizeof(hay) - 1; p++)
+        hay[hl++] = (char)tolower((unsigned char)*p);
+      hay[hl] = 0;
+      if (strstr(hay, needle) == NULL)
+        continue;
+    }
+    cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_ITEM;
+    cachedItemList[cachedItemCount++] = (ItemStack){(ItemId)i, 1};
+  }
+  int fn = Fluid_Count();
+  for (int i = 1; i < fn; i++) {
+    Fluid *fl = Fluid_Get((FluidId)i);
+    if (fl == NULL || fl->name == NULL || fl->name[0] == 0)
+      continue;
+    if (needle[0]) {
+      char hay[64];
+      int hl = 0;
+      for (const char *p = fl->name; *p && hl < (int)sizeof(hay) - 1; p++)
+        hay[hl++] = (char)tolower((unsigned char)*p);
+      hay[hl] = 0;
+      if (strstr(hay, needle) == NULL)
+        continue;
+    }
+    cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_FLUID;
+    cachedItemList[cachedItemCount++] = (ItemStack){(ItemId)i, 1};
+  }
+  strncpy(cachedItemSearch, search, sizeof(cachedItemSearch) - 1);
+  cachedItemSearch[sizeof(cachedItemSearch) - 1] = 0;
+  cachedItemValid = true;
+}
+
 static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
   int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
@@ -150,56 +214,12 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
       (Rectangle){(float)(x + pad),
                   (float)(y + gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad),
                   (float)(width - 2 * pad), 22.0f};
-  char needle[64];
-  int slen = 0;
-  for (const char *p = screen->search; *p && slen < (int)sizeof(needle) - 1;
-       p++)
-    needle[slen++] = (char)tolower((unsigned char)*p);
-  needle[slen] = 0;
-  if (screen->itemList == NULL)
-    screen->itemList = malloc(sizeof(ItemStack) * ITEM_LIST_MAX);
-  if (screen->itemListKind == NULL)
-    screen->itemListKind = malloc(sizeof(unsigned char) * ITEM_LIST_MAX);
-  bool hasList = screen->itemList != NULL && screen->itemListKind != NULL;
-  screen->itemListCount = 0;
-  int n = Item_Count();
-  for (int i = 1; hasList && i < n; i++) {
-    Item *it = Item_Get((ItemId)i);
-    if (it->type == ITEM_TYPE_NONE || it->name == NULL || it->name[0] == 0)
-      continue;
-    if (needle[0]) {
-      char hay[64];
-      int hl = 0;
-      for (const char *p = it->name; *p && hl < (int)sizeof(hay) - 1; p++)
-        hay[hl++] = (char)tolower((unsigned char)*p);
-      hay[hl] = 0;
-      if (strstr(hay, needle) == NULL)
-        continue;
-    }
-    if (screen->itemListCount >= ITEM_LIST_MAX)
-      break;
-    screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_ITEM;
-    screen->itemList[screen->itemListCount++] = (ItemStack){(ItemId)i, 1};
-  }
-  int fn = Fluid_Count();
-  for (int i = 1; hasList && i < fn; i++) {
-    Fluid *fl = Fluid_Get((FluidId)i);
-    if (fl == NULL || fl->name == NULL || fl->name[0] == 0)
-      continue;
-    if (needle[0]) {
-      char hay[64];
-      int hl = 0;
-      for (const char *p = fl->name; *p && hl < (int)sizeof(hay) - 1; p++)
-        hay[hl++] = (char)tolower((unsigned char)*p);
-      hay[hl] = 0;
-      if (strstr(hay, needle) == NULL)
-        continue;
-    }
-    if (screen->itemListCount >= ITEM_LIST_MAX)
-      break;
-    screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_FLUID;
-    screen->itemList[screen->itemListCount++] = (ItemStack){(ItemId)i, 1};
-  }
+  RebuildItemListCache(game->guiSearch);
+  screen->itemList = cachedItemList;
+  screen->itemListKind = cachedItemKind;
+  screen->itemListBorrowed = true;
+  screen->itemListCap = cachedItemCap;
+  screen->itemListCount = cachedItemList != NULL ? cachedItemCount : 0;
   int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
   int maxPage = screen->itemListCount > 0 ? (screen->itemListCount - 1) / visible : 0;
   int page = screen->itemListScroll;

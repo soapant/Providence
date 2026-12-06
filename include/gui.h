@@ -38,7 +38,6 @@ Color Ui_Tint(bool highlighted);
 
 #define ITEM_LIST_COLS 9
 #define ITEM_LIST_ROWS 15
-#define ITEM_LIST_MAX 4096 * 4
 #define ITEM_LIST_ENTRY_ITEM 0
 #define ITEM_LIST_ENTRY_FLUID 1
 
@@ -81,6 +80,8 @@ struct GuiScreen {
   Rectangle searchRect;
   ItemStack *itemList;
   unsigned char *itemListKind;
+  bool itemListBorrowed;
+  int itemListCap;
   int itemListCount;
   int itemListScroll;
   bool showItemList;

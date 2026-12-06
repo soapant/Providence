@@ -177,11 +177,15 @@ void GuiScreen_Clear(GuiScreen *screen) { screen->slotCount = 0; }
 
 void GuiScreen_Free(GuiScreen *screen) {
   free(screen->slots);
-  free(screen->itemList);
-  free(screen->itemListKind);
+  if (!screen->itemListBorrowed) {
+    free(screen->itemList);
+    free(screen->itemListKind);
+  }
   screen->slots = NULL;
   screen->itemList = NULL;
   screen->itemListKind = NULL;
+  screen->itemListBorrowed = false;
+  screen->itemListCap = 0;
   screen->slotCount = 0;
   screen->slotCap = 0;
 }
