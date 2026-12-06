@@ -42,6 +42,8 @@ bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z, Blo
 bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, EnergyCapability *out);
 bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank, BlockDir side);
 bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, BlockDir side);
+bool EnergyCap_StorageCanReceive(const EnergyCapability *cap, int storage);
+bool EnergyCap_StorageCanExtract(const EnergyCapability *cap, int storage);
 
 int FluidCap_TankCount(const FluidCapability *cap);
 bool FluidCap_Ensure(const FluidCapability *cap, int count);

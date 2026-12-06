@@ -10,12 +10,41 @@
 #include "capability.h"
 #include "cable.h"
 
+static void TierTestTick(MachineContext *ctx) { (void)ctx; }
+
+REGISTER_MACHINE(tier_test, "Tier Test",
+                 (.id = "tier_test", .name = "Tier Test", .slotCount = 1,
+                  .slots = {{.role = MACHINE_SLOT_INPUT}},
+                  .kind = MACHINE_KIND_EU_CONSUMER, .voltageTier = VOLT_ULV,
+                  .energyStorageCount = 1,
+                  .energyStorages = {{.input = true, .tier = VOLT_LV, .hasTier = true}},
+                  .tickFn = TierTestTick),
+                 (.name = "Tier Test",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Tier Test", .tickInterval = 1, .tickOnPlace = true));
+
+static void RegisterTestFluidPipe(void) {
+  ConnectableDef def = {0};
+  def.block.name = "Test Fluid Pipe";
+  for (int f = 0; f < 6; f++)
+    def.block.tex[f] = "assets/block/stone.png";
+  def.block.solid = true;
+  def.block.transparent = true;
+  def.block.hardness = 0.5f;
+  def.block.drop = "Test Fluid Pipe";
+  def.block.connectKindMask = CONNECT_KIND_MASK(CAP_FLUID);
+  def.block.connectThickness = 0.5f;
+  def.tags = "test_fluid_pipe";
+  Connectable_Register(&def);
+}
+
 static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
   SetTraceLogLevel(LOG_NONE);
   Block_LoadManifest("assets/blocks.json");
   Cable_RegisterMaterials("core/material_data.csv");
+  RegisterTestFluidPipe();
   Block_InitRegistry();
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");
@@ -44,6 +73,16 @@ int main(void) {
   assert(Block_GetEnergyStorageTier(furnace, 0) == VOLT_ULV);
   assert(Block_GetEnergyStorageTier(burner, 0) == VOLT_ULV);
   assert((int)Block_GetEnergyStorageTier(BLOCK_AIR, 0) < 0);
+  BlockId fluidPipe = Block_FromName("Test Fluid Pipe");
+  BlockId tierTest = Block_FromName("Tier Test");
+  assert(fluidPipe != BLOCK_AIR && tierTest != BLOCK_AIR);
+  assert((int)Block_GetEnergyStorageTier(fluidPipe, 0) < 0);
+  assert(Block_GetEnergyStorageTier(tierTest, 0) == VOLT_LV);
+  assert(!Block_ConnectsTo(cable8, fluidPipe));
+  assert(!Block_ConnectsTo(fluidPipe, cable8));
+  assert(Block_ConnectsTo(cable8, cable8));
+  assert(Block_ConnectsTo(cable8, furnace));
+  assert(!Block_ConnectsTo(fluidPipe, furnace));
   assert(burner != BLOCK_AIR && furnace != BLOCK_AIR);
   assert(cable8 != BLOCK_AIR && annealed8 != BLOCK_AIR && tin1 != BLOCK_AIR);
 
@@ -86,6 +125,23 @@ int main(void) {
     World_Tick(&w);
   assert(World_GetBlock(&w, 20, y, z) == (int)tin1);
   assert(World_GetBlock(&w, 21, y, z) == (int)furnace);
+
+  World_SetBlock(&w, 30, y, z, annealed8);
+  World_SetBlock(&w, 31, y, z, furnace);
+  World_SetBlock(&w, 32, y, z, fluidPipe);
+  World_SetBlock(&w, 40, y, z, tierTest);
+  for (int i = 0; i < 20; i++)
+    World_Tick(&w);
+  assert(World_GetBlock(&w, 30, y, z) == (int)annealed8);
+  assert(World_GetBlock(&w, 31, y, z) == (int)furnace);
+  assert(World_GetBlock(&w, 32, y, z) == (int)fluidPipe);
+  assert(World_EnergyNetworkAt(&w, 32, y, z) == -1);
+  assert(World_EnergyNetworkAt(&w, 30, y, z) >= 0);
+  uint64_t ta=0,tc=0,tmr=0,tme=0;
+  assert(World_BlockStateGetEnergyEx(&w, 40, y, z, 0, &ta, &tc, &tmr, &tme));
+  assert(tc == VoltageTier_EuPerTick(VOLT_LV) * 32ull);
+  assert(tmr == VoltageTier_EuPerTick(VOLT_LV));
+  assert(tme == VoltageTier_EuPerTick(VOLT_LV));
 
   World_Unload(&w);
   CloseWindow();

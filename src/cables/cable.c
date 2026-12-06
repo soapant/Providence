@@ -100,20 +100,28 @@ static uint64_t CableTransferLoss(BlockId srcId, uint64_t moved) {
   return loss < moved ? loss : moved;
 }
 
-static bool CableDeductEnergy(World *world, int x, int y, int z,
+static bool CableDeductEnergy(World *world, int x, int y, int z, int storage,
                               uint64_t loss, uint64_t *amountOut) {
   uint64_t amt = 0, cap = 0, mr = 0, me = 0;
   if (amountOut != NULL)
     *amountOut = 0;
-  if (!World_BlockStateGetEnergyEx(world, x, y, z, 0, &amt, &cap, &mr, &me))
+  if (!World_BlockStateGetEnergyEx(world, x, y, z, storage, &amt, &cap, &mr, &me))
     return false;
   uint64_t ded = loss < amt ? loss : amt;
   uint64_t newAmt = amt - ded;
-  if (!World_BlockStateSetEnergyEx(world, x, y, z, 0, newAmt, cap, mr, me))
+  if (!World_BlockStateSetEnergyEx(world, x, y, z, storage, newAmt, cap, mr, me))
     return false;
   if (amountOut != NULL)
     *amountOut = newAmt;
   return true;
+}
+
+static uint64_t CableStorageVoltage(World *world, int x, int y, int z,
+                                    BlockId id, int storage) {
+  VoltageTier t = Block_GetEnergyStorageTier(id, storage);
+  if ((int)t >= 0)
+    return VoltageTier_EuPerTick(t);
+  return VoltageTier_EuPerTick(CableNeighborTier(world, x, y, z, id));
 }
 
 static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t tickTime) {
@@ -139,36 +147,45 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
     bool nbIsEnergyConnectable =
         Block_IsConnectable(nid) &&
         (Block_GetConnectKindMask(nid) & CONNECT_KIND_MASK(CAP_ENERGY)) != 0;
-    uint64_t nbMaxV = nbIsEnergyConnectable ? CableMaxVoltageForBlock(nid)
-                                 : VoltageTier_EuPerTick(CableNeighborTier(world, nx, ny, nz, nid));
+    uint64_t nbMaxV = nbIsEnergyConnectable ? CableMaxVoltageForBlock(nid) : 0;
+    int nbCount = EnergyCap_StorageCount(&nb);
 
     if (limit > 0) {
-      uint64_t moved = EnergyCap_TransferOnSide(&nb, 0, &self, 0, limit, sideFromN[i], sideToN[i]);
-      if (moved > 0) {
-        a += moved;
-        if (limit > moved) limit -= moved; else limit = 0;
-        if (nbMaxV > cableMaxV) { CableBurn(world, x, y, z); return; }
-        if (nbIsEnergyConnectable) {
-          uint64_t loss = CableTransferLoss(nid, moved);
-          if (loss > 0) {
-            uint64_t newA = a;
-            if (CableDeductEnergy(world, x, y, z, loss, &newA))
-              a = newA;
-            else
-              a -= loss;
+      for (int ns = 0; ns < nbCount && limit > 0; ns++) {
+        if (!EnergyCap_StorageAllowsSide(&nb, ns, sideFromN[i]) ||
+            !EnergyCap_StorageCanExtract(&nb, ns))
+          continue;
+        uint64_t moved = EnergyCap_TransferOnSide(&nb, ns, &self, 0, limit, sideFromN[i], sideToN[i]);
+        if (moved > 0) {
+          a += moved;
+          if (limit > moved) limit -= moved; else limit = 0;
+          if (CableStorageVoltage(world, nx, ny, nz, nid, ns) > cableMaxV) { CableBurn(world, x, y, z); return; }
+          if (nbIsEnergyConnectable) {
+            uint64_t loss = CableTransferLoss(nid, moved);
+            if (loss > 0) {
+              uint64_t newA = a;
+              if (CableDeductEnergy(world, x, y, z, 0, loss, &newA))
+                a = newA;
+              else
+                a -= loss;
+            }
           }
         }
       }
-      if (a > 0 && limit > 0) {
+      for (int nd = 0; nd < nbCount && limit > 0; nd++) {
+        if (!EnergyCap_StorageAllowsSide(&nb, nd, sideFromN[i]) ||
+            !EnergyCap_StorageCanReceive(&nb, nd))
+          continue;
         uint64_t want = limit < a ? limit : a;
-        uint64_t pushed = EnergyCap_TransferOnSide(&self, 0, &nb, 0, want, sideToN[i], sideFromN[i]);
+        if (want == 0) break;
+        uint64_t pushed = EnergyCap_TransferOnSide(&self, 0, &nb, nd, want, sideToN[i], sideFromN[i]);
         if (pushed > 0) {
           a -= pushed;
           if (limit > pushed) limit -= pushed; else limit = 0;
-          if (cableMaxV > nbMaxV) { CableDestroyBlock(world, nx, ny, nz); return; }
+          if (cableMaxV > CableStorageVoltage(world, nx, ny, nz, nid, nd)) { CableDestroyBlock(world, nx, ny, nz); return; }
           uint64_t loss = CableTransferLoss(id, pushed);
           if (loss > 0)
-            CableDeductEnergy(world, nx, ny, nz, loss, NULL);
+            CableDeductEnergy(world, nx, ny, nz, nd, loss, NULL);
         }
       }
     }
@@ -191,7 +208,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
               if (cableMaxV > nbMaxV) { CableDestroyBlock(world, nx, ny, nz); return; }
               uint64_t loss = CableTransferLoss(id, moved);
               if (loss > 0)
-                CableDeductEnergy(world, nx, ny, nz, loss, NULL);
+                CableDeductEnergy(world, nx, ny, nz, 0, loss, NULL);
             }
           }
         }

@@ -218,6 +218,18 @@ uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, c
   return World_BlockStateTransferEnergy(src->world, src->x, src->y, src->z, srcStorage, dst->x, dst->y, dst->z, dstStorage, amount);
 }
 
+bool EnergyCap_StorageCanReceive(const EnergyCapability *cap, int storage) {
+  CapCtx ctx;
+  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return false;
+  return EnergyCanReceive(&ctx, storage);
+}
+
+bool EnergyCap_StorageCanExtract(const EnergyCapability *cap, int storage) {
+  CapCtx ctx;
+  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return false;
+  return EnergyCanExtract(&ctx, storage);
+}
+
 bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, BlockDir side) {
   CapCtx ctx;
   if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return false;

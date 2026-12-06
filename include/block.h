@@ -209,6 +209,7 @@ bool Block_IsSolid(BlockId id);
 bool Block_IsTransparent(BlockId id);
 BlockShape Block_GetShape(BlockId id);
 bool Block_IsConnectable(BlockId id);
+bool Block_ConnectsTo(BlockId selfId, BlockId neighborId);
 bool Block_IsCable(BlockId id);
 uint32_t Block_GetConnectKindMask(BlockId id);
 float Block_GetConnectThickness(BlockId id);

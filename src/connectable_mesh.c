@@ -3,7 +3,7 @@
 #include "world_internal.h"
 #include "recipes.h"
 
-static bool ConnectableConnectsTo(BlockId selfId, BlockId nid) {
+bool Block_ConnectsTo(BlockId selfId, BlockId nid) {
   if (nid == BLOCK_AIR) return false;
   BlockType *bt = Block_GetType(nid);
   if (!bt) return false;
@@ -79,7 +79,7 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
   const float hi = 1.0f - lo;
   bool connects[6];
   for (int d = 0; d < 6; d++)
-    connects[d] = ConnectableConnectsTo(blockId, BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d]));
+    connects[d] = Block_ConnectsTo(blockId, BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d]));
 
   FaceUV endUV = Block_GetFaceUV(blockId, 1);
   FaceUV sideUV = Block_GetFaceUV(blockId, 2);
