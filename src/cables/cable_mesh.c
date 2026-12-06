@@ -46,14 +46,22 @@ void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
   static const int ddy[6] = {-1, 1, 0, 0, 0, 0};
   static const int ddz[6] = {0, 0, 0, 0, -1, 1};
   static const int opposite[6] = {1, 0, 3, 2, 5, 4};
-  const float lo = 5.0f / 16.0f;
-  const float hi = 11.0f / 16.0f;
+  float typeThickness = Block_GetCableThickness(blockId);
+  float thickness = typeThickness > 0.0f ? typeThickness : 6.0f / 16.0f;
+  const float lo = (1.0f - thickness) / 2.0f;
+  const float hi = 1.0f - lo;
   bool connects[6];
   for (int d = 0; d < 6; d++)
     connects[d] = BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d]) != 0;
 
   FaceUV endUV = Block_GetFaceUV(blockId, 1);
   FaceUV sideUV = Block_GetFaceUV(blockId, 2);
+  if (typeThickness > 0.0f) {
+    float inset = (1.0f - thickness) / 2.0f;
+    float span = sideUV.v1 - sideUV.v0;
+    sideUV.v0 += inset * span;
+    sideUV.v1 -= inset * span;
+  }
 
   bool anyConnect = false;
   for (int d = 0; d < 6; d++)

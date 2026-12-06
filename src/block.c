@@ -73,6 +73,11 @@ BlockId Block_Register(BlockDef def) {
           free((void*)d->slotTex);
         d->slotTex = StrDupOrNull(def.slotTex);
       }
+      if (def.cableAmps > 0) {
+        d->cableAmps = def.cableAmps;
+        d->cableMaxTier = def.cableMaxTier;
+        d->cableThickness = def.cableThickness;
+      }
       d->hardness = def.hardness;
       d->light = def.light;
       if (def.drop && def.drop != d->drop) {
@@ -223,6 +228,9 @@ void Block_InitRegistry(void) {
     for (int ep=0; ep<4; ep++) registry[b].energyPorts[ep] = d->energyPorts[ep];
     registry[b].slotTile = slotTileIndex[b];
     registry[b].hasSlotTex = d->slotTex != NULL;
+    registry[b].cableAmps = d->cableAmps;
+    registry[b].cableMaxTier = d->cableMaxTier;
+    registry[b].cableThickness = d->cableThickness;
   }
   for (BlockId b = 0; b < blockCount; b++) {
     const char *dn = defs[b].drop;
@@ -273,6 +281,18 @@ BlockShape Block_GetShape(BlockId id) {
 }
 
 bool Block_IsCable(BlockId id) { return Block_GetShape(id) == BLOCK_SHAPE_CABLE; }
+
+uint16_t Block_GetCableAmps(BlockId id) {
+  return id < blockCount ? registry[id].cableAmps : 0;
+}
+
+uint8_t Block_GetCableMaxTier(BlockId id) {
+  return id < blockCount ? registry[id].cableMaxTier : 0;
+}
+
+float Block_GetCableThickness(BlockId id) {
+  return id < blockCount ? registry[id].cableThickness : 0.0f;
+}
 
 bool Block_HasSlotTex(BlockId id) {
   return id < blockCount && registry[id].hasSlotTex;

@@ -27,6 +27,7 @@ const CableRating *Cable_GetRating(int index);
 float Cable_ThicknessForAmps(uint16_t amps);
 
 bool Cable_Register(CableDef def);
+bool Cable_RegisterMaterials(const char *csvPath);
 const CableDef *Cable_Find(const char *name);
 int Cable_Count(void);
 const CableDef *Cable_Get(int index);

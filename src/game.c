@@ -6,6 +6,7 @@
 #include "items.h"
 #include "recipes.h"
 #include "fluids.h"
+#include "cable.h"
 #include "deps/raymath.h"
 #include <math.h>
 #include <stdlib.h>
@@ -123,6 +124,7 @@ void Game_Init(GameState *game) {
   SetShaderValue(fogShader, GetShaderLocation(fogShader, "fogColor"), &fogColor,
                  SHADER_UNIFORM_VEC4);
   Block_LoadManifest("assets/blocks.json");
+  Cable_RegisterMaterials("core/material_data.csv");
   Block_InitRegistry();
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/items.json");

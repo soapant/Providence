@@ -134,6 +134,9 @@ typedef struct {
   int energyPortCount;
   BlockEnergyPort energyPorts[4];
   const char *slotTex;
+  uint16_t cableAmps;
+  uint8_t cableMaxTier;
+  float cableThickness;
 } BlockDef;
 
 typedef struct {
@@ -167,6 +170,9 @@ typedef struct {
   BlockEnergyPort energyPorts[4];
   uint16_t slotTile;
   bool hasSlotTex;
+  uint16_t cableAmps;
+  uint8_t cableMaxTier;
+  float cableThickness;
 } BlockType;
 
 #define BLOCK_AIR ((BlockId)0)
@@ -187,6 +193,9 @@ bool Block_IsSolid(BlockId id);
 bool Block_IsTransparent(BlockId id);
 BlockShape Block_GetShape(BlockId id);
 bool Block_IsCable(BlockId id);
+uint16_t Block_GetCableAmps(BlockId id);
+uint8_t Block_GetCableMaxTier(BlockId id);
+float Block_GetCableThickness(BlockId id);
 uint8_t Block_GetLight(BlockId id);
 BlockId Block_Count(void);
 void Block_LoadManifest(const char *path);
