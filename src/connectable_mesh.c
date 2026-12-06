@@ -1,17 +1,34 @@
 #include "cable.h"
+#include "capability.h"
 #include "world_internal.h"
 #include "recipes.h"
 
-static bool CableConnectsTo(BlockId nid) {
+static bool ConnectableConnectsTo(BlockId selfId, BlockId nid) {
   if (nid == BLOCK_AIR) return false;
   BlockType *bt = Block_GetType(nid);
-  if (bt->shape == BLOCK_SHAPE_CABLE) return true;
+  if (!bt) return false;
+  uint32_t selfMask = Block_GetConnectKindMask(selfId);
+  if (selfMask == 0)
+    selfMask = (1u << CAP_COUNT) - 1u;
+  if (Block_IsConnectable(nid) &&
+      (selfMask & Block_GetConnectKindMask(nid)) != 0)
+    return true;
   const MachineDef *m = (bt->machine) ? Machine_Find(bt->machine) : NULL;
-  if (m != NULL) return m->energyStorageCount > 0;
-  return bt->energyPortCount > 0;
+  if ((selfMask & CONNECT_KIND_MASK(CAP_ENERGY)) != 0) {
+    if (m != NULL && m->energyStorageCount > 0) return true;
+    if (bt->energyPortCount > 0) return true;
+  }
+  if ((selfMask & CONNECT_KIND_MASK(CAP_FLUID)) != 0) {
+    if (m != NULL && m->fluidTankCount > 0) return true;
+    if (bt->fluidPortCount > 0) return true;
+  }
+  if ((selfMask & CONNECT_KIND_MASK(CAP_ITEM)) != 0) {
+    if (m != NULL && m->slotCount > 0) return true;
+  }
+  return false;
 }
 
-static void PushCableBox(Vector3 *vertices, Vector3 *normals, float *texcoords,
+static void PushConnectableBox(Vector3 *vertices, Vector3 *normals, float *texcoords,
                          unsigned char *colors, int *vertCount, float x0,
                          float y0, float z0, float x1, float y1, float z1,
                          const bool draw[6], const FaceUV fuv[6], int tint) {
@@ -48,7 +65,7 @@ static void PushCableBox(Vector3 *vertices, Vector3 *normals, float *texcoords,
              fuv[BLOCK_DIR_NEG_Z], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_Z], tint);
 }
 
-void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
+void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
                       unsigned char *colors, int *vertCount,
                       const Chunk *nb[3][3], int x, int iy, int z,
                       BlockId blockId, float fx, float fy, float fz, int tint) {
@@ -56,13 +73,13 @@ void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
   static const int ddy[6] = {-1, 1, 0, 0, 0, 0};
   static const int ddz[6] = {0, 0, 0, 0, -1, 1};
   static const int opposite[6] = {1, 0, 3, 2, 5, 4};
-  float typeThickness = Block_GetCableThickness(blockId);
+  float typeThickness = Block_GetConnectThickness(blockId);
   float thickness = typeThickness > 0.0f ? typeThickness : 6.0f / 16.0f;
   const float lo = (1.0f - thickness) / 2.0f;
   const float hi = 1.0f - lo;
   bool connects[6];
   for (int d = 0; d < 6; d++)
-    connects[d] = CableConnectsTo(BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d]));
+    connects[d] = ConnectableConnectsTo(blockId, BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d]));
 
   FaceUV endUV = Block_GetFaceUV(blockId, 1);
   FaceUV sideUV = Block_GetFaceUV(blockId, 2);
@@ -82,7 +99,7 @@ void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     coreDraw[d] = !connects[d];
     coreUV[d] = (!anyConnect || connects[opposite[d]]) ? endUV : sideUV;
   }
-  PushCableBox(vertices, normals, texcoords, colors, vertCount, fx + lo,
+  PushConnectableBox(vertices, normals, texcoords, colors, vertCount, fx + lo,
                fy + lo, fz + lo, fx + hi, fy + hi, fz + hi, coreDraw, coreUV,
                tint);
 
@@ -116,8 +133,15 @@ void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     FaceUV armUV[6];
     for (int a = 0; a < 6; a++)
       armUV[a] = sideUV;
-    PushCableBox(vertices, normals, texcoords, colors, vertCount, x0, y0, z0,
+    PushConnectableBox(vertices, normals, texcoords, colors, vertCount, x0, y0, z0,
                  x1, y1, z1, draw, armUV, tint);
   }
 }
 
+void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
+                    unsigned char *colors, int *vertCount,
+                    const Chunk *nb[3][3], int x, int iy, int z,
+                    BlockId blockId, float fx, float fy, float fz, int tint) {
+  Connectable_PushMesh(vertices, normals, texcoords, colors, vertCount, nb,
+                       x, iy, z, blockId, fx, fy, fz, tint);
+}

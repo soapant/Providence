@@ -544,14 +544,14 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
 }
 
 static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
-  int cableCount = 0;
+  int connectableCount = 0;
   for (int cx = 0; cx < CHUNK_SIZE; cx++)
     for (int cy = 0; cy < WORLD_HEIGHT; cy++)
       for (int cz = 0; cz < CHUNK_SIZE; cz++)
-        if (Block_IsCable(chunk->blocks[cx][cy][cz]))
-          cableCount++;
+        if (Block_IsConnectable(chunk->blocks[cx][cy][cz]))
+          connectableCount++;
   int maxVerts =
-      CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36 + cableCount * 144;
+      CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36 + connectableCount * 144;
   Vector3 *vertices = malloc((size_t)maxVerts * sizeof(Vector3));
   Vector3 *normals = malloc((size_t)maxVerts * sizeof(Vector3));
   float *texcoords = malloc((size_t)maxVerts * 2 * sizeof(float));
@@ -588,8 +588,8 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         float fy = (float)y;
         float fz = (float)gz;
 
-        if (Block_IsCable(blockId)) {
-          Cable_PushMesh(vertices, normals, texcoords, colors, &vertCount, nb, x,
+        if (Block_IsConnectable(blockId)) {
+          Connectable_PushMesh(vertices, normals, texcoords, colors, &vertCount, nb, x,
                     iy, z, blockId, fx, fy, fz, tint);
           continue;
         }

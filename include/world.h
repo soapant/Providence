@@ -158,7 +158,7 @@ typedef struct SaveAuxRef {
 typedef struct EnergyNode {
   int32_t x, y, z;
   BlockId id;
-  bool isCable;
+  bool isConnectable;
 } EnergyNode;
 
 typedef struct EnergyNetwork {

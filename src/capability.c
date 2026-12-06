@@ -127,9 +127,25 @@ bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z, Bl
   return false;
 }
 
+static bool ItemPortAllowsSide(const CapCtx *ctx, int slot, BlockDir worldSide) {
+  if (!ctx || worldSide < 0 || worldSide >= BLOCK_DIR_COUNT) return false;
+  BlockDir side = CapLocalSide(ctx, worldSide);
+  if (ctx->m != NULL) {
+    if (slot < 0 || slot >= ctx->m->slotCount) return false;
+    return BlockSide_Has(ctx->m->slots[slot].sides, side);
+  }
+  return true;
+}
+
 bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, ItemCapability *out) {
-  (void)side;
-  return World_GetItemCapability(world, x, y, z, out);
+  if (!World_GetItemCapability(world, x, y, z, out)) return false;
+  CapCtx ctx;
+  if (!CapCtx_Init(world, x, y, z, &ctx)) { *out = (ItemCapability){0}; return false; }
+  for (int t = 0; t < out->slotCount; t++) {
+    if (ItemPortAllowsSide(&ctx, t, side)) return true;
+  }
+  *out = (ItemCapability){0};
+  return false;
 }
 
 bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, EnergyCapability *out) {

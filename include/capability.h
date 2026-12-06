@@ -14,6 +14,8 @@ typedef enum CapabilityKind {
   CAP_COUNT
 } CapabilityKind;
 
+#define CONNECT_KIND_MASK(kind) (1u << (kind))
+
 typedef struct FluidCapability {
   struct World *world;
   int x, y, z;

@@ -58,15 +58,18 @@ static void CableFormatNumber(uint64_t value, char *out, size_t outSize) {
 }
 
 static uint32_t CableLossForBlock(BlockId id) {
+  if (!Block_IsConnectable(id)) return 0;
+  uint32_t loss = Block_GetEnergyLossPerBlock(id);
+  if (loss != 0)
+    return loss;
   BlockType *bt = Block_GetType(id);
-  if (!bt || bt->shape != BLOCK_SHAPE_CABLE) return 0;
+  if (!bt) return 0;
   const CableDef *cd = Cable_Find(bt->name);
   return cd ? cd->euLossPerBlock : 0;
 }
 
 static uint64_t CableMaxVoltageForBlock(BlockId id) {
-  BlockType *bt = Block_GetType(id);
-  if (!bt || bt->shape != BLOCK_SHAPE_CABLE) return 0;
+  if (!Block_IsConnectable(id)) return 0;
   return VoltageTier_EuPerTick((VoltageTier)Block_GetCableMaxTier(id));
 }
 
@@ -136,8 +139,10 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
     if (nid == BLOCK_AIR) continue;
     EnergyCapability nb = {0};
     if (!World_GetEnergyCapabilityOnSide(world, nx, ny, nz, sideFromN[i], &nb)) continue;
-    bool nbIsCable = Block_GetShape(nid) == BLOCK_SHAPE_CABLE;
-    uint64_t nbMaxV = nbIsCable ? CableMaxVoltageForBlock(nid)
+    bool nbIsEnergyConnectable =
+        Block_IsConnectable(nid) &&
+        (Block_GetConnectKindMask(nid) & CONNECT_KIND_MASK(CAP_ENERGY)) != 0;
+    uint64_t nbMaxV = nbIsEnergyConnectable ? CableMaxVoltageForBlock(nid)
                                  : VoltageTier_EuPerTick(CableNeighborTier(world, nx, ny, nz, nid));
 
     if (limit > 0) {
@@ -146,7 +151,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
         a += moved;
         if (limit > moved) limit -= moved; else limit = 0;
         if (nbMaxV > cableMaxV) { CableBurn(world, x, y, z); return; }
-        if (nbIsCable) {
+        if (nbIsEnergyConnectable) {
           uint64_t loss = CableTransferLoss(nid, moved);
           if (loss > 0) {
             uint64_t newA = a;
@@ -170,7 +175,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
         }
       }
     }
-    if (nbIsCable && limit > 0) {
+    if (nbIsEnergyConnectable && limit > 0) {
       uint64_t na=0,nc2=0,nmr=0,nme=0;
       if (World_BlockStateGetEnergyEx(world,nx,ny,nz,0,&na,&nc2,&nmr,&nme)) {
         uint64_t nr = nmr < nme ? nmr : nme;
@@ -224,13 +229,16 @@ bool Cable_Register(CableDef def) {
   _b.tex[5] = stored.sideTex;
   _b.solid = true;
   _b.transparent = true;
-  _b.shape = BLOCK_SHAPE_CABLE;
+  _b.shape = BLOCK_SHAPE_CONNECTABLE;
   _b.hardness = stored.hardness > 0.0f ? stored.hardness : 0.5f;
   _b.drop = stored.drop != NULL ? stored.drop : stored.name;
   _b.slotTex = stored.slotTex != NULL ? stored.slotTex : stored.sideTex;
   _b.cableAmps = stored.amps;
   _b.cableMaxTier = (uint8_t)stored.maxTier;
   _b.cableThickness = stored.amps > 0 ? Cable_ThicknessForAmps(stored.amps) : 0.0f;
+  _b.connectThickness = _b.cableThickness;
+  _b.connectKindMask = CONNECT_KIND_MASK(CAP_ENERGY);
+  _b.energyLossPerBlock = stored.euLossPerBlock;
   uint64_t cableRate = (uint64_t)stored.amps * (uint64_t)VoltageTier_EuPerTick(stored.maxTier);
   _b.energyPortCount = 1;
   _b.energyPorts[0].storage = 0;
@@ -243,9 +251,7 @@ bool Cable_Register(CableDef def) {
   _b.tick = CableTick;
   _b.tickInterval = 1;
   _b.tickOnPlace = true;
-  BlockId bid = Block_Register(_b);
-
-  if (bid != BLOCK_AIR) {
+  {
     char tags[32];
     snprintf(tags, sizeof(tags), "cable_%u", stored.amps);
     char euText[32];
@@ -267,16 +273,11 @@ bool Cable_Register(CableDef def) {
         snprintf(tooltip, sizeof(tooltip), "%s EU/t (^%s%s^r) | ^FF5555Loss: %u EU/m^r",
                  euText, tc, tierName ? tierName : "?", stored.euLossPerBlock);
     }
-    ItemDef idef = {0};
-    idef.name = stored.name;
-    idef.displayName = stored.name;
-    idef.icon = stored.sideTex;
-    idef.maxStack = 64;
-    idef.type = ITEM_TYPE_BLOCK;
-    idef.blockId = bid;
-    idef.tags = tags;
-    idef.tooltip = tooltip;
-    Item_Register(idef);
+    ConnectableDef cdef = {0};
+    cdef.block = _b;
+    cdef.tags = tags;
+    cdef.tooltip = tooltip;
+    Connectable_Register(&cdef);
   }
   return true;
 }

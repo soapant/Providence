@@ -28,9 +28,11 @@ typedef enum BlockDir {
 
 typedef enum BlockShape {
   BLOCK_SHAPE_CUBE = 0,
-  BLOCK_SHAPE_CABLE = 1,
+  BLOCK_SHAPE_CONNECTABLE = 1,
   BLOCK_SHAPE_COUNT = 2
 } BlockShape;
+
+#define BLOCK_SHAPE_CABLE BLOCK_SHAPE_CONNECTABLE
 
 #define BLOCK_SIDE_NONE 0u
 #define BLOCK_SIDE_NEG_Y (1u << BLOCK_DIR_NEG_Y)
@@ -136,6 +138,9 @@ typedef struct {
   uint16_t cableAmps;
   uint8_t cableMaxTier;
   float cableThickness;
+  uint32_t connectKindMask;
+  float connectThickness;
+  uint32_t energyLossPerBlock;
 } BlockDef;
 
 typedef struct {
@@ -172,7 +177,16 @@ typedef struct {
   uint16_t cableAmps;
   uint8_t cableMaxTier;
   float cableThickness;
+  uint32_t connectKindMask;
+  float connectThickness;
+  uint32_t energyLossPerBlock;
 } BlockType;
+
+typedef struct {
+  BlockDef block;
+  const char *tooltip;
+  const char *tags;
+} ConnectableDef;
 
 #define BLOCK_AIR ((BlockId)0)
 
@@ -191,7 +205,12 @@ bool Block_HasSlotTex(BlockId id);
 bool Block_IsSolid(BlockId id);
 bool Block_IsTransparent(BlockId id);
 BlockShape Block_GetShape(BlockId id);
+bool Block_IsConnectable(BlockId id);
 bool Block_IsCable(BlockId id);
+uint32_t Block_GetConnectKindMask(BlockId id);
+float Block_GetConnectThickness(BlockId id);
+uint32_t Block_GetEnergyLossPerBlock(BlockId id);
+BlockId Connectable_Register(const ConnectableDef *def);
 uint16_t Block_GetCableAmps(BlockId id);
 uint8_t Block_GetCableMaxTier(BlockId id);
 float Block_GetCableThickness(BlockId id);

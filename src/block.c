@@ -3,6 +3,8 @@
 #include "game.h"
 #include "gui.h"
 #include "recipes.h"
+#include "capability.h"
+#include "items.h"
 #include "json.h"
 #include "deps/stb_ds.h"
 #include <string.h>
@@ -57,6 +59,14 @@ BlockId Block_Register(BlockDef def) {
     return BLOCK_AIR;
   if (def.hardness == 0.0f)
     def.hardness = 2.0f;
+  if (def.shape == BLOCK_SHAPE_CONNECTABLE) {
+    if (def.connectKindMask == 0)
+      def.connectKindMask = (1u << CAP_COUNT) - 1u;
+    if (def.connectThickness == 0.0f)
+      def.connectThickness = def.cableThickness;
+    if (def.cableThickness == 0.0f)
+      def.cableThickness = def.connectThickness;
+  }
   for (BlockId i = 0; i < blockCount; i++) {
     if (defs[i].name && strcmp(defs[i].name, def.name) == 0) {
       BlockDef *d = &defs[i];
@@ -82,6 +92,12 @@ BlockId Block_Register(BlockDef def) {
         d->cableMaxTier = def.cableMaxTier;
         d->cableThickness = def.cableThickness;
       }
+      if (def.connectKindMask != 0)
+        d->connectKindMask = def.connectKindMask;
+      if (def.connectThickness > 0.0f)
+        d->connectThickness = def.connectThickness;
+      if (def.energyLossPerBlock != 0)
+        d->energyLossPerBlock = def.energyLossPerBlock;
       d->hardness = def.hardness;
       d->light = def.light;
       if (def.drop && def.drop != d->drop) {
@@ -248,6 +264,9 @@ void Block_InitRegistry(void) {
     registry[b].cableAmps = d->cableAmps;
     registry[b].cableMaxTier = d->cableMaxTier;
     registry[b].cableThickness = d->cableThickness;
+    registry[b].connectKindMask = d->connectKindMask;
+    registry[b].connectThickness = d->connectThickness;
+    registry[b].energyLossPerBlock = d->energyLossPerBlock;
   }
   free(paths);
   free(tileIndex);
@@ -302,7 +321,48 @@ BlockShape Block_GetShape(BlockId id) {
   return id < blockCount ? registry[id].shape : BLOCK_SHAPE_CUBE;
 }
 
-bool Block_IsCable(BlockId id) { return Block_GetShape(id) == BLOCK_SHAPE_CABLE; }
+bool Block_IsConnectable(BlockId id) {
+  return Block_GetShape(id) == BLOCK_SHAPE_CONNECTABLE;
+}
+
+bool Block_IsCable(BlockId id) { return Block_IsConnectable(id); }
+
+uint32_t Block_GetConnectKindMask(BlockId id) {
+  return id < blockCount ? registry[id].connectKindMask : 0;
+}
+
+float Block_GetConnectThickness(BlockId id) {
+  if (id >= blockCount)
+    return 0.0f;
+  return registry[id].connectThickness > 0.0f
+             ? registry[id].connectThickness
+             : registry[id].cableThickness;
+}
+
+uint32_t Block_GetEnergyLossPerBlock(BlockId id) {
+  return id < blockCount ? registry[id].energyLossPerBlock : 0;
+}
+
+BlockId Connectable_Register(const ConnectableDef *def) {
+  if (def == NULL || def->block.name == NULL)
+    return BLOCK_AIR;
+  BlockDef b = def->block;
+  b.shape = BLOCK_SHAPE_CONNECTABLE;
+  BlockId id = Block_Register(b);
+  if (id == BLOCK_AIR)
+    return id;
+  ItemDef idef = {0};
+  idef.name = b.name;
+  idef.displayName = b.name;
+  idef.icon = b.tex[2] != NULL ? b.tex[2] : b.slotTex;
+  idef.maxStack = 64;
+  idef.type = ITEM_TYPE_BLOCK;
+  idef.blockId = id;
+  idef.tags = def->tags;
+  idef.tooltip = def->tooltip;
+  Item_Register(idef);
+  return id;
+}
 
 uint16_t Block_GetCableAmps(BlockId id) {
   return id < blockCount ? registry[id].cableAmps : 0;
@@ -374,10 +434,36 @@ void Block_LoadManifest(const char *path) {
       const char *shapeName = Json_Str(Json_Get(j, "shape"));
       if (shapeName == NULL)
         shapeName = Json_Str(Json_Get(j, "render"));
-      if (shapeName != NULL && strcmp(shapeName, "cable") == 0)
-        def.shape = BLOCK_SHAPE_CABLE;
+      if (shapeName != NULL &&
+          (strcmp(shapeName, "connectable") == 0 ||
+           strcmp(shapeName, "cable") == 0 ||
+           strcmp(shapeName, "conduit") == 0 ||
+           strcmp(shapeName, "pipe") == 0 ||
+           strcmp(shapeName, "duct") == 0))
+        def.shape = BLOCK_SHAPE_CONNECTABLE;
       else if (shapeName != NULL && strcmp(shapeName, "cube") == 0)
         def.shape = BLOCK_SHAPE_CUBE;
+      const char *connectKinds = Json_Str(Json_Get(j, "connectKinds"));
+      if (connectKinds != NULL) {
+        uint32_t mask = 0;
+        if (strstr(connectKinds, "energy") != NULL)
+          mask |= CONNECT_KIND_MASK(CAP_ENERGY);
+        if (strstr(connectKinds, "fluid") != NULL)
+          mask |= CONNECT_KIND_MASK(CAP_FLUID);
+        if (strstr(connectKinds, "item") != NULL)
+          mask |= CONNECT_KIND_MASK(CAP_ITEM);
+        if (mask != 0)
+          def.connectKindMask = mask;
+      }
+      if (Json_Get(j, "connectKindMask"))
+        def.connectKindMask =
+            (uint32_t)Json_Num(Json_Get(j, "connectKindMask"), def.connectKindMask);
+      if (Json_Get(j, "connectThickness"))
+        def.connectThickness =
+            (float)Json_Num(Json_Get(j, "connectThickness"), def.connectThickness);
+      if (Json_Get(j, "energyLossPerBlock"))
+        def.energyLossPerBlock = (uint32_t)Json_Num(
+            Json_Get(j, "energyLossPerBlock"), def.energyLossPerBlock);
       const char *slotTexName = Json_Str(Json_Get(j, "slotTex"));
       if (slotTexName == NULL)
         slotTexName = Json_Str(Json_Get(j, "slotIcon"));

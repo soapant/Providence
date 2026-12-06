@@ -87,6 +87,7 @@ typedef struct MachineSlot {
   MachineSlotAcceptFn accept;
   int max;
   bool takeOnly;
+  uint8_t sides;
 } MachineSlot;
 
 typedef struct MachineFluidTankDef {

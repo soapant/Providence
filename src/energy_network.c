@@ -1,4 +1,5 @@
 #include "world_internal.h"
+#include "capability.h"
 
 typedef struct {
   int32_t x, y, z;
@@ -93,17 +94,19 @@ static void PosMapPut(PosMap *m, int32_t x, int32_t y, int32_t z, int value) {
   }
 }
 
-static bool EnergyKindForId(BlockId id, bool *isCable) {
+static bool EnergyKindForId(BlockId id, bool *isConnectable) {
   if (id == BLOCK_AIR)
     return false;
   BlockType *bt = Block_GetType(id);
-  if (bt->shape == BLOCK_SHAPE_CABLE) {
-    if (isCable != NULL)
-      *isCable = true;
+  if (Block_IsConnectable(id)) {
+    if ((Block_GetConnectKindMask(id) & CONNECT_KIND_MASK(CAP_ENERGY)) == 0)
+      return false;
+    if (isConnectable != NULL)
+      *isConnectable = true;
     return true;
   }
-  if (isCable != NULL)
-    *isCable = false;
+  if (isConnectable != NULL)
+    *isConnectable = false;
   if (bt->energyPortCount > 0)
     return true;
   if (bt->machine != NULL) {
@@ -126,9 +129,9 @@ static BlockId EnergyBlockAtLocked(World *world, int x, int y, int z) {
 }
 
 static BlockId EnergyNodeKindLocked(World *world, int x, int y, int z,
-                                    bool *isCable) {
+                                    bool *isConnectable) {
   BlockId id = EnergyBlockAtLocked(world, x, y, z);
-  if (!EnergyKindForId(id, isCable))
+  if (!EnergyKindForId(id, isConnectable))
     return BLOCK_AIR;
   return id;
 }
@@ -199,11 +202,11 @@ void World_EnergyRebuildAt(World *world, int x, int y, int z) {
     PosMapPut(&visited, seed.x, seed.y, seed.z, netIdx);
     while (arrlen(stack) > 0) {
       Pos3 cur = arrpop(stack);
-      bool isCable = false;
-      BlockId bid = EnergyNodeKindLocked(world, cur.x, cur.y, cur.z, &isCable);
+      bool isConnectable = false;
+      BlockId bid = EnergyNodeKindLocked(world, cur.x, cur.y, cur.z, &isConnectable);
       if (bid == BLOCK_AIR)
         continue;
-      EnergyNode node = {cur.x, cur.y, cur.z, bid, isCable};
+      EnergyNode node = {cur.x, cur.y, cur.z, bid, isConnectable};
       arrpush(world->energyNetworks[netIdx].nodes, node);
       for (int d = 0; d < 6; d++) {
         int nx = cur.x + dirs[d][0], ny = cur.y + dirs[d][1],

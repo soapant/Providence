@@ -32,13 +32,13 @@ static int CountInNetwork(World *w, int idx) {
 }
 
 static bool NetworkHasCableFlag(World *w, int idx, int x, int y, int z,
-                                bool *isCable) {
+                                bool *isConnectable) {
   int n = 0;
   const EnergyNode *nodes = World_EnergyNetworkNodes(w, idx, &n);
   for (int i = 0; i < n; i++) {
     if (nodes[i].x == x && nodes[i].y == y && nodes[i].z == z) {
-      if (isCable != NULL)
-        *isCable = nodes[i].isCable;
+      if (isConnectable != NULL)
+        *isConnectable = nodes[i].isConnectable;
       return true;
     }
   }
