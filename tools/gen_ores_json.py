@@ -82,44 +82,50 @@ def form_display(form_key, color_name):
     return f"{c} {form_key.replace('_', ' ').title()}"
 
 
-def build_items(colors, ores_dir, project_root, tag_prefix="ore", name_style="color_form"):
+def collect_bases(dirpath):
     bases = []
-    for name in sorted(os.listdir(ores_dir)):
+    for name in sorted(os.listdir(dirpath)):
         fk = form_key_from_base(name)
         if fk is not None:
             bases.append((fk, name))
+    return bases
+
+
+def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form"):
     items = []
-    ores_dir_abs = os.path.abspath(ores_dir)
-    for color in colors:
-        cdisp = color_display(color)
-        for form_key, base_file in bases:
-            display = form_display(form_key, color)
-            icon_name = f"{color}_{form_key}.png" if name_style == "color_form" else base_file.replace("_base", f"_{color}")
-            icon_abs = os.path.join(ores_dir_abs, icon_name)
-            icon = os.path.relpath(icon_abs, project_root).replace("\\", "/")
-            tags = f"{tag_prefix},{form_key}"
-            items.append({
-                "name": display,
-                "displayName": display,
-                "icon": icon,
-                "maxStack": 64,
-                "type": "material",
-                "tags": tags,
-            })
+    for ores_dir, bases in dir_bases:
+        ores_dir_abs = os.path.abspath(ores_dir)
+        for color in colors:
+            for form_key, base_file in bases:
+                display = form_display(form_key, color)
+                icon_name = f"{color}_{form_key}.png" if name_style == "color_form" else base_file.replace("_base", f"_{color}")
+                icon_abs = os.path.join(ores_dir_abs, icon_name)
+                icon = os.path.relpath(icon_abs, project_root).replace("\\", "/")
+                tags = f"{tag_prefix},{form_key}"
+                items.append({
+                    "name": display,
+                    "displayName": display,
+                    "icon": icon,
+                    "maxStack": 64,
+                    "type": "material",
+                    "tags": tags,
+                })
     return items
 
 
-def inputs_signature(colors, ores_dir, base_files):
+def inputs_signature(colors, dir_bases):
     h = hashlib.sha256()
     h.update(json.dumps(colors, sort_keys=True).encode("utf-8"))
     h.update(b"\0")
-    for fn in base_files:
-        p = os.path.join(ores_dir, fn)
-        st = os.stat(p)
-        h.update(fn.encode("utf-8"))
-        h.update(str(st.st_mtime_ns if hasattr(st, "st_mtime_ns") else int(st.st_mtime)).encode("utf-8"))
-        h.update(str(st.st_size).encode("utf-8"))
-        h.update(b"\0")
+    for dirpath, bases in dir_bases:
+        for form_key, fn in bases:
+            p = os.path.join(dirpath, fn)
+            st = os.stat(p)
+            h.update(dirpath.encode("utf-8"))
+            h.update(fn.encode("utf-8"))
+            h.update(str(st.st_mtime_ns if hasattr(st, "st_mtime_ns") else int(st.st_mtime)).encode("utf-8"))
+            h.update(str(st.st_size).encode("utf-8"))
+            h.update(b"\0")
     return h.hexdigest()
 
 
@@ -130,40 +136,43 @@ def main():
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "ores.json")))
     ap.add_argument("--cache", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", ".gen_ores_cache.json")))
     ap.add_argument("--tag", default="ore")
-    ap.add_argument("--name-style", choices=["color_form", "form_color"], default="form_color")
+    ap.add_argument("--name-style", choices=["color_form", "form_color"], default="color_form")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
     colors = load_colors(args.csv)
-    base_files = sorted([n for n in os.listdir(args.ores_dir) if form_key_from_base(n)])
-    valid_forms = {form_key_from_base(n) for n in base_files}
+    dir_bases = []
+    if os.path.isdir(args.ores_dir):
+        dir_bases.append((args.ores_dir, collect_bases(args.ores_dir)))
     color_set = set(colors)
 
     removed = 0
-    for name in os.listdir(args.ores_dir):
-        if not name.lower().endswith(".png"):
-            continue
-        if form_key_from_base(name):
-            continue
-        stem, _ = os.path.splitext(name)
-        matched_form = None
-        for color in sorted(color_set, key=len, reverse=True):
-            suffix = f"_{color}"
-            prefix = f"{color}_"
-            if stem.endswith(suffix):
-                matched_form = stem[: -len(suffix)]
-                break
-            if stem.startswith(prefix):
-                matched_form = stem[len(prefix):]
-                break
-        if matched_form and matched_form not in valid_forms:
-            os.remove(os.path.join(args.ores_dir, name))
-            removed += 1
-            print(f"removed {os.path.join(args.ores_dir, name)}")
+    for dirpath, bases in dir_bases:
+        valid_forms = {fk for fk, _ in bases}
+        for name in os.listdir(dirpath):
+            if not name.lower().endswith(".png"):
+                continue
+            if form_key_from_base(name):
+                continue
+            stem, _ = os.path.splitext(name)
+            matched_form = None
+            for color in sorted(color_set, key=len, reverse=True):
+                suffix = f"_{color}"
+                prefix = f"{color}_"
+                if stem.endswith(suffix):
+                    matched_form = stem[: -len(suffix)]
+                    break
+                if stem.startswith(prefix):
+                    matched_form = stem[len(prefix):]
+                    break
+            if matched_form and matched_form not in valid_forms:
+                os.remove(os.path.join(dirpath, name))
+                removed += 1
+                print(f"removed {os.path.join(dirpath, name)}")
     if removed:
         print(f"removed {removed} orphan pngs")
 
-    sig = inputs_signature(colors, args.ores_dir, base_files) + "|" + args.tag + "|" + args.name_style
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style
 
     if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
         try:
@@ -176,7 +185,7 @@ def main():
             pass
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-    items = build_items(colors, args.ores_dir, project_root, tag_prefix=args.tag, name_style=args.name_style)
+    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     tmp = args.out + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
