@@ -117,6 +117,14 @@ void Item_InitRegistry(void) {
     if (paths[i] == NULL)
       continue;
     Image tile = LoadImage(paths[i]);
+    if (tile.width > ITEM_ICON_SIZE || tile.height > ITEM_ICON_SIZE) {
+      Rectangle crop = {0, 0,
+                        (float)(tile.width < ITEM_ICON_SIZE ? tile.width
+                                                            : ITEM_ICON_SIZE),
+                        (float)(tile.height < ITEM_ICON_SIZE ? tile.height
+                                                             : ITEM_ICON_SIZE)};
+      ImageCrop(&tile, crop);
+    }
     int tileX = (i % tilesPerRow) * ITEM_ICON_SIZE;
     int tileY = (i / tilesPerRow) * ITEM_ICON_SIZE;
     int offX = (ITEM_ICON_SIZE - tile.width) / 2;

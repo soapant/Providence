@@ -179,6 +179,14 @@ void Block_InitRegistry(void) {
       GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
   for (int i = 0; i < npaths; i++) {
     Image tile = LoadImage(paths[i]);
+    if (tile.width > TEXTURE_SIZE || tile.height > TEXTURE_SIZE) {
+      Rectangle crop = {0, 0,
+                        (float)(tile.width < TEXTURE_SIZE ? tile.width
+                                                          : TEXTURE_SIZE),
+                        (float)(tile.height < TEXTURE_SIZE ? tile.height
+                                                           : TEXTURE_SIZE)};
+      ImageCrop(&tile, crop);
+    }
     int tileX = (i % tilesPerRow) * TEXTURE_SIZE;
     int tileY = (i / tilesPerRow) * TEXTURE_SIZE;
     int offX = (TEXTURE_SIZE - tile.width) / 2;
