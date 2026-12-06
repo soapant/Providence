@@ -177,6 +177,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Aluminum Small Parts",
+      "displayName": "Aluminum Small Parts",
+      "icon": "assets/item/misc/aluminum_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Aluminum Spring",
       "displayName": "Aluminum Spring",
       "icon": "assets/item/misc/aluminum_spring.png",
@@ -383,6 +391,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Aluminum Bronze Small Parts",
+      "displayName": "Aluminum Bronze Small Parts",
+      "icon": "assets/item/misc/aluminum_bronze_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Aluminum Bronze Spring",
@@ -593,6 +609,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Americium Small Parts",
+      "displayName": "Americium Small Parts",
+      "icon": "assets/item/misc/americium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Americium Spring",
       "displayName": "Americium Spring",
       "icon": "assets/item/misc/americium_spring.png",
@@ -799,6 +823,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Annealed Copper Small Parts",
+      "displayName": "Annealed Copper Small Parts",
+      "icon": "assets/item/misc/annealed_copper_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Annealed Copper Spring",
@@ -1009,6 +1041,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Antimony Small Parts",
+      "displayName": "Antimony Small Parts",
+      "icon": "assets/item/misc/antimony_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Antimony Spring",
       "displayName": "Antimony Spring",
       "icon": "assets/item/misc/antimony_spring.png",
@@ -1215,6 +1255,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Astatine Small Parts",
+      "displayName": "Astatine Small Parts",
+      "icon": "assets/item/misc/astatine_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Astatine Spring",
@@ -1425,6 +1473,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Awakened Draconium Small Parts",
+      "displayName": "Awakened Draconium Small Parts",
+      "icon": "assets/item/misc/awakened_draconium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Awakened Draconium Spring",
       "displayName": "Awakened Draconium Spring",
       "icon": "assets/item/misc/awakened_draconium_spring.png",
@@ -1631,6 +1687,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Barium Small Parts",
+      "displayName": "Barium Small Parts",
+      "icon": "assets/item/misc/barium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Barium Spring",
@@ -1841,6 +1905,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Beryllium Small Parts",
+      "displayName": "Beryllium Small Parts",
+      "icon": "assets/item/misc/beryllium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Beryllium Spring",
       "displayName": "Beryllium Spring",
       "icon": "assets/item/misc/beryllium_spring.png",
@@ -2047,6 +2119,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Beryllium Copper Small Parts",
+      "displayName": "Beryllium Copper Small Parts",
+      "icon": "assets/item/misc/beryllium_copper_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Beryllium Copper Spring",
@@ -2257,6 +2337,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Bismuth Small Parts",
+      "displayName": "Bismuth Small Parts",
+      "icon": "assets/item/misc/bismuth_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Bismuth Spring",
       "displayName": "Bismuth Spring",
       "icon": "assets/item/misc/bismuth_spring.png",
@@ -2463,6 +2551,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Blaze Alloy Small Parts",
+      "displayName": "Blaze Alloy Small Parts",
+      "icon": "assets/item/misc/blaze_alloy_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Blaze Alloy Spring",
@@ -2673,6 +2769,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Bohrium Small Parts",
+      "displayName": "Bohrium Small Parts",
+      "icon": "assets/item/misc/bohrium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Bohrium Spring",
       "displayName": "Bohrium Spring",
       "icon": "assets/item/misc/bohrium_spring.png",
@@ -2879,6 +2983,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Boron Small Parts",
+      "displayName": "Boron Small Parts",
+      "icon": "assets/item/misc/boron_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Boron Spring",
@@ -3089,6 +3201,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Brass Small Parts",
+      "displayName": "Brass Small Parts",
+      "icon": "assets/item/misc/brass_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Brass Spring",
       "displayName": "Brass Spring",
       "icon": "assets/item/misc/brass_spring.png",
@@ -3295,6 +3415,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Bronze Small Parts",
+      "displayName": "Bronze Small Parts",
+      "icon": "assets/item/misc/bronze_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Bronze Spring",
@@ -3505,6 +3633,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Calcium Small Parts",
+      "displayName": "Calcium Small Parts",
+      "icon": "assets/item/misc/calcium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Calcium Spring",
       "displayName": "Calcium Spring",
       "icon": "assets/item/misc/calcium_spring.png",
@@ -3711,6 +3847,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Carbon Small Parts",
+      "displayName": "Carbon Small Parts",
+      "icon": "assets/item/misc/carbon_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Carbon Spring",
@@ -3921,6 +4065,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Cast Iron Small Parts",
+      "displayName": "Cast Iron Small Parts",
+      "icon": "assets/item/misc/cast_iron_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Cast Iron Spring",
       "displayName": "Cast Iron Spring",
       "icon": "assets/item/misc/cast_iron_spring.png",
@@ -4127,6 +4279,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Cerium Small Parts",
+      "displayName": "Cerium Small Parts",
+      "icon": "assets/item/misc/cerium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Cerium Spring",
@@ -4337,6 +4497,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Cesium Small Parts",
+      "displayName": "Cesium Small Parts",
+      "icon": "assets/item/misc/cesium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Cesium Spring",
       "displayName": "Cesium Spring",
       "icon": "assets/item/misc/cesium_spring.png",
@@ -4543,6 +4711,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Chromium Small Parts",
+      "displayName": "Chromium Small Parts",
+      "icon": "assets/item/misc/chromium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Chromium Spring",
@@ -4753,6 +4929,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Cobalt Small Parts",
+      "displayName": "Cobalt Small Parts",
+      "icon": "assets/item/misc/cobalt_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Cobalt Spring",
       "displayName": "Cobalt Spring",
       "icon": "assets/item/misc/cobalt_spring.png",
@@ -4959,6 +5143,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Constantan Small Parts",
+      "displayName": "Constantan Small Parts",
+      "icon": "assets/item/misc/constantan_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Constantan Spring",
@@ -5169,6 +5361,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Copernicium Small Parts",
+      "displayName": "Copernicium Small Parts",
+      "icon": "assets/item/misc/copernicium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Copernicium Spring",
       "displayName": "Copernicium Spring",
       "icon": "assets/item/misc/copernicium_spring.png",
@@ -5375,6 +5575,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Copper Small Parts",
+      "displayName": "Copper Small Parts",
+      "icon": "assets/item/misc/copper_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Copper Spring",
@@ -5585,6 +5793,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Cupronickel Small Parts",
+      "displayName": "Cupronickel Small Parts",
+      "icon": "assets/item/misc/cupronickel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Cupronickel Spring",
       "displayName": "Cupronickel Spring",
       "icon": "assets/item/misc/cupronickel_spring.png",
@@ -5791,6 +6007,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Dark Steel Small Parts",
+      "displayName": "Dark Steel Small Parts",
+      "icon": "assets/item/misc/dark_steel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Dark Steel Spring",
@@ -6001,6 +6225,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Darmstadtium Small Parts",
+      "displayName": "Darmstadtium Small Parts",
+      "icon": "assets/item/misc/darmstadtium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Darmstadtium Spring",
       "displayName": "Darmstadtium Spring",
       "icon": "assets/item/misc/darmstadtium_spring.png",
@@ -6207,6 +6439,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Draconium Small Parts",
+      "displayName": "Draconium Small Parts",
+      "icon": "assets/item/misc/draconium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Draconium Spring",
@@ -6417,6 +6657,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Dubnium Small Parts",
+      "displayName": "Dubnium Small Parts",
+      "icon": "assets/item/misc/dubnium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Dubnium Spring",
       "displayName": "Dubnium Spring",
       "icon": "assets/item/misc/dubnium_spring.png",
@@ -6623,6 +6871,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Duralumin Small Parts",
+      "displayName": "Duralumin Small Parts",
+      "icon": "assets/item/misc/duralumin_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Duralumin Spring",
@@ -6833,6 +7089,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Electrum Small Parts",
+      "displayName": "Electrum Small Parts",
+      "icon": "assets/item/misc/electrum_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Electrum Spring",
       "displayName": "Electrum Spring",
       "icon": "assets/item/misc/electrum_spring.png",
@@ -7039,6 +7303,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Electrum Flux Small Parts",
+      "displayName": "Electrum Flux Small Parts",
+      "icon": "assets/item/misc/electrum_flux_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Electrum Flux Spring",
@@ -7249,6 +7521,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Enderium Small Parts",
+      "displayName": "Enderium Small Parts",
+      "icon": "assets/item/misc/enderium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Enderium Spring",
       "displayName": "Enderium Spring",
       "icon": "assets/item/misc/enderium_spring.png",
@@ -7455,6 +7735,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Gadolinium Small Parts",
+      "displayName": "Gadolinium Small Parts",
+      "icon": "assets/item/misc/gadolinium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Gadolinium Spring",
@@ -7665,6 +7953,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Galinstan Small Parts",
+      "displayName": "Galinstan Small Parts",
+      "icon": "assets/item/misc/galinstan_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Galinstan Spring",
       "displayName": "Galinstan Spring",
       "icon": "assets/item/misc/galinstan_spring.png",
@@ -7871,6 +8167,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Gallium Small Parts",
+      "displayName": "Gallium Small Parts",
+      "icon": "assets/item/misc/gallium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Gallium Spring",
@@ -8081,6 +8385,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Gold Small Parts",
+      "displayName": "Gold Small Parts",
+      "icon": "assets/item/misc/gold_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Gold Spring",
       "displayName": "Gold Spring",
       "icon": "assets/item/misc/gold_spring.png",
@@ -8287,6 +8599,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Hafnium Small Parts",
+      "displayName": "Hafnium Small Parts",
+      "icon": "assets/item/misc/hafnium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Hafnium Spring",
@@ -8497,6 +8817,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Hassium Small Parts",
+      "displayName": "Hassium Small Parts",
+      "icon": "assets/item/misc/hassium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Hassium Spring",
       "displayName": "Hassium Spring",
       "icon": "assets/item/misc/hassium_spring.png",
@@ -8703,6 +9031,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Indium Small Parts",
+      "displayName": "Indium Small Parts",
+      "icon": "assets/item/misc/indium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Indium Spring",
@@ -8913,6 +9249,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Invar Small Parts",
+      "displayName": "Invar Small Parts",
+      "icon": "assets/item/misc/invar_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Invar Spring",
       "displayName": "Invar Spring",
       "icon": "assets/item/misc/invar_spring.png",
@@ -9119,6 +9463,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Iridium Small Parts",
+      "displayName": "Iridium Small Parts",
+      "icon": "assets/item/misc/iridium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Iridium Spring",
@@ -9329,6 +9681,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Kanthal Small Parts",
+      "displayName": "Kanthal Small Parts",
+      "icon": "assets/item/misc/kanthal_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Kanthal Spring",
       "displayName": "Kanthal Spring",
       "icon": "assets/item/misc/kanthal_spring.png",
@@ -9535,6 +9895,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Lanthanum Small Parts",
+      "displayName": "Lanthanum Small Parts",
+      "icon": "assets/item/misc/lanthanum_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Lanthanum Spring",
@@ -9745,6 +10113,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Lawrencium Small Parts",
+      "displayName": "Lawrencium Small Parts",
+      "icon": "assets/item/misc/lawrencium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Lawrencium Spring",
       "displayName": "Lawrencium Spring",
       "icon": "assets/item/misc/lawrencium_spring.png",
@@ -9951,6 +10327,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Lead Small Parts",
+      "displayName": "Lead Small Parts",
+      "icon": "assets/item/misc/lead_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Lead Spring",
@@ -10161,6 +10545,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Lithium Small Parts",
+      "displayName": "Lithium Small Parts",
+      "icon": "assets/item/misc/lithium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Lithium Spring",
       "displayName": "Lithium Spring",
       "icon": "assets/item/misc/lithium_spring.png",
@@ -10367,6 +10759,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Livermorium Small Parts",
+      "displayName": "Livermorium Small Parts",
+      "icon": "assets/item/misc/livermorium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Livermorium Spring",
@@ -10577,6 +10977,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Lumium Small Parts",
+      "displayName": "Lumium Small Parts",
+      "icon": "assets/item/misc/lumium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Lumium Spring",
       "displayName": "Lumium Spring",
       "icon": "assets/item/misc/lumium_spring.png",
@@ -10783,6 +11191,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Magnalium Small Parts",
+      "displayName": "Magnalium Small Parts",
+      "icon": "assets/item/misc/magnalium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Magnalium Spring",
@@ -10993,6 +11409,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Magnesium Small Parts",
+      "displayName": "Magnesium Small Parts",
+      "icon": "assets/item/misc/magnesium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Magnesium Spring",
       "displayName": "Magnesium Spring",
       "icon": "assets/item/misc/magnesium_spring.png",
@@ -11199,6 +11623,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Manganese Bronze Small Parts",
+      "displayName": "Manganese Bronze Small Parts",
+      "icon": "assets/item/misc/manganese_bronze_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Manganese Bronze Spring",
@@ -11409,6 +11841,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Meitnerium Small Parts",
+      "displayName": "Meitnerium Small Parts",
+      "icon": "assets/item/misc/meitnerium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Meitnerium Spring",
       "displayName": "Meitnerium Spring",
       "icon": "assets/item/misc/meitnerium_spring.png",
@@ -11615,6 +12055,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Mithril Small Parts",
+      "displayName": "Mithril Small Parts",
+      "icon": "assets/item/misc/mithril_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Mithril Spring",
@@ -11825,6 +12273,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Molybdenum Small Parts",
+      "displayName": "Molybdenum Small Parts",
+      "icon": "assets/item/misc/molybdenum_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Molybdenum Spring",
       "displayName": "Molybdenum Spring",
       "icon": "assets/item/misc/molybdenum_spring.png",
@@ -12031,6 +12487,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Moscovium Small Parts",
+      "displayName": "Moscovium Small Parts",
+      "icon": "assets/item/misc/moscovium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Moscovium Spring",
@@ -12241,6 +12705,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Naquadah Small Parts",
+      "displayName": "Naquadah Small Parts",
+      "icon": "assets/item/misc/naquadah_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Naquadah Spring",
       "displayName": "Naquadah Spring",
       "icon": "assets/item/misc/naquadah_spring.png",
@@ -12447,6 +12919,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Neodymium Small Parts",
+      "displayName": "Neodymium Small Parts",
+      "icon": "assets/item/misc/neodymium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Neodymium Spring",
@@ -12657,6 +13137,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Neptunium Small Parts",
+      "displayName": "Neptunium Small Parts",
+      "icon": "assets/item/misc/neptunium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Neptunium Spring",
       "displayName": "Neptunium Spring",
       "icon": "assets/item/misc/neptunium_spring.png",
@@ -12863,6 +13351,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Nichrome Small Parts",
+      "displayName": "Nichrome Small Parts",
+      "icon": "assets/item/misc/nichrome_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Nichrome Spring",
@@ -13073,6 +13569,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Nickel Small Parts",
+      "displayName": "Nickel Small Parts",
+      "icon": "assets/item/misc/nickel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Nickel Spring",
       "displayName": "Nickel Spring",
       "icon": "assets/item/misc/nickel_spring.png",
@@ -13279,6 +13783,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Nihonium Small Parts",
+      "displayName": "Nihonium Small Parts",
+      "icon": "assets/item/misc/nihonium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Nihonium Spring",
@@ -13489,6 +14001,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Niobium Small Parts",
+      "displayName": "Niobium Small Parts",
+      "icon": "assets/item/misc/niobium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Niobium Spring",
       "displayName": "Niobium Spring",
       "icon": "assets/item/misc/niobium_spring.png",
@@ -13695,6 +14215,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Nobelium Small Parts",
+      "displayName": "Nobelium Small Parts",
+      "icon": "assets/item/misc/nobelium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Nobelium Spring",
@@ -13905,6 +14433,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Nordic Gold Small Parts",
+      "displayName": "Nordic Gold Small Parts",
+      "icon": "assets/item/misc/nordic_gold_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Nordic Gold Spring",
       "displayName": "Nordic Gold Spring",
       "icon": "assets/item/misc/nordic_gold_spring.png",
@@ -14111,6 +14647,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Osmium Small Parts",
+      "displayName": "Osmium Small Parts",
+      "icon": "assets/item/misc/osmium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Osmium Spring",
@@ -14321,6 +14865,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Palladium Small Parts",
+      "displayName": "Palladium Small Parts",
+      "icon": "assets/item/misc/palladium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Palladium Spring",
       "displayName": "Palladium Spring",
       "icon": "assets/item/misc/palladium_spring.png",
@@ -14527,6 +15079,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Pewter Small Parts",
+      "displayName": "Pewter Small Parts",
+      "icon": "assets/item/misc/pewter_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Pewter Spring",
@@ -14737,6 +15297,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Phosphorus Small Parts",
+      "displayName": "Phosphorus Small Parts",
+      "icon": "assets/item/misc/phosphorus_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Phosphorus Spring",
       "displayName": "Phosphorus Spring",
       "icon": "assets/item/misc/phosphorus_spring.png",
@@ -14943,6 +15511,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Pig Iron Small Parts",
+      "displayName": "Pig Iron Small Parts",
+      "icon": "assets/item/misc/pig_iron_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Pig Iron Spring",
@@ -15153,6 +15729,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Platinum Small Parts",
+      "displayName": "Platinum Small Parts",
+      "icon": "assets/item/misc/platinum_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Platinum Spring",
       "displayName": "Platinum Spring",
       "icon": "assets/item/misc/platinum_spring.png",
@@ -15359,6 +15943,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Plutonium Small Parts",
+      "displayName": "Plutonium Small Parts",
+      "icon": "assets/item/misc/plutonium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Plutonium Spring",
@@ -15569,6 +16161,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Potassium Small Parts",
+      "displayName": "Potassium Small Parts",
+      "icon": "assets/item/misc/potassium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Potassium Spring",
       "displayName": "Potassium Spring",
       "icon": "assets/item/misc/potassium_spring.png",
@@ -15775,6 +16375,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Red Hot Iron Small Parts",
+      "displayName": "Red Hot Iron Small Parts",
+      "icon": "assets/item/misc/red_hot_iron_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Red Hot Iron Spring",
@@ -15985,6 +16593,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Rhodium Small Parts",
+      "displayName": "Rhodium Small Parts",
+      "icon": "assets/item/misc/rhodium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Rhodium Spring",
       "displayName": "Rhodium Spring",
       "icon": "assets/item/misc/rhodium_spring.png",
@@ -16191,6 +16807,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Roentgenium Small Parts",
+      "displayName": "Roentgenium Small Parts",
+      "icon": "assets/item/misc/roentgenium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Roentgenium Spring",
@@ -16401,6 +17025,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Rose Gold Small Parts",
+      "displayName": "Rose Gold Small Parts",
+      "icon": "assets/item/misc/rose_gold_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Rose Gold Spring",
       "displayName": "Rose Gold Spring",
       "icon": "assets/item/misc/rose_gold_spring.png",
@@ -16607,6 +17239,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Rubidium Small Parts",
+      "displayName": "Rubidium Small Parts",
+      "icon": "assets/item/misc/rubidium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Rubidium Spring",
@@ -16817,6 +17457,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Ruthenium Small Parts",
+      "displayName": "Ruthenium Small Parts",
+      "icon": "assets/item/misc/ruthenium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Ruthenium Spring",
       "displayName": "Ruthenium Spring",
       "icon": "assets/item/misc/ruthenium_spring.png",
@@ -17023,6 +17671,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Rutherfordium Small Parts",
+      "displayName": "Rutherfordium Small Parts",
+      "icon": "assets/item/misc/rutherfordium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Rutherfordium Spring",
@@ -17233,6 +17889,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Samarium Small Parts",
+      "displayName": "Samarium Small Parts",
+      "icon": "assets/item/misc/samarium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Samarium Spring",
       "displayName": "Samarium Spring",
       "icon": "assets/item/misc/samarium_spring.png",
@@ -17439,6 +18103,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Signalum Small Parts",
+      "displayName": "Signalum Small Parts",
+      "icon": "assets/item/misc/signalum_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Signalum Spring",
@@ -17649,6 +18321,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Silicon Small Parts",
+      "displayName": "Silicon Small Parts",
+      "icon": "assets/item/misc/silicon_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Silicon Spring",
       "displayName": "Silicon Spring",
       "icon": "assets/item/misc/silicon_spring.png",
@@ -17855,6 +18535,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Silicon Bronze Small Parts",
+      "displayName": "Silicon Bronze Small Parts",
+      "icon": "assets/item/misc/silicon_bronze_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Silicon Bronze Spring",
@@ -18065,6 +18753,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Silver Small Parts",
+      "displayName": "Silver Small Parts",
+      "icon": "assets/item/misc/silver_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Silver Spring",
       "displayName": "Silver Spring",
       "icon": "assets/item/misc/silver_spring.png",
@@ -18271,6 +18967,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Sodium Small Parts",
+      "displayName": "Sodium Small Parts",
+      "icon": "assets/item/misc/sodium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Sodium Spring",
@@ -18481,6 +19185,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Solder Small Parts",
+      "displayName": "Solder Small Parts",
+      "icon": "assets/item/misc/solder_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Solder Spring",
       "displayName": "Solder Spring",
       "icon": "assets/item/misc/solder_spring.png",
@@ -18687,6 +19399,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Stainless Steel Small Parts",
+      "displayName": "Stainless Steel Small Parts",
+      "icon": "assets/item/misc/stainless_steel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Stainless Steel Spring",
@@ -18897,6 +19617,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Steel Small Parts",
+      "displayName": "Steel Small Parts",
+      "icon": "assets/item/misc/steel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Steel Spring",
       "displayName": "Steel Spring",
       "icon": "assets/item/misc/steel_spring.png",
@@ -19103,6 +19831,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Strontium Small Parts",
+      "displayName": "Strontium Small Parts",
+      "icon": "assets/item/misc/strontium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Strontium Spring",
@@ -19313,6 +20049,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Sulfur Small Parts",
+      "displayName": "Sulfur Small Parts",
+      "icon": "assets/item/misc/sulfur_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Sulfur Spring",
       "displayName": "Sulfur Spring",
       "icon": "assets/item/misc/sulfur_spring.png",
@@ -19519,6 +20263,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Superheated Steel Small Parts",
+      "displayName": "Superheated Steel Small Parts",
+      "icon": "assets/item/misc/superheated_steel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Superheated Steel Spring",
@@ -19729,6 +20481,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Tantalum Small Parts",
+      "displayName": "Tantalum Small Parts",
+      "icon": "assets/item/misc/tantalum_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Tantalum Spring",
       "displayName": "Tantalum Spring",
       "icon": "assets/item/misc/tantalum_spring.png",
@@ -19935,6 +20695,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Tellurium Small Parts",
+      "displayName": "Tellurium Small Parts",
+      "icon": "assets/item/misc/tellurium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Tellurium Spring",
@@ -20145,6 +20913,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Tennessine Small Parts",
+      "displayName": "Tennessine Small Parts",
+      "icon": "assets/item/misc/tennessine_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Tennessine Spring",
       "displayName": "Tennessine Spring",
       "icon": "assets/item/misc/tennessine_spring.png",
@@ -20351,6 +21127,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Thallium Small Parts",
+      "displayName": "Thallium Small Parts",
+      "icon": "assets/item/misc/thallium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Thallium Spring",
@@ -20561,6 +21345,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Thorium Small Parts",
+      "displayName": "Thorium Small Parts",
+      "icon": "assets/item/misc/thorium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Thorium Spring",
       "displayName": "Thorium Spring",
       "icon": "assets/item/misc/thorium_spring.png",
@@ -20767,6 +21559,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Tin Small Parts",
+      "displayName": "Tin Small Parts",
+      "icon": "assets/item/misc/tin_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Tin Spring",
@@ -20977,6 +21777,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Titanium Small Parts",
+      "displayName": "Titanium Small Parts",
+      "icon": "assets/item/misc/titanium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Titanium Spring",
       "displayName": "Titanium Spring",
       "icon": "assets/item/misc/titanium_spring.png",
@@ -21183,6 +21991,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Titanium Nitride Small Parts",
+      "displayName": "Titanium Nitride Small Parts",
+      "icon": "assets/item/misc/titanium_nitride_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Titanium Nitride Spring",
@@ -21393,6 +22209,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Tungsten Small Parts",
+      "displayName": "Tungsten Small Parts",
+      "icon": "assets/item/misc/tungsten_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Tungsten Spring",
       "displayName": "Tungsten Spring",
       "icon": "assets/item/misc/tungsten_spring.png",
@@ -21599,6 +22423,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Tungsten Carbide Small Parts",
+      "displayName": "Tungsten Carbide Small Parts",
+      "icon": "assets/item/misc/tungsten_carbide_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Tungsten Carbide Spring",
@@ -21809,6 +22641,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Uranium Small Parts",
+      "displayName": "Uranium Small Parts",
+      "icon": "assets/item/misc/uranium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Uranium Spring",
       "displayName": "Uranium Spring",
       "icon": "assets/item/misc/uranium_spring.png",
@@ -22015,6 +22855,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Vanadium Small Parts",
+      "displayName": "Vanadium Small Parts",
+      "icon": "assets/item/misc/vanadium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Vanadium Spring",
@@ -22225,6 +23073,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Vibranium Small Parts",
+      "displayName": "Vibranium Small Parts",
+      "icon": "assets/item/misc/vibranium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Vibranium Spring",
       "displayName": "Vibranium Spring",
       "icon": "assets/item/misc/vibranium_spring.png",
@@ -22431,6 +23287,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "White Gold Small Parts",
+      "displayName": "White Gold Small Parts",
+      "icon": "assets/item/misc/white_gold_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "White Gold Spring",
@@ -22641,6 +23505,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Woods Metal Small Parts",
+      "displayName": "Woods Metal Small Parts",
+      "icon": "assets/item/misc/woods_metal_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Woods Metal Spring",
       "displayName": "Woods Metal Spring",
       "icon": "assets/item/misc/woods_metal_spring.png",
@@ -22847,6 +23719,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Ytterbium Small Parts",
+      "displayName": "Ytterbium Small Parts",
+      "icon": "assets/item/misc/ytterbium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Ytterbium Spring",
@@ -23057,6 +23937,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Zinc Small Parts",
+      "displayName": "Zinc Small Parts",
+      "icon": "assets/item/misc/zinc_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Zinc Spring",
       "displayName": "Zinc Spring",
       "icon": "assets/item/misc/zinc_spring.png",
@@ -23263,6 +24151,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Zirconium Small Parts",
+      "displayName": "Zirconium Small Parts",
+      "icon": "assets/item/misc/zirconium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Zirconium Spring",
@@ -23473,6 +24369,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Iron Small Parts",
+      "displayName": "Iron Small Parts",
+      "icon": "assets/item/misc/iron_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Iron Spring",
       "displayName": "Iron Spring",
       "icon": "assets/item/misc/iron_spring.png",
@@ -23679,6 +24583,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Coal Small Parts",
+      "displayName": "Coal Small Parts",
+      "icon": "assets/item/misc/coal_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Coal Spring",
@@ -23889,6 +24801,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Wrought Iron Small Parts",
+      "displayName": "Wrought Iron Small Parts",
+      "icon": "assets/item/misc/wrought_iron_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Wrought Iron Spring",
       "displayName": "Wrought Iron Spring",
       "icon": "assets/item/misc/wrought_iron_spring.png",
@@ -24095,6 +25015,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Damascus Steel Small Parts",
+      "displayName": "Damascus Steel Small Parts",
+      "icon": "assets/item/misc/damascus_steel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Damascus Steel Spring",
@@ -24305,6 +25233,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Orichalcum Small Parts",
+      "displayName": "Orichalcum Small Parts",
+      "icon": "assets/item/misc/orichalcum_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Orichalcum Spring",
       "displayName": "Orichalcum Spring",
       "icon": "assets/item/misc/orichalcum_spring.png",
@@ -24511,6 +25447,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Praseodymium Small Parts",
+      "displayName": "Praseodymium Small Parts",
+      "icon": "assets/item/misc/praseodymium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Praseodymium Spring",
@@ -24721,6 +25665,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Promethium Small Parts",
+      "displayName": "Promethium Small Parts",
+      "icon": "assets/item/misc/promethium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Promethium Spring",
       "displayName": "Promethium Spring",
       "icon": "assets/item/misc/promethium_spring.png",
@@ -24927,6 +25879,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Europium Small Parts",
+      "displayName": "Europium Small Parts",
+      "icon": "assets/item/misc/europium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Europium Spring",
@@ -25137,6 +26097,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Terbium Small Parts",
+      "displayName": "Terbium Small Parts",
+      "icon": "assets/item/misc/terbium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Terbium Spring",
       "displayName": "Terbium Spring",
       "icon": "assets/item/misc/terbium_spring.png",
@@ -25343,6 +26311,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Dysprosium Small Parts",
+      "displayName": "Dysprosium Small Parts",
+      "icon": "assets/item/misc/dysprosium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Dysprosium Spring",
@@ -25553,6 +26529,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Holmium Small Parts",
+      "displayName": "Holmium Small Parts",
+      "icon": "assets/item/misc/holmium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Holmium Spring",
       "displayName": "Holmium Spring",
       "icon": "assets/item/misc/holmium_spring.png",
@@ -25759,6 +26743,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Erbium Small Parts",
+      "displayName": "Erbium Small Parts",
+      "icon": "assets/item/misc/erbium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Erbium Spring",
@@ -25969,6 +26961,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Thulium Small Parts",
+      "displayName": "Thulium Small Parts",
+      "icon": "assets/item/misc/thulium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Thulium Spring",
       "displayName": "Thulium Spring",
       "icon": "assets/item/misc/thulium_spring.png",
@@ -26175,6 +27175,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Protactinium Small Parts",
+      "displayName": "Protactinium Small Parts",
+      "icon": "assets/item/misc/protactinium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Protactinium Spring",
@@ -26385,6 +27393,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Diamond Small Parts",
+      "displayName": "Diamond Small Parts",
+      "icon": "assets/item/misc/diamond_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Diamond Spring",
       "displayName": "Diamond Spring",
       "icon": "assets/item/misc/diamond_spring.png",
@@ -26591,6 +27607,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Lapis Small Parts",
+      "displayName": "Lapis Small Parts",
+      "icon": "assets/item/misc/lapis_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Lapis Spring",
@@ -26801,6 +27825,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Emerald Small Parts",
+      "displayName": "Emerald Small Parts",
+      "icon": "assets/item/misc/emerald_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Emerald Spring",
       "displayName": "Emerald Spring",
       "icon": "assets/item/misc/emerald_spring.png",
@@ -27007,6 +28039,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Obsidian Small Parts",
+      "displayName": "Obsidian Small Parts",
+      "icon": "assets/item/misc/obsidian_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Obsidian Spring",
@@ -27217,6 +28257,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Amethyst Small Parts",
+      "displayName": "Amethyst Small Parts",
+      "icon": "assets/item/misc/amethyst_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Amethyst Spring",
       "displayName": "Amethyst Spring",
       "icon": "assets/item/misc/amethyst_spring.png",
@@ -27425,6 +28473,14 @@
       "tags": "misc,screw"
     },
     {
+      "name": "Quartz Small Parts",
+      "displayName": "Quartz Small Parts",
+      "icon": "assets/item/misc/quartz_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
+    },
+    {
       "name": "Quartz Spring",
       "displayName": "Quartz Spring",
       "icon": "assets/item/misc/quartz_spring.png",
@@ -27631,6 +28687,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "misc,screw"
+    },
+    {
+      "name": "Redstone Small Parts",
+      "displayName": "Redstone Small Parts",
+      "icon": "assets/item/misc/redstone_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "misc,small_parts"
     },
     {
       "name": "Redstone Spring",
