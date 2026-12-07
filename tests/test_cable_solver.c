@@ -211,6 +211,24 @@ int main(void) {
     assert(isrc->slots[0].count < 10);
   }
 
+  BlockId plainFurnace = Block_FromName("Furnace");
+  assert(plainFurnace != BLOCK_AIR);
+  World_SetBlock(&w, 30, y, z, plainFurnace);
+  World_SetBlock(&w, 32, y, z, plainFurnace);
+  ItemCapability srcCap = {0}, dstCap = {0};
+  assert(World_GetItemCapability(&w, 30, y, z, &srcCap));
+  assert(World_GetItemCapability(&w, 32, y, z, &dstCap));
+  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Stick"), 5, 0, 0}));
+  assert(ItemCap_TransferOnSide(&srcCap, 0, &dstCap, 1, 5, BLOCK_DIR_POS_X,
+                                BLOCK_DIR_NEG_X) == 5);
+  assert(ItemCap_Set(&dstCap, 1, (ItemStack){0, 0, 0, 0}));
+  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Dirt"), 5, 0, 0}));
+  assert(ItemCap_TransferOnSide(&srcCap, 0, &dstCap, 1, 5, BLOCK_DIR_POS_X,
+                                BLOCK_DIR_NEG_X) == 0);
+  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Stick"), 5, 0, 0}));
+  assert(ItemCap_TransferOnSide(&srcCap, 0, &dstCap, 2, 5, BLOCK_DIR_POS_X,
+                                BLOCK_DIR_NEG_X) == 0);
+
   World_Unload(&w);
   CloseWindow();
   printf("ok\n");

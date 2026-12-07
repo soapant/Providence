@@ -1,4 +1,5 @@
 #include "capability.h"
+#include <string.h>
 #include "world.h"
 #include "block.h"
 #include "recipes.h"
@@ -166,6 +167,49 @@ bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, uint32_t amo
 uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id, uint32_t amount) { return cap && cap->world ? World_BlockStateAddFluid(cap->world, cap->x, cap->y, cap->z, tank, id, amount) : 0; }
 uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id, uint32_t amount) { return cap && cap->world ? World_BlockStateRemoveFluid(cap->world, cap->x, cap->y, cap->z, tank, id, amount) : 0; }
 
+static bool FluidTankCanFill(const CapCtx *ctx, int tank) {
+  if (ctx == NULL)
+    return false;
+  if (ctx->m != NULL)
+    return tank >= 0 && tank < ctx->m->fluidTankCount &&
+           ctx->m->fluidTanks[tank].input;
+  if (ctx->bt == NULL)
+    return false;
+  for (int i = 0; i < ctx->bt->fluidPortCount; i++)
+    if (ctx->bt->fluidPorts[i].tank == tank)
+      return ctx->bt->fluidPorts[i].canFill;
+  return false;
+}
+
+static bool FluidTankCanDrain(const CapCtx *ctx, int tank) {
+  if (ctx == NULL)
+    return false;
+  if (ctx->m != NULL)
+    return tank >= 0 && tank < ctx->m->fluidTankCount &&
+           ctx->m->fluidTanks[tank].output;
+  if (ctx->bt == NULL)
+    return false;
+  for (int i = 0; i < ctx->bt->fluidPortCount; i++)
+    if (ctx->bt->fluidPorts[i].tank == tank)
+      return ctx->bt->fluidPorts[i].canDrain;
+  return false;
+}
+
+static const char *FluidTankTag(const CapCtx *ctx, int tank) {
+  if (ctx == NULL)
+    return NULL;
+  if (ctx->m != NULL)
+    return tank >= 0 && tank < ctx->m->fluidTankCount
+               ? ctx->m->fluidTanks[tank].fluidTag
+               : NULL;
+  if (ctx->bt == NULL)
+    return NULL;
+  for (int i = 0; i < ctx->bt->fluidPortCount; i++)
+    if (ctx->bt->fluidPorts[i].tank == tank)
+      return ctx->bt->fluidPorts[i].fluidTag;
+  return NULL;
+}
+
 uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
                                  const FluidCapability *dst, int dstTank,
                                  uint32_t amount, BlockDir srcSide,
@@ -179,11 +223,26 @@ uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
     return 0;
   if (!FluidCap_TankAllowsSide(dst, dstTank, dstSide))
     return 0;
+  CapCtx srcCtx, dstCtx;
+  if (!CapCtx_Init(src->world, src->x, src->y, src->z, &srcCtx))
+    return 0;
+  if (!CapCtx_Init(dst->world, dst->x, dst->y, dst->z, &dstCtx))
+    return 0;
+  if (!FluidTankCanDrain(&srcCtx, srcTank))
+    return 0;
+  if (!FluidTankCanFill(&dstCtx, dstTank))
+    return 0;
   FluidStack ss = {0};
   uint32_t scap = 0;
   if (!FluidCap_Get(src, srcTank, &ss, &scap) || ss.amount == 0 ||
       ss.id == FLUID_NONE)
     return 0;
+  const char *fluidTag = FluidTankTag(&dstCtx, dstTank);
+  if (fluidTag != NULL) {
+    const char *fluidName = Fluid_Get(ss.id)->name;
+    if (fluidName == NULL || strcmp(fluidName, fluidTag) != 0)
+      return 0;
+  }
   FluidStack ds = {0};
   uint32_t dcap = 0;
   if (!FluidCap_Get(dst, dstTank, &ds, &dcap) || dcap == 0)
@@ -252,6 +311,8 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
   if (move > space)
     move = space;
   if (move == 0)
+    return 0;
+  if (dstCtx.m != NULL && !Machine_SlotAccept(dstCtx.m, dstSlot, ss.id, move))
     return 0;
   if (ds.count == 0) {
     ds = ss;
