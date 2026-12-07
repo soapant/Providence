@@ -288,7 +288,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     fluids[i] = (FluidStack){ctx->state->fluids[inTanks[i]].id,
                              ctx->state->fluids[inTanks[i]].amount};
 
-  const Recipe *r = Recipes_MatchExtended(m->id, inputs, inN, fluids, inTankN);
+  const Recipe *r = Recipes_MatchExtended(m->recipeId ? m->recipeId : m->id,
+                                          inputs, inN, fluids, inTankN);
   if (!r) {
     if (ctx->state->progress != 0)
       ctx->state->progress = 0;

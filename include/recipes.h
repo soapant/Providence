@@ -6,6 +6,7 @@
 #include "block.h"
 #include "world.h"
 #include "energy_tier.h"
+#include "multiblock.h"
 
 struct World;
 struct BlockState;
@@ -139,6 +140,8 @@ typedef struct MachineDef {
   uint8_t voltageTier;
   MachineBuildGuiSlotsFn buildGuiSlots;
   MachineTickFn tickFn;
+  const MultiblockSet *multiblock;
+  const char *recipeId;
 } MachineDef;
 
 typedef struct MachineContext {
@@ -266,7 +269,19 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   static MachineDef NAME##_def;                                                \
   static void NAME##_tickEdit(MachineContext *ctx, void *ud) {                 \
     (void)ud;                                                                  \
+    if (NAME##_def.multiblock &&                                               \
+        !Multiblock_TickValidateSet(ctx->world, ctx->x, ctx->y, ctx->z,        \
+                                    NAME##_def.multiblock, ctx->state))        \
+      return;                                                                  \
     if (NAME##_def.tickFn) NAME##_def.tickFn(ctx);                            \
+  }                                                                            \
+  static BlockInteractFn NAME##_interactFn;                                    \
+  static bool NAME##_interactWrap(struct World *w, int x, int y, int z,        \
+                                  struct GameState *game) {                    \
+    if (NAME##_def.multiblock &&                                               \
+        !Multiblock_TickValidateSet(w, x, y, z, NAME##_def.multiblock, NULL))  \
+      return false;                                                            \
+    return NAME##_interactFn(w, x, y, z, game);                                \
   }                                                                            \
   static void NAME##_tickWrap(struct World *w, int x, int y, int z,            \
                               BlockId id, uint64_t tickTime, void *def) {      \
@@ -285,6 +300,10 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     if (NAME##_def.tickFn) {                                                   \
       _b.tickDef = NAME##_tickWrap;                                            \
       _b.tickDefData = &NAME##_def;                                            \
+    }                                                                          \
+    if (NAME##_def.multiblock && _b.onInteract) {                              \
+      NAME##_interactFn = _b.onInteract;                                       \
+      _b.onInteract = NAME##_interactWrap;                                     \
     }                                                                          \
     BlockId _bid = Block_Register(_b);                                         \
     Machine_Register(NAME##_def);                                              \

@@ -14,51 +14,21 @@
 #define MEGA_OUTPUT_SLOT 2
 #define MEGA_FUEL_TAG "fuel"
 
-static MultiblockCell megaFlatCells[9];
-static MultiblockCell megaVertCells[9];
-static Multiblock megaPatterns[2];
-static MultiblockSet megaSet;
-static bool megaPatternsReady = false;
-
-static void MegaInitPatterns(void) {
-  if (megaPatternsReady)
-    return;
-  BlockId cobble = Block_FromName("Cobblestone");
-  BlockId mega = Block_FromName("Mega Furnace");
-  int flatCount = 0;
-  int vertCount = 0;
-  megaFlatCells[flatCount++] = (MultiblockCell){0, 0, 0, mega, NULL, 0, false};
-  megaVertCells[vertCount++] = (MultiblockCell){0, 0, 0, mega, NULL, 0, false};
-  for (int dx = -1; dx <= 1; dx++) {
-    for (int dz = -1; dz <= 1; dz++) {
-      if (dx == 0 && dz == 0)
-        continue;
-      megaFlatCells[flatCount++] =
-          (MultiblockCell){dx, 0, dz, cobble, NULL, 0, false};
-    }
-  }
-  for (int dx = -1; dx <= 1; dx++) {
-    for (int dy = -1; dy <= 1; dy++) {
-      if (dx == 0 && dy == 0)
-        continue;
-      megaVertCells[vertCount++] =
-          (MultiblockCell){dx, dy, 0, cobble, NULL, 0, false};
-    }
-  }
-  megaPatterns[0] = (Multiblock){megaFlatCells, flatCount, false};
-  megaPatterns[1] = (Multiblock){megaVertCells, vertCount, false};
-  megaSet = (MultiblockSet){megaPatterns, 2};
-  megaPatternsReady = true;
-}
+static const MultiblockCell megaFlatCells[] = {
+    MB_CELL_NAME(0, 0, 0, "Mega Furnace"),
+    MB_CELL_NAME(-1, 0, -1, "Cobblestone"),
+    MB_CELL_NAME(0, 0, -1, "Cobblestone"),
+    MB_CELL_NAME(1, 0, -1, "Cobblestone"),
+    MB_CELL_NAME(-1, 0, 0, "Cobblestone"),
+    MB_CELL_NAME(1, 0, 0, "Cobblestone"),
+    MB_CELL_NAME(-1, 0, 1, "Cobblestone"),
+    MB_CELL_NAME(0, 0, 1, "Cobblestone"),
+    MB_CELL_NAME(1, 0, 1, "Cobblestone"),
+};
+static const Multiblock megaPatterns[] = {MB_PATTERN_AO(megaFlatCells)};
+static const MultiblockSet megaSet = {megaPatterns, 1};
 
 static void MegaFurnaceTick(MachineContext *ctx) {
-  MegaInitPatterns();
-  if (!Multiblock_TickValidateSet(ctx->world, ctx->x, ctx->y, ctx->z, &megaSet,
-                                  ctx->state))
-    return;
-  const MachineDef *furnaceDef = Machine_Find("furnace");
-  if (furnaceDef != NULL)
-    ctx->def = furnaceDef;
   Machine_ProcessRecipe(ctx, MEGA_FUEL_SLOT, MEGA_FUEL_TAG, 40);
 }
 
@@ -72,9 +42,6 @@ static void MegaFurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameSt
 }
 
 static bool MegaFurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
-  MegaInitPatterns();
-  if (!Multiblock_TickValidateSet(w, x, y, z, &megaSet, NULL))
-    return false;
   return Gui_OpenMachine(game, w, x, y, z, Machine_Find("mega_furnace"));
 }
 
@@ -89,7 +56,8 @@ REGISTER_MACHINE(mega_furnace, "Mega Furnace",
                           [MEGA_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
                                                    .takeOnly = true},
                       },
-                  .buildGuiSlots = MegaFurnaceBuildGuiSlots, .tickFn = MegaFurnaceTick),
+                  .buildGuiSlots = MegaFurnaceBuildGuiSlots, .tickFn = MegaFurnaceTick,
+                  .multiblock = &megaSet, .recipeId = "furnace"),
                  (.name = "Mega Furnace",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
                                        "assets/block/furnace_side.png",

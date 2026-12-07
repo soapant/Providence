@@ -331,6 +331,31 @@ int main(void) {
   assert(World_BlockStateGetSlot(&w, -20, -20, 10, 1, &fout));
   assert(fin.count == 1 && fout.count == 1);
 
+  {
+    MultiblockCell cellsAO[5] = {
+        MB_CELL(0, 0, 0, furnace), MB_CELL(1, 0, 0, stone),
+        MB_CELL(-1, 0, 0, stone), MB_CELL(0, 1, 0, stone),
+        MB_CELL(0, -1, 0, stone)};
+    Multiblock patternAO = MB_PATTERN_AO(cellsAO);
+    for (int dx = -2; dx <= 2; dx++)
+      for (int dy = -2; dy <= 2; dy++)
+        for (int dz = -2; dz <= 2; dz++)
+          World_SetBlock(&w, 22 + dx, -20 + dy, 22 + dz, BLOCK_AIR);
+    World_SetBlock(&w, 22, -20, 22, furnace);
+    World_SetBlock(&w, 23, -20, 22, stone);
+    World_SetBlock(&w, 21, -20, 22, stone);
+    World_SetBlock(&w, 22, -19, 22, stone);
+    World_SetBlock(&w, 22, -21, 22, stone);
+    assert(Multiblock_Check(&w, 22, -20, 22, &patternAO) == MB_OK);
+    assert(Multiblock_Form(&w, 22, -20, 22, &patternAO));
+    assert(Multiblock_IsFormed(&w, 22, -20, 22));
+    assert(ResolvesTo(&w, 23, -20, 22, 22, -20, 22));
+    assert(ResolvesTo(&w, 22, -19, 22, 22, -20, 22));
+    World_SetBlock(&w, 22, -19, 22, BLOCK_AIR);
+    assert(!Multiblock_TickValidate(&w, 22, -20, 22, &patternAO));
+    assert(!Multiblock_IsFormed(&w, 22, -20, 22));
+  }
+
   World_Unload(&w);
   CloseWindow();
   printf("ok\n");

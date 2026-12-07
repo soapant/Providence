@@ -7,6 +7,7 @@ struct World;
 #define MB_ANY_BLOCK ((BlockId)0xFFFF)
 #define BLOCK_MB_FORMED_KEY "mbFormed"
 #define BLOCK_MB_FACING_KEY "mbFacing"
+#define BLOCK_MB_ROT_KEY "mbRot"
 
 typedef struct MultiblockCell {
   int dx, dy, dz;
@@ -14,12 +15,16 @@ typedef struct MultiblockCell {
   const BlockId *anyOf;
   int anyOfCount;
   bool optional;
+  const char *name;
+  BlockId resolvedId;
+  bool resolved;
 } MultiblockCell;
 
 typedef struct Multiblock {
   const MultiblockCell *cells;
   int cellCount;
   bool ignoreFacing;
+  bool anyOrientation;
 } Multiblock;
 
 #define MB_CELL(dx_, dy_, dz_, id_) \
@@ -34,6 +39,12 @@ typedef struct Multiblock {
 #define MB_CELL_ANYOF_OPTIONAL(dx_, dy_, dz_, arr_)                         \
   {(dx_), (dy_), (dz_), BLOCK_AIR, (arr_),                                  \
    (int)(sizeof(arr_) / sizeof((arr_)[0])), true}
+#define MB_CELL_NAME(dx_, dy_, dz_, name_)                                     \
+  {(dx_), (dy_), (dz_), BLOCK_AIR, NULL, 0, false, (name_), BLOCK_AIR, false}
+#define MB_CELL_NAME_OPTIONAL(dx_, dy_, dz_, name_)                            \
+  {(dx_), (dy_), (dz_), BLOCK_AIR, NULL, 0, true, (name_), BLOCK_AIR, false}
+#define MB_PATTERN_AO(arr_)                                                    \
+  {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false, true}
 #define MB_PATTERN(arr_) \
   {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false}
 #define MB_PATTERN_NF(arr_) \
