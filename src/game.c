@@ -389,6 +389,32 @@ void Game_Update(GameState *game) {
     int pz = bz + (int)game->targetNormal.z;
 
     bool crouching = game->player.crouching;
+    bool shiftHeld = crouching || IsKeyDown(KEY_LEFT_SHIFT) ||
+                     IsKeyDown(KEY_RIGHT_SHIFT) ||
+                     IsKeyDown(KEY_RIGHT_CONTROL);
+    if (!used && shiftHeld && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+      BlockId tbid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+      BlockType *tbt = Block_GetType(tbid);
+      if (tbt != NULL && tbt->onCrouchInteract != NULL) {
+        BlockDir hitFace = game->targetNormal.x > 0.5f ? BLOCK_DIR_POS_X
+                             : game->targetNormal.x < -0.5f
+                                 ? BLOCK_DIR_NEG_X
+                             : game->targetNormal.y > 0.5f
+                                 ? BLOCK_DIR_POS_Y
+                             : game->targetNormal.y < -0.5f
+                                 ? BLOCK_DIR_NEG_Y
+                             : game->targetNormal.z > 0.5f
+                                 ? BLOCK_DIR_POS_Z
+                                 : BLOCK_DIR_NEG_Z;
+        BlockDir picked =
+            Block_PickArmDir(tbid, bx, by, bz, origin, dir);
+        BlockDir useFace = (int)picked >= 0 ? picked : hitFace;
+        if (tbt->onCrouchInteract(&game->world, bx, by, bz, useFace, game)) {
+          game->placeCooldown = 0.45f;
+          return;
+        }
+      }
+    }
     if (!used && !crouching && Block_Interact(&game->world, bx, by, bz, game)) {
       game->placeCooldown = 0.45f;
       return;

@@ -155,6 +155,28 @@ int main(void) {
     World_SetBlock(&w, 34, y, z, fluidConduit);
     World_SetBlock(&w, 35, y, z, drum);
     assert(World_BlockStateSetFluid(&w, 33, y, z, 0, lava, 5000, 8000));
+    for (int i = 0; i < 10; i++)
+      World_Tick(&w);
+    {
+      FluidCapability fcD = {0};
+      FluidStack fsD = {0};
+      uint32_t capD = 0;
+      assert(World_GetFluidCapability(&w, 35, y, z, &fcD));
+      assert(FluidCap_Get(&fcD, 0, &fsD, &capD));
+      assert(fsD.amount == 0);
+    }
+    assert(Block_PickArmDir(fluidConduit, 34, y, 0,
+                            (Vector3){34.8f, (float)y + 0.5f, 3.0f},
+                            (Vector3){0, 0, -1}) == BLOCK_DIR_POS_X);
+    assert(Block_PickArmDir(fluidConduit, 34, y, 0,
+                            (Vector3){37.0f, (float)y + 0.5f, 0.5f},
+                            (Vector3){-1, 0, 0}) == BLOCK_DIR_POS_X);
+    assert((int)Block_PickArmDir(fluidConduit, 34, y, 0,
+                                 (Vector3){34.05f, (float)y + 0.05f, 3.0f},
+                                 (Vector3){0, 0, -1}) < 0);
+    BlockType *fbt = Block_GetType(fluidConduit);
+    assert(fbt && fbt->onCrouchInteract);
+    assert(fbt->onCrouchInteract(&w, 34, y, z, BLOCK_DIR_POS_X, NULL));
     for (int i = 0; i < 30; i++)
       World_Tick(&w);
     FluidCapability fcA = {0}, fcB = {0};
@@ -174,6 +196,9 @@ int main(void) {
     assert(isrc);
     BlockState_EnsureSlots(isrc, 3);
     isrc->slots[0] = (ItemStack){Item_FromName("Stick"), 10, 0, 0};
+    BlockType *ibt = Block_GetType(itemConduit);
+    assert(ibt && ibt->onCrouchInteract);
+    assert(ibt->onCrouchInteract(&w, 45, y, z, BLOCK_DIR_POS_X, NULL));
     BlockState *idst = World_EnsureBlockState(&w, 46, y, z);
     assert(idst);
     BlockState_EnsureSlots(idst, 3);

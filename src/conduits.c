@@ -11,9 +11,23 @@
 static const int conduitDx[6] = {-1, 1, 0, 0, 0, 0};
 static const int conduitDy[6] = {0, 0, -1, 1, 0, 0};
 static const int conduitDz[6] = {0, 0, 0, 0, -1, 1};
+static const BlockDir conduitSideToN[6] = {
+    BLOCK_DIR_NEG_X, BLOCK_DIR_POS_X, BLOCK_DIR_NEG_Y,
+    BLOCK_DIR_POS_Y, BLOCK_DIR_NEG_Z, BLOCK_DIR_POS_Z};
 static const BlockDir conduitSideFromN[6] = {
     BLOCK_DIR_POS_X, BLOCK_DIR_NEG_X, BLOCK_DIR_POS_Y,
     BLOCK_DIR_POS_Y, BLOCK_DIR_NEG_Z, BLOCK_DIR_NEG_Z};
+
+static bool ConduitCrouchInteract(World *world, int x, int y, int z,
+                                  BlockDir face, struct GameState *game) {
+  (void)game;
+  BlockState *st = World_EnsureBlockState(world, x, y, z);
+  if (st == NULL)
+    return false;
+  int packed = BlockState_GetInt(st, "faceMode", 0);
+  packed ^= 1 << (int)face;
+  return BlockState_SetInt(st, "faceMode", packed);
+}
 
 static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
                              uint64_t tickTime) {
@@ -33,9 +47,11 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
       return;
   }
   BlockState *st = World_EnsureBlockState(world, x, y, z);
-  int inFace = st ? BlockState_GetInt(st, "conduitInFace", -1) : -1;
+  int packed = st ? BlockState_GetInt(st, "faceMode", 0) : 0;
 
   for (int i = 0; i < 6; i++) {
+    if (packed & (1 << (int)conduitSideToN[i]))
+      continue;
     int nx = x + conduitDx[i], ny = y + conduitDy[i], nz = z + conduitDz[i];
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
@@ -67,13 +83,11 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
       uint32_t added = FluidCap_Add(&self, 0, ns.id, removed);
       if (added < removed)
         FluidCap_Add(&nb, t, ns.id, removed - added);
-      if (added > 0)
-        inFace = i;
     }
   }
 
   for (int i = 0; i < 6; i++) {
-    if (i == inFace)
+    if (!(packed & (1 << (int)conduitSideToN[i])))
       continue;
     int nx = x + conduitDx[i], ny = y + conduitDy[i], nz = z + conduitDz[i];
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
@@ -97,8 +111,6 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
     }
   }
 
-  if (st)
-    BlockState_SetInt(st, "conduitInFace", inFace);
 }
 
 static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
@@ -109,9 +121,11 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
   if (!ItemCap_Ensure(&self, 1))
     return;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
-  int inFace = st ? BlockState_GetInt(st, "conduitInFace", -1) : -1;
+  int packed = st ? BlockState_GetInt(st, "faceMode", 0) : 0;
 
   for (int i = 0; i < 6; i++) {
+    if (packed & (1 << (int)conduitSideToN[i]))
+      continue;
     int nx = x + conduitDx[i], ny = y + conduitDy[i], nz = z + conduitDz[i];
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
@@ -154,12 +168,11 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
         cur.count += move;
       }
       ItemCap_Set(&self, 0, cur);
-      inFace = i;
     }
   }
 
   for (int i = 0; i < 6; i++) {
-    if (i == inFace)
+    if (!(packed & (1 << (int)conduitSideToN[i])))
       continue;
     int nx = x + conduitDx[i], ny = y + conduitDy[i], nz = z + conduitDz[i];
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
@@ -208,8 +221,6 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
     }
   }
 
-  if (st)
-    BlockState_SetInt(st, "conduitInFace", inFace);
 }
 
 static BlockId RegisterConduit(const char *name, const char *tex,
@@ -228,6 +239,7 @@ static BlockId RegisterConduit(const char *name, const char *tex,
   b.connectKindMask = kindMask;
   b.connectThickness = 6.0f / 16.0f;
   b.tick = tick;
+  b.onCrouchInteract = ConduitCrouchInteract;
   b.tickInterval = 1;
   b.tickOnPlace = true;
   if (fluidBuffer) {

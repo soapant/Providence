@@ -70,6 +70,8 @@ typedef void (*BlockNeighborFn)(struct World *world, int x, int y, int z,
                                 uint64_t tickTime);
 typedef bool (*BlockInteractFn)(struct World *world, int x, int y, int z,
                                 struct GameState *game);
+typedef bool (*BlockCrouchInteractFn)(struct World *world, int x, int y, int z,
+                                     BlockDir face, struct GameState *game);
 typedef void (*BlockPlacedFn)(struct World *world, int x, int y, int z,
                               BlockId id, BlockId oldId);
 typedef void (*BlockBrokenFn)(struct World *world, int x, int y, int z,
@@ -126,6 +128,7 @@ typedef struct {
   BlockNeighborFn onNeighborChanged;
   bool tickOnNeighborChange;
   BlockInteractFn onInteract;
+  BlockCrouchInteractFn onCrouchInteract;
   const char *machine;
   BlockPlacedFn onPlaced;
   BlockBrokenFn onBroken;
@@ -165,6 +168,7 @@ typedef struct {
   BlockNeighborFn onNeighborChanged;
   bool tickOnNeighborChange;
   BlockInteractFn onInteract;
+  BlockCrouchInteractFn onCrouchInteract;
   const char *machine;
   BlockPlacedFn onPlaced;
   BlockBrokenFn onBroken;
@@ -212,6 +216,8 @@ bool Block_IsSolid(BlockId id);
 bool Block_IsTransparent(BlockId id);
 BlockShape Block_GetShape(BlockId id);
 bool Block_IsConnectable(BlockId id);
+BlockDir Block_PickArmDir(BlockId id, int bx, int by, int bz, Vector3 origin,
+                          Vector3 dir);
 FaceUV Block_GetArmUV(BlockId id);
 bool Block_HasArmTex(BlockId id);
 bool Block_ConnectsTo(BlockId selfId, BlockId neighborId);

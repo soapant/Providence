@@ -128,6 +128,8 @@ BlockId Block_Register(BlockDef def) {
           d->tickOnNeighborChange || def.tickOnNeighborChange;
       if (def.onInteract)
         d->onInteract = def.onInteract;
+      if (def.onCrouchInteract)
+        d->onCrouchInteract = def.onCrouchInteract;
       if (def.machine && def.machine != d->machine) {
         if (d->machine)
           free((void*)d->machine);
@@ -257,6 +259,7 @@ void Block_InitRegistry(void) {
     registry[b].onNeighborChanged = d->onNeighborChanged;
     registry[b].tickOnNeighborChange = d->tickOnNeighborChange;
     registry[b].onInteract = d->onInteract;
+    registry[b].onCrouchInteract = d->onCrouchInteract;
     registry[b].machine = d->machine;
     registry[b].onPlaced = d->onPlaced;
     registry[b].onBroken = d->onBroken;
@@ -338,6 +341,65 @@ bool Block_IsConnectable(BlockId id) {
 }
 
 bool Block_IsCable(BlockId id) { return Block_IsConnectable(id); }
+
+BlockDir Block_PickArmDir(BlockId id, int bx, int by, int bz, Vector3 origin,
+                          Vector3 dir) {
+  float thickness = Block_GetConnectThickness(id);
+  if (thickness <= 0.0f)
+    thickness = 6.0f / 16.0f;
+  float lo = (1.0f - thickness) / 2.0f;
+  float hi = 1.0f - lo;
+  float mn[6][3] = {
+      {(float)bx + lo, (float)by, (float)bz + lo},
+      {(float)bx + lo, (float)by + hi, (float)bz + lo},
+      {(float)bx, (float)by + lo, (float)bz + lo},
+      {(float)bx + hi, (float)by + lo, (float)bz + lo},
+      {(float)bx + lo, (float)by + lo, (float)bz},
+      {(float)bx + lo, (float)by + lo, (float)bz + hi},
+  };
+  float mx[6][3] = {
+      {(float)bx + hi, (float)by + lo, (float)bz + hi},
+      {(float)bx + hi, (float)by + 1, (float)bz + hi},
+      {(float)bx + lo, (float)by + hi, (float)bz + hi},
+      {(float)bx + 1, (float)by + hi, (float)bz + hi},
+      {(float)bx + hi, (float)by + hi, (float)bz + lo},
+      {(float)bx + hi, (float)by + hi, (float)bz + 1},
+  };
+  float o[3] = {origin.x, origin.y, origin.z};
+  float dvec[3] = {dir.x, dir.y, dir.z};
+  float bestT = 1e30f;
+  int best = -1;
+  for (int dirIdx = 0; dirIdx < 6; dirIdx++) {
+    float tmin = 0.0f, tmax = 1e30f;
+    bool ok = true;
+    for (int axis = 0; axis < 3; axis++) {
+      if (fabsf(dvec[axis]) < 1e-8f) {
+        if (o[axis] < mn[dirIdx][axis] || o[axis] > mx[dirIdx][axis])
+          ok = false;
+      } else {
+        float inv = 1.0f / dvec[axis];
+        float t1 = (mn[dirIdx][axis] - o[axis]) * inv;
+        float t2 = (mx[dirIdx][axis] - o[axis]) * inv;
+        if (t1 > t2) {
+          float tmp = t1;
+          t1 = t2;
+          t2 = tmp;
+        }
+        if (t1 > tmin)
+          tmin = t1;
+        if (t2 < tmax)
+          tmax = t2;
+        if (tmin > tmax)
+          ok = false;
+      }
+    }
+    if (ok && tmin >= 0.0f && tmin < bestT) {
+      bestT = tmin;
+      best = dirIdx;
+    }
+  }
+  return (BlockDir)best;
+}
 
 uint32_t Block_GetConnectKindMask(BlockId id) {
   return id < blockCount ? registry[id].connectKindMask : 0;
