@@ -40,73 +40,26 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
   int packed = st ? BlockState_GetInt(st, "faceMode", 0) : 0;
 
   for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
-    int dx = (face == BLOCK_DIR_POS_X) - (face == BLOCK_DIR_NEG_X);
-    int dy = (face == BLOCK_DIR_POS_Y) - (face == BLOCK_DIR_NEG_Y);
-    int dz = (face == BLOCK_DIR_POS_Z) - (face == BLOCK_DIR_NEG_Z);
-    if (packed & (1 << (int)face))
-      continue;
+    int dx, dy, dz;
+    BlockDir_Delta(face, &dx, &dy, &dz);
     int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
     FluidCapability nb = {0};
     if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz,
-                                        (BlockDir)((int)face ^ 1), &nb))
+                                        BlockDir_Opposite(face), &nb))
       continue;
+    bool isOutput = packed & (1 << (int)face);
     int tanks = FluidCap_TankCount(&nb);
     for (int t = 0; t < tanks; t++) {
-      if (!FluidCap_TankAllowsSide(&nb, t, (BlockDir)((int)face ^ 1)))
-        continue;
-      FluidStack ns = {0};
-      uint32_t ncap = 0;
-      if (!FluidCap_Get(&nb, t, &ns, &ncap) || ns.amount == 0 ||
-          ns.id == FLUID_NONE)
-        continue;
-      if (!FluidCap_Get(&self, 0, &cur, &cap))
-        continue;
-      if (cur.amount > 0 && cur.id != ns.id)
-        continue;
-      uint32_t space = cap > cur.amount ? cap - cur.amount : 0;
-      uint32_t move = ns.amount < FLUID_CONDUIT_RATE ? ns.amount
-                                                      : FLUID_CONDUIT_RATE;
-      if (move > space)
-        move = space;
-      if (move == 0)
-        continue;
-      uint32_t removed = FluidCap_Remove(&nb, t, ns.id, move);
-      uint32_t added = FluidCap_Add(&self, 0, ns.id, removed);
-      if (added < removed)
-        FluidCap_Add(&nb, t, ns.id, removed - added);
+      if (isOutput)
+        FluidCap_TransferOnSide(&self, 0, &nb, t, FLUID_CONDUIT_RATE, face,
+                                BlockDir_Opposite(face));
+      else
+        FluidCap_TransferOnSide(&nb, t, &self, 0, FLUID_CONDUIT_RATE,
+                                BlockDir_Opposite(face), face);
     }
   }
-
-  for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
-    int dx = (face == BLOCK_DIR_POS_X) - (face == BLOCK_DIR_NEG_X);
-    int dy = (face == BLOCK_DIR_POS_Y) - (face == BLOCK_DIR_NEG_Y);
-    int dz = (face == BLOCK_DIR_POS_Z) - (face == BLOCK_DIR_NEG_Z);
-    if (!(packed & (1 << (int)face)))
-      continue;
-    int nx = x + dx, ny = y + dy, nz = z + dz;
-    if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
-      continue;
-    FluidCapability nb = {0};
-    if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz,
-                                        (BlockDir)((int)face ^ 1), &nb))
-      continue;
-    int tanks = FluidCap_TankCount(&nb);
-    for (int t = 0; t < tanks; t++) {
-      if (!FluidCap_TankAllowsSide(&nb, t, (BlockDir)((int)face ^ 1)))
-        continue;
-      if (!FluidCap_Get(&self, 0, &cur, &cap) || cur.amount == 0 ||
-          cur.id == FLUID_NONE)
-        break;
-      uint32_t move = cur.amount < FLUID_CONDUIT_RATE ? cur.amount
-                                                       : FLUID_CONDUIT_RATE;
-      uint32_t added = FluidCap_Add(&nb, t, cur.id, move);
-      if (added > 0)
-        FluidCap_Remove(&self, 0, cur.id, added);
-    }
-  }
-
 }
 
 static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
@@ -120,109 +73,26 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
   int packed = st ? BlockState_GetInt(st, "faceMode", 0) : 0;
 
   for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
-    int dx = (face == BLOCK_DIR_POS_X) - (face == BLOCK_DIR_NEG_X);
-    int dy = (face == BLOCK_DIR_POS_Y) - (face == BLOCK_DIR_NEG_Y);
-    int dz = (face == BLOCK_DIR_POS_Z) - (face == BLOCK_DIR_NEG_Z);
-    if (packed & (1 << (int)face))
-      continue;
+    int dx, dy, dz;
+    BlockDir_Delta(face, &dx, &dy, &dz);
     int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
     ItemCapability nb = {0};
     if (!World_GetItemCapabilityOnSide(world, nx, ny, nz,
-                                       (BlockDir)((int)face ^ 1), &nb))
+                                       BlockDir_Opposite(face), &nb))
       continue;
+    bool isOutput = packed & (1 << (int)face);
     int slots = ItemCap_SlotCount(&nb);
     for (int s = 0; s < slots; s++) {
-      ItemStack ns = {0};
-      if (!ItemCap_Get(&nb, s, &ns) || ns.count == 0 || ns.id == ITEM_NONE)
-        continue;
-      ItemStack buf = {0};
-      if (!ItemCap_Get(&self, 0, &buf))
-        continue;
-      if (buf.count > 0 && (buf.id != ns.id || buf.fluidId != ns.fluidId))
-        continue;
-      uint16_t maxStack = Item_Get(ns.id)->maxStack;
-      if (maxStack == 0)
-        continue;
-      uint64_t space = (uint64_t)maxStack - buf.count;
-      uint64_t move = ns.count < (uint64_t)ITEM_CONDUIT_RATE
-                          ? ns.count
-                          : (uint64_t)ITEM_CONDUIT_RATE;
-      if (move > space)
-        move = space;
-      if (move == 0)
-        continue;
-      ItemStack srcStack = ns;
-      ns.count -= move;
-      if (ns.count == 0)
-        ItemStack_Clear(&ns);
-      ItemCap_Set(&nb, s, ns);
-      ItemStack cur = {0};
-      ItemCap_Get(&self, 0, &cur);
-      if (cur.count == 0) {
-        cur = srcStack;
-        cur.count = move;
-      } else {
-        cur.count += move;
-      }
-      ItemCap_Set(&self, 0, cur);
+      if (isOutput)
+        ItemCap_TransferOnSide(&self, 0, &nb, s, ITEM_CONDUIT_RATE, face,
+                               BlockDir_Opposite(face));
+      else
+        ItemCap_TransferOnSide(&nb, s, &self, 0, ITEM_CONDUIT_RATE,
+                               BlockDir_Opposite(face), face);
     }
   }
-
-  for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
-    int dx = (face == BLOCK_DIR_POS_X) - (face == BLOCK_DIR_NEG_X);
-    int dy = (face == BLOCK_DIR_POS_Y) - (face == BLOCK_DIR_NEG_Y);
-    int dz = (face == BLOCK_DIR_POS_Z) - (face == BLOCK_DIR_NEG_Z);
-    if (!(packed & (1 << (int)face)))
-      continue;
-    int nx = x + dx, ny = y + dy, nz = z + dz;
-    if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
-      continue;
-    ItemCapability nb = {0};
-    if (!World_GetItemCapabilityOnSide(world, nx, ny, nz,
-                                       (BlockDir)((int)face ^ 1), &nb))
-      continue;
-    int slots = ItemCap_SlotCount(&nb);
-    for (int s = 0; s < slots; s++) {
-      ItemStack buf = {0};
-      if (!ItemCap_Get(&self, 0, &buf) || buf.count == 0 ||
-          buf.id == ITEM_NONE)
-        break;
-      ItemStack dst = {0};
-      if (!ItemCap_Get(&nb, s, &dst))
-        continue;
-      bool compatible =
-          dst.count == 0 ||
-          (dst.id == buf.id && dst.fluidId == buf.fluidId &&
-           (buf.fluidId == 0 || dst.fluidAmount == buf.fluidAmount));
-      if (!compatible)
-        continue;
-      uint16_t maxStack = Item_Get(buf.id)->maxStack;
-      if (maxStack == 0)
-        continue;
-      uint64_t space = (uint64_t)maxStack - dst.count;
-      uint64_t move = buf.count < (uint64_t)ITEM_CONDUIT_RATE
-                          ? buf.count
-                          : (uint64_t)ITEM_CONDUIT_RATE;
-      if (move > space)
-        move = space;
-      if (move == 0)
-        continue;
-      if (dst.count == 0) {
-        dst = buf;
-        dst.count = move;
-      } else {
-        dst.count += move;
-      }
-      ItemCap_Set(&nb, s, dst);
-      buf.count -= move;
-      if (buf.count == 0)
-        ItemStack_Clear(&buf);
-      ItemCap_Set(&self, 0, buf);
-    }
-  }
-
 }
 
 static BlockId RegisterConduit(const char *name, const char *tex,

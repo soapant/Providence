@@ -50,6 +50,16 @@ static inline uint8_t BlockSide_FromDir(BlockDir dir) {
   return (dir >= 0 && dir < BLOCK_DIR_COUNT) ? (uint8_t)(1u << dir) : 0u;
 }
 
+static inline BlockDir BlockDir_Opposite(BlockDir dir) {
+  return (BlockDir)((int)dir ^ 1);
+}
+
+static inline void BlockDir_Delta(BlockDir dir, int *x, int *y, int *z) {
+  *x = (dir == BLOCK_DIR_POS_X) - (dir == BLOCK_DIR_NEG_X);
+  *y = (dir == BLOCK_DIR_POS_Y) - (dir == BLOCK_DIR_NEG_Y);
+  *z = (dir == BLOCK_DIR_POS_Z) - (dir == BLOCK_DIR_NEG_Z);
+}
+
 static inline bool BlockSide_Has(uint8_t sides, BlockDir dir) {
   if (sides == 0)
     return true;

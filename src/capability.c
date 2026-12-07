@@ -166,6 +166,43 @@ bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, uint32_t amo
 uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id, uint32_t amount) { return cap && cap->world ? World_BlockStateAddFluid(cap->world, cap->x, cap->y, cap->z, tank, id, amount) : 0; }
 uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id, uint32_t amount) { return cap && cap->world ? World_BlockStateRemoveFluid(cap->world, cap->x, cap->y, cap->z, tank, id, amount) : 0; }
 
+uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
+                                 const FluidCapability *dst, int dstTank,
+                                 uint32_t amount, BlockDir srcSide,
+                                 BlockDir dstSide) {
+  if (!src || !dst || !src->world || src->world != dst->world || amount == 0)
+    return 0;
+  if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 ||
+      dstSide >= BLOCK_DIR_COUNT)
+    return 0;
+  if (!FluidCap_TankAllowsSide(src, srcTank, srcSide))
+    return 0;
+  if (!FluidCap_TankAllowsSide(dst, dstTank, dstSide))
+    return 0;
+  FluidStack ss = {0};
+  uint32_t scap = 0;
+  if (!FluidCap_Get(src, srcTank, &ss, &scap) || ss.amount == 0 ||
+      ss.id == FLUID_NONE)
+    return 0;
+  FluidStack ds = {0};
+  uint32_t dcap = 0;
+  if (!FluidCap_Get(dst, dstTank, &ds, &dcap) || dcap == 0)
+    return 0;
+  if (ds.amount > 0 && ds.id != ss.id)
+    return 0;
+  uint32_t space = dcap > ds.amount ? dcap - ds.amount : 0;
+  uint32_t move = amount < ss.amount ? amount : ss.amount;
+  if (move > space)
+    move = space;
+  if (move == 0)
+    return 0;
+  uint32_t removed = FluidCap_Remove(src, srcTank, ss.id, move);
+  uint32_t added = FluidCap_Add(dst, dstTank, ss.id, removed);
+  if (added < removed)
+    FluidCap_Add(src, srcTank, ss.id, removed - added);
+  return added;
+}
+
 bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank, BlockDir side) {
   CapCtx ctx;
   if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return false;
@@ -176,6 +213,59 @@ int ItemCap_SlotCount(const ItemCapability *cap) { return cap ? cap->slotCount :
 bool ItemCap_Ensure(const ItemCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureSlots(cap->world, cap->x, cap->y, cap->z, count); }
 bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out) { return cap && cap->world && World_BlockStateGetSlot(cap->world, cap->x, cap->y, cap->z, slot, out); }
 bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack) { return cap && cap->world && World_BlockStateSetSlot(cap->world, cap->x, cap->y, cap->z, slot, stack); }
+
+uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
+                                const ItemCapability *dst, int dstSlot,
+                                uint64_t maxAmount, BlockDir srcSide,
+                                BlockDir dstSide) {
+  if (!src || !dst || !src->world || src->world != dst->world ||
+      maxAmount == 0)
+    return 0;
+  if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 ||
+      dstSide >= BLOCK_DIR_COUNT)
+    return 0;
+  CapCtx srcCtx, dstCtx;
+  if (!CapCtx_Init(src->world, src->x, src->y, src->z, &srcCtx))
+    return 0;
+  if (!CapCtx_Init(dst->world, dst->x, dst->y, dst->z, &dstCtx))
+    return 0;
+  if (!ItemPortAllowsSide(&srcCtx, srcSlot, srcSide))
+    return 0;
+  if (!ItemPortAllowsSide(&dstCtx, dstSlot, dstSide))
+    return 0;
+  ItemStack ss = {0}, ds = {0};
+  if (!ItemCap_Get(src, srcSlot, &ss) || ss.count == 0 || ss.id == ITEM_NONE)
+    return 0;
+  if (!ItemCap_Get(dst, dstSlot, &ds))
+    return 0;
+  bool compatible =
+      ds.count == 0 ||
+      (ds.id == ss.id && ds.fluidId == ss.fluidId &&
+       (ss.fluidId == 0 || ds.fluidAmount == ss.fluidAmount));
+  if (!compatible)
+    return 0;
+  uint16_t maxStack = Item_Get(ss.id)->maxStack;
+  if (maxStack == 0)
+    return 0;
+  uint64_t space = (uint64_t)maxStack > ds.count ? (uint64_t)maxStack - ds.count : 0;
+  uint64_t move = ss.count < maxAmount ? ss.count : maxAmount;
+  if (move > space)
+    move = space;
+  if (move == 0)
+    return 0;
+  if (ds.count == 0) {
+    ds = ss;
+    ds.count = move;
+  } else {
+    ds.count += move;
+  }
+  ss.count -= move;
+  if (ss.count == 0)
+    ItemStack_Clear(&ss);
+  ItemCap_Set(dst, dstSlot, ds);
+  ItemCap_Set(src, srcSlot, ss);
+  return move;
+}
 
 int EnergyCap_StorageCount(const EnergyCapability *cap) { return cap ? cap->storageCount : 0; }
 bool EnergyCap_Ensure(const EnergyCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureEnergy(cap->world, cap->x, cap->y, cap->z, count); }

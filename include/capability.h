@@ -51,11 +51,19 @@ bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out, uint32_
 bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, uint32_t amount, uint32_t capacity);
 uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id, uint32_t amount);
 uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id, uint32_t amount);
+uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
+                                 const FluidCapability *dst, int dstTank,
+                                 uint32_t amount, BlockDir srcSide,
+                                 BlockDir dstSide);
 
 int ItemCap_SlotCount(const ItemCapability *cap);
 bool ItemCap_Ensure(const ItemCapability *cap, int count);
 bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out);
 bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack);
+uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
+                                const ItemCapability *dst, int dstSlot,
+                                uint64_t maxAmount, BlockDir srcSide,
+                                BlockDir dstSide);
 
 int EnergyCap_StorageCount(const EnergyCapability *cap);
 bool EnergyCap_Ensure(const EnergyCapability *cap, int count);
