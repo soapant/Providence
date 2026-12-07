@@ -158,6 +158,8 @@ typedef struct {
   uint32_t connectKindMask;
   float connectThickness;
   uint32_t energyLossPerBlock;
+  Color connectInputTint;
+  Color connectOutputTint;
 } BlockDef;
 
 typedef struct {
@@ -200,6 +202,8 @@ typedef struct {
   uint32_t connectKindMask;
   float connectThickness;
   uint32_t energyLossPerBlock;
+  Color connectInputTint;
+  Color connectOutputTint;
 } BlockType;
 
 typedef struct {

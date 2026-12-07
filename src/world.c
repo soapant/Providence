@@ -504,21 +504,23 @@ static int AO_XY(const Chunk *nb[3][3], int x, int iy, int z, int ox, int oy) {
 }
 
 
-void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
+void PushFaceTinted(Vector3 *vertices, Vector3 *normals, float *texcoords,
                      unsigned char *colors, int *vertCount, Vector3 bl,
                      Vector3 br, Vector3 tr, Vector3 tl, Vector3 norm,
                      FaceUV fuv, int aoBL, int aoBR, int aoTR, int aoTL,
-                     float faceShade, int tint) {
+                     float faceShade, int tintR, int tintG, int tintB) {
   float aoShade[4] = {0.45f, 0.65f, 0.82f, 1.0f};
 
   Vector3 cornerPos[4] = {bl, br, tr, tl};
   float cornerUV[4][2] = {
       {fuv.u0, fuv.v1}, {fuv.u1, fuv.v1}, {fuv.u1, fuv.v0}, {fuv.u0, fuv.v0}};
   int cornerAO[4] = {aoBL, aoBR, aoTR, aoTL};
-  unsigned char cornerCol[4];
+  unsigned char cornerCol[4][3];
   for (int i = 0; i < 4; i++) {
-    cornerCol[i] = (unsigned char)(255.0f * faceShade * aoShade[cornerAO[i]] *
-                                   (float)tint / 255.0f);
+    float base = 255.0f * faceShade * aoShade[cornerAO[i]];
+    cornerCol[i][0] = (unsigned char)(base * (float)tintR / 255.0f);
+    cornerCol[i][1] = (unsigned char)(base * (float)tintG / 255.0f);
+    cornerCol[i][2] = (unsigned char)(base * (float)tintB / 255.0f);
   }
 
   int flip = (aoBL + aoTR) > (aoBR + aoTL);
@@ -535,12 +537,22 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
     normals[vc] = norm;
     texcoords[vc * 2 + 0] = cornerUV[c][0];
     texcoords[vc * 2 + 1] = cornerUV[c][1];
-    colors[vc * 4 + 0] = cornerCol[c];
-    colors[vc * 4 + 1] = cornerCol[c];
-    colors[vc * 4 + 2] = cornerCol[c];
+    colors[vc * 4 + 0] = cornerCol[c][0];
+    colors[vc * 4 + 1] = cornerCol[c][1];
+    colors[vc * 4 + 2] = cornerCol[c][2];
     colors[vc * 4 + 3] = 255;
     (*vertCount)++;
   }
+}
+
+void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
+                     unsigned char *colors, int *vertCount, Vector3 bl,
+                     Vector3 br, Vector3 tr, Vector3 tl, Vector3 norm,
+                     FaceUV fuv, int aoBL, int aoBR, int aoTR, int aoTL,
+                     float faceShade, int tint) {
+  PushFaceTinted(vertices, normals, texcoords, colors, vertCount, bl, br, tr,
+                 tl, norm, fuv, aoBL, aoBR, aoTR, aoTL, faceShade, tint, tint,
+                 tint);
 }
 
 static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {

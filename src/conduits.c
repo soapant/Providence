@@ -16,7 +16,10 @@ static bool ConduitCrouchInteract(World *world, int x, int y, int z,
     return false;
   int packed = BlockState_GetInt(st, "faceMode", 0);
   packed ^= 1 << (int)face;
-  return BlockState_SetInt(st, "faceMode", packed);
+  bool ok = BlockState_SetInt(st, "faceMode", packed);
+  if (ok)
+    World_MarkDirty(world, x, y, z);
+  return ok;
 }
 
 static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
@@ -110,6 +113,8 @@ static BlockId RegisterConduit(const char *name, const char *tex,
   b.armTex = armTex;
   b.connectKindMask = kindMask;
   b.connectThickness = 6.0f / 16.0f;
+  b.connectInputTint = (Color){80, 140, 255, 255};
+  b.connectOutputTint = (Color){255, 140, 40, 255};
   b.tick = tick;
   b.onCrouchInteract = ConduitCrouchInteract;
   b.tickInterval = 1;

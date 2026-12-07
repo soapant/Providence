@@ -104,6 +104,10 @@ BlockId Block_Register(BlockDef def) {
         d->connectThickness = def.connectThickness;
       if (def.energyLossPerBlock != 0)
         d->energyLossPerBlock = def.energyLossPerBlock;
+      if (def.connectInputTint.a > 0)
+        d->connectInputTint = def.connectInputTint;
+      if (def.connectOutputTint.a > 0)
+        d->connectOutputTint = def.connectOutputTint;
       d->hardness = def.hardness;
       d->light = def.light;
       if (def.drop && def.drop != d->drop) {
@@ -281,6 +285,8 @@ void Block_InitRegistry(void) {
     registry[b].connectKindMask = d->connectKindMask;
     registry[b].connectThickness = d->connectThickness;
     registry[b].energyLossPerBlock = d->energyLossPerBlock;
+    registry[b].connectInputTint = d->connectInputTint;
+    registry[b].connectOutputTint = d->connectOutputTint;
   }
   free(paths);
   free(tileIndex);

@@ -31,38 +31,44 @@ bool Block_ConnectsTo(BlockId selfId, BlockId nid) {
 static void PushConnectableBox(Vector3 *vertices, Vector3 *normals, float *texcoords,
                          unsigned char *colors, int *vertCount, float x0,
                          float y0, float z0, float x1, float y1, float z1,
-                         const bool draw[6], const FaceUV fuv[6], int tint) {
+                         const bool draw[6], const FaceUV fuv[6], Color tint) {
   static const float shade[6] = {0.5f, 1.0f, 0.72f, 0.72f, 0.88f, 0.88f};
   if (draw[BLOCK_DIR_POS_Y])
-    PushFace(vertices, normals, texcoords, colors, vertCount,
+    PushFaceTinted(vertices, normals, texcoords, colors, vertCount,
              (Vector3){x0, y1, z1}, (Vector3){x1, y1, z1},
              (Vector3){x1, y1, z0}, (Vector3){x0, y1, z0}, (Vector3){0, 1, 0},
-             fuv[BLOCK_DIR_POS_Y], 3, 3, 3, 3, shade[BLOCK_DIR_POS_Y], tint);
+             fuv[BLOCK_DIR_POS_Y], 3, 3, 3, 3, shade[BLOCK_DIR_POS_Y], tint.r,
+             tint.g, tint.b);
   if (draw[BLOCK_DIR_NEG_Y])
-    PushFace(vertices, normals, texcoords, colors, vertCount,
+    PushFaceTinted(vertices, normals, texcoords, colors, vertCount,
              (Vector3){x0, y0, z0}, (Vector3){x1, y0, z0},
              (Vector3){x1, y0, z1}, (Vector3){x0, y0, z1}, (Vector3){0, -1, 0},
-             fuv[BLOCK_DIR_NEG_Y], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_Y], tint);
+             fuv[BLOCK_DIR_NEG_Y], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_Y], tint.r,
+             tint.g, tint.b);
   if (draw[BLOCK_DIR_NEG_X])
-    PushFace(vertices, normals, texcoords, colors, vertCount,
+    PushFaceTinted(vertices, normals, texcoords, colors, vertCount,
              (Vector3){x0, y0, z0}, (Vector3){x0, y0, z1},
              (Vector3){x0, y1, z1}, (Vector3){x0, y1, z0}, (Vector3){-1, 0, 0},
-             fuv[BLOCK_DIR_NEG_X], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_X], tint);
+             fuv[BLOCK_DIR_NEG_X], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_X], tint.r,
+             tint.g, tint.b);
   if (draw[BLOCK_DIR_POS_X])
-    PushFace(vertices, normals, texcoords, colors, vertCount,
+    PushFaceTinted(vertices, normals, texcoords, colors, vertCount,
              (Vector3){x1, y0, z1}, (Vector3){x1, y0, z0},
              (Vector3){x1, y1, z0}, (Vector3){x1, y1, z1}, (Vector3){1, 0, 0},
-             fuv[BLOCK_DIR_POS_X], 3, 3, 3, 3, shade[BLOCK_DIR_POS_X], tint);
+             fuv[BLOCK_DIR_POS_X], 3, 3, 3, 3, shade[BLOCK_DIR_POS_X], tint.r,
+             tint.g, tint.b);
   if (draw[BLOCK_DIR_POS_Z])
-    PushFace(vertices, normals, texcoords, colors, vertCount,
+    PushFaceTinted(vertices, normals, texcoords, colors, vertCount,
              (Vector3){x0, y0, z1}, (Vector3){x1, y0, z1},
              (Vector3){x1, y1, z1}, (Vector3){x0, y1, z1}, (Vector3){0, 0, 1},
-             fuv[BLOCK_DIR_POS_Z], 3, 3, 3, 3, shade[BLOCK_DIR_POS_Z], tint);
+             fuv[BLOCK_DIR_POS_Z], 3, 3, 3, 3, shade[BLOCK_DIR_POS_Z], tint.r,
+             tint.g, tint.b);
   if (draw[BLOCK_DIR_NEG_Z])
-    PushFace(vertices, normals, texcoords, colors, vertCount,
+    PushFaceTinted(vertices, normals, texcoords, colors, vertCount,
              (Vector3){x1, y0, z0}, (Vector3){x0, y0, z0},
              (Vector3){x0, y1, z0}, (Vector3){x1, y1, z0}, (Vector3){0, 0, -1},
-             fuv[BLOCK_DIR_NEG_Z], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_Z], tint);
+             fuv[BLOCK_DIR_NEG_Z], 3, 3, 3, 3, shade[BLOCK_DIR_NEG_Z], tint.r,
+             tint.g, tint.b);
 }
 
 void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
@@ -90,6 +96,20 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     sideUV.v1 -= inset * span;
   }
 
+  BlockState *selfState = NULL;
+  if (nb[1][1] != NULL && nb[1][1]->states != NULL)
+    selfState = nb[1][1]->states[BlockStateIndex(x, iy, z)];
+  int faceMode = selfState ? BlockState_GetInt(selfState, "faceMode", 0) : 0;
+  BlockType *bt = Block_GetType(blockId);
+  Color inTint = bt->connectInputTint.a > 0
+                     ? bt->connectInputTint
+                     : (Color){255, 255, 255, 255};
+  Color outTint = bt->connectOutputTint.a > 0
+                      ? bt->connectOutputTint
+                      : (Color){255, 255, 255, 255};
+  Color baseTint = {(unsigned char)tint, (unsigned char)tint,
+                    (unsigned char)tint, 255};
+
   bool anyConnect = false;
   for (int d = 0; d < 6; d++)
     anyConnect = anyConnect || connects[d];
@@ -101,7 +121,7 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
   }
   PushConnectableBox(vertices, normals, texcoords, colors, vertCount, fx + lo,
                fy + lo, fz + lo, fx + hi, fy + hi, fz + hi, coreDraw, coreUV,
-               tint);
+               baseTint);
 
   for (int d = 0; d < 6; d++) {
     if (!connects[d])
@@ -134,8 +154,12 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     FaceUV armUV[6];
     for (int a = 0; a < 6; a++)
       armUV[a] = armFaceUV;
+    Color faceTint = ((faceMode >> d) & 1) ? outTint : inTint;
+    Color armTint = {(unsigned char)(faceTint.r * tint / 255),
+                     (unsigned char)(faceTint.g * tint / 255),
+                     (unsigned char)(faceTint.b * tint / 255), 255};
     PushConnectableBox(vertices, normals, texcoords, colors, vertCount, x0, y0, z0,
-                 x1, y1, z1, draw, armUV, tint);
+                 x1, y1, z1, draw, armUV, armTint);
   }
 }
 

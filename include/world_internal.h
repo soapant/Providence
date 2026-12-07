@@ -90,3 +90,8 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
               unsigned char *colors, int *vertCount, Vector3 bl, Vector3 br,
               Vector3 tr, Vector3 tl, Vector3 norm, FaceUV fuv, int aoBL,
               int aoBR, int aoTR, int aoTL, float faceShade, int tint);
+void PushFaceTinted(Vector3 *vertices, Vector3 *normals, float *texcoords,
+                    unsigned char *colors, int *vertCount, Vector3 bl,
+                    Vector3 br, Vector3 tr, Vector3 tl, Vector3 norm, FaceUV fuv,
+                    int aoBL, int aoBR, int aoTR, int aoTL, float faceShade,
+                    int tintR, int tintG, int tintB);
