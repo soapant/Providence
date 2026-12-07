@@ -8,16 +8,6 @@
 #define FLUID_CONDUIT_RATE 1000u
 #define ITEM_CONDUIT_RATE 64u
 
-static const int conduitDx[6] = {-1, 1, 0, 0, 0, 0};
-static const int conduitDy[6] = {0, 0, -1, 1, 0, 0};
-static const int conduitDz[6] = {0, 0, 0, 0, -1, 1};
-static const BlockDir conduitSideToN[6] = {
-    BLOCK_DIR_NEG_X, BLOCK_DIR_POS_X, BLOCK_DIR_NEG_Y,
-    BLOCK_DIR_POS_Y, BLOCK_DIR_NEG_Z, BLOCK_DIR_POS_Z};
-static const BlockDir conduitSideFromN[6] = {
-    BLOCK_DIR_POS_X, BLOCK_DIR_NEG_X, BLOCK_DIR_POS_Y,
-    BLOCK_DIR_POS_Y, BLOCK_DIR_NEG_Z, BLOCK_DIR_NEG_Z};
-
 static bool ConduitCrouchInteract(World *world, int x, int y, int z,
                                   BlockDir face, struct GameState *game) {
   (void)game;
@@ -49,19 +39,22 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int packed = st ? BlockState_GetInt(st, "faceMode", 0) : 0;
 
-  for (int i = 0; i < 6; i++) {
-    if (packed & (1 << (int)conduitSideToN[i]))
+  for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
+    int dx = (face == BLOCK_DIR_POS_X) - (face == BLOCK_DIR_NEG_X);
+    int dy = (face == BLOCK_DIR_POS_Y) - (face == BLOCK_DIR_NEG_Y);
+    int dz = (face == BLOCK_DIR_POS_Z) - (face == BLOCK_DIR_NEG_Z);
+    if (packed & (1 << (int)face))
       continue;
-    int nx = x + conduitDx[i], ny = y + conduitDy[i], nz = z + conduitDz[i];
+    int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
     FluidCapability nb = {0};
     if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz,
-                                        conduitSideFromN[i], &nb))
+                                        (BlockDir)((int)face ^ 1), &nb))
       continue;
     int tanks = FluidCap_TankCount(&nb);
     for (int t = 0; t < tanks; t++) {
-      if (!FluidCap_TankAllowsSide(&nb, t, conduitSideFromN[i]))
+      if (!FluidCap_TankAllowsSide(&nb, t, (BlockDir)((int)face ^ 1)))
         continue;
       FluidStack ns = {0};
       uint32_t ncap = 0;
@@ -86,19 +79,22 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
     }
   }
 
-  for (int i = 0; i < 6; i++) {
-    if (!(packed & (1 << (int)conduitSideToN[i])))
+  for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
+    int dx = (face == BLOCK_DIR_POS_X) - (face == BLOCK_DIR_NEG_X);
+    int dy = (face == BLOCK_DIR_POS_Y) - (face == BLOCK_DIR_NEG_Y);
+    int dz = (face == BLOCK_DIR_POS_Z) - (face == BLOCK_DIR_NEG_Z);
+    if (!(packed & (1 << (int)face)))
       continue;
-    int nx = x + conduitDx[i], ny = y + conduitDy[i], nz = z + conduitDz[i];
+    int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
     FluidCapability nb = {0};
     if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz,
-                                        conduitSideFromN[i], &nb))
+                                        (BlockDir)((int)face ^ 1), &nb))
       continue;
     int tanks = FluidCap_TankCount(&nb);
     for (int t = 0; t < tanks; t++) {
-      if (!FluidCap_TankAllowsSide(&nb, t, conduitSideFromN[i]))
+      if (!FluidCap_TankAllowsSide(&nb, t, (BlockDir)((int)face ^ 1)))
         continue;
       if (!FluidCap_Get(&self, 0, &cur, &cap) || cur.amount == 0 ||
           cur.id == FLUID_NONE)
@@ -123,15 +119,18 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int packed = st ? BlockState_GetInt(st, "faceMode", 0) : 0;
 
-  for (int i = 0; i < 6; i++) {
-    if (packed & (1 << (int)conduitSideToN[i]))
+  for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
+    int dx = (face == BLOCK_DIR_POS_X) - (face == BLOCK_DIR_NEG_X);
+    int dy = (face == BLOCK_DIR_POS_Y) - (face == BLOCK_DIR_NEG_Y);
+    int dz = (face == BLOCK_DIR_POS_Z) - (face == BLOCK_DIR_NEG_Z);
+    if (packed & (1 << (int)face))
       continue;
-    int nx = x + conduitDx[i], ny = y + conduitDy[i], nz = z + conduitDz[i];
+    int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
     ItemCapability nb = {0};
     if (!World_GetItemCapabilityOnSide(world, nx, ny, nz,
-                                       conduitSideFromN[i], &nb))
+                                       (BlockDir)((int)face ^ 1), &nb))
       continue;
     int slots = ItemCap_SlotCount(&nb);
     for (int s = 0; s < slots; s++) {
@@ -171,15 +170,18 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
     }
   }
 
-  for (int i = 0; i < 6; i++) {
-    if (!(packed & (1 << (int)conduitSideToN[i])))
+  for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
+    int dx = (face == BLOCK_DIR_POS_X) - (face == BLOCK_DIR_NEG_X);
+    int dy = (face == BLOCK_DIR_POS_Y) - (face == BLOCK_DIR_NEG_Y);
+    int dz = (face == BLOCK_DIR_POS_Z) - (face == BLOCK_DIR_NEG_Z);
+    if (!(packed & (1 << (int)face)))
       continue;
-    int nx = x + conduitDx[i], ny = y + conduitDy[i], nz = z + conduitDz[i];
+    int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
     ItemCapability nb = {0};
     if (!World_GetItemCapabilityOnSide(world, nx, ny, nz,
-                                       conduitSideFromN[i], &nb))
+                                       (BlockDir)((int)face ^ 1), &nb))
       continue;
     int slots = ItemCap_SlotCount(&nb);
     for (int s = 0; s < slots; s++) {
