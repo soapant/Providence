@@ -902,6 +902,7 @@ static void EnsureRuntimeStateForBlockState(BlockState **slotRef, BlockId id) {
       for (int i = st->slotCount; i < sc; i++) nslots[i] = (ItemStack){ITEM_NONE, 0, 0, 0};
       st->slots = nslots;
       st->slotCount = sc;
+      st->slotCap = sc;
     }
   }
 }

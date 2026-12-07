@@ -143,6 +143,49 @@ int main(void) {
   assert(tmr == VoltageTier_EuPerTick(VOLT_LV));
   assert(tme == VoltageTier_EuPerTick(VOLT_LV));
 
+  {
+    BlockId drum = Block_FromName("Drum");
+    BlockId fluidConduit = Block_FromName("Fluid Conduit");
+    BlockId itemConduit = Block_FromName("Item Conduit");
+    assert(drum != BLOCK_AIR && fluidConduit != BLOCK_AIR &&
+           itemConduit != BLOCK_AIR);
+    FluidId lava = Fluid_FromName("lava");
+    assert(lava != FLUID_NONE);
+    World_SetBlock(&w, 33, y, z, drum);
+    World_SetBlock(&w, 34, y, z, fluidConduit);
+    World_SetBlock(&w, 35, y, z, drum);
+    assert(World_BlockStateSetFluid(&w, 33, y, z, 0, lava, 5000, 8000));
+    for (int i = 0; i < 30; i++)
+      World_Tick(&w);
+    FluidCapability fcA = {0}, fcB = {0};
+    FluidStack fsA = {0}, fsB = {0};
+    uint32_t capA = 0, capB = 0;
+    assert(World_GetFluidCapability(&w, 33, y, z, &fcA));
+    assert(World_GetFluidCapability(&w, 35, y, z, &fcB));
+    assert(FluidCap_Get(&fcA, 0, &fsA, &capA));
+    assert(FluidCap_Get(&fcB, 0, &fsB, &capB));
+    assert(fsB.amount > 0);
+    assert(fsA.amount < 5000);
+
+    World_SetBlock(&w, 44, y, z, furnace);
+    World_SetBlock(&w, 45, y, z, itemConduit);
+    World_SetBlock(&w, 46, y, z, furnace);
+    BlockState *isrc = World_EnsureBlockState(&w, 44, y, z);
+    assert(isrc);
+    BlockState_EnsureSlots(isrc, 3);
+    isrc->slots[0] = (ItemStack){Item_FromName("Stick"), 10, 0, 0};
+    BlockState *idst = World_EnsureBlockState(&w, 46, y, z);
+    assert(idst);
+    BlockState_EnsureSlots(idst, 3);
+    for (int i = 0; i < 20; i++)
+      World_Tick(&w);
+    idst = World_GetBlockState(&w, 46, y, z);
+    isrc = World_GetBlockState(&w, 44, y, z);
+    assert(idst && isrc);
+    assert(idst->slots[0].count > 0);
+    assert(isrc->slots[0].count < 10);
+  }
+
   World_Unload(&w);
   CloseWindow();
   printf("ok\n");
