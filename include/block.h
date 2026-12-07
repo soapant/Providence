@@ -69,6 +69,7 @@ static inline bool BlockSide_Has(uint8_t sides, BlockDir dir) {
 struct World;
 struct BlockState;
 struct GameState;
+struct MachineDef;
 typedef void (*BlockTickFn)(struct World *world, int x, int y, int z,
                             BlockId id, uint64_t tickTime);
 typedef void (*BlockTickDefFn)(struct World *world, int x, int y, int z,
@@ -204,6 +205,7 @@ typedef struct {
   uint32_t energyLossPerBlock;
   Color connectInputTint;
   Color connectOutputTint;
+  int16_t machineIndex;
 } BlockType;
 
 typedef struct {
@@ -241,6 +243,7 @@ float Block_GetConnectThickness(BlockId id);
 uint32_t Block_GetEnergyLossPerBlock(BlockId id);
 VoltageTier Block_GetEnergyStorageTier(BlockId id, int storage);
 BlockId Connectable_Register(const ConnectableDef *def);
+const struct MachineDef *Block_GetMachineDef(BlockId id);
 uint16_t Block_GetCableAmps(BlockId id);
 uint8_t Block_GetCableMaxTier(BlockId id);
 float Block_GetCableThickness(BlockId id);

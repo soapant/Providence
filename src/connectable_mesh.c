@@ -13,7 +13,7 @@ bool Block_ConnectsTo(BlockId selfId, BlockId nid) {
   if (Block_IsConnectable(nid) &&
       (selfMask & Block_GetConnectKindMask(nid)) != 0)
     return true;
-  const MachineDef *m = (bt->machine) ? Machine_Find(bt->machine) : NULL;
+  const MachineDef *m = Block_GetMachineDef(nid);
   if ((selfMask & CONNECT_KIND_MASK(CAP_ENERGY)) != 0) {
     if (m != NULL && m->energyStorageCount > 0) return true;
     if (bt->energyPortCount > 0) return true;

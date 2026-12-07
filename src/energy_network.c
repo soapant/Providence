@@ -110,7 +110,7 @@ static bool EnergyKindForId(BlockId id, bool *isConnectable) {
   if (bt->energyPortCount > 0)
     return true;
   if (bt->machine != NULL) {
-    const MachineDef *m = Machine_Find(bt->machine);
+    const MachineDef *m = Block_GetMachineDef(id);
     if (m != NULL && m->energyStorageCount > 0)
       return true;
   }

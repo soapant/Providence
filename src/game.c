@@ -6,6 +6,7 @@
 #include "items.h"
 #include "recipes.h"
 #include "fluids.h"
+#include "deps/stb_ds.h"
 #include "cable.h"
 #include "deps/raymath.h"
 #include <math.h>
@@ -92,6 +93,16 @@ static void Game_Autosave(GameState *game) {
   }
 }
 
+static DroppedItem *GameAllocDrop(GameState *game) {
+  int n = (int)arrlen(game->drops);
+  for (int i = 0; i < n; i++)
+    if (!game->drops[i].active)
+      return &game->drops[i];
+  DroppedItem empty = {0};
+  arrpush(game->drops, empty);
+  return &game->drops[arrlen(game->drops) - 1];
+}
+
 static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count,
                           void *ctx) {
   (void)world;
@@ -99,18 +110,14 @@ static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count,
   if (id == ITEM_NONE || count <= 0)
     return;
   Vector3 vel = (Vector3){0.0f, 3.0f, 0.0f};
-  for (int i = 0; i < 256; i++) {
-    if (!game->drops[i].active) {
-      game->drops[i].pos = pos;
-      game->drops[i].vel = vel;
-      game->drops[i].id = id;
-      game->drops[i].count = (uint64_t)count;
-      game->drops[i].rot = 0.0f;
-      game->drops[i].pickupDelay = 0.5f;
-      game->drops[i].active = true;
-      return;
-    }
-  }
+  DroppedItem *d = GameAllocDrop(game);
+  d->pos = pos;
+  d->vel = vel;
+  d->id = id;
+  d->count = (uint64_t)count;
+  d->rot = 0.0f;
+  d->pickupDelay = 0.5f;
+  d->active = true;
 }
 
 void Game_Init(GameState *game) {
@@ -145,7 +152,7 @@ void Game_Init(GameState *game) {
   memset(game->mainInv, 0, sizeof(game->mainInv));
   memset(game->craftInv, 0, sizeof(game->craftInv));
   memset(&game->cursorStack, 0, sizeof(game->cursorStack));
-  memset(game->drops, 0, sizeof(game->drops));
+  game->drops = NULL;
   game->dragBtn = 0;
   game->dragCount = 0;
   memset(game->dragStacks, 0, sizeof(game->dragStacks));
@@ -203,7 +210,7 @@ void Game_Update(GameState *game) {
   }
   World_Update(&game->world, game->player.camera.position);
 
-  for (int i = 0; i < 256; i++) {
+  for (int i = 0; i < arrlen(game->drops); i++) {
     if (!game->drops[i].active)
       continue;
     float dt = GetFrameTime();
@@ -324,18 +331,14 @@ void Game_Update(GameState *game) {
       Vector3 pos = Vector3Add(game->player.camera.position,
                                (Vector3){flat.x * 0.9f, -0.2f, flat.z * 0.9f});
       Vector3 vel = (Vector3){flat.x * 2.5f, 3.0f, flat.z * 2.5f};
-      for (int i = 0; i < 256; i++) {
-        if (!game->drops[i].active) {
-          game->drops[i].pos = pos;
-          game->drops[i].vel = vel;
-          game->drops[i].id = sel->id;
-          game->drops[i].count = 1;
-          game->drops[i].rot = 0;
-          game->drops[i].pickupDelay = 1.5f;
-          game->drops[i].active = true;
-          break;
-        }
-      }
+      DroppedItem *d = GameAllocDrop(game);
+      d->pos = pos;
+      d->vel = vel;
+      d->id = sel->id;
+      d->count = 1;
+      d->rot = 0;
+      d->pickupDelay = 1.5f;
+      d->active = true;
       sel->count--;
       if (sel->count == 0)
         sel->id = 0;
@@ -474,18 +477,14 @@ void Game_Update(GameState *game) {
           Vector3 pos =
               (Vector3){(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
           Vector3 vel = (Vector3){0.0f, 3.0f, 0.0f};
-          for (int i = 0; i < 256; i++) {
-            if (!game->drops[i].active) {
-              game->drops[i].pos = pos;
-              game->drops[i].vel = vel;
-              game->drops[i].id = dropItem;
-              game->drops[i].count = 1;
-              game->drops[i].rot = 0.0f;
-              game->drops[i].pickupDelay = 0.5f;
-              game->drops[i].active = true;
-              break;
-            }
-          }
+          DroppedItem *d = GameAllocDrop(game);
+          d->pos = pos;
+          d->vel = vel;
+          d->id = dropItem;
+          d->count = 1;
+          d->rot = 0.0f;
+          d->pickupDelay = 0.5f;
+          d->active = true;
         }
         game->breakProgress = 0.0f;
         game->breakX = game->breakY = game->breakZ = INT_MIN;
@@ -543,7 +542,7 @@ void Game_Draw3D(GameState *game) {
     }
   }
 
-  for (int i = 0; i < 256; i++) {
+  for (int i = 0; i < arrlen(game->drops); i++) {
     if (!game->drops[i].active)
       continue;
     ItemStack dropStack = {game->drops[i].id, game->drops[i].count, 0, 0};

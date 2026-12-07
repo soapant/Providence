@@ -287,6 +287,8 @@ void Block_InitRegistry(void) {
     registry[b].energyLossPerBlock = d->energyLossPerBlock;
     registry[b].connectInputTint = d->connectInputTint;
     registry[b].connectOutputTint = d->connectOutputTint;
+    registry[b].machineIndex =
+        d->machine != NULL ? (int16_t)Machine_FindIndex(d->machine) : -1;
   }
   free(paths);
   free(tileIndex);
@@ -347,6 +349,21 @@ bool Block_IsConnectable(BlockId id) {
 }
 
 bool Block_IsCable(BlockId id) { return Block_IsConnectable(id); }
+
+const MachineDef *Block_GetMachineDef(BlockId id) {
+  if (id >= blockCount || registry == NULL)
+    return NULL;
+  BlockType *bt = &registry[id];
+  if (bt->machineIndex >= 0)
+    return Machine_Get(bt->machineIndex);
+  if (bt->machine == NULL)
+    return NULL;
+  int idx = Machine_FindIndex(bt->machine);
+  if (idx < 0)
+    return NULL;
+  bt->machineIndex = (int16_t)idx;
+  return Machine_Get(idx);
+}
 
 BlockDir Block_PickArmDir(BlockId id, int bx, int by, int bz, Vector3 origin,
                           Vector3 dir) {
@@ -427,7 +444,7 @@ VoltageTier Block_GetEnergyStorageTier(BlockId id, int storage) {
   BlockType *bt = Block_GetType(id);
   if (!bt || storage < 0)
     return (VoltageTier)-1;
-  const MachineDef *m = bt->machine ? Machine_Find(bt->machine) : NULL;
+  const MachineDef *m = Block_GetMachineDef(id);
   if (m != NULL) {
     if (storage < m->energyStorageCount &&
         m->energyStorages[storage].hasTier)

@@ -542,7 +542,7 @@ uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy, in
 static bool World_EnergyCanReceive(World *world, int x, int y, int z, int storage) {
   BlockId bid = (BlockId)World_GetBlock(world, x, y, z);
   BlockType *bt = Block_GetType(bid);
-  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  const MachineDef *m = Block_GetMachineDef(bid);
   if (m != NULL) return storage >= 0 && storage < m->energyStorageCount && m->energyStorages[storage].input;
   if (bt == NULL) return false;
   for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canReceive;
@@ -552,7 +552,7 @@ static bool World_EnergyCanReceive(World *world, int x, int y, int z, int storag
 static bool World_EnergyCanExtract(World *world, int x, int y, int z, int storage) {
   BlockId bid = (BlockId)World_GetBlock(world, x, y, z);
   BlockType *bt = Block_GetType(bid);
-  const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+  const MachineDef *m = Block_GetMachineDef(bid);
   if (m != NULL) return storage >= 0 && storage < m->energyStorageCount && m->energyStorages[storage].output;
   if (bt == NULL) return false;
   for (int i = 0; i < bt->energyPortCount; i++) if (bt->energyPorts[i].storage == storage) return bt->energyPorts[i].canExtract;
@@ -855,7 +855,7 @@ void World_SetTint(World *world, int x, int y, int z, uint8_t tint) {
 static void EnsureRuntimeStateForBlockState(BlockState **slotRef, BlockId id) {
   if (!slotRef || id == BLOCK_AIR) return;
   BlockType *bt = Block_GetType(id);
-  const MachineDef *m = (bt != NULL && bt->machine != NULL) ? Machine_Find(bt->machine) : NULL;
+  const MachineDef *m = Block_GetMachineDef(id);
   int ftc = m ? m->fluidTankCount : (bt ? bt->fluidPortCount : 0);
   int etc = m ? m->energyStorageCount : (bt ? bt->energyPortCount : 0);
   int sc = m ? m->slotCount : 0;
@@ -1057,7 +1057,7 @@ void World_EnsureChunkRuntimeStateLocked(Chunk *c) {
         BlockId id = c->blocks[lx][ly][lz];
         if (id == BLOCK_AIR) continue;
         BlockType *bt = Block_GetType(id);
-        const MachineDef *m = (bt && bt->machine) ? Machine_Find(bt->machine) : NULL;
+        const MachineDef *m = Block_GetMachineDef(id);
         int ftc = m ? m->fluidTankCount : (bt ? bt->fluidPortCount : 0);
         int etc = m ? m->energyStorageCount : (bt ? bt->energyPortCount : 0);
         int sc = m ? m->slotCount : 0;

@@ -290,5 +290,6 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   }                                                                            \
   MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
 const MachineDef *Machine_Find(const char *id);
+int Machine_FindIndex(const char *id);
 int Machine_Count(void);
 const MachineDef *Machine_Get(int index);

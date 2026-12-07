@@ -22,7 +22,7 @@ static bool CapCtx_Init(struct World *world, int x, int y, int z, CapCtx *out) {
   out->bid = (BlockId)World_GetBlock(world, x, y, z);
   if (out->bid == BLOCK_AIR) return false;
   out->bt = Block_GetType(out->bid);
-  out->m = (out->bt && out->bt->machine) ? Machine_Find(out->bt->machine) : NULL;
+  out->m = Block_GetMachineDef(out->bid);
   out->facing = (BlockFacing)BlockFacing_Normalize(World_GetBlockFacing(world, x, y, z));
   return true;
 }

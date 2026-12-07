@@ -41,7 +41,7 @@ typedef struct GameState {
   ItemStack mainInv[36];
   ItemStack craftInv[9];
   ItemStack cursorStack;
-  DroppedItem drops[256];
+  DroppedItem *drops;
   int dragBtn;
   int dragCount;
   ItemStack *dragStacks[128];

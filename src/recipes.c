@@ -44,7 +44,7 @@ static void RecipeBucket_Push(RecipeBucket *b, int index) {
   b->items[b->count++] = index;
 }
 
-static int Machine_FindIndex(const char *id) {
+int Machine_FindIndex(const char *id) {
   if (id == NULL)
     return -1;
   for (int i = 0; i < machineCount; i++)
