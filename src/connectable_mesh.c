@@ -130,9 +130,10 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     bool draw[6] = {true, true, true, true, true, true};
     draw[d] = false;
     draw[opposite[d]] = false;
+    FaceUV armFaceUV = Block_HasArmTex(blockId) ? Block_GetArmUV(blockId) : sideUV;
     FaceUV armUV[6];
     for (int a = 0; a < 6; a++)
-      armUV[a] = sideUV;
+      armUV[a] = armFaceUV;
     PushConnectableBox(vertices, normals, texcoords, colors, vertCount, x0, y0, z0,
                  x1, y1, z1, draw, armUV, tint);
   }

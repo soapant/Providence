@@ -29,6 +29,7 @@ static void CopyDefStrings(BlockDef *dst, BlockDef src) {
   dst->drop = StrDupOrNull(src.drop);
   dst->machine = StrDupOrNull(src.machine);
   dst->slotTex = StrDupOrNull(src.slotTex);
+  dst->armTex = StrDupOrNull(src.armTex);
   for (int f = 0; f < 6; f++)
     dst->tex[f] = StrDupOrNull(src.tex[f]);
 }
@@ -86,6 +87,11 @@ BlockId Block_Register(BlockDef def) {
         if (d->slotTex)
           free((void*)d->slotTex);
         d->slotTex = StrDupOrNull(def.slotTex);
+      }
+      if (def.armTex && def.armTex != d->armTex) {
+        if (d->armTex)
+          free((void*)d->armTex);
+        d->armTex = StrDupOrNull(def.armTex);
       }
       if (def.cableAmps > 0) {
         d->cableAmps = def.cableAmps;
@@ -175,11 +181,13 @@ void Block_InitRegistry(void) {
   memset(registry, 0, sizeof(BlockType) * (size_t)blockCount);
 
   const char **paths =
-      malloc(sizeof(char *) * ((size_t)blockCount * 7 + 16));
+      malloc(sizeof(char *) * ((size_t)blockCount * 8 + 16));
   int npaths = 0;
   uint16_t(*tileIndex)[6] =
       malloc(sizeof(uint16_t[6]) * (size_t)(blockCount > 0 ? blockCount : 1));
   uint16_t *slotTileIndex =
+      malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
+  uint16_t *armTileIndex =
       malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
   for (BlockId b = 0; b < blockCount; b++) {
     for (int f = 0; f < 6; f++) {
@@ -193,6 +201,7 @@ void Block_InitRegistry(void) {
       tileIndex[b][f] = (uint16_t)FindTile(paths, &npaths, p);
     }
     slotTileIndex[b] = defs[b].slotTex ? (uint16_t)FindTile(paths, &npaths, defs[b].slotTex) : tileIndex[b][1];
+    armTileIndex[b] = defs[b].armTex ? (uint16_t)FindTile(paths, &npaths, defs[b].armTex) : tileIndex[b][2];
   }
 
   int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
@@ -261,6 +270,8 @@ void Block_InitRegistry(void) {
     for (int ep=0; ep<4; ep++) registry[b].energyPorts[ep] = d->energyPorts[ep];
     registry[b].slotTile = slotTileIndex[b];
     registry[b].hasSlotTex = d->slotTex != NULL;
+    registry[b].armTile = armTileIndex[b];
+    registry[b].hasArmTex = d->armTex != NULL;
     registry[b].cableAmps = d->cableAmps;
     registry[b].cableMaxTier = d->cableMaxTier;
     registry[b].cableThickness = d->cableThickness;
@@ -271,6 +282,7 @@ void Block_InitRegistry(void) {
   free(paths);
   free(tileIndex);
   free(slotTileIndex);
+  free(armTileIndex);
   for (BlockId b = 0; b < blockCount; b++) {
     const char *dn = defs[b].drop;
     if (dn == NULL || dn[0] == 0)
@@ -396,6 +408,22 @@ bool Block_HasSlotTex(BlockId id) {
   return id < blockCount && registry[id].hasSlotTex;
 }
 
+FaceUV Block_GetArmUV(BlockId id) {
+  if (id >= blockCount)
+    id = 0;
+  if (!registry[id].hasArmTex)
+    return Block_GetFaceUV(id, 2);
+  int tile = registry[id].armTile;
+  int col = tile % atlasTilesPerRow;
+  int row = tile / atlasTilesPerRow;
+  float size = (float)TEXTURE_SIZE / (float)atlasPixelSize;
+  return (FaceUV){col * size, row * size, (col + 1) * size, (row + 1) * size};
+}
+
+bool Block_HasArmTex(BlockId id) {
+  return id < blockCount && registry[id].hasArmTex;
+}
+
 FaceUV Block_GetSlotUV(BlockId id) {
   if (id >= blockCount)
     id = 0;
@@ -485,6 +513,11 @@ void Block_LoadManifest(const char *path) {
         slotTexName = Json_Str(Json_Get(j, "slotIcon"));
       if (slotTexName != NULL)
         def.slotTex = slotTexName;
+      const char *armTexName = Json_Str(Json_Get(j, "armTex"));
+      if (armTexName == NULL)
+        armTexName = Json_Str(Json_Get(j, "connectorTex"));
+      if (armTexName != NULL)
+        def.armTex = armTexName;
       if (Json_Get(j, "hardness"))
         def.hardness = (float)Json_Num(Json_Get(j, "hardness"), def.hardness);
       if (Json_Get(j, "drop"))

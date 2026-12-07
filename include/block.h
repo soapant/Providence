@@ -138,6 +138,7 @@ typedef struct {
   int energyPortCount;
   BlockEnergyPort energyPorts[4];
   const char *slotTex;
+  const char *armTex;
   uint16_t cableAmps;
   uint8_t cableMaxTier;
   float cableThickness;
@@ -177,6 +178,8 @@ typedef struct {
   BlockEnergyPort energyPorts[4];
   uint16_t slotTile;
   bool hasSlotTex;
+  uint16_t armTile;
+  bool hasArmTex;
   uint16_t cableAmps;
   uint8_t cableMaxTier;
   float cableThickness;
@@ -209,6 +212,8 @@ bool Block_IsSolid(BlockId id);
 bool Block_IsTransparent(BlockId id);
 BlockShape Block_GetShape(BlockId id);
 bool Block_IsConnectable(BlockId id);
+FaceUV Block_GetArmUV(BlockId id);
+bool Block_HasArmTex(BlockId id);
 bool Block_ConnectsTo(BlockId selfId, BlockId neighborId);
 bool Block_IsCable(BlockId id);
 uint32_t Block_GetConnectKindMask(BlockId id);
