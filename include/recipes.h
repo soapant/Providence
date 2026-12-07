@@ -1,5 +1,6 @@
 #pragma once
 #include <stdbool.h>
+#include <string.h>
 #include <stdint.h>
 #include "items.h"
 #include "block.h"
@@ -285,8 +286,23 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
       _b.tickDef = NAME##_tickWrap;                                            \
       _b.tickDefData = &NAME##_def;                                            \
     }                                                                          \
-    Block_Register(_b);                                                        \
+    BlockId _bid = Block_Register(_b);                                         \
     Machine_Register(NAME##_def);                                              \
+    {                                                                          \
+      const char *_icon = _b.tex[3];                                           \
+      if (_icon == NULL ||                                                     \
+          (_b.tex[2] != NULL && strcmp(_icon, _b.tex[2]) == 0))               \
+        _icon = _b.tex[1] ? _b.tex[1] : _b.tex[0];                             \
+      ItemDef _idef = {0};                                                     \
+      _idef.name = _b.name;                                                    \
+      _idef.displayName =                                                    \
+          NAME##_def.name[0] ? NAME##_def.name : _b.name;                      \
+      _idef.icon = _icon;                                                      \
+      _idef.maxStack = 64;                                                     \
+      _idef.type = ITEM_TYPE_BLOCK;                                            \
+      _idef.blockId = _bid;                                                    \
+      Item_Register(_idef);                                                    \
+    }                                                                          \
   }                                                                            \
   MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
 const MachineDef *Machine_Find(const char *id);

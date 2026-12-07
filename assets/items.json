@@ -75,22 +75,6 @@
       "displayName": "Glass"
     },
     {
-      "name": "Furnace",
-      "icon": "assets/block/furnace_front.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Furnace",
-      "displayName": "Furnace"
-    },
-    {
-      "name": "Drum",
-      "icon": "assets/block/storage/drums/drum/top.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Drum",
-      "displayName": "Drum"
-    },
-    {
       "name": "Stick",
       "icon": "assets/item/stick.png",
       "maxStack": 64,
@@ -198,30 +182,6 @@
       "fluidCapacity": 1000,
       "tags": "fluid_container",
       "tooltip": "Holds fluids"
-    },
-    {
-      "name": "Burner Generator",
-      "icon": "assets/block/furnace_front.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Burner Generator",
-      "displayName": "Burner Generator"
-    },
-    {
-      "name": "Electric Furnace",
-      "icon": "assets/block/furnace_front.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Electric Furnace",
-      "displayName": "Electric Furnace"
-    },
-    {
-      "name": "Mega Furnace",
-      "icon": "assets/block/furnace_front.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Mega Furnace",
-      "displayName": "Mega Furnace"
     },
     {
       "name": "Science",
