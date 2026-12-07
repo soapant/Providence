@@ -216,6 +216,14 @@
       "displayName": "Electric Furnace"
     },
     {
+      "name": "Mega Furnace",
+      "icon": "assets/block/furnace_front.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Mega Furnace",
+      "displayName": "Mega Furnace"
+    },
+    {
       "name": "Science",
       "icon": "assets/item/sciences/science_base.png",
       "maxStack": 64,

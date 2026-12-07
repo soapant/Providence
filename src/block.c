@@ -660,11 +660,21 @@ bool Block_Interact(struct World *world, int x, int y, int z,
                     struct GameState *game) {
   BlockId id = (BlockId)World_GetBlock(world, x, y, z);
   BlockType *bt = Block_GetType(id);
-  if (bt->onInteract == NULL)
-    return false;
-  bool r = bt->onInteract(world, x, y, z, game);
-  EnableCursor();
-  return r;
+  if (bt->onInteract != NULL) {
+    bool r = bt->onInteract(world, x, y, z, game);
+    EnableCursor();
+    return r;
+  }
+  int cx, cy, cz;
+  if (World_ResolveBlockController(world, x, y, z, &cx, &cy, &cz)) {
+    BlockType *ct = Block_GetType((BlockId)World_GetBlock(world, cx, cy, cz));
+    if (ct != NULL && ct->onInteract != NULL) {
+      bool r = ct->onInteract(world, cx, cy, cz, game);
+      EnableCursor();
+      return r;
+    }
+  }
+  return false;
 }
 
 int BlockFacing_Normalize(int facing) { return facing & 3; }

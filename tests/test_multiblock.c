@@ -9,6 +9,81 @@
 #include "fluids.h"
 #include "capability.h"
 #include "multiblock.h"
+#include "gui.h"
+#include "game.h"
+
+static MultiblockCell fakeFlatCells[9];
+static MultiblockCell fakeVertCells[9];
+static Multiblock fakePatterns[2];
+static MultiblockSet fakeSet;
+static bool fakePatternsReady = false;
+
+static void FakeInitPatterns(void) {
+  if (fakePatternsReady)
+    return;
+  BlockId stone = Block_FromName("Stone");
+  BlockId ctrl = Block_FromName("Fake Multiblock Controller");
+  int flatCount = 0;
+  int vertCount = 0;
+  fakeFlatCells[flatCount++] = (MultiblockCell){0, 0, 0, ctrl, NULL, 0, false};
+  fakeVertCells[vertCount++] = (MultiblockCell){0, 0, 0, ctrl, NULL, 0, false};
+  for (int dx = -1; dx <= 1; dx++) {
+    for (int dz = -1; dz <= 1; dz++) {
+      if (dx == 0 && dz == 0)
+        continue;
+      fakeFlatCells[flatCount++] =
+          (MultiblockCell){dx, 0, dz, stone, NULL, 0, false};
+    }
+  }
+  for (int dx = -1; dx <= 1; dx++) {
+    for (int dy = -1; dy <= 1; dy++) {
+      if (dx == 0 && dy == 0)
+        continue;
+      fakeVertCells[vertCount++] =
+          (MultiblockCell){dx, dy, 0, stone, NULL, 0, false};
+    }
+  }
+  fakePatterns[0] = (Multiblock){fakeFlatCells, flatCount, false};
+  fakePatterns[1] = (Multiblock){fakeVertCells, vertCount, false};
+  fakeSet = (MultiblockSet){fakePatterns, 2};
+  fakePatternsReady = true;
+}
+
+static void FakeMbTick(MachineContext *ctx) {
+  FakeInitPatterns();
+  if (!Multiblock_TickValidateSet(ctx->world, ctx->x, ctx->y, ctx->z, &fakeSet,
+                                  ctx->state))
+    return;
+  ItemStack *in = MachineCtx_Slot(ctx, 0);
+  ItemStack *out = MachineCtx_Slot(ctx, 1);
+  if (in != NULL && out != NULL && in->count > 0 && out->count == 0) {
+    *out = *in;
+    ItemStack_Clear(in);
+  }
+}
+
+static bool FakeMbInteract(struct World *w, int x, int y, int z,
+                           struct GameState *game) {
+  FakeInitPatterns();
+  if (!Multiblock_TickValidateSet(w, x, y, z, &fakeSet, NULL))
+    return false;
+  return Gui_OpenMachine(game, w, x, y, z, Machine_Find("fake_multiblock"));
+}
+
+REGISTER_MACHINE(fake_mb, "Fake Multiblock Controller",
+                 (.id = "fake_multiblock", .name = "Fake Multiblock Controller",
+                  .inputSlots = 1, .outputSlots = 1, .slotCount = 2,
+                  .slots = {[0] = {.role = MACHINE_SLOT_INPUT},
+                            [1] = {.role = MACHINE_SLOT_OUTPUT,
+                                   .takeOnly = true}},
+                  .tickFn = FakeMbTick),
+                 (.name = "Fake Multiblock Controller",
+                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                                       "assets/block/furnace_side.png",
+                                       "assets/block/furnace_front.png"),
+                  .solid = true, .drop = "Fake Multiblock Controller",
+                  .tickInterval = 1, .tickOnPlace = true,
+                  .onInteract = FakeMbInteract));
 
 static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -177,6 +252,84 @@ int main(void) {
   assert(ResolvesTo(&w, 30, 20, -5, 30, -20, -5));
   assert(ResolvesTo(&w, 30, -5, -5, 30, -20, -5));
   free(cellsHuge);
+
+  BlockId fakeCtrl = Block_FromName("Fake Multiblock Controller");
+  assert(fakeCtrl != BLOCK_AIR);
+  assert(Machine_Find("fake_multiblock") != NULL);
+  for (int dx = -2; dx <= 2; dx++)
+    for (int dy = -2; dy <= 2; dy++)
+      for (int dz = -2; dz <= 2; dz++)
+        World_SetBlock(&w, -20 + dx, -20 + dy, 10 + dz, BLOCK_AIR);
+  World_SetBlock(&w, -20, -20, 10, fakeCtrl);
+  World_SetBlockFacing(&w, -20, -20, 10, BLOCK_FACING_NEG_Z);
+  World_EnsureBlockRuntimeState(&w, -20, -20, 10, fakeCtrl);
+  assert(World_BlockStateEnsureSlots(&w, -20, -20, 10, 2));
+  World_SetBlock(&w, -21, -21, 10, stone);
+  World_SetBlock(&w, -19, -21, 10, stone);
+  World_SetBlock(&w, -20, -19, 10, stone);
+  assert(World_BlockStateSetSlot(
+      &w, -20, -20, 10, 0, (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
+  for (int i = 0; i < 24; i++)
+    World_Tick(&w);
+  ItemStack fslot = {0};
+  assert(World_BlockStateGetSlot(&w, -20, -20, 10, 1, &fslot));
+  assert(fslot.count == 0);
+  assert(!ResolvesTo(&w, -21, -21, 10, -20, -20, 10));
+  GameState *game = calloc(1, sizeof(GameState));
+  assert(game != NULL);
+  game->w = 1280;
+  game->h = 720;
+  assert(!Block_Interact(&w, -20, -20, 10, game));
+  assert(!game->guiOpen);
+
+  World_SetBlock(&w, -21, -20, 10, stone);
+  World_SetBlock(&w, -19, -20, 10, stone);
+  World_SetBlock(&w, -21, -19, 10, stone);
+  World_SetBlock(&w, -19, -19, 10, stone);
+  World_SetBlock(&w, -20, -21, 10, stone);
+  bool fakeLinked = false;
+  for (int i = 0; i < 120 && !fakeLinked; i++) {
+    World_Tick(&w);
+    fakeLinked = ResolvesTo(&w, -21, -21, 10, -20, -20, 10);
+  }
+  assert(fakeLinked);
+  assert(Multiblock_IsFormed(&w, -20, -20, 10));
+  assert(Block_Interact(&w, -20, -20, 10, game));
+  assert(game->guiOpen);
+  assert(game->guiBlockX == -20 && game->guiBlockY == -20 &&
+         game->guiBlockZ == 10);
+  game->guiOpen = false;
+  World_SetBlock(&w, -17, -20, 10, stone);
+  assert(!Block_Interact(&w, -17, -20, 10, game));
+  assert(Block_Interact(&w, -21, -21, 10, game));
+  assert(game->guiOpen);
+  assert(game->guiBlockX == -20 && game->guiBlockY == -20 &&
+         game->guiBlockZ == 10);
+
+  bool fakeProcessed = false;
+  for (int i = 0; i < 200 && !fakeProcessed; i++) {
+    World_Tick(&w);
+    ItemStack in = {0}, out = {0};
+    if (World_BlockStateGetSlot(&w, -20, -20, 10, 0, &in) &&
+        World_BlockStateGetSlot(&w, -20, -20, 10, 1, &out) &&
+        out.count == 1 && in.count == 0)
+      fakeProcessed = true;
+  }
+  assert(fakeProcessed);
+
+  World_SetBlock(&w, -20, -19, 10, BLOCK_AIR);
+  for (int i = 0; i < 24; i++)
+    World_Tick(&w);
+  assert(!Multiblock_IsFormed(&w, -20, -20, 10));
+  assert(!ResolvesTo(&w, -21, -21, 10, -20, -20, 10));
+  assert(World_BlockStateSetSlot(
+      &w, -20, -20, 10, 0, (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
+  for (int i = 0; i < 24; i++)
+    World_Tick(&w);
+  ItemStack fin = {0}, fout = {0};
+  assert(World_BlockStateGetSlot(&w, -20, -20, 10, 0, &fin));
+  assert(World_BlockStateGetSlot(&w, -20, -20, 10, 1, &fout));
+  assert(fin.count == 1 && fout.count == 1);
 
   World_Unload(&w);
   CloseWindow();

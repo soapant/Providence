@@ -170,3 +170,46 @@ bool Multiblock_TickValidate(struct World *world, int x, int y, int z,
   }
   return Multiblock_IsFormed(world, x, y, z);
 }
+
+bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
+                                const MultiblockSet *set,
+                                struct BlockState *state) {
+  if (!world || !set || set->patternCount <= 0 || set->patterns == NULL)
+    return false;
+  int okIndex = -1;
+  bool allIncomplete = true;
+  for (int i = 0; i < set->patternCount; i++) {
+    MultiblockStatus status = Multiblock_Check(world, x, y, z, &set->patterns[i]);
+    if (status == MB_OK && okIndex < 0)
+      okIndex = i;
+    if (status != MB_INCOMPLETE)
+      allIncomplete = false;
+  }
+  bool formed;
+  bool determined = true;
+  if (okIndex >= 0) {
+    for (int i = 0; i < set->patternCount; i++) {
+      if (i == okIndex)
+        continue;
+      if (Multiblock_Check(world, x, y, z, &set->patterns[i]) == MB_INCOMPLETE)
+        Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);
+    }
+    formed = Multiblock_Form(world, x, y, z, &set->patterns[okIndex]);
+  } else if (allIncomplete) {
+    for (int i = 0; i < set->patternCount; i++)
+      Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);
+    formed = false;
+  } else {
+    determined = false;
+    formed = state != NULL
+                 ? BlockState_GetInt(state, BLOCK_MB_FORMED_KEY, 0) != 0
+                 : Multiblock_IsFormed(world, x, y, z);
+  }
+  if (determined && state != NULL) {
+    BlockState_SetInt(state, BLOCK_MB_FORMED_KEY, formed ? 1 : 0);
+    if (formed)
+      BlockState_SetInt(state, BLOCK_MB_FACING_KEY,
+                        World_GetBlockFacing(world, x, y, z));
+  }
+  return formed;
+}

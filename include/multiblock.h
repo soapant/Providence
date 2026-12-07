@@ -53,4 +53,11 @@ bool Multiblock_Invalidate(struct World *world, int x, int y, int z,
                            const Multiblock *pattern);
 bool Multiblock_TickValidate(struct World *world, int x, int y, int z,
                              const Multiblock *pattern);
+typedef struct MultiblockSet {
+  const Multiblock *patterns;
+  int patternCount;
+} MultiblockSet;
+bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
+                                const MultiblockSet *set,
+                                struct BlockState *state);
 bool Multiblock_IsFormed(struct World *world, int x, int y, int z);
