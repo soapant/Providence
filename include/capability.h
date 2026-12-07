@@ -40,6 +40,10 @@ bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyC
 bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, FluidCapability *out);
 bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, ItemCapability *out);
 bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, EnergyCapability *out);
+bool World_SetBlockController(struct World *world, int x, int y, int z, int cx, int cy, int cz);
+bool World_ClearBlockController(struct World *world, int x, int y, int z);
+bool World_GetBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ);
+bool World_ResolveBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ);
 bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank, BlockDir side);
 bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, BlockDir side);
 bool EnergyCap_StorageCanReceive(const EnergyCapability *cap, int storage);

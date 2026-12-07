@@ -64,6 +64,10 @@ typedef struct {
 #define BLOCK_KV_STR_MAX 64
 #define BLOCK_FACING_KEY "facing"
 #define BLOCK_FACE_MODE_KEY "faceMode"
+#define BLOCK_CTRL_X_KEY "ctrlX"
+#define BLOCK_CTRL_Y_KEY "ctrlY"
+#define BLOCK_CTRL_Z_KEY "ctrlZ"
+#define BLOCK_CTRL_ID_KEY "ctrlId"
 
 typedef enum BlockKVType {
   BLOCK_KV_INT = 0,

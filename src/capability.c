@@ -1,4 +1,5 @@
 #include "capability.h"
+#include <limits.h>
 #include <string.h>
 #include "world.h"
 #include "block.h"
@@ -14,6 +15,64 @@ typedef struct CapCtx {
   BlockFacing facing;
 } CapCtx;
 
+bool World_GetBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ) {
+  if (!world) return false;
+  int32_t cx = World_BlockStateGetInt(world, x, y, z, BLOCK_CTRL_X_KEY, INT32_MIN);
+  int32_t cy = World_BlockStateGetInt(world, x, y, z, BLOCK_CTRL_Y_KEY, INT32_MIN);
+  int32_t cz = World_BlockStateGetInt(world, x, y, z, BLOCK_CTRL_Z_KEY, INT32_MIN);
+  if (cx == INT32_MIN || cy == INT32_MIN || cz == INT32_MIN) return false;
+  if (outX) *outX = (int)cx;
+  if (outY) *outY = (int)cy;
+  if (outZ) *outZ = (int)cz;
+  return true;
+}
+
+bool World_ResolveBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ) {
+  if (outX) *outX = x;
+  if (outY) *outY = y;
+  if (outZ) *outZ = z;
+  if (!world) return false;
+  int cx, cy, cz;
+  if (!World_GetBlockController(world, x, y, z, &cx, &cy, &cz)) return false;
+  if (cx == x && cy == y && cz == z) return false;
+  BlockId ctrlBid = (BlockId)World_GetBlock(world, cx, cy, cz);
+  if (ctrlBid == BLOCK_AIR) return false;
+  int32_t storedId = World_BlockStateGetInt(world, x, y, z, BLOCK_CTRL_ID_KEY, BLOCK_AIR);
+  if (storedId != BLOCK_AIR && storedId != (int32_t)ctrlBid) return false;
+  int tx, ty, tz;
+  if (World_GetBlockController(world, cx, cy, cz, &tx, &ty, &tz)) return false;
+  if (outX) *outX = cx;
+  if (outY) *outY = cy;
+  if (outZ) *outZ = cz;
+  return true;
+}
+
+bool World_SetBlockController(struct World *world, int x, int y, int z, int cx, int cy, int cz) {
+  if (!world) return false;
+  if (cx == x && cy == y && cz == z) return false;
+  if ((BlockId)World_GetBlock(world, x, y, z) == BLOCK_AIR) return false;
+  BlockId ctrlBid = (BlockId)World_GetBlock(world, cx, cy, cz);
+  if (ctrlBid == BLOCK_AIR) return false;
+  BlockState *st = World_EnsureBlockState(world, x, y, z);
+  if (!st) return false;
+  bool ok = BlockState_SetInt(st, BLOCK_CTRL_X_KEY, (int32_t)cx);
+  ok = BlockState_SetInt(st, BLOCK_CTRL_Y_KEY, (int32_t)cy) && ok;
+  ok = BlockState_SetInt(st, BLOCK_CTRL_Z_KEY, (int32_t)cz) && ok;
+  ok = BlockState_SetInt(st, BLOCK_CTRL_ID_KEY, (int32_t)ctrlBid) && ok;
+  return ok;
+}
+
+bool World_ClearBlockController(struct World *world, int x, int y, int z) {
+  if (!world) return false;
+  BlockState *st = World_GetBlockState(world, x, y, z);
+  if (!st) return true;
+  bool ok = BlockState_Clear(st, BLOCK_CTRL_X_KEY);
+  ok = BlockState_Clear(st, BLOCK_CTRL_Y_KEY) && ok;
+  ok = BlockState_Clear(st, BLOCK_CTRL_Z_KEY) && ok;
+  ok = BlockState_Clear(st, BLOCK_CTRL_ID_KEY) && ok;
+  return ok;
+}
+
 static bool CapCtx_Init(struct World *world, int x, int y, int z, CapCtx *out) {
   if (out) *out = (CapCtx){0};
   if (!world || !out) return false;
@@ -24,6 +83,14 @@ static bool CapCtx_Init(struct World *world, int x, int y, int z, CapCtx *out) {
   out->bt = Block_GetType(out->bid);
   out->m = Block_GetMachineDef(out->bid);
   out->facing = (BlockFacing)BlockFacing_Normalize(World_GetBlockFacing(world, x, y, z));
+  int cx, cy, cz;
+  if (World_ResolveBlockController(world, x, y, z, &cx, &cy, &cz)) {
+    out->x = cx; out->y = cy; out->z = cz;
+    out->bid = (BlockId)World_GetBlock(world, cx, cy, cz);
+    out->bt = Block_GetType(out->bid);
+    out->m = Block_GetMachineDef(out->bid);
+    out->facing = (BlockFacing)BlockFacing_Normalize(World_GetBlockFacing(world, cx, cy, cz));
+  }
   return true;
 }
 
@@ -92,7 +159,7 @@ bool World_GetFluidCapability(struct World *world, int x, int y, int z, FluidCap
   int count = ctx.m ? ctx.m->fluidTankCount : (ctx.bt ? ctx.bt->fluidPortCount : 0);
   if (count <= 0) return false;
   if (count > BLOCK_FLUID_TANKS_MAX) count = BLOCK_FLUID_TANKS_MAX;
-  *out = (FluidCapability){world, x, y, z, count};
+  *out = (FluidCapability){world, ctx.x, ctx.y, ctx.z, count};
   return true;
 }
 
@@ -100,9 +167,9 @@ bool World_GetItemCapability(struct World *world, int x, int y, int z, ItemCapab
   if (out) *out = (ItemCapability){0};
   CapCtx ctx;
   if (!out || !CapCtx_Init(world, x, y, z, &ctx)) return false;
-  int count = ctx.m ? ctx.m->slotCount : World_BlockStateSlotCount(world, x, y, z);
+  int count = ctx.m ? ctx.m->slotCount : World_BlockStateSlotCount(world, ctx.x, ctx.y, ctx.z);
   if (count <= 0) return false;
-  *out = (ItemCapability){world, x, y, z, count};
+  *out = (ItemCapability){world, ctx.x, ctx.y, ctx.z, count};
   return true;
 }
 
@@ -113,7 +180,7 @@ bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyC
   int count = ctx.m ? ctx.m->energyStorageCount : (ctx.bt ? ctx.bt->energyPortCount : 0);
   if (count <= 0) return false;
   if (count > BLOCK_ENERGY_STORAGES_MAX) count = BLOCK_ENERGY_STORAGES_MAX;
-  *out = (EnergyCapability){world, x, y, z, count};
+  *out = (EnergyCapability){world, ctx.x, ctx.y, ctx.z, count};
   return true;
 }
 
