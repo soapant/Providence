@@ -38,6 +38,19 @@ static void RegisterTestFluidPipe(void) {
   Connectable_Register(&def);
 }
 
+static int gDropCount = 0;
+static ItemId gLastDropId = ITEM_NONE;
+
+static void CountDrop(World *world, Vector3 pos, ItemId id, int count,
+                      void *ctx) {
+  (void)world;
+  (void)pos;
+  (void)ctx;
+  gDropCount++;
+  gLastDropId = id;
+  assert(count > 0);
+}
+
 static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
@@ -228,6 +241,29 @@ int main(void) {
   assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Stick"), 5, 0, 0}));
   assert(ItemCap_TransferOnSide(&srcCap, 0, &dstCap, 2, 5, BLOCK_DIR_POS_X,
                                 BLOCK_DIR_NEG_X) == 0);
+
+  BlockId conduit = Block_FromName("Item Conduit");
+  assert(conduit != BLOCK_AIR);
+  World_SetBlock(&w, 40, y, z, conduit);
+  ItemCapability conduitCap = {&w, 40, y, z, 1};
+  assert(ItemCap_Ensure(&conduitCap, 1));
+  assert(ItemCap_Set(&conduitCap, 0,
+                     (ItemStack){Item_FromName("Stick"), 3, 0, 0}));
+  w.dropFn = CountDrop;
+  gDropCount = 0;
+  World_SetBlock(&w, 40, y, z, BLOCK_AIR);
+  assert(gDropCount == 1);
+  assert(gLastDropId == Item_FromName("Stick"));
+
+  World_SetBlock(&w, 42, y, z, plainFurnace);
+  ItemCapability furnaceCap = {0};
+  assert(World_GetItemCapability(&w, 42, y, z, &furnaceCap));
+  assert(ItemCap_Set(&furnaceCap, 0,
+                     (ItemStack){Item_FromName("Sand"), 2, 0, 0}));
+  gDropCount = 0;
+  World_SetBlock(&w, 42, y, z, BLOCK_AIR);
+  assert(gDropCount == 1);
+  assert(gLastDropId == Item_FromName("Sand"));
 
   World_Unload(&w);
   CloseWindow();

@@ -14,9 +14,9 @@ static bool ConduitCrouchInteract(World *world, int x, int y, int z,
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   if (st == NULL)
     return false;
-  int packed = BlockState_GetInt(st, "faceMode", 0);
+  int packed = BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0);
   packed ^= 1 << (int)face;
-  bool ok = BlockState_SetInt(st, "faceMode", packed);
+  bool ok = BlockState_SetInt(st, BLOCK_FACE_MODE_KEY, packed);
   if (ok)
     World_MarkDirty(world, x, y, z);
   return ok;
@@ -40,7 +40,7 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
       return;
   }
   BlockState *st = World_EnsureBlockState(world, x, y, z);
-  int packed = st ? BlockState_GetInt(st, "faceMode", 0) : 0;
+  int packed = st ? BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0) : 0;
 
   for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
     int dx, dy, dz;
@@ -73,7 +73,7 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
   if (!ItemCap_Ensure(&self, 1))
     return;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
-  int packed = st ? BlockState_GetInt(st, "faceMode", 0) : 0;
+  int packed = st ? BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0) : 0;
 
   for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
     int dx, dy, dz;

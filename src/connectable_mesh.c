@@ -99,7 +99,8 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
   BlockState *selfState = NULL;
   if (nb[1][1] != NULL && nb[1][1]->states != NULL)
     selfState = nb[1][1]->states[BlockStateIndex(x, iy, z)];
-  int faceMode = selfState ? BlockState_GetInt(selfState, "faceMode", 0) : 0;
+  int faceMode =
+      selfState ? BlockState_GetInt(selfState, BLOCK_FACE_MODE_KEY, 0) : 0;
   BlockType *bt = Block_GetType(blockId);
   Color inTint = bt->connectInputTint.a > 0
                      ? bt->connectInputTint

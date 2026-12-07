@@ -1133,6 +1133,8 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     BlockType *newBt = Block_GetType(id);
     if (oldBt->onBroken != NULL)
       oldBt->onBroken(world, x, y, z, oldId, id, saved);
+    else if (saved != NULL)
+      MachineOnBroken(world, x, y, z, oldId, id, saved);
     if (oldBt->onRemoved != NULL)
       oldBt->onRemoved(world, x, y, z, oldId, id);
     if (id != BLOCK_AIR) {
