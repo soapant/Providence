@@ -1,0 +1,56 @@
+#pragma once
+#include <stdbool.h>
+#include "block.h"
+
+struct World;
+
+#define MB_ANY_BLOCK ((BlockId)0xFFFF)
+#define BLOCK_MB_FORMED_KEY "mbFormed"
+#define BLOCK_MB_FACING_KEY "mbFacing"
+
+typedef struct MultiblockCell {
+  int dx, dy, dz;
+  BlockId id;
+  const BlockId *anyOf;
+  int anyOfCount;
+  bool optional;
+} MultiblockCell;
+
+typedef struct Multiblock {
+  const MultiblockCell *cells;
+  int cellCount;
+  bool ignoreFacing;
+} Multiblock;
+
+#define MB_CELL(dx_, dy_, dz_, id_) \
+  {(dx_), (dy_), (dz_), (id_), NULL, 0, false}
+#define MB_CELL_OPTIONAL(dx_, dy_, dz_, id_) \
+  {(dx_), (dy_), (dz_), (id_), NULL, 0, true}
+#define MB_CELL_ANY(dx_, dy_, dz_) \
+  {(dx_), (dy_), (dz_), MB_ANY_BLOCK, NULL, 0, false}
+#define MB_CELL_ANYOF(dx_, dy_, dz_, arr_)                                  \
+  {(dx_), (dy_), (dz_), BLOCK_AIR, (arr_),                                  \
+   (int)(sizeof(arr_) / sizeof((arr_)[0])), false}
+#define MB_CELL_ANYOF_OPTIONAL(dx_, dy_, dz_, arr_)                         \
+  {(dx_), (dy_), (dz_), BLOCK_AIR, (arr_),                                  \
+   (int)(sizeof(arr_) / sizeof((arr_)[0])), true}
+#define MB_PATTERN(arr_) \
+  {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false}
+#define MB_PATTERN_NF(arr_) \
+  {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), true}
+
+typedef enum MultiblockStatus {
+  MB_OK = 0,
+  MB_INCOMPLETE,
+  MB_UNAVAILABLE,
+} MultiblockStatus;
+
+MultiblockStatus Multiblock_Check(struct World *world, int x, int y, int z,
+                                  const Multiblock *pattern);
+bool Multiblock_Form(struct World *world, int x, int y, int z,
+                     const Multiblock *pattern);
+bool Multiblock_Invalidate(struct World *world, int x, int y, int z,
+                           const Multiblock *pattern);
+bool Multiblock_TickValidate(struct World *world, int x, int y, int z,
+                             const Multiblock *pattern);
+bool Multiblock_IsFormed(struct World *world, int x, int y, int z);
