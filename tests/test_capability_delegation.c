@@ -9,6 +9,7 @@
 #include "recipes.h"
 #include "fluids.h"
 #include "capability.h"
+#include "multiblock.h"
 
 static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -58,6 +59,9 @@ int main(void) {
   assert(World_SetBlockController(&w, 2, y, z, 1, y, z));
   assert(World_SetBlockController(&w, 5, y, z, 4, y, z));
   assert(World_SetBlockController(&w, 8, y, z, 7, y, z));
+  assert(World_BlockStateSetInt(&w, 1, y, z, BLOCK_MB_FORMED_KEY, 1));
+  assert(World_BlockStateSetInt(&w, 4, y, z, BLOCK_MB_FORMED_KEY, 1));
+  assert(World_BlockStateSetInt(&w, 7, y, z, BLOCK_MB_FORMED_KEY, 1));
 
   int rx, ry, rz;
   assert(World_GetBlockController(&w, 2, y, z, &rx, &ry, &rz));

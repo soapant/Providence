@@ -4,6 +4,7 @@
 #include "world.h"
 #include "block.h"
 #include "recipes.h"
+#include "multiblock.h"
 #include <stdbool.h>
 
 typedef struct CapCtx {
@@ -41,6 +42,7 @@ bool World_ResolveBlockController(struct World *world, int x, int y, int z, int 
   if (storedId != BLOCK_AIR && storedId != (int32_t)ctrlBid) return false;
   int tx, ty, tz;
   if (World_GetBlockController(world, cx, cy, cz, &tx, &ty, &tz)) return false;
+  if (World_BlockStateGetInt(world, cx, cy, cz, BLOCK_MB_FORMED_KEY, 0) == 0) return false;
   if (outX) *outX = cx;
   if (outY) *outY = cy;
   if (outZ) *outZ = cz;

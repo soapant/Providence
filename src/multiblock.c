@@ -128,6 +128,26 @@ bool Multiblock_Form(struct World *world, int x, int y, int z,
         (cx != x || cy != y || cz != z))
       return false;
   }
+  int32_t storedFacing = World_BlockStateGetInt(world, x, y, z, BLOCK_MB_FACING_KEY,
+                                                INT32_MIN);
+  if (Multiblock_IsFormed(world, x, y, z) &&
+      storedFacing == World_GetBlockFacing(world, x, y, z)) {
+    bool allLinked = true;
+    for (int i = 0; i < pattern->cellCount; i++) {
+      int px, py, pz;
+      if (!MultiblockCellLinkable(world, x, y, z, pattern, &pattern->cells[i],
+                                  &px, &py, &pz))
+        continue;
+      int cx, cy, cz;
+      if (!World_GetBlockController(world, px, py, pz, &cx, &cy, &cz) ||
+          cx != x || cy != y || cz != z) {
+        allLinked = false;
+        break;
+      }
+    }
+    if (allLinked)
+      return true;
+  }
   MultiblockUnlinkOwn(world, x, y, z, pattern);
   for (int i = 0; i < pattern->cellCount; i++) {
     int px, py, pz;
