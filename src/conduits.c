@@ -1,4 +1,3 @@
-#include "conduits.h"
 #include "block.h"
 #include "capability.h"
 #include "items.h"
@@ -253,10 +252,6 @@ static BlockId RegisterConduit(const char *name, const char *tex,
 #endif
 
 CONDUITS_CTOR static void Conduits_RegisterCtor(void) {
-  Conduits_RegisterAll();
-}
-
-void Conduits_RegisterAll(void) {
   RegisterConduit("Fluid Conduit", "assets/block/fluid_conduit.png",
                   "assets/block/fluid_conduit_connector.png",
                   CONNECT_KIND_MASK(CAP_FLUID), FluidConduitTick, true);
