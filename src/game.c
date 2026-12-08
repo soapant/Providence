@@ -639,26 +639,11 @@ static void DrawTargetInfo(GameState *game) {
   char lines[16][96];
   int lineCount = 0;
   snprintf(lines[lineCount++], sizeof(lines[0]), "%s", name);
-  int cx = bx, cy = by, cz = bz;
   const MachineDef *mbDef = Block_GetMachineDef(bid);
-  if (mbDef == NULL || mbDef->multiblock == NULL) {
-    int rx, ry, rz;
-    if (World_ResolveBlockController(&game->world, bx, by, bz, &rx, &ry,
-                                     &rz)) {
-      BlockId cid = (BlockId)World_GetBlock(&game->world, rx, ry, rz);
-      const MachineDef *cm = Block_GetMachineDef(cid);
-      if (cm != NULL && cm->multiblock != NULL) {
-        cx = rx;
-        cy = ry;
-        cz = rz;
-        mbDef = cm;
-      }
-    }
-  }
-  BlockState *st = World_GetBlockState(&game->world, cx, cy, cz);
+  BlockState *st = World_GetBlockState(&game->world, bx, by, bz);
   unsigned recipeTime = 0;
   if (mbDef != NULL && mbDef->multiblock != NULL && st != NULL) {
-    bool formed = Multiblock_IsFormed(&game->world, cx, cy, cz);
+    bool formed = Multiblock_IsFormed(&game->world, bx, by, bz);
     if (lineCount < 16)
       snprintf(lines[lineCount++], sizeof(lines[0]), "Multiblock: %s",
                formed ? "formed" : "not formed");
