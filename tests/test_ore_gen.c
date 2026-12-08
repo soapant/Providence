@@ -6,6 +6,7 @@
 #include "world.h"
 #include "items.h"
 #include "block.h"
+#include "material_data.h"
 #include "recipes.h"
 #include "fluids.h"
 #include "ore_gen.h"
@@ -16,7 +17,8 @@ static void InitGame(void) {
   SetTraceLogLevel(LOG_NONE);
   Block_LoadManifest("assets/blocks.json");
   Block_InitRegistry();
-  OreGen_LoadData("core/material_data.csv");
+  MaterialData_Load("core/material_data.csv");
+  OreGen_LoadData();
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");
   Item_LoadManifest("assets/items.json");

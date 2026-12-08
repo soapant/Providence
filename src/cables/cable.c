@@ -1,5 +1,6 @@
 #include "cable.h"
 #include "capability.h"
+#include "material_data.h"
 #include "recipes.h"
 #include "world.h"
 #include <stdio.h>
@@ -325,75 +326,24 @@ static bool Cable_RegisterVariant(const char *material,
   return Cable_Register(def);
 }
 
-static int CableSplitCsv(char *line, char **fields, int maxFields) {
-  int n = 0;
-  char *p = line;
-  while (n < maxFields) {
-    fields[n++] = p;
-    char *comma = strchr(p, ',');
-    if (!comma)
-      break;
-    *comma = '\0';
-    p = comma + 1;
-  }
-  return n;
-}
-
-static void CableTrimField(char *s) {
-  if (s == NULL)
-    return;
-  size_t len = strlen(s);
-  while (len > 0 &&
-         (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len - 1] == '\r' ||
-          s[len - 1] == '\n'))
-    s[--len] = '\0';
-  while (*s == ' ' || *s == '\t')
-    memmove(s, s + 1, strlen(s));
-}
-
-bool Cable_RegisterMaterials(const char *csvPath) {
-  if (csvPath == NULL)
-    return false;
-  FILE *f = fopen(csvPath, "r");
-  if (f == NULL) {
-    fprintf(stderr, "WARN: could not load cable materials: %s\n", csvPath);
-    return false;
-  }
-  char line[512];
+bool Cable_RegisterMaterials(void) {
   bool any = false;
-  bool header = true;
-  while (fgets(line, sizeof(line), f) != NULL) {
-    if (header) {
-      header = false;
+  for (int m = 0; m < MaterialData_Count(); m++) {
+    const MaterialData *mat = MaterialData_Get(m);
+    if (mat == NULL || mat->maxTier[0] == '\0')
       continue;
-    }
-    size_t len = strlen(line);
-    while (len > 0 && (line[len - 1] == '\n' || line[len - 1] == '\r'))
-      line[--len] = '\0';
-    if (len == 0)
-      continue;
-    char *fields[8];
-    int n = CableSplitCsv(line, fields, 8);
-    if (n < 7) continue;
-    for (int i = 0; i < n; i++)
-      CableTrimField(fields[i]);
-    const char *tierName = fields[6];
-    if (*tierName == '\0')
-      continue;
-    const VoltageTierDef *tier = VoltageTier_Find(tierName);
+    const VoltageTierDef *tier = VoltageTier_Find(mat->maxTier);
     if (tier == NULL) {
       fprintf(stderr, "WARN: cable material '%s' unknown tier '%s'\n",
-              fields[0], tierName);
+              mat->name, mat->maxTier);
       continue;
     }
-    const char *displayName = fields[5][0] != '\0' ? fields[5] : fields[0];
-    uint32_t loss = 0;
-    if (n >= 8 && fields[7]) loss = (uint32_t)strtoul(fields[7], NULL, 10);
+    const char *displayName =
+        mat->displayName[0] != '\0' ? mat->displayName : mat->name;
     for (int i = 0; i < Cable_RatingCount(); i++)
-      if (Cable_RegisterVariant(fields[0], displayName, tier->tier,
-                                Cable_GetRating(i), loss))
+      if (Cable_RegisterVariant(mat->name, displayName, tier->tier,
+                                Cable_GetRating(i), mat->euLossPerBlock))
         any = true;
   }
-  fclose(f);
   return any;
 }

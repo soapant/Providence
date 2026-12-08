@@ -1,5 +1,6 @@
 #include "ore_gen.h"
 #include "block.h"
+#include "material_data.h"
 #include "platform.h"
 #include <ctype.h>
 #include <stdio.h>
@@ -74,22 +75,6 @@ static uint64_t OreSetSeed(uint64_t worldSeed, int setX, int setZ) {
   return OreMix(h);
 }
 
-static bool OreFlagTruthy(const char *v) {
-  if (v == NULL)
-    return false;
-  while (*v == ' ' || *v == '\t')
-    v++;
-  char b[16];
-  int i = 0;
-  while (*v != '\0' && *v != ',' && *v != ' ' && *v != '\t' && *v != '\r' &&
-         *v != '\n' && i < 15) {
-    b[i++] = (char)tolower((unsigned char)*v);
-    v++;
-  }
-  b[i] = '\0';
-  return strcmp(b, "yes") == 0 || strcmp(b, "true") == 0 || strcmp(b, "1") == 0;
-}
-
 static int OreFindEntry(const char *name, int len) {
   for (int i = 0; i < oreEntryCount; i++) {
     if ((int)strlen(oreEntries[i].name) == len &&
@@ -99,109 +84,38 @@ static int OreFindEntry(const char *name, int len) {
   return -1;
 }
 
-static int OreSplitCsvLine(char *line, char **fields, int maxFields) {
-  int n = 0;
-  char *p = line;
-  while (n < maxFields) {
-    fields[n++] = p;
-    char *comma = strchr(p, ',');
-    if (comma == NULL)
-      break;
-    *comma = '\0';
-    p = comma + 1;
-  }
-  return n;
-}
 
-static void OreTrim(char *s) {
-  if (s == NULL)
+void OreGen_LoadData(void) {
+  if (oreLoaded)
     return;
-  size_t len = strlen(s);
-  while (len > 0 &&
-         (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len - 1] == '\r' ||
-          s[len - 1] == '\n'))
-    s[--len] = '\0';
-  while (*s == ' ' || *s == '\t')
-    memmove(s, s + 1, strlen(s));
-}
 
-void OreGen_LoadData(const char *csvPath) {
-  if (oreLoaded || csvPath == NULL)
-    return;
-  FILE *f = fopen(csvPath, "r");
-  if (f == NULL) {
-    fprintf(stderr, "WARN: could not load ore data: %s\n", csvPath);
-    return;
-  }
-  char line[2048];
-  if (fgets(line, sizeof(line), f) == NULL) {
-    fclose(f);
-    return;
-  }
-  char *hdr[16] = {0};
-  int nHdr = OreSplitCsvLine(line, hdr, 16);
-  int iName = -1, iDisp = -1, iHas = -1, iWeight = -1;
-  int iComp = -1;
-  for (int i = 0; i < nHdr; i++) {
-    OreTrim(hdr[i]);
-    if (strcmp(hdr[i], "name") == 0)
-      iName = i;
-    else if (strcmp(hdr[i], "displayName") == 0)
-      iDisp = i;
-    else if (strcmp(hdr[i], "hasOre") == 0)
-      iHas = i;
-    else if (strcmp(hdr[i], "veinWeight") == 0)
-      iWeight = i;
-    else if (strcmp(hdr[i], "companions") == 0)
-      iComp = i;
-  }
-  if (iName < 0 || iHas < 0) {
-    fprintf(stderr, "WARN: ore data missing required columns: %s\n", csvPath);
-    fclose(f);
-    return;
-  }
+  char companionStrs[ORE_MAX_ENTRIES][MATERIAL_COMPANIONS_MAX];
+  memset(companionStrs, 0, sizeof(companionStrs));
 
-  char companionStrs[ORE_MAX_ENTRIES][128];
-
-  while (fgets(line, sizeof(line), f) != NULL) {
-    char *fields[16] = {0};
-    int nf = OreSplitCsvLine(line, fields, 16);
-    if (nf <= iName)
+  for (int i = 0; i < MaterialData_Count() && oreEntryCount < ORE_MAX_ENTRIES;
+       i++) {
+    const MaterialData *mat = MaterialData_Get(i);
+    if (mat == NULL || !mat->hasOre)
       continue;
-    char *name = fields[iName];
-    OreTrim(name);
-    if (name[0] == '\0')
-      continue;
-    if (iHas >= nf || !OreFlagTruthy(fields[iHas]))
-      continue;
-    if (oreEntryCount >= ORE_MAX_ENTRIES)
-      break;
-    if (iDisp >= 0 && iDisp < nf)
-      OreTrim(fields[iDisp]);
-    const char *disp = (iDisp >= 0 && iDisp < nf) ? fields[iDisp] : name;
-    OreTrim(fields[iHas]);
+    const char *disp =
+        mat->displayName[0] != '\0' ? mat->displayName : mat->name;
     char blockName[128];
     snprintf(blockName, sizeof(blockName), "%s Ore", disp);
     BlockId oreBlock = Block_FromName(blockName);
     if (oreBlock == BLOCK_AIR) {
-      fprintf(stderr, "WARN: ore block not found, skipping %s (%s)\n", name,
-              blockName);
+      fprintf(stderr, "WARN: ore block not found, skipping %s (%s)\n",
+              mat->name, blockName);
       continue;
     }
     OreEntry *e = &oreEntries[oreEntryCount];
     memset(e, 0, sizeof(*e));
-    snprintf(e->name, sizeof(e->name), "%s", name);
+    snprintf(e->name, sizeof(e->name), "%s", mat->name);
     e->oreBlock = oreBlock;
-    e->veinWeight = (iWeight >= 0 && iWeight < nf) ? atoi(fields[iWeight]) : 0;
-    companionStrs[oreEntryCount][0] = '\0';
-    if (iComp >= 0 && iComp < nf) {
-      OreTrim(fields[iComp]);
-      snprintf(companionStrs[oreEntryCount],
-               sizeof(companionStrs[oreEntryCount]), "%s", fields[iComp]);
-    }
+    e->veinWeight = mat->veinWeight;
+    snprintf(companionStrs[oreEntryCount], sizeof(companionStrs[oreEntryCount]),
+             "%s", mat->companions);
     oreEntryCount++;
   }
-  fclose(f);
 
   for (int i = 0; i < oreEntryCount; i++) {
     if (companionStrs[i][0] == '\0')
