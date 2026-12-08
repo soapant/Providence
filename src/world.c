@@ -636,13 +636,21 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
 
 static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
   int connectableCount = 0;
+  int busCount = 0;
   for (int cx = 0; cx < CHUNK_SIZE; cx++)
     for (int cy = 0; cy < WORLD_HEIGHT; cy++)
-      for (int cz = 0; cz < CHUNK_SIZE; cz++)
-        if (Block_IsConnectable(chunk->blocks[cx][cy][cz]))
+      for (int cz = 0; cz < CHUNK_SIZE; cz++) {
+        BlockId cellId = chunk->blocks[cx][cy][cz];
+        if (Block_IsConnectable(cellId)) {
           connectableCount++;
-  int maxVerts =
-      CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36 + connectableCount * 144;
+        } else if (cellId != BLOCK_AIR) {
+          BlockType *cellBt = Block_GetType(cellId);
+          if (cellBt != NULL && cellBt->busKind != BUS_NONE)
+            busCount++;
+        }
+      }
+  int maxVerts = CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36 +
+                 connectableCount * 144 + busCount * 6;
   Vector3 *vertices = malloc((size_t)maxVerts * sizeof(Vector3));
   Vector3 *normals = malloc((size_t)maxVerts * sizeof(Vector3));
   float *texcoords = malloc((size_t)maxVerts * 2 * sizeof(float));
@@ -705,6 +713,9 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         FaceUV uvRight = Block_GetFaceUV(blockId, tfRight);
         FaceUV uvFront = Block_GetFaceUV(blockId, tfFront);
         FaceUV uvBack = Block_GetFaceUV(blockId, tfBack);
+        bool busSkinApplied = false;
+        FaceUV busFrontUV = {0};
+        const float busEps = 0.002f;
         {
           BlockType *bt = Block_GetType(blockId);
           if (bt != NULL && bt->busKind != BUS_NONE) {
@@ -722,14 +733,12 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                   (BlockFacing)BlockFacing_Normalize(skinFacing), 5);
               uvTop = Block_GetFaceUV(skinId, 0);
               uvBottom = Block_GetFaceUV(skinId, 1);
-              if (tfRight != 3)
-                uvRight = Block_GetFaceUV(skinId, sTfRight);
-              if (tfLeft != 3)
-                uvLeft = Block_GetFaceUV(skinId, sTfLeft);
-              if (tfFront != 3)
-                uvFront = Block_GetFaceUV(skinId, sTfFront);
-              if (tfBack != 3)
-                uvBack = Block_GetFaceUV(skinId, sTfBack);
+              uvRight = Block_GetFaceUV(skinId, sTfRight);
+              uvLeft = Block_GetFaceUV(skinId, sTfLeft);
+              uvFront = Block_GetFaceUV(skinId, sTfFront);
+              uvBack = Block_GetFaceUV(skinId, sTfBack);
+              busSkinApplied = true;
+              busFrontUV = Block_GetFaceUV(blockId, 3);
             }
           }
         }
@@ -764,6 +773,19 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               AO_YZ(nb, x - 1, iy, z, -1, -1), AO_YZ(nb, x - 1, iy, z, -1, +1),
               AO_YZ(nb, x - 1, iy, z, +1, +1), AO_YZ(nb, x - 1, iy, z, +1, -1),
               0.72f, tint);
+          if (busSkinApplied && tfLeft == 3) {
+            PushFace(
+                vertices, normals, texcoords, colors, &vertCount,
+                (Vector3){fx - busEps, fy, fz},
+                (Vector3){fx - busEps, fy, fz + 1.0f},
+                (Vector3){fx - busEps, fy + 1.0f, fz + 1.0f},
+                (Vector3){fx - busEps, fy + 1.0f, fz}, (Vector3){-1, 0, 0},
+                busFrontUV,
+                AO_YZ(nb, x - 1, iy, z, -1, -1),
+                AO_YZ(nb, x - 1, iy, z, -1, +1),
+                AO_YZ(nb, x - 1, iy, z, +1, +1),
+                AO_YZ(nb, x - 1, iy, z, +1, -1), 0.72f, tint);
+          }
         }
         if (faceRight) {
           PushFace(
@@ -775,6 +797,19 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               AO_YZ(nb, x + 1, iy, z, -1, +1), AO_YZ(nb, x + 1, iy, z, -1, -1),
               AO_YZ(nb, x + 1, iy, z, +1, -1), AO_YZ(nb, x + 1, iy, z, +1, +1),
               0.72f, tint);
+          if (busSkinApplied && tfRight == 3) {
+            PushFace(
+                vertices, normals, texcoords, colors, &vertCount,
+                (Vector3){fx + 1.0f + busEps, fy, fz + 1.0f},
+                (Vector3){fx + 1.0f + busEps, fy, fz},
+                (Vector3){fx + 1.0f + busEps, fy + 1.0f, fz},
+                (Vector3){fx + 1.0f + busEps, fy + 1.0f, fz + 1.0f},
+                (Vector3){1, 0, 0}, busFrontUV,
+                AO_YZ(nb, x + 1, iy, z, -1, +1),
+                AO_YZ(nb, x + 1, iy, z, -1, -1),
+                AO_YZ(nb, x + 1, iy, z, +1, -1),
+                AO_YZ(nb, x + 1, iy, z, +1, +1), 0.72f, tint);
+          }
         }
         if (faceFront) {
           PushFace(
@@ -786,6 +821,19 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               AO_XY(nb, x, iy, z + 1, -1, -1), AO_XY(nb, x, iy, z + 1, +1, -1),
               AO_XY(nb, x, iy, z + 1, +1, +1), AO_XY(nb, x, iy, z + 1, -1, +1),
               0.88f, tint);
+          if (busSkinApplied && tfFront == 3) {
+            PushFace(
+                vertices, normals, texcoords, colors, &vertCount,
+                (Vector3){fx, fy, fz + 1.0f + busEps},
+                (Vector3){fx + 1.0f, fy, fz + 1.0f + busEps},
+                (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f + busEps},
+                (Vector3){fx, fy + 1.0f, fz + 1.0f + busEps},
+                (Vector3){0, 0, 1}, busFrontUV,
+                AO_XY(nb, x, iy, z + 1, -1, -1),
+                AO_XY(nb, x, iy, z + 1, +1, -1),
+                AO_XY(nb, x, iy, z + 1, +1, +1),
+                AO_XY(nb, x, iy, z + 1, -1, +1), 0.88f, tint);
+          }
         }
         if (faceBack) {
           PushFace(
@@ -796,6 +844,19 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               AO_XY(nb, x, iy, z - 1, +1, -1), AO_XY(nb, x, iy, z - 1, -1, -1),
               AO_XY(nb, x, iy, z - 1, -1, +1), AO_XY(nb, x, iy, z - 1, +1, +1),
               0.88f, tint);
+          if (busSkinApplied && tfBack == 3) {
+            PushFace(
+                vertices, normals, texcoords, colors, &vertCount,
+                (Vector3){fx + 1.0f, fy, fz - busEps},
+                (Vector3){fx, fy, fz - busEps},
+                (Vector3){fx, fy + 1.0f, fz - busEps},
+                (Vector3){fx + 1.0f, fy + 1.0f, fz - busEps},
+                (Vector3){0, 0, -1}, busFrontUV,
+                AO_XY(nb, x, iy, z - 1, +1, -1),
+                AO_XY(nb, x, iy, z - 1, -1, -1),
+                AO_XY(nb, x, iy, z - 1, -1, +1),
+                AO_XY(nb, x, iy, z - 1, +1, +1), 0.88f, tint);
+          }
         }
       }
     }
