@@ -49,6 +49,8 @@ typedef struct {
   bool name_prefix;
   bool variant_group;
   const char *name_suffix;
+  const char *filter;
+  const char *exclude_forms_no_ore;
 } GenTextureStep;
 
 static bool gen_force_clean_dir(const char *dir) {
@@ -101,6 +103,11 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   if (step->variant_group) nob_cmd_append(&cmd, "--variant-group");
   if (step->name_suffix && step->name_suffix[0])
     nob_cmd_append(&cmd, "--name-suffix", step->name_suffix);
+  if (step->filter && step->filter[0])
+    nob_cmd_append(&cmd, "--filter-column", step->filter);
+  if (step->exclude_forms_no_ore && step->exclude_forms_no_ore[0])
+    nob_cmd_append(&cmd, "--exclude-forms-no-ore",
+                   step->exclude_forms_no_ore);
   if (!nob_cmd_run(&cmd)) return false;
   return true;
 }
@@ -125,12 +132,12 @@ static bool gen_textures(bool force) {
     }
   }
   static const GenTextureStep steps[] = {
-      {.dir = "assets/item/ores", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = true},
+      {.dir = "assets/item/ores", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = true, .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust,dust_impure,dust_pure,powder,raw_ore,shard,sludge"},
       {.dir = "assets/item/misc", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = true},
       {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "", .csv = "core/fluid_data.csv", .override = true, .drop_stem = true},
       {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "molten_", .csv = "core/material_data.csv", .override = true, .drop_stem = true},
       {.dir = "assets/item/cables", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = true},
-      {.dir = "assets/block/ores", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = false, .variant_group = true, .name_suffix = "_ore"},
+      {.dir = "assets/block/ores", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = false, .variant_group = true, .name_suffix = "_ore", .filter = "hasOre=yes"},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;

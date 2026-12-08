@@ -51,6 +51,12 @@ FORM_NAMES = {
 }
 
 
+NO_ORE_EXCLUDED_FORMS = {
+    "concentrated", "crushed", "crushed_purified", "crushed_refined",
+    "dust", "dust_impure", "dust_pure", "powder", "raw_ore", "shard", "sludge",
+}
+
+
 def load_colors(csv_path):
     colors = []
     with open(csv_path, newline="") as f:
@@ -61,6 +67,17 @@ def load_colors(csv_path):
                 continue
             colors.append(name)
     return colors
+
+
+def load_ore_flags(csv_path):
+    flags = set()
+    with open(csv_path, newline="") as f:
+        for row in csv.DictReader(f):
+            name = (row.get("name") or "").strip()
+            val = (row.get("hasOre") or "").strip().lower()
+            if name and val in ("yes", "true", "1"):
+                flags.add(name)
+    return flags
 
 
 def color_display(name):
@@ -91,12 +108,14 @@ def collect_bases(dirpath):
     return bases
 
 
-def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form"):
+def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None):
     items = []
     for ores_dir, bases in dir_bases:
         ores_dir_abs = os.path.abspath(ores_dir)
         for color in colors:
             for form_key, base_file in bases:
+                if ore_flags is not None and color not in ore_flags and form_key in NO_ORE_EXCLUDED_FORMS:
+                    continue
                 display = form_display(form_key, color)
                 icon_name = f"{color}_{form_key}.png" if name_style == "color_form" else base_file.replace("_base", f"_{color}")
                 icon_abs = os.path.join(ores_dir_abs, icon_name)
@@ -144,6 +163,7 @@ def main():
     args = ap.parse_args()
 
     colors = load_colors(args.csv)
+    ore_flags = load_ore_flags(args.csv)
     dir_bases = []
     if os.path.isdir(args.ores_dir):
         dir_bases.append((args.ores_dir, collect_bases(args.ores_dir)))
@@ -159,16 +179,24 @@ def main():
                 continue
             stem, _ = os.path.splitext(name)
             matched_form = None
+            matched_color = None
             for color in sorted(color_set, key=len, reverse=True):
                 suffix = f"_{color}"
                 prefix = f"{color}_"
                 if stem.endswith(suffix):
                     matched_form = stem[: -len(suffix)]
+                    matched_color = color
                     break
                 if stem.startswith(prefix):
                     matched_form = stem[len(prefix):]
+                    matched_color = color
                     break
-            if matched_form and matched_form not in valid_forms:
+            excluded = (
+                matched_form in NO_ORE_EXCLUDED_FORMS
+                and matched_color is not None
+                and matched_color not in ore_flags
+            )
+            if matched_form and (matched_form not in valid_forms or excluded):
                 os.remove(os.path.join(dirpath, name))
                 removed += 1
                 print(f"removed {os.path.join(dirpath, name)}")
@@ -177,8 +205,11 @@ def main():
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
     if args.gen_blocks:
+        ore_flags = load_ore_flags(args.csv)
         generated = []
         for color in colors:
+            if color not in ore_flags:
+                continue
             tex_abs = os.path.join(args.block_ores_dir, f"{color}_ore.png")
             if not os.path.exists(tex_abs):
                 continue
@@ -215,7 +246,7 @@ def main():
         os.replace(tmp, args.blocks_out)
         print(args.blocks_out)
 
-    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks" if args.gen_blocks else "")
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks" if args.gen_blocks else "") + "|noore1"
 
     if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
         try:
@@ -228,9 +259,11 @@ def main():
             pass
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style)
+    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags)
     if args.gen_blocks:
         for color in colors:
+            if color not in ore_flags:
+                continue
             tex_abs = os.path.join(args.block_ores_dir, f"{color}_ore.png")
             if not os.path.exists(tex_abs):
                 continue

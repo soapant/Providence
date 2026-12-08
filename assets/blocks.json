@@ -86,53 +86,11 @@
       "dropItem": "Raw Aluminum Ore"
     },
     {
-      "name": "Aluminum Bronze Ore",
-      "tex": "assets/block/ores/aluminum_bronze_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Aluminum Bronze Ore"
-    },
-    {
-      "name": "Americium Ore",
-      "tex": "assets/block/ores/americium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Americium Ore"
-    },
-    {
-      "name": "Annealed Copper Ore",
-      "tex": "assets/block/ores/annealed_copper_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Annealed Copper Ore"
-    },
-    {
       "name": "Antimony Ore",
       "tex": "assets/block/ores/antimony_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Antimony Ore"
-    },
-    {
-      "name": "Astatine Ore",
-      "tex": "assets/block/ores/astatine_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Astatine Ore"
-    },
-    {
-      "name": "Awakened Draconium Ore",
-      "tex": "assets/block/ores/awakened_draconium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Awakened Draconium Ore"
-    },
-    {
-      "name": "Barium Ore",
-      "tex": "assets/block/ores/barium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Barium Ore"
     },
     {
       "name": "Beryllium Ore",
@@ -142,13 +100,6 @@
       "dropItem": "Raw Beryllium Ore"
     },
     {
-      "name": "Beryllium Copper Ore",
-      "tex": "assets/block/ores/beryllium_copper_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Beryllium Copper Ore"
-    },
-    {
       "name": "Bismuth Ore",
       "tex": "assets/block/ores/bismuth_ore.png",
       "solid": true,
@@ -156,74 +107,11 @@
       "dropItem": "Raw Bismuth Ore"
     },
     {
-      "name": "Blaze Alloy Ore",
-      "tex": "assets/block/ores/blaze_alloy_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Blaze Alloy Ore"
-    },
-    {
-      "name": "Bohrium Ore",
-      "tex": "assets/block/ores/bohrium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Bohrium Ore"
-    },
-    {
-      "name": "Boron Ore",
-      "tex": "assets/block/ores/boron_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Boron Ore"
-    },
-    {
-      "name": "Brass Ore",
-      "tex": "assets/block/ores/brass_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Brass Ore"
-    },
-    {
-      "name": "Bronze Ore",
-      "tex": "assets/block/ores/bronze_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Bronze Ore"
-    },
-    {
-      "name": "Calcium Ore",
-      "tex": "assets/block/ores/calcium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Calcium Ore"
-    },
-    {
       "name": "Carbon Ore",
       "tex": "assets/block/ores/carbon_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Carbon Ore"
-    },
-    {
-      "name": "Cast Iron Ore",
-      "tex": "assets/block/ores/cast_iron_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Cast Iron Ore"
-    },
-    {
-      "name": "Cerium Ore",
-      "tex": "assets/block/ores/cerium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Cerium Ore"
-    },
-    {
-      "name": "Cesium Ore",
-      "tex": "assets/block/ores/cesium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Cesium Ore"
     },
     {
       "name": "Chromium Ore",
@@ -240,109 +128,11 @@
       "dropItem": "Raw Cobalt Ore"
     },
     {
-      "name": "Constantan Ore",
-      "tex": "assets/block/ores/constantan_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Constantan Ore"
-    },
-    {
-      "name": "Copernicium Ore",
-      "tex": "assets/block/ores/copernicium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Copernicium Ore"
-    },
-    {
       "name": "Copper Ore",
       "tex": "assets/block/ores/copper_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Copper Ore"
-    },
-    {
-      "name": "Cupronickel Ore",
-      "tex": "assets/block/ores/cupronickel_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Cupronickel Ore"
-    },
-    {
-      "name": "Dark Steel Ore",
-      "tex": "assets/block/ores/dark_steel_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Dark Steel Ore"
-    },
-    {
-      "name": "Darmstadtium Ore",
-      "tex": "assets/block/ores/darmstadtium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Darmstadtium Ore"
-    },
-    {
-      "name": "Draconium Ore",
-      "tex": "assets/block/ores/draconium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Draconium Ore"
-    },
-    {
-      "name": "Dubnium Ore",
-      "tex": "assets/block/ores/dubnium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Dubnium Ore"
-    },
-    {
-      "name": "Duralumin Ore",
-      "tex": "assets/block/ores/duralumin_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Duralumin Ore"
-    },
-    {
-      "name": "Electrum Ore",
-      "tex": "assets/block/ores/electrum_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Electrum Ore"
-    },
-    {
-      "name": "Electrum Flux Ore",
-      "tex": "assets/block/ores/electrum_flux_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Electrum Flux Ore"
-    },
-    {
-      "name": "Enderium Ore",
-      "tex": "assets/block/ores/enderium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Enderium Ore"
-    },
-    {
-      "name": "Gadolinium Ore",
-      "tex": "assets/block/ores/gadolinium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Gadolinium Ore"
-    },
-    {
-      "name": "Galinstan Ore",
-      "tex": "assets/block/ores/galinstan_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Galinstan Ore"
-    },
-    {
-      "name": "Gallium Ore",
-      "tex": "assets/block/ores/gallium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Gallium Ore"
     },
     {
       "name": "Gold Ore",
@@ -352,60 +142,11 @@
       "dropItem": "Raw Gold Ore"
     },
     {
-      "name": "Hafnium Ore",
-      "tex": "assets/block/ores/hafnium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Hafnium Ore"
-    },
-    {
-      "name": "Hassium Ore",
-      "tex": "assets/block/ores/hassium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Hassium Ore"
-    },
-    {
-      "name": "Indium Ore",
-      "tex": "assets/block/ores/indium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Indium Ore"
-    },
-    {
-      "name": "Invar Ore",
-      "tex": "assets/block/ores/invar_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Invar Ore"
-    },
-    {
       "name": "Iridium Ore",
       "tex": "assets/block/ores/iridium_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Iridium Ore"
-    },
-    {
-      "name": "Kanthal Ore",
-      "tex": "assets/block/ores/kanthal_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Kanthal Ore"
-    },
-    {
-      "name": "Lanthanum Ore",
-      "tex": "assets/block/ores/lanthanum_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Lanthanum Ore"
-    },
-    {
-      "name": "Lawrencium Ore",
-      "tex": "assets/block/ores/lawrencium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Lawrencium Ore"
     },
     {
       "name": "Lead Ore",
@@ -422,95 +163,11 @@
       "dropItem": "Raw Lithium Ore"
     },
     {
-      "name": "Livermorium Ore",
-      "tex": "assets/block/ores/livermorium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Livermorium Ore"
-    },
-    {
-      "name": "Lumium Ore",
-      "tex": "assets/block/ores/lumium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Lumium Ore"
-    },
-    {
-      "name": "Magnalium Ore",
-      "tex": "assets/block/ores/magnalium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Magnalium Ore"
-    },
-    {
-      "name": "Magnesium Ore",
-      "tex": "assets/block/ores/magnesium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Magnesium Ore"
-    },
-    {
-      "name": "Manganese Bronze Ore",
-      "tex": "assets/block/ores/manganese_bronze_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Manganese Bronze Ore"
-    },
-    {
-      "name": "Meitnerium Ore",
-      "tex": "assets/block/ores/meitnerium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Meitnerium Ore"
-    },
-    {
-      "name": "Mithril Ore",
-      "tex": "assets/block/ores/mithril_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Mithril Ore"
-    },
-    {
       "name": "Molybdenum Ore",
       "tex": "assets/block/ores/molybdenum_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Molybdenum Ore"
-    },
-    {
-      "name": "Moscovium Ore",
-      "tex": "assets/block/ores/moscovium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Moscovium Ore"
-    },
-    {
-      "name": "Naquadah Ore",
-      "tex": "assets/block/ores/naquadah_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Naquadah Ore"
-    },
-    {
-      "name": "Neodymium Ore",
-      "tex": "assets/block/ores/neodymium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Neodymium Ore"
-    },
-    {
-      "name": "Neptunium Ore",
-      "tex": "assets/block/ores/neptunium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Neptunium Ore"
-    },
-    {
-      "name": "Nichrome Ore",
-      "tex": "assets/block/ores/nichrome_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Nichrome Ore"
     },
     {
       "name": "Nickel Ore",
@@ -520,32 +177,11 @@
       "dropItem": "Raw Nickel Ore"
     },
     {
-      "name": "Nihonium Ore",
-      "tex": "assets/block/ores/nihonium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Nihonium Ore"
-    },
-    {
       "name": "Niobium Ore",
       "tex": "assets/block/ores/niobium_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Niobium Ore"
-    },
-    {
-      "name": "Nobelium Ore",
-      "tex": "assets/block/ores/nobelium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Nobelium Ore"
-    },
-    {
-      "name": "Nordic Gold Ore",
-      "tex": "assets/block/ores/nordic_gold_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Nordic Gold Ore"
     },
     {
       "name": "Osmium Ore",
@@ -562,123 +198,11 @@
       "dropItem": "Raw Palladium Ore"
     },
     {
-      "name": "Pewter Ore",
-      "tex": "assets/block/ores/pewter_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Pewter Ore"
-    },
-    {
-      "name": "Phosphorus Ore",
-      "tex": "assets/block/ores/phosphorus_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Phosphorus Ore"
-    },
-    {
-      "name": "Pig Iron Ore",
-      "tex": "assets/block/ores/pig_iron_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Pig Iron Ore"
-    },
-    {
       "name": "Platinum Ore",
       "tex": "assets/block/ores/platinum_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Platinum Ore"
-    },
-    {
-      "name": "Plutonium Ore",
-      "tex": "assets/block/ores/plutonium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Plutonium Ore"
-    },
-    {
-      "name": "Potassium Ore",
-      "tex": "assets/block/ores/potassium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Potassium Ore"
-    },
-    {
-      "name": "Red Hot Iron Ore",
-      "tex": "assets/block/ores/red_hot_iron_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Red Hot Iron Ore"
-    },
-    {
-      "name": "Rhodium Ore",
-      "tex": "assets/block/ores/rhodium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Rhodium Ore"
-    },
-    {
-      "name": "Roentgenium Ore",
-      "tex": "assets/block/ores/roentgenium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Roentgenium Ore"
-    },
-    {
-      "name": "Rose Gold Ore",
-      "tex": "assets/block/ores/rose_gold_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Rose Gold Ore"
-    },
-    {
-      "name": "Rubidium Ore",
-      "tex": "assets/block/ores/rubidium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Rubidium Ore"
-    },
-    {
-      "name": "Ruthenium Ore",
-      "tex": "assets/block/ores/ruthenium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Ruthenium Ore"
-    },
-    {
-      "name": "Rutherfordium Ore",
-      "tex": "assets/block/ores/rutherfordium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Rutherfordium Ore"
-    },
-    {
-      "name": "Samarium Ore",
-      "tex": "assets/block/ores/samarium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Samarium Ore"
-    },
-    {
-      "name": "Signalum Ore",
-      "tex": "assets/block/ores/signalum_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Signalum Ore"
-    },
-    {
-      "name": "Silicon Ore",
-      "tex": "assets/block/ores/silicon_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Silicon Ore"
-    },
-    {
-      "name": "Silicon Bronze Ore",
-      "tex": "assets/block/ores/silicon_bronze_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Silicon Bronze Ore"
     },
     {
       "name": "Silver Ore",
@@ -688,81 +212,11 @@
       "dropItem": "Raw Silver Ore"
     },
     {
-      "name": "Sodium Ore",
-      "tex": "assets/block/ores/sodium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Sodium Ore"
-    },
-    {
-      "name": "Solder Ore",
-      "tex": "assets/block/ores/solder_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Solder Ore"
-    },
-    {
-      "name": "Stainless Steel Ore",
-      "tex": "assets/block/ores/stainless_steel_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Stainless Steel Ore"
-    },
-    {
-      "name": "Steel Ore",
-      "tex": "assets/block/ores/steel_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Steel Ore"
-    },
-    {
-      "name": "Strontium Ore",
-      "tex": "assets/block/ores/strontium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Strontium Ore"
-    },
-    {
-      "name": "Sulfur Ore",
-      "tex": "assets/block/ores/sulfur_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Sulfur Ore"
-    },
-    {
-      "name": "Superheated Steel Ore",
-      "tex": "assets/block/ores/superheated_steel_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Superheated Steel Ore"
-    },
-    {
       "name": "Tantalum Ore",
       "tex": "assets/block/ores/tantalum_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Tantalum Ore"
-    },
-    {
-      "name": "Tellurium Ore",
-      "tex": "assets/block/ores/tellurium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Tellurium Ore"
-    },
-    {
-      "name": "Tennessine Ore",
-      "tex": "assets/block/ores/tennessine_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Tennessine Ore"
-    },
-    {
-      "name": "Thallium Ore",
-      "tex": "assets/block/ores/thallium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Thallium Ore"
     },
     {
       "name": "Thorium Ore",
@@ -786,25 +240,11 @@
       "dropItem": "Raw Titanium Ore"
     },
     {
-      "name": "Titanium Nitride Ore",
-      "tex": "assets/block/ores/titanium_nitride_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Titanium Nitride Ore"
-    },
-    {
       "name": "Tungsten Ore",
       "tex": "assets/block/ores/tungsten_ore.png",
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Tungsten Ore"
-    },
-    {
-      "name": "Tungsten Carbide Ore",
-      "tex": "assets/block/ores/tungsten_carbide_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Tungsten Carbide Ore"
     },
     {
       "name": "Uranium Ore",
@@ -819,34 +259,6 @@
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Vanadium Ore"
-    },
-    {
-      "name": "Vibranium Ore",
-      "tex": "assets/block/ores/vibranium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Vibranium Ore"
-    },
-    {
-      "name": "White Gold Ore",
-      "tex": "assets/block/ores/white_gold_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw White Gold Ore"
-    },
-    {
-      "name": "Woods Metal Ore",
-      "tex": "assets/block/ores/woods_metal_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Woods Metal Ore"
-    },
-    {
-      "name": "Ytterbium Ore",
-      "tex": "assets/block/ores/ytterbium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Ytterbium Ore"
     },
     {
       "name": "Zinc Ore",
@@ -877,90 +289,6 @@
       "dropItem": "Raw Coal Ore"
     },
     {
-      "name": "Wrought Iron Ore",
-      "tex": "assets/block/ores/wrought_iron_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Wrought Iron Ore"
-    },
-    {
-      "name": "Damascus Steel Ore",
-      "tex": "assets/block/ores/damascus_steel_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Damascus Steel Ore"
-    },
-    {
-      "name": "Orichalcum Ore",
-      "tex": "assets/block/ores/orichalcum_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Orichalcum Ore"
-    },
-    {
-      "name": "Praseodymium Ore",
-      "tex": "assets/block/ores/praseodymium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Praseodymium Ore"
-    },
-    {
-      "name": "Promethium Ore",
-      "tex": "assets/block/ores/promethium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Promethium Ore"
-    },
-    {
-      "name": "Europium Ore",
-      "tex": "assets/block/ores/europium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Europium Ore"
-    },
-    {
-      "name": "Terbium Ore",
-      "tex": "assets/block/ores/terbium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Terbium Ore"
-    },
-    {
-      "name": "Dysprosium Ore",
-      "tex": "assets/block/ores/dysprosium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Dysprosium Ore"
-    },
-    {
-      "name": "Holmium Ore",
-      "tex": "assets/block/ores/holmium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Holmium Ore"
-    },
-    {
-      "name": "Erbium Ore",
-      "tex": "assets/block/ores/erbium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Erbium Ore"
-    },
-    {
-      "name": "Thulium Ore",
-      "tex": "assets/block/ores/thulium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Thulium Ore"
-    },
-    {
-      "name": "Protactinium Ore",
-      "tex": "assets/block/ores/protactinium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Protactinium Ore"
-    },
-    {
       "name": "Diamond Ore",
       "tex": "assets/block/ores/diamond_ore.png",
       "solid": true,
@@ -980,13 +308,6 @@
       "solid": true,
       "hardness": 3.0,
       "dropItem": "Raw Emerald Ore"
-    },
-    {
-      "name": "Obsidian Ore",
-      "tex": "assets/block/ores/obsidian_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Obsidian Ore"
     },
     {
       "name": "Amethyst Ore",
