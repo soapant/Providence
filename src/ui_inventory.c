@@ -406,6 +406,21 @@ void UiInventory_Update(GameState *game) {
 
   UpdateCraftingOutput(screen, game);
 
+  if (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U)) {
+    int mode = IsKeyPressed(KEY_U) ? 1 : 0;
+    ItemId rid = ITEM_NONE;
+    if (game->recipeOpen && game->recipeItem != ITEM_NONE) rid = game->recipeItem;
+    if (sl != NULL) {
+      if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
+        if (slScreen->itemList != NULL && sl->index >= 0 && sl->index < slScreen->itemListCount) rid = slScreen->itemList[sl->index].id;
+      } else {
+        ItemStack st = Gui_GetSlotStack(sl);
+        if (st.count > 0) rid = st.id;
+      }
+    }
+    if (rid != ITEM_NONE) RecipeView_Open(game, rid, mode);
+  }
+
   if (sl != NULL && !game->guiSearchActive) {
     for (int n = 0; n < 9; n++) {
       if (!IsKeyPressed(KEY_ONE + n))
@@ -625,20 +640,6 @@ void UiInventory_Update(GameState *game) {
   if (IsKeyPressed(KEY_TAB)) {
     game->guiSearchActive = !game->guiSearchActive;
     game->guiSearchSelectAll = false;
-  }
-  if (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U)) {
-    int mode = IsKeyPressed(KEY_U) ? 1 : 0;
-    ItemId rid = ITEM_NONE;
-    if (game->recipeOpen && game->recipeItem != ITEM_NONE) rid = game->recipeItem;
-    if (sl != NULL) {
-      if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
-        if (sl->index >= 0 && sl->index < slScreen->itemListCount) rid = slScreen->itemList[sl->index].id;
-      } else {
-        ItemStack st = Gui_GetSlotStack(sl);
-        if (st.count > 0) rid = st.id;
-      }
-    }
-    if (rid != ITEM_NONE) RecipeView_Open(game, rid, mode);
   }
   if (IsKeyPressed(KEY_ESCAPE)) {
     if (game->recipeOpen) game->recipeOpen = false;
