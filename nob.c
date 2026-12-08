@@ -307,6 +307,25 @@ int main(int argc, char **argv) {
           nob_da_append(&test_srcs, strdup(nob_temp_sprintf("tests/%s", p)));
       }
     }
+    Nob_File_Paths test_deps = {0};
+    for (size_t h = 0; h < headers.count; h++)
+      nob_da_append(&test_deps, headers.items[h]);
+    for (size_t j = 0; j < objs.count; j++)
+      nob_da_append(&test_deps, objs.items[j]);
+    const char *subset_deps[] = {
+        "src/recipes.c", "src/json.c", "src/energy_tier.c",
+        "src/stb_ds_impl.c", "tests/stubs/world_blockstate_edit_stub.c"};
+    for (size_t s = 0; s < sizeof(subset_deps) / sizeof(subset_deps[0]); s++) {
+      if (nob_file_exists(subset_deps[s]))
+        nob_da_append(&test_deps, strdup(subset_deps[s]));
+    }
+#ifdef _WIN32
+    const char *test_raylib = "C:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib\\libraylib.a";
+#else
+    const char *test_raylib = "external/libraylib.a";
+#endif
+    if (nob_file_exists(test_raylib))
+      nob_da_append(&test_deps, strdup(test_raylib));
     Nob_Procs test_procs = {0};
     size_t test_max_procs = nob_nprocs() ? nob_nprocs() : 4;
     for (size_t i = 0; i < test_srcs.count; i++) {
@@ -315,6 +334,24 @@ int main(int argc, char **argv) {
       name.count -= 2;
       const char *bin =
           nob_temp_sprintf("build/tests/%.*s", (int)name.count, name.data);
+      {
+        Nob_File_Paths deps = {0};
+        for (size_t d = 0; d < test_deps.count; d++)
+          nob_da_append(&deps, test_deps.items[d]);
+        nob_da_append(&deps, src);
+#ifdef _WIN32
+        const char *checkBin = nob_temp_sprintf("%s.exe", bin);
+#else
+        const char *checkBin = bin;
+#endif
+        int rebuild = nob_needs_rebuild(checkBin, deps.items, deps.count);
+        if (rebuild == 0) {
+          nob_log(NOB_INFO, "Test up to date: %s", bin);
+          continue;
+        }
+        if (rebuild < 0)
+          return 1;
+      }
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
       nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Iinclude","-Wno-missing-field-initializers");

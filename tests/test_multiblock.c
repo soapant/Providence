@@ -9,6 +9,7 @@
 #include "fluids.h"
 #include "capability.h"
 #include "multiblock.h"
+#include "world_internal.h"
 #include "gui.h"
 #include "game.h"
 
@@ -355,6 +356,50 @@ int main(void) {
     assert(!Multiblock_TickValidate(&w, 22, -20, 22, &patternAO));
     assert(!Multiblock_IsFormed(&w, 22, -20, 22));
   }
+
+  World_SetBlock(&w, -20, -19, 10, stone);
+  bool reformed = false;
+  for (int i = 0; i < 120 && !reformed; i++) {
+    World_Tick(&w);
+    reformed = Multiblock_IsFormed(&w, -20, -20, 10);
+  }
+  assert(reformed);
+  assert(World_BlockStateSetSlot(&w, -20, -20, 10, 1,
+                                 (ItemStack){0, 0, 0, 0}));
+  assert(World_BlockStateSetSlot(&w, -20, -20, 10, 0,
+                                 (ItemStack){0, 0, 0, 0}));
+  bool detached = false;
+  for (int i = 0; i < 600 && !detached; i++) {
+    World_Update(&w, (Vector3){200, 0, 200});
+    WaitTime(0.002);
+    detached = World_GetBlockState(&w, -20, -20, 10) == NULL;
+  }
+  assert(detached);
+  BlockId detachedId = BLOCK_AIR;
+  WORLD_LOCK(&w);
+  BlockState *dstate =
+      World_FindDetachedStateLocked(&w, -20, -20, 10, &detachedId);
+  assert(dstate != NULL && detachedId == fakeCtrl);
+  assert(dstate->slotCount >= 2);
+  dstate->slots[0] = (ItemStack){Item_FromName("Stick"), 1, 0, 0};
+  dstate->slots[1] = (ItemStack){0, 0, 0, 0};
+  WORLD_UNLOCK(&w);
+  for (int i = 0; i < 100; i++)
+    World_Tick(&w);
+  WORLD_LOCK(&w);
+  dstate = World_FindDetachedStateLocked(&w, -20, -20, 10, &detachedId);
+  assert(dstate != NULL && detachedId == fakeCtrl);
+  bool processedDetached = dstate->slots[1].id == Item_FromName("Stick") &&
+                           dstate->slots[1].count == 1 &&
+                           dstate->slots[0].count == 0;
+  WORLD_UNLOCK(&w);
+  assert(processedDetached);
+  for (int i = 0;
+       i < 600 && World_GetBlockState(&w, -20, -20, 10) == NULL; i++) {
+    World_Update(&w, (Vector3){0, 0, 0});
+    WaitTime(0.002);
+  }
+  assert(World_GetBlockState(&w, -20, -20, 10) != NULL);
 
   World_Unload(&w);
   CloseWindow();

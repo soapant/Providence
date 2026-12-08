@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include <assert.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 #include "world.h"
@@ -63,6 +64,69 @@ int main(void) {
   assert(ok);
   assert(World_GetBlock(&w, 5, -30, 7) == Block_FromName("Stone"));
   assert(m[0].id == Item_FromName("Furnace") && m[0].count == 3);
+  World w2;
+  World_Init(&w2, 4242);
+  w2.render_distance = 2;
+  for (int i = 0; i < 300; i++) {
+    World_Update(&w2, (Vector3){0, 0, 0});
+    WaitTime(0.002);
+  }
+  World_SetBlock(&w2, 5, -30, 7, Block_FromName("Stone"));
+  assert(World_Save(&w2, (Vector3){1, 2, 3}, 0.25f, 0.5f, "/tmp/pv12.save",
+                    NULL, 0, NULL, 0, NULL, 0));
+  World_Unload(&w2);
+
+  FILE *in = fopen("/tmp/pv12.save", "rb");
+  assert(in != NULL);
+  assert(fseek(in, 0, SEEK_END) == 0);
+  long size = ftell(in);
+  assert(size > 20);
+  assert(fseek(in, 0, SEEK_SET) == 0);
+  unsigned char *bytes = malloc((size_t)size);
+  assert(bytes != NULL);
+  assert(fread(bytes, 1, (size_t)size, in) == (size_t)size);
+  fclose(in);
+  assert(memcmp(bytes, "RVGWSAVE", 8) == 0);
+  uint32_t ver12;
+  memcpy(&ver12, bytes + 8, 4);
+  assert(ver12 == 12);
+  FILE *out = fopen("/tmp/pv11.save", "wb");
+  assert(out != NULL);
+  assert(fwrite(bytes, 1, 8, out) == 8);
+  uint32_t ver11 = 11;
+  assert(fwrite(&ver11, 4, 1, out) == 1);
+  assert(fwrite(bytes + 20, 1, (size_t)size - 20, out) == (size_t)size - 20);
+  fclose(out);
+  free(bytes);
+
+  World wProbe;
+  World_Init(&wProbe, 1);
+  assert(World_Load(&wProbe, NULL, NULL, NULL, "/tmp/pv12.save", NULL, 0,
+                    NULL, 0, NULL, NULL));
+  World_Unload(&wProbe);
+
+  World w3;
+  World_Init(&w3, 777);
+  w3.render_distance = 2;
+  Vector3 pos3;
+  float yaw3, pitch3;
+  int hs3 = 0;
+  assert(World_Load(&w3, &pos3, &yaw3, &pitch3, "/tmp/pv11.save", NULL, 0,
+                    NULL, 0, NULL, &hs3));
+  assert(w3.seed == 777);
+  assert(pos3.x == 1 && pos3.y == 2 && pos3.z == 3);
+  assert(yaw3 == 0.25f && pitch3 == 0.5f);
+  BlockId stoneId = Block_FromName("Stone");
+  for (int i = 0;
+       i < 600 && World_GetBlock(&w3, 5, -30, 7) != (int)stoneId; i++) {
+    World_Update(&w3, (Vector3){0, 0, 0});
+    WaitTime(0.002);
+  }
+  assert(World_GetBlock(&w3, 5, -30, 7) == (int)stoneId);
+  unlink("/tmp/pv12.save");
+  unlink("/tmp/pv11.save");
+  World_Unload(&w3);
+
   unlink("/tmp/pv4.save");
   World_Unload(&w);
   CloseWindow();
