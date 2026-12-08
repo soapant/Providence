@@ -38,11 +38,6 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
                     const Chunk *nb[3][3], int x, int iy, int z,
                     BlockId blockId, float fx, float fy, float fz, int tint);
 
-void Cable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
-                    unsigned char *colors, int *vertCount,
-                    const Chunk *nb[3][3], int x, int iy, int z,
-                    BlockId blockId, float fx, float fy, float fz, int tint);
-
 #if defined(__GNUC__)
 #define CABLE_CTOR __attribute__((constructor))
 #else
