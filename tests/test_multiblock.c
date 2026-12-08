@@ -520,12 +520,12 @@ int main(void) {
   World_SetBlock(&w, 21, -20, 20, itemOutBus);
   World_EnsureBlockRuntimeState(&w, 19, -20, 20, itemInBus);
   World_EnsureBlockRuntimeState(&w, 21, -20, 20, itemOutBus);
-  assert(World_BlockStateSetSlot(
-      &w, 20, -20, 20, 1, (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
   ItemCapability megaIn = {0};
   assert(World_GetItemCapability(&w, 19, -20, 20, &megaIn));
   assert(ItemCap_Set(&megaIn, 0,
                      (ItemStack){Item_FromName("Sand"), 1, 0, 0}));
+  assert(ItemCap_Set(&megaIn, 1,
+                     (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
   bool megaSmelted = false;
   for (int i = 0; i < 800 && !megaSmelted; i++) {
     World_Tick(&w);
@@ -541,6 +541,35 @@ int main(void) {
   assert(game->guiOpen);
   assert(game->guiBlockX == 21 && game->guiBlockY == -20 &&
          game->guiBlockZ == 20);
+
+  for (int dx = -2; dx <= 2; dx++)
+    for (int dy = -2; dy <= 2; dy++)
+      for (int dz = -2; dz <= 2; dz++)
+        World_SetBlock(&w, 30 + dx, -20 + dy, 20 + dz, BLOCK_AIR);
+  MultiblockCell limitCells[3] = {MB_CELL(0, 0, 0, furnace),
+                                  MB_CELL_BUS(1, 0, 0, BUS_ITEM_INPUT),
+                                  MB_CELL_BUS(-1, 0, 0, BUS_ITEM_OUTPUT)};
+  Multiblock limitPattern = {limitCells, 3, false, false, 1};
+  MultiblockSet limitSet = {&limitPattern, 1};
+  World_SetBlock(&w, 30, -20, 20, furnace);
+  for (int i = 0;
+       i < 600 && World_GetBlockState(&w, 30, -20, 20) == NULL; i++) {
+    World_Update(&w, (Vector3){0, 0, 0});
+    WaitTime(0.002);
+  }
+  World_SetBlockFacing(&w, 30, -20, 20, BLOCK_FACING_NEG_Z);
+  World_SetBlock(&w, 31, -20, 20, itemInBus);
+  World_SetBlock(&w, 29, -20, 20, itemOutBus);
+  assert(Multiblock_Check(&w, 30, -20, 20, &limitPattern) == MB_INCOMPLETE);
+  char limitReason[128];
+  assert(Multiblock_ExplainIncomplete(&w, 30, -20, 20, &limitSet,
+                                      limitReason, sizeof(limitReason)));
+  assert(strstr(limitReason, "Too many buses") != NULL);
+  World_SetBlock(&w, 29, -20, 20, stone);
+  assert(Multiblock_Check(&w, 30, -20, 20, &limitPattern) == MB_INCOMPLETE);
+  assert(Multiblock_ExplainIncomplete(&w, 30, -20, 20, &limitSet,
+                                      limitReason, sizeof(limitReason)));
+  assert(strstr(limitReason, "Item Output Bus") != NULL);
 
   World_Unload(&w);
   CloseWindow();

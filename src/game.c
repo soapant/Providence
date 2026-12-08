@@ -647,6 +647,13 @@ static void DrawTargetInfo(GameState *game) {
     if (lineCount < 16)
       snprintf(lines[lineCount++], sizeof(lines[0]), "Multiblock: %s",
                formed ? "formed" : "not formed");
+    if (!formed && lineCount < 16) {
+      char reason[96];
+      if (Multiblock_ExplainIncomplete(&game->world, bx, by, bz,
+                                       mbDef->multiblock, reason,
+                                       sizeof(reason)))
+        snprintf(lines[lineCount++], sizeof(lines[0]), "Why: %s", reason);
+    }
     ItemStack inBuf[MAX_MACHINE_SLOTS];
     int inN = 0;
     FluidStack fluidBuf[BLOCK_FLUID_TANKS_MAX];

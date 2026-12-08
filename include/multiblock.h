@@ -1,5 +1,6 @@
 #pragma once
 #include <stdbool.h>
+#include <stddef.h>
 #include "block.h"
 
 struct World;
@@ -26,6 +27,7 @@ typedef struct Multiblock {
   int cellCount;
   bool ignoreFacing;
   bool anyOrientation;
+  int maxBuses;
 } Multiblock;
 
 #define MB_CELL(dx_, dy_, dz_, id_) \
@@ -49,6 +51,8 @@ typedef struct Multiblock {
    (kind_)}
 #define MB_PATTERN_AO(arr_)                                                    \
   {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false, true}
+#define MB_PATTERN_AO_MAX(arr_, max_)                                          \
+  {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false, true, (max_)}
 #define MB_PATTERN(arr_) \
   {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false}
 #define MB_PATTERN_NF(arr_) \
@@ -79,3 +83,6 @@ bool Multiblock_IsFormed(struct World *world, int x, int y, int z);
 bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
                           const MultiblockSet *set,
                           struct BlockState *ctrlState);
+bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
+                                  const MultiblockSet *set, char *out,
+                                  size_t outSize);
