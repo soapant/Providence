@@ -27,11 +27,14 @@ typedef struct VoltageTierDef {
   const char *name;
   uint32_t euPerTick;
   bool canOverclock;
+  const char *color;
 } VoltageTierDef;
 
+bool VoltageTier_LoadData(const char *csvPath);
 const VoltageTierDef *VoltageTier_Get(VoltageTier tier);
 const VoltageTierDef *VoltageTier_Find(const char *name);
 const char *VoltageTier_Name(VoltageTier tier);
+const char *VoltageTier_Color(VoltageTier tier);
 uint64_t VoltageTier_EuPerTick(VoltageTier tier);
 bool VoltageTier_CanOverclock(VoltageTier tier);
 

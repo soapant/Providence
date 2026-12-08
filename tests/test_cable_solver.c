@@ -57,6 +57,7 @@ static void InitGame(void) {
   InitWindow(1, 1, "t");
   SetTraceLogLevel(LOG_NONE);
   Block_LoadManifest("assets/blocks.json");
+  VoltageTier_LoadData("core/voltage_data.csv");
   Cable_RegisterMaterials("core/material_data.csv");
   RegisterTestFluidPipe();
   Block_InitRegistry();

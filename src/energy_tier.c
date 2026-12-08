@@ -1,36 +1,110 @@
 #include "energy_tier.h"
 #include <limits.h>
 #include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <strings.h>
 
-static const VoltageTierDef kTiers[VOLT_COUNT] = {
-    [VOLT_ULV] = {VOLT_ULV, "ULV", 2u, false},
-    [VOLT_LV]  = {VOLT_LV,  "LV",  8u, true},
-    [VOLT_MV]  = {VOLT_MV,  "MV",  32u, true},
-    [VOLT_HV]  = {VOLT_HV,  "HV",  128u, true},
-    [VOLT_EV]  = {VOLT_EV,  "EV",  512u, true},
-    [VOLT_IV]  = {VOLT_IV,  "IV",  2048u, true},
-    [VOLT_LUV] = {VOLT_LUV, "LuV", 8192u, true},
-    [VOLT_ZPM] = {VOLT_ZPM, "ZPM", 32768u, true},
-    [VOLT_UV]  = {VOLT_UV,  "UV",  131072u, true},
-    [VOLT_UHV] = {VOLT_UHV, "UHV", 524288u, true},
-    [VOLT_UEV] = {VOLT_UEV, "UEV", 2097152u, true},
-    [VOLT_UIV] = {VOLT_UIV, "UIV", 8388608u, true},
-    [VOLT_UMV] = {VOLT_UMV, "UMV", 33554432u, true},
-    [VOLT_UXV] = {VOLT_UXV, "UXV", 134217728u, true},
-    [VOLT_OPV] = {VOLT_OPV, "OpV", 536870912u, true},
-    [VOLT_MAX] = {VOLT_MAX, "MAX", 2147483648u, true},
-};
+#define TIER_NAME_MAX 16
+#define TIER_COLOR_MAX 16
+
+static char kTierNames[VOLT_COUNT][TIER_NAME_MAX];
+static char kTierColors[VOLT_COUNT][TIER_COLOR_MAX];
+static VoltageTierDef kTiers[VOLT_COUNT];
+static bool kTiersLoaded;
+
+static char *TrimField(char *s) {
+  while (*s == ' ' || *s == '\t')
+    s++;
+  size_t len = strlen(s);
+  while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t' ||
+                     s[len - 1] == '\r' || s[len - 1] == '\n'))
+    s[--len] = '\0';
+  return s;
+}
+
+bool VoltageTier_LoadData(const char *csvPath) {
+  if (kTiersLoaded)
+    return true;
+  if (csvPath == NULL)
+    return false;
+  FILE *f = fopen(csvPath, "r");
+  if (f == NULL) {
+    fprintf(stderr, "WARN: could not load voltage data: %s\n", csvPath);
+    return false;
+  }
+  VoltageTierDef defs[VOLT_COUNT] = {0};
+  char names[VOLT_COUNT][TIER_NAME_MAX] = {{0}};
+  char colors[VOLT_COUNT][TIER_COLOR_MAX] = {{0}};
+  char line[256];
+  bool header = true;
+  int row = 0;
+  while (row < VOLT_COUNT && fgets(line, sizeof(line), f) != NULL) {
+    char *trimmed = TrimField(line);
+    if (*trimmed == '\0' || *trimmed == '#')
+      continue;
+    if (header) {
+      header = false;
+      continue;
+    }
+    char *fields[4] = {0};
+    int n = 0;
+    char *cursor = trimmed;
+    while (n < 4) {
+      fields[n++] = cursor;
+      char *comma = strchr(cursor, ',');
+      if (comma == NULL)
+        break;
+      *comma = '\0';
+      cursor = comma + 1;
+    }
+    if (n < 4)
+      continue;
+    for (int i = 0; i < n; i++)
+      fields[i] = TrimField(fields[i]);
+    if (fields[0][0] == '\0')
+      continue;
+    snprintf(names[row], TIER_NAME_MAX, "%s", fields[0]);
+    snprintf(colors[row], TIER_COLOR_MAX, "%s", fields[1]);
+    defs[row].tier = (VoltageTier)row;
+    defs[row].name = names[row];
+    defs[row].euPerTick = (uint32_t)strtoul(fields[2], NULL, 10);
+    defs[row].canOverclock = strcasecmp(fields[3], "true") == 0 ||
+                             strcasecmp(fields[3], "yes") == 0 ||
+                             strcmp(fields[3], "1") == 0;
+    defs[row].color = colors[row];
+    row++;
+  }
+  fclose(f);
+  if (row != VOLT_COUNT) {
+    fprintf(stderr, "WARN: voltage data has %d rows, expected %d: %s\n", row,
+            VOLT_COUNT, csvPath);
+    return false;
+  }
+  memcpy(kTierNames, names, sizeof(kTierNames));
+  memcpy(kTierColors, colors, sizeof(kTierColors));
+  memcpy(kTiers, defs, sizeof(kTiers));
+  for (int i = 0; i < VOLT_COUNT; i++) {
+    kTiers[i].name = kTierNames[i];
+    kTiers[i].color = kTierColors[i];
+  }
+  kTiersLoaded = true;
+  return true;
+}
 
 const VoltageTierDef *VoltageTier_Get(VoltageTier tier) {
-  if (tier < 0 || tier >= VOLT_COUNT) return NULL;
+  if (!kTiersLoaded || tier < 0 || tier >= VOLT_COUNT)
+    return NULL;
   return &kTiers[tier];
 }
 
 const VoltageTierDef *VoltageTier_Find(const char *name) {
-  if (name == NULL) return NULL;
+  if (name == NULL)
+    return NULL;
   for (int i = 0; i < VOLT_COUNT; i++) {
-    if (strcasecmp(kTiers[i].name, name) == 0) return &kTiers[i];
+    if (kTiers[i].name != NULL && strcasecmp(kTiers[i].name, name) == 0)
+      return &kTiers[i];
   }
   return NULL;
 }
@@ -38,6 +112,11 @@ const VoltageTierDef *VoltageTier_Find(const char *name) {
 const char *VoltageTier_Name(VoltageTier tier) {
   const VoltageTierDef *d = VoltageTier_Get(tier);
   return d ? d->name : NULL;
+}
+
+const char *VoltageTier_Color(VoltageTier tier) {
+  const VoltageTierDef *d = VoltageTier_Get(tier);
+  return (d && d->color) ? d->color : "FFFFFF";
 }
 
 uint64_t VoltageTier_EuPerTick(VoltageTier tier) {

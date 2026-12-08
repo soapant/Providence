@@ -4,6 +4,7 @@
 #include "energy_tier.h"
 
 int main(void) {
+  VoltageTier_LoadData("core/voltage_data.csv");
   EnergyPacket p = EnergyPacket_ForTier(VOLT_HV, 8);
   assert(p.voltage == 128 && p.amperage == 8);
   assert(EnergyPacket_Power(&p) == 1024);

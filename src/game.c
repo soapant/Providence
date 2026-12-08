@@ -10,6 +10,7 @@
 #include "multiblock.h"
 #include "deps/stb_ds.h"
 #include "cable.h"
+#include "energy_tier.h"
 #include "ore_gen.h"
 #include "deps/raymath.h"
 #include <math.h>
@@ -135,6 +136,7 @@ void Game_Init(GameState *game) {
   SetShaderValue(fogShader, GetShaderLocation(fogShader, "fogColor"), &fogColor,
                  SHADER_UNIFORM_VEC4);
   Block_LoadManifest("assets/blocks.json");
+  VoltageTier_LoadData("core/voltage_data.csv");
   Cable_RegisterMaterials("core/material_data.csv");
   Block_InitRegistry();
   OreGen_LoadData("core/material_data.csv");

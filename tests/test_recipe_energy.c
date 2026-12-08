@@ -19,6 +19,7 @@ static void writeFile(const char *path, const char *text) {
 int main(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
+  VoltageTier_LoadData("core/voltage_data.csv");
   Block_LoadManifest("assets/blocks.json"); Block_InitRegistry();
   Item_LoadManifest("assets/items.json"); Item_InitRegistry();
   Recipes_Init();

@@ -277,13 +277,7 @@ bool Cable_Register(CableDef def) {
     uint64_t maxEu = (uint64_t)stored.amps * VoltageTier_EuPerTick(stored.maxTier);
     CableFormatNumber(maxEu, euText, sizeof(euText));
     const char *tierName = VoltageTier_Name(stored.maxTier);
-    static const char *tierColors[VOLT_COUNT] = {
-      [VOLT_ULV]="C0C0C0",[VOLT_LV]="808080",[VOLT_MV]="2196F3",[VOLT_HV]="FF9800",
-      [VOLT_EV]="8A2BE2",[VOLT_IV]="1E88E5",[VOLT_LUV]="F48FB1",[VOLT_ZPM]="E53935",
-      [VOLT_UV]="1B5E20",[VOLT_UHV]="FF6B6B",[VOLT_UEV]="81C784",[VOLT_UIV]="0D47A1",
-      [VOLT_UMV]="9C27B0",[VOLT_UXV]="FF5500",[VOLT_OPV]="E0E0E0",[VOLT_MAX]="FFFFFF",
-    };
-    const char *tc = (stored.maxTier >= 0 && stored.maxTier < VOLT_COUNT && tierColors[stored.maxTier]) ? tierColors[stored.maxTier] : "FFFFFF";
+    const char *tc = VoltageTier_Color(stored.maxTier);
     char tooltip[160];
     if (stored.euLossPerBlock == 0) {
         snprintf(tooltip, sizeof(tooltip), "%s EU/t (^%s%s^r) | ^FF5555Superconductor^r",
