@@ -151,7 +151,6 @@ void OreGen_LoadData(const char *csvPath) {
   }
 
   char companionStrs[ORE_MAX_ENTRIES][128];
-  int companionOwner[ORE_MAX_ENTRIES];
 
   while (fgets(line, sizeof(line), f) != NULL) {
     char *fields[16] = {0};
@@ -188,7 +187,6 @@ void OreGen_LoadData(const char *csvPath) {
       OreTrim(fields[iComp]);
       snprintf(companionStrs[oreEntryCount],
                sizeof(companionStrs[oreEntryCount]), "%s", fields[iComp]);
-      companionOwner[oreEntryCount] = oreEntryCount;
     }
     oreEntryCount++;
   }
@@ -296,7 +294,6 @@ static void OrePlaceVein(Chunk *chunk, const OreVein *vein) {
 
 static void OreRollVein(uint64_t *rng, int entryIdx, int setOriginX,
                         int setOriginZ, OreVein *out) {
-  const OreEntry *e = &oreEntries[entryIdx];
   out->entryIdx = entryIdx;
   out->originX = setOriginX + (int)OreRandBelow(rng, ORE_SET_SIZE);
   out->originZ = setOriginZ + (int)OreRandBelow(rng, ORE_SET_SIZE);
