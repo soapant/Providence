@@ -18,6 +18,7 @@ typedef struct MultiblockCell {
   const char *name;
   BlockId resolvedId;
   bool resolved;
+  int busKind;
 } MultiblockCell;
 
 typedef struct Multiblock {
@@ -43,6 +44,9 @@ typedef struct Multiblock {
   {(dx_), (dy_), (dz_), BLOCK_AIR, NULL, 0, false, (name_), BLOCK_AIR, false}
 #define MB_CELL_NAME_OPTIONAL(dx_, dy_, dz_, name_)                            \
   {(dx_), (dy_), (dz_), BLOCK_AIR, NULL, 0, true, (name_), BLOCK_AIR, false}
+#define MB_CELL_BUS(dx_, dy_, dz_, kind_)                                      \
+  {(dx_), (dy_), (dz_), BLOCK_AIR, NULL, 0, false, NULL, BLOCK_AIR, false,    \
+   (kind_)}
 #define MB_PATTERN_AO(arr_)                                                    \
   {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false, true}
 #define MB_PATTERN(arr_) \
@@ -72,3 +76,6 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
                                 const MultiblockSet *set,
                                 struct BlockState *state);
 bool Multiblock_IsFormed(struct World *world, int x, int y, int z);
+bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
+                          const MultiblockSet *set,
+                          struct BlockState *ctrlState);

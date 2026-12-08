@@ -19,6 +19,16 @@ typedef enum BlockFacing {
   BLOCK_FACING_COUNT = 4
 } BlockFacing;
 
+typedef enum BusKind {
+  BUS_NONE = 0,
+  BUS_ITEM_INPUT,
+  BUS_ITEM_OUTPUT,
+  BUS_FLUID_INPUT,
+  BUS_FLUID_OUTPUT,
+  BUS_ENERGY_INPUT,
+  BUS_ENERGY_OUTPUT,
+} BusKind;
+
 typedef enum BlockDir {
   BLOCK_DIR_NEG_Y = 0,
   BLOCK_DIR_POS_Y = 1,
@@ -164,6 +174,7 @@ typedef struct {
   uint32_t energyLossPerBlock;
   Color connectInputTint;
   Color connectOutputTint;
+  int busKind;
 } BlockDef;
 
 typedef struct {
@@ -211,6 +222,7 @@ typedef struct {
   Color connectInputTint;
   Color connectOutputTint;
   int16_t machineIndex;
+  int busKind;
 } BlockType;
 
 typedef struct {

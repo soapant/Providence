@@ -86,6 +86,43 @@ REGISTER_MACHINE(fake_mb, "Fake Multiblock Controller",
                   .tickInterval = 1, .tickOnPlace = true,
                   .onInteract = FakeMbInteract));
 
+static const MultiblockCell fakeBusCells[] = {
+    MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+    MB_CELL_BUS(-1, 0, 0, BUS_ITEM_OUTPUT),
+    MB_CELL_BUS(1, 0, 0, BUS_ITEM_INPUT),
+    MB_CELL_NAME(0, 1, 0, "Stone"),
+    MB_CELL_NAME(0, -1, 0, "Stone"),
+    MB_CELL_NAME(-1, 1, 0, "Stone"),
+    MB_CELL_NAME(1, 1, 0, "Stone"),
+    MB_CELL_NAME(-1, -1, 0, "Stone"),
+    MB_CELL_NAME(1, -1, 0, "Stone"),
+};
+static const Multiblock fakeBusPatterns[] = {MB_PATTERN(fakeBusCells)};
+static const MultiblockSet fakeBusSet = {fakeBusPatterns, 1};
+
+static void FakeBusTick(MachineContext *ctx) {
+  ItemStack *in = MachineCtx_Slot(ctx, 0);
+  ItemStack *out = MachineCtx_Slot(ctx, 1);
+  if (in != NULL && out != NULL && in->count > 0 && out->count == 0) {
+    *out = *in;
+    ItemStack_Clear(in);
+  }
+}
+
+REGISTER_MACHINE(fake_bus_mb, "Fake Bus Controller",
+                 (.id = "fake_bus_mb", .name = "Fake Bus Controller",
+                  .inputSlots = 1, .outputSlots = 1, .slotCount = 2,
+                  .slots = {[0] = {.role = MACHINE_SLOT_INPUT},
+                            [1] = {.role = MACHINE_SLOT_OUTPUT,
+                                   .takeOnly = true}},
+                  .tickFn = FakeBusTick, .multiblock = &fakeBusSet),
+                 (.name = "Fake Bus Controller",
+                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                                       "assets/block/furnace_side.png",
+                                       "assets/block/furnace_front.png"),
+                  .solid = true, .drop = "Fake Bus Controller",
+                  .tickInterval = 1, .tickOnPlace = true));
+
 static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
@@ -400,6 +437,110 @@ int main(void) {
     WaitTime(0.002);
   }
   assert(World_GetBlockState(&w, -20, -20, 10) != NULL);
+
+  BlockId fakeBusCtrl = Block_FromName("Fake Bus Controller");
+  BlockId itemInBus = Block_FromName("Item Input Bus");
+  BlockId itemOutBus = Block_FromName("Item Output Bus");
+  assert(fakeBusCtrl != BLOCK_AIR && itemInBus != BLOCK_AIR &&
+         itemOutBus != BLOCK_AIR);
+  for (int dx = -2; dx <= 2; dx++)
+    for (int dy = -2; dy <= 2; dy++)
+      for (int dz = -2; dz <= 2; dz++)
+        World_SetBlock(&w, -20 + dx, -20 + dy, 20 + dz, BLOCK_AIR);
+  World_SetBlock(&w, -20, -20, 20, fakeBusCtrl);
+  for (int i = 0;
+       i < 600 && World_GetBlockState(&w, -20, -20, 20) == NULL; i++) {
+    World_Update(&w, (Vector3){0, 0, 0});
+    WaitTime(0.002);
+  }
+  World_SetBlockFacing(&w, -20, -20, 20, BLOCK_FACING_NEG_Z);
+  World_EnsureBlockRuntimeState(&w, -20, -20, 20, fakeBusCtrl);
+  World_SetBlock(&w, -20, -19, 20, stone);
+  World_SetBlock(&w, -20, -21, 20, stone);
+  World_SetBlock(&w, -21, -19, 20, stone);
+  World_SetBlock(&w, -19, -19, 20, stone);
+  World_SetBlock(&w, -21, -21, 20, stone);
+  World_SetBlock(&w, -19, -21, 20, stone);
+  World_SetBlock(&w, -21, -20, 20, itemOutBus);
+  World_SetBlock(&w, -19, -20, 20, stone);
+  assert(Multiblock_Check(&w, -20, -20, 20, &fakeBusPatterns[0]) ==
+         MB_INCOMPLETE);
+  World_SetBlock(&w, -19, -20, 20, itemInBus);
+  World_EnsureBlockRuntimeState(&w, -19, -20, 20, itemInBus);
+  World_EnsureBlockRuntimeState(&w, -21, -20, 20, itemOutBus);
+  ItemCapability tmpCap = {0};
+  assert(!World_GetItemCapability(&w, -20, -19, 20, &tmpCap));
+  assert(!World_GetItemCapability(&w, -20, -20, 20, &tmpCap));
+  assert(World_GetItemCapability(&w, -19, -20, 20, &tmpCap));
+  assert(tmpCap.slotCount == 4 && tmpCap.x == -19 && tmpCap.y == -20 &&
+         tmpCap.z == 20);
+  assert(!Block_Interact(&w, -20, -20, 20, game));
+  assert(ItemCap_Set(&tmpCap, 0, (ItemStack){Item_FromName("Stick"), 3, 0, 0}));
+  bool busProcessed = false;
+  for (int i = 0; i < 120 && !busProcessed; i++) {
+    World_Tick(&w);
+    ItemStack out = {0};
+    if (World_BlockStateGetSlot(&w, -21, -20, 20, 0, &out) &&
+        out.id == Item_FromName("Stick") && out.count == 3)
+      busProcessed = true;
+  }
+  assert(busProcessed);
+  assert(Multiblock_IsFormed(&w, -20, -20, 20));
+  ItemStack busIn = {0};
+  assert(World_BlockStateGetSlot(&w, -19, -20, 20, 0, &busIn));
+  assert(busIn.count == 0);
+
+  World_SetBlock(&w, -21, -20, 20, itemInBus);
+  for (int i = 0; i < 24; i++)
+    World_Tick(&w);
+  assert(!Multiblock_IsFormed(&w, -20, -20, 20));
+
+  BlockId megaBlock = Block_FromName("Mega Furnace");
+  BlockId cobbleBlock = Block_FromName("Cobblestone");
+  assert(megaBlock != BLOCK_AIR && cobbleBlock != BLOCK_AIR);
+  for (int dx = -2; dx <= 2; dx++)
+    for (int dy = -2; dy <= 2; dy++)
+      for (int dz = -2; dz <= 2; dz++)
+        World_SetBlock(&w, 20 + dx, -20 + dy, 20 + dz, BLOCK_AIR);
+  World_SetBlock(&w, 20, -20, 20, megaBlock);
+  for (int i = 0;
+       i < 600 && World_GetBlockState(&w, 20, -20, 20) == NULL; i++) {
+    World_Update(&w, (Vector3){0, 0, 0});
+    WaitTime(0.002);
+  }
+  World_EnsureBlockRuntimeState(&w, 20, -20, 20, megaBlock);
+  assert(World_BlockStateEnsureSlots(&w, 20, -20, 20, 3));
+  for (int dx = -1; dx <= 1; dx++)
+    for (int dz = -1; dz <= 1; dz++) {
+      if (dx == 0 && dz == 0)
+        continue;
+      World_SetBlock(&w, 20 + dx, -20, 20 + dz, cobbleBlock);
+    }
+  World_SetBlock(&w, 19, -20, 20, itemInBus);
+  World_SetBlock(&w, 21, -20, 20, itemOutBus);
+  World_EnsureBlockRuntimeState(&w, 19, -20, 20, itemInBus);
+  World_EnsureBlockRuntimeState(&w, 21, -20, 20, itemOutBus);
+  assert(World_BlockStateSetSlot(
+      &w, 20, -20, 20, 1, (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
+  ItemCapability megaIn = {0};
+  assert(World_GetItemCapability(&w, 19, -20, 20, &megaIn));
+  assert(ItemCap_Set(&megaIn, 0,
+                     (ItemStack){Item_FromName("Sand"), 1, 0, 0}));
+  bool megaSmelted = false;
+  for (int i = 0; i < 800 && !megaSmelted; i++) {
+    World_Tick(&w);
+    ItemStack out = {0};
+    if (World_BlockStateGetSlot(&w, 21, -20, 20, 0, &out) &&
+        out.id == Item_FromName("Glass") && out.count == 1)
+      megaSmelted = true;
+  }
+  assert(megaSmelted);
+  assert(Multiblock_IsFormed(&w, 20, -20, 20));
+  game->guiOpen = false;
+  assert(Block_Interact(&w, 21, -20, 20, game));
+  assert(game->guiOpen);
+  assert(game->guiBlockX == 21 && game->guiBlockY == -20 &&
+         game->guiBlockZ == 20);
 
   World_Unload(&w);
   CloseWindow();

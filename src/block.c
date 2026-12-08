@@ -109,6 +109,8 @@ BlockId Block_Register(BlockDef def) {
         d->connectInputTint = def.connectInputTint;
       if (def.connectOutputTint.a > 0)
         d->connectOutputTint = def.connectOutputTint;
+      if (def.busKind != BUS_NONE)
+        d->busKind = def.busKind;
       d->hardness = def.hardness;
       d->light = def.light;
       if (def.drop && def.drop != d->drop) {
@@ -298,6 +300,7 @@ void Block_InitRegistry(void) {
     registry[b].energyLossPerBlock = d->energyLossPerBlock;
     registry[b].connectInputTint = d->connectInputTint;
     registry[b].connectOutputTint = d->connectOutputTint;
+    registry[b].busKind = d->busKind;
     registry[b].machineIndex =
         d->machine != NULL ? (int16_t)Machine_FindIndex(d->machine) : -1;
   }

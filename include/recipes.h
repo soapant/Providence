@@ -273,7 +273,13 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
         !Multiblock_TickValidateSet(ctx->world, ctx->x, ctx->y, ctx->z,        \
                                     NAME##_def.multiblock, ctx->state))        \
       return;                                                                  \
+    if (NAME##_def.multiblock)                                                 \
+      Multiblock_PumpBuses(ctx->world, ctx->x, ctx->y, ctx->z,                 \
+                           NAME##_def.multiblock, ctx->state);                 \
     if (NAME##_def.tickFn) NAME##_def.tickFn(ctx);                            \
+    if (NAME##_def.multiblock)                                                 \
+      Multiblock_PumpBuses(ctx->world, ctx->x, ctx->y, ctx->z,                 \
+                           NAME##_def.multiblock, ctx->state);                 \
   }                                                                            \
   static BlockInteractFn NAME##_interactFn;                                    \
   static bool NAME##_interactWrap(struct World *w, int x, int y, int z,        \

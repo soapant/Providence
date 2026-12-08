@@ -15,6 +15,7 @@ typedef struct CapCtx {
   BlockType *bt;
   const MachineDef *m;
   BlockFacing facing;
+  int origBusKind;
 } CapCtx;
 
 bool World_GetBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ) {
@@ -82,9 +83,11 @@ static bool CapCtx_Init(struct World *world, int x, int y, int z, CapCtx *out) {
   if (out->bid == BLOCK_AIR) return false;
   out->bt = Block_GetType(out->bid);
   out->m = Block_GetMachineDef(out->bid);
+  out->origBusKind = out->bt != NULL ? out->bt->busKind : BUS_NONE;
   out->facing = (BlockFacing)BlockFacing_Normalize(World_GetBlockFacing(world, x, y, z));
   int cx, cy, cz;
-  if (World_ResolveBlockController(world, x, y, z, &cx, &cy, &cz)) {
+  if (out->origBusKind == BUS_NONE &&
+      World_ResolveBlockController(world, x, y, z, &cx, &cy, &cz)) {
     out->x = cx; out->y = cy; out->z = cz;
     out->bid = (BlockId)World_GetBlock(world, cx, cy, cz);
     out->bt = Block_GetType(out->bid);
@@ -156,6 +159,7 @@ bool World_GetFluidCapability(struct World *world, int x, int y, int z, FluidCap
   if (out) *out = (FluidCapability){0};
   CapCtx ctx;
   if (!out || !CapCtx_Init(world, x, y, z, &ctx)) return false;
+  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE) return false;
   int count = ctx.m ? ctx.m->fluidTankCount : (ctx.bt ? ctx.bt->fluidPortCount : 0);
   if (count <= 0) return false;
   if (count > BLOCK_FLUID_TANKS_MAX) count = BLOCK_FLUID_TANKS_MAX;
@@ -167,6 +171,7 @@ bool World_GetItemCapability(struct World *world, int x, int y, int z, ItemCapab
   if (out) *out = (ItemCapability){0};
   CapCtx ctx;
   if (!out || !CapCtx_Init(world, x, y, z, &ctx)) return false;
+  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE) return false;
   int count = ctx.m ? ctx.m->slotCount : World_BlockStateSlotCount(world, ctx.x, ctx.y, ctx.z);
   if (count <= 0) return false;
   *out = (ItemCapability){world, ctx.x, ctx.y, ctx.z, count};
@@ -177,6 +182,7 @@ bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyC
   if (out) *out = (EnergyCapability){0};
   CapCtx ctx;
   if (!out || !CapCtx_Init(world, x, y, z, &ctx)) return false;
+  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE) return false;
   int count = ctx.m ? ctx.m->energyStorageCount : (ctx.bt ? ctx.bt->energyPortCount : 0);
   if (count <= 0) return false;
   if (count > BLOCK_ENERGY_STORAGES_MAX) count = BLOCK_ENERGY_STORAGES_MAX;

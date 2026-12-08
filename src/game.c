@@ -6,6 +6,8 @@
 #include "items.h"
 #include "recipes.h"
 #include "fluids.h"
+#include "capability.h"
+#include "multiblock.h"
 #include "deps/stb_ds.h"
 #include "cable.h"
 #include "ore_gen.h"
@@ -637,7 +639,50 @@ static void DrawTargetInfo(GameState *game) {
   char lines[16][96];
   int lineCount = 0;
   snprintf(lines[lineCount++], sizeof(lines[0]), "%s", name);
-  BlockState *st = World_GetBlockState(&game->world, bx, by, bz);
+  int cx = bx, cy = by, cz = bz;
+  const MachineDef *mbDef = Block_GetMachineDef(bid);
+  if (mbDef == NULL || mbDef->multiblock == NULL) {
+    int rx, ry, rz;
+    if (World_ResolveBlockController(&game->world, bx, by, bz, &rx, &ry,
+                                     &rz)) {
+      BlockId cid = (BlockId)World_GetBlock(&game->world, rx, ry, rz);
+      const MachineDef *cm = Block_GetMachineDef(cid);
+      if (cm != NULL && cm->multiblock != NULL) {
+        cx = rx;
+        cy = ry;
+        cz = rz;
+        mbDef = cm;
+      }
+    }
+  }
+  BlockState *st = World_GetBlockState(&game->world, cx, cy, cz);
+  unsigned recipeTime = 0;
+  if (mbDef != NULL && mbDef->multiblock != NULL && st != NULL) {
+    bool formed = Multiblock_IsFormed(&game->world, cx, cy, cz);
+    if (lineCount < 16)
+      snprintf(lines[lineCount++], sizeof(lines[0]), "Multiblock: %s",
+               formed ? "formed" : "not formed");
+    ItemStack inBuf[MAX_MACHINE_SLOTS];
+    int inN = 0;
+    FluidStack fluidBuf[BLOCK_FLUID_TANKS_MAX];
+    int fluidN = 0;
+    for (int i = 0; i < mbDef->slotCount && i < st->slotCount &&
+                    inN < MAX_MACHINE_SLOTS;
+         i++)
+      if (mbDef->slots[i].role == MACHINE_SLOT_INPUT)
+        inBuf[inN++] = st->slots[i];
+    for (int i = 0; i < mbDef->fluidTankCount && i < st->fluidCount &&
+                    fluidN < BLOCK_FLUID_TANKS_MAX;
+         i++)
+      if (mbDef->fluidTanks[i].input)
+        fluidBuf[fluidN++] =
+            (FluidStack){st->fluids[i].id, st->fluids[i].amount};
+    const Recipe *r = Recipes_MatchExtended(
+        mbDef->recipeId ? mbDef->recipeId : mbDef->id, inBuf, inN, fluidBuf,
+        fluidN);
+    if (r != NULL)
+      recipeTime = r->time != 0 ? r->time : 40;
+  }
   if (st) {
     for (int i = 0; i < st->slotCount && lineCount < 16; i++) {
       if (st->slots[i].id == 0 || st->slots[i].count == 0) continue;
@@ -657,7 +702,11 @@ static void DrawTargetInfo(GameState *game) {
       const char *fn = (fl && fl->name) ? fl->name : (fs.id==0?"Empty":"fluid");
       snprintf(lines[lineCount++], sizeof(lines[0]), "%s: %u/%u", fn, fs.amount, cap);
     }
-    if (st->progress > 0 && lineCount < 16) snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d", st->progress);
+    if (recipeTime > 0 && lineCount < 16) {
+      int pct = (int)((long long)st->progress * 100 / recipeTime);
+      if (pct > 100) pct = 100;
+      snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d%%", pct);
+    } else if (st->progress > 0 && lineCount < 16) snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d", st->progress);
   }
 
   float iconSize = 40.0f;
