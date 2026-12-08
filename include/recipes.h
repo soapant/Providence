@@ -159,6 +159,7 @@ void Recipes_Shutdown(void);
 void Machines_Shutdown(void);
 void Recipes_Register(Recipe recipe);
 void Recipes_LoadFile(const char *path);
+void Recipes_LoadFileAppend(const char *path);
 int Recipes_Count(void);
 const Recipe *Recipes_Get(int index);
 const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs,

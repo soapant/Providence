@@ -240,11 +240,13 @@ static bool RecipeHasFluid(const Recipe *r) {
   return false;
 }
 
-void Recipes_LoadFile(const char *path) {
-  arrsetlen(recipes, 0);
-  recipeCount = 0;
-  for (int i = 0; i < MAX_MACHINES; i++)
-    RecipeBucket_Reset(&machineBuckets[i]);
+static void Recipes_LoadFileInternal(const char *path, bool reset) {
+  if (reset) {
+    arrsetlen(recipes, 0);
+    recipeCount = 0;
+    for (int i = 0; i < MAX_MACHINES; i++)
+      RecipeBucket_Reset(&machineBuckets[i]);
+  }
 
   Json *root = Json_ParseFile(path);
   if (root == NULL) {
@@ -363,9 +365,18 @@ void Machines_Init(void) {
   Machine_Register(crafting);
 }
 
+void Recipes_LoadFile(const char *path) {
+  Recipes_LoadFileInternal(path, true);
+}
+
+void Recipes_LoadFileAppend(const char *path) {
+  Recipes_LoadFileInternal(path, false);
+}
+
 void Recipes_Init(void) {
   Machines_Init();
   Recipes_LoadFile("assets/recipes.json");
+  Recipes_LoadFileAppend("assets/gen_recipes.json");
 }
 
 void Recipes_Shutdown(void) {

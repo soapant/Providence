@@ -1,0 +1,616 @@
+{
+  "recipes": [
+    {
+      "id": "gen:furnace:aluminum:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Aluminum Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:antimony:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Antimony Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:beryllium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Beryllium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:bismuth:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Bismuth Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:carbon:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Carbon Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:chromium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Chromium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:cobalt:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Cobalt Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:copper:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Copper Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:gold:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Gold Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:iridium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Iridium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:lead:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Lead Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:lithium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Lithium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:molybdenum:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Molybdenum Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:nickel:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Nickel Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:niobium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Niobium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:osmium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Osmium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:palladium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Palladium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:platinum:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Platinum Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:silver:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Silver Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:tantalum:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Tantalum Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:thorium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Thorium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:tin:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Tin Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:titanium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Titanium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:tungsten:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Tungsten Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:uranium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Uranium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:vanadium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Vanadium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:zinc:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Zinc Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:zirconium:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Zirconium Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:iron:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Iron Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:coal:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Coal Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:diamond:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Diamond Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:lapis:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Lapis Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:emerald:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Emerald Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:amethyst:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Amethyst Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:quartz:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Quartz Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:redstone:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Redstone Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
