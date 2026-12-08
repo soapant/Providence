@@ -48,7 +48,7 @@ static bool NetworkHasCableFlag(World *w, int idx, int x, int y, int z,
 int main(void) {
   InitGame();
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   w.render_distance = 2;
   for (int i = 0; i < 120; i++)
     World_Update(&w, (Vector3){0, 0, 0});

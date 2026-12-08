@@ -362,7 +362,7 @@ static void RandomTickPass(World *world, uint64_t now) {
 
   for (int i = 0; i < cnt; i++) {
     int cx = snap[i]->chunkX, cz = snap[i]->chunkZ;
-    uint32_t rng = NoiseHash(cx, cz, (int)(now & 0x7fffffff));
+    uint32_t rng = NoiseHash(world->seed, cx, cz, (int)(now & 0x7fffffff));
     for (int k = 0; k < RANDOM_TICK_SPEED; k++) {
       BlockRandomTickFn fn = NULL;
       BlockId id = BLOCK_AIR;

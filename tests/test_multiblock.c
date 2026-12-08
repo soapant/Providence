@@ -108,7 +108,7 @@ static bool ResolvesTo(World *w, int px, int py, int pz, int cx, int cy,
 int main(void) {
   InitGame();
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   w.render_distance = 2;
   for (int i = 0; i < 300; i++)
     World_Update(&w, (Vector3){0, 0, 0});

@@ -17,7 +17,7 @@ int main(void) {
   Item_InitRegistry();
   Recipes_Init();
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   int x = 3, y = -20, z = 4;
   World_SetBlock(&w, x, y, z, Block_FromName("Dirt"));
   World_SetAux(&w, x, y, z, 0xABCD);
@@ -27,7 +27,7 @@ int main(void) {
                     0));
   World_Unload(&w);
   World w2;
-  World_Init(&w2);
+  World_Init(&w2, 0);
   Vector3 pos;
   float yaw, pitch;
   int hs;

@@ -18,7 +18,7 @@ int main(void) {
   Recipes_Init();
 
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   int x = 0, y = -30, z = 0;
   World_SetBlock(&w, x, y, z, Block_FromName("Furnace"));
   BlockState *st = World_EnsureBlockState(&w, x, y, z);

@@ -2,7 +2,7 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 11
+#define SAVE_VERSION 12
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_SECTION_BLOCK_ENERGY 2
 
@@ -530,6 +530,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
 
   ok = ok && fwrite(SAVE_MAGIC, 1, 8, f) == 8;
   ok = ok && fwrite(&version, 4, 1, f) == 1;
+  ok = ok && fwrite(&world->seed, 8, 1, f) == 1;
   ok = ok && fwrite(&editCount, 4, 1, f) == 1;
 
   for (int i = 0; ok && i < world->editCount; i++) {
@@ -653,6 +654,16 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   if (ok) {
     memcpy(&version, p, 4);
     p += 4;
+  }
+  uint64_t seed = 0;
+  if (ok && version >= 12) {
+    if ((size_t)(end - p) < 8) {
+      ok = false;
+    } else {
+      memcpy(&seed, p, 8);
+      p += 8;
+      world->seed = seed;
+    }
   }
   if (ok) {
     memcpy(&editCount, p, 4);

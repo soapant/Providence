@@ -225,9 +225,10 @@ typedef struct World {
   SaveAuxRef *saveAuxRefs;
   int saveAuxCount;
   EnergyNetwork *energyNetworks;
+  uint64_t seed;
 } World;
 
-void World_Init(World *world);
+void World_Init(World *world, uint64_t seed);
 void World_Update(World *world, Vector3 playerPos);
 void World_Draw(World *world, Camera3D camera, Shader shader);
 int World_GetBlock(World *world, int x, int y, int z);

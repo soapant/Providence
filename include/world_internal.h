@@ -52,7 +52,7 @@ typedef struct WorldStream {
 #define WORLD_LOCK(w) PlatformMutexLock(&(w)->stream->mutex)
 #define WORLD_UNLOCK(w) PlatformMutexUnlock(&(w)->stream->mutex)
 
-uint32_t NoiseHash(int x, int y, int z);
+uint32_t NoiseHash(uint64_t seed, int x, int y, int z);
 int ChunkCoord(int v);
 int LocalCoord(int v);
 int ChunkMap_FindIndex(const World *world, int cx, int cz);

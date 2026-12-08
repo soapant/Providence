@@ -18,7 +18,7 @@ int main(void) {
   Item_InitRegistry();
   Recipes_Init();
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   int x = 3, y = -20, z = 4;
   World_SetBlock(&w, x, y, z, Block_FromName("Furnace"));
   BlockState *st = World_EnsureBlockState(&w, x, y, z);
@@ -37,7 +37,7 @@ int main(void) {
                     craftInv, 9, &cursor, 0));
 
   World w2;
-  World_Init(&w2);
+  World_Init(&w2, 0);
   ItemStack m2[36];
   memset(m2, 0, sizeof(m2));
   ItemStack c2[9];

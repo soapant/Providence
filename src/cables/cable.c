@@ -342,6 +342,18 @@ static int CableSplitCsv(char *line, char **fields, int maxFields) {
   return n;
 }
 
+static void CableTrimField(char *s) {
+  if (s == NULL)
+    return;
+  size_t len = strlen(s);
+  while (len > 0 &&
+         (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len - 1] == '\r' ||
+          s[len - 1] == '\n'))
+    s[--len] = '\0';
+  while (*s == ' ' || *s == '\t')
+    memmove(s, s + 1, strlen(s));
+}
+
 bool Cable_RegisterMaterials(const char *csvPath) {
   if (csvPath == NULL)
     return false;
@@ -366,9 +378,9 @@ bool Cable_RegisterMaterials(const char *csvPath) {
     char *fields[8];
     int n = CableSplitCsv(line, fields, 8);
     if (n < 7) continue;
+    for (int i = 0; i < n; i++)
+      CableTrimField(fields[i]);
     const char *tierName = fields[6];
-    while (*tierName == ' ' || *tierName == '\t')
-      tierName++;
     if (*tierName == '\0')
       continue;
     const VoltageTierDef *tier = VoltageTier_Find(tierName);

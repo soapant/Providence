@@ -9,6 +9,7 @@
 #include "fluids.h"
 #include "capability.h"
 #include "cable.h"
+#include "ore_gen.h"
 
 static void TierTestTick(MachineContext *ctx) { (void)ctx; }
 
@@ -59,6 +60,7 @@ static void InitGame(void) {
   Cable_RegisterMaterials("core/material_data.csv");
   RegisterTestFluidPipe();
   Block_InitRegistry();
+  OreGen_LoadData("core/material_data.csv");
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");
   Item_LoadManifest("assets/items.json");
@@ -71,7 +73,7 @@ static void InitGame(void) {
 int main(void) {
   InitGame();
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   w.render_distance = 2;
   for (int i = 0; i < 300; i++)
     World_Update(&w, (Vector3){0, 0, 0});
@@ -282,6 +284,28 @@ int main(void) {
   World_SetBlock(&w, 42, y, z, BLOCK_AIR);
   assert(gDropCount == 1);
   assert(gLastDropId == Item_FromName("Sand"));
+
+  {
+    int foundOre = 0;
+    for (int sx = 0; sx < 4; sx++)
+      for (int sz = 0; sz < 4; sz++)
+        for (int x = sx * 64; x < sx * 64 + 64; x++)
+          for (int z = sz * 64; z < sz * 64 + 64; z++)
+            for (int yy = WORLD_HEIGHT_BASE;
+                 yy < WORLD_HEIGHT_BASE + WORLD_HEIGHT; yy++) {
+              BlockId bid = (BlockId)World_GetBlock(&w, x, yy, z);
+              if (bid == BLOCK_AIR)
+                continue;
+              BlockType *bt = Block_GetType(bid);
+              if (bt && bt->name) {
+                const char *nm = bt->name;
+                size_t len = strlen(nm);
+                if (len > 4 && strcmp(nm + len - 4, " Ore") == 0)
+                  foundOre++;
+              }
+            }
+    assert(foundOre > 0);
+  }
 
   World_Unload(&w);
   CloseWindow();

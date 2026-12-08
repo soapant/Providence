@@ -62,7 +62,7 @@ static bool WaitGone(World *w, Vector3 pos, int x, int y, int z, int max) {
 
 int main(void) {
   InitGame();
-  World w; World_Init(&w);
+  World w; World_Init(&w, 0);
   w.render_distance = 1;
 
   Vector3 far = {64, 0, 64};
@@ -108,7 +108,7 @@ int main(void) {
 
   World_Unload(&w);
 
-  World_Init(&w);
+  World_Init(&w, 0);
   w.render_distance = 1;
   Pump(&w, home, 5);
   ItemStack m2[36]; memset(m2, 0, sizeof(m2));

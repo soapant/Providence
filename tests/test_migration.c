@@ -49,7 +49,7 @@ int main(void) {
   fclose(f);
 
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   ItemStack m[36];
   memset(m, 0, sizeof(m));
   ItemStack c[9];

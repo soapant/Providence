@@ -31,7 +31,7 @@ int main(void) {
   Recipes_Init();
 
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   int x = 0, y = -20, z = 0;
   BlockId id = Block_FromName("Lock Test");
   assert(id != BLOCK_AIR);

@@ -1,4 +1,5 @@
 #include "world_internal.h"
+#include "ore_gen.h"
 
 int ChunkCoord(int v) {
   return v >= 0 ? v / CHUNK_SIZE : -((-v + CHUNK_SIZE - 1) / CHUNK_SIZE);
@@ -108,41 +109,43 @@ void ChunkMap_RemoveAt(World *world, int idx) {
   world->count--;
 }
 
-uint32_t NoiseHash(int x, int y, int z) {
+uint32_t NoiseHash(uint64_t seed, int x, int y, int z) {
   uint32_t h = (uint32_t)(x * 374761393u) ^ (uint32_t)(y * 668265263u) ^
-               (uint32_t)(z * 1440662683u);
+               (uint32_t)(z * 1440662683u) ^
+               (uint32_t)(seed * 0x9E3779B97F4A7C15ULL) ^
+               (uint32_t)(seed >> 32);
   h = (h ^ (h >> 13)) * 1274126177u;
   return h ^ (h >> 16);
 }
 
-static float Hash01(int x, int y, int z) {
-  return (float)(NoiseHash(x, y, z) & 0xFFFFFF) / 16777215.0f;
+static float Hash01(uint64_t seed, int x, int y, int z) {
+  return (float)(NoiseHash(seed, x, y, z) & 0xFFFFFF) / 16777215.0f;
 }
 
 static float Smooth(float t) { return t * t * (3.0f - 2.0f * t); }
 
-static float ValueNoise2(float x, float z) {
+static float ValueNoise2(uint64_t seed, float x, float z) {
   int ix = (int)floorf(x), iz = (int)floorf(z);
   float fx = x - (float)ix, fz = z - (float)iz;
-  float a = Hash01(ix, 0, iz);
-  float b = Hash01(ix + 1, 0, iz);
-  float c = Hash01(ix, 0, iz + 1);
-  float d = Hash01(ix + 1, 0, iz + 1);
+  float a = Hash01(seed, ix, 0, iz);
+  float b = Hash01(seed, ix + 1, 0, iz);
+  float c = Hash01(seed, ix, 0, iz + 1);
+  float d = Hash01(seed, ix + 1, 0, iz + 1);
   float sx = Smooth(fx), sz = Smooth(fz);
   float v = a + (b - a) * sx;
   float w = c + (d - c) * sx;
   return v + (w - v) * sz;
 }
 
-static float ValueNoise3(float x, float y, float z) {
+static float ValueNoise3(uint64_t seed, float x, float y, float z) {
   int ix = (int)floorf(x), iy = (int)floorf(y), iz = (int)floorf(z);
   float fx = x - (float)ix, fy = y - (float)iy, fz = z - (float)iz;
   float sx = Smooth(fx), sy = Smooth(fy), sz = Smooth(fz);
 
-  float a = Hash01(ix, iy, iz), b = Hash01(ix + 1, iy, iz);
-  float c = Hash01(ix, iy, iz + 1), d = Hash01(ix + 1, iy, iz + 1);
-  float e = Hash01(ix, iy + 1, iz), f = Hash01(ix + 1, iy + 1, iz);
-  float g = Hash01(ix, iy + 1, iz + 1), h = Hash01(ix + 1, iy + 1, iz + 1);
+  float a = Hash01(seed, ix, iy, iz), b = Hash01(seed, ix + 1, iy, iz);
+  float c = Hash01(seed, ix, iy, iz + 1), d = Hash01(seed, ix + 1, iy, iz + 1);
+  float e = Hash01(seed, ix, iy + 1, iz), f = Hash01(seed, ix + 1, iy + 1, iz);
+  float g = Hash01(seed, ix, iy + 1, iz + 1), h = Hash01(seed, ix + 1, iy + 1, iz + 1);
 
   float v00 = a + (b - a) * sx;
   float v01 = c + (d - c) * sx;
@@ -154,24 +157,25 @@ static float ValueNoise3(float x, float y, float z) {
   return w0 + (w1 - w0) * sy;
 }
 
-static int SurfaceHeight(int x, int z) {
+static int SurfaceHeight(uint64_t seed, int x, int z) {
   float n =
-      ValueNoise2((float)x * 0.06f, (float)z * 0.06f) * 0.8f +
-      ValueNoise2((float)x * 0.18f + 31.7f, (float)z * 0.18f + 31.7f) * 0.2f;
+      ValueNoise2(seed, (float)x * 0.06f, (float)z * 0.06f) * 0.8f +
+      ValueNoise2(seed, (float)x * 0.18f + 31.7f, (float)z * 0.18f + 31.7f) *
+          0.2f;
   float h = (n - 0.5f) * 10.0f;
   return (int)floorf(h);
 }
 
-static int DirtDepth(int x, int z) {
-  return 3 + (int)(Hash01(x, 7777, z) * 3.0f);
+static int DirtDepth(uint64_t seed, int x, int z) {
+  return 3 + (int)(Hash01(seed, x, 7777, z) * 3.0f);
 }
 
-static bool IsCave(int x, int y, int z, int surface) {
+static bool IsCave(uint64_t seed, int x, int y, int z, int surface) {
   float fx = (float)x * 0.08f + 500.0f;
   float fy = (float)y * 0.12f + 500.0f;
   float fz = (float)z * 0.08f + 500.0f;
-  float a = ValueNoise3(fx, fy, fz);
-  float b = ValueNoise3(fx + 137.0f, fy + 91.0f, fz + 53.0f);
+  float a = ValueNoise3(seed, fx, fy, fz);
+  float b = ValueNoise3(seed, fx + 137.0f, fy + 91.0f, fz + 53.0f);
   float t = (y >= surface - 2) ? 0.60f : 0.66f;
   return a > t && b > t;
 }
@@ -747,8 +751,8 @@ static void TreeSet(Chunk *chunk, int lx, int iy, int lz, BlockId id,
   chunk->blocks[lx][iy][lz] = id;
 }
 
-static void PlaceTrees(Chunk *chunk) {
-  uint32_t h = NoiseHash(chunk->chunkX, chunk->chunkZ, 1337);
+static void PlaceTrees(uint64_t seed, Chunk *chunk) {
+  uint32_t h = NoiseHash(seed, chunk->chunkX, chunk->chunkZ, 1337);
   if (h % 100 >= 55)
     return;
 
@@ -756,7 +760,7 @@ static void PlaceTrees(Chunk *chunk) {
   int lz = 2 + (int)((h >> 8) % (uint32_t)(CHUNK_SIZE - 4));
   int gx = chunk->chunkX * CHUNK_SIZE + lx;
   int gz = chunk->chunkZ * CHUNK_SIZE + lz;
-  int surface = SurfaceHeight(gx, gz);
+  int surface = SurfaceHeight(seed, gx, gz);
 
   if ((BlockId)chunk->blocks[lx][surface - WORLD_HEIGHT_BASE][lz] !=
       Block_FromName("Grass"))
@@ -785,17 +789,17 @@ static void PlaceTrees(Chunk *chunk) {
   TreeSet(chunk, lx, top + 1, lz, Block_FromName("Oak Leaves"), true);
 }
 
-static void GenerateTerrainInto(Chunk *chunk) {
+static void GenerateTerrainInto(World *world, Chunk *chunk) {
   memset(chunk->blocks, 0, sizeof(chunk->blocks));
   for (int x = 0; x < CHUNK_SIZE; x++) {
     for (int z = 0; z < CHUNK_SIZE; z++) {
       int gx = chunk->chunkX * CHUNK_SIZE + x;
       int gz = chunk->chunkZ * CHUNK_SIZE + z;
-      int surface = SurfaceHeight(gx, gz);
-      int dirt = DirtDepth(gx, gz);
+      int surface = SurfaceHeight(world->seed, gx, gz);
+      int dirt = DirtDepth(world->seed, gx, gz);
 
       for (int y = WORLD_HEIGHT_BASE; y <= surface; y++) {
-        if (IsCave(gx, y, gz, surface))
+        if (IsCave(world->seed, gx, y, gz, surface))
           continue;
 
         BlockId id;
@@ -811,7 +815,8 @@ static void GenerateTerrainInto(Chunk *chunk) {
     }
   }
 
-  PlaceTrees(chunk);
+  PlaceTrees(world->seed, chunk);
+  OreGen_PlaceInChunk(world, chunk);
 }
 
 static void TerrainJob(World *world, int cx, int cz) {
@@ -820,7 +825,7 @@ static void TerrainJob(World *world, int cx, int cz) {
     return;
   tmp->chunkX = cx;
   tmp->chunkZ = cz;
-  GenerateTerrainInto(tmp);
+  GenerateTerrainInto(world, tmp);
 
   bool chunkReady = false;
   WORLD_LOCK(world);
@@ -1155,8 +1160,9 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
   World_EnergyRebuildAt(world, x, y, z);
 }
 
-void World_Init(World *world) {
+void World_Init(World *world, uint64_t seed) {
   memset(world, 0, sizeof(*world));
+  world->seed = seed;
   World_InitSaveSections();
   world->render_distance = 4;
   world->capacity = 64;

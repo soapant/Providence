@@ -21,7 +21,7 @@ int main(void) {
   FluidId water = Fluid_Register((FluidDef){"water"});
   assert(water != FLUID_NONE);
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   int x = 1, y = -20, z = 2;
   World_SetBlock(&w, x, y, z, Block_FromName("Dirt"));
   assert(World_BlockStateEnsureFluids(&w, x, y, z, 1));
@@ -39,7 +39,7 @@ int main(void) {
                     0));
   World_Unload(&w);
   World w2;
-  World_Init(&w2);
+  World_Init(&w2, 0);
   Vector3 pos;
   float yaw, pitch;
   int hs;

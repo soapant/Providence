@@ -132,7 +132,7 @@
       "icon": "assets/item/stone_pickaxe.png",
       "maxStack": 1,
       "type": "tool",
-      "hardnessMulti": 4.0,
+      "hardnessMulti": 100.0,
       "displayName": "Stone Pickaxe"
     },
     {

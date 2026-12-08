@@ -23,7 +23,7 @@ int main(void) {
   Item_InitRegistry();
   Recipes_Init();
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   World_SetPostTickHook(&w, Hook, &g);
   World_Tick(&w);
   World_Tick(&w);

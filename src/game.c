@@ -8,6 +8,7 @@
 #include "fluids.h"
 #include "deps/stb_ds.h"
 #include "cable.h"
+#include "ore_gen.h"
 #include "deps/raymath.h"
 #include <math.h>
 #include <stdlib.h>
@@ -15,6 +16,7 @@
 #include <ctype.h>
 #include <limits.h>
 #include <stdio.h>
+#include <time.h>
 
 #define SAVE_PATH "world.save"
 
@@ -133,6 +135,7 @@ void Game_Init(GameState *game) {
   Block_LoadManifest("assets/blocks.json");
   Cable_RegisterMaterials("core/material_data.csv");
   Block_InitRegistry();
+  OreGen_LoadData("core/material_data.csv");
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");
   Item_LoadManifest("assets/items.json");
@@ -165,7 +168,28 @@ void Game_Init(GameState *game) {
   game->guiSearchSelectAll = false;
   game->placeCooldown = 0.0f;
   Ui_InitFont();
-  World_Init(&game->world);
+  uint64_t initialSeed = 0;
+  {
+    FILE *probe = fopen(SAVE_PATH, "rb");
+    if (probe != NULL) {
+      unsigned char hdr[20];
+      if (fread(hdr, 1, sizeof(hdr), probe) == sizeof(hdr)) {
+        uint32_t ver = 0;
+        memcpy(&ver, hdr + 8, 4);
+        if (ver >= 12)
+          memcpy(&initialSeed, hdr + 12, 8);
+      }
+      fclose(probe);
+    } else {
+      struct timespec ts;
+      clock_gettime(CLOCK_REALTIME, &ts);
+      initialSeed = ((uint64_t)ts.tv_sec << 32) ^ (uint64_t)ts.tv_nsec ^
+                    0x9E3779B97F4A7C15ULL;
+      if (initialSeed == 0)
+        initialSeed = 1;
+    }
+  }
+  World_Init(&game->world, initialSeed);
   game->world.dropFn = GameSpawnDrop;
   game->world.dropCtx = game;
 

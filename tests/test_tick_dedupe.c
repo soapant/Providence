@@ -35,7 +35,7 @@ int main(void) {
   BlockId id = Block_Register(def);
   Block_InitRegistry();
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   World_SetBlock(&w, 1, -30, 1, id);
   World_ScheduleTickFor(&w, 1, -30, 1, id, 1);
   World_ScheduleTickFor(&w, 1, -30, 1, id, 1);

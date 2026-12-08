@@ -19,7 +19,7 @@ int main(void) {
   Fluid_InitRegistry();
   FluidId water = Fluid_Register((FluidDef){"water"});
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   World_SetBlock(&w, 0, -20, 0, Block_FromName("Dirt"));
   World_SetBlock(&w, 1, -20, 0, Block_FromName("Dirt"));
   World_BlockStateEnsureFluids(&w, 0, -20, 0, 1);

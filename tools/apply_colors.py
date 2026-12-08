@@ -182,18 +182,11 @@ def apply_color(rgba, rgb):
     return bytes(out)
 
 
-def load_colors(csv_path, filter_column=None):
+def load_colors(csv_path):
     rows = []
-    filter_col = filter_val = None
-    if filter_column:
-        filter_col, filter_val = filter_column.split('=', 1) if '=' in filter_column else (filter_column, 'yes')
-        filter_col = filter_col.strip()
-        filter_val = filter_val.strip().lower()
     with open(csv_path, newline='') as f:
         r = csv.DictReader(f)
         for row in r:
-            if filter_col is not None and (row.get(filter_col) or '').strip().lower() != filter_val:
-                continue
             name = row.get('name') or row.get('Name')
             hexcol = row.get('hex') or row.get('Hex') or row.get('color')
             if not name or not hexcol:
@@ -203,6 +196,16 @@ def load_colors(csv_path, filter_column=None):
     if not rows:
         raise ValueError(f'no colors loaded from {csv_path}')
     return rows
+
+
+def load_flags(csv_path, column):
+    flags = set()
+    with open(csv_path, newline='') as f:
+        for row in csv.DictReader(f):
+            nm = (row.get('name') or '').strip()
+            if nm and (row.get(column) or '').strip().lower() in ('yes', 'true', '1'):
+                flags.add(nm)
+    return flags
 
 
 def main():
@@ -215,12 +218,9 @@ def main():
     ap.add_argument('--out-dir', default=None, help='Output directory (default: same directory as each input PNG)')
     ap.add_argument('--override', action='store_true', help='Overwrite existing output PNGs instead of skipping')
     ap.add_argument('--force', action='store_true', help='Regenerate outputs even when cache indicates they are up to date')
-    ap.add_argument('--prefix', default='', help='Prefix added before generated name part (e.g. --prefix molten_)')
-    ap.add_argument('--drop-stem', action='store_true', help='When base is in stem, output <prefix><name><ext> instead of <prefix><stem-with-base-replaced><ext>')
-    ap.add_argument('--name-prefix', action='store_true', help='Output <prefix><name>_<stem-without-base><ext> instead of <prefix><stem-with-base-replaced><ext>')
-    ap.add_argument('--variant-group', action='store_true', help='Treat all input PNGs as numbered variants of one form; deterministically pick one variant per color (by name hash) and output <prefix><name><name-suffix><ext>')
-    ap.add_argument('--name-suffix', default='', help='Suffix appended after the color name in variant-group output (e.g. _ore)')
-    ap.add_argument('--filter-column', default=None, help='Only generate rows where COLUMN matches VALUE (e.g. hasOre=yes; bare COLUMN means =yes)')
+    ap.add_argument('--name-template', default='{form}_{color}', help='Output name template with {color} and {form} placeholders (form = base stem without _base)')
+    ap.add_argument('--variant-group', action='store_true', help='Treat all input PNGs as variants of one form; deterministically pick one variant per color (by name hash)')
+    ap.add_argument('--require-flag', default=None, help='Only generate colors whose COLUMN value is truthy (yes/true/1), e.g. hasOre')
     ap.add_argument('--exclude-forms-no-ore', default=None, help='Comma list of forms to skip for colors whose hasOre column is not yes')
     args = ap.parse_args()
 
@@ -228,17 +228,15 @@ def main():
         ap.print_usage()
         raise SystemExit(2)
 
-    colors = load_colors(args.csv, args.filter_column)
+    colors = load_colors(args.csv)
+    if args.require_flag:
+        flagged = load_flags(args.csv, args.require_flag)
+        colors = [c for c in colors if c[0] in flagged]
     exclude_forms_no_ore = None
     ore_flags = None
     if args.exclude_forms_no_ore:
         exclude_forms_no_ore = {f.strip() for f in args.exclude_forms_no_ore.split(',') if f.strip()}
-        ore_flags = set()
-        with open(args.csv, newline='') as f:
-            for row in csv.DictReader(f):
-                nm = (row.get('name') or '').strip()
-                if nm and (row.get('hasOre') or '').strip().lower() in ('yes', 'true', '1'):
-                    ore_flags.add(nm)
+        ore_flags = load_flags(args.csv, 'hasOre')
     cache_path = os.path.join(os.path.dirname(os.path.abspath(args.csv)), '.gen_colors_cache.json')
     cache = {}
     if os.path.exists(cache_path):
@@ -260,7 +258,9 @@ def main():
         for name, hexcol, rgb in colors:
             idx = int.from_bytes(hashlib.sha256(name.encode('utf-8')).digest()[:8], 'big') % len(variants)
             _, base_sig, w, h, rgba = variants[idx]
-            out_name = f'{args.prefix}{name}{args.name_suffix}.png'
+            vstem = os.path.splitext(os.path.basename(variants[idx][0]))[0]
+            vform = vstem[:-5] if vstem.endswith('_base') else vstem
+            out_name = args.name_template.format(color=name, form=vform) + '.png'
             out_path = os.path.join(out_dir, out_name)
             cache_key = os.path.normcase(os.path.abspath(out_path))
             entry = cache.get(cache_key)
@@ -302,14 +302,8 @@ def main():
                     and form_key in exclude_forms_no_ore
                     and name not in ore_flags):
                 continue
-            if args.name_prefix:
-                clean_stem = stem.replace('_base', '').replace('base', '').strip('_')
-                name_part = f'{name}_{clean_stem}' if clean_stem else name
-            elif 'base' in stem:
-                name_part = name if args.drop_stem else stem.replace('base', name)
-            else:
-                name_part = f'{stem}_{name}'
-            out_name = f'{args.prefix}{name_part}{ext}'
+            name_part = args.name_template.format(color=name, form=form_key)
+            out_name = f'{name_part}{ext}'
             out_path = os.path.join(out_dir, out_name)
             cache_key = os.path.normcase(os.path.abspath(out_path))
             entry = cache.get(cache_key)

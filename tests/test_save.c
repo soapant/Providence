@@ -18,7 +18,7 @@ int main(void) {
   Item_InitRegistry();
   Recipes_Init();
   World w;
-  World_Init(&w);
+  World_Init(&w, 0);
   ItemStack mainInv[36];
   memset(mainInv, 0, sizeof(mainInv));
   ItemStack craftInv[9];

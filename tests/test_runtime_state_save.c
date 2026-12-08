@@ -25,7 +25,7 @@ static void InitGame(void) {
 
 int main(void) {
   InitGame();
-  World w; World_Init(&w);
+  World w; World_Init(&w, 0);
   w.render_distance = 2;
   for (int i = 0; i < 120; i++) World_Update(&w, (Vector3){0,0,0});
 
@@ -57,7 +57,7 @@ int main(void) {
   assert(ok);
 
   World_Unload(&w);
-  World_Init(&w);
+  World_Init(&w, 0);
   w.render_distance = 2;
   for (int i = 0; i < 120; i++) World_Update(&w, (Vector3){0,0,0});
 
