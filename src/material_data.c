@@ -1,4 +1,5 @@
 #include "material_data.h"
+#include "module_init.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -142,3 +143,8 @@ const MaterialData *MaterialData_Find(const char *name) {
   }
   return NULL;
 }
+
+static void MaterialDataModule(void) {
+  MaterialData_Load("core/material_data.csv");
+}
+REGISTER_MODULE(110, MaterialDataModule);

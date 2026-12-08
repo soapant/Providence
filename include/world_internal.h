@@ -1,7 +1,7 @@
 #pragma once
 
 #include "world.h"
-#include "cable.h"
+#include "connectable_mesh.h"
 #include "deps/stb_ds.h"
 #include "recipes.h"
 #include "capability.h"

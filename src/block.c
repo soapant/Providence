@@ -1,4 +1,5 @@
 #include "block.h"
+#include "module_init.h"
 #include "world.h"
 #include "game.h"
 #include "gui.h"
@@ -813,3 +814,9 @@ void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz) {
   if (dz)
     *dz = oz;
 }
+
+static void BlockManifestModule(void) { Block_LoadManifest("assets/blocks.json"); }
+REGISTER_MODULE(100, BlockManifestModule);
+
+static void BlockRegistryModule(void) { Block_InitRegistry(); }
+REGISTER_MODULE(300, BlockRegistryModule);

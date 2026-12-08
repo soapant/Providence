@@ -1,4 +1,4 @@
-#include "cable.h"
+#include "connectable_mesh.h"
 #include "capability.h"
 #include "world_internal.h"
 #include "recipes.h"

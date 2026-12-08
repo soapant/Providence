@@ -1,6 +1,7 @@
 #include "ore_gen.h"
 #include "block.h"
 #include "material_data.h"
+#include "module_init.h"
 #include "platform.h"
 #include <ctype.h>
 #include <stdio.h>
@@ -333,3 +334,6 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
   }
 
 }
+
+static void OreGenModule(void) { OreGen_LoadData(); }
+REGISTER_MODULE(400, OreGenModule);

@@ -1,6 +1,7 @@
 #include "cable.h"
 #include "capability.h"
 #include "material_data.h"
+#include "module_init.h"
 #include "recipes.h"
 #include "world.h"
 #include <stdio.h>
@@ -347,3 +348,6 @@ bool Cable_RegisterMaterials(void) {
   }
   return any;
 }
+
+static void CableMaterialsModule(void) { Cable_RegisterMaterials(); }
+REGISTER_MODULE(200, CableMaterialsModule);

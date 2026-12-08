@@ -1,4 +1,5 @@
 #include "energy_tier.h"
+#include "module_init.h"
 #include <limits.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -200,3 +201,8 @@ EnergyPacket EnergyPacket_WithAmps(const EnergyPacket *packet,
     return EnergyPacket_Make(0, 0);
   return EnergyPacket_Make(packet->voltage, amperage);
 }
+
+static void VoltageTierModule(void) {
+  VoltageTier_LoadData("core/voltage_data.csv");
+}
+REGISTER_MODULE(120, VoltageTierModule);
