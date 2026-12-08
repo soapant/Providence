@@ -6,7 +6,7 @@
       "icon": "assets/item/ores/aluminum_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Aluminum",
@@ -14,7 +14,7 @@
       "icon": "assets/item/ores/aluminum_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Aluminum",
@@ -22,7 +22,7 @@
       "icon": "assets/item/ores/aluminum_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Aluminum",
@@ -30,7 +30,7 @@
       "icon": "assets/item/ores/aluminum_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Aluminum Crystal",
@@ -38,7 +38,7 @@
       "icon": "assets/item/ores/aluminum_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Aluminum Dust",
@@ -46,7 +46,7 @@
       "icon": "assets/item/ores/aluminum_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Aluminum Dust",
@@ -54,7 +54,7 @@
       "icon": "assets/item/ores/aluminum_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Aluminum Dust",
@@ -62,7 +62,7 @@
       "icon": "assets/item/ores/aluminum_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Aluminum Ingot",
@@ -70,7 +70,7 @@
       "icon": "assets/item/ores/aluminum_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Aluminum Ingot",
@@ -78,7 +78,7 @@
       "icon": "assets/item/ores/aluminum_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Aluminum Powder",
@@ -86,7 +86,7 @@
       "icon": "assets/item/ores/aluminum_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Aluminum Ore",
@@ -94,7 +94,7 @@
       "icon": "assets/item/ores/aluminum_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Aluminum Shard",
@@ -102,7 +102,7 @@
       "icon": "assets/item/ores/aluminum_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Aluminum Sludge",
@@ -110,7 +110,7 @@
       "icon": "assets/item/ores/aluminum_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Aluminum Bronze Crystal",
@@ -118,7 +118,7 @@
       "icon": "assets/item/ores/aluminum_bronze_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Aluminum Bronze Ingot",
@@ -126,7 +126,7 @@
       "icon": "assets/item/ores/aluminum_bronze_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Aluminum Bronze Ingot",
@@ -134,7 +134,7 @@
       "icon": "assets/item/ores/aluminum_bronze_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Americium Crystal",
@@ -142,7 +142,7 @@
       "icon": "assets/item/ores/americium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Americium Ingot",
@@ -150,7 +150,7 @@
       "icon": "assets/item/ores/americium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Americium Ingot",
@@ -158,7 +158,7 @@
       "icon": "assets/item/ores/americium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Annealed Copper Crystal",
@@ -166,7 +166,7 @@
       "icon": "assets/item/ores/annealed_copper_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Annealed Copper Ingot",
@@ -174,7 +174,7 @@
       "icon": "assets/item/ores/annealed_copper_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Annealed Copper Ingot",
@@ -182,7 +182,7 @@
       "icon": "assets/item/ores/annealed_copper_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Antimony",
@@ -190,7 +190,7 @@
       "icon": "assets/item/ores/antimony_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Antimony",
@@ -198,7 +198,7 @@
       "icon": "assets/item/ores/antimony_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Antimony",
@@ -206,7 +206,7 @@
       "icon": "assets/item/ores/antimony_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Antimony",
@@ -214,7 +214,7 @@
       "icon": "assets/item/ores/antimony_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Antimony Crystal",
@@ -222,7 +222,7 @@
       "icon": "assets/item/ores/antimony_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Antimony Dust",
@@ -230,7 +230,7 @@
       "icon": "assets/item/ores/antimony_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Antimony Dust",
@@ -238,7 +238,7 @@
       "icon": "assets/item/ores/antimony_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Antimony Dust",
@@ -246,7 +246,7 @@
       "icon": "assets/item/ores/antimony_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Antimony Ingot",
@@ -254,7 +254,7 @@
       "icon": "assets/item/ores/antimony_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Antimony Ingot",
@@ -262,7 +262,7 @@
       "icon": "assets/item/ores/antimony_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Antimony Powder",
@@ -270,7 +270,7 @@
       "icon": "assets/item/ores/antimony_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Antimony Ore",
@@ -278,7 +278,7 @@
       "icon": "assets/item/ores/antimony_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Antimony Shard",
@@ -286,7 +286,7 @@
       "icon": "assets/item/ores/antimony_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Antimony Sludge",
@@ -294,7 +294,7 @@
       "icon": "assets/item/ores/antimony_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Astatine Crystal",
@@ -302,7 +302,7 @@
       "icon": "assets/item/ores/astatine_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Astatine Ingot",
@@ -310,7 +310,7 @@
       "icon": "assets/item/ores/astatine_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Astatine Ingot",
@@ -318,7 +318,7 @@
       "icon": "assets/item/ores/astatine_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Awakened Draconium Crystal",
@@ -326,7 +326,7 @@
       "icon": "assets/item/ores/awakened_draconium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Awakened Draconium Ingot",
@@ -334,7 +334,7 @@
       "icon": "assets/item/ores/awakened_draconium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Awakened Draconium Ingot",
@@ -342,7 +342,7 @@
       "icon": "assets/item/ores/awakened_draconium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Barium Crystal",
@@ -350,7 +350,7 @@
       "icon": "assets/item/ores/barium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Barium Ingot",
@@ -358,7 +358,7 @@
       "icon": "assets/item/ores/barium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Barium Ingot",
@@ -366,7 +366,7 @@
       "icon": "assets/item/ores/barium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Beryllium",
@@ -374,7 +374,7 @@
       "icon": "assets/item/ores/beryllium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Beryllium",
@@ -382,7 +382,7 @@
       "icon": "assets/item/ores/beryllium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Beryllium",
@@ -390,7 +390,7 @@
       "icon": "assets/item/ores/beryllium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Beryllium",
@@ -398,7 +398,7 @@
       "icon": "assets/item/ores/beryllium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Beryllium Crystal",
@@ -406,7 +406,7 @@
       "icon": "assets/item/ores/beryllium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Beryllium Dust",
@@ -414,7 +414,7 @@
       "icon": "assets/item/ores/beryllium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Beryllium Dust",
@@ -422,7 +422,7 @@
       "icon": "assets/item/ores/beryllium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Beryllium Dust",
@@ -430,7 +430,7 @@
       "icon": "assets/item/ores/beryllium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Beryllium Ingot",
@@ -438,7 +438,7 @@
       "icon": "assets/item/ores/beryllium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Beryllium Ingot",
@@ -446,7 +446,7 @@
       "icon": "assets/item/ores/beryllium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Beryllium Powder",
@@ -454,7 +454,7 @@
       "icon": "assets/item/ores/beryllium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Beryllium Ore",
@@ -462,7 +462,7 @@
       "icon": "assets/item/ores/beryllium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Beryllium Shard",
@@ -470,7 +470,7 @@
       "icon": "assets/item/ores/beryllium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Beryllium Sludge",
@@ -478,7 +478,7 @@
       "icon": "assets/item/ores/beryllium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Beryllium Copper Crystal",
@@ -486,7 +486,7 @@
       "icon": "assets/item/ores/beryllium_copper_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Beryllium Copper Ingot",
@@ -494,7 +494,7 @@
       "icon": "assets/item/ores/beryllium_copper_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Beryllium Copper Ingot",
@@ -502,7 +502,7 @@
       "icon": "assets/item/ores/beryllium_copper_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Bismuth",
@@ -510,7 +510,7 @@
       "icon": "assets/item/ores/bismuth_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Bismuth",
@@ -518,7 +518,7 @@
       "icon": "assets/item/ores/bismuth_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Bismuth",
@@ -526,7 +526,7 @@
       "icon": "assets/item/ores/bismuth_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Bismuth",
@@ -534,7 +534,7 @@
       "icon": "assets/item/ores/bismuth_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Bismuth Crystal",
@@ -542,7 +542,7 @@
       "icon": "assets/item/ores/bismuth_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Bismuth Dust",
@@ -550,7 +550,7 @@
       "icon": "assets/item/ores/bismuth_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Bismuth Dust",
@@ -558,7 +558,7 @@
       "icon": "assets/item/ores/bismuth_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Bismuth Dust",
@@ -566,7 +566,7 @@
       "icon": "assets/item/ores/bismuth_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Bismuth Ingot",
@@ -574,7 +574,7 @@
       "icon": "assets/item/ores/bismuth_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Bismuth Ingot",
@@ -582,7 +582,7 @@
       "icon": "assets/item/ores/bismuth_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Bismuth Powder",
@@ -590,7 +590,7 @@
       "icon": "assets/item/ores/bismuth_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Bismuth Ore",
@@ -598,7 +598,7 @@
       "icon": "assets/item/ores/bismuth_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Bismuth Shard",
@@ -606,7 +606,7 @@
       "icon": "assets/item/ores/bismuth_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Bismuth Sludge",
@@ -614,7 +614,7 @@
       "icon": "assets/item/ores/bismuth_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Blaze Alloy Crystal",
@@ -622,7 +622,7 @@
       "icon": "assets/item/ores/blaze_alloy_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Blaze Alloy Ingot",
@@ -630,7 +630,7 @@
       "icon": "assets/item/ores/blaze_alloy_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Blaze Alloy Ingot",
@@ -638,7 +638,7 @@
       "icon": "assets/item/ores/blaze_alloy_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Bohrium Crystal",
@@ -646,7 +646,7 @@
       "icon": "assets/item/ores/bohrium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Bohrium Ingot",
@@ -654,7 +654,7 @@
       "icon": "assets/item/ores/bohrium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Bohrium Ingot",
@@ -662,7 +662,7 @@
       "icon": "assets/item/ores/bohrium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Boron Crystal",
@@ -670,7 +670,7 @@
       "icon": "assets/item/ores/boron_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Boron Ingot",
@@ -678,7 +678,7 @@
       "icon": "assets/item/ores/boron_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Boron Ingot",
@@ -686,7 +686,7 @@
       "icon": "assets/item/ores/boron_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Brass Crystal",
@@ -694,7 +694,7 @@
       "icon": "assets/item/ores/brass_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Brass Ingot",
@@ -702,7 +702,7 @@
       "icon": "assets/item/ores/brass_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Brass Ingot",
@@ -710,7 +710,7 @@
       "icon": "assets/item/ores/brass_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Bronze Crystal",
@@ -718,7 +718,7 @@
       "icon": "assets/item/ores/bronze_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Bronze Ingot",
@@ -726,7 +726,7 @@
       "icon": "assets/item/ores/bronze_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Bronze Ingot",
@@ -734,7 +734,7 @@
       "icon": "assets/item/ores/bronze_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Calcium Crystal",
@@ -742,7 +742,7 @@
       "icon": "assets/item/ores/calcium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Calcium Ingot",
@@ -750,7 +750,7 @@
       "icon": "assets/item/ores/calcium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Calcium Ingot",
@@ -758,7 +758,7 @@
       "icon": "assets/item/ores/calcium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Carbon",
@@ -766,7 +766,7 @@
       "icon": "assets/item/ores/carbon_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Carbon",
@@ -774,7 +774,7 @@
       "icon": "assets/item/ores/carbon_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Carbon",
@@ -782,7 +782,7 @@
       "icon": "assets/item/ores/carbon_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Carbon",
@@ -790,7 +790,7 @@
       "icon": "assets/item/ores/carbon_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Carbon Crystal",
@@ -798,7 +798,7 @@
       "icon": "assets/item/ores/carbon_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Carbon Dust",
@@ -806,7 +806,7 @@
       "icon": "assets/item/ores/carbon_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Carbon Dust",
@@ -814,7 +814,7 @@
       "icon": "assets/item/ores/carbon_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Carbon Dust",
@@ -822,7 +822,7 @@
       "icon": "assets/item/ores/carbon_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Carbon Ingot",
@@ -830,7 +830,7 @@
       "icon": "assets/item/ores/carbon_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Carbon Ingot",
@@ -838,7 +838,7 @@
       "icon": "assets/item/ores/carbon_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Carbon Powder",
@@ -846,7 +846,7 @@
       "icon": "assets/item/ores/carbon_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Carbon Ore",
@@ -854,7 +854,7 @@
       "icon": "assets/item/ores/carbon_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Carbon Shard",
@@ -862,7 +862,7 @@
       "icon": "assets/item/ores/carbon_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Carbon Sludge",
@@ -870,7 +870,7 @@
       "icon": "assets/item/ores/carbon_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Cast Iron Crystal",
@@ -878,7 +878,7 @@
       "icon": "assets/item/ores/cast_iron_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Cast Iron Ingot",
@@ -886,7 +886,7 @@
       "icon": "assets/item/ores/cast_iron_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Cast Iron Ingot",
@@ -894,7 +894,7 @@
       "icon": "assets/item/ores/cast_iron_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Cerium Crystal",
@@ -902,7 +902,7 @@
       "icon": "assets/item/ores/cerium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Cerium Ingot",
@@ -910,7 +910,7 @@
       "icon": "assets/item/ores/cerium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Cerium Ingot",
@@ -918,7 +918,7 @@
       "icon": "assets/item/ores/cerium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Cesium Crystal",
@@ -926,7 +926,7 @@
       "icon": "assets/item/ores/cesium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Cesium Ingot",
@@ -934,7 +934,7 @@
       "icon": "assets/item/ores/cesium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Cesium Ingot",
@@ -942,7 +942,7 @@
       "icon": "assets/item/ores/cesium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Chromium",
@@ -950,7 +950,7 @@
       "icon": "assets/item/ores/chromium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Chromium",
@@ -958,7 +958,7 @@
       "icon": "assets/item/ores/chromium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Chromium",
@@ -966,7 +966,7 @@
       "icon": "assets/item/ores/chromium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Chromium",
@@ -974,7 +974,7 @@
       "icon": "assets/item/ores/chromium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Chromium Crystal",
@@ -982,7 +982,7 @@
       "icon": "assets/item/ores/chromium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Chromium Dust",
@@ -990,7 +990,7 @@
       "icon": "assets/item/ores/chromium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Chromium Dust",
@@ -998,7 +998,7 @@
       "icon": "assets/item/ores/chromium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Chromium Dust",
@@ -1006,7 +1006,7 @@
       "icon": "assets/item/ores/chromium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Chromium Ingot",
@@ -1014,7 +1014,7 @@
       "icon": "assets/item/ores/chromium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Chromium Ingot",
@@ -1022,7 +1022,7 @@
       "icon": "assets/item/ores/chromium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Chromium Powder",
@@ -1030,7 +1030,7 @@
       "icon": "assets/item/ores/chromium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Chromium Ore",
@@ -1038,7 +1038,7 @@
       "icon": "assets/item/ores/chromium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Chromium Shard",
@@ -1046,7 +1046,7 @@
       "icon": "assets/item/ores/chromium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Chromium Sludge",
@@ -1054,7 +1054,7 @@
       "icon": "assets/item/ores/chromium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Cobalt",
@@ -1062,7 +1062,7 @@
       "icon": "assets/item/ores/cobalt_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Cobalt",
@@ -1070,7 +1070,7 @@
       "icon": "assets/item/ores/cobalt_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Cobalt",
@@ -1078,7 +1078,7 @@
       "icon": "assets/item/ores/cobalt_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Cobalt",
@@ -1086,7 +1086,7 @@
       "icon": "assets/item/ores/cobalt_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Cobalt Crystal",
@@ -1094,7 +1094,7 @@
       "icon": "assets/item/ores/cobalt_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Cobalt Dust",
@@ -1102,7 +1102,7 @@
       "icon": "assets/item/ores/cobalt_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Cobalt Dust",
@@ -1110,7 +1110,7 @@
       "icon": "assets/item/ores/cobalt_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Cobalt Dust",
@@ -1118,7 +1118,7 @@
       "icon": "assets/item/ores/cobalt_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Cobalt Ingot",
@@ -1126,7 +1126,7 @@
       "icon": "assets/item/ores/cobalt_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Cobalt Ingot",
@@ -1134,7 +1134,7 @@
       "icon": "assets/item/ores/cobalt_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Cobalt Powder",
@@ -1142,7 +1142,7 @@
       "icon": "assets/item/ores/cobalt_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Cobalt Ore",
@@ -1150,7 +1150,7 @@
       "icon": "assets/item/ores/cobalt_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Cobalt Shard",
@@ -1158,7 +1158,7 @@
       "icon": "assets/item/ores/cobalt_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Cobalt Sludge",
@@ -1166,7 +1166,7 @@
       "icon": "assets/item/ores/cobalt_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Constantan Crystal",
@@ -1174,7 +1174,7 @@
       "icon": "assets/item/ores/constantan_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Constantan Ingot",
@@ -1182,7 +1182,7 @@
       "icon": "assets/item/ores/constantan_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Constantan Ingot",
@@ -1190,7 +1190,7 @@
       "icon": "assets/item/ores/constantan_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Copernicium Crystal",
@@ -1198,7 +1198,7 @@
       "icon": "assets/item/ores/copernicium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Copernicium Ingot",
@@ -1206,7 +1206,7 @@
       "icon": "assets/item/ores/copernicium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Copernicium Ingot",
@@ -1214,7 +1214,7 @@
       "icon": "assets/item/ores/copernicium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Copper",
@@ -1222,7 +1222,7 @@
       "icon": "assets/item/ores/copper_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Copper",
@@ -1230,7 +1230,7 @@
       "icon": "assets/item/ores/copper_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Copper",
@@ -1238,7 +1238,7 @@
       "icon": "assets/item/ores/copper_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Copper",
@@ -1246,7 +1246,7 @@
       "icon": "assets/item/ores/copper_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Copper Crystal",
@@ -1254,7 +1254,7 @@
       "icon": "assets/item/ores/copper_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Copper Dust",
@@ -1262,7 +1262,7 @@
       "icon": "assets/item/ores/copper_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Copper Dust",
@@ -1270,7 +1270,7 @@
       "icon": "assets/item/ores/copper_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Copper Dust",
@@ -1278,7 +1278,7 @@
       "icon": "assets/item/ores/copper_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Copper Ingot",
@@ -1286,7 +1286,7 @@
       "icon": "assets/item/ores/copper_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Copper Ingot",
@@ -1294,7 +1294,7 @@
       "icon": "assets/item/ores/copper_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Copper Powder",
@@ -1302,7 +1302,7 @@
       "icon": "assets/item/ores/copper_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Copper Ore",
@@ -1310,7 +1310,7 @@
       "icon": "assets/item/ores/copper_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Copper Shard",
@@ -1318,7 +1318,7 @@
       "icon": "assets/item/ores/copper_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Copper Sludge",
@@ -1326,7 +1326,7 @@
       "icon": "assets/item/ores/copper_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Cupronickel Crystal",
@@ -1334,7 +1334,7 @@
       "icon": "assets/item/ores/cupronickel_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Cupronickel Ingot",
@@ -1342,7 +1342,7 @@
       "icon": "assets/item/ores/cupronickel_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Cupronickel Ingot",
@@ -1350,7 +1350,7 @@
       "icon": "assets/item/ores/cupronickel_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Dark Steel Crystal",
@@ -1358,7 +1358,7 @@
       "icon": "assets/item/ores/dark_steel_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Dark Steel Ingot",
@@ -1366,7 +1366,7 @@
       "icon": "assets/item/ores/dark_steel_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Dark Steel Ingot",
@@ -1374,7 +1374,7 @@
       "icon": "assets/item/ores/dark_steel_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Darmstadtium Crystal",
@@ -1382,7 +1382,7 @@
       "icon": "assets/item/ores/darmstadtium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Darmstadtium Ingot",
@@ -1390,7 +1390,7 @@
       "icon": "assets/item/ores/darmstadtium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Darmstadtium Ingot",
@@ -1398,7 +1398,7 @@
       "icon": "assets/item/ores/darmstadtium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Draconium Crystal",
@@ -1406,7 +1406,7 @@
       "icon": "assets/item/ores/draconium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Draconium Ingot",
@@ -1414,7 +1414,7 @@
       "icon": "assets/item/ores/draconium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Draconium Ingot",
@@ -1422,7 +1422,7 @@
       "icon": "assets/item/ores/draconium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Dubnium Crystal",
@@ -1430,7 +1430,7 @@
       "icon": "assets/item/ores/dubnium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Dubnium Ingot",
@@ -1438,7 +1438,7 @@
       "icon": "assets/item/ores/dubnium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Dubnium Ingot",
@@ -1446,7 +1446,7 @@
       "icon": "assets/item/ores/dubnium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Duralumin Crystal",
@@ -1454,7 +1454,7 @@
       "icon": "assets/item/ores/duralumin_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Duralumin Ingot",
@@ -1462,7 +1462,7 @@
       "icon": "assets/item/ores/duralumin_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Duralumin Ingot",
@@ -1470,7 +1470,7 @@
       "icon": "assets/item/ores/duralumin_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Electrum Crystal",
@@ -1478,7 +1478,7 @@
       "icon": "assets/item/ores/electrum_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Electrum Ingot",
@@ -1486,7 +1486,7 @@
       "icon": "assets/item/ores/electrum_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Electrum Ingot",
@@ -1494,7 +1494,7 @@
       "icon": "assets/item/ores/electrum_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Electrum Flux Crystal",
@@ -1502,7 +1502,7 @@
       "icon": "assets/item/ores/electrum_flux_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Electrum Flux Ingot",
@@ -1510,7 +1510,7 @@
       "icon": "assets/item/ores/electrum_flux_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Electrum Flux Ingot",
@@ -1518,7 +1518,7 @@
       "icon": "assets/item/ores/electrum_flux_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Enderium Crystal",
@@ -1526,7 +1526,7 @@
       "icon": "assets/item/ores/enderium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Enderium Ingot",
@@ -1534,7 +1534,7 @@
       "icon": "assets/item/ores/enderium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Enderium Ingot",
@@ -1542,7 +1542,7 @@
       "icon": "assets/item/ores/enderium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Gadolinium Crystal",
@@ -1550,7 +1550,7 @@
       "icon": "assets/item/ores/gadolinium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Gadolinium Ingot",
@@ -1558,7 +1558,7 @@
       "icon": "assets/item/ores/gadolinium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Gadolinium Ingot",
@@ -1566,7 +1566,7 @@
       "icon": "assets/item/ores/gadolinium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Galinstan Crystal",
@@ -1574,7 +1574,7 @@
       "icon": "assets/item/ores/galinstan_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Galinstan Ingot",
@@ -1582,7 +1582,7 @@
       "icon": "assets/item/ores/galinstan_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Galinstan Ingot",
@@ -1590,7 +1590,7 @@
       "icon": "assets/item/ores/galinstan_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Gallium Crystal",
@@ -1598,7 +1598,7 @@
       "icon": "assets/item/ores/gallium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Gallium Ingot",
@@ -1606,7 +1606,7 @@
       "icon": "assets/item/ores/gallium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Gallium Ingot",
@@ -1614,7 +1614,7 @@
       "icon": "assets/item/ores/gallium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Gold",
@@ -1622,7 +1622,7 @@
       "icon": "assets/item/ores/gold_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Gold",
@@ -1630,7 +1630,7 @@
       "icon": "assets/item/ores/gold_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Gold",
@@ -1638,7 +1638,7 @@
       "icon": "assets/item/ores/gold_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Gold",
@@ -1646,7 +1646,7 @@
       "icon": "assets/item/ores/gold_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Gold Crystal",
@@ -1654,7 +1654,7 @@
       "icon": "assets/item/ores/gold_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Gold Dust",
@@ -1662,7 +1662,7 @@
       "icon": "assets/item/ores/gold_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Gold Dust",
@@ -1670,7 +1670,7 @@
       "icon": "assets/item/ores/gold_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Gold Dust",
@@ -1678,7 +1678,7 @@
       "icon": "assets/item/ores/gold_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Gold Ingot",
@@ -1686,7 +1686,7 @@
       "icon": "assets/item/ores/gold_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Gold Ingot",
@@ -1694,7 +1694,7 @@
       "icon": "assets/item/ores/gold_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Gold Powder",
@@ -1702,7 +1702,7 @@
       "icon": "assets/item/ores/gold_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Gold Ore",
@@ -1710,7 +1710,7 @@
       "icon": "assets/item/ores/gold_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Gold Shard",
@@ -1718,7 +1718,7 @@
       "icon": "assets/item/ores/gold_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Gold Sludge",
@@ -1726,7 +1726,7 @@
       "icon": "assets/item/ores/gold_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Hafnium Crystal",
@@ -1734,7 +1734,7 @@
       "icon": "assets/item/ores/hafnium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Hafnium Ingot",
@@ -1742,7 +1742,7 @@
       "icon": "assets/item/ores/hafnium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Hafnium Ingot",
@@ -1750,7 +1750,7 @@
       "icon": "assets/item/ores/hafnium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Hassium Crystal",
@@ -1758,7 +1758,7 @@
       "icon": "assets/item/ores/hassium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Hassium Ingot",
@@ -1766,7 +1766,7 @@
       "icon": "assets/item/ores/hassium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Hassium Ingot",
@@ -1774,7 +1774,7 @@
       "icon": "assets/item/ores/hassium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Indium Crystal",
@@ -1782,7 +1782,7 @@
       "icon": "assets/item/ores/indium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Indium Ingot",
@@ -1790,7 +1790,7 @@
       "icon": "assets/item/ores/indium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Indium Ingot",
@@ -1798,7 +1798,7 @@
       "icon": "assets/item/ores/indium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Invar Crystal",
@@ -1806,7 +1806,7 @@
       "icon": "assets/item/ores/invar_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Invar Ingot",
@@ -1814,7 +1814,7 @@
       "icon": "assets/item/ores/invar_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Invar Ingot",
@@ -1822,7 +1822,7 @@
       "icon": "assets/item/ores/invar_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Iridium",
@@ -1830,7 +1830,7 @@
       "icon": "assets/item/ores/iridium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Iridium",
@@ -1838,7 +1838,7 @@
       "icon": "assets/item/ores/iridium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Iridium",
@@ -1846,7 +1846,7 @@
       "icon": "assets/item/ores/iridium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Iridium",
@@ -1854,7 +1854,7 @@
       "icon": "assets/item/ores/iridium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Iridium Crystal",
@@ -1862,7 +1862,7 @@
       "icon": "assets/item/ores/iridium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Iridium Dust",
@@ -1870,7 +1870,7 @@
       "icon": "assets/item/ores/iridium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Iridium Dust",
@@ -1878,7 +1878,7 @@
       "icon": "assets/item/ores/iridium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Iridium Dust",
@@ -1886,7 +1886,7 @@
       "icon": "assets/item/ores/iridium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Iridium Ingot",
@@ -1894,7 +1894,7 @@
       "icon": "assets/item/ores/iridium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Iridium Ingot",
@@ -1902,7 +1902,7 @@
       "icon": "assets/item/ores/iridium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Iridium Powder",
@@ -1910,7 +1910,7 @@
       "icon": "assets/item/ores/iridium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Iridium Ore",
@@ -1918,7 +1918,7 @@
       "icon": "assets/item/ores/iridium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Iridium Shard",
@@ -1926,7 +1926,7 @@
       "icon": "assets/item/ores/iridium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Iridium Sludge",
@@ -1934,7 +1934,7 @@
       "icon": "assets/item/ores/iridium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Kanthal Crystal",
@@ -1942,7 +1942,7 @@
       "icon": "assets/item/ores/kanthal_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Kanthal Ingot",
@@ -1950,7 +1950,7 @@
       "icon": "assets/item/ores/kanthal_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Kanthal Ingot",
@@ -1958,7 +1958,7 @@
       "icon": "assets/item/ores/kanthal_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Lanthanum Crystal",
@@ -1966,7 +1966,7 @@
       "icon": "assets/item/ores/lanthanum_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Lanthanum Ingot",
@@ -1974,7 +1974,7 @@
       "icon": "assets/item/ores/lanthanum_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Lanthanum Ingot",
@@ -1982,7 +1982,7 @@
       "icon": "assets/item/ores/lanthanum_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Lawrencium Crystal",
@@ -1990,7 +1990,7 @@
       "icon": "assets/item/ores/lawrencium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Lawrencium Ingot",
@@ -1998,7 +1998,7 @@
       "icon": "assets/item/ores/lawrencium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Lawrencium Ingot",
@@ -2006,7 +2006,7 @@
       "icon": "assets/item/ores/lawrencium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Lead",
@@ -2014,7 +2014,7 @@
       "icon": "assets/item/ores/lead_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Lead",
@@ -2022,7 +2022,7 @@
       "icon": "assets/item/ores/lead_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Lead",
@@ -2030,7 +2030,7 @@
       "icon": "assets/item/ores/lead_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Lead",
@@ -2038,7 +2038,7 @@
       "icon": "assets/item/ores/lead_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Lead Crystal",
@@ -2046,7 +2046,7 @@
       "icon": "assets/item/ores/lead_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Lead Dust",
@@ -2054,7 +2054,7 @@
       "icon": "assets/item/ores/lead_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Lead Dust",
@@ -2062,7 +2062,7 @@
       "icon": "assets/item/ores/lead_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Lead Dust",
@@ -2070,7 +2070,7 @@
       "icon": "assets/item/ores/lead_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Lead Ingot",
@@ -2078,7 +2078,7 @@
       "icon": "assets/item/ores/lead_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Lead Ingot",
@@ -2086,7 +2086,7 @@
       "icon": "assets/item/ores/lead_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Lead Powder",
@@ -2094,7 +2094,7 @@
       "icon": "assets/item/ores/lead_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Lead Ore",
@@ -2102,7 +2102,7 @@
       "icon": "assets/item/ores/lead_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Lead Shard",
@@ -2110,7 +2110,7 @@
       "icon": "assets/item/ores/lead_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Lead Sludge",
@@ -2118,7 +2118,7 @@
       "icon": "assets/item/ores/lead_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Lithium",
@@ -2126,7 +2126,7 @@
       "icon": "assets/item/ores/lithium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Lithium",
@@ -2134,7 +2134,7 @@
       "icon": "assets/item/ores/lithium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Lithium",
@@ -2142,7 +2142,7 @@
       "icon": "assets/item/ores/lithium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Lithium",
@@ -2150,7 +2150,7 @@
       "icon": "assets/item/ores/lithium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Lithium Crystal",
@@ -2158,7 +2158,7 @@
       "icon": "assets/item/ores/lithium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Lithium Dust",
@@ -2166,7 +2166,7 @@
       "icon": "assets/item/ores/lithium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Lithium Dust",
@@ -2174,7 +2174,7 @@
       "icon": "assets/item/ores/lithium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Lithium Dust",
@@ -2182,7 +2182,7 @@
       "icon": "assets/item/ores/lithium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Lithium Ingot",
@@ -2190,7 +2190,7 @@
       "icon": "assets/item/ores/lithium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Lithium Ingot",
@@ -2198,7 +2198,7 @@
       "icon": "assets/item/ores/lithium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Lithium Powder",
@@ -2206,7 +2206,7 @@
       "icon": "assets/item/ores/lithium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Lithium Ore",
@@ -2214,7 +2214,7 @@
       "icon": "assets/item/ores/lithium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Lithium Shard",
@@ -2222,7 +2222,7 @@
       "icon": "assets/item/ores/lithium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Lithium Sludge",
@@ -2230,7 +2230,7 @@
       "icon": "assets/item/ores/lithium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Livermorium Crystal",
@@ -2238,7 +2238,7 @@
       "icon": "assets/item/ores/livermorium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Livermorium Ingot",
@@ -2246,7 +2246,7 @@
       "icon": "assets/item/ores/livermorium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Livermorium Ingot",
@@ -2254,7 +2254,7 @@
       "icon": "assets/item/ores/livermorium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Lumium Crystal",
@@ -2262,7 +2262,7 @@
       "icon": "assets/item/ores/lumium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Lumium Ingot",
@@ -2270,7 +2270,7 @@
       "icon": "assets/item/ores/lumium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Lumium Ingot",
@@ -2278,7 +2278,7 @@
       "icon": "assets/item/ores/lumium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Magnalium Crystal",
@@ -2286,7 +2286,7 @@
       "icon": "assets/item/ores/magnalium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Magnalium Ingot",
@@ -2294,7 +2294,7 @@
       "icon": "assets/item/ores/magnalium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Magnalium Ingot",
@@ -2302,7 +2302,7 @@
       "icon": "assets/item/ores/magnalium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Magnesium Crystal",
@@ -2310,7 +2310,7 @@
       "icon": "assets/item/ores/magnesium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Magnesium Ingot",
@@ -2318,7 +2318,7 @@
       "icon": "assets/item/ores/magnesium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Magnesium Ingot",
@@ -2326,7 +2326,7 @@
       "icon": "assets/item/ores/magnesium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Manganese Bronze Crystal",
@@ -2334,7 +2334,7 @@
       "icon": "assets/item/ores/manganese_bronze_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Manganese Bronze Ingot",
@@ -2342,7 +2342,7 @@
       "icon": "assets/item/ores/manganese_bronze_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Manganese Bronze Ingot",
@@ -2350,7 +2350,7 @@
       "icon": "assets/item/ores/manganese_bronze_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Meitnerium Crystal",
@@ -2358,7 +2358,7 @@
       "icon": "assets/item/ores/meitnerium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Meitnerium Ingot",
@@ -2366,7 +2366,7 @@
       "icon": "assets/item/ores/meitnerium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Meitnerium Ingot",
@@ -2374,7 +2374,7 @@
       "icon": "assets/item/ores/meitnerium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Mithril Crystal",
@@ -2382,7 +2382,7 @@
       "icon": "assets/item/ores/mithril_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Mithril Ingot",
@@ -2390,7 +2390,7 @@
       "icon": "assets/item/ores/mithril_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Mithril Ingot",
@@ -2398,7 +2398,7 @@
       "icon": "assets/item/ores/mithril_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Molybdenum",
@@ -2406,7 +2406,7 @@
       "icon": "assets/item/ores/molybdenum_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Molybdenum",
@@ -2414,7 +2414,7 @@
       "icon": "assets/item/ores/molybdenum_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Molybdenum",
@@ -2422,7 +2422,7 @@
       "icon": "assets/item/ores/molybdenum_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Molybdenum",
@@ -2430,7 +2430,7 @@
       "icon": "assets/item/ores/molybdenum_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Molybdenum Crystal",
@@ -2438,7 +2438,7 @@
       "icon": "assets/item/ores/molybdenum_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Molybdenum Dust",
@@ -2446,7 +2446,7 @@
       "icon": "assets/item/ores/molybdenum_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Molybdenum Dust",
@@ -2454,7 +2454,7 @@
       "icon": "assets/item/ores/molybdenum_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Molybdenum Dust",
@@ -2462,7 +2462,7 @@
       "icon": "assets/item/ores/molybdenum_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Molybdenum Ingot",
@@ -2470,7 +2470,7 @@
       "icon": "assets/item/ores/molybdenum_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Molybdenum Ingot",
@@ -2478,7 +2478,7 @@
       "icon": "assets/item/ores/molybdenum_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Molybdenum Powder",
@@ -2486,7 +2486,7 @@
       "icon": "assets/item/ores/molybdenum_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Molybdenum Ore",
@@ -2494,7 +2494,7 @@
       "icon": "assets/item/ores/molybdenum_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Molybdenum Shard",
@@ -2502,7 +2502,7 @@
       "icon": "assets/item/ores/molybdenum_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Molybdenum Sludge",
@@ -2510,7 +2510,7 @@
       "icon": "assets/item/ores/molybdenum_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Moscovium Crystal",
@@ -2518,7 +2518,7 @@
       "icon": "assets/item/ores/moscovium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Moscovium Ingot",
@@ -2526,7 +2526,7 @@
       "icon": "assets/item/ores/moscovium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Moscovium Ingot",
@@ -2534,7 +2534,7 @@
       "icon": "assets/item/ores/moscovium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Naquadah Crystal",
@@ -2542,7 +2542,7 @@
       "icon": "assets/item/ores/naquadah_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Naquadah Ingot",
@@ -2550,7 +2550,7 @@
       "icon": "assets/item/ores/naquadah_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Naquadah Ingot",
@@ -2558,7 +2558,7 @@
       "icon": "assets/item/ores/naquadah_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Neodymium Crystal",
@@ -2566,7 +2566,7 @@
       "icon": "assets/item/ores/neodymium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Neodymium Ingot",
@@ -2574,7 +2574,7 @@
       "icon": "assets/item/ores/neodymium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Neodymium Ingot",
@@ -2582,7 +2582,7 @@
       "icon": "assets/item/ores/neodymium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Neptunium Crystal",
@@ -2590,7 +2590,7 @@
       "icon": "assets/item/ores/neptunium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Neptunium Ingot",
@@ -2598,7 +2598,7 @@
       "icon": "assets/item/ores/neptunium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Neptunium Ingot",
@@ -2606,7 +2606,7 @@
       "icon": "assets/item/ores/neptunium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Nichrome Crystal",
@@ -2614,7 +2614,7 @@
       "icon": "assets/item/ores/nichrome_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Nichrome Ingot",
@@ -2622,7 +2622,7 @@
       "icon": "assets/item/ores/nichrome_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Nichrome Ingot",
@@ -2630,7 +2630,7 @@
       "icon": "assets/item/ores/nichrome_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Nickel",
@@ -2638,7 +2638,7 @@
       "icon": "assets/item/ores/nickel_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Nickel",
@@ -2646,7 +2646,7 @@
       "icon": "assets/item/ores/nickel_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Nickel",
@@ -2654,7 +2654,7 @@
       "icon": "assets/item/ores/nickel_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Nickel",
@@ -2662,7 +2662,7 @@
       "icon": "assets/item/ores/nickel_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Nickel Crystal",
@@ -2670,7 +2670,7 @@
       "icon": "assets/item/ores/nickel_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Nickel Dust",
@@ -2678,7 +2678,7 @@
       "icon": "assets/item/ores/nickel_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Nickel Dust",
@@ -2686,7 +2686,7 @@
       "icon": "assets/item/ores/nickel_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Nickel Dust",
@@ -2694,7 +2694,7 @@
       "icon": "assets/item/ores/nickel_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Nickel Ingot",
@@ -2702,7 +2702,7 @@
       "icon": "assets/item/ores/nickel_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Nickel Ingot",
@@ -2710,7 +2710,7 @@
       "icon": "assets/item/ores/nickel_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Nickel Powder",
@@ -2718,7 +2718,7 @@
       "icon": "assets/item/ores/nickel_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Nickel Ore",
@@ -2726,7 +2726,7 @@
       "icon": "assets/item/ores/nickel_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Nickel Shard",
@@ -2734,7 +2734,7 @@
       "icon": "assets/item/ores/nickel_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Nickel Sludge",
@@ -2742,7 +2742,7 @@
       "icon": "assets/item/ores/nickel_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Nihonium Crystal",
@@ -2750,7 +2750,7 @@
       "icon": "assets/item/ores/nihonium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Nihonium Ingot",
@@ -2758,7 +2758,7 @@
       "icon": "assets/item/ores/nihonium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Nihonium Ingot",
@@ -2766,7 +2766,7 @@
       "icon": "assets/item/ores/nihonium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Niobium",
@@ -2774,7 +2774,7 @@
       "icon": "assets/item/ores/niobium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Niobium",
@@ -2782,7 +2782,7 @@
       "icon": "assets/item/ores/niobium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Niobium",
@@ -2790,7 +2790,7 @@
       "icon": "assets/item/ores/niobium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Niobium",
@@ -2798,7 +2798,7 @@
       "icon": "assets/item/ores/niobium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Niobium Crystal",
@@ -2806,7 +2806,7 @@
       "icon": "assets/item/ores/niobium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Niobium Dust",
@@ -2814,7 +2814,7 @@
       "icon": "assets/item/ores/niobium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Niobium Dust",
@@ -2822,7 +2822,7 @@
       "icon": "assets/item/ores/niobium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Niobium Dust",
@@ -2830,7 +2830,7 @@
       "icon": "assets/item/ores/niobium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Niobium Ingot",
@@ -2838,7 +2838,7 @@
       "icon": "assets/item/ores/niobium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Niobium Ingot",
@@ -2846,7 +2846,7 @@
       "icon": "assets/item/ores/niobium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Niobium Powder",
@@ -2854,7 +2854,7 @@
       "icon": "assets/item/ores/niobium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Niobium Ore",
@@ -2862,7 +2862,7 @@
       "icon": "assets/item/ores/niobium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Niobium Shard",
@@ -2870,7 +2870,7 @@
       "icon": "assets/item/ores/niobium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Niobium Sludge",
@@ -2878,7 +2878,7 @@
       "icon": "assets/item/ores/niobium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Nobelium Crystal",
@@ -2886,7 +2886,7 @@
       "icon": "assets/item/ores/nobelium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Nobelium Ingot",
@@ -2894,7 +2894,7 @@
       "icon": "assets/item/ores/nobelium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Nobelium Ingot",
@@ -2902,7 +2902,7 @@
       "icon": "assets/item/ores/nobelium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Nordic Gold Crystal",
@@ -2910,7 +2910,7 @@
       "icon": "assets/item/ores/nordic_gold_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Nordic Gold Ingot",
@@ -2918,7 +2918,7 @@
       "icon": "assets/item/ores/nordic_gold_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Nordic Gold Ingot",
@@ -2926,7 +2926,7 @@
       "icon": "assets/item/ores/nordic_gold_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Osmium",
@@ -2934,7 +2934,7 @@
       "icon": "assets/item/ores/osmium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Osmium",
@@ -2942,7 +2942,7 @@
       "icon": "assets/item/ores/osmium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Osmium",
@@ -2950,7 +2950,7 @@
       "icon": "assets/item/ores/osmium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Osmium",
@@ -2958,7 +2958,7 @@
       "icon": "assets/item/ores/osmium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Osmium Crystal",
@@ -2966,7 +2966,7 @@
       "icon": "assets/item/ores/osmium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Osmium Dust",
@@ -2974,7 +2974,7 @@
       "icon": "assets/item/ores/osmium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Osmium Dust",
@@ -2982,7 +2982,7 @@
       "icon": "assets/item/ores/osmium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Osmium Dust",
@@ -2990,7 +2990,7 @@
       "icon": "assets/item/ores/osmium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Osmium Ingot",
@@ -2998,7 +2998,7 @@
       "icon": "assets/item/ores/osmium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Osmium Ingot",
@@ -3006,7 +3006,7 @@
       "icon": "assets/item/ores/osmium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Osmium Powder",
@@ -3014,7 +3014,7 @@
       "icon": "assets/item/ores/osmium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Osmium Ore",
@@ -3022,7 +3022,7 @@
       "icon": "assets/item/ores/osmium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Osmium Shard",
@@ -3030,7 +3030,7 @@
       "icon": "assets/item/ores/osmium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Osmium Sludge",
@@ -3038,7 +3038,7 @@
       "icon": "assets/item/ores/osmium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Palladium",
@@ -3046,7 +3046,7 @@
       "icon": "assets/item/ores/palladium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Palladium",
@@ -3054,7 +3054,7 @@
       "icon": "assets/item/ores/palladium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Palladium",
@@ -3062,7 +3062,7 @@
       "icon": "assets/item/ores/palladium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Palladium",
@@ -3070,7 +3070,7 @@
       "icon": "assets/item/ores/palladium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Palladium Crystal",
@@ -3078,7 +3078,7 @@
       "icon": "assets/item/ores/palladium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Palladium Dust",
@@ -3086,7 +3086,7 @@
       "icon": "assets/item/ores/palladium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Palladium Dust",
@@ -3094,7 +3094,7 @@
       "icon": "assets/item/ores/palladium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Palladium Dust",
@@ -3102,7 +3102,7 @@
       "icon": "assets/item/ores/palladium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Palladium Ingot",
@@ -3110,7 +3110,7 @@
       "icon": "assets/item/ores/palladium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Palladium Ingot",
@@ -3118,7 +3118,7 @@
       "icon": "assets/item/ores/palladium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Palladium Powder",
@@ -3126,7 +3126,7 @@
       "icon": "assets/item/ores/palladium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Palladium Ore",
@@ -3134,7 +3134,7 @@
       "icon": "assets/item/ores/palladium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Palladium Shard",
@@ -3142,7 +3142,7 @@
       "icon": "assets/item/ores/palladium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Palladium Sludge",
@@ -3150,7 +3150,7 @@
       "icon": "assets/item/ores/palladium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Pewter Crystal",
@@ -3158,7 +3158,7 @@
       "icon": "assets/item/ores/pewter_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Pewter Ingot",
@@ -3166,7 +3166,7 @@
       "icon": "assets/item/ores/pewter_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Pewter Ingot",
@@ -3174,7 +3174,7 @@
       "icon": "assets/item/ores/pewter_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Phosphorus Crystal",
@@ -3182,7 +3182,7 @@
       "icon": "assets/item/ores/phosphorus_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Phosphorus Ingot",
@@ -3190,7 +3190,7 @@
       "icon": "assets/item/ores/phosphorus_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Phosphorus Ingot",
@@ -3198,7 +3198,7 @@
       "icon": "assets/item/ores/phosphorus_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Pig Iron Crystal",
@@ -3206,7 +3206,7 @@
       "icon": "assets/item/ores/pig_iron_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Pig Iron Ingot",
@@ -3214,7 +3214,7 @@
       "icon": "assets/item/ores/pig_iron_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Pig Iron Ingot",
@@ -3222,7 +3222,7 @@
       "icon": "assets/item/ores/pig_iron_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Platinum",
@@ -3230,7 +3230,7 @@
       "icon": "assets/item/ores/platinum_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Platinum",
@@ -3238,7 +3238,7 @@
       "icon": "assets/item/ores/platinum_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Platinum",
@@ -3246,7 +3246,7 @@
       "icon": "assets/item/ores/platinum_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Platinum",
@@ -3254,7 +3254,7 @@
       "icon": "assets/item/ores/platinum_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Platinum Crystal",
@@ -3262,7 +3262,7 @@
       "icon": "assets/item/ores/platinum_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Platinum Dust",
@@ -3270,7 +3270,7 @@
       "icon": "assets/item/ores/platinum_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Platinum Dust",
@@ -3278,7 +3278,7 @@
       "icon": "assets/item/ores/platinum_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Platinum Dust",
@@ -3286,7 +3286,7 @@
       "icon": "assets/item/ores/platinum_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Platinum Ingot",
@@ -3294,7 +3294,7 @@
       "icon": "assets/item/ores/platinum_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Platinum Ingot",
@@ -3302,7 +3302,7 @@
       "icon": "assets/item/ores/platinum_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Platinum Powder",
@@ -3310,7 +3310,7 @@
       "icon": "assets/item/ores/platinum_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Platinum Ore",
@@ -3318,7 +3318,7 @@
       "icon": "assets/item/ores/platinum_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Platinum Shard",
@@ -3326,7 +3326,7 @@
       "icon": "assets/item/ores/platinum_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Platinum Sludge",
@@ -3334,7 +3334,7 @@
       "icon": "assets/item/ores/platinum_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Plutonium Crystal",
@@ -3342,7 +3342,7 @@
       "icon": "assets/item/ores/plutonium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Plutonium Ingot",
@@ -3350,7 +3350,7 @@
       "icon": "assets/item/ores/plutonium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Plutonium Ingot",
@@ -3358,7 +3358,7 @@
       "icon": "assets/item/ores/plutonium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Potassium Crystal",
@@ -3366,7 +3366,7 @@
       "icon": "assets/item/ores/potassium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Potassium Ingot",
@@ -3374,7 +3374,7 @@
       "icon": "assets/item/ores/potassium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Potassium Ingot",
@@ -3382,7 +3382,7 @@
       "icon": "assets/item/ores/potassium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Red Hot Iron Crystal",
@@ -3390,7 +3390,7 @@
       "icon": "assets/item/ores/red_hot_iron_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Red Hot Iron Ingot",
@@ -3398,7 +3398,7 @@
       "icon": "assets/item/ores/red_hot_iron_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Red Hot Iron Ingot",
@@ -3406,7 +3406,7 @@
       "icon": "assets/item/ores/red_hot_iron_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Rhodium Crystal",
@@ -3414,7 +3414,7 @@
       "icon": "assets/item/ores/rhodium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Rhodium Ingot",
@@ -3422,7 +3422,7 @@
       "icon": "assets/item/ores/rhodium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Rhodium Ingot",
@@ -3430,7 +3430,7 @@
       "icon": "assets/item/ores/rhodium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Roentgenium Crystal",
@@ -3438,7 +3438,7 @@
       "icon": "assets/item/ores/roentgenium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Roentgenium Ingot",
@@ -3446,7 +3446,7 @@
       "icon": "assets/item/ores/roentgenium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Roentgenium Ingot",
@@ -3454,7 +3454,7 @@
       "icon": "assets/item/ores/roentgenium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Rose Gold Crystal",
@@ -3462,7 +3462,7 @@
       "icon": "assets/item/ores/rose_gold_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Rose Gold Ingot",
@@ -3470,7 +3470,7 @@
       "icon": "assets/item/ores/rose_gold_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Rose Gold Ingot",
@@ -3478,7 +3478,7 @@
       "icon": "assets/item/ores/rose_gold_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Rubidium Crystal",
@@ -3486,7 +3486,7 @@
       "icon": "assets/item/ores/rubidium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Rubidium Ingot",
@@ -3494,7 +3494,7 @@
       "icon": "assets/item/ores/rubidium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Rubidium Ingot",
@@ -3502,7 +3502,7 @@
       "icon": "assets/item/ores/rubidium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Ruthenium Crystal",
@@ -3510,7 +3510,7 @@
       "icon": "assets/item/ores/ruthenium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Ruthenium Ingot",
@@ -3518,7 +3518,7 @@
       "icon": "assets/item/ores/ruthenium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Ruthenium Ingot",
@@ -3526,7 +3526,7 @@
       "icon": "assets/item/ores/ruthenium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Rutherfordium Crystal",
@@ -3534,7 +3534,7 @@
       "icon": "assets/item/ores/rutherfordium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Rutherfordium Ingot",
@@ -3542,7 +3542,7 @@
       "icon": "assets/item/ores/rutherfordium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Rutherfordium Ingot",
@@ -3550,7 +3550,7 @@
       "icon": "assets/item/ores/rutherfordium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Samarium Crystal",
@@ -3558,7 +3558,7 @@
       "icon": "assets/item/ores/samarium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Samarium Ingot",
@@ -3566,7 +3566,7 @@
       "icon": "assets/item/ores/samarium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Samarium Ingot",
@@ -3574,7 +3574,7 @@
       "icon": "assets/item/ores/samarium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Signalum Crystal",
@@ -3582,7 +3582,7 @@
       "icon": "assets/item/ores/signalum_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Signalum Ingot",
@@ -3590,7 +3590,7 @@
       "icon": "assets/item/ores/signalum_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Signalum Ingot",
@@ -3598,7 +3598,7 @@
       "icon": "assets/item/ores/signalum_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Silicon Crystal",
@@ -3606,7 +3606,7 @@
       "icon": "assets/item/ores/silicon_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Silicon Ingot",
@@ -3614,7 +3614,7 @@
       "icon": "assets/item/ores/silicon_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Silicon Ingot",
@@ -3622,7 +3622,7 @@
       "icon": "assets/item/ores/silicon_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Silicon Bronze Crystal",
@@ -3630,7 +3630,7 @@
       "icon": "assets/item/ores/silicon_bronze_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Silicon Bronze Ingot",
@@ -3638,7 +3638,7 @@
       "icon": "assets/item/ores/silicon_bronze_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Silicon Bronze Ingot",
@@ -3646,7 +3646,7 @@
       "icon": "assets/item/ores/silicon_bronze_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Silver",
@@ -3654,7 +3654,7 @@
       "icon": "assets/item/ores/silver_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Silver",
@@ -3662,7 +3662,7 @@
       "icon": "assets/item/ores/silver_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Silver",
@@ -3670,7 +3670,7 @@
       "icon": "assets/item/ores/silver_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Silver",
@@ -3678,7 +3678,7 @@
       "icon": "assets/item/ores/silver_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Silver Crystal",
@@ -3686,7 +3686,7 @@
       "icon": "assets/item/ores/silver_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Silver Dust",
@@ -3694,7 +3694,7 @@
       "icon": "assets/item/ores/silver_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Silver Dust",
@@ -3702,7 +3702,7 @@
       "icon": "assets/item/ores/silver_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Silver Dust",
@@ -3710,7 +3710,7 @@
       "icon": "assets/item/ores/silver_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Silver Ingot",
@@ -3718,7 +3718,7 @@
       "icon": "assets/item/ores/silver_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Silver Ingot",
@@ -3726,7 +3726,7 @@
       "icon": "assets/item/ores/silver_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Silver Powder",
@@ -3734,7 +3734,7 @@
       "icon": "assets/item/ores/silver_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Silver Ore",
@@ -3742,7 +3742,7 @@
       "icon": "assets/item/ores/silver_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Silver Shard",
@@ -3750,7 +3750,7 @@
       "icon": "assets/item/ores/silver_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Silver Sludge",
@@ -3758,7 +3758,7 @@
       "icon": "assets/item/ores/silver_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Sodium Crystal",
@@ -3766,7 +3766,7 @@
       "icon": "assets/item/ores/sodium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Sodium Ingot",
@@ -3774,7 +3774,7 @@
       "icon": "assets/item/ores/sodium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Sodium Ingot",
@@ -3782,7 +3782,7 @@
       "icon": "assets/item/ores/sodium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Solder Crystal",
@@ -3790,7 +3790,7 @@
       "icon": "assets/item/ores/solder_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Solder Ingot",
@@ -3798,7 +3798,7 @@
       "icon": "assets/item/ores/solder_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Solder Ingot",
@@ -3806,7 +3806,7 @@
       "icon": "assets/item/ores/solder_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Stainless Steel Crystal",
@@ -3814,7 +3814,7 @@
       "icon": "assets/item/ores/stainless_steel_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Stainless Steel Ingot",
@@ -3822,7 +3822,7 @@
       "icon": "assets/item/ores/stainless_steel_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Stainless Steel Ingot",
@@ -3830,7 +3830,7 @@
       "icon": "assets/item/ores/stainless_steel_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Steel Crystal",
@@ -3838,7 +3838,7 @@
       "icon": "assets/item/ores/steel_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Steel Ingot",
@@ -3846,7 +3846,7 @@
       "icon": "assets/item/ores/steel_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Steel Ingot",
@@ -3854,7 +3854,7 @@
       "icon": "assets/item/ores/steel_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Strontium Crystal",
@@ -3862,7 +3862,7 @@
       "icon": "assets/item/ores/strontium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Strontium Ingot",
@@ -3870,7 +3870,7 @@
       "icon": "assets/item/ores/strontium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Strontium Ingot",
@@ -3878,7 +3878,7 @@
       "icon": "assets/item/ores/strontium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Sulfur Crystal",
@@ -3886,7 +3886,7 @@
       "icon": "assets/item/ores/sulfur_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Sulfur Ingot",
@@ -3894,7 +3894,7 @@
       "icon": "assets/item/ores/sulfur_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Sulfur Ingot",
@@ -3902,7 +3902,7 @@
       "icon": "assets/item/ores/sulfur_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Superheated Steel Crystal",
@@ -3910,7 +3910,7 @@
       "icon": "assets/item/ores/superheated_steel_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Superheated Steel Ingot",
@@ -3918,7 +3918,7 @@
       "icon": "assets/item/ores/superheated_steel_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Superheated Steel Ingot",
@@ -3926,7 +3926,7 @@
       "icon": "assets/item/ores/superheated_steel_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Tantalum",
@@ -3934,7 +3934,7 @@
       "icon": "assets/item/ores/tantalum_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Tantalum",
@@ -3942,7 +3942,7 @@
       "icon": "assets/item/ores/tantalum_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Tantalum",
@@ -3950,7 +3950,7 @@
       "icon": "assets/item/ores/tantalum_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Tantalum",
@@ -3958,7 +3958,7 @@
       "icon": "assets/item/ores/tantalum_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Tantalum Crystal",
@@ -3966,7 +3966,7 @@
       "icon": "assets/item/ores/tantalum_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Tantalum Dust",
@@ -3974,7 +3974,7 @@
       "icon": "assets/item/ores/tantalum_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Tantalum Dust",
@@ -3982,7 +3982,7 @@
       "icon": "assets/item/ores/tantalum_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Tantalum Dust",
@@ -3990,7 +3990,7 @@
       "icon": "assets/item/ores/tantalum_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Tantalum Ingot",
@@ -3998,7 +3998,7 @@
       "icon": "assets/item/ores/tantalum_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Tantalum Ingot",
@@ -4006,7 +4006,7 @@
       "icon": "assets/item/ores/tantalum_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Tantalum Powder",
@@ -4014,7 +4014,7 @@
       "icon": "assets/item/ores/tantalum_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Tantalum Ore",
@@ -4022,7 +4022,7 @@
       "icon": "assets/item/ores/tantalum_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Tantalum Shard",
@@ -4030,7 +4030,7 @@
       "icon": "assets/item/ores/tantalum_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Tantalum Sludge",
@@ -4038,7 +4038,7 @@
       "icon": "assets/item/ores/tantalum_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Tellurium Crystal",
@@ -4046,7 +4046,7 @@
       "icon": "assets/item/ores/tellurium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Tellurium Ingot",
@@ -4054,7 +4054,7 @@
       "icon": "assets/item/ores/tellurium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Tellurium Ingot",
@@ -4062,7 +4062,7 @@
       "icon": "assets/item/ores/tellurium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Tennessine Crystal",
@@ -4070,7 +4070,7 @@
       "icon": "assets/item/ores/tennessine_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Tennessine Ingot",
@@ -4078,7 +4078,7 @@
       "icon": "assets/item/ores/tennessine_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Tennessine Ingot",
@@ -4086,7 +4086,7 @@
       "icon": "assets/item/ores/tennessine_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Thallium Crystal",
@@ -4094,7 +4094,7 @@
       "icon": "assets/item/ores/thallium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Thallium Ingot",
@@ -4102,7 +4102,7 @@
       "icon": "assets/item/ores/thallium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Thallium Ingot",
@@ -4110,7 +4110,7 @@
       "icon": "assets/item/ores/thallium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Thorium",
@@ -4118,7 +4118,7 @@
       "icon": "assets/item/ores/thorium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Thorium",
@@ -4126,7 +4126,7 @@
       "icon": "assets/item/ores/thorium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Thorium",
@@ -4134,7 +4134,7 @@
       "icon": "assets/item/ores/thorium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Thorium",
@@ -4142,7 +4142,7 @@
       "icon": "assets/item/ores/thorium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Thorium Crystal",
@@ -4150,7 +4150,7 @@
       "icon": "assets/item/ores/thorium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Thorium Dust",
@@ -4158,7 +4158,7 @@
       "icon": "assets/item/ores/thorium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Thorium Dust",
@@ -4166,7 +4166,7 @@
       "icon": "assets/item/ores/thorium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Thorium Dust",
@@ -4174,7 +4174,7 @@
       "icon": "assets/item/ores/thorium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Thorium Ingot",
@@ -4182,7 +4182,7 @@
       "icon": "assets/item/ores/thorium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Thorium Ingot",
@@ -4190,7 +4190,7 @@
       "icon": "assets/item/ores/thorium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Thorium Powder",
@@ -4198,7 +4198,7 @@
       "icon": "assets/item/ores/thorium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Thorium Ore",
@@ -4206,7 +4206,7 @@
       "icon": "assets/item/ores/thorium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Thorium Shard",
@@ -4214,7 +4214,7 @@
       "icon": "assets/item/ores/thorium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Thorium Sludge",
@@ -4222,7 +4222,7 @@
       "icon": "assets/item/ores/thorium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Tin",
@@ -4230,7 +4230,7 @@
       "icon": "assets/item/ores/tin_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Tin",
@@ -4238,7 +4238,7 @@
       "icon": "assets/item/ores/tin_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Tin",
@@ -4246,7 +4246,7 @@
       "icon": "assets/item/ores/tin_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Tin",
@@ -4254,7 +4254,7 @@
       "icon": "assets/item/ores/tin_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Tin Crystal",
@@ -4262,7 +4262,7 @@
       "icon": "assets/item/ores/tin_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Tin Dust",
@@ -4270,7 +4270,7 @@
       "icon": "assets/item/ores/tin_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Tin Dust",
@@ -4278,7 +4278,7 @@
       "icon": "assets/item/ores/tin_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Tin Dust",
@@ -4286,7 +4286,7 @@
       "icon": "assets/item/ores/tin_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Tin Ingot",
@@ -4294,7 +4294,7 @@
       "icon": "assets/item/ores/tin_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Tin Ingot",
@@ -4302,7 +4302,7 @@
       "icon": "assets/item/ores/tin_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Tin Powder",
@@ -4310,7 +4310,7 @@
       "icon": "assets/item/ores/tin_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Tin Ore",
@@ -4318,7 +4318,7 @@
       "icon": "assets/item/ores/tin_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Tin Shard",
@@ -4326,7 +4326,7 @@
       "icon": "assets/item/ores/tin_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Tin Sludge",
@@ -4334,7 +4334,7 @@
       "icon": "assets/item/ores/tin_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Titanium",
@@ -4342,7 +4342,7 @@
       "icon": "assets/item/ores/titanium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Titanium",
@@ -4350,7 +4350,7 @@
       "icon": "assets/item/ores/titanium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Titanium",
@@ -4358,7 +4358,7 @@
       "icon": "assets/item/ores/titanium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Titanium",
@@ -4366,7 +4366,7 @@
       "icon": "assets/item/ores/titanium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Titanium Crystal",
@@ -4374,7 +4374,7 @@
       "icon": "assets/item/ores/titanium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Titanium Dust",
@@ -4382,7 +4382,7 @@
       "icon": "assets/item/ores/titanium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Titanium Dust",
@@ -4390,7 +4390,7 @@
       "icon": "assets/item/ores/titanium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Titanium Dust",
@@ -4398,7 +4398,7 @@
       "icon": "assets/item/ores/titanium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Titanium Ingot",
@@ -4406,7 +4406,7 @@
       "icon": "assets/item/ores/titanium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Titanium Ingot",
@@ -4414,7 +4414,7 @@
       "icon": "assets/item/ores/titanium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Titanium Powder",
@@ -4422,7 +4422,7 @@
       "icon": "assets/item/ores/titanium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Titanium Ore",
@@ -4430,7 +4430,7 @@
       "icon": "assets/item/ores/titanium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Titanium Shard",
@@ -4438,7 +4438,7 @@
       "icon": "assets/item/ores/titanium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Titanium Sludge",
@@ -4446,7 +4446,7 @@
       "icon": "assets/item/ores/titanium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Titanium Nitride Crystal",
@@ -4454,7 +4454,7 @@
       "icon": "assets/item/ores/titanium_nitride_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Titanium Nitride Ingot",
@@ -4462,7 +4462,7 @@
       "icon": "assets/item/ores/titanium_nitride_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Titanium Nitride Ingot",
@@ -4470,7 +4470,7 @@
       "icon": "assets/item/ores/titanium_nitride_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Tungsten",
@@ -4478,7 +4478,7 @@
       "icon": "assets/item/ores/tungsten_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Tungsten",
@@ -4486,7 +4486,7 @@
       "icon": "assets/item/ores/tungsten_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Tungsten",
@@ -4494,7 +4494,7 @@
       "icon": "assets/item/ores/tungsten_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Tungsten",
@@ -4502,7 +4502,7 @@
       "icon": "assets/item/ores/tungsten_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Tungsten Crystal",
@@ -4510,7 +4510,7 @@
       "icon": "assets/item/ores/tungsten_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Tungsten Dust",
@@ -4518,7 +4518,7 @@
       "icon": "assets/item/ores/tungsten_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Tungsten Dust",
@@ -4526,7 +4526,7 @@
       "icon": "assets/item/ores/tungsten_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Tungsten Dust",
@@ -4534,7 +4534,7 @@
       "icon": "assets/item/ores/tungsten_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Tungsten Ingot",
@@ -4542,7 +4542,7 @@
       "icon": "assets/item/ores/tungsten_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Tungsten Ingot",
@@ -4550,7 +4550,7 @@
       "icon": "assets/item/ores/tungsten_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Tungsten Powder",
@@ -4558,7 +4558,7 @@
       "icon": "assets/item/ores/tungsten_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Tungsten Ore",
@@ -4566,7 +4566,7 @@
       "icon": "assets/item/ores/tungsten_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Tungsten Shard",
@@ -4574,7 +4574,7 @@
       "icon": "assets/item/ores/tungsten_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Tungsten Sludge",
@@ -4582,7 +4582,7 @@
       "icon": "assets/item/ores/tungsten_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Tungsten Carbide Crystal",
@@ -4590,7 +4590,7 @@
       "icon": "assets/item/ores/tungsten_carbide_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Tungsten Carbide Ingot",
@@ -4598,7 +4598,7 @@
       "icon": "assets/item/ores/tungsten_carbide_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Tungsten Carbide Ingot",
@@ -4606,7 +4606,7 @@
       "icon": "assets/item/ores/tungsten_carbide_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Uranium",
@@ -4614,7 +4614,7 @@
       "icon": "assets/item/ores/uranium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Uranium",
@@ -4622,7 +4622,7 @@
       "icon": "assets/item/ores/uranium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Uranium",
@@ -4630,7 +4630,7 @@
       "icon": "assets/item/ores/uranium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Uranium",
@@ -4638,7 +4638,7 @@
       "icon": "assets/item/ores/uranium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Uranium Crystal",
@@ -4646,7 +4646,7 @@
       "icon": "assets/item/ores/uranium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Uranium Dust",
@@ -4654,7 +4654,7 @@
       "icon": "assets/item/ores/uranium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Uranium Dust",
@@ -4662,7 +4662,7 @@
       "icon": "assets/item/ores/uranium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Uranium Dust",
@@ -4670,7 +4670,7 @@
       "icon": "assets/item/ores/uranium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Uranium Ingot",
@@ -4678,7 +4678,7 @@
       "icon": "assets/item/ores/uranium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Uranium Ingot",
@@ -4686,7 +4686,7 @@
       "icon": "assets/item/ores/uranium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Uranium Powder",
@@ -4694,7 +4694,7 @@
       "icon": "assets/item/ores/uranium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Uranium Ore",
@@ -4702,7 +4702,7 @@
       "icon": "assets/item/ores/uranium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Uranium Shard",
@@ -4710,7 +4710,7 @@
       "icon": "assets/item/ores/uranium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Uranium Sludge",
@@ -4718,7 +4718,7 @@
       "icon": "assets/item/ores/uranium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Vanadium",
@@ -4726,7 +4726,7 @@
       "icon": "assets/item/ores/vanadium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Vanadium",
@@ -4734,7 +4734,7 @@
       "icon": "assets/item/ores/vanadium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Vanadium",
@@ -4742,7 +4742,7 @@
       "icon": "assets/item/ores/vanadium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Vanadium",
@@ -4750,7 +4750,7 @@
       "icon": "assets/item/ores/vanadium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Vanadium Crystal",
@@ -4758,7 +4758,7 @@
       "icon": "assets/item/ores/vanadium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Vanadium Dust",
@@ -4766,7 +4766,7 @@
       "icon": "assets/item/ores/vanadium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Vanadium Dust",
@@ -4774,7 +4774,7 @@
       "icon": "assets/item/ores/vanadium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Vanadium Dust",
@@ -4782,7 +4782,7 @@
       "icon": "assets/item/ores/vanadium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Vanadium Ingot",
@@ -4790,7 +4790,7 @@
       "icon": "assets/item/ores/vanadium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Vanadium Ingot",
@@ -4798,7 +4798,7 @@
       "icon": "assets/item/ores/vanadium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Vanadium Powder",
@@ -4806,7 +4806,7 @@
       "icon": "assets/item/ores/vanadium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Vanadium Ore",
@@ -4814,7 +4814,7 @@
       "icon": "assets/item/ores/vanadium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Vanadium Shard",
@@ -4822,7 +4822,7 @@
       "icon": "assets/item/ores/vanadium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Vanadium Sludge",
@@ -4830,7 +4830,7 @@
       "icon": "assets/item/ores/vanadium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Vibranium Crystal",
@@ -4838,7 +4838,7 @@
       "icon": "assets/item/ores/vibranium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Vibranium Ingot",
@@ -4846,7 +4846,7 @@
       "icon": "assets/item/ores/vibranium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Vibranium Ingot",
@@ -4854,7 +4854,7 @@
       "icon": "assets/item/ores/vibranium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "White Gold Crystal",
@@ -4862,7 +4862,7 @@
       "icon": "assets/item/ores/white_gold_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "White Gold Ingot",
@@ -4870,7 +4870,7 @@
       "icon": "assets/item/ores/white_gold_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double White Gold Ingot",
@@ -4878,7 +4878,7 @@
       "icon": "assets/item/ores/white_gold_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Woods Metal Crystal",
@@ -4886,7 +4886,7 @@
       "icon": "assets/item/ores/woods_metal_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Woods Metal Ingot",
@@ -4894,7 +4894,7 @@
       "icon": "assets/item/ores/woods_metal_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Woods Metal Ingot",
@@ -4902,7 +4902,7 @@
       "icon": "assets/item/ores/woods_metal_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Ytterbium Crystal",
@@ -4910,7 +4910,7 @@
       "icon": "assets/item/ores/ytterbium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Ytterbium Ingot",
@@ -4918,7 +4918,7 @@
       "icon": "assets/item/ores/ytterbium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Ytterbium Ingot",
@@ -4926,7 +4926,7 @@
       "icon": "assets/item/ores/ytterbium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Zinc",
@@ -4934,7 +4934,7 @@
       "icon": "assets/item/ores/zinc_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Zinc",
@@ -4942,7 +4942,7 @@
       "icon": "assets/item/ores/zinc_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Zinc",
@@ -4950,7 +4950,7 @@
       "icon": "assets/item/ores/zinc_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Zinc",
@@ -4958,7 +4958,7 @@
       "icon": "assets/item/ores/zinc_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Zinc Crystal",
@@ -4966,7 +4966,7 @@
       "icon": "assets/item/ores/zinc_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Zinc Dust",
@@ -4974,7 +4974,7 @@
       "icon": "assets/item/ores/zinc_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Zinc Dust",
@@ -4982,7 +4982,7 @@
       "icon": "assets/item/ores/zinc_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Zinc Dust",
@@ -4990,7 +4990,7 @@
       "icon": "assets/item/ores/zinc_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Zinc Ingot",
@@ -4998,7 +4998,7 @@
       "icon": "assets/item/ores/zinc_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Zinc Ingot",
@@ -5006,7 +5006,7 @@
       "icon": "assets/item/ores/zinc_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Zinc Powder",
@@ -5014,7 +5014,7 @@
       "icon": "assets/item/ores/zinc_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Zinc Ore",
@@ -5022,7 +5022,7 @@
       "icon": "assets/item/ores/zinc_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Zinc Shard",
@@ -5030,7 +5030,7 @@
       "icon": "assets/item/ores/zinc_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Zinc Sludge",
@@ -5038,7 +5038,7 @@
       "icon": "assets/item/ores/zinc_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Zirconium",
@@ -5046,7 +5046,7 @@
       "icon": "assets/item/ores/zirconium_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Zirconium",
@@ -5054,7 +5054,7 @@
       "icon": "assets/item/ores/zirconium_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Zirconium",
@@ -5062,7 +5062,7 @@
       "icon": "assets/item/ores/zirconium_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Zirconium",
@@ -5070,7 +5070,7 @@
       "icon": "assets/item/ores/zirconium_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Zirconium Crystal",
@@ -5078,7 +5078,7 @@
       "icon": "assets/item/ores/zirconium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Zirconium Dust",
@@ -5086,7 +5086,7 @@
       "icon": "assets/item/ores/zirconium_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Zirconium Dust",
@@ -5094,7 +5094,7 @@
       "icon": "assets/item/ores/zirconium_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Zirconium Dust",
@@ -5102,7 +5102,7 @@
       "icon": "assets/item/ores/zirconium_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Zirconium Ingot",
@@ -5110,7 +5110,7 @@
       "icon": "assets/item/ores/zirconium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Zirconium Ingot",
@@ -5118,7 +5118,7 @@
       "icon": "assets/item/ores/zirconium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Zirconium Powder",
@@ -5126,7 +5126,7 @@
       "icon": "assets/item/ores/zirconium_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Zirconium Ore",
@@ -5134,7 +5134,7 @@
       "icon": "assets/item/ores/zirconium_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Zirconium Shard",
@@ -5142,7 +5142,7 @@
       "icon": "assets/item/ores/zirconium_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Zirconium Sludge",
@@ -5150,7 +5150,7 @@
       "icon": "assets/item/ores/zirconium_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Iron",
@@ -5158,7 +5158,7 @@
       "icon": "assets/item/ores/iron_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Iron",
@@ -5166,7 +5166,7 @@
       "icon": "assets/item/ores/iron_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Iron",
@@ -5174,7 +5174,7 @@
       "icon": "assets/item/ores/iron_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Iron",
@@ -5182,7 +5182,7 @@
       "icon": "assets/item/ores/iron_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Iron Crystal",
@@ -5190,7 +5190,7 @@
       "icon": "assets/item/ores/iron_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Iron Dust",
@@ -5198,7 +5198,7 @@
       "icon": "assets/item/ores/iron_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Iron Dust",
@@ -5206,7 +5206,7 @@
       "icon": "assets/item/ores/iron_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Iron Dust",
@@ -5214,7 +5214,7 @@
       "icon": "assets/item/ores/iron_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Iron Ingot",
@@ -5222,7 +5222,7 @@
       "icon": "assets/item/ores/iron_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Iron Ingot",
@@ -5230,7 +5230,7 @@
       "icon": "assets/item/ores/iron_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Iron Powder",
@@ -5238,7 +5238,7 @@
       "icon": "assets/item/ores/iron_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Iron Ore",
@@ -5246,7 +5246,7 @@
       "icon": "assets/item/ores/iron_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Iron Shard",
@@ -5254,7 +5254,7 @@
       "icon": "assets/item/ores/iron_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Iron Sludge",
@@ -5262,7 +5262,7 @@
       "icon": "assets/item/ores/iron_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Coal",
@@ -5270,7 +5270,7 @@
       "icon": "assets/item/ores/coal_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Coal",
@@ -5278,7 +5278,7 @@
       "icon": "assets/item/ores/coal_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Coal",
@@ -5286,7 +5286,7 @@
       "icon": "assets/item/ores/coal_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Coal",
@@ -5294,7 +5294,7 @@
       "icon": "assets/item/ores/coal_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Coal Crystal",
@@ -5302,7 +5302,7 @@
       "icon": "assets/item/ores/coal_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Coal Dust",
@@ -5310,7 +5310,7 @@
       "icon": "assets/item/ores/coal_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Coal Dust",
@@ -5318,7 +5318,7 @@
       "icon": "assets/item/ores/coal_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Coal Dust",
@@ -5326,7 +5326,7 @@
       "icon": "assets/item/ores/coal_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Coal Ingot",
@@ -5334,7 +5334,7 @@
       "icon": "assets/item/ores/coal_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Coal Ingot",
@@ -5342,7 +5342,7 @@
       "icon": "assets/item/ores/coal_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Coal Powder",
@@ -5350,7 +5350,7 @@
       "icon": "assets/item/ores/coal_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Coal Ore",
@@ -5358,7 +5358,7 @@
       "icon": "assets/item/ores/coal_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Coal Shard",
@@ -5366,7 +5366,7 @@
       "icon": "assets/item/ores/coal_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Coal Sludge",
@@ -5374,7 +5374,7 @@
       "icon": "assets/item/ores/coal_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Wrought Iron Crystal",
@@ -5382,7 +5382,7 @@
       "icon": "assets/item/ores/wrought_iron_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Wrought Iron Ingot",
@@ -5390,7 +5390,7 @@
       "icon": "assets/item/ores/wrought_iron_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Wrought Iron Ingot",
@@ -5398,7 +5398,7 @@
       "icon": "assets/item/ores/wrought_iron_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Damascus Steel Crystal",
@@ -5406,7 +5406,7 @@
       "icon": "assets/item/ores/damascus_steel_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Damascus Steel Ingot",
@@ -5414,7 +5414,7 @@
       "icon": "assets/item/ores/damascus_steel_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Damascus Steel Ingot",
@@ -5422,7 +5422,7 @@
       "icon": "assets/item/ores/damascus_steel_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Orichalcum Crystal",
@@ -5430,7 +5430,7 @@
       "icon": "assets/item/ores/orichalcum_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Orichalcum Ingot",
@@ -5438,7 +5438,7 @@
       "icon": "assets/item/ores/orichalcum_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Orichalcum Ingot",
@@ -5446,7 +5446,7 @@
       "icon": "assets/item/ores/orichalcum_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Praseodymium Crystal",
@@ -5454,7 +5454,7 @@
       "icon": "assets/item/ores/praseodymium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Praseodymium Ingot",
@@ -5462,7 +5462,7 @@
       "icon": "assets/item/ores/praseodymium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Praseodymium Ingot",
@@ -5470,7 +5470,7 @@
       "icon": "assets/item/ores/praseodymium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Promethium Crystal",
@@ -5478,7 +5478,7 @@
       "icon": "assets/item/ores/promethium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Promethium Ingot",
@@ -5486,7 +5486,7 @@
       "icon": "assets/item/ores/promethium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Promethium Ingot",
@@ -5494,7 +5494,7 @@
       "icon": "assets/item/ores/promethium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Europium Crystal",
@@ -5502,7 +5502,7 @@
       "icon": "assets/item/ores/europium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Europium Ingot",
@@ -5510,7 +5510,7 @@
       "icon": "assets/item/ores/europium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Europium Ingot",
@@ -5518,7 +5518,7 @@
       "icon": "assets/item/ores/europium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Terbium Crystal",
@@ -5526,7 +5526,7 @@
       "icon": "assets/item/ores/terbium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Terbium Ingot",
@@ -5534,7 +5534,7 @@
       "icon": "assets/item/ores/terbium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Terbium Ingot",
@@ -5542,7 +5542,7 @@
       "icon": "assets/item/ores/terbium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Dysprosium Crystal",
@@ -5550,7 +5550,7 @@
       "icon": "assets/item/ores/dysprosium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Dysprosium Ingot",
@@ -5558,7 +5558,7 @@
       "icon": "assets/item/ores/dysprosium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Dysprosium Ingot",
@@ -5566,7 +5566,7 @@
       "icon": "assets/item/ores/dysprosium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Holmium Crystal",
@@ -5574,7 +5574,7 @@
       "icon": "assets/item/ores/holmium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Holmium Ingot",
@@ -5582,7 +5582,7 @@
       "icon": "assets/item/ores/holmium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Holmium Ingot",
@@ -5590,7 +5590,7 @@
       "icon": "assets/item/ores/holmium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Erbium Crystal",
@@ -5598,7 +5598,7 @@
       "icon": "assets/item/ores/erbium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Erbium Ingot",
@@ -5606,7 +5606,7 @@
       "icon": "assets/item/ores/erbium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Erbium Ingot",
@@ -5614,7 +5614,7 @@
       "icon": "assets/item/ores/erbium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Thulium Crystal",
@@ -5622,7 +5622,7 @@
       "icon": "assets/item/ores/thulium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Thulium Ingot",
@@ -5630,7 +5630,7 @@
       "icon": "assets/item/ores/thulium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Thulium Ingot",
@@ -5638,7 +5638,7 @@
       "icon": "assets/item/ores/thulium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Protactinium Crystal",
@@ -5646,7 +5646,7 @@
       "icon": "assets/item/ores/protactinium_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Protactinium Ingot",
@@ -5654,7 +5654,7 @@
       "icon": "assets/item/ores/protactinium_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Protactinium Ingot",
@@ -5662,7 +5662,7 @@
       "icon": "assets/item/ores/protactinium_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Diamond",
@@ -5670,7 +5670,7 @@
       "icon": "assets/item/ores/diamond_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Diamond",
@@ -5678,7 +5678,7 @@
       "icon": "assets/item/ores/diamond_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Diamond",
@@ -5686,7 +5686,7 @@
       "icon": "assets/item/ores/diamond_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Diamond",
@@ -5694,7 +5694,7 @@
       "icon": "assets/item/ores/diamond_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Diamond Crystal",
@@ -5702,7 +5702,7 @@
       "icon": "assets/item/ores/diamond_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Diamond Dust",
@@ -5710,7 +5710,7 @@
       "icon": "assets/item/ores/diamond_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Diamond Dust",
@@ -5718,7 +5718,7 @@
       "icon": "assets/item/ores/diamond_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Diamond Dust",
@@ -5726,7 +5726,7 @@
       "icon": "assets/item/ores/diamond_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Diamond Ingot",
@@ -5734,7 +5734,7 @@
       "icon": "assets/item/ores/diamond_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Diamond Ingot",
@@ -5742,7 +5742,7 @@
       "icon": "assets/item/ores/diamond_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Diamond Powder",
@@ -5750,7 +5750,7 @@
       "icon": "assets/item/ores/diamond_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Diamond Ore",
@@ -5758,7 +5758,7 @@
       "icon": "assets/item/ores/diamond_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Diamond Shard",
@@ -5766,7 +5766,7 @@
       "icon": "assets/item/ores/diamond_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Diamond Sludge",
@@ -5774,7 +5774,7 @@
       "icon": "assets/item/ores/diamond_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Lapis",
@@ -5782,7 +5782,7 @@
       "icon": "assets/item/ores/lapis_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Lapis",
@@ -5790,7 +5790,7 @@
       "icon": "assets/item/ores/lapis_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Lapis",
@@ -5798,7 +5798,7 @@
       "icon": "assets/item/ores/lapis_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Lapis",
@@ -5806,7 +5806,7 @@
       "icon": "assets/item/ores/lapis_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Lapis Crystal",
@@ -5814,7 +5814,7 @@
       "icon": "assets/item/ores/lapis_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Lapis Dust",
@@ -5822,7 +5822,7 @@
       "icon": "assets/item/ores/lapis_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Lapis Dust",
@@ -5830,7 +5830,7 @@
       "icon": "assets/item/ores/lapis_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Lapis Dust",
@@ -5838,7 +5838,7 @@
       "icon": "assets/item/ores/lapis_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Lapis Ingot",
@@ -5846,7 +5846,7 @@
       "icon": "assets/item/ores/lapis_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Lapis Ingot",
@@ -5854,7 +5854,7 @@
       "icon": "assets/item/ores/lapis_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Lapis Powder",
@@ -5862,7 +5862,7 @@
       "icon": "assets/item/ores/lapis_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Lapis Ore",
@@ -5870,7 +5870,7 @@
       "icon": "assets/item/ores/lapis_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Lapis Shard",
@@ -5878,7 +5878,7 @@
       "icon": "assets/item/ores/lapis_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Lapis Sludge",
@@ -5886,7 +5886,7 @@
       "icon": "assets/item/ores/lapis_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Emerald",
@@ -5894,7 +5894,7 @@
       "icon": "assets/item/ores/emerald_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Emerald",
@@ -5902,7 +5902,7 @@
       "icon": "assets/item/ores/emerald_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Emerald",
@@ -5910,7 +5910,7 @@
       "icon": "assets/item/ores/emerald_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Emerald",
@@ -5918,7 +5918,7 @@
       "icon": "assets/item/ores/emerald_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Emerald Crystal",
@@ -5926,7 +5926,7 @@
       "icon": "assets/item/ores/emerald_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Emerald Dust",
@@ -5934,7 +5934,7 @@
       "icon": "assets/item/ores/emerald_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Emerald Dust",
@@ -5942,7 +5942,7 @@
       "icon": "assets/item/ores/emerald_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Emerald Dust",
@@ -5950,7 +5950,7 @@
       "icon": "assets/item/ores/emerald_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Emerald Ingot",
@@ -5958,7 +5958,7 @@
       "icon": "assets/item/ores/emerald_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Emerald Ingot",
@@ -5966,7 +5966,7 @@
       "icon": "assets/item/ores/emerald_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Emerald Powder",
@@ -5974,7 +5974,7 @@
       "icon": "assets/item/ores/emerald_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Emerald Ore",
@@ -5982,7 +5982,7 @@
       "icon": "assets/item/ores/emerald_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Emerald Shard",
@@ -5990,7 +5990,7 @@
       "icon": "assets/item/ores/emerald_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Emerald Sludge",
@@ -5998,7 +5998,7 @@
       "icon": "assets/item/ores/emerald_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Obsidian Crystal",
@@ -6006,7 +6006,7 @@
       "icon": "assets/item/ores/obsidian_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Obsidian Ingot",
@@ -6014,7 +6014,7 @@
       "icon": "assets/item/ores/obsidian_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Obsidian Ingot",
@@ -6022,7 +6022,7 @@
       "icon": "assets/item/ores/obsidian_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Concentrated Amethyst",
@@ -6030,7 +6030,7 @@
       "icon": "assets/item/ores/amethyst_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Amethyst",
@@ -6038,7 +6038,7 @@
       "icon": "assets/item/ores/amethyst_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Amethyst",
@@ -6046,7 +6046,7 @@
       "icon": "assets/item/ores/amethyst_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Amethyst",
@@ -6054,7 +6054,7 @@
       "icon": "assets/item/ores/amethyst_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Amethyst Crystal",
@@ -6062,7 +6062,7 @@
       "icon": "assets/item/ores/amethyst_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Amethyst Dust",
@@ -6070,7 +6070,7 @@
       "icon": "assets/item/ores/amethyst_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Amethyst Dust",
@@ -6078,7 +6078,7 @@
       "icon": "assets/item/ores/amethyst_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Amethyst Dust",
@@ -6086,7 +6086,7 @@
       "icon": "assets/item/ores/amethyst_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Amethyst Ingot",
@@ -6094,7 +6094,7 @@
       "icon": "assets/item/ores/amethyst_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Amethyst Ingot",
@@ -6102,7 +6102,7 @@
       "icon": "assets/item/ores/amethyst_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Amethyst Powder",
@@ -6110,7 +6110,7 @@
       "icon": "assets/item/ores/amethyst_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Amethyst Ore",
@@ -6118,7 +6118,7 @@
       "icon": "assets/item/ores/amethyst_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Amethyst Shard",
@@ -6126,7 +6126,7 @@
       "icon": "assets/item/ores/amethyst_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Amethyst Sludge",
@@ -6134,7 +6134,7 @@
       "icon": "assets/item/ores/amethyst_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Quartz",
@@ -6142,7 +6142,7 @@
       "icon": "assets/item/ores/quartz_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Quartz",
@@ -6150,7 +6150,7 @@
       "icon": "assets/item/ores/quartz_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Quartz",
@@ -6158,7 +6158,7 @@
       "icon": "assets/item/ores/quartz_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Quartz",
@@ -6166,7 +6166,7 @@
       "icon": "assets/item/ores/quartz_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Quartz Crystal",
@@ -6174,7 +6174,7 @@
       "icon": "assets/item/ores/quartz_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Quartz Dust",
@@ -6182,7 +6182,7 @@
       "icon": "assets/item/ores/quartz_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Quartz Dust",
@@ -6190,7 +6190,7 @@
       "icon": "assets/item/ores/quartz_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Quartz Dust",
@@ -6198,7 +6198,7 @@
       "icon": "assets/item/ores/quartz_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Quartz Ingot",
@@ -6206,7 +6206,7 @@
       "icon": "assets/item/ores/quartz_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Quartz Ingot",
@@ -6214,7 +6214,7 @@
       "icon": "assets/item/ores/quartz_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Quartz Powder",
@@ -6222,7 +6222,7 @@
       "icon": "assets/item/ores/quartz_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Quartz Ore",
@@ -6230,7 +6230,7 @@
       "icon": "assets/item/ores/quartz_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Quartz Shard",
@@ -6238,7 +6238,7 @@
       "icon": "assets/item/ores/quartz_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Quartz Sludge",
@@ -6246,7 +6246,7 @@
       "icon": "assets/item/ores/quartz_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Concentrated Redstone",
@@ -6254,7 +6254,7 @@
       "icon": "assets/item/ores/redstone_concentrated.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,concentrated"
+      "tags": "concentrated"
     },
     {
       "name": "Crushed Redstone",
@@ -6262,7 +6262,7 @@
       "icon": "assets/item/ores/redstone_crushed.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed"
+      "tags": "crushed"
     },
     {
       "name": "Purified Crushed Redstone",
@@ -6270,7 +6270,7 @@
       "icon": "assets/item/ores/redstone_crushed_purified.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_purified"
+      "tags": "crushed_purified"
     },
     {
       "name": "Refined Crushed Redstone",
@@ -6278,7 +6278,7 @@
       "icon": "assets/item/ores/redstone_crushed_refined.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crushed_refined"
+      "tags": "crushed_refined"
     },
     {
       "name": "Redstone Crystal",
@@ -6286,7 +6286,7 @@
       "icon": "assets/item/ores/redstone_crystal.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,crystal"
+      "tags": "crystal"
     },
     {
       "name": "Redstone Dust",
@@ -6294,7 +6294,7 @@
       "icon": "assets/item/ores/redstone_dust.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust"
+      "tags": "dust"
     },
     {
       "name": "Impure Redstone Dust",
@@ -6302,7 +6302,7 @@
       "icon": "assets/item/ores/redstone_dust_impure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_impure"
+      "tags": "dust_impure"
     },
     {
       "name": "Pure Redstone Dust",
@@ -6310,7 +6310,7 @@
       "icon": "assets/item/ores/redstone_dust_pure.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,dust_pure"
+      "tags": "dust_pure"
     },
     {
       "name": "Redstone Ingot",
@@ -6318,7 +6318,7 @@
       "icon": "assets/item/ores/redstone_ingot.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot"
+      "tags": "ingot"
     },
     {
       "name": "Double Redstone Ingot",
@@ -6326,7 +6326,7 @@
       "icon": "assets/item/ores/redstone_ingot_double.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,ingot_double"
+      "tags": "ingot_double"
     },
     {
       "name": "Redstone Powder",
@@ -6334,7 +6334,7 @@
       "icon": "assets/item/ores/redstone_powder.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,powder"
+      "tags": "powder"
     },
     {
       "name": "Raw Redstone Ore",
@@ -6342,7 +6342,7 @@
       "icon": "assets/item/ores/redstone_raw_ore.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,raw_ore"
+      "tags": "raw_ore"
     },
     {
       "name": "Redstone Shard",
@@ -6350,7 +6350,7 @@
       "icon": "assets/item/ores/redstone_shard.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,shard"
+      "tags": "shard"
     },
     {
       "name": "Redstone Sludge",
@@ -6358,7 +6358,7 @@
       "icon": "assets/item/ores/redstone_sludge.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "ore,sludge"
+      "tags": "sludge"
     },
     {
       "name": "Aluminum Ore",
