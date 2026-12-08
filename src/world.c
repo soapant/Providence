@@ -470,6 +470,81 @@ int BlockAtRel(const Chunk *nb[3][3], int rx, int iy, int rz) {
   return c->blocks[lx][iy][lz];
 }
 
+static BlockState *MeshNeighborState(const Chunk *nb[3][3], int rx, int iy,
+                                     int rz) {
+  if (iy < 0 || iy >= WORLD_HEIGHT)
+    return NULL;
+  int cx = rx < 0 ? 0 : (rx >= CHUNK_SIZE ? 2 : 1);
+  int cz = rz < 0 ? 0 : (rz >= CHUNK_SIZE ? 2 : 1);
+  const Chunk *c = nb[cx][cz];
+  if (c == NULL || c->states == NULL)
+    return NULL;
+  int lx = rx < 0 ? CHUNK_SIZE - 1 : (rx >= CHUNK_SIZE ? 0 : rx);
+  int lz = rz < 0 ? CHUNK_SIZE - 1 : (rz >= CHUNK_SIZE ? 0 : rz);
+  return (BlockState *)c->states[BlockStateIndex(lx, iy, lz)];
+}
+
+static bool MeshStateCtrl(BlockState *st, int *outX, int *outY, int *outZ) {
+  if (st == NULL)
+    return false;
+  int32_t vx = BlockState_GetInt(st, BLOCK_CTRL_X_KEY, INT32_MIN);
+  int32_t vy = BlockState_GetInt(st, BLOCK_CTRL_Y_KEY, INT32_MIN);
+  int32_t vz = BlockState_GetInt(st, BLOCK_CTRL_Z_KEY, INT32_MIN);
+  if (vx == INT32_MIN || vy == INT32_MIN || vz == INT32_MIN)
+    return false;
+  *outX = vx;
+  *outY = vy;
+  *outZ = vz;
+  return true;
+}
+
+static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
+                           int gy, int gz, BlockState *bst, int busFacing,
+                           int *outFacing) {
+  static const int dirs[6][3] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0},
+                                 {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+  *outFacing = busFacing;
+  int ccx, ccy, ccz;
+  if (MeshStateCtrl(bst, &ccx, &ccy, &ccz)) {
+    for (int pass = 0; pass < 2; pass++) {
+      for (int d = 0; d < 6; d++) {
+        int nx = x + dirs[d][0];
+        int ny = iy + dirs[d][1];
+        int nz = z + dirs[d][2];
+        BlockId nid = (BlockId)BlockAtRel(nb, nx, ny, nz);
+        if (nid == BLOCK_AIR)
+          continue;
+        BlockType *nbt = Block_GetType(nid);
+        if (nbt == NULL || nbt->busKind != BUS_NONE)
+          continue;
+        BlockState *nst = MeshNeighborState(nb, nx, ny, nz);
+        if (pass == 0) {
+          int ncx = 0, ncy = 0, ncz = 0;
+          if (!MeshStateCtrl(nst, &ncx, &ncy, &ncz))
+            continue;
+          if (ncx != ccx || ncy != ccy || ncz != ccz)
+            continue;
+        } else {
+          if (gx + dirs[d][0] != ccx || gy + dirs[d][1] != ccy ||
+              gz + dirs[d][2] != ccz)
+            continue;
+        }
+        if (nst != NULL)
+          *outFacing = BlockFacing_Normalize(
+              BlockState_GetInt(nst, BLOCK_FACING_KEY, 0));
+        return nid;
+      }
+    }
+  }
+  static BlockId oakId = BLOCK_AIR;
+  static bool oakTried = false;
+  if (!oakTried) {
+    oakId = Block_FromName("Oak Log");
+    oakTried = true;
+  }
+  return oakId;
+}
+
 static bool SolidAt(const Chunk *nb[3][3], int rx, int iy, int rz) {
   BlockId id = (BlockId)BlockAtRel(nb, rx, iy, rz);
   return id != BLOCK_AIR && Block_GetShape(id) == BLOCK_SHAPE_CUBE;
@@ -611,8 +686,9 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         }
 
         int facing = 0;
+        BlockState *bst = NULL;
         if (chunk->states != NULL) {
-          BlockState *bst = chunk->states[BlockStateIndex(x, iy, z)];
+          bst = chunk->states[BlockStateIndex(x, iy, z)];
           if (bst != NULL)
             facing = BlockState_GetInt(bst, BLOCK_FACING_KEY, 0);
         }
@@ -623,13 +699,48 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         int tfFront = BlockFacing_TextureFace((BlockFacing)facing, 4);
         int tfBack = BlockFacing_TextureFace((BlockFacing)facing, 5);
 
+        FaceUV uvTop = Block_GetFaceUV(blockId, 0);
+        FaceUV uvBottom = Block_GetFaceUV(blockId, 1);
+        FaceUV uvLeft = Block_GetFaceUV(blockId, tfLeft);
+        FaceUV uvRight = Block_GetFaceUV(blockId, tfRight);
+        FaceUV uvFront = Block_GetFaceUV(blockId, tfFront);
+        FaceUV uvBack = Block_GetFaceUV(blockId, tfBack);
+        {
+          BlockType *bt = Block_GetType(blockId);
+          if (bt != NULL && bt->busKind != BUS_NONE) {
+            int skinFacing = facing;
+            BlockId skinId = MeshBusSkin(nb, x, iy, z, gx, y, gz, bst, facing,
+                                         &skinFacing);
+            if (skinId != BLOCK_AIR) {
+              int sTfLeft = BlockFacing_TextureFace(
+                  (BlockFacing)BlockFacing_Normalize(skinFacing), 2);
+              int sTfRight = BlockFacing_TextureFace(
+                  (BlockFacing)BlockFacing_Normalize(skinFacing), 3);
+              int sTfFront = BlockFacing_TextureFace(
+                  (BlockFacing)BlockFacing_Normalize(skinFacing), 4);
+              int sTfBack = BlockFacing_TextureFace(
+                  (BlockFacing)BlockFacing_Normalize(skinFacing), 5);
+              uvTop = Block_GetFaceUV(skinId, 0);
+              uvBottom = Block_GetFaceUV(skinId, 1);
+              if (tfRight != 3)
+                uvRight = Block_GetFaceUV(skinId, sTfRight);
+              if (tfLeft != 3)
+                uvLeft = Block_GetFaceUV(skinId, sTfLeft);
+              if (tfFront != 3)
+                uvFront = Block_GetFaceUV(skinId, sTfFront);
+              if (tfBack != 3)
+                uvBack = Block_GetFaceUV(skinId, sTfBack);
+            }
+          }
+        }
+
         if (faceTop) {
           PushFace(vertices, normals, texcoords, colors, &vertCount,
                    (Vector3){fx, fy + 1.0f, fz + 1.0f},
                    (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
                    (Vector3){fx + 1.0f, fy + 1.0f, fz},
                    (Vector3){fx, fy + 1.0f, fz}, (Vector3){0, 1, 0},
-                   Block_GetFaceUV(blockId, 0), AO_XZ(nb, x, iy + 1, z, -1, +1),
+                   uvTop, AO_XZ(nb, x, iy + 1, z, -1, +1),
                    AO_XZ(nb, x, iy + 1, z, +1, +1),
                    AO_XZ(nb, x, iy + 1, z, +1, -1),
                    AO_XZ(nb, x, iy + 1, z, -1, -1), 1.0f, tint);
@@ -639,7 +750,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
                    (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy, fz},
                    (Vector3){fx + 1.0f, fy, fz + 1.0f},
                    (Vector3){fx, fy, fz + 1.0f}, (Vector3){0, -1, 0},
-                   Block_GetFaceUV(blockId, 1), AO_XZ(nb, x, iy - 1, z, -1, -1),
+                   uvBottom, AO_XZ(nb, x, iy - 1, z, -1, -1),
                    AO_XZ(nb, x, iy - 1, z, +1, -1),
                    AO_XZ(nb, x, iy - 1, z, +1, +1),
                    AO_XZ(nb, x, iy - 1, z, -1, +1), 0.5f, tint);
@@ -649,7 +760,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               vertices, normals, texcoords, colors, &vertCount,
               (Vector3){fx, fy, fz}, (Vector3){fx, fy, fz + 1.0f},
               (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz},
-              (Vector3){-1, 0, 0}, Block_GetFaceUV(blockId, tfLeft),
+              (Vector3){-1, 0, 0}, uvLeft,
               AO_YZ(nb, x - 1, iy, z, -1, -1), AO_YZ(nb, x - 1, iy, z, -1, +1),
               AO_YZ(nb, x - 1, iy, z, +1, +1), AO_YZ(nb, x - 1, iy, z, +1, -1),
               0.72f, tint);
@@ -660,7 +771,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz},
               (Vector3){fx + 1.0f, fy + 1.0f, fz},
               (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){1, 0, 0},
-              Block_GetFaceUV(blockId, tfRight),
+              uvRight,
               AO_YZ(nb, x + 1, iy, z, -1, +1), AO_YZ(nb, x + 1, iy, z, -1, -1),
               AO_YZ(nb, x + 1, iy, z, +1, -1), AO_YZ(nb, x + 1, iy, z, +1, +1),
               0.72f, tint);
@@ -671,7 +782,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz + 1.0f},
               (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
               (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){0, 0, 1},
-              Block_GetFaceUV(blockId, tfFront),
+              uvFront,
               AO_XY(nb, x, iy, z + 1, -1, -1), AO_XY(nb, x, iy, z + 1, +1, -1),
               AO_XY(nb, x, iy, z + 1, +1, +1), AO_XY(nb, x, iy, z + 1, -1, +1),
               0.88f, tint);
@@ -681,7 +792,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               vertices, normals, texcoords, colors, &vertCount,
               (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx, fy, fz},
               (Vector3){fx, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz},
-              (Vector3){0, 0, -1}, Block_GetFaceUV(blockId, tfBack),
+              (Vector3){0, 0, -1}, uvBack,
               AO_XY(nb, x, iy, z - 1, +1, -1), AO_XY(nb, x, iy, z - 1, -1, -1),
               AO_XY(nb, x, iy, z - 1, -1, +1), AO_XY(nb, x, iy, z - 1, +1, +1),
               0.88f, tint);

@@ -60,6 +60,8 @@ bool World_SetBlockController(struct World *world, int x, int y, int z, int cx, 
   ok = BlockState_SetInt(st, BLOCK_CTRL_Y_KEY, (int32_t)cy) && ok;
   ok = BlockState_SetInt(st, BLOCK_CTRL_Z_KEY, (int32_t)cz) && ok;
   ok = BlockState_SetInt(st, BLOCK_CTRL_ID_KEY, (int32_t)ctrlBid) && ok;
+  if (ok)
+    World_MarkDirty(world, x, y, z);
   return ok;
 }
 
@@ -71,6 +73,8 @@ bool World_ClearBlockController(struct World *world, int x, int y, int z) {
   ok = BlockState_Clear(st, BLOCK_CTRL_Y_KEY) && ok;
   ok = BlockState_Clear(st, BLOCK_CTRL_Z_KEY) && ok;
   ok = BlockState_Clear(st, BLOCK_CTRL_ID_KEY) && ok;
+  if (ok)
+    World_MarkDirty(world, x, y, z);
   return ok;
 }
 
