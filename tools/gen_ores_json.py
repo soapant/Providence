@@ -120,7 +120,7 @@ def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="c
                 icon_name = f"{color}_{form_key}.png" if name_style == "color_form" else base_file.replace("_base", f"_{color}")
                 icon_abs = os.path.join(ores_dir_abs, icon_name)
                 icon = os.path.relpath(icon_abs, project_root).replace("\\", "/")
-                tags = f"{tag_prefix},{form_key}"
+                tags = f"{form_key}"
                 items.append({
                     "name": display,
                     "displayName": display,
