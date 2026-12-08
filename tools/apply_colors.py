@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import csv
+import hashlib
 import json
 import os
 import struct
@@ -210,6 +211,8 @@ def main():
     ap.add_argument('--prefix', default='', help='Prefix added before generated name part (e.g. --prefix molten_)')
     ap.add_argument('--drop-stem', action='store_true', help='When base is in stem, output <prefix><name><ext> instead of <prefix><stem-with-base-replaced><ext>')
     ap.add_argument('--name-prefix', action='store_true', help='Output <prefix><name>_<stem-without-base><ext> instead of <prefix><stem-with-base-replaced><ext>')
+    ap.add_argument('--variant-group', action='store_true', help='Treat all input PNGs as numbered variants of one form; deterministically pick one variant per color (by name hash) and output <prefix><name><name-suffix><ext>')
+    ap.add_argument('--name-suffix', default='', help='Suffix appended after the color name in variant-group output (e.g. _ore)')
     args = ap.parse_args()
 
     if not args.pngs:
@@ -227,6 +230,41 @@ def main():
             cache = {}
 
     cache_dirty = False
+    if args.variant_group:
+        variants = []
+        for png in sorted(args.pngs):
+            st = os.stat(png)
+            w, h, rgba = read_png_rgba(png)
+            variants.append((png, [int(st.st_mtime), int(st.st_size)], w, h, rgba))
+        out_dir = args.out_dir or (os.path.dirname(sorted(args.pngs)[0]) or '.')
+        os.makedirs(out_dir, exist_ok=True)
+        for name, hexcol, rgb in colors:
+            idx = int.from_bytes(hashlib.sha256(name.encode('utf-8')).digest()[:8], 'big') % len(variants)
+            _, base_sig, w, h, rgba = variants[idx]
+            out_name = f'{args.prefix}{name}{args.name_suffix}.png'
+            out_path = os.path.join(out_dir, out_name)
+            cache_key = os.path.normcase(os.path.abspath(out_path))
+            entry = cache.get(cache_key)
+            up_to_date = (
+                entry is not None
+                and entry.get('hex') == hexcol
+                and entry.get('base_sig') == base_sig
+                and os.path.exists(out_path)
+            )
+            if up_to_date and not args.force:
+                continue
+            if os.path.exists(out_path) and not args.override and not args.force:
+                continue
+            write_png_rgba(out_path, w, h, apply_color(rgba, rgb))
+            cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig}
+            cache_dirty = True
+            print(out_path)
+        if cache_dirty:
+            tmp = cache_path + '.tmp'
+            with open(tmp, 'w', encoding='utf-8') as f:
+                json.dump(cache, f, indent=2, sort_keys=True)
+            os.replace(tmp, cache_path)
+        return
     for png in args.pngs:
         png_dir = os.path.dirname(png) or '.'
         out_dir = args.out_dir or png_dir

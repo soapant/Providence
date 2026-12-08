@@ -47,6 +47,8 @@ typedef struct {
   bool override;
   bool drop_stem;
   bool name_prefix;
+  bool variant_group;
+  const char *name_suffix;
 } GenTextureStep;
 
 static bool gen_force_clean_dir(const char *dir) {
@@ -96,13 +98,16 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   if (step->prefix && step->prefix[0]) nob_cmd_append(&cmd, "--prefix", step->prefix);
   if (step->drop_stem) nob_cmd_append(&cmd, "--drop-stem");
   if (step->name_prefix) nob_cmd_append(&cmd, "--name-prefix");
+  if (step->variant_group) nob_cmd_append(&cmd, "--variant-group");
+  if (step->name_suffix && step->name_suffix[0])
+    nob_cmd_append(&cmd, "--name-suffix", step->name_suffix);
   if (!nob_cmd_run(&cmd)) return false;
   return true;
 }
 
 static bool gen_textures(bool force) {
   if (force) {
-    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc"};
+    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc", "assets/block/ores"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
       if (!gen_force_clean_dir(dirs[i])) return false;
     }
@@ -125,6 +130,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "", .csv = "core/fluid_data.csv", .override = true, .drop_stem = true},
       {.dir = "assets/fluid", .name = "fluid_base.png", .prefix = "molten_", .csv = "core/material_data.csv", .override = true, .drop_stem = true},
       {.dir = "assets/item/cables", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = true},
+      {.dir = "assets/block/ores", .suffix = "_base.png", .prefix = "", .csv = "core/material_data.csv", .override = true, .drop_stem = false, .name_prefix = false, .variant_group = true, .name_suffix = "_ore"},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;
