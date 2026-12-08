@@ -237,6 +237,20 @@ def main():
                     entries.append(e)
             except Exception:
                 entries = []
+        for color in colors:
+            if color not in ore_flags:
+                continue
+            tex_abs = os.path.join(args.block_ores_dir, f"{color}_block.png")
+            if not os.path.exists(tex_abs):
+                continue
+            tex = os.path.relpath(tex_abs, project_root).replace("\\", "/")
+            disp = color_display(color)
+            generated.append({
+                "name": f"{disp} Block",
+                "tex": tex,
+                "solid": True,
+                "hardness": 3.0,
+            })
         entries.extend(generated)
         os.makedirs(os.path.dirname(args.blocks_out) or ".", exist_ok=True)
         tmp = args.blocks_out + ".tmp"
@@ -246,7 +260,7 @@ def main():
         os.replace(tmp, args.blocks_out)
         print(args.blocks_out)
 
-    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks" if args.gen_blocks else "") + "|noore1"
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks2" if args.gen_blocks else "") + "|noore1"
 
     if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
         try:
@@ -276,6 +290,22 @@ def main():
                 "maxStack": 64,
                 "type": "block",
                 "block": f"{disp} Ore",
+            })
+        for color in colors:
+            if color not in ore_flags:
+                continue
+            tex_abs = os.path.join(args.block_ores_dir, f"{color}_block.png")
+            if not os.path.exists(tex_abs):
+                continue
+            tex = os.path.relpath(tex_abs, project_root).replace("\\", "/")
+            disp = color_display(color)
+            items.append({
+                "name": f"{disp} Block",
+                "displayName": f"{disp} Block",
+                "icon": tex,
+                "maxStack": 64,
+                "type": "block",
+                "block": f"{disp} Block",
             })
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     tmp = args.out + ".tmp"

@@ -1,4 +1,11 @@
 {
+  "/home/win/Programming/Projects/Providence/assets/block/ores/aluminum_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#b7d4ea"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/aluminum_bronze_ore.png": {
     "base_sig": [
       1796689694,
@@ -20,6 +27,13 @@
     ],
     "hex": "#7f8285"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/amethyst_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#9b72cf"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/amethyst_ore.png": {
     "base_sig": [
       1796689694,
@@ -33,6 +47,13 @@
       515
     ],
     "hex": "#e0d0c6"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/antimony_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#d0d3d7"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/antimony_ore.png": {
     "base_sig": [
@@ -62,6 +83,13 @@
     ],
     "hex": "#bebdba"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/beryllium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#cccfd3"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/beryllium_copper_ore.png": {
     "base_sig": [
       1796689663,
@@ -75,6 +103,13 @@
       515
     ],
     "hex": "#cccfd3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/bismuth_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#d1ccd0"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/bismuth_ore.png": {
     "base_sig": [
@@ -125,6 +160,13 @@
     ],
     "hex": "#c7cacd"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/carbon_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#4a4f55"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/carbon_ore.png": {
     "base_sig": [
       1796689694,
@@ -153,6 +195,13 @@
     ],
     "hex": "#d7d5cf"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/chromium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#bdc0c3"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/chromium_ore.png": {
     "base_sig": [
       1796689694,
@@ -160,12 +209,26 @@
     ],
     "hex": "#bdc0c3"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/coal_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#383a3d"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/coal_ore.png": {
     "base_sig": [
       1796689663,
       457
     ],
     "hex": "#383a3d"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/cobalt_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#92a8b1"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/cobalt_ore.png": {
     "base_sig": [
@@ -187,6 +250,13 @@
       515
     ],
     "hex": "#cfcfcf"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/copper_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#cdbcb5"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/copper_ore.png": {
     "base_sig": [
@@ -222,6 +292,13 @@
       457
     ],
     "hex": "#becadb"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/diamond_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#9ce6f0"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/diamond_ore.png": {
     "base_sig": [
@@ -272,6 +349,13 @@
     ],
     "hex": "#edeae2"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/emerald_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#4ec970"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/emerald_ore.png": {
     "base_sig": [
       1796689702,
@@ -321,6 +405,13 @@
     ],
     "hex": "#bfc7cf"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/gold_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#e6e4db"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/gold_ore.png": {
     "base_sig": [
       1796689663,
@@ -363,12 +454,26 @@
     ],
     "hex": "#c4c2b7"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/iridium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#dae0e9"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/iridium_ore.png": {
     "base_sig": [
       1796689694,
       565
     ],
     "hex": "#dae0e9"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/iron_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#c8c8cc"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/iron_ore.png": {
     "base_sig": [
@@ -391,6 +496,13 @@
     ],
     "hex": "#c5c4c0"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/lapis_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#3b5998"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/lapis_ore.png": {
     "base_sig": [
       1796689694,
@@ -405,12 +517,26 @@
     ],
     "hex": "#aeaeae"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/lead_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#7f8ea3"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/lead_ore.png": {
     "base_sig": [
       1796689702,
       515
     ],
     "hex": "#7f8ea3"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/lithium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#d9dcde"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/lithium_ore.png": {
     "base_sig": [
@@ -468,6 +594,13 @@
     ],
     "hex": "#8db8ad"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/molybdenum_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#adb2b6"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/molybdenum_ore.png": {
     "base_sig": [
       1796689663,
@@ -510,6 +643,13 @@
     ],
     "hex": "#8e7054"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/nickel_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#97b0c5"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/nickel_ore.png": {
     "base_sig": [
       1796689694,
@@ -523,6 +663,13 @@
       565
     ],
     "hex": "#c1cbe2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/niobium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#a4a7aa"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/niobium_ore.png": {
     "base_sig": [
@@ -559,12 +706,26 @@
     ],
     "hex": "#c99e67"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/osmium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#c2c3c8"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/osmium_ore.png": {
     "base_sig": [
       1796689694,
       565
     ],
     "hex": "#c2c3c8"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/palladium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#657278"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/palladium_ore.png": {
     "base_sig": [
@@ -593,6 +754,13 @@
       565
     ],
     "hex": "#af9b8a"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/platinum_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#c7c9d6"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/platinum_ore.png": {
     "base_sig": [
@@ -636,6 +804,13 @@
     ],
     "hex": "#9ea3a8"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/quartz_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#ece8e1"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/quartz_ore.png": {
     "base_sig": [
       1796689663,
@@ -649,6 +824,13 @@
       565
     ],
     "hex": "#dfccc2"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/redstone_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#c93b2b"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/redstone_ore.png": {
     "base_sig": [
@@ -727,6 +909,13 @@
     ],
     "hex": "#c7c7c7"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/silver_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#d2bdba"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/silver_ore.png": {
     "base_sig": [
       1796689663,
@@ -783,6 +972,13 @@
     ],
     "hex": "#ebe8d9"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/tantalum_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#a7aaac"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/tantalum_ore.png": {
     "base_sig": [
       1796689663,
@@ -818,6 +1014,13 @@
     ],
     "hex": "#8f969d"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/thorium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#c8cbcf"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/thorium_ore.png": {
     "base_sig": [
       1796689694,
@@ -832,12 +1035,26 @@
     ],
     "hex": "#b2b6b8"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/tin_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#bba6a7"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/tin_ore.png": {
     "base_sig": [
       1796689663,
       457
     ],
     "hex": "#bba6a7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/titanium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#d5dcf1"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/titanium_nitride_ore.png": {
     "base_sig": [
@@ -853,6 +1070,13 @@
     ],
     "hex": "#d5dcf1"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/tungsten_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#8f9aa3"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/tungsten_carbide_ore.png": {
     "base_sig": [
       1796689663,
@@ -867,12 +1091,26 @@
     ],
     "hex": "#8f9aa3"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/uranium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#afd0b7"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/uranium_ore.png": {
     "base_sig": [
       1796689663,
       457
     ],
     "hex": "#afd0b7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/vanadium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#a8adb2"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/vanadium_ore.png": {
     "base_sig": [
@@ -916,12 +1154,26 @@
     ],
     "hex": "#a19e99"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/zinc_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#acb2cd"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/zinc_ore.png": {
     "base_sig": [
       1796689694,
       565
     ],
     "hex": "#acb2cd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/zirconium_block.png": {
+    "base_sig": [
+      1796696613,
+      402
+    ],
+    "hex": "#a7a9ab"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/zirconium_ore.png": {
     "base_sig": [

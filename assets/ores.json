@@ -6647,6 +6647,294 @@
       "maxStack": 64,
       "type": "block",
       "block": "Redstone Ore"
+    },
+    {
+      "name": "Aluminum Block",
+      "displayName": "Aluminum Block",
+      "icon": "assets/block/ores/aluminum_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Aluminum Block"
+    },
+    {
+      "name": "Antimony Block",
+      "displayName": "Antimony Block",
+      "icon": "assets/block/ores/antimony_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Antimony Block"
+    },
+    {
+      "name": "Beryllium Block",
+      "displayName": "Beryllium Block",
+      "icon": "assets/block/ores/beryllium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Beryllium Block"
+    },
+    {
+      "name": "Bismuth Block",
+      "displayName": "Bismuth Block",
+      "icon": "assets/block/ores/bismuth_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Bismuth Block"
+    },
+    {
+      "name": "Carbon Block",
+      "displayName": "Carbon Block",
+      "icon": "assets/block/ores/carbon_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Carbon Block"
+    },
+    {
+      "name": "Chromium Block",
+      "displayName": "Chromium Block",
+      "icon": "assets/block/ores/chromium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Chromium Block"
+    },
+    {
+      "name": "Cobalt Block",
+      "displayName": "Cobalt Block",
+      "icon": "assets/block/ores/cobalt_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Cobalt Block"
+    },
+    {
+      "name": "Copper Block",
+      "displayName": "Copper Block",
+      "icon": "assets/block/ores/copper_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Copper Block"
+    },
+    {
+      "name": "Gold Block",
+      "displayName": "Gold Block",
+      "icon": "assets/block/ores/gold_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Gold Block"
+    },
+    {
+      "name": "Iridium Block",
+      "displayName": "Iridium Block",
+      "icon": "assets/block/ores/iridium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Iridium Block"
+    },
+    {
+      "name": "Lead Block",
+      "displayName": "Lead Block",
+      "icon": "assets/block/ores/lead_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Lead Block"
+    },
+    {
+      "name": "Lithium Block",
+      "displayName": "Lithium Block",
+      "icon": "assets/block/ores/lithium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Lithium Block"
+    },
+    {
+      "name": "Molybdenum Block",
+      "displayName": "Molybdenum Block",
+      "icon": "assets/block/ores/molybdenum_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Molybdenum Block"
+    },
+    {
+      "name": "Nickel Block",
+      "displayName": "Nickel Block",
+      "icon": "assets/block/ores/nickel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Nickel Block"
+    },
+    {
+      "name": "Niobium Block",
+      "displayName": "Niobium Block",
+      "icon": "assets/block/ores/niobium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Niobium Block"
+    },
+    {
+      "name": "Osmium Block",
+      "displayName": "Osmium Block",
+      "icon": "assets/block/ores/osmium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Osmium Block"
+    },
+    {
+      "name": "Palladium Block",
+      "displayName": "Palladium Block",
+      "icon": "assets/block/ores/palladium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Palladium Block"
+    },
+    {
+      "name": "Platinum Block",
+      "displayName": "Platinum Block",
+      "icon": "assets/block/ores/platinum_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Platinum Block"
+    },
+    {
+      "name": "Silver Block",
+      "displayName": "Silver Block",
+      "icon": "assets/block/ores/silver_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Silver Block"
+    },
+    {
+      "name": "Tantalum Block",
+      "displayName": "Tantalum Block",
+      "icon": "assets/block/ores/tantalum_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Tantalum Block"
+    },
+    {
+      "name": "Thorium Block",
+      "displayName": "Thorium Block",
+      "icon": "assets/block/ores/thorium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Thorium Block"
+    },
+    {
+      "name": "Tin Block",
+      "displayName": "Tin Block",
+      "icon": "assets/block/ores/tin_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Tin Block"
+    },
+    {
+      "name": "Titanium Block",
+      "displayName": "Titanium Block",
+      "icon": "assets/block/ores/titanium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Titanium Block"
+    },
+    {
+      "name": "Tungsten Block",
+      "displayName": "Tungsten Block",
+      "icon": "assets/block/ores/tungsten_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Tungsten Block"
+    },
+    {
+      "name": "Uranium Block",
+      "displayName": "Uranium Block",
+      "icon": "assets/block/ores/uranium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Uranium Block"
+    },
+    {
+      "name": "Vanadium Block",
+      "displayName": "Vanadium Block",
+      "icon": "assets/block/ores/vanadium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Vanadium Block"
+    },
+    {
+      "name": "Zinc Block",
+      "displayName": "Zinc Block",
+      "icon": "assets/block/ores/zinc_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Zinc Block"
+    },
+    {
+      "name": "Zirconium Block",
+      "displayName": "Zirconium Block",
+      "icon": "assets/block/ores/zirconium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Zirconium Block"
+    },
+    {
+      "name": "Iron Block",
+      "displayName": "Iron Block",
+      "icon": "assets/block/ores/iron_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Iron Block"
+    },
+    {
+      "name": "Coal Block",
+      "displayName": "Coal Block",
+      "icon": "assets/block/ores/coal_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Coal Block"
+    },
+    {
+      "name": "Diamond Block",
+      "displayName": "Diamond Block",
+      "icon": "assets/block/ores/diamond_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Diamond Block"
+    },
+    {
+      "name": "Lapis Block",
+      "displayName": "Lapis Block",
+      "icon": "assets/block/ores/lapis_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Lapis Block"
+    },
+    {
+      "name": "Emerald Block",
+      "displayName": "Emerald Block",
+      "icon": "assets/block/ores/emerald_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Emerald Block"
+    },
+    {
+      "name": "Amethyst Block",
+      "displayName": "Amethyst Block",
+      "icon": "assets/block/ores/amethyst_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Amethyst Block"
+    },
+    {
+      "name": "Quartz Block",
+      "displayName": "Quartz Block",
+      "icon": "assets/block/ores/quartz_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Quartz Block"
+    },
+    {
+      "name": "Redstone Block",
+      "displayName": "Redstone Block",
+      "icon": "assets/block/ores/redstone_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Redstone Block"
     }
   ]
 }
