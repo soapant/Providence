@@ -19,6 +19,7 @@
 typedef struct World World;
 struct BlockState;
 struct EditIndex;
+struct Multiblock;
 typedef bool (*WorldSaveSectionWriteFn)(World *world, uint32_t *type, uint32_t *len, unsigned char **data, void *ud);
 typedef bool (*WorldSaveSectionReadFn)(World *world, const unsigned char *data, uint32_t len, void *ud);
 bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write, WorldSaveSectionReadFn read, void *ud);
@@ -170,6 +171,16 @@ typedef struct EnergyNetwork {
   EnergyNode *nodes;
 } EnergyNetwork;
 
+#define MULTIBLOCK_CACHE_SIZE 256
+typedef struct MultiblockCacheEntry {
+  int x, y, z;
+  const struct Multiblock *pattern;
+  uint64_t hash;
+  int8_t status;
+  int8_t rot;
+  bool valid;
+} MultiblockCacheEntry;
+
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
 
@@ -226,6 +237,7 @@ typedef struct World {
   int saveAuxCount;
   EnergyNetwork *energyNetworks;
   uint64_t seed;
+  MultiblockCacheEntry mbCache[MULTIBLOCK_CACHE_SIZE];
 } World;
 
 void World_Init(World *world, uint64_t seed);

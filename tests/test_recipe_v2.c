@@ -36,6 +36,19 @@ static const char *RECIPES_JSON =
     "{\"fluid\":\"lava\",\"amount\":250}],\"time\":5}"
     "]}";
 
+static const char *INDEX_JSON =
+    "{\"recipes\":["
+    "{\"machine\":\"test_machine\","
+    "\"inputs\":[{\"tag\":[\"fuel\"],\"count\":1},{\"item\":\"Sand\",\"count\":1}],"
+    "\"outputs\":[{\"item\":\"Glass\",\"count\":1}]},"
+    "{\"machine\":\"test_machine\","
+    "\"inputs\":[{\"item\":\"Sand\",\"count\":1},{\"item\":\"Stick\",\"count\":1}],"
+    "\"outputs\":[{\"item\":\"Dirt\",\"count\":1}]},"
+    "{\"machine\":\"test_machine\","
+    "\"inputs\":[{\"tag\":[\"fuel\"],\"count\":1}],"
+    "\"outputs\":[{\"item\":\"Stone\",\"count\":1}]}"
+    "]}";
+
 static bool WriteRecipes(const char *path) {
   FILE *f = fopen(path, "wb");
   if (!f)
@@ -101,6 +114,31 @@ int main(void) {
   assert(st.slots[1].id == plank && st.slots[1].count == 3);
   assert(st.fluids[0].amount == 0);
   assert(st.fluids[1].id == lava && st.fluids[1].amount == 250);
+
+  const char *indexPath = "test_recipe_v2_index.json";
+  FILE *indexFile = fopen(indexPath, "wb");
+  assert(indexFile != NULL);
+  assert(fwrite(INDEX_JSON, 1, strlen(INDEX_JSON), indexFile) ==
+         strlen(INDEX_JSON));
+  fclose(indexFile);
+  Recipes_LoadFileAppend(indexPath);
+
+  ItemId sand = Item_FromName("Sand");
+  ItemId glass = Item_FromName("Glass");
+  ItemId dirt = Item_FromName("Dirt");
+  assert(sand != ITEM_NONE && glass != ITEM_NONE && dirt != ITEM_NONE);
+  ItemStack both[2] = {{sand, 1, 0, 0}, {stick, 1, 0, 0}};
+  const Recipe *m1 = Recipes_MatchExtended("test_machine", both, 2, NULL, 0);
+  assert(m1 != NULL);
+  assert(Recipe_Output(m1)->item == glass);
+  ItemStack fuelOnly[1] = {{stick, 1, 0, 0}};
+  const Recipe *m2 =
+      Recipes_MatchExtended("test_machine", fuelOnly, 1, NULL, 0);
+  assert(m2 != NULL);
+  assert(Recipe_Output(m2)->item == stone);
+  ItemStack wrongOnly[1] = {{stone, 1, 0, 0}};
+  assert(Recipes_MatchExtended("test_machine", wrongOnly, 1, NULL, 0) == NULL);
+  remove(indexPath);
 
   free(st.slots);
   remove(path);

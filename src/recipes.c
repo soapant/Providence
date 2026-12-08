@@ -18,30 +18,140 @@ static MachineDef *machines;
 static int machineCount;
 
 typedef struct {
+  int key;
   int *items;
   int count;
   int cap;
+  bool used;
+} RecipeKeyList;
+
+typedef struct {
+  int *items;
+  int count;
+  int cap;
+  int *wildcard;
+  int wildcardCount;
+  int wildcardCap;
+  RecipeKeyList *keyTable;
+  int keyTableMask;
+  int keyCount;
 } RecipeBucket;
 
 static RecipeBucket *machineBuckets;
+
+static void RecipeIntListPush(int **arr, int *count, int *cap, int value) {
+  if (*count == *cap) {
+    int nc = *cap == 0 ? 16 : *cap * 2;
+    int *ni = realloc(*arr, (size_t)nc * sizeof(int));
+    if (ni == NULL)
+      return;
+    *arr = ni;
+    *cap = nc;
+  }
+  (*arr)[(*count)++] = value;
+}
 
 static void RecipeBucket_Reset(RecipeBucket *b) {
   free(b->items);
   b->items = NULL;
   b->count = 0;
   b->cap = 0;
+  free(b->wildcard);
+  b->wildcard = NULL;
+  b->wildcardCount = 0;
+  b->wildcardCap = 0;
+  if (b->keyTable != NULL) {
+    int size = b->keyTableMask + 1;
+    for (int i = 0; i < size; i++)
+      free(b->keyTable[i].items);
+    free(b->keyTable);
+    b->keyTable = NULL;
+  }
+  b->keyTableMask = 0;
+  b->keyCount = 0;
 }
 
 static void RecipeBucket_Push(RecipeBucket *b, int index) {
-  if (b->count == b->cap) {
-    int nc = b->cap == 0 ? 16 : b->cap * 2;
-    int *ni = realloc(b->items, (size_t)nc * sizeof(int));
-    if (ni == NULL)
-      return;
-    b->items = ni;
-    b->cap = nc;
+  RecipeIntListPush(&b->items, &b->count, &b->cap, index);
+}
+
+static void RecipeBucket_GrowKeys(RecipeBucket *b) {
+  int newSize = b->keyTableMask == 0 ? 16 : (b->keyTableMask + 1) * 2;
+  RecipeKeyList *old = b->keyTable;
+  int oldSize = old != NULL ? b->keyTableMask + 1 : 0;
+  RecipeKeyList *nt = calloc((size_t)newSize, sizeof(RecipeKeyList));
+  if (nt == NULL)
+    return;
+  b->keyTable = nt;
+  b->keyTableMask = newSize - 1;
+  for (int i = 0; i < oldSize; i++) {
+    if (!old[i].used)
+      continue;
+    uint32_t h = (uint32_t)old[i].key * 2654435761u;
+    int idx = (int)((h ^ (h >> 16)) & (uint32_t)b->keyTableMask);
+    while (b->keyTable[idx].used)
+      idx = (idx + 1) & b->keyTableMask;
+    b->keyTable[idx] = old[i];
   }
-  b->items[b->count++] = index;
+  free(old);
+}
+
+static RecipeKeyList *RecipeBucket_KeyList(RecipeBucket *b, int key,
+                                           bool create) {
+  if (create &&
+      (b->keyTable == NULL || (b->keyCount + 1) * 2 > b->keyTableMask + 1))
+    RecipeBucket_GrowKeys(b);
+  if (b->keyTable == NULL)
+    return NULL;
+  uint32_t h = (uint32_t)key * 2654435761u;
+  int idx = (int)((h ^ (h >> 16)) & (uint32_t)b->keyTableMask);
+  while (b->keyTable[idx].used && b->keyTable[idx].key != key)
+    idx = (idx + 1) & b->keyTableMask;
+  RecipeKeyList *e = &b->keyTable[idx];
+  if (!e->used) {
+    if (!create)
+      return NULL;
+    e->used = true;
+    e->key = key;
+    e->items = NULL;
+    e->count = 0;
+    e->cap = 0;
+    b->keyCount++;
+  }
+  return e;
+}
+
+static void RecipeBucket_IndexRecipe(RecipeBucket *b, const Recipe *r,
+                                     int index) {
+  if (r->shaped) {
+    RecipeIntListPush(&b->wildcard, &b->wildcardCount, &b->wildcardCap,
+                      index);
+    return;
+  }
+  int ids[RECIPE_MAX_INPUTS];
+  int nIds = 0;
+  for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+    const Ingredient *ing = &r->inputs[j];
+    if (ing->kind != INGREDIENT_ITEM || ing->amount == 0 ||
+        ing->item == ITEM_NONE)
+      continue;
+    bool seen = false;
+    for (int k = 0; k < nIds; k++)
+      if (ids[k] == (int)ing->item)
+        seen = true;
+    if (!seen)
+      ids[nIds++] = (int)ing->item;
+  }
+  if (nIds == 0) {
+    RecipeIntListPush(&b->wildcard, &b->wildcardCount, &b->wildcardCap,
+                      index);
+    return;
+  }
+  for (int k = 0; k < nIds; k++) {
+    RecipeKeyList *list = RecipeBucket_KeyList(b, ids[k], true);
+    if (list != NULL)
+      RecipeIntListPush(&list->items, &list->count, &list->cap, index);
+  }
 }
 
 int Machine_FindIndex(const char *id) {
@@ -58,8 +168,10 @@ void Recipes_Register(Recipe recipe) {
   arrpush(recipes, recipe);
   recipeCount = (int)arrlen(recipes);
   int mi = Machine_FindIndex(recipe.machine);
-  if (mi >= 0)
+  if (mi >= 0) {
     RecipeBucket_Push(&machineBuckets[mi], index);
+    RecipeBucket_IndexRecipe(&machineBuckets[mi], &recipes[index], index);
+  }
 }
 
 int Recipes_Count(void) { return recipeCount; }
@@ -636,6 +748,12 @@ const Recipe *Recipes_Match(const char *machine, const ItemStack *inputs,
   return Recipes_MatchShapeless(machine, inputs, inputCount);
 }
 
+static int RecipeCandidateCmp(const void *a, const void *b) {
+  int ia = *(const int *)a;
+  int ib = *(const int *)b;
+  return (ia > ib) - (ia < ib);
+}
+
 const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
                                     int itemCount, const FluidStack *fluids,
                                     int fluidCount) {
@@ -643,17 +761,39 @@ const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
   if (mi < 0)
     return NULL;
   RecipeBucket *bucket = &machineBuckets[mi];
-  for (int b = 0; b < bucket->count; b++) {
-    const Recipe *r = &recipes[bucket->items[b]];
+  int *candidates = NULL;
+  for (int g = 0; g < itemCount; g++) {
+    if (items == NULL || items[g].count == 0 || items[g].id == ITEM_NONE)
+      continue;
+    RecipeKeyList *list = RecipeBucket_KeyList(bucket, (int)items[g].id, false);
+    if (list != NULL) {
+      for (int i = 0; i < list->count; i++)
+        arrpush(candidates, list->items[i]);
+    }
+  }
+  for (int i = 0; i < bucket->wildcardCount; i++)
+    arrpush(candidates, bucket->wildcard[i]);
+  if (arrlen(candidates) > 1)
+    qsort(candidates, arrlen(candidates), sizeof(int), RecipeCandidateCmp);
+  const Recipe *result = NULL;
+  int prev = -1;
+  for (int i = 0; i < (int)arrlen(candidates); i++) {
+    int idx = candidates[i];
+    if (idx == prev)
+      continue;
+    prev = idx;
+    const Recipe *r = &recipes[idx];
     bool itemOk = r->shaped ? ShapedGridMatches(r, items, itemCount)
                             : ShapelessItemsMatch(r, items, itemCount);
     if (!itemOk)
       continue;
     if (!FluidIngredientsMatch(r, fluids, fluidCount))
       continue;
-    return r;
+    result = r;
+    break;
   }
-  return NULL;
+  arrfree(candidates);
+  return result;
 }
 
 const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,

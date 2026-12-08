@@ -618,6 +618,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   FILE *f = fopen(path, "rb");
   if (f == NULL)
     return false;
+  memset(world->mbCache, 0, sizeof(world->mbCache));
 
   if (fseek(f, 0, SEEK_END) != 0) {
     fclose(f);

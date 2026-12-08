@@ -116,11 +116,12 @@ static bool MultiblockCellMatches(const MultiblockCell *cell, BlockId actual) {
 
 static bool MultiblockCellLinkable(struct World *world, int x, int y, int z,
                                    const Multiblock *pattern,
-                                   const MultiblockCell *cell, int rotOverride,
-                                   int *outX, int *outY, int *outZ) {
+                                   const MultiblockCell *cell, int facingOverride,
+                                   int rotOverride, int *outX, int *outY,
+                                   int *outZ) {
   int px, py, pz;
-  MultiblockCellPos(world, x, y, z, pattern, cell, INT32_MIN, rotOverride, &px,
-                    &py, &pz);
+  MultiblockCellPos(world, x, y, z, pattern, cell, facingOverride, rotOverride,
+                    &px, &py, &pz);
   if (px == x && py == y && pz == z)
     return false;
   BlockId actual = (BlockId)World_GetBlock(world, px, py, pz);
@@ -153,9 +154,108 @@ static void MultiblockUnlinkOwn(struct World *world, int x, int y, int z,
   }
 }
 
-static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
-                                           int z, const Multiblock *pattern,
-                                           int *outRot) {
+static uint64_t MultiblockMix(uint64_t h, uint64_t v) {
+  return h ^ (v + 0x9E3779B97F4A7C15ULL + (h << 6) + (h >> 2));
+}
+
+static uint64_t MultiblockComputeHash(struct World *world, int x, int y, int z,
+                                      const Multiblock *pattern, int facing) {
+  uint64_t h = world->seed ^ 0xB5297A4D9E3779B9ULL;
+  h = MultiblockMix(h, (uint64_t)(uint32_t)x);
+  h = MultiblockMix(h, (uint64_t)(uint32_t)y);
+  h = MultiblockMix(h, (uint64_t)(uint32_t)z);
+  h = MultiblockMix(h, (uint64_t)(uintptr_t)pattern);
+  h = MultiblockMix(h, (uint64_t)pattern->cellCount);
+  h = MultiblockMix(h, pattern->anyOrientation ? 1 : 0);
+  h = MultiblockMix(h, pattern->ignoreFacing ? 1 : 0);
+  if (!pattern->anyOrientation && !pattern->ignoreFacing)
+    h = MultiblockMix(h, (uint64_t)(facing + 2));
+  int radius = 0;
+  for (int i = 0; i < pattern->cellCount; i++) {
+    const MultiblockCell *cell = &pattern->cells[i];
+    int ax = cell->dx < 0 ? -cell->dx : cell->dx;
+    int ay = cell->dy < 0 ? -cell->dy : cell->dy;
+    int az = cell->dz < 0 ? -cell->dz : cell->dz;
+    int m = ax > ay ? ax : ay;
+    if (az > m)
+      m = az;
+    if (m > radius)
+      radius = m;
+    uint64_t cellHash =
+        (uint64_t)(uint32_t)(cell->dx * 73856093 ^ cell->dy * 19349663 ^
+                             cell->dz * 83492791 ^ (int)cell->id ^
+                             (int)cell->resolvedId ^ cell->anyOfCount * 2654435761u);
+    if (cell->optional)
+      cellHash ^= 0x9E3779B97F4A7C15ULL;
+    h = MultiblockMix(h, cellHash);
+  }
+  WORLD_LOCK(world);
+  int cx0 = ChunkCoord(x - radius);
+  int cx1 = ChunkCoord(x + radius);
+  int cz0 = ChunkCoord(z - radius);
+  int cz1 = ChunkCoord(z + radius);
+  for (int cx = cx0; cx <= cx1; cx++) {
+    for (int cz = cz0; cz <= cz1; cz++) {
+      Chunk *chunk = ChunkMap_Find(world, cx, cz);
+      uint64_t v = chunk != NULL ? (uint64_t)chunk->blockVersion
+                                 : 0xFFFFFFFFFFFFFFFFULL;
+      v ^= (uint64_t)(uint32_t)cx * 0x9E3779B97F4A7C15ULL ^
+           (uint64_t)(uint32_t)cz * 0xC2B2AE3D27D4EB4FULL;
+      h = MultiblockMix(h, v);
+    }
+  }
+  WORLD_UNLOCK(world);
+  return h;
+}
+
+static bool MultiblockCacheLookup(struct World *world, int x, int y, int z,
+                                  const Multiblock *pattern, uint64_t hash,
+                                  MultiblockStatus *outStatus, int *outRot) {
+  bool hit = false;
+  WORLD_LOCK(world);
+  int start = (int)(hash & (MULTIBLOCK_CACHE_SIZE - 1));
+  for (int i = 0; i < 8; i++) {
+    MultiblockCacheEntry *e =
+        &world->mbCache[(start + i) & (MULTIBLOCK_CACHE_SIZE - 1)];
+    if (!e->valid)
+      break;
+    if (e->x == x && e->y == y && e->z == z && e->pattern == pattern) {
+      if (e->hash == hash) {
+        *outStatus = (MultiblockStatus)e->status;
+        *outRot = (int)e->rot;
+        hit = true;
+      }
+      break;
+    }
+  }
+  WORLD_UNLOCK(world);
+  return hit;
+}
+
+static void MultiblockCacheStore(struct World *world, int x, int y, int z,
+                                 const Multiblock *pattern, uint64_t hash,
+                                 MultiblockStatus status, int rot) {
+  WORLD_LOCK(world);
+  int start = (int)(hash & (MULTIBLOCK_CACHE_SIZE - 1));
+  MultiblockCacheEntry *target = &world->mbCache[start];
+  for (int i = 0; i < 8; i++) {
+    MultiblockCacheEntry *e =
+        &world->mbCache[(start + i) & (MULTIBLOCK_CACHE_SIZE - 1)];
+    if (!e->valid || (e->x == x && e->y == y && e->z == z &&
+                      e->pattern == pattern)) {
+      target = e;
+      break;
+    }
+  }
+  *target = (MultiblockCacheEntry){x, y, z, pattern, hash, (int8_t)status,
+                                   (int8_t)rot, true};
+  WORLD_UNLOCK(world);
+}
+
+static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
+                                                 int y, int z,
+                                                 const Multiblock *pattern,
+                                                 int facing, int *outRot) {
   if (outRot != NULL)
     *outRot = -1;
   if (!world || !pattern || (pattern->cellCount > 0 && pattern->cells == NULL))
@@ -181,8 +281,8 @@ static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
       for (int i = 0; i < pattern->cellCount; i++) {
         const MultiblockCell *cell = &pattern->cells[i];
         int px, py, pz;
-        MultiblockCellPos(world, x, y, z, pattern, cell, INT32_MIN, r, &px,
-                          &py, &pz);
+        MultiblockCellPos(world, x, y, z, pattern, cell, facing, r, &px, &py,
+                          &pz);
         bool loaded;
         if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) {
           loaded = true;
@@ -221,7 +321,7 @@ static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
-    MultiblockCellPos(world, x, y, z, pattern, cell, INT32_MIN, -1, &px, &py,
+    MultiblockCellPos(world, x, y, z, pattern, cell, facing, -1, &px, &py,
                       &pz);
     bool loaded;
     if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) {
@@ -248,6 +348,32 @@ static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
   return MB_OK;
 }
 
+static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
+                                         int z, const Multiblock *pattern,
+                                         int *outRot) {
+  if (outRot != NULL)
+    *outRot = -1;
+  if (!world || !pattern || (pattern->cellCount > 0 && pattern->cells == NULL))
+    return MB_UNAVAILABLE;
+  int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
+                   ? World_GetBlockFacing(world, x, y, z)
+                   : 0;
+  uint64_t hash = MultiblockComputeHash(world, x, y, z, pattern, facing);
+  MultiblockStatus cachedStatus;
+  int cachedRot;
+  if (MultiblockCacheLookup(world, x, y, z, pattern, hash, &cachedStatus,
+                            &cachedRot)) {
+    if (outRot != NULL)
+      *outRot = cachedRot;
+    return cachedStatus;
+  }
+  MultiblockStatus status =
+      Multiblock_MatchUncached(world, x, y, z, pattern, facing, outRot);
+  MultiblockCacheStore(world, x, y, z, pattern, hash, status,
+                       outRot != NULL ? *outRot : -1);
+  return status;
+}
+
 MultiblockStatus Multiblock_Check(struct World *world, int x, int y, int z,
                                   const Multiblock *pattern) {
   return Multiblock_Match(world, x, y, z, pattern, NULL);
@@ -257,10 +383,13 @@ static bool Multiblock_FormMatched(struct World *world, int x, int y, int z,
                                  const Multiblock *pattern, int matchedRot) {
   if (!world || !pattern)
     return false;
+  int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
+                   ? World_GetBlockFacing(world, x, y, z)
+                   : INT32_MIN;
   for (int i = 0; i < pattern->cellCount; i++) {
     int px, py, pz;
     if (!MultiblockCellLinkable(world, x, y, z, pattern, &pattern->cells[i],
-                                matchedRot, &px, &py, &pz))
+                                facing, matchedRot, &px, &py, &pz))
       continue;
     int cx, cy, cz;
     if (World_GetBlockController(world, px, py, pz, &cx, &cy, &cz) &&
@@ -284,8 +413,8 @@ static bool Multiblock_FormMatched(struct World *world, int x, int y, int z,
       for (int i = 0; i < pattern->cellCount; i++) {
         int px, py, pz;
         if (!MultiblockCellLinkable(world, x, y, z, pattern,
-                                    &pattern->cells[i], matchedRot, &px, &py,
-                                    &pz))
+                                    &pattern->cells[i], facing, matchedRot,
+                                    &px, &py, &pz))
           continue;
         int cx, cy, cz;
         if (!World_GetBlockController(world, px, py, pz, &cx, &cy, &cz) ||
@@ -302,7 +431,7 @@ static bool Multiblock_FormMatched(struct World *world, int x, int y, int z,
   for (int i = 0; i < pattern->cellCount; i++) {
     int px, py, pz;
     if (!MultiblockCellLinkable(world, x, y, z, pattern, &pattern->cells[i],
-                                matchedRot, &px, &py, &pz))
+                                facing, matchedRot, &px, &py, &pz))
       continue;
     World_SetBlockController(world, px, py, pz, x, y, z);
   }
