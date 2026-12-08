@@ -215,6 +215,8 @@ void Game_Update(GameState *game) {
       if (game->invOpen) {
         EnableCursor();
         game->skipMouseDelta = true;
+        game->guiSearchActive = false;
+        game->guiSearchSelectAll = false;
       } else {
         DisableCursor();
         GetMouseDelta();

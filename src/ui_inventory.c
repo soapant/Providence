@@ -642,7 +642,7 @@ void UiInventory_Update(GameState *game) {
   }
   if (IsKeyPressed(KEY_ESCAPE)) {
     if (game->recipeOpen) game->recipeOpen = false;
-    else { game->invOpen = false; DisableCursor(); GetMouseDelta(); game->skipMouseDelta = true; }
+    else { game->invOpen = false; game->guiSearchActive = false; game->guiSearchSelectAll = false; DisableCursor(); GetMouseDelta(); game->skipMouseDelta = true; }
   }
 }
 
