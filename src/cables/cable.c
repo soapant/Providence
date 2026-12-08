@@ -96,9 +96,17 @@ static void CableDestroyBlock(World *world, int x, int y, int z) {
   World_SetBlock(world, x, y, z, BLOCK_AIR);
 }
 
-static uint64_t CableTransferLoss(BlockId srcId, uint64_t moved) {
-  uint64_t loss = (uint64_t)CableLossForBlock(srcId) *
-                  (uint64_t)Block_GetCableAmps(srcId);
+static uint64_t CableTransferLoss(BlockId cableId, uint64_t moved) {
+  uint64_t lossPerBlock = CableLossForBlock(cableId);
+  if (lossPerBlock == 0 || moved == 0)
+    return 0;
+  uint64_t voltage = CableMaxVoltageForBlock(cableId);
+  if (voltage == 0)
+    voltage = 1;
+  uint64_t amps = moved / voltage + (moved % voltage != 0 ? 1 : 0);
+  if (amps > UINT64_MAX / lossPerBlock)
+    return moved;
+  uint64_t loss = amps * lossPerBlock;
   return loss < moved ? loss : moved;
 }
 
@@ -163,7 +171,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
           if (limit > moved) limit -= moved; else limit = 0;
           if (CableStorageVoltage(world, nx, ny, nz, nid, ns) > cableMaxV) { CableBurn(world, x, y, z); return; }
           if (nbIsEnergyConnectable) {
-            uint64_t loss = CableTransferLoss(nid, moved);
+            uint64_t loss = CableTransferLoss(id, moved);
             if (loss > 0) {
               uint64_t newA = a;
               if (CableDeductEnergy(world, x, y, z, 0, loss, &newA))
@@ -285,8 +293,11 @@ bool Cable_Register(CableDef def) {
         snprintf(tooltip, sizeof(tooltip), "%s EU/t (^%s%s^r) | ^FF5555Superconductor^r",
                  euText, tc, tierName ? tierName : "?");
     } else {
-        snprintf(tooltip, sizeof(tooltip), "%s EU/t (^%s%s^r) | ^FF5555Loss: %u EU/m^r",
-                 euText, tc, tierName ? tierName : "?", stored.euLossPerBlock);
+        char lossText[32];
+        CableFormatNumber((uint64_t)stored.amps * (uint64_t)stored.euLossPerBlock,
+                          lossText, sizeof(lossText));
+        snprintf(tooltip, sizeof(tooltip), "%s EU/t (^%s%s^r) | ^FF5555Loss: %s EU/m^r",
+                 euText, tc, tierName ? tierName : "?", lossText);
     }
     ConnectableDef cdef = {0};
     cdef.block = _b;
