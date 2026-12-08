@@ -1,5 +1,6 @@
 #include "ui_inventory.h"
 #include "gui.h"
+#include "capability.h"
 #include "recipes.h"
 #include "fluids.h"
 #include <string.h>
@@ -404,6 +405,29 @@ void UiInventory_Update(GameState *game) {
   }
 
   UpdateCraftingOutput(screen, game);
+
+  if (sl != NULL && !game->guiSearchActive) {
+    for (int n = 0; n < 9; n++) {
+      if (!IsKeyPressed(KEY_ONE + n))
+        continue;
+      unsigned flags = sl->flags;
+      if (flags & (GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_FLUID_LIST |
+                   GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_GHOST))
+        break;
+      ItemStack *hot = &game->mainInv[27 + n];
+      if (sl->worldBound && sl->world != NULL) {
+        ItemStack hovered = Gui_GetSlotStack(sl);
+        ItemCapability ic = {sl->world, sl->wx, sl->wy, sl->wz, 0};
+        if (ItemCap_Set(&ic, sl->wslot, *hot))
+          *hot = hovered;
+      } else if (sl->stack != NULL) {
+        ItemStack tmp = *sl->stack;
+        *sl->stack = *hot;
+        *hot = tmp;
+      }
+      break;
+    }
+  }
 
   if (sl != NULL) {
     if ((sl->flags & GUI_SLOT_FLAG_FLUID_LIST) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !ItemStack_IsEmpty(&game->cursorStack)) {
