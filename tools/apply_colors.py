@@ -167,7 +167,7 @@ def hex_to_rgb(hexcol):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def apply_color(rgba, rgb):
+def apply_color(rgba, rgb, keep_gray=False):
     tr, tg, tb = rgb
     out = bytearray(rgba)
     for i in range(0, len(out), 4):
@@ -175,6 +175,8 @@ def apply_color(rgba, rgb):
         if a == 0:
             continue
         lum = (r * 30 + g * 59 + b * 11) // 100
+        if keep_gray and max(r, g, b) - min(r, g, b) <= 8 and lum >= 80:
+            continue
         out[i] = (lum * tr) // 255
         out[i + 1] = (lum * tg) // 255
         out[i + 2] = (lum * tb) // 255
@@ -221,6 +223,7 @@ def main():
     ap.add_argument('--name-template', default='{form}_{color}', help='Output name template with {color} and {form} placeholders (form = base stem without _base)')
     ap.add_argument('--variant-group', action='store_true', help='Treat all input PNGs as variants of one form; deterministically pick one variant per color (by name hash)')
     ap.add_argument('--require-flag', default=None, help='Only generate colors whose COLUMN value is truthy (yes/true/1), e.g. hasOre')
+    ap.add_argument('--keep-gray', action='store_true', help='Leave bright near-grey pixels (stone) unchanged; only tint saturated or dark pixels')
     ap.add_argument('--exclude-forms-no-ore', default=None, help='Comma list of forms to skip for colors whose hasOre column is not yes')
     args = ap.parse_args()
 
@@ -246,6 +249,7 @@ def main():
         except Exception:
             cache = {}
 
+    cache_mode = 'keep-gray' if args.keep_gray else 'full'
     cache_dirty = False
     if args.variant_group:
         variants = []
@@ -268,14 +272,15 @@ def main():
                 entry is not None
                 and entry.get('hex') == hexcol
                 and entry.get('base_sig') == base_sig
+                and entry.get('mode', 'full') == cache_mode
                 and os.path.exists(out_path)
             )
             if up_to_date and not args.force:
                 continue
             if os.path.exists(out_path) and not args.override and not args.force:
                 continue
-            write_png_rgba(out_path, w, h, apply_color(rgba, rgb))
-            cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig}
+            write_png_rgba(out_path, w, h, apply_color(rgba, rgb, args.keep_gray))
+            cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
             cache_dirty = True
             print(out_path)
         if cache_dirty:
@@ -311,6 +316,7 @@ def main():
                 entry is not None
                 and entry.get('hex') == hexcol
                 and entry.get('base_sig') == base_sig
+                and entry.get('mode', 'full') == cache_mode
                 and os.path.exists(out_path)
             )
             if up_to_date and not args.force:
@@ -323,8 +329,8 @@ def main():
                 continue
             if rgba is None:
                 w, h, rgba = read_png_rgba(png)
-            write_png_rgba(out_path, w, h, apply_color(rgba, rgb))
-            cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig}
+            write_png_rgba(out_path, w, h, apply_color(rgba, rgb, args.keep_gray))
+            cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
             cache_dirty = True
             print(out_path)
 

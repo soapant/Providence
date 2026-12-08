@@ -49,6 +49,7 @@ typedef struct {
   const char *exclude_name;
   const char *name_template;
   bool require_flag;
+  bool keep_gray;
 } GenTextureStep;
 
 static bool gen_force_clean_dir(const char *dir) {
@@ -101,6 +102,7 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   if (step->name_template && step->name_template[0])
     nob_cmd_append(&cmd, "--name-template", step->name_template);
   if (step->require_flag) nob_cmd_append(&cmd, "--require-flag", "hasOre");
+  if (step->keep_gray) nob_cmd_append(&cmd, "--keep-gray");
   if (step->exclude_forms_no_ore && step->exclude_forms_no_ore[0])
     nob_cmd_append(&cmd, "--exclude-forms-no-ore",
                    step->exclude_forms_no_ore);
@@ -133,7 +135,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/fluid_data.csv", .override = true, .name_template = "{color}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "molten_{color}"},
       {.dir = "assets/item/cables", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
-      {.dir = "assets/block/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .exclude_name = "block_base.png"},
+      {.dir = "assets/block/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .keep_gray = true, .exclude_name = "block_base.png"},
       {.dir = "assets/block/ores", .name = "block_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_block", .require_flag = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
