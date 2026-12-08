@@ -162,6 +162,19 @@ int main(void) {
     BlockId itemConduit = Block_FromName("Item Conduit");
     assert(drum != BLOCK_AIR && fluidConduit != BLOCK_AIR &&
            itemConduit != BLOCK_AIR);
+    {
+      BlockId oreBlock = Block_FromName("Aluminum Ore");
+      assert(oreBlock != BLOCK_AIR);
+      BlockType *obt = Block_GetType(oreBlock);
+      assert(obt && obt->dropItemName != NULL);
+      assert(Item_FromName(obt->dropItemName) != ITEM_NONE);
+      assert(Item_FromName(obt->dropItemName) ==
+             Item_FromName("Raw Aluminum Ore"));
+      ItemId oreItem = Item_FromName("Aluminum Ore");
+      assert(oreItem != ITEM_NONE);
+      assert(Item_Get(oreItem)->type == ITEM_TYPE_BLOCK);
+      assert(Item_Get(oreItem)->blockId == oreBlock);
+    }
     FluidId lava = Fluid_FromName("lava");
     assert(lava != FLUID_NONE);
     World_SetBlock(&w, 33, y, z, drum);

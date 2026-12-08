@@ -138,6 +138,9 @@ def main():
     ap.add_argument("--tag", default="ore")
     ap.add_argument("--name-style", choices=["color_form", "form_color"], default="color_form")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--gen-blocks", action="store_true", help="Also (re)generate ore block entries in --blocks-out from --block-ores-dir textures")
+    ap.add_argument("--blocks-out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "blocks.json")))
+    ap.add_argument("--block-ores-dir", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "block", "ores")))
     args = ap.parse_args()
 
     colors = load_colors(args.csv)
@@ -172,7 +175,47 @@ def main():
     if removed:
         print(f"removed {removed} orphan pngs")
 
-    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style
+    project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
+    if args.gen_blocks:
+        generated = []
+        for color in colors:
+            tex_abs = os.path.join(args.block_ores_dir, f"{color}_ore.png")
+            if not os.path.exists(tex_abs):
+                continue
+            tex = os.path.relpath(tex_abs, project_root).replace("\\", "/")
+            disp = color_display(color)
+            generated.append({
+                "name": f"{disp} Ore",
+                "tex": tex,
+                "solid": True,
+                "hardness": 3.0,
+                "dropItem": f"Raw {disp} Ore",
+            })
+        gen_names = {b["name"] for b in generated}
+        entries = []
+        if os.path.exists(args.blocks_out):
+            try:
+                data = json.load(open(args.blocks_out, encoding="utf-8"))
+                existing = data.get("blocks", []) if isinstance(data, dict) else data
+                for e in existing:
+                    if e.get("name") in gen_names:
+                        continue
+                    texs = [e.get(k, "") for k in ("tex", "texTop", "texSide", "texFront", "texBottom")]
+                    if any(isinstance(t, str) and t.startswith("assets/block/ores/") for t in texs):
+                        continue
+                    entries.append(e)
+            except Exception:
+                entries = []
+        entries.extend(generated)
+        os.makedirs(os.path.dirname(args.blocks_out) or ".", exist_ok=True)
+        tmp = args.blocks_out + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"blocks": entries}, f, indent=2)
+            f.write("\n")
+        os.replace(tmp, args.blocks_out)
+        print(args.blocks_out)
+
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks" if args.gen_blocks else "")
 
     if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
         try:
@@ -186,6 +229,21 @@ def main():
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
     items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style)
+    if args.gen_blocks:
+        for color in colors:
+            tex_abs = os.path.join(args.block_ores_dir, f"{color}_ore.png")
+            if not os.path.exists(tex_abs):
+                continue
+            tex = os.path.relpath(tex_abs, project_root).replace("\\", "/")
+            disp = color_display(color)
+            items.append({
+                "name": f"{disp} Ore",
+                "displayName": f"{disp} Ore",
+                "icon": tex,
+                "maxStack": 64,
+                "type": "block",
+                "block": f"{disp} Ore",
+            })
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     tmp = args.out + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:

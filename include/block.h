@@ -129,6 +129,7 @@ typedef struct {
   BlockShape shape;
   float hardness;
   const char *drop;
+  const char *dropItem;
   uint8_t light;
   BlockTickFn tick;
   BlockTickDefFn tickDef;
@@ -171,6 +172,8 @@ typedef struct {
   BlockShape shape;
   float hardness;
   BlockId drop;
+  const char *dropItemName;
+  uint16_t dropItemId;
   uint8_t light;
   BlockTickFn tick;
   BlockTickDefFn tickDef;

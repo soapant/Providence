@@ -470,8 +470,14 @@ void Game_Update(GameState *game) {
       float need = bt->hardness;
       if (game->breakProgress >= need) {
         BlockId dropBlock = bt->drop;
-        ItemId dropItem =
-            dropBlock != BLOCK_AIR ? Item_ForBlock(dropBlock) : ITEM_NONE;
+        ItemId dropItem = ITEM_NONE;
+        if (bt->dropItemName != NULL) {
+          if (bt->dropItemId == ITEM_NONE)
+            bt->dropItemId = Item_FromName(bt->dropItemName);
+          dropItem = bt->dropItemId;
+        } else if (dropBlock != BLOCK_AIR) {
+          dropItem = Item_ForBlock(dropBlock);
+        }
         World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
         if (dropItem != ITEM_NONE) {
           Vector3 pos =

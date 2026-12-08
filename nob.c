@@ -136,7 +136,7 @@ static bool gen_textures(bool force) {
     if (!gen_textures_run_step(&steps[i], force)) return false;
   }
   Nob_Cmd cmd = {0};
-  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py");
+  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py", "--gen-blocks");
   if (force) nob_cmd_append(&cmd, "--force");
   if (!nob_cmd_run(&cmd)) return false;
   cmd.count = 0;

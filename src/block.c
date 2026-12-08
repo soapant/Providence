@@ -27,6 +27,7 @@ static char *StrDupOrNull(const char *s) { return s ? strdup(s) : NULL; }
 static void CopyDefStrings(BlockDef *dst, BlockDef src) {
   dst->name = StrDupOrNull(src.name);
   dst->drop = StrDupOrNull(src.drop);
+  dst->dropItem = StrDupOrNull(src.dropItem);
   dst->machine = StrDupOrNull(src.machine);
   dst->slotTex = StrDupOrNull(src.slotTex);
   dst->armTex = StrDupOrNull(src.armTex);
@@ -114,6 +115,11 @@ BlockId Block_Register(BlockDef def) {
         if (d->drop)
           free((void*)d->drop);
         d->drop = StrDupOrNull(def.drop);
+      }
+      if (def.dropItem && def.dropItem != d->dropItem) {
+        if (d->dropItem)
+          free((void*)d->dropItem);
+        d->dropItem = StrDupOrNull(def.dropItem);
       }
       if (def.tick)
         d->tick = def.tick;
@@ -277,6 +283,7 @@ void Block_InitRegistry(void) {
     for (int ep=0; ep<4; ep++) registry[b].energyPorts[ep] = d->energyPorts[ep];
     registry[b].slotTile = slotTileIndex[b];
     registry[b].hasSlotTex = d->slotTex != NULL;
+    registry[b].dropItemName = d->dropItem;
     registry[b].armTile = armTileIndex[b];
     registry[b].hasArmTex = d->armTex != NULL;
     registry[b].cableAmps = d->cableAmps;
@@ -607,6 +614,8 @@ void Block_LoadManifest(const char *path) {
         def.hardness = (float)Json_Num(Json_Get(j, "hardness"), def.hardness);
       if (Json_Get(j, "drop"))
         def.drop = Json_Str(Json_Get(j, "drop"));
+      if (Json_Get(j, "dropItem"))
+        def.dropItem = Json_Str(Json_Get(j, "dropItem"));
       if (Json_Get(j, "machine"))
         def.machine = Json_Str(Json_Get(j, "machine"));
       if (Json_Get(j, "light"))
