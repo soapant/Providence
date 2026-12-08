@@ -296,14 +296,21 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
     for (int si=0; si<sc; si++) {
       if (slots[si].count!=0 || !m->slots[si].acceptTag) continue;
-      ItemId matches[512];
       int matchCount = 0;
-      for (int ii=1; ii<(int)Item_Count() && matchCount<512; ii++) {
-        if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag)) matches[matchCount++] = (ItemId)ii;
+      for (int ii=1; ii<(int)Item_Count(); ii++) {
+        if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag)) matchCount++;
       }
       if (matchCount > 0) {
-        int pick = (int)(GetTime() * 1.0) % matchCount;
-        slots[si] = (ItemStack){matches[pick],1,0,0};
+        ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
+        if (matches != NULL) {
+          int mi = 0;
+          for (int ii=1; ii<(int)Item_Count(); ii++) {
+            if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag)) matches[mi++] = (ItemId)ii;
+          }
+          int pick = (int)(GetTime() * 1.0) % matchCount;
+          slots[si] = (ItemStack){matches[pick],1,0,0};
+          free(matches);
+        }
       }
     }
     m->buildGuiSlots(&preview, &l, game, m, slots, false);
@@ -435,6 +442,12 @@ void UiInventory_Update(GameState *game) {
         break;
       ItemStack *hot = &game->mainInv[27 + n];
       if (sl->worldBound && sl->world != NULL) {
+        BlockId slotBid =
+            (BlockId)World_GetBlock(sl->world, sl->wx, sl->wy, sl->wz);
+        const MachineDef *slotMachine = Block_GetMachineDef(slotBid);
+        if (slotMachine != NULL &&
+            !Machine_SlotAccept(slotMachine, sl->wslot, hot->id, hot->count))
+          break;
         ItemStack hovered = Gui_GetSlotStack(sl);
         ItemCapability ic = {sl->world, sl->wx, sl->wy, sl->wz, 0};
         if (ItemCap_Set(&ic, sl->wslot, *hot))

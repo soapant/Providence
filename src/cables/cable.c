@@ -222,8 +222,11 @@ bool Cable_Register(CableDef def) {
     return false;
   if (Cable_Find(def.name) != NULL)
     return true;
-  if (cableCount >= MAX_CABLES)
+  if (cableCount >= MAX_CABLES) {
+    fprintf(stderr, "WARN: cable registry full (%d), cannot register '%s'\n",
+            MAX_CABLES, def.name);
     return false;
+  }
 
   CableDef stored = def;
   stored.name = CableDup(def.name);

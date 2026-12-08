@@ -1,0 +1,139 @@
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "world.h"
+#include "items.h"
+#include "block.h"
+#include "recipes.h"
+#include "fluids.h"
+#include "ore_gen.h"
+
+static void InitGame(void) {
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "t");
+  SetTraceLogLevel(LOG_NONE);
+  Block_LoadManifest("assets/blocks.json");
+  Block_InitRegistry();
+  OreGen_LoadData("core/material_data.csv");
+  Item_LoadManifest("assets/ores.json");
+  Item_LoadManifest("assets/misc.json");
+  Item_LoadManifest("assets/items.json");
+  Item_InitRegistry();
+  Recipes_Init();
+  Fluid_InitRegistry();
+  Fluid_LoadManifest("assets/fluids.json");
+}
+
+typedef struct OreFound {
+  int x, y, z;
+  BlockId id;
+} OreFound;
+
+static int OreFoundCmp(const void *a, const void *b) {
+  const OreFound *ia = (const OreFound *)a;
+  const OreFound *ib = (const OreFound *)b;
+  if (ia->x != ib->x)
+    return ia->x < ib->x ? -1 : 1;
+  if (ia->y != ib->y)
+    return ia->y < ib->y ? -1 : 1;
+  if (ia->z != ib->z)
+    return ia->z < ib->z ? -1 : 1;
+  if (ia->id != ib->id)
+    return ia->id < ib->id ? -1 : 1;
+  return 0;
+}
+
+static int CollectOres(World *w, OreFound **out) {
+  int count = 0;
+  int cap = 0;
+  OreFound *arr = NULL;
+  for (int x = -32; x < 32; x++) {
+    for (int y = -32; y < 3; y++) {
+      for (int z = -32; z < 32; z++) {
+        BlockId id = (BlockId)World_GetBlock(w, x, y, z);
+        if (id == BLOCK_AIR)
+          continue;
+        BlockType *bt = Block_GetType(id);
+        if (bt == NULL || bt->name == NULL)
+          continue;
+        size_t len = strlen(bt->name);
+        if (len < 4 || strcmp(bt->name + len - 4, " Ore") != 0)
+          continue;
+        if (count == cap) {
+          cap = cap == 0 ? 256 : cap * 2;
+          arr = realloc(arr, (size_t)cap * sizeof(OreFound));
+          assert(arr != NULL);
+        }
+        arr[count++] = (OreFound){x, y, z, id};
+      }
+    }
+  }
+  qsort(arr, (size_t)count, sizeof(OreFound), OreFoundCmp);
+  *out = arr;
+  return count;
+}
+
+static void PumpWorld(World *w) {
+  w->render_distance = 2;
+  for (int i = 0; i < 400; i++) {
+    World_Update(w, (Vector3){0, 0, 0});
+    WaitTime(0.002);
+  }
+}
+
+int main(void) {
+  InitGame();
+
+  World w1;
+  World_Init(&w1, 12345);
+  PumpWorld(&w1);
+  OreFound *a = NULL;
+  int countA = CollectOres(&w1, &a);
+  assert(countA > 50);
+  World_Unload(&w1);
+
+  World w2;
+  World_Init(&w2, 12345);
+  PumpWorld(&w2);
+  OreFound *b = NULL;
+  int countB = CollectOres(&w2, &b);
+  assert(countB == countA);
+  assert(memcmp(a, b, (size_t)countA * sizeof(OreFound)) == 0);
+  World_Unload(&w2);
+
+  World w3;
+  World_Init(&w3, 999);
+  PumpWorld(&w3);
+  OreFound *c = NULL;
+  int countC = CollectOres(&w3, &c);
+  bool differs = countC != countA ||
+                 memcmp(a, c, (size_t)(countC < countA ? countC : countA) *
+                                   sizeof(OreFound)) != 0;
+  assert(differs);
+
+  const char *path = "/tmp/pv_ore_seed.save";
+  assert(World_Save(&w3, (Vector3){0, 0, 0}, 0, 0, path, NULL, 0, NULL, 0,
+                    NULL, 0));
+  World_Unload(&w3);
+
+  World w4;
+  World_Init(&w4, 0);
+  w4.render_distance = 2;
+  Vector3 pos;
+  float yaw, pitch;
+  int hs;
+  assert(World_Load(&w4, &pos, &yaw, &pitch, path, NULL, 0, NULL, 0, NULL,
+                    &hs));
+  assert(w4.seed == 999);
+  World_Unload(&w4);
+
+  free(a);
+  free(b);
+  free(c);
+  remove(path);
+  CloseWindow();
+  printf("ok\n");
+  return 0;
+}

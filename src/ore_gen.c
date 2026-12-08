@@ -1,5 +1,6 @@
 #include "ore_gen.h"
 #include "block.h"
+#include "platform.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -39,6 +40,16 @@ static int orePrimaryCount = 0;
 static int orePrimaryTotalWeight = 0;
 static BlockId oreStoneId = BLOCK_AIR;
 static bool oreLoaded = false;
+
+#define ORE_VEIN_CACHE_MAX 1024
+static OreVein oreVeinCache[ORE_VEIN_CACHE_MAX];
+static int oreVeinCacheCount = 0;
+static uint64_t oreVeinCacheSeed = 0;
+static int oreVeinCacheSetX = 0;
+static int oreVeinCacheSetZ = 0;
+static uint64_t oreVeinCacheRngEnd = 0;
+static bool oreVeinCacheValid = false;
+static PlatformMutex oreVeinCacheMutex;
 
 static uint64_t OreMix(uint64_t x) {
   x ^= x >> 30;
@@ -230,6 +241,7 @@ void OreGen_LoadData(const char *csvPath) {
     }
   }
   oreStoneId = Block_FromName("Stone");
+  PlatformMutexInit(&oreVeinCacheMutex);
   oreLoaded = true;
 }
 
@@ -303,33 +315,25 @@ static void OreRollVein(uint64_t *rng, int entryIdx, int setOriginX,
   out->veinSalt = OreMix(*rng ^ 0x1111111111111111ULL);
 }
 
-void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
-  if (!oreLoaded || chunk == NULL || oreStoneId == BLOCK_AIR)
-    return;
-  int setX = OreFloorDiv64(chunk->chunkX * CHUNK_SIZE);
-  int setZ = OreFloorDiv64(chunk->chunkZ * CHUNK_SIZE);
-  int setOriginX = setX * ORE_SET_SIZE;
-  int setOriginZ = setZ * ORE_SET_SIZE;
-  uint64_t rng = OreSetSeed(world != NULL ? world->seed : 0, setX, setZ);
-
+static void OreRollSetVeins(uint64_t seed, int setX, int setZ, int setOriginX,
+                            int setOriginZ) {
+  uint64_t rng = OreSetSeed(seed, setX, setZ);
+  oreVeinCacheCount = 0;
   int primaryIdx = -1;
-
   if (OreRandBelow(&rng, 100) < ORE_PRIMARY_CHANCE) {
     int picked = OrePickWeighted(&rng, orePrimaryPool, orePrimaryCount,
                                  orePrimaryTotalWeight);
     if (picked >= 0) {
       primaryIdx = picked;
       int nVeins = 640 + (int)OreRandBelow(&rng, 256);
-      for (int i = 0; i < nVeins; i++) {
-        OreVein v;
-        OreRollVein(&rng, picked, setOriginX, setOriginZ, &v);
-        OrePlaceVein(chunk, &v);
+      for (int i = 0; i < nVeins && oreVeinCacheCount < ORE_VEIN_CACHE_MAX;
+           i++) {
+        OreRollVein(&rng, picked, setOriginX, setOriginZ,
+                    &oreVeinCache[oreVeinCacheCount++]);
       }
     }
   }
-
-  if (primaryIdx >= 0 &&
-      OreRandBelow(&rng, 100) < ORE_SECONDARY_CHANCE) {
+  if (primaryIdx >= 0 && OreRandBelow(&rng, 100) < ORE_SECONDARY_CHANCE) {
     const OreEntry *pe = &oreEntries[primaryIdx];
     if (pe->companionCount > 0) {
       int total = 0;
@@ -347,14 +351,49 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
         }
         if (cidx >= 0 && cidx != primaryIdx) {
           int nVeins = 16 + (int)OreRandBelow(&rng, 17);
-          for (int i = 0; i < nVeins; i++) {
-            OreVein v;
-            OreRollVein(&rng, cidx, setOriginX, setOriginZ, &v);
-            OrePlaceVein(chunk, &v);
+          for (int i = 0; i < nVeins && oreVeinCacheCount < ORE_VEIN_CACHE_MAX;
+               i++) {
+            OreRollVein(&rng, cidx, setOriginX, setOriginZ,
+                        &oreVeinCache[oreVeinCacheCount++]);
           }
         }
       }
     }
+  }
+  oreVeinCacheRngEnd = rng;
+  oreVeinCacheSeed = seed;
+  oreVeinCacheSetX = setX;
+  oreVeinCacheSetZ = setZ;
+  oreVeinCacheValid = true;
+}
+
+void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
+  if (!oreLoaded || chunk == NULL || oreStoneId == BLOCK_AIR)
+    return;
+  int setX = OreFloorDiv64(chunk->chunkX * CHUNK_SIZE);
+  int setZ = OreFloorDiv64(chunk->chunkZ * CHUNK_SIZE);
+  int setOriginX = setX * ORE_SET_SIZE;
+  int setOriginZ = setZ * ORE_SET_SIZE;
+  uint64_t seed = world != NULL ? world->seed : 0;
+  OreVein *veins = NULL;
+  int veinCount = 0;
+  uint64_t rng = 0;
+  PlatformMutexLock(&oreVeinCacheMutex);
+  if (!oreVeinCacheValid || oreVeinCacheSeed != seed ||
+      oreVeinCacheSetX != setX || oreVeinCacheSetZ != setZ)
+    OreRollSetVeins(seed, setX, setZ, setOriginX, setOriginZ);
+  veinCount = oreVeinCacheCount;
+  rng = oreVeinCacheRngEnd;
+  if (veinCount > 0) {
+    veins = malloc((size_t)veinCount * sizeof(OreVein));
+    if (veins != NULL)
+      memcpy(veins, oreVeinCache, (size_t)veinCount * sizeof(OreVein));
+  }
+  PlatformMutexUnlock(&oreVeinCacheMutex);
+  if (veins != NULL) {
+    for (int i = 0; i < veinCount; i++)
+      OrePlaceVein(chunk, &veins[i]);
+    free(veins);
   }
 
   int scatterIdx = -1;

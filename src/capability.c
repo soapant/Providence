@@ -16,16 +16,30 @@ typedef struct CapCtx {
   BlockFacing facing;
 } CapCtx;
 
+static bool CapStateMarkers(BlockState *st, int *outX, int *outY, int *outZ,
+                            int32_t *outId) {
+  if (st == NULL)
+    return false;
+  int32_t cx = BlockState_GetInt(st, BLOCK_CTRL_X_KEY, INT32_MIN);
+  int32_t cy = BlockState_GetInt(st, BLOCK_CTRL_Y_KEY, INT32_MIN);
+  int32_t cz = BlockState_GetInt(st, BLOCK_CTRL_Z_KEY, INT32_MIN);
+  if (cx == INT32_MIN || cy == INT32_MIN || cz == INT32_MIN)
+    return false;
+  if (outX)
+    *outX = (int)cx;
+  if (outY)
+    *outY = (int)cy;
+  if (outZ)
+    *outZ = (int)cz;
+  if (outId)
+    *outId = BlockState_GetInt(st, BLOCK_CTRL_ID_KEY, BLOCK_AIR);
+  return true;
+}
+
 bool World_GetBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ) {
   if (!world) return false;
-  int32_t cx = World_BlockStateGetInt(world, x, y, z, BLOCK_CTRL_X_KEY, INT32_MIN);
-  int32_t cy = World_BlockStateGetInt(world, x, y, z, BLOCK_CTRL_Y_KEY, INT32_MIN);
-  int32_t cz = World_BlockStateGetInt(world, x, y, z, BLOCK_CTRL_Z_KEY, INT32_MIN);
-  if (cx == INT32_MIN || cy == INT32_MIN || cz == INT32_MIN) return false;
-  if (outX) *outX = (int)cx;
-  if (outY) *outY = (int)cy;
-  if (outZ) *outZ = (int)cz;
-  return true;
+  return CapStateMarkers(World_GetBlockState(world, x, y, z), outX, outY, outZ,
+                         NULL);
 }
 
 bool World_ResolveBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ) {
@@ -34,15 +48,18 @@ bool World_ResolveBlockController(struct World *world, int x, int y, int z, int 
   if (outZ) *outZ = z;
   if (!world) return false;
   int cx, cy, cz;
-  if (!World_GetBlockController(world, x, y, z, &cx, &cy, &cz)) return false;
+  int32_t storedId = BLOCK_AIR;
+  if (!CapStateMarkers(World_GetBlockState(world, x, y, z), &cx, &cy, &cz,
+                       &storedId))
+    return false;
   if (cx == x && cy == y && cz == z) return false;
   BlockId ctrlBid = (BlockId)World_GetBlock(world, cx, cy, cz);
   if (ctrlBid == BLOCK_AIR) return false;
-  int32_t storedId = World_BlockStateGetInt(world, x, y, z, BLOCK_CTRL_ID_KEY, BLOCK_AIR);
   if (storedId != BLOCK_AIR && storedId != (int32_t)ctrlBid) return false;
-  int tx, ty, tz;
-  if (World_GetBlockController(world, cx, cy, cz, &tx, &ty, &tz)) return false;
-  if (World_BlockStateGetInt(world, cx, cy, cz, BLOCK_MB_FORMED_KEY, 0) == 0) return false;
+  BlockState *cst = World_GetBlockState(world, cx, cy, cz);
+  if (CapStateMarkers(cst, NULL, NULL, NULL, NULL)) return false;
+  if (cst == NULL || BlockState_GetInt(cst, BLOCK_MB_FORMED_KEY, 0) == 0)
+    return false;
   if (outX) *outX = cx;
   if (outY) *outY = cy;
   if (outZ) *outZ = cz;

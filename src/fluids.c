@@ -119,8 +119,11 @@ FluidId Fluid_Register(FluidDef def) {
       return pendingIds[i];
   }
   FluidId id = fluidCount;
-  if (id >= MAX_FLUID_TYPES)
+  if (id >= MAX_FLUID_TYPES) {
+    fprintf(stderr, "WARN: fluid registry full (%d), cannot register '%s'\n",
+            MAX_FLUID_TYPES, def.name);
     return FLUID_NONE;
+  }
   FluidDef owned = def;
   owned.name = OwnStr(def.name);
   owned.displayName = def.displayName ? OwnStr(def.displayName) : owned.name;

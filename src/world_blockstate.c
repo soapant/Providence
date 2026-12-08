@@ -685,8 +685,14 @@ static BlockKV *KVSlot(BlockState *state, const char *key) {
   BlockKV *e = BlockState_KVFind(state, key);
   if (e != NULL)
     return e;
-  if (state == NULL || key == NULL || state->kvCount >= BLOCK_KV_MAX)
+  if (state == NULL || key == NULL)
     return NULL;
+  if (state->kvCount >= BLOCK_KV_MAX) {
+    fprintf(stderr,
+            "WARN: block KV full (%d entries), cannot set key '%s'\n",
+            BLOCK_KV_MAX, key);
+    return NULL;
+  }
   e = &state->kv[state->kvCount++];
   memset(e, 0, sizeof(*e));
   strncpy(e->key, key, BLOCK_KV_KEY_MAX - 1);

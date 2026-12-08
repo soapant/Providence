@@ -151,11 +151,20 @@ static bool IngredientFromJson(const Json *j, Ingredient *out, const char *path,
       out->tagCount = 1;
     } else if (Json_Type(tag) == JSON_ARRAY) {
       int tn = Json_Len(tag);
-      for (int t = 0; t < tn && out->tagCount < RECIPE_MAX_TAGS; t++) {
+      int validTags = 0;
+      for (int t = 0; t < tn; t++) {
         const char *s = Json_Str(Json_At(tag, t));
-        if (s != NULL && s[0] != 0)
-          CopyTag(out->tags[out->tagCount++], s);
+        if (s != NULL && s[0] != 0) {
+          validTags++;
+          if (out->tagCount < RECIPE_MAX_TAGS)
+            CopyTag(out->tags[out->tagCount++], s);
+        }
       }
+      if (validTags > RECIPE_MAX_TAGS)
+        TraceLog(LOG_WARNING,
+                 "[recipes] ingredient has %d tag alternatives, only "
+                 "first %d kept",
+                 validTags, RECIPE_MAX_TAGS);
     }
     if (out->tagCount == 0) {
       TraceLog(LOG_WARNING, "[recipes] %s[%d].%s has no valid tags", path,

@@ -50,6 +50,17 @@ static bool WaitState(World *w, Vector3 pos, int x, int y, int z, int max) {
   return World_GetBlockState(w, x, y, z) != NULL;
 }
 
+static bool WaitProgress(World *w, Vector3 pos, int x, int y, int z,
+                         int progress, int max) {
+  for (int i = 0; i < max; i++) {
+    if (World_BlockStateGetProgress(w, x, y, z) == progress)
+      return true;
+    World_Update(w, pos);
+    WaitTime(0.002);
+  }
+  return World_BlockStateGetProgress(w, x, y, z) == progress;
+}
+
 static bool WaitGone(World *w, Vector3 pos, int x, int y, int z, int max) {
   for (int i = 0; i < max; i++) {
     if (World_GetBlockState(w, x, y, z) == NULL)
@@ -93,6 +104,7 @@ int main(void) {
   assert(WaitGone(&w, home, bx, by, bz, 600));
 
   assert(WaitState(&w, far, bx, by, bz, 600));
+  assert(WaitProgress(&w, far, bx, by, bz, 42, 600));
   BlockState *reattached = World_GetBlockState(&w, bx, by, bz);
   assert(reattached->progress == 42);
   assert(reattached->slots[0].id == Item_FromName("Stick"));
@@ -119,6 +131,7 @@ int main(void) {
     return 2;
   assert(WaitChunk(&w, far, bx, -40, bz, 600));
   assert(WaitState(&w, far, bx, by, bz, 600));
+  assert(WaitProgress(&w, far, bx, by, bz, 42, 600));
 
   BlockState *st2 = World_GetBlockState(&w, bx, by, bz);
   assert(st2);
