@@ -136,7 +136,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "molten_{color}"},
       {.dir = "assets/item/cables", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/block/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .keep_gray = true, .exclude_name = "block_base.png"},
-      {.dir = "assets/block/ores", .name = "block_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_block", .require_flag = true},
+      {.dir = "assets/block/ores", .name = "block_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_block"},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;

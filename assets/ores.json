@@ -6657,12 +6657,60 @@
       "block": "Aluminum Block"
     },
     {
+      "name": "Aluminum Bronze Block",
+      "displayName": "Aluminum Bronze Block",
+      "icon": "assets/block/ores/aluminum_bronze_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Aluminum Bronze Block"
+    },
+    {
+      "name": "Americium Block",
+      "displayName": "Americium Block",
+      "icon": "assets/block/ores/americium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Americium Block"
+    },
+    {
+      "name": "Annealed Copper Block",
+      "displayName": "Annealed Copper Block",
+      "icon": "assets/block/ores/annealed_copper_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Annealed Copper Block"
+    },
+    {
       "name": "Antimony Block",
       "displayName": "Antimony Block",
       "icon": "assets/block/ores/antimony_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Antimony Block"
+    },
+    {
+      "name": "Astatine Block",
+      "displayName": "Astatine Block",
+      "icon": "assets/block/ores/astatine_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Astatine Block"
+    },
+    {
+      "name": "Awakened Draconium Block",
+      "displayName": "Awakened Draconium Block",
+      "icon": "assets/block/ores/awakened_draconium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Awakened Draconium Block"
+    },
+    {
+      "name": "Barium Block",
+      "displayName": "Barium Block",
+      "icon": "assets/block/ores/barium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Barium Block"
     },
     {
       "name": "Beryllium Block",
@@ -6673,6 +6721,14 @@
       "block": "Beryllium Block"
     },
     {
+      "name": "Beryllium Copper Block",
+      "displayName": "Beryllium Copper Block",
+      "icon": "assets/block/ores/beryllium_copper_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Beryllium Copper Block"
+    },
+    {
       "name": "Bismuth Block",
       "displayName": "Bismuth Block",
       "icon": "assets/block/ores/bismuth_block.png",
@@ -6681,12 +6737,84 @@
       "block": "Bismuth Block"
     },
     {
+      "name": "Blaze Alloy Block",
+      "displayName": "Blaze Alloy Block",
+      "icon": "assets/block/ores/blaze_alloy_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Blaze Alloy Block"
+    },
+    {
+      "name": "Bohrium Block",
+      "displayName": "Bohrium Block",
+      "icon": "assets/block/ores/bohrium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Bohrium Block"
+    },
+    {
+      "name": "Boron Block",
+      "displayName": "Boron Block",
+      "icon": "assets/block/ores/boron_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Boron Block"
+    },
+    {
+      "name": "Brass Block",
+      "displayName": "Brass Block",
+      "icon": "assets/block/ores/brass_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Brass Block"
+    },
+    {
+      "name": "Bronze Block",
+      "displayName": "Bronze Block",
+      "icon": "assets/block/ores/bronze_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Bronze Block"
+    },
+    {
+      "name": "Calcium Block",
+      "displayName": "Calcium Block",
+      "icon": "assets/block/ores/calcium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Calcium Block"
+    },
+    {
       "name": "Carbon Block",
       "displayName": "Carbon Block",
       "icon": "assets/block/ores/carbon_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Carbon Block"
+    },
+    {
+      "name": "Cast Iron Block",
+      "displayName": "Cast Iron Block",
+      "icon": "assets/block/ores/cast_iron_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Cast Iron Block"
+    },
+    {
+      "name": "Cerium Block",
+      "displayName": "Cerium Block",
+      "icon": "assets/block/ores/cerium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Cerium Block"
+    },
+    {
+      "name": "Cesium Block",
+      "displayName": "Cesium Block",
+      "icon": "assets/block/ores/cesium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Cesium Block"
     },
     {
       "name": "Chromium Block",
@@ -6705,12 +6833,124 @@
       "block": "Cobalt Block"
     },
     {
+      "name": "Constantan Block",
+      "displayName": "Constantan Block",
+      "icon": "assets/block/ores/constantan_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Constantan Block"
+    },
+    {
+      "name": "Copernicium Block",
+      "displayName": "Copernicium Block",
+      "icon": "assets/block/ores/copernicium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Copernicium Block"
+    },
+    {
       "name": "Copper Block",
       "displayName": "Copper Block",
       "icon": "assets/block/ores/copper_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Copper Block"
+    },
+    {
+      "name": "Cupronickel Block",
+      "displayName": "Cupronickel Block",
+      "icon": "assets/block/ores/cupronickel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Cupronickel Block"
+    },
+    {
+      "name": "Dark Steel Block",
+      "displayName": "Dark Steel Block",
+      "icon": "assets/block/ores/dark_steel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Dark Steel Block"
+    },
+    {
+      "name": "Darmstadtium Block",
+      "displayName": "Darmstadtium Block",
+      "icon": "assets/block/ores/darmstadtium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Darmstadtium Block"
+    },
+    {
+      "name": "Draconium Block",
+      "displayName": "Draconium Block",
+      "icon": "assets/block/ores/draconium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Draconium Block"
+    },
+    {
+      "name": "Dubnium Block",
+      "displayName": "Dubnium Block",
+      "icon": "assets/block/ores/dubnium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Dubnium Block"
+    },
+    {
+      "name": "Duralumin Block",
+      "displayName": "Duralumin Block",
+      "icon": "assets/block/ores/duralumin_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Duralumin Block"
+    },
+    {
+      "name": "Electrum Block",
+      "displayName": "Electrum Block",
+      "icon": "assets/block/ores/electrum_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Electrum Block"
+    },
+    {
+      "name": "Electrum Flux Block",
+      "displayName": "Electrum Flux Block",
+      "icon": "assets/block/ores/electrum_flux_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Electrum Flux Block"
+    },
+    {
+      "name": "Enderium Block",
+      "displayName": "Enderium Block",
+      "icon": "assets/block/ores/enderium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Enderium Block"
+    },
+    {
+      "name": "Gadolinium Block",
+      "displayName": "Gadolinium Block",
+      "icon": "assets/block/ores/gadolinium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Gadolinium Block"
+    },
+    {
+      "name": "Galinstan Block",
+      "displayName": "Galinstan Block",
+      "icon": "assets/block/ores/galinstan_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Galinstan Block"
+    },
+    {
+      "name": "Gallium Block",
+      "displayName": "Gallium Block",
+      "icon": "assets/block/ores/gallium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Gallium Block"
     },
     {
       "name": "Gold Block",
@@ -6721,12 +6961,68 @@
       "block": "Gold Block"
     },
     {
+      "name": "Hafnium Block",
+      "displayName": "Hafnium Block",
+      "icon": "assets/block/ores/hafnium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Hafnium Block"
+    },
+    {
+      "name": "Hassium Block",
+      "displayName": "Hassium Block",
+      "icon": "assets/block/ores/hassium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Hassium Block"
+    },
+    {
+      "name": "Indium Block",
+      "displayName": "Indium Block",
+      "icon": "assets/block/ores/indium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Indium Block"
+    },
+    {
+      "name": "Invar Block",
+      "displayName": "Invar Block",
+      "icon": "assets/block/ores/invar_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Invar Block"
+    },
+    {
       "name": "Iridium Block",
       "displayName": "Iridium Block",
       "icon": "assets/block/ores/iridium_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Iridium Block"
+    },
+    {
+      "name": "Kanthal Block",
+      "displayName": "Kanthal Block",
+      "icon": "assets/block/ores/kanthal_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Kanthal Block"
+    },
+    {
+      "name": "Lanthanum Block",
+      "displayName": "Lanthanum Block",
+      "icon": "assets/block/ores/lanthanum_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Lanthanum Block"
+    },
+    {
+      "name": "Lawrencium Block",
+      "displayName": "Lawrencium Block",
+      "icon": "assets/block/ores/lawrencium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Lawrencium Block"
     },
     {
       "name": "Lead Block",
@@ -6745,12 +7041,108 @@
       "block": "Lithium Block"
     },
     {
+      "name": "Livermorium Block",
+      "displayName": "Livermorium Block",
+      "icon": "assets/block/ores/livermorium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Livermorium Block"
+    },
+    {
+      "name": "Lumium Block",
+      "displayName": "Lumium Block",
+      "icon": "assets/block/ores/lumium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Lumium Block"
+    },
+    {
+      "name": "Magnalium Block",
+      "displayName": "Magnalium Block",
+      "icon": "assets/block/ores/magnalium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Magnalium Block"
+    },
+    {
+      "name": "Magnesium Block",
+      "displayName": "Magnesium Block",
+      "icon": "assets/block/ores/magnesium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Magnesium Block"
+    },
+    {
+      "name": "Manganese Bronze Block",
+      "displayName": "Manganese Bronze Block",
+      "icon": "assets/block/ores/manganese_bronze_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Manganese Bronze Block"
+    },
+    {
+      "name": "Meitnerium Block",
+      "displayName": "Meitnerium Block",
+      "icon": "assets/block/ores/meitnerium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Meitnerium Block"
+    },
+    {
+      "name": "Mithril Block",
+      "displayName": "Mithril Block",
+      "icon": "assets/block/ores/mithril_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Mithril Block"
+    },
+    {
       "name": "Molybdenum Block",
       "displayName": "Molybdenum Block",
       "icon": "assets/block/ores/molybdenum_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Molybdenum Block"
+    },
+    {
+      "name": "Moscovium Block",
+      "displayName": "Moscovium Block",
+      "icon": "assets/block/ores/moscovium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Moscovium Block"
+    },
+    {
+      "name": "Naquadah Block",
+      "displayName": "Naquadah Block",
+      "icon": "assets/block/ores/naquadah_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Naquadah Block"
+    },
+    {
+      "name": "Neodymium Block",
+      "displayName": "Neodymium Block",
+      "icon": "assets/block/ores/neodymium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Neodymium Block"
+    },
+    {
+      "name": "Neptunium Block",
+      "displayName": "Neptunium Block",
+      "icon": "assets/block/ores/neptunium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Neptunium Block"
+    },
+    {
+      "name": "Nichrome Block",
+      "displayName": "Nichrome Block",
+      "icon": "assets/block/ores/nichrome_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Nichrome Block"
     },
     {
       "name": "Nickel Block",
@@ -6761,12 +7153,36 @@
       "block": "Nickel Block"
     },
     {
+      "name": "Nihonium Block",
+      "displayName": "Nihonium Block",
+      "icon": "assets/block/ores/nihonium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Nihonium Block"
+    },
+    {
       "name": "Niobium Block",
       "displayName": "Niobium Block",
       "icon": "assets/block/ores/niobium_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Niobium Block"
+    },
+    {
+      "name": "Nobelium Block",
+      "displayName": "Nobelium Block",
+      "icon": "assets/block/ores/nobelium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Nobelium Block"
+    },
+    {
+      "name": "Nordic Gold Block",
+      "displayName": "Nordic Gold Block",
+      "icon": "assets/block/ores/nordic_gold_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Nordic Gold Block"
     },
     {
       "name": "Osmium Block",
@@ -6785,12 +7201,140 @@
       "block": "Palladium Block"
     },
     {
+      "name": "Pewter Block",
+      "displayName": "Pewter Block",
+      "icon": "assets/block/ores/pewter_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Pewter Block"
+    },
+    {
+      "name": "Phosphorus Block",
+      "displayName": "Phosphorus Block",
+      "icon": "assets/block/ores/phosphorus_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Phosphorus Block"
+    },
+    {
+      "name": "Pig Iron Block",
+      "displayName": "Pig Iron Block",
+      "icon": "assets/block/ores/pig_iron_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Pig Iron Block"
+    },
+    {
       "name": "Platinum Block",
       "displayName": "Platinum Block",
       "icon": "assets/block/ores/platinum_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Platinum Block"
+    },
+    {
+      "name": "Plutonium Block",
+      "displayName": "Plutonium Block",
+      "icon": "assets/block/ores/plutonium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Plutonium Block"
+    },
+    {
+      "name": "Potassium Block",
+      "displayName": "Potassium Block",
+      "icon": "assets/block/ores/potassium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Potassium Block"
+    },
+    {
+      "name": "Red Hot Iron Block",
+      "displayName": "Red Hot Iron Block",
+      "icon": "assets/block/ores/red_hot_iron_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Red Hot Iron Block"
+    },
+    {
+      "name": "Rhodium Block",
+      "displayName": "Rhodium Block",
+      "icon": "assets/block/ores/rhodium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Rhodium Block"
+    },
+    {
+      "name": "Roentgenium Block",
+      "displayName": "Roentgenium Block",
+      "icon": "assets/block/ores/roentgenium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Roentgenium Block"
+    },
+    {
+      "name": "Rose Gold Block",
+      "displayName": "Rose Gold Block",
+      "icon": "assets/block/ores/rose_gold_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Rose Gold Block"
+    },
+    {
+      "name": "Rubidium Block",
+      "displayName": "Rubidium Block",
+      "icon": "assets/block/ores/rubidium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Rubidium Block"
+    },
+    {
+      "name": "Ruthenium Block",
+      "displayName": "Ruthenium Block",
+      "icon": "assets/block/ores/ruthenium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Ruthenium Block"
+    },
+    {
+      "name": "Rutherfordium Block",
+      "displayName": "Rutherfordium Block",
+      "icon": "assets/block/ores/rutherfordium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Rutherfordium Block"
+    },
+    {
+      "name": "Samarium Block",
+      "displayName": "Samarium Block",
+      "icon": "assets/block/ores/samarium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Samarium Block"
+    },
+    {
+      "name": "Signalum Block",
+      "displayName": "Signalum Block",
+      "icon": "assets/block/ores/signalum_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Signalum Block"
+    },
+    {
+      "name": "Silicon Block",
+      "displayName": "Silicon Block",
+      "icon": "assets/block/ores/silicon_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Silicon Block"
+    },
+    {
+      "name": "Silicon Bronze Block",
+      "displayName": "Silicon Bronze Block",
+      "icon": "assets/block/ores/silicon_bronze_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Silicon Bronze Block"
     },
     {
       "name": "Silver Block",
@@ -6801,12 +7345,92 @@
       "block": "Silver Block"
     },
     {
+      "name": "Sodium Block",
+      "displayName": "Sodium Block",
+      "icon": "assets/block/ores/sodium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Sodium Block"
+    },
+    {
+      "name": "Solder Block",
+      "displayName": "Solder Block",
+      "icon": "assets/block/ores/solder_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Solder Block"
+    },
+    {
+      "name": "Stainless Steel Block",
+      "displayName": "Stainless Steel Block",
+      "icon": "assets/block/ores/stainless_steel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Stainless Steel Block"
+    },
+    {
+      "name": "Steel Block",
+      "displayName": "Steel Block",
+      "icon": "assets/block/ores/steel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Steel Block"
+    },
+    {
+      "name": "Strontium Block",
+      "displayName": "Strontium Block",
+      "icon": "assets/block/ores/strontium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Strontium Block"
+    },
+    {
+      "name": "Sulfur Block",
+      "displayName": "Sulfur Block",
+      "icon": "assets/block/ores/sulfur_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Sulfur Block"
+    },
+    {
+      "name": "Superheated Steel Block",
+      "displayName": "Superheated Steel Block",
+      "icon": "assets/block/ores/superheated_steel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Superheated Steel Block"
+    },
+    {
       "name": "Tantalum Block",
       "displayName": "Tantalum Block",
       "icon": "assets/block/ores/tantalum_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Tantalum Block"
+    },
+    {
+      "name": "Tellurium Block",
+      "displayName": "Tellurium Block",
+      "icon": "assets/block/ores/tellurium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Tellurium Block"
+    },
+    {
+      "name": "Tennessine Block",
+      "displayName": "Tennessine Block",
+      "icon": "assets/block/ores/tennessine_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Tennessine Block"
+    },
+    {
+      "name": "Thallium Block",
+      "displayName": "Thallium Block",
+      "icon": "assets/block/ores/thallium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Thallium Block"
     },
     {
       "name": "Thorium Block",
@@ -6833,12 +7457,28 @@
       "block": "Titanium Block"
     },
     {
+      "name": "Titanium Nitride Block",
+      "displayName": "Titanium Nitride Block",
+      "icon": "assets/block/ores/titanium_nitride_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Titanium Nitride Block"
+    },
+    {
       "name": "Tungsten Block",
       "displayName": "Tungsten Block",
       "icon": "assets/block/ores/tungsten_block.png",
       "maxStack": 64,
       "type": "block",
       "block": "Tungsten Block"
+    },
+    {
+      "name": "Tungsten Carbide Block",
+      "displayName": "Tungsten Carbide Block",
+      "icon": "assets/block/ores/tungsten_carbide_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Tungsten Carbide Block"
     },
     {
       "name": "Uranium Block",
@@ -6855,6 +7495,38 @@
       "maxStack": 64,
       "type": "block",
       "block": "Vanadium Block"
+    },
+    {
+      "name": "Vibranium Block",
+      "displayName": "Vibranium Block",
+      "icon": "assets/block/ores/vibranium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Vibranium Block"
+    },
+    {
+      "name": "White Gold Block",
+      "displayName": "White Gold Block",
+      "icon": "assets/block/ores/white_gold_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "White Gold Block"
+    },
+    {
+      "name": "Woods Metal Block",
+      "displayName": "Woods Metal Block",
+      "icon": "assets/block/ores/woods_metal_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Woods Metal Block"
+    },
+    {
+      "name": "Ytterbium Block",
+      "displayName": "Ytterbium Block",
+      "icon": "assets/block/ores/ytterbium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Ytterbium Block"
     },
     {
       "name": "Zinc Block",
@@ -6889,6 +7561,102 @@
       "block": "Coal Block"
     },
     {
+      "name": "Wrought Iron Block",
+      "displayName": "Wrought Iron Block",
+      "icon": "assets/block/ores/wrought_iron_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Wrought Iron Block"
+    },
+    {
+      "name": "Damascus Steel Block",
+      "displayName": "Damascus Steel Block",
+      "icon": "assets/block/ores/damascus_steel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Damascus Steel Block"
+    },
+    {
+      "name": "Orichalcum Block",
+      "displayName": "Orichalcum Block",
+      "icon": "assets/block/ores/orichalcum_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Orichalcum Block"
+    },
+    {
+      "name": "Praseodymium Block",
+      "displayName": "Praseodymium Block",
+      "icon": "assets/block/ores/praseodymium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Praseodymium Block"
+    },
+    {
+      "name": "Promethium Block",
+      "displayName": "Promethium Block",
+      "icon": "assets/block/ores/promethium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Promethium Block"
+    },
+    {
+      "name": "Europium Block",
+      "displayName": "Europium Block",
+      "icon": "assets/block/ores/europium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Europium Block"
+    },
+    {
+      "name": "Terbium Block",
+      "displayName": "Terbium Block",
+      "icon": "assets/block/ores/terbium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Terbium Block"
+    },
+    {
+      "name": "Dysprosium Block",
+      "displayName": "Dysprosium Block",
+      "icon": "assets/block/ores/dysprosium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Dysprosium Block"
+    },
+    {
+      "name": "Holmium Block",
+      "displayName": "Holmium Block",
+      "icon": "assets/block/ores/holmium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Holmium Block"
+    },
+    {
+      "name": "Erbium Block",
+      "displayName": "Erbium Block",
+      "icon": "assets/block/ores/erbium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Erbium Block"
+    },
+    {
+      "name": "Thulium Block",
+      "displayName": "Thulium Block",
+      "icon": "assets/block/ores/thulium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Thulium Block"
+    },
+    {
+      "name": "Protactinium Block",
+      "displayName": "Protactinium Block",
+      "icon": "assets/block/ores/protactinium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Protactinium Block"
+    },
+    {
       "name": "Diamond Block",
       "displayName": "Diamond Block",
       "icon": "assets/block/ores/diamond_block.png",
@@ -6911,6 +7679,14 @@
       "maxStack": 64,
       "type": "block",
       "block": "Emerald Block"
+    },
+    {
+      "name": "Obsidian Block",
+      "displayName": "Obsidian Block",
+      "icon": "assets/block/ores/obsidian_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Obsidian Block"
     },
     {
       "name": "Amethyst Block",

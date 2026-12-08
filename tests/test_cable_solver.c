@@ -174,6 +174,18 @@ int main(void) {
              Item_FromName("Raw Aluminum Ore"));
       assert(Item_FromName("Brass Crystal") != ITEM_NONE);
       assert(Item_FromName("Brass Ingot") != ITEM_NONE);
+      {
+        ItemStack brassNuggets[9];
+        for (int gi = 0; gi < 9; gi++)
+          brassNuggets[gi] =
+              (ItemStack){Item_FromName("Brass Nugget"), 1, 0, 0};
+        const Recipe *brassRecipe =
+            Recipes_Match("crafting_table", brassNuggets, 9);
+        assert(brassRecipe != NULL);
+        assert(Recipe_Output(brassRecipe)->item ==
+               Item_FromName("Brass Ingot"));
+        assert(Item_FromName("Brass Block") != ITEM_NONE);
+      }
       assert(Item_FromName("Brass Bolt") != ITEM_NONE);
       assert(Item_FromName("Raw Brass Ore") == ITEM_NONE);
       assert(Item_FromName("Brass Dust") == ITEM_NONE);

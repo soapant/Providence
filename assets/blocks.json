@@ -337,8 +337,44 @@
       "hardness": 3.0
     },
     {
+      "name": "Aluminum Bronze Block",
+      "tex": "assets/block/ores/aluminum_bronze_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Americium Block",
+      "tex": "assets/block/ores/americium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Annealed Copper Block",
+      "tex": "assets/block/ores/annealed_copper_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Antimony Block",
       "tex": "assets/block/ores/antimony_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Astatine Block",
+      "tex": "assets/block/ores/astatine_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Awakened Draconium Block",
+      "tex": "assets/block/ores/awakened_draconium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Barium Block",
+      "tex": "assets/block/ores/barium_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -349,14 +385,74 @@
       "hardness": 3.0
     },
     {
+      "name": "Beryllium Copper Block",
+      "tex": "assets/block/ores/beryllium_copper_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Bismuth Block",
       "tex": "assets/block/ores/bismuth_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
+      "name": "Blaze Alloy Block",
+      "tex": "assets/block/ores/blaze_alloy_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Bohrium Block",
+      "tex": "assets/block/ores/bohrium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Boron Block",
+      "tex": "assets/block/ores/boron_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Brass Block",
+      "tex": "assets/block/ores/brass_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Bronze Block",
+      "tex": "assets/block/ores/bronze_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Calcium Block",
+      "tex": "assets/block/ores/calcium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Carbon Block",
       "tex": "assets/block/ores/carbon_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Cast Iron Block",
+      "tex": "assets/block/ores/cast_iron_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Cerium Block",
+      "tex": "assets/block/ores/cerium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Cesium Block",
+      "tex": "assets/block/ores/cesium_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -373,8 +469,92 @@
       "hardness": 3.0
     },
     {
+      "name": "Constantan Block",
+      "tex": "assets/block/ores/constantan_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Copernicium Block",
+      "tex": "assets/block/ores/copernicium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Copper Block",
       "tex": "assets/block/ores/copper_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Cupronickel Block",
+      "tex": "assets/block/ores/cupronickel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Dark Steel Block",
+      "tex": "assets/block/ores/dark_steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Darmstadtium Block",
+      "tex": "assets/block/ores/darmstadtium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Draconium Block",
+      "tex": "assets/block/ores/draconium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Dubnium Block",
+      "tex": "assets/block/ores/dubnium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Duralumin Block",
+      "tex": "assets/block/ores/duralumin_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Electrum Block",
+      "tex": "assets/block/ores/electrum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Electrum Flux Block",
+      "tex": "assets/block/ores/electrum_flux_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Enderium Block",
+      "tex": "assets/block/ores/enderium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Gadolinium Block",
+      "tex": "assets/block/ores/gadolinium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Galinstan Block",
+      "tex": "assets/block/ores/galinstan_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Gallium Block",
+      "tex": "assets/block/ores/gallium_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -385,8 +565,50 @@
       "hardness": 3.0
     },
     {
+      "name": "Hafnium Block",
+      "tex": "assets/block/ores/hafnium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Hassium Block",
+      "tex": "assets/block/ores/hassium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Indium Block",
+      "tex": "assets/block/ores/indium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Invar Block",
+      "tex": "assets/block/ores/invar_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Iridium Block",
       "tex": "assets/block/ores/iridium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Kanthal Block",
+      "tex": "assets/block/ores/kanthal_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Lanthanum Block",
+      "tex": "assets/block/ores/lanthanum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Lawrencium Block",
+      "tex": "assets/block/ores/lawrencium_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -403,8 +625,80 @@
       "hardness": 3.0
     },
     {
+      "name": "Livermorium Block",
+      "tex": "assets/block/ores/livermorium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Lumium Block",
+      "tex": "assets/block/ores/lumium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Magnalium Block",
+      "tex": "assets/block/ores/magnalium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Magnesium Block",
+      "tex": "assets/block/ores/magnesium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Manganese Bronze Block",
+      "tex": "assets/block/ores/manganese_bronze_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Meitnerium Block",
+      "tex": "assets/block/ores/meitnerium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Mithril Block",
+      "tex": "assets/block/ores/mithril_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Molybdenum Block",
       "tex": "assets/block/ores/molybdenum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Moscovium Block",
+      "tex": "assets/block/ores/moscovium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Naquadah Block",
+      "tex": "assets/block/ores/naquadah_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Neodymium Block",
+      "tex": "assets/block/ores/neodymium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Neptunium Block",
+      "tex": "assets/block/ores/neptunium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Nichrome Block",
+      "tex": "assets/block/ores/nichrome_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -415,8 +709,26 @@
       "hardness": 3.0
     },
     {
+      "name": "Nihonium Block",
+      "tex": "assets/block/ores/nihonium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Niobium Block",
       "tex": "assets/block/ores/niobium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Nobelium Block",
+      "tex": "assets/block/ores/nobelium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Nordic Gold Block",
+      "tex": "assets/block/ores/nordic_gold_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -433,8 +745,104 @@
       "hardness": 3.0
     },
     {
+      "name": "Pewter Block",
+      "tex": "assets/block/ores/pewter_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Phosphorus Block",
+      "tex": "assets/block/ores/phosphorus_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Pig Iron Block",
+      "tex": "assets/block/ores/pig_iron_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Platinum Block",
       "tex": "assets/block/ores/platinum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Plutonium Block",
+      "tex": "assets/block/ores/plutonium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Potassium Block",
+      "tex": "assets/block/ores/potassium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Red Hot Iron Block",
+      "tex": "assets/block/ores/red_hot_iron_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rhodium Block",
+      "tex": "assets/block/ores/rhodium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Roentgenium Block",
+      "tex": "assets/block/ores/roentgenium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rose Gold Block",
+      "tex": "assets/block/ores/rose_gold_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rubidium Block",
+      "tex": "assets/block/ores/rubidium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Ruthenium Block",
+      "tex": "assets/block/ores/ruthenium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rutherfordium Block",
+      "tex": "assets/block/ores/rutherfordium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Samarium Block",
+      "tex": "assets/block/ores/samarium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Signalum Block",
+      "tex": "assets/block/ores/signalum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Silicon Block",
+      "tex": "assets/block/ores/silicon_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Silicon Bronze Block",
+      "tex": "assets/block/ores/silicon_bronze_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -445,8 +853,68 @@
       "hardness": 3.0
     },
     {
+      "name": "Sodium Block",
+      "tex": "assets/block/ores/sodium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Solder Block",
+      "tex": "assets/block/ores/solder_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Stainless Steel Block",
+      "tex": "assets/block/ores/stainless_steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Steel Block",
+      "tex": "assets/block/ores/steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Strontium Block",
+      "tex": "assets/block/ores/strontium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Sulfur Block",
+      "tex": "assets/block/ores/sulfur_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Superheated Steel Block",
+      "tex": "assets/block/ores/superheated_steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Tantalum Block",
       "tex": "assets/block/ores/tantalum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tellurium Block",
+      "tex": "assets/block/ores/tellurium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tennessine Block",
+      "tex": "assets/block/ores/tennessine_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Thallium Block",
+      "tex": "assets/block/ores/thallium_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -469,8 +937,20 @@
       "hardness": 3.0
     },
     {
+      "name": "Titanium Nitride Block",
+      "tex": "assets/block/ores/titanium_nitride_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Tungsten Block",
       "tex": "assets/block/ores/tungsten_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tungsten Carbide Block",
+      "tex": "assets/block/ores/tungsten_carbide_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -483,6 +963,30 @@
     {
       "name": "Vanadium Block",
       "tex": "assets/block/ores/vanadium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Vibranium Block",
+      "tex": "assets/block/ores/vibranium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "White Gold Block",
+      "tex": "assets/block/ores/white_gold_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Woods Metal Block",
+      "tex": "assets/block/ores/woods_metal_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Ytterbium Block",
+      "tex": "assets/block/ores/ytterbium_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -511,6 +1015,78 @@
       "hardness": 3.0
     },
     {
+      "name": "Wrought Iron Block",
+      "tex": "assets/block/ores/wrought_iron_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Damascus Steel Block",
+      "tex": "assets/block/ores/damascus_steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Orichalcum Block",
+      "tex": "assets/block/ores/orichalcum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Praseodymium Block",
+      "tex": "assets/block/ores/praseodymium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Promethium Block",
+      "tex": "assets/block/ores/promethium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Europium Block",
+      "tex": "assets/block/ores/europium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Terbium Block",
+      "tex": "assets/block/ores/terbium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Dysprosium Block",
+      "tex": "assets/block/ores/dysprosium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Holmium Block",
+      "tex": "assets/block/ores/holmium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Erbium Block",
+      "tex": "assets/block/ores/erbium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Thulium Block",
+      "tex": "assets/block/ores/thulium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Protactinium Block",
+      "tex": "assets/block/ores/protactinium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Diamond Block",
       "tex": "assets/block/ores/diamond_block.png",
       "solid": true,
@@ -525,6 +1101,12 @@
     {
       "name": "Emerald Block",
       "tex": "assets/block/ores/emerald_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Obsidian Block",
+      "tex": "assets/block/ores/obsidian_block.png",
       "solid": true,
       "hardness": 3.0
     },

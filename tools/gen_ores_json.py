@@ -238,8 +238,6 @@ def main():
             except Exception:
                 entries = []
         for color in colors:
-            if color not in ore_flags:
-                continue
             tex_abs = os.path.join(args.block_ores_dir, f"{color}_block.png")
             if not os.path.exists(tex_abs):
                 continue
@@ -260,7 +258,7 @@ def main():
         os.replace(tmp, args.blocks_out)
         print(args.blocks_out)
 
-    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks2" if args.gen_blocks else "") + "|noore1"
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1"
 
     if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
         try:
@@ -292,8 +290,6 @@ def main():
                 "block": f"{disp} Ore",
             })
         for color in colors:
-            if color not in ore_flags:
-                continue
             tex_abs = os.path.join(args.block_ores_dir, f"{color}_block.png")
             if not os.path.exists(tex_abs):
                 continue

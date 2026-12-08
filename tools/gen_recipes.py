@@ -8,11 +8,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_ores_json import form_display, load_colors, load_ore_flags
 
 RELATIONS = [
-    ("furnace", "raw_ore", 4, "ingot", 1, None, None),
+    {"machine": "furnace", "in": "raw_ore", "in_count": 4, "out": "ingot", "out_count": 1},
 ]
 
 SHAPED_RELATIONS = [
-    ("crafting_table", "ingot", "block", 1, ("III", "III", "III")),
+    {"machine": "crafting_table", "in": "ingot", "out": "block", "out_count": 1,
+     "pattern": ("III", "III", "III")},
+    {"machine": "crafting_table", "in": "nugget", "out": "ingot", "out_count": 1,
+     "pattern": ("III", "III", "III")},
 ]
 
 CUSTOM_RECIPES = []
@@ -30,38 +33,36 @@ def main():
     for color in colors:
         if color not in flags:
             continue
-        for machine, in_form, in_count, out_form, out_count, time, energy in RELATIONS:
+        for rel in RELATIONS:
             entry = {
-                "id": f"gen:{machine}:{color}:{in_form}>{out_form}",
-                "machine": machine,
+                "id": f"gen:{rel['machine']}:{color}:{rel['in']}>{rel['out']}",
+                "machine": rel["machine"],
                 "shaped": False,
-                "inputs": [{"item": form_display(in_form, color), "count": in_count}],
-                "outputs": [{"item": form_display(out_form, color), "count": out_count}],
+                "inputs": [{"item": form_display(rel["in"], color), "count": rel["in_count"]}],
+                "outputs": [{"item": form_display(rel["out"], color), "count": rel["out_count"]}],
             }
-            if time is not None:
-                entry["time"] = time
-            if energy is not None:
-                entry["energy"] = {"type": "eu", "euPerTick": energy[0], "minTier": energy[1]}
+            if rel.get("time") is not None:
+                entry["time"] = rel["time"]
+            if rel.get("energy") is not None:
+                entry["energy"] = {"type": "eu", "euPerTick": rel["energy"][0], "minTier": rel["energy"][1]}
             recipes.append(entry)
     for color in colors:
-        if color not in flags:
-            continue
-        for machine, in_form, out_form, out_count, pattern in SHAPED_RELATIONS:
+        for rel in SHAPED_RELATIONS:
             inputs = []
-            for row in pattern:
+            for row in rel["pattern"]:
                 for ch in row:
                     if ch == '.':
                         inputs.append(None)
                     else:
-                        inputs.append({"item": form_display(in_form, color), "count": 1})
+                        inputs.append({"item": form_display(rel["in"], color), "count": 1})
             while len(inputs) < 9:
                 inputs.append(None)
             recipes.append({
-                "id": f"gen:{machine}:{color}:{in_form}>{out_form}",
-                "machine": machine,
+                "id": f"gen:{rel['machine']}:{color}:{rel['in']}>{rel['out']}",
+                "machine": rel["machine"],
                 "shaped": True,
                 "inputs": inputs,
-                "outputs": [{"item": form_display(out_form, color), "count": out_count}],
+                "outputs": [{"item": form_display(rel["out"], color), "count": rel["out_count"]}],
             })
     recipes.extend(CUSTOM_RECIPES)
 
