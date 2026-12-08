@@ -1,1 +1,0 @@
-now here is what i want you to do for the buses change the textures to be only given the front then when the bus is placed on a multiblock it grabs the texture from the "casing" block uses that for every face exepct front now that does mean that if you place a bus without forming a multi it will be only one face just fill it with some random texture like oak_log or something 
