@@ -77,6 +77,10 @@ void World_ApplyPendingFluids(World *world);
 void World_ApplyPendingEnergy(World *world);
 void World_ApplyPendingBlockStates(World *world);
 void World_InitSaveSections(void);
+bool World_BlockStateReadController(World *world, int x, int y, int z,
+                                    int *outX, int *outY, int *outZ,
+                                    int32_t *outCtrlId, int32_t *outFormed,
+                                    int *outCtrlHasMarkers);
 void World_EnsureChunkRuntimeStateLocked(Chunk *c);
 void World_DetachChunkStatesLocked(World *world, Chunk *chunk);
 void World_ReattachChunkStatesLocked(World *world, Chunk *chunk);

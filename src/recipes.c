@@ -14,7 +14,7 @@
 static Recipe *recipes;
 static int recipeCount;
 
-static MachineDef machines[MAX_MACHINES];
+static MachineDef *machines;
 static int machineCount;
 
 typedef struct {
@@ -23,7 +23,7 @@ typedef struct {
   int cap;
 } RecipeBucket;
 
-static RecipeBucket machineBuckets[MAX_MACHINES];
+static RecipeBucket *machineBuckets;
 
 static void RecipeBucket_Reset(RecipeBucket *b) {
   free(b->items);
@@ -253,7 +253,7 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
   if (reset) {
     arrsetlen(recipes, 0);
     recipeCount = 0;
-    for (int i = 0; i < MAX_MACHINES; i++)
+    for (int i = 0; i < (int)arrlen(machineBuckets); i++)
       RecipeBucket_Reset(&machineBuckets[i]);
   }
 
@@ -391,21 +391,19 @@ void Recipes_Init(void) {
 void Recipes_Shutdown(void) {
   arrsetlen(recipes, 0);
   recipeCount = 0;
-  for (int i = 0; i < MAX_MACHINES; i++)
+  for (int i = 0; i < (int)arrlen(machineBuckets); i++)
     RecipeBucket_Reset(&machineBuckets[i]);
 }
 
 void Machines_Shutdown(void) {
+  for (int i = 0; i < (int)arrlen(machineBuckets); i++)
+    RecipeBucket_Reset(&machineBuckets[i]);
+  arrsetlen(machineBuckets, 0);
+  arrsetlen(machines, 0);
   machineCount = 0;
-  memset(machines, 0, sizeof(machines));
 }
 
 bool Machine_Register(MachineDef def) {
-  if (machineCount >= MAX_MACHINES) {
-    TraceLog(LOG_WARNING, "[machines] registry full, cannot register '%s'",
-             def.id);
-    return false;
-  }
   if (def.id[0] == 0) {
     TraceLog(LOG_WARNING, "[machines] missing id");
     return false;
@@ -421,7 +419,9 @@ bool Machine_Register(MachineDef def) {
              def.slotCount, def.id);
     return false;
   }
-  machines[machineCount++] = def;
+  arrpush(machines, def);
+  arrpush(machineBuckets, (RecipeBucket){0});
+  machineCount = (int)arrlen(machines);
   return true;
 }
 

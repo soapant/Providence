@@ -1,31 +1,38 @@
 #include "fluids.h"
 #include "json.h"
+#include "deps/stb_ds.h"
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
 #include <ctype.h>
 
-static Fluid registry[MAX_FLUID_TYPES];
-static FluidDef pendingDefs[MAX_FLUID_TYPES];
-static FluidId pendingIds[MAX_FLUID_TYPES];
-static int pendingCount = 0;
+static Fluid *registry;
+static FluidDef *pendingDefs;
+static FluidId *pendingIds;
 static FluidId fluidCount = FLUID_COUNT;
-static char *ownedStrings[MAX_FLUID_TYPES * 3];
-static int ownedStringCount = 0;
+static char **ownedStrings;
+
+static void FluidEnsureId(FluidId id) {
+  if ((int)arrlen(registry) <= (int)id) {
+    int old = (int)arrlen(registry);
+    arrsetlen(registry, (int)id + 1);
+    for (int i = old; i <= (int)id; i++)
+      registry[i] = (Fluid){0};
+  }
+}
 
 static char *OwnStr(const char *s) {
   if (s == NULL)
     return NULL;
   char *d = strdup(s);
-  if (d != NULL &&
-      ownedStringCount < (int)(sizeof(ownedStrings) / sizeof(ownedStrings[0])))
-    ownedStrings[ownedStringCount++] = d;
+  if (d != NULL)
+    arrpush(ownedStrings, d);
   return d;
 }
 
 static void Fluid_UnloadTextures(void) {
-  for (FluidId i = 0; i < fluidCount && i < MAX_FLUID_TYPES; i++) {
+  for (FluidId i = 0; i < fluidCount && i < (FluidId)arrlen(registry); i++) {
     if (registry[i].hasTexture) {
       UnloadTexture(registry[i].texture);
       registry[i].hasTexture = false;
@@ -35,13 +42,12 @@ static void Fluid_UnloadTextures(void) {
 
 void Fluid_UnloadRegistry(void) {
   Fluid_UnloadTextures();
-  for (int i = 0; i < ownedStringCount; i++)
+  for (int i = 0; i < (int)arrlen(ownedStrings); i++)
     free(ownedStrings[i]);
-  ownedStringCount = 0;
-  memset(registry, 0, sizeof(registry));
-  memset(pendingDefs, 0, sizeof(pendingDefs));
-  memset(pendingIds, 0, sizeof(pendingIds));
-  pendingCount = 0;
+  arrsetlen(ownedStrings, 0);
+  arrsetlen(registry, 0);
+  arrsetlen(pendingDefs, 0);
+  arrsetlen(pendingIds, 0);
   fluidCount = FLUID_COUNT;
 }
 
@@ -73,8 +79,7 @@ static Color FluidColorFromTexture(const char *path) {
 }
 
 static void ApplyDefToRegistry(FluidId id, FluidDef def) {
-  if (id >= MAX_FLUID_TYPES)
-    return;
+  FluidEnsureId(id);
   registry[id].name = def.name;
   registry[id].displayName = def.displayName ? def.displayName : def.name;
   registry[id].tooltip = def.tooltip;
@@ -88,7 +93,8 @@ static void ApplyDefToRegistry(FluidId id, FluidDef def) {
 
 void Fluid_InitRegistry(void) {
   Fluid_UnloadTextures();
-  for (int i = 0; i < fluidCount && i < MAX_FLUID_TYPES; i++) {
+  FluidEnsureId(FLUID_NONE);
+  for (int i = 0; i < fluidCount && i < (int)arrlen(registry); i++) {
     registry[i].texture = (Texture2D){0};
     registry[i].hasTexture = false;
   }
@@ -97,9 +103,9 @@ void Fluid_InitRegistry(void) {
   registry[FLUID_NONE].tooltip = NULL;
   registry[FLUID_NONE].color = (Color){255,255,255,255};
   fluidCount = FLUID_COUNT;
-  for (int i = 0; i < pendingCount; i++) {
+  for (int i = 0; i < (int)arrlen(pendingIds); i++) {
     FluidId id = pendingIds[i];
-    if (id == FLUID_NONE || id >= MAX_FLUID_TYPES)
+    if (id == FLUID_NONE)
       continue;
     ApplyDefToRegistry(id, pendingDefs[i]);
     if (id + 1 > fluidCount)
@@ -113,27 +119,20 @@ FluidId Fluid_Register(FluidDef def) {
   FluidId existing = Fluid_FromName(def.name);
   if (existing != FLUID_NONE)
     return existing;
-  for (int i = 0; i < pendingCount; i++) {
+  for (int i = 0; i < (int)arrlen(pendingIds); i++) {
     if (pendingDefs[i].name != NULL &&
         strcasecmp(pendingDefs[i].name, def.name) == 0)
       return pendingIds[i];
   }
   FluidId id = fluidCount;
-  if (id >= MAX_FLUID_TYPES) {
-    fprintf(stderr, "WARN: fluid registry full (%d), cannot register '%s'\n",
-            MAX_FLUID_TYPES, def.name);
-    return FLUID_NONE;
-  }
   FluidDef owned = def;
   owned.name = OwnStr(def.name);
   owned.displayName = def.displayName ? OwnStr(def.displayName) : owned.name;
   owned.texture = def.texture ? OwnStr(def.texture) : NULL;
   owned.tooltip = def.tooltip ? OwnStr(def.tooltip) : NULL;
-  if (pendingCount < MAX_FLUID_TYPES) {
-    pendingIds[pendingCount] = id;
-    pendingDefs[pendingCount] = owned;
-    pendingCount++;
-  }
+  arrpush(pendingIds, id);
+  arrpush(pendingDefs, owned);
+  FluidEnsureId(id);
   registry[id].name = owned.name;
   registry[id].displayName = owned.displayName;
   registry[id].tooltip = owned.tooltip;
@@ -148,7 +147,14 @@ FluidId Fluid_Register(FluidDef def) {
 }
 
 Fluid *Fluid_Get(FluidId id) {
-  if (id >= MAX_FLUID_TYPES)
+  if (arrlen(registry) == 0) {
+    arrsetlen(registry, 1);
+    registry[FLUID_NONE] = (Fluid){0};
+    registry[FLUID_NONE].name = "none";
+    registry[FLUID_NONE].displayName = "None";
+    registry[FLUID_NONE].color = (Color){255, 255, 255, 255};
+  }
+  if ((int)id >= (int)arrlen(registry))
     return &registry[FLUID_NONE];
   if (registry[id].name == NULL)
     return &registry[FLUID_NONE];

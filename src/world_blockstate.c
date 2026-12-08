@@ -105,6 +105,62 @@ int32_t World_BlockStateGetInt(World *world, int x, int y, int z,
   return out;
 }
 
+static BlockState *WorldStateAtLocked(World *world, int x, int y, int z) {
+  if (!WorldYInRange(y))
+    return NULL;
+  Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+  if (c == NULL || c->state == CHUNK_QUEUED || c->states == NULL)
+    return NULL;
+  return c->states[BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE,
+                                   LocalCoord(z))];
+}
+
+bool World_BlockStateReadController(World *world, int x, int y, int z,
+                                    int *outX, int *outY, int *outZ,
+                                    int32_t *outCtrlId, int32_t *outFormed,
+                                    int *outCtrlHasMarkers) {
+  if (outCtrlId)
+    *outCtrlId = BLOCK_AIR;
+  if (outFormed)
+    *outFormed = 0;
+  if (outCtrlHasMarkers)
+    *outCtrlHasMarkers = 0;
+  if (!world)
+    return false;
+  WORLD_LOCK(world);
+  BlockState *st = WorldStateAtLocked(world, x, y, z);
+  int32_t cx = BlockState_GetInt(st, BLOCK_CTRL_X_KEY, INT32_MIN);
+  int32_t cy = BlockState_GetInt(st, BLOCK_CTRL_Y_KEY, INT32_MIN);
+  int32_t cz = BlockState_GetInt(st, BLOCK_CTRL_Z_KEY, INT32_MIN);
+  bool has = cx != INT32_MIN && cy != INT32_MIN && cz != INT32_MIN;
+  if (has) {
+    if (outX)
+      *outX = (int)cx;
+    if (outY)
+      *outY = (int)cy;
+    if (outZ)
+      *outZ = (int)cz;
+    if (outCtrlId)
+      *outCtrlId = BlockState_GetInt(st, BLOCK_CTRL_ID_KEY, BLOCK_AIR);
+    BlockState *cst = WorldStateAtLocked(world, (int)cx, (int)cy, (int)cz);
+    if (cst != NULL) {
+      if (outCtrlHasMarkers)
+        *outCtrlHasMarkers =
+            BlockState_GetInt(cst, BLOCK_CTRL_X_KEY, INT32_MIN) != INT32_MIN &&
+                    BlockState_GetInt(cst, BLOCK_CTRL_Y_KEY, INT32_MIN) !=
+                        INT32_MIN &&
+                    BlockState_GetInt(cst, BLOCK_CTRL_Z_KEY, INT32_MIN) !=
+                        INT32_MIN
+                ? 1
+                : 0;
+      if (outFormed)
+        *outFormed = BlockState_GetInt(cst, BLOCK_MB_FORMED_KEY, 0);
+    }
+  }
+  WORLD_UNLOCK(world);
+  return has;
+}
+
 int World_GetBlockFacing(World *world, int x, int y, int z) {
   return BlockFacing_Normalize(
       (int)World_BlockStateGetInt(world, x, y, z, BLOCK_FACING_KEY, 0));

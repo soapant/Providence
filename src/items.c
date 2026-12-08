@@ -278,24 +278,42 @@ bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button,
   return item->onUse(item, stack, game, button, holding);
 }
 
-bool Item_HasTag(ItemId id, const char *tag) {
-  if (tag == NULL || tag[0] == 0)
-    return false;
-  Item *it = Item_Get(id);
-  const char *tags = it->tags;
-  if (tags == NULL)
-    return false;
-  size_t tl = strlen(tag);
-  const char *p = tags;
+static void ItemParseTags(Item *it) {
+  if (it->tagsParsed)
+    return;
+  it->tagsParsed = true;
+  if (it->tags == NULL)
+    return;
+  const char *p = it->tags;
   while (*p) {
+    while (*p == ',' || *p == ' ')
+      p++;
+    if (*p == '\0')
+      break;
     const char *start = p;
     while (*p && *p != ',' && *p != ' ')
       p++;
     size_t len = (size_t)(p - start);
-    if (len == tl && strncmp(start, tag, tl) == 0)
+    if (len == 0)
+      continue;
+    char *tok = malloc(len + 1);
+    if (tok == NULL)
+      break;
+    memcpy(tok, start, len);
+    tok[len] = '\0';
+    arrpush(it->parsedTags, tok);
+  }
+  it->parsedTagCount = (int)arrlen(it->parsedTags);
+}
+
+bool Item_HasTag(ItemId id, const char *tag) {
+  if (tag == NULL || tag[0] == 0)
+    return false;
+  Item *it = Item_Get(id);
+  ItemParseTags(it);
+  for (int i = 0; i < it->parsedTagCount; i++) {
+    if (strcmp(it->parsedTags[i], tag) == 0)
       return true;
-    while (*p == ',' || *p == ' ')
-      p++;
   }
   return false;
 }
@@ -348,4 +366,16 @@ bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count) {
   return true;
 }
 
-void Item_UnloadRegistry(void) { UnloadTexture(atlasTexture); }
+void Item_UnloadRegistry(void) {
+  if (registry != NULL) {
+    for (int i = 0; i < itemCount; i++) {
+      for (int t = 0; t < registry[i].parsedTagCount; t++)
+        free(registry[i].parsedTags[t]);
+      arrfree(registry[i].parsedTags);
+      registry[i].parsedTags = NULL;
+      registry[i].parsedTagCount = 0;
+      registry[i].tagsParsed = false;
+    }
+  }
+  UnloadTexture(atlasTexture);
+}

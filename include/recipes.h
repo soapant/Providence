@@ -70,7 +70,6 @@ static inline bool Ingredient_MatchesItem(const Ingredient *ing, ItemId id) {
   return false;
 }
 
-#define MAX_MACHINES 128
 #define MAX_MACHINE_SLOTS 32
 
 typedef enum MachineSlotRole {

@@ -4,8 +4,6 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#define MAX_FLUID_TYPES 1028
-
 typedef uint16_t FluidId;
 
 typedef struct {

@@ -68,6 +68,9 @@ typedef struct Item {
   uint32_t fluidCapacity;
   uint16_t slotIconTile;
   bool hasSlotIcon;
+  char **parsedTags;
+  int parsedTagCount;
+  bool tagsParsed;
 } Item;
 
 #define ITEM_NONE ((ItemId)0)
