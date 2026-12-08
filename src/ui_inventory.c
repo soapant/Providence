@@ -296,11 +296,15 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
     for (int si=0; si<sc; si++) {
       if (slots[si].count!=0 || !m->slots[si].acceptTag) continue;
-      ItemId fid = ITEM_NONE;
-      for (int ii=1; ii<(int)Item_Count(); ii++) {
-        if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag)) { fid=(ItemId)ii; break; }
+      ItemId matches[512];
+      int matchCount = 0;
+      for (int ii=1; ii<(int)Item_Count() && matchCount<512; ii++) {
+        if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag)) matches[matchCount++] = (ItemId)ii;
       }
-      if (fid != ITEM_NONE) slots[si] = (ItemStack){fid,1,0,0};
+      if (matchCount > 0) {
+        int pick = (int)(GetTime() * 1.0) % matchCount;
+        slots[si] = (ItemStack){matches[pick],1,0,0};
+      }
     }
     m->buildGuiSlots(&preview, &l, game, m, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
