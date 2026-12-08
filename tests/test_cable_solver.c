@@ -181,6 +181,18 @@ int main(void) {
       assert(oreItem != ITEM_NONE);
       assert(Item_Get(oreItem)->type == ITEM_TYPE_BLOCK);
       assert(Item_Get(oreItem)->blockId == oreBlock);
+      {
+        ItemStack ingotGrid[9];
+        for (int gi = 0; gi < 9; gi++)
+          ingotGrid[gi] =
+              (ItemStack){Item_FromName("Aluminum Ingot"), 1, 0, 0};
+        const Recipe *blockRecipe =
+            Recipes_Match("crafting_table", ingotGrid, 9);
+        assert(blockRecipe != NULL);
+        assert(blockRecipe->shaped);
+        assert(Recipe_Output(blockRecipe)->item ==
+               Item_FromName("Aluminum Block"));
+      }
     }
     FluidId lava = Fluid_FromName("lava");
     assert(lava != FLUID_NONE);

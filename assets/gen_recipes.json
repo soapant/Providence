@@ -611,6 +611,1770 @@
           "count": 1
         }
       ]
+    },
+    {
+      "id": "gen:crafting_table:aluminum:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:antimony:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:beryllium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:bismuth:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:carbon:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:chromium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:cobalt:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:copper:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:gold:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:iridium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:lead:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:lithium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:molybdenum:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:nickel:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:niobium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:osmium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:palladium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:platinum:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:silver:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:tantalum:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:thorium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:tin:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:titanium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:tungsten:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:uranium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:vanadium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:zinc:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:zirconium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:iron:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:coal:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:diamond:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:lapis:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:emerald:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:amethyst:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:quartz:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:redstone:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Block",
+          "count": 1
+        }
+      ]
     }
   ]
 }

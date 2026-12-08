@@ -11,6 +11,10 @@ RELATIONS = [
     ("furnace", "raw_ore", 4, "ingot", 1, None, None),
 ]
 
+SHAPED_RELATIONS = [
+    ("crafting_table", "ingot", "block", 1, ("III", "III", "III")),
+]
+
 CUSTOM_RECIPES = []
 
 
@@ -39,6 +43,26 @@ def main():
             if energy is not None:
                 entry["energy"] = {"type": "eu", "euPerTick": energy[0], "minTier": energy[1]}
             recipes.append(entry)
+    for color in colors:
+        if color not in flags:
+            continue
+        for machine, in_form, out_form, out_count, pattern in SHAPED_RELATIONS:
+            inputs = []
+            for row in pattern:
+                for ch in row:
+                    if ch == '.':
+                        inputs.append(None)
+                    else:
+                        inputs.append({"item": form_display(in_form, color), "count": 1})
+            while len(inputs) < 9:
+                inputs.append(None)
+            recipes.append({
+                "id": f"gen:{machine}:{color}:{in_form}>{out_form}",
+                "machine": machine,
+                "shaped": True,
+                "inputs": inputs,
+                "outputs": [{"item": form_display(out_form, color), "count": out_count}],
+            })
     recipes.extend(CUSTOM_RECIPES)
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
