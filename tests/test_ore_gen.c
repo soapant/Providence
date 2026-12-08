@@ -45,6 +45,13 @@ static int OreFoundCmp(const void *a, const void *b) {
   return 0;
 }
 
+static bool OreFoundArraysEqual(OreFound *a, OreFound *b, int n) {
+  for (int i = 0; i < n; i++)
+    if (OreFoundCmp(&a[i], &b[i]) != 0)
+      return false;
+  return true;
+}
+
 static int CollectOres(World *w, OreFound **out) {
   int count = 0;
   int cap = 0;
@@ -100,7 +107,7 @@ int main(void) {
   OreFound *b = NULL;
   int countB = CollectOres(&w2, &b);
   assert(countB == countA);
-  assert(memcmp(a, b, (size_t)countA * sizeof(OreFound)) == 0);
+  assert(OreFoundArraysEqual(a, b, countA));
   World_Unload(&w2);
 
   World w3;
@@ -109,8 +116,7 @@ int main(void) {
   OreFound *c = NULL;
   int countC = CollectOres(&w3, &c);
   bool differs = countC != countA ||
-                 memcmp(a, c, (size_t)(countC < countA ? countC : countA) *
-                                   sizeof(OreFound)) != 0;
+                 !OreFoundArraysEqual(a, c, countC < countA ? countC : countA);
   assert(differs);
 
   const char *path = "/tmp/pv_ore_seed.save";
