@@ -158,11 +158,15 @@ BlockId Block_Register(BlockDef def) {
       if (def.schemaVersion)
         d->schemaVersion = def.schemaVersion;
       if (def.fluidPortCount > 0) {
-        d->fluidPortCount = def.fluidPortCount > 4 ? 4 : def.fluidPortCount;
+        d->fluidPortCount = def.fluidPortCount > BLOCK_FLUID_TANKS_MAX
+                                ? BLOCK_FLUID_TANKS_MAX
+                                : def.fluidPortCount;
         for (int fp=0; fp<d->fluidPortCount; fp++) d->fluidPorts[fp] = def.fluidPorts[fp];
       }
       if (def.energyPortCount > 0) {
-        d->energyPortCount = def.energyPortCount > 4 ? 4 : def.energyPortCount;
+        d->energyPortCount = def.energyPortCount > BLOCK_ENERGY_STORAGES_MAX
+                                 ? BLOCK_ENERGY_STORAGES_MAX
+                                 : def.energyPortCount;
         for (int ep=0; ep<d->energyPortCount; ep++) d->energyPorts[ep] = def.energyPorts[ep];
       }
       return i;

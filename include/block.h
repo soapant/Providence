@@ -6,6 +6,8 @@
 
 #define TEXTURE_SIZE 16
 #define ATLAS_SIZE 256
+#define BLOCK_FLUID_TANKS_MAX 8
+#define BLOCK_ENERGY_STORAGES_MAX 8
 
 typedef uint16_t BlockId;
 
@@ -149,9 +151,9 @@ typedef struct {
   BlockLoadFn onLoad;
   int schemaVersion;
   int fluidPortCount;
-  BlockFluidPort fluidPorts[4];
+  BlockFluidPort fluidPorts[BLOCK_FLUID_TANKS_MAX];
   int energyPortCount;
-  BlockEnergyPort energyPorts[4];
+  BlockEnergyPort energyPorts[BLOCK_ENERGY_STORAGES_MAX];
   const char *slotTex;
   const char *armTex;
   uint16_t cableAmps;
@@ -193,9 +195,9 @@ typedef struct {
   BlockLoadFn onLoad;
   int schemaVersion;
   int fluidPortCount;
-  BlockFluidPort fluidPorts[4];
+  BlockFluidPort fluidPorts[BLOCK_FLUID_TANKS_MAX];
   int energyPortCount;
-  BlockEnergyPort energyPorts[4];
+  BlockEnergyPort energyPorts[BLOCK_ENERGY_STORAGES_MAX];
   uint16_t slotTile;
   bool hasSlotTex;
   uint16_t armTile;

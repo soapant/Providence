@@ -134,7 +134,7 @@ typedef struct MachineDef {
   int fluidTankCount;
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
   int energyStorageCount;
-  MachineEnergyStorageDef energyStorages[4];
+  MachineEnergyStorageDef energyStorages[BLOCK_ENERGY_STORAGES_MAX];
   MachineKind kind;
   uint8_t voltageTier;
   MachineBuildGuiSlotsFn buildGuiSlots;

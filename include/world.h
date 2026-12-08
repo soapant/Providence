@@ -86,9 +86,6 @@ typedef struct BlockKV {
   char s[BLOCK_KV_STR_MAX];
 } BlockKV;
 
-#define BLOCK_FLUID_TANKS_MAX 4
-#define BLOCK_ENERGY_STORAGES_MAX 4
-
 typedef struct BlockFluidTank {
   FluidId id;
   uint32_t amount;
