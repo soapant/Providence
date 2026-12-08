@@ -1,134 +1,134 @@
-name              ,hex    ,hue_shift,saturation,brightness,displayName       ,maxTier,euLossPerBlock,hasOre,veinWeight,minY,maxY,radiusMin,radiusMax,companions   ,ganguePct
-aluminum          ,#b7d4ea,205.88   ,21.79     ,91.76     ,Aluminum          ,EV     ,1             ,yes   ,45        ,-28,2,1,2,copper:25    ,25
-aluminum_bronze   ,#ddd8ce,40.0     ,6.79      ,86.67     ,Aluminum Bronze   ,EV     ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-americium         ,#7f8285,210.0    ,4.51      ,52.16     ,Americium         ,UV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-annealed_copper   ,#e0d0c6,23.08    ,11.61     ,87.84     ,Annealed Copper   ,EV     ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-antimony          ,#d0d3d7,214.29   ,3.26      ,84.31     ,Antimony          ,ULV    ,0             ,yes   ,100       ,-32,2,1,2,gold:25      ,25
-astatine          ,#576d49,96.67    ,33.03     ,42.75     ,Astatine          ,MAX    ,4             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-awakened_draconium,#bbb5c0,272.73   ,5.73      ,75.29     ,Awakened Draconium,MAX    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-barium            ,#bebdba,45.0     ,2.11      ,74.51     ,Barium            ,ZPM    ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-beryllium         ,#cccfd3,214.29   ,3.32      ,82.75     ,Beryllium         ,EV     ,2             ,yes   ,45        ,-28,2,1,2,iridium:25   ,25
-beryllium_copper  ,#dccdc4,22.5     ,10.91     ,86.27     ,Beryllium Copper  ,EV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-bismuth           ,#d1ccd0,312.0    ,2.39      ,81.96     ,Bismuth           ,LV     ,4             ,yes   ,85        ,-31,2,1,2,lead:25      ,25
-blaze_alloy       ,#b8af97,43.64    ,17.93     ,72.16     ,Blaze Alloy       ,UEV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-bohrium           ,#caacb2,348.0    ,14.85     ,79.22     ,Bohrium           ,UIV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-boron             ,#819269,84.88    ,28.08     ,57.25     ,Boron             ,HV     ,6             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-brass             ,#cecac1,41.54    ,6.31      ,80.78     ,Brass             ,MV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-bronze            ,#cbb4a4,24.62    ,19.21     ,79.61     ,Bronze            ,MV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-calcium           ,#c7cacd,210.0    ,2.93      ,80.39     ,Calcium           ,MV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-carbon            ,#4a4f55,212.73   ,12.94     ,33.33     ,Carbon            ,HV     ,5             ,yes   ,55        ,-29,2,1,2,lithium:25   ,25
-cast_iron         ,#b0b5c1,222.35   ,8.81      ,75.69     ,Cast Iron         ,LV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-cerium            ,#afaeac,40.0     ,1.71      ,68.63     ,Cerium            ,ZPM    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-cesium            ,#d7d5cf,45.0     ,3.72      ,84.31     ,Cesium            ,IV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-chromium          ,#bdc0c3,210.0    ,3.08      ,76.47     ,Chromium          ,MV     ,2             ,yes   ,70        ,-30,2,1,2,molybdenum:25,25
-cobalt            ,#92a8b1,197.42   ,17.51     ,69.41     ,Cobalt            ,HV     ,2             ,yes   ,55        ,-29,2,1,2,nickel:25    ,25
-constantan        ,#d4beb2,21.18    ,16.04     ,83.14     ,Constantan        ,HV     ,6             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-copernicium       ,#cfcfcf,0.0      ,0.0       ,81.18     ,Copernicium       ,UXV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-copper            ,#cdbcb5,17.5     ,11.71     ,80.39     ,Copper            ,LV     ,0             ,yes   ,85        ,-31,2,1,2,niobium:25   ,25
-cupronickel       ,#c3baad,35.45    ,11.28     ,76.47     ,Cupronickel       ,HV     ,6             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-dark_steel        ,#5f6670,215.29   ,15.18     ,43.92     ,Dark Steel        ,MV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-darmstadtium      ,#becadb,215.17   ,13.24     ,85.88     ,Darmstadtium      ,UXV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-draconium         ,#a39ea5,282.86   ,4.24      ,64.71     ,Draconium         ,UMV    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-dubnium           ,#a1acbc,215.56   ,14.36     ,73.73     ,Dubnium           ,UEV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-duralumin         ,#cfd6dc,207.69   ,5.91      ,86.27     ,Duralumin         ,EV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-electrum          ,#edeae2,43.64    ,4.64      ,92.94     ,Electrum          ,IV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-electrum_flux     ,#d0cdbd,50.53    ,9.13      ,81.57     ,Electrum Flux     ,IV     ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-enderium          ,#b2cebc,141.43   ,13.59     ,80.78     ,Enderium          ,UEV    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-gadolinium        ,#b4b2ad,42.86    ,3.89      ,70.59     ,Gadolinium        ,UHV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-galinstan         ,#dddfe2,216.0    ,2.21      ,88.63     ,Galinstan         ,ULV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-gallium           ,#bfc7cf,210.00   ,7.73      ,81.18     ,Gallium           ,HV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-gold              ,#e6e4db,49.09    ,4.78      ,90.2      ,Gold              ,IV     ,1             ,yes   ,35        ,-27,2,1,2,osmium:25    ,25
-hafnium           ,#abadaf,210.0    ,2.29      ,68.63     ,Hafnium           ,LuV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-hassium           ,#a5aed7,229.2    ,23.26     ,84.31     ,Hassium           ,UIV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-indium            ,#dde0e3,210.0    ,2.64      ,89.02     ,Indium            ,HV     ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-invar             ,#c4c2b7,50.77    ,6.63      ,76.86     ,Invar             ,HV     ,5             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-iridium           ,#dae0e9,216.0    ,6.44      ,91.37     ,Iridium           ,ZPM    ,0             ,yes   ,22        ,-25,2,1,2,palladium:25 ,25
-kanthal           ,#c6a687,29.52    ,31.82     ,77.65     ,Kanthal           ,HV     ,8             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-lanthanum         ,#c5c4c0,48.0     ,2.54      ,77.25     ,Lanthanum         ,ZPM    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-lawrencium        ,#aeaeae,0.0      ,0.0       ,68.24     ,Lawrencium        ,OpV    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-lead              ,#7f8ea3,215.00   ,22.09     ,63.92     ,Lead              ,LV     ,4             ,yes   ,85        ,-31,2,1,2,platinum:25  ,25
-lithium           ,#d9dcde,204.0    ,2.25      ,87.06     ,Lithium           ,EV     ,2             ,yes   ,45        ,-28,2,1,2,silver:25    ,25
-livermorium       ,#7a6f8d,262.00   ,21.28     ,55.29     ,Livermorium       ,OpV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-lumium            ,#beb19f,34.84    ,16.32     ,74.51     ,Lumium            ,UHV    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-magnalium         ,#d8dbde,210.0    ,2.7       ,87.06     ,Magnalium         ,EV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-magnesium         ,#dadddf,204.0    ,2.24      ,87.45     ,Magnesium         ,MV     ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-manganese_bronze  ,#a69489,22.76    ,17.47     ,65.1      ,Manganese Bronze  ,MV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-meitnerium        ,#c6f1f1,180.0    ,17.84     ,94.51     ,Meitnerium        ,UMV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-mithril           ,#8db8ad,164.65   ,23.37     ,72.16     ,Mithril           ,UXV    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-molybdenum        ,#adb2b6,206.67   ,4.95      ,71.37     ,Molybdenum        ,LuV    ,2             ,yes   ,28        ,-26,2,1,2,tantalum:25  ,25
-moscovium         ,#92a3af,204.83   ,16.57     ,68.63     ,Moscovium         ,OpV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-naquadah          ,#b0a6cb,256.22   ,18.23     ,79.61     ,Naquadah          ,UIV    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-neodymium         ,#b7b5b2,36.0     ,2.73      ,71.76     ,Neodymium         ,ZPM    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-neptunium         ,#707477,205.71   ,5.88      ,46.67     ,Neptunium         ,UV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-nichrome          ,#8e7054,28.97    ,40.85     ,55.69     ,Nichrome          ,HV     ,8             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-nickel            ,#97b0c5,207.39   ,23.35     ,77.25     ,Nickel            ,HV     ,0             ,yes   ,55        ,-29,2,1,2,thorium:25   ,25
-nihonium          ,#c1cbe2,221.82   ,14.6      ,88.63     ,Nihonium          ,OpV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-niobium           ,#a4a7aa,210.0    ,3.53      ,66.67     ,Niobium           ,LuV    ,0             ,yes   ,28        ,-26,2,1,2,tin:25       ,25
-nobelium          ,#b6b6b6,0.0      ,0.0       ,71.37     ,Nobelium          ,OpV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-nordic_gold       ,#bab8b1,46.67    ,4.84      ,72.94     ,Nordic Gold       ,IV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-osmium            ,#c2c3c8,230.0    ,3.0       ,78.43     ,Osmium            ,ZPM    ,0             ,yes   ,22        ,-25,2,1,2,titanium:25  ,25
-palladium         ,#657278,198.95   ,15.83     ,47.06     ,Palladium         ,ZPM    ,1             ,yes   ,22        ,-25,2,1,2,tungsten:25  ,25
-pewter            ,#cdcbc6,42.86    ,3.41      ,80.39     ,Pewter            ,LV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-phosphorus        ,#eae9c5,58.38    ,15.81     ,91.76     ,Phosphorus        ,LV     ,10            ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-pig_iron          ,#af9b8a,27.57    ,21.14     ,68.63     ,Pig Iron          ,LV     ,4             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-platinum          ,#c7c9d6,232.0    ,7.01      ,83.92     ,Platinum          ,ZPM    ,1             ,yes   ,22        ,-25,2,1,2,uranium:25   ,25
-plutonium         ,#9aa199,112.5    ,4.97      ,63.14     ,Plutonium         ,UV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-potassium         ,#d2d5d8,210.0    ,2.78      ,84.71     ,Potassium         ,MV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-red_hot_iron      ,#dfccc2,20.69    ,13.0      ,87.45     ,Red Hot Iron      ,MV     ,4             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-rhodium           ,#e3e5e7,210.0    ,1.73      ,90.59     ,Rhodium           ,ZPM    ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-roentgenium       ,#ece3cf,41.38    ,12.29     ,92.55     ,Roentgenium       ,UXV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-rose_gold         ,#e0d1c9,20.87    ,10.27     ,87.84     ,Rose Gold         ,IV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-rubidium          ,#c8c8be,60.0     ,5.0       ,78.43     ,Rubidium          ,IV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-ruthenium         ,#cfd3d6,205.71   ,3.27      ,83.92     ,Ruthenium         ,ZPM    ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-rutherfordium     ,#c9baa3,36.32    ,18.91     ,78.82     ,Rutherfordium     ,UEV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-samarium          ,#9e9d9a,45.0     ,2.53      ,61.96     ,Samarium          ,ZPM    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-signalum          ,#cf736c,4.24     ,47.83     ,81.18     ,Signalum          ,UHV    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-silicon           ,#c7c7c7,0.0      ,0.0       ,78.04     ,Silicon           ,EV     ,6             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-silicon_bronze    ,#dfd7ca,37.14    ,9.42      ,87.45     ,Silicon Bronze    ,EV     ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-silver            ,#d2bdba,7.5      ,11.43     ,82.35     ,Silver            ,IV     ,0             ,yes   ,35        ,-27,2,1,2,vanadium:25  ,25
-sodium            ,#d5d8db,210.0    ,2.74      ,85.88     ,Sodium            ,MV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-solder            ,#cfd2d5,210.0    ,2.82      ,83.53     ,Solder            ,ULV    ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-stainless_steel   ,#e0e2e3,200.0    ,1.32      ,89.02     ,Stainless Steel   ,HV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-steel             ,#d7dbdd,200.0    ,2.71      ,86.67     ,Steel             ,LV     ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-strontium         ,#dfdfd9,60.0     ,2.69      ,87.45     ,Strontium         ,IV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-sulfur            ,#d2d0aa,57.0     ,19.05     ,82.35     ,Sulfur            ,LV     ,14            ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-superheated_steel ,#ebe8d9,50.0     ,7.66      ,92.16     ,Superheated Steel ,MV     ,4             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-tantalum          ,#a7aaac,204.0    ,2.91      ,67.45     ,Tantalum          ,LuV    ,2             ,yes   ,28        ,-26,2,1,2,zinc:25      ,25
-tellurium         ,#d0d0d0,0.0      ,0.0       ,81.57     ,Tellurium         ,HV     ,5             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-tennessine        ,#60845e,116.84   ,28.79     ,51.76     ,Tennessine        ,OpV    ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-thallium          ,#8f969d,210.00   ,8.92      ,61.57     ,Thallium          ,HV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-thorium           ,#c8cbcf,214.29   ,3.38      ,81.18     ,Thorium           ,UV     ,2             ,yes   ,16        ,-24,2,1,2,zirconium:25 ,25
-tin               ,#bba6a7,357.14   ,11.23     ,73.33     ,Tin               ,MV     ,0             ,yes   ,70        ,-30,2,1,2,iron:25      ,25
-titanium          ,#d5dcf1,225.0    ,11.62     ,94.51     ,Titanium          ,EV     ,3             ,yes   ,45        ,-28,2,1,2,coal:25      ,25
-titanium_nitride  ,#f2eddc,46.36    ,9.09      ,94.9      ,Titanium Nitride  ,IV     ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-tungsten          ,#8f9aa3,207.00   ,12.27     ,63.92     ,Tungsten          ,ZPM    ,1             ,yes   ,22        ,-25,2,1,2,diamond:25   ,25
-tungsten_carbide  ,#696c71,217.5    ,7.08      ,44.31     ,Tungsten Carbide  ,LuV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-uranium           ,#afd0b7,134.55   ,15.87     ,81.57     ,Uranium           ,UV     ,0             ,yes   ,16        ,-24,2,1,2,lapis:25     ,25
-vanadium          ,#a8adb2,210.0    ,5.62      ,69.8      ,Vanadium          ,LuV    ,2             ,yes   ,28        ,-26,2,1,2,emerald:25   ,25
-vibranium         ,#92a1a0,176.0    ,9.32      ,63.14     ,Vibranium         ,MAX    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-white_gold        ,#d5d1c4,45.88    ,7.98      ,83.53     ,White Gold        ,IV     ,1             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-woods_metal       ,#d0d3d6,210.0    ,2.8       ,83.92     ,Woods Metal       ,ULV    ,4             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-ytterbium         ,#a19e99,37.5     ,4.97      ,63.14     ,Ytterbium         ,UHV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-zinc              ,#acb2cd,229.09   ,16.1      ,80.39     ,Zinc              ,MV     ,2             ,yes   ,70        ,-30,2,1,2,amethyst:25  ,25
-zirconium         ,#a7a9ab,210.0    ,2.34      ,67.06     ,Zirconium         ,LuV    ,2             ,yes   ,28        ,-26,2,1,2,quartz:25    ,25
-iron              ,#c8c8cc,240.0    ,1.96      ,80.0      ,Iron              ,LV     ,2             ,yes   ,85        ,-31,2,1,2,redstone:25  ,25
-coal              ,#383a3d,214.29   ,8.33      ,23.92     ,Coal              ,LV     ,12            ,yes   ,85        ,-31,2,1,2,aluminum:25  ,25
-wrought_iron      ,#c2c5c9,214.29   ,3.48      ,78.82     ,Wrought Iron      ,LV     ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-damascus_steel    ,#8e949c,214.29   ,8.97      ,61.18     ,Damascus Steel    ,LV     ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-orichalcum        ,#c99e67,33.67    ,48.76     ,78.82     ,Orichalcum        ,UXV    ,0             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-praseodymium      ,#b8c4b0,96.0     ,10.2      ,76.86     ,Praseodymium      ,ZPM    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-promethium        ,#b7b9bc,216.0    ,2.66      ,73.73     ,Promethium        ,ZPM    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-europium          ,#c4c0b8,40.0     ,6.12      ,76.86     ,Europium          ,ZPM    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-terbium           ,#b8bab9,150.0    ,1.08      ,72.94     ,Terbium           ,UHV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-dysprosium        ,#b6b5b0,50.0     ,3.3       ,71.37     ,Dysprosium        ,UHV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-holmium           ,#b9b6b0,40.0     ,4.86      ,72.55     ,Holmium           ,UHV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-erbium            ,#b7b3b4,345.0    ,2.19      ,71.76     ,Erbium            ,UHV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-thulium           ,#b2b6b8,200.0    ,3.26      ,72.16     ,Thulium           ,UHV    ,2             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-protactinium      ,#9ea3a8,210.0    ,5.95      ,65.88     ,Protactinium      ,UV     ,3             ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-diamond           ,#9ce6f0,187.14   ,35.0      ,94.12     ,Diamond           ,EV     ,16            ,yes   ,45        ,-28,2,1,2,antimony:25  ,25
-lapis             ,#3b5998,220.65   ,61.18     ,59.61     ,Lapis             ,MV     ,12            ,yes   ,70        ,-30,2,1,2,beryllium:25 ,25
-emerald           ,#4ec970,136.59   ,61.19     ,78.82     ,Emerald           ,HV     ,14            ,yes   ,55        ,-29,2,1,2,bismuth:25   ,25
-obsidian          ,#231f2e,256.0    ,32.61     ,18.04     ,Obsidian          ,EV     ,16            ,no    ,0         ,0   ,0   ,0        ,0        ,             ,0
-amethyst          ,#9b72cf,266.45   ,44.93     ,81.18     ,Amethyst          ,HV     ,14            ,yes   ,55        ,-29,2,1,2,carbon:25    ,25
-quartz            ,#ece8e1,38.18    ,4.66      ,92.55     ,Quartz            ,MV     ,14            ,yes   ,70        ,-30,2,1,2,chromium:25  ,25
-redstone          ,#c93b2b,6.08     ,78.61     ,78.82     ,Redstone          ,MV     ,1             ,yes   ,70        ,-30,2,1,2,cobalt:25    ,25
+name              ,hex    ,hue_shift,saturation,brightness,displayName       ,maxTier,euLossPerBlock,hasOre,veinWeight,companions   
+aluminum          ,#b7d4ea,205.88   ,21.79     ,91.76     ,Aluminum          ,EV     ,1             ,yes   ,45        ,copper:25    
+aluminum_bronze   ,#ddd8ce,40.0     ,6.79      ,86.67     ,Aluminum Bronze   ,EV     ,2             ,no    ,0         ,             
+americium         ,#7f8285,210.0    ,4.51      ,52.16     ,Americium         ,UV     ,3             ,no    ,0         ,             
+annealed_copper   ,#e0d0c6,23.08    ,11.61     ,87.84     ,Annealed Copper   ,EV     ,0             ,no    ,0         ,             
+antimony          ,#d0d3d7,214.29   ,3.26      ,84.31     ,Antimony          ,ULV    ,0             ,yes   ,100       ,gold:25      
+astatine          ,#576d49,96.67    ,33.03     ,42.75     ,Astatine          ,MAX    ,4             ,no    ,0         ,             
+awakened_draconium,#bbb5c0,272.73   ,5.73      ,75.29     ,Awakened Draconium,MAX    ,0             ,no    ,0         ,             
+barium            ,#bebdba,45.0     ,2.11      ,74.51     ,Barium            ,ZPM    ,3             ,no    ,0         ,             
+beryllium         ,#cccfd3,214.29   ,3.32      ,82.75     ,Beryllium         ,EV     ,2             ,yes   ,45        ,iridium:25   
+beryllium_copper  ,#dccdc4,22.5     ,10.91     ,86.27     ,Beryllium Copper  ,EV     ,1             ,no    ,0         ,             
+bismuth           ,#d1ccd0,312.0    ,2.39      ,81.96     ,Bismuth           ,LV     ,4             ,yes   ,85        ,lead:25      
+blaze_alloy       ,#b8af97,43.64    ,17.93     ,72.16     ,Blaze Alloy       ,UEV    ,2             ,no    ,0         ,             
+bohrium           ,#caacb2,348.0    ,14.85     ,79.22     ,Bohrium           ,UIV    ,2             ,no    ,0         ,             
+boron             ,#819269,84.88    ,28.08     ,57.25     ,Boron             ,HV     ,6             ,no    ,0         ,             
+brass             ,#cecac1,41.54    ,6.31      ,80.78     ,Brass             ,MV     ,1             ,no    ,0         ,             
+bronze            ,#cbb4a4,24.62    ,19.21     ,79.61     ,Bronze            ,MV     ,1             ,no    ,0         ,             
+calcium           ,#c7cacd,210.0    ,2.93      ,80.39     ,Calcium           ,MV     ,3             ,no    ,0         ,             
+carbon            ,#4a4f55,212.73   ,12.94     ,33.33     ,Carbon            ,HV     ,5             ,yes   ,55        ,lithium:25   
+cast_iron         ,#b0b5c1,222.35   ,8.81      ,75.69     ,Cast Iron         ,LV     ,3             ,no    ,0         ,             
+cerium            ,#afaeac,40.0     ,1.71      ,68.63     ,Cerium            ,ZPM    ,2             ,no    ,0         ,             
+cesium            ,#d7d5cf,45.0     ,3.72      ,84.31     ,Cesium            ,IV     ,3             ,no    ,0         ,             
+chromium          ,#bdc0c3,210.0    ,3.08      ,76.47     ,Chromium          ,MV     ,2             ,yes   ,70        ,molybdenum:25
+cobalt            ,#92a8b1,197.42   ,17.51     ,69.41     ,Cobalt            ,HV     ,2             ,yes   ,55        ,nickel:25    
+constantan        ,#d4beb2,21.18    ,16.04     ,83.14     ,Constantan        ,HV     ,6             ,no    ,0         ,             
+copernicium       ,#cfcfcf,0.0      ,0.0       ,81.18     ,Copernicium       ,UXV    ,2             ,no    ,0         ,             
+copper            ,#cdbcb5,17.5     ,11.71     ,80.39     ,Copper            ,LV     ,0             ,yes   ,85        ,niobium:25   
+cupronickel       ,#c3baad,35.45    ,11.28     ,76.47     ,Cupronickel       ,HV     ,6             ,no    ,0         ,             
+dark_steel        ,#5f6670,215.29   ,15.18     ,43.92     ,Dark Steel        ,MV     ,3             ,no    ,0         ,             
+darmstadtium      ,#becadb,215.17   ,13.24     ,85.88     ,Darmstadtium      ,UXV    ,2             ,no    ,0         ,             
+draconium         ,#a39ea5,282.86   ,4.24      ,64.71     ,Draconium         ,UMV    ,0             ,no    ,0         ,             
+dubnium           ,#a1acbc,215.56   ,14.36     ,73.73     ,Dubnium           ,UEV    ,2             ,no    ,0         ,             
+duralumin         ,#cfd6dc,207.69   ,5.91      ,86.27     ,Duralumin         ,EV     ,1             ,no    ,0         ,             
+electrum          ,#edeae2,43.64    ,4.64      ,92.94     ,Electrum          ,IV     ,1             ,no    ,0         ,             
+electrum_flux     ,#d0cdbd,50.53    ,9.13      ,81.57     ,Electrum Flux     ,IV     ,0             ,no    ,0         ,             
+enderium          ,#b2cebc,141.43   ,13.59     ,80.78     ,Enderium          ,UEV    ,0             ,no    ,0         ,             
+gadolinium        ,#b4b2ad,42.86    ,3.89      ,70.59     ,Gadolinium        ,UHV    ,2             ,no    ,0         ,             
+galinstan         ,#dddfe2,216.0    ,2.21      ,88.63     ,Galinstan         ,ULV    ,2             ,no    ,0         ,             
+gallium           ,#bfc7cf,210.00   ,7.73      ,81.18     ,Gallium           ,HV     ,3             ,no    ,0         ,             
+gold              ,#e6e4db,49.09    ,4.78      ,90.2      ,Gold              ,IV     ,1             ,yes   ,35        ,osmium:25    
+hafnium           ,#abadaf,210.0    ,2.29      ,68.63     ,Hafnium           ,LuV    ,2             ,no    ,0         ,             
+hassium           ,#a5aed7,229.2    ,23.26     ,84.31     ,Hassium           ,UIV    ,2             ,no    ,0         ,             
+indium            ,#dde0e3,210.0    ,2.64      ,89.02     ,Indium            ,HV     ,2             ,no    ,0         ,             
+invar             ,#c4c2b7,50.77    ,6.63      ,76.86     ,Invar             ,HV     ,5             ,no    ,0         ,             
+iridium           ,#dae0e9,216.0    ,6.44      ,91.37     ,Iridium           ,ZPM    ,0             ,yes   ,22        ,palladium:25 
+kanthal           ,#c6a687,29.52    ,31.82     ,77.65     ,Kanthal           ,HV     ,8             ,no    ,0         ,             
+lanthanum         ,#c5c4c0,48.0     ,2.54      ,77.25     ,Lanthanum         ,ZPM    ,2             ,no    ,0         ,             
+lawrencium        ,#aeaeae,0.0      ,0.0       ,68.24     ,Lawrencium        ,OpV    ,0             ,no    ,0         ,             
+lead              ,#7f8ea3,215.00   ,22.09     ,63.92     ,Lead              ,LV     ,4             ,yes   ,85        ,platinum:25  
+lithium           ,#d9dcde,204.0    ,2.25      ,87.06     ,Lithium           ,EV     ,2             ,yes   ,45        ,silver:25    
+livermorium       ,#7a6f8d,262.00   ,21.28     ,55.29     ,Livermorium       ,OpV    ,2             ,no    ,0         ,             
+lumium            ,#beb19f,34.84    ,16.32     ,74.51     ,Lumium            ,UHV    ,0             ,no    ,0         ,             
+magnalium         ,#d8dbde,210.0    ,2.7       ,87.06     ,Magnalium         ,EV     ,1             ,no    ,0         ,             
+magnesium         ,#dadddf,204.0    ,2.24      ,87.45     ,Magnesium         ,MV     ,2             ,no    ,0         ,             
+manganese_bronze  ,#a69489,22.76    ,17.47     ,65.1      ,Manganese Bronze  ,MV     ,3             ,no    ,0         ,             
+meitnerium        ,#c6f1f1,180.0    ,17.84     ,94.51     ,Meitnerium        ,UMV    ,2             ,no    ,0         ,             
+mithril           ,#8db8ad,164.65   ,23.37     ,72.16     ,Mithril           ,UXV    ,0             ,no    ,0         ,             
+molybdenum        ,#adb2b6,206.67   ,4.95      ,71.37     ,Molybdenum        ,LuV    ,2             ,yes   ,28        ,tantalum:25  
+moscovium         ,#92a3af,204.83   ,16.57     ,68.63     ,Moscovium         ,OpV    ,2             ,no    ,0         ,             
+naquadah          ,#b0a6cb,256.22   ,18.23     ,79.61     ,Naquadah          ,UIV    ,0             ,no    ,0         ,             
+neodymium         ,#b7b5b2,36.0     ,2.73      ,71.76     ,Neodymium         ,ZPM    ,2             ,no    ,0         ,             
+neptunium         ,#707477,205.71   ,5.88      ,46.67     ,Neptunium         ,UV     ,3             ,no    ,0         ,             
+nichrome          ,#8e7054,28.97    ,40.85     ,55.69     ,Nichrome          ,HV     ,8             ,no    ,0         ,             
+nickel            ,#97b0c5,207.39   ,23.35     ,77.25     ,Nickel            ,HV     ,0             ,yes   ,55        ,thorium:25   
+nihonium          ,#c1cbe2,221.82   ,14.6      ,88.63     ,Nihonium          ,OpV    ,2             ,no    ,0         ,             
+niobium           ,#a4a7aa,210.0    ,3.53      ,66.67     ,Niobium           ,LuV    ,0             ,yes   ,28        ,tin:25       
+nobelium          ,#b6b6b6,0.0      ,0.0       ,71.37     ,Nobelium          ,OpV    ,2             ,no    ,0         ,             
+nordic_gold       ,#bab8b1,46.67    ,4.84      ,72.94     ,Nordic Gold       ,IV     ,1             ,no    ,0         ,             
+osmium            ,#c2c3c8,230.0    ,3.0       ,78.43     ,Osmium            ,ZPM    ,0             ,yes   ,22        ,titanium:25  
+palladium         ,#657278,198.95   ,15.83     ,47.06     ,Palladium         ,ZPM    ,1             ,yes   ,22        ,tungsten:25  
+pewter            ,#cdcbc6,42.86    ,3.41      ,80.39     ,Pewter            ,LV     ,3             ,no    ,0         ,             
+phosphorus        ,#eae9c5,58.38    ,15.81     ,91.76     ,Phosphorus        ,LV     ,10            ,no    ,0         ,             
+pig_iron          ,#af9b8a,27.57    ,21.14     ,68.63     ,Pig Iron          ,LV     ,4             ,no    ,0         ,             
+platinum          ,#c7c9d6,232.0    ,7.01      ,83.92     ,Platinum          ,ZPM    ,1             ,yes   ,22        ,uranium:25   
+plutonium         ,#9aa199,112.5    ,4.97      ,63.14     ,Plutonium         ,UV     ,3             ,no    ,0         ,             
+potassium         ,#d2d5d8,210.0    ,2.78      ,84.71     ,Potassium         ,MV     ,3             ,no    ,0         ,             
+red_hot_iron      ,#dfccc2,20.69    ,13.0      ,87.45     ,Red Hot Iron      ,MV     ,4             ,no    ,0         ,             
+rhodium           ,#e3e5e7,210.0    ,1.73      ,90.59     ,Rhodium           ,ZPM    ,1             ,no    ,0         ,             
+roentgenium       ,#ece3cf,41.38    ,12.29     ,92.55     ,Roentgenium       ,UXV    ,2             ,no    ,0         ,             
+rose_gold         ,#e0d1c9,20.87    ,10.27     ,87.84     ,Rose Gold         ,IV     ,1             ,no    ,0         ,             
+rubidium          ,#c8c8be,60.0     ,5.0       ,78.43     ,Rubidium          ,IV     ,3             ,no    ,0         ,             
+ruthenium         ,#cfd3d6,205.71   ,3.27      ,83.92     ,Ruthenium         ,ZPM    ,1             ,no    ,0         ,             
+rutherfordium     ,#c9baa3,36.32    ,18.91     ,78.82     ,Rutherfordium     ,UEV    ,2             ,no    ,0         ,             
+samarium          ,#9e9d9a,45.0     ,2.53      ,61.96     ,Samarium          ,ZPM    ,2             ,no    ,0         ,             
+signalum          ,#cf736c,4.24     ,47.83     ,81.18     ,Signalum          ,UHV    ,0             ,no    ,0         ,             
+silicon           ,#c7c7c7,0.0      ,0.0       ,78.04     ,Silicon           ,EV     ,6             ,no    ,0         ,             
+silicon_bronze    ,#dfd7ca,37.14    ,9.42      ,87.45     ,Silicon Bronze    ,EV     ,2             ,no    ,0         ,             
+silver            ,#d2bdba,7.5      ,11.43     ,82.35     ,Silver            ,IV     ,0             ,yes   ,35        ,vanadium:25  
+sodium            ,#d5d8db,210.0    ,2.74      ,85.88     ,Sodium            ,MV     ,3             ,no    ,0         ,             
+solder            ,#cfd2d5,210.0    ,2.82      ,83.53     ,Solder            ,ULV    ,3             ,no    ,0         ,             
+stainless_steel   ,#e0e2e3,200.0    ,1.32      ,89.02     ,Stainless Steel   ,HV     ,3             ,no    ,0         ,             
+steel             ,#d7dbdd,200.0    ,2.71      ,86.67     ,Steel             ,LV     ,2             ,no    ,0         ,             
+strontium         ,#dfdfd9,60.0     ,2.69      ,87.45     ,Strontium         ,IV     ,3             ,no    ,0         ,             
+sulfur            ,#d2d0aa,57.0     ,19.05     ,82.35     ,Sulfur            ,LV     ,14            ,no    ,0         ,             
+superheated_steel ,#ebe8d9,50.0     ,7.66      ,92.16     ,Superheated Steel ,MV     ,4             ,no    ,0         ,             
+tantalum          ,#a7aaac,204.0    ,2.91      ,67.45     ,Tantalum          ,LuV    ,2             ,yes   ,28        ,zinc:25      
+tellurium         ,#d0d0d0,0.0      ,0.0       ,81.57     ,Tellurium         ,HV     ,5             ,no    ,0         ,             
+tennessine        ,#60845e,116.84   ,28.79     ,51.76     ,Tennessine        ,OpV    ,3             ,no    ,0         ,             
+thallium          ,#8f969d,210.00   ,8.92      ,61.57     ,Thallium          ,HV     ,3             ,no    ,0         ,             
+thorium           ,#c8cbcf,214.29   ,3.38      ,81.18     ,Thorium           ,UV     ,2             ,yes   ,16        ,zirconium:25 
+tin               ,#bba6a7,357.14   ,11.23     ,73.33     ,Tin               ,MV     ,0             ,yes   ,70        ,iron:25      
+titanium          ,#d5dcf1,225.0    ,11.62     ,94.51     ,Titanium          ,EV     ,3             ,yes   ,45        ,coal:25      
+titanium_nitride  ,#f2eddc,46.36    ,9.09      ,94.9      ,Titanium Nitride  ,IV     ,2             ,no    ,0         ,             
+tungsten          ,#8f9aa3,207.00   ,12.27     ,63.92     ,Tungsten          ,ZPM    ,1             ,yes   ,22        ,diamond:25   
+tungsten_carbide  ,#696c71,217.5    ,7.08      ,44.31     ,Tungsten Carbide  ,LuV    ,2             ,no    ,0         ,             
+uranium           ,#afd0b7,134.55   ,15.87     ,81.57     ,Uranium           ,UV     ,0             ,yes   ,16        ,lapis:25     
+vanadium          ,#a8adb2,210.0    ,5.62      ,69.8      ,Vanadium          ,LuV    ,2             ,yes   ,28        ,emerald:25   
+vibranium         ,#92a1a0,176.0    ,9.32      ,63.14     ,Vibranium         ,MAX    ,0             ,no    ,0         ,             
+white_gold        ,#d5d1c4,45.88    ,7.98      ,83.53     ,White Gold        ,IV     ,1             ,no    ,0         ,             
+woods_metal       ,#d0d3d6,210.0    ,2.8       ,83.92     ,Woods Metal       ,ULV    ,4             ,no    ,0         ,             
+ytterbium         ,#a19e99,37.5     ,4.97      ,63.14     ,Ytterbium         ,UHV    ,2             ,no    ,0         ,             
+zinc              ,#acb2cd,229.09   ,16.1      ,80.39     ,Zinc              ,MV     ,2             ,yes   ,70        ,amethyst:25  
+zirconium         ,#a7a9ab,210.0    ,2.34      ,67.06     ,Zirconium         ,LuV    ,2             ,yes   ,28        ,quartz:25    
+iron              ,#c8c8cc,240.0    ,1.96      ,80.0      ,Iron              ,LV     ,2             ,yes   ,85        ,redstone:25  
+coal              ,#383a3d,214.29   ,8.33      ,23.92     ,Coal              ,LV     ,12            ,yes   ,85        ,aluminum:25  
+wrought_iron      ,#c2c5c9,214.29   ,3.48      ,78.82     ,Wrought Iron      ,LV     ,2             ,no    ,0         ,             
+damascus_steel    ,#8e949c,214.29   ,8.97      ,61.18     ,Damascus Steel    ,LV     ,2             ,no    ,0         ,             
+orichalcum        ,#c99e67,33.67    ,48.76     ,78.82     ,Orichalcum        ,UXV    ,0             ,no    ,0         ,             
+praseodymium      ,#b8c4b0,96.0     ,10.2      ,76.86     ,Praseodymium      ,ZPM    ,2             ,no    ,0         ,             
+promethium        ,#b7b9bc,216.0    ,2.66      ,73.73     ,Promethium        ,ZPM    ,2             ,no    ,0         ,             
+europium          ,#c4c0b8,40.0     ,6.12      ,76.86     ,Europium          ,ZPM    ,2             ,no    ,0         ,             
+terbium           ,#b8bab9,150.0    ,1.08      ,72.94     ,Terbium           ,UHV    ,2             ,no    ,0         ,             
+dysprosium        ,#b6b5b0,50.0     ,3.3       ,71.37     ,Dysprosium        ,UHV    ,2             ,no    ,0         ,             
+holmium           ,#b9b6b0,40.0     ,4.86      ,72.55     ,Holmium           ,UHV    ,2             ,no    ,0         ,             
+erbium            ,#b7b3b4,345.0    ,2.19      ,71.76     ,Erbium            ,UHV    ,2             ,no    ,0         ,             
+thulium           ,#b2b6b8,200.0    ,3.26      ,72.16     ,Thulium           ,UHV    ,2             ,no    ,0         ,             
+protactinium      ,#9ea3a8,210.0    ,5.95      ,65.88     ,Protactinium      ,UV     ,3             ,no    ,0         ,             
+diamond           ,#9ce6f0,187.14   ,35.0      ,94.12     ,Diamond           ,EV     ,16            ,yes   ,45        ,antimony:25  
+lapis             ,#3b5998,220.65   ,61.18     ,59.61     ,Lapis             ,MV     ,12            ,yes   ,70        ,beryllium:25 
+emerald           ,#4ec970,136.59   ,61.19     ,78.82     ,Emerald           ,HV     ,14            ,yes   ,55        ,bismuth:25   
+obsidian          ,#231f2e,256.0    ,32.61     ,18.04     ,Obsidian          ,EV     ,16            ,no    ,0         ,             
+amethyst          ,#9b72cf,266.45   ,44.93     ,81.18     ,Amethyst          ,HV     ,14            ,yes   ,55        ,carbon:25    
+quartz            ,#ece8e1,38.18    ,4.66      ,92.55     ,Quartz            ,MV     ,14            ,yes   ,70        ,chromium:25  
+redstone          ,#c93b2b,6.08     ,78.61     ,78.82     ,Redstone          ,MV     ,1             ,yes   ,70        ,cobalt:25    

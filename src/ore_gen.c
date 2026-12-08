@@ -11,14 +11,15 @@
 #define ORE_PRIMARY_CHANCE 100u
 #define ORE_SECONDARY_CHANCE 50u
 #define ORE_SCATTER_CHANCE 50u
+#define ORE_MIN_Y (-32)
+#define ORE_MAX_Y 2
+#define ORE_GANGUE_PCT 25
 
 typedef struct {
   char name[64];
   BlockId oreBlock;
   int veinWeight;
-  int minY, maxY;
-  int radiusMin, radiusMax;
-  int ganguePct;
+
   int companionIdx[ORE_MAX_COMPANIONS];
   int companionWeight[ORE_MAX_COMPANIONS];
   int companionCount;
@@ -128,8 +129,8 @@ void OreGen_LoadData(const char *csvPath) {
   }
   char *hdr[16] = {0};
   int nHdr = OreSplitCsvLine(line, hdr, 16);
-  int iName = -1, iDisp = -1, iHas = -1, iWeight = -1, iMinY = -1, iMaxY = -1;
-  int iRadMin = -1, iRadMax = -1, iComp = -1, iGangue = -1;
+  int iName = -1, iDisp = -1, iHas = -1, iWeight = -1;
+  int iComp = -1;
   for (int i = 0; i < nHdr; i++) {
     OreTrim(hdr[i]);
     if (strcmp(hdr[i], "name") == 0)
@@ -140,18 +141,8 @@ void OreGen_LoadData(const char *csvPath) {
       iHas = i;
     else if (strcmp(hdr[i], "veinWeight") == 0)
       iWeight = i;
-    else if (strcmp(hdr[i], "minY") == 0)
-      iMinY = i;
-    else if (strcmp(hdr[i], "maxY") == 0)
-      iMaxY = i;
-    else if (strcmp(hdr[i], "radiusMin") == 0)
-      iRadMin = i;
-    else if (strcmp(hdr[i], "radiusMax") == 0)
-      iRadMax = i;
     else if (strcmp(hdr[i], "companions") == 0)
       iComp = i;
-    else if (strcmp(hdr[i], "ganguePct") == 0)
-      iGangue = i;
   }
   if (iName < 0 || iHas < 0) {
     fprintf(stderr, "WARN: ore data missing required columns: %s\n", csvPath);
@@ -192,24 +183,6 @@ void OreGen_LoadData(const char *csvPath) {
     snprintf(e->name, sizeof(e->name), "%s", name);
     e->oreBlock = oreBlock;
     e->veinWeight = (iWeight >= 0 && iWeight < nf) ? atoi(fields[iWeight]) : 0;
-    e->minY = (iMinY >= 0 && iMinY < nf) ? atoi(fields[iMinY]) : 0;
-    e->maxY = (iMaxY >= 0 && iMaxY < nf) ? atoi(fields[iMaxY]) : 0;
-    if (e->minY > e->maxY) {
-      int tmp = e->minY;
-      e->minY = e->maxY;
-      e->maxY = tmp;
-    }
-    e->radiusMin = (iRadMin >= 0 && iRadMin < nf) ? atoi(fields[iRadMin]) : 0;
-    e->radiusMax = (iRadMax >= 0 && iRadMax < nf) ? atoi(fields[iRadMax]) : 0;
-    if (e->radiusMin < 0)
-      e->radiusMin = 0;
-    if (e->radiusMax < e->radiusMin)
-      e->radiusMax = e->radiusMin;
-    e->ganguePct = (iGangue >= 0 && iGangue < nf) ? atoi(fields[iGangue]) : 0;
-    if (e->ganguePct < 0)
-      e->ganguePct = 0;
-    if (e->ganguePct > 100)
-      e->ganguePct = 100;
     companionStrs[oreEntryCount][0] = '\0';
     if (iComp >= 0 && iComp < nf) {
       OreTrim(fields[iComp]);
@@ -307,13 +280,13 @@ static void OrePlaceVein(Chunk *chunk, const OreVein *vein) {
         int wx = vein->originX + ox;
         int wy = vein->originY + oy;
         int wz = vein->originZ + oz;
-        if (wy < e->minY || wy > e->maxY)
+        if (wy < ORE_MIN_Y || wy > ORE_MAX_Y)
           continue;
         uint64_t h = OreMix(vein->veinSalt ^
                             OreMix((uint64_t)(uint32_t)(wx * 73856093) ^
                                    (uint64_t)(uint32_t)(wy * 19349663) ^
                                    (uint64_t)(uint32_t)(wz * 83492791)));
-        if (e->ganguePct > 0 && (int)(h % 100) < e->ganguePct)
+        if ((int)(h % 100) < ORE_GANGUE_PCT)
           continue;
         if (OrePlaceBlock(chunk, wx, wy, wz, e->oreBlock) && ++placed >= 14)
           goto veinDone;
@@ -327,15 +300,9 @@ static void OreRollVein(uint64_t *rng, int entryIdx, int setOriginX,
   out->entryIdx = entryIdx;
   out->originX = setOriginX + (int)OreRandBelow(rng, ORE_SET_SIZE);
   out->originZ = setOriginZ + (int)OreRandBelow(rng, ORE_SET_SIZE);
-  out->originY =
-      e->minY + (int)OreRandBelow(rng, (uint32_t)(e->maxY - e->minY + 1));
-  out->radius = e->radiusMin +
-                (e->radiusMax > e->radiusMin
-                     ? (int)OreRandBelow(
-                           rng, (uint32_t)(e->radiusMax - e->radiusMin + 1))
-                     : 0);
-  if (out->radius > 2)
-    out->radius = 2;
+  out->originY = ORE_MIN_Y +
+                 (int)OreRandBelow(rng, (uint32_t)(ORE_MAX_Y - ORE_MIN_Y + 1));
+  out->radius = 1 + (int)OreRandBelow(rng, 2);
   out->veinSalt = OreMix(*rng ^ 0x1111111111111111ULL);
 }
 
@@ -409,8 +376,8 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
     for (int k = 0; k < scatterCount; k++) {
       int wx = setOriginX + (int)OreRandBelow(&srng, ORE_SET_SIZE);
       int wz = setOriginZ + (int)OreRandBelow(&srng, ORE_SET_SIZE);
-      int wy = e->minY +
-               (int)OreRandBelow(&srng, (uint32_t)(e->maxY - e->minY + 1));
+      int wy = ORE_MIN_Y +
+               (int)OreRandBelow(&srng, (uint32_t)(ORE_MAX_Y - ORE_MIN_Y + 1));
       OrePlaceBlock(chunk, wx, wy, wz, e->oreBlock);
     }
   }
