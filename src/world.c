@@ -851,15 +851,6 @@ static void TerrainJob(World *world, int cx, int cz) {
     World_ApplyPendingFluids(world);
     World_ApplyPendingEnergy(world);
     World_ApplyPendingBlockStates(world);
-    for (int lx = 0; lx < CHUNK_SIZE; lx++)
-      for (int ly = 0; ly < WORLD_HEIGHT; ly++)
-        for (int lz = 0; lz < CHUNK_SIZE; lz++) {
-          BlockId bid = tmp->blocks[lx][ly][lz];
-          if (bid != BLOCK_AIR && Energy_IsNodeBlock(bid))
-            World_EnergyRebuildAt(world, cx * CHUNK_SIZE + lx,
-                                  ly + WORLD_HEIGHT_BASE,
-                                  cz * CHUNK_SIZE + lz);
-        }
   }
   free(tmp);
 }
@@ -1157,7 +1148,6 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
            now);
   }
 
-  World_EnergyRebuildAt(world, x, y, z);
 }
 
 void World_Init(World *world, uint64_t seed) {
@@ -1396,9 +1386,6 @@ void World_Unload(World *world) {
   for (int i=0;i<world->pendingBlockStateCount;i++) free(world->pendingBlockStates[i].slots);
   free(world->pendingBlockStates);
   World_DetachedStatesFreeLocked(world);
-  for (int i = 0; i < arrlen(world->energyNetworks); i++)
-    arrfree(world->energyNetworks[i].nodes);
-  arrfree(world->energyNetworks);
   free(world->table);
   free(world->drawList);
   free(world->edits);

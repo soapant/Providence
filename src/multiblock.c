@@ -210,7 +210,8 @@ static uint64_t MultiblockComputeHash(struct World *world, int x, int y, int z,
 
 static bool MultiblockCacheLookup(struct World *world, int x, int y, int z,
                                   const Multiblock *pattern, uint64_t hash,
-                                  MultiblockStatus *outStatus, int *outRot) {
+                                  MultiblockStatus *outStatus, int *outRot,
+                                  bool *outFormed) {
   bool hit = false;
   WORLD_LOCK(world);
   int start = (int)(hash & (MULTIBLOCK_CACHE_SIZE - 1));
@@ -223,6 +224,7 @@ static bool MultiblockCacheLookup(struct World *world, int x, int y, int z,
       if (e->hash == hash) {
         *outStatus = (MultiblockStatus)e->status;
         *outRot = (int)e->rot;
+        *outFormed = e->formed;
         hit = true;
       }
       break;
@@ -230,6 +232,37 @@ static bool MultiblockCacheLookup(struct World *world, int x, int y, int z,
   }
   WORLD_UNLOCK(world);
   return hit;
+}
+
+static void MultiblockCacheMarkFormed(struct World *world, int x, int y, int z,
+                                      const Multiblock *pattern, uint64_t hash,
+                                      bool formed) {
+  WORLD_LOCK(world);
+  int start = (int)(hash & (MULTIBLOCK_CACHE_SIZE - 1));
+  for (int i = 0; i < 8; i++) {
+    MultiblockCacheEntry *e =
+        &world->mbCache[(start + i) & (MULTIBLOCK_CACHE_SIZE - 1)];
+    if (!e->valid)
+      break;
+    if (e->x == x && e->y == y && e->z == z && e->pattern == pattern &&
+        e->hash == hash) {
+      e->formed = formed;
+      break;
+    }
+  }
+  WORLD_UNLOCK(world);
+}
+
+static void MultiblockCacheClearFormed(struct World *world, int x, int y, int z,
+                                       const Multiblock *pattern) {
+  WORLD_LOCK(world);
+  for (int i = 0; i < MULTIBLOCK_CACHE_SIZE; i++) {
+    MultiblockCacheEntry *e = &world->mbCache[i];
+    if (e->valid && e->x == x && e->y == y && e->z == z &&
+        e->pattern == pattern)
+      e->formed = false;
+  }
+  WORLD_UNLOCK(world);
 }
 
 static void MultiblockCacheStore(struct World *world, int x, int y, int z,
@@ -348,23 +381,33 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
   return MB_OK;
 }
 
-static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
-                                         int z, const Multiblock *pattern,
-                                         int *outRot) {
+static MultiblockStatus Multiblock_MatchEx(struct World *world, int x, int y,
+                                           int z, const Multiblock *pattern,
+                                           int *outRot, bool *outFormed,
+                                           uint64_t *outHash) {
   if (outRot != NULL)
     *outRot = -1;
+  if (outFormed != NULL)
+    *outFormed = false;
+  if (outHash != NULL)
+    *outHash = 0;
   if (!world || !pattern || (pattern->cellCount > 0 && pattern->cells == NULL))
     return MB_UNAVAILABLE;
   int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
                    ? World_GetBlockFacing(world, x, y, z)
                    : 0;
   uint64_t hash = MultiblockComputeHash(world, x, y, z, pattern, facing);
+  if (outHash != NULL)
+    *outHash = hash;
   MultiblockStatus cachedStatus;
   int cachedRot;
+  bool cachedFormed = false;
   if (MultiblockCacheLookup(world, x, y, z, pattern, hash, &cachedStatus,
-                            &cachedRot)) {
+                            &cachedRot, &cachedFormed)) {
     if (outRot != NULL)
       *outRot = cachedRot;
+    if (outFormed != NULL)
+      *outFormed = cachedFormed;
     return cachedStatus;
   }
   MultiblockStatus status =
@@ -372,6 +415,12 @@ static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
   MultiblockCacheStore(world, x, y, z, pattern, hash, status,
                        outRot != NULL ? *outRot : -1);
   return status;
+}
+
+static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
+                                         int z, const Multiblock *pattern,
+                                         int *outRot) {
+  return Multiblock_MatchEx(world, x, y, z, pattern, outRot, NULL, NULL);
 }
 
 MultiblockStatus Multiblock_Check(struct World *world, int x, int y, int z,
@@ -447,9 +496,16 @@ bool Multiblock_Form(struct World *world, int x, int y, int z,
   if (!world || !pattern)
     return false;
   int matchedRot = -1;
-  if (Multiblock_Match(world, x, y, z, pattern, &matchedRot) != MB_OK)
+  bool formedBefore = false;
+  uint64_t hash = 0;
+  if (Multiblock_MatchEx(world, x, y, z, pattern, &matchedRot, &formedBefore,
+                         &hash) != MB_OK)
     return false;
-  return Multiblock_FormMatched(world, x, y, z, pattern, matchedRot);
+  if (formedBefore)
+    return true;
+  bool formed = Multiblock_FormMatched(world, x, y, z, pattern, matchedRot);
+  MultiblockCacheMarkFormed(world, x, y, z, pattern, hash, formed);
+  return formed;
 }
 
 bool Multiblock_Invalidate(struct World *world, int x, int y, int z,
@@ -458,6 +514,7 @@ bool Multiblock_Invalidate(struct World *world, int x, int y, int z,
     return false;
   MultiblockUnlinkOwn(world, x, y, z, pattern);
   World_BlockStateSetInt(world, x, y, z, BLOCK_MB_FORMED_KEY, 0);
+  MultiblockCacheClearFormed(world, x, y, z, pattern);
   return true;
 }
 
@@ -472,10 +529,18 @@ bool Multiblock_TickValidate(struct World *world, int x, int y, int z,
   if (!world || !pattern)
     return false;
   int matchedRot = -1;
-  MultiblockStatus status =
-      Multiblock_Match(world, x, y, z, pattern, &matchedRot);
-  if (status == MB_OK)
-    return Multiblock_FormMatched(world, x, y, z, pattern, matchedRot);
+  bool formedBefore = false;
+  uint64_t hash = 0;
+  MultiblockStatus status = Multiblock_MatchEx(world, x, y, z, pattern,
+                                               &matchedRot, &formedBefore,
+                                               &hash);
+  if (status == MB_OK) {
+    if (formedBefore)
+      return true;
+    bool formed = Multiblock_FormMatched(world, x, y, z, pattern, matchedRot);
+    MultiblockCacheMarkFormed(world, x, y, z, pattern, hash, formed);
+    return formed;
+  }
   if (status == MB_INCOMPLETE) {
     Multiblock_Invalidate(world, x, y, z, pattern);
     return false;
@@ -490,14 +555,21 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
     return false;
   int okIndex = -1;
   int okRot = -1;
+  bool okFormed = false;
+  uint64_t okHash = 0;
   bool allIncomplete = true;
   for (int i = 0; i < set->patternCount; i++) {
     int rot = -1;
-    MultiblockStatus status =
-        Multiblock_Match(world, x, y, z, &set->patterns[i], &rot);
+    bool formedBefore = false;
+    uint64_t hash = 0;
+    MultiblockStatus status = Multiblock_MatchEx(world, x, y, z,
+                                                  &set->patterns[i], &rot,
+                                                  &formedBefore, &hash);
     if (status == MB_OK && okIndex < 0) {
       okIndex = i;
       okRot = rot;
+      okFormed = formedBefore;
+      okHash = hash;
     }
     if (status != MB_INCOMPLETE)
       allIncomplete = false;
@@ -505,14 +577,21 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
   bool formed;
   bool determined = true;
   if (okIndex >= 0) {
-    for (int i = 0; i < set->patternCount; i++) {
-      if (i == okIndex)
-        continue;
-      if (Multiblock_Check(world, x, y, z, &set->patterns[i]) == MB_INCOMPLETE)
-        Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);
+    if (okFormed) {
+      formed = true;
+    } else {
+      for (int i = 0; i < set->patternCount; i++) {
+        if (i == okIndex)
+          continue;
+        if (Multiblock_Check(world, x, y, z, &set->patterns[i]) ==
+            MB_INCOMPLETE)
+          Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);
+      }
+      formed = Multiblock_FormMatched(world, x, y, z, &set->patterns[okIndex],
+                                      okRot);
+      MultiblockCacheMarkFormed(world, x, y, z, &set->patterns[okIndex],
+                                 okHash, formed);
     }
-    formed = Multiblock_FormMatched(world, x, y, z, &set->patterns[okIndex],
-                                    okRot);
   } else if (allIncomplete) {
     for (int i = 0; i < set->patternCount; i++)
       Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);

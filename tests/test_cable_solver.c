@@ -150,8 +150,6 @@ int main(void) {
   assert(World_GetBlock(&w, 30, y, z) == (int)annealed8);
   assert(World_GetBlock(&w, 31, y, z) == (int)furnace);
   assert(World_GetBlock(&w, 32, y, z) == (int)fluidPipe);
-  assert(World_EnergyNetworkAt(&w, 32, y, z) == -1);
-  assert(World_EnergyNetworkAt(&w, 30, y, z) >= 0);
   uint64_t ta=0,tc=0,tmr=0,tme=0;
   assert(World_BlockStateGetEnergyEx(&w, 40, y, z, 0, &ta, &tc, &tmr, &tme));
   assert(tc == VoltageTier_EuPerTick(VOLT_LV) * 32ull);

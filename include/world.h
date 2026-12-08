@@ -158,16 +158,6 @@ typedef struct SaveAuxRef {
   uint16_t aux;
 } SaveAuxRef;
 
-typedef struct EnergyNode {
-  int32_t x, y, z;
-  BlockId id;
-  bool isConnectable;
-} EnergyNode;
-
-typedef struct EnergyNetwork {
-  EnergyNode *nodes;
-} EnergyNetwork;
-
 #define MULTIBLOCK_CACHE_SIZE 256
 typedef struct MultiblockCacheEntry {
   int x, y, z;
@@ -176,6 +166,7 @@ typedef struct MultiblockCacheEntry {
   int8_t status;
   int8_t rot;
   bool valid;
+  bool formed;
 } MultiblockCacheEntry;
 
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
@@ -232,7 +223,6 @@ typedef struct World {
   int saveStateCount;
   SaveAuxRef *saveAuxRefs;
   int saveAuxCount;
-  EnergyNetwork *energyNetworks;
   uint64_t seed;
   MultiblockCacheEntry mbCache[MULTIBLOCK_CACHE_SIZE];
 } World;
@@ -345,9 +335,3 @@ int World_GetBlockFacing(World *world, int x, int y, int z);
 void World_SetBlockFacing(World *world, int x, int y, int z, int facing);
 uint16_t World_GetAux(World *world, int x, int y, int z);
 void World_SetAux(World *world, int x, int y, int z, uint16_t aux);
-void World_EnergyRebuildAt(World *world, int x, int y, int z);
-int World_EnergyNetworkCount(World *world);
-int World_EnergyNetworkAt(World *world, int x, int y, int z);
-const EnergyNode *World_EnergyNetworkNodes(World *world, int index,
-                                           int *outCount);
-bool Energy_IsNodeBlock(BlockId id);
