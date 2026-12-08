@@ -101,7 +101,10 @@ static bool MultiblockCellMatches(const MultiblockCell *cell, BlockId actual) {
   if (cell->name != NULL) {
     MultiblockCell *mc = (MultiblockCell *)cell;
     if (!mc->resolved) {
-      mc->resolvedId = Block_FromName(mc->name);
+      BlockId id = Block_FromName(mc->name);
+      if (id == BLOCK_AIR)
+        return false;
+      mc->resolvedId = id;
       mc->resolved = true;
     }
     return actual == mc->resolvedId;
@@ -159,8 +162,20 @@ static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
     return MB_UNAVAILABLE;
   if (pattern->anyOrientation) {
     MultiblockInitRotations();
+    int order[24];
+    int orderN = 0;
+    int storedRot =
+        World_BlockStateGetInt(world, x, y, z, BLOCK_MB_ROT_KEY, -1);
+    if (storedRot >= 0 && storedRot < 24)
+      order[orderN++] = storedRot;
+    for (int r = 0; r < 24; r++)
+      if (r != storedRot)
+        order[orderN++] = r;
     bool anyUnavailable = false;
-    for (int r = 0; r < 24; r++) {
+    int lastCx = INT_MIN, lastCz = INT_MIN;
+    bool lastLoaded = false;
+    for (int oi = 0; oi < orderN; oi++) {
+      int r = order[oi];
       bool incomplete = false;
       bool unavailable = false;
       for (int i = 0; i < pattern->cellCount; i++) {
@@ -168,7 +183,19 @@ static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
         int px, py, pz;
         MultiblockCellPos(world, x, y, z, pattern, cell, INT32_MIN, r, &px,
                           &py, &pz);
-        if (!MultiblockChunkLoaded(world, px, py, pz)) {
+        bool loaded;
+        if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) {
+          loaded = true;
+        } else {
+          int ccx = ChunkCoord(px), ccz = ChunkCoord(pz);
+          if (ccx != lastCx || ccz != lastCz) {
+            lastLoaded = MultiblockChunkLoaded(world, px, py, pz);
+            lastCx = ccx;
+            lastCz = ccz;
+          }
+          loaded = lastLoaded;
+        }
+        if (!loaded) {
           unavailable = true;
           continue;
         }
@@ -189,12 +216,26 @@ static MultiblockStatus Multiblock_Match(struct World *world, int x, int y,
     return anyUnavailable ? MB_UNAVAILABLE : MB_INCOMPLETE;
   }
   bool unavailable = false;
+  int lastCx = INT_MIN, lastCz = INT_MIN;
+  bool lastLoaded = false;
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
     MultiblockCellPos(world, x, y, z, pattern, cell, INT32_MIN, -1, &px, &py,
                       &pz);
-    if (!MultiblockChunkLoaded(world, px, py, pz)) {
+    bool loaded;
+    if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) {
+      loaded = true;
+    } else {
+      int ccx = ChunkCoord(px), ccz = ChunkCoord(pz);
+      if (ccx != lastCx || ccz != lastCz) {
+        lastLoaded = MultiblockChunkLoaded(world, px, py, pz);
+        lastCx = ccx;
+        lastCz = ccz;
+      }
+      loaded = lastLoaded;
+    }
+    if (!loaded) {
       unavailable = true;
       continue;
     }
@@ -212,12 +253,9 @@ MultiblockStatus Multiblock_Check(struct World *world, int x, int y, int z,
   return Multiblock_Match(world, x, y, z, pattern, NULL);
 }
 
-bool Multiblock_Form(struct World *world, int x, int y, int z,
-                     const Multiblock *pattern) {
+static bool Multiblock_FormMatched(struct World *world, int x, int y, int z,
+                                 const Multiblock *pattern, int matchedRot) {
   if (!world || !pattern)
-    return false;
-  int matchedRot = -1;
-  if (Multiblock_Match(world, x, y, z, pattern, &matchedRot) != MB_OK)
     return false;
   for (int i = 0; i < pattern->cellCount; i++) {
     int px, py, pz;
@@ -275,6 +313,16 @@ bool Multiblock_Form(struct World *world, int x, int y, int z,
   return true;
 }
 
+bool Multiblock_Form(struct World *world, int x, int y, int z,
+                     const Multiblock *pattern) {
+  if (!world || !pattern)
+    return false;
+  int matchedRot = -1;
+  if (Multiblock_Match(world, x, y, z, pattern, &matchedRot) != MB_OK)
+    return false;
+  return Multiblock_FormMatched(world, x, y, z, pattern, matchedRot);
+}
+
 bool Multiblock_Invalidate(struct World *world, int x, int y, int z,
                            const Multiblock *pattern) {
   if (!world || !pattern)
@@ -294,9 +342,11 @@ bool Multiblock_TickValidate(struct World *world, int x, int y, int z,
                              const Multiblock *pattern) {
   if (!world || !pattern)
     return false;
-  MultiblockStatus status = Multiblock_Check(world, x, y, z, pattern);
+  int matchedRot = -1;
+  MultiblockStatus status =
+      Multiblock_Match(world, x, y, z, pattern, &matchedRot);
   if (status == MB_OK)
-    return Multiblock_Form(world, x, y, z, pattern);
+    return Multiblock_FormMatched(world, x, y, z, pattern, matchedRot);
   if (status == MB_INCOMPLETE) {
     Multiblock_Invalidate(world, x, y, z, pattern);
     return false;
@@ -310,11 +360,16 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
   if (!world || !set || set->patternCount <= 0 || set->patterns == NULL)
     return false;
   int okIndex = -1;
+  int okRot = -1;
   bool allIncomplete = true;
   for (int i = 0; i < set->patternCount; i++) {
-    MultiblockStatus status = Multiblock_Check(world, x, y, z, &set->patterns[i]);
-    if (status == MB_OK && okIndex < 0)
+    int rot = -1;
+    MultiblockStatus status =
+        Multiblock_Match(world, x, y, z, &set->patterns[i], &rot);
+    if (status == MB_OK && okIndex < 0) {
       okIndex = i;
+      okRot = rot;
+    }
     if (status != MB_INCOMPLETE)
       allIncomplete = false;
   }
@@ -327,7 +382,8 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
       if (Multiblock_Check(world, x, y, z, &set->patterns[i]) == MB_INCOMPLETE)
         Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);
     }
-    formed = Multiblock_Form(world, x, y, z, &set->patterns[okIndex]);
+    formed = Multiblock_FormMatched(world, x, y, z, &set->patterns[okIndex],
+                                    okRot);
   } else if (allIncomplete) {
     for (int i = 0; i < set->patternCount; i++)
       Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);
