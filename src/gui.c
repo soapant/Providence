@@ -513,6 +513,10 @@ GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
 
 static uint64_t MaxStack(ItemId id) { return (uint64_t)Item_Get(id)->maxStack; }
 
+static bool GuiSlotAccepts(const GuiSlot *slot, ItemId id) {
+  return slot->acceptTag == NULL || Item_HasTag(id, slot->acceptTag);
+}
+
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
                    GuiScreen *screen) {
   if (slot == NULL)
@@ -586,7 +590,8 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       if (st.count == 0)
         st = (ItemStack){0,0,0,0};
       changed = true;
-    } else if (cur.count > 0 && (st.count == 0 || (st.id == cur.id && st.fluidId == cur.fluidId && st.fluidAmount == cur.fluidAmount))) {
+    } else if (cur.count > 0 && (st.count == 0 || (st.id == cur.id && st.fluidId == cur.fluidId && st.fluidAmount == cur.fluidAmount)) &&
+               (st.count > 0 || GuiSlotAccepts(slot, cur.id))) {
       uint64_t maxs = MaxStack(cur.id);
       if (st.count == 0) {
         st = (ItemStack){cur.id, 0, cur.fluidId, cur.fluidAmount};
@@ -605,9 +610,11 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       st = (ItemStack){0, 0};
       changed = true;
     } else if (st.count == 0) {
-      st = cur;
-      cur = (ItemStack){0};
-      changed = true;
+      if (GuiSlotAccepts(slot, cur.id)) {
+        st = cur;
+        cur = (ItemStack){0};
+        changed = true;
+      }
     } else if (st.id == cur.id && st.fluidId == cur.fluidId && st.fluidAmount == cur.fluidAmount) {
       uint64_t maxs = MaxStack(st.id);
       uint64_t space = maxs - st.count;
@@ -619,7 +626,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
           cur = (ItemStack){0,0,0,0};
         changed = true;
       }
-    } else {
+    } else if (GuiSlotAccepts(slot, cur.id)) {
       ItemStack tmp = st;
       st = cur;
       cur = tmp;
@@ -639,45 +646,43 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
   uint64_t maxs = MaxStack(src.id);
   bool srcIsInv = !srcSlot->worldBound && (srcSlot->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 && (srcSlot->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
   for (int pass = 0; pass < 2; pass++) {
-    for (int i = 0; i < n; i++) {
-      GuiSlot *d = &slots[i];
-      if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
-          (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
-          (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
-        continue;
-      bool dIsInv = !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
-      if (srcIsInv && dIsInv) continue;
-      if (!srcIsInv && pass == 0 && !dIsInv) continue;
-      if (d->acceptTag != NULL && !Item_HasTag(src.id, d->acceptTag))
-        continue;
-      ItemStack dst = Gui_GetSlotStack(d);
-      if (dst.count > 0 && dst.id == src.id && dst.fluidId == src.fluidId && dst.fluidAmount == src.fluidAmount && dst.count < maxs) {
-        uint64_t move =
-            maxs - dst.count < src.count ? maxs - dst.count : src.count;
-        dst.count += move;
-        src.count -= move;
-        GuiSlotWrite(d, dst);
-        if (src.count == 0) { src = (ItemStack){0,0,0,0}; GuiSlotWrite(srcSlot, src); return; }
-      }
-    }
-    for (int i = 0; i < n; i++) {
-      GuiSlot *d = &slots[i];
-      if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
-          (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
-          (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
-        continue;
-      bool dIsInv = !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
-      if (srcIsInv && dIsInv) continue;
-      if (!srcIsInv && pass == 0 && !dIsInv) continue;
-      if (d->acceptTag != NULL && !Item_HasTag(src.id, d->acceptTag))
-        continue;
-      ItemStack dst = Gui_GetSlotStack(d);
-      if (dst.count == 0) {
-        dst = src;
-        src = (ItemStack){0,0,0,0};
-        GuiSlotWrite(d, dst);
-        GuiSlotWrite(srcSlot, src);
-        return;
+    for (int rank = 0; rank < 2; rank++) {
+      for (int i = 0; i < n; i++) {
+        GuiSlot *d = &slots[i];
+        if (d == skip || (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) ||
+            (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
+            (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
+          continue;
+        bool dIsInv = !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
+        if (srcIsInv && dIsInv) continue;
+        if (!srcIsInv && !dIsInv) continue;
+        bool tagged = d->acceptTag != NULL;
+        if (tagged && !Item_HasTag(src.id, d->acceptTag))
+          continue;
+        if ((rank == 0) != tagged)
+          continue;
+        ItemStack dst = Gui_GetSlotStack(d);
+        if (pass == 0) {
+          if (dst.count > 0 && dst.id == src.id && dst.fluidId == src.fluidId &&
+              dst.fluidAmount == src.fluidAmount && dst.count < maxs) {
+            uint64_t move =
+                maxs - dst.count < src.count ? maxs - dst.count : src.count;
+            dst.count += move;
+            src.count -= move;
+            GuiSlotWrite(d, dst);
+            if (src.count == 0) {
+              src = (ItemStack){0,0,0,0};
+              GuiSlotWrite(srcSlot, src);
+              return;
+            }
+          }
+        } else if (dst.count == 0) {
+          dst = src;
+          src = (ItemStack){0,0,0,0};
+          GuiSlotWrite(d, dst);
+          GuiSlotWrite(srcSlot, src);
+          return;
+        }
       }
     }
   }
