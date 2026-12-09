@@ -55,6 +55,49 @@ typedef struct {
   const char *composite_under;
 } GenTextureStep;
 
+static uint64_t gen_fnv64(const char *s) {
+  uint64_t h = 1469598103934665603ull;
+  while (*s) {
+    h ^= (uint64_t)(unsigned char)*s++;
+    h *= 1099511628211ull;
+  }
+  return h;
+}
+
+static void gen_stamp_path(const GenTextureStep *step, char *out, size_t cap) {
+  char key[512];
+  snprintf(key, sizeof(key), "%s|%s|%s|%s|%d|%d|%s|%s|%d|%d|%s", step->dir,
+           step->suffix ? step->suffix : "", step->name ? step->name : "",
+           step->csv ? step->csv : "", step->override, step->variant_group,
+           step->name_template ? step->name_template : "",
+           step->strip_prefix ? step->strip_prefix : "", step->lower_names,
+           step->keep_gray, step->composite_under ? step->composite_under : "");
+  snprintf(out, cap, "build/gen_stamps/%016llx.stamp",
+           (unsigned long long)gen_fnv64(key));
+}
+
+static int gen_count_outputs(const GenTextureStep *step) {
+  Nob_File_Paths children = {0};
+  int n = 0;
+  if (!nob_read_entire_dir(step->dir, &children))
+    return -1;
+  for (size_t i = 0; i < children.count; i++) {
+    const char *child = children.items[i];
+    if (strcmp(child, ".") == 0 || strcmp(child, "..") == 0)
+      continue;
+    if (!nob_sv_ends_with_cstr(nob_sv_from_cstr(child), ".png"))
+      continue;
+    if (step->suffix &&
+        nob_sv_ends_with_cstr(nob_sv_from_cstr(child), step->suffix))
+      continue;
+    if (step->name && strcmp(child, step->name) == 0)
+      continue;
+    n++;
+  }
+  nob_da_free(children);
+  return n;
+}
+
 static bool gen_force_clean_dir(const char *dir) {
   Nob_File_Paths children = {0};
   if (!nob_read_entire_dir(dir, &children)) return false;
@@ -95,6 +138,25 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     nob_log(NOB_INFO, "gen-textures: no matches in %s", step->dir);
     return true;
   }
+  char stampPath[160];
+  gen_stamp_path(step, stampPath, sizeof(stampPath));
+  if (!force && nob_file_exists(stampPath)) {
+    Nob_File_Paths inputs = {0};
+    for (size_t i = 0; i < files.count; i++)
+      nob_da_append(&inputs, files.items[i]);
+    if (step->csv && step->csv[0])
+      nob_da_append(&inputs, step->csv);
+    if (step->composite_under && step->composite_under[0])
+      nob_da_append(&inputs, step->composite_under);
+    int stale = gen_count_outputs(step) <= 0
+                    ? 1
+                    : nob_needs_rebuild(stampPath, inputs.items, inputs.count);
+    nob_da_free(inputs);
+    if (stale == 0) {
+      nob_log(NOB_INFO, "gen-textures: up to date %s", step->dir);
+      return true;
+    }
+  }
   Nob_Cmd cmd = {0};
   nob_cmd_append(&cmd, "python3", "tools/apply_colors.py");
   for (size_t i = 0; i < files.count; i++) nob_cmd_append(&cmd, files.items[i]);
@@ -116,10 +178,11 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   if (step->composite_under && step->composite_under[0])
     nob_cmd_append(&cmd, "--composite-under", step->composite_under);
   if (!nob_cmd_run(&cmd)) return false;
-  return true;
+  return nob_write_entire_file(stampPath, "ok\n", 3);
 }
 
 static bool gen_textures(bool force) {
+  if (!nob_mkdir_if_not_exists("build/gen_stamps")) return false;
   if (force) {
     const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/casings", "assets/item/sciences"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
