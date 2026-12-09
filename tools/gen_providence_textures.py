@@ -225,6 +225,27 @@ def main():
                 "type": "material",
             })
 
+    core_base = os.path.join(args.ingot_dir, "core_base.png")
+    if os.path.exists(core_base):
+        cw, ch, core_px = read_png_rgba(core_base)
+        for level in LEVELS:
+            ingot_path = os.path.join(args.ingot_dir, f"providence_{level}.png")
+            if not os.path.exists(ingot_path):
+                continue
+            iw, ih, ingot_px = read_png_rgba(ingot_path)
+            out_px = blend(core_px, cw, ch, ingot_px, iw, ih, args.flip)
+            out_path = os.path.join(args.items_out, f"providence_core_{level}.png")
+            write_png_rgba(out_path, cw, ch, out_px)
+            display = f"Providence {level} Core"
+            items.append({
+                "name": display,
+                "displayName": display,
+                "icon": rel(out_path, root),
+                "maxStack": 64,
+                "type": "material",
+                "tags": "providence_core",
+            })
+
     block_entries = []
     if os.path.exists(args.block_base):
         bw, bh, block_px = read_png_rgba(args.block_base)

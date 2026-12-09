@@ -1849,6 +1849,102 @@
       "type": "material"
     },
     {
+      "name": "Providence 1 Core",
+      "displayName": "Providence 1 Core",
+      "icon": "assets/item/providence/providence_core_1.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 2 Core",
+      "displayName": "Providence 2 Core",
+      "icon": "assets/item/providence/providence_core_2.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 3 Core",
+      "displayName": "Providence 3 Core",
+      "icon": "assets/item/providence/providence_core_3.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 4 Core",
+      "displayName": "Providence 4 Core",
+      "icon": "assets/item/providence/providence_core_4.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 5 Core",
+      "displayName": "Providence 5 Core",
+      "icon": "assets/item/providence/providence_core_5.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 6 Core",
+      "displayName": "Providence 6 Core",
+      "icon": "assets/item/providence/providence_core_6.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 7 Core",
+      "displayName": "Providence 7 Core",
+      "icon": "assets/item/providence/providence_core_7.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 8 Core",
+      "displayName": "Providence 8 Core",
+      "icon": "assets/item/providence/providence_core_8.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 9 Core",
+      "displayName": "Providence 9 Core",
+      "icon": "assets/item/providence/providence_core_9.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 10 Core",
+      "displayName": "Providence 10 Core",
+      "icon": "assets/item/providence/providence_core_10.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 11 Core",
+      "displayName": "Providence 11 Core",
+      "icon": "assets/item/providence/providence_core_11.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
+      "name": "Providence 12 Core",
+      "displayName": "Providence 12 Core",
+      "icon": "assets/item/providence/providence_core_12.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "providence_core"
+    },
+    {
       "name": "Providence 1 Block",
       "displayName": "Providence 1 Block",
       "icon": "assets/block/providence/providence_block_1.png",
