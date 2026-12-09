@@ -101,6 +101,17 @@ int main(void) {
   assert(World_BlockStateSetFluid(&w, bx, by, bz, 0, Fluid_FromName("water"),
                                   321, 1000));
 
+  for (int t = 1; t < 10; t++)
+    assert(World_BlockStateSetFluid(&w, bx, by, bz, t, Fluid_FromName("water"),
+                                    100 + t, 1000 + t));
+  for (int e = 1; e < 10; e++)
+    assert(World_BlockStateSetEnergyEx(&w, bx, by, bz, e, 10 + e, 100 + e, 5, 5));
+  for (int k = 0; k < 40; k++) {
+    char key[32];
+    snprintf(key, sizeof(key), "testKv%d", k);
+    assert(BlockState_SetInt(st, key, k * 3));
+  }
+
   assert(WaitGone(&w, home, bx, by, bz, 600));
 
   assert(WaitState(&w, far, bx, by, bz, 600));
@@ -150,6 +161,29 @@ int main(void) {
   assert(fs.id == Fluid_FromName("water"));
   assert(fs.amount == 321);
   assert(fcap == 1000);
+
+  assert(st2->fluidCount == 10);
+  assert(st2->energyCount == 10);
+  assert(st2->kvCount >= 40);
+  for (int t = 1; t < 10; t++) {
+    FluidStack fs2 = {0};
+    uint32_t fc2 = 0;
+    assert(World_BlockStateGetFluid(&w, bx, by, bz, t, &fs2, &fc2));
+    assert(fs2.id == Fluid_FromName("water"));
+    assert(fs2.amount == (uint32_t)(100 + t));
+    assert(fc2 == (uint32_t)(1000 + t));
+  }
+  for (int e = 1; e < 10; e++) {
+    uint64_t a2 = 0, c2 = 0;
+    assert(World_BlockStateGetEnergy(&w, bx, by, bz, e, &a2, &c2));
+    assert(a2 == (uint64_t)(10 + e));
+    assert(c2 == (uint64_t)(100 + e));
+  }
+  for (int k = 0; k < 40; k++) {
+    char key[32];
+    snprintf(key, sizeof(key), "testKv%d", k);
+    assert(BlockState_GetInt(st2, key, -1) == k * 3);
+  }
 
   remove(path);
   World_Unload(&w);

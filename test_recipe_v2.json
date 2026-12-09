@@ -1,0 +1,1 @@
+{"recipes":[{"machine":"crafting_table","inputs":[{"tag":["fuel","nonexistent"],"count":1}],"outputs":[{"item":"Stick","count":2}],"time":1},{"machine":"test_machine","inputs":[{"item":"Oak Log","count":2},{"fluid":"water","amount":500}],"outputs":[{"item":"Oak Planks","count":3},{"item":"Stick","count":1,"chance":0},{"fluid":"lava","amount":250}],"time":5}]}

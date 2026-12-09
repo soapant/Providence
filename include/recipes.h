@@ -276,8 +276,13 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
 #endif
 
 #define RVG_UNWRAP(...) __VA_ARGS__
+const MachineDef *Machine_Find(const char *id);
+int Machine_FindIndex(const char *id);
+int Machine_Count(void);
+const MachineDef *Machine_Get(int index);
 #define REGISTER_MACHINE(NAME, BLOCK_NAME, MACHINE_DEF, BLOCK_DEF)             \
   static MachineDef NAME##_def = {RVG_UNWRAP MACHINE_DEF};                     \
+  static int NAME##_machineIndex = -1;                                          \
   static void NAME##_tickEdit(MachineContext *ctx, void *ud) {                 \
     (void)ud;                                                                  \
     if (NAME##_def.multiblock &&                                               \
@@ -302,8 +307,9 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   }                                                                            \
   static void NAME##_tickWrap(struct World *w, int x, int y, int z,            \
                               BlockId id, uint64_t tickTime, void *def) {      \
-    (void)id; (void)tickTime;                                                  \
-    Machine_Edit(w, x, y, z, (const MachineDef *)def, NAME##_tickEdit, NULL);  \
+    (void)id; (void)tickTime; (void)def;                                        \
+    Machine_Edit(w, x, y, z, Machine_Get(NAME##_machineIndex),                 \
+                 NAME##_tickEdit, NULL);                                       \
   }                                                                            \
   static void NAME##_register(void) {                                          \
     BlockDef _b = (BlockDef){RVG_UNWRAP BLOCK_DEF};                            \
@@ -315,7 +321,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
       _b.onBroken = MachineOnBroken;                                           \
     if (NAME##_def.tickFn) {                                                   \
       _b.tickDef = NAME##_tickWrap;                                            \
-      _b.tickDefData = &NAME##_def;                                            \
+      _b.tickDefData = NULL;                                                   \
     }                                                                          \
     if (NAME##_def.multiblock && _b.onInteract) {                              \
       NAME##_interactFn = _b.onInteract;                                       \
@@ -323,6 +329,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     }                                                                          \
     BlockId _bid = Block_Register(_b);                                         \
     Machine_Register(NAME##_def);                                              \
+    NAME##_machineIndex = Machine_FindIndex(NAME##_def.id);                     \
     {                                                                          \
       const char *_icon = _b.tex[3];                                           \
       if (_icon == NULL ||                                                     \
@@ -340,7 +347,3 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     }                                                                          \
   }                                                                            \
   MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
-const MachineDef *Machine_Find(const char *id);
-int Machine_FindIndex(const char *id);
-int Machine_Count(void);
-const MachineDef *Machine_Get(int index);
