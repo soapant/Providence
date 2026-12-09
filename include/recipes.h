@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "items.h"
+#include "providence.h"
 #include "block.h"
 #include "world.h"
 #include "energy_tier.h"
@@ -257,9 +258,11 @@ static inline uint8_t Machine_Providence(const MachineContext *ctx) {
       ItemStack s = ctx->state->slots[i];
       if (s.id == ITEM_NONE || s.count == 0)
         continue;
-      Item *it = Item_Get(s.id);
-      if (it != NULL && it->tier > grade && Item_HasTag(s.id, "providence_core"))
-        grade = it->tier;
+      if (Item_HasTag(s.id, "providence_core")) {
+        int coreGrade = Providence_GradeFromName(Item_Get(s.id)->name);
+        if (coreGrade > grade)
+          grade = (uint8_t)coreGrade;
+      }
     }
   }
   return grade;

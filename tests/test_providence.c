@@ -12,6 +12,11 @@ int main(void) {
   }
   assert(Providence_Get(0) == NULL);
   assert(Providence_Get(999) == NULL);
+  assert(Providence_GradeFromName("Providence 3 Core") == 3);
+  assert(Providence_GradeFromName("Providence 12 Core") == 12);
+  assert(Providence_GradeFromName("Providence 3 Ingot") == 0);
+  assert(Providence_GradeFromName("Providence Core") == 0);
+  assert(Providence_GradeFromName(NULL) == 0);
 
   Ingredient in = {.kind = INGREDIENT_ITEM, .item = 1, .amount = 1};
   Recipe r = {0};

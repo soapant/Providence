@@ -1,4 +1,5 @@
 #include "multiblock.h"
+#include "providence.h"
 #include <limits.h>
 #include "world_internal.h"
 
@@ -966,8 +967,11 @@ bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
       if (World_BlockStateGetSlot(world, px, py, pz, 0, &core) &&
           core.id != ITEM_NONE && core.count > 0) {
         Item *ci = Item_Get(core.id);
-        if (ci != NULL && (int)ci->tier > providenceGrade)
-          providenceGrade = (int)ci->tier;
+        if (ci != NULL) {
+          int coreGrade = Providence_GradeFromName(ci->name);
+          if (coreGrade > providenceGrade)
+            providenceGrade = coreGrade;
+        }
       }
       break;
     }

@@ -125,3 +125,22 @@ static void ProvidenceDataModule(void) {
   Providence_LoadData("core/providence_data.csv");
 }
 REGISTER_MODULE(125, ProvidenceDataModule);
+
+int Providence_GradeFromName(const char *name) {
+  if (name == NULL)
+    return 0;
+  const char *prefix = "Providence ";
+  size_t prefixLen = strlen(prefix);
+  if (strncmp(name, prefix, prefixLen) != 0)
+    return 0;
+  const char *p = name + prefixLen;
+  if (*p < '0' || *p > '9')
+    return 0;
+  char *end = NULL;
+  long grade = strtol(p, &end, 10);
+  if (end == NULL || strcmp(end, " Core") != 0)
+    return 0;
+  if (grade <= 0 || grade >= PROVIDENCE_MAX_TIERS)
+    return 0;
+  return (int)grade;
+}

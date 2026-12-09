@@ -15,3 +15,4 @@ typedef struct ProvidenceTier {
 
 bool Providence_LoadData(const char *csvPath);
 const ProvidenceTier *Providence_Get(int tier);
+int Providence_GradeFromName(const char *name);
