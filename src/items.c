@@ -160,12 +160,37 @@ void Item_InitRegistry(void) {
     registry[ri].tooltip = all[i].def.tooltip;
     registry[ri].fluidCapacity = all[i].def.fluidCapacity;
   }
+  for (BlockId b = 1; b < Block_Count(); b++) {
+    BlockType *bt = Block_GetType(b);
+    if (bt == NULL || bt->name == NULL)
+      continue;
+    bool hasItem = false;
+    for (ItemId i = 1; i < (ItemId)arrlen(registry); i++) {
+      if (registry[i].type == ITEM_TYPE_BLOCK && registry[i].blockId == b) {
+        hasItem = true;
+        break;
+      }
+      if (registry[i].name != NULL && strcmp(registry[i].name, bt->name) == 0) {
+        hasItem = true;
+        break;
+      }
+    }
+    if (hasItem)
+      continue;
+    Item autoItem = {0};
+    autoItem.name = ItemOwnStr(bt->name);
+    autoItem.displayName = autoItem.name;
+    autoItem.maxStack = 64;
+    autoItem.type = ITEM_TYPE_BLOCK;
+    autoItem.blockId = b;
+    arrpush(registry, autoItem);
+  }
   free(paths);
   free(tileIndex);
   free(overlayIndex);
   free(slotIndex);
   arrfree(all);
-  itemCount = (ItemId)(allCount + 1);
+  itemCount = (ItemId)arrlen(registry);
 }
 
 Item *Item_Get(ItemId id) {
