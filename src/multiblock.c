@@ -930,6 +930,7 @@ bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
                    ? World_GetBlockFacing(world, x, y, z)
                    : INT32_MIN;
   int energyTier = -1;
+  int providenceGrade = 0;
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
@@ -960,6 +961,16 @@ bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
     case BUS_ENERGY_OUTPUT:
       MultiblockPumpEnergyOut(world, px, py, pz, ctrlState, ctrlDef);
       break;
+    case BUS_PROVIDENCE: {
+      ItemStack core = {0};
+      if (World_BlockStateGetSlot(world, px, py, pz, 0, &core) &&
+          core.id != ITEM_NONE && core.count > 0) {
+        Item *ci = Item_Get(core.id);
+        if (ci != NULL && (int)ci->tier > providenceGrade)
+          providenceGrade = (int)ci->tier;
+      }
+      break;
+    }
     default:
       break;
     }
@@ -971,6 +982,7 @@ bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
   }
   BlockState_SetInt(ctrlState, BLOCK_MB_TIER_KEY,
                     energyTier >= 0 ? energyTier : (int)ctrlDef->voltageTier);
+  BlockState_SetInt(ctrlState, BLOCK_MB_PROVIDENCE_KEY, providenceGrade);
   return true;
 }
 

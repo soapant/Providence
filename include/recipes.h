@@ -241,6 +241,26 @@ static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {
   return tier;
 }
 
+static inline uint8_t Machine_Providence(const MachineContext *ctx) {
+  uint8_t grade = 0;
+  if (!ctx || ctx->state == NULL)
+    return 0;
+  int32_t mbGrade = BlockState_GetInt(ctx->state, BLOCK_MB_PROVIDENCE_KEY, 0);
+  if (mbGrade > 0 && mbGrade < 256)
+    grade = (uint8_t)mbGrade;
+  if (ctx->def != NULL) {
+    for (int i = 0; i < ctx->def->slotCount && i < ctx->state->slotCount; i++) {
+      ItemStack s = ctx->state->slots[i];
+      if (s.id == ITEM_NONE || s.count == 0)
+        continue;
+      Item *it = Item_Get(s.id);
+      if (it != NULL && it->tier > grade && Item_HasTag(s.id, "providence_core"))
+        grade = it->tier;
+    }
+  }
+  return grade;
+}
+
 static inline const Recipe *Machine_FindRecipe(const MachineContext *ctx, const ItemStack *inputs, int inputCount,
                                                RecipeEnergyType energyType) {
   if (!ctx || !ctx->def) return NULL;

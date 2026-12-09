@@ -684,6 +684,20 @@ static void DrawTargetInfo(GameState *game) {
     if (r != NULL)
       recipeTime = r->time != 0 ? r->time : 40;
   }
+  if (st != NULL && lineCount < 16) {
+    int32_t provGrade = BlockState_GetInt(st, BLOCK_MB_PROVIDENCE_KEY, 0);
+    if (provGrade > 0)
+      snprintf(lines[lineCount++], sizeof(lines[0]), "Providence: x%d",
+               (int)provGrade);
+    if (mbDef == NULL && bt != NULL && bt->busKind == BUS_PROVIDENCE &&
+        st->slotCount > 0 && st->slots[0].id != ITEM_NONE &&
+        st->slots[0].count > 0) {
+      Item *coreItem = Item_Get(st->slots[0].id);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "Core: %s",
+               (coreItem && coreItem->displayName) ? coreItem->displayName
+                                                  : "?");
+    }
+  }
   if (st) {
     for (int i = 0; i < st->slotCount && lineCount < 16; i++) {
       if (st->slots[i].id == 0 || st->slots[i].count == 0) continue;
