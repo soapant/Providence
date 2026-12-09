@@ -79,6 +79,278 @@
       "texFront": "assets/block/crafting_table_front.png"
     },
     {
+      "name": "ULV Machine Casing",
+      "texTop": "assets/block/casings/ulv_machine_casing_top.png",
+      "texSide": "assets/block/casings/ulv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/ulv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "ULV Machine Hull",
+      "texTop": "assets/block/casings/ulv_machine_casing_top.png",
+      "texSide": "assets/block/casings/ulv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/ulv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "LV Machine Casing",
+      "texTop": "assets/block/casings/lv_machine_casing_top.png",
+      "texSide": "assets/block/casings/lv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/lv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "LV Machine Hull",
+      "texTop": "assets/block/casings/lv_machine_casing_top.png",
+      "texSide": "assets/block/casings/lv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/lv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "MV Machine Casing",
+      "texTop": "assets/block/casings/mv_machine_casing_top.png",
+      "texSide": "assets/block/casings/mv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/mv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "MV Machine Hull",
+      "texTop": "assets/block/casings/mv_machine_casing_top.png",
+      "texSide": "assets/block/casings/mv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/mv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "HV Machine Casing",
+      "texTop": "assets/block/casings/hv_machine_casing_top.png",
+      "texSide": "assets/block/casings/hv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/hv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "HV Machine Hull",
+      "texTop": "assets/block/casings/hv_machine_casing_top.png",
+      "texSide": "assets/block/casings/hv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/hv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "EV Machine Casing",
+      "texTop": "assets/block/casings/ev_machine_casing_top.png",
+      "texSide": "assets/block/casings/ev_machine_casing_side.png",
+      "texBottom": "assets/block/casings/ev_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "EV Machine Hull",
+      "texTop": "assets/block/casings/ev_machine_casing_top.png",
+      "texSide": "assets/block/casings/ev_machine_casing_side.png",
+      "texBottom": "assets/block/casings/ev_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "IV Machine Casing",
+      "texTop": "assets/block/casings/iv_machine_casing_top.png",
+      "texSide": "assets/block/casings/iv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/iv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "IV Machine Hull",
+      "texTop": "assets/block/casings/iv_machine_casing_top.png",
+      "texSide": "assets/block/casings/iv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/iv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "LuV Machine Casing",
+      "texTop": "assets/block/casings/luv_machine_casing_top.png",
+      "texSide": "assets/block/casings/luv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/luv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "LuV Machine Hull",
+      "texTop": "assets/block/casings/luv_machine_casing_top.png",
+      "texSide": "assets/block/casings/luv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/luv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "ZPM Machine Casing",
+      "texTop": "assets/block/casings/zpm_machine_casing_top.png",
+      "texSide": "assets/block/casings/zpm_machine_casing_side.png",
+      "texBottom": "assets/block/casings/zpm_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "ZPM Machine Hull",
+      "texTop": "assets/block/casings/zpm_machine_casing_top.png",
+      "texSide": "assets/block/casings/zpm_machine_casing_side.png",
+      "texBottom": "assets/block/casings/zpm_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UV Machine Casing",
+      "texTop": "assets/block/casings/uv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UV Machine Hull",
+      "texTop": "assets/block/casings/uv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UHV Machine Casing",
+      "texTop": "assets/block/casings/uhv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uhv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uhv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UHV Machine Hull",
+      "texTop": "assets/block/casings/uhv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uhv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uhv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UEV Machine Casing",
+      "texTop": "assets/block/casings/uev_machine_casing_top.png",
+      "texSide": "assets/block/casings/uev_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uev_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UEV Machine Hull",
+      "texTop": "assets/block/casings/uev_machine_casing_top.png",
+      "texSide": "assets/block/casings/uev_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uev_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UIV Machine Casing",
+      "texTop": "assets/block/casings/uiv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uiv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uiv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UIV Machine Hull",
+      "texTop": "assets/block/casings/uiv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uiv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uiv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UMV Machine Casing",
+      "texTop": "assets/block/casings/umv_machine_casing_top.png",
+      "texSide": "assets/block/casings/umv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/umv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UMV Machine Hull",
+      "texTop": "assets/block/casings/umv_machine_casing_top.png",
+      "texSide": "assets/block/casings/umv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/umv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UXV Machine Casing",
+      "texTop": "assets/block/casings/uxv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uxv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uxv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UXV Machine Hull",
+      "texTop": "assets/block/casings/uxv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uxv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uxv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "OpV Machine Casing",
+      "texTop": "assets/block/casings/opv_machine_casing_top.png",
+      "texSide": "assets/block/casings/opv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/opv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "OpV Machine Hull",
+      "texTop": "assets/block/casings/opv_machine_casing_top.png",
+      "texSide": "assets/block/casings/opv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/opv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "MAX Machine Casing",
+      "texTop": "assets/block/casings/max_machine_casing_top.png",
+      "texSide": "assets/block/casings/max_machine_casing_side.png",
+      "texBottom": "assets/block/casings/max_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "MAX Machine Hull",
+      "texTop": "assets/block/casings/max_machine_casing_top.png",
+      "texSide": "assets/block/casings/max_machine_casing_side.png",
+      "texBottom": "assets/block/casings/max_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
       "name": "Aluminum Ore",
       "tex": "assets/block/ores/aluminum_ore.png",
       "solid": true,
@@ -1127,278 +1399,6 @@
       "tex": "assets/block/ores/redstone_block.png",
       "solid": true,
       "hardness": 3.0
-    },
-    {
-      "name": "ULV Machine Casing",
-      "texTop": "assets/block/casings/ulv_machine_casing_top.png",
-      "texSide": "assets/block/casings/ulv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/ulv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "ULV Machine Hull",
-      "texTop": "assets/block/casings/ulv_machine_casing_top.png",
-      "texSide": "assets/block/casings/ulv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/ulv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "LV Machine Casing",
-      "texTop": "assets/block/casings/lv_machine_casing_top.png",
-      "texSide": "assets/block/casings/lv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/lv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "LV Machine Hull",
-      "texTop": "assets/block/casings/lv_machine_casing_top.png",
-      "texSide": "assets/block/casings/lv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/lv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "MV Machine Casing",
-      "texTop": "assets/block/casings/mv_machine_casing_top.png",
-      "texSide": "assets/block/casings/mv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/mv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "MV Machine Hull",
-      "texTop": "assets/block/casings/mv_machine_casing_top.png",
-      "texSide": "assets/block/casings/mv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/mv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "HV Machine Casing",
-      "texTop": "assets/block/casings/hv_machine_casing_top.png",
-      "texSide": "assets/block/casings/hv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/hv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "HV Machine Hull",
-      "texTop": "assets/block/casings/hv_machine_casing_top.png",
-      "texSide": "assets/block/casings/hv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/hv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "EV Machine Casing",
-      "texTop": "assets/block/casings/ev_machine_casing_top.png",
-      "texSide": "assets/block/casings/ev_machine_casing_side.png",
-      "texBottom": "assets/block/casings/ev_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "EV Machine Hull",
-      "texTop": "assets/block/casings/ev_machine_casing_top.png",
-      "texSide": "assets/block/casings/ev_machine_casing_side.png",
-      "texBottom": "assets/block/casings/ev_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "IV Machine Casing",
-      "texTop": "assets/block/casings/iv_machine_casing_top.png",
-      "texSide": "assets/block/casings/iv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/iv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "IV Machine Hull",
-      "texTop": "assets/block/casings/iv_machine_casing_top.png",
-      "texSide": "assets/block/casings/iv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/iv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "LuV Machine Casing",
-      "texTop": "assets/block/casings/luv_machine_casing_top.png",
-      "texSide": "assets/block/casings/luv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/luv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "LuV Machine Hull",
-      "texTop": "assets/block/casings/luv_machine_casing_top.png",
-      "texSide": "assets/block/casings/luv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/luv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "ZPM Machine Casing",
-      "texTop": "assets/block/casings/zpm_machine_casing_top.png",
-      "texSide": "assets/block/casings/zpm_machine_casing_side.png",
-      "texBottom": "assets/block/casings/zpm_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "ZPM Machine Hull",
-      "texTop": "assets/block/casings/zpm_machine_casing_top.png",
-      "texSide": "assets/block/casings/zpm_machine_casing_side.png",
-      "texBottom": "assets/block/casings/zpm_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UV Machine Casing",
-      "texTop": "assets/block/casings/uv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UV Machine Hull",
-      "texTop": "assets/block/casings/uv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UHV Machine Casing",
-      "texTop": "assets/block/casings/uhv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uhv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uhv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UHV Machine Hull",
-      "texTop": "assets/block/casings/uhv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uhv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uhv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UEV Machine Casing",
-      "texTop": "assets/block/casings/uev_machine_casing_top.png",
-      "texSide": "assets/block/casings/uev_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uev_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UEV Machine Hull",
-      "texTop": "assets/block/casings/uev_machine_casing_top.png",
-      "texSide": "assets/block/casings/uev_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uev_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UIV Machine Casing",
-      "texTop": "assets/block/casings/uiv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uiv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uiv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UIV Machine Hull",
-      "texTop": "assets/block/casings/uiv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uiv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uiv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UMV Machine Casing",
-      "texTop": "assets/block/casings/umv_machine_casing_top.png",
-      "texSide": "assets/block/casings/umv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/umv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UMV Machine Hull",
-      "texTop": "assets/block/casings/umv_machine_casing_top.png",
-      "texSide": "assets/block/casings/umv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/umv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UXV Machine Casing",
-      "texTop": "assets/block/casings/uxv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uxv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uxv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UXV Machine Hull",
-      "texTop": "assets/block/casings/uxv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uxv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uxv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "OpV Machine Casing",
-      "texTop": "assets/block/casings/opv_machine_casing_top.png",
-      "texSide": "assets/block/casings/opv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/opv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "OpV Machine Hull",
-      "texTop": "assets/block/casings/opv_machine_casing_top.png",
-      "texSide": "assets/block/casings/opv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/opv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "MAX Machine Casing",
-      "texTop": "assets/block/casings/max_machine_casing_top.png",
-      "texSide": "assets/block/casings/max_machine_casing_side.png",
-      "texBottom": "assets/block/casings/max_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "MAX Machine Hull",
-      "texTop": "assets/block/casings/max_machine_casing_top.png",
-      "texSide": "assets/block/casings/max_machine_casing_side.png",
-      "texBottom": "assets/block/casings/max_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
     }
   ]
 }

@@ -169760,5 +169760,133 @@
       447
     ],
     "hex": "#a7a9ab"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\ev_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\hv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\iv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\luv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\lv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\max_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\mv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\opv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\uev_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\uhv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\uiv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\ulv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\umv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\uv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\uxv_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\item\\sciences\\zpm_science.png": {
+    "base_sig": [
+      1796802322,
+      745
+    ],
+    "hex": "e53935",
+    "mode": "full"
   }
 }

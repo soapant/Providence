@@ -180,8 +180,7 @@
       "displayName": "Fluid Cell",
       "overlayIcon": "assets/item/fluid_cell_overlay.png",
       "fluidCapacity": 1000,
-      "tags": "fluid_container",
-      "tooltip": "Holds fluids"
+      "tags": "fluid_container"
     }
   ]
 }
