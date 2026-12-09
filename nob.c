@@ -121,7 +121,7 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
 
 static bool gen_textures(bool force) {
   if (force) {
-    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/buses"};
+    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/buses", "assets/block/casings"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
       if (!gen_force_clean_dir(dirs[i])) return false;
     }
@@ -148,6 +148,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/block/ores", .name = "block_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_block"},
       {.dir = "assets/block/buses", .suffix = "_base.png", .csv = "core/voltage_data.csv", .override = true, .name_template = "{color}_{form}", .strip_prefix = "bus_", .lower_names = true},
       {.dir = "assets/block/buses", .suffix = "_base.png", .csv = "core/voltage_data.csv", .override = true, .name_template = "{color}_{form}_front", .strip_prefix = "bus_", .lower_names = true, .composite_under = "assets/block/log_oak.png"},
+      {.dir = "assets/block/casings", .suffix = "_base.png", .csv = "core/voltage_data.csv", .override = true, .name_template = "{color}_{form}", .lower_names = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;
@@ -163,6 +164,10 @@ static bool gen_textures(bool force) {
                  "--cache", "core/.gen_misc_cache.json",
                  "--tag", "misc",
                  "--name-style", "color_form");
+  if (force) nob_cmd_append(&cmd, "--force");
+  if (!nob_cmd_run(&cmd)) return false;
+  cmd.count = 0;
+  nob_cmd_append(&cmd, "python3", "tools/gen_voltage_json.py");
   if (force) nob_cmd_append(&cmd, "--force");
   if (!nob_cmd_run(&cmd)) return false;
   cmd.count = 0;
