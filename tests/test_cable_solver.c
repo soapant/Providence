@@ -16,7 +16,7 @@ static void TierTestTick(MachineContext *ctx) { (void)ctx; }
 
 REGISTER_MACHINE(tier_test, "Tier Test",
                  (.id = "tier_test", .name = "Tier Test", .slotCount = 1,
-                  .slots = {{.role = MACHINE_SLOT_INPUT}},
+                  .slots = (MachineSlot[]){{.role = MACHINE_SLOT_INPUT}},
                   .kind = MACHINE_KIND_EU_CONSUMER, .voltageTier = VOLT_ULV,
                   .energyStorageCount = 1,
                   .energyStorages = {{.input = true, .tier = VOLT_LV, .hasTier = true}},

@@ -481,9 +481,16 @@ void Machines_Init(void) {
   crafting.inputSlots = 9;
   crafting.outputSlots = 1;
   crafting.slotCount = 10;
-  for(int i=0;i<9;i++) crafting.slots[i].role=MACHINE_SLOT_INPUT;
-  crafting.slots[9].role=MACHINE_SLOT_OUTPUT; crafting.slots[9].takeOnly=true;
+  MachineSlot *craftingSlots = calloc(10, sizeof(MachineSlot));
+  if (craftingSlots == NULL)
+    return;
+  for (int i = 0; i < 9; i++)
+    craftingSlots[i].role = MACHINE_SLOT_INPUT;
+  craftingSlots[9].role = MACHINE_SLOT_OUTPUT;
+  craftingSlots[9].takeOnly = true;
+  crafting.slots = craftingSlots;
   Machine_Register(crafting);
+  free(craftingSlots);
 }
 
 void Recipes_LoadFile(const char *path) {
@@ -510,6 +517,8 @@ void Recipes_Shutdown(void) {
 void Machines_Shutdown(void) {
   for (int i = 0; i < (int)arrlen(machineBuckets); i++)
     RecipeBucket_Reset(&machineBuckets[i]);
+  for (int i = 0; i < (int)arrlen(machines); i++)
+    free(machines[i].slots);
   arrsetlen(machineBuckets, 0);
   arrsetlen(machines, 0);
   machineCount = 0;
@@ -526,12 +535,24 @@ bool Machine_Register(MachineDef def) {
       return false;
     }
   }
-  if (def.slotCount < 0 || def.slotCount > MAX_MACHINE_SLOTS) {
+  if (def.slotCount < 0) {
     TraceLog(LOG_WARNING, "[machines] invalid slotCount %d for '%s'",
              def.slotCount, def.id);
     return false;
   }
-  arrpush(machines, def);
+  if (def.slotCount > 0 && def.slots == NULL) {
+    TraceLog(LOG_WARNING, "[machines] missing slots for '%s'", def.id);
+    return false;
+  }
+  MachineDef copy = def;
+  copy.slots = NULL;
+  if (def.slotCount > 0) {
+    copy.slots = malloc((size_t)def.slotCount * sizeof(MachineSlot));
+    if (copy.slots == NULL)
+      return false;
+    memcpy(copy.slots, def.slots, (size_t)def.slotCount * sizeof(MachineSlot));
+  }
+  arrpush(machines, copy);
   arrpush(machineBuckets, (RecipeBucket){0});
   machineCount = (int)arrlen(machines);
   return true;
@@ -657,8 +678,8 @@ static bool ShapelessItemsMatch(const Recipe *r, const ItemStack *inputs,
       return false;
   }
 
-  uint64_t remaining[MAX_MACHINE_SLOTS];
-  int n = inputCount < MAX_MACHINE_SLOTS ? inputCount : MAX_MACHINE_SLOTS;
+  int n = inputCount > 0 ? inputCount : 0;
+  uint64_t remaining[n > 0 ? n : 1];
   for (int g = 0; g < n; g++)
     remaining[g] = inputs[g].count;
 

@@ -60,7 +60,7 @@ REGISTER_MACHINE(burner_generator, "Burner Generator",
                  (.id = "burner_generator", .name = "Burner Generator", .inputSlots = 0,
                   .outputSlots = 0, .slotCount = 1, .kind = MACHINE_KIND_EU_PRODUCER,
                   .voltageTier = VOLT_ULV,
-                  .slots = {
+                  .slots = (MachineSlot[]){
                     [BURN_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX, .acceptTag = BURN_FUEL_TAG},
                   },
                   .energyStorageCount = 1,

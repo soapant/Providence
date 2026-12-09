@@ -17,6 +17,8 @@ int main(void) {
   assert(Recipes_Count() > 0);
   MachineDef m = {0};
   snprintf(m.id, sizeof(m.id), "crafting_table");
+  MachineSlot testSlot = {.role = MACHINE_SLOT_INPUT};
+  m.slots = &testSlot;
   m.slotCount = 1;
   assert(!Machine_Register(m));
   CloseWindow();

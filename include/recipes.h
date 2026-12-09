@@ -70,8 +70,6 @@ static inline bool Ingredient_MatchesItem(const Ingredient *ing, ItemId id) {
   return false;
 }
 
-#define MAX_MACHINE_SLOTS 1024
-
 typedef enum MachineSlotRole {
   MACHINE_SLOT_INPUT = 0,
   MACHINE_SLOT_OUTPUT = 1,
@@ -130,7 +128,7 @@ typedef struct MachineDef {
   int inputSlots;
   int outputSlots;
   int slotCount;
-  MachineSlot slots[MAX_MACHINE_SLOTS];
+  MachineSlot *slots;
   int fluidTankCount;
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
   int energyStorageCount;
@@ -266,7 +264,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
 
 #define RVG_UNWRAP(...) __VA_ARGS__
 #define REGISTER_MACHINE(NAME, BLOCK_NAME, MACHINE_DEF, BLOCK_DEF)             \
-  static MachineDef NAME##_def;                                                \
+  static MachineDef NAME##_def = {RVG_UNWRAP MACHINE_DEF};                     \
   static void NAME##_tickEdit(MachineContext *ctx, void *ud) {                 \
     (void)ud;                                                                  \
     if (NAME##_def.multiblock &&                                               \
@@ -295,7 +293,6 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     Machine_Edit(w, x, y, z, (const MachineDef *)def, NAME##_tickEdit, NULL);  \
   }                                                                            \
   static void NAME##_register(void) {                                          \
-    NAME##_def = (MachineDef){RVG_UNWRAP MACHINE_DEF};                         \
     BlockDef _b = (BlockDef){RVG_UNWRAP BLOCK_DEF};                            \
     if (_b.name == NULL)                                                       \
       _b.name = (BLOCK_NAME);                                                  \

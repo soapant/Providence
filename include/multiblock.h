@@ -87,3 +87,4 @@ bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
                                   const MultiblockSet *set, char *out,
                                   size_t outSize);
 void Buses_Init(void);
+#define BUS_MAX_ITEM_SLOTS 1024

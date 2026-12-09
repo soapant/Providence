@@ -278,12 +278,13 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   const MachineDef *m = Machine_Find(r->machine);
   GuiLayout l = Gui_MakeLayout(w,h);
   GuiScreen preview={0};
-  ItemStack slots[MAX_MACHINE_SLOTS] = {0};
+  int slotTotal = (m && m->slotCount > 0) ? m->slotCount : 1;
+  ItemStack slots[slotTotal];
+  memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
   bool built=false;
   if (m && m->buildGuiSlots) {
-    int sc = m->slotCount < MAX_MACHINE_SLOTS ? m->slotCount : MAX_MACHINE_SLOTS;
-    memset(slots,0,(size_t)sc*sizeof(ItemStack));
+    int sc = m->slotCount;
     for (int si=0, ii=0; si<sc && ii<RECIPE_MAX_INPUTS; si++) {
       if (m->slots[si].role == MACHINE_SLOT_OUTPUT) continue;
       while (ii < RECIPE_MAX_INPUTS && r->inputs[ii].amount==0) ii++;

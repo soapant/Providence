@@ -15,7 +15,7 @@ static void LockTestTick(MachineContext *ctx) {
 
 REGISTER_MACHINE(lock_test, "Lock Test",
                  (.id = "lock_test", .name = "Lock Test", .slotCount = 1,
-                  .slots = {{.role = MACHINE_SLOT_INPUT}}, .tickFn = LockTestTick),
+                  .slots = (MachineSlot[]){{.role = MACHINE_SLOT_INPUT}}, .tickFn = LockTestTick),
                  (.name = "Lock Test",
                   .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
                   .drop = "Lock Test", .tickInterval = 1, .tickOnPlace = true));

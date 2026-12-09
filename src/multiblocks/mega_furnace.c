@@ -34,7 +34,7 @@ REGISTER_MACHINE(mega_furnace, "Mega Furnace",
                  (.id = "mega_furnace", .name = "Mega Furnace", .inputSlots = 1,
                   .outputSlots = 1, .slotCount = 3,
                   .slots =
-                      {
+                      (MachineSlot[]){
                           [MEGA_INPUT_SLOT] = {.role = MACHINE_SLOT_INPUT},
                           [MEGA_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
                                                  .acceptTag = MEGA_FUEL_TAG},

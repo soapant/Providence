@@ -76,8 +76,9 @@ int main(void) {
   strcpy(def.id, "test_machine");
   strcpy(def.name, "Test Machine");
   def.slotCount = 2;
-  def.slots[0].role = MACHINE_SLOT_INPUT;
-  def.slots[1].role = MACHINE_SLOT_OUTPUT;
+  MachineSlot testSlots[2] = {{.role = MACHINE_SLOT_INPUT},
+                              {.role = MACHINE_SLOT_OUTPUT}};
+  def.slots = testSlots;
   def.fluidTankCount = 2;
   def.fluidTanks[0] = (MachineFluidTankDef){.capacity = 1000, .input = true};
   def.fluidTanks[1] = (MachineFluidTankDef){.capacity = 1000, .output = true};

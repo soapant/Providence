@@ -74,7 +74,7 @@ static bool FakeMbInteract(struct World *w, int x, int y, int z,
 REGISTER_MACHINE(fake_mb, "Fake Multiblock Controller",
                  (.id = "fake_multiblock", .name = "Fake Multiblock Controller",
                   .inputSlots = 1, .outputSlots = 1, .slotCount = 2,
-                  .slots = {[0] = {.role = MACHINE_SLOT_INPUT},
+                  .slots = (MachineSlot[]){[0] = {.role = MACHINE_SLOT_INPUT},
                             [1] = {.role = MACHINE_SLOT_OUTPUT,
                                    .takeOnly = true}},
                   .tickFn = FakeMbTick),
@@ -112,7 +112,7 @@ static void FakeBusTick(MachineContext *ctx) {
 REGISTER_MACHINE(fake_bus_mb, "Fake Bus Controller",
                  (.id = "fake_bus_mb", .name = "Fake Bus Controller",
                   .inputSlots = 1, .outputSlots = 1, .slotCount = 2,
-                  .slots = {[0] = {.role = MACHINE_SLOT_INPUT},
+                  .slots = (MachineSlot[]){[0] = {.role = MACHINE_SLOT_INPUT},
                             [1] = {.role = MACHINE_SLOT_OUTPUT,
                                    .takeOnly = true}},
                   .tickFn = FakeBusTick, .multiblock = &fakeBusSet),
@@ -183,7 +183,7 @@ int main(void) {
   const MachineDef *ivHatch = Machine_Find("iv_input_hatch");
   const MachineDef *ivEnergy = Machine_Find("iv_energy_input_hatch");
   assert(ivBus != NULL && ivBus->slotCount == 32);
-  assert(maxBus != NULL && maxBus->slotCount == MAX_MACHINE_SLOTS);
+  assert(maxBus != NULL && maxBus->slotCount == BUS_MAX_ITEM_SLOTS);
   assert(ivHatch != NULL && ivHatch->fluidTanks[0].capacity == 256000u);
   assert(ivEnergy != NULL &&
          ivEnergy->energyStorages[0].capacity ==
@@ -591,7 +591,7 @@ int main(void) {
   for (int i = 0; i < game->gui.slotCount; i++)
     if (game->gui.slots[i].scrolled)
       scrolledSlots++;
-  assert(scrolledSlots == MAX_MACHINE_SLOTS);
+  assert(scrolledSlots == BUS_MAX_ITEM_SLOTS);
   int gridCols = 0, gridRows = 0;
   GuiScrolledExtent(&game->gui, &gridCols, &gridRows);
   int viewCols = (int)((game->gui.scrollRect.width + GUI_SLOT_PAD) /

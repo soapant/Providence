@@ -151,7 +151,7 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
                                const int *outputSlots, int outN,
                                const int *outTanks, int outTankN,
                                bool chanced, bool commit) {
-  ItemStack itemTmp[MAX_MACHINE_SLOTS];
+  ItemStack itemTmp[outN > 0 ? outN : 1];
   BlockFluidTank fluidTmp[BLOCK_FLUID_TANKS_MAX];
   for (int i = 0; i < outN; i++) {
     ItemStack *s = MachineCtx_Slot(ctx, outputSlots[i]);
@@ -219,7 +219,7 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false, true);
   Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, true, true);
 
-  ItemStack items[MAX_MACHINE_SLOTS];
+  ItemStack items[inN > 0 ? inN : 1];
   for (int i = 0; i < inN; i++)
     items[i] = *MachineCtx_Slot(ctx, inputSlots[i]);
   Recipes_Consume(r, items, inN);
@@ -257,10 +257,11 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     return false;
   const MachineDef *m = ctx->def;
 
-  int inputSlots[MAX_MACHINE_SLOTS];
-  int outputSlots[MAX_MACHINE_SLOTS];
+  int slotTotal = m->slotCount > 0 ? m->slotCount : 1;
+  int inputSlots[slotTotal];
+  int outputSlots[slotTotal];
   int inN = 0, outN = 0;
-  for (int i = 0; i < m->slotCount && i < MAX_MACHINE_SLOTS; i++) {
+  for (int i = 0; i < m->slotCount; i++) {
     if (m->slots[i].role == MACHINE_SLOT_INPUT) inputSlots[inN++] = i;
     else if (m->slots[i].role == MACHINE_SLOT_OUTPUT) outputSlots[outN++] = i;
   }
@@ -278,7 +279,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     if (m->fluidTanks[i].output) outTanks[outTankN++] = i;
   }
 
-  ItemStack inputs[MAX_MACHINE_SLOTS];
+  ItemStack inputs[inN > 0 ? inN : 1];
   for (int i = 0; i < inN; i++) {
     ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
     inputs[i] = s ? *s : (ItemStack){0};

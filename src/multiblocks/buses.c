@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define BUS_BASE_FLUID_CAPACITY 8000u
@@ -107,9 +108,10 @@ static int BusItemSlots(VoltageTier tier) {
   if (t < 0)
     t = 0;
   if (t >= 31)
-    return MAX_MACHINE_SLOTS;
+    return BUS_MAX_ITEM_SLOTS;
   uint64_t slots = 1ull << t;
-  return slots > (uint64_t)MAX_MACHINE_SLOTS ? MAX_MACHINE_SLOTS : (int)slots;
+  return slots > (uint64_t)BUS_MAX_ITEM_SLOTS ? BUS_MAX_ITEM_SLOTS
+                                              : (int)slots;
 }
 
 static uint32_t BusFluidCapacity(VoltageTier tier) {
@@ -146,6 +148,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   snprintf(name, sizeof(name), "%s %s", tierName, kBusVariantLabel[variant]);
 
   MachineDef m = {0};
+  MachineSlot *ownedSlots = NULL;
   snprintf(m.id, sizeof(m.id), "%s", id);
   snprintf(m.name, sizeof(m.name), "%s", name);
   m.voltageTier = (uint8_t)tier;
@@ -153,6 +156,9 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   if (variant == BUS_VARIANT_ITEM_INPUT ||
       variant == BUS_VARIANT_ITEM_OUTPUT) {
     int slots = BusItemSlots(tier);
+    ownedSlots = calloc((size_t)slots, sizeof(MachineSlot));
+    if (ownedSlots == NULL)
+      return;
     m.slotCount = slots;
     bool input = variant == BUS_VARIANT_ITEM_INPUT;
     if (input)
@@ -160,9 +166,10 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
     else
       m.outputSlots = slots;
     for (int i = 0; i < slots; i++) {
-      m.slots[i].role = input ? MACHINE_SLOT_INPUT : MACHINE_SLOT_OUTPUT;
-      m.slots[i].takeOnly = !input;
+      ownedSlots[i].role = input ? MACHINE_SLOT_INPUT : MACHINE_SLOT_OUTPUT;
+      ownedSlots[i].takeOnly = !input;
     }
+    m.slots = ownedSlots;
     m.buildGuiSlots = BusBuildGuiSlots;
   } else if (variant == BUS_VARIANT_FLUID_INPUT ||
              variant == BUS_VARIANT_FLUID_OUTPUT) {
@@ -205,6 +212,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   b.busKind = kBusVariantKind[variant];
   BlockId bid = Block_Register(b);
   Machine_Register(m);
+  free(ownedSlots);
 
   ItemDef item = {0};
   item.name = name;
