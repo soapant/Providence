@@ -1,0 +1,1948 @@
+{
+  "items": [
+    {
+      "name": "Providence 1 Ingot",
+      "displayName": "Providence 1 Ingot",
+      "icon": "assets/item/providence/providence_ingot_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Bolt",
+      "displayName": "Providence 1 Bolt",
+      "icon": "assets/item/providence/providence_bolt_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Small Dust",
+      "displayName": "Providence 1 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Tiny Dust",
+      "displayName": "Providence 1 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Foil",
+      "displayName": "Providence 1 Foil",
+      "icon": "assets/item/providence/providence_foil_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Gear",
+      "displayName": "Providence 1 Gear",
+      "icon": "assets/item/providence/providence_gear_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Small Gear",
+      "displayName": "Providence 1 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Lens",
+      "displayName": "Providence 1 Lens",
+      "icon": "assets/item/providence/providence_lens_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Nugget",
+      "displayName": "Providence 1 Nugget",
+      "icon": "assets/item/providence/providence_nugget_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Plate",
+      "displayName": "Providence 1 Plate",
+      "icon": "assets/item/providence/providence_plate_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Dense Plate",
+      "displayName": "Providence 1 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Double Plate",
+      "displayName": "Providence 1 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Ring",
+      "displayName": "Providence 1 Ring",
+      "icon": "assets/item/providence/providence_ring_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Rod",
+      "displayName": "Providence 1 Rod",
+      "icon": "assets/item/providence/providence_rod_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Long Rod",
+      "displayName": "Providence 1 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Rotor",
+      "displayName": "Providence 1 Rotor",
+      "icon": "assets/item/providence/providence_rotor_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Round",
+      "displayName": "Providence 1 Round",
+      "icon": "assets/item/providence/providence_round_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Screw",
+      "displayName": "Providence 1 Screw",
+      "icon": "assets/item/providence/providence_screw_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Small Parts",
+      "displayName": "Providence 1 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Spring",
+      "displayName": "Providence 1 Spring",
+      "icon": "assets/item/providence/providence_spring_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Small Spring",
+      "displayName": "Providence 1 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Fine Wire",
+      "displayName": "Providence 1 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_1.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Ingot",
+      "displayName": "Providence 2 Ingot",
+      "icon": "assets/item/providence/providence_ingot_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Bolt",
+      "displayName": "Providence 2 Bolt",
+      "icon": "assets/item/providence/providence_bolt_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Small Dust",
+      "displayName": "Providence 2 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Tiny Dust",
+      "displayName": "Providence 2 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Foil",
+      "displayName": "Providence 2 Foil",
+      "icon": "assets/item/providence/providence_foil_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Gear",
+      "displayName": "Providence 2 Gear",
+      "icon": "assets/item/providence/providence_gear_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Small Gear",
+      "displayName": "Providence 2 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Lens",
+      "displayName": "Providence 2 Lens",
+      "icon": "assets/item/providence/providence_lens_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Nugget",
+      "displayName": "Providence 2 Nugget",
+      "icon": "assets/item/providence/providence_nugget_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Plate",
+      "displayName": "Providence 2 Plate",
+      "icon": "assets/item/providence/providence_plate_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Dense Plate",
+      "displayName": "Providence 2 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Double Plate",
+      "displayName": "Providence 2 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Ring",
+      "displayName": "Providence 2 Ring",
+      "icon": "assets/item/providence/providence_ring_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Rod",
+      "displayName": "Providence 2 Rod",
+      "icon": "assets/item/providence/providence_rod_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Long Rod",
+      "displayName": "Providence 2 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Rotor",
+      "displayName": "Providence 2 Rotor",
+      "icon": "assets/item/providence/providence_rotor_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Round",
+      "displayName": "Providence 2 Round",
+      "icon": "assets/item/providence/providence_round_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Screw",
+      "displayName": "Providence 2 Screw",
+      "icon": "assets/item/providence/providence_screw_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Small Parts",
+      "displayName": "Providence 2 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Spring",
+      "displayName": "Providence 2 Spring",
+      "icon": "assets/item/providence/providence_spring_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Small Spring",
+      "displayName": "Providence 2 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 2 Fine Wire",
+      "displayName": "Providence 2 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_2.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Ingot",
+      "displayName": "Providence 3 Ingot",
+      "icon": "assets/item/providence/providence_ingot_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Bolt",
+      "displayName": "Providence 3 Bolt",
+      "icon": "assets/item/providence/providence_bolt_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Small Dust",
+      "displayName": "Providence 3 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Tiny Dust",
+      "displayName": "Providence 3 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Foil",
+      "displayName": "Providence 3 Foil",
+      "icon": "assets/item/providence/providence_foil_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Gear",
+      "displayName": "Providence 3 Gear",
+      "icon": "assets/item/providence/providence_gear_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Small Gear",
+      "displayName": "Providence 3 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Lens",
+      "displayName": "Providence 3 Lens",
+      "icon": "assets/item/providence/providence_lens_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Nugget",
+      "displayName": "Providence 3 Nugget",
+      "icon": "assets/item/providence/providence_nugget_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Plate",
+      "displayName": "Providence 3 Plate",
+      "icon": "assets/item/providence/providence_plate_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Dense Plate",
+      "displayName": "Providence 3 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Double Plate",
+      "displayName": "Providence 3 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Ring",
+      "displayName": "Providence 3 Ring",
+      "icon": "assets/item/providence/providence_ring_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Rod",
+      "displayName": "Providence 3 Rod",
+      "icon": "assets/item/providence/providence_rod_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Long Rod",
+      "displayName": "Providence 3 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Rotor",
+      "displayName": "Providence 3 Rotor",
+      "icon": "assets/item/providence/providence_rotor_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Round",
+      "displayName": "Providence 3 Round",
+      "icon": "assets/item/providence/providence_round_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Screw",
+      "displayName": "Providence 3 Screw",
+      "icon": "assets/item/providence/providence_screw_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Small Parts",
+      "displayName": "Providence 3 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Spring",
+      "displayName": "Providence 3 Spring",
+      "icon": "assets/item/providence/providence_spring_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Small Spring",
+      "displayName": "Providence 3 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 3 Fine Wire",
+      "displayName": "Providence 3 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_3.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Ingot",
+      "displayName": "Providence 4 Ingot",
+      "icon": "assets/item/providence/providence_ingot_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Bolt",
+      "displayName": "Providence 4 Bolt",
+      "icon": "assets/item/providence/providence_bolt_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Small Dust",
+      "displayName": "Providence 4 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Tiny Dust",
+      "displayName": "Providence 4 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Foil",
+      "displayName": "Providence 4 Foil",
+      "icon": "assets/item/providence/providence_foil_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Gear",
+      "displayName": "Providence 4 Gear",
+      "icon": "assets/item/providence/providence_gear_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Small Gear",
+      "displayName": "Providence 4 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Lens",
+      "displayName": "Providence 4 Lens",
+      "icon": "assets/item/providence/providence_lens_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Nugget",
+      "displayName": "Providence 4 Nugget",
+      "icon": "assets/item/providence/providence_nugget_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Plate",
+      "displayName": "Providence 4 Plate",
+      "icon": "assets/item/providence/providence_plate_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Dense Plate",
+      "displayName": "Providence 4 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Double Plate",
+      "displayName": "Providence 4 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Ring",
+      "displayName": "Providence 4 Ring",
+      "icon": "assets/item/providence/providence_ring_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Rod",
+      "displayName": "Providence 4 Rod",
+      "icon": "assets/item/providence/providence_rod_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Long Rod",
+      "displayName": "Providence 4 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Rotor",
+      "displayName": "Providence 4 Rotor",
+      "icon": "assets/item/providence/providence_rotor_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Round",
+      "displayName": "Providence 4 Round",
+      "icon": "assets/item/providence/providence_round_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Screw",
+      "displayName": "Providence 4 Screw",
+      "icon": "assets/item/providence/providence_screw_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Small Parts",
+      "displayName": "Providence 4 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Spring",
+      "displayName": "Providence 4 Spring",
+      "icon": "assets/item/providence/providence_spring_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Small Spring",
+      "displayName": "Providence 4 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 4 Fine Wire",
+      "displayName": "Providence 4 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_4.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Ingot",
+      "displayName": "Providence 5 Ingot",
+      "icon": "assets/item/providence/providence_ingot_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Bolt",
+      "displayName": "Providence 5 Bolt",
+      "icon": "assets/item/providence/providence_bolt_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Small Dust",
+      "displayName": "Providence 5 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Tiny Dust",
+      "displayName": "Providence 5 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Foil",
+      "displayName": "Providence 5 Foil",
+      "icon": "assets/item/providence/providence_foil_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Gear",
+      "displayName": "Providence 5 Gear",
+      "icon": "assets/item/providence/providence_gear_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Small Gear",
+      "displayName": "Providence 5 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Lens",
+      "displayName": "Providence 5 Lens",
+      "icon": "assets/item/providence/providence_lens_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Nugget",
+      "displayName": "Providence 5 Nugget",
+      "icon": "assets/item/providence/providence_nugget_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Plate",
+      "displayName": "Providence 5 Plate",
+      "icon": "assets/item/providence/providence_plate_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Dense Plate",
+      "displayName": "Providence 5 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Double Plate",
+      "displayName": "Providence 5 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Ring",
+      "displayName": "Providence 5 Ring",
+      "icon": "assets/item/providence/providence_ring_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Rod",
+      "displayName": "Providence 5 Rod",
+      "icon": "assets/item/providence/providence_rod_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Long Rod",
+      "displayName": "Providence 5 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Rotor",
+      "displayName": "Providence 5 Rotor",
+      "icon": "assets/item/providence/providence_rotor_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Round",
+      "displayName": "Providence 5 Round",
+      "icon": "assets/item/providence/providence_round_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Screw",
+      "displayName": "Providence 5 Screw",
+      "icon": "assets/item/providence/providence_screw_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Small Parts",
+      "displayName": "Providence 5 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Spring",
+      "displayName": "Providence 5 Spring",
+      "icon": "assets/item/providence/providence_spring_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Small Spring",
+      "displayName": "Providence 5 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 5 Fine Wire",
+      "displayName": "Providence 5 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_5.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Ingot",
+      "displayName": "Providence 6 Ingot",
+      "icon": "assets/item/providence/providence_ingot_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Bolt",
+      "displayName": "Providence 6 Bolt",
+      "icon": "assets/item/providence/providence_bolt_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Small Dust",
+      "displayName": "Providence 6 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Tiny Dust",
+      "displayName": "Providence 6 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Foil",
+      "displayName": "Providence 6 Foil",
+      "icon": "assets/item/providence/providence_foil_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Gear",
+      "displayName": "Providence 6 Gear",
+      "icon": "assets/item/providence/providence_gear_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Small Gear",
+      "displayName": "Providence 6 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Lens",
+      "displayName": "Providence 6 Lens",
+      "icon": "assets/item/providence/providence_lens_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Nugget",
+      "displayName": "Providence 6 Nugget",
+      "icon": "assets/item/providence/providence_nugget_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Plate",
+      "displayName": "Providence 6 Plate",
+      "icon": "assets/item/providence/providence_plate_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Dense Plate",
+      "displayName": "Providence 6 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Double Plate",
+      "displayName": "Providence 6 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Ring",
+      "displayName": "Providence 6 Ring",
+      "icon": "assets/item/providence/providence_ring_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Rod",
+      "displayName": "Providence 6 Rod",
+      "icon": "assets/item/providence/providence_rod_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Long Rod",
+      "displayName": "Providence 6 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Rotor",
+      "displayName": "Providence 6 Rotor",
+      "icon": "assets/item/providence/providence_rotor_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Round",
+      "displayName": "Providence 6 Round",
+      "icon": "assets/item/providence/providence_round_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Screw",
+      "displayName": "Providence 6 Screw",
+      "icon": "assets/item/providence/providence_screw_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Small Parts",
+      "displayName": "Providence 6 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Spring",
+      "displayName": "Providence 6 Spring",
+      "icon": "assets/item/providence/providence_spring_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Small Spring",
+      "displayName": "Providence 6 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 6 Fine Wire",
+      "displayName": "Providence 6 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_6.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Ingot",
+      "displayName": "Providence 7 Ingot",
+      "icon": "assets/item/providence/providence_ingot_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Bolt",
+      "displayName": "Providence 7 Bolt",
+      "icon": "assets/item/providence/providence_bolt_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Small Dust",
+      "displayName": "Providence 7 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Tiny Dust",
+      "displayName": "Providence 7 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Foil",
+      "displayName": "Providence 7 Foil",
+      "icon": "assets/item/providence/providence_foil_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Gear",
+      "displayName": "Providence 7 Gear",
+      "icon": "assets/item/providence/providence_gear_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Small Gear",
+      "displayName": "Providence 7 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Lens",
+      "displayName": "Providence 7 Lens",
+      "icon": "assets/item/providence/providence_lens_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Nugget",
+      "displayName": "Providence 7 Nugget",
+      "icon": "assets/item/providence/providence_nugget_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Plate",
+      "displayName": "Providence 7 Plate",
+      "icon": "assets/item/providence/providence_plate_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Dense Plate",
+      "displayName": "Providence 7 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Double Plate",
+      "displayName": "Providence 7 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Ring",
+      "displayName": "Providence 7 Ring",
+      "icon": "assets/item/providence/providence_ring_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Rod",
+      "displayName": "Providence 7 Rod",
+      "icon": "assets/item/providence/providence_rod_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Long Rod",
+      "displayName": "Providence 7 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Rotor",
+      "displayName": "Providence 7 Rotor",
+      "icon": "assets/item/providence/providence_rotor_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Round",
+      "displayName": "Providence 7 Round",
+      "icon": "assets/item/providence/providence_round_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Screw",
+      "displayName": "Providence 7 Screw",
+      "icon": "assets/item/providence/providence_screw_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Small Parts",
+      "displayName": "Providence 7 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Spring",
+      "displayName": "Providence 7 Spring",
+      "icon": "assets/item/providence/providence_spring_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Small Spring",
+      "displayName": "Providence 7 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 7 Fine Wire",
+      "displayName": "Providence 7 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_7.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Ingot",
+      "displayName": "Providence 8 Ingot",
+      "icon": "assets/item/providence/providence_ingot_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Bolt",
+      "displayName": "Providence 8 Bolt",
+      "icon": "assets/item/providence/providence_bolt_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Small Dust",
+      "displayName": "Providence 8 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Tiny Dust",
+      "displayName": "Providence 8 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Foil",
+      "displayName": "Providence 8 Foil",
+      "icon": "assets/item/providence/providence_foil_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Gear",
+      "displayName": "Providence 8 Gear",
+      "icon": "assets/item/providence/providence_gear_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Small Gear",
+      "displayName": "Providence 8 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Lens",
+      "displayName": "Providence 8 Lens",
+      "icon": "assets/item/providence/providence_lens_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Nugget",
+      "displayName": "Providence 8 Nugget",
+      "icon": "assets/item/providence/providence_nugget_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Plate",
+      "displayName": "Providence 8 Plate",
+      "icon": "assets/item/providence/providence_plate_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Dense Plate",
+      "displayName": "Providence 8 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Double Plate",
+      "displayName": "Providence 8 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Ring",
+      "displayName": "Providence 8 Ring",
+      "icon": "assets/item/providence/providence_ring_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Rod",
+      "displayName": "Providence 8 Rod",
+      "icon": "assets/item/providence/providence_rod_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Long Rod",
+      "displayName": "Providence 8 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Rotor",
+      "displayName": "Providence 8 Rotor",
+      "icon": "assets/item/providence/providence_rotor_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Round",
+      "displayName": "Providence 8 Round",
+      "icon": "assets/item/providence/providence_round_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Screw",
+      "displayName": "Providence 8 Screw",
+      "icon": "assets/item/providence/providence_screw_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Small Parts",
+      "displayName": "Providence 8 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Spring",
+      "displayName": "Providence 8 Spring",
+      "icon": "assets/item/providence/providence_spring_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Small Spring",
+      "displayName": "Providence 8 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 8 Fine Wire",
+      "displayName": "Providence 8 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_8.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Ingot",
+      "displayName": "Providence 9 Ingot",
+      "icon": "assets/item/providence/providence_ingot_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Bolt",
+      "displayName": "Providence 9 Bolt",
+      "icon": "assets/item/providence/providence_bolt_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Small Dust",
+      "displayName": "Providence 9 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Tiny Dust",
+      "displayName": "Providence 9 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Foil",
+      "displayName": "Providence 9 Foil",
+      "icon": "assets/item/providence/providence_foil_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Gear",
+      "displayName": "Providence 9 Gear",
+      "icon": "assets/item/providence/providence_gear_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Small Gear",
+      "displayName": "Providence 9 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Lens",
+      "displayName": "Providence 9 Lens",
+      "icon": "assets/item/providence/providence_lens_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Nugget",
+      "displayName": "Providence 9 Nugget",
+      "icon": "assets/item/providence/providence_nugget_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Plate",
+      "displayName": "Providence 9 Plate",
+      "icon": "assets/item/providence/providence_plate_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Dense Plate",
+      "displayName": "Providence 9 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Double Plate",
+      "displayName": "Providence 9 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Ring",
+      "displayName": "Providence 9 Ring",
+      "icon": "assets/item/providence/providence_ring_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Rod",
+      "displayName": "Providence 9 Rod",
+      "icon": "assets/item/providence/providence_rod_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Long Rod",
+      "displayName": "Providence 9 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Rotor",
+      "displayName": "Providence 9 Rotor",
+      "icon": "assets/item/providence/providence_rotor_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Round",
+      "displayName": "Providence 9 Round",
+      "icon": "assets/item/providence/providence_round_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Screw",
+      "displayName": "Providence 9 Screw",
+      "icon": "assets/item/providence/providence_screw_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Small Parts",
+      "displayName": "Providence 9 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Spring",
+      "displayName": "Providence 9 Spring",
+      "icon": "assets/item/providence/providence_spring_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Small Spring",
+      "displayName": "Providence 9 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 9 Fine Wire",
+      "displayName": "Providence 9 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_9.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Ingot",
+      "displayName": "Providence 10 Ingot",
+      "icon": "assets/item/providence/providence_ingot_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Bolt",
+      "displayName": "Providence 10 Bolt",
+      "icon": "assets/item/providence/providence_bolt_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Small Dust",
+      "displayName": "Providence 10 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Tiny Dust",
+      "displayName": "Providence 10 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Foil",
+      "displayName": "Providence 10 Foil",
+      "icon": "assets/item/providence/providence_foil_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Gear",
+      "displayName": "Providence 10 Gear",
+      "icon": "assets/item/providence/providence_gear_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Small Gear",
+      "displayName": "Providence 10 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Lens",
+      "displayName": "Providence 10 Lens",
+      "icon": "assets/item/providence/providence_lens_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Nugget",
+      "displayName": "Providence 10 Nugget",
+      "icon": "assets/item/providence/providence_nugget_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Plate",
+      "displayName": "Providence 10 Plate",
+      "icon": "assets/item/providence/providence_plate_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Dense Plate",
+      "displayName": "Providence 10 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Double Plate",
+      "displayName": "Providence 10 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Ring",
+      "displayName": "Providence 10 Ring",
+      "icon": "assets/item/providence/providence_ring_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Rod",
+      "displayName": "Providence 10 Rod",
+      "icon": "assets/item/providence/providence_rod_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Long Rod",
+      "displayName": "Providence 10 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Rotor",
+      "displayName": "Providence 10 Rotor",
+      "icon": "assets/item/providence/providence_rotor_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Round",
+      "displayName": "Providence 10 Round",
+      "icon": "assets/item/providence/providence_round_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Screw",
+      "displayName": "Providence 10 Screw",
+      "icon": "assets/item/providence/providence_screw_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Small Parts",
+      "displayName": "Providence 10 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Spring",
+      "displayName": "Providence 10 Spring",
+      "icon": "assets/item/providence/providence_spring_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Small Spring",
+      "displayName": "Providence 10 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 10 Fine Wire",
+      "displayName": "Providence 10 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_10.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Ingot",
+      "displayName": "Providence 11 Ingot",
+      "icon": "assets/item/providence/providence_ingot_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Bolt",
+      "displayName": "Providence 11 Bolt",
+      "icon": "assets/item/providence/providence_bolt_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Small Dust",
+      "displayName": "Providence 11 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Tiny Dust",
+      "displayName": "Providence 11 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Foil",
+      "displayName": "Providence 11 Foil",
+      "icon": "assets/item/providence/providence_foil_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Gear",
+      "displayName": "Providence 11 Gear",
+      "icon": "assets/item/providence/providence_gear_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Small Gear",
+      "displayName": "Providence 11 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Lens",
+      "displayName": "Providence 11 Lens",
+      "icon": "assets/item/providence/providence_lens_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Nugget",
+      "displayName": "Providence 11 Nugget",
+      "icon": "assets/item/providence/providence_nugget_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Plate",
+      "displayName": "Providence 11 Plate",
+      "icon": "assets/item/providence/providence_plate_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Dense Plate",
+      "displayName": "Providence 11 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Double Plate",
+      "displayName": "Providence 11 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Ring",
+      "displayName": "Providence 11 Ring",
+      "icon": "assets/item/providence/providence_ring_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Rod",
+      "displayName": "Providence 11 Rod",
+      "icon": "assets/item/providence/providence_rod_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Long Rod",
+      "displayName": "Providence 11 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Rotor",
+      "displayName": "Providence 11 Rotor",
+      "icon": "assets/item/providence/providence_rotor_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Round",
+      "displayName": "Providence 11 Round",
+      "icon": "assets/item/providence/providence_round_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Screw",
+      "displayName": "Providence 11 Screw",
+      "icon": "assets/item/providence/providence_screw_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Small Parts",
+      "displayName": "Providence 11 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Spring",
+      "displayName": "Providence 11 Spring",
+      "icon": "assets/item/providence/providence_spring_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Small Spring",
+      "displayName": "Providence 11 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 11 Fine Wire",
+      "displayName": "Providence 11 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_11.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Ingot",
+      "displayName": "Providence 12 Ingot",
+      "icon": "assets/item/providence/providence_ingot_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Bolt",
+      "displayName": "Providence 12 Bolt",
+      "icon": "assets/item/providence/providence_bolt_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Small Dust",
+      "displayName": "Providence 12 Small Dust",
+      "icon": "assets/item/providence/providence_dust_small_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Tiny Dust",
+      "displayName": "Providence 12 Tiny Dust",
+      "icon": "assets/item/providence/providence_dust_tiny_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Foil",
+      "displayName": "Providence 12 Foil",
+      "icon": "assets/item/providence/providence_foil_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Gear",
+      "displayName": "Providence 12 Gear",
+      "icon": "assets/item/providence/providence_gear_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Small Gear",
+      "displayName": "Providence 12 Small Gear",
+      "icon": "assets/item/providence/providence_gear_small_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Lens",
+      "displayName": "Providence 12 Lens",
+      "icon": "assets/item/providence/providence_lens_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Nugget",
+      "displayName": "Providence 12 Nugget",
+      "icon": "assets/item/providence/providence_nugget_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Plate",
+      "displayName": "Providence 12 Plate",
+      "icon": "assets/item/providence/providence_plate_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Dense Plate",
+      "displayName": "Providence 12 Dense Plate",
+      "icon": "assets/item/providence/providence_plate_dense_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Double Plate",
+      "displayName": "Providence 12 Double Plate",
+      "icon": "assets/item/providence/providence_plate_double_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Ring",
+      "displayName": "Providence 12 Ring",
+      "icon": "assets/item/providence/providence_ring_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Rod",
+      "displayName": "Providence 12 Rod",
+      "icon": "assets/item/providence/providence_rod_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Long Rod",
+      "displayName": "Providence 12 Long Rod",
+      "icon": "assets/item/providence/providence_rod_long_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Rotor",
+      "displayName": "Providence 12 Rotor",
+      "icon": "assets/item/providence/providence_rotor_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Round",
+      "displayName": "Providence 12 Round",
+      "icon": "assets/item/providence/providence_round_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Screw",
+      "displayName": "Providence 12 Screw",
+      "icon": "assets/item/providence/providence_screw_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Small Parts",
+      "displayName": "Providence 12 Small Parts",
+      "icon": "assets/item/providence/providence_small_parts_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Spring",
+      "displayName": "Providence 12 Spring",
+      "icon": "assets/item/providence/providence_spring_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Small Spring",
+      "displayName": "Providence 12 Small Spring",
+      "icon": "assets/item/providence/providence_spring_small_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 12 Fine Wire",
+      "displayName": "Providence 12 Fine Wire",
+      "icon": "assets/item/providence/providence_wire_fine_12.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "Providence 1 Block",
+      "displayName": "Providence 1 Block",
+      "icon": "assets/block/providence/providence_block_1.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 1 Block"
+    },
+    {
+      "name": "Providence 2 Block",
+      "displayName": "Providence 2 Block",
+      "icon": "assets/block/providence/providence_block_2.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 2 Block"
+    },
+    {
+      "name": "Providence 3 Block",
+      "displayName": "Providence 3 Block",
+      "icon": "assets/block/providence/providence_block_3.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 3 Block"
+    },
+    {
+      "name": "Providence 4 Block",
+      "displayName": "Providence 4 Block",
+      "icon": "assets/block/providence/providence_block_4.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 4 Block"
+    },
+    {
+      "name": "Providence 5 Block",
+      "displayName": "Providence 5 Block",
+      "icon": "assets/block/providence/providence_block_5.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 5 Block"
+    },
+    {
+      "name": "Providence 6 Block",
+      "displayName": "Providence 6 Block",
+      "icon": "assets/block/providence/providence_block_6.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 6 Block"
+    },
+    {
+      "name": "Providence 7 Block",
+      "displayName": "Providence 7 Block",
+      "icon": "assets/block/providence/providence_block_7.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 7 Block"
+    },
+    {
+      "name": "Providence 8 Block",
+      "displayName": "Providence 8 Block",
+      "icon": "assets/block/providence/providence_block_8.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 8 Block"
+    },
+    {
+      "name": "Providence 9 Block",
+      "displayName": "Providence 9 Block",
+      "icon": "assets/block/providence/providence_block_9.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 9 Block"
+    },
+    {
+      "name": "Providence 10 Block",
+      "displayName": "Providence 10 Block",
+      "icon": "assets/block/providence/providence_block_10.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 10 Block"
+    },
+    {
+      "name": "Providence 11 Block",
+      "displayName": "Providence 11 Block",
+      "icon": "assets/block/providence/providence_block_11.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 11 Block"
+    },
+    {
+      "name": "Providence 12 Block",
+      "displayName": "Providence 12 Block",
+      "icon": "assets/block/providence/providence_block_12.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Providence 12 Block"
+    }
+  ]
+}

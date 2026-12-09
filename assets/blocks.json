@@ -1399,6 +1399,78 @@
       "tex": "assets/block/ores/redstone_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Providence 1 Block",
+      "tex": "assets/block/providence/providence_block_1.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 2 Block",
+      "tex": "assets/block/providence/providence_block_2.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 3 Block",
+      "tex": "assets/block/providence/providence_block_3.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 4 Block",
+      "tex": "assets/block/providence/providence_block_4.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 5 Block",
+      "tex": "assets/block/providence/providence_block_5.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 6 Block",
+      "tex": "assets/block/providence/providence_block_6.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 7 Block",
+      "tex": "assets/block/providence/providence_block_7.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 8 Block",
+      "tex": "assets/block/providence/providence_block_8.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 9 Block",
+      "tex": "assets/block/providence/providence_block_9.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 10 Block",
+      "tex": "assets/block/providence/providence_block_10.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 11 Block",
+      "tex": "assets/block/providence/providence_block_11.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 12 Block",
+      "tex": "assets/block/providence/providence_block_12.png",
+      "solid": true,
+      "hardness": 3.0
     }
   ]
 }
