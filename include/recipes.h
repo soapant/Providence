@@ -169,6 +169,9 @@ const Recipe *Recipes_MatchShapeless(const char *machine,
 const Recipe *Recipes_Match(const char *machine, const ItemStack *inputs,
                             int inputCount);
 void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount);
+void Recipes_ConsumeProvidence(const Recipe *recipe, ItemStack *inputs,
+                               int inputCount, uint32_t multMilli,
+                               int32_t *carry);
 const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,
                                  int slotCount);
 const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,

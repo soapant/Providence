@@ -901,7 +901,21 @@ static void ConsumeOne(ItemStack *s, uint64_t amount) {
     s->count -= amount;
 }
 
-void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
+static uint64_t ConsumeScaleAmount(uint64_t base, uint32_t multMilli,
+                                   int32_t *carry) {
+  if (multMilli == 1000u)
+    return base;
+  if (base > UINT64_MAX / multMilli)
+    return base;
+  uint64_t total = base * multMilli + (carry != NULL ? (uint64_t)*carry : 0u);
+  if (carry != NULL)
+    *carry = (int32_t)(total % 1000u);
+  return total / 1000u;
+}
+
+static void RecipesConsumeScaled(const Recipe *recipe, ItemStack *inputs,
+                                 int inputCount, uint32_t multMilli,
+                                 int32_t *carry) {
   if (recipe == NULL || inputs == NULL)
     return;
 
@@ -941,7 +955,8 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
         if (req->amount > 0 && req->kind != INGREDIENT_FLUID &&
             gi < inputCount && inputs[gi].count > 0 &&
             Ingredient_MatchesItem(req, inputs[gi].id))
-          ConsumeOne(&inputs[gi], req->amount);
+          ConsumeOne(&inputs[gi],
+                     ConsumeScaleAmount(req->amount, multMilli, carry));
       }
     return;
   }
@@ -950,7 +965,7 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
     const Ingredient *ing = &recipe->inputs[j];
     if (ing->amount == 0 || ing->kind == INGREDIENT_FLUID)
       continue;
-    uint64_t need = ing->amount;
+    uint64_t need = ConsumeScaleAmount(ing->amount, multMilli, carry);
     for (int g = 0; g < inputCount && need > 0; g++) {
       if (inputs[g].count == 0 || !Ingredient_MatchesItem(ing, inputs[g].id))
         continue;
@@ -959,6 +974,16 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
       need -= take;
     }
   }
+}
+
+void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
+  RecipesConsumeScaled(recipe, inputs, inputCount, 1000u, NULL);
+}
+
+void Recipes_ConsumeProvidence(const Recipe *recipe, ItemStack *inputs,
+                               int inputCount, uint32_t multMilli,
+                               int32_t *carry) {
+  RecipesConsumeScaled(recipe, inputs, inputCount, multMilli, carry);
 }
 
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots,

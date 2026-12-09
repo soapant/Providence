@@ -9,6 +9,7 @@
 #include "fluids.h"
 #include "capability.h"
 #include "multiblock.h"
+#include "providence.h"
 #include "world_internal.h"
 #include "gui.h"
 #include "game.h"
@@ -129,9 +130,11 @@ static void InitGame(void) {
   SetTraceLogLevel(LOG_NONE);
   Block_LoadManifest("assets/blocks.json");
   VoltageTier_LoadData("core/voltage_data.csv");
+  Providence_LoadData("core/providence_data.csv");
   Buses_Init();
   Block_InitRegistry();
   Item_LoadManifest("assets/items.json");
+  Item_LoadManifest("assets/providence.json");
   Item_InitRegistry();
   Recipes_Init();
   Fluid_InitRegistry();
@@ -574,6 +577,37 @@ int main(void) {
   }
   assert(megaSmelted);
   assert(Multiblock_IsFormed(&w, 20, -20, 20));
+
+  BlockId provHatch = Block_FromName("Providence 3 Hatch");
+  ItemId provCore = Item_FromName("Providence 3 Core");
+  assert(provHatch != BLOCK_AIR && provCore != ITEM_NONE);
+  World_SetBlock(&w, 20, -20, 21, provHatch);
+  World_EnsureBlockRuntimeState(&w, 20, -20, 21, provHatch);
+  ItemCapability provCap = {0};
+  assert(World_GetItemCapability(&w, 20, -20, 21, &provCap));
+  assert(ItemCap_Set(&provCap, 0, (ItemStack){provCore, 1, 0, 0}));
+  for (int i = 0; i < 4; i++)
+    World_Tick(&w);
+  assert(Multiblock_IsFormed(&w, 20, -20, 20));
+  BlockState *ctrlState = World_GetBlockState(&w, 20, -20, 20);
+  assert(ctrlState != NULL);
+  assert(BlockState_GetInt(ctrlState, BLOCK_MB_PROVIDENCE_KEY, 0) == 3);
+  const ProvidenceTier *prov3 = Providence_Get(3);
+  assert(prov3 != NULL);
+  uint64_t expectGlass =
+      1 + (uint64_t)prov3->outputMult / PROVIDENCE_MULT_SCALE;
+  assert(ItemCap_Set(&megaIn, 0, (ItemStack){Item_FromName("Sand"), 1, 0, 0}));
+  assert(ItemCap_Set(&megaIn, 1, (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
+  bool provSmelted = false;
+  for (int i = 0; i < 800 && !provSmelted; i++) {
+    World_Tick(&w);
+    ItemStack out = {0};
+    if (World_BlockStateGetSlot(&w, 21, -20, 20, 0, &out) &&
+        out.id == Item_FromName("Glass") && out.count == expectGlass)
+      provSmelted = true;
+  }
+  assert(provSmelted);
+
   game->guiOpen = false;
   assert(Block_Interact(&w, 21, -20, 20, game));
   assert(game->guiOpen);

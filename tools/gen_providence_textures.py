@@ -243,6 +243,7 @@ def main():
                 "icon": rel(out_path, root),
                 "maxStack": 64,
                 "type": "material",
+                "tier": level,
                 "tags": "providence_core",
             })
 

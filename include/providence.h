@@ -1,0 +1,17 @@
+#pragma once
+#include <stdbool.h>
+#include <stdint.h>
+
+#define PROVIDENCE_MULT_SCALE 1000u
+#define PROVIDENCE_MAX_TIERS 64
+
+typedef struct ProvidenceTier {
+  int tier;
+  uint32_t euMult;
+  uint32_t inputMult;
+  uint32_t outputMult;
+  uint32_t timeMult;
+} ProvidenceTier;
+
+bool Providence_LoadData(const char *csvPath);
+const ProvidenceTier *Providence_Get(int tier);

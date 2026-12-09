@@ -1854,6 +1854,7 @@
       "icon": "assets/item/providence/providence_core_1.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 1,
       "tags": "providence_core"
     },
     {
@@ -1862,6 +1863,7 @@
       "icon": "assets/item/providence/providence_core_2.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 2,
       "tags": "providence_core"
     },
     {
@@ -1870,6 +1872,7 @@
       "icon": "assets/item/providence/providence_core_3.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 3,
       "tags": "providence_core"
     },
     {
@@ -1878,6 +1881,7 @@
       "icon": "assets/item/providence/providence_core_4.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 4,
       "tags": "providence_core"
     },
     {
@@ -1886,6 +1890,7 @@
       "icon": "assets/item/providence/providence_core_5.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 5,
       "tags": "providence_core"
     },
     {
@@ -1894,6 +1899,7 @@
       "icon": "assets/item/providence/providence_core_6.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 6,
       "tags": "providence_core"
     },
     {
@@ -1902,6 +1908,7 @@
       "icon": "assets/item/providence/providence_core_7.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 7,
       "tags": "providence_core"
     },
     {
@@ -1910,6 +1917,7 @@
       "icon": "assets/item/providence/providence_core_8.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 8,
       "tags": "providence_core"
     },
     {
@@ -1918,6 +1926,7 @@
       "icon": "assets/item/providence/providence_core_9.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 9,
       "tags": "providence_core"
     },
     {
@@ -1926,6 +1935,7 @@
       "icon": "assets/item/providence/providence_core_10.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 10,
       "tags": "providence_core"
     },
     {
@@ -1934,6 +1944,7 @@
       "icon": "assets/item/providence/providence_core_11.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 11,
       "tags": "providence_core"
     },
     {
@@ -1942,6 +1953,7 @@
       "icon": "assets/item/providence/providence_core_12.png",
       "maxStack": 64,
       "type": "material",
+      "tier": 12,
       "tags": "providence_core"
     },
     {

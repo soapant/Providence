@@ -1,4 +1,5 @@
 #include "world_internal.h"
+#include "providence.h"
 
 int MachineCtx_GetProgress(MachineContext *ctx) {
   return (ctx && ctx->state) ? ctx->state->progress : 0;
@@ -158,10 +159,38 @@ static bool Machine_RollChance(MachineContext *ctx, uint8_t chance) {
   return (Machine_RngNext(ctx) % 100u) < (uint32_t)chance;
 }
 
+static uint64_t Machine_ScaleAmount(uint64_t base, uint32_t multMilli,
+                                    int32_t carryIn, int32_t *carryOut) {
+  if (multMilli == PROVIDENCE_MULT_SCALE) {
+    if (carryOut != NULL)
+      *carryOut = carryIn;
+    return base;
+  }
+  if (base > (UINT64_MAX - (uint64_t)carryIn) / multMilli)
+    return base;
+  uint64_t total = base * multMilli + (uint64_t)carryIn;
+  if (carryOut != NULL)
+    *carryOut = (int32_t)(total % PROVIDENCE_MULT_SCALE);
+  return total / PROVIDENCE_MULT_SCALE;
+}
+
+static uint32_t Machine_ProvidenceTime(MachineContext *ctx, uint32_t time) {
+  const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
+  if (prov == NULL || prov->timeMult == PROVIDENCE_MULT_SCALE)
+    return time;
+  uint64_t scaled = Machine_ScaleAmount(time, prov->timeMult, 0, NULL);
+  if (scaled == 0)
+    scaled = 1;
+  if (scaled > UINT32_MAX)
+    scaled = UINT32_MAX;
+  return (uint32_t)scaled;
+}
+
 static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
                                const int *outputSlots, int outN,
                                const int *outTanks, int outTankN,
-                               bool chanced, bool commit) {
+                               bool chanced, bool commit, uint32_t outMult,
+                               int32_t carryIn, int32_t *carryOut) {
   ItemStack itemTmp[outN > 0 ? outN : 1];
   BlockFluidTank fluidTmp[outTankN > 0 ? outTankN : 1];
   for (int i = 0; i < outN; i++) {
@@ -182,6 +211,11 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
       continue;
     if (isChanced && !Machine_RollChance(ctx, r->outputChance[o]))
       continue;
+    uint64_t amount = Machine_ScaleAmount(
+        ing->amount, outMult, carryIn,
+        isChanced || carryOut == NULL ? NULL : carryOut);
+    if (amount == 0)
+      continue;
     bool placed = false;
     if (ing->kind == INGREDIENT_FLUID) {
       for (int t = 0; t < outTankN && !placed; t++) {
@@ -190,14 +224,14 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
           continue;
         uint64_t space =
             tank->capacity > tank->amount ? tank->capacity - tank->amount : 0;
-        if (space < ing->amount)
+        if (space < amount)
           continue;
         tank->id = ing->fluid;
-        tank->amount += (uint32_t)ing->amount;
+        tank->amount += (uint32_t)amount;
         placed = true;
       }
     } else {
-      ItemStack out = {ing->item, ing->amount, 0, 0};
+      ItemStack out = {ing->item, amount, 0, 0};
       for (int i = 0; i < outN && !placed; i++) {
         if (ItemStack_CanMerge(&itemTmp[i], out.id, out.count)) {
           ItemStack_Merge(&itemTmp[i], out.id, out.count);
@@ -218,22 +252,40 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
   return true;
 }
 
+#define MACHINE_PROV_IN_CARRY_KEY "__provInCarry"
+#define MACHINE_PROV_OUT_CARRY_KEY "__provOutCarry"
+
+static int32_t Machine_LoadCarry(MachineContext *ctx, const char *key) {
+  int32_t carry = BlockState_GetInt(ctx->state, key, 0);
+  return (carry < 0 || carry >= (int32_t)PROVIDENCE_MULT_SCALE) ? 0 : carry;
+}
+
 static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
                                  const int *inputSlots, int inN,
                                  const int *outputSlots, int outN,
                                  const int *inTanks, int inTankN,
                                  const int *outTanks, int outTankN,
                                  ItemStack *fuel, const char *fuelTag) {
-  if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false,
-                          false))
-    return false;
-  Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false, true);
-  Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, true, true);
+  const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
+  uint32_t inMult = prov ? prov->inputMult : PROVIDENCE_MULT_SCALE;
+  uint32_t outMult = prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
 
+  int32_t outCarry = Machine_LoadCarry(ctx, MACHINE_PROV_OUT_CARRY_KEY);
+  if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false,
+                          false, outMult, outCarry, NULL))
+    return false;
+  int32_t newOutCarry = outCarry;
+  Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false, true,
+                     outMult, outCarry, &newOutCarry);
+  Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, true, true,
+                     outMult, outCarry, NULL);
+  BlockState_SetInt(ctx->state, MACHINE_PROV_OUT_CARRY_KEY, newOutCarry);
+
+  int32_t inCarry = Machine_LoadCarry(ctx, MACHINE_PROV_IN_CARRY_KEY);
   ItemStack items[inN > 0 ? inN : 1];
   for (int i = 0; i < inN; i++)
     items[i] = *MachineCtx_Slot(ctx, inputSlots[i]);
-  Recipes_Consume(r, items, inN);
+  Recipes_ConsumeProvidence(r, items, inN, inMult, &inCarry);
   for (int i = 0; i < inN; i++)
     *MachineCtx_Slot(ctx, inputSlots[i]) = items[i];
 
@@ -241,7 +293,7 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
     const Ingredient *ing = &r->inputs[j];
     if (ing->kind != INGREDIENT_FLUID || ing->amount == 0)
       continue;
-    uint64_t need = ing->amount;
+    uint64_t need = Machine_ScaleAmount(ing->amount, inMult, inCarry, &inCarry);
     for (int t = 0; t < inTankN && need > 0; t++) {
       BlockFluidTank *tank = &ctx->state->fluids[inTanks[t]];
       if (tank->id != ing->fluid || tank->amount == 0)
@@ -253,6 +305,8 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
       need -= take;
     }
   }
+
+  BlockState_SetInt(ctx->state, MACHINE_PROV_IN_CARRY_KEY, inCarry);
 
   if (fuel && fuelTag != NULL) {
     if (--fuel->count == 0)
@@ -319,9 +373,15 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
       ctx->state->progress = 0;
     return false;
   }
-  if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false,
-                          false))
-    return false;
+  {
+    const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
+    uint32_t outMult =
+        prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
+    int32_t outCarry = Machine_LoadCarry(ctx, MACHINE_PROV_OUT_CARRY_KEY);
+    if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN,
+                            false, false, outMult, outCarry, NULL))
+      return false;
+  }
 
   ItemStack *fuel = NULL;
   if (fuelSlot >= 0) {
@@ -341,6 +401,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     uint32_t fullTime = r->time > 0 ? r->time : defaultTime;
     if (fullTime == 0)
       fullTime = 1;
+    fullTime = Machine_ProvidenceTime(ctx, fullTime);
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime)
       return Machine_FinishRecipe(ctx, r, inputSlots, inN, outputSlots, outN,
@@ -357,9 +418,17 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
                                            (VoltageTier)r->minTier);
     uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
-    uint32_t fullTime = VoltageTier_OcMinTicks(baseTime, steps);
+    uint32_t fullTime =
+        Machine_ProvidenceTime(ctx, VoltageTier_OcMinTicks(baseTime, steps));
     if (euPerTick64 == 0)
       euPerTick64 = r->euPerTick;
+    {
+      const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
+      if (prov != NULL && prov->euMult != PROVIDENCE_MULT_SCALE) {
+        uint64_t scaled = Machine_ScaleAmount(euPerTick64, prov->euMult, 0, NULL);
+        euPerTick64 = scaled > 0 ? scaled : 1;
+      }
+    }
     if (euPerTick64 > UINT32_MAX)
       euPerTick64 = UINT32_MAX;
     uint64_t euPerTick = euPerTick64;
