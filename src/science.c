@@ -35,7 +35,7 @@ static void TierLowerName(const char *in, char *out, size_t cap) {
 }
 
 void Science_Init(void) {
-  for (int t = 0; t < VOLT_COUNT; t++) {
+  for (int t = VOLT_LV; t < VOLT_COUNT; t++) {
     const char *tierName = VoltageTier_Name((VoltageTier)t);
     if (tierName == NULL)
       continue;

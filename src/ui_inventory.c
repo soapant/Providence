@@ -167,8 +167,12 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
     Item *it = Item_Get((ItemId)i);
     if (it->type == ITEM_TYPE_NONE || it->name == NULL || it->name[0] == 0)
       continue;
-    if (it->tier > techTier)
-      continue;
+    if (it->tier > techTier) {
+      bool nextScience = it->tier == (uint8_t)(techTier + 1) &&
+                         Item_HasTag((ItemId)i, "science");
+      if (!nextScience)
+        continue;
+    }
     if (needle[0]) {
       char hay[64];
       int hl = 0;
