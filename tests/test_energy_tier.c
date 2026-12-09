@@ -35,6 +35,12 @@ int main(void) {
   assert(VoltageTier_OcMinTicks(1, 10) == 1);
   assert(VoltageTier_OcMinTicks(3, 2) == 1);
 
+  assert(VoltageTier_FromVoltage(2) == VOLT_ULV);
+  assert(VoltageTier_FromVoltage(128) == VOLT_HV);
+  assert(VoltageTier_FromVoltage(2147483648ull) == VOLT_MAX);
+  assert(VoltageTier_FromVoltage(100) == VOLT_COUNT);
+  assert(VoltageTier_FromVoltage(0) == VOLT_COUNT);
+
   const VoltageTierDef *d = VoltageTier_Find("LuV");
   assert(d && d->tier == VOLT_LUV);
   assert(VoltageTier_Find("luv") && VoltageTier_Find("luv")->tier == VOLT_LUV);
