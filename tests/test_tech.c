@@ -1,0 +1,93 @@
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "world.h"
+#include "items.h"
+#include "block.h"
+#include "recipes.h"
+#include "energy_tier.h"
+#include "tech.h"
+#include "game.h"
+
+static void InitGame(void) {
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "t");
+  SetTraceLogLevel(LOG_NONE);
+  Block_LoadManifest("assets/blocks.json");
+  VoltageTier_LoadData("core/voltage_data.csv");
+  Block_InitRegistry();
+  Item_LoadManifest("assets/items.json");
+  Item_LoadManifest("assets/sciences.json");
+  Item_InitRegistry();
+  Recipes_Init();
+  Fluid_InitRegistry();
+  Fluid_LoadManifest("assets/fluids.json");
+}
+
+int main(void) {
+  InitGame();
+  Tech_Init();
+
+  ItemId lvScience = Item_FromName("LV Science");
+  assert(lvScience != ITEM_NONE);
+  assert(Item_Get(lvScience)->tier == VOLT_LV);
+  assert(Item_Get(lvScience)->onUse != NULL);
+
+  BlockId ivHull = Block_FromName("IV Machine Hull");
+  assert(ivHull != BLOCK_AIR);
+  assert(Block_GetType(ivHull)->minTier == VOLT_IV);
+
+  ItemDef widgetDef = {0};
+  widgetDef.name = "Tech Test Widget";
+  widgetDef.displayName = "Tech Test Widget";
+  widgetDef.icon = "assets/item/sciences/lv_science.png";
+  widgetDef.maxStack = 64;
+  widgetDef.type = ITEM_TYPE_MATERIAL;
+  Item_Register(widgetDef);
+  Item_InitRegistry();
+  ItemId widget = Item_FromName("Tech Test Widget");
+  assert(widget != ITEM_NONE);
+
+  Recipe r = {0};
+  strcpy(r.machine, "crafting_table");
+  r.inputCount = 1;
+  r.inputs = calloc(1, sizeof(Ingredient));
+  r.inputs[0] =
+      (Ingredient){.kind = INGREDIENT_ITEM, .item = lvScience, .amount = 1};
+  r.outputCount = 1;
+  r.outputs = calloc(1, sizeof(Ingredient));
+  r.outputs[0] =
+      (Ingredient){.kind = INGREDIENT_ITEM, .item = widget, .amount = 1};
+  r.outputChance = calloc(1, sizeof(uint8_t));
+  r.outputChance[0] = 100;
+  Recipes_Register(r);
+
+  Tech_Init();
+  assert(Item_Get(widget)->tier == VOLT_LV);
+
+  World w;
+  World_Init(&w, 1);
+  assert(World_GetTechTier(&w) == VOLT_ULV);
+  assert(!World_TechUnlocked(&w, VOLT_LV));
+
+  BlockState st = {0};
+  MachineContext ctx = {0};
+  ctx.world = &w;
+  ctx.state = &st;
+  ctx.def = Machine_Find("crafting_table");
+  assert(ctx.def != NULL);
+  ItemStack inputs[1] = {{lvScience, 1, 0, 0}};
+  assert(Machine_FindRecipe(&ctx, inputs, 1, RECIPE_ENERGY_NONE) == NULL);
+
+  assert(World_RaiseTechTier(&w, VOLT_LV));
+  assert(World_TechUnlocked(&w, VOLT_LV));
+  assert(Machine_FindRecipe(&ctx, inputs, 1, RECIPE_ENERGY_NONE) != NULL);
+  assert(!World_RaiseTechTier(&w, VOLT_LV));
+
+  World_Unload(&w);
+  CloseWindow();
+  printf("ok\n");
+  return 0;
+}

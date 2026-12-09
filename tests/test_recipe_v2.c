@@ -8,6 +8,7 @@
 #include "block.h"
 #include "fluids.h"
 #include "world.h"
+#include "world_internal.h"
 
 static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -103,7 +104,7 @@ int main(void) {
   BlockState st = {0};
   assert(BlockState_EnsureSlots(&st, 2));
   st.slots[0] = (ItemStack){log, 2, 0, 0};
-  st.fluidCount = 2;
+  assert(BlockStateEnsureFluids(&st, 2));
   st.fluids[0] = (BlockFluidTank){.id = water, .amount = 500, .capacity = 1000};
   st.fluids[1] = (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};
 
@@ -142,6 +143,7 @@ int main(void) {
   remove(indexPath);
 
   free(st.slots);
+  free(st.fluids);
   remove(path);
   CloseWindow();
   Recipes_Shutdown();

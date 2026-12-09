@@ -873,799 +873,932 @@
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_aluminum_bronze",
       "displayName": "Molten Aluminum Bronze",
       "texture": "assets/fluid/molten_aluminum_bronze.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_americium",
       "displayName": "Molten Americium",
       "texture": "assets/fluid/molten_americium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UV"
     },
     {
       "name": "molten_annealed_copper",
       "displayName": "Molten Annealed Copper",
       "texture": "assets/fluid/molten_annealed_copper.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_antimony",
       "displayName": "Molten Antimony",
       "texture": "assets/fluid/molten_antimony.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ULV"
     },
     {
       "name": "molten_astatine",
       "displayName": "Molten Astatine",
       "texture": "assets/fluid/molten_astatine.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MAX"
     },
     {
       "name": "molten_awakened_draconium",
       "displayName": "Molten Awakened Draconium",
       "texture": "assets/fluid/molten_awakened_draconium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MAX"
     },
     {
       "name": "molten_barium",
       "displayName": "Molten Barium",
       "texture": "assets/fluid/molten_barium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_beryllium",
       "displayName": "Molten Beryllium",
       "texture": "assets/fluid/molten_beryllium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_beryllium_copper",
       "displayName": "Molten Beryllium Copper",
       "texture": "assets/fluid/molten_beryllium_copper.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_bismuth",
       "displayName": "Molten Bismuth",
       "texture": "assets/fluid/molten_bismuth.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_blaze_alloy",
       "displayName": "Molten Blaze Alloy",
       "texture": "assets/fluid/molten_blaze_alloy.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UEV"
     },
     {
       "name": "molten_bohrium",
       "displayName": "Molten Bohrium",
       "texture": "assets/fluid/molten_bohrium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UIV"
     },
     {
       "name": "molten_boron",
       "displayName": "Molten Boron",
       "texture": "assets/fluid/molten_boron.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_brass",
       "displayName": "Molten Brass",
       "texture": "assets/fluid/molten_brass.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_bronze",
       "displayName": "Molten Bronze",
       "texture": "assets/fluid/molten_bronze.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_calcium",
       "displayName": "Molten Calcium",
       "texture": "assets/fluid/molten_calcium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_carbon",
       "displayName": "Molten Carbon",
       "texture": "assets/fluid/molten_carbon.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_cast_iron",
       "displayName": "Molten Cast Iron",
       "texture": "assets/fluid/molten_cast_iron.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_cerium",
       "displayName": "Molten Cerium",
       "texture": "assets/fluid/molten_cerium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_cesium",
       "displayName": "Molten Cesium",
       "texture": "assets/fluid/molten_cesium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_chromium",
       "displayName": "Molten Chromium",
       "texture": "assets/fluid/molten_chromium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_cobalt",
       "displayName": "Molten Cobalt",
       "texture": "assets/fluid/molten_cobalt.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_constantan",
       "displayName": "Molten Constantan",
       "texture": "assets/fluid/molten_constantan.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_copernicium",
       "displayName": "Molten Copernicium",
       "texture": "assets/fluid/molten_copernicium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UXV"
     },
     {
       "name": "molten_copper",
       "displayName": "Molten Copper",
       "texture": "assets/fluid/molten_copper.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_cupronickel",
       "displayName": "Molten Cupronickel",
       "texture": "assets/fluid/molten_cupronickel.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_dark_steel",
       "displayName": "Molten Dark Steel",
       "texture": "assets/fluid/molten_dark_steel.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_darmstadtium",
       "displayName": "Molten Darmstadtium",
       "texture": "assets/fluid/molten_darmstadtium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UXV"
     },
     {
       "name": "molten_draconium",
       "displayName": "Molten Draconium",
       "texture": "assets/fluid/molten_draconium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UMV"
     },
     {
       "name": "molten_dubnium",
       "displayName": "Molten Dubnium",
       "texture": "assets/fluid/molten_dubnium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UEV"
     },
     {
       "name": "molten_duralumin",
       "displayName": "Molten Duralumin",
       "texture": "assets/fluid/molten_duralumin.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_electrum",
       "displayName": "Molten Electrum",
       "texture": "assets/fluid/molten_electrum.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_electrum_flux",
       "displayName": "Molten Electrum Flux",
       "texture": "assets/fluid/molten_electrum_flux.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_enderium",
       "displayName": "Molten Enderium",
       "texture": "assets/fluid/molten_enderium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UEV"
     },
     {
       "name": "molten_gadolinium",
       "displayName": "Molten Gadolinium",
       "texture": "assets/fluid/molten_gadolinium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_galinstan",
       "displayName": "Molten Galinstan",
       "texture": "assets/fluid/molten_galinstan.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ULV"
     },
     {
       "name": "molten_gallium",
       "displayName": "Molten Gallium",
       "texture": "assets/fluid/molten_gallium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_gold",
       "displayName": "Molten Gold",
       "texture": "assets/fluid/molten_gold.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_hafnium",
       "displayName": "Molten Hafnium",
       "texture": "assets/fluid/molten_hafnium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LuV"
     },
     {
       "name": "molten_hassium",
       "displayName": "Molten Hassium",
       "texture": "assets/fluid/molten_hassium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UIV"
     },
     {
       "name": "molten_indium",
       "displayName": "Molten Indium",
       "texture": "assets/fluid/molten_indium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_invar",
       "displayName": "Molten Invar",
       "texture": "assets/fluid/molten_invar.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_iridium",
       "displayName": "Molten Iridium",
       "texture": "assets/fluid/molten_iridium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_kanthal",
       "displayName": "Molten Kanthal",
       "texture": "assets/fluid/molten_kanthal.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_lanthanum",
       "displayName": "Molten Lanthanum",
       "texture": "assets/fluid/molten_lanthanum.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_lawrencium",
       "displayName": "Molten Lawrencium",
       "texture": "assets/fluid/molten_lawrencium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "OpV"
     },
     {
       "name": "molten_lead",
       "displayName": "Molten Lead",
       "texture": "assets/fluid/molten_lead.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_lithium",
       "displayName": "Molten Lithium",
       "texture": "assets/fluid/molten_lithium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_livermorium",
       "displayName": "Molten Livermorium",
       "texture": "assets/fluid/molten_livermorium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "OpV"
     },
     {
       "name": "molten_lumium",
       "displayName": "Molten Lumium",
       "texture": "assets/fluid/molten_lumium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_magnalium",
       "displayName": "Molten Magnalium",
       "texture": "assets/fluid/molten_magnalium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_magnesium",
       "displayName": "Molten Magnesium",
       "texture": "assets/fluid/molten_magnesium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_manganese_bronze",
       "displayName": "Molten Manganese Bronze",
       "texture": "assets/fluid/molten_manganese_bronze.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_meitnerium",
       "displayName": "Molten Meitnerium",
       "texture": "assets/fluid/molten_meitnerium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UMV"
     },
     {
       "name": "molten_mithril",
       "displayName": "Molten Mithril",
       "texture": "assets/fluid/molten_mithril.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UXV"
     },
     {
       "name": "molten_molybdenum",
       "displayName": "Molten Molybdenum",
       "texture": "assets/fluid/molten_molybdenum.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LuV"
     },
     {
       "name": "molten_moscovium",
       "displayName": "Molten Moscovium",
       "texture": "assets/fluid/molten_moscovium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "OpV"
     },
     {
       "name": "molten_naquadah",
       "displayName": "Molten Naquadah",
       "texture": "assets/fluid/molten_naquadah.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UIV"
     },
     {
       "name": "molten_neodymium",
       "displayName": "Molten Neodymium",
       "texture": "assets/fluid/molten_neodymium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_neptunium",
       "displayName": "Molten Neptunium",
       "texture": "assets/fluid/molten_neptunium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UV"
     },
     {
       "name": "molten_nichrome",
       "displayName": "Molten Nichrome",
       "texture": "assets/fluid/molten_nichrome.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_nickel",
       "displayName": "Molten Nickel",
       "texture": "assets/fluid/molten_nickel.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_nihonium",
       "displayName": "Molten Nihonium",
       "texture": "assets/fluid/molten_nihonium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "OpV"
     },
     {
       "name": "molten_niobium",
       "displayName": "Molten Niobium",
       "texture": "assets/fluid/molten_niobium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LuV"
     },
     {
       "name": "molten_nobelium",
       "displayName": "Molten Nobelium",
       "texture": "assets/fluid/molten_nobelium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "OpV"
     },
     {
       "name": "molten_nordic_gold",
       "displayName": "Molten Nordic Gold",
       "texture": "assets/fluid/molten_nordic_gold.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_osmium",
       "displayName": "Molten Osmium",
       "texture": "assets/fluid/molten_osmium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_palladium",
       "displayName": "Molten Palladium",
       "texture": "assets/fluid/molten_palladium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_pewter",
       "displayName": "Molten Pewter",
       "texture": "assets/fluid/molten_pewter.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_phosphorus",
       "displayName": "Molten Phosphorus",
       "texture": "assets/fluid/molten_phosphorus.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_pig_iron",
       "displayName": "Molten Pig Iron",
       "texture": "assets/fluid/molten_pig_iron.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_platinum",
       "displayName": "Molten Platinum",
       "texture": "assets/fluid/molten_platinum.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_plutonium",
       "displayName": "Molten Plutonium",
       "texture": "assets/fluid/molten_plutonium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UV"
     },
     {
       "name": "molten_potassium",
       "displayName": "Molten Potassium",
       "texture": "assets/fluid/molten_potassium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_red_hot_iron",
       "displayName": "Molten Red Hot Iron",
       "texture": "assets/fluid/molten_red_hot_iron.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_rhodium",
       "displayName": "Molten Rhodium",
       "texture": "assets/fluid/molten_rhodium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_roentgenium",
       "displayName": "Molten Roentgenium",
       "texture": "assets/fluid/molten_roentgenium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UXV"
     },
     {
       "name": "molten_rose_gold",
       "displayName": "Molten Rose Gold",
       "texture": "assets/fluid/molten_rose_gold.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_rubidium",
       "displayName": "Molten Rubidium",
       "texture": "assets/fluid/molten_rubidium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_ruthenium",
       "displayName": "Molten Ruthenium",
       "texture": "assets/fluid/molten_ruthenium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_rutherfordium",
       "displayName": "Molten Rutherfordium",
       "texture": "assets/fluid/molten_rutherfordium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UEV"
     },
     {
       "name": "molten_samarium",
       "displayName": "Molten Samarium",
       "texture": "assets/fluid/molten_samarium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_signalum",
       "displayName": "Molten Signalum",
       "texture": "assets/fluid/molten_signalum.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_silicon",
       "displayName": "Molten Silicon",
       "texture": "assets/fluid/molten_silicon.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_silicon_bronze",
       "displayName": "Molten Silicon Bronze",
       "texture": "assets/fluid/molten_silicon_bronze.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_silver",
       "displayName": "Molten Silver",
       "texture": "assets/fluid/molten_silver.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_sodium",
       "displayName": "Molten Sodium",
       "texture": "assets/fluid/molten_sodium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_solder",
       "displayName": "Molten Solder",
       "texture": "assets/fluid/molten_solder.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ULV"
     },
     {
       "name": "molten_stainless_steel",
       "displayName": "Molten Stainless Steel",
       "texture": "assets/fluid/molten_stainless_steel.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_steel",
       "displayName": "Molten Steel",
       "texture": "assets/fluid/molten_steel.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_strontium",
       "displayName": "Molten Strontium",
       "texture": "assets/fluid/molten_strontium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_sulfur",
       "displayName": "Molten Sulfur",
       "texture": "assets/fluid/molten_sulfur.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_superheated_steel",
       "displayName": "Molten Superheated Steel",
       "texture": "assets/fluid/molten_superheated_steel.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_tantalum",
       "displayName": "Molten Tantalum",
       "texture": "assets/fluid/molten_tantalum.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LuV"
     },
     {
       "name": "molten_tellurium",
       "displayName": "Molten Tellurium",
       "texture": "assets/fluid/molten_tellurium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_tennessine",
       "displayName": "Molten Tennessine",
       "texture": "assets/fluid/molten_tennessine.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "OpV"
     },
     {
       "name": "molten_thallium",
       "displayName": "Molten Thallium",
       "texture": "assets/fluid/molten_thallium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_thorium",
       "displayName": "Molten Thorium",
       "texture": "assets/fluid/molten_thorium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UV"
     },
     {
       "name": "molten_tin",
       "displayName": "Molten Tin",
       "texture": "assets/fluid/molten_tin.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_titanium",
       "displayName": "Molten Titanium",
       "texture": "assets/fluid/molten_titanium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_titanium_nitride",
       "displayName": "Molten Titanium Nitride",
       "texture": "assets/fluid/molten_titanium_nitride.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_tungsten",
       "displayName": "Molten Tungsten",
       "texture": "assets/fluid/molten_tungsten.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_tungsten_carbide",
       "displayName": "Molten Tungsten Carbide",
       "texture": "assets/fluid/molten_tungsten_carbide.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LuV"
     },
     {
       "name": "molten_uranium",
       "displayName": "Molten Uranium",
       "texture": "assets/fluid/molten_uranium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UV"
     },
     {
       "name": "molten_vanadium",
       "displayName": "Molten Vanadium",
       "texture": "assets/fluid/molten_vanadium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LuV"
     },
     {
       "name": "molten_vibranium",
       "displayName": "Molten Vibranium",
       "texture": "assets/fluid/molten_vibranium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MAX"
     },
     {
       "name": "molten_white_gold",
       "displayName": "Molten White Gold",
       "texture": "assets/fluid/molten_white_gold.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "IV"
     },
     {
       "name": "molten_woods_metal",
       "displayName": "Molten Woods Metal",
       "texture": "assets/fluid/molten_woods_metal.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ULV"
     },
     {
       "name": "molten_ytterbium",
       "displayName": "Molten Ytterbium",
       "texture": "assets/fluid/molten_ytterbium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_zinc",
       "displayName": "Molten Zinc",
       "texture": "assets/fluid/molten_zinc.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_zirconium",
       "displayName": "Molten Zirconium",
       "texture": "assets/fluid/molten_zirconium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LuV"
     },
     {
       "name": "molten_iron",
       "displayName": "Molten Iron",
       "texture": "assets/fluid/molten_iron.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_coal",
       "displayName": "Molten Coal",
       "texture": "assets/fluid/molten_coal.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_wrought_iron",
       "displayName": "Molten Wrought Iron",
       "texture": "assets/fluid/molten_wrought_iron.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_damascus_steel",
       "displayName": "Molten Damascus Steel",
       "texture": "assets/fluid/molten_damascus_steel.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "LV"
     },
     {
       "name": "molten_orichalcum",
       "displayName": "Molten Orichalcum",
       "texture": "assets/fluid/molten_orichalcum.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UXV"
     },
     {
       "name": "molten_praseodymium",
       "displayName": "Molten Praseodymium",
       "texture": "assets/fluid/molten_praseodymium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_promethium",
       "displayName": "Molten Promethium",
       "texture": "assets/fluid/molten_promethium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_europium",
       "displayName": "Molten Europium",
       "texture": "assets/fluid/molten_europium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "ZPM"
     },
     {
       "name": "molten_terbium",
       "displayName": "Molten Terbium",
       "texture": "assets/fluid/molten_terbium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_dysprosium",
       "displayName": "Molten Dysprosium",
       "texture": "assets/fluid/molten_dysprosium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_holmium",
       "displayName": "Molten Holmium",
       "texture": "assets/fluid/molten_holmium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_erbium",
       "displayName": "Molten Erbium",
       "texture": "assets/fluid/molten_erbium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_thulium",
       "displayName": "Molten Thulium",
       "texture": "assets/fluid/molten_thulium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UHV"
     },
     {
       "name": "molten_protactinium",
       "displayName": "Molten Protactinium",
       "texture": "assets/fluid/molten_protactinium.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "UV"
     },
     {
       "name": "molten_diamond",
       "displayName": "Molten Diamond",
       "texture": "assets/fluid/molten_diamond.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_lapis",
       "displayName": "Molten Lapis",
       "texture": "assets/fluid/molten_lapis.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_emerald",
       "displayName": "Molten Emerald",
       "texture": "assets/fluid/molten_emerald.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_obsidian",
       "displayName": "Molten Obsidian",
       "texture": "assets/fluid/molten_obsidian.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "EV"
     },
     {
       "name": "molten_amethyst",
       "displayName": "Molten Amethyst",
       "texture": "assets/fluid/molten_amethyst.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "HV"
     },
     {
       "name": "molten_quartz",
       "displayName": "Molten Quartz",
       "texture": "assets/fluid/molten_quartz.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     },
     {
       "name": "molten_redstone",
       "displayName": "Molten Redstone",
       "texture": "assets/fluid/molten_redstone.png",
-      "tooltip": ""
+      "tooltip": "",
+      "tier": "MV"
     }
   ]
 }

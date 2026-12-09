@@ -8,6 +8,7 @@
 #include "fluids.h"
 #include "capability.h"
 #include "multiblock.h"
+#include "tech.h"
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "deps/raymath.h"
@@ -144,6 +145,7 @@ void Game_Init(GameState *game) {
   Recipes_Init();
   Fluid_InitRegistry();
   Fluid_LoadManifest("assets/fluids.json");
+  Tech_Init();
   game->h = HEIGHT;
   game->w = WIDTH;
   game->hotbarSlot = 0;
@@ -490,10 +492,12 @@ void Game_Update(GameState *game) {
       float multi = heldItem->hardnessMulti;
       if (multi <= 0.0f)
         multi = 1.0f;
-      game->breakProgress += GetFrameTime() * multi;
-
       float need = bt->hardness;
-      if (game->breakProgress >= need) {
+      if (!World_TechUnlocked(&game->world, bt->minTier)) {
+        game->breakProgress = 0.0f;
+      } else {
+        game->breakProgress += GetFrameTime() * multi;
+        if (game->breakProgress >= need) {
         BlockId dropBlock = bt->drop;
         ItemId dropItem = ITEM_NONE;
         if (bt->dropItemName != NULL) {
@@ -519,6 +523,7 @@ void Game_Update(GameState *game) {
         }
         game->breakProgress = 0.0f;
         game->breakX = game->breakY = game->breakZ = INT_MIN;
+      }
       }
     }
   } else {

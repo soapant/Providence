@@ -1,5 +1,6 @@
 #include "fluids.h"
 #include "json.h"
+#include "energy_tier.h"
 #include "deps/stb_ds.h"
 #include <stdlib.h>
 #include <string.h>
@@ -136,6 +137,7 @@ FluidId Fluid_Register(FluidDef def) {
   registry[id].name = owned.name;
   registry[id].displayName = owned.displayName;
   registry[id].tooltip = owned.tooltip;
+  registry[id].tier = owned.tier;
   registry[id].color = (Color){255,255,255,255};
   if (owned.texture != NULL) {
     registry[id].color = FluidColorFromTexture(owned.texture);
@@ -196,12 +198,25 @@ void Fluid_LoadManifest(const char *path) {
     const char *display = Json_Str(Json_Get(j, "displayName"));
     const char *tex = Json_Str(Json_Get(j, "texture"));
     const char *tooltip = Json_Str(Json_Get(j, "tooltip"));
+    uint8_t tier = 0;
+    const Json *tierJson = Json_Get(j, "tier");
+    if (tierJson != NULL) {
+      if (Json_Type(tierJson) == JSON_STRING) {
+        const VoltageTierDef *td = VoltageTier_Find(Json_Str(tierJson));
+        if (td != NULL)
+          tier = (uint8_t)td->tier;
+      } else {
+        int t = (int)Json_Num(tierJson, 0);
+        if (t >= 0 && t < VOLT_COUNT)
+          tier = (uint8_t)t;
+      }
+    }
     char texBuf[256];
     if (tex == NULL || tex[0] == 0) {
       snprintf(texBuf, sizeof(texBuf), "assets/fluid/%s.png", name);
       tex = texBuf;
     }
-    Fluid_Register((FluidDef){name, display, tex, tooltip});
+    Fluid_Register((FluidDef){name, display, tex, tooltip, tier});
   }
   Json_Free(root);
 }

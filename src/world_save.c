@@ -5,6 +5,7 @@ static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
 #define SAVE_VERSION 13
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_SECTION_BLOCK_ENERGY 2
+#define SAVE_SECTION_TECH 3
 
 typedef struct SaveSectionDef {
   uint32_t type;
@@ -134,6 +135,38 @@ static bool SaveCursor_I32(SaveCursor *c, int32_t *v) { return SaveCursor_Take(c
 static bool SaveCursor_U64(SaveCursor *c, uint64_t *v) { return SaveCursor_Take(c, v, sizeof(*v)); }
 
 static uint32_t gSaveLoadVersion = SAVE_VERSION;
+
+static bool SaveWriteTech(World *world, uint32_t *type, uint32_t *len,
+                          unsigned char **data, void *ud) {
+  (void)ud;
+  *type = SAVE_SECTION_TECH;
+  *len = 0;
+  *data = NULL;
+  if (world->techTier == VOLT_ULV)
+    return true;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, (uint32_t)world->techTier);
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+static bool SaveReadTech(World *world, const unsigned char *data, uint32_t len,
+                         void *ud) {
+  (void)ud;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint32_t tier = 0;
+  if (!SaveCursor_U32(&c, &tier))
+    return false;
+  if (tier < VOLT_COUNT)
+    world->techTier = (uint8_t)tier;
+  return true;
+}
 
 /* Save section format notes:
  * - SAVE_VERSION is the global world-save version. Bump it when core layout changes.
@@ -369,6 +402,7 @@ void World_InitSaveSections(void) {
   gSaveSectionCount = 0;
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_FLUIDS, SaveWriteBlockFluids, SaveReadBlockFluids, NULL);
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_ENERGY, SaveWriteBlockEnergy, SaveReadBlockEnergy, NULL);
+  World_RegisterSaveSection(SAVE_SECTION_TECH, SaveWriteTech, SaveReadTech, NULL);
 }
 
 bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write, WorldSaveSectionReadFn read, void *ud) {

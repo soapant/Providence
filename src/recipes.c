@@ -183,6 +183,12 @@ const Recipe *Recipes_Get(int index) {
   return &recipes[index];
 }
 
+Recipe *Recipes_GetMutable(int index) {
+  if (index < 0 || index >= recipeCount)
+    return NULL;
+  return &recipes[index];
+}
+
 static void CopyMachineName(char *dst, size_t cap, const char *src) {
   if (src == NULL)
     src = RECIPE_MACHINE_CRAFTING_TABLE;
@@ -438,6 +444,20 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
     r.time = (unsigned int)Json_Num(Json_Get(j, "time"), 0);
     if (!RecipeEnergyFromJson(j, &r, path, i)) {
       ok = false;
+    }
+    const Json *techTierJson = Json_Get(j, "tier");
+    if (techTierJson == NULL)
+      techTierJson = Json_Get(j, "tech");
+    if (techTierJson != NULL) {
+      if (Json_Type(techTierJson) == JSON_STRING) {
+        const VoltageTierDef *td = VoltageTier_Find(Json_Str(techTierJson));
+        if (td != NULL)
+          r.techTier = (uint8_t)td->tier;
+      } else {
+        int t = (int)Json_Num(techTierJson, 0);
+        if (t >= 0 && t < VOLT_COUNT)
+          r.techTier = (uint8_t)t;
+      }
     }
     const Json *inputs = Json_Get(j, "inputs");
     if (inputs == NULL)

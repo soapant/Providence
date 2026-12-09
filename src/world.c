@@ -1336,6 +1336,22 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
 
 }
 
+uint8_t World_GetTechTier(World *world) { return world ? world->techTier : 0; }
+
+bool World_SetTechTier(World *world, uint8_t tier) {
+  if (world == NULL || tier >= VOLT_COUNT)
+    return false;
+  world->techTier = tier;
+  return true;
+}
+
+bool World_RaiseTechTier(World *world, uint8_t tier) {
+  if (world == NULL || tier >= VOLT_COUNT || tier <= world->techTier)
+    return false;
+  world->techTier = tier;
+  return true;
+}
+
 void World_Init(World *world, uint64_t seed) {
   memset(world, 0, sizeof(*world));
   world->seed = seed;

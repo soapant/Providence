@@ -118,6 +118,8 @@ BlockId Block_Register(BlockDef def) {
         d->connectOutputTint = def.connectOutputTint;
       if (def.busKind != BUS_NONE)
         d->busKind = def.busKind;
+      if (def.minTier != 0)
+        d->minTier = def.minTier;
       d->hardness = def.hardness;
       d->light = def.light;
       if (def.drop && def.drop != d->drop) {
@@ -313,6 +315,7 @@ void Block_InitRegistry(void) {
     registry[b].connectInputTint = d->connectInputTint;
     registry[b].connectOutputTint = d->connectOutputTint;
     registry[b].busKind = d->busKind;
+    registry[b].minTier = d->minTier;
     registry[b].machineIndex =
         d->machine != NULL ? (int16_t)Machine_FindIndex(d->machine) : -1;
   }
@@ -659,6 +662,20 @@ void Block_LoadManifest(const char *path) {
         def.machine = Json_Str(Json_Get(j, "machine"));
       if (Json_Get(j, "light"))
         def.light = (uint8_t)Json_Num(Json_Get(j, "light"), def.light);
+      const Json *minTierJson = Json_Get(j, "minTier");
+      if (minTierJson == NULL)
+        minTierJson = Json_Get(j, "tier");
+      if (minTierJson != NULL) {
+        if (Json_Type(minTierJson) == JSON_STRING) {
+          const VoltageTierDef *td = VoltageTier_Find(Json_Str(minTierJson));
+          if (td != NULL)
+            def.minTier = (uint8_t)td->tier;
+        } else {
+          int t = (int)Json_Num(minTierJson, 0);
+          if (t >= 0 && t < VOLT_COUNT)
+            def.minTier = (uint8_t)t;
+        }
+      }
       const char *tex = Json_Str(Json_Get(j, "tex"));
       const char *top = Json_Str(Json_Get(j, "texTop"));
       const char *bottom = Json_Str(Json_Get(j, "texBottom"));

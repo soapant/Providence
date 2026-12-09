@@ -16,6 +16,7 @@ typedef struct {
   const char *displayName;
   const char *texture;
   const char *tooltip;
+  uint8_t tier;
 } FluidDef;
 
 typedef struct {
@@ -25,6 +26,7 @@ typedef struct {
   Texture2D texture;
   bool hasTexture;
   Color color;
+  uint8_t tier;
 } Fluid;
 
 enum { FLUID_NONE = 0, FLUID_COUNT };

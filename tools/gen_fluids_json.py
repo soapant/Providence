@@ -26,6 +26,17 @@ def titleize(name):
     return " ".join(part.capitalize() for part in name.split("_") if part)
 
 
+def load_material_tiers(csv_path):
+    tiers = {}
+    with open(csv_path, newline="") as f:
+        for row in csv.DictReader(f):
+            name = (row.get("name") or "").strip()
+            tier = (row.get("maxTier") or "").strip()
+            if name and tier:
+                tiers[name] = tier
+    return tiers
+
+
 def sig_for(paths, extra):
     h = hashlib.sha256()
     for p in paths:
@@ -49,6 +60,7 @@ def main():
 
     fluid_rows = load_rows(args.fluids_csv)
     material_rows = load_rows(args.materials_csv)
+    material_tiers = load_material_tiers(args.materials_csv)
 
     extra = [
         {
@@ -57,8 +69,7 @@ def main():
             "texture": "assets/block/lava_still.png",
         }
     ]
-
-    sig = sig_for([args.fluids_csv, args.materials_csv], extra)
+    sig = sig_for([args.fluids_csv, args.materials_csv], extra + [material_tiers])
     if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
         try:
             with open(args.cache, "r", encoding="utf-8") as f:
@@ -82,12 +93,15 @@ def main():
     for r in material_rows:
         name = r["name"]
         mat_display = r["displayName"] or titleize(name)
-        fluids.append({
+        entry = {
             "name": f"molten_{name}",
             "displayName": f"Molten {mat_display}",
             "texture": f"assets/fluid/molten_{name}.png",
             "tooltip": r.get("tooltip", ""),
-        })
+        }
+        if name in material_tiers:
+            entry["tier"] = material_tiers[name]
+        fluids.append(entry)
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     tmp = args.out + ".tmp"

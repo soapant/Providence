@@ -1,5 +1,6 @@
 #include "items.h"
 #include "block.h"
+#include "energy_tier.h"
 #include "json.h"
 #include "deps/stb_ds.h"
 #include <string.h>
@@ -159,6 +160,7 @@ void Item_InitRegistry(void) {
     registry[ri].tags = all[i].def.tags;
     registry[ri].tooltip = all[i].def.tooltip;
     registry[ri].fluidCapacity = all[i].def.fluidCapacity;
+    registry[ri].tier = all[i].def.tier;
   }
   for (BlockId b = 1; b < Block_Count(); b++) {
     BlockType *bt = Block_GetType(b);
@@ -253,6 +255,18 @@ void Item_LoadManifest(const char *path) {
       def.maxStack = (uint8_t)Json_Num(Json_Get(j, "maxStack"), 64);
       def.tooltip = Json_Str(Json_Get(j, "tooltip"));
       def.fluidCapacity = (uint32_t)Json_Num(Json_Get(j, "fluidCapacity"), 0);
+      const Json *tierJson = Json_Get(j, "tier");
+      if (tierJson != NULL) {
+        if (Json_Type(tierJson) == JSON_STRING) {
+          const VoltageTierDef *td = VoltageTier_Find(Json_Str(tierJson));
+          if (td != NULL)
+            def.tier = (uint8_t)td->tier;
+        } else {
+          int t = (int)Json_Num(tierJson, 0);
+          if (t >= 0 && t < VOLT_COUNT)
+            def.tier = (uint8_t)t;
+        }
+      }
       const char *bn = Json_Str(Json_Get(j, "block"));
       const char *type = Json_Str(Json_Get(j, "type"));
       def.type = ITEM_TYPE_MATERIAL;

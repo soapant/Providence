@@ -126,6 +126,7 @@ int main(void) {
   ItemStack mainInv[36]; memset(mainInv, 0, sizeof(mainInv));
   ItemStack craftInv[9]; memset(craftInv, 0, sizeof(craftInv));
   ItemStack cursor = {0};
+  assert(World_SetTechTier(&w, VOLT_IV));
   const char *path = "test_state_persistence.save";
   assert(World_Save(&w, home, 0, 0, path, mainInv, 36, craftInv, 9, &cursor, 0));
 
@@ -143,6 +144,7 @@ int main(void) {
   assert(WaitChunk(&w, far, bx, -40, bz, 600));
   assert(WaitState(&w, far, bx, by, bz, 600));
   assert(WaitProgress(&w, far, bx, by, bz, 42, 600));
+  assert(World_GetTechTier(&w) == VOLT_IV);
 
   BlockState *st2 = World_GetBlockState(&w, bx, by, bz);
   assert(st2);

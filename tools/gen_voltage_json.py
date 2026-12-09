@@ -82,6 +82,8 @@ def build_science_items(tiers, science_dir, root):
             "icon": rel(path, root),
             "maxStack": 64,
             "type": "material",
+            "tags": "science",
+            "tier": tier,
         })
     return items
 

@@ -140,9 +140,10 @@ static unsigned char *cachedItemKind;
 static int cachedItemCount;
 static int cachedItemCap;
 static char cachedItemSearch[64];
+static uint8_t cachedTechTier;
 static bool cachedItemValid;
 
-static void RebuildItemListCache(const char *search) {
+static void RebuildItemListCache(const char *search, uint8_t techTier) {
   int needed = Item_Count() + Fluid_Count();
   if (needed > cachedItemCap) {
     free(cachedItemList);
@@ -152,7 +153,8 @@ static void RebuildItemListCache(const char *search) {
     cachedItemCap = needed;
     cachedItemValid = false;
   }
-  if (cachedItemValid && strcmp(cachedItemSearch, search) == 0)
+  if (cachedItemValid && cachedTechTier == techTier &&
+      strcmp(cachedItemSearch, search) == 0)
     return;
   char needle[64];
   int slen = 0;
@@ -164,6 +166,8 @@ static void RebuildItemListCache(const char *search) {
   for (int i = 1; i < n; i++) {
     Item *it = Item_Get((ItemId)i);
     if (it->type == ITEM_TYPE_NONE || it->name == NULL || it->name[0] == 0)
+      continue;
+    if (it->tier > techTier)
       continue;
     if (needle[0]) {
       char hay[64];
@@ -182,6 +186,8 @@ static void RebuildItemListCache(const char *search) {
     Fluid *fl = Fluid_Get((FluidId)i);
     if (fl == NULL || fl->name == NULL || fl->name[0] == 0)
       continue;
+    if (fl->tier > techTier)
+      continue;
     if (needle[0]) {
       char hay[64];
       int hl = 0;
@@ -196,6 +202,7 @@ static void RebuildItemListCache(const char *search) {
   }
   strncpy(cachedItemSearch, search, sizeof(cachedItemSearch) - 1);
   cachedItemSearch[sizeof(cachedItemSearch) - 1] = 0;
+  cachedTechTier = techTier;
   cachedItemValid = true;
 }
 
@@ -215,7 +222,7 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
       (Rectangle){(float)(x + pad),
                   (float)(y + gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad),
                   (float)(width - 2 * pad), 22.0f};
-  RebuildItemListCache(game->guiSearch);
+  RebuildItemListCache(game->guiSearch, World_GetTechTier(&game->world));
   screen->itemList = cachedItemList;
   screen->itemListKind = cachedItemKind;
   screen->itemListBorrowed = true;
@@ -249,18 +256,32 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
 #define RECIPE_VIEW_MAX 128
 static int RecipeView_Indices(GameState *game, int *out, int max) {
   if (game->recipeItem == ITEM_NONE) return 0;
-  return game->recipeMode == 0 ? Recipes_FindByOutput(game->recipeItem, out, max)
-                               : Recipes_FindByInput(game->recipeItem, out, max);
+  int count = game->recipeMode == 0 ? Recipes_FindByOutput(game->recipeItem, out, max)
+                                   : Recipes_FindByInput(game->recipeItem, out, max);
+  uint8_t tech = World_GetTechTier(&game->world);
+  int n = 0;
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(out[i]);
+    if (r == NULL || r->techTier > tech)
+      continue;
+    out[n++] = out[i];
+  }
+  return n;
 }
 
 static void RecipeView_Open(GameState *game, ItemId id, int mode) {
-  int indices[RECIPE_VIEW_MAX];
-  int count = mode == 0 ? Recipes_FindByOutput(id, indices, RECIPE_VIEW_MAX)
-                        : Recipes_FindByInput(id, indices, RECIPE_VIEW_MAX);
-  if (count <= 0) return;
-  game->recipeOpen = true;
+  ItemId prevItem = game->recipeItem;
+  int prevMode = game->recipeMode;
   game->recipeItem = id;
   game->recipeMode = mode;
+  int indices[RECIPE_VIEW_MAX];
+  int count = RecipeView_Indices(game, indices, RECIPE_VIEW_MAX);
+  if (count <= 0) {
+    game->recipeItem = prevItem;
+    game->recipeMode = prevMode;
+    return;
+  }
+  game->recipeOpen = true;
   game->recipeIndex = 0;
 }
 

@@ -204,6 +204,7 @@ typedef struct World {
   uint8_t *tickSetOcc;
   int tickSetCap;
   bool schedulingEnabled;
+  uint8_t techTier;
   void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count,
                  void *ctx);
   void *dropCtx;
@@ -230,6 +231,13 @@ typedef struct World {
 } World;
 
 void World_Init(World *world, uint64_t seed);
+uint8_t World_GetTechTier(World *world);
+bool World_SetTechTier(World *world, uint8_t tier);
+bool World_RaiseTechTier(World *world, uint8_t tier);
+
+static inline bool World_TechUnlocked(const World *world, uint8_t tier) {
+  return world == NULL || tier <= world->techTier;
+}
 void World_Update(World *world, Vector3 playerPos);
 void World_Draw(World *world, Camera3D camera, Shader shader);
 int World_GetBlock(World *world, int x, int y, int z);

@@ -176,6 +176,7 @@ typedef struct {
   Color connectInputTint;
   Color connectOutputTint;
   int busKind;
+  uint8_t minTier;
 } BlockDef;
 
 typedef struct {
@@ -226,6 +227,7 @@ typedef struct {
   Color connectOutputTint;
   int16_t machineIndex;
   int busKind;
+  uint8_t minTier;
 } BlockType;
 
 typedef struct {

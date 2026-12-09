@@ -80,6 +80,17 @@ def load_ore_flags(csv_path):
     return flags
 
 
+def load_material_tiers(csv_path):
+    tiers = {}
+    with open(csv_path, newline="") as f:
+        for row in csv.DictReader(f):
+            name = (row.get("name") or "").strip()
+            tier = (row.get("maxTier") or "").strip()
+            if name and tier:
+                tiers[name] = tier
+    return tiers
+
+
 def color_display(name):
     return " ".join(part.capitalize() for part in name.split("_") if part)
 
@@ -108,7 +119,7 @@ def collect_bases(dirpath):
     return bases
 
 
-def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None):
+def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None, tiers=None):
     items = []
     for ores_dir, bases in dir_bases:
         ores_dir_abs = os.path.abspath(ores_dir)
@@ -121,14 +132,17 @@ def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="c
                 icon_abs = os.path.join(ores_dir_abs, icon_name)
                 icon = os.path.relpath(icon_abs, project_root).replace("\\", "/")
                 tags = f"{form_key}"
-                items.append({
+                entry = {
                     "name": display,
                     "displayName": display,
                     "icon": icon,
                     "maxStack": 64,
                     "type": "material",
                     "tags": tags,
-                })
+                }
+                if tiers and color in tiers:
+                    entry["tier"] = tiers[color]
+                items.append(entry)
     return items
 
 
@@ -164,6 +178,7 @@ def main():
 
     colors = load_colors(args.csv)
     ore_flags = load_ore_flags(args.csv)
+    tiers = load_material_tiers(args.csv)
     dir_bases = []
     if os.path.isdir(args.ores_dir):
         dir_bases.append((args.ores_dir, collect_bases(args.ores_dir)))
@@ -258,7 +273,7 @@ def main():
         os.replace(tmp, args.blocks_out)
         print(args.blocks_out)
 
-    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1"
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1" + "|" + json.dumps(tiers, sort_keys=True)
 
     if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
         try:
@@ -271,7 +286,7 @@ def main():
             pass
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags)
+    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags, tiers=tiers)
     if args.gen_blocks:
         for color in colors:
             if color not in ore_flags:
@@ -281,28 +296,34 @@ def main():
                 continue
             tex = os.path.relpath(tex_abs, project_root).replace("\\", "/")
             disp = color_display(color)
-            items.append({
+            oreEntry = {
                 "name": f"{disp} Ore",
                 "displayName": f"{disp} Ore",
                 "icon": tex,
                 "maxStack": 64,
                 "type": "block",
                 "block": f"{disp} Ore",
-            })
+            }
+            if color in tiers:
+                oreEntry["tier"] = tiers[color]
+            items.append(oreEntry)
         for color in colors:
             tex_abs = os.path.join(args.block_ores_dir, f"{color}_block.png")
             if not os.path.exists(tex_abs):
                 continue
             tex = os.path.relpath(tex_abs, project_root).replace("\\", "/")
             disp = color_display(color)
-            items.append({
+            blockEntry = {
                 "name": f"{disp} Block",
                 "displayName": f"{disp} Block",
                 "icon": tex,
                 "maxStack": 64,
                 "type": "block",
                 "block": f"{disp} Block",
-            })
+            }
+            if color in tiers:
+                blockEntry["tier"] = tiers[color]
+            items.append(blockEntry)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     tmp = args.out + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:

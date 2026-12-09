@@ -51,6 +51,7 @@ typedef struct {
   RecipeEnergyType energyType;
   uint32_t euPerTick;
   uint8_t minTier;
+  uint8_t techTier;
 } Recipe;
 
 static inline bool Ingredient_IsEmpty(const Ingredient *ing) {
@@ -160,6 +161,7 @@ void Recipes_LoadFile(const char *path);
 void Recipes_LoadFileAppend(const char *path);
 int Recipes_Count(void);
 const Recipe *Recipes_Get(int index);
+Recipe *Recipes_GetMutable(int index);
 const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs,
                                   int inputCount);
 const Recipe *Recipes_MatchShapeless(const char *machine,
@@ -245,6 +247,7 @@ static inline const Recipe *Machine_FindRecipe(const MachineContext *ctx, const 
   const Recipe *r = Recipes_MatchSlots(ctx->def->id, inputs, inputCount);
   if (!r) return NULL;
   if (r->energyType != energyType) return NULL;
+  if (!World_TechUnlocked(ctx->world, r->techTier)) return NULL;
   if (energyType == RECIPE_ENERGY_EU) {
     if (r->minTier > (uint8_t)Machine_EffectiveTier(ctx)) return NULL;
   }

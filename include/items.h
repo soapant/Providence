@@ -50,6 +50,7 @@ typedef struct {
   const char *tooltip;
   uint32_t fluidCapacity;
   const char *slotIcon;
+  uint8_t tier;
 } ItemDef;
 
 typedef struct Item {
@@ -68,6 +69,7 @@ typedef struct Item {
   uint32_t fluidCapacity;
   uint16_t slotIconTile;
   bool hasSlotIcon;
+  uint8_t tier;
   char **parsedTags;
   int parsedTagCount;
   bool tagsParsed;

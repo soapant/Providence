@@ -308,6 +308,11 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
       ctx->state->progress = 0;
     return false;
   }
+  if (!World_TechUnlocked(ctx->world, r->techTier)) {
+    if (ctx->state->progress != 0)
+      ctx->state->progress = 0;
+    return false;
+  }
   if (r->energyType == RECIPE_ENERGY_EU &&
       r->minTier > (uint8_t)Machine_EffectiveTier(ctx)) {
     if (ctx->state->progress != 0)
