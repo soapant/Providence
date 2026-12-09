@@ -202,8 +202,30 @@ def composite_over(fg, bg):
     return bytes(out)
 
 
+def normalize_luminance(rgba):
+    peak = 0
+    for i in range(0, len(rgba), 4):
+        if rgba[i + 3] == 0:
+            continue
+        lum = (rgba[i] * 30 + rgba[i + 1] * 59 + rgba[i + 2] * 11) // 100
+        if lum > peak:
+            peak = lum
+    if peak == 0 or peak >= 255:
+        return rgba
+    scale = 255.0 / peak
+    out = bytearray(rgba)
+    for i in range(0, len(out), 4):
+        if out[i + 3] == 0:
+            continue
+        for c in range(3):
+            v = int(out[i + c] * scale)
+            out[i + c] = 255 if v > 255 else v
+    return bytes(out)
+
+
 def render_output(rgba, rgb, keep_gray, under):
-    tinted = apply_color(rgba, rgb, keep_gray)
+    src = normalize_luminance(rgba) if rgb == (255, 255, 255) else rgba
+    tinted = apply_color(src, rgb, keep_gray)
     if under is not None:
         tinted = composite_over(tinted, under)
     return tinted
@@ -380,3 +402,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+

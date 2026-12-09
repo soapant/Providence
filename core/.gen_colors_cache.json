@@ -94648,6 +94648,3278 @@
     "hex": "#a7a9ab",
     "mode": "full"
   },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ev_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\hv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\iv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\luv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\lv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\max_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\mv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\opv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uev_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uhv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uiv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\ulv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\umv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\uxv_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_energy_input.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_energy_input_front.png": {
+    "base_sig": [
+      1796782283,
+      214
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_energy_output.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_energy_output_front.png": {
+    "base_sig": [
+      1796782283,
+      212
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_fluid_input.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_fluid_input_front.png": {
+    "base_sig": [
+      1796782283,
+      679
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_fluid_output.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_fluid_output_front.png": {
+    "base_sig": [
+      1796782283,
+      680
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_item_input.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_item_input_front.png": {
+    "base_sig": [
+      1796782283,
+      675
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_item_output.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\buses\\zpm_item_output_front.png": {
+    "base_sig": [
+      1796782283,
+      668
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\ev_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\ev_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\ev_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "8a2be2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\hv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\hv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\hv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "ff9800",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\iv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\iv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\iv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "1e88e5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\luv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\luv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\luv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "f48fb1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\lv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\lv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\lv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "808080",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\max_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\max_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\max_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "ffffff",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\mv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\mv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\mv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "2196f3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\opv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\opv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\opv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "00008b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uev_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uev_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uev_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "81c784",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uhv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uhv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uhv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "ff6b6b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uiv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uiv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uiv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "0d47a1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\ulv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\ulv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\ulv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "c0c0c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\umv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\umv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\umv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "9c27b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "1b5e20",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uxv_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uxv_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\uxv_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "ff5500",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\zpm_machine_casing_bottom.png": {
+    "base_sig": [
+      1796321868,
+      334
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\zpm_machine_casing_side.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\casings\\zpm_machine_casing_top.png": {
+    "base_sig": [
+      1796321868,
+      371
+    ],
+    "hex": "e53935",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\aluminum_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b7d4ea",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\aluminum_bronze_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#ddd8ce",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\aluminum_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#b7d4ea",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\americium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#7f8285",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\amethyst_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#9b72cf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\amethyst_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#9b72cf",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\annealed_copper_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#e0d0c6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\antimony_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d0d3d7",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\antimony_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#d0d3d7",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\astatine_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#576d49",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\awakened_draconium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#bbb5c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\barium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#bebdba",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\beryllium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cccfd3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\beryllium_copper_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#dccdc4",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\beryllium_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#cccfd3",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\bismuth_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d1ccd0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\bismuth_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#d1ccd0",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\blaze_alloy_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b8af97",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\bohrium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#caacb2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\boron_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#819269",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\brass_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cecac1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\bronze_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cbb4a4",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\calcium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c7cacd",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\carbon_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#4a4f55",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\carbon_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#4a4f55",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\cast_iron_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b0b5c1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\cerium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#afaeac",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\cesium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d7d5cf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\chromium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#bdc0c3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\chromium_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#bdc0c3",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\coal_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#383a3d",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\coal_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#383a3d",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\cobalt_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#92a8b1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\cobalt_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#92a8b1",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\constantan_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d4beb2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\copernicium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cfcfcf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\copper_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cdbcb5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\copper_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#cdbcb5",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\cupronickel_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c3baad",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\damascus_steel_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#8e949c",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\dark_steel_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#5f6670",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\darmstadtium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#becadb",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\diamond_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#9ce6f0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\diamond_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#9ce6f0",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\draconium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a39ea5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\dubnium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a1acbc",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\duralumin_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cfd6dc",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\dysprosium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b6b5b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\electrum_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#edeae2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\electrum_flux_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d0cdbd",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\emerald_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#4ec970",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\emerald_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#4ec970",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\enderium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b2cebc",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\erbium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b7b3b4",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\europium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c4c0b8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\gadolinium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b4b2ad",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\galinstan_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#dddfe2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\gallium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#bfc7cf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\gold_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#e6e4db",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\gold_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#e6e4db",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\hafnium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#abadaf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\hassium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a5aed7",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\holmium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b9b6b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\indium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#dde0e3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\invar_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c4c2b7",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\iridium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#dae0e9",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\iridium_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#dae0e9",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\iron_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c8c8cc",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\iron_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#c8c8cc",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\kanthal_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c6a687",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lanthanum_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c5c4c0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lapis_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#3b5998",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lapis_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#3b5998",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lawrencium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#aeaeae",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lead_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#7f8ea3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lead_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#7f8ea3",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lithium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d9dcde",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lithium_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#d9dcde",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\livermorium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#7a6f8d",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\lumium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#beb19f",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\magnalium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d8dbde",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\magnesium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#dadddf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\manganese_bronze_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a69489",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\meitnerium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c6f1f1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\mithril_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#8db8ad",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\molybdenum_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#adb2b6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\molybdenum_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#adb2b6",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\moscovium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#92a3af",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\naquadah_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b0a6cb",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\neodymium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b7b5b2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\neptunium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#707477",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\nichrome_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#8e7054",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\nickel_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#97b0c5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\nickel_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#97b0c5",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\nihonium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c1cbe2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\niobium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a4a7aa",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\niobium_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#a4a7aa",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\nobelium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b6b6b6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\nordic_gold_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#bab8b1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\obsidian_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#231f2e",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\orichalcum_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c99e67",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\osmium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c2c3c8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\osmium_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#c2c3c8",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\palladium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#657278",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\palladium_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#657278",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\pewter_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cdcbc6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\phosphorus_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#eae9c5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\pig_iron_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#af9b8a",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\platinum_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c7c9d6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\platinum_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#c7c9d6",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\plutonium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#9aa199",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\potassium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d2d5d8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\praseodymium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b8c4b0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\promethium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b7b9bc",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\protactinium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#9ea3a8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\quartz_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#ece8e1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\quartz_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#ece8e1",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\red_hot_iron_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#dfccc2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\redstone_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c93b2b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\redstone_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#c93b2b",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\rhodium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#e3e5e7",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\roentgenium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#ece3cf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\rose_gold_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#e0d1c9",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\rubidium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c8c8be",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\ruthenium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cfd3d6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\rutherfordium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c9baa3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\samarium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#9e9d9a",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\signalum_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cf736c",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\silicon_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c7c7c7",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\silicon_bronze_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#dfd7ca",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\silver_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d2bdba",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\silver_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#d2bdba",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\sodium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d5d8db",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\solder_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#cfd2d5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\stainless_steel_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#e0e2e3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\steel_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d7dbdd",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\strontium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#dfdfd9",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\sulfur_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d2d0aa",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\superheated_steel_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#ebe8d9",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tantalum_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a7aaac",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tantalum_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#a7aaac",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tellurium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d0d0d0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tennessine_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#60845e",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\terbium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b8bab9",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\thallium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#8f969d",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\thorium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c8cbcf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\thorium_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#c8cbcf",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\thulium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#b2b6b8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tin_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#bba6a7",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tin_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#bba6a7",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\titanium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d5dcf1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\titanium_nitride_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#f2eddc",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\titanium_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#d5dcf1",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tungsten_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#8f9aa3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tungsten_carbide_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#696c71",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\tungsten_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#8f9aa3",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\uranium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#afd0b7",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\uranium_ore.png": {
+    "base_sig": [
+      1796699168,
+      457
+    ],
+    "hex": "#afd0b7",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\vanadium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a8adb2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\vanadium_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#a8adb2",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\vibranium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#92a1a0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\white_gold_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d5d1c4",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\woods_metal_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#d0d3d6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\wrought_iron_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#c2c5c9",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\ytterbium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a19e99",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\zinc_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#acb2cd",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\zinc_ore.png": {
+    "base_sig": [
+      1796699168,
+      565
+    ],
+    "hex": "#acb2cd",
+    "mode": "keep-gray"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\zirconium_block.png": {
+    "base_sig": [
+      1796699168,
+      402
+    ],
+    "hex": "#a7a9ab",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\block\\ores\\zirconium_ore.png": {
+    "base_sig": [
+      1796699168,
+      515
+    ],
+    "hex": "#a7a9ab",
+    "mode": "keep-gray"
+  },
   "c:\\projects\\providence\\assets\\fluid\\1_2_dichloroethane.png": {
     "base_sig": [
       1796321868,
@@ -113639,6 +116911,14 @@
     ],
     "hex": "#ddd8ce"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\aluminum_bronze_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#ddd8ce",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\aluminum_bronze_spring.png": {
     "base_sig": [
       1796526507,
@@ -113813,6 +117093,14 @@
       286
     ],
     "hex": "#b7d4ea"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\aluminum_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b7d4ea",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\aluminum_spring.png": {
     "base_sig": [
@@ -113996,6 +117284,14 @@
     ],
     "hex": "#7f8285"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\americium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#7f8285",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\americium_spring.png": {
     "base_sig": [
       1796526507,
@@ -114177,6 +117473,14 @@
       286
     ],
     "hex": "#9b72cf"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\amethyst_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#9b72cf",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\amethyst_spring.png": {
     "base_sig": [
@@ -114360,6 +117664,14 @@
     ],
     "hex": "#e0d0c6"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\annealed_copper_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#e0d0c6",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\annealed_copper_spring.png": {
     "base_sig": [
       1796526507,
@@ -114541,6 +117853,14 @@
       286
     ],
     "hex": "#d0d3d7"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\antimony_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d0d3d7",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\antimony_spring.png": {
     "base_sig": [
@@ -114724,6 +118044,14 @@
     ],
     "hex": "#576d49"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\astatine_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#576d49",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\astatine_spring.png": {
     "base_sig": [
       1796526507,
@@ -114906,6 +118234,14 @@
     ],
     "hex": "#bbb5c0"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\awakened_draconium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#bbb5c0",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\awakened_draconium_spring.png": {
     "base_sig": [
       1796526507,
@@ -115087,6 +118423,14 @@
       286
     ],
     "hex": "#bebdba"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\barium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#bebdba",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\barium_spring.png": {
     "base_sig": [
@@ -115277,6 +118621,14 @@
     ],
     "hex": "#dccdc4"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\beryllium_copper_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#dccdc4",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\beryllium_copper_spring.png": {
     "base_sig": [
       1796526507,
@@ -115451,6 +118803,14 @@
       286
     ],
     "hex": "#cccfd3"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\beryllium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cccfd3",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\beryllium_spring.png": {
     "base_sig": [
@@ -115634,6 +118994,14 @@
     ],
     "hex": "#d1ccd0"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\bismuth_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d1ccd0",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\bismuth_spring.png": {
     "base_sig": [
       1796526507,
@@ -115815,6 +119183,14 @@
       286
     ],
     "hex": "#b8af97"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\blaze_alloy_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b8af97",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\blaze_alloy_spring.png": {
     "base_sig": [
@@ -115998,6 +119374,14 @@
     ],
     "hex": "#caacb2"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\bohrium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#caacb2",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\bohrium_spring.png": {
     "base_sig": [
       1796526507,
@@ -116179,6 +119563,14 @@
       286
     ],
     "hex": "#819269"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\boron_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#819269",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\boron_spring.png": {
     "base_sig": [
@@ -116362,6 +119754,14 @@
     ],
     "hex": "#cecac1"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\brass_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cecac1",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\brass_spring.png": {
     "base_sig": [
       1796526507,
@@ -116543,6 +119943,14 @@
       286
     ],
     "hex": "#cbb4a4"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\bronze_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cbb4a4",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\bronze_spring.png": {
     "base_sig": [
@@ -116726,6 +120134,14 @@
     ],
     "hex": "#c7cacd"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\calcium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c7cacd",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\calcium_spring.png": {
     "base_sig": [
       1796526507,
@@ -116907,6 +120323,14 @@
       286
     ],
     "hex": "#4a4f55"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\carbon_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#4a4f55",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\carbon_spring.png": {
     "base_sig": [
@@ -117090,6 +120514,14 @@
     ],
     "hex": "#b0b5c1"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\cast_iron_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b0b5c1",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\cast_iron_spring.png": {
     "base_sig": [
       1796526507,
@@ -117271,6 +120703,14 @@
       286
     ],
     "hex": "#afaeac"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\cerium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#afaeac",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\cerium_spring.png": {
     "base_sig": [
@@ -117454,6 +120894,14 @@
     ],
     "hex": "#d7d5cf"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\cesium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d7d5cf",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\cesium_spring.png": {
     "base_sig": [
       1796526507,
@@ -117635,6 +121083,14 @@
       286
     ],
     "hex": "#bdc0c3"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\chromium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#bdc0c3",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\chromium_spring.png": {
     "base_sig": [
@@ -117818,6 +121274,14 @@
     ],
     "hex": "#383a3d"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\coal_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#383a3d",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\coal_spring.png": {
     "base_sig": [
       1796526507,
@@ -117999,6 +121463,14 @@
       286
     ],
     "hex": "#92a8b1"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\cobalt_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#92a8b1",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\cobalt_spring.png": {
     "base_sig": [
@@ -118182,6 +121654,14 @@
     ],
     "hex": "#d4beb2"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\constantan_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d4beb2",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\constantan_spring.png": {
     "base_sig": [
       1796526507,
@@ -118363,6 +121843,14 @@
       286
     ],
     "hex": "#cfcfcf"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\copernicium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cfcfcf",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\copernicium_spring.png": {
     "base_sig": [
@@ -118546,6 +122034,14 @@
     ],
     "hex": "#cdbcb5"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\copper_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cdbcb5",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\copper_spring.png": {
     "base_sig": [
       1796526507,
@@ -118727,6 +122223,14 @@
       286
     ],
     "hex": "#c3baad"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\cupronickel_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c3baad",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\cupronickel_spring.png": {
     "base_sig": [
@@ -118910,6 +122414,14 @@
     ],
     "hex": "#8e949c"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\damascus_steel_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#8e949c",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\damascus_steel_spring.png": {
     "base_sig": [
       1796526507,
@@ -119091,6 +122603,14 @@
       286
     ],
     "hex": "#5f6670"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\dark_steel_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#5f6670",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\dark_steel_spring.png": {
     "base_sig": [
@@ -119274,6 +122794,14 @@
     ],
     "hex": "#becadb"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\darmstadtium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#becadb",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\darmstadtium_spring.png": {
     "base_sig": [
       1796526507,
@@ -119455,6 +122983,14 @@
       286
     ],
     "hex": "#9ce6f0"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\diamond_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#9ce6f0",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\diamond_spring.png": {
     "base_sig": [
@@ -119638,6 +123174,14 @@
     ],
     "hex": "#a39ea5"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\draconium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a39ea5",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\draconium_spring.png": {
     "base_sig": [
       1796526507,
@@ -119819,6 +123363,14 @@
       286
     ],
     "hex": "#a1acbc"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\dubnium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a1acbc",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\dubnium_spring.png": {
     "base_sig": [
@@ -120002,6 +123554,14 @@
     ],
     "hex": "#cfd6dc"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\duralumin_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cfd6dc",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\duralumin_spring.png": {
     "base_sig": [
       1796526507,
@@ -120183,6 +123743,14 @@
       286
     ],
     "hex": "#b6b5b0"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\dysprosium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b6b5b0",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\dysprosium_spring.png": {
     "base_sig": [
@@ -120387,6 +123955,14 @@
     ],
     "hex": "#d0cdbd"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\electrum_flux_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d0cdbd",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\electrum_flux_spring.png": {
     "base_sig": [
       1796526507,
@@ -120547,6 +124123,14 @@
       286
     ],
     "hex": "#edeae2"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\electrum_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#edeae2",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\electrum_spring.png": {
     "base_sig": [
@@ -120730,6 +124314,14 @@
     ],
     "hex": "#4ec970"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\emerald_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#4ec970",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\emerald_spring.png": {
     "base_sig": [
       1796526507,
@@ -120911,6 +124503,14 @@
       286
     ],
     "hex": "#b2cebc"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\enderium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b2cebc",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\enderium_spring.png": {
     "base_sig": [
@@ -121094,6 +124694,14 @@
     ],
     "hex": "#b7b3b4"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\erbium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b7b3b4",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\erbium_spring.png": {
     "base_sig": [
       1796526507,
@@ -121275,6 +124883,14 @@
       286
     ],
     "hex": "#c4c0b8"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\europium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c4c0b8",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\europium_spring.png": {
     "base_sig": [
@@ -121458,6 +125074,14 @@
     ],
     "hex": "#b4b2ad"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\gadolinium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b4b2ad",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\gadolinium_spring.png": {
     "base_sig": [
       1796526507,
@@ -121639,6 +125263,14 @@
       286
     ],
     "hex": "#dddfe2"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\galinstan_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#dddfe2",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\galinstan_spring.png": {
     "base_sig": [
@@ -121822,6 +125454,14 @@
     ],
     "hex": "#bfc7cf"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\gallium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#bfc7cf",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\gallium_spring.png": {
     "base_sig": [
       1796526507,
@@ -122003,6 +125643,14 @@
       286
     ],
     "hex": "#e6e4db"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\gold_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#e6e4db",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\gold_spring.png": {
     "base_sig": [
@@ -122186,6 +125834,14 @@
     ],
     "hex": "#abadaf"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\hafnium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#abadaf",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\hafnium_spring.png": {
     "base_sig": [
       1796526507,
@@ -122367,6 +126023,14 @@
       286
     ],
     "hex": "#a5aed7"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\hassium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a5aed7",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\hassium_spring.png": {
     "base_sig": [
@@ -122550,6 +126214,14 @@
     ],
     "hex": "#b9b6b0"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\holmium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b9b6b0",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\holmium_spring.png": {
     "base_sig": [
       1796526507,
@@ -122731,6 +126403,14 @@
       286
     ],
     "hex": "#dde0e3"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\indium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#dde0e3",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\indium_spring.png": {
     "base_sig": [
@@ -122914,6 +126594,14 @@
     ],
     "hex": "#c4c2b7"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\invar_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c4c2b7",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\invar_spring.png": {
     "base_sig": [
       1796526507,
@@ -123095,6 +126783,14 @@
       286
     ],
     "hex": "#dae0e9"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\iridium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#dae0e9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\iridium_spring.png": {
     "base_sig": [
@@ -123278,6 +126974,14 @@
     ],
     "hex": "#c8c8cc"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\iron_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c8c8cc",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\iron_spring.png": {
     "base_sig": [
       1796526507,
@@ -123459,6 +127163,14 @@
       286
     ],
     "hex": "#c6a687"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\kanthal_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c6a687",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\kanthal_spring.png": {
     "base_sig": [
@@ -123642,6 +127354,14 @@
     ],
     "hex": "#c5c4c0"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\lanthanum_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c5c4c0",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\lanthanum_spring.png": {
     "base_sig": [
       1796526507,
@@ -123823,6 +127543,14 @@
       286
     ],
     "hex": "#3b5998"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\lapis_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#3b5998",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\lapis_spring.png": {
     "base_sig": [
@@ -124006,6 +127734,14 @@
     ],
     "hex": "#aeaeae"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\lawrencium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#aeaeae",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\lawrencium_spring.png": {
     "base_sig": [
       1796526507,
@@ -124187,6 +127923,14 @@
       286
     ],
     "hex": "#7f8ea3"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\lead_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#7f8ea3",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\lead_spring.png": {
     "base_sig": [
@@ -124370,6 +128114,14 @@
     ],
     "hex": "#d9dcde"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\lithium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d9dcde",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\lithium_spring.png": {
     "base_sig": [
       1796526507,
@@ -124551,6 +128303,14 @@
       286
     ],
     "hex": "#7a6f8d"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\livermorium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#7a6f8d",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\livermorium_spring.png": {
     "base_sig": [
@@ -124734,6 +128494,14 @@
     ],
     "hex": "#beb19f"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\lumium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#beb19f",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\lumium_spring.png": {
     "base_sig": [
       1796526507,
@@ -124915,6 +128683,14 @@
       286
     ],
     "hex": "#d8dbde"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\magnalium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d8dbde",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\magnalium_spring.png": {
     "base_sig": [
@@ -125098,6 +128874,14 @@
     ],
     "hex": "#dadddf"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\magnesium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#dadddf",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\magnesium_spring.png": {
     "base_sig": [
       1796526507,
@@ -125279,6 +129063,14 @@
       286
     ],
     "hex": "#a69489"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\manganese_bronze_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a69489",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\manganese_bronze_spring.png": {
     "base_sig": [
@@ -125462,6 +129254,14 @@
     ],
     "hex": "#c6f1f1"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\meitnerium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c6f1f1",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\meitnerium_spring.png": {
     "base_sig": [
       1796526507,
@@ -125643,6 +129443,14 @@
       286
     ],
     "hex": "#8db8ad"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\mithril_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#8db8ad",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\mithril_spring.png": {
     "base_sig": [
@@ -125826,6 +129634,14 @@
     ],
     "hex": "#adb2b6"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\molybdenum_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#adb2b6",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\molybdenum_spring.png": {
     "base_sig": [
       1796526507,
@@ -126007,6 +129823,14 @@
       286
     ],
     "hex": "#92a3af"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\moscovium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#92a3af",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\moscovium_spring.png": {
     "base_sig": [
@@ -126190,6 +130014,14 @@
     ],
     "hex": "#b0a6cb"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\naquadah_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b0a6cb",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\naquadah_spring.png": {
     "base_sig": [
       1796526507,
@@ -126371,6 +130203,14 @@
       286
     ],
     "hex": "#b7b5b2"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\neodymium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b7b5b2",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\neodymium_spring.png": {
     "base_sig": [
@@ -126554,6 +130394,14 @@
     ],
     "hex": "#707477"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\neptunium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#707477",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\neptunium_spring.png": {
     "base_sig": [
       1796526507,
@@ -126735,6 +130583,14 @@
       286
     ],
     "hex": "#8e7054"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\nichrome_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#8e7054",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\nichrome_spring.png": {
     "base_sig": [
@@ -126918,6 +130774,14 @@
     ],
     "hex": "#97b0c5"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\nickel_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#97b0c5",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\nickel_spring.png": {
     "base_sig": [
       1796526507,
@@ -127099,6 +130963,14 @@
       286
     ],
     "hex": "#c1cbe2"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\nihonium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c1cbe2",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\nihonium_spring.png": {
     "base_sig": [
@@ -127282,6 +131154,14 @@
     ],
     "hex": "#a4a7aa"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\niobium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a4a7aa",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\niobium_spring.png": {
     "base_sig": [
       1796526507,
@@ -127463,6 +131343,14 @@
       286
     ],
     "hex": "#b6b6b6"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\nobelium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b6b6b6",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\nobelium_spring.png": {
     "base_sig": [
@@ -127646,6 +131534,14 @@
     ],
     "hex": "#bab8b1"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\nordic_gold_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#bab8b1",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\nordic_gold_spring.png": {
     "base_sig": [
       1796526507,
@@ -127827,6 +131723,14 @@
       286
     ],
     "hex": "#231f2e"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\obsidian_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#231f2e",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\obsidian_spring.png": {
     "base_sig": [
@@ -128010,6 +131914,14 @@
     ],
     "hex": "#c99e67"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\orichalcum_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c99e67",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\orichalcum_spring.png": {
     "base_sig": [
       1796526507,
@@ -128191,6 +132103,14 @@
       286
     ],
     "hex": "#c2c3c8"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\osmium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c2c3c8",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\osmium_spring.png": {
     "base_sig": [
@@ -128374,6 +132294,14 @@
     ],
     "hex": "#657278"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\palladium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#657278",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\palladium_spring.png": {
     "base_sig": [
       1796526507,
@@ -128555,6 +132483,14 @@
       286
     ],
     "hex": "#cdcbc6"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\pewter_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cdcbc6",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\pewter_spring.png": {
     "base_sig": [
@@ -128738,6 +132674,14 @@
     ],
     "hex": "#eae9c5"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\phosphorus_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#eae9c5",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\phosphorus_spring.png": {
     "base_sig": [
       1796526507,
@@ -128919,6 +132863,14 @@
       286
     ],
     "hex": "#af9b8a"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\pig_iron_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#af9b8a",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\pig_iron_spring.png": {
     "base_sig": [
@@ -129102,6 +133054,14 @@
     ],
     "hex": "#c7c9d6"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\platinum_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c7c9d6",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\platinum_spring.png": {
     "base_sig": [
       1796526507,
@@ -129283,6 +133243,14 @@
       286
     ],
     "hex": "#9aa199"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\plutonium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#9aa199",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\plutonium_spring.png": {
     "base_sig": [
@@ -129466,6 +133434,14 @@
     ],
     "hex": "#d2d5d8"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\potassium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d2d5d8",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\potassium_spring.png": {
     "base_sig": [
       1796526507,
@@ -129647,6 +133623,14 @@
       286
     ],
     "hex": "#b8c4b0"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\praseodymium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b8c4b0",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\praseodymium_spring.png": {
     "base_sig": [
@@ -129830,6 +133814,14 @@
     ],
     "hex": "#b7b9bc"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\promethium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b7b9bc",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\promethium_spring.png": {
     "base_sig": [
       1796526507,
@@ -130011,6 +134003,14 @@
       286
     ],
     "hex": "#9ea3a8"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\protactinium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#9ea3a8",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\protactinium_spring.png": {
     "base_sig": [
@@ -130194,6 +134194,14 @@
     ],
     "hex": "#ece8e1"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\quartz_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#ece8e1",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\quartz_spring.png": {
     "base_sig": [
       1796526507,
@@ -130375,6 +134383,14 @@
       286
     ],
     "hex": "#dfccc2"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\red_hot_iron_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#dfccc2",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\red_hot_iron_spring.png": {
     "base_sig": [
@@ -130558,6 +134574,14 @@
     ],
     "hex": "#c93b2b"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\redstone_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c93b2b",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\redstone_spring.png": {
     "base_sig": [
       1796526507,
@@ -130739,6 +134763,14 @@
       286
     ],
     "hex": "#e3e5e7"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\rhodium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#e3e5e7",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\rhodium_spring.png": {
     "base_sig": [
@@ -130922,6 +134954,14 @@
     ],
     "hex": "#ece3cf"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\roentgenium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#ece3cf",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\roentgenium_spring.png": {
     "base_sig": [
       1796526507,
@@ -131103,6 +135143,14 @@
       286
     ],
     "hex": "#e0d1c9"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\rose_gold_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#e0d1c9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\rose_gold_spring.png": {
     "base_sig": [
@@ -131286,6 +135334,14 @@
     ],
     "hex": "#c8c8be"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\rubidium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c8c8be",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\rubidium_spring.png": {
     "base_sig": [
       1796526507,
@@ -131467,6 +135523,14 @@
       286
     ],
     "hex": "#cfd3d6"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\ruthenium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cfd3d6",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\ruthenium_spring.png": {
     "base_sig": [
@@ -131650,6 +135714,14 @@
     ],
     "hex": "#c9baa3"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\rutherfordium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c9baa3",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\rutherfordium_spring.png": {
     "base_sig": [
       1796526507,
@@ -131832,6 +135904,14 @@
     ],
     "hex": "#9e9d9a"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\samarium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#9e9d9a",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\samarium_spring.png": {
     "base_sig": [
       1796526507,
@@ -132013,6 +136093,14 @@
       286
     ],
     "hex": "#cf736c"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\signalum_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cf736c",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\signalum_spring.png": {
     "base_sig": [
@@ -132203,6 +136291,14 @@
     ],
     "hex": "#dfd7ca"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\silicon_bronze_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#dfd7ca",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\silicon_bronze_spring.png": {
     "base_sig": [
       1796526507,
@@ -132377,6 +136473,14 @@
       286
     ],
     "hex": "#c7c7c7"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\silicon_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c7c7c7",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\silicon_spring.png": {
     "base_sig": [
@@ -132560,6 +136664,14 @@
     ],
     "hex": "#d2bdba"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\silver_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d2bdba",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\silver_spring.png": {
     "base_sig": [
       1796526507,
@@ -132741,6 +136853,14 @@
       286
     ],
     "hex": "#d5d8db"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\sodium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d5d8db",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\sodium_spring.png": {
     "base_sig": [
@@ -132924,6 +137044,14 @@
     ],
     "hex": "#cfd2d5"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\solder_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#cfd2d5",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\solder_spring.png": {
     "base_sig": [
       1796526507,
@@ -133105,6 +137233,14 @@
       286
     ],
     "hex": "#e0e2e3"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\stainless_steel_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#e0e2e3",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\stainless_steel_spring.png": {
     "base_sig": [
@@ -133288,6 +137424,14 @@
     ],
     "hex": "#d7dbdd"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\steel_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d7dbdd",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\steel_spring.png": {
     "base_sig": [
       1796526507,
@@ -133469,6 +137613,14 @@
       286
     ],
     "hex": "#dfdfd9"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\strontium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#dfdfd9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\strontium_spring.png": {
     "base_sig": [
@@ -133652,6 +137804,14 @@
     ],
     "hex": "#d2d0aa"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\sulfur_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d2d0aa",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\sulfur_spring.png": {
     "base_sig": [
       1796526507,
@@ -133833,6 +137993,14 @@
       286
     ],
     "hex": "#ebe8d9"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\superheated_steel_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#ebe8d9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\superheated_steel_spring.png": {
     "base_sig": [
@@ -134016,6 +138184,14 @@
     ],
     "hex": "#a7aaac"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\tantalum_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a7aaac",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\tantalum_spring.png": {
     "base_sig": [
       1796526507,
@@ -134197,6 +138373,14 @@
       286
     ],
     "hex": "#d0d0d0"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\tellurium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d0d0d0",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\tellurium_spring.png": {
     "base_sig": [
@@ -134380,6 +138564,14 @@
     ],
     "hex": "#60845e"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\tennessine_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#60845e",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\tennessine_spring.png": {
     "base_sig": [
       1796526507,
@@ -134561,6 +138753,14 @@
       286
     ],
     "hex": "#b8bab9"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\terbium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b8bab9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\terbium_spring.png": {
     "base_sig": [
@@ -134744,6 +138944,14 @@
     ],
     "hex": "#8f969d"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\thallium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#8f969d",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\thallium_spring.png": {
     "base_sig": [
       1796526507,
@@ -134925,6 +139133,14 @@
       286
     ],
     "hex": "#c8cbcf"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\thorium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c8cbcf",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\thorium_spring.png": {
     "base_sig": [
@@ -135108,6 +139324,14 @@
     ],
     "hex": "#b2b6b8"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\thulium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#b2b6b8",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\thulium_spring.png": {
     "base_sig": [
       1796526507,
@@ -135289,6 +139513,14 @@
       286
     ],
     "hex": "#bba6a7"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\tin_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#bba6a7",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\tin_spring.png": {
     "base_sig": [
@@ -135556,6 +139788,14 @@
     ],
     "hex": "#f2eddc"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\titanium_nitride_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#f2eddc",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\titanium_nitride_spring.png": {
     "base_sig": [
       1796526507,
@@ -135653,6 +139893,14 @@
       286
     ],
     "hex": "#d5dcf1"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\titanium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d5dcf1",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\titanium_spring.png": {
     "base_sig": [
@@ -135843,6 +140091,14 @@
     ],
     "hex": "#696c71"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\tungsten_carbide_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#696c71",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\tungsten_carbide_spring.png": {
     "base_sig": [
       1796526507,
@@ -136017,6 +140273,14 @@
       286
     ],
     "hex": "#8f9aa3"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\tungsten_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#8f9aa3",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\tungsten_spring.png": {
     "base_sig": [
@@ -136200,6 +140464,14 @@
     ],
     "hex": "#afd0b7"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\uranium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#afd0b7",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\uranium_spring.png": {
     "base_sig": [
       1796526507,
@@ -136381,6 +140653,14 @@
       286
     ],
     "hex": "#a8adb2"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\vanadium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a8adb2",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\vanadium_spring.png": {
     "base_sig": [
@@ -136564,6 +140844,14 @@
     ],
     "hex": "#92a1a0"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\vibranium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#92a1a0",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\vibranium_spring.png": {
     "base_sig": [
       1796526507,
@@ -136745,6 +141033,14 @@
       286
     ],
     "hex": "#d5d1c4"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\white_gold_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d5d1c4",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\white_gold_spring.png": {
     "base_sig": [
@@ -136928,6 +141224,14 @@
     ],
     "hex": "#d0d3d6"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\woods_metal_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#d0d3d6",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\woods_metal_spring.png": {
     "base_sig": [
       1796526507,
@@ -137109,6 +141413,14 @@
       286
     ],
     "hex": "#c2c5c9"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\wrought_iron_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#c2c5c9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\wrought_iron_spring.png": {
     "base_sig": [
@@ -137292,6 +141604,14 @@
     ],
     "hex": "#a19e99"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\ytterbium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a19e99",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\ytterbium_spring.png": {
     "base_sig": [
       1796526507,
@@ -137474,6 +141794,14 @@
     ],
     "hex": "#acb2cd"
   },
+  "c:\\projects\\providence\\assets\\item\\misc\\zinc_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#acb2cd",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\item\\misc\\zinc_spring.png": {
     "base_sig": [
       1796526507,
@@ -137655,6 +141983,14 @@
       286
     ],
     "hex": "#a7a9ab"
+  },
+  "c:\\projects\\providence\\assets\\item\\misc\\zirconium_small_parts.png": {
+    "base_sig": [
+      1796682737,
+      974
+    ],
+    "hex": "#a7a9ab",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\misc\\zirconium_spring.png": {
     "base_sig": [
