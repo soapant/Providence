@@ -14,13 +14,13 @@
 
 static void BusBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
   (void)game;
-  int gx = l->contentX + 250;
-  int gy = l->contentY + l->slotSize + l->pad;
-  for (int i = 0; i < BUS_ITEM_SLOTS; i++) {
-    int x = gx + (i % 2) * (l->slotSize + l->pad);
-    int y = gy + (i / 2) * (l->slotSize + l->pad);
-    Gui_AddMachineSlot(scr, (Rectangle){(float)x, (float)y, (float)l->slotSize, (float)l->slotSize}, m, i, previewSlots, bound);
-  }
+  Rectangle viewport = {
+      (float)(l->contentX + 250),
+      (float)(l->contentY + l->slotSize + l->pad),
+      (float)(2 * (l->slotSize + l->pad)),
+      (float)(6 * (l->slotSize + l->pad)),
+  };
+  Gui_AddMachineSlotsScrolled(scr, m, previewSlots, bound, viewport);
 }
 
 static void FluidBusBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {

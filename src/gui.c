@@ -212,7 +212,82 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
   s->flags = flags;
   s->index = index;
   s->acceptTag = acceptTag;
+  if (screen->scrollBuilding) {
+    s->scrolled = true;
+    int bottom = (int)(rect.y + rect.height - screen->scrollRect.y);
+    if (bottom > screen->scrollContentH)
+      screen->scrollContentH = bottom;
+  }
   return screen->slotCount++;
+}
+
+void Gui_BeginScrollArea(GuiScreen *screen, Rectangle viewport) {
+  if (screen == NULL)
+    return;
+  screen->hasScrollArea = true;
+  screen->scrollBuilding = true;
+  screen->scrollRect = viewport;
+  screen->scrollY = 0;
+  screen->scrollMax = 0;
+  screen->scrollContentH = 0;
+}
+
+void Gui_EndScrollArea(GuiScreen *screen) {
+  if (screen == NULL)
+    return;
+  screen->scrollBuilding = false;
+  int visibleH = (int)screen->scrollRect.height;
+  screen->scrollMax = screen->scrollContentH > visibleH
+                          ? screen->scrollContentH - visibleH
+                          : 0;
+  if (screen->scrollY > screen->scrollMax)
+    screen->scrollY = screen->scrollMax;
+}
+
+void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse) {
+  if (screen == NULL || !screen->hasScrollArea)
+    return;
+  if (screen->scrollMax <= 0) {
+    screen->scrollY = 0;
+    return;
+  }
+  if (!CheckCollisionPointRec(mouse, screen->scrollRect))
+    return;
+  float wheel = GetMouseWheelMove();
+  if (wheel == 0.0f)
+    return;
+  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
+  screen->scrollY -= (int)(wheel * (float)step);
+  if (screen->scrollY < 0)
+    screen->scrollY = 0;
+  if (screen->scrollY > screen->scrollMax)
+    screen->scrollY = screen->scrollMax;
+}
+
+int Gui_AddMachineSlotsScrolled(GuiScreen *screen, const struct MachineDef *m,
+                               ItemStack *previewSlots, bool bound,
+                               Rectangle viewport) {
+  if (screen == NULL || m == NULL)
+    return 0;
+  Gui_BeginScrollArea(screen, viewport);
+  int pad = GUI_SLOT_PAD;
+  int step = GUI_SLOT_SIZE + pad;
+  int cols = (int)((viewport.width + pad) / step);
+  if (cols < 1)
+    cols = 1;
+  int added = 0;
+  for (int i = 0; i < m->slotCount; i++) {
+    int x = (int)viewport.x + (i % cols) * step;
+    int y = (int)viewport.y + (i / cols) * step;
+    if (Gui_AddMachineSlot(screen,
+                           (Rectangle){(float)x, (float)y,
+                                       (float)GUI_SLOT_SIZE,
+                                       (float)GUI_SLOT_SIZE},
+                           m, i, previewSlots, bound) >= 0)
+      added++;
+  }
+  Gui_EndScrollArea(screen);
+  return added;
 }
 
 ItemStack Gui_GetSlotStack(GuiSlot *slot) {
@@ -382,9 +457,25 @@ GuiLayout Gui_MakeLayout(int screenW, int screenH) {
   return l;
 }
 
+static Rectangle GuiSlotViewRect(const GuiScreen *screen, const GuiSlot *slot) {
+  Rectangle r = slot->rect;
+  if (slot->scrolled)
+    r.y -= (float)screen->scrollY;
+  return r;
+}
+
+static bool GuiSlotHoverable(const GuiScreen *screen, const GuiSlot *slot,
+                             Vector2 mouse) {
+  if (!CheckCollisionPointRec(mouse, GuiSlotViewRect(screen, slot)))
+    return false;
+  if (slot->scrolled && !CheckCollisionPointRec(mouse, screen->scrollRect))
+    return false;
+  return true;
+}
+
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
   for (int i = 0; i < screen->slotCount; i++) {
-    if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) {
+    if (GuiSlotHoverable(screen, &screen->slots[i], mouse)) {
       if (outIndex)
         *outIndex = i;
       return &screen->slots[i];
@@ -754,13 +845,19 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
 
   for (int i = 0; i < screen->slotCount; i++) {
     GuiSlot *s = &screen->slots[i];
-    int x = (int)s->rect.x, y = (int)s->rect.y, w = (int)s->rect.width,
-        h = (int)s->rect.height;
-    bool hot = CheckCollisionPointRec(mouse, s->rect);
+    Rectangle view = GuiSlotViewRect(screen, s);
+    int x = (int)view.x, y = (int)view.y, w = (int)view.width,
+        h = (int)view.height;
+    bool hot = GuiSlotHoverable(screen, s, mouse);
+    bool clip = s->scrolled && screen->hasScrollArea;
+    if (clip)
+      BeginScissorMode((int)screen->scrollRect.x, (int)screen->scrollRect.y,
+                       (int)screen->scrollRect.width,
+                       (int)screen->scrollRect.height);
     Texture2D slotTex = Ui_TexSlot();
     Color tint = Ui_Tint(hot);
     if (slotTex.id != 0) {
-      Ui_DrawPanelTex(slotTex, s->rect, tint);
+      Ui_DrawPanelTex(slotTex, view, tint);
     } else {
       Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60, 70, 60, 220}
                                                    : (Color){40, 40, 40, 200};
@@ -825,13 +922,26 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                      Ui_Scale(20), 0, WHITE);
       }
     }
+    if (clip)
+      EndScissorMode();
     if (hot && s->onHover != NULL)
       s->onHover(s, screen, s->user);
   }
 
+  if (screen->hasScrollArea && screen->scrollMax > 0) {
+    float trackH = screen->scrollRect.height;
+    float thumbH = trackH * trackH / (trackH + (float)screen->scrollMax);
+    if (thumbH < 16.0f)
+      thumbH = 16.0f;
+    float t = (float)screen->scrollY / (float)screen->scrollMax;
+    float thumbY = screen->scrollRect.y + t * (trackH - thumbH);
+    DrawRectangle((int)(screen->scrollRect.x + screen->scrollRect.width - 6),
+                  (int)thumbY, 4, (int)thumbH, (Color){180, 180, 180, 220});
+  }
+
   GuiSlot *hotSlot = NULL;
   for (int i = 0; i < screen->slotCount; i++) {
-    if (CheckCollisionPointRec(mouse, screen->slots[i].rect)) {
+    if (GuiSlotHoverable(screen, &screen->slots[i], mouse)) {
       hotSlot = &screen->slots[i];
       break;
     }

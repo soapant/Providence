@@ -369,6 +369,7 @@ void UiInventory_Update(GameState *game) {
     screen = &tmp;
   }
 
+  Gui_UpdateScroll(screen, m);
   GuiScreen right;
   bool hasRight = screen->showItemList;
   if (hasRight)

@@ -64,6 +64,7 @@ struct GuiSlot {
   bool worldBound;
   int fluidTank;
   uint32_t fluidCapacity;
+  bool scrolled;
 };
 
 struct GuiScreen {
@@ -89,6 +90,12 @@ struct GuiScreen {
   struct World *boundWorld;
   int boundX, boundY, boundZ;
   bool bound;
+  bool hasScrollArea;
+  bool scrollBuilding;
+  Rectangle scrollRect;
+  int scrollY;
+  int scrollMax;
+  int scrollContentH;
 };
 
 void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
@@ -102,6 +109,12 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
 int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
                             const struct MachineDef *m, int slotIdx);
 int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, const struct MachineDef *m, int slotIdx, ItemStack *previewSlots, bool bound);
+void Gui_BeginScrollArea(GuiScreen *screen, Rectangle viewport);
+void Gui_EndScrollArea(GuiScreen *screen);
+void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse);
+int Gui_AddMachineSlotsScrolled(GuiScreen *screen, const struct MachineDef *m,
+                               ItemStack *previewSlots, bool bound,
+                               Rectangle viewport);
 typedef struct GuiLayout {
   int slotSize;
   int pad;
