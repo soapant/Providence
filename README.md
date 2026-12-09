@@ -91,7 +91,7 @@ Escalation means better yield, fewer steps, more recovery and casting, not more 
 
 1. **Backbone:** world and block simplicity, machine runtime, energy, transport, recipe schema.
 2. **Recipe pipeline:** merge the GTNH and Pyanodons recipe sets.
-3. **Progression layer:** voltage tiers, then one science pack and tech nodes per era, then the Providence ingot chain, then Providence machine variants.
+3. **Progression layer:** voltage tiers, then one science pack per era, then the Providence ingot chain, then Providence machine variants.
 
 ## Contributing
 
