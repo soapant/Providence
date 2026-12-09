@@ -166,6 +166,7 @@ typedef struct {
   BlockEnergyPort energyPorts[BLOCK_ENERGY_STORAGES_MAX];
   const char *slotTex;
   const char *armTex;
+  const char *overlayTex;
   uint16_t cableAmps;
   uint8_t cableMaxTier;
   float cableThickness;
@@ -213,6 +214,8 @@ typedef struct {
   bool hasSlotTex;
   uint16_t armTile;
   bool hasArmTex;
+  uint16_t overlayTile;
+  bool hasOverlayTex;
   uint16_t cableAmps;
   uint8_t cableMaxTier;
   float cableThickness;
@@ -253,6 +256,8 @@ BlockDir Block_PickArmDir(BlockId id, int bx, int by, int bz, Vector3 origin,
                           Vector3 dir);
 FaceUV Block_GetArmUV(BlockId id);
 bool Block_HasArmTex(BlockId id);
+FaceUV Block_GetOverlayUV(BlockId id);
+bool Block_HasOverlayTex(BlockId id);
 bool Block_ConnectsTo(BlockId selfId, BlockId neighborId);
 bool Block_IsCable(BlockId id);
 uint32_t Block_GetConnectKindMask(BlockId id);

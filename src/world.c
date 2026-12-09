@@ -738,7 +738,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               uvFront = Block_GetFaceUV(skinId, sTfFront);
               uvBack = Block_GetFaceUV(skinId, sTfBack);
               busSkinApplied = true;
-              busFrontUV = Block_GetFaceUV(blockId, 3);
+              busFrontUV = Block_GetOverlayUV(blockId);
             }
           }
         }

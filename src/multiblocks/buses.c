@@ -129,6 +129,10 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   char texPath[96];
   snprintf(texPath, sizeof(texPath), "assets/block/buses/%s_%s.png", tierLower,
            kBusVariantTexSuffix[variant]);
+  char frontPath[128];
+  snprintf(frontPath, sizeof(frontPath),
+           "assets/block/buses/%s_%s_front.png", tierLower,
+           kBusVariantTexSuffix[variant]);
 
   char id[RECIPE_MACHINE_NAME_MAX];
   char name[RECIPE_MACHINE_NAME_MAX];
@@ -177,8 +181,13 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
 
   BlockDef b = {0};
   b.name = name;
-  for (int f = 0; f < 6; f++)
-    b.tex[f] = texPath;
+  b.tex[0] = "assets/block/log_oak_top.png";
+  b.tex[1] = "assets/block/log_oak_top.png";
+  b.tex[2] = "assets/block/log_oak.png";
+  b.tex[3] = frontPath;
+  b.tex[4] = "assets/block/log_oak.png";
+  b.tex[5] = "assets/block/log_oak.png";
+  b.overlayTex = texPath;
   b.solid = true;
   b.drop = name;
   b.machine = m.id;
@@ -194,7 +203,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   ItemDef item = {0};
   item.name = name;
   item.displayName = name;
-  item.icon = texPath;
+  item.icon = frontPath;
   item.maxStack = 64;
   item.type = ITEM_TYPE_BLOCK;
   item.blockId = bid;

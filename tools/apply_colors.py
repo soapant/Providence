@@ -184,6 +184,31 @@ def apply_color(rgba, rgb, keep_gray=False):
     return bytes(out)
 
 
+def composite_over(fg, bg):
+    out = bytearray(fg)
+    for i in range(0, len(fg), 4):
+        fa = fg[i + 3] / 255.0
+        if fa >= 1.0:
+            out[i + 3] = 255
+            continue
+        ba = bg[i + 3] / 255.0
+        oa = fa + ba * (1.0 - fa)
+        if oa <= 0.0:
+            out[i] = out[i + 1] = out[i + 2] = out[i + 3] = 0
+            continue
+        for c in range(3):
+            out[i + c] = int((fg[i + c] * fa + bg[i + c] * ba * (1.0 - fa)) / oa)
+        out[i + 3] = int(oa * 255)
+    return bytes(out)
+
+
+def render_output(rgba, rgb, keep_gray, under):
+    tinted = apply_color(rgba, rgb, keep_gray)
+    if under is not None:
+        tinted = composite_over(tinted, under)
+    return tinted
+
+
 def load_colors(csv_path):
     rows = []
     with open(csv_path, newline='') as f:
@@ -223,6 +248,7 @@ def main():
     ap.add_argument('--name-template', default='{form}_{color}', help='Output name template with {color} and {form} placeholders (form = base stem without _base)')
     ap.add_argument('--strip-prefix', default='', help='Strip this prefix from the form part of the name')
     ap.add_argument('--lower-names', action='store_true', help='Lowercase the color name in the output name')
+    ap.add_argument('--composite-under', default=None, help='Composite the tinted output over this PNG (same dimensions)')
     ap.add_argument('--variant-group', action='store_true', help='Treat all input PNGs as variants of one form; deterministically pick one variant per color (by name hash)')
     ap.add_argument('--require-flag', default=None, help='Only generate colors whose COLUMN value is truthy (yes/true/1), e.g. hasOre')
     ap.add_argument('--keep-gray', action='store_true', help='Leave bright near-grey pixels (stone) unchanged; only tint saturated or dark pixels')
@@ -234,6 +260,9 @@ def main():
         raise SystemExit(2)
 
     colors = load_colors(args.csv)
+    under = None
+    if args.composite_under:
+        under = read_png_rgba(args.composite_under)
     if args.require_flag:
         flagged = load_flags(args.csv, args.require_flag)
         colors = [c for c in colors if c[0] in flagged]
@@ -284,7 +313,7 @@ def main():
                 continue
             if os.path.exists(out_path) and not args.override and not args.force:
                 continue
-            write_png_rgba(out_path, w, h, apply_color(rgba, rgb, args.keep_gray))
+            write_png_rgba(out_path, w, h, render_output(rgba, rgb, args.keep_gray, under[2] if under else None))
             cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
             cache_dirty = True
             print(out_path)
@@ -337,7 +366,7 @@ def main():
                 continue
             if rgba is None:
                 w, h, rgba = read_png_rgba(png)
-            write_png_rgba(out_path, w, h, apply_color(rgba, rgb, args.keep_gray))
+            write_png_rgba(out_path, w, h, render_output(rgba, rgb, args.keep_gray, under[2] if under else None))
             cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
             cache_dirty = True
             print(out_path)

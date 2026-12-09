@@ -32,6 +32,7 @@ static void CopyDefStrings(BlockDef *dst, BlockDef src) {
   dst->machine = StrDupOrNull(src.machine);
   dst->slotTex = StrDupOrNull(src.slotTex);
   dst->armTex = StrDupOrNull(src.armTex);
+  dst->overlayTex = StrDupOrNull(src.overlayTex);
   for (int f = 0; f < 6; f++)
     dst->tex[f] = StrDupOrNull(src.tex[f]);
 }
@@ -94,6 +95,11 @@ BlockId Block_Register(BlockDef def) {
         if (d->armTex)
           free((void*)d->armTex);
         d->armTex = StrDupOrNull(def.armTex);
+      }
+      if (def.overlayTex && def.overlayTex != d->overlayTex) {
+        if (d->overlayTex)
+          free((void*)d->overlayTex);
+        d->overlayTex = StrDupOrNull(def.overlayTex);
       }
       if (def.cableAmps > 0) {
         d->cableAmps = def.cableAmps;
@@ -208,6 +214,8 @@ void Block_InitRegistry(void) {
       malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
   uint16_t *armTileIndex =
       malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
+  uint16_t *overlayTileIndex =
+      malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
   for (BlockId b = 0; b < blockCount; b++) {
     for (int f = 0; f < 6; f++) {
       const char *p = defs[b].tex[f];
@@ -221,6 +229,7 @@ void Block_InitRegistry(void) {
     }
     slotTileIndex[b] = defs[b].slotTex ? (uint16_t)FindTile(paths, &npaths, defs[b].slotTex) : tileIndex[b][1];
     armTileIndex[b] = defs[b].armTex ? (uint16_t)FindTile(paths, &npaths, defs[b].armTex) : tileIndex[b][2];
+    overlayTileIndex[b] = defs[b].overlayTex ? (uint16_t)FindTile(paths, &npaths, defs[b].overlayTex) : tileIndex[b][3];
   }
 
   int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
@@ -293,6 +302,8 @@ void Block_InitRegistry(void) {
     registry[b].dropItemName = d->dropItem;
     registry[b].armTile = armTileIndex[b];
     registry[b].hasArmTex = d->armTex != NULL;
+    registry[b].overlayTile = overlayTileIndex[b];
+    registry[b].hasOverlayTex = d->overlayTex != NULL;
     registry[b].cableAmps = d->cableAmps;
     registry[b].cableMaxTier = d->cableMaxTier;
     registry[b].cableThickness = d->cableThickness;
@@ -309,6 +320,7 @@ void Block_InitRegistry(void) {
   free(tileIndex);
   free(slotTileIndex);
   free(armTileIndex);
+  free(overlayTileIndex);
   for (BlockId b = 0; b < blockCount; b++) {
     const char *dn = defs[b].drop;
     if (dn == NULL || dn[0] == 0)
@@ -522,6 +534,22 @@ FaceUV Block_GetArmUV(BlockId id) {
 
 bool Block_HasArmTex(BlockId id) {
   return id < blockCount && registry[id].hasArmTex;
+}
+
+FaceUV Block_GetOverlayUV(BlockId id) {
+  if (id >= blockCount)
+    id = 0;
+  if (!registry[id].hasOverlayTex)
+    return Block_GetFaceUV(id, 3);
+  int tile = registry[id].overlayTile;
+  int col = tile % atlasTilesPerRow;
+  int row = tile / atlasTilesPerRow;
+  float size = (float)TEXTURE_SIZE / (float)atlasPixelSize;
+  return (FaceUV){col * size, row * size, (col + 1) * size, (row + 1) * size};
+}
+
+bool Block_HasOverlayTex(BlockId id) {
+  return id < blockCount && registry[id].hasOverlayTex;
 }
 
 FaceUV Block_GetSlotUV(BlockId id) {

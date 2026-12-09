@@ -52,6 +52,7 @@ typedef struct {
   bool keep_gray;
   const char *strip_prefix;
   bool lower_names;
+  const char *composite_under;
 } GenTextureStep;
 
 static bool gen_force_clean_dir(const char *dir) {
@@ -112,6 +113,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     nob_cmd_append(&cmd, "--strip-prefix", step->strip_prefix);
   if (step->lower_names)
     nob_cmd_append(&cmd, "--lower-names");
+  if (step->composite_under && step->composite_under[0])
+    nob_cmd_append(&cmd, "--composite-under", step->composite_under);
   if (!nob_cmd_run(&cmd)) return false;
   return true;
 }
@@ -144,6 +147,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/block/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .keep_gray = true, .exclude_name = "block_base.png"},
       {.dir = "assets/block/ores", .name = "block_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_block"},
       {.dir = "assets/block/buses", .suffix = "_base.png", .csv = "core/voltage_data.csv", .override = true, .name_template = "{color}_{form}", .strip_prefix = "bus_", .lower_names = true},
+      {.dir = "assets/block/buses", .suffix = "_base.png", .csv = "core/voltage_data.csv", .override = true, .name_template = "{color}_{form}_front", .strip_prefix = "bus_", .lower_names = true, .composite_under = "assets/block/log_oak.png"},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;
