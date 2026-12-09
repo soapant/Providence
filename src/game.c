@@ -640,6 +640,12 @@ static void DrawTargetInfo(GameState *game) {
   char lines[16][96];
   int lineCount = 0;
   snprintf(lines[lineCount++], sizeof(lines[0]), "%s", name);
+  if (bt != NULL && !World_TechUnlocked(&game->world, bt->minTier) &&
+      lineCount < 16) {
+    const char *tn = VoltageTier_Name((VoltageTier)bt->minTier);
+    snprintf(lines[lineCount++], sizeof(lines[0]), "Locked: requires %s",
+             tn != NULL ? tn : "higher technology");
+  }
   const MachineDef *mbDef = Block_GetMachineDef(bid);
   BlockState *st = World_GetBlockState(&game->world, bx, by, bz);
   unsigned recipeTime = 0;
