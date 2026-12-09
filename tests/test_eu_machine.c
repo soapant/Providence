@@ -21,6 +21,12 @@ static void InitGame(void) {
 
 int main(void) {
   InitGame();
+  const MachineDef *efDef = Machine_Find("electric_furnace");
+  assert(efDef != NULL);
+  assert(efDef->hasProvidenceSlot);
+  assert(efDef->slotCount == 3);
+  assert(efDef->slots[2].acceptTag != NULL &&
+         strcmp(efDef->slots[2].acceptTag, "providence_core") == 0);
   World w; World_Init(&w, 0);
   w.render_distance=2;
   for(int i=0;i<300;i++) World_Update(&w,(Vector3){0,0,0});

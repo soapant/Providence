@@ -398,6 +398,19 @@ int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
   return n;
 }
 
+int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
+                          const struct MachineDef *m, ItemStack *previewSlots,
+                          bool bound) {
+  if (screen == NULL || l == NULL || m == NULL || !m->hasProvidenceSlot ||
+      m->slotCount <= 0)
+    return -1;
+  Rectangle r = {(float)(l->panelX + l->panelW - l->pad - l->slotSize - 70),
+                 (float)(l->mainY - l->slotSize - l->pad - 30),
+                 (float)l->slotSize, (float)l->slotSize};
+  return Gui_AddMachineSlot(screen, r, m, m->slotCount - 1, previewSlots,
+                            bound);
+}
+
 bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int z, const struct MachineDef *m) {
   if (!game || !w || !m) return false;
   if (m->slotCount > 0) { ItemCapability ic={w,x,y,z,m->slotCount}; ItemCap_Ensure(&ic, m->slotCount); }
@@ -408,6 +421,7 @@ bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int 
   GuiScreen_BindWorld(&game->gui, w, x, y, z);
   game->gui.showItemList = true;
   if (m->buildGuiSlots) m->buildGuiSlots(&game->gui, &l, game, m, NULL, true);
+  Gui_AddProvidenceSlot(&game->gui, &l, m, NULL, true);
   Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
   game->guiOpen = true; game->invOpen = true; game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
   return true;

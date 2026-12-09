@@ -131,6 +131,7 @@ typedef struct MachineDef {
   int outputSlots;
   int slotCount;
   MachineSlot *slots;
+  bool hasProvidenceSlot;
   int fluidTankCount;
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
   int energyStorageCount;

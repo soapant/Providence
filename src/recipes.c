@@ -615,13 +615,26 @@ bool Machine_Register(MachineDef def) {
     TraceLog(LOG_WARNING, "[machines] missing slots for '%s'", def.id);
     return false;
   }
+  bool addProvidence =
+      (def.kind == MACHINE_KIND_EU_CONSUMER ||
+       def.kind == MACHINE_KIND_EU_PRODUCER) &&
+      def.slotCount > 0 && !def.hasProvidenceSlot;
+  int totalSlots = def.slotCount + (addProvidence ? 1 : 0);
   MachineDef copy = def;
   copy.slots = NULL;
-  if (def.slotCount > 0) {
-    copy.slots = malloc((size_t)def.slotCount * sizeof(MachineSlot));
+  if (totalSlots > 0) {
+    copy.slots = malloc((size_t)totalSlots * sizeof(MachineSlot));
     if (copy.slots == NULL)
       return false;
     memcpy(copy.slots, def.slots, (size_t)def.slotCount * sizeof(MachineSlot));
+  }
+  if (addProvidence) {
+    MachineSlot *ps = &copy.slots[def.slotCount];
+    memset(ps, 0, sizeof(*ps));
+    ps->role = MACHINE_SLOT_AUX;
+    ps->acceptTag = "providence_core";
+    copy.slotCount = totalSlots;
+    copy.hasProvidenceSlot = true;
   }
   arrpush(machines, copy);
   arrpush(machineBuckets, (RecipeBucket){0});

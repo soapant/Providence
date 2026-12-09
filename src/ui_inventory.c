@@ -340,6 +340,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       }
     }
     m->buildGuiSlots(&preview, &l, game, m, slots, false);
+    Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
     built=true;
   }
