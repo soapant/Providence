@@ -36,18 +36,33 @@ def casing_paths(tex_dir, tier):
 
 def build_blocks(tiers, tex_dir, root):
     blocks = []
+    overlay_abs = os.path.join(root, "assets", "block", "hulls",
+                               "overlay_energy_1a_out.png")
+    overlay = rel(overlay_abs, root) if os.path.exists(overlay_abs) else None
     for tier in tiers:
         paths = casing_paths(tex_dir, tier)
         if not all(os.path.exists(p) for p in paths.values()):
             continue
-        blocks.append({
-            "name": f"{tier} Machine Casing",
+        tex = {
             "texTop": rel(paths["top"], root),
             "texSide": rel(paths["side"], root),
             "texBottom": rel(paths["bottom"], root),
+        }
+        blocks.append({
+            "name": f"{tier} Machine Casing",
+            **tex,
             "solid": True,
             "hardness": 3.0,
         })
+        hull = {
+            "name": f"{tier} Machine Hull",
+            **tex,
+            "solid": True,
+            "hardness": 3.0,
+        }
+        if overlay is not None:
+            hull["overlayTex"] = overlay
+        blocks.append(hull)
     return blocks
 
 

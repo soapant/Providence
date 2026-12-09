@@ -636,7 +636,7 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
 
 static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
   int connectableCount = 0;
-  int busCount = 0;
+  int overlayCount = 0;
   for (int cx = 0; cx < CHUNK_SIZE; cx++)
     for (int cy = 0; cy < WORLD_HEIGHT; cy++)
       for (int cz = 0; cz < CHUNK_SIZE; cz++) {
@@ -644,13 +644,12 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         if (Block_IsConnectable(cellId)) {
           connectableCount++;
         } else if (cellId != BLOCK_AIR) {
-          BlockType *cellBt = Block_GetType(cellId);
-          if (cellBt != NULL && cellBt->busKind != BUS_NONE)
-            busCount++;
+          if (Block_HasOverlayTex(cellId))
+            overlayCount++;
         }
       }
   int maxVerts = CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36 +
-                 connectableCount * 144 + busCount * 6;
+                 connectableCount * 144 + overlayCount * 6;
   Vector3 *vertices = malloc((size_t)maxVerts * sizeof(Vector3));
   Vector3 *normals = malloc((size_t)maxVerts * sizeof(Vector3));
   float *texcoords = malloc((size_t)maxVerts * 2 * sizeof(float));
@@ -713,9 +712,9 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         FaceUV uvRight = Block_GetFaceUV(blockId, tfRight);
         FaceUV uvFront = Block_GetFaceUV(blockId, tfFront);
         FaceUV uvBack = Block_GetFaceUV(blockId, tfBack);
-        bool busSkinApplied = false;
-        FaceUV busFrontUV = {0};
-        const float busEps = 0.002f;
+        const float overlayEps = 0.002f;
+        bool hasOverlay = Block_HasOverlayTex(blockId);
+        FaceUV overlayUV = hasOverlay ? Block_GetOverlayUV(blockId) : (FaceUV){0};
         {
           BlockType *bt = Block_GetType(blockId);
           if (bt != NULL && bt->busKind != BUS_NONE) {
@@ -737,8 +736,6 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               uvLeft = Block_GetFaceUV(skinId, sTfLeft);
               uvFront = Block_GetFaceUV(skinId, sTfFront);
               uvBack = Block_GetFaceUV(skinId, sTfBack);
-              busSkinApplied = true;
-              busFrontUV = Block_GetOverlayUV(blockId);
             }
           }
         }
@@ -773,14 +770,14 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               AO_YZ(nb, x - 1, iy, z, -1, -1), AO_YZ(nb, x - 1, iy, z, -1, +1),
               AO_YZ(nb, x - 1, iy, z, +1, +1), AO_YZ(nb, x - 1, iy, z, +1, -1),
               0.72f, tint);
-          if (busSkinApplied && tfLeft == 3) {
+          if (tfLeft == 3 && hasOverlay) {
             PushFace(
                 vertices, normals, texcoords, colors, &vertCount,
-                (Vector3){fx - busEps, fy, fz},
-                (Vector3){fx - busEps, fy, fz + 1.0f},
-                (Vector3){fx - busEps, fy + 1.0f, fz + 1.0f},
-                (Vector3){fx - busEps, fy + 1.0f, fz}, (Vector3){-1, 0, 0},
-                busFrontUV,
+                (Vector3){fx - overlayEps, fy, fz},
+                (Vector3){fx - overlayEps, fy, fz + 1.0f},
+                (Vector3){fx - overlayEps, fy + 1.0f, fz + 1.0f},
+                (Vector3){fx - overlayEps, fy + 1.0f, fz}, (Vector3){-1, 0, 0},
+                overlayUV,
                 AO_YZ(nb, x - 1, iy, z, -1, -1),
                 AO_YZ(nb, x - 1, iy, z, -1, +1),
                 AO_YZ(nb, x - 1, iy, z, +1, +1),
@@ -797,14 +794,14 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               AO_YZ(nb, x + 1, iy, z, -1, +1), AO_YZ(nb, x + 1, iy, z, -1, -1),
               AO_YZ(nb, x + 1, iy, z, +1, -1), AO_YZ(nb, x + 1, iy, z, +1, +1),
               0.72f, tint);
-          if (busSkinApplied && tfRight == 3) {
+          if (tfRight == 3 && hasOverlay) {
             PushFace(
                 vertices, normals, texcoords, colors, &vertCount,
-                (Vector3){fx + 1.0f + busEps, fy, fz + 1.0f},
-                (Vector3){fx + 1.0f + busEps, fy, fz},
-                (Vector3){fx + 1.0f + busEps, fy + 1.0f, fz},
-                (Vector3){fx + 1.0f + busEps, fy + 1.0f, fz + 1.0f},
-                (Vector3){1, 0, 0}, busFrontUV,
+                (Vector3){fx + 1.0f + overlayEps, fy, fz + 1.0f},
+                (Vector3){fx + 1.0f + overlayEps, fy, fz},
+                (Vector3){fx + 1.0f + overlayEps, fy + 1.0f, fz},
+                (Vector3){fx + 1.0f + overlayEps, fy + 1.0f, fz + 1.0f},
+                (Vector3){1, 0, 0}, overlayUV,
                 AO_YZ(nb, x + 1, iy, z, -1, +1),
                 AO_YZ(nb, x + 1, iy, z, -1, -1),
                 AO_YZ(nb, x + 1, iy, z, +1, -1),
@@ -821,14 +818,14 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               AO_XY(nb, x, iy, z + 1, -1, -1), AO_XY(nb, x, iy, z + 1, +1, -1),
               AO_XY(nb, x, iy, z + 1, +1, +1), AO_XY(nb, x, iy, z + 1, -1, +1),
               0.88f, tint);
-          if (busSkinApplied && tfFront == 3) {
+          if (tfFront == 3 && hasOverlay) {
             PushFace(
                 vertices, normals, texcoords, colors, &vertCount,
-                (Vector3){fx, fy, fz + 1.0f + busEps},
-                (Vector3){fx + 1.0f, fy, fz + 1.0f + busEps},
-                (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f + busEps},
-                (Vector3){fx, fy + 1.0f, fz + 1.0f + busEps},
-                (Vector3){0, 0, 1}, busFrontUV,
+                (Vector3){fx, fy, fz + 1.0f + overlayEps},
+                (Vector3){fx + 1.0f, fy, fz + 1.0f + overlayEps},
+                (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f + overlayEps},
+                (Vector3){fx, fy + 1.0f, fz + 1.0f + overlayEps},
+                (Vector3){0, 0, 1}, overlayUV,
                 AO_XY(nb, x, iy, z + 1, -1, -1),
                 AO_XY(nb, x, iy, z + 1, +1, -1),
                 AO_XY(nb, x, iy, z + 1, +1, +1),
@@ -844,14 +841,14 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               AO_XY(nb, x, iy, z - 1, +1, -1), AO_XY(nb, x, iy, z - 1, -1, -1),
               AO_XY(nb, x, iy, z - 1, -1, +1), AO_XY(nb, x, iy, z - 1, +1, +1),
               0.88f, tint);
-          if (busSkinApplied && tfBack == 3) {
+          if (tfBack == 3 && hasOverlay) {
             PushFace(
                 vertices, normals, texcoords, colors, &vertCount,
-                (Vector3){fx + 1.0f, fy, fz - busEps},
-                (Vector3){fx, fy, fz - busEps},
-                (Vector3){fx, fy + 1.0f, fz - busEps},
-                (Vector3){fx + 1.0f, fy + 1.0f, fz - busEps},
-                (Vector3){0, 0, -1}, busFrontUV,
+                (Vector3){fx + 1.0f, fy, fz - overlayEps},
+                (Vector3){fx, fy, fz - overlayEps},
+                (Vector3){fx, fy + 1.0f, fz - overlayEps},
+                (Vector3){fx + 1.0f, fy + 1.0f, fz - overlayEps},
+                (Vector3){0, 0, -1}, overlayUV,
                 AO_XY(nb, x, iy, z - 1, +1, -1),
                 AO_XY(nb, x, iy, z - 1, -1, -1),
                 AO_XY(nb, x, iy, z - 1, -1, +1),
@@ -1602,3 +1599,4 @@ void World_Unload(World *world) {
 
   Block_UnloadRegistry();
 }
+

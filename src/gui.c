@@ -700,13 +700,17 @@ Model Drop_GetCubeModel(uint16_t bid) {
       {0, 0, 1}, {0, 0, -1}, {0, -1, 0}, {0, 1, 0}, {-1, 0, 0}, {1, 0, 0},
   };
 
+  bool hasOverlay = Block_HasOverlayTex(bid);
+  int vertCount = hasOverlay ? 28 : 24;
+  int triCount = hasOverlay ? 14 : 12;
+
   Mesh mesh = {0};
-  mesh.vertexCount = 24;
-  mesh.triangleCount = 12;
-  mesh.vertices = malloc(24 * 3 * sizeof(float));
-  mesh.normals = malloc(24 * 3 * sizeof(float));
-  mesh.texcoords = malloc(24 * 2 * sizeof(float));
-  mesh.indices = malloc(12 * 3 * sizeof(unsigned short));
+  mesh.vertexCount = vertCount;
+  mesh.triangleCount = triCount;
+  mesh.vertices = malloc((size_t)vertCount * 3 * sizeof(float));
+  mesh.normals = malloc((size_t)vertCount * 3 * sizeof(float));
+  mesh.texcoords = malloc((size_t)vertCount * 2 * sizeof(float));
+  mesh.indices = malloc((size_t)triCount * 3 * sizeof(unsigned short));
 
   int vi = 0, ti = 0;
   for (int f = 0; f < 6; f++) {
@@ -736,6 +740,32 @@ Model Drop_GetCubeModel(uint16_t bid) {
     mesh.indices[ti++] = (unsigned short)(f * 4 + 0);
     mesh.indices[ti++] = (unsigned short)(f * 4 + 2);
     mesh.indices[ti++] = (unsigned short)(f * 4 + 3);
+  }
+  if (hasOverlay) {
+    FaceUV ouv = Block_GetOverlayUV(bid);
+    float uvs[4][2] = {{ouv.u0, ouv.v1},
+                       {ouv.u1, ouv.v1},
+                       {ouv.u1, ouv.v0},
+                       {ouv.u0, ouv.v0}};
+    int base = vi;
+    for (int c = 0; c < 4; c++) {
+      Vector3 p = corners[faces[0][c]];
+      mesh.vertices[vi * 3 + 0] = p.x;
+      mesh.vertices[vi * 3 + 1] = p.y;
+      mesh.vertices[vi * 3 + 2] = p.z + 0.001f;
+      mesh.normals[vi * 3 + 0] = 0.0f;
+      mesh.normals[vi * 3 + 1] = 0.0f;
+      mesh.normals[vi * 3 + 2] = 1.0f;
+      mesh.texcoords[vi * 2 + 0] = uvs[c][0];
+      mesh.texcoords[vi * 2 + 1] = uvs[c][1];
+      vi++;
+    }
+    mesh.indices[ti++] = (unsigned short)(base + 0);
+    mesh.indices[ti++] = (unsigned short)(base + 1);
+    mesh.indices[ti++] = (unsigned short)(base + 2);
+    mesh.indices[ti++] = (unsigned short)(base + 0);
+    mesh.indices[ti++] = (unsigned short)(base + 2);
+    mesh.indices[ti++] = (unsigned short)(base + 3);
   }
 
   UploadMesh(&mesh, false);

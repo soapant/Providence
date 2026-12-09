@@ -646,6 +646,9 @@ void Block_LoadManifest(const char *path) {
         armTexName = Json_Str(Json_Get(j, "connectorTex"));
       if (armTexName != NULL)
         def.armTex = armTexName;
+      const char *overlayTexName = Json_Str(Json_Get(j, "overlayTex"));
+      if (overlayTexName != NULL)
+        def.overlayTex = overlayTexName;
       if (Json_Get(j, "hardness"))
         def.hardness = (float)Json_Num(Json_Get(j, "hardness"), def.hardness);
       if (Json_Get(j, "drop"))
