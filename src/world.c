@@ -504,6 +504,9 @@ static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
   static const int dirs[6][3] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0},
                                  {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
   *outFacing = busFacing;
+  BlockType *selfBt = Block_GetType(busId);
+  if (selfBt != NULL && selfBt->busKind == BUS_PROVIDENCE)
+    return BLOCK_AIR;
   int ccx, ccy, ccz;
   if (MeshStateCtrl(bst, &ccx, &ccy, &ccz)) {
     for (int pass = 0; pass < 2; pass++) {

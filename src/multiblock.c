@@ -988,6 +988,8 @@ static const char *MultiblockBusKindName(int busKind) {
     return "Energy Input Hatch";
   case BUS_ENERGY_OUTPUT:
     return "Energy Output Hatch";
+  case BUS_PROVIDENCE:
+    return "Providence Hatch";
   default:
     return "bus";
   }

@@ -224,6 +224,51 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   Item_Register(item);
 }
 
+static void ProvidenceHatchRegister(int level) {
+  char name[32];
+  char id[32];
+  char blockTex[96];
+  snprintf(name, sizeof(name), "Providence %d Hatch", level);
+  snprintf(id, sizeof(id), "providence_hatch_%d", level);
+  snprintf(blockTex, sizeof(blockTex),
+           "assets/block/providence/providence_block_%d.png", level);
+
+  MachineDef m = {0};
+  snprintf(m.id, sizeof(m.id), "%s", id);
+  snprintf(m.name, sizeof(m.name), "%s", name);
+  MachineSlot *ownedSlots = calloc(1, sizeof(MachineSlot));
+  if (ownedSlots == NULL)
+    return;
+  ownedSlots[0].role = MACHINE_SLOT_AUX;
+  ownedSlots[0].acceptTag = "providence_core";
+  m.slotCount = 1;
+  m.slots = ownedSlots;
+
+  BlockDef b = {0};
+  b.name = name;
+  for (int f = 0; f < 6; f++)
+    b.tex[f] = blockTex;
+  b.overlayTex = "assets/block/providence/machine_core_base.png";
+  b.solid = true;
+  b.drop = name;
+  b.machine = m.id;
+  b.onBroken = MachineOnBroken;
+  b.onInteract = BusInteract;
+  b.busKind = BUS_PROVIDENCE;
+  BlockId bid = Block_Register(b);
+  Machine_Register(m);
+  free(ownedSlots);
+
+  ItemDef item = {0};
+  item.name = name;
+  item.displayName = name;
+  item.icon = blockTex;
+  item.maxStack = 64;
+  item.type = ITEM_TYPE_BLOCK;
+  item.blockId = bid;
+  Item_Register(item);
+}
+
 void Buses_Init(void) {
   static bool registered = false;
   if (registered)
@@ -232,6 +277,8 @@ void Buses_Init(void) {
   for (int t = 0; t < VOLT_COUNT; t++)
     for (int v = 0; v < BUS_VARIANT_COUNT; v++)
       BusRegisterVariant(v, (VoltageTier)t);
+  for (int level = 1; level <= 12; level++)
+    ProvidenceHatchRegister(level);
 }
 
 REGISTER_MODULE(130, Buses_Init);

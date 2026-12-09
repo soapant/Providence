@@ -27,6 +27,7 @@ typedef enum BusKind {
   BUS_FLUID_OUTPUT,
   BUS_ENERGY_INPUT,
   BUS_ENERGY_OUTPUT,
+  BUS_PROVIDENCE,
 } BusKind;
 
 typedef enum BlockDir {
