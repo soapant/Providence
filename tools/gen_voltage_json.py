@@ -34,10 +34,6 @@ def casing_paths(tex_dir, tier):
     }
 
 
-def science_path(science_dir, tier):
-    return os.path.join(science_dir, f"{tier.lower()}_science.png")
-
-
 def build_blocks(tiers, tex_dir, root):
     blocks = []
     overlay_abs = os.path.join(root, "assets", "block", "hulls",
@@ -70,24 +66,6 @@ def build_blocks(tiers, tex_dir, root):
     return blocks
 
 
-def build_science_items(tiers, science_dir, root):
-    items = []
-    for tier in tiers:
-        path = science_path(science_dir, tier)
-        if not os.path.exists(path):
-            continue
-        items.append({
-            "name": f"{tier} Science",
-            "displayName": f"{tier} Science",
-            "icon": rel(path, root),
-            "maxStack": 64,
-            "type": "material",
-            "tags": "science",
-            "tier": tier,
-        })
-    return items
-
-
 def is_generated_block(entry):
     for key in ("tex", "texTop", "texSide", "texFront", "texBottom"):
         tex = entry.get(key, "")
@@ -95,11 +73,6 @@ def is_generated_block(entry):
                 and "_machine_casing_" in tex):
             return True
     return False
-
-
-def is_generated_item(entry):
-    icon = entry.get("icon", "")
-    return isinstance(icon, str) and icon.startswith("assets/item/sciences/")
 
 
 def load_entries(path, key):
@@ -119,14 +92,12 @@ def write_entries(path, key, entries):
     os.replace(tmp, path)
 
 
-def signature(tiers, tex_dir, science_dir):
+def signature(tiers, tex_dir):
     h = hashlib.sha256()
     h.update(json.dumps(tiers).encode("utf-8"))
     h.update(b"\0")
     for tier in tiers:
-        paths = list(casing_paths(tex_dir, tier).values())
-        paths.append(science_path(science_dir, tier))
-        for path in paths:
+        for path in casing_paths(tex_dir, tier).values():
             h.update(path.encode("utf-8"))
             if os.path.exists(path):
                 st = os.stat(path)
@@ -141,15 +112,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=os.path.join(root, "core", "voltage_data.csv"))
     ap.add_argument("--tex-dir", default=os.path.join(root, "assets", "block", "casings"))
-    ap.add_argument("--science-dir", default=os.path.join(root, "assets", "item", "sciences"))
     ap.add_argument("--blocks-out", default=os.path.join(root, "assets", "blocks.json"))
-    ap.add_argument("--items-out", default=os.path.join(root, "assets", "sciences.json"))
     ap.add_argument("--cache", default=os.path.join(root, "core", ".gen_voltage_cache.json"))
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
     tiers = load_tiers(args.csv)
-    sig = signature(tiers, args.tex_dir, args.science_dir)
+    sig = signature(tiers, args.tex_dir)
     if not args.force and os.path.exists(args.cache):
         try:
             with open(args.cache, encoding="utf-8") as f:
@@ -166,18 +135,10 @@ def main():
     blocks.extend(generated_blocks)
     write_entries(args.blocks_out, "blocks", blocks)
 
-    generated_items = build_science_items(tiers, args.science_dir, root)
-    items = [e for e in load_entries(args.items_out, "items")
-             if not is_generated_item(e)]
-    items.extend(generated_items)
-    write_entries(args.items_out, "items", items)
-
     with open(args.cache, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"sig": sig, "blocks": len(generated_blocks),
-                   "items": len(generated_items)}, f, indent=2)
+        json.dump({"sig": sig, "blocks": len(generated_blocks)}, f, indent=2)
         f.write("\n")
     print(args.blocks_out)
-    print(args.items_out)
 
 
 if __name__ == "__main__":

@@ -46,20 +46,6 @@ static int TierFromName(const char *name) {
   return best;
 }
 
-static bool ScienceUse(Item *item, ItemStack *stack, struct GameState *game,
-                       int button, bool holding) {
-  (void)holding;
-  if (item == NULL || stack == NULL || game == NULL)
-    return false;
-  if (button != ITEM_USE_RIGHT)
-    return false;
-  if (!World_RaiseTechTier(&game->world, item->tier))
-    return false;
-  if (stack->count > 0)
-    stack->count--;
-  return true;
-}
-
 static void ApplyBlockTiers(void) {
   for (BlockId b = 1; b < Block_Count(); b++) {
     BlockType *bt = Block_GetType(b);
@@ -137,9 +123,4 @@ void Tech_Init(void) {
       break;
   }
   ApplyBlockTiers();
-  for (ItemId i = 1; i < Item_Count(); i++) {
-    Item *it = Item_Get(i);
-    if (it->onUse == NULL && Item_HasTag(i, "science"))
-      it->onUse = ScienceUse;
-  }
 }

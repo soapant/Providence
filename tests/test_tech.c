@@ -9,7 +9,7 @@
 #include "recipes.h"
 #include "energy_tier.h"
 #include "tech.h"
-#include "game.h"
+#include "science.h"
 
 static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -17,9 +17,9 @@ static void InitGame(void) {
   SetTraceLogLevel(LOG_NONE);
   Block_LoadManifest("assets/blocks.json");
   VoltageTier_LoadData("core/voltage_data.csv");
+  Science_Init();
   Block_InitRegistry();
   Item_LoadManifest("assets/items.json");
-  Item_LoadManifest("assets/sciences.json");
   Item_InitRegistry();
   Recipes_Init();
   Fluid_InitRegistry();
