@@ -285,15 +285,15 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   bool built=false;
   if (m && m->buildGuiSlots) {
     int sc = m->slotCount;
-    for (int si=0, ii=0; si<sc && ii<RECIPE_MAX_INPUTS; si++) {
+    for (int si=0, ii=0; si<sc && ii<r->inputCount; si++) {
       if (m->slots[si].role == MACHINE_SLOT_OUTPUT) continue;
-      while (ii < RECIPE_MAX_INPUTS && r->inputs[ii].amount==0) ii++;
-      if (ii < RECIPE_MAX_INPUTS) Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
+      while (ii < r->inputCount && r->inputs[ii].amount==0) ii++;
+      if (ii < r->inputCount) Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
     }
-    for (int si=0, oi=0; si<sc && oi<RECIPE_MAX_OUTPUTS; si++) {
+    for (int si=0, oi=0; si<sc && oi<r->outputCount; si++) {
       if (m->slots[si].role != MACHINE_SLOT_OUTPUT) continue;
-      while (oi < RECIPE_MAX_OUTPUTS && r->outputs[oi].amount==0) oi++;
-      if (oi < RECIPE_MAX_OUTPUTS) Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
+      while (oi < r->outputCount && r->outputs[oi].amount==0) oi++;
+      if (oi < r->outputCount) Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
     }
     for (int si=0; si<sc; si++) {
       if (slots[si].count!=0 || !m->slots[si].acceptTag) continue;

@@ -64,6 +64,7 @@ size_t BlockStateIndex(int lx, int ly, int lz);
 void BlockStateFree(BlockState *st);
 bool BlockStateEnsureFluids(BlockState *st, int count);
 bool BlockStateEnsureEnergy(BlockState *st, int count);
+bool BlockStateEnsureKV(BlockState *st, int count);
 void RecordEdit(World *world, int x, int y, int z, BlockId id);
 void QueueMesh(World *world, Chunk *chunk);
 void ChunkTickableRebuild(Chunk *c);

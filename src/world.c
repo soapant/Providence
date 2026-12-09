@@ -1569,8 +1569,13 @@ void World_Unload(World *world) {
     }
     free(c);
   }
-  for (int i=0;i<world->pendingBlockStateCount;i++) free(world->pendingBlockStates[i].slots);
+  for (int i=0;i<world->pendingBlockStateCount;i++) {
+    free(world->pendingBlockStates[i].slots);
+    free(world->pendingBlockStates[i].kv);
+  }
   free(world->pendingBlockStates);
+  for (int i=0;i<world->pendingFluidCount;i++) free(world->pendingFluids[i].fluids);
+  for (int i=0;i<world->pendingEnergyCount;i++) free(world->pendingEnergy[i].energy);
   World_DetachedStatesFreeLocked(world);
   free(world->table);
   free(world->drawList);

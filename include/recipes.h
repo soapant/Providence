@@ -15,9 +15,6 @@ struct GuiScreen;
 struct GuiLayout;
 
 #define RECIPE_MACHINE_NAME_MAX 32
-#define RECIPE_MAX_INPUTS 16
-#define RECIPE_MAX_OUTPUTS 16
-#define RECIPE_MAX_TAGS 4
 #define RECIPE_TAG_LEN 32
 
 #define RECIPE_MACHINE_CRAFTING_TABLE "crafting_table"
@@ -39,15 +36,17 @@ typedef struct {
   FluidId fluid;
   uint64_t amount;
   int tagCount;
-  char tags[RECIPE_MAX_TAGS][RECIPE_TAG_LEN];
+  char (*tags)[RECIPE_TAG_LEN];
 } Ingredient;
 
 typedef struct {
   char machine[RECIPE_MACHINE_NAME_MAX];
   bool shaped;
-  Ingredient inputs[RECIPE_MAX_INPUTS];
-  Ingredient outputs[RECIPE_MAX_OUTPUTS];
-  uint8_t outputChance[RECIPE_MAX_OUTPUTS];
+  Ingredient *inputs;
+  int inputCount;
+  Ingredient *outputs;
+  int outputCount;
+  uint8_t *outputChance;
   unsigned int time;
   RecipeEnergyType energyType;
   uint32_t euPerTick;

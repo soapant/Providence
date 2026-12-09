@@ -128,9 +128,10 @@ static void RecipeBucket_IndexRecipe(RecipeBucket *b, const Recipe *r,
                       index);
     return;
   }
-  int ids[RECIPE_MAX_INPUTS];
+  int idsLen = r->inputCount > 0 ? r->inputCount : 1;
+  int ids[idsLen];
   int nIds = 0;
-  for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+  for (int j = 0; j < r->inputCount; j++) {
     const Ingredient *ing = &r->inputs[j];
     if (ing->kind != INGREDIENT_ITEM || ing->amount == 0 ||
         ing->item == ITEM_NONE)
@@ -196,6 +197,38 @@ static void CopyTag(char *dst, const char *src) {
   dst[RECIPE_TAG_LEN - 1] = 0;
 }
 
+static void Ingredient_Free(Ingredient *ing) {
+  if (ing == NULL)
+    return;
+  free(ing->tags);
+  ing->tags = NULL;
+  ing->tagCount = 0;
+}
+
+static void Recipe_Free(Recipe *r) {
+  if (r == NULL)
+    return;
+  for (int i = 0; i < r->inputCount; i++)
+    Ingredient_Free(&r->inputs[i]);
+  for (int i = 0; i < r->outputCount; i++)
+    Ingredient_Free(&r->outputs[i]);
+  free(r->inputs);
+  free(r->outputs);
+  free(r->outputChance);
+  r->inputs = NULL;
+  r->outputs = NULL;
+  r->outputChance = NULL;
+  r->inputCount = 0;
+  r->outputCount = 0;
+}
+
+static void Recipes_Clear(void) {
+  for (int i = 0; i < (int)arrlen(recipes); i++)
+    Recipe_Free(&recipes[i]);
+  arrsetlen(recipes, 0);
+  recipeCount = 0;
+}
+
 static bool IngredientFromJson(const Json *j, Ingredient *out, const char *path,
                                int recipeIndex, const char *field) {
   memset(out, 0, sizeof(*out));
@@ -258,25 +291,34 @@ static bool IngredientFromJson(const Json *j, Ingredient *out, const char *path,
     }
     out->kind = INGREDIENT_TAG;
     out->amount = (uint64_t)count;
-    if (Json_Type(tag) == JSON_STRING) {
-      CopyTag(out->tags[0], Json_Str(tag));
-      out->tagCount = 1;
+    const char *single = Json_Type(tag) == JSON_STRING ? Json_Str(tag) : NULL;
+    int validTags = 0;
+    if (single != NULL) {
+      validTags = 1;
     } else if (Json_Type(tag) == JSON_ARRAY) {
       int tn = Json_Len(tag);
-      int validTags = 0;
       for (int t = 0; t < tn; t++) {
         const char *s = Json_Str(Json_At(tag, t));
-        if (s != NULL && s[0] != 0) {
+        if (s != NULL && s[0] != 0)
           validTags++;
-          if (out->tagCount < RECIPE_MAX_TAGS)
-            CopyTag(out->tags[out->tagCount++], s);
+      }
+    }
+    if (validTags > 0) {
+      out->tags = calloc((size_t)validTags, RECIPE_TAG_LEN);
+      if (out->tags == NULL)
+        return false;
+      int written = 0;
+      if (single != NULL) {
+        CopyTag(out->tags[written++], single);
+      } else {
+        int tn = Json_Len(tag);
+        for (int t = 0; t < tn && written < validTags; t++) {
+          const char *s = Json_Str(Json_At(tag, t));
+          if (s != NULL && s[0] != 0)
+            CopyTag(out->tags[written++], s);
         }
       }
-      if (validTags > RECIPE_MAX_TAGS)
-        TraceLog(LOG_WARNING,
-                 "[recipes] ingredient has %d tag alternatives, only "
-                 "first %d kept",
-                 validTags, RECIPE_MAX_TAGS);
+      out->tagCount = written;
     }
     if (out->tagCount == 0) {
       TraceLog(LOG_WARNING, "[recipes] %s[%d].%s has no valid tags", path,
@@ -352,10 +394,10 @@ static bool RecipeEnergyFromJson(const Json *j, Recipe *r, const char *path,
 }
 
 static bool RecipeHasFluid(const Recipe *r) {
-  for (int i = 0; i < RECIPE_MAX_INPUTS; i++)
+  for (int i = 0; i < r->inputCount; i++)
     if (r->inputs[i].kind == INGREDIENT_FLUID && r->inputs[i].amount > 0)
       return true;
-  for (int i = 0; i < RECIPE_MAX_OUTPUTS; i++)
+  for (int i = 0; i < r->outputCount; i++)
     if (r->outputs[i].kind == INGREDIENT_FLUID && r->outputs[i].amount > 0)
       return true;
   return false;
@@ -363,8 +405,7 @@ static bool RecipeHasFluid(const Recipe *r) {
 
 static void Recipes_LoadFileInternal(const char *path, bool reset) {
   if (reset) {
-    arrsetlen(recipes, 0);
-    recipeCount = 0;
+    Recipes_Clear();
     for (int i = 0; i < (int)arrlen(machineBuckets); i++)
       RecipeBucket_Reset(&machineBuckets[i]);
   }
@@ -401,13 +442,14 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
     const Json *inputs = Json_Get(j, "inputs");
     if (inputs == NULL)
       inputs = Json_Get(j, "reqs");
-    int inN = Json_Len(inputs);
-    if (inN > RECIPE_MAX_INPUTS) {
-      TraceLog(LOG_WARNING, "[recipes] %s[%d] too many inputs (%d>%d)", path, i,
-               inN, RECIPE_MAX_INPUTS);
-      ok = false;
+    int inN = inputs != NULL ? Json_Len(inputs) : 0;
+    if (inN > 0) {
+      r.inputs = calloc((size_t)inN, sizeof(Ingredient));
+      if (r.inputs == NULL)
+        ok = false;
     }
-    for (int c = 0; c < RECIPE_MAX_INPUTS && c < inN && ok; c++)
+    r.inputCount = ok ? inN : 0;
+    for (int c = 0; c < inN && ok; c++)
       ok = IngredientFromJson(Json_At(inputs, c), &r.inputs[c], path, i,
                               "inputs");
 
@@ -415,12 +457,11 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
     int outN = 0;
     if (outputs != NULL && Json_Len(outputs) > 0) {
       outN = Json_Len(outputs);
-      if (outN > RECIPE_MAX_OUTPUTS) {
-        TraceLog(LOG_WARNING, "[recipes] %s[%d] too many outputs (%d>%d)", path,
-                 i, outN, RECIPE_MAX_OUTPUTS);
+      r.outputs = calloc((size_t)outN, sizeof(Ingredient));
+      r.outputChance = calloc((size_t)outN, sizeof(uint8_t));
+      if (r.outputs == NULL || r.outputChance == NULL)
         ok = false;
-      }
-      for (int c = 0; c < RECIPE_MAX_OUTPUTS && c < outN && ok; c++) {
+      for (int c = 0; c < outN && ok; c++) {
         const Json *oj = Json_At(outputs, c);
         ok = IngredientFromJson(oj, &r.outputs[c], path, i, "outputs");
         if (!ok)
@@ -431,15 +472,23 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
         r.outputChance[c] = (uint8_t)chance;
       }
     } else {
-      ok = IngredientFromJson(Json_Get(j, "result"), &r.outputs[0], path, i,
-                              "result") &&
-           r.outputs[0].amount > 0;
-      r.outputChance[0] = 100;
+      outN = 1;
+      r.outputs = calloc(1, sizeof(Ingredient));
+      r.outputChance = calloc(1, sizeof(uint8_t));
+      if (r.outputs == NULL || r.outputChance == NULL)
+        ok = false;
+      if (ok)
+        ok = IngredientFromJson(Json_Get(j, "result"), &r.outputs[0], path, i,
+                                "result") &&
+             r.outputs[0].amount > 0;
+      if (r.outputChance != NULL)
+        r.outputChance[0] = 100;
       if (!ok)
         TraceLog(LOG_WARNING, "[recipes] %s[%d] missing valid output", path, i);
     }
+    r.outputCount = outN;
 
-    for (int c = 0; ok && c < RECIPE_MAX_OUTPUTS; c++) {
+    for (int c = 0; ok && c < r.outputCount; c++) {
       if (r.outputs[c].amount == 0)
         continue;
       if (r.outputs[c].kind == INGREDIENT_TAG) {
@@ -455,10 +504,10 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
     }
 
     bool hasIn = false, hasOut = false;
-    for (int c = 0; c < RECIPE_MAX_INPUTS; c++)
+    for (int c = 0; c < r.inputCount; c++)
       if (r.inputs[c].amount > 0)
         hasIn = true;
-    for (int c = 0; c < RECIPE_MAX_OUTPUTS; c++)
+    for (int c = 0; c < r.outputCount; c++)
       if (r.outputs[c].amount > 0)
         hasOut = true;
     if (!hasIn || !hasOut) {
@@ -468,6 +517,8 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
     }
     if (ok)
       Recipes_Register(r);
+    else
+      Recipe_Free(&r);
   }
 
   Json_Free(root);
@@ -508,8 +559,7 @@ void Recipes_Init(void) {
 }
 
 void Recipes_Shutdown(void) {
-  arrsetlen(recipes, 0);
-  recipeCount = 0;
+  Recipes_Clear();
   for (int i = 0; i < (int)arrlen(machineBuckets); i++)
     RecipeBucket_Reset(&machineBuckets[i]);
 }
@@ -517,8 +567,9 @@ void Recipes_Shutdown(void) {
 void Machines_Shutdown(void) {
   for (int i = 0; i < (int)arrlen(machineBuckets); i++)
     RecipeBucket_Reset(&machineBuckets[i]);
-  for (int i = 0; i < (int)arrlen(machines); i++)
+  for (int i = 0; i < (int)arrlen(machines); i++) {
     free(machines[i].slots);
+  }
   arrsetlen(machineBuckets, 0);
   arrsetlen(machines, 0);
   machineCount = 0;
@@ -616,7 +667,7 @@ static bool ShapedGridMatches(const Recipe *r, const ItemStack *inputs,
   for (int y = 0; y < gridH; y++)
     for (int x = 0; x < gridW; x++) {
       int c = y * gridW + x;
-      if (c < RECIPE_MAX_INPUTS && r->inputs[c].amount > 0 &&
+      if (c < r->inputCount && r->inputs[c].amount > 0 &&
           r->inputs[c].kind != INGREDIENT_FLUID) {
         if (x < rminx) rminx = x;
         if (x > rmaxx) rmaxx = x;
@@ -667,7 +718,7 @@ static bool ShapelessItemsMatch(const Recipe *r, const ItemStack *inputs,
     if (in.count == 0)
       continue;
     bool found = false;
-    for (int j = 0; j < RECIPE_MAX_INPUTS && !found; j++) {
+    for (int j = 0; j < r->inputCount && !found; j++) {
       const Ingredient *ing = &r->inputs[j];
       if (ing->amount == 0 || ing->kind == INGREDIENT_FLUID)
         continue;
@@ -683,7 +734,7 @@ static bool ShapelessItemsMatch(const Recipe *r, const ItemStack *inputs,
   for (int g = 0; g < n; g++)
     remaining[g] = inputs[g].count;
 
-  for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+  for (int j = 0; j < r->inputCount; j++) {
     const Ingredient *ing = &r->inputs[j];
     if (ing->amount == 0 || ing->kind == INGREDIENT_FLUID)
       continue;
@@ -705,11 +756,11 @@ static bool ShapelessItemsMatch(const Recipe *r, const ItemStack *inputs,
 
 static bool FluidIngredientsMatch(const Recipe *r, const FluidStack *fluids,
                                   int fluidCount) {
-  uint64_t remaining[BLOCK_FLUID_TANKS_MAX];
-  int n = fluidCount < BLOCK_FLUID_TANKS_MAX ? fluidCount : BLOCK_FLUID_TANKS_MAX;
+  int n = fluidCount > 0 ? fluidCount : 0;
+  uint64_t remaining[n > 0 ? n : 1];
   for (int g = 0; g < n; g++)
     remaining[g] = fluids ? fluids[g].amount : 0;
-  for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+  for (int j = 0; j < r->inputCount; j++) {
     const Ingredient *ing = &r->inputs[j];
     if (ing->kind != INGREDIENT_FLUID || ing->amount == 0)
       continue;
@@ -841,7 +892,7 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
     for (int y = 0; y < gridH; y++)
       for (int x = 0; x < gridW; x++) {
         int c = y * gridW + x;
-        if (c < RECIPE_MAX_INPUTS && recipe->inputs[c].amount > 0 &&
+        if (c < recipe->inputCount && recipe->inputs[c].amount > 0 &&
             recipe->inputs[c].kind != INGREDIENT_FLUID) {
           if (x < rminx) rminx = x;
           if (x > rmaxx) rmaxx = x;
@@ -875,7 +926,7 @@ void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount) {
     return;
   }
 
-  for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+  for (int j = 0; j < recipe->inputCount; j++) {
     const Ingredient *ing = &recipe->inputs[j];
     if (ing->amount == 0 || ing->kind == INGREDIENT_FLUID)
       continue;
@@ -899,7 +950,7 @@ const Ingredient *Recipe_Output(const Recipe *recipe) {
   static const Ingredient empty = {0};
   if (recipe == NULL)
     return &empty;
-  for (int i = 0; i < RECIPE_MAX_OUTPUTS; i++)
+  for (int i = 0; i < recipe->outputCount; i++)
     if (recipe->outputs[i].amount > 0)
       return &recipe->outputs[i];
   return &empty;
@@ -917,7 +968,7 @@ ItemId Recipe_FindItemForTag(const char *tag) {
 int Recipes_FindByOutput(ItemId id, int *outIndices, int max) {
   int n = 0;
   for (int i = 0; i < recipeCount && n < max; i++) {
-    for (int o = 0; o < RECIPE_MAX_OUTPUTS; o++) {
+    for (int o = 0; o < recipes[i].outputCount; o++) {
       if (recipes[i].outputs[o].amount > 0 &&
           Ingredient_MatchesItem(&recipes[i].outputs[o], id)) {
         outIndices[n++] = i;
@@ -931,7 +982,7 @@ int Recipes_FindByOutput(ItemId id, int *outIndices, int max) {
 int Recipes_FindByInput(ItemId id, int *outIndices, int max) {
   int n = 0;
   for (int i = 0; i < recipeCount && n < max; i++) {
-    for (int o = 0; o < RECIPE_MAX_INPUTS; o++) {
+    for (int o = 0; o < recipes[i].inputCount; o++) {
       if (recipes[i].inputs[o].amount > 0 &&
           Ingredient_MatchesItem(&recipes[i].inputs[o], id)) {
         outIndices[n++] = i;

@@ -653,14 +653,15 @@ static void DrawTargetInfo(GameState *game) {
     int inCap = mbDef->slotCount > 0 ? mbDef->slotCount : 1;
     ItemStack inBuf[inCap];
     int inN = 0;
-    FluidStack fluidBuf[BLOCK_FLUID_TANKS_MAX];
+    int fluidCap = mbDef->fluidTankCount > 0 ? mbDef->fluidTankCount : 1;
+    FluidStack fluidBuf[fluidCap];
     int fluidN = 0;
     for (int i = 0; i < mbDef->slotCount && i < st->slotCount && inN < inCap;
          i++)
       if (mbDef->slots[i].role == MACHINE_SLOT_INPUT)
         inBuf[inN++] = st->slots[i];
     for (int i = 0; i < mbDef->fluidTankCount && i < st->fluidCount &&
-                    fluidN < BLOCK_FLUID_TANKS_MAX;
+                    fluidN < fluidCap;
          i++)
       if (mbDef->fluidTanks[i].input)
         fluidBuf[fluidN++] =

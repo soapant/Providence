@@ -21,15 +21,23 @@ static bool BlockState_CopyInto(BlockState *dst, const BlockState *src) {
   for (int i = 0; i < src->slotCount; i++)
     dst->slots[i] = src->slots[i];
   dst->progress = src->progress;
-  int kvn = src->kvCount < 0 ? 0 : src->kvCount > BLOCK_KV_MAX ? BLOCK_KV_MAX : src->kvCount;
+  int kvn = src->kvCount < 0 ? 0 : src->kvCount;
+  if (kvn > dst->kvCap) {
+    BlockKV *grown = realloc(dst->kv, (size_t)kvn * sizeof(BlockKV));
+    if (grown == NULL)
+      return false;
+    dst->kv = grown;
+    dst->kvCap = kvn;
+  }
   dst->kvCount = kvn;
   memcpy(dst->kv, src->kv, sizeof(BlockKV) * (size_t)kvn);
-  int fluidn = src->fluidCount < 0 ? 0 : src->fluidCount > BLOCK_FLUID_TANKS_MAX ? BLOCK_FLUID_TANKS_MAX : src->fluidCount;
-  dst->fluidCount = fluidn;
-  memcpy(dst->fluids, src->fluids, sizeof(BlockFluidTank) * (size_t)fluidn);
-  int energyn = src->energyCount < 0 ? 0 : src->energyCount > BLOCK_ENERGY_STORAGES_MAX ? BLOCK_ENERGY_STORAGES_MAX : src->energyCount;
-  dst->energyCount = energyn;
-  memcpy(dst->energy, src->energy, sizeof(BlockEnergyStorage) * (size_t)energyn);
+  if (!BlockStateEnsureFluids(dst, src->fluidCount) ||
+      !BlockStateEnsureEnergy(dst, src->energyCount))
+    return false;
+  dst->fluidCount = src->fluidCount;
+  memcpy(dst->fluids, src->fluids, sizeof(BlockFluidTank) * (size_t)src->fluidCount);
+  dst->energyCount = src->energyCount;
+  memcpy(dst->energy, src->energy, sizeof(BlockEnergyStorage) * (size_t)src->energyCount);
   return true;
 }
 
@@ -57,6 +65,9 @@ static void SnapshotRelease(BlockState *s, bool pooled) {
     return;
   }
   free(s->slots);
+  free(s->kv);
+  free(s->fluids);
+  free(s->energy);
   free(s);
 }
 
@@ -152,7 +163,7 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
                                const int *outTanks, int outTankN,
                                bool chanced, bool commit) {
   ItemStack itemTmp[outN > 0 ? outN : 1];
-  BlockFluidTank fluidTmp[BLOCK_FLUID_TANKS_MAX];
+  BlockFluidTank fluidTmp[outTankN > 0 ? outTankN : 1];
   for (int i = 0; i < outN; i++) {
     ItemStack *s = MachineCtx_Slot(ctx, outputSlots[i]);
     if (s == NULL)
@@ -162,7 +173,7 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
   for (int i = 0; i < outTankN; i++)
     fluidTmp[i] = ctx->state->fluids[outTanks[i]];
 
-  for (int o = 0; o < RECIPE_MAX_OUTPUTS; o++) {
+  for (int o = 0; o < r->outputCount; o++) {
     const Ingredient *ing = &r->outputs[o];
     if (ing->amount == 0)
       continue;
@@ -226,7 +237,7 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   for (int i = 0; i < inN; i++)
     *MachineCtx_Slot(ctx, inputSlots[i]) = items[i];
 
-  for (int j = 0; j < RECIPE_MAX_INPUTS; j++) {
+  for (int j = 0; j < r->inputCount; j++) {
     const Ingredient *ing = &r->inputs[j];
     if (ing->kind != INGREDIENT_FLUID || ing->amount == 0)
       continue;
@@ -268,13 +279,14 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   if (outN <= 0)
     return false;
 
-  int inTanks[BLOCK_FLUID_TANKS_MAX];
-  int outTanks[BLOCK_FLUID_TANKS_MAX];
-  int inTankN = 0, outTankN = 0;
   int tankCount = m->fluidTankCount < ctx->state->fluidCount
                       ? m->fluidTankCount
                       : ctx->state->fluidCount;
-  for (int i = 0; i < tankCount && i < BLOCK_FLUID_TANKS_MAX; i++) {
+  int tankCap = tankCount > 0 ? tankCount : 1;
+  int inTanks[tankCap];
+  int outTanks[tankCap];
+  int inTankN = 0, outTankN = 0;
+  for (int i = 0; i < tankCount; i++) {
     if (m->fluidTanks[i].input) inTanks[inTankN++] = i;
     if (m->fluidTanks[i].output) outTanks[outTankN++] = i;
   }
@@ -284,7 +296,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
     inputs[i] = s ? *s : (ItemStack){0};
   }
-  FluidStack fluids[BLOCK_FLUID_TANKS_MAX];
+  FluidStack fluids[inTankN > 0 ? inTankN : 1];
   for (int i = 0; i < inTankN; i++)
     fluids[i] = (FluidStack){ctx->state->fluids[inTanks[i]].id,
                              ctx->state->fluids[inTanks[i]].amount};

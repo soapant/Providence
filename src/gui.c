@@ -387,7 +387,6 @@ int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
                                 const struct MachineDef *m) {
   if (!screen || !m || m->fluidTankCount <= 0) return 0;
   int n = m->fluidTankCount;
-  if (n > BLOCK_FLUID_TANKS_MAX) n = BLOCK_FLUID_TANKS_MAX;
   int wpx = 48, hpx = 160, pad = 12;
   int x0 = l ? l->contentX + 12 : screen->panelX + 12;
   int y0 = l ? l->contentY + 20 : screen->panelY + 40;

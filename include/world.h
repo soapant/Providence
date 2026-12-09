@@ -60,7 +60,6 @@ typedef struct {
   int8_t priority;
 } ScheduledTick;
 
-#define BLOCK_KV_MAX 32
 #define BLOCK_KV_KEY_MAX 32
 #define BLOCK_KV_STR_MAX 64
 #define BLOCK_FACING_KEY "facing"
@@ -104,24 +103,27 @@ typedef struct BlockState {
   int slotCount;
   int slotCap;
   int progress;
-  BlockKV kv[BLOCK_KV_MAX];
+  BlockKV *kv;
   int kvCount;
-  BlockFluidTank fluids[BLOCK_FLUID_TANKS_MAX];
+  int kvCap;
+  BlockFluidTank *fluids;
   int fluidCount;
-  BlockEnergyStorage energy[BLOCK_ENERGY_STORAGES_MAX];
+  int fluidCap;
+  BlockEnergyStorage *energy;
   int energyCount;
+  int energyCap;
 } BlockState;
 
 typedef struct PendingFluidState {
   int32_t x, y, z;
-  int16_t fluidCount;
-  BlockFluidTank fluids[BLOCK_FLUID_TANKS_MAX];
+  int fluidCount;
+  BlockFluidTank *fluids;
 } PendingFluidState;
 
 typedef struct PendingEnergyState {
   int32_t x, y, z;
-  int16_t energyCount;
-  BlockEnergyStorage energy[BLOCK_ENERGY_STORAGES_MAX];
+  int energyCount;
+  BlockEnergyStorage *energy;
 } PendingEnergyState;
 
 typedef struct PendingBlockState {
@@ -130,7 +132,7 @@ typedef struct PendingBlockState {
   int32_t slotCount;
   ItemStack *slots;
   int32_t kvCount;
-  BlockKV kv[BLOCK_KV_MAX];
+  BlockKV *kv;
   int32_t schemaVersion;
 } PendingBlockState;
 

@@ -89,7 +89,7 @@ int main(void) {
   assert(memcmp(bytes, "RVGWSAVE", 8) == 0);
   uint32_t ver12;
   memcpy(&ver12, bytes + 8, 4);
-  assert(ver12 == 12);
+  assert(ver12 == 13);
   FILE *out = fopen("/tmp/pv11.save", "wb");
   assert(out != NULL);
   assert(fwrite(bytes, 1, 8, out) == 8);

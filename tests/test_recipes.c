@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static Item fakeItems[16];
 static int fakeCount = 0;
@@ -71,6 +72,11 @@ int main(void) {
   Recipe r = {0};
   strcpy(r.machine, "crafting_table");
   r.shaped = false;
+  r.inputCount = 1;
+  r.inputs = calloc(1, sizeof(Ingredient));
+  r.outputCount = 1;
+  r.outputs = calloc(1, sizeof(Ingredient));
+  r.outputChance = calloc(1, sizeof(uint8_t));
   r.inputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = log, .amount = 1};
   r.outputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 4};
   r.outputChance[0] = 100;

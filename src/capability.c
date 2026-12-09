@@ -163,7 +163,7 @@ bool World_GetFluidCapability(struct World *world, int x, int y, int z, FluidCap
   if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE) return false;
   int count = ctx.m ? ctx.m->fluidTankCount : (ctx.bt ? ctx.bt->fluidPortCount : 0);
   if (count <= 0) return false;
-  if (count > BLOCK_FLUID_TANKS_MAX) count = BLOCK_FLUID_TANKS_MAX;
+  if (ctx.m == NULL && count > BLOCK_FLUID_TANKS_MAX) count = BLOCK_FLUID_TANKS_MAX;
   *out = (FluidCapability){world, ctx.x, ctx.y, ctx.z, count};
   return true;
 }
@@ -186,7 +186,7 @@ bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyC
   if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE) return false;
   int count = ctx.m ? ctx.m->energyStorageCount : (ctx.bt ? ctx.bt->energyPortCount : 0);
   if (count <= 0) return false;
-  if (count > BLOCK_ENERGY_STORAGES_MAX) count = BLOCK_ENERGY_STORAGES_MAX;
+  if (ctx.m == NULL && count > BLOCK_ENERGY_STORAGES_MAX) count = BLOCK_ENERGY_STORAGES_MAX;
   *out = (EnergyCapability){world, ctx.x, ctx.y, ctx.z, count};
   return true;
 }
