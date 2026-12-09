@@ -221,6 +221,8 @@ def main():
     ap.add_argument('--override', action='store_true', help='Overwrite existing output PNGs instead of skipping')
     ap.add_argument('--force', action='store_true', help='Regenerate outputs even when cache indicates they are up to date')
     ap.add_argument('--name-template', default='{form}_{color}', help='Output name template with {color} and {form} placeholders (form = base stem without _base)')
+    ap.add_argument('--strip-prefix', default='', help='Strip this prefix from the form part of the name')
+    ap.add_argument('--lower-names', action='store_true', help='Lowercase the color name in the output name')
     ap.add_argument('--variant-group', action='store_true', help='Treat all input PNGs as variants of one form; deterministically pick one variant per color (by name hash)')
     ap.add_argument('--require-flag', default=None, help='Only generate colors whose COLUMN value is truthy (yes/true/1), e.g. hasOre')
     ap.add_argument('--keep-gray', action='store_true', help='Leave bright near-grey pixels (stone) unchanged; only tint saturated or dark pixels')
@@ -264,7 +266,10 @@ def main():
             _, base_sig, w, h, rgba = variants[idx]
             vstem = os.path.splitext(os.path.basename(variants[idx][0]))[0]
             vform = vstem[:-5] if vstem.endswith('_base') else vstem
-            out_name = args.name_template.format(color=name, form=vform) + '.png'
+            if args.strip_prefix and vform.startswith(args.strip_prefix):
+                vform = vform[len(args.strip_prefix):]
+            cname = name.lower() if args.lower_names else name
+            out_name = args.name_template.format(color=cname, form=vform) + '.png'
             out_path = os.path.join(out_dir, out_name)
             cache_key = os.path.normcase(os.path.abspath(out_path))
             entry = cache.get(cache_key)
@@ -302,12 +307,15 @@ def main():
         ext = ext or '.png'
 
         form_key = stem[:-5] if stem.endswith('_base') else stem
+        if args.strip_prefix and form_key.startswith(args.strip_prefix):
+            form_key = form_key[len(args.strip_prefix):]
         for name, hexcol, rgb in colors:
             if (exclude_forms_no_ore is not None and ore_flags is not None
                     and form_key in exclude_forms_no_ore
                     and name not in ore_flags):
                 continue
-            name_part = args.name_template.format(color=name, form=form_key)
+            cname = name.lower() if args.lower_names else name
+            name_part = args.name_template.format(color=cname, form=form_key)
             out_name = f'{name_part}{ext}'
             out_path = os.path.join(out_dir, out_name)
             cache_key = os.path.normcase(os.path.abspath(out_path))

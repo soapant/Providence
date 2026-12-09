@@ -50,6 +50,8 @@ typedef struct {
   const char *name_template;
   bool require_flag;
   bool keep_gray;
+  const char *strip_prefix;
+  bool lower_names;
 } GenTextureStep;
 
 static bool gen_force_clean_dir(const char *dir) {
@@ -106,13 +108,17 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   if (step->exclude_forms_no_ore && step->exclude_forms_no_ore[0])
     nob_cmd_append(&cmd, "--exclude-forms-no-ore",
                    step->exclude_forms_no_ore);
+  if (step->strip_prefix && step->strip_prefix[0])
+    nob_cmd_append(&cmd, "--strip-prefix", step->strip_prefix);
+  if (step->lower_names)
+    nob_cmd_append(&cmd, "--lower-names");
   if (!nob_cmd_run(&cmd)) return false;
   return true;
 }
 
 static bool gen_textures(bool force) {
   if (force) {
-    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc", "assets/block/ores"};
+    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/buses"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
       if (!gen_force_clean_dir(dirs[i])) return false;
     }
@@ -137,6 +143,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/item/cables", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/block/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .keep_gray = true, .exclude_name = "block_base.png"},
       {.dir = "assets/block/ores", .name = "block_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_block"},
+      {.dir = "assets/block/buses", .suffix = "_base.png", .csv = "core/voltage_data.csv", .override = true, .name_template = "{color}_{form}", .strip_prefix = "bus_", .lower_names = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;

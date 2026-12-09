@@ -32,10 +32,9 @@ static const char *const kBusVariantSuffix[BUS_VARIANT_COUNT] = {
     "input_bus", "output_bus", "input_hatch", "output_hatch",
     "energy_input_hatch", "energy_output_hatch"};
 
-static const char *const kBusVariantTexture[BUS_VARIANT_COUNT] = {
-    "assets/block/bus_item_input.png", "assets/block/bus_item_output.png",
-    "assets/block/bus_fluid_input.png", "assets/block/bus_fluid_output.png",
-    "assets/block/bus_energy_input.png", "assets/block/bus_energy_output.png"};
+static const char *const kBusVariantTexSuffix[BUS_VARIANT_COUNT] = {
+    "item_input", "item_output", "fluid_input", "fluid_output",
+    "energy_input", "energy_output"};
 
 static const BusKind kBusVariantKind[BUS_VARIANT_COUNT] = {
     BUS_ITEM_INPUT, BUS_ITEM_OUTPUT, BUS_FLUID_INPUT,
@@ -127,6 +126,10 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   char tierLower[32];
   BusLowerName(tierName, tierLower, sizeof(tierLower));
 
+  char texPath[96];
+  snprintf(texPath, sizeof(texPath), "assets/block/buses/%s_%s.png", tierLower,
+           kBusVariantTexSuffix[variant]);
+
   char id[RECIPE_MACHINE_NAME_MAX];
   char name[RECIPE_MACHINE_NAME_MAX];
   snprintf(id, sizeof(id), "%s_%s", tierLower, kBusVariantSuffix[variant]);
@@ -175,7 +178,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   BlockDef b = {0};
   b.name = name;
   for (int f = 0; f < 6; f++)
-    b.tex[f] = kBusVariantTexture[variant];
+    b.tex[f] = texPath;
   b.solid = true;
   b.drop = name;
   b.machine = m.id;
@@ -191,7 +194,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   ItemDef item = {0};
   item.name = name;
   item.displayName = name;
-  item.icon = kBusVariantTexture[variant];
+  item.icon = texPath;
   item.maxStack = 64;
   item.type = ITEM_TYPE_BLOCK;
   item.blockId = bid;
