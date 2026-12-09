@@ -193,9 +193,11 @@ static void CableTick(World *world, int x, int y, int z, BlockId id, uint64_t ti
           a -= pushed;
           if (limit > pushed) limit -= pushed; else limit = 0;
           if (cableMaxV > CableStorageVoltage(world, nx, ny, nz, nid, nd)) { CableDestroyBlock(world, nx, ny, nz); return; }
-          uint64_t loss = CableTransferLoss(id, pushed);
-          if (loss > 0)
-            CableDeductEnergy(world, nx, ny, nz, nd, loss, NULL);
+          if (nbIsEnergyConnectable) {
+            uint64_t loss = CableTransferLoss(id, pushed);
+            if (loss > 0)
+              CableDeductEnergy(world, nx, ny, nz, nd, loss, NULL);
+          }
         }
       }
     }
