@@ -9,6 +9,7 @@ struct World;
 #define BLOCK_MB_FORMED_KEY "mbFormed"
 #define BLOCK_MB_FACING_KEY "mbFacing"
 #define BLOCK_MB_ROT_KEY "mbRot"
+#define BLOCK_MB_TIER_KEY "mbTier"
 
 typedef struct MultiblockCell {
   int dx, dy, dz;

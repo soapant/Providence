@@ -637,6 +637,48 @@ int main(void) {
                                       limitReason, sizeof(limitReason)));
   assert(strstr(limitReason, "Item Output Bus") != NULL);
 
+  BlockState tierTest = {0};
+  MachineContext tierCtx = {0};
+  tierCtx.def = Machine_Find("fake_bus_mb");
+  tierCtx.state = &tierTest;
+  assert(tierCtx.def != NULL);
+  assert(Machine_EffectiveTier(&tierCtx) == (VoltageTier)tierCtx.def->voltageTier);
+  assert(BlockState_SetInt(&tierTest, BLOCK_MB_TIER_KEY, VOLT_EV));
+  assert(Machine_EffectiveTier(&tierCtx) == VOLT_EV);
+  assert(BlockState_SetInt(&tierTest, BLOCK_MB_TIER_KEY, VOLT_COUNT + 3));
+  assert(Machine_EffectiveTier(&tierCtx) == (VoltageTier)tierCtx.def->voltageTier);
+
+  for (int dx = -2; dx <= 2; dx++)
+    for (int dy = -2; dy <= 2; dy++)
+      for (int dz = -2; dz <= 2; dz++)
+        World_SetBlock(&w, 34 + dx, -20 + dy, 20 + dz, BLOCK_AIR);
+  MultiblockCell tierCells[2] = {MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+                                 MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT)};
+  Multiblock tierPattern = MB_PATTERN(tierCells);
+  MultiblockSet tierSet = {&tierPattern, 1};
+  BlockId ivHatchBlock = Block_FromName("IV Energy Input Hatch");
+  BlockId lvHatchBlock = Block_FromName("LV Energy Input Hatch");
+  assert(ivHatchBlock != BLOCK_AIR && lvHatchBlock != BLOCK_AIR);
+  World_SetBlock(&w, 34, -20, 20, fakeBusCtrl);
+  for (int i = 0; i < 600 && World_GetBlockState(&w, 34, -20, 20) == NULL; i++) {
+    World_Update(&w, (Vector3){0, 0, 0});
+    WaitTime(0.002);
+  }
+  World_EnsureBlockRuntimeState(&w, 34, -20, 20, fakeBusCtrl);
+  World_SetBlockFacing(&w, 34, -20, 20, BLOCK_FACING_NEG_Z);
+  World_SetBlock(&w, 35, -20, 20, ivHatchBlock);
+  World_EnsureBlockRuntimeState(&w, 35, -20, 20, ivHatchBlock);
+  assert(Multiblock_Check(&w, 34, -20, 20, &tierPattern) == MB_OK);
+  assert(Multiblock_Form(&w, 34, -20, 20, &tierPattern));
+  BlockState *tierState = World_GetBlockState(&w, 34, -20, 20);
+  assert(tierState != NULL);
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &tierSet, tierState));
+  assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_IV);
+  World_SetBlock(&w, 35, -20, 20, lvHatchBlock);
+  World_EnsureBlockRuntimeState(&w, 35, -20, 20, lvHatchBlock);
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &tierSet, tierState));
+  assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_LV);
+
   World_Unload(&w);
   CloseWindow();
   printf("ok\n");

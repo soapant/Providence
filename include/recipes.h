@@ -228,6 +228,18 @@ int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 
+static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {
+  if (!ctx || !ctx->def)
+    return VOLT_ULV;
+  VoltageTier tier = (VoltageTier)ctx->def->voltageTier;
+  if (ctx->state != NULL) {
+    int32_t mbTier = BlockState_GetInt(ctx->state, BLOCK_MB_TIER_KEY, -1);
+    if (mbTier >= 0 && mbTier < VOLT_COUNT)
+      tier = (VoltageTier)mbTier;
+  }
+  return tier;
+}
+
 static inline const Recipe *Machine_FindRecipe(const MachineContext *ctx, const ItemStack *inputs, int inputCount,
                                                RecipeEnergyType energyType) {
   if (!ctx || !ctx->def) return NULL;
@@ -235,7 +247,7 @@ static inline const Recipe *Machine_FindRecipe(const MachineContext *ctx, const 
   if (!r) return NULL;
   if (r->energyType != energyType) return NULL;
   if (energyType == RECIPE_ENERGY_EU) {
-    if (r->minTier > ctx->def->voltageTier) return NULL;
+    if (r->minTier > (uint8_t)Machine_EffectiveTier(ctx)) return NULL;
   }
   return r;
 }

@@ -296,7 +296,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
       ctx->state->progress = 0;
     return false;
   }
-  if (r->energyType == RECIPE_ENERGY_EU && r->minTier > m->voltageTier) {
+  if (r->energyType == RECIPE_ENERGY_EU &&
+      r->minTier > (uint8_t)Machine_EffectiveTier(ctx)) {
     if (ctx->state->progress != 0)
       ctx->state->progress = 0;
     return false;
@@ -335,7 +336,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
     if (!e)
       return false;
-    int steps = VoltageTier_OverclockSteps((VoltageTier)m->voltageTier,
+    int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
                                            (VoltageTier)r->minTier);
     uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;

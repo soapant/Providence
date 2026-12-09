@@ -30,16 +30,14 @@ bool World_ResolveBlockController(struct World *world, int x, int y, int z, int 
   if (outZ) *outZ = z;
   if (!world) return false;
   int cx, cy, cz;
-  int32_t storedId = BLOCK_AIR;
   int32_t formed = 0;
   int ctrlHasMarkers = 0;
-  if (!World_BlockStateReadController(world, x, y, z, &cx, &cy, &cz, &storedId,
+  if (!World_BlockStateReadController(world, x, y, z, &cx, &cy, &cz, NULL,
                                       &formed, &ctrlHasMarkers))
     return false;
   if (cx == x && cy == y && cz == z) return false;
   BlockId ctrlBid = (BlockId)World_GetBlock(world, cx, cy, cz);
   if (ctrlBid == BLOCK_AIR) return false;
-  if (storedId != BLOCK_AIR && storedId != (int32_t)ctrlBid) return false;
   if (ctrlHasMarkers) return false;
   if (formed == 0) return false;
   if (outX) *outX = cx;
@@ -59,7 +57,6 @@ bool World_SetBlockController(struct World *world, int x, int y, int z, int cx, 
   bool ok = BlockState_SetInt(st, BLOCK_CTRL_X_KEY, (int32_t)cx);
   ok = BlockState_SetInt(st, BLOCK_CTRL_Y_KEY, (int32_t)cy) && ok;
   ok = BlockState_SetInt(st, BLOCK_CTRL_Z_KEY, (int32_t)cz) && ok;
-  ok = BlockState_SetInt(st, BLOCK_CTRL_ID_KEY, (int32_t)ctrlBid) && ok;
   if (ok)
     World_MarkDirty(world, x, y, z);
   return ok;
@@ -72,7 +69,7 @@ bool World_ClearBlockController(struct World *world, int x, int y, int z) {
   bool ok = BlockState_Clear(st, BLOCK_CTRL_X_KEY);
   ok = BlockState_Clear(st, BLOCK_CTRL_Y_KEY) && ok;
   ok = BlockState_Clear(st, BLOCK_CTRL_Z_KEY) && ok;
-  ok = BlockState_Clear(st, BLOCK_CTRL_ID_KEY) && ok;
+  BlockState_Clear(st, BLOCK_CTRL_ID_KEY);
   if (ok)
     World_MarkDirty(world, x, y, z);
   return ok;

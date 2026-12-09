@@ -929,6 +929,7 @@ bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
   int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
                    ? World_GetBlockFacing(world, x, y, z)
                    : INT32_MIN;
+  int energyTier = -1;
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
@@ -962,7 +963,14 @@ bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
     default:
       break;
     }
+    if (bt->busKind == BUS_ENERGY_INPUT || bt->busKind == BUS_ENERGY_OUTPUT) {
+      const MachineDef *busDef = Block_GetMachineDef(bid);
+      if (busDef != NULL && (int)busDef->voltageTier > energyTier)
+        energyTier = (int)busDef->voltageTier;
+    }
   }
+  BlockState_SetInt(ctrlState, BLOCK_MB_TIER_KEY,
+                    energyTier >= 0 ? energyTier : (int)ctrlDef->voltageTier);
   return true;
 }
 
