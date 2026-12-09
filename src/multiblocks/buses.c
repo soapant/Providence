@@ -1,43 +1,85 @@
 #include "block.h"
 #include "recipes.h"
+#include "module_init.h"
 #include "energy_tier.h"
 #include "gui.h"
 #include "game.h"
+#include "multiblock.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <string.h>
 
-#define BUS_ITEM_SLOTS 4
-#define BUS_FLUID_CAPACITY 16000u
-#define BUS_ENERGY_CAPACITY 100000ull
-#define BUS_ENERGY_RATE 32ull
+#define BUS_BASE_FLUID_CAPACITY 8000u
+#define BUS_AMPS 2u
 
-static void BusBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
-  (void)game;
-  Rectangle viewport = {
-      (float)(l->contentX + 250),
-      (float)(l->contentY + l->slotSize + l->pad),
-      (float)(2 * (l->slotSize + l->pad)),
-      (float)(6 * (l->slotSize + l->pad)),
-  };
+enum {
+  BUS_VARIANT_ITEM_INPUT = 0,
+  BUS_VARIANT_ITEM_OUTPUT,
+  BUS_VARIANT_FLUID_INPUT,
+  BUS_VARIANT_FLUID_OUTPUT,
+  BUS_VARIANT_ENERGY_INPUT,
+  BUS_VARIANT_ENERGY_OUTPUT,
+  BUS_VARIANT_COUNT
+};
+
+static const char *const kBusVariantLabel[BUS_VARIANT_COUNT] = {
+    "Input Bus", "Output Bus", "Input Hatch", "Output Hatch",
+    "Energy Input Hatch", "Energy Output Hatch"};
+
+static const char *const kBusVariantSuffix[BUS_VARIANT_COUNT] = {
+    "input_bus", "output_bus", "input_hatch", "output_hatch",
+    "energy_input_hatch", "energy_output_hatch"};
+
+static const char *const kBusVariantTexture[BUS_VARIANT_COUNT] = {
+    "assets/block/bus_item_input.png", "assets/block/bus_item_output.png",
+    "assets/block/bus_fluid_input.png", "assets/block/bus_fluid_output.png",
+    "assets/block/bus_energy_input.png", "assets/block/bus_energy_output.png"};
+
+static const BusKind kBusVariantKind[BUS_VARIANT_COUNT] = {
+    BUS_ITEM_INPUT, BUS_ITEM_OUTPUT, BUS_FLUID_INPUT,
+    BUS_FLUID_OUTPUT, BUS_ENERGY_INPUT, BUS_ENERGY_OUTPUT};
+
+static void BusBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
+                             struct GameState *game, const MachineDef *m,
+                             ItemStack *previewSlots, bool bound) {
+  int panelRight = l->panelX + l->panelW;
+  if (game != NULL && game->w > 0) {
+    int listLeft = game->w - (ITEM_LIST_COLS * (l->slotSize + l->pad) + l->pad);
+    if (listLeft < panelRight)
+      panelRight = listLeft;
+  }
+  int width = panelRight - l->contentX - l->pad;
+  int height = l->mainY - l->contentY;
+  if (width < l->slotSize)
+    width = l->slotSize;
+  if (height < l->slotSize)
+    height = l->slotSize;
+  Rectangle viewport = {(float)l->contentX, (float)l->contentY, (float)width,
+                        (float)height};
   Gui_AddMachineSlotsScrolled(scr, m, previewSlots, bound, viewport);
 }
 
-static void FluidBusBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
+static void FluidBusBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
+                                  struct GameState *game, const MachineDef *m,
+                                  ItemStack *previewSlots, bool bound) {
   (void)game;
   (void)previewSlots;
   (void)bound;
   Gui_AddMachineFluidStorages(scr, l, m);
 }
 
-static bool BusInteract(struct World *w, int x, int y, int z, struct GameState *game) {
+static bool BusInteract(struct World *w, int x, int y, int z,
+                        struct GameState *game) {
   const MachineDef *m = Block_GetMachineDef((BlockId)World_GetBlock(w, x, y, z));
   if (m == NULL)
     return false;
   return Gui_OpenMachine(game, w, x, y, z, m);
 }
 
-static bool EnergyHatchInteract(struct World *w, int x, int y, int z, struct GameState *game) {
+static bool EnergyHatchInteract(struct World *w, int x, int y, int z,
+                                struct GameState *game) {
   (void)w;
   (void)x;
   (void)y;
@@ -46,96 +88,123 @@ static bool EnergyHatchInteract(struct World *w, int x, int y, int z, struct Gam
   return false;
 }
 
-REGISTER_MACHINE(item_input_bus, "Item Input Bus",
-                 (.id = "item_input_bus", .name = "Item Input Bus",
-                  .inputSlots = BUS_ITEM_SLOTS, .slotCount = BUS_ITEM_SLOTS,
-                  .slots = {[0] = {.role = MACHINE_SLOT_INPUT},
-                            [1] = {.role = MACHINE_SLOT_INPUT},
-                            [2] = {.role = MACHINE_SLOT_INPUT},
-                            [3] = {.role = MACHINE_SLOT_INPUT}},
-                  .buildGuiSlots = BusBuildGuiSlots),
-                 (.name = "Item Input Bus",
-                  .tex = BLOCK_TEX_TBF("assets/block/bus_item_input.png",
-                                       "assets/block/bus_item_input.png",
-                                       "assets/block/bus_item_input.png"),
-                  .solid = true, .drop = "Item Input Bus",
-                  .onInteract = BusInteract,
-                  .busKind = BUS_ITEM_INPUT));
+static void BusLowerName(const char *in, char *out, size_t cap) {
+  size_t i = 0;
+  for (; in[i] != '\0' && i + 1 < cap; i++) {
+    char c = in[i];
+    if (c >= 'A' && c <= 'Z')
+      c = (char)(c - 'A' + 'a');
+    out[i] = c;
+  }
+  out[i] = '\0';
+}
 
-REGISTER_MACHINE(item_output_bus, "Item Output Bus",
-                 (.id = "item_output_bus", .name = "Item Output Bus",
-                  .outputSlots = BUS_ITEM_SLOTS, .slotCount = BUS_ITEM_SLOTS,
-                  .slots = {[0] = {.role = MACHINE_SLOT_OUTPUT,
-                                   .takeOnly = true},
-                            [1] = {.role = MACHINE_SLOT_OUTPUT,
-                                   .takeOnly = true},
-                            [2] = {.role = MACHINE_SLOT_OUTPUT,
-                                   .takeOnly = true},
-                            [3] = {.role = MACHINE_SLOT_OUTPUT,
-                                   .takeOnly = true}},
-                  .buildGuiSlots = BusBuildGuiSlots),
-                 (.name = "Item Output Bus",
-                  .tex = BLOCK_TEX_TBF("assets/block/bus_item_output.png",
-                                       "assets/block/bus_item_output.png",
-                                       "assets/block/bus_item_output.png"),
-                  .solid = true, .drop = "Item Output Bus",
-                  .onInteract = BusInteract,
-                  .busKind = BUS_ITEM_OUTPUT));
+static int BusItemSlots(VoltageTier tier) {
+  int t = (int)tier;
+  if (t < 0)
+    t = 0;
+  if (t >= 31)
+    return MAX_MACHINE_SLOTS;
+  uint64_t slots = 1ull << t;
+  return slots > (uint64_t)MAX_MACHINE_SLOTS ? MAX_MACHINE_SLOTS : (int)slots;
+}
 
-REGISTER_MACHINE(fluid_input_hatch, "Fluid Input Hatch",
-                 (.id = "fluid_input_hatch", .name = "Fluid Input Hatch",
-                  .fluidTankCount = 1,
-                  .fluidTanks = {{.capacity = BUS_FLUID_CAPACITY,
-                                  .input = true}},
-                  .buildGuiSlots = FluidBusBuildGuiSlots),
-                 (.name = "Fluid Input Hatch",
-                  .tex = BLOCK_TEX_TBF("assets/block/bus_fluid_input.png",
-                                       "assets/block/bus_fluid_input.png",
-                                       "assets/block/bus_fluid_input.png"),
-                  .solid = true, .drop = "Fluid Input Hatch",
-                  .onInteract = BusInteract,
-                  .busKind = BUS_FLUID_INPUT));
+static uint32_t BusFluidCapacity(VoltageTier tier) {
+  int t = (int)tier;
+  if (t < 0)
+    t = 0;
+  if (t >= 32)
+    return UINT32_MAX;
+  uint64_t cap = (uint64_t)BUS_BASE_FLUID_CAPACITY << t;
+  return cap > UINT32_MAX ? UINT32_MAX : (uint32_t)cap;
+}
 
-REGISTER_MACHINE(fluid_output_hatch, "Fluid Output Hatch",
-                 (.id = "fluid_output_hatch", .name = "Fluid Output Hatch",
-                  .fluidTankCount = 1,
-                  .fluidTanks = {{.capacity = BUS_FLUID_CAPACITY,
-                                  .output = true}},
-                  .buildGuiSlots = FluidBusBuildGuiSlots),
-                 (.name = "Fluid Output Hatch",
-                  .tex = BLOCK_TEX_TBF("assets/block/bus_fluid_output.png",
-                                       "assets/block/bus_fluid_output.png",
-                                       "assets/block/bus_fluid_output.png"),
-                  .solid = true, .drop = "Fluid Output Hatch",
-                  .onInteract = BusInteract,
-                  .busKind = BUS_FLUID_OUTPUT));
+static void BusRegisterVariant(int variant, VoltageTier tier) {
+  const char *tierName = VoltageTier_Name(tier);
+  if (tierName == NULL)
+    return;
 
-REGISTER_MACHINE(energy_input_hatch, "Energy Input Hatch",
-                 (.id = "energy_input_hatch", .name = "Energy Input Hatch",
-                  .kind = MACHINE_KIND_EU_CONSUMER, .voltageTier = VOLT_LV,
-                  .energyStorageCount = 1,
-                  .energyStorages = {{.capacity = BUS_ENERGY_CAPACITY,
-                                      .maxReceive = BUS_ENERGY_RATE,
-                                      .input = true}}),
-                 (.name = "Energy Input Hatch",
-                  .tex = BLOCK_TEX_TBF("assets/block/bus_energy_input.png",
-                                       "assets/block/bus_energy_input.png",
-                                       "assets/block/bus_energy_input.png"),
-                  .solid = true, .drop = "Energy Input Hatch",
-                  .onInteract = EnergyHatchInteract,
-                  .busKind = BUS_ENERGY_INPUT));
+  char tierLower[32];
+  BusLowerName(tierName, tierLower, sizeof(tierLower));
 
-REGISTER_MACHINE(energy_output_hatch, "Energy Output Hatch",
-                 (.id = "energy_output_hatch", .name = "Energy Output Hatch",
-                  .kind = MACHINE_KIND_EU_PRODUCER, .voltageTier = VOLT_LV,
-                  .energyStorageCount = 1,
-                  .energyStorages = {{.capacity = BUS_ENERGY_CAPACITY,
-                                      .maxExtract = BUS_ENERGY_RATE,
-                                      .output = true}}),
-                 (.name = "Energy Output Hatch",
-                  .tex = BLOCK_TEX_TBF("assets/block/bus_energy_output.png",
-                                       "assets/block/bus_energy_output.png",
-                                       "assets/block/bus_energy_output.png"),
-                  .solid = true, .drop = "Energy Output Hatch",
-                  .onInteract = EnergyHatchInteract,
-                  .busKind = BUS_ENERGY_OUTPUT));
+  char id[RECIPE_MACHINE_NAME_MAX];
+  char name[RECIPE_MACHINE_NAME_MAX];
+  snprintf(id, sizeof(id), "%s_%s", tierLower, kBusVariantSuffix[variant]);
+  snprintf(name, sizeof(name), "%s %s", tierName, kBusVariantLabel[variant]);
+
+  MachineDef m = {0};
+  snprintf(m.id, sizeof(m.id), "%s", id);
+  snprintf(m.name, sizeof(m.name), "%s", name);
+  m.voltageTier = (uint8_t)tier;
+
+  if (variant == BUS_VARIANT_ITEM_INPUT ||
+      variant == BUS_VARIANT_ITEM_OUTPUT) {
+    int slots = BusItemSlots(tier);
+    m.slotCount = slots;
+    bool input = variant == BUS_VARIANT_ITEM_INPUT;
+    if (input)
+      m.inputSlots = slots;
+    else
+      m.outputSlots = slots;
+    for (int i = 0; i < slots; i++) {
+      m.slots[i].role = input ? MACHINE_SLOT_INPUT : MACHINE_SLOT_OUTPUT;
+      m.slots[i].takeOnly = !input;
+    }
+    m.buildGuiSlots = BusBuildGuiSlots;
+  } else if (variant == BUS_VARIANT_FLUID_INPUT ||
+             variant == BUS_VARIANT_FLUID_OUTPUT) {
+    m.fluidTankCount = 1;
+    m.fluidTanks[0].capacity = BusFluidCapacity(tier);
+    m.fluidTanks[0].input = variant == BUS_VARIANT_FLUID_INPUT;
+    m.fluidTanks[0].output = variant == BUS_VARIANT_FLUID_OUTPUT;
+    m.buildGuiSlots = FluidBusBuildGuiSlots;
+  } else {
+    uint64_t eu = VoltageTier_EuPerTick(tier);
+    bool input = variant == BUS_VARIANT_ENERGY_INPUT;
+    m.kind = input ? MACHINE_KIND_EU_CONSUMER : MACHINE_KIND_EU_PRODUCER;
+    m.energyStorageCount = 1;
+    m.energyStorages[0].capacity = eu * 4ull;
+    m.energyStorages[0].maxReceive = eu * BUS_AMPS;
+    m.energyStorages[0].maxExtract = eu * BUS_AMPS;
+    m.energyStorages[0].input = input;
+    m.energyStorages[0].output = !input;
+    m.energyStorages[0].tier = tier;
+    m.energyStorages[0].hasTier = true;
+  }
+
+  BlockDef b = {0};
+  b.name = name;
+  for (int f = 0; f < 6; f++)
+    b.tex[f] = kBusVariantTexture[variant];
+  b.solid = true;
+  b.drop = name;
+  b.machine = m.id;
+  b.onBroken = MachineOnBroken;
+  b.onInteract = (variant == BUS_VARIANT_ENERGY_INPUT ||
+                  variant == BUS_VARIANT_ENERGY_OUTPUT)
+                     ? EnergyHatchInteract
+                     : BusInteract;
+  b.busKind = kBusVariantKind[variant];
+  BlockId bid = Block_Register(b);
+  Machine_Register(m);
+
+  ItemDef item = {0};
+  item.name = name;
+  item.displayName = name;
+  item.icon = kBusVariantTexture[variant];
+  item.maxStack = 64;
+  item.type = ITEM_TYPE_BLOCK;
+  item.blockId = bid;
+  Item_Register(item);
+}
+
+void Buses_Init(void) {
+  static bool registered = false;
+  if (registered)
+    return;
+  registered = true;
+  for (int t = 0; t < VOLT_COUNT; t++)
+    for (int v = 0; v < BUS_VARIANT_COUNT; v++)
+      BusRegisterVariant(v, (VoltageTier)t);
+}
+REGISTER_MODULE(130, Buses_Init);

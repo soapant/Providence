@@ -272,11 +272,25 @@ int Gui_AddMachineSlotsScrolled(GuiScreen *screen, const struct MachineDef *m,
   Gui_BeginScrollArea(screen, viewport);
   int pad = GUI_SLOT_PAD;
   int step = GUI_SLOT_SIZE + pad;
-  int cols = (int)((viewport.width + pad) / step);
-  if (cols < 1)
-    cols = 1;
+  int maxCols = (int)((viewport.width + pad) / step);
+  if (maxCols < 1)
+    maxCols = 1;
+  int maxRows = (int)((viewport.height + pad) / step);
+  if (maxRows < 1)
+    maxRows = 1;
+  int n = m->slotCount;
+  int cols = 1;
+  while (cols * cols < n && cols < maxCols)
+    cols++;
+  if (n > 0 && (n + cols - 1) / cols > maxRows) {
+    cols = (n + maxRows - 1) / maxRows;
+    if (cols > maxCols)
+      cols = maxCols;
+    if (cols < 1)
+      cols = 1;
+  }
   int added = 0;
-  for (int i = 0; i < m->slotCount; i++) {
+  for (int i = 0; i < n; i++) {
     int x = (int)viewport.x + (i % cols) * step;
     int y = (int)viewport.y + (i / cols) * step;
     if (Gui_AddMachineSlot(screen,
@@ -846,10 +860,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   for (int i = 0; i < screen->slotCount; i++) {
     GuiSlot *s = &screen->slots[i];
     Rectangle view = GuiSlotViewRect(screen, s);
+    bool clip = s->scrolled && screen->hasScrollArea;
+    if (clip && (view.y + view.height <= screen->scrollRect.y ||
+                 view.y >= screen->scrollRect.y + screen->scrollRect.height ||
+                 view.x + view.width <= screen->scrollRect.x ||
+                 view.x >= screen->scrollRect.x + screen->scrollRect.width))
+      continue;
     int x = (int)view.x, y = (int)view.y, w = (int)view.width,
         h = (int)view.height;
     bool hot = GuiSlotHoverable(screen, s, mouse);
-    bool clip = s->scrolled && screen->hasScrollArea;
     if (clip)
       BeginScissorMode((int)screen->scrollRect.x, (int)screen->scrollRect.y,
                        (int)screen->scrollRect.width,

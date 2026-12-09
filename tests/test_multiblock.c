@@ -128,6 +128,8 @@ static void InitGame(void) {
   InitWindow(1, 1, "t");
   SetTraceLogLevel(LOG_NONE);
   Block_LoadManifest("assets/blocks.json");
+  VoltageTier_LoadData("core/voltage_data.csv");
+  Buses_Init();
   Block_InitRegistry();
   Item_LoadManifest("assets/items.json");
   Item_InitRegistry();
@@ -141,6 +143,24 @@ static bool ResolvesTo(World *w, int px, int py, int pz, int cx, int cy,
   int rx, ry, rz;
   return World_ResolveBlockController(w, px, py, pz, &rx, &ry, &rz) &&
          rx == cx && ry == cy && rz == cz;
+}
+
+static void GuiScrolledExtent(const GuiScreen *s, int *cols, int *rows) {
+  int maxCol = 0, maxRow = 0;
+  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
+  for (int i = 0; i < s->slotCount; i++) {
+    const GuiSlot *gs = &s->slots[i];
+    if (!gs->scrolled)
+      continue;
+    int c = (int)((gs->rect.x - s->scrollRect.x) / step) + 1;
+    int r = (int)((gs->rect.y - s->scrollRect.y) / step) + 1;
+    if (c > maxCol)
+      maxCol = c;
+    if (r > maxRow)
+      maxRow = r;
+  }
+  *cols = maxCol;
+  *rows = maxRow;
 }
 
 int main(void) {
@@ -157,6 +177,19 @@ int main(void) {
   BlockId sand = Block_FromName("Sand");
   assert(furnace != BLOCK_AIR && stone != BLOCK_AIR);
   assert(dirt != BLOCK_AIR && sand != BLOCK_AIR);
+
+  const MachineDef *ivBus = Machine_Find("iv_input_bus");
+  const MachineDef *maxBus = Machine_Find("max_input_bus");
+  const MachineDef *ivHatch = Machine_Find("iv_input_hatch");
+  const MachineDef *ivEnergy = Machine_Find("iv_energy_input_hatch");
+  assert(ivBus != NULL && ivBus->slotCount == 32);
+  assert(maxBus != NULL && maxBus->slotCount == MAX_MACHINE_SLOTS);
+  assert(ivHatch != NULL && ivHatch->fluidTanks[0].capacity == 256000u);
+  assert(ivEnergy != NULL &&
+         ivEnergy->energyStorages[0].capacity ==
+             VoltageTier_EuPerTick(VOLT_IV) * 4ull &&
+         ivEnergy->energyStorages[0].maxReceive ==
+             VoltageTier_EuPerTick(VOLT_IV) * 2ull);
 
   World_SetBlock(&w, 10, -20, 10, furnace);
   World_SetBlockFacing(&w, 10, -20, 10, BLOCK_FACING_NEG_Z);
@@ -314,6 +347,8 @@ int main(void) {
   assert(fslot.count == 0);
   assert(!ResolvesTo(&w, -21, -21, 10, -20, -20, 10));
   GameState *game = calloc(1, sizeof(GameState));
+  game->w = WIDTH;
+  game->h = HEIGHT;
   assert(game != NULL);
   game->w = 1280;
   game->h = 720;
@@ -439,8 +474,8 @@ int main(void) {
   assert(World_GetBlockState(&w, -20, -20, 10) != NULL);
 
   BlockId fakeBusCtrl = Block_FromName("Fake Bus Controller");
-  BlockId itemInBus = Block_FromName("Item Input Bus");
-  BlockId itemOutBus = Block_FromName("Item Output Bus");
+  BlockId itemInBus = Block_FromName("ULV Input Bus");
+  BlockId itemOutBus = Block_FromName("ULV Output Bus");
   assert(fakeBusCtrl != BLOCK_AIR && itemInBus != BLOCK_AIR &&
          itemOutBus != BLOCK_AIR);
   for (int dx = -2; dx <= 2; dx++)
@@ -472,7 +507,7 @@ int main(void) {
   assert(!World_GetItemCapability(&w, -20, -19, 20, &tmpCap));
   assert(!World_GetItemCapability(&w, -20, -20, 20, &tmpCap));
   assert(World_GetItemCapability(&w, -19, -20, 20, &tmpCap));
-  assert(tmpCap.slotCount == 4 && tmpCap.x == -19 && tmpCap.y == -20 &&
+  assert(tmpCap.slotCount == 1 && tmpCap.x == -19 && tmpCap.y == -20 &&
          tmpCap.z == 20);
   assert(!Block_Interact(&w, -20, -20, 20, game));
   assert(ItemCap_Set(&tmpCap, 0, (ItemStack){Item_FromName("Stick"), 3, 0, 0}));
@@ -516,10 +551,13 @@ int main(void) {
         continue;
       World_SetBlock(&w, 20 + dx, -20, 20 + dz, cobbleBlock);
     }
-  World_SetBlock(&w, 19, -20, 20, itemInBus);
-  World_SetBlock(&w, 21, -20, 20, itemOutBus);
-  World_EnsureBlockRuntimeState(&w, 19, -20, 20, itemInBus);
-  World_EnsureBlockRuntimeState(&w, 21, -20, 20, itemOutBus);
+  BlockId mvInBus = Block_FromName("MV Input Bus");
+  BlockId mvOutBus = Block_FromName("MV Output Bus");
+  assert(mvInBus != BLOCK_AIR && mvOutBus != BLOCK_AIR);
+  World_SetBlock(&w, 19, -20, 20, mvInBus);
+  World_SetBlock(&w, 21, -20, 20, mvOutBus);
+  World_EnsureBlockRuntimeState(&w, 19, -20, 20, mvInBus);
+  World_EnsureBlockRuntimeState(&w, 21, -20, 20, mvOutBus);
   ItemCapability megaIn = {0};
   assert(World_GetItemCapability(&w, 19, -20, 20, &megaIn));
   assert(ItemCap_Set(&megaIn, 0,
@@ -541,6 +579,34 @@ int main(void) {
   assert(game->guiOpen);
   assert(game->guiBlockX == 21 && game->guiBlockY == -20 &&
          game->guiBlockZ == 20);
+
+  BlockId maxInBus = Block_FromName("MAX Input Bus");
+  assert(maxInBus != BLOCK_AIR);
+  World_SetBlock(&w, 22, -20, 20, maxInBus);
+  World_EnsureBlockRuntimeState(&w, 22, -20, 20, maxInBus);
+  game->guiOpen = false;
+  assert(Block_Interact(&w, 22, -20, 20, game));
+  assert(game->gui.scrollMax > 0);
+  int scrolledSlots = 0;
+  for (int i = 0; i < game->gui.slotCount; i++)
+    if (game->gui.slots[i].scrolled)
+      scrolledSlots++;
+  assert(scrolledSlots == MAX_MACHINE_SLOTS);
+  int gridCols = 0, gridRows = 0;
+  GuiScrolledExtent(&game->gui, &gridCols, &gridRows);
+  int viewCols = (int)((game->gui.scrollRect.width + GUI_SLOT_PAD) /
+                       (GUI_SLOT_SIZE + GUI_SLOT_PAD));
+  assert(gridCols == viewCols && gridRows > 3);
+
+  BlockId hvInBus = Block_FromName("HV Input Bus");
+  assert(hvInBus != BLOCK_AIR);
+  World_SetBlock(&w, 23, -20, 20, hvInBus);
+  World_EnsureBlockRuntimeState(&w, 23, -20, 20, hvInBus);
+  game->guiOpen = false;
+  assert(Block_Interact(&w, 23, -20, 20, game));
+  assert(game->gui.scrollMax == 0);
+  GuiScrolledExtent(&game->gui, &gridCols, &gridRows);
+  assert(gridCols == 3 && gridRows == 3);
 
   for (int dx = -2; dx <= 2; dx++)
     for (int dy = -2; dy <= 2; dy++)

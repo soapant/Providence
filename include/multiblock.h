@@ -86,3 +86,4 @@ bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
 bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
                                   const MultiblockSet *set, char *out,
                                   size_t outSize);
+void Buses_Init(void);
