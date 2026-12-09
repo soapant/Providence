@@ -17,4 +17,15 @@ typedef struct ModuleInitEntry {
   MODULE_INIT_SECTION static const ModuleInitEntry module_init_entry_##fn = {  \
       (priority), (fn)}
 
+enum {
+  MODULE_PRIO_BLOCK_MANIFEST = 100,
+  MODULE_PRIO_MATERIAL_DATA = 110,
+  MODULE_PRIO_VOLTAGE_DATA = 120,
+  MODULE_PRIO_PROVIDENCE_DATA = 125,
+  MODULE_PRIO_BUS_CONTENT = 130,
+  MODULE_PRIO_CABLE_CONTENT = 200,
+  MODULE_PRIO_BLOCK_REGISTRY = 300,
+  MODULE_PRIO_ORE_GEN = 400,
+};
+
 void Module_InitAll(void);

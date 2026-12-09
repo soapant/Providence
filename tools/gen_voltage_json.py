@@ -5,10 +5,8 @@ import hashlib
 import json
 import os
 
-
-def project_root():
-    return os.path.normpath(
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from common import (cache_is_fresh, project_root, read_json, rel, write_cache,
+                    write_json)
 
 
 def load_tiers(csv_path):
@@ -19,10 +17,6 @@ def load_tiers(csv_path):
             if name:
                 tiers.append(name)
     return tiers
-
-
-def rel(path, root):
-    return os.path.relpath(os.path.abspath(path), root).replace("\\", "/")
 
 
 def casing_paths(tex_dir, tier):
@@ -76,20 +70,12 @@ def is_generated_block(entry):
 
 
 def load_entries(path, key):
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+    data = read_json(path, {})
     return data.get(key, []) if isinstance(data, dict) else data
 
 
 def write_entries(path, key, entries):
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({key: entries}, f, indent=2)
-        f.write("\n")
-    os.replace(tmp, path)
+    write_json(path, {key: entries})
 
 
 def signature(tiers, tex_dir):
@@ -119,14 +105,9 @@ def main():
 
     tiers = load_tiers(args.csv)
     sig = signature(tiers, args.tex_dir)
-    if not args.force and os.path.exists(args.cache):
-        try:
-            with open(args.cache, encoding="utf-8") as f:
-                if json.load(f).get("sig") == sig:
-                    print(f"skip {args.blocks_out}")
-                    return
-        except Exception:
-            pass
+    if not args.force and cache_is_fresh(args.cache, sig):
+        print(f"skip {args.blocks_out}")
+        return
 
     generated_blocks = build_blocks(tiers, args.tex_dir, root)
     gen_block_names = {b["name"] for b in generated_blocks}
@@ -135,9 +116,7 @@ def main():
     blocks.extend(generated_blocks)
     write_entries(args.blocks_out, "blocks", blocks)
 
-    with open(args.cache, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"sig": sig, "blocks": len(generated_blocks)}, f, indent=2)
-        f.write("\n")
+    write_cache(args.cache, {"sig": sig, "blocks": len(generated_blocks)})
     print(args.blocks_out)
 
 

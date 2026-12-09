@@ -1,4 +1,5 @@
 #include "providence.h"
+#include "csv.h"
 #include "module_init.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -8,40 +9,39 @@
 static ProvidenceTier providenceTiers[PROVIDENCE_MAX_TIERS];
 static bool providenceLoaded;
 
-static char *ProvidenceTrim(char *s) {
-  while (*s == ' ' || *s == '\t')
-    s++;
-  size_t len = strlen(s);
-  while (len > 0 &&
-         (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len - 1] == '\r' ||
-          s[len - 1] == '\n'))
-    s[--len] = '\0';
-  return s;
-}
-
-static int ProvidenceSplitCsv(char *line, char **fields, int maxFields) {
-  int n = 0;
-  char *p = line;
-  while (n < maxFields) {
-    fields[n++] = p;
-    char *comma = strchr(p, ',');
-    if (comma == NULL)
-      break;
-    *comma = '\0';
-    p = comma + 1;
-  }
-  return n;
-}
-
 static uint32_t ProvidenceParseMult(const char *field) {
   if (field == NULL || field[0] == '\0')
     return PROVIDENCE_MULT_SCALE;
-  double v = strtod(field, NULL);
-  if (v < 0.0)
-    v = 0.0;
-  if (v > 4294967.0)
-    v = 4294967.0;
-  return (uint32_t)(v * (double)PROVIDENCE_MULT_SCALE + 0.5);
+  const char *p = field;
+  while (*p == ' ' || *p == '\t')
+    p++;
+  bool negative = *p == '-';
+  if (negative)
+    p++;
+  uint64_t whole = 0;
+  while (*p >= '0' && *p <= '9') {
+    if (whole < 4294967u)
+      whole = whole * 10u + (uint64_t)(*p - '0');
+    p++;
+  }
+  uint64_t milli = 0;
+  if (*p == '.') {
+    p++;
+    int digits = 0;
+    while (*p >= '0' && *p <= '9' && digits < 3) {
+      milli = milli * 10u + (uint64_t)(*p - '0');
+      digits++;
+      p++;
+    }
+    while (digits < 3) {
+      milli *= 10u;
+      digits++;
+    }
+  }
+  if (negative)
+    return 0;
+  uint64_t value = whole * PROVIDENCE_MULT_SCALE + milli;
+  return value > UINT32_MAX ? UINT32_MAX : (uint32_t)value;
 }
 
 bool Providence_LoadData(const char *csvPath) {
@@ -54,40 +54,34 @@ bool Providence_LoadData(const char *csvPath) {
     fprintf(stderr, "WARN: could not load providence data: %s\n", csvPath);
     return false;
   }
-  char line[512];
-  if (fgets(line, sizeof(line), f) == NULL) {
+  char *line = NULL;
+  size_t lineCap = 0;
+  if (!Csv_ReadLine(f, &line, &lineCap)) {
+    free(line);
     fclose(f);
     return false;
   }
   char *hdr[8] = {0};
-  int nh = ProvidenceSplitCsv(line, hdr, 8);
-  int iTier = -1, iEu = -1, iIn = -1, iOut = -1, iTime = -1;
-  for (int i = 0; i < nh; i++) {
-    ProvidenceTrim(hdr[i]);
-    if (strcmp(hdr[i], "tier") == 0)
-      iTier = i;
-    else if (strcmp(hdr[i], "eu_mult") == 0)
-      iEu = i;
-    else if (strcmp(hdr[i], "input_mult") == 0)
-      iIn = i;
-    else if (strcmp(hdr[i], "output_mult") == 0)
-      iOut = i;
-    else if (strcmp(hdr[i], "time_mult") == 0)
-      iTime = i;
-  }
+  int nh = Csv_Split(line, hdr, 8);
+  int iTier = Csv_FindColumn(hdr, nh, "tier");
+  int iEu = Csv_FindColumn(hdr, nh, "eu_mult");
+  int iIn = Csv_FindColumn(hdr, nh, "input_mult");
+  int iOut = Csv_FindColumn(hdr, nh, "output_mult");
+  int iTime = Csv_FindColumn(hdr, nh, "time_mult");
   if (iTier < 0) {
     fprintf(stderr, "WARN: providence data missing 'tier' column: %s\n",
             csvPath);
+    free(line);
     fclose(f);
     return false;
   }
-  while (fgets(line, sizeof(line), f) != NULL) {
+  while (Csv_ReadLine(f, &line, &lineCap)) {
     char *fields[8] = {0};
-    int nf = ProvidenceSplitCsv(line, fields, 8);
+    int nf = Csv_Split(line, fields, 8);
     if (nf <= iTier)
       continue;
     for (int i = 0; i < nf; i++)
-      fields[i] = ProvidenceTrim(fields[i]);
+      fields[i] = Csv_Trim(fields[i]);
     if (fields[iTier][0] == '\0')
       continue;
     int tier = atoi(fields[iTier]);
@@ -108,6 +102,7 @@ bool Providence_LoadData(const char *csvPath) {
                       ? ProvidenceParseMult(fields[iTime])
                       : PROVIDENCE_MULT_SCALE;
   }
+  free(line);
   fclose(f);
   providenceLoaded = true;
   return true;
@@ -124,7 +119,7 @@ const ProvidenceTier *Providence_Get(int tier) {
 static void ProvidenceDataModule(void) {
   Providence_LoadData("core/providence_data.csv");
 }
-REGISTER_MODULE(125, ProvidenceDataModule);
+REGISTER_MODULE(MODULE_PRIO_PROVIDENCE_DATA, ProvidenceDataModule);
 
 int Providence_GradeFromName(const char *name) {
   if (name == NULL)

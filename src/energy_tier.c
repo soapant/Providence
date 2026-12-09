@@ -1,4 +1,5 @@
 #include "energy_tier.h"
+#include "csv.h"
 #include "module_init.h"
 #include <limits.h>
 #include <stddef.h>
@@ -15,16 +16,6 @@ static char kTierColors[VOLT_COUNT][TIER_COLOR_MAX];
 static VoltageTierDef kTiers[VOLT_COUNT];
 static bool kTiersLoaded;
 
-static char *TrimField(char *s) {
-  while (*s == ' ' || *s == '\t')
-    s++;
-  size_t len = strlen(s);
-  while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t' ||
-                     s[len - 1] == '\r' || s[len - 1] == '\n'))
-    s[--len] = '\0';
-  return s;
-}
-
 bool VoltageTier_LoadData(const char *csvPath) {
   if (kTiersLoaded)
     return true;
@@ -38,11 +29,12 @@ bool VoltageTier_LoadData(const char *csvPath) {
   VoltageTierDef defs[VOLT_COUNT] = {0};
   char names[VOLT_COUNT][TIER_NAME_MAX] = {{0}};
   char colors[VOLT_COUNT][TIER_COLOR_MAX] = {{0}};
-  char line[256];
+  char *line = NULL;
+  size_t lineCap = 0;
   bool header = true;
   int row = 0;
-  while (row < VOLT_COUNT && fgets(line, sizeof(line), f) != NULL) {
-    char *trimmed = TrimField(line);
+  while (row < VOLT_COUNT && Csv_ReadLine(f, &line, &lineCap)) {
+    char *trimmed = Csv_Trim(line);
     if (*trimmed == '\0' || *trimmed == '#')
       continue;
     if (header) {
@@ -50,20 +42,11 @@ bool VoltageTier_LoadData(const char *csvPath) {
       continue;
     }
     char *fields[4] = {0};
-    int n = 0;
-    char *cursor = trimmed;
-    while (n < 4) {
-      fields[n++] = cursor;
-      char *comma = strchr(cursor, ',');
-      if (comma == NULL)
-        break;
-      *comma = '\0';
-      cursor = comma + 1;
-    }
+    int n = Csv_Split(trimmed, fields, 4);
     if (n < 4)
       continue;
     for (int i = 0; i < n; i++)
-      fields[i] = TrimField(fields[i]);
+      fields[i] = Csv_Trim(fields[i]);
     if (fields[0][0] == '\0')
       continue;
     snprintf(names[row], TIER_NAME_MAX, "%s", fields[0]);
@@ -77,6 +60,7 @@ bool VoltageTier_LoadData(const char *csvPath) {
     defs[row].color = colors[row];
     row++;
   }
+  free(line);
   fclose(f);
   if (row != VOLT_COUNT) {
     fprintf(stderr, "WARN: voltage data has %d rows, expected %d: %s\n", row,
@@ -205,4 +189,4 @@ EnergyPacket EnergyPacket_WithAmps(const EnergyPacket *packet,
 static void VoltageTierModule(void) {
   VoltageTier_LoadData("core/voltage_data.csv");
 }
-REGISTER_MODULE(120, VoltageTierModule);
+REGISTER_MODULE(MODULE_PRIO_VOLTAGE_DATA, VoltageTierModule);

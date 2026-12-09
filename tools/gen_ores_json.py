@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import argparse
+
+from common import cache_is_fresh, write_cache
 import csv
 import hashlib
 import json
@@ -275,15 +277,10 @@ def main():
 
     sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1" + "|" + json.dumps(tiers, sort_keys=True)
 
-    if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
-        try:
-            with open(args.cache, "r", encoding="utf-8") as f:
-                cache = json.load(f)
-            if cache.get("sig") == sig:
-                print(f"skip {args.out}")
-                return
-        except Exception:
-            pass
+    if (not args.force and os.path.exists(args.out)
+            and cache_is_fresh(args.cache, sig)):
+        print(f"skip {args.out}")
+        return
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
     items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags, tiers=tiers)
@@ -331,10 +328,7 @@ def main():
         f.write("\n")
     os.replace(tmp, args.out)
 
-    os.makedirs(os.path.dirname(args.cache) or ".", exist_ok=True)
-    with open(args.cache, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"sig": sig, "count": len(items)}, f, indent=2)
-        f.write("\n")
+    write_cache(args.cache, {"sig": sig, "count": len(items)})
     print(args.out)
 
 

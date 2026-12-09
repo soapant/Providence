@@ -129,7 +129,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   if (tierName == NULL)
     return;
 
-  char tierLower[32];
+  char tierLower[16];
   BusLowerName(tierName, tierLower, sizeof(tierLower));
 
   char casingTop[96];
@@ -142,10 +142,13 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   snprintf(casingBottom, sizeof(casingBottom),
            "assets/block/casings/%s_machine_casing_bottom.png", tierLower);
 
-  char id[RECIPE_MACHINE_NAME_MAX];
-  char name[RECIPE_MACHINE_NAME_MAX];
+  char id[64];
+  char name[64];
   snprintf(id, sizeof(id), "%s_%s", tierLower, kBusVariantSuffix[variant]);
   snprintf(name, sizeof(name), "%s %s", tierName, kBusVariantLabel[variant]);
+  if (strlen(id) >= RECIPE_MACHINE_NAME_MAX ||
+      strlen(name) >= RECIPE_MACHINE_NAME_MAX)
+    return;
 
   MachineDef m = {0};
   MachineSlot *ownedSlots = NULL;
@@ -281,4 +284,4 @@ void Buses_Init(void) {
     ProvidenceHatchRegister(level);
 }
 
-REGISTER_MODULE(130, Buses_Init);
+REGISTER_MODULE(MODULE_PRIO_BUS_CONTENT, Buses_Init);

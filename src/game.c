@@ -638,7 +638,7 @@ static void DrawTargetInfo(GameState *game) {
   BlockType *bt = Block_GetType(bid);
   const char *name = (bt && bt->name) ? bt->name : "Unknown";
 
-  char lines[16][96];
+  char lines[16][128];
   int lineCount = 0;
   snprintf(lines[lineCount++], sizeof(lines[0]), "%s", name);
   if (bt != NULL && !World_TechUnlocked(&game->world, bt->minTier) &&

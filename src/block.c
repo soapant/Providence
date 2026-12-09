@@ -864,7 +864,7 @@ void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz) {
 }
 
 static void BlockManifestModule(void) { Block_LoadManifest("assets/blocks.json"); }
-REGISTER_MODULE(100, BlockManifestModule);
+REGISTER_MODULE(MODULE_PRIO_BLOCK_MANIFEST, BlockManifestModule);
 
 static void BlockRegistryModule(void) { Block_InitRegistry(); }
-REGISTER_MODULE(300, BlockRegistryModule);
+REGISTER_MODULE(MODULE_PRIO_BLOCK_REGISTRY, BlockRegistryModule);

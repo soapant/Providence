@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import argparse
+
+from common import cache_is_fresh, write_cache
 import csv
 import hashlib
 import json
@@ -70,15 +72,10 @@ def main():
         }
     ]
     sig = sig_for([args.fluids_csv, args.materials_csv], extra + [material_tiers])
-    if not args.force and os.path.exists(args.out) and os.path.exists(args.cache):
-        try:
-            with open(args.cache, "r", encoding="utf-8") as f:
-                cache = json.load(f)
-            if cache.get("sig") == sig:
-                print(f"skip {args.out}")
-                return
-        except Exception:
-            pass
+    if (not args.force and os.path.exists(args.out)
+            and cache_is_fresh(args.cache, sig)):
+        print(f"skip {args.out}")
+        return
 
     fluids = []
     fluids.extend(extra)
@@ -110,10 +107,7 @@ def main():
         f.write("\n")
     os.replace(tmp, args.out)
 
-    os.makedirs(os.path.dirname(args.cache) or ".", exist_ok=True)
-    with open(args.cache, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"sig": sig, "count": len(fluids)}, f, indent=2)
-        f.write("\n")
+    write_cache(args.cache, {"sig": sig, "count": len(fluids)})
     print(args.out)
 
 

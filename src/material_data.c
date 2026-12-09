@@ -1,4 +1,5 @@
 #include "material_data.h"
+#include "csv.h"
 #include "module_init.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -11,31 +12,6 @@
 static MaterialData materials[MATERIAL_MAX];
 static int materialCount;
 static bool materialLoaded;
-
-static char *MaterialTrim(char *s) {
-  while (*s == ' ' || *s == '\t')
-    s++;
-  size_t len = strlen(s);
-  while (len > 0 &&
-         (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len - 1] == '\r' ||
-          s[len - 1] == '\n'))
-    s[--len] = '\0';
-  return s;
-}
-
-static int MaterialSplitCsv(char *line, char **fields, int maxFields) {
-  int n = 0;
-  char *p = line;
-  while (n < maxFields) {
-    fields[n++] = p;
-    char *comma = strchr(p, ',');
-    if (comma == NULL)
-      break;
-    *comma = '\0';
-    p = comma + 1;
-  }
-  return n;
-}
 
 static void MaterialCopyField(char *dst, size_t cap, const char *src) {
   if (src == NULL) {
@@ -60,46 +36,36 @@ bool MaterialData_Load(const char *csvPath) {
     fprintf(stderr, "WARN: could not load material data: %s\n", csvPath);
     return false;
   }
-  char line[2048];
-  if (fgets(line, sizeof(line), f) == NULL) {
+  char *line = NULL;
+  size_t lineCap = 0;
+  if (!Csv_ReadLine(f, &line, &lineCap)) {
+    free(line);
     fclose(f);
     return false;
   }
   char *hdr[16] = {0};
-  int nh = MaterialSplitCsv(line, hdr, 16);
-  int iName = -1, iHex = -1, iDisp = -1, iTier = -1;
-  int iLoss = -1, iHas = -1, iWeight = -1, iComp = -1;
-  for (int i = 0; i < nh; i++) {
-    MaterialTrim(hdr[i]);
-    if (strcmp(hdr[i], "name") == 0)
-      iName = i;
-    else if (strcmp(hdr[i], "hex") == 0)
-      iHex = i;
-    else if (strcmp(hdr[i], "displayName") == 0)
-      iDisp = i;
-    else if (strcmp(hdr[i], "maxTier") == 0)
-      iTier = i;
-    else if (strcmp(hdr[i], "euLossPerBlock") == 0)
-      iLoss = i;
-    else if (strcmp(hdr[i], "hasOre") == 0)
-      iHas = i;
-    else if (strcmp(hdr[i], "veinWeight") == 0)
-      iWeight = i;
-    else if (strcmp(hdr[i], "companions") == 0)
-      iComp = i;
-  }
+  int nh = Csv_Split(line, hdr, 16);
+  int iName = Csv_FindColumn(hdr, nh, "name");
+  int iHex = Csv_FindColumn(hdr, nh, "hex");
+  int iDisp = Csv_FindColumn(hdr, nh, "displayName");
+  int iTier = Csv_FindColumn(hdr, nh, "maxTier");
+  int iLoss = Csv_FindColumn(hdr, nh, "euLossPerBlock");
+  int iHas = Csv_FindColumn(hdr, nh, "hasOre");
+  int iWeight = Csv_FindColumn(hdr, nh, "veinWeight");
+  int iComp = Csv_FindColumn(hdr, nh, "companions");
   if (iName < 0) {
     fprintf(stderr, "WARN: material data missing 'name' column: %s\n", csvPath);
     fclose(f);
     return false;
   }
-  while (materialCount < MATERIAL_MAX && fgets(line, sizeof(line), f) != NULL) {
+  while (materialCount < MATERIAL_MAX &&
+         Csv_ReadLine(f, &line, &lineCap)) {
     char *fields[16] = {0};
-    int nf = MaterialSplitCsv(line, fields, 16);
+    int nf = Csv_Split(line, fields, 16);
     if (nf <= iName)
       continue;
     for (int i = 0; i < nf; i++)
-      fields[i] = MaterialTrim(fields[i]);
+      fields[i] = Csv_Trim(fields[i]);
     if (fields[iName][0] == '\0')
       continue;
     MaterialData *m = &materials[materialCount];
@@ -121,6 +87,7 @@ bool MaterialData_Load(const char *csvPath) {
       MaterialCopyField(m->companions, sizeof(m->companions), fields[iComp]);
     materialCount++;
   }
+  free(line);
   fclose(f);
   materialLoaded = true;
   return true;
@@ -147,4 +114,4 @@ const MaterialData *MaterialData_Find(const char *name) {
 static void MaterialDataModule(void) {
   MaterialData_Load("core/material_data.csv");
 }
-REGISTER_MODULE(110, MaterialDataModule);
+REGISTER_MODULE(MODULE_PRIO_MATERIAL_DATA, MaterialDataModule);

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import argparse
+
+from common import project_root, rel
 import json
 import os
 import sys
@@ -41,15 +43,6 @@ FORM_NAMES = {
 }
 
 LEVELS = range(1, 13)
-
-
-def project_root():
-    return os.path.normpath(
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-
-
-def rel(path, root):
-    return os.path.relpath(os.path.abspath(path), root).replace("\\", "/")
 
 
 def over(fg, bg):

@@ -1,4 +1,5 @@
 #include "cable.h"
+#include "cable_internal.h"
 #include "capability.h"
 #include "material_data.h"
 #include "module_init.h"
@@ -363,4 +364,4 @@ bool Cable_RegisterMaterials(void) {
 }
 
 static void CableMaterialsModule(void) { Cable_RegisterMaterials(); }
-REGISTER_MODULE(200, CableMaterialsModule);
+REGISTER_MODULE(MODULE_PRIO_CABLE_CONTENT, CableMaterialsModule);

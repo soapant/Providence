@@ -90,8 +90,10 @@ void OreGen_LoadData(void) {
   if (oreLoaded)
     return;
 
-  char companionStrs[ORE_MAX_ENTRIES][MATERIAL_COMPANIONS_MAX];
-  memset(companionStrs, 0, sizeof(companionStrs));
+  char(*companionStrs)[MATERIAL_COMPANIONS_MAX] =
+      calloc(ORE_MAX_ENTRIES, MATERIAL_COMPANIONS_MAX);
+  if (companionStrs == NULL)
+    return;
 
   for (int i = 0; i < MaterialData_Count() && oreEntryCount < ORE_MAX_ENTRIES;
        i++) {
@@ -155,6 +157,7 @@ void OreGen_LoadData(void) {
       orePrimaryTotalWeight += oreEntries[i].veinWeight;
     }
   }
+  free(companionStrs);
   oreStoneId = Block_FromName("Stone");
   PlatformMutexInit(&oreVeinCacheMutex);
   oreLoaded = true;
@@ -336,4 +339,4 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
 }
 
 static void OreGenModule(void) { OreGen_LoadData(); }
-REGISTER_MODULE(400, OreGenModule);
+REGISTER_MODULE(MODULE_PRIO_ORE_GEN, OreGenModule);
