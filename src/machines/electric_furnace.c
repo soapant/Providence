@@ -32,10 +32,10 @@ REGISTER_MACHINE(electric_furnace, "Electric Furnace",
                  (.id = "electric_furnace", .name = "Electric Furnace", .inputSlots = 1,
                   .outputSlots = 1, .slotCount = 2, .kind = MACHINE_KIND_EU_CONSUMER,
                   .voltageTier = VOLT_ULV,
-                  .slots = (MachineSlot[]){
+                  .slots = MACHINE_SLOTS(
                     [EF_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
                     [EF_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-                  },
+                  ),
                   .energyStorageCount = 1,
                   .energyStorages = {{.input = true}},
                   .buildGuiSlots = ElectricFurnaceBuildGuiSlots, .tickFn = ElectricFurnaceTick),

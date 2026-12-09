@@ -89,6 +89,8 @@ typedef struct MachineSlot {
   uint8_t sides;
 } MachineSlot;
 
+#define MACHINE_SLOTS(...) ((MachineSlot[]){__VA_ARGS__})
+
 typedef struct MachineFluidTankDef {
   uint32_t capacity;
   bool input;

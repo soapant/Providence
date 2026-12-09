@@ -33,13 +33,13 @@ REGISTER_MACHINE(furnace, "Furnace",
                  (.id = "furnace", .name = "Furnace", .inputSlots = 1,
                   .outputSlots = 1, .slotCount = 3,
                   .slots =
-                      (MachineSlot[]){
+                      MACHINE_SLOTS(
                           [FURNACE_INPUT_SLOT] = {.role = MACHINE_SLOT_INPUT},
                           [FURNACE_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
                                                  .acceptTag = FURNACE_FUEL_TAG},
                           [FURNACE_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
                                                    .takeOnly = true},
-                      },
+                      ),
                   .buildGuiSlots = FurnaceBuildGuiSlots, .tickFn = FurnaceTick),
                  (.name = "Furnace",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
