@@ -182,12 +182,6 @@
       "fluidCapacity": 1000,
       "tags": "fluid_container",
       "tooltip": "Holds fluids"
-    },
-    {
-      "name": "Science",
-      "icon": "assets/item/sciences/science_base.png",
-      "maxStack": 64,
-      "displayName": "Science"
     }
   ]
 }

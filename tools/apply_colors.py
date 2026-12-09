@@ -38,8 +38,8 @@ def read_png_rgba(path):
             raise ValueError(f'invalid png: {path}')
         if interlace != 0:
             raise ValueError(f'unsupported png format (need non-interlaced): {path}')
-        if bit_depth == 8 and color_type in (2, 6):
-            nch = 4 if color_type == 6 else 3
+        if bit_depth == 8 and color_type in (0, 2, 4, 6):
+            nch = {0: 1, 2: 3, 4: 2, 6: 4}[color_type]
             raw = zlib.decompress(bytes(idat))
             stride = w * nch
             out = bytearray(w * h * 4)
@@ -75,8 +75,17 @@ def read_png_rgba(path):
                 for x in range(w):
                     si = x * nch
                     di = (y * w + x) * 4
-                    out[di:di + 3] = recon[si:si + 3]
-                    out[di + 3] = recon[si + 3] if nch == 4 else 255
+                    if nch == 1:
+                        out[di] = out[di + 1] = out[di + 2] = recon[si]
+                        out[di + 3] = 255
+                    elif nch == 2:
+                        out[di] = out[di + 1] = out[di + 2] = recon[si]
+                        out[di + 3] = recon[si + 1]
+                    elif nch == 3:
+                        out[di:di + 3] = recon[si:si + 3]
+                        out[di + 3] = 255
+                    else:
+                        out[di:di + 4] = recon[si:si + 4]
             return w, h, bytes(out)
         if color_type == 3 and bit_depth in (1, 2, 4, 8) and plte is not None:
             palette = [(plte[i], plte[i + 1], plte[i + 2]) for i in range(0, len(plte), 3)]

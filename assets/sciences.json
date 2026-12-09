@@ -1,0 +1,116 @@
+{
+  "items": [
+    {
+      "name": "ULV Science",
+      "displayName": "ULV Science",
+      "icon": "assets/item/sciences/ulv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "LV Science",
+      "displayName": "LV Science",
+      "icon": "assets/item/sciences/lv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "MV Science",
+      "displayName": "MV Science",
+      "icon": "assets/item/sciences/mv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "HV Science",
+      "displayName": "HV Science",
+      "icon": "assets/item/sciences/hv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "EV Science",
+      "displayName": "EV Science",
+      "icon": "assets/item/sciences/ev_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "IV Science",
+      "displayName": "IV Science",
+      "icon": "assets/item/sciences/iv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "LuV Science",
+      "displayName": "LuV Science",
+      "icon": "assets/item/sciences/luv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "ZPM Science",
+      "displayName": "ZPM Science",
+      "icon": "assets/item/sciences/zpm_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "UV Science",
+      "displayName": "UV Science",
+      "icon": "assets/item/sciences/uv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "UHV Science",
+      "displayName": "UHV Science",
+      "icon": "assets/item/sciences/uhv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "UEV Science",
+      "displayName": "UEV Science",
+      "icon": "assets/item/sciences/uev_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "UIV Science",
+      "displayName": "UIV Science",
+      "icon": "assets/item/sciences/uiv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "UMV Science",
+      "displayName": "UMV Science",
+      "icon": "assets/item/sciences/umv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "UXV Science",
+      "displayName": "UXV Science",
+      "icon": "assets/item/sciences/uxv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "OpV Science",
+      "displayName": "OpV Science",
+      "icon": "assets/item/sciences/opv_science.png",
+      "maxStack": 64,
+      "type": "material"
+    },
+    {
+      "name": "MAX Science",
+      "displayName": "MAX Science",
+      "icon": "assets/item/sciences/max_science.png",
+      "maxStack": 64,
+      "type": "material"
+    }
+  ]
+}

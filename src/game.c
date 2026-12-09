@@ -137,6 +137,7 @@ void Game_Init(GameState *game) {
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");
   Item_LoadManifest("assets/items.json");
+  Item_LoadManifest("assets/sciences.json");
   Item_InitRegistry();
   void FluidContainer_AttachHandlers(void);
   FluidContainer_AttachHandlers();
