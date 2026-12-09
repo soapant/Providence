@@ -500,7 +500,7 @@ static bool MeshStateCtrl(BlockState *st, int *outX, int *outY, int *outZ) {
 
 static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
                            int gy, int gz, BlockState *bst, int busFacing,
-                           int *outFacing) {
+                           BlockId busId, int *outFacing) {
   static const int dirs[6][3] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0},
                                  {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
   *outFacing = busFacing;
@@ -535,6 +535,23 @@ static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
         return nid;
       }
     }
+  }
+  static BlockId tierSkin[VOLT_COUNT];
+  static bool tierTried[VOLT_COUNT];
+  const MachineDef *busDef = Block_GetMachineDef(busId);
+  if (busDef != NULL && busDef->voltageTier < VOLT_COUNT) {
+    int t = busDef->voltageTier;
+    if (!tierTried[t]) {
+      const char *tn = VoltageTier_Name((VoltageTier)t);
+      if (tn != NULL) {
+        char casingName[64];
+        snprintf(casingName, sizeof(casingName), "%s Machine Casing", tn);
+        tierSkin[t] = Block_FromName(casingName);
+      }
+      tierTried[t] = true;
+    }
+    if (tierSkin[t] != BLOCK_AIR)
+      return tierSkin[t];
   }
   static BlockId oakId = BLOCK_AIR;
   static bool oakTried = false;
@@ -720,7 +737,7 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
           if (bt != NULL && bt->busKind != BUS_NONE) {
             int skinFacing = facing;
             BlockId skinId = MeshBusSkin(nb, x, iy, z, gx, y, gz, bst, facing,
-                                         &skinFacing);
+                                         blockId, &skinFacing);
             if (skinId != BLOCK_AIR) {
               int sTfLeft = BlockFacing_TextureFace(
                   (BlockFacing)BlockFacing_Normalize(skinFacing), 2);

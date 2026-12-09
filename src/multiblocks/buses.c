@@ -32,9 +32,13 @@ static const char *const kBusVariantSuffix[BUS_VARIANT_COUNT] = {
     "input_bus", "output_bus", "input_hatch", "output_hatch",
     "energy_input_hatch", "energy_output_hatch"};
 
-static const char *const kBusVariantTexSuffix[BUS_VARIANT_COUNT] = {
-    "item_input", "item_output", "fluid_input", "fluid_output",
-    "energy_input", "energy_output"};
+static const char *const kBusVariantOverlay[BUS_VARIANT_COUNT] = {
+    "assets/block/buses/bus_item_input.png",
+    "assets/block/buses/bus_item_output.png",
+    "assets/block/buses/bus_fluid_input.png",
+    "assets/block/buses/bus_fluid_output.png",
+    "assets/block/buses/bus_energy_input.png",
+    "assets/block/buses/bus_energy_output.png"};
 
 static const BusKind kBusVariantKind[BUS_VARIANT_COUNT] = {
     BUS_ITEM_INPUT, BUS_ITEM_OUTPUT, BUS_FLUID_INPUT,
@@ -126,13 +130,15 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   char tierLower[32];
   BusLowerName(tierName, tierLower, sizeof(tierLower));
 
-  char texPath[96];
-  snprintf(texPath, sizeof(texPath), "assets/block/buses/%s_%s.png", tierLower,
-           kBusVariantTexSuffix[variant]);
-  char frontPath[128];
-  snprintf(frontPath, sizeof(frontPath),
-           "assets/block/buses/%s_%s_front.png", tierLower,
-           kBusVariantTexSuffix[variant]);
+  char casingTop[96];
+  char casingSide[96];
+  char casingBottom[96];
+  snprintf(casingTop, sizeof(casingTop),
+           "assets/block/casings/%s_machine_casing_top.png", tierLower);
+  snprintf(casingSide, sizeof(casingSide),
+           "assets/block/casings/%s_machine_casing_side.png", tierLower);
+  snprintf(casingBottom, sizeof(casingBottom),
+           "assets/block/casings/%s_machine_casing_bottom.png", tierLower);
 
   char id[RECIPE_MACHINE_NAME_MAX];
   char name[RECIPE_MACHINE_NAME_MAX];
@@ -181,13 +187,13 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
 
   BlockDef b = {0};
   b.name = name;
-  b.tex[0] = "assets/block/log_oak_top.png";
-  b.tex[1] = "assets/block/log_oak_top.png";
-  b.tex[2] = "assets/block/log_oak.png";
-  b.tex[3] = frontPath;
-  b.tex[4] = "assets/block/log_oak.png";
-  b.tex[5] = "assets/block/log_oak.png";
-  b.overlayTex = texPath;
+  b.tex[0] = casingTop;
+  b.tex[1] = casingBottom;
+  b.tex[2] = casingSide;
+  b.tex[3] = casingSide;
+  b.tex[4] = casingSide;
+  b.tex[5] = casingSide;
+  b.overlayTex = kBusVariantOverlay[variant];
   b.solid = true;
   b.drop = name;
   b.machine = m.id;
@@ -203,7 +209,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   ItemDef item = {0};
   item.name = name;
   item.displayName = name;
-  item.icon = frontPath;
+  item.icon = casingSide;
   item.maxStack = 64;
   item.type = ITEM_TYPE_BLOCK;
   item.blockId = bid;
@@ -219,4 +225,5 @@ void Buses_Init(void) {
     for (int v = 0; v < BUS_VARIANT_COUNT; v++)
       BusRegisterVariant(v, (VoltageTier)t);
 }
+
 REGISTER_MODULE(130, Buses_Init);
