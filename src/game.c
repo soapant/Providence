@@ -163,6 +163,7 @@ void Game_Init(GameState *game) {
   game->dragOrigin = NULL;
   game->recipeOpen = false;
   game->recipeItem = 0;
+  game->recipeMachine[0] = '\0';
   game->recipeIndex = 0;
   game->recipeMode = 0;
   game->skipMouseDelta = false;

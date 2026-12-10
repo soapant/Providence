@@ -50,6 +50,7 @@ typedef struct GameState {
   ItemId recipeItem;
   int recipeIndex;
   int recipeMode; 
+  char recipeMachine[32];
   bool skipMouseDelta;
 } GameState;
 
