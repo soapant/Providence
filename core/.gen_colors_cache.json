@@ -2598,6 +2598,14 @@
     "hex": "#d0b386",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/acid_tailings.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#c2a05f",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/actinium.png": {
     "base_sig": [
       1796711193,
@@ -4558,6 +4566,14 @@
     "hex": "#ac83b9",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/pregnant_leach_solution.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#a3c4a8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/promethium.png": {
     "base_sig": [
       1796711193,
@@ -4668,6 +4684,38 @@
       6292
     ],
     "hex": "#c1c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/slurry.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#9a8f80",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/spent_acid.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#a89c78",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/spent_brine.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#9aa8ae",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/spent_caustic.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#a8b0ab",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/styrene.png": {

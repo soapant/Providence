@@ -900,6 +900,42 @@
       "tooltip": "Mercury (Hg)"
     },
     {
+      "name": "acid_tailings",
+      "displayName": "Acid Tailings",
+      "texture": "assets/fluid/acid_tailings.png",
+      "tooltip": "H2O + Sulfides (acidic)"
+    },
+    {
+      "name": "spent_acid",
+      "displayName": "Spent Acid",
+      "texture": "assets/fluid/spent_acid.png",
+      "tooltip": "H2SO4 (dilute spent)"
+    },
+    {
+      "name": "pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/pregnant_leach_solution.png",
+      "tooltip": "H2SO4 + Dissolved Metals"
+    },
+    {
+      "name": "spent_caustic",
+      "displayName": "Spent Caustic",
+      "texture": "assets/fluid/spent_caustic.png",
+      "tooltip": "NaOH (aq spent)"
+    },
+    {
+      "name": "spent_brine",
+      "displayName": "Spent Brine",
+      "texture": "assets/fluid/spent_brine.png",
+      "tooltip": "NaCl (aq spent)"
+    },
+    {
+      "name": "slurry",
+      "displayName": "Slurry",
+      "texture": "assets/fluid/slurry.png",
+      "tooltip": "H2O + Solids"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",

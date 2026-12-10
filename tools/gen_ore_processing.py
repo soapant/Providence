@@ -21,6 +21,7 @@ CONFIG = {
     "fluid_mb": 100,
     "fluid_tier_mult": 2,
     "fluid_min_tier": 1,
+    "fluid_out_mb": 100,
 }
 
 
@@ -42,6 +43,11 @@ def byproduct_name(token):
 def crush_fluid_amount(tier_index):
     tier = max(tier_index, CONFIG["fluid_min_tier"])
     return CONFIG["fluid_mb"] * tier * CONFIG["fluid_tier_mult"]
+
+
+def crush_output_fluid_amount(tier_index):
+    tier = max(tier_index, CONFIG["fluid_min_tier"])
+    return CONFIG["fluid_out_mb"] * tier * CONFIG["fluid_tier_mult"]
 
 
 def signature(csv_path, voltage_csv):
@@ -78,6 +84,7 @@ def main():
             continue
         tier_index = tier_indices.get(get(row, "maxTier"), 0)
         fluid = optional(get(row, "crush_fluid"))
+        fluid_out = optional(get(row, "crush_output_fluid"))
         chanced = parse_weighted(optional(get(row, "crush_chanced_outputs")))
 
         inputs = [{"item": form_display(CONFIG["input_form"], color),
@@ -87,6 +94,9 @@ def main():
                            "amount": crush_fluid_amount(tier_index)})
         outputs = [{"item": form_display(CONFIG["output_form"], color),
                     "count": CONFIG["output_count"]}]
+        if fluid_out:
+            outputs.append({"fluid": fluid_out,
+                            "amount": crush_output_fluid_amount(tier_index)})
         for name, chance in chanced:
             chance_int = int(max(0, min(100, chance)))
             outputs.append({"item": byproduct_name(name),
