@@ -586,6 +586,13 @@ void UiInventory_Update(GameState *game) {
     }
   }
 
+  if (leftPressed && !game->recipeOpen && game->guiOpen &&
+      game->gui.ctx != NULL &&
+      CheckCollisionPointRec(m, Gui_RecipeArrowRect(&game->gui))) {
+    RecipeView_OpenMachine(game, (const MachineDef *)game->gui.ctx);
+    sl = NULL;
+  }
+
   if (sl != NULL && !game->guiSearchActive) {
     for (int n = 0; n < 9; n++) {
       if (!IsKeyPressed(KEY_ONE + n))

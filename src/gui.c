@@ -430,6 +430,15 @@ static void GuiDrawMachineEnergyBar(GuiScreen *screen,
              Ui_Scale(18), 0, WHITE);
 }
 
+Rectangle Gui_RecipeArrowRect(const GuiScreen *screen) {
+  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
+  int contentY = screen->panelY + GUI_SLOT_PAD + 20;
+  int mainY = contentY + 3 * step + 32;
+  float cx = (float)screen->panelX + (float)screen->panelW * 0.5f;
+  float cy = (float)(contentY + mainY) * 0.5f;
+  return (Rectangle){cx - 52.0f, cy - 30.0f, 108.0f, 60.0f};
+}
+
 void Gui_DrawRecipeArrow(GuiScreen *screen, void *user) {
   (void)user;
   int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
@@ -438,7 +447,7 @@ void Gui_DrawRecipeArrow(GuiScreen *screen, void *user) {
   float cx = (float)screen->panelX + (float)screen->panelW * 0.5f;
   float cy = (float)(contentY + mainY) * 0.5f;
   Vector2 mouse = GetMousePosition();
-  Rectangle arrowRect = {cx - 52.0f, cy - 30.0f, 108.0f, 60.0f};
+  Rectangle arrowRect = Gui_RecipeArrowRect(screen);
   bool hot = CheckCollisionPointRec(mouse, arrowRect);
   Color col = hot ? YELLOW : (Color){39, 40, 59, 255};
 
