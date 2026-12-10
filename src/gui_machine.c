@@ -270,16 +270,18 @@ int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, const struct MachineDe
 int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
                                 const struct MachineDef *m) {
   if (!screen || !m || m->fluidTankCount <= 0) return 0;
-  int n = m->fluidTankCount;
-  int wpx = 48, hpx = 160, pad = 12;
-  int x0 = l ? l->contentX + 12 : screen->panelX + 12;
-  int y0 = l ? l->contentY + 20 : screen->panelY + 40;
-  for (int i=0;i<n;i++) {
-    uint32_t cap = m->fluidTanks[i].capacity;
-    Rectangle r = {(float)(x0 + i*(wpx+pad)), (float)y0, (float)wpx, (float)hpx};
-    Gui_AddFluidStorage(screen, r, i, cap);
+  int step = l->slotSize + l->pad;
+  int rows = (l->mainY - l->contentY) / step;
+  if (rows < 1) rows = 1;
+  int x0 = l->contentX + 12;
+  int y0 = l->contentY;
+  for (int i = 0; i < m->fluidTankCount; i++) {
+    int col = i / rows, row = i % rows;
+    Rectangle r = {(float)(x0 + col * step), (float)(y0 + row * step),
+                   (float)l->slotSize, (float)l->slotSize};
+    Gui_AddFluidStorage(screen, r, i, m->fluidTanks[i].capacity);
   }
-  return n;
+  return m->fluidTankCount;
 }
 
 int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
@@ -304,6 +306,12 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     else
       leftTotal++;
   }
+  for (int t = 0; t < m->fluidTankCount; t++) {
+    if (m->fluidTanks[t].input)
+      leftTotal++;
+    else if (m->fluidTanks[t].output)
+      rightTotal++;
+  }
   int leftSeen = 0, rightSeen = 0;
   int added = 0;
   for (int i = 0; i < m->slotCount; i++) {
@@ -325,8 +333,23 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     if (Gui_AddMachineSlot(screen, r, m, i, previewSlots, bound) >= 0)
       added++;
   }
-  if (m->fluidTankCount > 0)
-    added += Gui_AddMachineFluidStorages(screen, l, m);
+  for (int t = 0; t < m->fluidTankCount; t++) {
+    bool out = !m->fluidTanks[t].input && m->fluidTanks[t].output;
+    int idx = out ? rightSeen++ : leftSeen++;
+    int total = out ? rightTotal : leftTotal;
+    int col = idx / rowsPerCol;
+    int row = idx % rowsPerCol;
+    int colCount = total - col * rowsPerCol;
+    if (colCount > rowsPerCol)
+      colCount = rowsPerCol;
+    int x = out ? arrowRight + 12 + col * step
+                : arrowLeft - 12 - l->slotSize - col * step;
+    int yTop = centerY - (colCount * step - l->pad) / 2;
+    Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
+                   (float)l->slotSize};
+    if (Gui_AddFluidStorage(screen, r, t, m->fluidTanks[t].capacity) >= 0)
+      added++;
+  }
   if (m->kind == MACHINE_KIND_EU_PRODUCER) {
     Rectangle r = {(float)(arrowRight + 12),
                    (float)(centerY - l->slotSize / 2), (float)l->slotSize,

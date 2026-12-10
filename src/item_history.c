@@ -4,8 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define SAVE_SECTION_ITEM_HISTORY 4
-
 void ItemHistory_Push(struct World *world, ItemId id) {
   if (world == NULL || id == ITEM_NONE)
     return;
@@ -36,6 +34,8 @@ void ItemHistory_Clear(struct World *world) {
   world->itemHistoryCount = 0;
 }
 
+#define SAVE_SECTION_ITEM_HISTORY 5
+
 static bool SaveWriteItemHistory(World *world, uint32_t *type, uint32_t *len,
                                  unsigned char **data, void *ud) {
   (void)ud;
@@ -47,14 +47,31 @@ static bool SaveWriteItemHistory(World *world, uint32_t *type, uint32_t *len,
     return true;
   if (count > ITEM_HISTORY_SLOTS)
     count = ITEM_HISTORY_SLOTS;
-  uint32_t *ids = malloc((size_t)(count + 1) * sizeof(uint32_t));
-  if (ids == NULL)
+  const char *names[ITEM_HISTORY_SLOTS];
+  size_t size = sizeof(uint32_t);
+  for (int i = 0; i < count; i++) {
+    Item *it = world->itemHistory[i] != ITEM_NONE
+                   ? Item_Get(world->itemHistory[i])
+                   : NULL;
+    names[i] = (it != NULL && it->name != NULL) ? it->name : "";
+    size += sizeof(uint16_t) + strlen(names[i]);
+  }
+  unsigned char *buf = malloc(size);
+  if (buf == NULL)
     return false;
-  ids[0] = (uint32_t)count;
-  for (int i = 0; i < count; i++)
-    ids[i + 1] = (uint32_t)world->itemHistory[i];
-  *data = (unsigned char *)ids;
-  *len = (uint32_t)((count + 1) * (int)sizeof(uint32_t));
+  unsigned char *p = buf;
+  uint32_t n32 = (uint32_t)count;
+  memcpy(p, &n32, sizeof(n32));
+  p += sizeof(n32);
+  for (int i = 0; i < count; i++) {
+    uint16_t n16 = (uint16_t)strlen(names[i]);
+    memcpy(p, &n16, sizeof(n16));
+    p += sizeof(n16);
+    memcpy(p, names[i], n16);
+    p += n16;
+  }
+  *data = buf;
+  *len = (uint32_t)size;
   return true;
 }
 
@@ -67,14 +84,26 @@ static bool SaveReadItemHistory(World *world, const unsigned char *data,
   memcpy(&count, data, sizeof(count));
   if (count > ITEM_HISTORY_SLOTS)
     count = ITEM_HISTORY_SLOTS;
-  if ((uint64_t)len < (uint64_t)(count + 1) * sizeof(uint32_t))
-    return false;
+  const unsigned char *p = data + sizeof(count);
+  const unsigned char *end = data + len;
   world->itemHistoryCount = 0;
   for (uint32_t i = 0; i < count; i++) {
-    uint32_t id = 0;
-    memcpy(&id, data + (i + 1) * sizeof(uint32_t), sizeof(id));
-    world->itemHistory[i] = (ItemId)id;
-    world->itemHistoryCount = (int)i + 1;
+    if ((size_t)(end - p) < sizeof(uint16_t))
+      return false;
+    uint16_t n16 = 0;
+    memcpy(&n16, p, sizeof(n16));
+    p += sizeof(n16);
+    if ((size_t)(end - p) < n16)
+      return false;
+    char name[128];
+    size_t copy = n16 < sizeof(name) - 1 ? n16 : sizeof(name) - 1;
+    memcpy(name, p, copy);
+    name[copy] = '\0';
+    p += n16;
+    ItemId id = name[0] != '\0' ? Item_FromName(name) : ITEM_NONE;
+    if (id == ITEM_NONE)
+      continue;
+    world->itemHistory[world->itemHistoryCount++] = id;
   }
   return true;
 }
