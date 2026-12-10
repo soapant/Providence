@@ -246,6 +246,9 @@ static bool gen_textures(bool force) {
   nob_cmd_append(&cmd, "python3", "tools/gen_ore_processing.py");
   if (!nob_cmd_run(&cmd)) return 1;
   cmd.count = 0;
+  nob_cmd_append(&cmd, "python3", "tools/gen_washer_recipes.py");
+  if (!nob_cmd_run(&cmd)) return 1;
+  cmd.count = 0;
   nob_cmd_append(&cmd, "python3", "tools/gen_fluids_json.py");
   if (force) nob_cmd_append(&cmd, "--force");
   if (!nob_cmd_run(&cmd)) return false;

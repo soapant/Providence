@@ -11,7 +11,7 @@
           "count": 1
         },
         {
-          "fluid": "alkali_solution",
+          "fluid": "water",
           "amount": 800
         }
       ],
@@ -21,7 +21,7 @@
           "count": 1
         },
         {
-          "fluid": "spent_caustic",
+          "fluid": "slurry",
           "amount": 800
         },
         {
@@ -62,7 +62,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 200
         }
       ],
@@ -72,7 +72,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 200
         },
         {
@@ -113,7 +113,7 @@
           "count": 1
         },
         {
-          "fluid": "alkali_solution",
+          "fluid": "water",
           "amount": 800
         }
       ],
@@ -123,7 +123,7 @@
           "count": 1
         },
         {
-          "fluid": "spent_caustic",
+          "fluid": "slurry",
           "amount": 800
         },
         {
@@ -164,7 +164,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 200
         }
       ],
@@ -174,7 +174,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 200
         },
         {
@@ -309,7 +309,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 600
         }
       ],
@@ -319,7 +319,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 600
         },
         {
@@ -360,7 +360,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 200
         }
       ],
@@ -370,7 +370,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 200
         },
         {
@@ -411,7 +411,7 @@
           "count": 1
         },
         {
-          "fluid": "quicksilver",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -421,7 +421,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 1000
         },
         {
@@ -462,7 +462,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 1400
         }
       ],
@@ -472,7 +472,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 1400
         },
         {
@@ -513,7 +513,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 200
         }
       ],
@@ -523,7 +523,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 200
         },
         {
@@ -564,7 +564,7 @@
           "count": 1
         },
         {
-          "fluid": "brine",
+          "fluid": "water",
           "amount": 800
         }
       ],
@@ -574,7 +574,7 @@
           "count": 1
         },
         {
-          "fluid": "spent_brine",
+          "fluid": "slurry",
           "amount": 800
         },
         {
@@ -615,7 +615,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 1200
         }
       ],
@@ -625,7 +625,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 1200
         },
         {
@@ -666,7 +666,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 600
         }
       ],
@@ -676,7 +676,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 600
         },
         {
@@ -717,7 +717,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1200
         }
       ],
@@ -727,7 +727,7 @@
           "count": 1
         },
         {
-          "fluid": "spent_acid",
+          "fluid": "slurry",
           "amount": 1200
         },
         {
@@ -768,7 +768,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 1400
         }
       ],
@@ -778,7 +778,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 1400
         },
         {
@@ -819,7 +819,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 1400
         }
       ],
@@ -829,7 +829,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 1400
         },
         {
@@ -870,7 +870,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 1400
         }
       ],
@@ -880,7 +880,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 1400
         },
         {
@@ -921,7 +921,7 @@
           "count": 1
         },
         {
-          "fluid": "quicksilver",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -931,7 +931,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 1000
         },
         {
@@ -972,7 +972,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1200
         }
       ],
@@ -982,7 +982,7 @@
           "count": 1
         },
         {
-          "fluid": "spent_acid",
+          "fluid": "slurry",
           "amount": 1200
         },
         {
@@ -1023,7 +1023,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1600
         }
       ],
@@ -1033,7 +1033,7 @@
           "count": 1
         },
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "slurry",
           "amount": 1600
         },
         {
@@ -1227,7 +1227,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1600
         }
       ],
@@ -1237,7 +1237,7 @@
           "count": 1
         },
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "slurry",
           "amount": 1600
         },
         {
@@ -1278,7 +1278,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1200
         }
       ],
@@ -1288,7 +1288,7 @@
           "count": 1
         },
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "slurry",
           "amount": 1200
         },
         {
@@ -1329,7 +1329,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 400
         }
       ],
@@ -1339,7 +1339,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "slurry",
           "amount": 400
         },
         {
@@ -1531,12 +1531,20 @@
         {
           "item": "Raw Diamond Ore",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 800
         }
       ],
       "outputs": [
         {
           "item": "Crushed Diamond",
           "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 800
         },
         {
           "item": "Kimberlite Dust",
@@ -1736,12 +1744,20 @@
         {
           "item": "Raw Redstone Ore",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
         }
       ],
       "outputs": [
         {
           "item": "Crushed Redstone",
           "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
         },
         {
           "item": "Stone Dust",
@@ -1830,12 +1846,20 @@
         {
           "item": "Raw Mercury Ore",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
         }
       ],
       "outputs": [
         {
           "item": "Crushed Mercury",
           "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
         },
         {
           "item": "Stone Dust",

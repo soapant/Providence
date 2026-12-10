@@ -1,0 +1,882 @@
+{
+  "recipes": [
+    {
+      "id": "gen:ore_washer:aluminum:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Aluminum",
+          "count": 1
+        },
+        {
+          "fluid": "alkali_solution",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 4000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:antimony:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Antimony",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Antimony",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:beryllium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Beryllium",
+          "count": 1
+        },
+        {
+          "fluid": "alkali_solution",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 4000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:bismuth:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Bismuth",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Bismuth",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:carbon:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Carbon",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Carbon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:chromium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Chromium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Chromium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:cobalt:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Cobalt",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 3000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Cobalt",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 3000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:copper:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Copper",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Copper",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:gold:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Gold",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 5000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Gold",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 5000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:iridium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Iridium",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Iridium",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 7000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:lead:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lead",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Lead",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:lithium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lithium",
+          "count": 1
+        },
+        {
+          "fluid": "brine",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 4000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:molybdenum:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Molybdenum",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Molybdenum",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 6000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:nickel:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Nickel",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 3000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Nickel",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 3000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:niobium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Niobium",
+          "count": 1
+        },
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 6000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:osmium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Osmium",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Osmium",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 7000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:palladium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Palladium",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Palladium",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 7000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:platinum:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Platinum",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Platinum",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 7000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:silver:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Silver",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 5000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Silver",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 5000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:tantalum:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tantalum",
+          "count": 1
+        },
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 6000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:thorium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Thorium",
+          "count": 1
+        },
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 8000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 8000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:tin:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tin",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Tin",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:titanium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Titanium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Titanium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 4000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:tungsten:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tungsten",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Tungsten",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 7000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:uranium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Uranium",
+          "count": 1
+        },
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 8000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 8000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:vanadium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Vanadium",
+          "count": 1
+        },
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 6000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:zinc:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Zinc",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Zinc",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:zirconium:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Zirconium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Zirconium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 6000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:iron:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Iron",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Iron",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:coal:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Coal",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Coal",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:diamond:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Diamond",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Diamond",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 4000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:lapis:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lapis",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Lapis",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:emerald:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Emerald",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Emerald",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:amethyst:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Amethyst",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Amethyst",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:quartz:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Quartz",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Quartz",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:redstone:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Redstone",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Redstone",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:manganese:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Manganese",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Manganese",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "id": "gen:ore_washer:mercury:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Mercury",
+          "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Mercury",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
+        }
+      ]
+    }
+  ]
+}
