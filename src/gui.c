@@ -840,6 +840,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
       FluidStack fs = {0,0}; uint32_t cap = s->fluidCapacity;
       if (s->world) { FluidCapability fc={s->world,s->wx,s->wy,s->wz,0}; FluidCap_Get(&fc, s->fluidTank, &fs, &cap); }
+      else if (s->ghost.fluidAmount > 0) { fs.id = s->ghost.fluidId; fs.amount = s->ghost.fluidAmount; }
       if (cap == 0) cap = s->fluidCapacity;
       if (fs.amount > 0 && cap > 0) {
         Fluid *fl = Fluid_Get(fs.id);
@@ -924,6 +925,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
     FluidStack fs={0,0}; uint32_t cap=hotSlot->fluidCapacity;
     if (hotSlot->world) { FluidCapability fc={hotSlot->world,hotSlot->wx,hotSlot->wy,hotSlot->wz,0}; FluidCap_Get(&fc, hotSlot->fluidTank, &fs, &cap); }
+    else if (hotSlot->ghost.fluidAmount > 0) { fs.id = hotSlot->ghost.fluidId; fs.amount = hotSlot->ghost.fluidAmount; }
     if (cap==0) cap=hotSlot->fluidCapacity;
     const char *name = "Empty";
     char amtBuf[64];

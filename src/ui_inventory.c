@@ -375,16 +375,24 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
       continue;
     while (ii < r->inputCount && r->inputs[ii].amount == 0)
       ii++;
-    if (ii < r->inputCount)
-      Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
+    if (ii < r->inputCount) {
+      if (r->inputs[ii].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)
+        ii++;
+      else
+        Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
+    }
   }
   for (int si = 0, oi = 0; si < sc && oi < r->outputCount; si++) {
     if (m->slots[si].role != MACHINE_SLOT_OUTPUT)
       continue;
     while (oi < r->outputCount && r->outputs[oi].amount == 0)
       oi++;
-    if (oi < r->outputCount)
-      Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
+    if (oi < r->outputCount) {
+      if (r->outputs[oi].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)
+        oi++;
+      else
+        Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
+    }
   }
   for (int si = 0; si < sc; si++) {
     if (slots[si].count != 0 || !m->slots[si].acceptTag)
@@ -427,6 +435,42 @@ static void RecipeViewMarkChances(const Recipe *r, GuiScreen *preview) {
       sl->cornerText = chanceText[textCount++];
     }
     oi++;
+  }
+}
+
+static void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
+                                GuiScreen *preview) {
+  if (m == NULL || m->fluidTankCount <= 0)
+    return;
+  int inIdx = 0, outIdx = 0;
+  for (int i = 0; i < preview->slotCount; i++) {
+    GuiSlot *sl = &preview->slots[i];
+    if ((sl->flags & GUI_SLOT_FLAG_FLUID_TANK) == 0)
+      continue;
+    int t = sl->fluidTank;
+    if (t < 0 || t >= m->fluidTankCount)
+      continue;
+    if (m->fluidTanks[t].input) {
+      while (inIdx < r->inputCount &&
+             (r->inputs[inIdx].kind != INGREDIENT_FLUID ||
+              r->inputs[inIdx].amount == 0))
+        inIdx++;
+      if (inIdx < r->inputCount) {
+        sl->ghost = (ItemStack){0, 0, r->inputs[inIdx].fluid,
+                                r->inputs[inIdx].amount};
+        inIdx++;
+      }
+    } else if (m->fluidTanks[t].output) {
+      while (outIdx < r->outputCount &&
+             (r->outputs[outIdx].kind != INGREDIENT_FLUID ||
+              r->outputs[outIdx].amount == 0))
+        outIdx++;
+      if (outIdx < r->outputCount) {
+        sl->ghost = (ItemStack){0, 0, r->outputs[outIdx].fluid,
+                                r->outputs[outIdx].amount};
+        outIdx++;
+      }
+    }
   }
 }
 
@@ -560,6 +604,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
   }
 
+  RecipeViewFillTanks(r, m, &preview);
   RecipeViewMarkChances(r, &preview);
   if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0)
     preview.onDraw = Gui_DrawRecipeArrow;
@@ -673,19 +718,19 @@ void UiInventory_Update(GameState *game) {
     sl = NULL;
   }
 
-  if ((leftPressed || rightPressed) && !game->recipeOpen && game->guiOpen &&
-      CheckCollisionPointRec(m, Gui_MachineModeRect(&game->gui))) {
+  if ((leftPressed || rightPressed) && !game->recipeOpen && game->guiOpen) {
     BlockState *modeSt = World_GetBlockState(
         &game->world, game->guiBlockX, game->guiBlockY, game->guiBlockZ);
-    if (modeSt != NULL) {
-      int mode = BlockState_GetInt(modeSt, MACHINE_MODE_KEY, 0);
+    int mode = modeSt != NULL ? BlockState_GetInt(modeSt, MACHINE_MODE_KEY, 0) : 0;
+    if (modeSt != NULL &&
+        CheckCollisionPointRec(m, Gui_MachineModeRect(&game->gui, mode))) {
       int delta = shift ? 5 : 1;
       mode += leftPressed ? delta : -delta;
       if (mode < 0) mode = 0;
       if (mode > MACHINE_MODE_MAX) mode = MACHINE_MODE_MAX;
       BlockState_SetInt(modeSt, MACHINE_MODE_KEY, mode);
+      sl = NULL;
     }
-    sl = NULL;
   }
 
   if (sl != NULL && !game->guiSearchActive) {

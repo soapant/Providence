@@ -155,9 +155,15 @@ int MachineTiers_Register(const MachineTierDef *def) {
       Machine_FindIndex(recipeId) < 0) {
     if (strlen(recipeId) >= RECIPE_MACHINE_NAME_MAX)
       return 0;
-    MachineDef logical = {0};
+    VoltageTier minTier = VOLT_COUNT;
+    for (int i = 0; i < def->tierCount; i++)
+      if (def->tiers[i] < minTier)
+        minTier = def->tiers[i];
+    MachineDef logical = def->machine;
     memcpy(logical.id, recipeId, strlen(recipeId) + 1);
     memcpy(logical.name, recipeId, strlen(recipeId) + 1);
+    logical.voltageTier = minTier < VOLT_COUNT ? (uint8_t)minTier : 0;
+    logical.providenceSlot = MACHINE_PROVIDENCE_SLOT_NEVER;
     Machine_Register(logical);
   }
   int registered = 0;

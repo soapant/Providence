@@ -132,7 +132,7 @@ typedef struct GuiLayout {
 GuiLayout Gui_MakeLayout(int screenW, int screenH);
 void Gui_DrawRecipeArrow(GuiScreen *screen, void *user);
 Rectangle Gui_RecipeArrowRect(const GuiScreen *screen);
-Rectangle Gui_MachineModeRect(const GuiScreen *screen);
+Rectangle Gui_MachineModeRect(const GuiScreen *screen, int mode);
 void Gui_DrawMachineMode(GuiScreen *screen, int mode);
 int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
                           const struct MachineDef *m, ItemStack *previewSlots,

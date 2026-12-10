@@ -174,19 +174,29 @@ static bool GuiMachineHasItemInput(const struct MachineDef *m) {
   return false;
 }
 
-Rectangle Gui_MachineModeRect(const GuiScreen *screen) {
+static const char *GuiMachineModeLabel(int mode) {
+  if (mode > 0)
+    return TextFormat("Mode: %d", mode);
+  return "Mode: none";
+}
+
+Rectangle Gui_MachineModeRect(const GuiScreen *screen, int mode) {
   int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
   int contentY = screen->panelY + GUI_SLOT_PAD + 20;
   int mainY = contentY + 3 * step + 32;
+  float width = MeasureTextEx(Ui_Font(), GuiMachineModeLabel(mode),
+                              Ui_Scale(20), 0).x + 12.0f;
+  if (width < 70.0f)
+    width = 70.0f;
   return (Rectangle){(float)(screen->panelX + GUI_SLOT_PAD + 8),
-                     (float)(mainY - 30), 70.0f, 24.0f};
+                     (float)(mainY - 30), width, 24.0f};
 }
 
 void Gui_DrawMachineMode(GuiScreen *screen, int mode) {
-  Rectangle r = Gui_MachineModeRect(screen);
+  Rectangle r = Gui_MachineModeRect(screen, mode);
   DrawRectangleRec(r, (Color){20, 20, 28, 200});
   DrawRectangleLinesEx(r, 1, (Color){120, 120, 140, 200});
-  DrawTextEx(Ui_Font(), TextFormat("Mode: %d", mode),
+  DrawTextEx(Ui_Font(), GuiMachineModeLabel(mode),
              (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20), 0, WHITE);
 }
 
