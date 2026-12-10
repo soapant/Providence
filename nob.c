@@ -202,7 +202,7 @@ static bool gen_textures(bool force) {
     }
   }
   static const GenTextureStep steps[] = {
-      {.dir = "assets/item/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust,dust_impure,dust_pure,powder,raw_ore,shard,sludge"},
+      {.dir = "assets/item/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,dust_pure,powder,raw_ore,shard,sludge"},
       {.dir = "assets/item/misc", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/fluid_data.csv", .override = true, .name_template = "{color}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "molten_{color}"},

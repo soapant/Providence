@@ -55,7 +55,7 @@ FORM_NAMES = {
 
 NO_ORE_EXCLUDED_FORMS = {
     "concentrated", "crushed", "crushed_purified", "crushed_refined",
-    "dust", "dust_impure", "dust_pure", "powder", "raw_ore", "shard", "sludge",
+    "dust_impure", "dust_pure", "powder", "raw_ore", "shard", "sludge",
 }
 
 

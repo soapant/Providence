@@ -136,6 +136,15 @@
       "tier": "EV"
     },
     {
+      "name": "Aluminum Bronze Dust",
+      "displayName": "Aluminum Bronze Dust",
+      "icon": "assets/item/ores/aluminum_bronze_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "EV"
+    },
+    {
       "name": "Aluminum Bronze Ingot",
       "displayName": "Aluminum Bronze Ingot",
       "icon": "assets/item/ores/aluminum_bronze_ingot.png",
@@ -163,6 +172,15 @@
       "tier": "UV"
     },
     {
+      "name": "Americium Dust",
+      "displayName": "Americium Dust",
+      "icon": "assets/item/ores/americium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UV"
+    },
+    {
       "name": "Americium Ingot",
       "displayName": "Americium Ingot",
       "icon": "assets/item/ores/americium_ingot.png",
@@ -187,6 +205,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "EV"
+    },
+    {
+      "name": "Annealed Copper Dust",
+      "displayName": "Annealed Copper Dust",
+      "icon": "assets/item/ores/annealed_copper_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "EV"
     },
     {
@@ -343,6 +370,15 @@
       "tier": "MAX"
     },
     {
+      "name": "Astatine Dust",
+      "displayName": "Astatine Dust",
+      "icon": "assets/item/ores/astatine_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MAX"
+    },
+    {
       "name": "Astatine Ingot",
       "displayName": "Astatine Ingot",
       "icon": "assets/item/ores/astatine_ingot.png",
@@ -370,6 +406,15 @@
       "tier": "MAX"
     },
     {
+      "name": "Awakened Draconium Dust",
+      "displayName": "Awakened Draconium Dust",
+      "icon": "assets/item/ores/awakened_draconium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MAX"
+    },
+    {
       "name": "Awakened Draconium Ingot",
       "displayName": "Awakened Draconium Ingot",
       "icon": "assets/item/ores/awakened_draconium_ingot.png",
@@ -394,6 +439,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Barium Dust",
+      "displayName": "Barium Dust",
+      "icon": "assets/item/ores/barium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "ZPM"
     },
     {
@@ -550,6 +604,15 @@
       "tier": "EV"
     },
     {
+      "name": "Beryllium Copper Dust",
+      "displayName": "Beryllium Copper Dust",
+      "icon": "assets/item/ores/beryllium_copper_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "EV"
+    },
+    {
       "name": "Beryllium Copper Ingot",
       "displayName": "Beryllium Copper Ingot",
       "icon": "assets/item/ores/beryllium_copper_ingot.png",
@@ -703,6 +766,15 @@
       "tier": "UEV"
     },
     {
+      "name": "Blaze Alloy Dust",
+      "displayName": "Blaze Alloy Dust",
+      "icon": "assets/item/ores/blaze_alloy_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UEV"
+    },
+    {
       "name": "Blaze Alloy Ingot",
       "displayName": "Blaze Alloy Ingot",
       "icon": "assets/item/ores/blaze_alloy_ingot.png",
@@ -727,6 +799,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UIV"
+    },
+    {
+      "name": "Bohrium Dust",
+      "displayName": "Bohrium Dust",
+      "icon": "assets/item/ores/bohrium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UIV"
     },
     {
@@ -757,6 +838,15 @@
       "tier": "HV"
     },
     {
+      "name": "Boron Dust",
+      "displayName": "Boron Dust",
+      "icon": "assets/item/ores/boron_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
       "name": "Boron Ingot",
       "displayName": "Boron Ingot",
       "icon": "assets/item/ores/boron_ingot.png",
@@ -781,6 +871,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Brass Dust",
+      "displayName": "Brass Dust",
+      "icon": "assets/item/ores/brass_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "MV"
     },
     {
@@ -811,6 +910,15 @@
       "tier": "MV"
     },
     {
+      "name": "Bronze Dust",
+      "displayName": "Bronze Dust",
+      "icon": "assets/item/ores/bronze_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MV"
+    },
+    {
       "name": "Bronze Ingot",
       "displayName": "Bronze Ingot",
       "icon": "assets/item/ores/bronze_ingot.png",
@@ -835,6 +943,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Calcium Dust",
+      "displayName": "Calcium Dust",
+      "icon": "assets/item/ores/calcium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "MV"
     },
     {
@@ -991,6 +1108,15 @@
       "tier": "LV"
     },
     {
+      "name": "Cast Iron Dust",
+      "displayName": "Cast Iron Dust",
+      "icon": "assets/item/ores/cast_iron_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "LV"
+    },
+    {
       "name": "Cast Iron Ingot",
       "displayName": "Cast Iron Ingot",
       "icon": "assets/item/ores/cast_iron_ingot.png",
@@ -1018,6 +1144,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Cerium Dust",
+      "displayName": "Cerium Dust",
+      "icon": "assets/item/ores/cerium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "ZPM"
+    },
+    {
       "name": "Cerium Ingot",
       "displayName": "Cerium Ingot",
       "icon": "assets/item/ores/cerium_ingot.png",
@@ -1042,6 +1177,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "IV"
+    },
+    {
+      "name": "Cesium Dust",
+      "displayName": "Cesium Dust",
+      "icon": "assets/item/ores/cesium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "IV"
     },
     {
@@ -1324,6 +1468,15 @@
       "tier": "HV"
     },
     {
+      "name": "Constantan Dust",
+      "displayName": "Constantan Dust",
+      "icon": "assets/item/ores/constantan_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
       "name": "Constantan Ingot",
       "displayName": "Constantan Ingot",
       "icon": "assets/item/ores/constantan_ingot.png",
@@ -1348,6 +1501,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UXV"
+    },
+    {
+      "name": "Copernicium Dust",
+      "displayName": "Copernicium Dust",
+      "icon": "assets/item/ores/copernicium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UXV"
     },
     {
@@ -1504,6 +1666,15 @@
       "tier": "HV"
     },
     {
+      "name": "Cupronickel Dust",
+      "displayName": "Cupronickel Dust",
+      "icon": "assets/item/ores/cupronickel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
       "name": "Cupronickel Ingot",
       "displayName": "Cupronickel Ingot",
       "icon": "assets/item/ores/cupronickel_ingot.png",
@@ -1528,6 +1699,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Dark Steel Dust",
+      "displayName": "Dark Steel Dust",
+      "icon": "assets/item/ores/dark_steel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "MV"
     },
     {
@@ -1558,6 +1738,15 @@
       "tier": "UXV"
     },
     {
+      "name": "Darmstadtium Dust",
+      "displayName": "Darmstadtium Dust",
+      "icon": "assets/item/ores/darmstadtium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UXV"
+    },
+    {
       "name": "Darmstadtium Ingot",
       "displayName": "Darmstadtium Ingot",
       "icon": "assets/item/ores/darmstadtium_ingot.png",
@@ -1582,6 +1771,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UMV"
+    },
+    {
+      "name": "Draconium Dust",
+      "displayName": "Draconium Dust",
+      "icon": "assets/item/ores/draconium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UMV"
     },
     {
@@ -1612,6 +1810,15 @@
       "tier": "UEV"
     },
     {
+      "name": "Dubnium Dust",
+      "displayName": "Dubnium Dust",
+      "icon": "assets/item/ores/dubnium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UEV"
+    },
+    {
       "name": "Dubnium Ingot",
       "displayName": "Dubnium Ingot",
       "icon": "assets/item/ores/dubnium_ingot.png",
@@ -1636,6 +1843,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "EV"
+    },
+    {
+      "name": "Duralumin Dust",
+      "displayName": "Duralumin Dust",
+      "icon": "assets/item/ores/duralumin_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "EV"
     },
     {
@@ -1666,6 +1882,15 @@
       "tier": "IV"
     },
     {
+      "name": "Electrum Dust",
+      "displayName": "Electrum Dust",
+      "icon": "assets/item/ores/electrum_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "IV"
+    },
+    {
       "name": "Electrum Ingot",
       "displayName": "Electrum Ingot",
       "icon": "assets/item/ores/electrum_ingot.png",
@@ -1690,6 +1915,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "IV"
+    },
+    {
+      "name": "Electrum Flux Dust",
+      "displayName": "Electrum Flux Dust",
+      "icon": "assets/item/ores/electrum_flux_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "IV"
     },
     {
@@ -1720,6 +1954,15 @@
       "tier": "UEV"
     },
     {
+      "name": "Enderium Dust",
+      "displayName": "Enderium Dust",
+      "icon": "assets/item/ores/enderium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UEV"
+    },
+    {
       "name": "Enderium Ingot",
       "displayName": "Enderium Ingot",
       "icon": "assets/item/ores/enderium_ingot.png",
@@ -1744,6 +1987,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UHV"
+    },
+    {
+      "name": "Gadolinium Dust",
+      "displayName": "Gadolinium Dust",
+      "icon": "assets/item/ores/gadolinium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UHV"
     },
     {
@@ -1774,6 +2026,15 @@
       "tier": "ULV"
     },
     {
+      "name": "Galinstan Dust",
+      "displayName": "Galinstan Dust",
+      "icon": "assets/item/ores/galinstan_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "ULV"
+    },
+    {
       "name": "Galinstan Ingot",
       "displayName": "Galinstan Ingot",
       "icon": "assets/item/ores/galinstan_ingot.png",
@@ -1798,6 +2059,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "HV"
+    },
+    {
+      "name": "Gallium Dust",
+      "displayName": "Gallium Dust",
+      "icon": "assets/item/ores/gallium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "HV"
     },
     {
@@ -1954,6 +2224,15 @@
       "tier": "LuV"
     },
     {
+      "name": "Hafnium Dust",
+      "displayName": "Hafnium Dust",
+      "icon": "assets/item/ores/hafnium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "LuV"
+    },
+    {
       "name": "Hafnium Ingot",
       "displayName": "Hafnium Ingot",
       "icon": "assets/item/ores/hafnium_ingot.png",
@@ -1978,6 +2257,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UIV"
+    },
+    {
+      "name": "Hassium Dust",
+      "displayName": "Hassium Dust",
+      "icon": "assets/item/ores/hassium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UIV"
     },
     {
@@ -2008,6 +2296,15 @@
       "tier": "HV"
     },
     {
+      "name": "Indium Dust",
+      "displayName": "Indium Dust",
+      "icon": "assets/item/ores/indium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
       "name": "Indium Ingot",
       "displayName": "Indium Ingot",
       "icon": "assets/item/ores/indium_ingot.png",
@@ -2032,6 +2329,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "HV"
+    },
+    {
+      "name": "Invar Dust",
+      "displayName": "Invar Dust",
+      "icon": "assets/item/ores/invar_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "HV"
     },
     {
@@ -2188,6 +2494,15 @@
       "tier": "HV"
     },
     {
+      "name": "Kanthal Dust",
+      "displayName": "Kanthal Dust",
+      "icon": "assets/item/ores/kanthal_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
       "name": "Kanthal Ingot",
       "displayName": "Kanthal Ingot",
       "icon": "assets/item/ores/kanthal_ingot.png",
@@ -2215,6 +2530,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Lanthanum Dust",
+      "displayName": "Lanthanum Dust",
+      "icon": "assets/item/ores/lanthanum_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "ZPM"
+    },
+    {
       "name": "Lanthanum Ingot",
       "displayName": "Lanthanum Ingot",
       "icon": "assets/item/ores/lanthanum_ingot.png",
@@ -2239,6 +2563,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "OpV"
+    },
+    {
+      "name": "Lawrencium Dust",
+      "displayName": "Lawrencium Dust",
+      "icon": "assets/item/ores/lawrencium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "OpV"
     },
     {
@@ -2521,6 +2854,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Livermorium Dust",
+      "displayName": "Livermorium Dust",
+      "icon": "assets/item/ores/livermorium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "OpV"
+    },
+    {
       "name": "Livermorium Ingot",
       "displayName": "Livermorium Ingot",
       "icon": "assets/item/ores/livermorium_ingot.png",
@@ -2545,6 +2887,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UHV"
+    },
+    {
+      "name": "Lumium Dust",
+      "displayName": "Lumium Dust",
+      "icon": "assets/item/ores/lumium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UHV"
     },
     {
@@ -2575,6 +2926,15 @@
       "tier": "EV"
     },
     {
+      "name": "Magnalium Dust",
+      "displayName": "Magnalium Dust",
+      "icon": "assets/item/ores/magnalium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "EV"
+    },
+    {
       "name": "Magnalium Ingot",
       "displayName": "Magnalium Ingot",
       "icon": "assets/item/ores/magnalium_ingot.png",
@@ -2599,6 +2959,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Magnesium Dust",
+      "displayName": "Magnesium Dust",
+      "icon": "assets/item/ores/magnesium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "MV"
     },
     {
@@ -2629,6 +2998,15 @@
       "tier": "MV"
     },
     {
+      "name": "Manganese Bronze Dust",
+      "displayName": "Manganese Bronze Dust",
+      "icon": "assets/item/ores/manganese_bronze_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MV"
+    },
+    {
       "name": "Manganese Bronze Ingot",
       "displayName": "Manganese Bronze Ingot",
       "icon": "assets/item/ores/manganese_bronze_ingot.png",
@@ -2656,6 +3034,15 @@
       "tier": "UMV"
     },
     {
+      "name": "Meitnerium Dust",
+      "displayName": "Meitnerium Dust",
+      "icon": "assets/item/ores/meitnerium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UMV"
+    },
+    {
       "name": "Meitnerium Ingot",
       "displayName": "Meitnerium Ingot",
       "icon": "assets/item/ores/meitnerium_ingot.png",
@@ -2680,6 +3067,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UXV"
+    },
+    {
+      "name": "Mithril Dust",
+      "displayName": "Mithril Dust",
+      "icon": "assets/item/ores/mithril_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UXV"
     },
     {
@@ -2836,6 +3232,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Moscovium Dust",
+      "displayName": "Moscovium Dust",
+      "icon": "assets/item/ores/moscovium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "OpV"
+    },
+    {
       "name": "Moscovium Ingot",
       "displayName": "Moscovium Ingot",
       "icon": "assets/item/ores/moscovium_ingot.png",
@@ -2860,6 +3265,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UIV"
+    },
+    {
+      "name": "Naquadah Dust",
+      "displayName": "Naquadah Dust",
+      "icon": "assets/item/ores/naquadah_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UIV"
     },
     {
@@ -2890,6 +3304,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Neodymium Dust",
+      "displayName": "Neodymium Dust",
+      "icon": "assets/item/ores/neodymium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "ZPM"
+    },
+    {
       "name": "Neodymium Ingot",
       "displayName": "Neodymium Ingot",
       "icon": "assets/item/ores/neodymium_ingot.png",
@@ -2917,6 +3340,15 @@
       "tier": "UV"
     },
     {
+      "name": "Neptunium Dust",
+      "displayName": "Neptunium Dust",
+      "icon": "assets/item/ores/neptunium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UV"
+    },
+    {
       "name": "Neptunium Ingot",
       "displayName": "Neptunium Ingot",
       "icon": "assets/item/ores/neptunium_ingot.png",
@@ -2941,6 +3373,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "HV"
+    },
+    {
+      "name": "Nichrome Dust",
+      "displayName": "Nichrome Dust",
+      "icon": "assets/item/ores/nichrome_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "HV"
     },
     {
@@ -3097,6 +3538,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Nihonium Dust",
+      "displayName": "Nihonium Dust",
+      "icon": "assets/item/ores/nihonium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "OpV"
+    },
+    {
       "name": "Nihonium Ingot",
       "displayName": "Nihonium Ingot",
       "icon": "assets/item/ores/nihonium_ingot.png",
@@ -3250,6 +3700,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Nobelium Dust",
+      "displayName": "Nobelium Dust",
+      "icon": "assets/item/ores/nobelium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "OpV"
+    },
+    {
       "name": "Nobelium Ingot",
       "displayName": "Nobelium Ingot",
       "icon": "assets/item/ores/nobelium_ingot.png",
@@ -3274,6 +3733,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "IV"
+    },
+    {
+      "name": "Nordic Gold Dust",
+      "displayName": "Nordic Gold Dust",
+      "icon": "assets/item/ores/nordic_gold_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "IV"
     },
     {
@@ -3556,6 +4024,15 @@
       "tier": "LV"
     },
     {
+      "name": "Pewter Dust",
+      "displayName": "Pewter Dust",
+      "icon": "assets/item/ores/pewter_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "LV"
+    },
+    {
       "name": "Pewter Ingot",
       "displayName": "Pewter Ingot",
       "icon": "assets/item/ores/pewter_ingot.png",
@@ -3583,6 +4060,15 @@
       "tier": "LV"
     },
     {
+      "name": "Phosphorus Dust",
+      "displayName": "Phosphorus Dust",
+      "icon": "assets/item/ores/phosphorus_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "LV"
+    },
+    {
       "name": "Phosphorus Ingot",
       "displayName": "Phosphorus Ingot",
       "icon": "assets/item/ores/phosphorus_ingot.png",
@@ -3607,6 +4093,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Pig Iron Dust",
+      "displayName": "Pig Iron Dust",
+      "icon": "assets/item/ores/pig_iron_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "LV"
     },
     {
@@ -3763,6 +4258,15 @@
       "tier": "UV"
     },
     {
+      "name": "Plutonium Dust",
+      "displayName": "Plutonium Dust",
+      "icon": "assets/item/ores/plutonium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UV"
+    },
+    {
       "name": "Plutonium Ingot",
       "displayName": "Plutonium Ingot",
       "icon": "assets/item/ores/plutonium_ingot.png",
@@ -3787,6 +4291,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Potassium Dust",
+      "displayName": "Potassium Dust",
+      "icon": "assets/item/ores/potassium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "MV"
     },
     {
@@ -3817,6 +4330,15 @@
       "tier": "MV"
     },
     {
+      "name": "Red Hot Iron Dust",
+      "displayName": "Red Hot Iron Dust",
+      "icon": "assets/item/ores/red_hot_iron_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MV"
+    },
+    {
       "name": "Red Hot Iron Ingot",
       "displayName": "Red Hot Iron Ingot",
       "icon": "assets/item/ores/red_hot_iron_ingot.png",
@@ -3841,6 +4363,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Rhodium Dust",
+      "displayName": "Rhodium Dust",
+      "icon": "assets/item/ores/rhodium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "ZPM"
     },
     {
@@ -3871,6 +4402,15 @@
       "tier": "UXV"
     },
     {
+      "name": "Roentgenium Dust",
+      "displayName": "Roentgenium Dust",
+      "icon": "assets/item/ores/roentgenium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UXV"
+    },
+    {
       "name": "Roentgenium Ingot",
       "displayName": "Roentgenium Ingot",
       "icon": "assets/item/ores/roentgenium_ingot.png",
@@ -3895,6 +4435,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "IV"
+    },
+    {
+      "name": "Rose Gold Dust",
+      "displayName": "Rose Gold Dust",
+      "icon": "assets/item/ores/rose_gold_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "IV"
     },
     {
@@ -3925,6 +4474,15 @@
       "tier": "IV"
     },
     {
+      "name": "Rubidium Dust",
+      "displayName": "Rubidium Dust",
+      "icon": "assets/item/ores/rubidium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "IV"
+    },
+    {
       "name": "Rubidium Ingot",
       "displayName": "Rubidium Ingot",
       "icon": "assets/item/ores/rubidium_ingot.png",
@@ -3949,6 +4507,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Ruthenium Dust",
+      "displayName": "Ruthenium Dust",
+      "icon": "assets/item/ores/ruthenium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "ZPM"
     },
     {
@@ -3979,6 +4546,15 @@
       "tier": "UEV"
     },
     {
+      "name": "Rutherfordium Dust",
+      "displayName": "Rutherfordium Dust",
+      "icon": "assets/item/ores/rutherfordium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UEV"
+    },
+    {
       "name": "Rutherfordium Ingot",
       "displayName": "Rutherfordium Ingot",
       "icon": "assets/item/ores/rutherfordium_ingot.png",
@@ -4003,6 +4579,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Samarium Dust",
+      "displayName": "Samarium Dust",
+      "icon": "assets/item/ores/samarium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "ZPM"
     },
     {
@@ -4033,6 +4618,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Signalum Dust",
+      "displayName": "Signalum Dust",
+      "icon": "assets/item/ores/signalum_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UHV"
+    },
+    {
       "name": "Signalum Ingot",
       "displayName": "Signalum Ingot",
       "icon": "assets/item/ores/signalum_ingot.png",
@@ -4060,6 +4654,15 @@
       "tier": "EV"
     },
     {
+      "name": "Silicon Dust",
+      "displayName": "Silicon Dust",
+      "icon": "assets/item/ores/silicon_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "EV"
+    },
+    {
       "name": "Silicon Ingot",
       "displayName": "Silicon Ingot",
       "icon": "assets/item/ores/silicon_ingot.png",
@@ -4084,6 +4687,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "EV"
+    },
+    {
+      "name": "Silicon Bronze Dust",
+      "displayName": "Silicon Bronze Dust",
+      "icon": "assets/item/ores/silicon_bronze_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "EV"
     },
     {
@@ -4240,6 +4852,15 @@
       "tier": "MV"
     },
     {
+      "name": "Sodium Dust",
+      "displayName": "Sodium Dust",
+      "icon": "assets/item/ores/sodium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MV"
+    },
+    {
       "name": "Sodium Ingot",
       "displayName": "Sodium Ingot",
       "icon": "assets/item/ores/sodium_ingot.png",
@@ -4264,6 +4885,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "ULV"
+    },
+    {
+      "name": "Solder Dust",
+      "displayName": "Solder Dust",
+      "icon": "assets/item/ores/solder_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "ULV"
     },
     {
@@ -4294,6 +4924,15 @@
       "tier": "HV"
     },
     {
+      "name": "Stainless Steel Dust",
+      "displayName": "Stainless Steel Dust",
+      "icon": "assets/item/ores/stainless_steel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
       "name": "Stainless Steel Ingot",
       "displayName": "Stainless Steel Ingot",
       "icon": "assets/item/ores/stainless_steel_ingot.png",
@@ -4318,6 +4957,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel Dust",
+      "displayName": "Steel Dust",
+      "icon": "assets/item/ores/steel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "LV"
     },
     {
@@ -4348,6 +4996,15 @@
       "tier": "IV"
     },
     {
+      "name": "Strontium Dust",
+      "displayName": "Strontium Dust",
+      "icon": "assets/item/ores/strontium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "IV"
+    },
+    {
       "name": "Strontium Ingot",
       "displayName": "Strontium Ingot",
       "icon": "assets/item/ores/strontium_ingot.png",
@@ -4375,6 +5032,15 @@
       "tier": "LV"
     },
     {
+      "name": "Sulfur Dust",
+      "displayName": "Sulfur Dust",
+      "icon": "assets/item/ores/sulfur_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "LV"
+    },
+    {
       "name": "Sulfur Ingot",
       "displayName": "Sulfur Ingot",
       "icon": "assets/item/ores/sulfur_ingot.png",
@@ -4399,6 +5065,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Superheated Steel Dust",
+      "displayName": "Superheated Steel Dust",
+      "icon": "assets/item/ores/superheated_steel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "MV"
     },
     {
@@ -4555,6 +5230,15 @@
       "tier": "HV"
     },
     {
+      "name": "Tellurium Dust",
+      "displayName": "Tellurium Dust",
+      "icon": "assets/item/ores/tellurium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
       "name": "Tellurium Ingot",
       "displayName": "Tellurium Ingot",
       "icon": "assets/item/ores/tellurium_ingot.png",
@@ -4582,6 +5266,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Tennessine Dust",
+      "displayName": "Tennessine Dust",
+      "icon": "assets/item/ores/tennessine_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "OpV"
+    },
+    {
       "name": "Tennessine Ingot",
       "displayName": "Tennessine Ingot",
       "icon": "assets/item/ores/tennessine_ingot.png",
@@ -4606,6 +5299,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "HV"
+    },
+    {
+      "name": "Thallium Dust",
+      "displayName": "Thallium Dust",
+      "icon": "assets/item/ores/thallium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "HV"
     },
     {
@@ -5014,6 +5716,15 @@
       "tier": "IV"
     },
     {
+      "name": "Titanium Nitride Dust",
+      "displayName": "Titanium Nitride Dust",
+      "icon": "assets/item/ores/titanium_nitride_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "IV"
+    },
+    {
       "name": "Titanium Nitride Ingot",
       "displayName": "Titanium Nitride Ingot",
       "icon": "assets/item/ores/titanium_nitride_ingot.png",
@@ -5164,6 +5875,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "LuV"
+    },
+    {
+      "name": "Tungsten Carbide Dust",
+      "displayName": "Tungsten Carbide Dust",
+      "icon": "assets/item/ores/tungsten_carbide_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "LuV"
     },
     {
@@ -5446,6 +6166,15 @@
       "tier": "MAX"
     },
     {
+      "name": "Vibranium Dust",
+      "displayName": "Vibranium Dust",
+      "icon": "assets/item/ores/vibranium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MAX"
+    },
+    {
       "name": "Vibranium Ingot",
       "displayName": "Vibranium Ingot",
       "icon": "assets/item/ores/vibranium_ingot.png",
@@ -5470,6 +6199,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "IV"
+    },
+    {
+      "name": "White Gold Dust",
+      "displayName": "White Gold Dust",
+      "icon": "assets/item/ores/white_gold_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "IV"
     },
     {
@@ -5500,6 +6238,15 @@
       "tier": "ULV"
     },
     {
+      "name": "Woods Metal Dust",
+      "displayName": "Woods Metal Dust",
+      "icon": "assets/item/ores/woods_metal_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "ULV"
+    },
+    {
       "name": "Woods Metal Ingot",
       "displayName": "Woods Metal Ingot",
       "icon": "assets/item/ores/woods_metal_ingot.png",
@@ -5524,6 +6271,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UHV"
+    },
+    {
+      "name": "Ytterbium Dust",
+      "displayName": "Ytterbium Dust",
+      "icon": "assets/item/ores/ytterbium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UHV"
     },
     {
@@ -6058,6 +6814,15 @@
       "tier": "LV"
     },
     {
+      "name": "Wrought Iron Dust",
+      "displayName": "Wrought Iron Dust",
+      "icon": "assets/item/ores/wrought_iron_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "LV"
+    },
+    {
       "name": "Wrought Iron Ingot",
       "displayName": "Wrought Iron Ingot",
       "icon": "assets/item/ores/wrought_iron_ingot.png",
@@ -6082,6 +6847,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Damascus Steel Dust",
+      "displayName": "Damascus Steel Dust",
+      "icon": "assets/item/ores/damascus_steel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "LV"
     },
     {
@@ -6112,6 +6886,15 @@
       "tier": "UXV"
     },
     {
+      "name": "Orichalcum Dust",
+      "displayName": "Orichalcum Dust",
+      "icon": "assets/item/ores/orichalcum_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UXV"
+    },
+    {
       "name": "Orichalcum Ingot",
       "displayName": "Orichalcum Ingot",
       "icon": "assets/item/ores/orichalcum_ingot.png",
@@ -6136,6 +6919,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Praseodymium Dust",
+      "displayName": "Praseodymium Dust",
+      "icon": "assets/item/ores/praseodymium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "ZPM"
     },
     {
@@ -6166,6 +6958,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Promethium Dust",
+      "displayName": "Promethium Dust",
+      "icon": "assets/item/ores/promethium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "ZPM"
+    },
+    {
       "name": "Promethium Ingot",
       "displayName": "Promethium Ingot",
       "icon": "assets/item/ores/promethium_ingot.png",
@@ -6190,6 +6991,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Europium Dust",
+      "displayName": "Europium Dust",
+      "icon": "assets/item/ores/europium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "ZPM"
     },
     {
@@ -6220,6 +7030,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Terbium Dust",
+      "displayName": "Terbium Dust",
+      "icon": "assets/item/ores/terbium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UHV"
+    },
+    {
       "name": "Terbium Ingot",
       "displayName": "Terbium Ingot",
       "icon": "assets/item/ores/terbium_ingot.png",
@@ -6244,6 +7063,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UHV"
+    },
+    {
+      "name": "Dysprosium Dust",
+      "displayName": "Dysprosium Dust",
+      "icon": "assets/item/ores/dysprosium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UHV"
     },
     {
@@ -6274,6 +7102,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Holmium Dust",
+      "displayName": "Holmium Dust",
+      "icon": "assets/item/ores/holmium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UHV"
+    },
+    {
       "name": "Holmium Ingot",
       "displayName": "Holmium Ingot",
       "icon": "assets/item/ores/holmium_ingot.png",
@@ -6298,6 +7135,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UHV"
+    },
+    {
+      "name": "Erbium Dust",
+      "displayName": "Erbium Dust",
+      "icon": "assets/item/ores/erbium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UHV"
     },
     {
@@ -6328,6 +7174,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Thulium Dust",
+      "displayName": "Thulium Dust",
+      "icon": "assets/item/ores/thulium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "UHV"
+    },
+    {
       "name": "Thulium Ingot",
       "displayName": "Thulium Ingot",
       "icon": "assets/item/ores/thulium_ingot.png",
@@ -6352,6 +7207,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "UV"
+    },
+    {
+      "name": "Protactinium Dust",
+      "displayName": "Protactinium Dust",
+      "icon": "assets/item/ores/protactinium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "UV"
     },
     {
@@ -6757,6 +7621,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "EV"
+    },
+    {
+      "name": "Obsidian Dust",
+      "displayName": "Obsidian Dust",
+      "icon": "assets/item/ores/obsidian_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "EV"
     },
     {
@@ -7291,6 +8164,15 @@
       "tier": "MV"
     },
     {
+      "name": "Cadmium Dust",
+      "displayName": "Cadmium Dust",
+      "icon": "assets/item/ores/cadmium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MV"
+    },
+    {
       "name": "Cadmium Ingot",
       "displayName": "Cadmium Ingot",
       "icon": "assets/item/ores/cadmium_ingot.png",
@@ -7315,6 +8197,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Dust",
+      "displayName": "Germanium Dust",
+      "icon": "assets/item/ores/germanium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "HV"
     },
     {
@@ -7345,6 +8236,15 @@
       "tier": "HV"
     },
     {
+      "name": "Selenium Dust",
+      "displayName": "Selenium Dust",
+      "icon": "assets/item/ores/selenium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
       "name": "Selenium Ingot",
       "displayName": "Selenium Ingot",
       "icon": "assets/item/ores/selenium_ingot.png",
@@ -7369,6 +8269,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Dust",
+      "displayName": "Rhenium Dust",
+      "icon": "assets/item/ores/rhenium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "LuV"
     },
     {
@@ -7525,6 +8434,15 @@
       "tier": "LV"
     },
     {
+      "name": "Calcite Dust",
+      "displayName": "Calcite Dust",
+      "icon": "assets/item/ores/calcite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "LV"
+    },
+    {
       "name": "Calcite Ingot",
       "displayName": "Calcite Ingot",
       "icon": "assets/item/ores/calcite_ingot.png",
@@ -7549,6 +8467,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Dust",
+      "displayName": "Pyrite Dust",
+      "icon": "assets/item/ores/pyrite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "LV"
     },
     {
@@ -7579,6 +8506,15 @@
       "tier": "ULV"
     },
     {
+      "name": "Kaolin Dust",
+      "displayName": "Kaolin Dust",
+      "icon": "assets/item/ores/kaolin_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "ULV"
+    },
+    {
       "name": "Kaolin Ingot",
       "displayName": "Kaolin Ingot",
       "icon": "assets/item/ores/kaolin_ingot.png",
@@ -7603,6 +8539,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Dust",
+      "displayName": "Graphite Dust",
+      "icon": "assets/item/ores/graphite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
       "tier": "LV"
     },
     {

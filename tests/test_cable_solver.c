@@ -193,7 +193,7 @@ int main(void) {
       }
       assert(Item_FromName("Brass Bolt") != ITEM_NONE);
       assert(Item_FromName("Raw Brass Ore") == ITEM_NONE);
-      assert(Item_FromName("Brass Dust") == ITEM_NONE);
+      assert(Item_FromName("Brass Dust") != ITEM_NONE);
       ItemId oreItem = Item_FromName("Aluminum Ore");
       assert(oreItem != ITEM_NONE);
       assert(Item_Get(oreItem)->type == ITEM_TYPE_BLOCK);
