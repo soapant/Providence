@@ -18,6 +18,23 @@
       ]
     },
     {
+      "id": "gen:furnace:aluminum:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Aluminum",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:aluminum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -817,6 +834,23 @@
         {
           "item": "Raw Antimony Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:antimony:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Antimony",
+          "count": 3
         }
       ],
       "outputs": [
@@ -1636,6 +1670,23 @@
       ]
     },
     {
+      "id": "gen:furnace:beryllium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Beryllium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:beryllium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2039,6 +2090,23 @@
         {
           "item": "Raw Bismuth Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:bismuth:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Bismuth",
+          "count": 3
         }
       ],
       "outputs": [
@@ -3452,6 +3520,23 @@
       ]
     },
     {
+      "id": "gen:furnace:carbon:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Carbon",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:carbon:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4261,6 +4346,23 @@
       ]
     },
     {
+      "id": "gen:furnace:chromium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Chromium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:chromium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4466,6 +4568,23 @@
         {
           "item": "Raw Cobalt Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:cobalt:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Cobalt",
+          "count": 3
         }
       ],
       "outputs": [
@@ -5077,6 +5196,23 @@
         {
           "item": "Raw Copper Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:copper:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Copper",
+          "count": 3
         }
       ],
       "outputs": [
@@ -7678,6 +7814,23 @@
       ]
     },
     {
+      "id": "gen:furnace:gold:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Gold",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:gold:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -8685,6 +8838,23 @@
       ]
     },
     {
+      "id": "gen:furnace:iridium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Iridium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:iridium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9494,6 +9664,23 @@
       ]
     },
     {
+      "id": "gen:furnace:lead:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lead",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:lead:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9699,6 +9886,23 @@
         {
           "item": "Raw Lithium Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:lithium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lithium",
+          "count": 3
         }
       ],
       "outputs": [
@@ -11310,6 +11514,23 @@
       ]
     },
     {
+      "id": "gen:furnace:molybdenum:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Molybdenum",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:molybdenum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12515,6 +12736,23 @@
       ]
     },
     {
+      "id": "gen:furnace:nickel:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Nickel",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:nickel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12918,6 +13156,23 @@
         {
           "item": "Raw Niobium Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:niobium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Niobium",
+          "count": 3
         }
       ],
       "outputs": [
@@ -13539,6 +13794,23 @@
       ]
     },
     {
+      "id": "gen:furnace:osmium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Osmium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:osmium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13744,6 +14016,23 @@
         {
           "item": "Raw Palladium Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:palladium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Palladium",
+          "count": 3
         }
       ],
       "outputs": [
@@ -14553,6 +14842,23 @@
         {
           "item": "Raw Platinum Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:platinum:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Platinum",
+          "count": 3
         }
       ],
       "outputs": [
@@ -17352,6 +17658,23 @@
       ]
     },
     {
+      "id": "gen:furnace:silver:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Silver",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:silver:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -18953,6 +19276,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tantalum:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tantalum",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tantalum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -19762,6 +20102,23 @@
       ]
     },
     {
+      "id": "gen:furnace:thorium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Thorium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:thorium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -19977,6 +20334,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tin:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tin",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tin:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -20182,6 +20556,23 @@
         {
           "item": "Raw Titanium Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:titanium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Titanium",
+          "count": 3
         }
       ],
       "outputs": [
@@ -20605,6 +20996,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tungsten:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tungsten",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tungsten:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -21018,6 +21426,23 @@
       ]
     },
     {
+      "id": "gen:furnace:uranium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Uranium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:uranium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -21223,6 +21648,23 @@
         {
           "item": "Raw Vanadium Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:vanadium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Vanadium",
+          "count": 3
         }
       ],
       "outputs": [
@@ -22240,6 +22682,23 @@
       ]
     },
     {
+      "id": "gen:furnace:zinc:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Zinc",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:zinc:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -22445,6 +22904,23 @@
         {
           "item": "Raw Zirconium Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:zirconium:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Zirconium",
+          "count": 3
         }
       ],
       "outputs": [
@@ -22670,6 +23146,23 @@
       ]
     },
     {
+      "id": "gen:furnace:iron:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Iron",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -22875,6 +23368,23 @@
         {
           "item": "Raw Coal Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:coal:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Coal",
+          "count": 3
         }
       ],
       "outputs": [
@@ -25476,6 +25986,23 @@
       ]
     },
     {
+      "id": "gen:furnace:diamond:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Diamond",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:diamond:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -25691,6 +26218,23 @@
       ]
     },
     {
+      "id": "gen:furnace:lapis:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lapis",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:lapis:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -25896,6 +26440,23 @@
         {
           "item": "Raw Emerald Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:emerald:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Emerald",
+          "count": 3
         }
       ],
       "outputs": [
@@ -26319,6 +26880,23 @@
       ]
     },
     {
+      "id": "gen:furnace:amethyst:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Amethyst",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:amethyst:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -26524,6 +27102,23 @@
         {
           "item": "Raw Quartz Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:quartz:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Quartz",
+          "count": 3
         }
       ],
       "outputs": [
@@ -26749,6 +27344,23 @@
       ]
     },
     {
+      "id": "gen:furnace:redstone:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Redstone",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:redstone:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -26954,6 +27566,23 @@
         {
           "item": "Raw Manganese Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:manganese:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Manganese",
+          "count": 3
         }
       ],
       "outputs": [
@@ -27961,6 +28590,23 @@
         {
           "item": "Raw Mercury Ore",
           "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:mercury:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Mercury",
+          "count": 3
         }
       ],
       "outputs": [
