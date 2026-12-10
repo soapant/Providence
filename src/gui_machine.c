@@ -182,17 +182,21 @@ Rectangle Gui_MachineModeRect(const GuiScreen *screen) {
                      (float)(mainY - 30), 70.0f, 24.0f};
 }
 
+void Gui_DrawMachineMode(GuiScreen *screen, int mode) {
+  Rectangle r = Gui_MachineModeRect(screen);
+  DrawRectangleRec(r, (Color){20, 20, 28, 200});
+  DrawRectangleLinesEx(r, 1, (Color){120, 120, 140, 200});
+  DrawTextEx(Ui_Font(), TextFormat("Mode: %d", mode),
+             (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20), 0, WHITE);
+}
+
 static void GuiDrawMachineMode(GuiScreen *screen) {
   if (!screen->bound)
     return;
   BlockState *st = World_GetBlockState(screen->boundWorld, screen->boundX,
                                        screen->boundY, screen->boundZ);
   int mode = st != NULL ? BlockState_GetInt(st, MACHINE_MODE_KEY, 0) : 0;
-  Rectangle r = Gui_MachineModeRect(screen);
-  DrawRectangleRec(r, (Color){20, 20, 28, 200});
-  DrawRectangleLinesEx(r, 1, (Color){120, 120, 140, 200});
-  DrawTextEx(Ui_Font(), TextFormat("Mode: %d", mode),
-             (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20), 0, WHITE);
+  Gui_DrawMachineMode(screen, mode);
 }
 
 static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {

@@ -5,10 +5,18 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_ores_json import form_display, load_colors, load_ore_flags
+from gen_ores_json import color_display, form_display, load_colors, load_ore_flags
 
 RELATIONS = [
     {"machine": "furnace", "in": "raw_ore", "in_count": 4, "out": "ingot", "out_count": 1},
+    {"machine": "wiremill", "mode": 1, "in": "ingot", "in_count": 1, "out_wire": 1, "out_count": 2, "any_material": True},
+    {"machine": "wiremill", "mode": 2, "in": "ingot", "in_count": 1, "out_wire": 2, "out_count": 1, "any_material": True},
+    {"machine": "wiremill", "mode": 3, "in": "ingot", "in_count": 1, "out": "wire_fine", "out_count": 8, "any_material": True},
+    {"machine": "wiremill", "mode": 4, "in": "ingot", "in_count": 2, "out_wire": 4, "out_count": 1, "any_material": True},
+    {"machine": "wiremill", "mode": 8, "in": "ingot", "in_count": 4, "out_wire": 8, "out_count": 1, "any_material": True},
+    {"machine": "wiremill", "mode": 16, "in": "ingot", "in_count": 8, "out_wire": 16, "out_count": 1, "any_material": True},
+    {"machine": "wiremill", "mode": 32, "in": "ingot", "in_count": 16, "out_wire": 32, "out_count": 1, "any_material": True},
+    {"machine": "wiremill", "mode": 64, "in": "ingot", "in_count": 32, "out_wire": 64, "out_count": 1, "any_material": True},
 ]
 
 SHAPED_RELATIONS = [
@@ -31,16 +39,24 @@ def main():
     flags = load_ore_flags(args.csv)
     recipes = []
     for color in colors:
-        if color not in flags:
-            continue
         for rel in RELATIONS:
+            if not rel.get("any_material") and color not in flags:
+                continue
+            if rel.get("out_wire") is not None:
+                out_name = f"{color_display(color)} {rel['out_wire']}x Wire"
+                out_slug = f"wire_{rel['out_wire']}x"
+            else:
+                out_name = form_display(rel["out"], color)
+                out_slug = rel["out"]
             entry = {
-                "id": f"gen:{rel['machine']}:{color}:{rel['in']}>{rel['out']}",
+                "id": f"gen:{rel['machine']}:{color}:{rel['in']}>{out_slug}",
                 "machine": rel["machine"],
                 "shaped": False,
                 "inputs": [{"item": form_display(rel["in"], color), "count": rel["in_count"]}],
-                "outputs": [{"item": form_display(rel["out"], color), "count": rel["out_count"]}],
+                "outputs": [{"item": out_name, "count": rel["out_count"]}],
             }
+            if rel.get("mode") is not None:
+                entry["mode"] = rel["mode"]
             if rel.get("time") is not None:
                 entry["time"] = rel["time"]
             if rel.get("energy") is not None:

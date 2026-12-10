@@ -285,7 +285,7 @@ bool Cable_Register(CableDef def) {
   _b.tickOnPlace = true;
   {
     char tags[32];
-    snprintf(tags, sizeof(tags), "cable_%u", stored.amps);
+    snprintf(tags, sizeof(tags), "wire_%ux", stored.amps);
     char euText[32];
     uint64_t maxEu = (uint64_t)stored.amps * VoltageTier_EuPerTick(stored.maxTier);
     CableFormatNumber(maxEu, euText, sizeof(euText));
@@ -325,7 +325,7 @@ static bool Cable_RegisterVariant(const char *material,
   char name[64];
   char endTex[128];
   char sideTex[128];
-  snprintf(name, sizeof(name), "%s Cable %uA", displayName, rating->amps);
+  snprintf(name, sizeof(name), "%s %ux Wire", displayName, rating->amps);
   snprintf(endTex, sizeof(endTex), "assets/item/cables/%s_cable_end.png",
            material);
   snprintf(sideTex, sizeof(sideTex), "assets/item/cables/%s_cable_side_%u.png",

@@ -34,7 +34,7 @@ typedef struct MachineSlot {
   uint8_t sides;
 } MachineSlot;
 
-#define MACHINE_MODE_MAX 32
+#define MACHINE_MODE_MAX 64
 
 #define MACHINE_SLOTS(...) ((MachineSlot[]){__VA_ARGS__})
 

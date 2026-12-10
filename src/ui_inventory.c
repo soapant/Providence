@@ -350,6 +350,64 @@ static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   game->recipeIndex = 0;
 }
 
+static ItemId MachineDisplayItem(const char *machine) {
+  if (machine == NULL)
+    return ITEM_NONE;
+  ItemId direct = Item_FromName(machine);
+  if (direct != ITEM_NONE)
+    return direct;
+  for (ItemId i = 1; i < Item_Count(); i++) {
+    Item *it = Item_Get(i);
+    if (it == NULL || it->blockId == 0)
+      continue;
+    const MachineDef *m = Block_GetMachineDef(it->blockId);
+    if (m != NULL && m->recipeId != NULL && strcmp(m->recipeId, machine) == 0)
+      return i;
+  }
+  return ITEM_NONE;
+}
+
+static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
+                               ItemStack *slots) {
+  int sc = m->slotCount;
+  for (int si = 0, ii = 0; si < sc && ii < r->inputCount; si++) {
+    if (m->slots[si].role == MACHINE_SLOT_OUTPUT)
+      continue;
+    while (ii < r->inputCount && r->inputs[ii].amount == 0)
+      ii++;
+    if (ii < r->inputCount)
+      Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
+  }
+  for (int si = 0, oi = 0; si < sc && oi < r->outputCount; si++) {
+    if (m->slots[si].role != MACHINE_SLOT_OUTPUT)
+      continue;
+    while (oi < r->outputCount && r->outputs[oi].amount == 0)
+      oi++;
+    if (oi < r->outputCount)
+      Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
+  }
+  for (int si = 0; si < sc; si++) {
+    if (slots[si].count != 0 || !m->slots[si].acceptTag)
+      continue;
+    int matchCount = 0;
+    for (int ii = 1; ii < (int)Item_Count(); ii++)
+      if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
+        matchCount++;
+    if (matchCount > 0) {
+      ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
+      if (matches != NULL) {
+        int mi = 0;
+        for (int ii = 1; ii < (int)Item_Count(); ii++)
+          if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
+            matches[mi++] = (ItemId)ii;
+        int pick = (int)(GetTime() * 1.0) % matchCount;
+        slots[si] = (ItemStack){matches[pick], 1, 0, 0};
+        free(matches);
+      }
+    }
+  }
+}
+
 static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!game->recipeOpen) return;
   bool machineMode = game->recipeMachine[0] != '\0';
@@ -367,55 +425,31 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   const MachineDef *m = Machine_Find(r->machine);
   GuiLayout l = Gui_MakeLayout(w,h);
   GuiScreen preview={0};
-  int slotTotal = (m && m->slotCount > 0) ? m->slotCount : 1;
+  int genericCount = r->inputCount + r->outputCount;
+  MachineSlot genericSlots[genericCount > 0 ? genericCount : 1];
+  MachineDef generic = {0};
+  generic.slotCount = genericCount;
+  generic.slots = genericSlots;
+  for (int i = 0; i < r->inputCount; i++)
+    genericSlots[i].role = MACHINE_SLOT_INPUT;
+  for (int i = 0; i < r->outputCount; i++) {
+    genericSlots[r->inputCount + i].role = MACHINE_SLOT_OUTPUT;
+    genericSlots[r->inputCount + i].takeOnly = true;
+  }
+  const MachineDef *layoutM = (m != NULL && m->slotCount > 0) ? m : &generic;
+  int slotTotal = layoutM->slotCount > 0 ? layoutM->slotCount : 1;
   ItemStack slots[slotTotal];
   memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
   preview.onDraw = Gui_DrawRecipeArrow;
   bool built=false;
-  if (m) {
-    int sc = m->slotCount;
-    for (int si=0, ii=0; si<sc && ii<r->inputCount; si++) {
-      if (m->slots[si].role == MACHINE_SLOT_OUTPUT) continue;
-      while (ii < r->inputCount && r->inputs[ii].amount==0) ii++;
-      if (ii < r->inputCount) Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
-    }
-    for (int si=0, oi=0; si<sc && oi<r->outputCount; si++) {
-      if (m->slots[si].role != MACHINE_SLOT_OUTPUT) continue;
-      while (oi < r->outputCount && r->outputs[oi].amount==0) oi++;
-      if (oi < r->outputCount) Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
-    }
-    for (int si=0; si<sc; si++) {
-      if (slots[si].count!=0 || !m->slots[si].acceptTag) continue;
-      int matchCount = 0;
-      for (int ii=1; ii<(int)Item_Count(); ii++) {
-        if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag)) matchCount++;
-      }
-      if (matchCount > 0) {
-        ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
-        if (matches != NULL) {
-          int mi = 0;
-          for (int ii=1; ii<(int)Item_Count(); ii++) {
-            if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag)) matches[mi++] = (ItemId)ii;
-          }
-          int pick = (int)(GetTime() * 1.0) % matchCount;
-          slots[si] = (ItemStack){matches[pick],1,0,0};
-          free(matches);
-        }
-      }
-    }
-    if (m->buildGuiSlots) {
-      m->buildGuiSlots(&preview, &l, game, m, slots, false);
-    } else {
-      Gui_AddMachineDefaultSlots(&preview, &l, m, slots, false);
-      if (m->buildGuiExtras)
-        m->buildGuiExtras(&preview, &l, game, m, slots, false);
-    }
+  if (m && m->buildGuiSlots) {
+    RecipeViewFillSlots(r, m, slots);
+    m->buildGuiSlots(&preview, &l, game, m, slots, false);
     Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
     built=true;
-  }
-  if (!built && strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE)==0) {
+  } else if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE)==0) {
     int craftGroupW = 3 * (l.slotSize + l.pad) + l.slotSize;
     int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
     int craftY = l.contentY;
@@ -428,6 +462,13 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     built=true;
   }
   if (!built) {
+    RecipeViewFillSlots(r, layoutM, slots);
+    Gui_AddMachineDefaultSlots(&preview, &l, layoutM, slots, false);
+    if (m != NULL) {
+      if (m->buildGuiExtras)
+        m->buildGuiExtras(&preview, &l, game, m, slots, false);
+      Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
+    }
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
   }
 
@@ -459,7 +500,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     const Recipe *rr = Recipes_Get(indices[i]);
     const MachineDef *rm = rr ? Machine_Find(rr->machine) : NULL;
     const char *mn = (rm && rm->name[0]) ? rm->name : (rr ? rr->machine : "?");
-    ItemId mi = Item_FromName(mn);
+    ItemId mi = MachineDisplayItem(mn);
     Rectangle mrect = {(float)tabX,(float)tabY-2,48,48};
     bool sel = (i == game->recipeIndex);
     DrawRectangleRec(mrect,(Color){40,40,40,220});
@@ -471,6 +512,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   }
 
   GuiScreen_Draw(&preview, NULL);
+  Gui_DrawMachineMode(&preview, (int)r->mode);
   GuiScreen_Free(&preview);
   DrawTextEx(Ui_Font(),"R: recipe  U: uses  ESC: close",(Vector2){12,(float)(h-28)},Ui_Scale(14),0,GRAY);
   free(indices);

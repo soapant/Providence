@@ -87,9 +87,9 @@ int main(void) {
 
   BlockId burner = Block_FromName("Burner Generator");
   BlockId furnace = Block_FromName("Electric Furnace");
-  BlockId cable8 = Block_FromName("Antimony Cable 8A");
-  BlockId annealed8 = Block_FromName("Annealed Copper Cable 8A");
-  BlockId tin1 = Block_FromName("Antimony Cable 1A");
+  BlockId cable8 = Block_FromName("Antimony 8x Wire");
+  BlockId annealed8 = Block_FromName("Annealed Copper 8x Wire");
+  BlockId tin1 = Block_FromName("Antimony 1x Wire");
   assert(Block_GetEnergyStorageTier(annealed8, 0) == VOLT_EV);
   assert(Block_GetEnergyStorageTier(cable8, 0) == VOLT_ULV);
   assert(Block_GetEnergyStorageTier(furnace, 0) == VOLT_ULV);
