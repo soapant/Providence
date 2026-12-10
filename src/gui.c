@@ -430,7 +430,8 @@ static void GuiDrawMachineEnergyBar(GuiScreen *screen,
              Ui_Scale(18), 0, WHITE);
 }
 
-static void GuiDrawRecipeArrow(GuiScreen *screen) {
+void Gui_DrawRecipeArrow(GuiScreen *screen, void *user) {
+  (void)user;
   int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
   int contentY = screen->panelY + GUI_SLOT_PAD + 20;
   int mainY = contentY + 3 * step + 32;
@@ -482,7 +483,7 @@ static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
   if (GuiMachineKindIsEu(m))
     GuiDrawMachineEnergyBar(screen, m);
   if (GuiMachineHasItemInput(m))
-    GuiDrawRecipeArrow(screen);
+    Gui_DrawRecipeArrow(screen, NULL);
 }
 
 int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
@@ -1149,6 +1150,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                   (int)thumbY, 4, (int)thumbH, (Color){180, 180, 180, 220});
   }
 
+  if (screen->onDraw != NULL)
+    screen->onDraw(screen, screen->ctx);
+
   GuiSlot *hotSlot = NULL;
   for (int i = 0; i < screen->slotCount; i++) {
     if (GuiSlotHoverable(screen, &screen->slots[i], mouse)) {
@@ -1261,8 +1265,6 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
   }
 
-  if (screen->onDraw != NULL)
-    screen->onDraw(screen, screen->ctx);
 
   if (cursor != NULL && cursor->count > 0) {
     Vector2 m = mouse;

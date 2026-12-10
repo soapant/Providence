@@ -387,6 +387,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   ItemStack slots[slotTotal];
   memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
+  preview.onDraw = Gui_DrawRecipeArrow;
   bool built=false;
   if (m) {
     int sc = m->slotCount;
