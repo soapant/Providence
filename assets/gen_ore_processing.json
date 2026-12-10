@@ -1,8 +1,8 @@
 {
   "recipes": [
     {
-      "id": "gen:macerator:aluminum:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:aluminum:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -57,8 +57,8 @@
       }
     },
     {
-      "id": "gen:macerator:antimony:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:antimony:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -113,8 +113,8 @@
       }
     },
     {
-      "id": "gen:macerator:beryllium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:beryllium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -169,8 +169,8 @@
       }
     },
     {
-      "id": "gen:macerator:bismuth:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:bismuth:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -225,8 +225,8 @@
       }
     },
     {
-      "id": "gen:macerator:carbon:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:carbon:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -273,8 +273,8 @@
       }
     },
     {
-      "id": "gen:macerator:chromium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:chromium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -329,8 +329,8 @@
       }
     },
     {
-      "id": "gen:macerator:cobalt:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:cobalt:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -385,8 +385,8 @@
       }
     },
     {
-      "id": "gen:macerator:copper:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:copper:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -441,8 +441,8 @@
       }
     },
     {
-      "id": "gen:macerator:gold:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:gold:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -497,8 +497,8 @@
       }
     },
     {
-      "id": "gen:macerator:iridium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:iridium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -553,8 +553,8 @@
       }
     },
     {
-      "id": "gen:macerator:lead:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:lead:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -609,8 +609,8 @@
       }
     },
     {
-      "id": "gen:macerator:lithium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:lithium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -665,8 +665,8 @@
       }
     },
     {
-      "id": "gen:macerator:molybdenum:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:molybdenum:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -721,8 +721,8 @@
       }
     },
     {
-      "id": "gen:macerator:nickel:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:nickel:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -777,8 +777,8 @@
       }
     },
     {
-      "id": "gen:macerator:niobium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:niobium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -833,8 +833,8 @@
       }
     },
     {
-      "id": "gen:macerator:osmium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:osmium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -889,8 +889,8 @@
       }
     },
     {
-      "id": "gen:macerator:palladium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:palladium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -945,8 +945,8 @@
       }
     },
     {
-      "id": "gen:macerator:platinum:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:platinum:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1001,8 +1001,8 @@
       }
     },
     {
-      "id": "gen:macerator:silver:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:silver:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1057,8 +1057,8 @@
       }
     },
     {
-      "id": "gen:macerator:tantalum:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:tantalum:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1113,8 +1113,8 @@
       }
     },
     {
-      "id": "gen:macerator:thorium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:thorium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1169,8 +1169,8 @@
       }
     },
     {
-      "id": "gen:macerator:tin:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:tin:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1225,8 +1225,8 @@
       }
     },
     {
-      "id": "gen:macerator:titanium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:titanium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1281,8 +1281,8 @@
       }
     },
     {
-      "id": "gen:macerator:tungsten:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:tungsten:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1337,8 +1337,8 @@
       }
     },
     {
-      "id": "gen:macerator:uranium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:uranium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1393,8 +1393,8 @@
       }
     },
     {
-      "id": "gen:macerator:vanadium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:vanadium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1449,8 +1449,8 @@
       }
     },
     {
-      "id": "gen:macerator:zinc:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:zinc:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1505,8 +1505,8 @@
       }
     },
     {
-      "id": "gen:macerator:zirconium:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:zirconium:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1561,8 +1561,8 @@
       }
     },
     {
-      "id": "gen:macerator:iron:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:iron:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1617,8 +1617,8 @@
       }
     },
     {
-      "id": "gen:macerator:coal:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:coal:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1673,8 +1673,8 @@
       }
     },
     {
-      "id": "gen:macerator:diamond:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:diamond:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1729,8 +1729,8 @@
       }
     },
     {
-      "id": "gen:macerator:lapis:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:lapis:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1772,8 +1772,8 @@
       }
     },
     {
-      "id": "gen:macerator:emerald:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:emerald:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1820,8 +1820,8 @@
       }
     },
     {
-      "id": "gen:macerator:amethyst:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:amethyst:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1863,8 +1863,8 @@
       }
     },
     {
-      "id": "gen:macerator:quartz:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:quartz:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1911,8 +1911,8 @@
       }
     },
     {
-      "id": "gen:macerator:redstone:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:redstone:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -1967,8 +1967,8 @@
       }
     },
     {
-      "id": "gen:macerator:manganese:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:manganese:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [
@@ -2023,8 +2023,8 @@
       }
     },
     {
-      "id": "gen:macerator:mercury:ore_processing",
-      "machine": "macerator",
+      "id": "gen:ore_mill:mercury:ore_processing",
+      "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
       "inputs": [

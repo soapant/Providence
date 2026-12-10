@@ -11,7 +11,7 @@ from gen_ores_json import color_display, form_display
 from material_csv import get, load_rows, optional, parse_weighted
 
 CONFIG = {
-    "machine": "macerator",
+    "machine": "ore_mill",
     "mode": 1,
     "input_form": "raw_ore",
     "input_count": 1,

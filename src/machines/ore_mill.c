@@ -10,14 +10,14 @@
 #define MACERATOR_OUTPUT_COUNT 6
 #define MACERATOR_TANK_IN 0
 #define MACERATOR_TANK_OUT 1
-#define MACERATOR_RECIPE_ID "macerator"
+#define ORE_MILL_RECIPE_ID "ore_mill"
 #define MACERATOR_TANK_CAPACITY 4000u
 
-static void MaceratorTick(MachineContext *ctx) {
+static void OreMillTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 20);
 }
 
-static void MaceratorInit(void) {
+static void OreMillInit(void) {
   static bool registered = false;
   if (registered)
     return;
@@ -33,14 +33,15 @@ static void MaceratorInit(void) {
       [MACERATOR_OUT_SLOT + 5] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
   };
   VoltageTier tiers[VOLT_COUNT];
-  for (int t = 0; t < VOLT_COUNT; t++)
-    tiers[t] = (VoltageTier)t;
+  int tierCount = 0;
+  for (int t = VOLT_LV; t < VOLT_COUNT; t++)
+    tiers[tierCount++] = (VoltageTier)t;
 
   MachineTierDef def = {0};
-  def.baseName = "Macerator";
+  def.baseName = "Ore Mill";
   def.overlayTex = "assets/block/machines/macerator_overlay.png";
   def.tiers = tiers;
-  def.tierCount = VOLT_COUNT;
+  def.tierCount = tierCount;
   def.machine.kind = MACHINE_KIND_EU_CONSUMER;
   def.machine.inputSlots = 1;
   def.machine.outputSlots = MACERATOR_OUTPUT_COUNT;
@@ -53,8 +54,8 @@ static void MaceratorInit(void) {
   def.machine.fluidTanks[MACERATOR_TANK_OUT].output = true;
   def.machine.energyStorageCount = 1;
   def.machine.energyStorages[0].input = true;
-  def.machine.recipeId = MACERATOR_RECIPE_ID;
-  def.machine.tickFn = MaceratorTick;
+  def.machine.recipeId = ORE_MILL_RECIPE_ID;
+  def.machine.tickFn = OreMillTick;
   MachineTiers_Register(&def);
 }
-REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, MaceratorInit);
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, OreMillInit);
