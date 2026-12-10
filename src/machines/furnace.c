@@ -1,9 +1,7 @@
 #include "block.h"
-#include "recipes.h"
 #include "machines.h"
-#include "gui.h"
-#include "game.h"
-#include "items.h"
+#include "machine_tiers.h"
+#include "module_init.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -17,21 +15,31 @@ static void FurnaceTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, FURNACE_FUEL_SLOT, FURNACE_FUEL_TAG, 40);
 }
 
-REGISTER_MACHINE(furnace, "Furnace",
-                 (.id = "furnace", .name = "Furnace", .inputSlots = 1,
-                  .outputSlots = 1, .slotCount = 3,
-                  .slots =
-                      MACHINE_SLOTS(
-                          [FURNACE_INPUT_SLOT] = {.role = MACHINE_SLOT_INPUT},
-                          [FURNACE_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
-                                                 .acceptTag = FURNACE_FUEL_TAG},
-                          [FURNACE_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
-                                                   .takeOnly = true},
-                      ),
-                  .tickFn = FurnaceTick),
-                 (.name = "Furnace",
-                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
-                                       "assets/block/furnace_side.png",
-                                       "assets/block/furnace_front.png"),
-                  .solid = true, .drop = "Furnace", .tickInterval = 1,
-                  .tickOnPlace = true, .onInteract = MachineInteractDefault));
+static void FurnaceInit(void) {
+  static MachineSlot slots[] = {
+      [FURNACE_INPUT_SLOT] = {.role = MACHINE_SLOT_INPUT},
+      [FURNACE_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
+                            .acceptTag = FURNACE_FUEL_TAG},
+      [FURNACE_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+  };
+  MachineDef m = {
+      .id = "furnace",
+      .name = "Furnace",
+      .inputSlots = 1,
+      .outputSlots = 1,
+      .slotCount = 3,
+      .slots = slots,
+      .tickFn = FurnaceTick,
+  };
+  BlockDef b = {
+      .name = "Furnace",
+      .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                           "assets/block/furnace_side.png",
+                           "assets/block/furnace_front.png"),
+      .solid = true,
+      .drop = "Furnace",
+      .onInteract = MachineInteractDefault,
+  };
+  Machine_RegisterBlock(&m, &b, NULL);
+}
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, FurnaceInit);

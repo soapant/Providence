@@ -1,8 +1,7 @@
 #include "block.h"
-#include "recipes.h"
 #include "machines.h"
-#include "gui.h"
-#include "game.h"
+#include "machine_tiers.h"
+#include "module_init.h"
 #include "items.h"
 #include "energy_tier.h"
 #include <stdbool.h>
@@ -10,16 +9,9 @@
 #include <stdint.h>
 
 #define BURN_FUEL_SLOT 0
-#define BURN_SLOT_COUNT 1
 #define BURN_FUEL_TAG "fuel"
 #define BURN_GEN_EU_PER_TICK 2u
 #define BURN_BURN_TICKS 200u
-
-typedef struct BurnerGenState {
-  uint16_t burnLeft;
-  uint16_t burnTotal;
-} BurnerGenState;
-
 
 static void BurnerGenTick(MachineContext *ctx) {
   ItemStack *fuel = MachineCtx_Slot(ctx, BURN_FUEL_SLOT);
@@ -43,19 +35,32 @@ static void BurnerGenTick(MachineContext *ctx) {
   }
 }
 
-REGISTER_MACHINE(burner_generator, "Burner Generator",
-                 (.id = "burner_generator", .name = "Burner Generator", .inputSlots = 0,
-                  .outputSlots = 0, .slotCount = 1, .kind = MACHINE_KIND_EU_PRODUCER,
-                  .voltageTier = VOLT_ULV,
-                  .slots = MACHINE_SLOTS(
-                    [BURN_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX, .acceptTag = BURN_FUEL_TAG},
-                  ),
-                  .energyStorageCount = 1,
-                  .energyStorages = {{.output = true}},
-                  .tickFn = BurnerGenTick),
-                 (.name = "Burner Generator",
-                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
-                                       "assets/block/furnace_side.png",
-                                       "assets/block/furnace_front.png"),
-                  .solid = true, .drop = "Burner Generator", .tickInterval = 1,
-                  .tickOnPlace = true, .onInteract = MachineInteractDefault));
+static void BurnerGeneratorInit(void) {
+  static MachineSlot slots[] = {
+      [BURN_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
+                          .acceptTag = BURN_FUEL_TAG},
+  };
+  MachineDef m = {
+      .id = "burner_generator",
+      .name = "Burner Generator",
+      .slotCount = 1,
+      .slots = slots,
+      .kind = MACHINE_KIND_EU_PRODUCER,
+      .voltageTier = VOLT_ULV,
+      .energyStorageCount = 1,
+      .energyStorages = {{.output = true}},
+      .tickFn = BurnerGenTick,
+  };
+
+  BlockDef b = {
+      .name = "Burner Generator",
+      .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                           "assets/block/furnace_side.png",
+                           "assets/block/furnace_front.png"),
+      .solid = true,
+      .drop = "Burner Generator",
+      .onInteract = MachineInteractDefault,
+  };
+  Machine_RegisterBlock(&m, &b, NULL);
+}
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, BurnerGeneratorInit);

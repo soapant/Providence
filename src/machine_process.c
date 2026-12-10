@@ -80,6 +80,9 @@ bool MachineInteractDefault(struct World *w, int x, int y, int z,
   const MachineDef *m = Block_GetMachineDef((BlockId)World_GetBlock(w, x, y, z));
   if (m == NULL)
     return false;
+  if (m->multiblock &&
+      !Multiblock_TickValidateSet(w, x, y, z, m->multiblock, NULL))
+    return false;
   return Gui_OpenMachine(game, w, x, y, z, m);
 }
 

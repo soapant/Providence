@@ -18,13 +18,6 @@ static void MachineTierLowerName(const char *in, char *out, size_t cap) {
   out[i] = '\0';
 }
 
-static bool MachineTierInteract(struct World *w, int x, int y, int z,
-                                struct GameState *game) {
-  const MachineDef *m = Block_GetMachineDef((BlockId)World_GetBlock(w, x, y, z));
-  if (m == NULL)
-    return false;
-  return Gui_OpenMachine(game, w, x, y, z, m);
-}
 
 static void MachineTierTickEdit(MachineContext *ctx, void *ud) {
   (void)ud;
@@ -53,6 +46,47 @@ static void MachineTierTickDef(struct World *w, int x, int y, int z, BlockId id,
   if (index < 0)
     return;
   Machine_Edit(w, x, y, z, Machine_Get(index), MachineTierTickEdit, NULL);
+}
+
+BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b,
+                              const char *iconTex) {
+  if (m == NULL || b == NULL || m->id[0] == '\0')
+    return BLOCK_AIR;
+  if (b->name == NULL)
+    b->name = m->name[0] != '\0' ? m->name : m->id;
+  if (b->machine == NULL)
+    b->machine = m->id;
+  if (b->onBroken == NULL)
+    b->onBroken = MachineOnBroken;
+  if (!Machine_Register(*m))
+    return BLOCK_AIR;
+  int machineIndex = Machine_FindIndex(m->id);
+  if (machineIndex < 0)
+    return BLOCK_AIR;
+  if (m->tickFn != NULL) {
+    b->tickDef = MachineTierTickDef;
+    b->tickDefData = (void *)(intptr_t)(machineIndex + 1);
+    b->tickInterval = 1;
+    b->tickOnPlace = true;
+  }
+  BlockId bid = Block_Register(*b);
+  if (bid == BLOCK_AIR)
+    return BLOCK_AIR;
+  const char *icon = iconTex;
+  if (icon == NULL) {
+    icon = b->tex[3];
+    if (icon == NULL || (b->tex[2] != NULL && strcmp(icon, b->tex[2]) == 0))
+      icon = b->tex[1] ? b->tex[1] : b->tex[0];
+  }
+  ItemDef item = {0};
+  item.name = b->name;
+  item.displayName = m->name[0] != '\0' ? m->name : b->name;
+  item.icon = icon;
+  item.maxStack = 64;
+  item.type = ITEM_TYPE_BLOCK;
+  item.blockId = bid;
+  Item_Register(item);
+  return bid;
 }
 
 static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
@@ -92,10 +126,6 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
     td->setup(&m, tier, td->ud);
   if (m.slotCount > 0 && m.slots == NULL)
     return 0;
-  Machine_Register(m);
-  int machineIndex = Machine_FindIndex(id);
-  if (machineIndex < 0)
-    return 0;
 
   BlockDef b = {0};
   b.name = name;
@@ -106,26 +136,8 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
   b.overlayTex = td->overlayTex;
   b.solid = true;
   b.drop = name;
-  b.machine = m.id;
-  b.onBroken = MachineOnBroken;
-  b.onInteract = MachineTierInteract;
-  if (m.tickFn != NULL) {
-    b.tickDef = MachineTierTickDef;
-    b.tickDefData = (void *)(intptr_t)(machineIndex + 1);
-    b.tickInterval = 1;
-    b.tickOnPlace = true;
-  }
-  BlockId bid = Block_Register(b);
-
-  ItemDef item = {0};
-  item.name = name;
-  item.displayName = name;
-  item.icon = td->iconTex != NULL ? td->iconTex : casingSide;
-  item.maxStack = 64;
-  item.type = ITEM_TYPE_BLOCK;
-  item.blockId = bid;
-  Item_Register(item);
-  return 1;
+  b.onInteract = MachineInteractDefault;
+  return Machine_RegisterBlock(&m, &b, td->iconTex) != BLOCK_AIR ? 1 : 0;
 }
 
 int MachineTiers_Register(const MachineTierDef *def) {

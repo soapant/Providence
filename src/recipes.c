@@ -892,12 +892,6 @@ const Recipe *Recipes_Match(const char *machine, const ItemStack *inputs,
   return Recipes_MatchShapeless(machine, inputs, inputCount);
 }
 
-static int RecipeCandidateCmp(const void *a, const void *b) {
-  int ia = *(const int *)a;
-  int ib = *(const int *)b;
-  return (ia > ib) - (ia < ib);
-}
-
 static const Recipe *RecipesMatchExtendedMode(const char *machine,
                                               const ItemStack *items,
                                               int itemCount,
@@ -907,27 +901,50 @@ static const Recipe *RecipesMatchExtendedMode(const char *machine,
   if (mi < 0)
     return NULL;
   RecipeBucket *bucket = &machineBuckets[mi];
-  int *candidates = NULL;
+  int maxLists = itemCount + 1;
+  RecipeKeyList *lists[maxLists > 0 ? maxLists : 1];
+  int cursor[maxLists > 0 ? maxLists : 1];
+  int listCount = 0;
   for (int g = 0; g < itemCount; g++) {
     if (items == NULL || items[g].count == 0 || items[g].id == ITEM_NONE)
       continue;
     RecipeKeyList *list = RecipeBucket_KeyList(bucket, (int)items[g].id, false);
-    if (list != NULL) {
-      for (int i = 0; i < list->count; i++)
-        arrpush(candidates, list->items[i]);
-    }
-  }
-  for (int i = 0; i < bucket->wildcardCount; i++)
-    arrpush(candidates, bucket->wildcard[i]);
-  if (arrlen(candidates) > 1)
-    qsort(candidates, arrlen(candidates), sizeof(int), RecipeCandidateCmp);
-  const Recipe *result = NULL;
-  int prev = -1;
-  for (int i = 0; i < (int)arrlen(candidates); i++) {
-    int idx = candidates[i];
-    if (idx == prev)
+    if (list == NULL || list->count == 0)
       continue;
-    prev = idx;
+    bool dup = false;
+    for (int i = 0; i < listCount; i++)
+      if (lists[i] == list) {
+        dup = true;
+        break;
+      }
+    if (dup)
+      continue;
+    lists[listCount] = list;
+    cursor[listCount] = 0;
+    listCount++;
+  }
+  RecipeKeyList wildcard = {.items = bucket->wildcard,
+                            .count = bucket->wildcardCount};
+  if (wildcard.count > 0) {
+    lists[listCount] = &wildcard;
+    cursor[listCount] = 0;
+    listCount++;
+  }
+  for (;;) {
+    int idx = -1;
+    for (int i = 0; i < listCount; i++) {
+      if (cursor[i] >= lists[i]->count)
+        continue;
+      int v = lists[i]->items[cursor[i]];
+      if (idx < 0 || v < idx)
+        idx = v;
+    }
+    if (idx < 0)
+      break;
+    for (int i = 0; i < listCount; i++) {
+      if (cursor[i] < lists[i]->count && lists[i]->items[cursor[i]] == idx)
+        cursor[i]++;
+    }
     const Recipe *r = &recipes[idx];
     if (mode != 0 && r->mode != mode)
       continue;
@@ -937,11 +954,9 @@ static const Recipe *RecipesMatchExtendedMode(const char *machine,
       continue;
     if (!FluidIngredientsMatch(r, fluids, fluidCount))
       continue;
-    result = r;
-    break;
+    return r;
   }
-  arrfree(candidates);
-  return result;
+  return NULL;
 }
 
 const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,

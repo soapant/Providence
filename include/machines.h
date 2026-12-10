@@ -110,6 +110,8 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
 void Machines_Init(void);
 void Machines_Shutdown(void);
 bool Machine_Register(MachineDef def);
+BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b,
+                              const char *iconTex);
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
                         uint64_t count);
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
@@ -190,68 +192,10 @@ int Machine_Count(void);
 const MachineDef *Machine_Get(int index);
 #define REGISTER_MACHINE(NAME, BLOCK_NAME, MACHINE_DEF, BLOCK_DEF)             \
   static MachineDef NAME##_def = {RVG_UNWRAP MACHINE_DEF};                     \
-  static int NAME##_machineIndex = -1;                                          \
-  static void NAME##_tickEdit(MachineContext *ctx, void *ud) {                 \
-    (void)ud;                                                                  \
-    if (NAME##_def.multiblock &&                                               \
-        !Multiblock_TickValidateSet(ctx->world, ctx->x, ctx->y, ctx->z,        \
-                                    NAME##_def.multiblock, ctx->state))        \
-      return;                                                                  \
-    if (NAME##_def.multiblock)                                                 \
-      Multiblock_PumpBuses(ctx->world, ctx->x, ctx->y, ctx->z,                 \
-                           NAME##_def.multiblock, ctx->state);                 \
-    if (NAME##_def.tickFn) NAME##_def.tickFn(ctx);                            \
-    if (NAME##_def.multiblock)                                                 \
-      Multiblock_PumpBuses(ctx->world, ctx->x, ctx->y, ctx->z,                 \
-                           NAME##_def.multiblock, ctx->state);                 \
-  }                                                                            \
-  static BlockInteractFn NAME##_interactFn;                                    \
-  static bool NAME##_interactWrap(struct World *w, int x, int y, int z,        \
-                                  struct GameState *game) {                    \
-    if (NAME##_def.multiblock &&                                               \
-        !Multiblock_TickValidateSet(w, x, y, z, NAME##_def.multiblock, NULL))  \
-      return false;                                                            \
-    return NAME##_interactFn(w, x, y, z, game);                                \
-  }                                                                            \
-  static void NAME##_tickWrap(struct World *w, int x, int y, int z,            \
-                              BlockId id, uint64_t tickTime, void *def) {      \
-    (void)id; (void)tickTime; (void)def;                                        \
-    Machine_Edit(w, x, y, z, Machine_Get(NAME##_machineIndex),                 \
-                 NAME##_tickEdit, NULL);                                       \
-  }                                                                            \
   static void NAME##_register(void) {                                          \
     BlockDef _b = (BlockDef){RVG_UNWRAP BLOCK_DEF};                            \
     if (_b.name == NULL)                                                       \
       _b.name = (BLOCK_NAME);                                                  \
-    if (_b.machine == NULL)                                                    \
-      _b.machine = NAME##_def.id;                                              \
-    if (_b.onBroken == NULL)                                                   \
-      _b.onBroken = MachineOnBroken;                                           \
-    if (NAME##_def.tickFn) {                                                   \
-      _b.tickDef = NAME##_tickWrap;                                            \
-      _b.tickDefData = NULL;                                                   \
-    }                                                                          \
-    if (NAME##_def.multiblock && _b.onInteract) {                              \
-      NAME##_interactFn = _b.onInteract;                                       \
-      _b.onInteract = NAME##_interactWrap;                                     \
-    }                                                                          \
-    BlockId _bid = Block_Register(_b);                                         \
-    Machine_Register(NAME##_def);                                              \
-    NAME##_machineIndex = Machine_FindIndex(NAME##_def.id);                     \
-    {                                                                          \
-      const char *_icon = _b.tex[3];                                           \
-      if (_icon == NULL ||                                                     \
-          (_b.tex[2] != NULL && strcmp(_icon, _b.tex[2]) == 0))               \
-        _icon = _b.tex[1] ? _b.tex[1] : _b.tex[0];                             \
-      ItemDef _idef = {0};                                                     \
-      _idef.name = _b.name;                                                    \
-      _idef.displayName =                                                    \
-          NAME##_def.name[0] ? NAME##_def.name : _b.name;                      \
-      _idef.icon = _icon;                                                      \
-      _idef.maxStack = 64;                                                     \
-      _idef.type = ITEM_TYPE_BLOCK;                                            \
-      _idef.blockId = _bid;                                                    \
-      Item_Register(_idef);                                                    \
-    }                                                                          \
+    Machine_RegisterBlock(&NAME##_def, &_b, NULL);                             \
   }                                                                            \
   REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, NAME##_register);

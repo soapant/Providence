@@ -1,9 +1,7 @@
 #include "block.h"
-#include "recipes.h"
 #include "machines.h"
-#include "gui.h"
-#include "game.h"
-#include "items.h"
+#include "machine_tiers.h"
+#include "module_init.h"
 #include "energy_tier.h"
 #include <stdbool.h>
 #include <stddef.h>
@@ -17,20 +15,33 @@ static void ElectricFurnaceTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 20);
 }
 
-REGISTER_MACHINE(electric_furnace, "Electric Furnace",
-                 (.id = "electric_furnace", .name = "Electric Furnace", .inputSlots = 1,
-                  .outputSlots = 1, .slotCount = 2, .kind = MACHINE_KIND_EU_CONSUMER,
-                  .voltageTier = VOLT_ULV,
-                  .slots = MACHINE_SLOTS(
-                    [EF_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-                    [EF_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-                  ),
-                  .energyStorageCount = 1,
-                  .energyStorages = {{.input = true}},
-                  .tickFn = ElectricFurnaceTick),
-                 (.name = "Electric Furnace",
-                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
-                                       "assets/block/furnace_side.png",
-                                       "assets/block/furnace_front.png"),
-                  .solid = true, .drop = "Electric Furnace", .tickInterval = 1,
-                  .tickOnPlace = true, .onInteract = MachineInteractDefault));
+static void ElectricFurnaceInit(void) {
+  static MachineSlot slots[] = {
+      [EF_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+      [EF_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+  };
+  MachineDef m = {
+      .id = "electric_furnace",
+      .name = "Electric Furnace",
+      .inputSlots = 1,
+      .outputSlots = 1,
+      .slotCount = 2,
+      .slots = slots,
+      .kind = MACHINE_KIND_EU_CONSUMER,
+      .voltageTier = VOLT_ULV,
+      .energyStorageCount = 1,
+      .energyStorages = {{.input = true}},
+      .tickFn = ElectricFurnaceTick,
+  };
+  BlockDef b = {
+      .name = "Electric Furnace",
+      .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                           "assets/block/furnace_side.png",
+                           "assets/block/furnace_front.png"),
+      .solid = true,
+      .drop = "Electric Furnace",
+      .onInteract = MachineInteractDefault,
+  };
+  Machine_RegisterBlock(&m, &b, NULL);
+}
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ElectricFurnaceInit);

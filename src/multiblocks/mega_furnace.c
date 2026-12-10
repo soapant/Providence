@@ -4,6 +4,8 @@
 #include "items.h"
 #include "world.h"
 #include "multiblock.h"
+#include "machine_tiers.h"
+#include "module_init.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -31,22 +33,33 @@ static void MegaFurnaceTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, MEGA_FUEL_SLOT, MEGA_FUEL_TAG, 40);
 }
 
-REGISTER_MACHINE(mega_furnace, "Mega Furnace",
-                 (.id = "mega_furnace", .name = "Mega Furnace", .inputSlots = 1,
-                  .outputSlots = 1, .slotCount = 3,
-                  .slots =
-                      MACHINE_SLOTS(
-                          [MEGA_INPUT_SLOT] = {.role = MACHINE_SLOT_INPUT},
-                          [MEGA_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
-                                                 .acceptTag = MEGA_FUEL_TAG},
-                          [MEGA_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
-                                                   .takeOnly = true},
-                      ),
-                  .tickFn = MegaFurnaceTick,
-                  .multiblock = &megaSet, .recipeId = "furnace"),
-                 (.name = "Mega Furnace",
-                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
-                                       "assets/block/furnace_side.png",
-                                       "assets/block/furnace_front.png"),
-                  .solid = true, .drop = "Mega Furnace", .tickInterval = 1,
-                  .tickOnPlace = true));
+static void MegaFurnaceInit(void) {
+  static MachineSlot slots[] = {
+      [MEGA_INPUT_SLOT] = {.role = MACHINE_SLOT_INPUT},
+      [MEGA_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
+                          .acceptTag = MEGA_FUEL_TAG},
+      [MEGA_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+  };
+  MachineDef m = {
+      .id = "mega_furnace",
+      .name = "Mega Furnace",
+      .inputSlots = 1,
+      .outputSlots = 1,
+      .slotCount = 3,
+      .slots = slots,
+      .tickFn = MegaFurnaceTick,
+      .multiblock = &megaSet,
+      .recipeId = "furnace",
+  };
+
+  BlockDef b = {
+      .name = "Mega Furnace",
+      .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                           "assets/block/furnace_side.png",
+                           "assets/block/furnace_front.png"),
+      .solid = true,
+      .drop = "Mega Furnace",
+  };
+  Machine_RegisterBlock(&m, &b, NULL);
+}
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, MegaFurnaceInit);
