@@ -652,19 +652,29 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   Gui_DrawMachineMode(&preview, (int)r->mode);
   GuiScreen_Free(&preview);
   {
-    char stats[128];
-    if (r->energyType == RECIPE_ENERGY_EU) {
-      const char *tierName = VoltageTier_Name((VoltageTier)r->minTier);
-      snprintf(stats, sizeof(stats), "%s | %u EU/t | %u t",
-               tierName != NULL ? tierName : "?", (unsigned)r->euPerTick,
-               (unsigned)r->time);
-    } else {
-      snprintf(stats, sizeof(stats), "No energy | %u t", (unsigned)r->time);
-    }
-    DrawTextEx(Ui_Font(), stats, (Vector2){12, (float)(h - 52)},
-               Ui_Scale(18), 0, WHITE);
+    VoltageTier machineTier = m != NULL ? (VoltageTier)m->voltageTier
+                                        : (VoltageTier)r->minTier;
+    int steps = VoltageTier_OverclockSteps(machineTier, (VoltageTier)r->minTier);
+    uint32_t baseTime = r->time > 0 ? r->time : 40;
+    unsigned time = VoltageTier_OcMinTicks(baseTime, steps);
+    uint64_t eu = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
+    if (eu == 0)
+      eu = r->euPerTick;
+    if (eu > UINT32_MAX)
+      eu = UINT32_MAX;
+    VoltageTier volts = steps > 0 ? machineTier : (VoltageTier)r->minTier;
+    const char *tierName = VoltageTier_Name(volts);
+    char line[192];
+    snprintf(line, sizeof(line), "Time: %u t   EU/t: %u   Voltage: %s", time,
+             (unsigned)eu, tierName != NULL ? tierName : "-");
+    float fontSize = Ui_Scale(20);
+    Vector2 size = MeasureTextEx(Ui_Font(), line, fontSize, 0);
+    DrawTextEx(Ui_Font(), line,
+               (Vector2){(float)preview.panelX +
+                             ((float)preview.panelW - size.x) * 0.5f,
+                         (float)preview.panelY + 8.0f},
+               fontSize, 0, WHITE);
   }
-  DrawTextEx(Ui_Font(),"R: recipe  U: uses  ESC: close",(Vector2){12,(float)(h-28)},Ui_Scale(14),0,GRAY);
   free(indices);
 }
 void UiInventory_Update(GameState *game) {
