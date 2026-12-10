@@ -365,6 +365,7 @@ static void CheckJsonNames(const char *path) {
 }
 
 int main(void) {
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
   GameState game = {0};
   Game_Init(&game);
 
