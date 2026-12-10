@@ -1,0 +1,14 @@
+name,hex,hue_shift,saturation,brightness
+stone,#9b9a97,45.00,2.58,60.78
+silica,#e3dccb,42.50,10.57,89.02
+granite,#b09f98,17.50,13.64,69.02
+pegmatite,#d6c4b4,28.24,15.89,83.92
+limestone,#d9d4c3,46.36,10.14,85.10
+serpentine,#6f8a74,131.11,19.57,54.12
+iron_oxide,#9c5a3c,18.75,61.54,61.18
+red_mud,#8a3f2b,12.63,68.84,54.12
+carbonatite,#bfb8ab,39.00,10.47,74.90
+kimberlite,#56635a,138.46,13.13,38.82
+schist,#7b7f86,218.18,8.21,52.55
+basalt,#3f4247,217.50,11.27,27.84
+shale,#4d4a47,30.00,7.79,30.20

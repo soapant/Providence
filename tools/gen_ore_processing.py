@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import cache_is_fresh, project_root, write_cache, write_json
-from gen_ores_json import form_display
+from gen_ores_json import color_display, form_display
 from material_csv import get, load_rows, optional, parse_weighted
 
 CONFIG = {
@@ -31,6 +31,12 @@ def load_voltage_indices(path):
         if name:
             indices[name] = i
     return indices
+
+
+def byproduct_name(token):
+    if token.endswith("_dust"):
+        return color_display(token)
+    return form_display(CONFIG["byproduct_form"], token)
 
 
 def crush_fluid_amount(tier_index):
@@ -83,7 +89,7 @@ def main():
                     "count": CONFIG["output_count"]}]
         for name, chance in chanced:
             chance_int = int(max(0, min(100, chance)))
-            outputs.append({"item": form_display(CONFIG["byproduct_form"], name),
+            outputs.append({"item": byproduct_name(name),
                             "count": 1, "chance": chance_int})
         recipes.append({
             "id": f"gen:{CONFIG['machine']}:{color}:ore_processing",

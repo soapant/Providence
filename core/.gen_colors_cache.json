@@ -15142,6 +15142,110 @@
     "hex": "#a7a9ab",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/basalt_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#3f4247",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/carbonatite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#bfb8ab",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/granite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b09f98",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/iron_oxide_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9c5a3c",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/kimberlite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#56635a",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/limestone_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#d9d4c3",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/pegmatite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#d6c4b4",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/red_mud_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#8a3f2b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/schist_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#7b7f86",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/serpentine_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#6f8a74",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/shale_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#4d4a47",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/silica_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e3dccb",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/stone_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9b9a97",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/misc/aluminum_bolt.png": {
     "base_sig": [
       1796711194,
@@ -71196,6 +71300,14 @@
     ],
     "hex": "#bebdba"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/basalt_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#3f4247",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/beryllium_concentrated.png": {
     "base_sig": [
       1796711194,
@@ -72354,6 +72466,14 @@
       447
     ],
     "hex": "#4a4f55",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/carbonatite_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#bfb8ab",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/cast_iron_concentrated.png": {
@@ -82876,6 +82996,14 @@
     "hex": "#e6e4db",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/granite_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#b09f98",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/graphite_crystal.png": {
     "base_sig": [
       1796711194,
@@ -86436,6 +86564,14 @@
     "hex": "#c8c8cc",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/iron_oxide_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#9c5a3c",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/iron_powder.png": {
     "base_sig": [
       1796711194,
@@ -86618,6 +86754,14 @@
       392
     ],
     "hex": "#dedbd5",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/kimberlite_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#56635a",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/lanthanum_concentrated.png": {
@@ -87050,6 +87194,14 @@
       447
     ],
     "hex": "#7f8ea3",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/limestone_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#d9d4c3",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/lithium_concentrated.png": {
@@ -89714,6 +89866,14 @@
       447
     ],
     "hex": "#657278",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/pegmatite_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#d6c4b4",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/pewter_concentrated.png": {
@@ -92800,6 +92960,14 @@
     ],
     "hex": "#dfccc2"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/red_mud_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#8a3f2b",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/redstone_concentrated.png": {
     "base_sig": [
       1796711194,
@@ -93688,6 +93856,14 @@
     ],
     "hex": "#9e9d9a"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/schist_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#7b7f86",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/selenium_crystal.png": {
     "base_sig": [
       1796711194,
@@ -93734,6 +93910,22 @@
       392
     ],
     "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/serpentine_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#6f8a74",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/shale_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#4d4a47",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/shard_aluminum.png": {
@@ -94777,6 +94969,14 @@
       447
     ],
     "hex": "#cf736c"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/silica_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#e3dccb",
+    "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/silicon_bronze_concentrated.png": {
     "base_sig": [
@@ -96451,6 +96651,14 @@
       447
     ],
     "hex": "#d7dbdd"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/stone_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#9b9a97",
+    "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/strontium_concentrated.png": {
     "base_sig": [

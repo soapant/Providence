@@ -113,6 +113,8 @@ void Tech_Init(void) {
         const Ingredient *ing = &r->outputs[o];
         if (ing->kind != INGREDIENT_ITEM || ing->item == ITEM_NONE)
           continue;
+        if (r->outputChance != NULL && r->outputChance[o] < 100)
+          continue;
         Item *out = Item_Get(ing->item);
         if (out != NULL && out->tier < need) {
           out->tier = need;

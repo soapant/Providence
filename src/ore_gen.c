@@ -134,8 +134,13 @@ void OreGen_LoadData(void) {
       int cidx = OreFindEntry(p, clen);
       int weight = atoi(colon + 1);
       if (cidx < 0) {
-        fprintf(stderr, "WARN: unknown ore companion '%.*s' for %s\n", clen,
-                p, e->name);
+        char cname[64];
+        int cn = clen < 63 ? clen : 63;
+        memcpy(cname, p, (size_t)cn);
+        cname[cn] = '\0';
+        if (MaterialData_Find(cname) == NULL)
+          fprintf(stderr, "WARN: unknown ore companion '%.*s' for %s\n", clen,
+                  p, e->name);
       } else if (cidx == i) {
         fprintf(stderr, "WARN: ore %s lists itself as companion\n", e->name);
       } else if (weight > 0) {

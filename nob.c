@@ -184,7 +184,7 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
 static bool gen_textures(bool force) {
   if (!nob_mkdir_if_not_exists("build/gen_stamps")) return false;
   if (force) {
-    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/casings", "assets/item/sciences"};
+    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/dusts", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/casings", "assets/item/sciences"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
       if (!gen_force_clean_dir(dirs[i])) return false;
     }
@@ -203,6 +203,7 @@ static bool gen_textures(bool force) {
   }
   static const GenTextureStep steps[] = {
       {.dir = "assets/item/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,dust_pure,powder,raw_ore,shard,sludge"},
+      {.dir = "assets/item/dusts", .suffix = "_base.png", .csv = "core/dust_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/item/misc", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/fluid_data.csv", .override = true, .name_template = "{color}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "molten_{color}"},
@@ -227,6 +228,9 @@ static bool gen_textures(bool force) {
                  "--tag", "misc",
                  "--name-style", "color_form");
   if (force) nob_cmd_append(&cmd, "--force");
+  if (!nob_cmd_run(&cmd)) return false;
+  cmd.count = 0;
+  nob_cmd_append(&cmd, "python3", "tools/gen_dusts_json.py");
   if (!nob_cmd_run(&cmd)) return false;
   cmd.count = 0;
   nob_cmd_append(&cmd, "python3", "tools/gen_providence_textures.py");

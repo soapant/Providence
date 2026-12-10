@@ -21,14 +21,29 @@
           "count": 1
         },
         {
-          "item": "Gallium Dust",
+          "item": "Red Mud Dust",
           "count": 1,
-          "chance": 6
+          "chance": 40
         },
         {
           "item": "Kaolin Dust",
           "count": 1,
           "chance": 14
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Gallium Dust",
+          "count": 1,
+          "chance": 6
         }
       ]
     },
@@ -41,6 +56,10 @@
         {
           "item": "Raw Antimony Ore",
           "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 200
         }
       ],
       "outputs": [
@@ -49,14 +68,29 @@
           "count": 1
         },
         {
-          "item": "Bismuth Dust",
+          "item": "Stone Dust",
           "count": 1,
-          "chance": 12
+          "chance": 35
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 15
+        },
+        {
+          "item": "Bismuth Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Lead Dust",
+          "count": 1,
+          "chance": 5
         }
       ]
     },
@@ -81,14 +115,29 @@
           "count": 1
         },
         {
+          "item": "Pegmatite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
           "item": "Aluminum Dust",
           "count": 1,
           "chance": 8
         },
         {
-          "item": "Quartz Dust",
+          "item": "Lithium Dust",
           "count": 1,
-          "chance": 12
+          "chance": 4
         }
       ]
     },
@@ -101,12 +150,31 @@
         {
           "item": "Raw Bismuth Ore",
           "count": 1
+        },
+        {
+          "fluid": "flotation_water",
+          "amount": 200
         }
       ],
       "outputs": [
         {
           "item": "Crushed Bismuth",
           "count": 1
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 10
         },
         {
           "item": "Lead Dust",
@@ -116,7 +184,7 @@
         {
           "item": "Copper Dust",
           "count": 1,
-          "chance": 10
+          "chance": 8
         }
       ]
     },
@@ -137,14 +205,29 @@
           "count": 1
         },
         {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 30
+        },
+        {
+          "item": "Shale Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
           "item": "Graphite Dust",
           "count": 1,
           "chance": 16
         },
         {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
           "item": "Germanium Dust",
           "count": 1,
-          "chance": 4
+          "chance": 3
         }
       ]
     },
@@ -159,7 +242,7 @@
           "count": 1
         },
         {
-          "fluid": "flotation_water",
+          "fluid": "water",
           "amount": 400
         }
       ],
@@ -169,14 +252,29 @@
           "count": 1
         },
         {
-          "item": "Manganese Dust",
+          "item": "Serpentine Dust",
           "count": 1,
-          "chance": 12
+          "chance": 40
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Iron Dust",
           "count": 1,
           "chance": 14
+        },
+        {
+          "item": "Magnesium Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Platinum Dust",
+          "count": 1,
+          "chance": 3
         }
       ]
     },
@@ -201,14 +299,29 @@
           "count": 1
         },
         {
-          "item": "Manganese Dust",
+          "item": "Serpentine Dust",
           "count": 1,
-          "chance": 10
+          "chance": 30
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Nickel Dust",
           "count": 1,
           "chance": 14
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 8
         }
       ]
     },
@@ -233,19 +346,29 @@
           "count": 1
         },
         {
-          "item": "Selenium Dust",
+          "item": "Stone Dust",
           "count": 1,
-          "chance": 9
+          "chance": 40
         },
         {
-          "item": "Tellurium Dust",
+          "item": "Silica Dust",
           "count": 1,
-          "chance": 6
+          "chance": 15
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 15
+        },
+        {
+          "item": "Selenium Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Tellurium Dust",
+          "count": 1,
+          "chance": 5
         }
       ]
     },
@@ -270,14 +393,29 @@
           "count": 1
         },
         {
-          "item": "Tellurium Dust",
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 45
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Silver Dust",
           "count": 1,
           "chance": 8
         },
         {
-          "item": "Quartz Dust",
+          "item": "Tellurium Dust",
           "count": 1,
-          "chance": 14
+          "chance": 8
         }
       ]
     },
@@ -292,7 +430,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "flotation_water",
           "amount": 1400
         }
       ],
@@ -302,14 +440,29 @@
           "count": 1
         },
         {
-          "item": "Rhodium Dust",
+          "item": "Serpentine Dust",
           "count": 1,
-          "chance": 10
+          "chance": 35
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Platinum Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Rhodium Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Nickel Dust",
+          "count": 1,
+          "chance": 8
         }
       ]
     },
@@ -334,14 +487,29 @@
           "count": 1
         },
         {
-          "item": "Cadmium Dust",
+          "item": "Stone Dust",
           "count": 1,
-          "chance": 10
+          "chance": 35
+        },
+        {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 14
+        },
+        {
+          "item": "Zinc Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Silver Dust",
+          "count": 1,
+          "chance": 6
         }
       ]
     },
@@ -366,14 +534,29 @@
           "count": 1
         },
         {
-          "item": "Beryllium Dust",
+          "item": "Pegmatite Dust",
           "count": 1,
-          "chance": 7
+          "chance": 40
         },
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 12
+          "chance": 20
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Beryllium Dust",
+          "count": 1,
+          "chance": 5
         }
       ]
     },
@@ -388,7 +571,7 @@
           "count": 1
         },
         {
-          "fluid": "lubricant",
+          "fluid": "flotation_water",
           "amount": 1200
         }
       ],
@@ -398,14 +581,29 @@
           "count": 1
         },
         {
-          "item": "Rhenium Dust",
+          "item": "Granite Dust",
           "count": 1,
-          "chance": 5
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Rhenium Dust",
+          "count": 1,
+          "chance": 5
         }
       ]
     },
@@ -430,14 +628,29 @@
           "count": 1
         },
         {
-          "item": "Manganese Dust",
+          "item": "Serpentine Dust",
           "count": 1,
-          "chance": 11
+          "chance": 35
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 14
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Cobalt Dust",
+          "count": 1,
+          "chance": 6
         }
       ]
     },
@@ -462,14 +675,29 @@
           "count": 1
         },
         {
+          "item": "Carbonatite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
           "item": "Zirconium Dust",
           "count": 1,
-          "chance": 12
+          "chance": 10
         },
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 10
+          "chance": 8
         }
       ]
     },
@@ -484,7 +712,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "flotation_water",
           "amount": 1400
         }
       ],
@@ -492,6 +720,16 @@
         {
           "item": "Crushed Osmium",
           "count": 1
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Ruthenium Dust",
@@ -502,6 +740,11 @@
           "item": "Iridium Dust",
           "count": 1,
           "chance": 10
+        },
+        {
+          "item": "Chromium Dust",
+          "count": 1,
+          "chance": 8
         }
       ]
     },
@@ -516,7 +759,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "flotation_water",
           "amount": 1400
         }
       ],
@@ -526,12 +769,27 @@
           "count": 1
         },
         {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
           "item": "Platinum Dust",
           "count": 1,
           "chance": 14
         },
         {
           "item": "Nickel Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Copper Dust",
           "count": 1,
           "chance": 10
         }
@@ -548,7 +806,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "flotation_water",
           "amount": 1400
         }
       ],
@@ -558,9 +816,24 @@
           "count": 1
         },
         {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 30
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
           "item": "Palladium Dust",
           "count": 1,
           "chance": 14
+        },
+        {
+          "item": "Nickel Dust",
+          "count": 1,
+          "chance": 12
         },
         {
           "item": "Copper Dust",
@@ -590,12 +863,27 @@
           "count": 1
         },
         {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
           "item": "Copper Dust",
           "count": 1,
           "chance": 14
         },
         {
           "item": "Lead Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Pyrite Dust",
           "count": 1,
           "chance": 12
         }
@@ -622,6 +910,16 @@
           "count": 1
         },
         {
+          "item": "Pegmatite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
           "item": "Niobium Dust",
           "count": 1,
           "chance": 14
@@ -629,7 +927,12 @@
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 10
+          "chance": 8
+        },
+        {
+          "item": "Tin Dust",
+          "count": 1,
+          "chance": 6
         }
       ]
     },
@@ -654,14 +957,29 @@
           "count": 1
         },
         {
-          "item": "Lanthanum Dust",
+          "item": "Silica Dust",
           "count": 1,
-          "chance": 10
+          "chance": 40
         },
         {
           "item": "Cerium Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Lanthanum Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Titanium Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Zirconium Dust",
+          "count": 1,
+          "chance": 6
         }
       ]
     },
@@ -686,14 +1004,29 @@
           "count": 1
         },
         {
-          "item": "Antimony Dust",
+          "item": "Granite Dust",
           "count": 1,
-          "chance": 11
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Kaolin Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Antimony Dust",
+          "count": 1,
+          "chance": 6
         }
       ]
     },
@@ -708,7 +1041,7 @@
           "count": 1
         },
         {
-          "fluid": "lubricant",
+          "fluid": "water",
           "amount": 800
         }
       ],
@@ -718,14 +1051,29 @@
           "count": 1
         },
         {
-          "item": "Manganese Dust",
+          "item": "Silica Dust",
           "count": 1,
-          "chance": 9
+          "chance": 40
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Zirconium Dust",
+          "count": 1,
+          "chance": 10
         },
         {
           "item": "Silicon Dust",
           "count": 1,
-          "chance": 12
+          "chance": 8
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 6
         }
       ]
     },
@@ -740,7 +1088,7 @@
           "count": 1
         },
         {
-          "fluid": "lubricant",
+          "fluid": "water",
           "amount": 1400
         }
       ],
@@ -750,14 +1098,29 @@
           "count": 1
         },
         {
-          "item": "Rhenium Dust",
+          "item": "Granite Dust",
           "count": 1,
-          "chance": 6
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Molybdenum Dust",
+          "count": 1,
+          "chance": 8
         },
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 10
+          "chance": 8
         }
       ]
     },
@@ -782,6 +1145,16 @@
           "count": 1
         },
         {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
           "item": "Thorium Dust",
           "count": 1,
           "chance": 12
@@ -790,6 +1163,11 @@
           "item": "Lead Dust",
           "count": 1,
           "chance": 10
+        },
+        {
+          "item": "Vanadium Dust",
+          "count": 1,
+          "chance": 8
         }
       ]
     },
@@ -814,14 +1192,29 @@
           "count": 1
         },
         {
-          "item": "Titanium Dust",
+          "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 10
+          "chance": 40
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Iron Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Titanium Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Chromium Dust",
+          "count": 1,
+          "chance": 4
         }
       ]
     },
@@ -846,19 +1239,29 @@
           "count": 1
         },
         {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
           "item": "Cadmium Dust",
           "count": 1,
           "chance": 14
         },
         {
-          "item": "Germanium Dust",
-          "count": 1,
-          "chance": 6
-        },
-        {
-          "item": "Calcite Dust",
+          "item": "Pyrite Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Germanium Dust",
+          "count": 1,
+          "chance": 5
+        },
+        {
+          "item": "Indium Dust",
+          "count": 1,
+          "chance": 4
         }
       ]
     },
@@ -873,7 +1276,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1200
         }
       ],
@@ -883,14 +1286,29 @@
           "count": 1
         },
         {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 45
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Titanium Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
           "item": "Hafnium Dust",
           "count": 1,
           "chance": 11
         },
         {
-          "item": "Titanium Dust",
+          "item": "Thorium Dust",
           "count": 1,
-          "chance": 10
+          "chance": 3
         }
       ]
     },
@@ -915,19 +1333,29 @@
           "count": 1
         },
         {
-          "item": "Manganese Dust",
+          "item": "Silica Dust",
           "count": 1,
-          "chance": 14
+          "chance": 40
         },
         {
-          "item": "Calcite Dust",
+          "item": "Stone Dust",
           "count": 1,
           "chance": 15
         },
         {
-          "item": "Pyrite Dust",
+          "item": "Calcite Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 8
         }
       ]
     },
@@ -940,6 +1368,10 @@
         {
           "item": "Raw Coal Ore",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
         }
       ],
       "outputs": [
@@ -948,19 +1380,29 @@
           "count": 1
         },
         {
-          "item": "Graphite Dust",
+          "item": "Shale Dust",
           "count": 1,
-          "chance": 18
+          "chance": 35
         },
         {
-          "item": "Germanium Dust",
+          "item": "Stone Dust",
           "count": 1,
-          "chance": 5
+          "chance": 15
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 14
+        },
+        {
+          "item": "Graphite Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Germanium Dust",
+          "count": 1,
+          "chance": 3
         }
       ]
     },
@@ -981,14 +1423,29 @@
           "count": 1
         },
         {
+          "item": "Kimberlite Dust",
+          "count": 1,
+          "chance": 55
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
           "item": "Graphite Dust",
           "count": 1,
-          "chance": 16
+          "chance": 10
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 6
         },
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 10
+          "chance": 5
         }
       ]
     },
@@ -1001,10 +1458,6 @@
         {
           "item": "Raw Lapis Ore",
           "count": 1
-        },
-        {
-          "fluid": "flotation_water",
-          "amount": 400
         }
       ],
       "outputs": [
@@ -1013,14 +1466,24 @@
           "count": 1
         },
         {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
           "item": "Calcite Dust",
           "count": 1,
-          "chance": 15
+          "chance": 20
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 8
         }
       ]
     },
@@ -1041,14 +1504,29 @@
           "count": 1
         },
         {
-          "item": "Aluminum Dust",
+          "item": "Schist Dust",
           "count": 1,
-          "chance": 9
+          "chance": 40
         },
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 12
+          "chance": 20
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Beryllium Dust",
+          "count": 1,
+          "chance": 6
+        },
+        {
+          "item": "Chromium Dust",
+          "count": 1,
+          "chance": 3
         }
       ]
     },
@@ -1069,9 +1547,19 @@
           "count": 1
         },
         {
+          "item": "Basalt Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 14
+          "chance": 25
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 10
         },
         {
           "item": "Iron Dust",
@@ -1097,14 +1585,29 @@
           "count": 1
         },
         {
-          "item": "Calcite Dust",
+          "item": "Granite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Kaolin Dust",
           "count": 1,
           "chance": 10
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 3
         }
       ]
     },
@@ -1125,14 +1628,29 @@
           "count": 1
         },
         {
-          "item": "Mercury Dust",
+          "item": "Stone Dust",
           "count": 1,
-          "chance": 10
+          "chance": 35
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 12
+        },
+        {
+          "item": "Mercury Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Sulfur Dust",
+          "count": 1,
+          "chance": 6
         }
       ]
     },
@@ -1157,14 +1675,29 @@
           "count": 1
         },
         {
-          "item": "Cobalt Dust",
+          "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 8
+          "chance": 25
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Iron Dust",
           "count": 1,
-          "chance": 14
+          "chance": 10
+        },
+        {
+          "item": "Cobalt Dust",
+          "count": 1,
+          "chance": 4
         }
       ]
     },
@@ -1185,14 +1718,29 @@
           "count": 1
         },
         {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 12
         },
         {
-          "item": "Copper Dust",
+          "item": "Sulfur Dust",
           "count": 1,
-          "chance": 10
+          "chance": 8
+        },
+        {
+          "item": "Gold Dust",
+          "count": 1,
+          "chance": 3
         }
       ]
     }

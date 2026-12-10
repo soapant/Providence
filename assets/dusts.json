@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "name": "Stone Dust",
+      "displayName": "Stone Dust",
+      "icon": "assets/item/dusts/stone_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Silica Dust",
+      "displayName": "Silica Dust",
+      "icon": "assets/item/dusts/silica_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Granite Dust",
+      "displayName": "Granite Dust",
+      "icon": "assets/item/dusts/granite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Pegmatite Dust",
+      "displayName": "Pegmatite Dust",
+      "icon": "assets/item/dusts/pegmatite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Limestone Dust",
+      "displayName": "Limestone Dust",
+      "icon": "assets/item/dusts/limestone_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Serpentine Dust",
+      "displayName": "Serpentine Dust",
+      "icon": "assets/item/dusts/serpentine_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Iron Oxide Dust",
+      "displayName": "Iron Oxide Dust",
+      "icon": "assets/item/dusts/iron_oxide_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Red Mud Dust",
+      "displayName": "Red Mud Dust",
+      "icon": "assets/item/dusts/red_mud_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Carbonatite Dust",
+      "displayName": "Carbonatite Dust",
+      "icon": "assets/item/dusts/carbonatite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Kimberlite Dust",
+      "displayName": "Kimberlite Dust",
+      "icon": "assets/item/dusts/kimberlite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Schist Dust",
+      "displayName": "Schist Dust",
+      "icon": "assets/item/dusts/schist_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Basalt Dust",
+      "displayName": "Basalt Dust",
+      "icon": "assets/item/dusts/basalt_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Shale Dust",
+      "displayName": "Shale Dust",
+      "icon": "assets/item/dusts/shale_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    }
+  ]
+}
