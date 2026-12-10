@@ -1,4 +1,5 @@
 #include "block.h"
+#include "module_init.h"
 #include "capability.h"
 #include "items.h"
 #include "world.h"
@@ -134,13 +135,7 @@ static BlockId RegisterConduit(const char *name, const char *tex,
   return Connectable_Register(&def);
 }
 
-#if defined(__GNUC__)
-#define CONDUITS_CTOR __attribute__((constructor))
-#else
-#define CONDUITS_CTOR
-#endif
-
-CONDUITS_CTOR static void Conduits_RegisterCtor(void) {
+static void Conduits_Register(void) {
   RegisterConduit("Fluid Conduit", "assets/block/fluid_conduit.png",
                   "assets/block/fluid_conduit_connector.png",
                   CONNECT_KIND_MASK(CAP_FLUID), FluidConduitTick, true);
@@ -148,3 +143,5 @@ CONDUITS_CTOR static void Conduits_RegisterCtor(void) {
                   "assets/block/item_conduit_connector.png",
                   CONNECT_KIND_MASK(CAP_ITEM), ItemConduitTick, false);
 }
+
+REGISTER_MODULE(MODULE_PRIO_CONDUIT_CONTENT, Conduits_Register);

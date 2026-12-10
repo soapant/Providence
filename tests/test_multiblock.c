@@ -132,6 +132,7 @@ static void InitGame(void) {
   VoltageTier_LoadData("core/voltage_data.csv");
   Providence_LoadData("core/providence_data.csv");
   Buses_Init();
+  Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
   Item_LoadManifest("assets/items.json");
   Item_LoadManifest("assets/providence.json");

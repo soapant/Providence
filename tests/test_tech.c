@@ -18,6 +18,7 @@ static void InitGame(void) {
   Block_LoadManifest("assets/blocks.json");
   VoltageTier_LoadData("core/voltage_data.csv");
   Science_Init();
+  Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
   Item_LoadManifest("assets/items.json");
   Item_InitRegistry();

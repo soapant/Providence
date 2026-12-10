@@ -62,6 +62,8 @@ static void InitGame(void) {
   MaterialData_Load("core/material_data.csv");
   Cable_RegisterMaterials();
   RegisterTestFluidPipe();
+  Module_InitPriority(MODULE_PRIO_CONDUIT_CONTENT);
+  Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
   OreGen_LoadData();
   Item_LoadManifest("assets/ores.json");

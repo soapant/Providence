@@ -18,6 +18,19 @@ static int ModuleCompare(const void *a, const void *b) {
   return 0;
 }
 
+void Module_InitPriority(int priority) {
+#if defined(__GNUC__)
+  if (__start_module_inits == NULL || __stop_module_inits == NULL)
+    return;
+  ptrdiff_t count = __stop_module_inits - __start_module_inits;
+  for (ptrdiff_t i = 0; i < count; i++)
+    if (__start_module_inits[i].priority == priority)
+      __start_module_inits[i].fn();
+#else
+  (void)priority;
+#endif
+}
+
 void Module_InitAll(void) {
 #if defined(__GNUC__)
   if (__start_module_inits == NULL || __stop_module_inits == NULL)

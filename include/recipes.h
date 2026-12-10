@@ -91,6 +91,8 @@ typedef struct MachineSlot {
 } MachineSlot;
 
 #define MACHINE_FULL_TIME_KEY "__fullTime"
+#include "module_init.h"
+
 #define MACHINE_SLOTS(...) ((MachineSlot[]){__VA_ARGS__})
 
 typedef struct MachineFluidTankDef {
@@ -302,12 +304,6 @@ static inline BlockEnergyStorage *MachineCtx_Energy(MachineContext *ctx, int sto
 bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
                            uint32_t defaultTime);
 
-#if defined(__GNUC__)
-#define MACHINE_CTOR __attribute__((constructor))
-#else
-#define MACHINE_CTOR
-#endif
-
 #define RVG_UNWRAP(...) __VA_ARGS__
 const MachineDef *Machine_Find(const char *id);
 int Machine_FindIndex(const char *id);
@@ -379,4 +375,4 @@ const MachineDef *Machine_Get(int index);
       Item_Register(_idef);                                                    \
     }                                                                          \
   }                                                                            \
-  MACHINE_CTOR static void NAME##_ctor(void) { NAME##_register(); }
+  REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, NAME##_register);
