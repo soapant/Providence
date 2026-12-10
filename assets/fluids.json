@@ -556,7 +556,7 @@
       "displayName": "Hydrogen Sulfide",
       "texture": "assets/fluid/hydrogen_sulfide.png",
       "tooltip": "H2S",
-      "tier": "MV"
+      "tier": "EV"
     },
     {
       "name": "iodine",
@@ -724,7 +724,7 @@
       "displayName": "Oxygen",
       "texture": "assets/fluid/oxygen.png",
       "tooltip": "Oxygen (O)",
-      "tier": "LV"
+      "tier": "ULV"
     },
     {
       "name": "pentane",
@@ -871,7 +871,7 @@
       "displayName": "Sulfur Dioxide",
       "texture": "assets/fluid/sulfur_dioxide.png",
       "tooltip": "SO2",
-      "tier": "LV"
+      "tier": "ULV"
     },
     {
       "name": "sulfur_hexafluoride",
@@ -892,7 +892,7 @@
       "displayName": "Sulfuric Acid",
       "texture": "assets/fluid/sulfuric_acid.png",
       "tooltip": "H2SO4",
-      "tier": "MV"
+      "tier": "ULV"
     },
     {
       "name": "technetium",
@@ -990,7 +990,7 @@
       "displayName": "Water",
       "texture": "assets/fluid/water.png",
       "tooltip": "H2O",
-      "tier": "LV"
+      "tier": "ULV"
     },
     {
       "name": "xenon",
@@ -1018,21 +1018,21 @@
       "displayName": "Alkali Solution",
       "texture": "assets/fluid/alkali_solution.png",
       "tooltip": "NaOH (aq)",
-      "tier": "MV"
+      "tier": "EV"
     },
     {
       "name": "brine",
       "displayName": "Brine",
       "texture": "assets/fluid/brine.png",
       "tooltip": "NaCl (aq)",
-      "tier": "LV"
+      "tier": "EV"
     },
     {
       "name": "flotation_water",
       "displayName": "Flotation Water",
       "texture": "assets/fluid/flotation_water.png",
       "tooltip": "H2O + Frother",
-      "tier": "LV"
+      "tier": "ULV"
     },
     {
       "name": "lubricant",
@@ -1053,7 +1053,7 @@
       "displayName": "Acid Tailings",
       "texture": "assets/fluid/acid_tailings.png",
       "tooltip": "H2O + Sulfides",
-      "tier": "MV"
+      "tier": "ULV"
     },
     {
       "name": "spent_acid",
@@ -1081,7 +1081,7 @@
       "displayName": "Slurry",
       "texture": "assets/fluid/slurry.png",
       "tooltip": "H2O + Solids",
-      "tier": "LV"
+      "tier": "ULV"
     },
     {
       "name": "aluminum_pregnant_leach_solution",

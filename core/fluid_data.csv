@@ -77,7 +77,7 @@ hydrogen_cyanide,#bfc4c8,206.67,4.50,78.43,Hydrogen Cyanide,HCN,HV
 hydrogen_fluoride,#cbd2aa,70.50,19.05,82.35,Hydrogen Fluoride,HF,MV
 hydrogen_iodide,#ada2a8,327.27,6.36,67.84,Hydrogen Iodide,HI,HV
 hydrogen_peroxide,#c6d3d6,191.25,7.48,83.92,Hydrogen Peroxide,H2O2,MV
-hydrogen_sulfide,#c9d0a6,70.00,20.19,81.57,Hydrogen Sulfide,H2S,MV
+hydrogen_sulfide,#c9d0a6,70.00,20.19,81.57,Hydrogen Sulfide,H2S,EV
 iodine,#85708e,282.00,21.13,55.69,Iodine,Iodine (I),MV
 isobutane,#cab790,40.34,28.71,79.22,Isobutane,C4H10,LV
 isobutanol,#b3c0c7,201.00,10.05,78.04,Isobutanol,C4H9OH,MV
@@ -101,7 +101,7 @@ nonane,#c2aa7d,39.13,35.57,76.08,Nonane,C9H20,MV
 octane,#c7b381,42.86,35.18,78.04,Octane,C8H18,MV
 oganesson,#828fae,222.27,25.29,68.24,Oganesson,Oganesson (Og),HV
 oleum,#b39c79,36.21,32.40,70.20,Oleum,H2SO4·xSO3,HV
-oxygen,#bcd6ef,209.41,21.34,93.73,Oxygen,Oxygen (O),LV
+oxygen,#bcd6ef,209.41,21.34,93.73,Oxygen,Oxygen (O),ULV
 pentane,#d0c9a8,49.50,19.23,81.57,Pentane,C5H12,MV
 phosgene,#c2ca9d,70.67,22.28,79.22,Phosgene,COCl2,HV
 phosphine,#d3d1bb,55.00,11.37,82.75,Phosphine,PH3,HV
@@ -122,10 +122,10 @@ seaborgium,#d3bebb,7.50,11.37,82.75,Seaborgium,Seaborgium,HV
 selenium,#c1c1c1,0.00,0.00,75.69,Selenium,Selenium (Se),HV
 silane,#c1c7cc,207.27,5.39,80.00,Silane,SiH4,HV
 styrene,#cec499,48.68,25.73,80.78,Styrene,C8H8,HV
-sulfur_dioxide,#cecd9d,58.78,23.79,80.78,Sulfur Dioxide,SO2,LV
+sulfur_dioxide,#cecd9d,58.78,23.79,80.78,Sulfur Dioxide,SO2,ULV
 sulfur_hexafluoride,#cdc695,52.50,27.32,80.39,Sulfur Hexafluoride,SF6,HV
 sulfur_trioxide,#d0c295,45.76,28.37,81.57,Sulfur Trioxide,SO3,MV
-sulfuric_acid,#cbbe89,48.18,32.51,79.61,Sulfuric Acid,H2SO4,MV
+sulfuric_acid,#cbbe89,48.18,32.51,79.61,Sulfuric Acid,H2SO4,ULV
 technetium,#b9b9b9,0.00,0.00,72.55,Technetium,Technetium (Tc),HV
 terbium,#b2b2b2,0.00,0.00,69.80,Terbium,Terbium (Tb),UHV
 tert_butanol,#bbcdd4,196.80,11.79,83.14,Tert Butanol,C4H9OH,MV
@@ -139,20 +139,20 @@ trichlorofluoromethane,#c2c9a4,71.35,18.41,78.82,Trichlorofluoromethane,CCl3F,EV
 triethylamine,#b3bbc2,208.00,7.73,76.08,Triethylamine,C6H15N,HV
 trimethylamine,#b3b1c9,245.00,11.94,78.82,Trimethylamine,(CH3)3N,MV
 vinyl_chloride,#c7cca4,67.50,19.61,80.00,Vinyl Chloride,C2H3Cl,MV
-water,#a7c2d4,204.00,21.23,83.14,Water,H2O,LV
+water,#a7c2d4,204.00,21.23,83.14,Water,H2O,ULV
 xenon,#c6c3ca,265.71,3.47,79.22,Xenon,Xenon (Xe),MV
 xylene,#c7b385,41.82,33.17,78.04,Xylene,C8H10,HV
 yttrium,#a4a4a4,0.00,0.00,64.31,Yttrium,Yttrium (Y),HV
-alkali_solution,#c5d1d4,192.00,7.08,83.14,Alkali Solution,NaOH (aq),MV
-brine,#b5c6cf,200.77,12.56,81.18,Brine,NaCl (aq),LV
-flotation_water,#9eb8c7,201.95,20.60,78.04,Flotation Water,H2O + Frother,LV
+alkali_solution,#c5d1d4,192.00,7.08,83.14,Alkali Solution,NaOH (aq),EV
+brine,#b5c6cf,200.77,12.56,81.18,Brine,NaCl (aq),EV
+flotation_water,#9eb8c7,201.95,20.60,78.04,Flotation Water,H2O + Frother,ULV
 lubricant,#c7b685,44.55,33.17,78.04,Lubricant,Hydrocarbon Oil,MV
 quicksilver,#c6d1da,207.00,9.17,85.49,Quicksilver,Mercury (Hg),MV
-acid_tailings,#c2a05f,39.39,51.03,76.08,Acid Tailings,H2O + Sulfides,MV
+acid_tailings,#c2a05f,39.39,51.03,76.08,Acid Tailings,H2O + Sulfides,ULV
 spent_acid,#a89c78,45.00,28.57,65.88,Spent Acid,H2SO4 (dilute spent),MV
 spent_caustic,#a8b0ab,142.50,4.55,69.02,Spent Caustic,NaOH (aq spent),MV
 spent_brine,#9aa8ae,198.00,11.49,68.24,Spent Brine,NaCl (aq spent),MV
-slurry,#9a8f80,34.62,16.88,60.39,Slurry,H2O + Solids,LV
+slurry,#9a8f80,34.62,16.88,60.39,Slurry,H2O + Solids,ULV
 aluminum_pregnant_leach_solution,#afd3ed,,,,Aluminum Pregnant Leach Solution,Metal-bearing solution,EV
 beryllium_pregnant_leach_solution,#9fd6c2,,,,Beryllium Pregnant Leach Solution,Metal-bearing solution,EV
 lithium_pregnant_leach_solution,#e6c5cd,,,,Lithium Pregnant Leach Solution,Metal-bearing solution,EV
