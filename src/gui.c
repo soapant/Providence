@@ -848,6 +848,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         if (fill > 1.0f) fill = 1.0f;
         int innerH = h - 8;
         int fillH = (int)(innerH * fill);
+        if (fillH < 8)
+          fillH = 4;
+        if (fillH > innerH)
+          fillH = innerH;
         if (fl && fl->hasTexture) {
           int frameH = 16, frames = fl->texture.height / frameH; if (frames <= 0) frames = 1;
           int frame = 0;

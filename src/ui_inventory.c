@@ -11,6 +11,26 @@
 
 static uint64_t ItemMaxStack(ItemId id) { return (uint64_t)Item_Get(id)->maxStack; }
 
+static FluidId SlotFluid(GuiSlot *sl) {
+  if (sl == NULL)
+    return FLUID_NONE;
+  if (sl->flags & GUI_SLOT_FLAG_FLUID_LIST) {
+    ItemStack st = Gui_GetSlotStack(sl);
+    return st.count > 0 ? (FluidId)st.id : FLUID_NONE;
+  }
+  if (sl->flags & GUI_SLOT_FLAG_FLUID_TANK) {
+    if (sl->world != NULL) {
+      FluidStack fs = {0, 0};
+      uint32_t cap = 0;
+      FluidCapability fc = {sl->world, sl->wx, sl->wy, sl->wz, 0};
+      FluidCap_Get(&fc, sl->fluidTank, &fs, &cap);
+      return fs.id;
+    }
+    return sl->ghost.fluidId;
+  }
+  return FLUID_NONE;
+}
+
 static bool StacksMatch(ItemStack a, ItemStack b) {
   return a.id == b.id && a.fluidId == b.fluidId && a.fluidAmount == b.fluidAmount;
 }
@@ -651,6 +671,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   GuiScreen_Draw(&preview, NULL);
   Gui_DrawMachineMode(&preview, (int)r->mode);
   ItemId hoverRecipeItem = ITEM_NONE;
+  FluidId hoverRecipeFluid = FLUID_NONE;
   int hoverRecipeMode = 0;
   bool hoverRecipeAction = false;
   if (!game->guiSearchActive) {
@@ -668,6 +689,11 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       GuiSlot *gs = &preview.slots[i];
       if (!CheckCollisionPointRec(mouse, gs->rect))
         continue;
+      FluidId fid = SlotFluid(gs);
+      if (fid != FLUID_NONE) {
+        hoverRecipeFluid = fid;
+        break;
+      }
       ItemStack st = Gui_GetSlotStack(gs);
       if (st.count > 0 && st.id != ITEM_NONE) {
         hoverRecipeItem = st.id;
@@ -676,7 +702,9 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
   }
   GuiScreen_Free(&preview);
-  if (hoverRecipeItem != ITEM_NONE) {
+  if (hoverRecipeFluid != FLUID_NONE) {
+    RecipeView_OpenFluid(game, hoverRecipeFluid, hoverRecipeMode);
+  } else if (hoverRecipeItem != ITEM_NONE) {
     RecipeView_Open(game, hoverRecipeItem, hoverRecipeMode);
     ItemHistory_Push(&game->world, hoverRecipeItem);
   }
@@ -731,6 +759,15 @@ void UiInventory_Update(GameState *game) {
     sl = Gui_HitTest(&right, m, &hovered);
     slScreen = &right;
   }
+  if (game->recipeOpen) {
+    GuiLayout l = Gui_MakeLayout(game->w, game->h);
+    Rectangle panel = {(float)l.panelX, (float)l.panelY, (float)l.panelW,
+                       (float)l.panelH};
+    if (CheckCollisionPointRec(m, panel)) {
+      sl = NULL;
+      hovered = -1;
+    }
+  }
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && hasRight) {
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
@@ -774,7 +811,10 @@ void UiInventory_Update(GameState *game) {
     ItemId rid = ITEM_NONE;
     if (game->recipeOpen && game->recipeItem != ITEM_NONE) rid = game->recipeItem;
     if (sl != NULL) {
-      if (sl->flags & GUI_SLOT_FLAG_HISTORY) {
+      FluidId sfid = SlotFluid(sl);
+      if (sfid != FLUID_NONE) {
+        RecipeView_OpenFluid(game, sfid, mode);
+      } else if (sl->flags & GUI_SLOT_FLAG_HISTORY) {
         ItemStack st = Gui_GetSlotStack(sl);
         if (st.count > 0) rid = st.id;
       } else if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
@@ -859,6 +899,18 @@ void UiInventory_Update(GameState *game) {
     }
   }
 
+  bool fluidFill = sl != NULL && (sl->flags & GUI_SLOT_FLAG_FLUID_LIST) &&
+                   leftPressed && !ItemStack_IsEmpty(&game->cursorStack) &&
+                   Item_Get(game->cursorStack.id)->fluidCapacity > 0;
+  if (sl != NULL && !fluidFill &&
+      (sl->flags & (GUI_SLOT_FLAG_FLUID_LIST | GUI_SLOT_FLAG_FLUID_TANK)) &&
+      (leftPressed || rightPressed)) {
+    FluidId fid = SlotFluid(sl);
+    if (fid != FLUID_NONE) {
+      RecipeView_OpenFluid(game, fid, rightPressed ? 1 : 0);
+      sl = NULL;
+    }
+  }
   if (sl != NULL) {
     if ((sl->flags & GUI_SLOT_FLAG_FLUID_LIST) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !ItemStack_IsEmpty(&game->cursorStack)) {
       Item *cit = Item_Get(game->cursorStack.id);
