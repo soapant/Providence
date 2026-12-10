@@ -581,6 +581,7 @@ void Recipes_Init(void) {
   Machines_Init();
   Recipes_LoadFile("assets/recipes.json");
   Recipes_LoadFileAppend("assets/gen_recipes.json");
+  Recipes_LoadFileAppend("assets/gen_ore_processing.json");
 }
 
 void Recipes_Shutdown(void) {

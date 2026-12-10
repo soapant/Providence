@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+import csv
+
+
+def load_rows(path):
+    with open(path, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def get(row, key, default=""):
+    value = row.get(key)
+    if value is None:
+        return default
+    return value.strip()
+
+
+def optional(value):
+    value = (value or "").strip()
+    if value.lower() in ("", "none", "n/a", "-"):
+        return ""
+    return value
+
+
+def split_list(value):
+    return [part.strip() for part in (value or "").split(";") if part.strip()]
+
+
+def parse_weighted(value, sep=":"):
+    out = []
+    for part in split_list(value):
+        if sep in part:
+            name, _, num = part.rpartition(sep)
+            try:
+                out.append((name.strip(), float(num)))
+            except ValueError:
+                continue
+        else:
+            out.append((part, 0.0))
+    return out

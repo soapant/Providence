@@ -1,0 +1,982 @@
+{
+  "recipes": [
+    {
+      "id": "gen:macerator:aluminum:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Aluminum Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 800
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Aluminum",
+          "count": 1
+        },
+        {
+          "item": "Gallium Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:antimony:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Antimony Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Antimony",
+          "count": 1
+        },
+        {
+          "item": "Bismuth Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:beryllium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Beryllium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 800
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Beryllium",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:bismuth:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Bismuth Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Bismuth",
+          "count": 1
+        },
+        {
+          "item": "Lead Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:carbon:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Carbon Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Carbon",
+          "count": 1
+        },
+        {
+          "item": "Germanium Dust",
+          "count": 1,
+          "chance": 4
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:chromium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Chromium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Chromium",
+          "count": 1
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:cobalt:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Cobalt Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Cobalt",
+          "count": 1
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:copper:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Copper Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Copper",
+          "count": 1
+        },
+        {
+          "item": "Selenium Dust",
+          "count": 1,
+          "chance": 9
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:gold:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Gold Ore",
+          "count": 1
+        },
+        {
+          "fluid": "mercury",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Gold",
+          "count": 1
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:iridium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Iridium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Iridium",
+          "count": 1
+        },
+        {
+          "item": "Rhodium Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:lead:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Lead Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Lead",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:lithium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Lithium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 800
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Lithium",
+          "count": 1
+        },
+        {
+          "item": "Beryllium Dust",
+          "count": 1,
+          "chance": 7
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:molybdenum:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Molybdenum Ore",
+          "count": 1
+        },
+        {
+          "fluid": "lubricant",
+          "amount": 1200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Molybdenum",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Dust",
+          "count": 1,
+          "chance": 5
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:nickel:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Nickel Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Nickel",
+          "count": 1
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 11
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:niobium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Niobium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Niobium",
+          "count": 1
+        },
+        {
+          "item": "Zirconium Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:osmium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Osmium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Osmium",
+          "count": 1
+        },
+        {
+          "item": "Ruthenium Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:palladium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Palladium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Palladium",
+          "count": 1
+        },
+        {
+          "item": "Platinum Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:platinum:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Platinum Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Platinum",
+          "count": 1
+        },
+        {
+          "item": "Palladium Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:silver:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Silver Ore",
+          "count": 1
+        },
+        {
+          "fluid": "mercury",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Silver",
+          "count": 1
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:tantalum:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Tantalum Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Tantalum",
+          "count": 1
+        },
+        {
+          "item": "Niobium Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:thorium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Thorium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Thorium",
+          "count": 1
+        },
+        {
+          "item": "Lanthanum Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:tin:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Tin Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Tin",
+          "count": 1
+        },
+        {
+          "item": "Antimony Dust",
+          "count": 1,
+          "chance": 11
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:titanium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Titanium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "lubricant",
+          "amount": 800
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Titanium",
+          "count": 1
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 9
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:tungsten:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Tungsten Ore",
+          "count": 1
+        },
+        {
+          "fluid": "lubricant",
+          "amount": 1400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Tungsten",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:uranium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Uranium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Uranium",
+          "count": 1
+        },
+        {
+          "item": "Thorium Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:vanadium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Vanadium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Vanadium",
+          "count": 1
+        },
+        {
+          "item": "Titanium Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:zinc:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Zinc Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Zinc",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:zirconium:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Zirconium Ore",
+          "count": 1
+        },
+        {
+          "fluid": "acid",
+          "amount": 1200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Zirconium",
+          "count": 1
+        },
+        {
+          "item": "Hafnium Dust",
+          "count": 1,
+          "chance": 11
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:iron:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Iron Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Iron",
+          "count": 1
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:coal:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Coal Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Coal",
+          "count": 1
+        },
+        {
+          "item": "Germanium Dust",
+          "count": 1,
+          "chance": 5
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:diamond:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Diamond Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Diamond",
+          "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1,
+          "chance": 15
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:lapis:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Lapis Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Lapis",
+          "count": 1
+        },
+        {
+          "item": "Sodium Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:emerald:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Emerald Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Emerald",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 9
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:amethyst:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Amethyst Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Amethyst",
+          "count": 1
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:quartz:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Quartz Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Quartz",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 7
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:redstone:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Redstone Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Redstone",
+          "count": 1
+        },
+        {
+          "item": "Mercury Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:manganese:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Manganese Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Manganese",
+          "count": 1
+        },
+        {
+          "item": "Cobalt Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ]
+    },
+    {
+      "id": "gen:macerator:mercury:ore_processing",
+      "machine": "macerator",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Mercury Ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Mercury",
+          "count": 1
+        },
+        {
+          "item": "Sulfur Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ]
+    }
+  ]
+}
