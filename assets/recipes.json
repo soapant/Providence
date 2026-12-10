@@ -499,6 +499,114 @@
           "count": 1
         }
       ]
+    },
+    {
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "slurry",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        },
+        {
+          "item": "Slag Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "acid_plant",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 1000
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 500
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "electrolyzer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "oxygen",
+          "amount": 500
+        },
+        {
+          "fluid": "hydrogen",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "neutralizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        },
+        {
+          "item": "Slag Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "EV"
+      }
     }
   ]
 }
