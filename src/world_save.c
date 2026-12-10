@@ -6,6 +6,7 @@ static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_SECTION_BLOCK_ENERGY 2
 #define SAVE_SECTION_TECH 3
+#define SAVE_SECTION_ITEM_HISTORY 4
 
 typedef struct SaveSectionDef {
   uint32_t type;
@@ -165,6 +166,51 @@ static bool SaveReadTech(World *world, const unsigned char *data, uint32_t len,
     return false;
   if (tier < VOLT_COUNT)
     world->techTier = (uint8_t)tier;
+  return true;
+}
+
+static bool SaveWriteItemHistory(World *world, uint32_t *type, uint32_t *len,
+                                 unsigned char **data, void *ud) {
+  (void)ud;
+  *type = SAVE_SECTION_ITEM_HISTORY;
+  *len = 0;
+  *data = NULL;
+  int count = world->itemHistoryCount;
+  if (count <= 0)
+    return true;
+  if (count > ITEM_HISTORY_SLOTS)
+    count = ITEM_HISTORY_SLOTS;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, (uint32_t)count);
+  for (int i = 0; i < count; i++)
+    SaveBuf_U32(&b, (uint32_t)world->itemHistory[i]);
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+static bool SaveReadItemHistory(World *world, const unsigned char *data,
+                                uint32_t len, void *ud) {
+  (void)ud;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint32_t count = 0;
+  if (!SaveCursor_U32(&c, &count))
+    return false;
+  if (count > ITEM_HISTORY_SLOTS)
+    count = ITEM_HISTORY_SLOTS;
+  world->itemHistoryCount = 0;
+  for (uint32_t i = 0; i < count; i++) {
+    uint32_t id = 0;
+    if (!SaveCursor_U32(&c, &id))
+      return false;
+    world->itemHistory[i] = (ItemId)id;
+    world->itemHistoryCount = (int)i + 1;
+  }
   return true;
 }
 
@@ -403,6 +449,7 @@ void World_InitSaveSections(void) {
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_FLUIDS, SaveWriteBlockFluids, SaveReadBlockFluids, NULL);
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_ENERGY, SaveWriteBlockEnergy, SaveReadBlockEnergy, NULL);
   World_RegisterSaveSection(SAVE_SECTION_TECH, SaveWriteTech, SaveReadTech, NULL);
+  World_RegisterSaveSection(SAVE_SECTION_ITEM_HISTORY, SaveWriteItemHistory, SaveReadItemHistory, NULL);
 }
 
 bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write, WorldSaveSectionReadFn read, void *ud) {

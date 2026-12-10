@@ -174,6 +174,8 @@ typedef struct MultiblockCacheEntry {
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
 
+#define ITEM_HISTORY_SLOTS 18
+
 typedef struct World {
   Chunk **table;
   int capacity;
@@ -205,6 +207,8 @@ typedef struct World {
   int tickSetCap;
   bool schedulingEnabled;
   uint8_t techTier;
+  ItemId itemHistory[ITEM_HISTORY_SLOTS];
+  int itemHistoryCount;
   void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count,
                  void *ctx);
   void *dropCtx;

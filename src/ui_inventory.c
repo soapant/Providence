@@ -210,11 +210,46 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
   cachedItemValid = true;
 }
 
+#define ITEM_HISTORY_ROWS (ITEM_HISTORY_SLOTS / ITEM_LIST_COLS)
+
+static ItemStack itemHistoryStacks[ITEM_HISTORY_SLOTS];
+
+static int ItemListHistoryY(int panelY) {
+  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
+  int gridY = GUI_SLOT_PAD + 28;
+  return panelY + gridY + ITEM_LIST_ROWS * step + GUI_SLOT_PAD + 12;
+}
+
+static void ItemHistory_Push(GameState *game, ItemId id) {
+  World *w = &game->world;
+  int count = w->itemHistoryCount;
+  if (count > ITEM_HISTORY_SLOTS)
+    count = ITEM_HISTORY_SLOTS;
+  int existing = -1;
+  for (int i = 0; i < count; i++)
+    if (w->itemHistory[i] == id) {
+      existing = i;
+      break;
+    }
+  int moveCount = existing >= 0 ? existing : count;
+  if (moveCount > ITEM_HISTORY_SLOTS - 1)
+    moveCount = ITEM_HISTORY_SLOTS - 1;
+  if (moveCount > 0)
+    memmove(&w->itemHistory[1], &w->itemHistory[0],
+            (size_t)moveCount * sizeof(ItemId));
+  w->itemHistory[0] = id;
+  if (existing < 0 && w->itemHistoryCount < ITEM_HISTORY_SLOTS)
+    w->itemHistoryCount++;
+}
+
 static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
   int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
   int x = game->w - width, y = 0, gridY = pad + 28;
-  int height = gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad + 42 + pad + 16;
+  int step = slotSize + pad;
+  int historyY = ItemListHistoryY(y);
+  int searchY = historyY + ITEM_HISTORY_ROWS * step + pad;
+  int height = searchY + 22 + pad + 16 - y;
   GuiScreen_Init(screen, x, y, width, height, "Items");
   screen->itemListScroll = game->gui.itemListScroll;
   strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
@@ -223,9 +258,8 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   screen->searchSelectAll = game->guiSearchActive && game->guiSearchSelectAll;
   screen->showSearch = true;
   screen->searchRect =
-      (Rectangle){(float)(x + pad),
-                  (float)(y + gridY + ITEM_LIST_ROWS * (slotSize + pad) + pad),
-                  (float)(width - 2 * pad), 22.0f};
+      (Rectangle){(float)(x + pad), (float)searchY, (float)(width - 2 * pad),
+                  22.0f};
   RebuildItemListCache(game->guiSearch, World_GetTechTier(&game->world));
   screen->itemList = cachedItemList;
   screen->itemListKind = cachedItemKind;
@@ -253,6 +287,21 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
                             (float)(y + gridY + r * (slotSize + pad)),
                             (float)slotSize, (float)slotSize},
                 st, flags, idx);
+  }
+  for (int i = 0; i < ITEM_HISTORY_SLOTS; i++) {
+    itemHistoryStacks[i] = (ItemStack){0};
+    if (i < game->world.itemHistoryCount &&
+        game->world.itemHistory[i] != ITEM_NONE)
+      itemHistoryStacks[i] = (ItemStack){game->world.itemHistory[i], 1, 0, 0};
+    int r = i / ITEM_LIST_COLS, c = i % ITEM_LIST_COLS;
+    Gui_AddSlot(screen,
+                (Rectangle){(float)(x + pad + c * step),
+                            (float)(historyY + r * step), (float)slotSize,
+                            (float)slotSize},
+                itemHistoryStacks[i].count > 0 ? &itemHistoryStacks[i] : NULL,
+                GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_HISTORY |
+                    GUI_SLOT_FLAG_NO_QUICK,
+                i);
   }
 }
 
@@ -450,14 +499,21 @@ void UiInventory_Update(GameState *game) {
     ItemId rid = ITEM_NONE;
     if (game->recipeOpen && game->recipeItem != ITEM_NONE) rid = game->recipeItem;
     if (sl != NULL) {
-      if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
+      if (sl->flags & GUI_SLOT_FLAG_HISTORY) {
+        ItemStack st = Gui_GetSlotStack(sl);
+        if (st.count > 0) rid = st.id;
+      } else if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
         if (slScreen->itemList != NULL && sl->index >= 0 && sl->index < slScreen->itemListCount) rid = slScreen->itemList[sl->index].id;
       } else {
         ItemStack st = Gui_GetSlotStack(sl);
         if (st.count > 0) rid = st.id;
       }
     }
-    if (rid != ITEM_NONE) RecipeView_Open(game, rid, mode);
+    if (rid != ITEM_NONE) {
+      RecipeView_Open(game, rid, mode);
+      if (game->recipeOpen)
+        ItemHistory_Push(game, rid);
+    }
   }
 
   if (sl != NULL && !game->guiSearchActive) {
@@ -721,6 +777,9 @@ void UiInventory_Draw(GameState *game) {
     Color rc = CheckCollisionPointRec(GetMousePosition(), rightArrow) ? YELLOW : WHITE;
     DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x+4, leftArrow.y - 8}, Ui_Scale(34), 0, maxPage>0?lc:GRAY);
     DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x+4, rightArrow.y - 8}, Ui_Scale(34), 0, maxPage>0?rc:GRAY);
+    int sepY = ItemListHistoryY(right.panelY) - 9;
+    DrawRectangle(right.panelX + 8, sepY, right.panelW - 16, 2,
+                  (Color){160, 160, 160, 220});
     const char *pt = TextFormat("%d/%d", page+1, maxPage+1);
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(18), 0);
     DrawTextEx(Ui_Font(), pt, (Vector2){right.panelX + (right.panelW-ts.x)/2 - 6, right.panelY}, Ui_Scale(26), 0, WHITE);

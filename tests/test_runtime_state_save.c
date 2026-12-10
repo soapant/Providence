@@ -52,6 +52,10 @@ int main(void) {
   assert(World_BlockStateEnsureFluids(&w, bx, by, bz, 1));
   assert(World_BlockStateSetFluid(&w, bx, by, bz, 0, Fluid_FromName("water"), 321, 1000));
 
+  w.itemHistory[0] = Item_FromName("Stick");
+  w.itemHistory[1] = Item_FromName("Glass");
+  w.itemHistoryCount = 2;
+
   bool ok = World_Save(&w, (Vector3){1,2,3}, 0.1f, 0.2f, "test_runtime_state.save",
                        mainInv, 36, craftInv, 9, &cursor, 0);
   assert(ok);
@@ -66,6 +70,10 @@ int main(void) {
   ItemStack cur2 = {0}; int hs=0; Vector3 pos; float yaw,pitch;
   ok = World_Load(&w, &pos, &yaw, &pitch, "test_runtime_state.save", m2,36,c2,9,&cur2,&hs);
   assert(ok);
+
+  assert(w.itemHistoryCount == 2);
+  assert(w.itemHistory[0] == Item_FromName("Stick"));
+  assert(w.itemHistory[1] == Item_FromName("Glass"));
 
   BlockState *st2 = World_GetBlockState(&w, bx, by, bz);
   assert(st2);

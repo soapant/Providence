@@ -31,13 +31,14 @@ Color Ui_Tint(bool highlighted);
 #define GUI_SLOT_FLAG_ITEM_LIST (1u << 4)
 #define GUI_SLOT_FLAG_FLUID_LIST (1u << 5)
 #define GUI_SLOT_FLAG_FLUID_TANK (1u << 6)
+#define GUI_SLOT_FLAG_HISTORY (1u << 7)
 
 #define GUI_MOUSE_LEFT 0
 #define GUI_MOUSE_RIGHT 1
 #define GUI_MOUSE_MIDDLE 2
 
 #define ITEM_LIST_COLS 9
-#define ITEM_LIST_ROWS 15
+#define ITEM_LIST_ROWS 12
 #define ITEM_LIST_ENTRY_ITEM 0
 #define ITEM_LIST_ENTRY_FLUID 1
 
