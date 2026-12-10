@@ -1,0 +1,44 @@
+#include "test_stubs.h"
+#include "fluids.h"
+#include <string.h>
+
+#define TEST_MAX_ITEMS 64
+
+static Item testItems[TEST_MAX_ITEMS];
+static int testItemCount = 0;
+
+void Test_ResetItems(void) {
+  memset(testItems, 0, sizeof(testItems));
+  testItemCount = 1;
+}
+
+ItemId Test_AddItem(const char *name) {
+  ItemId id = (ItemId)testItemCount++;
+  testItems[id].name = name;
+  testItems[id].maxStack = 64;
+  return id;
+}
+
+ItemId Item_FromName(const char *name) {
+  for (int i = 1; i < testItemCount; i++)
+    if (testItems[i].name != NULL && strcmp(testItems[i].name, name) == 0)
+      return (ItemId)i;
+  return ITEM_NONE;
+}
+
+Item *Item_Get(ItemId id) {
+  return &testItems[id < (ItemId)testItemCount ? id : 0];
+}
+
+bool Item_HasTag(ItemId id, const char *tag) {
+  (void)id;
+  (void)tag;
+  return false;
+}
+
+ItemId Item_Count(void) { return (ItemId)testItemCount; }
+
+FluidId Fluid_FromName(const char *name) {
+  (void)name;
+  return FLUID_NONE;
+}

@@ -793,6 +793,56 @@ void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos, float rot)
   }
 }
 
+bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity) {
+  if (slot == NULL)
+    return false;
+  FluidStack fs = {0, 0};
+  uint32_t cap = slot->fluidCapacity;
+  if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
+    ItemStack st = Gui_GetSlotStack(slot);
+    if (st.count <= 0) {
+      if (out) *out = fs;
+      if (capacity) *capacity = cap;
+      return false;
+    }
+    fs.id = (FluidId)st.id;
+    fs.amount = st.count;
+  } else if (slot->flags & GUI_SLOT_FLAG_FLUID_TANK) {
+    if (slot->world) {
+      FluidCapability fc = {slot->world, slot->wx, slot->wy, slot->wz, 0};
+      FluidCap_Get(&fc, slot->fluidTank, &fs, &cap);
+    } else if (slot->ghost.fluidAmount > 0) {
+      fs.id = slot->ghost.fluidId;
+      fs.amount = slot->ghost.fluidAmount;
+    }
+    if (cap == 0)
+      cap = slot->fluidCapacity;
+  } else {
+    return false;
+  }
+  if (out) *out = fs;
+  if (capacity) *capacity = cap;
+  return fs.id != FLUID_NONE && fs.amount > 0;
+}
+
+static void DrawFluidTexture(Fluid *fl, Rectangle dst) {
+  if (fl == NULL || !fl->hasTexture)
+    return;
+  int frameH = 16;
+  int frames = fl->texture.height / frameH;
+  if (frames <= 0)
+    frames = 1;
+  int frame = 0;
+  if (frames > 1) {
+    int cycle = frames * 2 - 2;
+    int t = ((int)(GetTime() * 8.0)) % cycle;
+    frame = t < frames ? t : cycle - t;
+  }
+  Rectangle src = {0, (float)(frame * frameH), (float)fl->texture.width,
+                   (float)frameH};
+  DrawTexturePro(fl->texture, src, dst, (Vector2){0, 0}, 0, WHITE);
+}
+
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   Rectangle panel = {(float)screen->panelX,(float)screen->panelY,(float)screen->panelW,(float)screen->panelH};
   bool rightItemList = (screen->title[0] && strcmp(screen->title, "Items") == 0);
@@ -838,10 +888,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       ghostDraw = true;
     }
     if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
-      FluidStack fs = {0,0}; uint32_t cap = s->fluidCapacity;
-      if (s->world) { FluidCapability fc={s->world,s->wx,s->wy,s->wz,0}; FluidCap_Get(&fc, s->fluidTank, &fs, &cap); }
-      else if (s->ghost.fluidAmount > 0) { fs.id = s->ghost.fluidId; fs.amount = s->ghost.fluidAmount; }
-      if (cap == 0) cap = s->fluidCapacity;
+      FluidStack fs = {0, 0};
+      uint32_t cap = 0;
+      GuiSlot_Fluid(s, &fs, &cap);
       if (fs.amount > 0 && cap > 0) {
         Fluid *fl = Fluid_Get(fs.id);
         float fill = (float)fs.amount / (float)cap;
@@ -853,12 +902,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         if (fillH > innerH)
           fillH = innerH;
         if (fl && fl->hasTexture) {
-          int frameH = 16, frames = fl->texture.height / frameH; if (frames <= 0) frames = 1;
-          int frame = 0;
-          if (frames > 1) { int cycle = frames*2-2; int t=((int)(GetTime()*8.0))%cycle; frame = t<frames?t:cycle-t; }
-          Rectangle src = {0,(float)(frame*frameH),(float)fl->texture.width,(float)frameH};
           Rectangle dst = {(float)x+4,(float)(y+4+innerH-fillH),(float)(w-8),(float)fillH};
-          DrawTexturePro(fl->texture, src, dst, (Vector2){0,0}, 0, WHITE);
+          DrawFluidTexture(fl, dst);
         } else {
           DrawRectangle(x+4, y+4+innerH-fillH, w-8, fillH, (Color){60,120,200,220});
         }
@@ -867,20 +912,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     } else if (draw != NULL && draw->count > 0) {
       if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
         Fluid *fl = Fluid_Get((FluidId)draw->id);
-        if (fl && fl->hasTexture) {
-          int frameH = 16;
-          int frames = fl->texture.height / frameH;
-          if (frames <= 0) frames = 1;
-          int frame = 0;
-          if (frames > 1) {
-            int cycle = frames * 2 - 2;
-            int t = ((int)(GetTime() * 8.0)) % cycle;
-            frame = t < frames ? t : cycle - t;
-          }
-          Rectangle src = {0, (float)(frame * frameH), (float)fl->texture.width, (float)frameH};
-          Rectangle dst = {(float)x + 4, (float)y + 4, (float)(w - 8), (float)(h - 8)};
-          DrawTexturePro(fl->texture, src, dst, (Vector2){0, 0}, 0, WHITE);
-        }
+        DrawFluidTexture(fl, (Rectangle){(float)x + 4, (float)y + 4,
+                                         (float)(w - 8), (float)(h - 8)});
       } else {
         DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8));
         if (ghostDraw)
@@ -927,10 +960,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       hotSlot != NULL ? Gui_GetSlotStack(hotSlot) : (ItemStack){0};
 
   if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
-    FluidStack fs={0,0}; uint32_t cap=hotSlot->fluidCapacity;
-    if (hotSlot->world) { FluidCapability fc={hotSlot->world,hotSlot->wx,hotSlot->wy,hotSlot->wz,0}; FluidCap_Get(&fc, hotSlot->fluidTank, &fs, &cap); }
-    else if (hotSlot->ghost.fluidAmount > 0) { fs.id = hotSlot->ghost.fluidId; fs.amount = hotSlot->ghost.fluidAmount; }
-    if (cap==0) cap=hotSlot->fluidCapacity;
+    FluidStack fs={0,0}; uint32_t cap=0;
+    GuiSlot_Fluid(hotSlot, &fs, &cap);
     const char *name = "Empty";
     char amtBuf[64];
     if (fs.id != FLUID_NONE && fs.amount > 0) {

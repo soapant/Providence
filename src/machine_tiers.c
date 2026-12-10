@@ -171,3 +171,47 @@ int MachineTiers_Register(const MachineTierDef *def) {
     registered += MachineTierRegisterOne(def, def->tiers[i]);
   return registered;
 }
+
+static void SimpleMachineTick(MachineContext *ctx) {
+  uint32_t time = ctx->def != NULL && ctx->def->defaultTime > 0
+                      ? ctx->def->defaultTime
+                      : 20;
+  Machine_ProcessRecipe(ctx, -1, NULL, time);
+}
+
+int Machine_RegisterSimple(const SimpleMachineDef *d) {
+  if (d == NULL || d->baseName == NULL)
+    return 0;
+  static const char *done[128];
+  static int doneCount = 0;
+  for (int i = 0; i < doneCount; i++)
+    if (strcmp(done[i], d->baseName) == 0)
+      return 0;
+  if (doneCount < (int)(sizeof(done) / sizeof(done[0])))
+    done[doneCount++] = d->baseName;
+
+  VoltageTier tiers[VOLT_COUNT];
+  int tierCount = 0;
+  for (int t = (int)d->minTier; t < VOLT_COUNT; t++)
+    tiers[tierCount++] = (VoltageTier)t;
+
+  MachineTierDef def = {0};
+  def.baseName = d->baseName;
+  def.overlayTex = d->overlayTex;
+  def.tiers = tiers;
+  def.tierCount = tierCount;
+  def.machine.kind = MACHINE_KIND_EU_CONSUMER;
+  def.machine.inputSlots = d->inputSlots;
+  def.machine.outputSlots = d->outputSlots;
+  def.machine.slotCount = d->slotCount;
+  def.machine.slots = d->slots;
+  def.machine.fluidTankCount = d->fluidTankCount;
+  for (int i = 0; i < d->fluidTankCount && i < BLOCK_FLUID_TANKS_MAX; i++)
+    def.machine.fluidTanks[i] = d->fluidTanks[i];
+  def.machine.energyStorageCount = 1;
+  def.machine.energyStorages[0].input = true;
+  def.machine.recipeId = d->recipeId;
+  def.machine.defaultTime = d->defaultTime;
+  def.machine.tickFn = d->tickFn != NULL ? d->tickFn : SimpleMachineTick;
+  return MachineTiers_Register(&def);
+}

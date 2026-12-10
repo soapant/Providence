@@ -141,6 +141,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
                                const struct MachineDef *m,
                                ItemStack *previewSlots, bool bound);
 void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y, int z);
+bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity);
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
                         int tank, uint32_t capacity);
 int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,

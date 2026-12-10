@@ -176,6 +176,7 @@ def blend(form_px, fw, fh, ingot_px, iw, ih, flip):
 def main():
     root = project_root()
     ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true")
     ap.add_argument("--flip", action="store_true",
                     help="Draw the form over the ingot instead of the ingot over the form")
     ap.add_argument("--ingot-dir", default=os.path.join(root, "assets", "item", "providence"))

@@ -231,37 +231,29 @@ static bool gen_textures(bool force) {
   if (force) nob_cmd_append(&cmd, "--force");
   if (!nob_cmd_run(&cmd)) return false;
   cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_dusts_json.py");
-  if (!nob_cmd_run(&cmd)) return false;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_providence_textures.py");
-  if (!nob_cmd_run(&cmd)) return false;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_voltage_json.py");
-  if (force) nob_cmd_append(&cmd, "--force");
-  if (!nob_cmd_run(&cmd)) return false;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_recipes.py");
-  if (!nob_cmd_run(&cmd)) return 1;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_ore_processing.py");
-  if (!nob_cmd_run(&cmd)) return 1;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_washer_recipes.py");
-  if (!nob_cmd_run(&cmd)) return 1;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_roast_recipes.py");
-  if (!nob_cmd_run(&cmd)) return 1;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_metal_recipes.py");
-  if (!nob_cmd_run(&cmd)) return 1;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_solution_recipes.py");
-  if (!nob_cmd_run(&cmd)) return false;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_fluids_json.py");
-  if (force) nob_cmd_append(&cmd, "--force");
-  if (!nob_cmd_run(&cmd)) return false;
+  static const char *gen_skip[] = {"apply_colors.py", "common.py",
+                                   "material_csv.py", "ore_recipes.py",
+                                   "gen_ores_json.py"};
+  Nob_File_Paths gen_tools = {0};
+  if (!nob_read_entire_dir("tools", &gen_tools))
+    return false;
+  for (size_t gi = 0; gi < gen_tools.count; gi++) {
+    const char *gname = gen_tools.items[gi];
+    if (!nob_sv_ends_with_cstr(nob_sv_from_cstr(gname), ".py"))
+      continue;
+    bool skip = false;
+    for (size_t k = 0; k < NOB_ARRAY_LEN(gen_skip); k++)
+      if (strcmp(gname, gen_skip[k]) == 0)
+        skip = true;
+    if (skip)
+      continue;
+    cmd.count = 0;
+    nob_cmd_append(&cmd, "python3", nob_temp_sprintf("tools/%s", gname));
+    if (force)
+      nob_cmd_append(&cmd, "--force");
+    if (!nob_cmd_run(&cmd))
+      return false;
+  }
   return true;
 }
 
@@ -460,8 +452,12 @@ int main(int argc, char **argv) {
       nob_cmd_append(&cmd, "-pthread");
 #endif
       nob_cmd_append(&cmd, "-o", bin, src);
-      bool link_game = strstr(src, "test_recipes") == NULL ||
-                       strstr(src, "test_recipe_validation") != NULL;
+      static const char *subset_tests[] = {"test_recipes.c",
+                                           "test_recipes_shaped.c"};
+      bool link_game = true;
+      for (size_t st = 0; st < NOB_ARRAY_LEN(subset_tests); st++)
+        if (strstr(src, subset_tests[st]) != NULL)
+          link_game = false;
       if (link_game) {
         for (size_t j = 0; j < objs.count; j++) {
           const char *o = objs.items[j];
@@ -473,6 +469,7 @@ int main(int argc, char **argv) {
         nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "src/energy_tier.c",
                        "src/csv.c", "src/stb_ds_impl.c");
         nob_cmd_append(&cmd, "tests/stubs/world_blockstate_edit_stub.c");
+        nob_cmd_append(&cmd, "tests/stubs/item_registry_stub.c");
       }
 #ifdef _WIN32
       nob_cmd_append(&cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");

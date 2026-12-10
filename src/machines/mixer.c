@@ -14,41 +14,30 @@
 #define MIXER_RECIPE_ID "mixer"
 #define MIXER_TANK_CAPACITY 4000u
 
-static void MixerTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 20);
-}
-
-static void MixerInit(void) {
-  static MachineSlot slots[2] = {
+static MachineSlot slots[2] = {
       [MIXER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [MIXER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-  };
-  VoltageTier tiers[VOLT_COUNT];
-  int tierCount = 0;
-  for (int t = VOLT_LV; t < VOLT_COUNT; t++)
-    tiers[tierCount++] = (VoltageTier)t;
+};
 
-  MachineTierDef def = {0};
-  def.baseName = "Mixer";
-  def.overlayTex = "assets/block/machines/kinetic_mixer_overlay.png";
-  def.tiers = tiers;
-  def.tierCount = tierCount;
-  def.machine.kind = MACHINE_KIND_EU_CONSUMER;
-  def.machine.inputSlots = 1;
-  def.machine.outputSlots = 1;
-  def.machine.slotCount = 2;
-  def.machine.slots = slots;
-  def.machine.fluidTankCount = 4;
-  for (int i = MIXER_TANK_IN_A; i <= MIXER_TANK_IN_C; i++) {
-    def.machine.fluidTanks[i].capacity = MIXER_TANK_CAPACITY;
-    def.machine.fluidTanks[i].input = true;
-  }
-  def.machine.fluidTanks[MIXER_TANK_OUT].capacity = MIXER_TANK_CAPACITY;
-  def.machine.fluidTanks[MIXER_TANK_OUT].output = true;
-  def.machine.energyStorageCount = 1;
-  def.machine.energyStorages[0].input = true;
-  def.machine.recipeId = MIXER_RECIPE_ID;
-  def.machine.tickFn = MixerTick;
-  MachineTiers_Register(&def);
+static void MixerInit(void) {
+  static SimpleMachineDef def = {
+      .baseName = "Mixer",
+      .overlayTex = "assets/block/machines/kinetic_mixer_overlay.png",
+      .recipeId = MIXER_RECIPE_ID,
+      .minTier = VOLT_LV,
+      .slots = slots,
+      .slotCount = 2,
+      .inputSlots = 1,
+      .outputSlots = 1,
+      .fluidTankCount = 4,
+      .fluidTanks = {
+          [0] = {.capacity = MIXER_TANK_CAPACITY, .input = true},
+          [1] = {.capacity = MIXER_TANK_CAPACITY, .input = true},
+          [2] = {.capacity = MIXER_TANK_CAPACITY, .input = true},
+          [3] = {.capacity = MIXER_TANK_CAPACITY, .output = true},
+      },
+      .defaultTime = 20,
+  };
+  Machine_RegisterSimple(&def);
 }
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, MixerInit);

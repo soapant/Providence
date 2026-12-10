@@ -1,0 +1,11 @@
+machine,offset
+ore_mill,0
+ore_washer,1
+filter_press,1
+roaster,1
+reduction_furnace,1
+purifier,2
+precipitation_tank,2
+crystallizer,2
+smelter,2
+casting_machine,2

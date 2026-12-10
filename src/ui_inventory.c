@@ -12,23 +12,8 @@
 static uint64_t ItemMaxStack(ItemId id) { return (uint64_t)Item_Get(id)->maxStack; }
 
 static FluidId SlotFluid(GuiSlot *sl) {
-  if (sl == NULL)
-    return FLUID_NONE;
-  if (sl->flags & GUI_SLOT_FLAG_FLUID_LIST) {
-    ItemStack st = Gui_GetSlotStack(sl);
-    return st.count > 0 ? (FluidId)st.id : FLUID_NONE;
-  }
-  if (sl->flags & GUI_SLOT_FLAG_FLUID_TANK) {
-    if (sl->world != NULL) {
-      FluidStack fs = {0, 0};
-      uint32_t cap = 0;
-      FluidCapability fc = {sl->world, sl->wx, sl->wy, sl->wz, 0};
-      FluidCap_Get(&fc, sl->fluidTank, &fs, &cap);
-      return fs.id;
-    }
-    return sl->ghost.fluidId;
-  }
-  return FLUID_NONE;
+  FluidStack fs = {0, 0};
+  return GuiSlot_Fluid(sl, &fs, NULL) ? fs.id : FLUID_NONE;
 }
 
 static bool StacksMatch(ItemStack a, ItemStack b) {
@@ -418,6 +403,47 @@ static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   game->recipeIndex = 0;
 }
 
+static void RecipeView_Activate(GameState *game, ItemId id, int mode,
+                                bool pushHistory) {
+  const MachineDef *machine = NULL;
+  if (mode == 1) {
+    Item *it = Item_Get(id);
+    if (it != NULL && it->type == ITEM_TYPE_BLOCK && it->blockId != 0)
+      machine = Block_GetMachineDef((BlockId)it->blockId);
+  }
+  if (machine != NULL)
+    RecipeView_OpenMachine(game, machine);
+  else
+    RecipeView_Open(game, id, mode);
+  if (pushHistory && game->recipeOpen)
+    ItemHistory_Push(&game->world, id);
+}
+
+static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
+                                  ItemId *item, FluidId *fluid) {
+  if (sl == NULL)
+    return false;
+  FluidId fid = SlotFluid(sl);
+  if (fid != FLUID_NONE) {
+    *fluid = fid;
+    return true;
+  }
+  ItemId id = ITEM_NONE;
+  if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
+    if (slScreen != NULL && slScreen->itemList != NULL && sl->index >= 0 &&
+        sl->index < slScreen->itemListCount)
+      id = slScreen->itemList[sl->index].id;
+  } else {
+    ItemStack st = Gui_GetSlotStack(sl);
+    if (st.count > 0)
+      id = st.id;
+  }
+  if (id == ITEM_NONE)
+    return false;
+  *item = id;
+  return true;
+}
+
 static ItemId MachineDisplayItem(const char *machine) {
   if (machine == NULL)
     return ITEM_NONE;
@@ -689,25 +715,16 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       GuiSlot *gs = &preview.slots[i];
       if (!CheckCollisionPointRec(mouse, gs->rect))
         continue;
-      FluidId fid = SlotFluid(gs);
-      if (fid != FLUID_NONE) {
-        hoverRecipeFluid = fid;
+      if (RecipeView_SlotTarget(gs, &preview, &hoverRecipeItem,
+                                &hoverRecipeFluid))
         break;
-      }
-      ItemStack st = Gui_GetSlotStack(gs);
-      if (st.count > 0 && st.id != ITEM_NONE) {
-        hoverRecipeItem = st.id;
-        break;
-      }
     }
   }
   GuiScreen_Free(&preview);
-  if (hoverRecipeFluid != FLUID_NONE) {
+  if (hoverRecipeFluid != FLUID_NONE)
     RecipeView_OpenFluid(game, hoverRecipeFluid, hoverRecipeMode);
-  } else if (hoverRecipeItem != ITEM_NONE) {
-    RecipeView_Open(game, hoverRecipeItem, hoverRecipeMode);
-    ItemHistory_Push(&game->world, hoverRecipeItem);
-  }
+  else if (hoverRecipeItem != ITEM_NONE)
+    RecipeView_Activate(game, hoverRecipeItem, hoverRecipeMode, true);
   {
     VoltageTier machineTier = m != NULL ? (VoltageTier)m->voltageTier
                                         : (VoltageTier)r->minTier;
@@ -809,42 +826,14 @@ void UiInventory_Update(GameState *game) {
       (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U))) {
     int mode = IsKeyPressed(KEY_U) ? 1 : 0;
     ItemId rid = ITEM_NONE;
-    if (game->recipeOpen && game->recipeItem != ITEM_NONE) rid = game->recipeItem;
-    if (sl != NULL) {
-      FluidId sfid = SlotFluid(sl);
-      if (sfid != FLUID_NONE) {
-        RecipeView_OpenFluid(game, sfid, mode);
-      } else if (sl->flags & GUI_SLOT_FLAG_HISTORY) {
-        ItemStack st = Gui_GetSlotStack(sl);
-        if (st.count > 0) rid = st.id;
-      } else if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
-        if (slScreen->itemList != NULL && sl->index >= 0 && sl->index < slScreen->itemListCount) {
-          if (sl->flags & GUI_SLOT_FLAG_FLUID_LIST)
-            RecipeView_OpenFluid(game, (FluidId)slScreen->itemList[sl->index].id, mode);
-          else
-            rid = slScreen->itemList[sl->index].id;
-        }
-      } else {
-        ItemStack st = Gui_GetSlotStack(sl);
-        if (st.count > 0) rid = st.id;
-      }
-    }
-    if (rid != ITEM_NONE) {
-      const MachineDef *machine = NULL;
-      if (mode == 1) {
-        Item *it = Item_Get(rid);
-        if (it != NULL && it->type == ITEM_TYPE_BLOCK && it->blockId != 0)
-          machine = Block_GetMachineDef((BlockId)it->blockId);
-      }
-      if (machine != NULL) {
-        RecipeView_OpenMachine(game, machine);
-        if (game->recipeOpen)
-          ItemHistory_Push(&game->world, rid);
-      } else {
-        RecipeView_Open(game, rid, mode);
-        if (game->recipeOpen)
-          ItemHistory_Push(&game->world, rid);
-      }
+    FluidId rfid = FLUID_NONE;
+    if (game->recipeOpen && game->recipeItem != ITEM_NONE)
+      rid = game->recipeItem;
+    RecipeView_SlotTarget(sl, slScreen, &rid, &rfid);
+    if (rfid != FLUID_NONE) {
+      RecipeView_OpenFluid(game, rfid, mode);
+    } else if (rid != ITEM_NONE) {
+      RecipeView_Activate(game, rid, mode, true);
     }
   }
 

@@ -16,48 +16,32 @@
 #define TAR_RECIPE_ID "tar_processing_unit"
 #define TAR_TANK_CAPACITY 4000u
 
-static void TarProcessingTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 100);
-}
-
-static void TarProcessingInit(void) {
-  static bool registered = false;
-  if (registered)
-    return;
-  registered = true;
-
-  static MachineSlot slots[2] = {
+static MachineSlot slots[2] = {
       [TAR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [TAR_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-  };
-  VoltageTier tiers[VOLT_COUNT];
-  int tierCount = 0;
-  for (int t = VOLT_MV; t < VOLT_COUNT; t++)
-    tiers[tierCount++] = (VoltageTier)t;
+};
 
-  MachineTierDef def = {0};
-  def.baseName = "Tar Processing Unit";
-  def.overlayTex = "assets/block/machines/chemical_bath_overlay.png";
-  def.tiers = tiers;
-  def.tierCount = tierCount;
-  def.machine.kind = MACHINE_KIND_EU_CONSUMER;
-  def.machine.inputSlots = 1;
-  def.machine.outputSlots = 1;
-  def.machine.slotCount = 2;
-  def.machine.slots = slots;
-  def.machine.fluidTankCount = 6;
-  for (int i = TAR_TANK_IN_A; i <= TAR_TANK_IN_B; i++) {
-    def.machine.fluidTanks[i].capacity = TAR_TANK_CAPACITY;
-    def.machine.fluidTanks[i].input = true;
-  }
-  for (int i = TAR_TANK_OUT_A; i <= TAR_TANK_OUT_D; i++) {
-    def.machine.fluidTanks[i].capacity = TAR_TANK_CAPACITY;
-    def.machine.fluidTanks[i].output = true;
-  }
-  def.machine.energyStorageCount = 1;
-  def.machine.energyStorages[0].input = true;
-  def.machine.recipeId = TAR_RECIPE_ID;
-  def.machine.tickFn = TarProcessingTick;
-  MachineTiers_Register(&def);
+static void TarProcessingUnitInit(void) {
+  static SimpleMachineDef def = {
+      .baseName = "Tar Processing Unit",
+      .overlayTex = "assets/block/machines/chemical_bath_overlay.png",
+      .recipeId = TAR_RECIPE_ID,
+      .minTier = VOLT_MV,
+      .slots = slots,
+      .slotCount = 2,
+      .inputSlots = 1,
+      .outputSlots = 1,
+      .fluidTankCount = 6,
+      .fluidTanks = {
+          [0] = {.capacity = TAR_TANK_CAPACITY, .input = true},
+          [1] = {.capacity = TAR_TANK_CAPACITY, .input = true},
+          [2] = {.capacity = TAR_TANK_CAPACITY, .output = true},
+          [3] = {.capacity = TAR_TANK_CAPACITY, .output = true},
+          [4] = {.capacity = TAR_TANK_CAPACITY, .output = true},
+          [5] = {.capacity = TAR_TANK_CAPACITY, .output = true},
+      },
+      .defaultTime = 100,
+  };
+  Machine_RegisterSimple(&def);
 }
-REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, TarProcessingInit);
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, TarProcessingUnitInit);

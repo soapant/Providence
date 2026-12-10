@@ -16,3 +16,20 @@ typedef struct MachineTierDef {
 } MachineTierDef;
 
 int MachineTiers_Register(const MachineTierDef *def);
+
+typedef struct SimpleMachineDef {
+  const char *baseName;
+  const char *overlayTex;
+  const char *recipeId;
+  VoltageTier minTier;
+  MachineSlot *slots;
+  int slotCount;
+  int inputSlots;
+  int outputSlots;
+  MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
+  int fluidTankCount;
+  MachineTickFn tickFn;
+  uint32_t defaultTime;
+} SimpleMachineDef;
+
+int Machine_RegisterSimple(const SimpleMachineDef *def);

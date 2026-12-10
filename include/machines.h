@@ -96,6 +96,7 @@ typedef struct MachineDef {
   MachineTickFn tickFn;
   const MultiblockSet *multiblock;
   const char *recipeId;
+  uint32_t defaultTime;
 } MachineDef;
 
 typedef struct MachineContext {

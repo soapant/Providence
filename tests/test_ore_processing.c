@@ -12,20 +12,52 @@
 #include <string.h>
 #include <strings.h>
 
-// Stage separation: each stage of the ore line sits one voltage tier above
-// the previous one, starting at the material's own tier.
-//   crushed = material tier, concentrated = +1, pure = +2.
+static void Fail(const char *fmt, ...);
+
+// Stage separation comes from core/stage_tiers.csv (shared with the
+// generators): each stage of the ore line sits some voltage tiers above the
+// material's own tier, e.g. crushed = +0, concentrated = +1, pure = +2.
+typedef struct {
+  char machine[48];
+  int offset;
+} StageRow;
+
+static StageRow stageRows[32];
+static int stageRowCount = 0;
+
+static void LoadStageTiers(const char *path) {
+  FILE *f = fopen(path, "r");
+  if (f == NULL) {
+    Fail("cannot open %s", path);
+    return;
+  }
+  char *line = NULL;
+  size_t cap = 0;
+  if (!Csv_ReadLine(f, &line, &cap)) {
+    fclose(f);
+    return;
+  }
+  char *header[16];
+  int hc = Csv_Split(line, header, 16);
+  int machC = Csv_FindColumn(header, hc, "machine");
+  int offC = Csv_FindColumn(header, hc, "offset");
+  while (Csv_ReadLine(f, &line, &cap)) {
+    char *cols[16];
+    int cc = Csv_Split(line, cols, 16);
+    if (machC >= cc || offC >= cc)
+      continue;
+    StageRow *s = &stageRows[stageRowCount++];
+    snprintf(s->machine, sizeof(s->machine), "%s", Csv_Trim(cols[machC]));
+    s->offset = atoi(Csv_Trim(cols[offC]));
+  }
+  free(line);
+  fclose(f);
+}
+
 static int StageOffset(const char *machine) {
-  if (strcmp(machine, "ore_mill") == 0) return 0;
-  if (strcmp(machine, "ore_washer") == 0) return 1;
-  if (strcmp(machine, "roaster") == 0) return 1;
-  if (strcmp(machine, "reduction_furnace") == 0) return 1;
-  if (strcmp(machine, "filter_press") == 0) return 1;
-  if (strcmp(machine, "purifier") == 0) return 2;
-  if (strcmp(machine, "precipitation_tank") == 0) return 2;
-  if (strcmp(machine, "crystallizer") == 0) return 2;
-  if (strcmp(machine, "smelter") == 0) return 2;
-  if (strcmp(machine, "casting_machine") == 0) return 2;
+  for (int i = 0; i < stageRowCount; i++)
+    if (strcmp(stageRows[i].machine, machine) == 0)
+      return stageRows[i].offset;
   return -1;
 }
 
@@ -370,6 +402,7 @@ int main(void) {
   Game_Init(&game);
 
   LoadOreMaterials("core/material_data.csv");
+  LoadStageTiers("core/stage_tiers.csv");
   if (oreCount == 0)
     Fail("no ore materials loaded");
 

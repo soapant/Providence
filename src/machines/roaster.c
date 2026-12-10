@@ -12,44 +12,28 @@
 #define ROAST_RECIPE_ID "roaster"
 #define ROAST_TANK_CAPACITY 4000u
 
-static void RoasterTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 60);
-}
-
-static void RoasterInit(void) {
-  static bool registered = false;
-  if (registered)
-    return;
-  registered = true;
-
-  static MachineSlot slots[2] = {
+static MachineSlot slots[2] = {
       [ROAST_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [ROAST_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-  };
-  VoltageTier tiers[VOLT_COUNT];
-  int tierCount = 0;
-  for (int t = VOLT_HV; t < VOLT_COUNT; t++)
-    tiers[tierCount++] = (VoltageTier)t;
+};
 
-  MachineTierDef def = {0};
-  def.baseName = "Roaster";
-  def.overlayTex = "assets/block/machines/ore_washer_overlay.png";
-  def.tiers = tiers;
-  def.tierCount = tierCount;
-  def.machine.kind = MACHINE_KIND_EU_CONSUMER;
-  def.machine.inputSlots = 1;
-  def.machine.outputSlots = 1;
-  def.machine.slotCount = 2;
-  def.machine.slots = slots;
-  def.machine.fluidTankCount = 2;
-  def.machine.fluidTanks[ROAST_GAS_IN].capacity = ROAST_TANK_CAPACITY;
-  def.machine.fluidTanks[ROAST_GAS_IN].input = true;
-  def.machine.fluidTanks[ROAST_GAS_OUT].capacity = ROAST_TANK_CAPACITY;
-  def.machine.fluidTanks[ROAST_GAS_OUT].output = true;
-  def.machine.energyStorageCount = 1;
-  def.machine.energyStorages[0].input = true;
-  def.machine.recipeId = ROAST_RECIPE_ID;
-  def.machine.tickFn = RoasterTick;
-  MachineTiers_Register(&def);
+static void RoasterInit(void) {
+  static SimpleMachineDef def = {
+      .baseName = "Roaster",
+      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .recipeId = ROAST_RECIPE_ID,
+      .minTier = VOLT_HV,
+      .slots = slots,
+      .slotCount = 2,
+      .inputSlots = 1,
+      .outputSlots = 1,
+      .fluidTankCount = 2,
+      .fluidTanks = {
+          [0] = {.capacity = ROAST_TANK_CAPACITY, .input = true},
+          [1] = {.capacity = ROAST_TANK_CAPACITY, .output = true},
+      },
+      .defaultTime = 60,
+  };
+  Machine_RegisterSimple(&def);
 }
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, RoasterInit);

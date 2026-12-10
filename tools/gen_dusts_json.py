@@ -12,6 +12,7 @@ from material_csv import get, load_rows
 def main():
     root = project_root()
     ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true")
     ap.add_argument("--csv", default=os.path.join(root, "core", "dust_data.csv"))
     ap.add_argument("--out", default=os.path.join(root, "assets", "dusts.json"))
     ap.add_argument("--tex-dir", default=os.path.join(root, "assets", "item", "dusts"))

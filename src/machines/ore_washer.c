@@ -13,45 +13,29 @@
 #define ORE_WASHER_RECIPE_ID "ore_washer"
 #define ORE_WASHER_TANK_CAPACITY 4000u
 
-static void OreWasherTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 20);
-}
-
-static void OreWasherInit(void) {
-  static bool registered = false;
-  if (registered)
-    return;
-  registered = true;
-
-  static MachineSlot slots[3] = {
+static MachineSlot slots[3] = {
       [ORE_WASHER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [ORE_WASHER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
       [ORE_WASHER_TAILINGS_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-  };
-  VoltageTier tiers[VOLT_COUNT];
-  int tierCount = 0;
-  for (int t = VOLT_MV; t < VOLT_COUNT; t++)
-    tiers[tierCount++] = (VoltageTier)t;
+};
 
-  MachineTierDef def = {0};
-  def.baseName = "Ore Washer";
-  def.overlayTex = "assets/block/machines/ore_washer_overlay.png";
-  def.tiers = tiers;
-  def.tierCount = tierCount;
-  def.machine.kind = MACHINE_KIND_EU_CONSUMER;
-  def.machine.inputSlots = 1;
-  def.machine.outputSlots = 2;
-  def.machine.slotCount = 3;
-  def.machine.slots = slots;
-  def.machine.fluidTankCount = 2;
-  def.machine.fluidTanks[ORE_WASHER_TANK_IN].capacity = ORE_WASHER_TANK_CAPACITY;
-  def.machine.fluidTanks[ORE_WASHER_TANK_IN].input = true;
-  def.machine.fluidTanks[ORE_WASHER_TANK_OUT].capacity = ORE_WASHER_TANK_CAPACITY;
-  def.machine.fluidTanks[ORE_WASHER_TANK_OUT].output = true;
-  def.machine.energyStorageCount = 1;
-  def.machine.energyStorages[0].input = true;
-  def.machine.recipeId = ORE_WASHER_RECIPE_ID;
-  def.machine.tickFn = OreWasherTick;
-  MachineTiers_Register(&def);
+static void OreWasherInit(void) {
+  static SimpleMachineDef def = {
+      .baseName = "Ore Washer",
+      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .recipeId = ORE_WASHER_RECIPE_ID,
+      .minTier = VOLT_MV,
+      .slots = slots,
+      .slotCount = 3,
+      .inputSlots = 1,
+      .outputSlots = 2,
+      .fluidTankCount = 2,
+      .fluidTanks = {
+          [0] = {.capacity = ORE_WASHER_TANK_CAPACITY, .input = true},
+          [1] = {.capacity = ORE_WASHER_TANK_CAPACITY, .output = true},
+      },
+      .defaultTime = 20,
+  };
+  Machine_RegisterSimple(&def);
 }
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, OreWasherInit);

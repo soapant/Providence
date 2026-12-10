@@ -38,6 +38,7 @@ CUSTOM_RECIPES = []
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true")
     ap.add_argument("--csv", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_data.csv")))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "gen_recipes.json")))
     args = ap.parse_args()

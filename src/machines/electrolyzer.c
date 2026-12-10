@@ -12,45 +12,28 @@
 #define ELECTRO_RECIPE_ID "electrolyzer"
 #define ELECTRO_TANK_CAPACITY 4000u
 
-static void ElectrolyzerTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 20);
-}
+static MachineSlot slots[1] = {
+      [ELECTRO_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+};
 
 static void ElectrolyzerInit(void) {
-  static bool registered = false;
-  if (registered)
-    return;
-  registered = true;
-
-  static MachineSlot slots[1] = {
-      [ELECTRO_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+  static SimpleMachineDef def = {
+      .baseName = "Electrolyzer",
+      .overlayTex = "assets/block/machines/electrolyzer_overlay.png",
+      .recipeId = ELECTRO_RECIPE_ID,
+      .minTier = VOLT_LV,
+      .slots = slots,
+      .slotCount = 1,
+      .inputSlots = 0,
+      .outputSlots = 1,
+      .fluidTankCount = 3,
+      .fluidTanks = {
+          [0] = {.capacity = ELECTRO_TANK_CAPACITY, .input = true},
+          [1] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
+          [2] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
+      },
+      .defaultTime = 20,
   };
-  VoltageTier tiers[VOLT_COUNT];
-  int tierCount = 0;
-  for (int t = VOLT_LV; t < VOLT_COUNT; t++)
-    tiers[tierCount++] = (VoltageTier)t;
-
-  MachineTierDef def = {0};
-  def.baseName = "Electrolyzer";
-  def.overlayTex = "assets/block/machines/electrolyzer_overlay.png";
-  def.tiers = tiers;
-  def.tierCount = tierCount;
-  def.machine.kind = MACHINE_KIND_EU_CONSUMER;
-  def.machine.inputSlots = 0;
-  def.machine.outputSlots = 1;
-  def.machine.slotCount = 1;
-  def.machine.slots = slots;
-  def.machine.fluidTankCount = 3;
-  def.machine.fluidTanks[ELECTRO_TANK_WATER].capacity = ELECTRO_TANK_CAPACITY;
-  def.machine.fluidTanks[ELECTRO_TANK_WATER].input = true;
-  def.machine.fluidTanks[ELECTRO_TANK_OXYGEN].capacity = ELECTRO_TANK_CAPACITY;
-  def.machine.fluidTanks[ELECTRO_TANK_OXYGEN].output = true;
-  def.machine.fluidTanks[ELECTRO_TANK_HYDROGEN].capacity = ELECTRO_TANK_CAPACITY;
-  def.machine.fluidTanks[ELECTRO_TANK_HYDROGEN].output = true;
-  def.machine.energyStorageCount = 1;
-  def.machine.energyStorages[0].input = true;
-  def.machine.recipeId = ELECTRO_RECIPE_ID;
-  def.machine.tickFn = ElectrolyzerTick;
-  MachineTiers_Register(&def);
+  Machine_RegisterSimple(&def);
 }
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ElectrolyzerInit);

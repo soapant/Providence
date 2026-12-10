@@ -11,42 +11,27 @@
 #define CRYSTAL_RECIPE_ID "crystallizer"
 #define CRYSTAL_TANK_CAPACITY 4000u
 
-static void CrystallizerTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 40);
-}
-
-static void CrystallizerInit(void) {
-  static bool registered = false;
-  if (registered)
-    return;
-  registered = true;
-
-  static MachineSlot slots[2] = {
+static MachineSlot slots[2] = {
       [CRYSTAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [CRYSTAL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-  };
-  VoltageTier tiers[VOLT_COUNT];
-  int tierCount = 0;
-  for (int t = VOLT_EV; t < VOLT_COUNT; t++)
-    tiers[tierCount++] = (VoltageTier)t;
+};
 
-  MachineTierDef def = {0};
-  def.baseName = "Crystallizer";
-  def.overlayTex = "assets/block/machines/ore_washer_overlay.png";
-  def.tiers = tiers;
-  def.tierCount = tierCount;
-  def.machine.kind = MACHINE_KIND_EU_CONSUMER;
-  def.machine.inputSlots = 1;
-  def.machine.outputSlots = 1;
-  def.machine.slotCount = 2;
-  def.machine.slots = slots;
-  def.machine.fluidTankCount = 1;
-  def.machine.fluidTanks[CRYSTAL_TANK_IN].capacity = CRYSTAL_TANK_CAPACITY;
-  def.machine.fluidTanks[CRYSTAL_TANK_IN].input = true;
-  def.machine.energyStorageCount = 1;
-  def.machine.energyStorages[0].input = true;
-  def.machine.recipeId = CRYSTAL_RECIPE_ID;
-  def.machine.tickFn = CrystallizerTick;
-  MachineTiers_Register(&def);
+static void CrystallizerInit(void) {
+  static SimpleMachineDef def = {
+      .baseName = "Crystallizer",
+      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .recipeId = CRYSTAL_RECIPE_ID,
+      .minTier = VOLT_EV,
+      .slots = slots,
+      .slotCount = 2,
+      .inputSlots = 1,
+      .outputSlots = 1,
+      .fluidTankCount = 1,
+      .fluidTanks = {
+          [0] = {.capacity = CRYSTAL_TANK_CAPACITY, .input = true},
+      },
+      .defaultTime = 40,
+  };
+  Machine_RegisterSimple(&def);
 }
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, CrystallizerInit);
