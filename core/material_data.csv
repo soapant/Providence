@@ -1,144 +1,144 @@
 name,hex,hue_shift,saturation,brightness,displayName,maxTier,euLossPerBlock,hasOre,veinWeight,companions,crush_fluid,crush_chanced_outputs,crush_output_fluid
-aluminum,#b7d4ea,205.88,21.79,91.76,Aluminum,EV,1,yes,45,titanium:20,alkali_solution,red_mud:40;kaolin:14;iron_oxide_dust:12;silica_dust:10;gallium:6,spent_caustic
-aluminum_bronze,#ddd8ce,40.0,6.79,86.67,Aluminum Bronze,EV,2,no,0,,none,none,none
-americium,#7f8285,210.0,4.51,52.16,Americium,UV,3,no,0,,none,none,none
-annealed_copper,#e0d0c6,23.08,11.61,87.84,Annealed Copper,EV,0,no,0,,none,none,none
-antimony,#d0d3d7,214.29,3.26,84.31,Antimony,ULV,0,yes,100,bismuth:20,flotation_water,stone_dust:35;silica_dust:25;pyrite:15;bismuth:12;lead:5,acid_tailings
-astatine,#576d49,96.67,33.03,42.75,Astatine,MAX,4,no,0,,none,none,none
-awakened_draconium,#bbb5c0,272.73,5.73,75.29,Awakened Draconium,MAX,0,no,0,,none,none,none
-barium,#bebdba,45.0,2.11,74.51,Barium,ZPM,3,no,0,,none,none,none
-beryllium,#cccfd3,214.29,3.32,82.75,Beryllium,EV,2,yes,45,emerald:15,alkali_solution,pegmatite_dust:40;quartz:20;kaolin:8;aluminum:8;lithium:4,spent_caustic
-beryllium_copper,#dccdc4,22.5,10.91,86.27,Beryllium Copper,EV,1,no,0,,none,none,none
-bismuth,#d1ccd0,312.0,2.39,81.96,Bismuth,LV,4,yes,85,lead:25,flotation_water,stone_dust:35;silica_dust:20;pyrite:10;lead:14;copper:8,acid_tailings
-blaze_alloy,#b8af97,43.64,17.93,72.16,Blaze Alloy,UEV,2,no,0,,none,none,none
-bohrium,#caacb2,348.0,14.85,79.22,Bohrium,UIV,2,no,0,,none,none,none
-boron,#819269,84.88,28.08,57.25,Boron,HV,6,no,0,,none,none,none
-brass,#cecac1,41.54,6.31,80.78,Brass,MV,1,no,0,,none,none,none
-bronze,#cbb4a4,24.62,19.21,79.61,Bronze,MV,1,no,0,,none,none,none
-calcium,#c7cacd,210.0,2.93,80.39,Calcium,MV,3,no,0,,none,none,none
+aluminum,#afd3ed,205.16,26.16,92.94,Aluminum,EV,1,yes,45,titanium:20,alkali_solution,red_mud:40;kaolin:14;iron_oxide_dust:12;silica_dust:10;gallium:6,spent_caustic
+aluminum_bronze,#e6d2a5,41.54,28.26,90.20,Aluminum Bronze,EV,2,no,0,,none,none,none
+americium,#707a85,211.43,15.79,52.16,Americium,UV,3,no,0,,none,none,none
+annealed_copper,#db9572,20.00,47.95,85.88,Annealed Copper,EV,0,no,0,,none,none,none
+antimony,#b8c6d6,212.00,14.02,83.92,Antimony,ULV,0,yes,100,bismuth:20,flotation_water,stone_dust:35;silica_dust:25;pyrite:15;bismuth:12;lead:5,acid_tailings
+astatine,#356d11,96.52,84.40,42.75,Astatine,MAX,4,no,0,,none,none,none
+awakened_draconium,#b09cc0,273.33,18.75,75.29,Awakened Draconium,MAX,0,no,0,,none,none,none
+barium,#beb9ab,44.21,10.00,74.51,Barium,ZPM,3,no,0,,none,none,none
+beryllium,#9fd6c2,158.18,25.70,83.92,Beryllium,EV,2,yes,45,emerald:15,alkali_solution,pegmatite_dust:40;quartz:20;kaolin:8;aluminum:8;lithium:4,spent_caustic
+beryllium_copper,#dba791,17.84,33.79,85.88,Beryllium Copper,EV,1,no,0,,none,none,none
+bismuth,#dba2bf,329.47,26.03,85.88,Bismuth,LV,4,yes,85,lead:25,flotation_water,stone_dust:35;silica_dust:20;pyrite:10;lead:14;copper:8,acid_tailings
+blaze_alloy,#b8a060,43.64,47.83,72.16,Blaze Alloy,UEV,2,no,0,,none,none,none
+bohrium,#ca7888,348.29,40.59,79.22,Bohrium,UIV,2,no,0,,none,none,none
+boron,#839965,85.38,33.99,60.00,Boron,HV,6,no,0,,none,none,none
+brass,#e0c25e,46.15,58.04,87.84,Brass,MV,1,no,0,,none,none,none
+bronze,#c28a5d,26.73,52.06,76.08,Bronze,MV,1,no,0,,none,none,none
+calcium,#b4c1cd,208.80,12.20,80.39,Calcium,MV,3,no,0,,none,none,none
 carbon,#4a4f55,212.73,12.94,33.33,Carbon,HV,5,yes,55,coal:20,none,stone_dust:30;shale_dust:15;graphite:16;pyrite:8;germanium:3,none
-cast_iron,#b0b5c1,222.35,8.81,75.69,Cast Iron,LV,3,no,0,,none,none,none
-cerium,#afaeac,40.0,1.71,68.63,Cerium,ZPM,2,no,0,,none,none,none
-cesium,#d7d5cf,45.0,3.72,84.31,Cesium,IV,3,no,0,,none,none,none
-chromium,#bdc0c3,210.0,3.08,76.47,Chromium,MV,2,yes,70,nickel:20,water,serpentine_dust:40;stone_dust:15;iron:14;magnesium:8;platinum:3,slurry
-cobalt,#92a8b1,197.42,17.51,69.41,Cobalt,HV,2,yes,55,nickel:25,flotation_water,serpentine_dust:30;stone_dust:15;pyrite:15;nickel:14;copper:8,acid_tailings
-constantan,#d4beb2,21.18,16.04,83.14,Constantan,HV,6,no,0,,none,none,none
-copernicium,#cfcfcf,0.0,0.0,81.18,Copernicium,UXV,2,no,0,,none,none,none
-copper,#cdbcb5,22.5,51.71,80.39,Copper,LV,0,yes,85,iron:20,flotation_water,stone_dust:40;silica_dust:15;pyrite:15;selenium:8;tellurium:5,acid_tailings
-cupronickel,#c3baad,35.45,11.28,76.47,Cupronickel,HV,6,no,0,,none,none,none
-dark_steel,#5f6670,215.29,15.18,43.92,Dark Steel,MV,3,no,0,,none,none,none
-darmstadtium,#becadb,215.17,13.24,85.88,Darmstadtium,UXV,2,no,0,,none,none,none
-draconium,#a39ea5,282.86,4.24,64.71,Draconium,UMV,0,no,0,,none,none,none
-dubnium,#a1acbc,215.56,14.36,73.73,Dubnium,UEV,2,no,0,,none,none,none
-duralumin,#cfd6dc,207.69,5.91,86.27,Duralumin,EV,1,no,0,,none,none,none
-electrum,#edeae2,43.64,4.64,92.94,Electrum,IV,1,no,0,,none,none,none
-electrum_flux,#d0cdbd,50.53,9.13,81.57,Electrum Flux,IV,0,no,0,,none,none,none
-enderium,#b2cebc,141.43,13.59,80.78,Enderium,UEV,0,no,0,,none,none,none
-gadolinium,#b4b2ad,42.86,3.89,70.59,Gadolinium,UHV,2,no,0,,none,none,none
-galinstan,#dddfe2,216.0,2.21,88.63,Galinstan,ULV,2,no,0,,none,none,none
-gallium,#bfc7cf,210.00,7.73,81.18,Gallium,HV,3,no,0,,none,none,none
-gold,#e6e4db,49.09,4.78,90.2,Gold,IV,1,yes,35,silver:20,quicksilver,silica_dust:45;stone_dust:15;pyrite:15;silver:8;tellurium:8,acid_tailings
-hafnium,#abadaf,210.0,2.29,68.63,Hafnium,LuV,2,no,0,,none,none,none
-hassium,#a5aed7,229.2,23.26,84.31,Hassium,UIV,2,no,0,,none,none,none
-indium,#dde0e3,210.0,2.64,89.02,Indium,HV,2,no,0,,none,none,none
-invar,#c4c2b7,50.77,6.63,76.86,Invar,HV,5,no,0,,none,none,none
-iridium,#dae0e9,216.0,6.44,91.37,Iridium,ZPM,0,yes,22,osmium:20,flotation_water,serpentine_dust:35;stone_dust:15;platinum:12;rhodium:10;nickel:8,acid_tailings
-kanthal,#c6a687,29.52,31.82,77.65,Kanthal,HV,8,no,0,,none,none,none
-lanthanum,#c5c4c0,48.0,2.54,77.25,Lanthanum,ZPM,2,no,0,,none,none,none
-lawrencium,#aeaeae,0.0,0.0,68.24,Lawrencium,OpV,0,no,0,,none,none,none
-lead,#7f8ea3,215.00,22.09,63.92,Lead,LV,4,yes,85,zinc:25,flotation_water,stone_dust:35;limestone_dust:15;pyrite:14;zinc:12;silver:6,acid_tailings
-lithium,#d9dcde,204.0,2.25,87.06,Lithium,EV,2,yes,45,aluminum:20,brine,pegmatite_dust:40;quartz:20;kaolin:10;aluminum:8;beryllium:5,spent_brine
-livermorium,#7a6f8d,262.00,21.28,55.29,Livermorium,OpV,2,no,0,,none,none,none
-lumium,#beb19f,34.84,16.32,74.51,Lumium,UHV,0,no,0,,none,none,none
-magnalium,#d8dbde,210.0,2.7,87.06,Magnalium,EV,1,no,0,,none,none,none
-magnesium,#dadddf,204.0,2.24,87.45,Magnesium,MV,2,no,0,,none,none,none
-manganese_bronze,#a69489,22.76,17.47,65.1,Manganese Bronze,MV,3,no,0,,none,none,none
-meitnerium,#c6f1f1,180.0,17.84,94.51,Meitnerium,UMV,2,no,0,,none,none,none
-mithril,#8db8ad,164.65,23.37,72.16,Mithril,UXV,0,no,0,,none,none,none
-molybdenum,#adb2b6,206.67,4.95,71.37,Molybdenum,LuV,2,yes,28,copper:25,flotation_water,granite_dust:40;silica_dust:20;pyrite:12;copper:8;rhenium:5,acid_tailings
-moscovium,#92a3af,204.83,16.57,68.63,Moscovium,OpV,2,no,0,,none,none,none
-naquadah,#b0a6cb,256.22,18.23,79.61,Naquadah,UIV,0,no,0,,none,none,none
-neodymium,#b7b5b2,36.0,2.73,71.76,Neodymium,ZPM,2,no,0,,none,none,none
-neptunium,#707477,205.71,5.88,46.67,Neptunium,UV,3,no,0,,none,none,none
-nichrome,#8e7054,28.97,40.85,55.69,Nichrome,HV,8,no,0,,none,none,none
-nickel,#97b0c5,207.39,23.35,77.25,Nickel,HV,0,yes,55,cobalt:25,flotation_water,serpentine_dust:35;iron_oxide_dust:15;pyrite:14;manganese:8;cobalt:6,acid_tailings
-nihonium,#c1cbe2,221.82,14.6,88.63,Nihonium,OpV,2,no,0,,none,none,none
-niobium,#a4a7aa,210.0,3.53,66.67,Niobium,LuV,0,yes,28,tantalum:25,sulfuric_acid,carbonatite_dust:40;calcite:20;iron_oxide_dust:10;zirconium:10;manganese:8,spent_acid
-nobelium,#b6b6b6,0.0,0.0,71.37,Nobelium,OpV,2,no,0,,none,none,none
-nordic_gold,#bab8b1,46.67,4.84,72.94,Nordic Gold,IV,1,no,0,,none,none,none
-osmium,#c2c3c8,230.0,3.0,78.43,Osmium,ZPM,0,yes,22,platinum:20,flotation_water,serpentine_dust:35;stone_dust:15;ruthenium:12;iridium:10;chromium:8,acid_tailings
-palladium,#657278,198.95,15.83,47.06,Palladium,ZPM,1,yes,22,platinum:20,flotation_water,serpentine_dust:25;pyrite:15;platinum:14;nickel:12;copper:10,acid_tailings
-pewter,#cdcbc6,42.86,3.41,80.39,Pewter,LV,3,no,0,,none,none,none
-phosphorus,#eae9c5,58.38,15.81,91.76,Phosphorus,LV,10,no,0,,none,none,none
-pig_iron,#af9b8a,27.57,21.14,68.63,Pig Iron,LV,4,no,0,,none,none,none
-platinum,#c7c9d6,232.0,7.01,83.92,Platinum,ZPM,1,yes,22,palladium:20,flotation_water,serpentine_dust:30;pyrite:12;palladium:14;nickel:12;copper:10,acid_tailings
-plutonium,#9aa199,112.5,4.97,63.14,Plutonium,UV,3,no,0,,none,none,none
-potassium,#d2d5d8,210.0,2.78,84.71,Potassium,MV,3,no,0,,none,none,none
-red_hot_iron,#dfccc2,20.69,13.0,87.45,Red Hot Iron,MV,4,no,0,,none,none,none
-rhodium,#e3e5e7,210.0,1.73,90.59,Rhodium,ZPM,1,no,0,,none,none,none
-roentgenium,#ece3cf,41.38,12.29,92.55,Roentgenium,UXV,2,no,0,,none,none,none
-rose_gold,#e0d1c9,20.87,10.27,87.84,Rose Gold,IV,1,no,0,,none,none,none
-rubidium,#c8c8be,60.0,5.0,78.43,Rubidium,IV,3,no,0,,none,none,none
-ruthenium,#cfd3d6,205.71,3.27,83.92,Ruthenium,ZPM,1,no,0,,none,none,none
-rutherfordium,#c9baa3,36.32,18.91,78.82,Rutherfordium,UEV,2,no,0,,none,none,none
-samarium,#9e9d9a,45.0,2.53,61.96,Samarium,ZPM,2,no,0,,none,none,none
-signalum,#cf736c,4.24,47.83,81.18,Signalum,UHV,0,no,0,,none,none,none
-silicon,#c7c7c7,0.0,0.0,78.04,Silicon,EV,6,no,0,,none,none,none
-silicon_bronze,#dfd7ca,37.14,9.42,87.45,Silicon Bronze,EV,2,no,0,,none,none,none
-silver,#d2bdba,7.5,11.43,82.35,Silver,IV,0,yes,35,gold:20,quicksilver,stone_dust:40;silica_dust:15;copper:14;lead:12;pyrite:12,acid_tailings
-sodium,#d5d8db,210.0,2.74,85.88,Sodium,MV,3,no,0,,none,none,none
-solder,#cfd2d5,210.0,2.82,83.53,Solder,ULV,3,no,0,,none,none,none
-stainless_steel,#e0e2e3,200.0,1.32,89.02,Stainless Steel,HV,3,no,0,,none,none,none
-steel,#d7dbdd,200.0,2.71,86.67,Steel,LV,2,no,0,,none,none,none
-strontium,#dfdfd9,60.0,2.69,87.45,Strontium,IV,3,no,0,,none,none,none
-sulfur,#d2d0aa,57.0,19.05,82.35,Sulfur,LV,14,no,0,,none,none,none
-superheated_steel,#ebe8d9,50.0,7.66,92.16,Superheated Steel,MV,4,no,0,,none,none,none
-tantalum,#a7aaac,204.0,2.91,67.45,Tantalum,LuV,2,yes,28,niobium:25,sulfuric_acid,pegmatite_dust:40;quartz:15;niobium:14;manganese:8;tin:6,spent_acid
-tellurium,#d0d0d0,0.0,0.0,81.57,Tellurium,HV,5,no,0,,none,none,none
-tennessine,#60845e,116.84,28.79,51.76,Tennessine,OpV,3,no,0,,none,none,none
-thallium,#8f969d,210.00,8.92,61.57,Thallium,HV,3,no,0,,none,none,none
-thorium,#c8cbcf,214.29,3.38,81.18,Thorium,UV,2,yes,16,uranium:20,sulfuric_acid,silica_dust:40;cerium:12;lanthanum:10;titanium:8;zirconium:6,pregnant_leach_solution
-tin,#bba6a7,357.14,11.23,73.33,Tin,MV,0,yes,70,tungsten:20,water,granite_dust:40;silica_dust:25;kaolin:12;pyrite:8;antimony:6,slurry
-titanium,#d5dcf1,225.0,11.62,94.51,Titanium,EV,3,yes,45,iron:20,water,silica_dust:40;iron_oxide_dust:25;zirconium:10;silicon:8;manganese:6,slurry
-titanium_nitride,#f2eddc,46.36,9.09,94.9,Titanium Nitride,IV,2,no,0,,none,none,none
-tungsten,#8f9aa3,207.00,12.27,63.92,Tungsten,ZPM,1,yes,22,tin:20,water,granite_dust:40;quartz:20;calcite:12;molybdenum:8;manganese:8,slurry
-tungsten_carbide,#696c71,217.5,7.08,44.31,Tungsten Carbide,LuV,2,no,0,,none,none,none
-uranium,#afd0b7,134.55,15.87,81.57,Uranium,UV,0,yes,16,thorium:20,sulfuric_acid,stone_dust:35;silica_dust:15;thorium:12;lead:10;vanadium:8,pregnant_leach_solution
-vanadium,#a8adb2,210.0,5.62,69.8,Vanadium,LuV,2,yes,28,titanium:20,sulfuric_acid,iron_oxide_dust:40;stone_dust:25;iron:12;titanium:10;chromium:4,pregnant_leach_solution
-vibranium,#92a1a0,176.0,9.32,63.14,Vibranium,MAX,0,no,0,,none,none,none
-white_gold,#d5d1c4,45.88,7.98,83.53,White Gold,IV,1,no,0,,none,none,none
-woods_metal,#d0d3d6,210.0,2.8,83.92,Woods Metal,ULV,4,no,0,,none,none,none
-ytterbium,#a19e99,37.5,4.97,63.14,Ytterbium,UHV,2,no,0,,none,none,none
-zinc,#acb2cd,229.09,16.1,80.39,Zinc,MV,2,yes,70,lead:20,flotation_water,limestone_dust:35;cadmium:14;pyrite:12;germanium:5;indium:4,acid_tailings
-zirconium,#a7a9ab,210.0,2.34,67.06,Zirconium,LuV,2,yes,28,titanium:20,water,silica_dust:45;iron_oxide_dust:15;titanium:12;hafnium:11;thorium:3,slurry
-iron,#c8c8cc,240.0,1.96,80.0,Iron,LV,2,yes,85,manganese:20,water,silica_dust:40;stone_dust:15;calcite:12;manganese:10;pyrite:8,slurry
-coal,#383a3d,214.29,8.33,23.92,Coal,LV,12,yes,85,iron:15,water,shale_dust:35;stone_dust:15;pyrite:14;graphite:10;germanium:3,slurry
-wrought_iron,#c2c5c9,214.29,3.48,78.82,Wrought Iron,LV,2,no,0,,none,none,none
-damascus_steel,#8e949c,214.29,8.97,61.18,Damascus Steel,LV,2,no,0,,none,none,none
-orichalcum,#c99e67,33.67,48.76,78.82,Orichalcum,UXV,0,no,0,,none,none,none
-praseodymium,#b8c4b0,96.0,10.2,76.86,Praseodymium,ZPM,2,no,0,,none,none,none
-promethium,#b7b9bc,216.0,2.66,73.73,Promethium,ZPM,2,no,0,,none,none,none
-europium,#c4c0b8,40.0,6.12,76.86,Europium,ZPM,2,no,0,,none,none,none
-terbium,#b8bab9,150.0,1.08,72.94,Terbium,UHV,2,no,0,,none,none,none
-dysprosium,#b6b5b0,50.0,3.3,71.37,Dysprosium,UHV,2,no,0,,none,none,none
-holmium,#b9b6b0,40.0,4.86,72.55,Holmium,UHV,2,no,0,,none,none,none
-erbium,#b7b3b4,345.0,2.19,71.76,Erbium,UHV,2,no,0,,none,none,none
-thulium,#b2b6b8,200.0,3.26,72.16,Thulium,UHV,2,no,0,,none,none,none
-protactinium,#9ea3a8,210.0,5.95,65.88,Protactinium,UV,3,no,0,,none,none,none
-diamond,#9ce6f0,187.14,35.0,94.12,Diamond,EV,16,yes,45,graphite:15,none,kimberlite_dust:55;serpentine_dust:20;graphite:10;iron:6;quartz:5,none
+cast_iron,#8991a3,221.54,15.95,63.92,Cast Iron,LV,3,no,0,,none,none,none
+cerium,#afaa9f,41.25,9.14,68.63,Cerium,ZPM,2,no,0,,none,none,none
+cesium,#d7d0b9,46.00,13.95,84.31,Cesium,IV,3,no,0,,none,none,none
+chromium,#b4d5e0,195.00,19.64,87.84,Chromium,MV,2,yes,70,nickel:20,water,serpentine_dust:40;stone_dust:15;iron:14;magnesium:8;platinum:3,slurry
+cobalt,#5880b8,215.00,52.17,72.16,Cobalt,HV,2,yes,55,nickel:25,flotation_water,serpentine_dust:30;stone_dust:15;pyrite:15;nickel:14;copper:8,acid_tailings
+constantan,#dba98c,22.03,36.07,85.88,Constantan,HV,6,no,0,,none,none,none
+copernicium,#cfcfcf,0.00,0.00,81.18,Copernicium,UXV,2,no,0,,none,none,none
+copper,#cd8b63,22.64,51.71,80.39,Copper,LV,0,yes,85,iron:20,flotation_water,stone_dust:40;silica_dust:15;pyrite:15;selenium:8;tellurium:5,acid_tailings
+cupronickel,#cca58b,24.00,31.86,80.00,Cupronickel,HV,6,no,0,,none,none,none
+dark_steel,#596375,218.57,23.93,45.88,Dark Steel,MV,3,no,0,,none,none,none
+darmstadtium,#8aacdb,214.81,36.99,85.88,Darmstadtium,UXV,2,no,0,,none,none,none
+draconium,#9e8ca5,283.20,15.15,64.71,Draconium,UMV,0,no,0,,none,none,none
+dubnium,#7290bc,215.68,39.36,73.73,Dubnium,UEV,2,no,0,,none,none,none
+duralumin,#bcd1e0,205.00,16.07,87.84,Duralumin,EV,1,no,0,,none,none,none
+electrum,#f2e291,50.10,40.08,94.90,Electrum,IV,1,no,0,,none,none,none
+electrum_flux,#d0c798,50.36,26.92,81.57,Electrum Flux,IV,0,no,0,,none,none,none
+enderium,#87c7a7,150.00,32.16,78.04,Enderium,UEV,0,no,0,,none,none,none
+gadolinium,#b4ad9a,43.85,14.44,70.59,Gadolinium,UHV,2,no,0,,none,none,none
+galinstan,#caddeb,205.45,14.04,92.16,Galinstan,ULV,2,no,0,,none,none,none
+gallium,#a7c3d6,204.26,21.96,83.92,Gallium,HV,3,no,0,,none,none,none
+gold,#f5cf45,47.05,71.84,96.08,Gold,IV,1,yes,35,silver:20,quicksilver,silica_dust:45;stone_dust:15;pyrite:15;silver:8;tellurium:8,acid_tailings
+hafnium,#9da6af,210.00,10.29,68.63,Hafnium,LuV,2,no,0,,none,none,none
+hassium,#546cd7,229.01,60.93,84.31,Hassium,UIV,2,no,0,,none,none,none
+indium,#c5d5eb,214.74,16.17,92.16,Indium,HV,2,no,0,,none,none,none
+invar,#c7c4a7,54.38,16.08,78.04,Invar,HV,5,no,0,,none,none,none
+iridium,#c5d4f0,219.07,17.92,94.12,Iridium,ZPM,0,yes,22,osmium:20,flotation_water,serpentine_dust:35;stone_dust:15;platinum:12;rhodium:10;nickel:8,acid_tailings
+kanthal,#cca176,30.00,42.16,80.00,Kanthal,HV,8,no,0,,none,none,none
+lanthanum,#c5c1af,49.09,11.17,77.25,Lanthanum,ZPM,2,no,0,,none,none,none
+lawrencium,#aeaeae,0.00,0.00,68.24,Lawrencium,OpV,0,no,0,,none,none,none
+lead,#6f7d9e,222.13,29.75,61.96,Lead,LV,4,yes,85,zinc:25,flotation_water,stone_dust:35;limestone_dust:15;pyrite:14;zinc:12;silver:6,acid_tailings
+lithium,#e6c5cd,345.45,14.35,90.20,Lithium,EV,2,yes,45,aluminum:20,brine,pegmatite_dust:40;quartz:20;kaolin:10;aluminum:8;beryllium:5,spent_brine
+livermorium,#5b3e8d,262.03,56.03,55.29,Livermorium,OpV,2,no,0,,none,none,none
+lumium,#d1bb8e,40.30,32.06,81.96,Lumium,UHV,0,no,0,,none,none,none
+magnalium,#c5d8e6,205.45,14.35,90.20,Magnalium,EV,1,no,0,,none,none,none
+magnesium,#cadce6,201.43,12.17,90.20,Magnesium,MV,2,no,0,,none,none,none
+manganese_bronze,#ad846c,22.15,37.57,67.84,Manganese Bronze,MV,3,no,0,,none,none,none
+meitnerium,#7ef1f1,180.00,47.72,94.51,Meitnerium,UMV,2,no,0,,none,none,none
+mithril,#48b89b,164.46,60.87,72.16,Mithril,UXV,0,no,0,,none,none,none
+molybdenum,#97adbd,205.26,20.11,74.12,Molybdenum,LuV,2,yes,28,copper:25,flotation_water,granite_dust:40;silica_dust:20;pyrite:12;copper:8;rhenium:5,acid_tailings
+moscovium,#618faf,204.62,44.57,68.63,Moscovium,OpV,2,no,0,,none,none,none
+naquadah,#8368cb,256.36,48.77,79.61,Naquadah,UIV,0,no,0,,none,none,none
+neodymium,#b7afa2,37.14,11.48,71.76,Neodymium,ZPM,2,no,0,,none,none,none
+neptunium,#606d77,206.09,19.33,46.67,Neptunium,UV,3,no,0,,none,none,none
+nichrome,#946b47,28.05,52.03,58.04,Nichrome,HV,8,no,0,,none,none,none
+nickel,#9fccc1,165.33,22.06,80.00,Nickel,HV,0,yes,55,cobalt:25,flotation_water,serpentine_dust:35;iron_oxide_dust:15;pyrite:14;manganese:8;cobalt:6,acid_tailings
+nihonium,#88a3e2,222.00,39.82,88.63,Nihonium,OpV,2,no,0,,none,none,none
+niobium,#8c84b2,250.43,25.84,69.80,Niobium,LuV,0,yes,28,tantalum:25,sulfuric_acid,carbonatite_dust:40;calcite:20;iron_oxide_dust:10;zirconium:10;manganese:8,spent_acid
+nobelium,#b6b6b6,0.00,0.00,71.37,Nobelium,OpV,2,no,0,,none,none,none
+nordic_gold,#c7b983,47.65,34.17,78.04,Nordic Gold,IV,1,no,0,,none,none,none
+osmium,#979ecc,232.08,25.98,80.00,Osmium,ZPM,0,yes,22,platinum:20,flotation_water,serpentine_dust:35;stone_dust:15;ruthenium:12;iridium:10;chromium:8,acid_tailings
+palladium,#67818f,201.00,27.97,56.08,Palladium,ZPM,1,yes,22,platinum:20,flotation_water,serpentine_dust:25;pyrite:15;platinum:14;nickel:12;copper:10,acid_tailings
+pewter,#afbbc7,210.00,12.06,78.04,Pewter,LV,3,no,0,,none,none,none
+phosphorus,#f2ef91,58.14,40.08,94.90,Phosphorus,LV,10,no,0,,none,none,none
+pig_iron,#a88876,21.60,29.76,65.88,Pig Iron,LV,4,no,0,,none,none,none
+platinum,#c5d0e6,220.00,14.35,90.20,Platinum,ZPM,1,yes,22,palladium:20,flotation_water,serpentine_dust:30;pyrite:12;palladium:14;nickel:12;copper:10,acid_tailings
+plutonium,#89a186,113.33,16.77,63.14,Plutonium,UV,3,no,0,,none,none,none
+potassium,#bfcbd8,211.20,11.57,84.71,Potassium,MV,3,no,0,,none,none,none
+red_hot_iron,#f26144,10.00,71.90,94.90,Red Hot Iron,MV,4,no,0,,none,none,none
+rhodium,#d5e3ed,205.00,10.13,92.94,Rhodium,ZPM,1,no,0,,none,none,none
+roentgenium,#ecd39b,41.48,34.32,92.55,Roentgenium,UXV,2,no,0,,none,none,none
+rose_gold,#eba691,14.00,38.30,92.16,Rose Gold,IV,1,no,0,,none,none,none
+rubidium,#c8c8a6,60.00,17.00,78.43,Rubidium,IV,3,no,0,,none,none,none
+ruthenium,#bdccdb,210.00,13.70,85.88,Ruthenium,ZPM,1,no,0,,none,none,none
+rutherfordium,#c9a164,36.24,50.25,78.82,Rutherfordium,UEV,2,no,0,,none,none,none
+samarium,#9e9a8c,46.67,11.39,61.96,Samarium,ZPM,2,no,0,,none,none,none
+signalum,#e05f55,4.32,62.05,87.84,Signalum,UHV,0,no,0,,none,none,none
+silicon,#abb4c2,216.52,11.86,76.08,Silicon,EV,6,no,0,,none,none,none
+silicon_bronze,#e0c39d,34.03,29.91,87.84,Silicon Bronze,EV,2,no,0,,none,none,none
+silver,#dae5ed,205.26,8.02,92.94,Silver,IV,0,yes,35,gold:20,quicksilver,stone_dust:40;silica_dust:15;copper:14;lead:12;pyrite:12,acid_tailings
+sodium,#c2cedb,211.20,11.42,85.88,Sodium,MV,3,no,0,,none,none,none
+solder,#c5d2db,204.55,10.05,85.88,Solder,ULV,3,no,0,,none,none,none
+stainless_steel,#dae7ed,198.95,8.02,92.94,Stainless Steel,HV,3,no,0,,none,none,none
+steel,#c1d3e0,205.16,13.84,87.84,Steel,LV,2,no,0,,none,none,none
+strontium,#dfdfc5,60.00,11.66,87.45,Strontium,IV,3,no,0,,none,none,none
+sulfur,#ebdd46,54.91,70.21,92.16,Sulfur,LV,14,no,0,,none,none,none
+superheated_steel,#f5a95d,30.00,62.04,96.08,Superheated Steel,MV,4,no,0,,none,none,none
+tantalum,#8f9db8,219.51,22.28,72.16,Tantalum,LuV,2,yes,28,niobium:25,sulfuric_acid,pegmatite_dust:40;quartz:15;niobium:14;manganese:8;tin:6,spent_acid
+tellurium,#d6c5b4,30.00,15.89,83.92,Tellurium,HV,5,no,0,,none,none,none
+tennessine,#278422,116.94,74.24,51.76,Tennessine,OpV,3,no,0,,none,none,none
+thallium,#74889d,210.73,26.11,61.57,Thallium,HV,3,no,0,,none,none,none
+thorium,#9fc78b,100.00,30.15,78.04,Thorium,UV,2,yes,16,uranium:20,sulfuric_acid,silica_dust:40;cerium:12;lanthanum:10;titanium:8;zirconium:6,pregnant_leach_solution
+tin,#b8d6e0,195.00,17.86,87.84,Tin,MV,0,yes,70,tungsten:20,water,granite_dust:40;silica_dust:25;kaolin:12;pyrite:8;antimony:6,slurry
+titanium,#95addb,219.43,31.96,85.88,Titanium,EV,3,yes,45,iron:20,water,silica_dust:40;iron_oxide_dust:25;zirconium:10;silicon:8;manganese:6,slurry
+titanium_nitride,#f5df98,45.81,37.96,96.08,Titanium Nitride,IV,2,no,0,,none,none,none
+tungsten,#748599,212.43,24.18,60.00,Tungsten,ZPM,1,yes,22,tin:20,water,granite_dust:40;quartz:20;calcite:12;molybdenum:8;manganese:8,slurry
+tungsten_carbide,#676d7a,221.05,15.57,47.84,Tungsten Carbide,LuV,2,no,0,,none,none,none
+uranium,#63c774,130.20,50.25,78.04,Uranium,UV,0,yes,16,thorium:20,sulfuric_acid,stone_dust:35;silica_dust:15;thorium:12;lead:10;vanadium:8,pregnant_leach_solution
+vanadium,#84b8a6,159.23,28.26,72.16,Vanadium,LuV,2,yes,28,titanium:20,sulfuric_acid,iron_oxide_dust:40;stone_dust:25;iron:12;titanium:10;chromium:4,pregnant_leach_solution
+vibranium,#75a19e,175.91,27.33,63.14,Vibranium,MAX,0,no,0,,none,none,none
+white_gold,#ebe3c5,47.37,16.17,92.16,White Gold,IV,1,no,0,,none,none,none
+woods_metal,#c1ccdb,214.62,11.87,85.88,Woods Metal,ULV,4,no,0,,none,none,none
+ytterbium,#a19786,37.78,16.77,63.14,Ytterbium,UHV,2,no,0,,none,none,none
+zinc,#8dacd6,214.52,34.11,83.92,Zinc,MV,2,yes,70,lead:20,flotation_water,limestone_dust:35;cadmium:14;pyrite:12;germanium:5;indium:4,acid_tailings
+zirconium,#92a8b2,198.75,17.98,69.80,Zirconium,LuV,2,yes,28,titanium:20,water,silica_dust:45;iron_oxide_dust:15;titanium:12;hafnium:11;thorium:3,slurry
+iron,#afbbcc,215.17,14.22,80.00,Iron,LV,2,yes,85,manganese:20,water,silica_dust:40;stone_dust:15;calcite:12;manganese:10;pyrite:8,slurry
+coal,#383a3d,216.00,8.20,23.92,Coal,LV,12,yes,85,iron:15,water,shale_dust:35;stone_dust:15;pyrite:14;graphite:10;germanium:3,slurry
+wrought_iron,#abbacc,212.73,16.18,80.00,Wrought Iron,LV,2,no,0,,none,none,none
+damascus_steel,#8a97a8,214.00,17.86,65.88,Damascus Steel,LV,2,no,0,,none,none,none
+orichalcum,#c97e1e,33.68,85.07,78.82,Orichalcum,UXV,0,no,0,,none,none,none
+praseodymium,#a1c48a,96.21,29.59,76.86,Praseodymium,ZPM,2,no,0,,none,none,none
+promethium,#a7afbc,217.14,11.17,73.73,Promethium,ZPM,2,no,0,,none,none,none
+europium,#c4b79d,40.00,19.90,76.86,Europium,ZPM,2,no,0,,none,none,none
+terbium,#b8bab9,150.00,1.08,72.94,Terbium,UHV,2,no,0,,none,none,none
+dysprosium,#b6b29e,50.00,13.19,71.37,Dysprosium,UHV,2,no,0,,none,none,none
+holmium,#b9af9a,40.65,16.76,72.55,Holmium,UHV,2,no,0,,none,none,none
+erbium,#b7a4a9,344.21,10.38,71.76,Erbium,UHV,2,no,0,,none,none,none
+thulium,#a0b0b8,200.00,13.04,72.16,Thulium,UHV,2,no,0,,none,none,none
+protactinium,#8898a8,210.00,19.05,65.88,Protactinium,UV,3,no,0,,none,none,none
+diamond,#9ce6f0,187.14,35.00,94.12,Diamond,EV,16,yes,45,graphite:15,none,kimberlite_dust:55;serpentine_dust:20;graphite:10;iron:6;quartz:5,none
 lapis,#3b5998,220.65,61.18,59.61,Lapis,MV,12,yes,70,calcite:20,none,limestone_dust:35;calcite:20;pyrite:12;silica_dust:8,none
 emerald,#4ec970,136.59,61.19,78.82,Emerald,HV,14,yes,55,beryllium:20,none,schist_dust:40;quartz:20;aluminum:8;beryllium:6;chromium:3,none
-obsidian,#231f2e,256.0,32.61,18.04,Obsidian,EV,16,no,0,,none,none,none
+obsidian,#231f2e,256.00,32.61,18.04,Obsidian,EV,16,no,0,,none,none,none
 amethyst,#9b72cf,266.45,44.93,81.18,Amethyst,HV,14,yes,55,quartz:20,none,basalt_dust:40;quartz:25;calcite:10;iron:8,none
 quartz,#ece8e1,38.18,4.66,92.55,Quartz,MV,14,yes,70,kaolin:20,none,granite_dust:40;silica_dust:25;kaolin:10;calcite:8;iron:3,none
 redstone,#c93b2b,6.08,78.61,78.82,Redstone,MV,1,yes,70,mercury:20,none,stone_dust:35;calcite:15;pyrite:12;mercury:10;sulfur:6,none
-manganese,#a89fa8,293.33,5.36,65.88,Manganese,MV,2,yes,65,iron:20,water,iron_oxide_dust:25;stone_dust:25;silica_dust:15;iron:10;cobalt:4,slurry
-cadmium,#b5b7bd,225.0,3.7,74.12,Cadmium,MV,3,no,0,,none,none,none
-germanium,#9ea3a6,204.0,3.73,65.1,Germanium,HV,3,no,0,,none,none,none
-selenium,#8f9499,210.0,6.67,60.0,Selenium,HV,4,no,0,,none,none,none
-rhenium,#9ba0a6,212.73,6.63,65.1,Rhenium,LuV,2,no,0,,none,none,none
-mercury,#c4c7cc,217.5,4.0,80.0,Mercury,MV,2,yes,40,gold:15,none,stone_dust:35;limestone_dust:15;pyrite:12;sulfur:8;gold:3,none
-calcite,#ebe9e2,46.67,3.83,92.16,Calcite,LV,6,no,0,,none,none,none
-pyrite,#c4b47a,47.03,37.76,76.86,Pyrite,LV,4,no,0,,none,none,none
-kaolin,#dedbd5,40.0,3.96,87.06,Kaolin,ULV,8,no,0,,none,none,none
-graphite,#4c5057,218.18,12.64,34.12,Graphite,LV,8,no,0,,none,none,none
+manganese,#a068a8,292.50,38.10,65.88,Manganese,MV,2,yes,65,iron:20,water,iron_oxide_dust:25;stone_dust:25;silica_dust:15;iron:10;cobalt:4,slurry
+cadmium,#97a0c2,227.44,22.16,76.08,Cadmium,MV,3,no,0,,none,none,none
+germanium,#8ea8ad,189.68,17.92,67.84,Germanium,HV,3,no,0,,none,none,none
+selenium,#a87d76,8.40,29.76,65.88,Selenium,HV,4,no,0,,none,none,none
+rhenium,#9a88b2,265.71,23.60,69.80,Rhenium,LuV,2,no,0,,none,none,none
+mercury,#b8cad6,204.00,14.02,83.92,Mercury,MV,2,yes,40,gold:15,none,stone_dust:35;limestone_dust:15;pyrite:12;sulfur:8;gold:3,none
+calcite,#f0ead8,45.00,10.00,94.12,Calcite,LV,6,no,0,,none,none,none
+pyrite,#d1b74f,48.00,62.20,81.96,Pyrite,LV,4,no,0,,none,none,none
+kaolin,#e6ddcf,36.52,10.00,90.20,Kaolin,ULV,8,no,0,,none,none,none
+graphite,#4b525c,215.29,18.48,36.08,Graphite,LV,8,no,0,,none,none,none
