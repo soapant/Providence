@@ -35,12 +35,12 @@
       ]
     },
     {
-      "id": "gen:furnace:aluminum:pure>ingot",
+      "id": "gen:furnace:aluminum:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Pure",
+          "item": "Pure Aluminum Dust",
           "count": 2
         }
       ],
@@ -895,12 +895,12 @@
       ]
     },
     {
-      "id": "gen:furnace:antimony:pure>ingot",
+      "id": "gen:furnace:antimony:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Antimony Pure",
+          "item": "Pure Antimony Dust",
           "count": 2
         }
       ],
@@ -1738,12 +1738,12 @@
       ]
     },
     {
-      "id": "gen:furnace:beryllium:pure>ingot",
+      "id": "gen:furnace:beryllium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Beryllium Pure",
+          "item": "Pure Beryllium Dust",
           "count": 2
         }
       ],
@@ -2202,12 +2202,12 @@
       ]
     },
     {
-      "id": "gen:furnace:bismuth:pure>ingot",
+      "id": "gen:furnace:bismuth:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Bismuth Pure",
+          "item": "Pure Bismuth Dust",
           "count": 2
         }
       ],
@@ -3656,12 +3656,12 @@
       ]
     },
     {
-      "id": "gen:furnace:carbon:pure>ingot",
+      "id": "gen:furnace:carbon:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Carbon Pure",
+          "item": "Pure Carbon Dust",
           "count": 2
         }
       ],
@@ -4516,12 +4516,12 @@
       ]
     },
     {
-      "id": "gen:furnace:chromium:pure>ingot",
+      "id": "gen:furnace:chromium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Chromium Pure",
+          "item": "Pure Chromium Dust",
           "count": 2
         }
       ],
@@ -4782,12 +4782,12 @@
       ]
     },
     {
-      "id": "gen:furnace:cobalt:pure>ingot",
+      "id": "gen:furnace:cobalt:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Cobalt Pure",
+          "item": "Pure Cobalt Dust",
           "count": 2
         }
       ],
@@ -5444,12 +5444,12 @@
       ]
     },
     {
-      "id": "gen:furnace:copper:pure>ingot",
+      "id": "gen:furnace:copper:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Copper Pure",
+          "item": "Pure Copper Dust",
           "count": 2
         }
       ],
@@ -8086,12 +8086,12 @@
       ]
     },
     {
-      "id": "gen:furnace:gold:pure>ingot",
+      "id": "gen:furnace:gold:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Gold Pure",
+          "item": "Pure Gold Dust",
           "count": 2
         }
       ],
@@ -9144,12 +9144,12 @@
       ]
     },
     {
-      "id": "gen:furnace:iridium:pure>ingot",
+      "id": "gen:furnace:iridium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Iridium Pure",
+          "item": "Pure Iridium Dust",
           "count": 2
         }
       ],
@@ -10004,12 +10004,12 @@
       ]
     },
     {
-      "id": "gen:furnace:lead:pure>ingot",
+      "id": "gen:furnace:lead:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Lead Pure",
+          "item": "Pure Lead Dust",
           "count": 2
         }
       ],
@@ -10253,12 +10253,12 @@
       ]
     },
     {
-      "id": "gen:furnace:lithium:pure>ingot",
+      "id": "gen:furnace:lithium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Lithium Pure",
+          "item": "Pure Lithium Dust",
           "count": 2
         }
       ],
@@ -11905,12 +11905,12 @@
       ]
     },
     {
-      "id": "gen:furnace:molybdenum:pure>ingot",
+      "id": "gen:furnace:molybdenum:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Molybdenum Pure",
+          "item": "Pure Molybdenum Dust",
           "count": 2
         }
       ],
@@ -13161,12 +13161,12 @@
       ]
     },
     {
-      "id": "gen:furnace:nickel:pure>ingot",
+      "id": "gen:furnace:nickel:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Nickel Pure",
+          "item": "Pure Nickel Dust",
           "count": 2
         }
       ],
@@ -13608,12 +13608,12 @@
       ]
     },
     {
-      "id": "gen:furnace:niobium:pure>ingot",
+      "id": "gen:furnace:niobium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Niobium Pure",
+          "item": "Pure Niobium Dust",
           "count": 2
         }
       ],
@@ -14270,12 +14270,12 @@
       ]
     },
     {
-      "id": "gen:furnace:osmium:pure>ingot",
+      "id": "gen:furnace:osmium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Osmium Pure",
+          "item": "Pure Osmium Dust",
           "count": 2
         }
       ],
@@ -14536,12 +14536,12 @@
       ]
     },
     {
-      "id": "gen:furnace:palladium:pure>ingot",
+      "id": "gen:furnace:palladium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Palladium Pure",
+          "item": "Pure Palladium Dust",
           "count": 2
         }
       ],
@@ -15396,12 +15396,12 @@
       ]
     },
     {
-      "id": "gen:furnace:platinum:pure>ingot",
+      "id": "gen:furnace:platinum:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Platinum Pure",
+          "item": "Pure Platinum Dust",
           "count": 2
         }
       ],
@@ -18236,12 +18236,12 @@
       ]
     },
     {
-      "id": "gen:furnace:silver:pure>ingot",
+      "id": "gen:furnace:silver:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Silver Pure",
+          "item": "Pure Silver Dust",
           "count": 2
         }
       ],
@@ -19871,12 +19871,12 @@
       ]
     },
     {
-      "id": "gen:furnace:tantalum:pure>ingot",
+      "id": "gen:furnace:tantalum:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Tantalum Pure",
+          "item": "Pure Tantalum Dust",
           "count": 2
         }
       ],
@@ -20714,12 +20714,12 @@
       ]
     },
     {
-      "id": "gen:furnace:thorium:pure>ingot",
+      "id": "gen:furnace:thorium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Thorium Pure",
+          "item": "Pure Thorium Dust",
           "count": 2
         }
       ],
@@ -20980,12 +20980,12 @@
       ]
     },
     {
-      "id": "gen:furnace:tin:pure>ingot",
+      "id": "gen:furnace:tin:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Tin Pure",
+          "item": "Pure Tin Dust",
           "count": 2
         }
       ],
@@ -21246,12 +21246,12 @@
       ]
     },
     {
-      "id": "gen:furnace:titanium:pure>ingot",
+      "id": "gen:furnace:titanium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Titanium Pure",
+          "item": "Pure Titanium Dust",
           "count": 2
         }
       ],
@@ -21710,12 +21710,12 @@
       ]
     },
     {
-      "id": "gen:furnace:tungsten:pure>ingot",
+      "id": "gen:furnace:tungsten:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Tungsten Pure",
+          "item": "Pure Tungsten Dust",
           "count": 2
         }
       ],
@@ -22157,12 +22157,12 @@
       ]
     },
     {
-      "id": "gen:furnace:uranium:pure>ingot",
+      "id": "gen:furnace:uranium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Uranium Pure",
+          "item": "Pure Uranium Dust",
           "count": 2
         }
       ],
@@ -22406,12 +22406,12 @@
       ]
     },
     {
-      "id": "gen:furnace:vanadium:pure>ingot",
+      "id": "gen:furnace:vanadium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Vanadium Pure",
+          "item": "Pure Vanadium Dust",
           "count": 2
         }
       ],
@@ -23464,12 +23464,12 @@
       ]
     },
     {
-      "id": "gen:furnace:zinc:pure>ingot",
+      "id": "gen:furnace:zinc:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Zinc Pure",
+          "item": "Pure Zinc Dust",
           "count": 2
         }
       ],
@@ -23730,12 +23730,12 @@
       ]
     },
     {
-      "id": "gen:furnace:zirconium:pure>ingot",
+      "id": "gen:furnace:zirconium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Zirconium Pure",
+          "item": "Pure Zirconium Dust",
           "count": 2
         }
       ],
@@ -23996,12 +23996,12 @@
       ]
     },
     {
-      "id": "gen:furnace:iron:pure>ingot",
+      "id": "gen:furnace:iron:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Iron Pure",
+          "item": "Pure Iron Dust",
           "count": 2
         }
       ],
@@ -24262,12 +24262,12 @@
       ]
     },
     {
-      "id": "gen:furnace:coal:pure>ingot",
+      "id": "gen:furnace:coal:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Coal Pure",
+          "item": "Pure Coal Dust",
           "count": 2
         }
       ],
@@ -26904,12 +26904,12 @@
       ]
     },
     {
-      "id": "gen:furnace:diamond:pure>ingot",
+      "id": "gen:furnace:diamond:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Diamond Pure",
+          "item": "Pure Diamond Dust",
           "count": 2
         }
       ],
@@ -27170,12 +27170,12 @@
       ]
     },
     {
-      "id": "gen:furnace:lapis:pure>ingot",
+      "id": "gen:furnace:lapis:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Lapis Pure",
+          "item": "Pure Lapis Dust",
           "count": 2
         }
       ],
@@ -27436,12 +27436,12 @@
       ]
     },
     {
-      "id": "gen:furnace:emerald:pure>ingot",
+      "id": "gen:furnace:emerald:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Emerald Pure",
+          "item": "Pure Emerald Dust",
           "count": 2
         }
       ],
@@ -27900,12 +27900,12 @@
       ]
     },
     {
-      "id": "gen:furnace:amethyst:pure>ingot",
+      "id": "gen:furnace:amethyst:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Amethyst Pure",
+          "item": "Pure Amethyst Dust",
           "count": 2
         }
       ],
@@ -28166,12 +28166,12 @@
       ]
     },
     {
-      "id": "gen:furnace:quartz:pure>ingot",
+      "id": "gen:furnace:quartz:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Quartz Pure",
+          "item": "Pure Quartz Dust",
           "count": 2
         }
       ],
@@ -28432,12 +28432,12 @@
       ]
     },
     {
-      "id": "gen:furnace:redstone:pure>ingot",
+      "id": "gen:furnace:redstone:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Redstone Pure",
+          "item": "Pure Redstone Dust",
           "count": 2
         }
       ],
@@ -28698,12 +28698,12 @@
       ]
     },
     {
-      "id": "gen:furnace:manganese:pure>ingot",
+      "id": "gen:furnace:manganese:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Manganese Pure",
+          "item": "Pure Manganese Dust",
           "count": 2
         }
       ],
@@ -29756,12 +29756,12 @@
       ]
     },
     {
-      "id": "gen:furnace:mercury:pure>ingot",
+      "id": "gen:furnace:mercury:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Mercury Pure",
+          "item": "Pure Mercury Dust",
           "count": 2
         }
       ],
