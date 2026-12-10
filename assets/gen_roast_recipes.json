@@ -1,0 +1,454 @@
+{
+  "recipes": [
+    {
+      "id": "gen:roaster:antimony:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Antimony",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:roaster:bismuth:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Bismuth",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:roaster:cobalt:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Cobalt",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 3000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 3000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:roaster:copper:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Copper",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:roaster:iridium:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Iridium",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 7000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:roaster:lead:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Lead",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:roaster:molybdenum:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Molybdenum",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 6000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:roaster:nickel:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Nickel",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 3000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 3000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:roaster:osmium:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Osmium",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 7000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:roaster:palladium:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Palladium",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 7000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:roaster:platinum:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Platinum",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 7000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 7000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:roaster:silver:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Silver",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 5000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 5000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:roaster:zinc:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Zinc",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 2000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:roaster:redstone:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Redstone",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 2000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:roaster:mercury:roast",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Mercury",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 2000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    }
+  ]
+}
