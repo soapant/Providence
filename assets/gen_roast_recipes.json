@@ -1,28 +1,6 @@
 {
   "recipes": [
     {
-      "id": "gen:reduction_furnace:aluminum:reduce",
-      "machine": "reduction_furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Concentrated Aluminum",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Aluminum Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
       "id": "gen:roaster:antimony:roast",
       "machine": "roaster",
       "shaped": false,
@@ -50,28 +28,6 @@
         "type": "eu",
         "euPerTick": 2,
         "minTier": "ULV"
-      }
-    },
-    {
-      "id": "gen:reduction_furnace:beryllium:reduce",
-      "machine": "reduction_furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Concentrated Beryllium",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Beryllium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
       }
     },
     {
@@ -291,28 +247,6 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:lithium:reduce",
-      "machine": "reduction_furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Concentrated Lithium",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Lithium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
       "id": "gen:roaster:molybdenum:roast",
       "machine": "roaster",
       "shaped": false,
@@ -370,28 +304,6 @@
         "type": "eu",
         "euPerTick": 128,
         "minTier": "HV"
-      }
-    },
-    {
-      "id": "gen:reduction_furnace:niobium:reduce",
-      "machine": "reduction_furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Concentrated Niobium",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Niobium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
       }
     },
     {
@@ -515,50 +427,6 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:tantalum:reduce",
-      "machine": "reduction_furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Concentrated Tantalum",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Tantalum Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:reduction_furnace:thorium:reduce",
-      "machine": "reduction_furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Concentrated Thorium",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Thorium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
-      }
-    },
-    {
       "id": "gen:reduction_furnace:tin:reduce",
       "machine": "reduction_furnace",
       "shaped": false,
@@ -622,50 +490,6 @@
         "type": "eu",
         "euPerTick": 32768,
         "minTier": "ZPM"
-      }
-    },
-    {
-      "id": "gen:reduction_furnace:uranium:reduce",
-      "machine": "reduction_furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Concentrated Uranium",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Uranium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
-      }
-    },
-    {
-      "id": "gen:reduction_furnace:vanadium:reduce",
-      "machine": "reduction_furnace",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Concentrated Vanadium",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Vanadium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
       }
     },
     {

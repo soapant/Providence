@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_ores_json import color_display, form_display, load_colors, load_ore_flags
+from gen_ores_json import color_display, form_display, load_colors, load_ore_flags, load_leach_flags
 
 RELATIONS = [
     {"machine": "furnace", "in": "raw_ore", "in_count": 4, "out": "ingot", "out_count": 1},
@@ -43,10 +43,13 @@ def main():
 
     colors = load_colors(args.csv)
     flags = load_ore_flags(args.csv)
+    leach = load_leach_flags(args.csv)
     recipes = []
     for color in colors:
         for rel in RELATIONS:
             if not rel.get("any_material") and color not in flags:
+                continue
+            if rel["in"] == "concentrated" and color in leach:
                 continue
             if rel.get("out_wire") is not None:
                 out_name = f"{color_display(color)} {rel['out_wire']}x Wire"

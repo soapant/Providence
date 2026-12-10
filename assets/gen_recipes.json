@@ -35,13 +35,13 @@
       ]
     },
     {
-      "id": "gen:furnace:aluminum:concentrated>ingot",
+      "id": "gen:furnace:aluminum:pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Aluminum",
-          "count": 3
+          "item": "Aluminum Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -895,6 +895,23 @@
       ]
     },
     {
+      "id": "gen:furnace:antimony:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Antimony Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:antimony:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -1721,13 +1738,13 @@
       ]
     },
     {
-      "id": "gen:furnace:beryllium:concentrated>ingot",
+      "id": "gen:furnace:beryllium:pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Beryllium",
-          "count": 3
+          "item": "Beryllium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -2175,6 +2192,23 @@
         {
           "item": "Concentrated Bismuth",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:bismuth:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bismuth Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -3622,6 +3656,23 @@
       ]
     },
     {
+      "id": "gen:furnace:carbon:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Carbon Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:carbon:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4465,6 +4516,23 @@
       ]
     },
     {
+      "id": "gen:furnace:chromium:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromium Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:chromium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4704,6 +4772,23 @@
         {
           "item": "Concentrated Cobalt",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:cobalt:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cobalt Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -5349,6 +5434,23 @@
         {
           "item": "Concentrated Copper",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:copper:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Copper Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -7984,6 +8086,23 @@
       ]
     },
     {
+      "id": "gen:furnace:gold:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gold Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:gold:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9025,6 +9144,23 @@
       ]
     },
     {
+      "id": "gen:furnace:iridium:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iridium Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:iridium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9868,6 +10004,23 @@
       ]
     },
     {
+      "id": "gen:furnace:lead:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lead Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:lead:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -10100,13 +10253,13 @@
       ]
     },
     {
-      "id": "gen:furnace:lithium:concentrated>ingot",
+      "id": "gen:furnace:lithium:pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Lithium",
-          "count": 3
+          "item": "Lithium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -11752,6 +11905,23 @@
       ]
     },
     {
+      "id": "gen:furnace:molybdenum:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Molybdenum Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:molybdenum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12991,6 +13161,23 @@
       ]
     },
     {
+      "id": "gen:furnace:nickel:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nickel Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:nickel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13421,13 +13608,13 @@
       ]
     },
     {
-      "id": "gen:furnace:niobium:concentrated>ingot",
+      "id": "gen:furnace:niobium:pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Niobium",
-          "count": 3
+          "item": "Niobium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -14083,6 +14270,23 @@
       ]
     },
     {
+      "id": "gen:furnace:osmium:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Osmium Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:osmium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -14322,6 +14526,23 @@
         {
           "item": "Concentrated Palladium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:palladium:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Palladium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -15165,6 +15386,23 @@
         {
           "item": "Concentrated Platinum",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:platinum:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Platinum Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -17998,6 +18236,23 @@
       ]
     },
     {
+      "id": "gen:furnace:silver:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silver Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:silver:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -19616,13 +19871,13 @@
       ]
     },
     {
-      "id": "gen:furnace:tantalum:concentrated>ingot",
+      "id": "gen:furnace:tantalum:pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Tantalum",
-          "count": 3
+          "item": "Tantalum Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -20459,13 +20714,13 @@
       ]
     },
     {
-      "id": "gen:furnace:thorium:concentrated>ingot",
+      "id": "gen:furnace:thorium:pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Thorium",
-          "count": 3
+          "item": "Thorium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -20725,6 +20980,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tin:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tin Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tin:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -20964,6 +21236,23 @@
         {
           "item": "Concentrated Titanium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:titanium:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Titanium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -21421,6 +21710,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tungsten:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tungsten Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tungsten:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -21851,13 +22157,13 @@
       ]
     },
     {
-      "id": "gen:furnace:uranium:concentrated>ingot",
+      "id": "gen:furnace:uranium:pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Uranium",
-          "count": 3
+          "item": "Uranium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -22100,13 +22406,13 @@
       ]
     },
     {
-      "id": "gen:furnace:vanadium:concentrated>ingot",
+      "id": "gen:furnace:vanadium:pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Vanadium",
-          "count": 3
+          "item": "Vanadium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -23158,6 +23464,23 @@
       ]
     },
     {
+      "id": "gen:furnace:zinc:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zinc Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:zinc:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -23397,6 +23720,23 @@
         {
           "item": "Concentrated Zirconium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:zirconium:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zirconium Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -23656,6 +23996,23 @@
       ]
     },
     {
+      "id": "gen:furnace:iron:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iron Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -23895,6 +24252,23 @@
         {
           "item": "Concentrated Coal",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:coal:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Coal Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -26530,6 +26904,23 @@
       ]
     },
     {
+      "id": "gen:furnace:diamond:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Diamond Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:diamond:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -26779,6 +27170,23 @@
       ]
     },
     {
+      "id": "gen:furnace:lapis:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lapis Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:lapis:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -27018,6 +27426,23 @@
         {
           "item": "Concentrated Emerald",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:emerald:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Emerald Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -27475,6 +27900,23 @@
       ]
     },
     {
+      "id": "gen:furnace:amethyst:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Amethyst Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:amethyst:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -27714,6 +28156,23 @@
         {
           "item": "Concentrated Quartz",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:quartz:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Quartz Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -27973,6 +28432,23 @@
       ]
     },
     {
+      "id": "gen:furnace:redstone:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Redstone Pure",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:redstone:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -28212,6 +28688,23 @@
         {
           "item": "Concentrated Manganese",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:manganese:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Pure",
+          "count": 2
         }
       ],
       "outputs": [
@@ -29253,6 +29746,23 @@
         {
           "item": "Concentrated Mercury",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:mercury:pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Pure",
+          "count": 2
         }
       ],
       "outputs": [

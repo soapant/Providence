@@ -82,6 +82,17 @@ def load_ore_flags(csv_path):
     return flags
 
 
+def load_leach_flags(csv_path):
+    flags = set()
+    with open(csv_path, newline="") as f:
+        for row in csv.DictReader(f):
+            name = (row.get("name") or "").strip()
+            method = (row.get("concentration") or "").strip().lower()
+            if name and method == "leach":
+                flags.add(name)
+    return flags
+
+
 def load_material_tiers(csv_path):
     tiers = {}
     with open(csv_path, newline="") as f:
@@ -121,13 +132,15 @@ def collect_bases(dirpath):
     return bases
 
 
-def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None, tiers=None):
+def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None, tiers=None, leach_flags=None):
     items = []
     for ores_dir, bases in dir_bases:
         ores_dir_abs = os.path.abspath(ores_dir)
         for color in colors:
             for form_key, base_file in bases:
                 if ore_flags is not None and color not in ore_flags and form_key in NO_ORE_EXCLUDED_FORMS:
+                    continue
+                if leach_flags is not None and color in leach_flags and form_key == "concentrated":
                     continue
                 display = form_display(form_key, color)
                 icon_name = f"{color}_{form_key}.png" if name_style == "color_form" else base_file.replace("_base", f"_{color}")
@@ -180,6 +193,7 @@ def main():
 
     colors = load_colors(args.csv)
     ore_flags = load_ore_flags(args.csv)
+    leach_flags = load_leach_flags(args.csv)
     tiers = load_material_tiers(args.csv)
     dir_bases = []
     if os.path.isdir(args.ores_dir):
@@ -275,7 +289,7 @@ def main():
         os.replace(tmp, args.blocks_out)
         print(args.blocks_out)
 
-    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1" + "|" + json.dumps(tiers, sort_keys=True)
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1" + "|" + json.dumps(tiers, sort_keys=True) + "|" + json.dumps(sorted(leach_flags))
 
     if (not args.force and os.path.exists(args.out)
             and cache_is_fresh(args.cache, sig)):
@@ -283,7 +297,7 @@ def main():
         return
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags, tiers=tiers)
+    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags, tiers=tiers, leach_flags=leach_flags)
     if args.gen_blocks:
         for color in colors:
             if color not in ore_flags:

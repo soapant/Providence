@@ -19,6 +19,7 @@ CONFIG = {
 }
 
 ROAST_METHODS = ("flotation",)
+SOLUTION_METHODS = ("leach",)
 
 
 def load_voltage_data(path):
@@ -72,6 +73,8 @@ def main():
         if not color or get(row, "hasOre").lower() not in ("yes", "true", "1"):
             continue
         method = optional(get(row, "concentration"))
+        if method in SOLUTION_METHODS:
+            continue
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
