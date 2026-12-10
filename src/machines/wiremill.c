@@ -13,12 +13,6 @@ static void WiremillTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 20);
 }
 
-static void WiremillSetup(MachineDef *m, VoltageTier tier, void *ud) {
-  (void)ud;
-  m->energyStorages[0].tier = tier;
-  m->energyStorages[0].hasTier = true;
-}
-
 static void WiremillInit(void) {
   static bool registered = false;
   if (registered)
@@ -47,7 +41,6 @@ static void WiremillInit(void) {
   def.machine.energyStorages[0].input = true;
   def.machine.recipeId = WIREMILL_RECIPE_ID;
   def.machine.tickFn = WiremillTick;
-  def.setup = WiremillSetup;
   MachineTiers_Register(&def);
 }
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, WiremillInit);
