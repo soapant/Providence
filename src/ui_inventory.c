@@ -495,7 +495,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
 
   
   int tabY = preview.panelY - 52;
-  if (machineMode) {
+  {
     float cx = (float)preview.panelX + (float)preview.panelW * 0.5f;
     float ay = (float)preview.panelY - 46.0f;
     Rectangle leftArrow = {cx - 96.0f, ay, 32.0f, 32.0f};
@@ -515,21 +515,49 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       else if (CheckCollisionPointRec(mouse, rightArrow))
         game->recipeIndex = (game->recipeIndex + 1) % count;
     }
-  } else {
-  int tabX = preview.panelX + 2;
-  for (int i=0;i<count;i++) {
-    const Recipe *rr = Recipes_Get(indices[i]);
-    const MachineDef *rm = rr ? Machine_Find(rr->machine) : NULL;
-    const char *mn = (rm && rm->name[0]) ? rm->name : (rr ? rr->machine : "?");
-    ItemId mi = MachineDisplayItem(mn);
-    Rectangle mrect = {(float)tabX,(float)tabY-2,48,48};
-    bool sel = (i == game->recipeIndex);
-    DrawRectangleRec(mrect,(Color){40,40,40,220});
-    DrawRectangleLinesEx(mrect, 2, sel ? YELLOW : GRAY);
-    if (mi != ITEM_NONE) { ItemStack mst={mi,1}; DrawStackIcon(&mst,mrect.x+4,mrect.y+4,40); }
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(GetMousePosition(), mrect)) game->recipeIndex = i;
-    tabX += 54;
   }
+  if (!machineMode) {
+    int tabX = preview.panelX + 2;
+    int seenCap = count > 0 ? count : 1;
+    const char *seen[seenCap];
+    int seenCount = 0;
+    for (int i = 0; i < count; i++) {
+      const Recipe *rr = Recipes_Get(indices[i]);
+      if (rr == NULL)
+        continue;
+      bool dup = false;
+      for (int k = 0; k < seenCount; k++)
+        if (strcmp(seen[k], rr->machine) == 0) {
+          dup = true;
+          break;
+        }
+      if (dup)
+        continue;
+      seen[seenCount++] = rr->machine;
+      const MachineDef *rm = Machine_Find(rr->machine);
+      const char *mn = (rm && rm->name[0]) ? rm->name : rr->machine;
+      ItemId mi = MachineDisplayItem(mn);
+      Rectangle mrect = {(float)tabX, (float)tabY - 2, 48, 48};
+      bool sel = strcmp(rr->machine, r->machine) == 0;
+      DrawRectangleRec(mrect, (Color){40, 40, 40, 220});
+      DrawRectangleLinesEx(mrect, 2, sel ? YELLOW : GRAY);
+      if (mi != ITEM_NONE) {
+        ItemStack mst = {mi, 1};
+        DrawStackIcon(&mst, mrect.x + 4, mrect.y + 4, 40);
+      }
+      if (CheckCollisionPointRec(GetMousePosition(), mrect)) {
+        float tsize = Ui_Scale(18);
+        int nameW = (int)MeasureTextEx(Ui_Font(), mn, tsize, 0).x;
+        DrawRectangle((int)mrect.x, (int)(mrect.y - 22), nameW + 8, 20,
+                      (Color){20, 20, 20, 220});
+        DrawTextEx(Ui_Font(), mn, (Vector2){mrect.x + 4, mrect.y - 21}, tsize,
+                   0, WHITE);
+      }
+      if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+          CheckCollisionPointRec(GetMousePosition(), mrect))
+        game->recipeIndex = i;
+      tabX += 54;
+    }
   }
 
   RecipeViewMarkChances(r, &preview);
