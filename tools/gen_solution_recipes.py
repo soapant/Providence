@@ -8,15 +8,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import cache_is_fresh, project_root, write_cache, write_json
 from gen_ores_json import form_display
-from material_csv import get, load_rows, optional, parse_weighted
-from gen_ore_processing import byproduct_name
+from material_csv import get, load_rows, optional
 
 TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
 
 CONFIG = {
     "machine": "precipitation_tank",
     "fluid_mb": 500,
-    "fluid_tier_mult": 2,
+    "fluid_tier_mult": 1,
     "fluid_min_tier": 1,
     "energy_mult": 1,
 }
@@ -34,9 +33,9 @@ def load_voltage_data(path):
     return indices, eus
 
 
-def fluid_amount(tier_index):
+def fluid_amount(tier_index, base=CONFIG["fluid_mb"]):
     tier = max(tier_index, CONFIG["fluid_min_tier"])
-    return CONFIG["fluid_mb"] * tier * CONFIG["fluid_tier_mult"]
+    return base * tier * CONFIG["fluid_tier_mult"]
 
 
 def signature(csv_path, voltage_csv):
@@ -79,12 +78,9 @@ def main():
             "machine": "purifier",
             "shaped": False,
             "inputs": [{"item": form_display("dust_impure", color), "count": 1},
-                       {"fluid": "water", "amount": 1000}],
+                       {"fluid": "sulfuric_acid", "amount": 1000}],
             "outputs": [{"item": form_display("dust_pure", color), "count": max(1, int(round(ymult)))},
-                        {"fluid": "acid_tailings", "amount": 1000}]
-                       + [{"item": byproduct_name(n), "count": max(1, int(round(ymult))),
-                           "chance": int(max(0, min(100, c)))}
-                          for n, c in parse_weighted(optional(get(row, "crush_chanced_outputs")))],
+                        {"fluid": "acid_tailings", "amount": 1000}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
                        "minTier": tier_name},
         })
@@ -101,8 +97,12 @@ def main():
             "machine": CONFIG["machine"],
             "shaped": False,
             "inputs": [{"fluid": solution,
-                        "amount": fluid_amount(tier_index)}],
-            "outputs": [{"item": form_display("dust_impure", color), "count": max(1, int(round(ymult)))}],
+                        "amount": fluid_amount(tier_index)},
+                       {"fluid": "hydrogen_sulfide",
+                        "amount": fluid_amount(tier_index, 250)}],
+            "outputs": [{"item": form_display("dust_impure", color), "count": max(1, int(round(ymult)))},
+                        {"fluid": "acid_tailings",
+                         "amount": fluid_amount(tier_index)}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
                        "minTier": tier_name},
         })
@@ -112,7 +112,9 @@ def main():
             "shaped": False,
             "inputs": [{"fluid": solution,
                         "amount": fluid_amount(tier_index)}],
-            "outputs": [{"item": form_display("crystal", color), "count": max(1, int(round(ymult)))}],
+            "outputs": [{"item": form_display("crystal", color), "count": max(1, int(round(ymult)))},
+                        {"fluid": "acid_tailings",
+                         "amount": fluid_amount(tier_index)}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
                        "minTier": tier_name},
         })

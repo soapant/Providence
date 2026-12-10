@@ -6,18 +6,18 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Aluminum",
+          "item": "Refined Crushed Aluminum",
           "count": 1
         },
         {
           "fluid": "alkali_solution",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "outputs": [
         {
           "fluid": "aluminum_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "energy": {
@@ -32,12 +32,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Antimony",
+          "item": "Refined Crushed Antimony",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -47,7 +47,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "energy": {
@@ -62,18 +62,18 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Beryllium",
+          "item": "Refined Crushed Beryllium",
           "count": 1
         },
         {
           "fluid": "alkali_solution",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "outputs": [
         {
           "fluid": "beryllium_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "energy": {
@@ -88,12 +88,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Bismuth",
+          "item": "Refined Crushed Bismuth",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -103,7 +103,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "energy": {
@@ -118,7 +118,7 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Carbon",
+          "item": "Refined Crushed Carbon",
           "count": 1
         }
       ],
@@ -140,12 +140,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Chromium",
+          "item": "Refined Crushed Chromium",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -155,7 +155,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "energy": {
@@ -170,12 +170,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Cobalt",
+          "item": "Refined Crushed Cobalt",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 3000
+          "amount": 1500
         }
       ],
       "outputs": [
@@ -185,7 +185,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 3000
+          "amount": 1500
         }
       ],
       "energy": {
@@ -200,12 +200,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Copper",
+          "item": "Refined Crushed Copper",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -215,7 +215,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "energy": {
@@ -230,12 +230,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Gold",
+          "item": "Refined Crushed Gold",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 5000
+          "amount": 2500
         }
       ],
       "outputs": [
@@ -245,7 +245,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 5000
+          "amount": 2500
         }
       ],
       "energy": {
@@ -260,12 +260,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Iridium",
+          "item": "Refined Crushed Iridium",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -275,7 +275,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "energy": {
@@ -290,12 +290,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Lead",
+          "item": "Refined Crushed Lead",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -305,7 +305,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "energy": {
@@ -320,18 +320,18 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Lithium",
+          "item": "Refined Crushed Lithium",
           "count": 1
         },
         {
           "fluid": "brine",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "outputs": [
         {
           "fluid": "lithium_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "energy": {
@@ -346,12 +346,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Molybdenum",
+          "item": "Refined Crushed Molybdenum",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
@@ -361,7 +361,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "energy": {
@@ -376,12 +376,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Nickel",
+          "item": "Refined Crushed Nickel",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 3000
+          "amount": 1500
         }
       ],
       "outputs": [
@@ -391,7 +391,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 3000
+          "amount": 1500
         }
       ],
       "energy": {
@@ -406,18 +406,18 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Niobium",
+          "item": "Refined Crushed Niobium",
           "count": 1
         },
         {
           "fluid": "sulfuric_acid",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
         {
           "fluid": "niobium_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "energy": {
@@ -432,12 +432,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Osmium",
+          "item": "Refined Crushed Osmium",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -447,7 +447,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "energy": {
@@ -462,12 +462,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Palladium",
+          "item": "Refined Crushed Palladium",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -477,7 +477,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "energy": {
@@ -492,12 +492,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Platinum",
+          "item": "Refined Crushed Platinum",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -507,7 +507,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "energy": {
@@ -522,12 +522,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Silver",
+          "item": "Refined Crushed Silver",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 5000
+          "amount": 2500
         }
       ],
       "outputs": [
@@ -537,7 +537,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 5000
+          "amount": 2500
         }
       ],
       "energy": {
@@ -552,18 +552,18 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Tantalum",
+          "item": "Refined Crushed Tantalum",
           "count": 1
         },
         {
           "fluid": "sulfuric_acid",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
         {
           "fluid": "tantalum_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "energy": {
@@ -578,18 +578,18 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Thorium",
+          "item": "Refined Crushed Thorium",
           "count": 1
         },
         {
           "fluid": "sulfuric_acid",
-          "amount": 8000
+          "amount": 4000
         }
       ],
       "outputs": [
         {
           "fluid": "thorium_pregnant_leach_solution",
-          "amount": 8000
+          "amount": 4000
         }
       ],
       "energy": {
@@ -604,12 +604,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Tin",
+          "item": "Refined Crushed Tin",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -619,7 +619,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "energy": {
@@ -634,12 +634,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Titanium",
+          "item": "Refined Crushed Titanium",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "outputs": [
@@ -649,7 +649,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "energy": {
@@ -664,12 +664,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Tungsten",
+          "item": "Refined Crushed Tungsten",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -679,7 +679,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "energy": {
@@ -694,18 +694,18 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Uranium",
+          "item": "Refined Crushed Uranium",
           "count": 1
         },
         {
           "fluid": "sulfuric_acid",
-          "amount": 8000
+          "amount": 4000
         }
       ],
       "outputs": [
         {
           "fluid": "uranium_pregnant_leach_solution",
-          "amount": 8000
+          "amount": 4000
         }
       ],
       "energy": {
@@ -720,18 +720,18 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Vanadium",
+          "item": "Refined Crushed Vanadium",
           "count": 1
         },
         {
           "fluid": "sulfuric_acid",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
         {
           "fluid": "vanadium_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "energy": {
@@ -746,12 +746,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Zinc",
+          "item": "Refined Crushed Zinc",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -761,7 +761,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "energy": {
@@ -776,12 +776,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Zirconium",
+          "item": "Refined Crushed Zirconium",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
@@ -791,7 +791,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "energy": {
@@ -806,12 +806,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Iron",
+          "item": "Refined Crushed Iron",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -821,7 +821,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "energy": {
@@ -836,12 +836,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Coal",
+          "item": "Refined Crushed Coal",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -851,7 +851,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "energy": {
@@ -866,12 +866,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Diamond",
+          "item": "Refined Crushed Diamond",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "outputs": [
@@ -881,7 +881,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "energy": {
@@ -896,7 +896,7 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Lapis",
+          "item": "Refined Crushed Lapis",
           "count": 1
         }
       ],
@@ -918,7 +918,7 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Emerald",
+          "item": "Refined Crushed Emerald",
           "count": 1
         }
       ],
@@ -940,7 +940,7 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Amethyst",
+          "item": "Refined Crushed Amethyst",
           "count": 1
         }
       ],
@@ -962,7 +962,7 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Quartz",
+          "item": "Refined Crushed Quartz",
           "count": 1
         }
       ],
@@ -984,12 +984,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Redstone",
+          "item": "Refined Crushed Redstone",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -999,7 +999,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "energy": {
@@ -1014,12 +1014,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Manganese",
+          "item": "Refined Crushed Manganese",
           "count": 1
         },
         {
           "fluid": "water",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -1029,7 +1029,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "energy": {
@@ -1044,12 +1044,12 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Mercury",
+          "item": "Refined Crushed Mercury",
           "count": 1
         },
         {
           "fluid": "flotation_water",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -1059,7 +1059,7 @@
         },
         {
           "fluid": "acid_tailings",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "energy": {

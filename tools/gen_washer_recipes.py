@@ -15,7 +15,7 @@ TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0
 CONFIG = {
     "machine": "ore_washer",
     "fluid_mb": 500,
-    "fluid_tier_mult": 2,
+    "fluid_tier_mult": 1,
     "fluid_min_tier": 1,
     "fluid_out_mb": 500,
     "energy_mult": 1,
@@ -84,7 +84,7 @@ def main():
         fluid = optional(get(row, "wash_fluid"))
         fluid_out = optional(get(row, "wash_output_fluid"))
 
-        inputs = [{"item": form_display("crushed", color), "count": 1}]
+        inputs = [{"item": form_display("crushed_refined", color), "count": 1}]
         if fluid and method not in DRY_METHODS:
             inputs.append({"fluid": fluid,
                            "amount": fluid_amount(CONFIG["fluid_mb"], tier_index)})

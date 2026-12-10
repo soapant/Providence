@@ -11,7 +11,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -21,7 +21,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 1000
+          "amount": 333
         }
       ],
       "energy": {
@@ -41,7 +41,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -51,7 +51,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 1000
+          "amount": 333
         }
       ],
       "energy": {
@@ -115,7 +115,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 3000
+          "amount": 1500
         }
       ],
       "outputs": [
@@ -125,7 +125,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 3000
+          "amount": 1000
         }
       ],
       "energy": {
@@ -145,7 +145,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -155,7 +155,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 1000
+          "amount": 333
         }
       ],
       "energy": {
@@ -197,7 +197,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -207,7 +207,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 7000
+          "amount": 2333
         }
       ],
       "energy": {
@@ -227,7 +227,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
@@ -237,7 +237,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 1000
+          "amount": 333
         }
       ],
       "energy": {
@@ -257,7 +257,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
@@ -267,7 +267,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 6000
+          "amount": 2000
         }
       ],
       "energy": {
@@ -287,7 +287,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 3000
+          "amount": 1500
         }
       ],
       "outputs": [
@@ -297,7 +297,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 3000
+          "amount": 1000
         }
       ],
       "energy": {
@@ -317,7 +317,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -327,7 +327,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 7000
+          "amount": 2333
         }
       ],
       "energy": {
@@ -347,7 +347,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -357,7 +357,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 7000
+          "amount": 2333
         }
       ],
       "energy": {
@@ -377,7 +377,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 7000
+          "amount": 3500
         }
       ],
       "outputs": [
@@ -387,7 +387,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 7000
+          "amount": 2333
         }
       ],
       "energy": {
@@ -407,7 +407,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 5000
+          "amount": 2500
         }
       ],
       "outputs": [
@@ -417,7 +417,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 5000
+          "amount": 1666
         }
       ],
       "energy": {
@@ -503,7 +503,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -513,7 +513,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 2000
+          "amount": 666
         }
       ],
       "energy": {
@@ -709,7 +709,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -719,7 +719,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 2000
+          "amount": 666
         }
       ],
       "energy": {
@@ -761,7 +761,7 @@
         },
         {
           "fluid": "oxygen",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "outputs": [
@@ -771,7 +771,7 @@
         },
         {
           "fluid": "sulfur_dioxide",
-          "amount": 2000
+          "amount": 666
         }
       ],
       "energy": {

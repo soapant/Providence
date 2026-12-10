@@ -10,22 +10,22 @@ from common import cache_is_fresh, project_root, write_cache, write_json
 from gen_ores_json import color_display, form_display
 from material_csv import get, load_rows, optional, parse_weighted
 
-TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
-
 CONFIG = {
     "machine": "ore_mill",
     "mode": 1,
-    "input_form": "raw_ore",
-    "input_count": 1,
-    "output_form": "crushed",
-    "output_count": 1,
     "byproduct_form": "dust",
     "fluid_mb": 100,
-    "fluid_tier_mult": 2,
+    "fluid_tier_mult": 1,
     "fluid_min_tier": 1,
     "fluid_out_mb": 100,
     "energy_mult": 1,
 }
+
+CRUSH_STAGES = (
+    ("raw_ore", "crushed"),
+    ("crushed", "crushed_purified"),
+    ("crushed_purified", "crushed_refined"),
+)
 
 
 def load_voltage_data(path):
@@ -91,35 +91,35 @@ def main():
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
-        ymult = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)] * 1.0
         fluid = optional(get(row, "crush_fluid"))
         fluid_out = optional(get(row, "crush_output_fluid"))
         chanced = parse_weighted(optional(get(row, "crush_chanced_outputs")))
 
-        inputs = [{"item": form_display(CONFIG["input_form"], color),
-                   "count": CONFIG["input_count"]}]
-        if fluid:
-            inputs.append({"fluid": fluid,
-                           "amount": crush_fluid_amount(tier_index)})
-        outputs = [{"item": form_display(CONFIG["output_form"], color),
-                    "count": max(1, int(round(CONFIG["output_count"] * ymult)))}]
-        if fluid_out:
-            outputs.append({"fluid": fluid_out,
-                            "amount": crush_output_fluid_amount(tier_index)})
-        for name, chance in chanced:
-            chance_int = int(max(0, min(100, chance)))
-            outputs.append({"item": byproduct_name(name),
-                            "count": 1, "chance": chance_int})
-        recipes.append({
-            "id": f"gen:{CONFIG['machine']}:{color}:ore_processing",
-            "machine": CONFIG["machine"],
-            "mode": CONFIG["mode"],
-            "shaped": False,
-            "inputs": inputs,
-            "outputs": outputs,
-            "energy": {"type": "eu", "euPerTick": eu_per_tick,
-                       "minTier": tier_name},
-        })
+        for stage_index, (in_form, out_form) in enumerate(CRUSH_STAGES):
+            inputs = [{"item": form_display(in_form, color), "count": 1}]
+            if fluid:
+                inputs.append({"fluid": fluid,
+                               "amount": crush_fluid_amount(tier_index)})
+            outputs = [{"item": form_display(out_form, color), "count": 1}]
+            if fluid_out:
+                outputs.append({"fluid": fluid_out,
+                                "amount": crush_output_fluid_amount(tier_index)})
+            for j, (name, chance) in enumerate(chanced):
+                if j % len(CRUSH_STAGES) != stage_index:
+                    continue
+                chance_int = int(max(0, min(100, chance)))
+                outputs.append({"item": byproduct_name(name),
+                                "count": 1, "chance": chance_int})
+            recipes.append({
+                "id": f"gen:{CONFIG['machine']}:{color}:crush{stage_index + 1}",
+                "machine": CONFIG["machine"],
+                "mode": CONFIG["mode"],
+                "shaped": False,
+                "inputs": inputs,
+                "outputs": outputs,
+                "energy": {"type": "eu", "euPerTick": eu_per_tick,
+                           "minTier": tier_name},
+            })
 
     write_json(args.out, {"recipes": recipes})
     write_cache(args.cache, {"sig": sig, "count": len(recipes)})

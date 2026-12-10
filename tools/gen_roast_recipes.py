@@ -13,7 +13,7 @@ from material_csv import get, load_rows, optional
 CONFIG = {
     "machine": "roaster",
     "oxygen_mb": 500,
-    "fluid_tier_mult": 2,
+    "fluid_tier_mult": 1,
     "fluid_min_tier": 1,
     "energy_mult": 1,
 }
@@ -80,6 +80,7 @@ def main():
         eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
         if method in ROAST_METHODS:
             gas = fluid_amount(CONFIG["oxygen_mb"], tier_index)
+            so2 = gas * 2 // 3
             recipes.append({
                 "id": f"gen:{CONFIG['machine']}:{color}:roast",
                 "machine": CONFIG["machine"],
@@ -87,7 +88,7 @@ def main():
                 "inputs": [{"item": form_display("concentrated", color), "count": 1},
                            {"fluid": "oxygen", "amount": gas}],
                 "outputs": [{"item": form_display("dust_impure", color), "count": 1},
-                            {"fluid": "sulfur_dioxide", "amount": gas}],
+                            {"fluid": "sulfur_dioxide", "amount": so2}],
                 "energy": {"type": "eu", "euPerTick": eu_per_tick,
                            "minTier": tier_name},
             })

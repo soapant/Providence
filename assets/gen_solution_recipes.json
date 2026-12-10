@@ -10,7 +10,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -22,31 +22,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Red Mud Dust",
-          "count": 2,
-          "chance": 40
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 2,
-          "chance": 14
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 2,
-          "chance": 12
-        },
-        {
-          "item": "Silica Dust",
-          "count": 2,
-          "chance": 10
-        },
-        {
-          "item": "Gallium Dust",
-          "count": 2,
-          "chance": 6
         }
       ],
       "energy": {
@@ -62,13 +37,21 @@
       "inputs": [
         {
           "fluid": "aluminum_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
+        },
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 1000
         }
       ],
       "outputs": [
         {
           "item": "Impure Aluminum Dust",
           "count": 2
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
         }
       ],
       "energy": {
@@ -84,13 +67,17 @@
       "inputs": [
         {
           "fluid": "aluminum_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "outputs": [
         {
           "item": "Aluminum Crystal",
           "count": 2
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
         }
       ],
       "energy": {
@@ -109,7 +96,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -121,31 +108,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 35
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Bismuth Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Lead Dust",
-          "count": 1,
-          "chance": 5
         }
       ],
       "energy": {
@@ -164,7 +126,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -176,31 +138,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Pegmatite Dust",
-          "count": 2,
-          "chance": 40
-        },
-        {
-          "item": "Quartz Dust",
-          "count": 2,
-          "chance": 20
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 2,
-          "chance": 8
-        },
-        {
-          "item": "Aluminum Dust",
-          "count": 2,
-          "chance": 8
-        },
-        {
-          "item": "Lithium Dust",
-          "count": 2,
-          "chance": 4
         }
       ],
       "energy": {
@@ -216,13 +153,21 @@
       "inputs": [
         {
           "fluid": "beryllium_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
+        },
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 1000
         }
       ],
       "outputs": [
         {
           "item": "Impure Beryllium Dust",
           "count": 2
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
         }
       ],
       "energy": {
@@ -238,13 +183,17 @@
       "inputs": [
         {
           "fluid": "beryllium_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "outputs": [
         {
           "item": "Beryllium Crystal",
           "count": 2
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
         }
       ],
       "energy": {
@@ -263,7 +212,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -275,31 +224,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 35
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
-          "item": "Lead Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
-          "item": "Copper Dust",
-          "count": 1,
-          "chance": 8
         }
       ],
       "energy": {
@@ -318,7 +242,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -330,31 +254,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 2,
-          "chance": 30
-        },
-        {
-          "item": "Shale Dust",
-          "count": 2,
-          "chance": 15
-        },
-        {
-          "item": "Graphite Dust",
-          "count": 2,
-          "chance": 16
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 2,
-          "chance": 8
-        },
-        {
-          "item": "Germanium Dust",
-          "count": 2,
-          "chance": 3
         }
       ],
       "energy": {
@@ -373,7 +272,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -385,31 +284,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Serpentine Dust",
-          "count": 1,
-          "chance": 40
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Iron Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
-          "item": "Magnesium Dust",
-          "count": 1,
-          "chance": 8
-        },
-        {
-          "item": "Platinum Dust",
-          "count": 1,
-          "chance": 3
         }
       ],
       "energy": {
@@ -428,7 +302,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -440,31 +314,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Serpentine Dust",
-          "count": 2,
-          "chance": 30
-        },
-        {
-          "item": "Stone Dust",
-          "count": 2,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 2,
-          "chance": 15
-        },
-        {
-          "item": "Nickel Dust",
-          "count": 2,
-          "chance": 14
-        },
-        {
-          "item": "Copper Dust",
-          "count": 2,
-          "chance": 8
         }
       ],
       "energy": {
@@ -483,7 +332,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -495,31 +344,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 40
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Selenium Dust",
-          "count": 1,
-          "chance": 8
-        },
-        {
-          "item": "Tellurium Dust",
-          "count": 1,
-          "chance": 5
         }
       ],
       "energy": {
@@ -538,7 +362,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -550,31 +374,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Silica Dust",
-          "count": 3,
-          "chance": 45
-        },
-        {
-          "item": "Stone Dust",
-          "count": 3,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 3,
-          "chance": 15
-        },
-        {
-          "item": "Silver Dust",
-          "count": 3,
-          "chance": 8
-        },
-        {
-          "item": "Tellurium Dust",
-          "count": 3,
-          "chance": 8
         }
       ],
       "energy": {
@@ -593,7 +392,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -605,31 +404,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Serpentine Dust",
-          "count": 5,
-          "chance": 35
-        },
-        {
-          "item": "Stone Dust",
-          "count": 5,
-          "chance": 15
-        },
-        {
-          "item": "Platinum Dust",
-          "count": 5,
-          "chance": 12
-        },
-        {
-          "item": "Rhodium Dust",
-          "count": 5,
-          "chance": 10
-        },
-        {
-          "item": "Nickel Dust",
-          "count": 5,
-          "chance": 8
         }
       ],
       "energy": {
@@ -648,7 +422,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -660,31 +434,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 35
-        },
-        {
-          "item": "Limestone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
-          "item": "Zinc Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Silver Dust",
-          "count": 1,
-          "chance": 6
         }
       ],
       "energy": {
@@ -703,7 +452,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -715,31 +464,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Pegmatite Dust",
-          "count": 2,
-          "chance": 40
-        },
-        {
-          "item": "Quartz Dust",
-          "count": 2,
-          "chance": 20
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 2,
-          "chance": 10
-        },
-        {
-          "item": "Aluminum Dust",
-          "count": 2,
-          "chance": 8
-        },
-        {
-          "item": "Beryllium Dust",
-          "count": 2,
-          "chance": 5
         }
       ],
       "energy": {
@@ -755,13 +479,21 @@
       "inputs": [
         {
           "fluid": "lithium_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
+        },
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 1000
         }
       ],
       "outputs": [
         {
           "item": "Impure Lithium Dust",
           "count": 2
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
         }
       ],
       "energy": {
@@ -777,13 +509,17 @@
       "inputs": [
         {
           "fluid": "lithium_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 2000
         }
       ],
       "outputs": [
         {
           "item": "Lithium Crystal",
           "count": 2
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 2000
         }
       ],
       "energy": {
@@ -802,7 +538,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -814,31 +550,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Granite Dust",
-          "count": 4,
-          "chance": 40
-        },
-        {
-          "item": "Silica Dust",
-          "count": 4,
-          "chance": 20
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 4,
-          "chance": 12
-        },
-        {
-          "item": "Copper Dust",
-          "count": 4,
-          "chance": 8
-        },
-        {
-          "item": "Rhenium Dust",
-          "count": 4,
-          "chance": 5
         }
       ],
       "energy": {
@@ -857,7 +568,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -869,31 +580,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Serpentine Dust",
-          "count": 2,
-          "chance": 35
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 2,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 2,
-          "chance": 14
-        },
-        {
-          "item": "Manganese Dust",
-          "count": 2,
-          "chance": 8
-        },
-        {
-          "item": "Cobalt Dust",
-          "count": 2,
-          "chance": 6
         }
       ],
       "energy": {
@@ -912,7 +598,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -924,31 +610,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Carbonatite Dust",
-          "count": 4,
-          "chance": 40
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 4,
-          "chance": 20
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 4,
-          "chance": 10
-        },
-        {
-          "item": "Zirconium Dust",
-          "count": 4,
-          "chance": 10
-        },
-        {
-          "item": "Manganese Dust",
-          "count": 4,
-          "chance": 8
         }
       ],
       "energy": {
@@ -964,13 +625,21 @@
       "inputs": [
         {
           "fluid": "niobium_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
+        },
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 1500
         }
       ],
       "outputs": [
         {
           "item": "Impure Niobium Dust",
           "count": 4
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 3000
         }
       ],
       "energy": {
@@ -986,13 +655,17 @@
       "inputs": [
         {
           "fluid": "niobium_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
         {
           "item": "Niobium Crystal",
           "count": 4
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 3000
         }
       ],
       "energy": {
@@ -1011,7 +684,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1023,31 +696,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Serpentine Dust",
-          "count": 5,
-          "chance": 35
-        },
-        {
-          "item": "Stone Dust",
-          "count": 5,
-          "chance": 15
-        },
-        {
-          "item": "Ruthenium Dust",
-          "count": 5,
-          "chance": 12
-        },
-        {
-          "item": "Iridium Dust",
-          "count": 5,
-          "chance": 10
-        },
-        {
-          "item": "Chromium Dust",
-          "count": 5,
-          "chance": 8
         }
       ],
       "energy": {
@@ -1066,7 +714,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1078,31 +726,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Serpentine Dust",
-          "count": 5,
-          "chance": 25
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 5,
-          "chance": 15
-        },
-        {
-          "item": "Platinum Dust",
-          "count": 5,
-          "chance": 14
-        },
-        {
-          "item": "Nickel Dust",
-          "count": 5,
-          "chance": 12
-        },
-        {
-          "item": "Copper Dust",
-          "count": 5,
-          "chance": 10
         }
       ],
       "energy": {
@@ -1121,7 +744,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1133,31 +756,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Serpentine Dust",
-          "count": 5,
-          "chance": 30
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 5,
-          "chance": 12
-        },
-        {
-          "item": "Palladium Dust",
-          "count": 5,
-          "chance": 14
-        },
-        {
-          "item": "Nickel Dust",
-          "count": 5,
-          "chance": 12
-        },
-        {
-          "item": "Copper Dust",
-          "count": 5,
-          "chance": 10
         }
       ],
       "energy": {
@@ -1176,7 +774,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1188,31 +786,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 3,
-          "chance": 40
-        },
-        {
-          "item": "Silica Dust",
-          "count": 3,
-          "chance": 15
-        },
-        {
-          "item": "Copper Dust",
-          "count": 3,
-          "chance": 14
-        },
-        {
-          "item": "Lead Dust",
-          "count": 3,
-          "chance": 12
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 3,
-          "chance": 12
         }
       ],
       "energy": {
@@ -1231,7 +804,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1243,31 +816,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Pegmatite Dust",
-          "count": 4,
-          "chance": 40
-        },
-        {
-          "item": "Quartz Dust",
-          "count": 4,
-          "chance": 15
-        },
-        {
-          "item": "Niobium Dust",
-          "count": 4,
-          "chance": 14
-        },
-        {
-          "item": "Manganese Dust",
-          "count": 4,
-          "chance": 8
-        },
-        {
-          "item": "Tin Dust",
-          "count": 4,
-          "chance": 6
         }
       ],
       "energy": {
@@ -1283,13 +831,21 @@
       "inputs": [
         {
           "fluid": "tantalum_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
+        },
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 1500
         }
       ],
       "outputs": [
         {
           "item": "Impure Tantalum Dust",
           "count": 4
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 3000
         }
       ],
       "energy": {
@@ -1305,13 +861,17 @@
       "inputs": [
         {
           "fluid": "tantalum_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
         {
           "item": "Tantalum Crystal",
           "count": 4
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 3000
         }
       ],
       "energy": {
@@ -1330,7 +890,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1342,31 +902,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Silica Dust",
-          "count": 6,
-          "chance": 40
-        },
-        {
-          "item": "Cerium Dust",
-          "count": 6,
-          "chance": 12
-        },
-        {
-          "item": "Lanthanum Dust",
-          "count": 6,
-          "chance": 10
-        },
-        {
-          "item": "Titanium Dust",
-          "count": 6,
-          "chance": 8
-        },
-        {
-          "item": "Zirconium Dust",
-          "count": 6,
-          "chance": 6
         }
       ],
       "energy": {
@@ -1382,13 +917,21 @@
       "inputs": [
         {
           "fluid": "thorium_pregnant_leach_solution",
-          "amount": 8000
+          "amount": 4000
+        },
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 2000
         }
       ],
       "outputs": [
         {
           "item": "Impure Thorium Dust",
           "count": 6
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 4000
         }
       ],
       "energy": {
@@ -1404,13 +947,17 @@
       "inputs": [
         {
           "fluid": "thorium_pregnant_leach_solution",
-          "amount": 8000
+          "amount": 4000
         }
       ],
       "outputs": [
         {
           "item": "Thorium Crystal",
           "count": 6
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 4000
         }
       ],
       "energy": {
@@ -1429,7 +976,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1441,31 +988,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Granite Dust",
-          "count": 1,
-          "chance": 40
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 8
-        },
-        {
-          "item": "Antimony Dust",
-          "count": 1,
-          "chance": 6
         }
       ],
       "energy": {
@@ -1484,7 +1006,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1496,31 +1018,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Silica Dust",
-          "count": 2,
-          "chance": 40
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 2,
-          "chance": 25
-        },
-        {
-          "item": "Zirconium Dust",
-          "count": 2,
-          "chance": 10
-        },
-        {
-          "item": "Silicon Dust",
-          "count": 2,
-          "chance": 8
-        },
-        {
-          "item": "Manganese Dust",
-          "count": 2,
-          "chance": 6
         }
       ],
       "energy": {
@@ -1539,7 +1036,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1551,31 +1048,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Granite Dust",
-          "count": 5,
-          "chance": 40
-        },
-        {
-          "item": "Quartz Dust",
-          "count": 5,
-          "chance": 20
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 5,
-          "chance": 12
-        },
-        {
-          "item": "Molybdenum Dust",
-          "count": 5,
-          "chance": 8
-        },
-        {
-          "item": "Manganese Dust",
-          "count": 5,
-          "chance": 8
         }
       ],
       "energy": {
@@ -1594,7 +1066,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1606,31 +1078,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 6,
-          "chance": 35
-        },
-        {
-          "item": "Silica Dust",
-          "count": 6,
-          "chance": 15
-        },
-        {
-          "item": "Thorium Dust",
-          "count": 6,
-          "chance": 12
-        },
-        {
-          "item": "Lead Dust",
-          "count": 6,
-          "chance": 10
-        },
-        {
-          "item": "Vanadium Dust",
-          "count": 6,
-          "chance": 8
         }
       ],
       "energy": {
@@ -1646,13 +1093,21 @@
       "inputs": [
         {
           "fluid": "uranium_pregnant_leach_solution",
-          "amount": 8000
+          "amount": 4000
+        },
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 2000
         }
       ],
       "outputs": [
         {
           "item": "Impure Uranium Dust",
           "count": 6
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 4000
         }
       ],
       "energy": {
@@ -1668,13 +1123,17 @@
       "inputs": [
         {
           "fluid": "uranium_pregnant_leach_solution",
-          "amount": 8000
+          "amount": 4000
         }
       ],
       "outputs": [
         {
           "item": "Uranium Crystal",
           "count": 6
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 4000
         }
       ],
       "energy": {
@@ -1693,7 +1152,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1705,31 +1164,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 4,
-          "chance": 40
-        },
-        {
-          "item": "Stone Dust",
-          "count": 4,
-          "chance": 25
-        },
-        {
-          "item": "Iron Dust",
-          "count": 4,
-          "chance": 12
-        },
-        {
-          "item": "Titanium Dust",
-          "count": 4,
-          "chance": 10
-        },
-        {
-          "item": "Chromium Dust",
-          "count": 4,
-          "chance": 4
         }
       ],
       "energy": {
@@ -1745,13 +1179,21 @@
       "inputs": [
         {
           "fluid": "vanadium_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
+        },
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 1500
         }
       ],
       "outputs": [
         {
           "item": "Impure Vanadium Dust",
           "count": 4
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 3000
         }
       ],
       "energy": {
@@ -1767,13 +1209,17 @@
       "inputs": [
         {
           "fluid": "vanadium_pregnant_leach_solution",
-          "amount": 6000
+          "amount": 3000
         }
       ],
       "outputs": [
         {
           "item": "Vanadium Crystal",
           "count": 4
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 3000
         }
       ],
       "energy": {
@@ -1792,7 +1238,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1804,31 +1250,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Limestone Dust",
-          "count": 1,
-          "chance": 35
-        },
-        {
-          "item": "Cadmium Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Germanium Dust",
-          "count": 1,
-          "chance": 5
-        },
-        {
-          "item": "Indium Dust",
-          "count": 1,
-          "chance": 4
         }
       ],
       "energy": {
@@ -1847,7 +1268,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1859,31 +1280,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Silica Dust",
-          "count": 4,
-          "chance": 45
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 4,
-          "chance": 15
-        },
-        {
-          "item": "Titanium Dust",
-          "count": 4,
-          "chance": 12
-        },
-        {
-          "item": "Hafnium Dust",
-          "count": 4,
-          "chance": 11
-        },
-        {
-          "item": "Thorium Dust",
-          "count": 4,
-          "chance": 3
         }
       ],
       "energy": {
@@ -1902,7 +1298,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1914,31 +1310,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 40
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Manganese Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 8
         }
       ],
       "energy": {
@@ -1957,7 +1328,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -1969,31 +1340,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Shale Dust",
-          "count": 1,
-          "chance": 35
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
-          "item": "Graphite Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
-          "item": "Germanium Dust",
-          "count": 1,
-          "chance": 3
         }
       ],
       "energy": {
@@ -2012,7 +1358,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -2024,31 +1370,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Kimberlite Dust",
-          "count": 2,
-          "chance": 55
-        },
-        {
-          "item": "Serpentine Dust",
-          "count": 2,
-          "chance": 20
-        },
-        {
-          "item": "Graphite Dust",
-          "count": 2,
-          "chance": 10
-        },
-        {
-          "item": "Iron Dust",
-          "count": 2,
-          "chance": 6
-        },
-        {
-          "item": "Quartz Dust",
-          "count": 2,
-          "chance": 5
         }
       ],
       "energy": {
@@ -2067,7 +1388,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -2079,26 +1400,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Limestone Dust",
-          "count": 1,
-          "chance": 35
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 8
         }
       ],
       "energy": {
@@ -2117,7 +1418,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -2129,31 +1430,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Schist Dust",
-          "count": 2,
-          "chance": 40
-        },
-        {
-          "item": "Quartz Dust",
-          "count": 2,
-          "chance": 20
-        },
-        {
-          "item": "Aluminum Dust",
-          "count": 2,
-          "chance": 8
-        },
-        {
-          "item": "Beryllium Dust",
-          "count": 2,
-          "chance": 6
-        },
-        {
-          "item": "Chromium Dust",
-          "count": 2,
-          "chance": 3
         }
       ],
       "energy": {
@@ -2172,7 +1448,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -2184,26 +1460,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Basalt Dust",
-          "count": 2,
-          "chance": 40
-        },
-        {
-          "item": "Quartz Dust",
-          "count": 2,
-          "chance": 25
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 2,
-          "chance": 10
-        },
-        {
-          "item": "Iron Dust",
-          "count": 2,
-          "chance": 8
         }
       ],
       "energy": {
@@ -2222,7 +1478,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -2234,31 +1490,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Granite Dust",
-          "count": 1,
-          "chance": 40
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 8
-        },
-        {
-          "item": "Iron Dust",
-          "count": 1,
-          "chance": 3
         }
       ],
       "energy": {
@@ -2277,7 +1508,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -2289,31 +1520,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 35
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Mercury Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
-          "item": "Sulfur Dust",
-          "count": 1,
-          "chance": 6
         }
       ],
       "energy": {
@@ -2332,7 +1538,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -2344,31 +1550,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Iron Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
-          "item": "Cobalt Dust",
-          "count": 1,
-          "chance": 4
         }
       ],
       "energy": {
@@ -2387,7 +1568,7 @@
           "count": 1
         },
         {
-          "fluid": "water",
+          "fluid": "sulfuric_acid",
           "amount": 1000
         }
       ],
@@ -2399,31 +1580,6 @@
         {
           "fluid": "acid_tailings",
           "amount": 1000
-        },
-        {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 35
-        },
-        {
-          "item": "Limestone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Sulfur Dust",
-          "count": 1,
-          "chance": 8
-        },
-        {
-          "item": "Gold Dust",
-          "count": 1,
-          "chance": 3
         }
       ],
       "energy": {

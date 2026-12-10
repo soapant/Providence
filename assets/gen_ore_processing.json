@@ -1,7 +1,7 @@
 {
   "recipes": [
     {
-      "id": "gen:ore_mill:aluminum:ore_processing",
+      "id": "gen:ore_mill:aluminum:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -12,17 +12,17 @@
         },
         {
           "fluid": "water",
-          "amount": 800
+          "amount": 400
         }
       ],
       "outputs": [
         {
           "item": "Crushed Aluminum",
-          "count": 2
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 800
+          "amount": 400
         },
         {
           "item": "Red Mud Dust",
@@ -30,19 +30,45 @@
           "chance": 40
         },
         {
-          "item": "Kaolin Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Silica Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:aluminum:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Aluminum",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Aluminum",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 14
         },
         {
           "item": "Gallium Dust",
@@ -57,7 +83,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:antimony:ore_processing",
+      "id": "gen:ore_mill:aluminum:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Aluminum",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Aluminum",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:antimony:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -68,7 +130,7 @@
         },
         {
           "fluid": "water",
-          "amount": 200
+          "amount": 100
         }
       ],
       "outputs": [
@@ -78,7 +140,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 200
+          "amount": 100
         },
         {
           "item": "Stone Dust",
@@ -86,19 +148,45 @@
           "chance": 35
         },
         {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
           "item": "Bismuth Dust",
           "count": 1,
           "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:antimony:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Antimony",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Antimony",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Lead Dust",
@@ -113,7 +201,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:beryllium:ore_processing",
+      "id": "gen:ore_mill:antimony:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Antimony",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Antimony",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:beryllium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -124,17 +248,17 @@
         },
         {
           "fluid": "water",
-          "amount": 800
+          "amount": 400
         }
       ],
       "outputs": [
         {
           "item": "Crushed Beryllium",
-          "count": 2
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 800
+          "amount": 400
         },
         {
           "item": "Pegmatite Dust",
@@ -142,19 +266,45 @@
           "chance": 40
         },
         {
-          "item": "Quartz Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 1,
-          "chance": 8
-        },
-        {
           "item": "Aluminum Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:beryllium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Beryllium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Beryllium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Lithium Dust",
@@ -169,7 +319,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:bismuth:ore_processing",
+      "id": "gen:ore_mill:beryllium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Beryllium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Beryllium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:bismuth:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -180,7 +366,7 @@
         },
         {
           "fluid": "water",
-          "amount": 200
+          "amount": 100
         }
       ],
       "outputs": [
@@ -190,7 +376,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 200
+          "amount": 100
         },
         {
           "item": "Stone Dust",
@@ -198,19 +384,45 @@
           "chance": 35
         },
         {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
           "item": "Lead Dust",
           "count": 1,
           "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:bismuth:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Bismuth",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Bismuth",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Copper Dust",
@@ -225,7 +437,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:carbon:ore_processing",
+      "id": "gen:ore_mill:bismuth:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Bismuth",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Bismuth",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:carbon:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -238,7 +486,7 @@
       "outputs": [
         {
           "item": "Crushed Carbon",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Stone Dust",
@@ -246,19 +494,37 @@
           "chance": 30
         },
         {
-          "item": "Shale Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Graphite Dust",
-          "count": 1,
-          "chance": 16
-        },
-        {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:carbon:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Carbon",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Carbon",
+          "count": 1
+        },
+        {
+          "item": "Shale Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Germanium Dust",
@@ -273,7 +539,35 @@
       }
     },
     {
-      "id": "gen:ore_mill:chromium:ore_processing",
+      "id": "gen:ore_mill:carbon:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Carbon",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Carbon",
+          "count": 1
+        },
+        {
+          "item": "Graphite Dust",
+          "count": 1,
+          "chance": 16
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:chromium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -284,7 +578,7 @@
         },
         {
           "fluid": "water",
-          "amount": 400
+          "amount": 200
         }
       ],
       "outputs": [
@@ -294,7 +588,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 400
+          "amount": 200
         },
         {
           "item": "Serpentine Dust",
@@ -302,19 +596,45 @@
           "chance": 40
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Iron Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
           "item": "Magnesium Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:chromium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Chromium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Chromium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Platinum Dust",
@@ -329,7 +649,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:cobalt:ore_processing",
+      "id": "gen:ore_mill:chromium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Chromium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Chromium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:cobalt:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -340,17 +696,17 @@
         },
         {
           "fluid": "water",
-          "amount": 600
+          "amount": 300
         }
       ],
       "outputs": [
         {
           "item": "Crushed Cobalt",
-          "count": 2
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 600
+          "amount": 300
         },
         {
           "item": "Serpentine Dust",
@@ -358,19 +714,45 @@
           "chance": 30
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
           "item": "Nickel Dust",
           "count": 1,
           "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:cobalt:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Cobalt",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Cobalt",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 300
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Copper Dust",
@@ -385,7 +767,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:copper:ore_processing",
+      "id": "gen:ore_mill:cobalt:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Cobalt",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Cobalt",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 300
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:copper:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -396,7 +814,7 @@
         },
         {
           "fluid": "water",
-          "amount": 200
+          "amount": 100
         }
       ],
       "outputs": [
@@ -406,7 +824,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 200
+          "amount": 100
         },
         {
           "item": "Stone Dust",
@@ -414,19 +832,45 @@
           "chance": 40
         },
         {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
           "item": "Selenium Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:copper:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Copper",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Copper",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Tellurium Dust",
@@ -441,7 +885,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:gold:ore_processing",
+      "id": "gen:ore_mill:copper:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Copper",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Copper",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:gold:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -452,17 +932,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
         {
           "item": "Crushed Gold",
-          "count": 3
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1000
+          "amount": 500
         },
         {
           "item": "Silica Dust",
@@ -470,19 +950,45 @@
           "chance": 45
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
           "item": "Silver Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:gold:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Gold",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Gold",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 500
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Tellurium Dust",
@@ -497,7 +1003,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:iridium:ore_processing",
+      "id": "gen:ore_mill:gold:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Gold",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Gold",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 500
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:iridium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -508,17 +1050,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1400
+          "amount": 700
         }
       ],
       "outputs": [
         {
           "item": "Crushed Iridium",
-          "count": 5
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1400
+          "amount": 700
         },
         {
           "item": "Serpentine Dust",
@@ -526,19 +1068,45 @@
           "chance": 35
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Platinum Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Rhodium Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:iridium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Iridium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Iridium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Nickel Dust",
@@ -553,7 +1121,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:lead:ore_processing",
+      "id": "gen:ore_mill:iridium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Iridium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Iridium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Platinum Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:lead:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -564,7 +1168,7 @@
         },
         {
           "fluid": "water",
-          "amount": 200
+          "amount": 100
         }
       ],
       "outputs": [
@@ -574,7 +1178,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 200
+          "amount": 100
         },
         {
           "item": "Stone Dust",
@@ -582,19 +1186,45 @@
           "chance": 35
         },
         {
-          "item": "Limestone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
           "item": "Zinc Dust",
           "count": 1,
           "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:lead:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lead",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Lead",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Silver Dust",
@@ -609,7 +1239,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:lithium:ore_processing",
+      "id": "gen:ore_mill:lead:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Lead",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Lead",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:lithium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -620,17 +1286,17 @@
         },
         {
           "fluid": "water",
-          "amount": 800
+          "amount": 400
         }
       ],
       "outputs": [
         {
           "item": "Crushed Lithium",
-          "count": 2
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 800
+          "amount": 400
         },
         {
           "item": "Pegmatite Dust",
@@ -638,19 +1304,45 @@
           "chance": 40
         },
         {
-          "item": "Quartz Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
           "item": "Aluminum Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:lithium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lithium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Lithium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Beryllium Dust",
@@ -665,7 +1357,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:molybdenum:ore_processing",
+      "id": "gen:ore_mill:lithium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Lithium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Lithium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:molybdenum:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -676,17 +1404,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1200
+          "amount": 600
         }
       ],
       "outputs": [
         {
           "item": "Crushed Molybdenum",
-          "count": 4
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1200
+          "amount": 600
         },
         {
           "item": "Granite Dust",
@@ -694,19 +1422,45 @@
           "chance": 40
         },
         {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Copper Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:molybdenum:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Molybdenum",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Molybdenum",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Rhenium Dust",
@@ -721,7 +1475,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:nickel:ore_processing",
+      "id": "gen:ore_mill:molybdenum:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Molybdenum",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Molybdenum",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:nickel:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -732,17 +1522,17 @@
         },
         {
           "fluid": "water",
-          "amount": 600
+          "amount": 300
         }
       ],
       "outputs": [
         {
           "item": "Crushed Nickel",
-          "count": 2
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 600
+          "amount": 300
         },
         {
           "item": "Serpentine Dust",
@@ -750,19 +1540,45 @@
           "chance": 35
         },
         {
-          "item": "Iron Oxide Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
           "item": "Manganese Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:nickel:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Nickel",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Nickel",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 300
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Cobalt Dust",
@@ -777,7 +1593,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:niobium:ore_processing",
+      "id": "gen:ore_mill:nickel:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Nickel",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Nickel",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 300
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:niobium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -788,17 +1640,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1200
+          "amount": 600
         }
       ],
       "outputs": [
         {
           "item": "Crushed Niobium",
-          "count": 4
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1200
+          "amount": 600
         },
         {
           "item": "Carbonatite Dust",
@@ -806,19 +1658,45 @@
           "chance": 40
         },
         {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Iron Oxide Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
           "item": "Zirconium Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:niobium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Niobium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Niobium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Manganese Dust",
@@ -833,7 +1711,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:osmium:ore_processing",
+      "id": "gen:ore_mill:niobium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Niobium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Niobium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:osmium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -844,17 +1758,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1400
+          "amount": 700
         }
       ],
       "outputs": [
         {
           "item": "Crushed Osmium",
-          "count": 5
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1400
+          "amount": 700
         },
         {
           "item": "Serpentine Dust",
@@ -862,19 +1776,45 @@
           "chance": 35
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Ruthenium Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Iridium Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:osmium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Osmium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Osmium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Chromium Dust",
@@ -889,7 +1829,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:palladium:ore_processing",
+      "id": "gen:ore_mill:osmium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Osmium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Osmium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Ruthenium Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:palladium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -900,17 +1876,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1400
+          "amount": 700
         }
       ],
       "outputs": [
         {
           "item": "Crushed Palladium",
-          "count": 5
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1400
+          "amount": 700
         },
         {
           "item": "Serpentine Dust",
@@ -918,19 +1894,45 @@
           "chance": 25
         },
         {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Platinum Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
           "item": "Nickel Dust",
           "count": 1,
           "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:palladium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Palladium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Palladium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Copper Dust",
@@ -945,7 +1947,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:platinum:ore_processing",
+      "id": "gen:ore_mill:palladium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Palladium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Palladium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Platinum Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:platinum:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -956,17 +1994,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1400
+          "amount": 700
         }
       ],
       "outputs": [
         {
           "item": "Crushed Platinum",
-          "count": 5
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1400
+          "amount": 700
         },
         {
           "item": "Serpentine Dust",
@@ -974,17 +2012,43 @@
           "chance": 30
         },
         {
-          "item": "Pyrite Dust",
+          "item": "Nickel Dust",
           "count": 1,
           "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:platinum:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Platinum",
+          "count": 1
         },
         {
-          "item": "Palladium Dust",
-          "count": 1,
-          "chance": 14
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Platinum",
+          "count": 1
         },
         {
-          "item": "Nickel Dust",
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Pyrite Dust",
           "count": 1,
           "chance": 12
         },
@@ -1001,7 +2065,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:silver:ore_processing",
+      "id": "gen:ore_mill:platinum:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Platinum",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Platinum",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Palladium Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:silver:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1012,17 +2112,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1000
+          "amount": 500
         }
       ],
       "outputs": [
         {
           "item": "Crushed Silver",
-          "count": 3
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1000
+          "amount": 500
         },
         {
           "item": "Stone Dust",
@@ -1030,19 +2130,45 @@
           "chance": 40
         },
         {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Copper Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
           "item": "Lead Dust",
           "count": 1,
           "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:silver:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Silver",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Silver",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 500
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Pyrite Dust",
@@ -1057,7 +2183,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:tantalum:ore_processing",
+      "id": "gen:ore_mill:silver:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Silver",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Silver",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 500
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:tantalum:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1068,17 +2230,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1200
+          "amount": 600
         }
       ],
       "outputs": [
         {
           "item": "Crushed Tantalum",
-          "count": 4
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1200
+          "amount": 600
         },
         {
           "item": "Pegmatite Dust",
@@ -1086,19 +2248,45 @@
           "chance": 40
         },
         {
-          "item": "Quartz Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Niobium Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
           "item": "Manganese Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:tantalum:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tantalum",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Tantalum",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Tin Dust",
@@ -1113,7 +2301,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:thorium:ore_processing",
+      "id": "gen:ore_mill:tantalum:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Tantalum",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Tantalum",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Niobium Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:thorium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1124,17 +2348,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1600
+          "amount": 800
         }
       ],
       "outputs": [
         {
           "item": "Crushed Thorium",
-          "count": 6
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1600
+          "amount": 800
         },
         {
           "item": "Silica Dust",
@@ -1142,19 +2366,45 @@
           "chance": 40
         },
         {
-          "item": "Cerium Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Lanthanum Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
           "item": "Titanium Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:thorium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Thorium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 800
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Thorium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 800
+        },
+        {
+          "item": "Cerium Dust",
+          "count": 1,
+          "chance": 12
         },
         {
           "item": "Zirconium Dust",
@@ -1169,7 +2419,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:tin:ore_processing",
+      "id": "gen:ore_mill:thorium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Thorium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 800
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Thorium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 800
+        },
+        {
+          "item": "Lanthanum Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:tin:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1180,7 +2466,7 @@
         },
         {
           "fluid": "water",
-          "amount": 400
+          "amount": 200
         }
       ],
       "outputs": [
@@ -1190,7 +2476,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 400
+          "amount": 200
         },
         {
           "item": "Granite Dust",
@@ -1198,19 +2484,45 @@
           "chance": 40
         },
         {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Pyrite Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:tin:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tin",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Tin",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Antimony Dust",
@@ -1225,7 +2537,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:titanium:ore_processing",
+      "id": "gen:ore_mill:tin:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Tin",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Tin",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:titanium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1236,17 +2584,17 @@
         },
         {
           "fluid": "water",
-          "amount": 800
+          "amount": 400
         }
       ],
       "outputs": [
         {
           "item": "Crushed Titanium",
-          "count": 2
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 800
+          "amount": 400
         },
         {
           "item": "Silica Dust",
@@ -1254,19 +2602,45 @@
           "chance": 40
         },
         {
-          "item": "Iron Oxide Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Zirconium Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
           "item": "Silicon Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:titanium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Titanium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Titanium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Manganese Dust",
@@ -1281,7 +2655,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:tungsten:ore_processing",
+      "id": "gen:ore_mill:titanium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Titanium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Titanium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Zirconium Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:tungsten:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1292,17 +2702,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1400
+          "amount": 700
         }
       ],
       "outputs": [
         {
           "item": "Crushed Tungsten",
-          "count": 5
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1400
+          "amount": 700
         },
         {
           "item": "Granite Dust",
@@ -1310,19 +2720,45 @@
           "chance": 40
         },
         {
-          "item": "Quartz Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Molybdenum Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:tungsten:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Tungsten",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Tungsten",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Manganese Dust",
@@ -1337,7 +2773,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:uranium:ore_processing",
+      "id": "gen:ore_mill:tungsten:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Tungsten",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 700
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Tungsten",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 700
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:ore_mill:uranium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1348,17 +2820,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1600
+          "amount": 800
         }
       ],
       "outputs": [
         {
           "item": "Crushed Uranium",
-          "count": 6
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1600
+          "amount": 800
         },
         {
           "item": "Stone Dust",
@@ -1366,19 +2838,45 @@
           "chance": 35
         },
         {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Thorium Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Lead Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:uranium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Uranium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 800
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Uranium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 800
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Vanadium Dust",
@@ -1393,7 +2891,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:vanadium:ore_processing",
+      "id": "gen:ore_mill:uranium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Uranium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 800
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Uranium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 800
+        },
+        {
+          "item": "Thorium Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:vanadium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1404,17 +2938,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1200
+          "amount": 600
         }
       ],
       "outputs": [
         {
           "item": "Crushed Vanadium",
-          "count": 4
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1200
+          "amount": 600
         },
         {
           "item": "Iron Oxide Dust",
@@ -1422,19 +2956,45 @@
           "chance": 40
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Iron Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Titanium Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:vanadium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Vanadium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Vanadium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Chromium Dust",
@@ -1449,7 +3009,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:zinc:ore_processing",
+      "id": "gen:ore_mill:vanadium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Vanadium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Vanadium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:zinc:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1460,7 +3056,7 @@
         },
         {
           "fluid": "water",
-          "amount": 400
+          "amount": 200
         }
       ],
       "outputs": [
@@ -1470,7 +3066,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 400
+          "amount": 200
         },
         {
           "item": "Limestone Dust",
@@ -1478,19 +3074,45 @@
           "chance": 35
         },
         {
-          "item": "Cadmium Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Germanium Dust",
           "count": 1,
           "chance": 5
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:zinc:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Zinc",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Zinc",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Cadmium Dust",
+          "count": 1,
+          "chance": 14
         },
         {
           "item": "Indium Dust",
@@ -1505,7 +3127,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:zirconium:ore_processing",
+      "id": "gen:ore_mill:zinc:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Zinc",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Zinc",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:zirconium:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1516,17 +3174,17 @@
         },
         {
           "fluid": "water",
-          "amount": 1200
+          "amount": 600
         }
       ],
       "outputs": [
         {
           "item": "Crushed Zirconium",
-          "count": 4
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 1200
+          "amount": 600
         },
         {
           "item": "Silica Dust",
@@ -1534,19 +3192,45 @@
           "chance": 45
         },
         {
-          "item": "Iron Oxide Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Titanium Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Hafnium Dust",
           "count": 1,
           "chance": 11
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:zirconium:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Zirconium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Zirconium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Thorium Dust",
@@ -1561,7 +3245,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:iron:ore_processing",
+      "id": "gen:ore_mill:zirconium:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Zirconium",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 600
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Zirconium",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 600
+        },
+        {
+          "item": "Titanium Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:iron:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1572,7 +3292,7 @@
         },
         {
           "fluid": "water",
-          "amount": 200
+          "amount": 100
         }
       ],
       "outputs": [
@@ -1582,7 +3302,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 200
+          "amount": 100
         },
         {
           "item": "Silica Dust",
@@ -1590,19 +3310,45 @@
           "chance": 40
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Manganese Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:iron:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Iron",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Iron",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Pyrite Dust",
@@ -1617,7 +3363,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:coal:ore_processing",
+      "id": "gen:ore_mill:iron:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Iron",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Iron",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:coal:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1628,7 +3410,7 @@
         },
         {
           "fluid": "water",
-          "amount": 200
+          "amount": 100
         }
       ],
       "outputs": [
@@ -1638,7 +3420,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 200
+          "amount": 100
         },
         {
           "item": "Shale Dust",
@@ -1646,19 +3428,45 @@
           "chance": 35
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 14
-        },
-        {
           "item": "Graphite Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:coal:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Coal",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Coal",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Germanium Dust",
@@ -1673,7 +3481,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:diamond:ore_processing",
+      "id": "gen:ore_mill:coal:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Coal",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Coal",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 14
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:diamond:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1684,17 +3528,17 @@
         },
         {
           "fluid": "water",
-          "amount": 800
+          "amount": 400
         }
       ],
       "outputs": [
         {
           "item": "Crushed Diamond",
-          "count": 2
+          "count": 1
         },
         {
           "fluid": "slurry",
-          "amount": 800
+          "amount": 400
         },
         {
           "item": "Kimberlite Dust",
@@ -1702,19 +3546,45 @@
           "chance": 55
         },
         {
-          "item": "Serpentine Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Graphite Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
           "item": "Iron Dust",
           "count": 1,
           "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:diamond:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Diamond",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Diamond",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Quartz Dust",
@@ -1729,7 +3599,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:lapis:ore_processing",
+      "id": "gen:ore_mill:diamond:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Diamond",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 400
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Diamond",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
+          "item": "Graphite Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:lapis:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1750,16 +3656,6 @@
           "chance": 35
         },
         {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Silica Dust",
           "count": 1,
           "chance": 8
@@ -1772,7 +3668,63 @@
       }
     },
     {
-      "id": "gen:ore_mill:emerald:ore_processing",
+      "id": "gen:ore_mill:lapis:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Lapis",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Lapis",
+          "count": 1
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 20
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:lapis:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Lapis",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Lapis",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:emerald:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1785,7 +3737,7 @@
       "outputs": [
         {
           "item": "Crushed Emerald",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Schist Dust",
@@ -1793,19 +3745,37 @@
           "chance": 40
         },
         {
-          "item": "Quartz Dust",
-          "count": 1,
-          "chance": 20
-        },
-        {
-          "item": "Aluminum Dust",
-          "count": 1,
-          "chance": 8
-        },
-        {
           "item": "Beryllium Dust",
           "count": 1,
           "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:emerald:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Emerald",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Emerald",
+          "count": 1
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
         },
         {
           "item": "Chromium Dust",
@@ -1820,7 +3790,35 @@
       }
     },
     {
-      "id": "gen:ore_mill:amethyst:ore_processing",
+      "id": "gen:ore_mill:emerald:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Emerald",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Emerald",
+          "count": 1
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:amethyst:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1833,22 +3831,12 @@
       "outputs": [
         {
           "item": "Crushed Amethyst",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Basalt Dust",
           "count": 1,
           "chance": 40
-        },
-        {
-          "item": "Quartz Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 10
         },
         {
           "item": "Iron Dust",
@@ -1863,7 +3851,63 @@
       }
     },
     {
-      "id": "gen:ore_mill:quartz:ore_processing",
+      "id": "gen:ore_mill:amethyst:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Amethyst",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Amethyst",
+          "count": 1
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 25
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:amethyst:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Amethyst",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Amethyst",
+          "count": 1
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:quartz:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1884,19 +3928,37 @@
           "chance": 40
         },
         {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Kaolin Dust",
-          "count": 1,
-          "chance": 10
-        },
-        {
           "item": "Calcite Dust",
           "count": 1,
           "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:quartz:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Quartz",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Quartz",
+          "count": 1
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Iron Dust",
@@ -1911,7 +3973,35 @@
       }
     },
     {
-      "id": "gen:ore_mill:redstone:ore_processing",
+      "id": "gen:ore_mill:quartz:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Quartz",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Quartz",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:redstone:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1922,7 +4012,7 @@
         },
         {
           "fluid": "water",
-          "amount": 400
+          "amount": 200
         }
       ],
       "outputs": [
@@ -1932,7 +4022,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 400
+          "amount": 200
         },
         {
           "item": "Stone Dust",
@@ -1940,19 +4030,45 @@
           "chance": 35
         },
         {
-          "item": "Calcite Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
           "item": "Mercury Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:redstone:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Redstone",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Redstone",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 15
         },
         {
           "item": "Sulfur Dust",
@@ -1967,7 +4083,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:manganese:ore_processing",
+      "id": "gen:ore_mill:redstone:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Redstone",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Redstone",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:manganese:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -1978,7 +4130,7 @@
         },
         {
           "fluid": "water",
-          "amount": 400
+          "amount": 200
         }
       ],
       "outputs": [
@@ -1988,7 +4140,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 400
+          "amount": 200
         },
         {
           "item": "Iron Oxide Dust",
@@ -1996,19 +4148,45 @@
           "chance": 25
         },
         {
-          "item": "Stone Dust",
-          "count": 1,
-          "chance": 25
-        },
-        {
-          "item": "Silica Dust",
-          "count": 1,
-          "chance": 15
-        },
-        {
           "item": "Iron Dust",
           "count": 1,
           "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:manganese:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Manganese",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Manganese",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 25
         },
         {
           "item": "Cobalt Dust",
@@ -2023,7 +4201,43 @@
       }
     },
     {
-      "id": "gen:ore_mill:mercury:ore_processing",
+      "id": "gen:ore_mill:manganese:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Manganese",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Manganese",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:mercury:crush1",
       "machine": "ore_mill",
       "mode": 1,
       "shaped": false,
@@ -2034,7 +4248,7 @@
         },
         {
           "fluid": "water",
-          "amount": 400
+          "amount": 200
         }
       ],
       "outputs": [
@@ -2044,7 +4258,7 @@
         },
         {
           "fluid": "slurry",
-          "amount": 400
+          "amount": 200
         },
         {
           "item": "Stone Dust",
@@ -2052,24 +4266,86 @@
           "chance": 35
         },
         {
+          "item": "Sulfur Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:mercury:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Mercury",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Mercury",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
           "item": "Limestone Dust",
           "count": 1,
           "chance": 15
         },
         {
-          "item": "Pyrite Dust",
-          "count": 1,
-          "chance": 12
-        },
-        {
-          "item": "Sulfur Dust",
-          "count": 1,
-          "chance": 8
-        },
-        {
           "item": "Gold Dust",
           "count": 1,
           "chance": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:mercury:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Mercury",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Mercury",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
         }
       ],
       "energy": {
