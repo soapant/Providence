@@ -9,6 +9,9 @@ struct BlockState;
 struct World;
 
 Font Ui_Font(void);
+Texture2D Ui_TexTooltip(void);
+float Ui_MeasureTextMarkup(const char *text, float fontSize);
+void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize, Color base);
 float Ui_Scale(int size);
 void Ui_InitFont(void);
 void Ui_UnloadFont(void);
@@ -92,6 +95,7 @@ struct GuiScreen {
   struct World *boundWorld;
   int boundX, boundY, boundZ;
   bool bound;
+  int machineIndex;
   bool hasScrollArea;
   bool scrollBuilding;
   Rectangle scrollRect;

@@ -1,5 +1,6 @@
 #include "block.h"
 #include "recipes.h"
+#include "machines.h"
 #include "items.h"
 #include "world.h"
 #include "multiblock.h"

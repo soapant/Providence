@@ -1,4 +1,5 @@
 #include "world_internal.h"
+#include "machines.h"
 #include "ore_gen.h"
 
 int ChunkCoord(int v) {

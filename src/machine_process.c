@@ -1,4 +1,5 @@
 #include "world_internal.h"
+#include "machines.h"
 #include "providence.h"
 
 int MachineCtx_GetProgress(MachineContext *ctx) {

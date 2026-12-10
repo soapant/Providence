@@ -4,9 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include "world.h"
+#include "module_init.h"
 #include "items.h"
 #include "block.h"
 #include "recipes.h"
+#include "machines.h"
 #include "energy_tier.h"
 #include "tech.h"
 #include "science.h"

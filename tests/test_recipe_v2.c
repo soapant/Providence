@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "recipes.h"
+#include "module_init.h"
+#include "machines.h"
 #include "items.h"
 #include "block.h"
 #include "fluids.h"

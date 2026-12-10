@@ -4,6 +4,7 @@
 #include "game.h"
 #include "gui.h"
 #include "recipes.h"
+#include "machines.h"
 #include "capability.h"
 #include "items.h"
 #include "json.h"

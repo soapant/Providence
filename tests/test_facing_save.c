@@ -4,6 +4,7 @@
 #include <string.h>
 #include <unistd.h>
 #include "world.h"
+#include "module_init.h"
 #include "items.h"
 #include "block.h"
 #include "recipes.h"

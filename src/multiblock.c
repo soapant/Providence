@@ -1,4 +1,5 @@
 #include "multiblock.h"
+#include "machines.h"
 #include "providence.h"
 #include <limits.h>
 #include "world_internal.h"

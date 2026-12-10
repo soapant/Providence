@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "world.h"
+#include "module_init.h"
 #include "items.h"
 #include "block.h"
 #include "material_data.h"

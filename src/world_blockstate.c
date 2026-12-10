@@ -1,4 +1,5 @@
 #include "world_internal.h"
+#include "machines.h"
 
 void BlockStateFree(BlockState *st) {
   if (st == NULL)

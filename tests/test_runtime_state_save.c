@@ -8,6 +8,8 @@
 #include "recipes.h"
 #include "fluids.h"
 #include "capability.h"
+#include "item_history.h"
+#include "module_init.h"
 
 static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -27,6 +29,7 @@ static void InitGame(void) {
 int main(void) {
   InitGame();
   World w; World_Init(&w, 0);
+  Module_InitPriority(MODULE_PRIO_ITEM_HISTORY);
   w.render_distance = 2;
   for (int i = 0; i < 120; i++) World_Update(&w, (Vector3){0,0,0});
 
@@ -53,9 +56,8 @@ int main(void) {
   assert(World_BlockStateEnsureFluids(&w, bx, by, bz, 1));
   assert(World_BlockStateSetFluid(&w, bx, by, bz, 0, Fluid_FromName("water"), 321, 1000));
 
-  w.itemHistory[0] = Item_FromName("Stick");
-  w.itemHistory[1] = Item_FromName("Glass");
-  w.itemHistoryCount = 2;
+  ItemHistory_Push(&w, Item_FromName("Stick"));
+  ItemHistory_Push(&w, Item_FromName("Glass"));
 
   bool ok = World_Save(&w, (Vector3){1,2,3}, 0.1f, 0.2f, "test_runtime_state.save",
                        mainInv, 36, craftInv, 9, &cursor, 0);
@@ -73,8 +75,8 @@ int main(void) {
   assert(ok);
 
   assert(w.itemHistoryCount == 2);
-  assert(w.itemHistory[0] == Item_FromName("Stick"));
-  assert(w.itemHistory[1] == Item_FromName("Glass"));
+  assert(w.itemHistory[0] == Item_FromName("Glass"));
+  assert(w.itemHistory[1] == Item_FromName("Stick"));
 
   BlockState *st2 = World_GetBlockState(&w, bx, by, bz);
   assert(st2);

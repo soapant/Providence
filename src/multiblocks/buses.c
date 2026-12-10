@@ -1,5 +1,6 @@
 #include "block.h"
 #include "recipes.h"
+#include "machines.h"
 #include "module_init.h"
 #include "energy_tier.h"
 #include "gui.h"

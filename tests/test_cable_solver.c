@@ -3,10 +3,12 @@
 #include <stdio.h>
 #include <string.h>
 #include "world.h"
+#include "module_init.h"
 #include "items.h"
 #include "block.h"
 #include "material_data.h"
 #include "recipes.h"
+#include "machines.h"
 #include "fluids.h"
 #include "capability.h"
 #include "cable.h"

@@ -2,6 +2,7 @@
 #include "capability.h"
 #include "world_internal.h"
 #include "recipes.h"
+#include "machines.h"
 
 bool Block_ConnectsTo(BlockId selfId, BlockId nid) {
   if (nid == BLOCK_AIR) return false;

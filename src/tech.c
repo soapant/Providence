@@ -4,6 +4,7 @@
 #include "game.h"
 #include "items.h"
 #include "recipes.h"
+#include "machines.h"
 #include "world.h"
 #include <stdbool.h>
 #include <stddef.h>

@@ -1,5 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 #include "recipes.h"
+#include "module_init.h"
 #include "items.h"
 #include "block.h"
 #include "energy_tier.h"

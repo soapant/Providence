@@ -5,6 +5,7 @@
 #include "world.h"
 #include "block.h"
 #include "recipes.h"
+#include "machines.h"
 #include "multiblock.h"
 #include <stdbool.h>
 

@@ -2,6 +2,8 @@
 #include <assert.h>
 #include <stdio.h>
 #include "recipes.h"
+#include "module_init.h"
+#include "machines.h"
 #include "items.h"
 #include "block.h"
 

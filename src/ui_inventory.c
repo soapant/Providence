@@ -2,6 +2,7 @@
 #include "gui.h"
 #include "capability.h"
 #include "recipes.h"
+#include "machines.h"
 #include "fluids.h"
 #include <string.h>
 #include <ctype.h>
@@ -221,27 +222,6 @@ static int ItemListHistoryY(int panelY) {
   return panelY + gridY + ITEM_LIST_ROWS * step + GUI_SLOT_PAD + 12;
 }
 
-static void ItemHistory_Push(GameState *game, ItemId id) {
-  World *w = &game->world;
-  int count = w->itemHistoryCount;
-  if (count > ITEM_HISTORY_SLOTS)
-    count = ITEM_HISTORY_SLOTS;
-  int existing = -1;
-  for (int i = 0; i < count; i++)
-    if (w->itemHistory[i] == id) {
-      existing = i;
-      break;
-    }
-  int moveCount = existing >= 0 ? existing : count;
-  if (moveCount > ITEM_HISTORY_SLOTS - 1)
-    moveCount = ITEM_HISTORY_SLOTS - 1;
-  if (moveCount > 0)
-    memmove(&w->itemHistory[1], &w->itemHistory[0],
-            (size_t)moveCount * sizeof(ItemId));
-  w->itemHistory[0] = id;
-  if (existing < 0 && w->itemHistoryCount < ITEM_HISTORY_SLOTS)
-    w->itemHistoryCount++;
-}
 
 static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
@@ -307,7 +287,6 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
 }
 
 
-#define RECIPE_VIEW_MAX 128
 static int RecipeView_Indices(GameState *game, int *out, int max) {
   uint8_t tech = World_GetTechTier(&game->world);
   int n = 0;
@@ -341,8 +320,10 @@ static void RecipeView_Open(GameState *game, ItemId id, int mode) {
   game->recipeMachine[0] = '\0';
   game->recipeItem = id;
   game->recipeMode = mode;
-  int indices[RECIPE_VIEW_MAX];
-  int count = RecipeView_Indices(game, indices, RECIPE_VIEW_MAX);
+  int max = Recipes_Count();
+  int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
+  int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
+  free(indices);
   if (count <= 0) {
     game->recipeItem = prevItem;
     game->recipeMode = prevMode;
@@ -357,8 +338,10 @@ static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   snprintf(game->recipeMachine, sizeof(game->recipeMachine), "%s", m->id);
   game->recipeItem = ITEM_NONE;
   game->recipeMode = 0;
-  int indices[RECIPE_VIEW_MAX];
-  int count = RecipeView_Indices(game, indices, RECIPE_VIEW_MAX);
+  int max = Recipes_Count();
+  int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
+  int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
+  free(indices);
   if (count <= 0) {
     game->recipeMachine[0] = '\0';
     return;
@@ -371,13 +354,14 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!game->recipeOpen) return;
   bool machineMode = game->recipeMachine[0] != '\0';
   if (!machineMode && game->recipeItem == ITEM_NONE) return;
-  int indices[RECIPE_VIEW_MAX];
-  int count = RecipeView_Indices(game, indices, RECIPE_VIEW_MAX);
-  if (count <= 0) { game->recipeOpen = false; return; }
+  int max = Recipes_Count();
+  int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
+  int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
+  if (count <= 0) { free(indices); game->recipeOpen = false; return; }
   if (game->recipeIndex < 0) game->recipeIndex = 0;
   if (game->recipeIndex >= count) game->recipeIndex = count - 1;
   const Recipe *r = Recipes_Get(indices[game->recipeIndex]);
-  if (!r) return;
+  if (!r) { free(indices); return; }
 
   DrawRectangle(0,0,w,h,(Color){0,0,0,120});
   const MachineDef *m = Machine_Find(r->machine);
@@ -489,6 +473,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   GuiScreen_Draw(&preview, NULL);
   GuiScreen_Free(&preview);
   DrawTextEx(Ui_Font(),"R: recipe  U: uses  ESC: close",(Vector2){12,(float)(h-28)},Ui_Scale(14),0,GRAY);
+  free(indices);
 }
 void UiInventory_Update(GameState *game) {
   if (!game->invOpen)
@@ -577,19 +562,19 @@ void UiInventory_Update(GameState *game) {
       if (machine != NULL) {
         RecipeView_OpenMachine(game, machine);
         if (game->recipeOpen)
-          ItemHistory_Push(game, rid);
+          ItemHistory_Push(&game->world, rid);
       } else {
         RecipeView_Open(game, rid, mode);
         if (game->recipeOpen)
-          ItemHistory_Push(game, rid);
+          ItemHistory_Push(&game->world, rid);
       }
     }
   }
 
   if (leftPressed && !game->recipeOpen && game->guiOpen &&
-      game->gui.ctx != NULL &&
+      game->gui.machineIndex >= 0 &&
       CheckCollisionPointRec(m, Gui_RecipeArrowRect(&game->gui))) {
-    RecipeView_OpenMachine(game, (const MachineDef *)game->gui.ctx);
+    RecipeView_OpenMachine(game, Machine_Get(game->gui.machineIndex));
     sl = NULL;
   }
 

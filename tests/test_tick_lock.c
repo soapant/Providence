@@ -3,9 +3,11 @@
 #include <stdio.h>
 #include <string.h>
 #include "world.h"
+#include "module_init.h"
 #include "items.h"
 #include "block.h"
 #include "recipes.h"
+#include "machines.h"
 
 static void LockTestTick(MachineContext *ctx) {
   int b = World_GetBlock(ctx->world, ctx->x, ctx->y, ctx->z);

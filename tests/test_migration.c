@@ -5,6 +5,7 @@
 #include <string.h>
 #include <unistd.h>
 #include "world.h"
+#include "module_init.h"
 #include "items.h"
 #include "block.h"
 #include "recipes.h"
@@ -90,7 +91,7 @@ int main(void) {
   assert(memcmp(bytes, "RVGWSAVE", 8) == 0);
   uint32_t ver12;
   memcpy(&ver12, bytes + 8, 4);
-  assert(ver12 == 13);
+  assert(ver12 == 14);
   FILE *out = fopen("/tmp/pv11.save", "wb");
   assert(out != NULL);
   assert(fwrite(bytes, 1, 8, out) == 8);

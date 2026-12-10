@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "block.h"
+#include "item_history.h"
 #include "items.h"
 #include "fluids.h"
 
@@ -173,8 +174,6 @@ typedef struct MultiblockCacheEntry {
 
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
-
-#define ITEM_HISTORY_SLOTS 18
 
 typedef struct World {
   Chunk **table;

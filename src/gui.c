@@ -2,6 +2,7 @@
 #include "block.h"
 #include "world.h"
 #include "recipes.h"
+#include "machines.h"
 #include "fluids.h"
 #include "game.h"
 #include "capability.h"
@@ -23,6 +24,8 @@ static Texture2D uiTooltipTex;
 static bool uiTexLoaded = false;
 
 Font Ui_Font(void) { return uiFont; }
+
+Texture2D Ui_TexTooltip(void) { return uiTooltipTex; }
 
 float Ui_Scale(int size) { return (float)size; }
 
@@ -103,7 +106,7 @@ static bool Ui_ParseColorMarkup(const char *p, Color *out, size_t *adv) {
   return true;
 }
 
-static float Ui_MeasureTextMarkup(const char *text, float fontSize) {
+float Ui_MeasureTextMarkup(const char *text, float fontSize) {
   if (!text) return 0.0f;
   float w = 0.0f;
   char buf[512];
@@ -125,7 +128,7 @@ static float Ui_MeasureTextMarkup(const char *text, float fontSize) {
   return w;
 }
 
-static void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize, Color base) {
+void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize, Color base) {
   if (!text) return;
   Color cur = base;
   char buf[512];
@@ -157,6 +160,7 @@ static void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize, Col
 void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
                     int panelH, const char *title) {
   memset(screen, 0, sizeof(*screen));
+  screen->machineIndex = -1;
   screen->panelX = panelX;
   screen->panelY = panelY;
   screen->panelW = panelW;
@@ -265,46 +269,6 @@ void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse) {
     screen->scrollY = screen->scrollMax;
 }
 
-int Gui_AddMachineSlotsScrolled(GuiScreen *screen, const struct MachineDef *m,
-                               ItemStack *previewSlots, bool bound,
-                               Rectangle viewport) {
-  if (screen == NULL || m == NULL)
-    return 0;
-  Gui_BeginScrollArea(screen, viewport);
-  int pad = GUI_SLOT_PAD;
-  int step = GUI_SLOT_SIZE + pad;
-  int maxCols = (int)((viewport.width + pad) / step);
-  if (maxCols < 1)
-    maxCols = 1;
-  int maxRows = (int)((viewport.height + pad) / step);
-  if (maxRows < 1)
-    maxRows = 1;
-  int n = m->slotCount;
-  int cols = 1;
-  while (cols * cols < n && cols < maxCols)
-    cols++;
-  if (n > 0 && (n + cols - 1) / cols > maxRows) {
-    cols = (n + maxRows - 1) / maxRows;
-    if (cols > maxCols)
-      cols = maxCols;
-    if (cols < 1)
-      cols = 1;
-  }
-  int added = 0;
-  for (int i = 0; i < n; i++) {
-    int x = (int)viewport.x + (i % cols) * step;
-    int y = (int)viewport.y + (i / cols) * step;
-    if (Gui_AddMachineSlot(screen,
-                           (Rectangle){(float)x, (float)y,
-                                       (float)GUI_SLOT_SIZE,
-                                       (float)GUI_SLOT_SIZE},
-                           m, i, previewSlots, bound) >= 0)
-      added++;
-  }
-  Gui_EndScrollArea(screen);
-  return added;
-}
-
 ItemStack Gui_GetSlotStack(GuiSlot *slot) {
   if (slot == NULL)
     return (ItemStack){0, 0};
@@ -334,40 +298,6 @@ static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
     *slot->stack = st;
 }
 
-int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
-                            const struct MachineDef *m, int slotIdx) {
-  if (m == NULL || slotIdx < 0 || slotIdx >= m->slotCount)
-    return -1;
-  const MachineSlot *ms = &m->slots[slotIdx];
-  unsigned flags = 0;
-  if (ms->takeOnly || ms->role == MACHINE_SLOT_OUTPUT)
-    flags |= GUI_SLOT_FLAG_TAKE_ONLY;
-  if (ms->role == MACHINE_SLOT_OUTPUT)
-    flags |= GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_NO_QUICK;
-  int idx = Gui_AddSlotEx(screen, rect, NULL, flags, slotIdx, ms->acceptTag);
-  if (idx >= 0 && screen->bound) {
-    GuiSlot *sl = &screen->slots[idx];
-    sl->world = screen->boundWorld;
-    sl->wx = screen->boundX;
-    sl->wy = screen->boundY;
-    sl->wz = screen->boundZ;
-    sl->wslot = slotIdx;
-    sl->worldBound = true;
-    sl->stack = &sl->worldCache;
-    Gui_GetSlotStack(sl);
-  }
-  return idx;
-}
-
-int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, const struct MachineDef *m, int slotIdx, ItemStack *previewSlots, bool bound) {
-  if (bound) return Gui_AddMachineSlotBound(screen, rect, m, slotIdx);
-  if (!m || slotIdx < 0 || slotIdx >= m->slotCount) return -1;
-  const MachineSlot *ms = &m->slots[slotIdx];
-  unsigned flags = GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_NO_QUICK;
-  if (ms->role == MACHINE_SLOT_OUTPUT) flags |= GUI_SLOT_FLAG_OUTPUT;
-  return Gui_AddSlotEx(screen, rect, previewSlots ? &previewSlots[slotIdx] : NULL, flags, 0, ms->acceptTag);
-}
-
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
                         int tank, uint32_t capacity) {
   int idx = Gui_AddSlotEx(screen, rect, NULL, GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_NO_QUICK, tank, NULL);
@@ -382,292 +312,6 @@ int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
     screen->slots[idx].fluidCapacity = capacity;
   }
   return idx;
-}
-
-int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
-                                const struct MachineDef *m) {
-  if (!screen || !m || m->fluidTankCount <= 0) return 0;
-  int n = m->fluidTankCount;
-  int wpx = 48, hpx = 160, pad = 12;
-  int x0 = l ? l->contentX + 12 : screen->panelX + 12;
-  int y0 = l ? l->contentY + 20 : screen->panelY + 40;
-  for (int i=0;i<n;i++) {
-    uint32_t cap = m->fluidTanks[i].capacity;
-    Rectangle r = {(float)(x0 + i*(wpx+pad)), (float)y0, (float)wpx, (float)hpx};
-    Gui_AddFluidStorage(screen, r, i, cap);
-  }
-  return n;
-}
-
-static bool GuiMachineKindIsEu(const struct MachineDef *m) {
-  return m != NULL && (m->kind == MACHINE_KIND_EU_CONSUMER ||
-                       m->kind == MACHINE_KIND_EU_PRODUCER);
-}
-
-static void GuiDrawMachineEnergyBar(GuiScreen *screen,
-                                    const struct MachineDef *m) {
-  if (m == NULL || !screen->bound || m->energyStorageCount <= 0)
-    return;
-  uint64_t amount = 0, capacity = 0;
-  if (!World_BlockStateGetEnergy(screen->boundWorld, screen->boundX,
-                                screen->boundY, screen->boundZ, 0, &amount,
-                                &capacity) ||
-      capacity == 0)
-    return;
-  int w = screen->panelW - 2 * GUI_SLOT_PAD;
-  int h = 16;
-  int x = screen->panelX + GUI_SLOT_PAD;
-  int y = screen->panelY + GUI_SLOT_PAD;
-  DrawRectangle(x, y, w, h, (Color){39, 40, 59, 255});
-  int fill = (int)(((double)amount / (double)capacity) * (double)w);
-  if (fill > w)
-    fill = w;
-  DrawRectangle(x, y, fill, h, (Color){80, 180, 80, 230});
-  DrawRectangleLines(x, y, w, h, (Color){140, 140, 140, 200});
-  char buf[64];
-  snprintf(buf, sizeof(buf), "%llu / %llu EU", (unsigned long long)amount,
-           (unsigned long long)capacity);
-  DrawTextEx(Ui_Font(), buf, (Vector2){(float)x + 4, (float)y + 1},
-             Ui_Scale(18), 0, WHITE);
-}
-
-Rectangle Gui_RecipeArrowRect(const GuiScreen *screen) {
-  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
-  int contentY = screen->panelY + GUI_SLOT_PAD + 20;
-  int mainY = contentY + 3 * step + 32;
-  float cx = (float)screen->panelX + (float)screen->panelW * 0.5f;
-  float cy = (float)(contentY + mainY) * 0.5f;
-  return (Rectangle){cx - 52.0f, cy - 30.0f, 108.0f, 60.0f};
-}
-
-void Gui_DrawRecipeArrow(GuiScreen *screen, void *user) {
-  (void)user;
-  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
-  int contentY = screen->panelY + GUI_SLOT_PAD + 20;
-  int mainY = contentY + 3 * step + 32;
-  float cx = (float)screen->panelX + (float)screen->panelW * 0.5f;
-  float cy = (float)(contentY + mainY) * 0.5f;
-  Vector2 mouse = GetMousePosition();
-  Rectangle arrowRect = Gui_RecipeArrowRect(screen);
-  bool hot = CheckCollisionPointRec(mouse, arrowRect);
-  Color col = hot ? YELLOW : (Color){39, 40, 59, 255};
-
-  float headSide = 46.0f;
-  float headHalf = headSide * 0.5f;
-  float headHeight = headSide * 0.8660254f;
-  float tipX = cx + 50.0f;
-  float baseX = tipX - headHeight;
-  float shaftStart = cx - 46.0f;
-  float shaftThickness = 8.0f;
-
-  DrawRectangle((int)shaftStart, (int)(cy - shaftThickness * 0.5f),
-                (int)(baseX - shaftStart + 2.0f), (int)shaftThickness, col);
-  DrawTriangle((Vector2){baseX, cy - headHalf},
-               (Vector2){baseX, cy + headHalf}, (Vector2){tipX, cy}, col);
-
-  float ratio = 0.0f;
-  if (screen->bound) {
-    BlockState *st = World_GetBlockState(screen->boundWorld, screen->boundX,
-                                         screen->boundY, screen->boundZ);
-    if (st != NULL && st->progress > 0) {
-      int fullTime = BlockState_GetInt(st, MACHINE_FULL_TIME_KEY, 0);
-      if (fullTime > 0) {
-        ratio = (float)st->progress / (float)fullTime;
-        if (ratio > 1.0f)
-          ratio = 1.0f;
-      }
-    }
-  }
-  if (ratio > 0.0f) {
-    float fillWidth = (tipX - shaftStart) * ratio;
-    Color fill = (Color){100, 160, 255, 255};
-    BeginScissorMode((int)shaftStart, (int)(cy - headHalf), (int)fillWidth,
-                     (int)(headHalf * 2.0f));
-    DrawRectangle((int)shaftStart, (int)(cy - shaftThickness * 0.5f),
-                  (int)(baseX - shaftStart + 2.0f), (int)shaftThickness, fill);
-    DrawTriangle((Vector2){baseX, cy - headHalf},
-                 (Vector2){baseX, cy + headHalf}, (Vector2){tipX, cy}, fill);
-    EndScissorMode();
-  }
-
-  if (hot) {
-    const char *text = "Show Recipes";
-    float tsize = Ui_Scale(18);
-    int tw = (int)Ui_MeasureTextMarkup(text, tsize);
-    Rectangle tip = {mouse.x + 12.0f, mouse.y - 24.0f, (float)tw + 8.0f, 24.0f};
-    Ui_DrawPanelTex(uiTooltipTex, tip, WHITE);
-    Ui_DrawTextMarkup(text, (Vector2){tip.x + 4.0f, tip.y + 3.0f}, tsize,
-                      WHITE);
-  }
-}
-
-static bool GuiMachineHasItemInput(const struct MachineDef *m) {
-  if (m == NULL)
-    return false;
-  for (int i = 0; i < m->slotCount; i++) {
-    if (m->hasProvidenceSlot && i == m->slotCount - 1)
-      continue;
-    if (m->slots[i].role != MACHINE_SLOT_OUTPUT)
-      return true;
-  }
-  return false;
-}
-
-static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
-  const struct MachineDef *m = (const struct MachineDef *)user;
-  if (GuiMachineKindIsEu(m))
-    GuiDrawMachineEnergyBar(screen, m);
-  if (GuiMachineHasItemInput(m))
-    Gui_DrawRecipeArrow(screen, NULL);
-}
-
-static uint64_t GuiGeneratorRate(const struct MachineDef *m) {
-  if (m == NULL)
-    return 0;
-  if (m->energyStorageCount > 0 && m->energyStorages[0].maxExtract > 0)
-    return m->energyStorages[0].maxExtract;
-  return VoltageTier_EuPerTick((VoltageTier)m->voltageTier);
-}
-
-static void GuiHoverGeneratorInfo(GuiSlot *slot, GuiScreen *screen, void *user) {
-  (void)slot;
-  (void)screen;
-  const struct MachineDef *m = (const struct MachineDef *)user;
-  const char *tierName = VoltageTier_Name((VoltageTier)m->voltageTier);
-  uint8_t grade = 0;
-  if (screen->bound) {
-    MachineContext ctx = {0};
-    ctx.world = screen->boundWorld;
-    ctx.x = screen->boundX;
-    ctx.y = screen->boundY;
-    ctx.z = screen->boundZ;
-    ctx.state = World_GetBlockState(screen->boundWorld, screen->boundX,
-                                    screen->boundY, screen->boundZ);
-    ctx.def = m;
-    grade = Machine_Providence(&ctx);
-  }
-  uint64_t baseRate = GuiGeneratorRate(m);
-  uint64_t rateMilli = baseRate * PROVIDENCE_MULT_SCALE;
-  const ProvidenceTier *prov = Providence_Get((int)grade);
-  if (prov != NULL && prov->euMult > 0 &&
-      baseRate <= UINT64_MAX / (PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE))
-    rateMilli = baseRate * PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE /
-                (uint64_t)prov->euMult;
-  uint64_t whole = rateMilli / PROVIDENCE_MULT_SCALE;
-  uint64_t frac = (rateMilli % PROVIDENCE_MULT_SCALE) / 100u;
-  char rateText[32];
-  if (frac != 0)
-    snprintf(rateText, sizeof(rateText), "%llu.%llu",
-             (unsigned long long)whole, (unsigned long long)frac);
-  else
-    snprintf(rateText, sizeof(rateText), "%llu", (unsigned long long)whole);
-  char buf[64];
-  snprintf(buf, sizeof(buf), "%s EU/t (%s)", rateText,
-           tierName != NULL ? tierName : "?");
-  Vector2 mouse = GetMousePosition();
-  float tsize = Ui_Scale(18);
-  int tw = (int)Ui_MeasureTextMarkup(buf, tsize);
-  Rectangle tip = {mouse.x + 12.0f, mouse.y - 24.0f, (float)tw + 8.0f, 24.0f};
-  Ui_DrawPanelTex(uiTooltipTex, tip, WHITE);
-  Ui_DrawTextMarkup(buf, (Vector2){tip.x + 4.0f, tip.y + 3.0f}, tsize, WHITE);
-}
-
-int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
-                               const struct MachineDef *m,
-                               ItemStack *previewSlots, bool bound) {
-  if (screen == NULL || l == NULL || m == NULL)
-    return 0;
-  int step = l->slotSize + l->pad;
-  int rowsPerCol = (l->mainY - l->contentY) / step;
-  if (rowsPerCol < 1)
-    rowsPerCol = 1;
-  int centerY = (l->contentY + l->mainY) / 2;
-  int cx = screen->panelX + screen->panelW / 2;
-  int arrowLeft = cx - 46;
-  int arrowRight = cx + 50;
-  int leftTotal = 0, rightTotal = 0;
-  for (int i = 0; i < m->slotCount; i++) {
-    if (m->hasProvidenceSlot && i == m->slotCount - 1)
-      continue;
-    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
-      rightTotal++;
-    else
-      leftTotal++;
-  }
-  int leftSeen = 0, rightSeen = 0;
-  int added = 0;
-  for (int i = 0; i < m->slotCount; i++) {
-    if (m->hasProvidenceSlot && i == m->slotCount - 1)
-      continue;
-    bool out = m->slots[i].role == MACHINE_SLOT_OUTPUT;
-    int idx = out ? rightSeen++ : leftSeen++;
-    int total = out ? rightTotal : leftTotal;
-    int col = idx / rowsPerCol;
-    int row = idx % rowsPerCol;
-    int colCount = total - col * rowsPerCol;
-    if (colCount > rowsPerCol)
-      colCount = rowsPerCol;
-    int x = out ? arrowRight + 12 + col * step
-                : arrowLeft - 12 - l->slotSize - col * step;
-    int yTop = centerY - (colCount * step - l->pad) / 2;
-    Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
-                   (float)l->slotSize};
-    if (Gui_AddMachineSlot(screen, r, m, i, previewSlots, bound) >= 0)
-      added++;
-  }
-  if (m->fluidTankCount > 0)
-    added += Gui_AddMachineFluidStorages(screen, l, m);
-  if (m->kind == MACHINE_KIND_EU_PRODUCER) {
-    Rectangle r = {(float)(arrowRight + 12),
-                   (float)(centerY - l->slotSize / 2), (float)l->slotSize,
-                   (float)l->slotSize};
-    int idx = Gui_AddSlotEx(screen, r, NULL,
-                           GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_NO_QUICK |
-                               GUI_SLOT_FLAG_INFO,
-                           0, NULL);
-    if (idx >= 0) {
-      screen->slots[idx].onHover = GuiHoverGeneratorInfo;
-      screen->slots[idx].user = (void *)m;
-    }
-  }
-  return added;
-}
-
-int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
-                          const struct MachineDef *m, ItemStack *previewSlots,
-                          bool bound) {
-  if (screen == NULL || l == NULL || m == NULL || !m->hasProvidenceSlot ||
-      m->slotCount <= 0)
-    return -1;
-  Rectangle r = {(float)(l->panelX + l->panelW - l->pad - l->slotSize - 70),
-                 (float)(l->mainY - l->slotSize - l->pad - 30),
-                 (float)l->slotSize, (float)l->slotSize};
-  return Gui_AddMachineSlot(screen, r, m, m->slotCount - 1, previewSlots,
-                            bound);
-}
-
-bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int z, const struct MachineDef *m) {
-  if (!game || !w || !m) return false;
-  if (m->slotCount > 0) { ItemCapability ic={w,x,y,z,m->slotCount}; ItemCap_Ensure(&ic, m->slotCount); }
-  if (m->fluidTankCount > 0) { FluidCapability fc={w,x,y,z,m->fluidTankCount}; FluidCap_Ensure(&fc, m->fluidTankCount); }
-  GuiLayout l = Gui_MakeLayout(game->w, game->h);
-  GuiScreen_Clear(&game->gui);
-  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m->name);
-  GuiScreen_BindWorld(&game->gui, w, x, y, z);
-  game->gui.showItemList = true;
-  if (m->buildGuiSlots) {
-    m->buildGuiSlots(&game->gui, &l, game, m, NULL, true);
-  } else {
-    Gui_AddMachineDefaultSlots(&game->gui, &l, m, NULL, true);
-    if (m->buildGuiExtras)
-      m->buildGuiExtras(&game->gui, &l, game, m, NULL, true);
-  }
-  Gui_AddProvidenceSlot(&game->gui, &l, m, NULL, true);
-  Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
-  game->gui.ctx = (void *)m;
-  game->gui.onDraw = GuiDrawMachineOverlay;
-  game->guiOpen = true; game->invOpen = true; game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
-  return true;
 }
 
 int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,

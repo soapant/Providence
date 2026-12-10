@@ -1,5 +1,6 @@
 #include "block.h"
 #include "recipes.h"
+#include "machines.h"
 #include "gui.h"
 #include "game.h"
 #include "items.h"

@@ -2,11 +2,10 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 13
+#define SAVE_VERSION 14
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_SECTION_BLOCK_ENERGY 2
 #define SAVE_SECTION_TECH 3
-#define SAVE_SECTION_ITEM_HISTORY 4
 
 typedef struct SaveSectionDef {
   uint32_t type;
@@ -49,6 +48,11 @@ static bool SaveBuf_Put(SaveBuf *b, const void *src, size_t n) {
   memcpy(b->data + b->len, src, n); b->len += n; return true;
 }
 static bool SaveBuf_U16(SaveBuf *b, uint16_t v) { return SaveBuf_Put(b, &v, sizeof(v)); }
+static bool SaveBuf_Str(SaveBuf *b, const char *s) {
+  if (s == NULL) s = "";
+  uint16_t len = (uint16_t)strlen(s);
+  return SaveBuf_U16(b, len) && SaveBuf_Put(b, s, len);
+}
 static bool SaveBuf_U32(SaveBuf *b, uint32_t v) { return SaveBuf_Put(b, &v, sizeof(v)); }
 static bool SaveBuf_I32(SaveBuf *b, int32_t v) { return SaveBuf_Put(b, &v, sizeof(v)); }
 static bool SaveBuf_U64(SaveBuf *b, uint64_t v) { return SaveBuf_Put(b, &v, sizeof(v)); }
@@ -131,6 +135,16 @@ static bool SaveCursor_Take(SaveCursor *c, void *dst, size_t n) {
   memcpy(dst, c->p, n); c->p += n; return true;
 }
 static bool SaveCursor_U16(SaveCursor *c, uint16_t *v) { return SaveCursor_Take(c, v, sizeof(*v)); }
+static bool SaveCursor_Str(SaveCursor *c, char *out, size_t cap) {
+  uint16_t len = 0;
+  if (!SaveCursor_U16(c, &len)) return false;
+  if ((size_t)(c->end - c->p) < len) return false;
+  size_t n = len < cap - 1 ? len : cap - 1;
+  if (n > 0) memcpy(out, c->p, n);
+  out[n] = '\0';
+  c->p += len;
+  return true;
+}
 static bool SaveCursor_U32(SaveCursor *c, uint32_t *v) { return SaveCursor_Take(c, v, sizeof(*v)); }
 static bool SaveCursor_I32(SaveCursor *c, int32_t *v) { return SaveCursor_Take(c, v, sizeof(*v)); }
 static bool SaveCursor_U64(SaveCursor *c, uint64_t *v) { return SaveCursor_Take(c, v, sizeof(*v)); }
@@ -169,58 +183,6 @@ static bool SaveReadTech(World *world, const unsigned char *data, uint32_t len,
   return true;
 }
 
-static bool SaveWriteItemHistory(World *world, uint32_t *type, uint32_t *len,
-                                 unsigned char **data, void *ud) {
-  (void)ud;
-  *type = SAVE_SECTION_ITEM_HISTORY;
-  *len = 0;
-  *data = NULL;
-  int count = world->itemHistoryCount;
-  if (count <= 0)
-    return true;
-  if (count > ITEM_HISTORY_SLOTS)
-    count = ITEM_HISTORY_SLOTS;
-  SaveBuf b;
-  SaveBuf_Init(&b);
-  SaveBuf_U32(&b, (uint32_t)count);
-  for (int i = 0; i < count; i++)
-    SaveBuf_U32(&b, (uint32_t)world->itemHistory[i]);
-  if (!b.ok) {
-    SaveBuf_Free(&b);
-    return false;
-  }
-  *data = b.data;
-  *len = (uint32_t)b.len;
-  return true;
-}
-
-static bool SaveReadItemHistory(World *world, const unsigned char *data,
-                                uint32_t len, void *ud) {
-  (void)ud;
-  SaveCursor c = SaveCursor_Init(data, len);
-  uint32_t count = 0;
-  if (!SaveCursor_U32(&c, &count))
-    return false;
-  if (count > ITEM_HISTORY_SLOTS)
-    count = ITEM_HISTORY_SLOTS;
-  world->itemHistoryCount = 0;
-  for (uint32_t i = 0; i < count; i++) {
-    uint32_t id = 0;
-    if (!SaveCursor_U32(&c, &id))
-      return false;
-    world->itemHistory[i] = (ItemId)id;
-    world->itemHistoryCount = (int)i + 1;
-  }
-  return true;
-}
-
-/* Save section format notes:
- * - SAVE_VERSION is the global world-save version. Bump it when core layout changes.
- * - Sections are typed blobs (uint32 type, uint32 len, bytes) appended after core data.
- * - Section readers must validate lengths and may be called for unknown-future-safe data.
- * - Per-block runtime state evolution should prefer section/versioned handlers over
- *   ad-hoc edits in World_Save/World_Load. */
-
 static bool SaveBuf_WriteFluidState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
                                     BlockState *st) {
   SaveBuf_I32(b, x);
@@ -228,7 +190,8 @@ static bool SaveBuf_WriteFluidState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
   SaveBuf_I32(b, z);
   SaveBuf_I32(b, (int32_t)st->fluidCount);
   for (int t = 0; t < st->fluidCount; t++) {
-    SaveBuf_U16(b, st->fluids[t].id);
+    Fluid *fl = st->fluids[t].id != FLUID_NONE ? Fluid_Get(st->fluids[t].id) : NULL;
+    SaveBuf_Str(b, fl != NULL ? fl->name : "");
     SaveBuf_U32(b, st->fluids[t].amount);
     SaveBuf_U32(b, st->fluids[t].capacity);
   }
@@ -267,7 +230,11 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data, uint32_
     BlockFluidTank *tanks = stored > 0 ? calloc((size_t)stored, sizeof(BlockFluidTank)) : NULL;
     if (stored > 0 && tanks == NULL) return false;
     for (int t = 0; t < stored; t++) {
-      if (!SaveCursor_U16(&c, &tanks[t].id) || !SaveCursor_U32(&c, &tanks[t].amount) || !SaveCursor_U32(&c, &tanks[t].capacity)) { free(tanks); return false; }
+      if (gSaveLoadVersion >= 14) {
+        char fname[64];
+        if (!SaveCursor_Str(&c, fname, sizeof(fname)) || !SaveCursor_U32(&c, &tanks[t].amount) || !SaveCursor_U32(&c, &tanks[t].capacity)) { free(tanks); return false; }
+        tanks[t].id = fname[0] != '\0' ? Fluid_FromName(fname) : FLUID_NONE;
+      } else if (!SaveCursor_U16(&c, &tanks[t].id) || !SaveCursor_U32(&c, &tanks[t].amount) || !SaveCursor_U32(&c, &tanks[t].capacity)) { free(tanks); return false; }
     }
     BlockState *fst = World_EnsureBlockState(world, x, y, z);
     if (fst) {
@@ -445,11 +412,9 @@ void World_ApplyPendingBlockStates(World *world) {
 }
 
 void World_InitSaveSections(void) {
-  gSaveSectionCount = 0;
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_FLUIDS, SaveWriteBlockFluids, SaveReadBlockFluids, NULL);
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_ENERGY, SaveWriteBlockEnergy, SaveReadBlockEnergy, NULL);
   World_RegisterSaveSection(SAVE_SECTION_TECH, SaveWriteTech, SaveReadTech, NULL);
-  World_RegisterSaveSection(SAVE_SECTION_ITEM_HISTORY, SaveWriteItemHistory, SaveReadItemHistory, NULL);
 }
 
 bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write, WorldSaveSectionReadFn read, void *ud) {

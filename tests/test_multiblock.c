@@ -3,9 +3,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "world.h"
+#include "module_init.h"
 #include "items.h"
 #include "block.h"
 #include "recipes.h"
+#include "machines.h"
 #include "fluids.h"
 #include "capability.h"
 #include "multiblock.h"

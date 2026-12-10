@@ -1,4 +1,5 @@
 #include "recipes.h"
+#include "machines.h"
 #include "items.h"
 #include <assert.h>
 #include <string.h>

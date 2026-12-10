@@ -1,4 +1,5 @@
 #include "recipes.h"
+#include "machines.h"
 #include "items.h"
 #include "json.h"
 #include "world.h"
@@ -588,6 +589,8 @@ void Machines_Shutdown(void) {
   for (int i = 0; i < (int)arrlen(machineBuckets); i++)
     RecipeBucket_Reset(&machineBuckets[i]);
   for (int i = 0; i < (int)arrlen(machines); i++) {
+    for (int j = 0; j < machines[i].slotCount; j++)
+      free((void *)machines[i].slots[j].acceptTag);
     free(machines[i].slots);
   }
   arrsetlen(machineBuckets, 0);
@@ -635,6 +638,18 @@ bool Machine_Register(MachineDef def) {
     ps->acceptTag = "providence_core";
     copy.slotCount = totalSlots;
     copy.hasProvidenceSlot = true;
+  }
+  for (int i = 0; i < copy.slotCount; i++) {
+    if (copy.slots[i].acceptTag == NULL)
+      continue;
+    char *tag = strdup(copy.slots[i].acceptTag);
+    if (tag == NULL) {
+      for (int j = 0; j < i; j++)
+        free((void *)copy.slots[j].acceptTag);
+      free(copy.slots);
+      return false;
+    }
+    copy.slots[i].acceptTag = tag;
   }
   arrpush(machines, copy);
   arrpush(machineBuckets, (RecipeBucket){0});
