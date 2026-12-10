@@ -650,7 +650,36 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     preview.onDraw = Gui_DrawRecipeArrow;
   GuiScreen_Draw(&preview, NULL);
   Gui_DrawMachineMode(&preview, (int)r->mode);
+  ItemId hoverRecipeItem = ITEM_NONE;
+  int hoverRecipeMode = 0;
+  bool hoverRecipeAction = false;
+  if (!game->guiSearchActive) {
+    if (IsKeyPressed(KEY_R) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+      hoverRecipeAction = true;
+      hoverRecipeMode = 0;
+    } else if (IsKeyPressed(KEY_U) || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+      hoverRecipeAction = true;
+      hoverRecipeMode = 1;
+    }
+  }
+  if (hoverRecipeAction) {
+    Vector2 mouse = GetMousePosition();
+    for (int i = 0; i < preview.slotCount; i++) {
+      GuiSlot *gs = &preview.slots[i];
+      if (!CheckCollisionPointRec(mouse, gs->rect))
+        continue;
+      ItemStack st = Gui_GetSlotStack(gs);
+      if (st.count > 0 && st.id != ITEM_NONE) {
+        hoverRecipeItem = st.id;
+        break;
+      }
+    }
+  }
   GuiScreen_Free(&preview);
+  if (hoverRecipeItem != ITEM_NONE) {
+    RecipeView_Open(game, hoverRecipeItem, hoverRecipeMode);
+    ItemHistory_Push(&game->world, hoverRecipeItem);
+  }
   {
     VoltageTier machineTier = m != NULL ? (VoltageTier)m->voltageTier
                                         : (VoltageTier)r->minTier;
