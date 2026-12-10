@@ -486,16 +486,25 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
       r.outputChance = calloc((size_t)outN, sizeof(uint8_t));
       if (r.outputs == NULL || r.outputChance == NULL)
         ok = false;
-      for (int c = 0; c < outN && ok; c++) {
+      int kept = 0;
+      for (int c = 0; c < outN; c++) {
         const Json *oj = Json_At(outputs, c);
-        ok = IngredientFromJson(oj, &r.outputs[c], path, i, "outputs");
-        if (!ok)
-          break;
+        Ingredient ing = {0};
         double chance = Json_Num(Json_Get(oj, "chance"), 100);
+        if (!IngredientFromJson(oj, &ing, path, i, "outputs")) {
+          if (chance >= 100) {
+            ok = false;
+            break;
+          }
+          continue;
+        }
         if (chance < 0) chance = 0;
         if (chance > 100) chance = 100;
-        r.outputChance[c] = (uint8_t)chance;
+        r.outputs[kept] = ing;
+        r.outputChance[kept] = (uint8_t)chance;
+        kept++;
       }
+      outN = kept;
     } else {
       outN = 1;
       r.outputs = calloc(1, sizeof(Ingredient));

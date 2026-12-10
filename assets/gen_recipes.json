@@ -28169,6 +28169,798 @@
       "mode": 10
     },
     {
+      "id": "gen:wiremill:calcite:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:calcite:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:calcite:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Calcite Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:calcite:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:calcite:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:calcite:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:calcite:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:calcite:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:calcite:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:calcite:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Calcite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Calcite Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:calcite:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
+      "id": "gen:wiremill:pyrite:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:pyrite:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:pyrite:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Pyrite Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:pyrite:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:pyrite:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:pyrite:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:pyrite:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:pyrite:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:pyrite:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:pyrite:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Pyrite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Pyrite Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:pyrite:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
+      "id": "gen:wiremill:kaolin:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:kaolin:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:kaolin:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Kaolin Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:kaolin:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:kaolin:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:kaolin:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:kaolin:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:kaolin:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:kaolin:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:kaolin:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Kaolin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Kaolin Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:kaolin:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
+      "id": "gen:wiremill:graphite:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:graphite:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:graphite:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Graphite Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:graphite:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:graphite:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:graphite:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:graphite:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:graphite:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:graphite:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:graphite:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Graphite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Graphite Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:graphite:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:crafting_table:aluminum:ingot>block",
       "machine": "crafting_table",
       "shaped": true,
@@ -41786,6 +42578,398 @@
       "outputs": [
         {
           "item": "Mercury Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:calcite:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:calcite:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Calcite Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:pyrite:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:pyrite:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Pyrite Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:kaolin:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:kaolin:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        },
+        {
+          "item": "Kaolin Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:graphite:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:graphite:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        },
+        {
+          "item": "Graphite Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Graphite Ingot",
           "count": 1
         }
       ]

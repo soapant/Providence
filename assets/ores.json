@@ -7516,6 +7516,114 @@
       "tier": "MV"
     },
     {
+      "name": "Calcite Crystal",
+      "displayName": "Calcite Crystal",
+      "icon": "assets/item/ores/calcite_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Ingot",
+      "displayName": "Calcite Ingot",
+      "icon": "assets/item/ores/calcite_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "LV"
+    },
+    {
+      "name": "Double Calcite Ingot",
+      "displayName": "Double Calcite Ingot",
+      "icon": "assets/item/ores/calcite_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Crystal",
+      "displayName": "Pyrite Crystal",
+      "icon": "assets/item/ores/pyrite_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Ingot",
+      "displayName": "Pyrite Ingot",
+      "icon": "assets/item/ores/pyrite_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "LV"
+    },
+    {
+      "name": "Double Pyrite Ingot",
+      "displayName": "Double Pyrite Ingot",
+      "icon": "assets/item/ores/pyrite_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "LV"
+    },
+    {
+      "name": "Kaolin Crystal",
+      "displayName": "Kaolin Crystal",
+      "icon": "assets/item/ores/kaolin_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Ingot",
+      "displayName": "Kaolin Ingot",
+      "icon": "assets/item/ores/kaolin_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "ULV"
+    },
+    {
+      "name": "Double Kaolin Ingot",
+      "displayName": "Double Kaolin Ingot",
+      "icon": "assets/item/ores/kaolin_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "ULV"
+    },
+    {
+      "name": "Graphite Crystal",
+      "displayName": "Graphite Crystal",
+      "icon": "assets/item/ores/graphite_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Ingot",
+      "displayName": "Graphite Ingot",
+      "icon": "assets/item/ores/graphite_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "LV"
+    },
+    {
+      "name": "Double Graphite Ingot",
+      "displayName": "Double Graphite Ingot",
+      "icon": "assets/item/ores/graphite_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "LV"
+    },
+    {
       "name": "Aluminum Ore",
       "displayName": "Aluminum Ore",
       "icon": "assets/block/ores/aluminum_ore.png",
@@ -9107,6 +9215,42 @@
       "type": "block",
       "block": "Mercury Block",
       "tier": "MV"
+    },
+    {
+      "name": "Calcite Block",
+      "displayName": "Calcite Block",
+      "icon": "assets/block/ores/calcite_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Calcite Block",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Block",
+      "displayName": "Pyrite Block",
+      "icon": "assets/block/ores/pyrite_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Pyrite Block",
+      "tier": "LV"
+    },
+    {
+      "name": "Kaolin Block",
+      "displayName": "Kaolin Block",
+      "icon": "assets/block/ores/kaolin_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Kaolin Block",
+      "tier": "ULV"
+    },
+    {
+      "name": "Graphite Block",
+      "displayName": "Graphite Block",
+      "icon": "assets/block/ores/graphite_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Graphite Block",
+      "tier": "LV"
     }
   ]
 }

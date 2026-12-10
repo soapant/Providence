@@ -1451,6 +1451,30 @@
       "hardness": 3.0
     },
     {
+      "name": "Calcite Block",
+      "tex": "assets/block/ores/calcite_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Pyrite Block",
+      "tex": "assets/block/ores/pyrite_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Kaolin Block",
+      "tex": "assets/block/ores/kaolin_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Graphite Block",
+      "tex": "assets/block/ores/graphite_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Providence 1 Block",
       "tex": "assets/block/providence/providence_block_1.png",
       "solid": true,

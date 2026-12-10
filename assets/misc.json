@@ -33776,6 +33776,978 @@
       "type": "material",
       "tags": "wire_fine",
       "tier": "MV"
+    },
+    {
+      "name": "Calcite Bolt",
+      "displayName": "Calcite Bolt",
+      "icon": "assets/item/misc/calcite_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Calcite Dust",
+      "displayName": "Small Calcite Dust",
+      "icon": "assets/item/misc/calcite_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Tiny Calcite Dust",
+      "displayName": "Tiny Calcite Dust",
+      "icon": "assets/item/misc/calcite_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Foil",
+      "displayName": "Calcite Foil",
+      "icon": "assets/item/misc/calcite_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Gear",
+      "displayName": "Calcite Gear",
+      "icon": "assets/item/misc/calcite_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Calcite Gear",
+      "displayName": "Small Calcite Gear",
+      "icon": "assets/item/misc/calcite_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Gem",
+      "displayName": "Calcite Gem",
+      "icon": "assets/item/misc/calcite_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "LV"
+    },
+    {
+      "name": "Chipped Calcite Gem",
+      "displayName": "Chipped Calcite Gem",
+      "icon": "assets/item/misc/calcite_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "LV"
+    },
+    {
+      "name": "Exquisite Calcite Gem",
+      "displayName": "Exquisite Calcite Gem",
+      "icon": "assets/item/misc/calcite_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "LV"
+    },
+    {
+      "name": "Flawed Calcite Gem",
+      "displayName": "Flawed Calcite Gem",
+      "icon": "assets/item/misc/calcite_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "LV"
+    },
+    {
+      "name": "Flawless Calcite Gem",
+      "displayName": "Flawless Calcite Gem",
+      "icon": "assets/item/misc/calcite_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Lens",
+      "displayName": "Calcite Lens",
+      "icon": "assets/item/misc/calcite_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Nugget",
+      "displayName": "Calcite Nugget",
+      "icon": "assets/item/misc/calcite_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Plate",
+      "displayName": "Calcite Plate",
+      "icon": "assets/item/misc/calcite_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "LV"
+    },
+    {
+      "name": "Dense Calcite Plate",
+      "displayName": "Dense Calcite Plate",
+      "icon": "assets/item/misc/calcite_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "LV"
+    },
+    {
+      "name": "Double Calcite Plate",
+      "displayName": "Double Calcite Plate",
+      "icon": "assets/item/misc/calcite_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Ring",
+      "displayName": "Calcite Ring",
+      "icon": "assets/item/misc/calcite_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Rod",
+      "displayName": "Calcite Rod",
+      "icon": "assets/item/misc/calcite_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "LV"
+    },
+    {
+      "name": "Long Calcite Rod",
+      "displayName": "Long Calcite Rod",
+      "icon": "assets/item/misc/calcite_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Rotor",
+      "displayName": "Calcite Rotor",
+      "icon": "assets/item/misc/calcite_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Round",
+      "displayName": "Calcite Round",
+      "icon": "assets/item/misc/calcite_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Screw",
+      "displayName": "Calcite Screw",
+      "icon": "assets/item/misc/calcite_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Small Parts",
+      "displayName": "Calcite Small Parts",
+      "icon": "assets/item/misc/calcite_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Spring",
+      "displayName": "Calcite Spring",
+      "icon": "assets/item/misc/calcite_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Calcite Spring",
+      "displayName": "Small Calcite Spring",
+      "icon": "assets/item/misc/calcite_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Calcite Turbine Blade",
+      "displayName": "Calcite Turbine Blade",
+      "icon": "assets/item/misc/calcite_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "LV"
+    },
+    {
+      "name": "Fine Calcite Wire",
+      "displayName": "Fine Calcite Wire",
+      "icon": "assets/item/misc/calcite_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Bolt",
+      "displayName": "Pyrite Bolt",
+      "icon": "assets/item/misc/pyrite_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Pyrite Dust",
+      "displayName": "Small Pyrite Dust",
+      "icon": "assets/item/misc/pyrite_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Tiny Pyrite Dust",
+      "displayName": "Tiny Pyrite Dust",
+      "icon": "assets/item/misc/pyrite_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Foil",
+      "displayName": "Pyrite Foil",
+      "icon": "assets/item/misc/pyrite_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Gear",
+      "displayName": "Pyrite Gear",
+      "icon": "assets/item/misc/pyrite_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Pyrite Gear",
+      "displayName": "Small Pyrite Gear",
+      "icon": "assets/item/misc/pyrite_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Gem",
+      "displayName": "Pyrite Gem",
+      "icon": "assets/item/misc/pyrite_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "LV"
+    },
+    {
+      "name": "Chipped Pyrite Gem",
+      "displayName": "Chipped Pyrite Gem",
+      "icon": "assets/item/misc/pyrite_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "LV"
+    },
+    {
+      "name": "Exquisite Pyrite Gem",
+      "displayName": "Exquisite Pyrite Gem",
+      "icon": "assets/item/misc/pyrite_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "LV"
+    },
+    {
+      "name": "Flawed Pyrite Gem",
+      "displayName": "Flawed Pyrite Gem",
+      "icon": "assets/item/misc/pyrite_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "LV"
+    },
+    {
+      "name": "Flawless Pyrite Gem",
+      "displayName": "Flawless Pyrite Gem",
+      "icon": "assets/item/misc/pyrite_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Lens",
+      "displayName": "Pyrite Lens",
+      "icon": "assets/item/misc/pyrite_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Nugget",
+      "displayName": "Pyrite Nugget",
+      "icon": "assets/item/misc/pyrite_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Plate",
+      "displayName": "Pyrite Plate",
+      "icon": "assets/item/misc/pyrite_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "LV"
+    },
+    {
+      "name": "Dense Pyrite Plate",
+      "displayName": "Dense Pyrite Plate",
+      "icon": "assets/item/misc/pyrite_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "LV"
+    },
+    {
+      "name": "Double Pyrite Plate",
+      "displayName": "Double Pyrite Plate",
+      "icon": "assets/item/misc/pyrite_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Ring",
+      "displayName": "Pyrite Ring",
+      "icon": "assets/item/misc/pyrite_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Rod",
+      "displayName": "Pyrite Rod",
+      "icon": "assets/item/misc/pyrite_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "LV"
+    },
+    {
+      "name": "Long Pyrite Rod",
+      "displayName": "Long Pyrite Rod",
+      "icon": "assets/item/misc/pyrite_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Rotor",
+      "displayName": "Pyrite Rotor",
+      "icon": "assets/item/misc/pyrite_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Round",
+      "displayName": "Pyrite Round",
+      "icon": "assets/item/misc/pyrite_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Screw",
+      "displayName": "Pyrite Screw",
+      "icon": "assets/item/misc/pyrite_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Small Parts",
+      "displayName": "Pyrite Small Parts",
+      "icon": "assets/item/misc/pyrite_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Spring",
+      "displayName": "Pyrite Spring",
+      "icon": "assets/item/misc/pyrite_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Pyrite Spring",
+      "displayName": "Small Pyrite Spring",
+      "icon": "assets/item/misc/pyrite_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Pyrite Turbine Blade",
+      "displayName": "Pyrite Turbine Blade",
+      "icon": "assets/item/misc/pyrite_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "LV"
+    },
+    {
+      "name": "Fine Pyrite Wire",
+      "displayName": "Fine Pyrite Wire",
+      "icon": "assets/item/misc/pyrite_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "LV"
+    },
+    {
+      "name": "Kaolin Bolt",
+      "displayName": "Kaolin Bolt",
+      "icon": "assets/item/misc/kaolin_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "ULV"
+    },
+    {
+      "name": "Small Kaolin Dust",
+      "displayName": "Small Kaolin Dust",
+      "icon": "assets/item/misc/kaolin_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "ULV"
+    },
+    {
+      "name": "Tiny Kaolin Dust",
+      "displayName": "Tiny Kaolin Dust",
+      "icon": "assets/item/misc/kaolin_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Foil",
+      "displayName": "Kaolin Foil",
+      "icon": "assets/item/misc/kaolin_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Gear",
+      "displayName": "Kaolin Gear",
+      "icon": "assets/item/misc/kaolin_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "ULV"
+    },
+    {
+      "name": "Small Kaolin Gear",
+      "displayName": "Small Kaolin Gear",
+      "icon": "assets/item/misc/kaolin_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Gem",
+      "displayName": "Kaolin Gem",
+      "icon": "assets/item/misc/kaolin_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "ULV"
+    },
+    {
+      "name": "Chipped Kaolin Gem",
+      "displayName": "Chipped Kaolin Gem",
+      "icon": "assets/item/misc/kaolin_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "ULV"
+    },
+    {
+      "name": "Exquisite Kaolin Gem",
+      "displayName": "Exquisite Kaolin Gem",
+      "icon": "assets/item/misc/kaolin_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "ULV"
+    },
+    {
+      "name": "Flawed Kaolin Gem",
+      "displayName": "Flawed Kaolin Gem",
+      "icon": "assets/item/misc/kaolin_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "ULV"
+    },
+    {
+      "name": "Flawless Kaolin Gem",
+      "displayName": "Flawless Kaolin Gem",
+      "icon": "assets/item/misc/kaolin_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Lens",
+      "displayName": "Kaolin Lens",
+      "icon": "assets/item/misc/kaolin_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Nugget",
+      "displayName": "Kaolin Nugget",
+      "icon": "assets/item/misc/kaolin_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Plate",
+      "displayName": "Kaolin Plate",
+      "icon": "assets/item/misc/kaolin_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "ULV"
+    },
+    {
+      "name": "Dense Kaolin Plate",
+      "displayName": "Dense Kaolin Plate",
+      "icon": "assets/item/misc/kaolin_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "ULV"
+    },
+    {
+      "name": "Double Kaolin Plate",
+      "displayName": "Double Kaolin Plate",
+      "icon": "assets/item/misc/kaolin_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Ring",
+      "displayName": "Kaolin Ring",
+      "icon": "assets/item/misc/kaolin_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Rod",
+      "displayName": "Kaolin Rod",
+      "icon": "assets/item/misc/kaolin_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "ULV"
+    },
+    {
+      "name": "Long Kaolin Rod",
+      "displayName": "Long Kaolin Rod",
+      "icon": "assets/item/misc/kaolin_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Rotor",
+      "displayName": "Kaolin Rotor",
+      "icon": "assets/item/misc/kaolin_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Round",
+      "displayName": "Kaolin Round",
+      "icon": "assets/item/misc/kaolin_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Screw",
+      "displayName": "Kaolin Screw",
+      "icon": "assets/item/misc/kaolin_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Small Parts",
+      "displayName": "Kaolin Small Parts",
+      "icon": "assets/item/misc/kaolin_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Spring",
+      "displayName": "Kaolin Spring",
+      "icon": "assets/item/misc/kaolin_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "ULV"
+    },
+    {
+      "name": "Small Kaolin Spring",
+      "displayName": "Small Kaolin Spring",
+      "icon": "assets/item/misc/kaolin_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Turbine Blade",
+      "displayName": "Kaolin Turbine Blade",
+      "icon": "assets/item/misc/kaolin_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "ULV"
+    },
+    {
+      "name": "Fine Kaolin Wire",
+      "displayName": "Fine Kaolin Wire",
+      "icon": "assets/item/misc/kaolin_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "ULV"
+    },
+    {
+      "name": "Graphite Bolt",
+      "displayName": "Graphite Bolt",
+      "icon": "assets/item/misc/graphite_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Graphite Dust",
+      "displayName": "Small Graphite Dust",
+      "icon": "assets/item/misc/graphite_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Tiny Graphite Dust",
+      "displayName": "Tiny Graphite Dust",
+      "icon": "assets/item/misc/graphite_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Foil",
+      "displayName": "Graphite Foil",
+      "icon": "assets/item/misc/graphite_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Gear",
+      "displayName": "Graphite Gear",
+      "icon": "assets/item/misc/graphite_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Graphite Gear",
+      "displayName": "Small Graphite Gear",
+      "icon": "assets/item/misc/graphite_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Gem",
+      "displayName": "Graphite Gem",
+      "icon": "assets/item/misc/graphite_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "LV"
+    },
+    {
+      "name": "Chipped Graphite Gem",
+      "displayName": "Chipped Graphite Gem",
+      "icon": "assets/item/misc/graphite_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "LV"
+    },
+    {
+      "name": "Exquisite Graphite Gem",
+      "displayName": "Exquisite Graphite Gem",
+      "icon": "assets/item/misc/graphite_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "LV"
+    },
+    {
+      "name": "Flawed Graphite Gem",
+      "displayName": "Flawed Graphite Gem",
+      "icon": "assets/item/misc/graphite_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "LV"
+    },
+    {
+      "name": "Flawless Graphite Gem",
+      "displayName": "Flawless Graphite Gem",
+      "icon": "assets/item/misc/graphite_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Lens",
+      "displayName": "Graphite Lens",
+      "icon": "assets/item/misc/graphite_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Nugget",
+      "displayName": "Graphite Nugget",
+      "icon": "assets/item/misc/graphite_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Plate",
+      "displayName": "Graphite Plate",
+      "icon": "assets/item/misc/graphite_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "LV"
+    },
+    {
+      "name": "Dense Graphite Plate",
+      "displayName": "Dense Graphite Plate",
+      "icon": "assets/item/misc/graphite_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "LV"
+    },
+    {
+      "name": "Double Graphite Plate",
+      "displayName": "Double Graphite Plate",
+      "icon": "assets/item/misc/graphite_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Ring",
+      "displayName": "Graphite Ring",
+      "icon": "assets/item/misc/graphite_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Rod",
+      "displayName": "Graphite Rod",
+      "icon": "assets/item/misc/graphite_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "LV"
+    },
+    {
+      "name": "Long Graphite Rod",
+      "displayName": "Long Graphite Rod",
+      "icon": "assets/item/misc/graphite_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Rotor",
+      "displayName": "Graphite Rotor",
+      "icon": "assets/item/misc/graphite_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Round",
+      "displayName": "Graphite Round",
+      "icon": "assets/item/misc/graphite_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Screw",
+      "displayName": "Graphite Screw",
+      "icon": "assets/item/misc/graphite_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Small Parts",
+      "displayName": "Graphite Small Parts",
+      "icon": "assets/item/misc/graphite_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Spring",
+      "displayName": "Graphite Spring",
+      "icon": "assets/item/misc/graphite_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Graphite Spring",
+      "displayName": "Small Graphite Spring",
+      "icon": "assets/item/misc/graphite_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Graphite Turbine Blade",
+      "displayName": "Graphite Turbine Blade",
+      "icon": "assets/item/misc/graphite_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "LV"
+    },
+    {
+      "name": "Fine Graphite Wire",
+      "displayName": "Fine Graphite Wire",
+      "icon": "assets/item/misc/graphite_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "LV"
     }
   ]
 }

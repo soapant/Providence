@@ -870,6 +870,36 @@
       "tooltip": "Yttrium (Y)"
     },
     {
+      "name": "alkali_solution",
+      "displayName": "Alkali Solution",
+      "texture": "assets/fluid/alkali_solution.png",
+      "tooltip": "NaOH (aq)"
+    },
+    {
+      "name": "brine",
+      "displayName": "Brine",
+      "texture": "assets/fluid/brine.png",
+      "tooltip": "NaCl (aq)"
+    },
+    {
+      "name": "flotation_water",
+      "displayName": "Flotation Water",
+      "texture": "assets/fluid/flotation_water.png",
+      "tooltip": "H2O + Frother"
+    },
+    {
+      "name": "lubricant",
+      "displayName": "Lubricant",
+      "texture": "assets/fluid/lubricant.png",
+      "tooltip": "Hydrocarbon Oil"
+    },
+    {
+      "name": "quicksilver",
+      "displayName": "Quicksilver",
+      "texture": "assets/fluid/quicksilver.png",
+      "tooltip": "Mercury (Hg)"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",
@@ -1841,6 +1871,34 @@
       "texture": "assets/fluid/molten_mercury.png",
       "tooltip": "",
       "tier": "MV"
+    },
+    {
+      "name": "molten_calcite",
+      "displayName": "Molten Calcite",
+      "texture": "assets/fluid/molten_calcite.png",
+      "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "molten_pyrite",
+      "displayName": "Molten Pyrite",
+      "texture": "assets/fluid/molten_pyrite.png",
+      "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "molten_kaolin",
+      "displayName": "Molten Kaolin",
+      "texture": "assets/fluid/molten_kaolin.png",
+      "tooltip": "",
+      "tier": "ULV"
+    },
+    {
+      "name": "molten_graphite",
+      "displayName": "Molten Graphite",
+      "texture": "assets/fluid/molten_graphite.png",
+      "tooltip": "",
+      "tier": "LV"
     }
   ]
 }

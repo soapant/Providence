@@ -143,9 +143,9 @@ void Game_Init(GameState *game) {
   Item_InitRegistry();
   void FluidContainer_AttachHandlers(void);
   FluidContainer_AttachHandlers();
-  Recipes_Init();
   Fluid_InitRegistry();
   Fluid_LoadManifest("assets/fluids.json");
+  Recipes_Init();
   Tech_Init();
   game->h = HEIGHT;
   game->w = WIDTH;
