@@ -141,7 +141,7 @@
       "outputs": [
         {
           "item": "Concentrated Carbon",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Carbon Sludge",
@@ -205,7 +205,7 @@
       "outputs": [
         {
           "item": "Concentrated Cobalt",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Cobalt Sludge",
@@ -273,7 +273,7 @@
       "outputs": [
         {
           "item": "Concentrated Gold",
-          "count": 3
+          "count": 1
         },
         {
           "item": "Gold Sludge",
@@ -307,7 +307,7 @@
       "outputs": [
         {
           "item": "Concentrated Iridium",
-          "count": 5
+          "count": 2
         },
         {
           "item": "Iridium Sludge",
@@ -405,7 +405,7 @@
       "outputs": [
         {
           "item": "Concentrated Molybdenum",
-          "count": 4
+          "count": 1
         },
         {
           "item": "Molybdenum Sludge",
@@ -439,7 +439,7 @@
       "outputs": [
         {
           "item": "Concentrated Nickel",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Nickel Sludge",
@@ -503,7 +503,7 @@
       "outputs": [
         {
           "item": "Concentrated Osmium",
-          "count": 5
+          "count": 2
         },
         {
           "item": "Osmium Sludge",
@@ -537,7 +537,7 @@
       "outputs": [
         {
           "item": "Concentrated Palladium",
-          "count": 5
+          "count": 2
         },
         {
           "item": "Palladium Sludge",
@@ -571,7 +571,7 @@
       "outputs": [
         {
           "item": "Concentrated Platinum",
-          "count": 5
+          "count": 2
         },
         {
           "item": "Platinum Sludge",
@@ -605,7 +605,7 @@
       "outputs": [
         {
           "item": "Concentrated Silver",
-          "count": 3
+          "count": 1
         },
         {
           "item": "Silver Sludge",
@@ -673,7 +673,7 @@
         },
         {
           "fluid": "thorium_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 8000
         }
       ],
       "energy": {
@@ -733,7 +733,7 @@
       "outputs": [
         {
           "item": "Concentrated Titanium",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Titanium Sludge",
@@ -767,7 +767,7 @@
       "outputs": [
         {
           "item": "Concentrated Tungsten",
-          "count": 5
+          "count": 2
         },
         {
           "item": "Tungsten Sludge",
@@ -805,7 +805,7 @@
         },
         {
           "fluid": "uranium_pregnant_leach_solution",
-          "amount": 4000
+          "amount": 8000
         }
       ],
       "energy": {
@@ -895,7 +895,7 @@
       "outputs": [
         {
           "item": "Concentrated Zirconium",
-          "count": 4
+          "count": 1
         },
         {
           "item": "Zirconium Sludge",
@@ -997,7 +997,7 @@
       "outputs": [
         {
           "item": "Concentrated Diamond",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Diamond Sludge",
@@ -1053,7 +1053,7 @@
       "outputs": [
         {
           "item": "Concentrated Emerald",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Emerald Sludge",
@@ -1079,7 +1079,7 @@
       "outputs": [
         {
           "item": "Concentrated Amethyst",
-          "count": 2
+          "count": 1
         },
         {
           "item": "Amethyst Sludge",

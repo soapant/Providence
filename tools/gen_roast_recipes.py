@@ -10,6 +10,13 @@ from common import cache_is_fresh, project_root, write_cache, write_json
 from gen_ores_json import form_display
 from material_csv import get, load_rows, optional
 
+TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
+
+
+def stage_yield(tier_index, divisor):
+    y = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)]
+    return max(1, int(y / divisor + 0.5))
+
 CONFIG = {
     "machine": "roaster",
     "oxygen_mb": 500,
@@ -73,11 +80,20 @@ def main():
         if not color or get(row, "hasOre").lower() not in ("yes", "true", "1"):
             continue
         method = optional(get(row, "concentration"))
-        if method in SOLUTION_METHODS:
-            continue
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
+        if method in SOLUTION_METHODS:
+            recipes.append({
+                "id": f"gen:{CONFIG['machine']}:{color}:calcine",
+                "machine": CONFIG["machine"],
+                "shaped": False,
+                "inputs": [{"item": form_display("crystal", color), "count": 1}],
+                "outputs": [{"item": form_display("dust_impure", color), "count": 1}],
+                "energy": {"type": "eu", "euPerTick": eu_per_tick,
+                           "minTier": tier_name},
+            })
+            continue
         if method in ROAST_METHODS:
             gas = fluid_amount(CONFIG["oxygen_mb"], tier_index)
             so2 = gas * 2 // 3
@@ -87,7 +103,8 @@ def main():
                 "shaped": False,
                 "inputs": [{"item": form_display("concentrated", color), "count": 1},
                            {"fluid": "oxygen", "amount": gas}],
-                "outputs": [{"item": form_display("dust_impure", color), "count": 1},
+                "outputs": [{"item": form_display("dust_impure", color),
+                             "count": stage_yield(tier_index, 1.5)},
                             {"fluid": "sulfur_dioxide", "amount": so2}],
                 "energy": {"type": "eu", "euPerTick": eu_per_tick,
                            "minTier": tier_name},
@@ -99,7 +116,8 @@ def main():
                 "shaped": False,
                 "inputs": [{"item": form_display("concentrated", color), "count": 1},
                            {"item": form_display("dust", "carbon"), "count": 1}],
-                "outputs": [{"item": form_display("dust_impure", color), "count": 1},
+                "outputs": [{"item": form_display("dust_impure", color),
+                             "count": stage_yield(tier_index, 1.5)},
                             {"item": "Slag Dust", "count": 1}],
                 "energy": {"type": "eu", "euPerTick": eu_per_tick,
                            "minTier": tier_name},

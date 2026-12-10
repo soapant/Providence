@@ -83,6 +83,27 @@
       "displayName": "Stick"
     },
     {
+      "name": "Ingot Casting Mold",
+      "icon": "assets/item/ingot_casting_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Ingot Casting Mold"
+    },
+    {
+      "name": "Plate Casting Mold",
+      "icon": "assets/item/plate_casting_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Plate Casting Mold"
+    },
+    {
+      "name": "Rod Casting Mold",
+      "icon": "assets/item/rod_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Rod Casting Mold"
+    },
+    {
       "name": "Wooden Pickaxe",
       "icon": "assets/item/wood_pickaxe.png",
       "maxStack": 1,

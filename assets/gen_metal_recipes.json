@@ -1,0 +1,3804 @@
+{
+  "recipes": [
+    {
+      "id": "gen:smelter:aluminum:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Aluminum Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_aluminum",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:aluminum:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_aluminum",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:aluminum:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_aluminum",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:aluminum:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_aluminum",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:smelter:antimony:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Antimony Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_antimony",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:antimony:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_antimony",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:antimony:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_antimony",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:antimony:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_antimony",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:smelter:beryllium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Beryllium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_beryllium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:beryllium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_beryllium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:beryllium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_beryllium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:beryllium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_beryllium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:smelter:bismuth:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Bismuth Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_bismuth",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:bismuth:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_bismuth",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:bismuth:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_bismuth",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:bismuth:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_bismuth",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:smelter:carbon:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Carbon Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_carbon",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:carbon:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_carbon",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:carbon:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_carbon",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:carbon:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_carbon",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:smelter:chromium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Chromium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_chromium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:chromium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_chromium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:chromium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_chromium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:chromium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_chromium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:smelter:cobalt:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Cobalt Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_cobalt",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:cobalt:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_cobalt",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:cobalt:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_cobalt",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:cobalt:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_cobalt",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:smelter:copper:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Copper Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_copper",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:copper:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_copper",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:copper:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_copper",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:copper:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_copper",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:smelter:gold:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Gold Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_gold",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:gold:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_gold",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:gold:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_gold",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Plate",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:gold:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_gold",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Rod",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:smelter:iridium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Iridium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_iridium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:iridium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_iridium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:iridium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_iridium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Plate",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:iridium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_iridium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Rod",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:smelter:lead:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Lead Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lead",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lead:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lead",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lead:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lead",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lead:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lead",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:smelter:lithium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Lithium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lithium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lithium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lithium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lithium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lithium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lithium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lithium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:smelter:molybdenum:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Molybdenum Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_molybdenum",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:molybdenum:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_molybdenum",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:molybdenum:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_molybdenum",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Plate",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:molybdenum:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_molybdenum",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Rod",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:smelter:nickel:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Nickel Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_nickel",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:nickel:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_nickel",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:nickel:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_nickel",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:nickel:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_nickel",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:smelter:niobium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Niobium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_niobium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:niobium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_niobium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:niobium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_niobium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Plate",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:niobium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_niobium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Rod",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:smelter:osmium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Osmium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_osmium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:osmium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_osmium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:osmium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_osmium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Plate",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:osmium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_osmium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Rod",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:smelter:palladium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Palladium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_palladium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:palladium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_palladium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:palladium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_palladium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Plate",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:palladium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_palladium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Rod",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:smelter:platinum:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Platinum Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_platinum",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:platinum:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_platinum",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:platinum:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_platinum",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Plate",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:platinum:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_platinum",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Rod",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:smelter:silver:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Silver Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_silver",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:silver:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_silver",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:silver:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_silver",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Plate",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:silver:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_silver",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Rod",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:smelter:tantalum:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Tantalum Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tantalum",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tantalum:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tantalum",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tantalum:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tantalum",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Plate",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tantalum:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tantalum",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Rod",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:smelter:thorium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Thorium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_thorium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:thorium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_thorium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:thorium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_thorium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Plate",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:thorium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_thorium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Rod",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:smelter:tin:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Tin Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tin",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tin:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tin",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tin:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tin",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tin:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tin",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:smelter:titanium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Titanium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_titanium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:titanium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_titanium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:titanium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_titanium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:titanium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_titanium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:smelter:tungsten:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Tungsten Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tungsten",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tungsten:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tungsten",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tungsten:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tungsten",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Plate",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:casting_machine:tungsten:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_tungsten",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Rod",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:smelter:uranium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Uranium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_uranium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:uranium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_uranium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:uranium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_uranium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Plate",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:uranium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_uranium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Rod",
+          "count": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:smelter:vanadium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Vanadium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_vanadium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:vanadium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_vanadium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:vanadium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_vanadium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Plate",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:vanadium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_vanadium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Rod",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:smelter:zinc:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Zinc Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_zinc",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:zinc:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_zinc",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:zinc:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_zinc",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:zinc:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_zinc",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:smelter:zirconium:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Zirconium Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_zirconium",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:zirconium:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_zirconium",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:zirconium:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_zirconium",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Plate",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:zirconium:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_zirconium",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Rod",
+          "count": 2
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:smelter:iron:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Iron Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_iron",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:iron:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_iron",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:iron:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_iron",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:iron:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_iron",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:smelter:coal:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Coal Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_coal",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:coal:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_coal",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:coal:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_coal",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:coal:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_coal",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:smelter:diamond:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Diamond Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_diamond",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:diamond:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_diamond",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:diamond:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_diamond",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:diamond:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_diamond",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:smelter:lapis:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Lapis Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lapis",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lapis:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lapis",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lapis:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lapis",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:lapis:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_lapis",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:smelter:emerald:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Emerald Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_emerald",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:emerald:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_emerald",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:emerald:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_emerald",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:emerald:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_emerald",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:smelter:amethyst:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Amethyst Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_amethyst",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:amethyst:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_amethyst",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:amethyst:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_amethyst",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:amethyst:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_amethyst",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:smelter:quartz:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Quartz Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_quartz",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:quartz:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_quartz",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:quartz:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_quartz",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:quartz:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_quartz",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:smelter:redstone:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Redstone Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_redstone",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:redstone:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_redstone",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:redstone:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_redstone",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:redstone:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_redstone",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:smelter:manganese:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Manganese Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_manganese",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:manganese:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_manganese",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:manganese:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_manganese",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:manganese:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_manganese",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:smelter:mercury:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Mercury Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_mercury",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:mercury:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_mercury",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:mercury:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_mercury",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:mercury:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_mercury",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    }
+  ]
+}

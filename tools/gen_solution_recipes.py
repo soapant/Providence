@@ -12,6 +12,11 @@ from material_csv import get, load_rows, optional
 
 TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
 
+
+def stage_yield(tier_index, divisor):
+    y = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)]
+    return max(1, int(y / divisor + 0.5))
+
 CONFIG = {
     "machine": "precipitation_tank",
     "fluid_mb": 500,
@@ -72,14 +77,14 @@ def main():
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
-        ymult = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)] * 1.0
+        ymult = stage_yield(tier_index, 1.5)
         recipes.append({
             "id": f"gen:purifier:{color}:pure",
             "machine": "purifier",
             "shaped": False,
             "inputs": [{"item": form_display("dust_impure", color), "count": 1},
                        {"fluid": "sulfuric_acid", "amount": 1000}],
-            "outputs": [{"item": form_display("dust_pure", color), "count": max(1, int(round(ymult)))},
+            "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
                         {"fluid": "acid_tailings", "amount": 1000}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
                        "minTier": tier_name},
@@ -100,7 +105,7 @@ def main():
                         "amount": fluid_amount(tier_index)},
                        {"fluid": "hydrogen_sulfide",
                         "amount": fluid_amount(tier_index, 250)}],
-            "outputs": [{"item": form_display("dust_impure", color), "count": max(1, int(round(ymult)))},
+            "outputs": [{"item": form_display("dust_impure", color), "count": ymult},
                         {"fluid": "acid_tailings",
                          "amount": fluid_amount(tier_index)}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
@@ -112,7 +117,7 @@ def main():
             "shaped": False,
             "inputs": [{"fluid": solution,
                         "amount": fluid_amount(tier_index)}],
-            "outputs": [{"item": form_display("crystal", color), "count": max(1, int(round(ymult)))},
+            "outputs": [{"item": form_display("crystal", color), "count": ymult},
                         {"fluid": "acid_tailings",
                          "amount": fluid_amount(tier_index)}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,

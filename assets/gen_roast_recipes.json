@@ -1,6 +1,28 @@
 {
   "recipes": [
     {
+      "id": "gen:roaster:aluminum:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Aluminum Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Aluminum Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
       "id": "gen:roaster:antimony:roast",
       "machine": "roaster",
       "shaped": false,
@@ -28,6 +50,28 @@
         "type": "eu",
         "euPerTick": 2,
         "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:roaster:beryllium:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Beryllium Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Beryllium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -197,7 +241,7 @@
       "outputs": [
         {
           "item": "Impure Gold Dust",
-          "count": 1
+          "count": 2
         },
         {
           "item": "Slag Dust",
@@ -227,7 +271,7 @@
       "outputs": [
         {
           "item": "Impure Iridium Dust",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "sulfur_dioxide",
@@ -271,6 +315,28 @@
       }
     },
     {
+      "id": "gen:roaster:lithium:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lithium Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Lithium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
       "id": "gen:roaster:molybdenum:roast",
       "machine": "roaster",
       "shaped": false,
@@ -287,7 +353,7 @@
       "outputs": [
         {
           "item": "Impure Molybdenum Dust",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "sulfur_dioxide",
@@ -331,6 +397,28 @@
       }
     },
     {
+      "id": "gen:roaster:niobium:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Niobium Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Niobium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
       "id": "gen:roaster:osmium:roast",
       "machine": "roaster",
       "shaped": false,
@@ -347,7 +435,7 @@
       "outputs": [
         {
           "item": "Impure Osmium Dust",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "sulfur_dioxide",
@@ -377,7 +465,7 @@
       "outputs": [
         {
           "item": "Impure Palladium Dust",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "sulfur_dioxide",
@@ -407,7 +495,7 @@
       "outputs": [
         {
           "item": "Impure Platinum Dust",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "sulfur_dioxide",
@@ -437,7 +525,7 @@
       "outputs": [
         {
           "item": "Impure Silver Dust",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "sulfur_dioxide",
@@ -448,6 +536,50 @@
         "type": "eu",
         "euPerTick": 2048,
         "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:roaster:tantalum:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tantalum Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Tantalum Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:roaster:thorium:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thorium Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Thorium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -497,7 +629,7 @@
       "outputs": [
         {
           "item": "Impure Titanium Dust",
-          "count": 1
+          "count": 2
         },
         {
           "item": "Slag Dust",
@@ -527,7 +659,7 @@
       "outputs": [
         {
           "item": "Impure Tungsten Dust",
-          "count": 1
+          "count": 3
         },
         {
           "item": "Slag Dust",
@@ -538,6 +670,50 @@
         "type": "eu",
         "euPerTick": 32768,
         "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:roaster:uranium:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Uranium Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Uranium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:roaster:vanadium:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Vanadium Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Vanadium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -587,7 +763,7 @@
       "outputs": [
         {
           "item": "Impure Zirconium Dust",
-          "count": 1
+          "count": 3
         },
         {
           "item": "Slag Dust",
@@ -677,7 +853,7 @@
       "outputs": [
         {
           "item": "Impure Diamond Dust",
-          "count": 1
+          "count": 2
         },
         {
           "item": "Slag Dust",

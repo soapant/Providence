@@ -12,6 +12,11 @@ from material_csv import get, load_rows, optional
 
 TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
 
+
+def stage_yield(tier_index, divisor):
+    y = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)]
+    return max(1, int(y / divisor + 0.5))
+
 CONFIG = {
     "machine": "ore_washer",
     "fluid_mb": 500,
@@ -80,7 +85,7 @@ def main():
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get("MV", 32) * CONFIG["energy_mult"]
-        ymult = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)] * 1.0
+        ymult = stage_yield(tier_index, 3.0)
         fluid = optional(get(row, "wash_fluid"))
         fluid_out = optional(get(row, "wash_output_fluid"))
 
@@ -94,8 +99,10 @@ def main():
                             "count": max(1, int(round(ymult)))})
         outputs.append({"item": form_display("sludge", color), "count": 1})
         if fluid_out and method not in DRY_METHODS:
-            outputs.append({"fluid": fluid_out,
-                            "amount": fluid_amount(CONFIG["fluid_out_mb"], tier_index)})
+            amount = fluid_amount(CONFIG["fluid_out_mb"], tier_index)
+            if method in SOLUTION_METHODS:
+                amount *= stage_yield(tier_index, 3.0)
+            outputs.append({"fluid": fluid_out, "amount": amount})
         if not outputs:
             continue
         recipes.append({
