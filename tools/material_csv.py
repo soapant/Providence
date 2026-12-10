@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import csv
+import sys
 
 
 def load_rows(path):
@@ -33,6 +34,8 @@ def parse_weighted(value, sep=":"):
             try:
                 out.append((name.strip(), float(num)))
             except ValueError:
+                print(f"WARN: unparsable entry '{part}' in '{value}'",
+                      file=sys.stderr)
                 continue
         else:
             out.append((part, 0.0))

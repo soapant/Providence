@@ -373,26 +373,24 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
   for (int si = 0, ii = 0; si < sc && ii < r->inputCount; si++) {
     if (m->slots[si].role == MACHINE_SLOT_OUTPUT)
       continue;
-    while (ii < r->inputCount && r->inputs[ii].amount == 0)
+    while (ii < r->inputCount &&
+           (r->inputs[ii].amount == 0 ||
+            (r->inputs[ii].kind == INGREDIENT_FLUID &&
+             m->fluidTankCount > 0)))
       ii++;
-    if (ii < r->inputCount) {
-      if (r->inputs[ii].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)
-        ii++;
-      else
-        Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
-    }
+    if (ii < r->inputCount)
+      Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
   }
   for (int si = 0, oi = 0; si < sc && oi < r->outputCount; si++) {
     if (m->slots[si].role != MACHINE_SLOT_OUTPUT)
       continue;
-    while (oi < r->outputCount && r->outputs[oi].amount == 0)
+    while (oi < r->outputCount &&
+           (r->outputs[oi].amount == 0 ||
+            (r->outputs[oi].kind == INGREDIENT_FLUID &&
+             m->fluidTankCount > 0)))
       oi++;
-    if (oi < r->outputCount) {
-      if (r->outputs[oi].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)
-        oi++;
-      else
-        Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
-    }
+    if (oi < r->outputCount)
+      Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
   }
   for (int si = 0; si < sc; si++) {
     if (slots[si].count != 0 || !m->slots[si].acceptTag)
