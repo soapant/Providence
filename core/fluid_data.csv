@@ -150,7 +150,6 @@ lubricant,#c7b685,44.55,33.17,78.04,Lubricant,Hydrocarbon Oil
 quicksilver,#c6d1da,207.00,9.17,85.49,Quicksilver,Mercury (Hg)
 acid_tailings,#c2a05f,39.39,51.03,76.08,Acid Tailings,H2O + Sulfides
 spent_acid,#a89c78,45.00,28.57,65.88,Spent Acid,H2SO4 (dilute spent)
-pregnant_leach_solution,#a3c4a8,129.09,16.84,76.86,Pregnant Leach Solution,H2SO4 + Dissolved Metals
 spent_caustic,#a8b0ab,142.50,4.55,69.02,Spent Caustic,NaOH (aq spent)
 spent_brine,#9aa8ae,198.00,11.49,68.24,Spent Brine,NaCl (aq spent)
 slurry,#9a8f80,34.62,16.88,60.39,Slurry,H2O + Solids

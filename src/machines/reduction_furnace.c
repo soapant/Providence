@@ -6,7 +6,9 @@
 #include <stdint.h>
 
 #define REDUCTION_IN_SLOT 0
-#define REDUCTION_OUT_SLOT 1
+#define REDUCTION_REDUCTANT_SLOT 1
+#define REDUCTION_OUT_SLOT 2
+#define REDUCTION_SLAG_SLOT 3
 #define REDUCTION_RECIPE_ID "reduction_furnace"
 
 static void ReductionFurnaceTick(MachineContext *ctx) {
@@ -19,9 +21,11 @@ static void ReductionFurnaceInit(void) {
     return;
   registered = true;
 
-  static MachineSlot slots[2] = {
+  static MachineSlot slots[4] = {
       [REDUCTION_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+      [REDUCTION_REDUCTANT_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [REDUCTION_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+      [REDUCTION_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
   };
   VoltageTier tiers[VOLT_COUNT];
   int tierCount = 0;
@@ -34,9 +38,9 @@ static void ReductionFurnaceInit(void) {
   def.tiers = tiers;
   def.tierCount = tierCount;
   def.machine.kind = MACHINE_KIND_EU_CONSUMER;
-  def.machine.inputSlots = 1;
-  def.machine.outputSlots = 1;
-  def.machine.slotCount = 2;
+  def.machine.inputSlots = 2;
+  def.machine.outputSlots = 2;
+  def.machine.slotCount = 4;
   def.machine.slots = slots;
   def.machine.energyStorageCount = 1;
   def.machine.energyStorages[0].input = true;

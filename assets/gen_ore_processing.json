@@ -27,12 +27,12 @@
         {
           "item": "Red Mud Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 10
+          "chance": 25
         }
       ],
       "energy": {
@@ -68,12 +68,12 @@
         {
           "item": "Kaolin Dust",
           "count": 1,
-          "chance": 14
+          "chance": 35
         },
         {
           "item": "Gallium Dust",
           "count": 1,
-          "chance": 6
+          "chance": 15
         }
       ],
       "energy": {
@@ -109,7 +109,7 @@
         {
           "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 12
+          "chance": 30
         }
       ],
       "energy": {
@@ -263,12 +263,12 @@
         {
           "item": "Pegmatite Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Aluminum Dust",
           "count": 1,
-          "chance": 8
+          "chance": 20
         }
       ],
       "energy": {
@@ -304,12 +304,12 @@
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 20
+          "chance": 50
         },
         {
           "item": "Lithium Dust",
           "count": 1,
-          "chance": 4
+          "chance": 10
         }
       ],
       "energy": {
@@ -345,7 +345,7 @@
         {
           "item": "Kaolin Dust",
           "count": 1,
-          "chance": 8
+          "chance": 20
         }
       ],
       "energy": {
@@ -381,12 +381,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 35
+          "chance": 42
         },
         {
           "item": "Lead Dust",
           "count": 1,
-          "chance": 14
+          "chance": 17
         }
       ],
       "energy": {
@@ -422,12 +422,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 20
+          "chance": 24
         },
         {
           "item": "Copper Dust",
           "count": 1,
-          "chance": 8
+          "chance": 10
         }
       ],
       "energy": {
@@ -463,7 +463,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 10
+          "chance": 12
         }
       ],
       "energy": {
@@ -491,12 +491,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 30
+          "chance": 60
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 8
+          "chance": 16
         }
       ],
       "energy": {
@@ -524,12 +524,12 @@
         {
           "item": "Shale Dust",
           "count": 1,
-          "chance": 15
+          "chance": 30
         },
         {
           "item": "Germanium Dust",
           "count": 1,
-          "chance": 3
+          "chance": 6
         }
       ],
       "energy": {
@@ -557,7 +557,7 @@
         {
           "item": "Graphite Dust",
           "count": 1,
-          "chance": 16
+          "chance": 32
         }
       ],
       "energy": {
@@ -593,12 +593,12 @@
         {
           "item": "Serpentine Dust",
           "count": 1,
-          "chance": 40
+          "chance": 56
         },
         {
           "item": "Magnesium Dust",
           "count": 1,
-          "chance": 8
+          "chance": 11
         }
       ],
       "energy": {
@@ -634,12 +634,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 21
         },
         {
           "item": "Platinum Dust",
           "count": 1,
-          "chance": 3
+          "chance": 4
         }
       ],
       "energy": {
@@ -675,7 +675,7 @@
         {
           "item": "Iron Dust",
           "count": 1,
-          "chance": 14
+          "chance": 20
         }
       ],
       "energy": {
@@ -711,12 +711,12 @@
         {
           "item": "Serpentine Dust",
           "count": 1,
-          "chance": 30
+          "chance": 60
         },
         {
           "item": "Nickel Dust",
           "count": 1,
-          "chance": 14
+          "chance": 28
         }
       ],
       "energy": {
@@ -752,12 +752,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 30
         },
         {
           "item": "Copper Dust",
           "count": 1,
-          "chance": 8
+          "chance": 16
         }
       ],
       "energy": {
@@ -793,7 +793,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 15
+          "chance": 30
         }
       ],
       "energy": {
@@ -829,12 +829,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 40
+          "chance": 48
         },
         {
           "item": "Selenium Dust",
           "count": 1,
-          "chance": 8
+          "chance": 10
         }
       ],
       "energy": {
@@ -870,12 +870,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 15
+          "chance": 18
         },
         {
           "item": "Tellurium Dust",
           "count": 1,
-          "chance": 5
+          "chance": 6
         }
       ],
       "energy": {
@@ -911,7 +911,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 15
+          "chance": 18
         }
       ],
       "energy": {
@@ -947,12 +947,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 45
+          "chance": 100
         },
         {
           "item": "Silver Dust",
           "count": 1,
-          "chance": 8
+          "chance": 24
         }
       ],
       "energy": {
@@ -988,12 +988,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 45
         },
         {
           "item": "Tellurium Dust",
           "count": 1,
-          "chance": 8
+          "chance": 24
         }
       ],
       "energy": {
@@ -1029,7 +1029,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 15
+          "chance": 45
         }
       ],
       "energy": {
@@ -1065,12 +1065,12 @@
         {
           "item": "Serpentine Dust",
           "count": 1,
-          "chance": 35
+          "chance": 100
         },
         {
           "item": "Rhodium Dust",
           "count": 1,
-          "chance": 10
+          "chance": 50
         }
       ],
       "energy": {
@@ -1106,12 +1106,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 75
         },
         {
           "item": "Nickel Dust",
           "count": 1,
-          "chance": 8
+          "chance": 40
         }
       ],
       "energy": {
@@ -1147,7 +1147,7 @@
         {
           "item": "Platinum Dust",
           "count": 1,
-          "chance": 12
+          "chance": 60
         }
       ],
       "energy": {
@@ -1183,12 +1183,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 35
+          "chance": 42
         },
         {
           "item": "Zinc Dust",
           "count": 1,
-          "chance": 12
+          "chance": 14
         }
       ],
       "energy": {
@@ -1224,12 +1224,12 @@
         {
           "item": "Limestone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 18
         },
         {
           "item": "Silver Dust",
           "count": 1,
-          "chance": 6
+          "chance": 7
         }
       ],
       "energy": {
@@ -1265,7 +1265,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 14
+          "chance": 17
         }
       ],
       "energy": {
@@ -1301,12 +1301,12 @@
         {
           "item": "Pegmatite Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Aluminum Dust",
           "count": 1,
-          "chance": 8
+          "chance": 20
         }
       ],
       "energy": {
@@ -1342,12 +1342,12 @@
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 20
+          "chance": 50
         },
         {
           "item": "Beryllium Dust",
           "count": 1,
-          "chance": 5
+          "chance": 12
         }
       ],
       "energy": {
@@ -1383,7 +1383,7 @@
         {
           "item": "Kaolin Dust",
           "count": 1,
-          "chance": 10
+          "chance": 25
         }
       ],
       "energy": {
@@ -1419,12 +1419,12 @@
         {
           "item": "Granite Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Copper Dust",
           "count": 1,
-          "chance": 8
+          "chance": 32
         }
       ],
       "energy": {
@@ -1460,12 +1460,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 20
+          "chance": 80
         },
         {
           "item": "Rhenium Dust",
           "count": 1,
-          "chance": 5
+          "chance": 20
         }
       ],
       "energy": {
@@ -1501,7 +1501,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 48
         }
       ],
       "energy": {
@@ -1537,12 +1537,12 @@
         {
           "item": "Serpentine Dust",
           "count": 1,
-          "chance": 35
+          "chance": 70
         },
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 8
+          "chance": 16
         }
       ],
       "energy": {
@@ -1578,12 +1578,12 @@
         {
           "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 15
+          "chance": 30
         },
         {
           "item": "Cobalt Dust",
           "count": 1,
-          "chance": 6
+          "chance": 12
         }
       ],
       "energy": {
@@ -1619,7 +1619,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 14
+          "chance": 28
         }
       ],
       "energy": {
@@ -1655,12 +1655,12 @@
         {
           "item": "Carbonatite Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Zirconium Dust",
           "count": 1,
-          "chance": 10
+          "chance": 40
         }
       ],
       "energy": {
@@ -1696,12 +1696,12 @@
         {
           "item": "Calcite Dust",
           "count": 1,
-          "chance": 20
+          "chance": 80
         },
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 8
+          "chance": 32
         }
       ],
       "energy": {
@@ -1737,7 +1737,7 @@
         {
           "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 10
+          "chance": 40
         }
       ],
       "energy": {
@@ -1773,12 +1773,12 @@
         {
           "item": "Serpentine Dust",
           "count": 1,
-          "chance": 35
+          "chance": 100
         },
         {
           "item": "Iridium Dust",
           "count": 1,
-          "chance": 10
+          "chance": 50
         }
       ],
       "energy": {
@@ -1814,12 +1814,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 75
         },
         {
           "item": "Chromium Dust",
           "count": 1,
-          "chance": 8
+          "chance": 40
         }
       ],
       "energy": {
@@ -1855,7 +1855,7 @@
         {
           "item": "Ruthenium Dust",
           "count": 1,
-          "chance": 12
+          "chance": 60
         }
       ],
       "energy": {
@@ -1891,12 +1891,12 @@
         {
           "item": "Serpentine Dust",
           "count": 1,
-          "chance": 25
+          "chance": 100
         },
         {
           "item": "Nickel Dust",
           "count": 1,
-          "chance": 12
+          "chance": 60
         }
       ],
       "energy": {
@@ -1932,12 +1932,12 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 15
+          "chance": 75
         },
         {
           "item": "Copper Dust",
           "count": 1,
-          "chance": 10
+          "chance": 50
         }
       ],
       "energy": {
@@ -1973,7 +1973,7 @@
         {
           "item": "Platinum Dust",
           "count": 1,
-          "chance": 14
+          "chance": 70
         }
       ],
       "energy": {
@@ -2009,12 +2009,12 @@
         {
           "item": "Serpentine Dust",
           "count": 1,
-          "chance": 30
+          "chance": 100
         },
         {
           "item": "Nickel Dust",
           "count": 1,
-          "chance": 12
+          "chance": 60
         }
       ],
       "energy": {
@@ -2050,12 +2050,12 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 60
         },
         {
           "item": "Copper Dust",
           "count": 1,
-          "chance": 10
+          "chance": 50
         }
       ],
       "energy": {
@@ -2091,7 +2091,7 @@
         {
           "item": "Palladium Dust",
           "count": 1,
-          "chance": 14
+          "chance": 70
         }
       ],
       "energy": {
@@ -2127,12 +2127,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Lead Dust",
           "count": 1,
-          "chance": 12
+          "chance": 36
         }
       ],
       "energy": {
@@ -2168,12 +2168,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 15
+          "chance": 45
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 36
         }
       ],
       "energy": {
@@ -2209,7 +2209,7 @@
         {
           "item": "Copper Dust",
           "count": 1,
-          "chance": 14
+          "chance": 42
         }
       ],
       "energy": {
@@ -2245,12 +2245,12 @@
         {
           "item": "Pegmatite Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 8
+          "chance": 32
         }
       ],
       "energy": {
@@ -2286,12 +2286,12 @@
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 15
+          "chance": 60
         },
         {
           "item": "Tin Dust",
           "count": 1,
-          "chance": 6
+          "chance": 24
         }
       ],
       "energy": {
@@ -2327,7 +2327,7 @@
         {
           "item": "Niobium Dust",
           "count": 1,
-          "chance": 14
+          "chance": 56
         }
       ],
       "energy": {
@@ -2363,12 +2363,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Titanium Dust",
           "count": 1,
-          "chance": 8
+          "chance": 48
         }
       ],
       "energy": {
@@ -2404,12 +2404,12 @@
         {
           "item": "Cerium Dust",
           "count": 1,
-          "chance": 12
+          "chance": 72
         },
         {
           "item": "Zirconium Dust",
           "count": 1,
-          "chance": 6
+          "chance": 36
         }
       ],
       "energy": {
@@ -2445,7 +2445,7 @@
         {
           "item": "Lanthanum Dust",
           "count": 1,
-          "chance": 10
+          "chance": 60
         }
       ],
       "energy": {
@@ -2481,12 +2481,12 @@
         {
           "item": "Granite Dust",
           "count": 1,
-          "chance": 40
+          "chance": 56
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 8
+          "chance": 11
         }
       ],
       "energy": {
@@ -2522,12 +2522,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 25
+          "chance": 35
         },
         {
           "item": "Antimony Dust",
           "count": 1,
-          "chance": 6
+          "chance": 8
         }
       ],
       "energy": {
@@ -2563,7 +2563,7 @@
         {
           "item": "Kaolin Dust",
           "count": 1,
-          "chance": 12
+          "chance": 17
         }
       ],
       "energy": {
@@ -2599,12 +2599,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Silicon Dust",
           "count": 1,
-          "chance": 8
+          "chance": 20
         }
       ],
       "energy": {
@@ -2640,12 +2640,12 @@
         {
           "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 25
+          "chance": 62
         },
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 6
+          "chance": 15
         }
       ],
       "energy": {
@@ -2681,7 +2681,7 @@
         {
           "item": "Zirconium Dust",
           "count": 1,
-          "chance": 10
+          "chance": 25
         }
       ],
       "energy": {
@@ -2717,12 +2717,12 @@
         {
           "item": "Granite Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Molybdenum Dust",
           "count": 1,
-          "chance": 8
+          "chance": 40
         }
       ],
       "energy": {
@@ -2758,12 +2758,12 @@
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 20
+          "chance": 100
         },
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 8
+          "chance": 40
         }
       ],
       "energy": {
@@ -2799,7 +2799,7 @@
         {
           "item": "Calcite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 60
         }
       ],
       "energy": {
@@ -2835,12 +2835,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 35
+          "chance": 100
         },
         {
           "item": "Lead Dust",
           "count": 1,
-          "chance": 10
+          "chance": 60
         }
       ],
       "energy": {
@@ -2876,12 +2876,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 15
+          "chance": 90
         },
         {
           "item": "Vanadium Dust",
           "count": 1,
-          "chance": 8
+          "chance": 48
         }
       ],
       "energy": {
@@ -2917,7 +2917,7 @@
         {
           "item": "Thorium Dust",
           "count": 1,
-          "chance": 12
+          "chance": 72
         }
       ],
       "energy": {
@@ -2953,12 +2953,12 @@
         {
           "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 40
+          "chance": 100
         },
         {
           "item": "Titanium Dust",
           "count": 1,
-          "chance": 10
+          "chance": 40
         }
       ],
       "energy": {
@@ -2994,12 +2994,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 25
+          "chance": 100
         },
         {
           "item": "Chromium Dust",
           "count": 1,
-          "chance": 4
+          "chance": 16
         }
       ],
       "energy": {
@@ -3035,7 +3035,7 @@
         {
           "item": "Iron Dust",
           "count": 1,
-          "chance": 12
+          "chance": 48
         }
       ],
       "energy": {
@@ -3071,12 +3071,12 @@
         {
           "item": "Limestone Dust",
           "count": 1,
-          "chance": 35
+          "chance": 49
         },
         {
           "item": "Germanium Dust",
           "count": 1,
-          "chance": 5
+          "chance": 7
         }
       ],
       "energy": {
@@ -3112,12 +3112,12 @@
         {
           "item": "Cadmium Dust",
           "count": 1,
-          "chance": 14
+          "chance": 20
         },
         {
           "item": "Indium Dust",
           "count": 1,
-          "chance": 4
+          "chance": 6
         }
       ],
       "energy": {
@@ -3153,7 +3153,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 17
         }
       ],
       "energy": {
@@ -3189,12 +3189,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 45
+          "chance": 100
         },
         {
           "item": "Hafnium Dust",
           "count": 1,
-          "chance": 11
+          "chance": 44
         }
       ],
       "energy": {
@@ -3230,12 +3230,12 @@
         {
           "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 15
+          "chance": 60
         },
         {
           "item": "Thorium Dust",
           "count": 1,
-          "chance": 3
+          "chance": 12
         }
       ],
       "energy": {
@@ -3271,7 +3271,7 @@
         {
           "item": "Titanium Dust",
           "count": 1,
-          "chance": 12
+          "chance": 48
         }
       ],
       "energy": {
@@ -3307,12 +3307,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 40
+          "chance": 48
         },
         {
           "item": "Manganese Dust",
           "count": 1,
-          "chance": 10
+          "chance": 12
         }
       ],
       "energy": {
@@ -3348,12 +3348,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 18
         },
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 8
+          "chance": 10
         }
       ],
       "energy": {
@@ -3389,7 +3389,7 @@
         {
           "item": "Calcite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 14
         }
       ],
       "energy": {
@@ -3425,12 +3425,12 @@
         {
           "item": "Shale Dust",
           "count": 1,
-          "chance": 35
+          "chance": 42
         },
         {
           "item": "Graphite Dust",
           "count": 1,
-          "chance": 10
+          "chance": 12
         }
       ],
       "energy": {
@@ -3466,12 +3466,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 18
         },
         {
           "item": "Germanium Dust",
           "count": 1,
-          "chance": 3
+          "chance": 4
         }
       ],
       "energy": {
@@ -3507,7 +3507,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 14
+          "chance": 17
         }
       ],
       "energy": {
@@ -3543,12 +3543,12 @@
         {
           "item": "Kimberlite Dust",
           "count": 1,
-          "chance": 55
+          "chance": 100
         },
         {
           "item": "Iron Dust",
           "count": 1,
-          "chance": 6
+          "chance": 15
         }
       ],
       "energy": {
@@ -3584,12 +3584,12 @@
         {
           "item": "Serpentine Dust",
           "count": 1,
-          "chance": 20
+          "chance": 50
         },
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 5
+          "chance": 12
         }
       ],
       "energy": {
@@ -3625,7 +3625,7 @@
         {
           "item": "Graphite Dust",
           "count": 1,
-          "chance": 10
+          "chance": 25
         }
       ],
       "energy": {
@@ -3653,12 +3653,12 @@
         {
           "item": "Limestone Dust",
           "count": 1,
-          "chance": 35
+          "chance": 49
         },
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 8
+          "chance": 11
         }
       ],
       "energy": {
@@ -3686,7 +3686,7 @@
         {
           "item": "Calcite Dust",
           "count": 1,
-          "chance": 20
+          "chance": 28
         }
       ],
       "energy": {
@@ -3714,7 +3714,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 17
         }
       ],
       "energy": {
@@ -3742,12 +3742,12 @@
         {
           "item": "Schist Dust",
           "count": 1,
-          "chance": 40
+          "chance": 80
         },
         {
           "item": "Beryllium Dust",
           "count": 1,
-          "chance": 6
+          "chance": 12
         }
       ],
       "energy": {
@@ -3775,12 +3775,12 @@
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 20
+          "chance": 40
         },
         {
           "item": "Chromium Dust",
           "count": 1,
-          "chance": 3
+          "chance": 6
         }
       ],
       "energy": {
@@ -3808,7 +3808,7 @@
         {
           "item": "Aluminum Dust",
           "count": 1,
-          "chance": 8
+          "chance": 16
         }
       ],
       "energy": {
@@ -3836,12 +3836,12 @@
         {
           "item": "Basalt Dust",
           "count": 1,
-          "chance": 40
+          "chance": 80
         },
         {
           "item": "Iron Dust",
           "count": 1,
-          "chance": 8
+          "chance": 16
         }
       ],
       "energy": {
@@ -3869,7 +3869,7 @@
         {
           "item": "Quartz Dust",
           "count": 1,
-          "chance": 25
+          "chance": 50
         }
       ],
       "energy": {
@@ -3897,7 +3897,7 @@
         {
           "item": "Calcite Dust",
           "count": 1,
-          "chance": 10
+          "chance": 20
         }
       ],
       "energy": {
@@ -3925,12 +3925,12 @@
         {
           "item": "Granite Dust",
           "count": 1,
-          "chance": 40
+          "chance": 56
         },
         {
           "item": "Calcite Dust",
           "count": 1,
-          "chance": 8
+          "chance": 11
         }
       ],
       "energy": {
@@ -3958,12 +3958,12 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 25
+          "chance": 35
         },
         {
           "item": "Iron Dust",
           "count": 1,
-          "chance": 3
+          "chance": 4
         }
       ],
       "energy": {
@@ -3991,7 +3991,7 @@
         {
           "item": "Kaolin Dust",
           "count": 1,
-          "chance": 10
+          "chance": 14
         }
       ],
       "energy": {
@@ -4027,12 +4027,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 35
+          "chance": 49
         },
         {
           "item": "Mercury Dust",
           "count": 1,
-          "chance": 10
+          "chance": 14
         }
       ],
       "energy": {
@@ -4068,12 +4068,12 @@
         {
           "item": "Calcite Dust",
           "count": 1,
-          "chance": 15
+          "chance": 21
         },
         {
           "item": "Sulfur Dust",
           "count": 1,
-          "chance": 6
+          "chance": 8
         }
       ],
       "energy": {
@@ -4109,7 +4109,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 17
         }
       ],
       "energy": {
@@ -4145,12 +4145,12 @@
         {
           "item": "Iron Oxide Dust",
           "count": 1,
-          "chance": 25
+          "chance": 35
         },
         {
           "item": "Iron Dust",
           "count": 1,
-          "chance": 10
+          "chance": 14
         }
       ],
       "energy": {
@@ -4186,12 +4186,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 25
+          "chance": 35
         },
         {
           "item": "Cobalt Dust",
           "count": 1,
-          "chance": 4
+          "chance": 6
         }
       ],
       "energy": {
@@ -4227,7 +4227,7 @@
         {
           "item": "Silica Dust",
           "count": 1,
-          "chance": 15
+          "chance": 21
         }
       ],
       "energy": {
@@ -4263,12 +4263,12 @@
         {
           "item": "Stone Dust",
           "count": 1,
-          "chance": 35
+          "chance": 49
         },
         {
           "item": "Sulfur Dust",
           "count": 1,
-          "chance": 8
+          "chance": 11
         }
       ],
       "energy": {
@@ -4304,12 +4304,12 @@
         {
           "item": "Limestone Dust",
           "count": 1,
-          "chance": 15
+          "chance": 21
         },
         {
           "item": "Gold Dust",
           "count": 1,
-          "chance": 3
+          "chance": 4
         }
       ],
       "energy": {
@@ -4345,7 +4345,7 @@
         {
           "item": "Pyrite Dust",
           "count": 1,
-          "chance": 12
+          "chance": 17
         }
       ],
       "energy": {

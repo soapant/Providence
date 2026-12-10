@@ -7,6 +7,7 @@
 
 #define ORE_WASHER_IN_SLOT 0
 #define ORE_WASHER_OUT_SLOT 1
+#define ORE_WASHER_TAILINGS_SLOT 2
 #define ORE_WASHER_TANK_IN 0
 #define ORE_WASHER_TANK_OUT 1
 #define ORE_WASHER_RECIPE_ID "ore_washer"
@@ -22,9 +23,10 @@ static void OreWasherInit(void) {
     return;
   registered = true;
 
-  static MachineSlot slots[2] = {
+  static MachineSlot slots[3] = {
       [ORE_WASHER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [ORE_WASHER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+      [ORE_WASHER_TAILINGS_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
   };
   VoltageTier tiers[VOLT_COUNT];
   int tierCount = 0;
@@ -38,8 +40,8 @@ static void OreWasherInit(void) {
   def.tierCount = tierCount;
   def.machine.kind = MACHINE_KIND_EU_CONSUMER;
   def.machine.inputSlots = 1;
-  def.machine.outputSlots = 1;
-  def.machine.slotCount = 2;
+  def.machine.outputSlots = 2;
+  def.machine.slotCount = 3;
   def.machine.slots = slots;
   def.machine.fluidTankCount = 2;
   def.machine.fluidTanks[ORE_WASHER_TANK_IN].capacity = ORE_WASHER_TANK_CAPACITY;

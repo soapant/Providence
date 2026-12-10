@@ -16,6 +16,10 @@
       ],
       "outputs": [
         {
+          "item": "Aluminum Sludge",
+          "count": 1
+        },
+        {
           "fluid": "aluminum_pregnant_leach_solution",
           "amount": 2000
         }
@@ -46,7 +50,11 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Antimony Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 500
         }
       ],
@@ -71,6 +79,10 @@
         }
       ],
       "outputs": [
+        {
+          "item": "Beryllium Sludge",
+          "count": 1
+        },
         {
           "fluid": "beryllium_pregnant_leach_solution",
           "amount": 2000
@@ -102,7 +114,11 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Bismuth Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 500
         }
       ],
@@ -126,6 +142,10 @@
         {
           "item": "Concentrated Carbon",
           "count": 2
+        },
+        {
+          "item": "Carbon Sludge",
+          "count": 1
         }
       ],
       "energy": {
@@ -151,6 +171,10 @@
       "outputs": [
         {
           "item": "Concentrated Chromium",
+          "count": 1
+        },
+        {
+          "item": "Chromium Sludge",
           "count": 1
         },
         {
@@ -184,7 +208,11 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Cobalt Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 1500
         }
       ],
@@ -214,7 +242,11 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Copper Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 500
         }
       ],
@@ -242,6 +274,10 @@
         {
           "item": "Concentrated Gold",
           "count": 3
+        },
+        {
+          "item": "Gold Sludge",
+          "count": 1
         },
         {
           "fluid": "slurry",
@@ -274,7 +310,11 @@
           "count": 5
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Iridium Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 3500
         }
       ],
@@ -304,7 +344,11 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Lead Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 500
         }
       ],
@@ -329,6 +373,10 @@
         }
       ],
       "outputs": [
+        {
+          "item": "Lithium Sludge",
+          "count": 1
+        },
         {
           "fluid": "lithium_pregnant_leach_solution",
           "amount": 2000
@@ -360,7 +408,11 @@
           "count": 4
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Molybdenum Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 3000
         }
       ],
@@ -390,7 +442,11 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Nickel Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 1500
         }
       ],
@@ -415,6 +471,10 @@
         }
       ],
       "outputs": [
+        {
+          "item": "Niobium Sludge",
+          "count": 1
+        },
         {
           "fluid": "niobium_pregnant_leach_solution",
           "amount": 3000
@@ -446,7 +506,11 @@
           "count": 5
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Osmium Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 3500
         }
       ],
@@ -476,7 +540,11 @@
           "count": 5
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Palladium Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 3500
         }
       ],
@@ -506,7 +574,11 @@
           "count": 5
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Platinum Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 3500
         }
       ],
@@ -536,7 +608,11 @@
           "count": 3
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Silver Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 2500
         }
       ],
@@ -561,6 +637,10 @@
         }
       ],
       "outputs": [
+        {
+          "item": "Tantalum Sludge",
+          "count": 1
+        },
         {
           "fluid": "tantalum_pregnant_leach_solution",
           "amount": 3000
@@ -587,6 +667,10 @@
         }
       ],
       "outputs": [
+        {
+          "item": "Thorium Sludge",
+          "count": 1
+        },
         {
           "fluid": "thorium_pregnant_leach_solution",
           "amount": 4000
@@ -615,6 +699,10 @@
       "outputs": [
         {
           "item": "Concentrated Tin",
+          "count": 1
+        },
+        {
+          "item": "Tin Sludge",
           "count": 1
         },
         {
@@ -648,6 +736,10 @@
           "count": 2
         },
         {
+          "item": "Titanium Sludge",
+          "count": 1
+        },
+        {
           "fluid": "slurry",
           "amount": 2000
         }
@@ -678,6 +770,10 @@
           "count": 5
         },
         {
+          "item": "Tungsten Sludge",
+          "count": 1
+        },
+        {
           "fluid": "slurry",
           "amount": 3500
         }
@@ -704,6 +800,10 @@
       ],
       "outputs": [
         {
+          "item": "Uranium Sludge",
+          "count": 1
+        },
+        {
           "fluid": "uranium_pregnant_leach_solution",
           "amount": 4000
         }
@@ -729,6 +829,10 @@
         }
       ],
       "outputs": [
+        {
+          "item": "Vanadium Sludge",
+          "count": 1
+        },
         {
           "fluid": "vanadium_pregnant_leach_solution",
           "amount": 3000
@@ -760,7 +864,11 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Zinc Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 1000
         }
       ],
@@ -790,6 +898,10 @@
           "count": 4
         },
         {
+          "item": "Zirconium Sludge",
+          "count": 1
+        },
+        {
           "fluid": "slurry",
           "amount": 3000
         }
@@ -817,6 +929,10 @@
       "outputs": [
         {
           "item": "Concentrated Iron",
+          "count": 1
+        },
+        {
+          "item": "Iron Sludge",
           "count": 1
         },
         {
@@ -850,6 +966,10 @@
           "count": 1
         },
         {
+          "item": "Coal Sludge",
+          "count": 1
+        },
+        {
           "fluid": "slurry",
           "amount": 500
         }
@@ -880,6 +1000,10 @@
           "count": 2
         },
         {
+          "item": "Diamond Sludge",
+          "count": 1
+        },
+        {
           "fluid": "slurry",
           "amount": 2000
         }
@@ -904,6 +1028,10 @@
         {
           "item": "Concentrated Lapis",
           "count": 1
+        },
+        {
+          "item": "Lapis Sludge",
+          "count": 1
         }
       ],
       "energy": {
@@ -926,6 +1054,10 @@
         {
           "item": "Concentrated Emerald",
           "count": 2
+        },
+        {
+          "item": "Emerald Sludge",
+          "count": 1
         }
       ],
       "energy": {
@@ -948,6 +1080,10 @@
         {
           "item": "Concentrated Amethyst",
           "count": 2
+        },
+        {
+          "item": "Amethyst Sludge",
+          "count": 1
         }
       ],
       "energy": {
@@ -969,6 +1105,10 @@
       "outputs": [
         {
           "item": "Concentrated Quartz",
+          "count": 1
+        },
+        {
+          "item": "Quartz Sludge",
           "count": 1
         }
       ],
@@ -998,7 +1138,11 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Redstone Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 1000
         }
       ],
@@ -1025,6 +1169,10 @@
       "outputs": [
         {
           "item": "Concentrated Manganese",
+          "count": 1
+        },
+        {
+          "item": "Manganese Sludge",
           "count": 1
         },
         {
@@ -1058,7 +1206,11 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "item": "Mercury Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
           "amount": 1000
         }
       ],

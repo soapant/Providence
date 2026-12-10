@@ -68,11 +68,19 @@
         {
           "item": "Concentrated Carbon",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Carbon Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -90,11 +98,19 @@
         {
           "item": "Concentrated Chromium",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Chromium Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -172,11 +188,19 @@
         {
           "item": "Concentrated Gold",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Gold Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -434,11 +458,19 @@
         {
           "item": "Concentrated Tin",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Tin Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -456,11 +488,19 @@
         {
           "item": "Concentrated Titanium",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Titanium Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -478,11 +518,19 @@
         {
           "item": "Concentrated Tungsten",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Tungsten Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -530,11 +578,19 @@
         {
           "item": "Concentrated Zirconium",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Zirconium Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -552,11 +608,19 @@
         {
           "item": "Concentrated Iron",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Iron Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -574,11 +638,19 @@
         {
           "item": "Concentrated Coal",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Coal Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -596,11 +668,19 @@
         {
           "item": "Concentrated Diamond",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Diamond Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -618,11 +698,19 @@
         {
           "item": "Concentrated Lapis",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Lapis Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -640,11 +728,19 @@
         {
           "item": "Concentrated Emerald",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Emerald Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -662,11 +758,19 @@
         {
           "item": "Concentrated Amethyst",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Amethyst Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -684,11 +788,19 @@
         {
           "item": "Concentrated Quartz",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Quartz Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -736,11 +848,19 @@
         {
           "item": "Concentrated Manganese",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Manganese Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
           "count": 1
         }
       ],

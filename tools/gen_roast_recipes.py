@@ -97,8 +97,10 @@ def main():
                 "id": f"gen:reduction_furnace:{color}:reduce",
                 "machine": "reduction_furnace",
                 "shaped": False,
-                "inputs": [{"item": form_display("concentrated", color), "count": 1}],
-                "outputs": [{"item": form_display("dust_impure", color), "count": 1}],
+                "inputs": [{"item": form_display("concentrated", color), "count": 1},
+                           {"item": form_display("dust", "carbon"), "count": 1}],
+                "outputs": [{"item": form_display("dust_impure", color), "count": 1},
+                            {"item": "Slag Dust", "count": 1}],
                 "energy": {"type": "eu", "euPerTick": eu_per_tick,
                            "minTier": tier_name},
             })

@@ -92,6 +92,7 @@ def main():
         if method not in SOLUTION_METHODS:
             outputs.append({"item": form_display("concentrated", color),
                             "count": max(1, int(round(ymult)))})
+        outputs.append({"item": form_display("sludge", color), "count": 1})
         if fluid_out and method not in DRY_METHODS:
             outputs.append({"fluid": fluid_out,
                             "amount": fluid_amount(CONFIG["fluid_out_mb"], tier_index)})
