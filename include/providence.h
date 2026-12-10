@@ -11,8 +11,11 @@ typedef struct ProvidenceTier {
   uint32_t inputMult;
   uint32_t outputMult;
   uint32_t timeMult;
+  const char *color;
 } ProvidenceTier;
 
 bool Providence_LoadData(const char *csvPath);
 const ProvidenceTier *Providence_Get(int tier);
 int Providence_GradeFromName(const char *name);
+const char *Providence_Color(int tier);
+int Providence_ColorList(int tier, const char **out, int max);

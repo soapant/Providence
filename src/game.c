@@ -735,23 +735,10 @@ static void DrawTargetInfo(GameState *game) {
     if (r != NULL)
       recipeTime = r->time != 0 ? r->time : 40;
   }
-  if (st != NULL && lineCount < 16) {
-    int32_t provGrade = BlockState_GetInt(st, BLOCK_MB_PROVIDENCE_KEY, 0);
-    if (provGrade > 0)
-      snprintf(lines[lineCount++], sizeof(lines[0]), "Providence: x%d",
-               (int)provGrade);
-    if (mbDef == NULL && bt != NULL && bt->busKind == BUS_PROVIDENCE &&
-        st->slotCount > 0 && st->slots[0].id != ITEM_NONE &&
-        st->slots[0].count > 0) {
-      Item *coreItem = Item_Get(st->slots[0].id);
-      snprintf(lines[lineCount++], sizeof(lines[0]), "Core: %s",
-               (coreItem && coreItem->displayName) ? coreItem->displayName
-                                                  : "?");
-    }
-  }
   if (st) {
     for (int i = 0; i < st->slotCount && lineCount < 16; i++) {
       if (st->slots[i].id == 0 || st->slots[i].count == 0) continue;
+      if (Item_HasTag(st->slots[i].id, "providence_core")) continue;
       Item *it = Item_Get(st->slots[i].id);
       snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%llu", (it&&it->name)?it->name:"item", (unsigned long long)st->slots[i].count);
     }
@@ -773,6 +760,43 @@ static void DrawTargetInfo(GameState *game) {
       if (pct > 100) pct = 100;
       snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d%%", pct);
     } else if (st->progress > 0 && lineCount < 16) snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d", st->progress);
+    if (mbDef != NULL && lineCount < 16) {
+      MachineContext provCtx = {0};
+      provCtx.world = &game->world;
+      provCtx.x = bx;
+      provCtx.y = by;
+      provCtx.z = bz;
+      provCtx.state = st;
+      provCtx.def = mbDef;
+      uint8_t provGrade = Machine_Providence(&provCtx);
+      if (provGrade > 0) {
+        const char *cols[8];
+        int colCount = Providence_ColorList((int)provGrade, cols, 8);
+        char label[32];
+        snprintf(label, sizeof(label), "Providence (%d)", (int)provGrade);
+        int labelLen = (int)strlen(label);
+        int chunk = colCount > 0 ? (labelLen + colCount - 1) / colCount : 0;
+        char *dst = lines[lineCount];
+        size_t cap = sizeof(lines[0]);
+        size_t oi = 0;
+        for (int ci = 0; ci < labelLen && oi + 8 < cap; ci++) {
+          if (colCount > 0 && chunk > 0 && ci % chunk == 0) {
+            int n = snprintf(dst + oi, cap - oi, "^%s",
+                             cols[(ci / chunk) % colCount]);
+            if (n > 0)
+              oi += (size_t)n;
+          }
+          if (oi + 1 < cap)
+            dst[oi++] = label[ci];
+        }
+        if (oi + 2 < cap) {
+          dst[oi++] = '^';
+          dst[oi++] = 'r';
+        }
+        dst[oi] = '\0';
+        lineCount++;
+      }
+    }
   }
 
   float iconSize = 40.0f;
@@ -780,7 +804,7 @@ static void DrawTargetInfo(GameState *game) {
   float textXOff = pad + iconSize + 8.0f;
   float w = 220.0f;
   for (int i=0;i<lineCount;i++) {
-    float tw = MeasureTextEx(Ui_Font(), lines[i], Ui_Scale(i==0?20:16), 0).x;
+    float tw = Ui_MeasureTextMarkup(lines[i], Ui_Scale(i==0?20:16));
     float need = textXOff + tw + pad;
     if (need > w) w = need;
   }
@@ -801,7 +825,7 @@ static void DrawTargetInfo(GameState *game) {
   DrawTextEx(Ui_Font(), lines[0], (Vector2){(float)x + textXOff, (float)y + pad}, Ui_Scale(20), 0, title);
   float yy = (float)y + pad + lineH0;
   for (int i=1;i<lineCount;i++) {
-    DrawTextEx(Ui_Font(), lines[i], (Vector2){(float)x + textXOff, yy}, Ui_Scale(20), 0, LIGHTGRAY);
+    Ui_DrawTextMarkup(lines[i], (Vector2){(float)x + textXOff, yy}, Ui_Scale(20), LIGHTGRAY);
     yy += lineH;
   }
 }
