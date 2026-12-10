@@ -8,7 +8,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import cache_is_fresh, project_root, write_cache, write_json
 from gen_ores_json import form_display
-from material_csv import get, load_rows, optional
+from material_csv import get, load_rows, optional, parse_weighted
+from gen_ore_processing import byproduct_name
 
 CONFIG = {
     "machine": "precipitation_tank",
@@ -67,6 +68,23 @@ def main():
         color = get(row, "name")
         if not color or get(row, "hasOre").lower() not in ("yes", "true", "1"):
             continue
+        tier_name = get(row, "maxTier")
+        tier_index = tier_indices.get(tier_name, 0)
+        eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
+        recipes.append({
+            "id": f"gen:purifier:{color}:pure",
+            "machine": "purifier",
+            "shaped": False,
+            "inputs": [{"item": form_display("dust_impure", color), "count": 1},
+                       {"fluid": "water", "amount": 1000}],
+            "outputs": [{"item": form_display("dust_pure", color), "count": 1},
+                        {"fluid": "acid_tailings", "amount": 1000}]
+                       + [{"item": byproduct_name(n), "count": 1,
+                           "chance": int(max(0, min(100, c)))}
+                          for n, c in parse_weighted(optional(get(row, "crush_chanced_outputs")))],
+            "energy": {"type": "eu", "euPerTick": eu_per_tick,
+                       "minTier": tier_name},
+        })
         if optional(get(row, "concentration")) != "leach":
             continue
         solution = optional(get(row, "wash_output_fluid"))
@@ -81,7 +99,17 @@ def main():
             "shaped": False,
             "inputs": [{"fluid": solution,
                         "amount": fluid_amount(tier_index)}],
-            "outputs": [{"item": form_display("dust", color), "count": 1}],
+            "outputs": [{"item": form_display("dust_impure", color), "count": 1}],
+            "energy": {"type": "eu", "euPerTick": eu_per_tick,
+                       "minTier": tier_name},
+        })
+        recipes.append({
+            "id": f"gen:crystallizer:{color}:crystal",
+            "machine": "crystallizer",
+            "shaped": False,
+            "inputs": [{"fluid": solution,
+                        "amount": fluid_amount(tier_index)}],
+            "outputs": [{"item": form_display("crystal", color), "count": 1}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
                        "minTier": tier_name},
         })

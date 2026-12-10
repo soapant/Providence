@@ -10,7 +10,7 @@
 #define ROAST_GAS_IN 0
 #define ROAST_GAS_OUT 1
 #define ROAST_RECIPE_ID "roaster"
-#define ROAST_TANK_CAPACITY 8000u
+#define ROAST_TANK_CAPACITY 4000u
 
 static void RoasterTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 60);

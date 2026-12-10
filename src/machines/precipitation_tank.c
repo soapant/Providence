@@ -10,7 +10,7 @@
 #define PRECIP_TANK_IN 0
 #define PRECIP_TANK_OUT 1
 #define PRECIP_RECIPE_ID "precipitation_tank"
-#define PRECIP_TANK_CAPACITY 8000u
+#define PRECIP_TANK_CAPACITY 4000u
 
 static void PrecipitationTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 40);

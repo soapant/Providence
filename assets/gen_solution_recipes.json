@@ -1,6 +1,61 @@
 {
   "recipes": [
     {
+      "id": "gen:purifier:aluminum:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Aluminum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Aluminum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Red Mud Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Gallium Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
       "id": "gen:precipitation_tank:aluminum:precipitation",
       "machine": "precipitation_tank",
       "shaped": false,
@@ -12,8 +67,140 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Dust",
+          "item": "Impure Aluminum Dust",
           "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:aluminum:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "aluminum_pregnant_leach_solution",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:purifier:antimony:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Antimony Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Antimony Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Bismuth Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Lead Dust",
+          "count": 1,
+          "chance": 5
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:purifier:beryllium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Beryllium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Beryllium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Pegmatite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Lithium Dust",
+          "count": 1,
+          "chance": 4
         }
       ],
       "energy": {
@@ -34,8 +221,525 @@
       ],
       "outputs": [
         {
-          "item": "Beryllium Dust",
+          "item": "Impure Beryllium Dust",
           "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:beryllium:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "beryllium_pregnant_leach_solution",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:purifier:bismuth:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Bismuth Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Bismuth Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Lead Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:purifier:carbon:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Carbon Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Carbon Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 30
+        },
+        {
+          "item": "Shale Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Graphite Dust",
+          "count": 1,
+          "chance": 16
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Germanium Dust",
+          "count": 1,
+          "chance": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:purifier:chromium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Chromium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Chromium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Magnesium Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Platinum Dust",
+          "count": 1,
+          "chance": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:purifier:cobalt:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Cobalt Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Cobalt Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 30
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Nickel Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:purifier:copper:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Copper Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Copper Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Selenium Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Tellurium Dust",
+          "count": 1,
+          "chance": 5
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:purifier:gold:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Gold Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Gold Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 45
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Silver Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Tellurium Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:purifier:iridium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Iridium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Iridium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Platinum Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Rhodium Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Nickel Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:purifier:lead:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Lead Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Lead Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Zinc Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Silver Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:purifier:lithium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Lithium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Lithium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Pegmatite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Beryllium Dust",
+          "count": 1,
+          "chance": 5
         }
       ],
       "energy": {
@@ -56,7 +760,7 @@
       ],
       "outputs": [
         {
-          "item": "Lithium Dust",
+          "item": "Impure Lithium Dust",
           "count": 1
         }
       ],
@@ -64,6 +768,193 @@
         "type": "eu",
         "euPerTick": 512,
         "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:lithium:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "lithium_pregnant_leach_solution",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:purifier:molybdenum:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Molybdenum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Molybdenum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Granite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Rhenium Dust",
+          "count": 1,
+          "chance": 5
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:purifier:nickel:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Nickel Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Nickel Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Cobalt Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:purifier:niobium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Niobium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Niobium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Carbonatite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Zirconium Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -78,8 +969,305 @@
       ],
       "outputs": [
         {
-          "item": "Niobium Dust",
+          "item": "Impure Niobium Dust",
           "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:niobium:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "niobium_pregnant_leach_solution",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:purifier:osmium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Osmium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Osmium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Ruthenium Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Iridium Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Chromium Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:purifier:palladium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Palladium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Palladium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Platinum Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Nickel Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:purifier:platinum:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Platinum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Platinum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 30
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Palladium Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Nickel Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:purifier:silver:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Silver Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Silver Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Copper Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Lead Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:purifier:tantalum:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Tantalum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Tantalum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Pegmatite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Niobium Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Tin Dust",
+          "count": 1,
+          "chance": 6
         }
       ],
       "energy": {
@@ -100,7 +1288,7 @@
       ],
       "outputs": [
         {
-          "item": "Tantalum Dust",
+          "item": "Impure Tantalum Dust",
           "count": 1
         }
       ],
@@ -108,6 +1296,83 @@
         "type": "eu",
         "euPerTick": 8192,
         "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:tantalum:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "tantalum_pregnant_leach_solution",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:purifier:thorium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Thorium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Thorium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Cerium Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Lanthanum Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Titanium Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Zirconium Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -122,8 +1387,250 @@
       ],
       "outputs": [
         {
-          "item": "Thorium Dust",
+          "item": "Impure Thorium Dust",
           "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:thorium:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "thorium_pregnant_leach_solution",
+          "amount": 8000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:purifier:tin:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Tin Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Tin Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Granite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Antimony Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:purifier:titanium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Titanium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Titanium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Zirconium Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Silicon Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:purifier:tungsten:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Tungsten Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Tungsten Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Granite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Molybdenum Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:purifier:uranium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Uranium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Uranium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Thorium Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Lead Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Vanadium Dust",
+          "count": 1,
+          "chance": 8
         }
       ],
       "energy": {
@@ -144,7 +1651,7 @@
       ],
       "outputs": [
         {
-          "item": "Uranium Dust",
+          "item": "Impure Uranium Dust",
           "count": 1
         }
       ],
@@ -152,6 +1659,83 @@
         "type": "eu",
         "euPerTick": 131072,
         "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:uranium:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "uranium_pregnant_leach_solution",
+          "amount": 8000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:purifier:vanadium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Vanadium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Vanadium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Titanium Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Chromium Dust",
+          "count": 1,
+          "chance": 4
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -166,7 +1750,7 @@
       ],
       "outputs": [
         {
-          "item": "Vanadium Dust",
+          "item": "Impure Vanadium Dust",
           "count": 1
         }
       ],
@@ -174,6 +1758,678 @@
         "type": "eu",
         "euPerTick": 8192,
         "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:vanadium:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "vanadium_pregnant_leach_solution",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:purifier:zinc:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Zinc Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Zinc Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Cadmium Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Germanium Dust",
+          "count": 1,
+          "chance": 5
+        },
+        {
+          "item": "Indium Dust",
+          "count": 1,
+          "chance": 4
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:purifier:zirconium:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Zirconium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Zirconium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 45
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Titanium Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Hafnium Dust",
+          "count": 1,
+          "chance": 11
+        },
+        {
+          "item": "Thorium Dust",
+          "count": 1,
+          "chance": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:purifier:iron:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Iron Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Iron Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Manganese Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:purifier:coal:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Coal Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Coal Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Shale Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 14
+        },
+        {
+          "item": "Graphite Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Germanium Dust",
+          "count": 1,
+          "chance": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:purifier:diamond:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Diamond Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Diamond Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Kimberlite Dust",
+          "count": 1,
+          "chance": 55
+        },
+        {
+          "item": "Serpentine Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Graphite Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 6
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 5
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:purifier:lapis:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Lapis Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Lapis Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:purifier:emerald:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Emerald Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Emerald Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Schist Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 20
+        },
+        {
+          "item": "Aluminum Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Beryllium Dust",
+          "count": 1,
+          "chance": 6
+        },
+        {
+          "item": "Chromium Dust",
+          "count": 1,
+          "chance": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:purifier:amethyst:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Amethyst Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Amethyst Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Basalt Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Quartz Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 8
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:purifier:quartz:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Quartz Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Quartz Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Granite Dust",
+          "count": 1,
+          "chance": 40
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Kaolin Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:purifier:redstone:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Redstone Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Redstone Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Mercury Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Sulfur Dust",
+          "count": 1,
+          "chance": 6
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:purifier:manganese:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Manganese Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Manganese Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Iron Oxide Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 25
+        },
+        {
+          "item": "Silica Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Iron Dust",
+          "count": 1,
+          "chance": 10
+        },
+        {
+          "item": "Cobalt Dust",
+          "count": 1,
+          "chance": 4
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:purifier:mercury:pure",
+      "machine": "purifier",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Mercury Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Mercury Dust",
+          "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 35
+        },
+        {
+          "item": "Limestone Dust",
+          "count": 1,
+          "chance": 15
+        },
+        {
+          "item": "Pyrite Dust",
+          "count": 1,
+          "chance": 12
+        },
+        {
+          "item": "Sulfur Dust",
+          "count": 1,
+          "chance": 8
+        },
+        {
+          "item": "Gold Dust",
+          "count": 1,
+          "chance": 3
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     }
   ]

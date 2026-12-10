@@ -71,23 +71,33 @@ def main():
         color = get(row, "name")
         if not color or get(row, "hasOre").lower() not in ("yes", "true", "1"):
             continue
-        if optional(get(row, "concentration")) not in ROAST_METHODS:
-            continue
+        method = optional(get(row, "concentration"))
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
-        gas = fluid_amount(CONFIG["oxygen_mb"], tier_index)
-        recipes.append({
-            "id": f"gen:{CONFIG['machine']}:{color}:roast",
-            "machine": CONFIG["machine"],
-            "shaped": False,
-            "inputs": [{"item": form_display("concentrated", color), "count": 1},
-                       {"fluid": "oxygen", "amount": gas}],
-            "outputs": [{"item": form_display("dust", color), "count": 1},
-                        {"fluid": "sulfur_dioxide", "amount": gas}],
-            "energy": {"type": "eu", "euPerTick": eu_per_tick,
-                       "minTier": tier_name},
-        })
+        if method in ROAST_METHODS:
+            gas = fluid_amount(CONFIG["oxygen_mb"], tier_index)
+            recipes.append({
+                "id": f"gen:{CONFIG['machine']}:{color}:roast",
+                "machine": CONFIG["machine"],
+                "shaped": False,
+                "inputs": [{"item": form_display("concentrated", color), "count": 1},
+                           {"fluid": "oxygen", "amount": gas}],
+                "outputs": [{"item": form_display("dust_impure", color), "count": 1},
+                            {"fluid": "sulfur_dioxide", "amount": gas}],
+                "energy": {"type": "eu", "euPerTick": eu_per_tick,
+                           "minTier": tier_name},
+            })
+        else:
+            recipes.append({
+                "id": f"gen:reduction_furnace:{color}:reduce",
+                "machine": "reduction_furnace",
+                "shaped": False,
+                "inputs": [{"item": form_display("concentrated", color), "count": 1}],
+                "outputs": [{"item": form_display("dust_impure", color), "count": 1}],
+                "energy": {"type": "eu", "euPerTick": eu_per_tick,
+                           "minTier": tier_name},
+            })
 
     write_json(args.out, {"recipes": recipes})
     write_cache(args.cache, {"sig": sig, "count": len(recipes)})

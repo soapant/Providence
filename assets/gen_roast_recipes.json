@@ -1,6 +1,28 @@
 {
   "recipes": [
     {
+      "id": "gen:reduction_furnace:aluminum:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Aluminum",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Aluminum Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
       "id": "gen:roaster:antimony:roast",
       "machine": "roaster",
       "shaped": false,
@@ -16,7 +38,7 @@
       ],
       "outputs": [
         {
-          "item": "Antimony Dust",
+          "item": "Impure Antimony Dust",
           "count": 1
         },
         {
@@ -28,6 +50,28 @@
         "type": "eu",
         "euPerTick": 2,
         "minTier": "ULV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:beryllium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Beryllium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Beryllium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -46,7 +90,7 @@
       ],
       "outputs": [
         {
-          "item": "Bismuth Dust",
+          "item": "Impure Bismuth Dust",
           "count": 1
         },
         {
@@ -58,6 +102,50 @@
         "type": "eu",
         "euPerTick": 8,
         "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:carbon:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Carbon",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Carbon Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:chromium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Chromium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Chromium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {
@@ -76,7 +164,7 @@
       ],
       "outputs": [
         {
-          "item": "Cobalt Dust",
+          "item": "Impure Cobalt Dust",
           "count": 1
         },
         {
@@ -106,7 +194,7 @@
       ],
       "outputs": [
         {
-          "item": "Copper Dust",
+          "item": "Impure Copper Dust",
           "count": 1
         },
         {
@@ -118,6 +206,28 @@
         "type": "eu",
         "euPerTick": 8,
         "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:gold:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Gold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Gold Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -136,7 +246,7 @@
       ],
       "outputs": [
         {
-          "item": "Iridium Dust",
+          "item": "Impure Iridium Dust",
           "count": 1
         },
         {
@@ -166,7 +276,7 @@
       ],
       "outputs": [
         {
-          "item": "Lead Dust",
+          "item": "Impure Lead Dust",
           "count": 1
         },
         {
@@ -178,6 +288,28 @@
         "type": "eu",
         "euPerTick": 8,
         "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:lithium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Lithium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Lithium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -196,7 +328,7 @@
       ],
       "outputs": [
         {
-          "item": "Molybdenum Dust",
+          "item": "Impure Molybdenum Dust",
           "count": 1
         },
         {
@@ -226,7 +358,7 @@
       ],
       "outputs": [
         {
-          "item": "Nickel Dust",
+          "item": "Impure Nickel Dust",
           "count": 1
         },
         {
@@ -238,6 +370,28 @@
         "type": "eu",
         "euPerTick": 128,
         "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:niobium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Niobium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Niobium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -256,7 +410,7 @@
       ],
       "outputs": [
         {
-          "item": "Osmium Dust",
+          "item": "Impure Osmium Dust",
           "count": 1
         },
         {
@@ -286,7 +440,7 @@
       ],
       "outputs": [
         {
-          "item": "Palladium Dust",
+          "item": "Impure Palladium Dust",
           "count": 1
         },
         {
@@ -316,7 +470,7 @@
       ],
       "outputs": [
         {
-          "item": "Platinum Dust",
+          "item": "Impure Platinum Dust",
           "count": 1
         },
         {
@@ -346,7 +500,7 @@
       ],
       "outputs": [
         {
-          "item": "Silver Dust",
+          "item": "Impure Silver Dust",
           "count": 1
         },
         {
@@ -358,6 +512,160 @@
         "type": "eu",
         "euPerTick": 2048,
         "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:tantalum:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Tantalum",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Tantalum Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:thorium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Thorium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Thorium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:tin:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Tin",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Tin Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:titanium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Titanium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Titanium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:tungsten:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Tungsten",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Tungsten Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:uranium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Uranium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Uranium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:vanadium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Vanadium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Vanadium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -376,12 +684,188 @@
       ],
       "outputs": [
         {
-          "item": "Zinc Dust",
+          "item": "Impure Zinc Dust",
           "count": 1
         },
         {
           "fluid": "sulfur_dioxide",
           "amount": 2000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:zirconium:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Zirconium",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Zirconium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:iron:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Iron",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Iron Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:coal:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Coal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Coal Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:diamond:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Diamond",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Diamond Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:lapis:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Lapis",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Lapis Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:emerald:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Emerald",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Emerald Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:amethyst:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Amethyst",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Amethyst Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:quartz:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Quartz",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Quartz Dust",
+          "count": 1
         }
       ],
       "energy": {
@@ -406,12 +890,34 @@
       ],
       "outputs": [
         {
-          "item": "Redstone Dust",
+          "item": "Impure Redstone Dust",
           "count": 1
         },
         {
           "fluid": "sulfur_dioxide",
           "amount": 2000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:reduction_furnace:manganese:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Manganese",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Manganese Dust",
+          "count": 1
         }
       ],
       "energy": {
@@ -436,7 +942,7 @@
       ],
       "outputs": [
         {
-          "item": "Mercury Dust",
+          "item": "Impure Mercury Dust",
           "count": 1
         },
         {
