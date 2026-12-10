@@ -578,6 +578,21 @@ void UiInventory_Update(GameState *game) {
     sl = NULL;
   }
 
+  if ((leftPressed || rightPressed) && !game->recipeOpen && game->guiOpen &&
+      CheckCollisionPointRec(m, Gui_MachineModeRect(&game->gui))) {
+    BlockState *modeSt = World_GetBlockState(
+        &game->world, game->guiBlockX, game->guiBlockY, game->guiBlockZ);
+    if (modeSt != NULL) {
+      int mode = BlockState_GetInt(modeSt, MACHINE_MODE_KEY, 0);
+      int delta = shift ? 5 : 1;
+      mode += leftPressed ? delta : -delta;
+      if (mode < 0) mode = 0;
+      if (mode > MACHINE_MODE_MAX) mode = MACHINE_MODE_MAX;
+      BlockState_SetInt(modeSt, MACHINE_MODE_KEY, mode);
+    }
+    sl = NULL;
+  }
+
   if (sl != NULL && !game->guiSearchActive) {
     for (int n = 0; n < 9; n++) {
       if (!IsKeyPressed(KEY_ONE + n))

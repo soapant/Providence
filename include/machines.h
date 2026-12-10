@@ -35,6 +35,8 @@ typedef struct MachineSlot {
 } MachineSlot;
 
 #define MACHINE_FULL_TIME_KEY "__fullTime"
+#define MACHINE_MODE_KEY "__mode"
+#define MACHINE_MODE_MAX 32
 
 #define MACHINE_SLOTS(...) ((MachineSlot[]){__VA_ARGS__})
 

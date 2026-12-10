@@ -174,6 +174,27 @@ static bool GuiMachineHasItemInput(const struct MachineDef *m) {
   return false;
 }
 
+Rectangle Gui_MachineModeRect(const GuiScreen *screen) {
+  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
+  int contentY = screen->panelY + GUI_SLOT_PAD + 20;
+  int mainY = contentY + 3 * step + 32;
+  return (Rectangle){(float)(screen->panelX + GUI_SLOT_PAD + 8),
+                     (float)(mainY - 30), 70.0f, 24.0f};
+}
+
+static void GuiDrawMachineMode(GuiScreen *screen) {
+  if (!screen->bound)
+    return;
+  BlockState *st = World_GetBlockState(screen->boundWorld, screen->boundX,
+                                       screen->boundY, screen->boundZ);
+  int mode = st != NULL ? BlockState_GetInt(st, MACHINE_MODE_KEY, 0) : 0;
+  Rectangle r = Gui_MachineModeRect(screen);
+  DrawRectangleRec(r, (Color){20, 20, 28, 200});
+  DrawRectangleLinesEx(r, 1, (Color){120, 120, 140, 200});
+  DrawTextEx(Ui_Font(), TextFormat("Mode: %d", mode),
+             (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20), 0, WHITE);
+}
+
 static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
   (void)user;
   const struct MachineDef *m = Machine_Get(screen->machineIndex);
@@ -181,6 +202,7 @@ static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
     GuiDrawMachineEnergyBar(screen, m);
   if (GuiMachineHasItemInput(m))
     Gui_DrawRecipeArrow(screen, NULL);
+  GuiDrawMachineMode(screen);
 }
 
 bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int z, const struct MachineDef *m) {

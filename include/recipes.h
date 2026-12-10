@@ -43,6 +43,7 @@ typedef struct {
   uint32_t euPerTick;
   uint8_t minTier;
   uint8_t techTier;
+  uint8_t mode;
 } Recipe;
 
 static inline bool Ingredient_IsEmpty(const Ingredient *ing) {
@@ -84,6 +85,10 @@ const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,
 const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
                                     int itemCount, const FluidStack *fluids,
                                     int fluidCount);
+const Recipe *Recipes_MatchExtendedMode(const char *machine,
+                                        const ItemStack *items, int itemCount,
+                                        const FluidStack *fluids, int fluidCount,
+                                        uint8_t mode);
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots,
                           int slotCount);
 const Ingredient *Recipe_Output(const Recipe *recipe);

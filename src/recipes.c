@@ -443,6 +443,16 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
     }
     r.shaped = Json_Bool(Json_Get(j, "shaped"), false);
     r.time = (unsigned int)Json_Num(Json_Get(j, "time"), 0);
+    const Json *modeJson = Json_Get(j, "mode");
+    if (modeJson != NULL && !Json_IsNull(modeJson)) {
+      int mode = (int)Json_Num(modeJson, -1);
+      if (mode < 0 || mode > 255) {
+        TraceLog(LOG_WARNING, "[recipes] %s[%d].mode invalid", path, i);
+        ok = false;
+      } else {
+        r.mode = (uint8_t)mode;
+      }
+    }
     if (!RecipeEnergyFromJson(j, &r, path, i)) {
       ok = false;
     }
@@ -874,9 +884,11 @@ static int RecipeCandidateCmp(const void *a, const void *b) {
   return (ia > ib) - (ia < ib);
 }
 
-const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
-                                    int itemCount, const FluidStack *fluids,
-                                    int fluidCount) {
+static const Recipe *RecipesMatchExtendedMode(const char *machine,
+                                              const ItemStack *items,
+                                              int itemCount,
+                                              const FluidStack *fluids,
+                                              int fluidCount, uint8_t mode) {
   int mi = Machine_FindIndex(machine);
   if (mi < 0)
     return NULL;
@@ -903,6 +915,8 @@ const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
       continue;
     prev = idx;
     const Recipe *r = &recipes[idx];
+    if (mode != 0 && r->mode != mode)
+      continue;
     bool itemOk = r->shaped ? ShapedGridMatches(r, items, itemCount)
                             : ShapelessItemsMatch(r, items, itemCount);
     if (!itemOk)
@@ -914,6 +928,21 @@ const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
   }
   arrfree(candidates);
   return result;
+}
+
+const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
+                                    int itemCount, const FluidStack *fluids,
+                                    int fluidCount) {
+  return RecipesMatchExtendedMode(machine, items, itemCount, fluids, fluidCount,
+                                  0);
+}
+
+const Recipe *Recipes_MatchExtendedMode(const char *machine,
+                                        const ItemStack *items, int itemCount,
+                                        const FluidStack *fluids, int fluidCount,
+                                        uint8_t mode) {
+  return RecipesMatchExtendedMode(machine, items, itemCount, fluids, fluidCount,
+                                  mode);
 }
 
 const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,

@@ -55,10 +55,14 @@ static void InitGame(void) {
   const char *path = "/tmp/pv_nonconsumable_recipes.json";
   writeFile(path,
             "{\"recipes\":["
-            "{\"machine\":\"nonconsumable_test\","
+            "{\"machine\":\"nonconsumable_test\",\"mode\":1,"
             "\"inputs\":[{\"item\":\"Sand\",\"count\":1},"
             "{\"item\":\"Stick\",\"count\":1}],"
-            "\"outputs\":[{\"item\":\"Glass\",\"count\":1}]}"
+            "\"outputs\":[{\"item\":\"Glass\",\"count\":1}]},"
+            "{\"machine\":\"nonconsumable_test\",\"mode\":2,"
+            "\"inputs\":[{\"item\":\"Sand\",\"count\":1},"
+            "{\"item\":\"Stick\",\"count\":1}],"
+            "\"outputs\":[{\"item\":\"Oak Planks\",\"count\":1}]}"
             "]}");
   Recipes_LoadFile(path);
 }
@@ -76,6 +80,7 @@ int main(void) {
   assert(BlockState_EnsureSlots(st, 3));
   st->slots[0] = (ItemStack){Item_FromName("Sand"), 1};
   st->slots[1] = (ItemStack){Item_FromName("Stick"), 1};
+  assert(BlockState_SetInt(st, MACHINE_MODE_KEY, 1));
 
   for (int i = 0; i < 60; i++)
     World_Tick(&w);
@@ -85,6 +90,15 @@ int main(void) {
   assert(st->slots[1].id == Item_FromName("Stick"));
   assert(st->slots[1].count == 1);
   assert(st->slots[2].id == Item_FromName("Glass"));
+
+  assert(BlockState_SetInt(st, MACHINE_MODE_KEY, 2));
+  st->slots[0] = (ItemStack){Item_FromName("Sand"), 1};
+  st->slots[2] = (ItemStack){0};
+  for (int i = 0; i < 60; i++)
+    World_Tick(&w);
+  st = World_GetBlockState(&w, x, y, z);
+  assert(st != NULL);
+  assert(st->slots[2].id == Item_FromName("Oak Planks"));
 
   World_Unload(&w);
   CloseWindow();
