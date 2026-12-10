@@ -36,8 +36,9 @@ static Texture2D UiLoadTex(const char *path) {
 }
 
 void Ui_InitFont(void) {
-  uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 32, NULL, 0);
-  SetTextureFilter(uiFont.texture, TEXTURE_FILTER_BILINEAR);
+  uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 96, NULL, 0);
+  GenTextureMipmaps(&uiFont.texture);
+  SetTextureFilter(uiFont.texture, TEXTURE_FILTER_TRILINEAR);
   if (!uiTexLoaded) {
     uiSlotTex = UiLoadTex("assets/ui/slot.png");
     uiMainPanelTex = UiLoadTex("assets/ui/main_panel.png");
