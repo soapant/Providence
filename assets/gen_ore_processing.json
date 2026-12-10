@@ -21,6 +21,10 @@
           "count": 1
         },
         {
+          "fluid": "spent_caustic",
+          "amount": 800
+        },
+        {
           "item": "Red Mud Dust",
           "count": 1,
           "chance": 40
@@ -66,6 +70,10 @@
         {
           "item": "Crushed Antimony",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 200
         },
         {
           "item": "Stone Dust",
@@ -115,6 +123,10 @@
           "count": 1
         },
         {
+          "fluid": "spent_caustic",
+          "amount": 800
+        },
+        {
           "item": "Pegmatite Dust",
           "count": 1,
           "chance": 40
@@ -160,6 +172,10 @@
         {
           "item": "Crushed Bismuth",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 200
         },
         {
           "item": "Stone Dust",
@@ -252,6 +268,10 @@
           "count": 1
         },
         {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
           "item": "Serpentine Dust",
           "count": 1,
           "chance": 40
@@ -297,6 +317,10 @@
         {
           "item": "Crushed Cobalt",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 600
         },
         {
           "item": "Serpentine Dust",
@@ -346,6 +370,10 @@
           "count": 1
         },
         {
+          "fluid": "acid_tailings",
+          "amount": 200
+        },
+        {
           "item": "Stone Dust",
           "count": 1,
           "chance": 40
@@ -391,6 +419,10 @@
         {
           "item": "Crushed Gold",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
         },
         {
           "item": "Silica Dust",
@@ -440,6 +472,10 @@
           "count": 1
         },
         {
+          "fluid": "acid_tailings",
+          "amount": 1400
+        },
+        {
           "item": "Serpentine Dust",
           "count": 1,
           "chance": 35
@@ -485,6 +521,10 @@
         {
           "item": "Crushed Lead",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 200
         },
         {
           "item": "Stone Dust",
@@ -534,6 +574,10 @@
           "count": 1
         },
         {
+          "fluid": "spent_brine",
+          "amount": 800
+        },
+        {
           "item": "Pegmatite Dust",
           "count": 1,
           "chance": 40
@@ -579,6 +623,10 @@
         {
           "item": "Crushed Molybdenum",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1200
         },
         {
           "item": "Granite Dust",
@@ -628,6 +676,10 @@
           "count": 1
         },
         {
+          "fluid": "acid_tailings",
+          "amount": 600
+        },
+        {
           "item": "Serpentine Dust",
           "count": 1,
           "chance": 35
@@ -673,6 +725,10 @@
         {
           "item": "Crushed Niobium",
           "count": 1
+        },
+        {
+          "fluid": "spent_acid",
+          "amount": 1200
         },
         {
           "item": "Carbonatite Dust",
@@ -722,6 +778,10 @@
           "count": 1
         },
         {
+          "fluid": "acid_tailings",
+          "amount": 1400
+        },
+        {
           "item": "Serpentine Dust",
           "count": 1,
           "chance": 35
@@ -767,6 +827,10 @@
         {
           "item": "Crushed Palladium",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1400
         },
         {
           "item": "Serpentine Dust",
@@ -816,6 +880,10 @@
           "count": 1
         },
         {
+          "fluid": "acid_tailings",
+          "amount": 1400
+        },
+        {
           "item": "Serpentine Dust",
           "count": 1,
           "chance": 30
@@ -861,6 +929,10 @@
         {
           "item": "Crushed Silver",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
         },
         {
           "item": "Stone Dust",
@@ -910,6 +982,10 @@
           "count": 1
         },
         {
+          "fluid": "spent_acid",
+          "amount": 1200
+        },
+        {
           "item": "Pegmatite Dust",
           "count": 1,
           "chance": 40
@@ -955,6 +1031,10 @@
         {
           "item": "Crushed Thorium",
           "count": 1
+        },
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 1600
         },
         {
           "item": "Silica Dust",
@@ -1004,6 +1084,10 @@
           "count": 1
         },
         {
+          "fluid": "slurry",
+          "amount": 400
+        },
+        {
           "item": "Granite Dust",
           "count": 1,
           "chance": 40
@@ -1049,6 +1133,10 @@
         {
           "item": "Crushed Titanium",
           "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 800
         },
         {
           "item": "Silica Dust",
@@ -1098,6 +1186,10 @@
           "count": 1
         },
         {
+          "fluid": "slurry",
+          "amount": 1400
+        },
+        {
           "item": "Granite Dust",
           "count": 1,
           "chance": 40
@@ -1143,6 +1235,10 @@
         {
           "item": "Crushed Uranium",
           "count": 1
+        },
+        {
+          "fluid": "pregnant_leach_solution",
+          "amount": 1600
         },
         {
           "item": "Stone Dust",
@@ -1192,6 +1288,10 @@
           "count": 1
         },
         {
+          "fluid": "pregnant_leach_solution",
+          "amount": 1200
+        },
+        {
           "item": "Iron Oxide Dust",
           "count": 1,
           "chance": 40
@@ -1237,6 +1337,10 @@
         {
           "item": "Crushed Zinc",
           "count": 1
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 400
         },
         {
           "item": "Limestone Dust",
@@ -1286,6 +1390,10 @@
           "count": 1
         },
         {
+          "fluid": "slurry",
+          "amount": 1200
+        },
+        {
           "item": "Silica Dust",
           "count": 1,
           "chance": 45
@@ -1333,6 +1441,10 @@
           "count": 1
         },
         {
+          "fluid": "slurry",
+          "amount": 200
+        },
+        {
           "item": "Silica Dust",
           "count": 1,
           "chance": 40
@@ -1378,6 +1490,10 @@
         {
           "item": "Crushed Coal",
           "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 200
         },
         {
           "item": "Shale Dust",
@@ -1673,6 +1789,10 @@
         {
           "item": "Crushed Manganese",
           "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 400
         },
         {
           "item": "Iron Oxide Dust",

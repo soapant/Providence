@@ -903,7 +903,7 @@
       "name": "acid_tailings",
       "displayName": "Acid Tailings",
       "texture": "assets/fluid/acid_tailings.png",
-      "tooltip": "H2O + Sulfides (acidic)"
+      "tooltip": "H2O + Sulfides"
     },
     {
       "name": "spent_acid",
