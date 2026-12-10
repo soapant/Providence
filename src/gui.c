@@ -491,23 +491,42 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
   if (screen == NULL || l == NULL || m == NULL)
     return 0;
   int step = l->slotSize + l->pad;
-  int x0 = l->contentX + 250;
-  int y0 = l->contentY;
-  int rows[3] = {0, 0, 0};
+  int rowsPerCol = (l->mainY - l->contentY) / step;
+  if (rowsPerCol < 1)
+    rowsPerCol = 1;
+  int centerY = (l->contentY + l->mainY) / 2;
+  int cx = screen->panelX + screen->panelW / 2;
+  int arrowLeft = cx - 46;
+  int arrowRight = cx + 50;
+  int leftTotal = 0, rightTotal = 0;
+  for (int i = 0; i < m->slotCount; i++) {
+    if (m->hasProvidenceSlot && i == m->slotCount - 1)
+      continue;
+    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
+      rightTotal++;
+    else
+      leftTotal++;
+  }
+  int leftSeen = 0, rightSeen = 0;
   int added = 0;
   for (int i = 0; i < m->slotCount; i++) {
     if (m->hasProvidenceSlot && i == m->slotCount - 1)
       continue;
-    int col = 1;
-    if (m->slots[i].role == MACHINE_SLOT_INPUT)
-      col = 0;
-    else if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
-      col = 2;
-    Rectangle r = {(float)(x0 + col * step), (float)(y0 + rows[col] * step),
-                   (float)l->slotSize, (float)l->slotSize};
+    bool out = m->slots[i].role == MACHINE_SLOT_OUTPUT;
+    int idx = out ? rightSeen++ : leftSeen++;
+    int total = out ? rightTotal : leftTotal;
+    int col = idx / rowsPerCol;
+    int row = idx % rowsPerCol;
+    int colCount = total - col * rowsPerCol;
+    if (colCount > rowsPerCol)
+      colCount = rowsPerCol;
+    int x = out ? arrowRight + 12 + col * step
+                : arrowLeft - 12 - l->slotSize - col * step;
+    int yTop = centerY - (colCount * step - l->pad) / 2;
+    Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
+                   (float)l->slotSize};
     if (Gui_AddMachineSlot(screen, r, m, i, previewSlots, bound) >= 0)
       added++;
-    rows[col]++;
   }
   if (m->fluidTankCount > 0)
     added += Gui_AddMachineFluidStorages(screen, l, m);
