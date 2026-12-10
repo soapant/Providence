@@ -725,6 +725,16 @@ bool Block_Interact(struct World *world, int x, int y, int z,
                     struct GameState *game) {
   BlockId id = (BlockId)World_GetBlock(world, x, y, z);
   BlockType *bt = Block_GetType(id);
+  if (bt == NULL)
+    return false;
+  if (bt->name != NULL && strcmp(bt->name, "Crafting Table") == 0) {
+    if (game != NULL) {
+      game->invOpen = true;
+      game->skipMouseDelta = true;
+      EnableCursor();
+    }
+    return true;
+  }
   if (bt->onInteract != NULL) {
     bool r = bt->onInteract(world, x, y, z, game);
     EnableCursor();

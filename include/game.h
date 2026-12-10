@@ -30,6 +30,7 @@ typedef struct GameState {
   bool invOpen;
   bool guiOpen;
   bool quit;
+  bool paused;
   int guiBlockX, guiBlockY, guiBlockZ;
   GuiScreen gui;
   char guiSearch[64];

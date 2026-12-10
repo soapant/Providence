@@ -210,7 +210,46 @@ void Game_Init(GameState *game) {
   Game_SaveSnapshot(game);
 }
 
+static void PauseMenuLayout(GameState *game, Rectangle *resume,
+                            Rectangle *saveExit) {
+  int bw = 320, bh = 56, gap = 16;
+  int cx = game->w / 2, cy = game->h / 2;
+  *resume = (Rectangle){(float)(cx - bw / 2), (float)(cy - bh - gap / 2),
+                        (float)bw, (float)bh};
+  *saveExit = (Rectangle){(float)(cx - bw / 2), (float)(cy + gap / 2),
+                          (float)bw, (float)bh};
+}
+
+static void Game_Resume(GameState *game) {
+  game->paused = false;
+  DisableCursor();
+  GetMouseDelta();
+  game->skipMouseDelta = true;
+}
+
+static void Game_PauseMenuInput(GameState *game) {
+  if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    return;
+  Vector2 m = GetMousePosition();
+  Rectangle resume, saveExit;
+  PauseMenuLayout(game, &resume, &saveExit);
+  if (CheckCollisionPointRec(m, resume)) {
+    Game_Resume(game);
+  } else if (CheckCollisionPointRec(m, saveExit)) {
+    Game_Autosave(game);
+    game->quit = true;
+  }
+}
+
 void Game_Update(GameState *game) {
+  if (game->paused) {
+    if (IsKeyPressed(KEY_ESCAPE))
+      Game_Resume(game);
+    else
+      Game_PauseMenuInput(game);
+    return;
+  }
+
   if (IsKeyPressed(KEY_E) && !(game->invOpen && game->guiSearchActive)) {
     if (game->invOpen && game->recipeOpen) {
       game->recipeOpen = false;
@@ -232,8 +271,12 @@ void Game_Update(GameState *game) {
     }
   }
 
-  if (!game->invOpen && IsKeyPressed(KEY_ESCAPE))
-    game->quit = true;
+  if (!game->invOpen && IsKeyPressed(KEY_ESCAPE)) {
+    game->paused = true;
+    EnableCursor();
+    GetMouseDelta();
+    game->skipMouseDelta = true;
+  }
   if (!game->invOpen) {
     Player_UpdateEx(&game->player, &game->world, game->skipMouseDelta);
     game->skipMouseDelta = false;
@@ -758,6 +801,35 @@ static void DrawTargetInfo(GameState *game) {
   }
 }
 
+static void DrawPauseButton(Rectangle r, const char *label) {
+  bool hot = CheckCollisionPointRec(GetMousePosition(), r);
+  DrawRectangleRec(r, hot ? (Color){80, 80, 90, 230} : (Color){40, 40, 50, 230});
+  DrawRectangleLinesEx(r, 2, hot ? YELLOW : GRAY);
+  Vector2 ts = MeasureTextEx(Ui_Font(), label, Ui_Scale(24), 0);
+  DrawTextEx(Ui_Font(), label,
+             (Vector2){r.x + (r.width - ts.x) * 0.5f,
+                       r.y + (r.height - ts.y) * 0.5f},
+             Ui_Scale(24), 0, WHITE);
+}
+
+static void Game_DrawPauseMenu(GameState *game) {
+  DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 140});
+  int pw = 420, ph = 280;
+  int px = game->w / 2 - pw / 2, py = game->h / 2 - ph / 2;
+  Ui_DrawPanelTex(Ui_TexMainPanel(),
+                  (Rectangle){(float)px, (float)py, (float)pw, (float)ph},
+                  WHITE);
+  const char *title = "Paused";
+  Vector2 ts = MeasureTextEx(Ui_Font(), title, Ui_Scale(32), 0);
+  DrawTextEx(Ui_Font(), title,
+             (Vector2){(float)(game->w / 2) - ts.x * 0.5f, (float)py + 18},
+             Ui_Scale(32), 0, WHITE);
+  Rectangle resume, saveExit;
+  PauseMenuLayout(game, &resume, &saveExit);
+  DrawPauseButton(resume, "Resume");
+  DrawPauseButton(saveExit, "Save & Exit");
+}
+
 void Game_Draw2D(GameState *game) {
   int currentFPS = GetFPS();
   DrawTextEx(Ui_Font(), TextFormat("FPS: %i", currentFPS),
@@ -767,6 +839,8 @@ void Game_Draw2D(GameState *game) {
   Game_DrawHotbar(game);
   if (game->invOpen)
     Game_DrawInventory(game);
+  if (game->paused)
+    Game_DrawPauseMenu(game);
 }
 
 void Game_Shutdown(GameState *game) {
