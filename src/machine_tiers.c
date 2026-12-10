@@ -131,6 +131,16 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
 int MachineTiers_Register(const MachineTierDef *def) {
   if (def == NULL || def->baseName == NULL || def->tiers == NULL)
     return 0;
+  const char *recipeId = def->machine.recipeId;
+  if (recipeId != NULL && recipeId[0] != '\0' &&
+      Machine_FindIndex(recipeId) < 0) {
+    if (strlen(recipeId) >= RECIPE_MACHINE_NAME_MAX)
+      return 0;
+    MachineDef logical = {0};
+    memcpy(logical.id, recipeId, strlen(recipeId) + 1);
+    memcpy(logical.name, recipeId, strlen(recipeId) + 1);
+    Machine_Register(logical);
+  }
   int registered = 0;
   for (int i = 0; i < def->tierCount; i++)
     registered += MachineTierRegisterOne(def, def->tiers[i]);

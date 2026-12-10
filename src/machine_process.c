@@ -359,10 +359,12 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   int slotTotal = m->slotCount > 0 ? m->slotCount : 1;
   int inputSlots[slotTotal];
   int outputSlots[slotTotal];
-  int inN = 0, outN = 0;
+  int nonConsumableSlots[slotTotal];
+  int inN = 0, outN = 0, ncN = 0;
   for (int i = 0; i < m->slotCount; i++) {
     if (m->slots[i].role == MACHINE_SLOT_INPUT) inputSlots[inN++] = i;
     else if (m->slots[i].role == MACHINE_SLOT_OUTPUT) outputSlots[outN++] = i;
+    else if (m->slots[i].role == MACHINE_SLOT_NONCONSUMABLE) nonConsumableSlots[ncN++] = i;
   }
   if (outN <= 0)
     return false;
@@ -379,10 +381,15 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     if (m->fluidTanks[i].output) outTanks[outTankN++] = i;
   }
 
-  ItemStack inputs[inN > 0 ? inN : 1];
+  int matchN = inN + ncN;
+  ItemStack inputs[matchN > 0 ? matchN : 1];
   for (int i = 0; i < inN; i++) {
     ItemStack *s = MachineCtx_Slot(ctx, inputSlots[i]);
     inputs[i] = s ? *s : (ItemStack){0};
+  }
+  for (int i = 0; i < ncN; i++) {
+    ItemStack *s = MachineCtx_Slot(ctx, nonConsumableSlots[i]);
+    inputs[inN + i] = s ? *s : (ItemStack){0};
   }
   FluidStack fluids[inTankN > 0 ? inTankN : 1];
   for (int i = 0; i < inTankN; i++)
@@ -390,7 +397,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
                              ctx->state->fluids[inTanks[i]].amount};
 
   const Recipe *r = Recipes_MatchExtended(m->recipeId ? m->recipeId : m->id,
-                                          inputs, inN, fluids, inTankN);
+                                          inputs, matchN, fluids, inTankN);
   if (!r) {
     if (ctx->state->progress != 0)
       ctx->state->progress = 0;
