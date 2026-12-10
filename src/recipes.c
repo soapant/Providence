@@ -592,6 +592,7 @@ void Recipes_Init(void) {
   Recipes_LoadFileAppend("assets/gen_recipes.json");
   Recipes_LoadFileAppend("assets/gen_ore_processing.json");
   Recipes_LoadFileAppend("assets/gen_washer_recipes.json");
+  Recipes_LoadFileAppend("assets/gen_solution_recipes.json");
 }
 
 void Recipes_Shutdown(void) {

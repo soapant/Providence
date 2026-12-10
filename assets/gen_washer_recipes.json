@@ -16,7 +16,7 @@
       ],
       "outputs": [
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "aluminum_pregnant_leach_solution",
           "amount": 4000
         }
       ],
@@ -72,7 +72,7 @@
       ],
       "outputs": [
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "beryllium_pregnant_leach_solution",
           "amount": 4000
         }
       ],
@@ -330,7 +330,7 @@
       ],
       "outputs": [
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "lithium_pregnant_leach_solution",
           "amount": 4000
         }
       ],
@@ -416,7 +416,7 @@
       ],
       "outputs": [
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "niobium_pregnant_leach_solution",
           "amount": 6000
         }
       ],
@@ -562,7 +562,7 @@
       ],
       "outputs": [
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "tantalum_pregnant_leach_solution",
           "amount": 6000
         }
       ],
@@ -588,7 +588,7 @@
       ],
       "outputs": [
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "thorium_pregnant_leach_solution",
           "amount": 8000
         }
       ],
@@ -704,7 +704,7 @@
       ],
       "outputs": [
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "uranium_pregnant_leach_solution",
           "amount": 8000
         }
       ],
@@ -730,7 +730,7 @@
       ],
       "outputs": [
         {
-          "fluid": "pregnant_leach_solution",
+          "fluid": "vanadium_pregnant_leach_solution",
           "amount": 6000
         }
       ],

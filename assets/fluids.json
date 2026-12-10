@@ -936,6 +936,54 @@
       "tooltip": "H2O + Solids"
     },
     {
+      "name": "aluminum_pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/aluminum_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution"
+    },
+    {
+      "name": "beryllium_pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/beryllium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution"
+    },
+    {
+      "name": "lithium_pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/lithium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution"
+    },
+    {
+      "name": "niobium_pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/niobium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution"
+    },
+    {
+      "name": "tantalum_pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/tantalum_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution"
+    },
+    {
+      "name": "thorium_pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/thorium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution"
+    },
+    {
+      "name": "uranium_pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/uranium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution"
+    },
+    {
+      "name": "vanadium_pregnant_leach_solution",
+      "displayName": "Pregnant Leach Solution",
+      "texture": "assets/fluid/vanadium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",

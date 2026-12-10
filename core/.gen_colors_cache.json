@@ -103287,6 +103287,38 @@
     ],
     "hex": "#cdc4a4"
   },
+  "c:\\projects\\providence\\assets\\fluid\\aluminum_bronze_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#e6d2a5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\aluminum_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#afd3ed",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\americium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#707a85",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\amethyst_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9b72cf",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\ammonia.png": {
     "base_sig": [
       1796321868,
@@ -103300,6 +103332,22 @@
       6292
     ],
     "hex": "#af9485"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\annealed_copper_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#db9572",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\antimony_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b8c6d6",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\argon.png": {
     "base_sig": [
@@ -103322,6 +103370,30 @@
     ],
     "hex": "#b9bfb7"
   },
+  "c:\\projects\\providence\\assets\\fluid\\astatine_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#356d11",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\awakened_draconium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b09cc0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\barium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#beb9ab",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\benzene.png": {
     "base_sig": [
       1796321868,
@@ -103343,12 +103415,68 @@
     ],
     "hex": "#b1b1b1"
   },
+  "c:\\projects\\providence\\assets\\fluid\\beryllium_copper_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#dba791",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\beryllium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9fd6c2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\bismuth_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#dba2bf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\blaze_alloy_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b8a060",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\bohrium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#ca7888",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\boron_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#839965",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\boron_trifluoride.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#c7cca9"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\brass_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#e0c25e",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\bromine.png": {
     "base_sig": [
@@ -103371,6 +103499,14 @@
     ],
     "hex": "#b7a49c"
   },
+  "c:\\projects\\providence\\assets\\fluid\\bronze_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c28a5d",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\butane.png": {
     "base_sig": [
       1796321868,
@@ -103391,6 +103527,30 @@
       6292
     ],
     "hex": "#a7a7a7"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\cadmium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#97a0c2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\calcite_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#f0ead8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\calcium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b4c1cd",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\californium.png": {
     "base_sig": [
@@ -103420,12 +103580,44 @@
     ],
     "hex": "#afb3b7"
   },
+  "c:\\projects\\providence\\assets\\fluid\\carbon_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#4a4f55",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\carbon_tetrachloride.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#aec7bd"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\cast_iron_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8991a3",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\cerium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#afaa9f",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\cesium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#d7d0b9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\chlorine_dioxide.png": {
     "base_sig": [
@@ -103462,6 +103654,62 @@
     ],
     "hex": "#c6cca3"
   },
+  "c:\\projects\\providence\\assets\\fluid\\chromium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b4d5e0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\coal_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#383a3d",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\cobalt_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#5880b8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\constantan_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#dba98c",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\copernicium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#cfcfcf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\copper_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#cd8b63",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\cupronickel_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#cca58b",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\curium.png": {
     "base_sig": [
       1796321868,
@@ -103476,12 +103724,44 @@
     ],
     "hex": "#c1c7c8"
   },
+  "c:\\projects\\providence\\assets\\fluid\\damascus_steel_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8a97a8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\dark_steel_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#596375",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\darmstadtium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8aacdb",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\decane.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#bba279"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\diamond_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9ce6f0",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\dichlorodifluoromethane.png": {
     "base_sig": [
@@ -103525,12 +103805,44 @@
     ],
     "hex": "#b3c7c2"
   },
+  "c:\\projects\\providence\\assets\\fluid\\draconium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9e8ca5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\dubnium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#7290bc",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\duralumin_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#bcd1e0",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\dysprosium.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#a7a7a7"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\dysprosium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b6b29e",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\einsteinium.png": {
     "base_sig": [
@@ -103539,12 +103851,52 @@
     ],
     "hex": "#b1b1b1"
   },
+  "c:\\projects\\providence\\assets\\fluid\\electrum_flux_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#d0c798",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\electrum_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#f2e291",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\emerald_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#4ec970",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\enderium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#87c7a7",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\erbium.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#aeaeae"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\erbium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b7a4a9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\ethane.png": {
     "base_sig": [
@@ -103588,6 +103940,14 @@
     ],
     "hex": "#c5c5c5"
   },
+  "c:\\projects\\providence\\assets\\fluid\\europium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c4b79d",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\fermium.png": {
     "base_sig": [
       1796321868,
@@ -103623,12 +103983,36 @@
     ],
     "hex": "#cdc29c"
   },
+  "c:\\projects\\providence\\assets\\fluid\\gadolinium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b4ad9a",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\galinstan.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#dddfe2"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\galinstan_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#caddeb",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\gallium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#a7c3d6",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\germane.png": {
     "base_sig": [
@@ -103644,12 +104028,52 @@
     ],
     "hex": "#989898"
   },
+  "c:\\projects\\providence\\assets\\fluid\\germanium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8ea8ad",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\glycerol.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#cfc29c"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\gold_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#f5cf45",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\graphite_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#4b525c",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\hafnium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9da6af",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\hassium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#546cd7",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\helium.png": {
     "base_sig": [
@@ -103685,6 +104109,14 @@
       6292
     ],
     "hex": "#a2a2a2"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\holmium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b9af9a",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\hydrochloric_acid.png": {
     "base_sig": [
@@ -103749,12 +104181,44 @@
     ],
     "hex": "#c9d0a6"
   },
+  "c:\\projects\\providence\\assets\\fluid\\indium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c5d5eb",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\invar_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c7c4a7",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\iodine.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#85708e"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\iridium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c5d4f0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\iron_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#afbbcc",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\isobutane.png": {
     "base_sig": [
@@ -103777,12 +104241,84 @@
     ],
     "hex": "#aec6d0"
   },
+  "c:\\projects\\providence\\assets\\fluid\\kanthal_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#cca176",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\kaolin_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#e6ddcf",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\krypton.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#7da6a0"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\lanthanum_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c5c1af",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\lapis_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#3b5998",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\lawrencium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#aeaeae",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\lead_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#6f7d9e",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\lithium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#e6c5cd",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\livermorium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#5b3e8d",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\lumium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#d1bb8e",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\lutetium.png": {
     "base_sig": [
@@ -103791,12 +104327,52 @@
     ],
     "hex": "#b5cea4"
   },
+  "c:\\projects\\providence\\assets\\fluid\\magnalium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c5d8e6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\magnesium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#cadce6",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\manganese.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#c7c7c7"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\manganese_bronze_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#ad846c",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\manganese_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#a068a8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\meitnerium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#7ef1f1",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\mendelevium.png": {
     "base_sig": [
@@ -103811,6 +104387,14 @@
       6292
     ],
     "hex": "#c6d1da"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\mercury_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b8cad6",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\methane.png": {
     "base_sig": [
@@ -103839,6 +104423,14 @@
       6292
     ],
     "hex": "#bbbbcd"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\mithril_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#48b89b",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\molten_aluminum.png": {
     "base_sig": [
@@ -104778,12 +105370,84 @@
     ],
     "hex": "#a7a9ab"
   },
+  "c:\\projects\\providence\\assets\\fluid\\molybdenum_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#97adbd",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\moscovium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#618faf",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\naquadah_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8368cb",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\neodymium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b7afa2",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\neon.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#b9b5b7"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\neptunium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#606d77",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\nichrome_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#946b47",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\nickel_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9fccc1",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\nihonium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#88a3e2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\niobium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8c84b2",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\nitric_acid.png": {
     "base_sig": [
@@ -104820,12 +105484,36 @@
     ],
     "hex": "#c1c2d0"
   },
+  "c:\\projects\\providence\\assets\\fluid\\nobelium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b6b6b6",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\nonane.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#c2aa7d"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\nordic_gold_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c7b983",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\obsidian_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#231f2e",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\octane.png": {
     "base_sig": [
@@ -104848,6 +105536,22 @@
     ],
     "hex": "#b39c79"
   },
+  "c:\\projects\\providence\\assets\\fluid\\orichalcum_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c97e1e",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\osmium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#979ecc",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\oxygen.png": {
     "base_sig": [
       1796321868,
@@ -104855,12 +105559,28 @@
     ],
     "hex": "#bcd6ef"
   },
+  "c:\\projects\\providence\\assets\\fluid\\palladium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#67818f",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\pentane.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#d0c9a8"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\pewter_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#afbbc7",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\phosgene.png": {
     "base_sig": [
@@ -104883,12 +105603,52 @@
     ],
     "hex": "#d0ccc0"
   },
+  "c:\\projects\\providence\\assets\\fluid\\phosphorus_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#f2ef91",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\pig_iron_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#a88876",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\platinum_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c5d0e6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\plutonium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#89a186",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\polonium.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#a2a2a2"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\potassium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#bfcbd8",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\praseodymium.png": {
     "base_sig": [
@@ -104897,12 +105657,28 @@
     ],
     "hex": "#ac83b9"
   },
+  "c:\\projects\\providence\\assets\\fluid\\praseodymium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#a1c48a",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\promethium.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#9e897f"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\promethium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#a7afbc",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\propane.png": {
     "base_sig": [
@@ -104939,12 +105715,36 @@
     ],
     "hex": "#b3b3b3"
   },
+  "c:\\projects\\providence\\assets\\fluid\\protactinium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8898a8",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\pyridine.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#cbbe98"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\pyrite_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#d1b74f",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\quartz_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#ece8e1",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\radon.png": {
     "base_sig": [
@@ -104953,12 +105753,92 @@
     ],
     "hex": "#af9e91"
   },
+  "c:\\projects\\providence\\assets\\fluid\\red_hot_iron_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#f26144",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\redstone_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c93b2b",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\rhenium.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#937fb0"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\rhenium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9a88b2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\rhodium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#d5e3ed",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\roentgenium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#ecd39b",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\rose_gold_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#eba691",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\rubidium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c8c8a6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\ruthenium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#bdccdb",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\rutherfordium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c9a164",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\samarium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9e9a8c",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\scandium.png": {
     "base_sig": [
@@ -104981,12 +105861,92 @@
     ],
     "hex": "#c1c1c1"
   },
+  "c:\\projects\\providence\\assets\\fluid\\selenium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#a87d76",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\signalum_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#e05f55",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\silane.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#c1c7cc"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\silicon_bronze_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#e0c39d",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\silicon_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#abb4c2",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\silver_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#dae5ed",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\sodium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c2cedb",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\solder_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c5d2db",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\stainless_steel_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#dae7ed",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\steel_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c1d3e0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\strontium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#dfdfc5",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\styrene.png": {
     "base_sig": [
@@ -105009,6 +105969,14 @@
     ],
     "hex": "#cdc695"
   },
+  "c:\\projects\\providence\\assets\\fluid\\sulfur_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#ebdd46",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\sulfur_trioxide.png": {
     "base_sig": [
       1796321868,
@@ -105023,6 +105991,22 @@
     ],
     "hex": "#cbbe89"
   },
+  "c:\\projects\\providence\\assets\\fluid\\superheated_steel_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#f5a95d",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\tantalum_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8f9db8",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\technetium.png": {
     "base_sig": [
       1796321868,
@@ -105030,12 +106014,36 @@
     ],
     "hex": "#b9b9b9"
   },
+  "c:\\projects\\providence\\assets\\fluid\\tellurium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#d6c5b4",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\tennessine_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#278422",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\terbium.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#b2b2b2"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\terbium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b8bab9",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\tert_butanol.png": {
     "base_sig": [
@@ -105065,12 +106073,60 @@
     ],
     "hex": "#b3b9cd"
   },
+  "c:\\projects\\providence\\assets\\fluid\\thallium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#74889d",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\thorium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#9fc78b",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\thulium.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#a2bad2"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\thulium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#a0b0b8",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\tin_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#b8d6e0",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\titanium_nitride_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#f5df98",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\titanium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#95addb",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\toluene.png": {
     "base_sig": [
@@ -105107,6 +106163,46 @@
     ],
     "hex": "#b3b1c9"
   },
+  "c:\\projects\\providence\\assets\\fluid\\tungsten_carbide_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#676d7a",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\tungsten_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#748599",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\uranium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#63c774",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\vanadium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#84b8a6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\vibranium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#75a19e",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\vinyl_chloride.png": {
     "base_sig": [
       1796321868,
@@ -105120,6 +106216,30 @@
       6292
     ],
     "hex": "#a7c2d4"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\white_gold_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#ebe3c5",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\woods_metal_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#c1ccdb",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\wrought_iron_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#abbacc",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\fluid\\xenon.png": {
     "base_sig": [
@@ -105135,12 +106255,36 @@
     ],
     "hex": "#c7b385"
   },
+  "c:\\projects\\providence\\assets\\fluid\\ytterbium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#a19786",
+    "mode": "full"
+  },
   "c:\\projects\\providence\\assets\\fluid\\yttrium.png": {
     "base_sig": [
       1796321868,
       6292
     ],
     "hex": "#a4a4a4"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\zinc_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#8dacd6",
+    "mode": "full"
+  },
+  "c:\\projects\\providence\\assets\\fluid\\zirconium_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796907636,
+      3126
+    ],
+    "hex": "#92a8b2",
+    "mode": "full"
   },
   "c:\\projects\\providence\\assets\\item\\cables\\aluminum_bronze_cable_end.png": {
     "base_sig": [

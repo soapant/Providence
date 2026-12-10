@@ -1,0 +1,180 @@
+{
+  "recipes": [
+    {
+      "id": "gen:precipitation_tank:aluminum:precipitation",
+      "machine": "precipitation_tank",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "aluminum_pregnant_leach_solution",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:precipitation_tank:beryllium:precipitation",
+      "machine": "precipitation_tank",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "beryllium_pregnant_leach_solution",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:precipitation_tank:lithium:precipitation",
+      "machine": "precipitation_tank",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "lithium_pregnant_leach_solution",
+          "amount": 4000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:precipitation_tank:niobium:precipitation",
+      "machine": "precipitation_tank",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "niobium_pregnant_leach_solution",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:precipitation_tank:tantalum:precipitation",
+      "machine": "precipitation_tank",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "tantalum_pregnant_leach_solution",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:precipitation_tank:thorium:precipitation",
+      "machine": "precipitation_tank",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "thorium_pregnant_leach_solution",
+          "amount": 8000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:precipitation_tank:uranium:precipitation",
+      "machine": "precipitation_tank",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "uranium_pregnant_leach_solution",
+          "amount": 8000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:precipitation_tank:vanadium:precipitation",
+      "machine": "precipitation_tank",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "vanadium_pregnant_leach_solution",
+          "amount": 6000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    }
+  ]
+}
