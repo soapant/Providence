@@ -73,7 +73,7 @@ def main():
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
-        ymult = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)] * 4.0
+        ymult = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)] * 1.0
         recipes.append({
             "id": f"gen:purifier:{color}:pure",
             "machine": "purifier",
