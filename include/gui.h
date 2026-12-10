@@ -127,6 +127,9 @@ GuiLayout Gui_MakeLayout(int screenW, int screenH);
 int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
                           const struct MachineDef *m, ItemStack *previewSlots,
                           bool bound);
+int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
+                               const struct MachineDef *m,
+                               ItemStack *previewSlots, bool bound);
 void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y, int z);
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
                         int tank, uint32_t capacity);

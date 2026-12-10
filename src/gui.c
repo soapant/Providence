@@ -398,6 +398,122 @@ int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
   return n;
 }
 
+static bool GuiMachineKindIsEu(const struct MachineDef *m) {
+  return m != NULL && (m->kind == MACHINE_KIND_EU_CONSUMER ||
+                       m->kind == MACHINE_KIND_EU_PRODUCER);
+}
+
+static void GuiDrawMachineEnergyBar(GuiScreen *screen,
+                                    const struct MachineDef *m) {
+  if (m == NULL || !screen->bound || m->energyStorageCount <= 0)
+    return;
+  uint64_t amount = 0, capacity = 0;
+  if (!World_BlockStateGetEnergy(screen->boundWorld, screen->boundX,
+                                screen->boundY, screen->boundZ, 0, &amount,
+                                &capacity) ||
+      capacity == 0)
+    return;
+  int w = screen->panelW - 2 * GUI_SLOT_PAD;
+  int h = 16;
+  int x = screen->panelX + GUI_SLOT_PAD;
+  int y = screen->panelY + screen->panelH - h - GUI_SLOT_PAD;
+  DrawRectangle(x, y, w, h, (Color){20, 20, 20, 220});
+  int fill = (int)(((double)amount / (double)capacity) * (double)w);
+  if (fill > w)
+    fill = w;
+  DrawRectangle(x, y, fill, h, (Color){80, 180, 80, 230});
+  DrawRectangleLines(x, y, w, h, (Color){140, 140, 140, 200});
+  char buf[64];
+  snprintf(buf, sizeof(buf), "%llu / %llu EU", (unsigned long long)amount,
+           (unsigned long long)capacity);
+  DrawTextEx(Ui_Font(), buf, (Vector2){(float)x + 4, (float)y + 1},
+             Ui_Scale(18), 0, WHITE);
+}
+
+static void GuiDrawRecipeArrow(GuiScreen *screen) {
+  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
+  int contentY = screen->panelY + GUI_SLOT_PAD + 20;
+  int mainY = contentY + 3 * step + 32;
+  float cx = (float)screen->panelX + (float)screen->panelW * 0.5f;
+  float cy = (float)(contentY + mainY) * 0.5f;
+  Vector2 mouse = GetMousePosition();
+  Rectangle arrowRect = {cx - 52.0f, cy - 30.0f, 108.0f, 60.0f};
+  bool hot = CheckCollisionPointRec(mouse, arrowRect);
+  Color col = hot ? YELLOW : (Color){39, 40, 59, 255};
+
+  float headSide = 46.0f;
+  float headHalf = headSide * 0.5f;
+  float headHeight = headSide * 0.8660254f;
+  float tipX = cx + 50.0f;
+  float baseX = tipX - headHeight;
+  float shaftStart = cx - 46.0f;
+  float shaftThickness = 8.0f;
+
+  DrawRectangle((int)shaftStart, (int)(cy - shaftThickness * 0.5f),
+                (int)(baseX - shaftStart + 2.0f), (int)shaftThickness, col);
+  DrawTriangle((Vector2){baseX, cy - headHalf},
+               (Vector2){baseX, cy + headHalf}, (Vector2){tipX, cy}, col);
+
+  if (hot) {
+    const char *text = "Show Recipes";
+    float tsize = Ui_Scale(18);
+    int tw = (int)Ui_MeasureTextMarkup(text, tsize);
+    Rectangle tip = {mouse.x + 12.0f, mouse.y - 24.0f, (float)tw + 8.0f, 24.0f};
+    Ui_DrawPanelTex(uiTooltipTex, tip, WHITE);
+    Ui_DrawTextMarkup(text, (Vector2){tip.x + 4.0f, tip.y + 3.0f}, tsize,
+                      WHITE);
+  }
+}
+
+static bool GuiMachineHasItemInput(const struct MachineDef *m) {
+  if (m == NULL)
+    return false;
+  for (int i = 0; i < m->slotCount; i++) {
+    if (m->hasProvidenceSlot && i == m->slotCount - 1)
+      continue;
+    if (m->slots[i].role != MACHINE_SLOT_OUTPUT)
+      return true;
+  }
+  return false;
+}
+
+static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
+  const struct MachineDef *m = (const struct MachineDef *)user;
+  if (GuiMachineKindIsEu(m))
+    GuiDrawMachineEnergyBar(screen, m);
+  if (GuiMachineHasItemInput(m))
+    GuiDrawRecipeArrow(screen);
+}
+
+int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
+                               const struct MachineDef *m,
+                               ItemStack *previewSlots, bool bound) {
+  if (screen == NULL || l == NULL || m == NULL)
+    return 0;
+  int step = l->slotSize + l->pad;
+  int x0 = l->contentX + 250;
+  int y0 = l->contentY;
+  int rows[3] = {0, 0, 0};
+  int added = 0;
+  for (int i = 0; i < m->slotCount; i++) {
+    if (m->hasProvidenceSlot && i == m->slotCount - 1)
+      continue;
+    int col = 1;
+    if (m->slots[i].role == MACHINE_SLOT_INPUT)
+      col = 0;
+    else if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
+      col = 2;
+    Rectangle r = {(float)(x0 + col * step), (float)(y0 + rows[col] * step),
+                   (float)l->slotSize, (float)l->slotSize};
+    if (Gui_AddMachineSlot(screen, r, m, i, previewSlots, bound) >= 0)
+      added++;
+    rows[col]++;
+  }
+  if (m->fluidTankCount > 0)
+    added += Gui_AddMachineFluidStorages(screen, l, m);
+  return added;
+}
+
 int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
                           const struct MachineDef *m, ItemStack *previewSlots,
                           bool bound) {
@@ -420,9 +536,17 @@ bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int 
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m->name);
   GuiScreen_BindWorld(&game->gui, w, x, y, z);
   game->gui.showItemList = true;
-  if (m->buildGuiSlots) m->buildGuiSlots(&game->gui, &l, game, m, NULL, true);
+  if (m->buildGuiSlots) {
+    m->buildGuiSlots(&game->gui, &l, game, m, NULL, true);
+  } else {
+    Gui_AddMachineDefaultSlots(&game->gui, &l, m, NULL, true);
+    if (m->buildGuiExtras)
+      m->buildGuiExtras(&game->gui, &l, game, m, NULL, true);
+  }
   Gui_AddProvidenceSlot(&game->gui, &l, m, NULL, true);
   Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
+  game->gui.ctx = (void *)m;
+  game->gui.onDraw = GuiDrawMachineOverlay;
   game->guiOpen = true; game->invOpen = true; game->guiBlockX = x; game->guiBlockY = y; game->guiBlockZ = z;
   return true;
 }

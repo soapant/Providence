@@ -16,14 +16,6 @@ static void ElectricFurnaceTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 20);
 }
 
-static void ElectricFurnaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
-  (void)game;
-  int fx = l->contentX + 250;
-  int fy = l->contentY;
-  Gui_AddMachineSlot(scr, (Rectangle){(float)fx, (float)(fy + l->slotSize + l->pad), (float)l->slotSize, (float)l->slotSize}, m, EF_IN_SLOT, previewSlots, bound);
-  Gui_AddMachineSlot(scr, (Rectangle){(float)(fx + l->slotSize + l->pad + 20), (float)(fy + l->slotSize + l->pad + 30), (float)l->slotSize, (float)l->slotSize}, m, EF_OUT_SLOT, previewSlots, bound);
-}
-
 static bool ElectricFurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
   return Gui_OpenMachine(game, w, x, y, z, Machine_Find("electric_furnace"));
 }
@@ -38,7 +30,7 @@ REGISTER_MACHINE(electric_furnace, "Electric Furnace",
                   ),
                   .energyStorageCount = 1,
                   .energyStorages = {{.input = true}},
-                  .buildGuiSlots = ElectricFurnaceBuildGuiSlots, .tickFn = ElectricFurnaceTick),
+                  .tickFn = ElectricFurnaceTick),
                  (.name = "Electric Furnace",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
                                        "assets/block/furnace_side.png",

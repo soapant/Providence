@@ -45,13 +45,6 @@ static void BurnerGenTick(MachineContext *ctx) {
   }
 }
 
-static void BurnerBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
-  (void)game;
-  int fx = l->contentX + 250;
-  int fy = l->contentY;
-  Gui_AddMachineSlot(scr, (Rectangle){(float)fx, (float)(fy + 2 * (l->slotSize + l->pad)), (float)l->slotSize, (float)l->slotSize}, m, BURN_FUEL_SLOT, previewSlots, bound);
-}
-
 static bool BurnerInteract(struct World *w, int x, int y, int z, struct GameState *game) {
   return Gui_OpenMachine(game, w, x, y, z, Machine_Find("burner_generator"));
 }
@@ -65,7 +58,7 @@ REGISTER_MACHINE(burner_generator, "Burner Generator",
                   ),
                   .energyStorageCount = 1,
                   .energyStorages = {{.output = true}},
-                  .buildGuiSlots = BurnerBuildGuiSlots, .tickFn = BurnerGenTick),
+                  .tickFn = BurnerGenTick),
                  (.name = "Burner Generator",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
                                        "assets/block/furnace_side.png",

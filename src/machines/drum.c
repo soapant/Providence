@@ -5,11 +5,6 @@
 
 #define DRUM_CAPACITY 8000u
 
-static void DrumBuildGuiSlots(GuiScreen *scr, GuiLayout *l, struct GameState *game, const MachineDef *m, ItemStack *previewSlots, bool bound) {
-  (void)game; (void)previewSlots; (void)m; (void)bound;
-  Gui_AddMachineFluidStorages(scr, l, m);
-}
-
 static bool DrumInteract(struct World *w, int x, int y, int z, struct GameState *game) {
   const MachineDef *m = Machine_Find("drum");
   return Gui_OpenMachine(game, w, x, y, z, m);
@@ -18,8 +13,7 @@ static bool DrumInteract(struct World *w, int x, int y, int z, struct GameState 
 REGISTER_MACHINE(
     drum, "Drum",
     (.id = "drum", .name = "Drum", .fluidTankCount = 1,
-     .fluidTanks = {{.capacity=DRUM_CAPACITY,.input=true,.output=true}},
-     .buildGuiSlots = DrumBuildGuiSlots),
+     .fluidTanks = {{.capacity=DRUM_CAPACITY,.input=true,.output=true}}),
     (.name = "Drum",
      .tex = BLOCK_TEX_TB("assets/block/storage/drums/drum/top.png",
                          "assets/block/storage/drums/drum/side.png"),

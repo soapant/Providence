@@ -140,6 +140,7 @@ typedef struct MachineDef {
   MachineKind kind;
   uint8_t voltageTier;
   MachineBuildGuiSlotsFn buildGuiSlots;
+  MachineBuildGuiSlotsFn buildGuiExtras;
   MachineTickFn tickFn;
   const MultiblockSet *multiblock;
   const char *recipeId;

@@ -357,7 +357,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
   bool built=false;
-  if (m && m->buildGuiSlots) {
+  if (m) {
     int sc = m->slotCount;
     for (int si=0, ii=0; si<sc && ii<r->inputCount; si++) {
       if (m->slots[si].role == MACHINE_SLOT_OUTPUT) continue;
@@ -388,7 +388,13 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         }
       }
     }
-    m->buildGuiSlots(&preview, &l, game, m, slots, false);
+    if (m->buildGuiSlots) {
+      m->buildGuiSlots(&preview, &l, game, m, slots, false);
+    } else {
+      Gui_AddMachineDefaultSlots(&preview, &l, m, slots, false);
+      if (m->buildGuiExtras)
+        m->buildGuiExtras(&preview, &l, game, m, slots, false);
+    }
     Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
     built=true;
