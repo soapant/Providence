@@ -607,6 +607,135 @@
         "euPerTick": 32,
         "minTier": "EV"
       }
+    },
+    {
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quicklime Dust",
+          "count": 1
+        },
+        {
+          "fluid": "carbon_dioxide",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "mixer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Quicklime Dust",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "alkali_solution",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "machine": "mixer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        },
+        {
+          "fluid": "alkali_solution",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "flotation_water",
+          "amount": 1100
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        },
+        {
+          "item": "Salt Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "brine",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 1000
+        },
+        {
+          "fluid": "hydrogen",
+          "amount": 3000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "hydrogen_sulfide",
+          "amount": 1000
+        },
+        {
+          "fluid": "water",
+          "amount": 2000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     }
   ]
 }
