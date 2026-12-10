@@ -90,6 +90,7 @@ typedef struct MachineSlot {
   uint8_t sides;
 } MachineSlot;
 
+#define MACHINE_FULL_TIME_KEY "__fullTime"
 #define MACHINE_SLOTS(...) ((MachineSlot[]){__VA_ARGS__})
 
 typedef struct MachineFluidTankDef {

@@ -402,6 +402,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     if (fullTime == 0)
       fullTime = 1;
     fullTime = Machine_ProvidenceTime(ctx, fullTime);
+    BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int32_t)fullTime);
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime)
       return Machine_FinishRecipe(ctx, r, inputSlots, inN, outputSlots, outN,
@@ -420,6 +421,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
     uint32_t fullTime =
         Machine_ProvidenceTime(ctx, VoltageTier_OcMinTicks(baseTime, steps));
+    BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int32_t)fullTime);
     if (euPerTick64 == 0)
       euPerTick64 = r->euPerTick;
     {

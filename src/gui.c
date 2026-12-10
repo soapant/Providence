@@ -464,6 +464,31 @@ void Gui_DrawRecipeArrow(GuiScreen *screen, void *user) {
   DrawTriangle((Vector2){baseX, cy - headHalf},
                (Vector2){baseX, cy + headHalf}, (Vector2){tipX, cy}, col);
 
+  float ratio = 0.0f;
+  if (screen->bound) {
+    BlockState *st = World_GetBlockState(screen->boundWorld, screen->boundX,
+                                         screen->boundY, screen->boundZ);
+    if (st != NULL && st->progress > 0) {
+      int fullTime = BlockState_GetInt(st, MACHINE_FULL_TIME_KEY, 0);
+      if (fullTime > 0) {
+        ratio = (float)st->progress / (float)fullTime;
+        if (ratio > 1.0f)
+          ratio = 1.0f;
+      }
+    }
+  }
+  if (ratio > 0.0f) {
+    float fillWidth = (tipX - shaftStart) * ratio;
+    Color fill = (Color){100, 160, 255, 255};
+    BeginScissorMode((int)shaftStart, (int)(cy - headHalf), (int)fillWidth,
+                     (int)(headHalf * 2.0f));
+    DrawRectangle((int)shaftStart, (int)(cy - shaftThickness * 0.5f),
+                  (int)(baseX - shaftStart + 2.0f), (int)shaftThickness, fill);
+    DrawTriangle((Vector2){baseX, cy - headHalf},
+                 (Vector2){baseX, cy + headHalf}, (Vector2){tipX, cy}, fill);
+    EndScissorMode();
+  }
+
   if (hot) {
     const char *text = "Show Recipes";
     float tsize = Ui_Scale(18);
