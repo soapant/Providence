@@ -154,11 +154,11 @@ pregnant_leach_solution,#a3c4a8,129.09,16.84,76.86,Pregnant Leach Solution,H2SO4
 spent_caustic,#a8b0ab,142.50,4.55,69.02,Spent Caustic,NaOH (aq spent)
 spent_brine,#9aa8ae,198.00,11.49,68.24,Spent Brine,NaCl (aq spent)
 slurry,#9a8f80,34.62,16.88,60.39,Slurry,H2O + Solids
-aluminum_pregnant_leach_solution,#afd3ed,,,,Pregnant Leach Solution,Metal-bearing solution
-beryllium_pregnant_leach_solution,#9fd6c2,,,,Pregnant Leach Solution,Metal-bearing solution
-lithium_pregnant_leach_solution,#e6c5cd,,,,Pregnant Leach Solution,Metal-bearing solution
-niobium_pregnant_leach_solution,#8c84b2,,,,Pregnant Leach Solution,Metal-bearing solution
-tantalum_pregnant_leach_solution,#8f9db8,,,,Pregnant Leach Solution,Metal-bearing solution
-thorium_pregnant_leach_solution,#9fc78b,,,,Pregnant Leach Solution,Metal-bearing solution
-uranium_pregnant_leach_solution,#63c774,,,,Pregnant Leach Solution,Metal-bearing solution
-vanadium_pregnant_leach_solution,#84b8a6,,,,Pregnant Leach Solution,Metal-bearing solution
+aluminum_pregnant_leach_solution,#afd3ed,,,,Aluminum Pregnant Leach Solution,Metal-bearing solution
+beryllium_pregnant_leach_solution,#9fd6c2,,,,Beryllium Pregnant Leach Solution,Metal-bearing solution
+lithium_pregnant_leach_solution,#e6c5cd,,,,Lithium Pregnant Leach Solution,Metal-bearing solution
+niobium_pregnant_leach_solution,#8c84b2,,,,Niobium Pregnant Leach Solution,Metal-bearing solution
+tantalum_pregnant_leach_solution,#8f9db8,,,,Tantalum Pregnant Leach Solution,Metal-bearing solution
+thorium_pregnant_leach_solution,#9fc78b,,,,Thorium Pregnant Leach Solution,Metal-bearing solution
+uranium_pregnant_leach_solution,#63c774,,,,Uranium Pregnant Leach Solution,Metal-bearing solution
+vanadium_pregnant_leach_solution,#84b8a6,,,,Vanadium Pregnant Leach Solution,Metal-bearing solution
