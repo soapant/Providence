@@ -375,8 +375,7 @@ int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
   if (screen == NULL || l == NULL || m == NULL || !Machine_HasProvidenceSlot(m) ||
       m->slotCount <= 0)
     return -1;
-  Rectangle r = {(float)(l->panelX + l->panelW - l->pad - l->slotSize - 70),
-                 (float)(l->mainY - l->slotSize - l->pad - 30),
+  Rectangle r = {(float)(l->contentX + 12), (float)l->contentY,
                  (float)l->slotSize, (float)l->slotSize};
   return Gui_AddMachineSlot(screen, r, m, m->slotCount - 1, previewSlots,
                             bound);

@@ -11,7 +11,7 @@
 #define MACERATOR_TANK_IN 0
 #define MACERATOR_TANK_OUT 1
 #define MACERATOR_RECIPE_ID "macerator"
-#define MACERATOR_TANK_CAPACITY 8000u
+#define MACERATOR_TANK_CAPACITY 4000u
 
 static void MaceratorTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 20);
