@@ -35,6 +35,23 @@
       ]
     },
     {
+      "id": "gen:furnace:aluminum:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Aluminum",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:aluminum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -850,6 +867,23 @@
       "inputs": [
         {
           "item": "Crushed Antimony",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:antimony:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Antimony",
           "count": 3
         }
       ],
@@ -1687,6 +1721,23 @@
       ]
     },
     {
+      "id": "gen:furnace:beryllium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Beryllium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:beryllium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2106,6 +2157,23 @@
       "inputs": [
         {
           "item": "Crushed Bismuth",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:bismuth:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Bismuth",
           "count": 3
         }
       ],
@@ -3537,6 +3605,23 @@
       ]
     },
     {
+      "id": "gen:furnace:carbon:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Carbon",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:carbon:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4363,6 +4448,23 @@
       ]
     },
     {
+      "id": "gen:furnace:chromium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Chromium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:chromium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4584,6 +4686,23 @@
       "inputs": [
         {
           "item": "Crushed Cobalt",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:cobalt:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Cobalt",
           "count": 3
         }
       ],
@@ -5212,6 +5331,23 @@
       "inputs": [
         {
           "item": "Crushed Copper",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:copper:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Copper",
           "count": 3
         }
       ],
@@ -7831,6 +7967,23 @@
       ]
     },
     {
+      "id": "gen:furnace:gold:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Gold",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:gold:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -8855,6 +9008,23 @@
       ]
     },
     {
+      "id": "gen:furnace:iridium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Iridium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:iridium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9681,6 +9851,23 @@
       ]
     },
     {
+      "id": "gen:furnace:lead:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Lead",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:lead:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9902,6 +10089,23 @@
       "inputs": [
         {
           "item": "Crushed Lithium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:lithium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Lithium",
           "count": 3
         }
       ],
@@ -11531,6 +11735,23 @@
       ]
     },
     {
+      "id": "gen:furnace:molybdenum:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Molybdenum",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:molybdenum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12753,6 +12974,23 @@
       ]
     },
     {
+      "id": "gen:furnace:nickel:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Nickel",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:nickel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13172,6 +13410,23 @@
       "inputs": [
         {
           "item": "Crushed Niobium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:niobium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Niobium",
           "count": 3
         }
       ],
@@ -13811,6 +14066,23 @@
       ]
     },
     {
+      "id": "gen:furnace:osmium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Osmium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:osmium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -14032,6 +14304,23 @@
       "inputs": [
         {
           "item": "Crushed Palladium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:palladium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Palladium",
           "count": 3
         }
       ],
@@ -14858,6 +15147,23 @@
       "inputs": [
         {
           "item": "Crushed Platinum",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:platinum:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Platinum",
           "count": 3
         }
       ],
@@ -17675,6 +17981,23 @@
       ]
     },
     {
+      "id": "gen:furnace:silver:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Silver",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:silver:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -19293,6 +19616,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tantalum:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Tantalum",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tantalum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -20119,6 +20459,23 @@
       ]
     },
     {
+      "id": "gen:furnace:thorium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Thorium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:thorium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -20351,6 +20708,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tin:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Tin",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tin:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -20572,6 +20946,23 @@
       "inputs": [
         {
           "item": "Crushed Titanium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:titanium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Titanium",
           "count": 3
         }
       ],
@@ -21013,6 +21404,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tungsten:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Tungsten",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tungsten:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -21443,6 +21851,23 @@
       ]
     },
     {
+      "id": "gen:furnace:uranium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Uranium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:uranium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -21664,6 +22089,23 @@
       "inputs": [
         {
           "item": "Crushed Vanadium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:vanadium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Vanadium",
           "count": 3
         }
       ],
@@ -22699,6 +23141,23 @@
       ]
     },
     {
+      "id": "gen:furnace:zinc:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Zinc",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:zinc:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -22920,6 +23379,23 @@
       "inputs": [
         {
           "item": "Crushed Zirconium",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:zirconium:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Zirconium",
           "count": 3
         }
       ],
@@ -23163,6 +23639,23 @@
       ]
     },
     {
+      "id": "gen:furnace:iron:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Iron",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -23384,6 +23877,23 @@
       "inputs": [
         {
           "item": "Crushed Coal",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:coal:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Coal",
           "count": 3
         }
       ],
@@ -26003,6 +26513,23 @@
       ]
     },
     {
+      "id": "gen:furnace:diamond:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Diamond",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:diamond:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -26235,6 +26762,23 @@
       ]
     },
     {
+      "id": "gen:furnace:lapis:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Lapis",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:lapis:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -26456,6 +27000,23 @@
       "inputs": [
         {
           "item": "Crushed Emerald",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:emerald:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Emerald",
           "count": 3
         }
       ],
@@ -26897,6 +27458,23 @@
       ]
     },
     {
+      "id": "gen:furnace:amethyst:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Amethyst",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:amethyst:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -27118,6 +27696,23 @@
       "inputs": [
         {
           "item": "Crushed Quartz",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:quartz:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Quartz",
           "count": 3
         }
       ],
@@ -27361,6 +27956,23 @@
       ]
     },
     {
+      "id": "gen:furnace:redstone:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Redstone",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:redstone:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -27582,6 +28194,23 @@
       "inputs": [
         {
           "item": "Crushed Manganese",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:manganese:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Manganese",
           "count": 3
         }
       ],
@@ -28606,6 +29235,23 @@
       "inputs": [
         {
           "item": "Crushed Mercury",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:mercury:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Mercury",
           "count": 3
         }
       ],
