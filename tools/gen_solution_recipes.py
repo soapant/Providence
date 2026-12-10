@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import cache_is_fresh, project_root, write_cache, write_json
 from gen_ores_json import form_display
-from material_csv import get, load_rows, optional
+from material_csv import offset_tier, get, load_rows, optional
 
 TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
 
@@ -76,7 +76,8 @@ def main():
             continue
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
-        eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
+        stage_tier = offset_tier(tier_index, 2, list(tier_indices))
+        eu_per_tick = tier_eus.get(stage_tier, 2) * CONFIG["energy_mult"]
         ymult = stage_yield(tier_index, 1.5)
         recipes.append({
             "id": f"gen:purifier:{color}:pure",
@@ -87,7 +88,7 @@ def main():
             "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
                         {"fluid": "acid_tailings", "amount": 1000}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
-                       "minTier": tier_name},
+                       "minTier": stage_tier},
         })
         if optional(get(row, "concentration")) != "leach":
             continue
@@ -96,7 +97,8 @@ def main():
             continue
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
-        eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
+        stage_tier = offset_tier(tier_index, 2, list(tier_indices))
+        eu_per_tick = tier_eus.get(stage_tier, 2) * CONFIG["energy_mult"]
         recipes.append({
             "id": f"gen:{CONFIG['machine']}:{color}:precipitation",
             "machine": CONFIG["machine"],
@@ -109,7 +111,7 @@ def main():
                         {"fluid": "acid_tailings",
                          "amount": fluid_amount(tier_index)}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
-                       "minTier": tier_name},
+                       "minTier": stage_tier},
         })
         recipes.append({
             "id": f"gen:crystallizer:{color}:crystal",
@@ -121,7 +123,7 @@ def main():
                         {"fluid": "acid_tailings",
                          "amount": fluid_amount(tier_index)}],
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
-                       "minTier": tier_name},
+                       "minTier": stage_tier},
         })
 
     write_json(args.out, {"recipes": recipes})

@@ -40,3 +40,9 @@ def parse_weighted(value, sep=":"):
         else:
             out.append((part, 0.0))
     return out
+
+
+def offset_tier(tier_index, offset, tier_names):
+    if not tier_names:
+        return "LV"
+    return tier_names[min(max(tier_index, 0) + offset, len(tier_names) - 1)]

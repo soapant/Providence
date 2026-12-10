@@ -26,8 +26,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -56,8 +56,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -82,8 +82,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -112,8 +112,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 2,
-        "minTier": "ULV"
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {
@@ -142,8 +142,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -172,8 +172,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -198,8 +198,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -228,8 +228,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -258,8 +258,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -288,8 +288,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -318,8 +318,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -348,8 +348,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -378,8 +378,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
+        "euPerTick": 32768,
+        "minTier": "ZPM"
       }
     },
     {
@@ -408,8 +408,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 524288,
+        "minTier": "UHV"
       }
     },
     {
@@ -438,8 +438,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -468,8 +468,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -498,8 +498,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -524,8 +524,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -554,8 +554,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -584,8 +584,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -614,8 +614,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -644,8 +644,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -670,8 +670,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -700,8 +700,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 524288,
+        "minTier": "UHV"
       }
     },
     {
@@ -730,8 +730,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 524288,
+        "minTier": "UHV"
       }
     },
     {
@@ -760,8 +760,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 524288,
+        "minTier": "UHV"
       }
     },
     {
@@ -790,8 +790,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
+        "euPerTick": 32768,
+        "minTier": "ZPM"
       }
     },
     {
@@ -820,8 +820,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -850,8 +850,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -876,8 +876,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -906,8 +906,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 2097152,
+        "minTier": "UEV"
       }
     },
     {
@@ -936,8 +936,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 2097152,
+        "minTier": "UEV"
       }
     },
     {
@@ -962,8 +962,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 2097152,
+        "minTier": "UEV"
       }
     },
     {
@@ -992,8 +992,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1022,8 +1022,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -1052,8 +1052,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 524288,
+        "minTier": "UHV"
       }
     },
     {
@@ -1082,8 +1082,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 2097152,
+        "minTier": "UEV"
       }
     },
     {
@@ -1112,8 +1112,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 2097152,
+        "minTier": "UEV"
       }
     },
     {
@@ -1138,8 +1138,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 2097152,
+        "minTier": "UEV"
       }
     },
     {
@@ -1168,8 +1168,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -1198,8 +1198,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -1224,8 +1224,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -1254,8 +1254,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1284,8 +1284,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -1314,8 +1314,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -1344,8 +1344,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -1374,8 +1374,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -1404,8 +1404,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1434,8 +1434,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -1464,8 +1464,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -1494,8 +1494,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1524,8 +1524,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1554,8 +1554,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1584,8 +1584,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1614,8 +1614,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     }
   ]

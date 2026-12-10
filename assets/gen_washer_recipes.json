@@ -26,8 +26,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:filter_press:aluminum:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Aluminum Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -60,8 +82,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 2,
-        "minTier": "ULV"
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:filter_press:antimony:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Antimony Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
       }
     },
     {
@@ -90,8 +134,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:filter_press:beryllium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Beryllium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -124,8 +190,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:filter_press:bismuth:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bismuth Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {
@@ -150,8 +238,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:filter_press:carbon:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Carbon Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -184,8 +294,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:filter_press:chromium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -218,8 +350,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:filter_press:cobalt:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cobalt Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -252,8 +406,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:filter_press:copper:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Copper Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {
@@ -286,8 +462,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:filter_press:gold:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gold Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -320,8 +518,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:filter_press:iridium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iridium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -354,8 +574,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:filter_press:lead:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lead Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {
@@ -384,8 +626,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:filter_press:lithium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lithium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -418,8 +682,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:filter_press:molybdenum:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Molybdenum Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
       }
     },
     {
@@ -452,8 +738,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:filter_press:nickel:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nickel Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -482,8 +790,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:filter_press:niobium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Niobium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
       }
     },
     {
@@ -516,8 +846,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:filter_press:osmium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Osmium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -550,8 +902,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:filter_press:palladium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Palladium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -584,8 +958,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:filter_press:platinum:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Platinum Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -618,8 +1014,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
+      "id": "gen:filter_press:silver:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silver Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
       }
     },
     {
@@ -648,8 +1066,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:filter_press:tantalum:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tantalum Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
       }
     },
     {
@@ -678,8 +1118,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 524288,
+        "minTier": "UHV"
+      }
+    },
+    {
+      "id": "gen:filter_press:thorium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thorium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 524288,
+        "minTier": "UHV"
       }
     },
     {
@@ -712,8 +1174,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:filter_press:tin:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tin Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -746,8 +1230,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:filter_press:titanium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Titanium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -780,8 +1286,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:filter_press:tungsten:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tungsten Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
       }
     },
     {
@@ -810,8 +1338,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 524288,
+        "minTier": "UHV"
+      }
+    },
+    {
+      "id": "gen:filter_press:uranium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Uranium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 524288,
+        "minTier": "UHV"
       }
     },
     {
@@ -840,8 +1390,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:filter_press:vanadium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Vanadium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
       }
     },
     {
@@ -874,8 +1446,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:filter_press:zinc:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zinc Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -908,8 +1502,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:filter_press:zirconium:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zirconium Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
       }
     },
     {
@@ -942,8 +1558,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:filter_press:iron:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iron Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {
@@ -976,8 +1614,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:filter_press:coal:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Coal Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {
@@ -1010,8 +1670,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:filter_press:diamond:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Diamond Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -1036,8 +1718,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:filter_press:lapis:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lapis Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -1062,8 +1766,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:filter_press:emerald:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Emerald Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1088,8 +1814,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:filter_press:amethyst:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Amethyst Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1114,8 +1862,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:filter_press:quartz:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Quartz Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -1148,8 +1918,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:filter_press:redstone:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Redstone Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -1182,8 +1974,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:filter_press:manganese:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -1216,8 +2030,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:filter_press:mercury:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -1250,8 +2086,30 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:filter_press:rock_salt:sludge",
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Sludge",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "slurry",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     }
   ]

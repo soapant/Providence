@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import cache_is_fresh, project_root, write_cache, write_json
 from gen_ores_json import color_display, form_display
-from material_csv import get, load_rows, optional, parse_weighted
+from material_csv import offset_tier, get, load_rows, optional, parse_weighted
 
 TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
 
@@ -92,7 +92,8 @@ def main():
             continue
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
-        eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
+        stage_tier = offset_tier(tier_index, 0, list(tier_indices))
+        eu_per_tick = tier_eus.get(stage_tier, 2) * CONFIG["energy_mult"]
         ymult = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)]
         fluid = optional(get(row, "crush_fluid"))
         fluid_out = optional(get(row, "crush_output_fluid"))
@@ -121,7 +122,7 @@ def main():
                 "inputs": inputs,
                 "outputs": outputs,
                 "energy": {"type": "eu", "euPerTick": eu_per_tick,
-                           "minTier": tier_name},
+                           "minTier": stage_tier},
             })
 
     write_json(args.out, {"recipes": recipes})
