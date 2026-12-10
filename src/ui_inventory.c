@@ -379,7 +379,10 @@ static void RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
 
 static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   if (m == NULL) return;
-  snprintf(game->recipeMachine, sizeof(game->recipeMachine), "%s", m->id);
+  const char *mid = (m->recipeId != NULL && m->recipeId[0] != '\0')
+                        ? m->recipeId
+                        : m->id;
+  snprintf(game->recipeMachine, sizeof(game->recipeMachine), "%s", mid);
   game->recipeFluid = FLUID_NONE;
   game->recipeItem = ITEM_NONE;
   game->recipeMode = 0;
@@ -646,6 +649,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0)
     preview.onDraw = Gui_DrawRecipeArrow;
   GuiScreen_Draw(&preview, NULL);
+  Gui_DrawMachineMode(&preview, (int)r->mode);
   GuiScreen_Free(&preview);
   DrawTextEx(Ui_Font(),"R: recipe  U: uses  ESC: close",(Vector2){12,(float)(h-28)},Ui_Scale(14),0,GRAY);
   free(indices);
