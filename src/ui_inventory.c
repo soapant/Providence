@@ -634,14 +634,6 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         ItemStack mst = {mi, 1};
         DrawStackIcon(&mst, mrect.x + 4, mrect.y + 4, 40);
       }
-      if (CheckCollisionPointRec(GetMousePosition(), mrect)) {
-        float tsize = Ui_Scale(18);
-        int nameW = (int)MeasureTextEx(Ui_Font(), mn, tsize, 0).x;
-        DrawRectangle((int)mrect.x, (int)(mrect.y - 22), nameW + 8, 20,
-                      (Color){20, 20, 20, 220});
-        DrawTextEx(Ui_Font(), mn, (Vector2){mrect.x + 4, mrect.y - 21}, tsize,
-                   0, WHITE);
-      }
       if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
           CheckCollisionPointRec(GetMousePosition(), mrect))
         game->recipeIndex = i;
@@ -654,7 +646,6 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0)
     preview.onDraw = Gui_DrawRecipeArrow;
   GuiScreen_Draw(&preview, NULL);
-  Gui_DrawMachineMode(&preview, (int)r->mode);
   GuiScreen_Free(&preview);
   DrawTextEx(Ui_Font(),"R: recipe  U: uses  ESC: close",(Vector2){12,(float)(h-28)},Ui_Scale(14),0,GRAY);
   free(indices);
