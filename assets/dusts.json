@@ -103,6 +103,494 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Galena Dust",
+      "displayName": "Galena Dust",
+      "icon": "assets/item/dusts/galena_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Sphalerite Dust",
+      "displayName": "Sphalerite Dust",
+      "icon": "assets/item/dusts/sphalerite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Chalcopyrite Dust",
+      "displayName": "Chalcopyrite Dust",
+      "icon": "assets/item/dusts/chalcopyrite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Cassiterite Dust",
+      "displayName": "Cassiterite Dust",
+      "icon": "assets/item/dusts/cassiterite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Chromite Dust",
+      "displayName": "Chromite Dust",
+      "icon": "assets/item/dusts/chromite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Magnetite Dust",
+      "displayName": "Magnetite Dust",
+      "icon": "assets/item/dusts/magnetite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Hematite Dust",
+      "displayName": "Hematite Dust",
+      "icon": "assets/item/dusts/hematite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Limonite Dust",
+      "displayName": "Limonite Dust",
+      "icon": "assets/item/dusts/limonite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Bauxite Dust",
+      "displayName": "Bauxite Dust",
+      "icon": "assets/item/dusts/bauxite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Scheelite Dust",
+      "displayName": "Scheelite Dust",
+      "icon": "assets/item/dusts/scheelite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Wolframite Dust",
+      "displayName": "Wolframite Dust",
+      "icon": "assets/item/dusts/wolframite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Molybdenite Dust",
+      "displayName": "Molybdenite Dust",
+      "icon": "assets/item/dusts/molybdenite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Cinnabar Dust",
+      "displayName": "Cinnabar Dust",
+      "icon": "assets/item/dusts/cinnabar_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Stibnite Dust",
+      "displayName": "Stibnite Dust",
+      "icon": "assets/item/dusts/stibnite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Bornite Dust",
+      "displayName": "Bornite Dust",
+      "icon": "assets/item/dusts/bornite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Pentlandite Dust",
+      "displayName": "Pentlandite Dust",
+      "icon": "assets/item/dusts/pentlandite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Garnierite Dust",
+      "displayName": "Garnierite Dust",
+      "icon": "assets/item/dusts/garnierite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Pyrolusite Dust",
+      "displayName": "Pyrolusite Dust",
+      "icon": "assets/item/dusts/pyrolusite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Rhodochrosite Dust",
+      "displayName": "Rhodochrosite Dust",
+      "icon": "assets/item/dusts/rhodochrosite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Ilmenite Dust",
+      "displayName": "Ilmenite Dust",
+      "icon": "assets/item/dusts/ilmenite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Rutile Dust",
+      "displayName": "Rutile Dust",
+      "icon": "assets/item/dusts/rutile_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Zircon Dust",
+      "displayName": "Zircon Dust",
+      "icon": "assets/item/dusts/zircon_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Monazite Dust",
+      "displayName": "Monazite Dust",
+      "icon": "assets/item/dusts/monazite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Bastnasite Dust",
+      "displayName": "Bastnasite Dust",
+      "icon": "assets/item/dusts/bastnasite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Spodumene Dust",
+      "displayName": "Spodumene Dust",
+      "icon": "assets/item/dusts/spodumene_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Lepidolite Dust",
+      "displayName": "Lepidolite Dust",
+      "icon": "assets/item/dusts/lepidolite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Columbite Dust",
+      "displayName": "Columbite Dust",
+      "icon": "assets/item/dusts/columbite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Tantalite Dust",
+      "displayName": "Tantalite Dust",
+      "icon": "assets/item/dusts/tantalite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Pitchblende Dust",
+      "displayName": "Pitchblende Dust",
+      "icon": "assets/item/dusts/pitchblende_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Carnotite Dust",
+      "displayName": "Carnotite Dust",
+      "icon": "assets/item/dusts/carnotite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Apatite Dust",
+      "displayName": "Apatite Dust",
+      "icon": "assets/item/dusts/apatite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Fluorite Dust",
+      "displayName": "Fluorite Dust",
+      "icon": "assets/item/dusts/fluorite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Barite Dust",
+      "displayName": "Barite Dust",
+      "icon": "assets/item/dusts/barite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Gypsum Dust",
+      "displayName": "Gypsum Dust",
+      "icon": "assets/item/dusts/gypsum_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Halite Dust",
+      "displayName": "Halite Dust",
+      "icon": "assets/item/dusts/halite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Sylvite Dust",
+      "displayName": "Sylvite Dust",
+      "icon": "assets/item/dusts/sylvite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Borax Dust",
+      "displayName": "Borax Dust",
+      "icon": "assets/item/dusts/borax_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Dolomite Dust",
+      "displayName": "Dolomite Dust",
+      "icon": "assets/item/dusts/dolomite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Feldspar Dust",
+      "displayName": "Feldspar Dust",
+      "icon": "assets/item/dusts/feldspar_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Mica Dust",
+      "displayName": "Mica Dust",
+      "icon": "assets/item/dusts/mica_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Talc Dust",
+      "displayName": "Talc Dust",
+      "icon": "assets/item/dusts/talc_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Bentonite Dust",
+      "displayName": "Bentonite Dust",
+      "icon": "assets/item/dusts/bentonite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Diatomaceous Earth Dust",
+      "displayName": "Diatomaceous Earth Dust",
+      "icon": "assets/item/dusts/diatomaceous_earth_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Perlite Dust",
+      "displayName": "Perlite Dust",
+      "icon": "assets/item/dusts/perlite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Pumice Dust",
+      "displayName": "Pumice Dust",
+      "icon": "assets/item/dusts/pumice_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Fly Ash Dust",
+      "displayName": "Fly Ash Dust",
+      "icon": "assets/item/dusts/fly_ash_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Slag Dust",
+      "displayName": "Slag Dust",
+      "icon": "assets/item/dusts/slag_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Clinker Dust",
+      "displayName": "Clinker Dust",
+      "icon": "assets/item/dusts/clinker_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Portland Cement Dust",
+      "displayName": "Portland Cement Dust",
+      "icon": "assets/item/dusts/portland_cement_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Quicklime Dust",
+      "displayName": "Quicklime Dust",
+      "icon": "assets/item/dusts/quicklime_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Hydrated Lime Dust",
+      "displayName": "Hydrated Lime Dust",
+      "icon": "assets/item/dusts/hydrated_lime_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Soda Ash Dust",
+      "displayName": "Soda Ash Dust",
+      "icon": "assets/item/dusts/soda_ash_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Activated Carbon Dust",
+      "displayName": "Activated Carbon Dust",
+      "icon": "assets/item/dusts/activated_carbon_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Soot Dust",
+      "displayName": "Soot Dust",
+      "icon": "assets/item/dusts/soot_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Charcoal Dust",
+      "displayName": "Charcoal Dust",
+      "icon": "assets/item/dusts/charcoal_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Sawdust Dust",
+      "displayName": "Sawdust Dust",
+      "icon": "assets/item/dusts/sawdust_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Cornstarch Dust",
+      "displayName": "Cornstarch Dust",
+      "icon": "assets/item/dusts/cornstarch_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Wheat Flour Dust",
+      "displayName": "Wheat Flour Dust",
+      "icon": "assets/item/dusts/wheat_flour_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Sugar Dust",
+      "displayName": "Sugar Dust",
+      "icon": "assets/item/dusts/sugar_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Salt Dust",
+      "displayName": "Salt Dust",
+      "icon": "assets/item/dusts/salt_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Chalk Dust",
+      "displayName": "Chalk Dust",
+      "icon": "assets/item/dusts/chalk_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }

@@ -15190,12 +15190,76 @@
     "hex": "#92a8b2",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/activated_carbon_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#2b2c2e",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/apatite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#c4d6c7",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/barite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#d9d5cc",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/basalt_dust.png": {
     "base_sig": [
       1796895748,
       326
     ],
     "hex": "#3f4247",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/bastnasite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#c79779",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/bauxite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b87d56",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/bentonite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#bfb39b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/borax_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e8e5dc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/bornite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9e6b8e",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/carbonatite_dust.png": {
@@ -15206,12 +15270,204 @@
     "hex": "#bfb8ab",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/carnotite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#d9c559",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/cassiterite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9c9492",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/chalcopyrite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#c7a763",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/chalk_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e6e3dc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/chalk_dust_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e6e3dc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/charcoal_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#453f3b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/charcoal_dust_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#453f3b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/chromite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#6b6e75",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/cinnabar_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b83a2d",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/clinker_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#524f4b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/columbite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#57595e",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/cornstarch_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#f2efe6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/diatomaceous_earth_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e6e2d5",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/dolomite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#cfc9bc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/feldspar_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#d4c4b8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/fluorite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9ec4c9",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/fly_ash_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#6e6d6b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/galena_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#878c9c",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/garnierite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#7aa885",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/granite_dust.png": {
     "base_sig": [
       1796895748,
       326
     ],
     "hex": "#b09f98",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/gypsum_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e6e3da",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/halite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e3e5e6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/hematite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9e4c3b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/hydrated_lime_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e8e6e1",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/ilmenite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#595c63",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/iron_oxide_dust.png": {
@@ -15230,12 +15486,60 @@
     "hex": "#56635a",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/lepidolite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b89ec4",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/limestone_dust.png": {
     "base_sig": [
       1796895748,
       326
     ],
     "hex": "#d9d4c3",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/limonite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b38547",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/magnetite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#474a50",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/mica_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9e9a8e",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/molybdenite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#6f7680",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/monazite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#bfa278",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/pegmatite_dust.png": {
@@ -15246,12 +15550,116 @@
     "hex": "#d6c4b4",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/pentlandite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b8ab8b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/perlite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#d1ccc4",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/pitchblende_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#3b3e42",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/portland_cement_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b8b5ad",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/pumice_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#c4bfb8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/pyrolusite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#4a484d",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/quicklime_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#dedbd2",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/red_mud_dust.png": {
     "base_sig": [
       1796895748,
       326
     ],
     "hex": "#8a3f2b",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/rhodochrosite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#cf9ca8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/rutile_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9e4736",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/salt_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#ebebea",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/salt_dust_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#ebebea",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/sawdust_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#c9ab82",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/scheelite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#d6d2c4",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/schist_dust.png": {
@@ -15286,12 +15694,124 @@
     "hex": "#e3dccb",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/slag_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#5c5852",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/soda_ash_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#e3e1dc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/soot_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#242426",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/sphalerite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b5a993",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/spodumene_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#cfc7be",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/stibnite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#8a8d94",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/stone_dust.png": {
     "base_sig": [
       1796895748,
       326
     ],
     "hex": "#9b9a97",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/sugar_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#f5f4f0",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/sugar_dust_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#f5f4f0",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/sylvite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#d6c7c9",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/talc_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#c7d1ca",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/tantalite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#525459",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/wheat_flour_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#ede8dc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/wolframite_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#5e5b61",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/zircon_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#cbb39c",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/misc/aluminum_bolt.png": {
