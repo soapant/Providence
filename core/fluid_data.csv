@@ -1,163 +1,163 @@
-name,hex,hue_shift,saturation,brightness,displayName,tooltip
-1_2_dichloroethane,#bbc9b3,98.18,10.95,78.82,1 2 Dichloroethane,C2H4Cl2
-1_3_butadiene,#caac91,28.42,28.22,79.22,1 3 Butadiene,C4H6
-1_4_dioxane,#c2c0cf,248.00,7.25,81.18,1 4 Dioxane,C4H8O2
-1_butanol,#aac2c7,190.34,14.57,78.04,1 Butanol,C4H9OH
-1_pentanol,#c0c2bb,77.14,3.61,76.08,1 Pentanol,C5H11OH
-1_propanol,#b3c9c6,171.82,10.95,78.82,1 Propanol,C3H7OH
-acetaldehyde,#cfc9a4,51.63,20.77,81.18,Acetaldehyde,CH3CHO
-acetic_acid,#cbbe98,44.71,25.12,79.61,Acetic Acid,CH3COOH
-acetone,#b9bbcf,234.55,10.63,81.18,Acetone,C3H6O
-acetonitrile,#abc9cd,187.06,16.59,80.39,Acetonitrile,CH3CN
-acetylene,#d0b386,36.49,35.58,81.57,Acetylene,C2H2
-actinium,#c3c3c3,0.00,0.00,76.47,Actinium,Actinium (Ac)
-allyl_alcohol,#cdc4a4,46.83,20.00,80.39,Allyl Alcohol,C3H6O
-ammonia,#bcccd5,201.60,11.74,83.53,Ammonia,NH3
-aniline,#af9485,21.43,24.00,68.63,Aniline,C6H5NH2
-argon,#b9a7ce,267.69,18.93,80.78,Argon,Argon (Ar)
-arsenic,#a7a7a7,0.00,0.00,65.49,Arsenic,Arsenic (As)
-arsine,#b9bfb7,105.00,4.19,74.90,Arsine,AsH3
-benzene,#c5c0c9,273.33,4.48,78.82,Benzene,C6H6
-benzyl_alcohol,#c7b3a4,25.71,17.59,78.04,Benzyl Alcohol,C7H8O
-berkelium,#b1b1b1,0.00,0.00,69.41,Berkelium,Berkelium (Bk)
-boron_trifluoride,#c7cca9,68.57,17.16,80.00,Boron Trifluoride,BF3
-bromine,#b3918b,9.00,22.35,70.20,Bromine,Bromine (Br)
-bromoethane,#c0ac9c,26.67,18.75,75.29,Bromoethane,C2H5Br
-bromomethane,#b7a49c,17.78,14.75,71.76,Bromomethane,CH3Br
-butane,#c4a981,35.82,34.18,76.86,Butane,C4H10
-butyric_acid,#bbb394,47.69,20.86,73.33,Butyric Acid,C4H8O2
-cadmium,#a7a7a7,0.00,0.00,65.49,Cadmium,Cadmium (Cd)
-californium,#b1b1b1,0.00,0.00,69.41,Californium,Californium (Cf)
-carbon_dioxide,#c8d3d6,192.86,6.54,83.92,Carbon Dioxide,CO2
-carbon_disulfide,#cdbe89,46.76,33.17,80.39,Carbon Disulfide,CS2
-carbon_monoxide,#afb3b7,210.00,4.37,71.76,Carbon Monoxide,CO
-carbon_tetrachloride,#aec7bd,156.00,12.56,78.04,Carbon Tetrachloride,CCl4
-chlorine_dioxide,#c0c08e,60.00,26.04,75.29,Chlorine Dioxide,ClO2
-chlorodifluoromethane,#b1cdca,173.57,13.66,80.39,Chlorodifluoromethane,CHClF2
-chloroethane,#c8cea9,69.73,17.96,80.78,Chloroethane,C2H5Cl
-chloroform,#b2c9bc,146.09,11.44,78.82,Chloroform,CHCl3
-chloromethane,#c6cca3,68.78,20.10,80.00,Chloromethane,CH3Cl
-curium,#b1b1b1,0.00,0.00,69.41,Curium,Curium (Cm)
-cyclohexane,#c1c7c8,188.57,3.50,78.43,Cyclohexane,C6H12
-decane,#bba279,37.27,35.29,73.33,Decane,C10H22
-dichlorodifluoromethane,#b3ccc6,165.60,12.25,80.00,Dichlorodifluoromethane,CCl2F2
-dichloromethane,#b3c7c0,159.00,10.05,78.04,Dichloromethane,CH2Cl2
-diethyl_ether,#bec0cd,232.00,7.32,80.39,Diethyl Ether,C4H10O
-dimethyl_sulfoxide,#c9c098,48.98,24.38,78.82,Dimethyl Sulfoxide,(CH3)2SO
-dimethylamine,#b7b3c9,250.91,10.95,78.82,Dimethylamine,(CH3)2NH
-dimethylformamide,#b3c7c2,165.00,10.05,78.04,Dimethylformamide,HCON(CH3)2
-dysprosium,#a7a7a7,0.00,0.00,65.49,Dysprosium,Dysprosium (Dy)
-einsteinium,#b1b1b1,0.00,0.00,69.41,Einsteinium,Einsteinium (Es)
-erbium,#aeaeae,0.00,0.00,68.24,Erbium,Erbium (Er)
-ethane,#cdc29c,46.53,23.90,80.39,Ethane,C2H6
-ethanol,#afc7d0,196.36,15.87,81.57,Ethanol,C2H5OH
-ethylamine,#b3c6d2,203.23,14.76,82.35,Ethylamine,C2H5NH2
-ethylene,#d4c295,42.86,29.72,83.14,Ethylene,C2H4
-ethylene_glycol,#90c7af,153.82,27.64,78.04,Ethylene Glycol,C2H6O2
-europium,#c5c5c5,0.00,0.00,77.25,Europium,Europium (Eu)
-fermium,#b1b1b1,0.00,0.00,69.41,Fermium,Fermium (Fm)
-flerovium,#d3bebb,7.50,11.37,82.75,Flerovium,Flerovium
-fluorine,#c3c8ac,70.71,14.00,78.43,Fluorine,Fluorine (F)
-galinstan,#dddfe2,216.00,2.21,88.63,Galinstan,Ga-In-Sn
-formaldehyde,#cbd1d5,204.00,4.69,83.53,Formaldehyde,CH2O
-formic_acid,#cdc29c,46.53,23.90,80.39,Formic Acid,HCOOH
-germane,#c2c4c7,216.00,2.51,78.04,Germane,GeH4
-germanium,#989898,0.00,0.00,59.61,Germanium,Germanium (Ge)
-glycerol,#cfc29c,44.71,24.64,81.18,Glycerol,C3H8O3
-helium,#ba857a,10.31,34.41,72.94,Helium,Helium (He)
-heptane,#cbbe90,46.78,29.06,79.61,Heptane,C7H16
-hexafluorobenzene,#c7cd90,65.90,29.76,80.39,Hexafluorobenzene,C6F6
-hexane,#cec29d,45.31,23.79,80.78,Hexane,C6H14
-holmium,#a2a2a2,0.00,0.00,63.53,Holmium,Holmium (Ho)
-hydrochloric_acid,#c7cca4,67.50,19.61,80.00,Hydrochloric Acid,HCl
-hydrogen,#b9b5b7,330.00,2.16,72.55,Hydrogen,Hydrogen (H)
-hydrogen_bromide,#c2b2a7,24.44,13.92,76.08,Hydrogen Bromide,HBr
-hydrogen_chloride,#c9d0a5,69.77,20.67,81.57,Hydrogen Chloride,HCl
-hydrogen_cyanide,#bfc4c8,206.67,4.50,78.43,Hydrogen Cyanide,HCN
-hydrogen_fluoride,#cbd2aa,70.50,19.05,82.35,Hydrogen Fluoride,HF
-hydrogen_iodide,#ada2a8,327.27,6.36,67.84,Hydrogen Iodide,HI
-hydrogen_peroxide,#c6d3d6,191.25,7.48,83.92,Hydrogen Peroxide,H2O2
-hydrogen_sulfide,#c9d0a6,70.00,20.19,81.57,Hydrogen Sulfide,H2S
-iodine,#85708e,282.00,21.13,55.69,Iodine,Iodine (I)
-isobutane,#cab790,40.34,28.71,79.22,Isobutane,C4H10
-isobutanol,#b3c0c7,201.00,10.05,78.04,Isobutanol,C4H9OH
-isopropanol,#aec6d0,197.65,16.35,81.57,Isopropanol,C3H8O
-krypton,#7da6a0,171.22,24.70,65.10,Krypton,Krypton (Kr)
-lutetium,#b5cea4,95.71,20.39,80.78,Lutetium,Lutetium (Lu)
-manganese,#c7c7c7,0.00,0.00,78.04,Manganese,Manganese (Mn)
-mendelevium,#b1b1b1,0.00,0.00,69.41,Mendelevium,Mendelevium (Md)
-methane,#cbc2af,40.71,13.79,79.61,Methane,CH4
-mercury,#c6d1da,207.00,9.17,85.49,Mercury,Mercury (Hg)
-methanol,#b3c9d4,200.00,15.57,83.14,Methanol,CH3OH
-methyl_ethyl_ketone,#cfbeaf,28.13,15.46,81.18,Methyl Ethyl Ketone,C4H8O
-methylamine,#bbbbcd,240.00,8.78,80.39,Methylamine,CH3NH2
-neon,#b9b5b7,330.00,2.16,72.55,Neon,Neon (Ne)
-nitric_acid,#c7b379,44.62,39.20,78.04,Nitric Acid,HNO3
-nitric_oxide,#b6c0c8,206.67,9.00,78.43,Nitric Oxide,NO
-nitrogen,#c2a9a6,6.43,14.43,76.08,Nitrogen,Nitrogen (N)
-nitrogen_dioxide,#a5867e,12.31,23.64,64.71,Nitrogen Dioxide,NO2
-nitrous_oxide,#c1c2d0,236.00,7.21,81.57,Nitrous Oxide,N2O
-nonane,#c2aa7d,39.13,35.57,76.08,Nonane,C9H20
-octane,#c7b381,42.86,35.18,78.04,Octane,C8H18
-oganesson,#828fae,222.27,25.29,68.24,Oganesson,Oganesson (Og)
-oleum,#b39c79,36.21,32.40,70.20,Oleum,H2SO4·xSO3
-oxygen,#bcd6ef,209.41,21.34,93.73,Oxygen,Oxygen (O)
-pentane,#d0c9a8,49.50,19.23,81.57,Pentane,C5H12
-phosgene,#c2ca9d,70.67,22.28,79.22,Phosgene,COCl2
-phosphine,#d3d1bb,55.00,11.37,82.75,Phosphine,PH3
-phosphoric_acid,#d0ccc0,45.00,7.69,81.57,Phosphoric Acid,H3PO4
-polonium,#a2a2a2,0.00,0.00,63.53,Polonium,Polonium (Po)
-praseodymium,#ac83b9,285.56,29.19,72.55,Praseodymium,Praseodymium (Pr)
-promethium,#9e897f,19.35,19.62,61.96,Promethium,Promethium (Pm)
-propane,#cdb38e,35.24,30.73,80.39,Propane,C3H8
-propionic_acid,#cbc2a4,46.15,19.21,79.61,Propionic Acid,C3H6O2
-propylene,#d0be95,41.69,28.37,81.57,Propylene,C3H6
-propylene_glycol,#b3cfcb,171.43,13.53,81.18,Propylene Glycol,C3H8O2
-protactinium,#b3b3b3,0.00,0.00,70.20,Protactinium,Protactinium (Pa)
-pyridine,#cbbe98,44.71,25.12,79.61,Pyridine,C5H5N
-radon,#af9e91,26.00,17.14,68.63,Radon,Radon (Rn)
-rhenium,#937fb0,264.49,27.84,69.02,Rhenium,Rhenium (Re)
-scandium,#9b9b9b,0.00,0.00,60.78,Scandium,Scandium (Sc)
-seaborgium,#d3bebb,7.50,11.37,82.75,Seaborgium,Seaborgium
-selenium,#c1c1c1,0.00,0.00,75.69,Selenium,Selenium (Se)
-silane,#c1c7cc,207.27,5.39,80.00,Silane,SiH4
-styrene,#cec499,48.68,25.73,80.78,Styrene,C8H8
-sulfur_dioxide,#cecd9d,58.78,23.79,80.78,Sulfur Dioxide,SO2
-sulfur_hexafluoride,#cdc695,52.50,27.32,80.39,Sulfur Hexafluoride,SF6
-sulfur_trioxide,#d0c295,45.76,28.37,81.57,Sulfur Trioxide,SO3
-sulfuric_acid,#cbbe89,48.18,32.51,79.61,Sulfuric Acid,H2SO4
-technetium,#b9b9b9,0.00,0.00,72.55,Technetium,Technetium (Tc)
-terbium,#b2b2b2,0.00,0.00,69.80,Terbium,Terbium (Tb)
-tert_butanol,#bbcdd4,196.80,11.79,83.14,Tert Butanol,C4H9OH
-tetrachloroethylene,#9fb3ac,159.00,11.17,70.20,Tetrachloroethylene,C2Cl4
-tetrafluoroethane,#bbd2d4,184.80,11.79,83.14,Tetrafluoroethane,C2H2F4
-tetrahydrofuran,#b3b9cd,226.15,12.68,80.39,Tetrahydrofuran,C4H8O
-thulium,#a2bad2,210.00,22.86,82.35,Thulium,Thulium (Tm)
-toluene,#c9bb8e,45.76,29.35,78.82,Toluene,C7H8
-trichloroethylene,#a7beb7,161.74,12.11,74.51,Trichloroethylene,C2HCl3
-trichlorofluoromethane,#c2c9a4,71.35,18.41,78.82,Trichlorofluoromethane,CCl3F
-triethylamine,#b3bbc2,208.00,7.73,76.08,Triethylamine,C6H15N
-trimethylamine,#b3b1c9,245.00,11.94,78.82,Trimethylamine,(CH3)3N
-vinyl_chloride,#c7cca4,67.50,19.61,80.00,Vinyl Chloride,C2H3Cl
-water,#a7c2d4,204.00,21.23,83.14,Water,H2O
-xenon,#c6c3ca,265.71,3.47,79.22,Xenon,Xenon (Xe)
-xylene,#c7b385,41.82,33.17,78.04,Xylene,C8H10
-yttrium,#a4a4a4,0.00,0.00,64.31,Yttrium,Yttrium (Y)
-alkali_solution,#c5d1d4,192.00,7.08,83.14,Alkali Solution,NaOH (aq)
-brine,#b5c6cf,200.77,12.56,81.18,Brine,NaCl (aq)
-flotation_water,#9eb8c7,201.95,20.60,78.04,Flotation Water,H2O + Frother
-lubricant,#c7b685,44.55,33.17,78.04,Lubricant,Hydrocarbon Oil
-quicksilver,#c6d1da,207.00,9.17,85.49,Quicksilver,Mercury (Hg)
-acid_tailings,#c2a05f,39.39,51.03,76.08,Acid Tailings,H2O + Sulfides
-spent_acid,#a89c78,45.00,28.57,65.88,Spent Acid,H2SO4 (dilute spent)
-spent_caustic,#a8b0ab,142.50,4.55,69.02,Spent Caustic,NaOH (aq spent)
-spent_brine,#9aa8ae,198.00,11.49,68.24,Spent Brine,NaCl (aq spent)
-slurry,#9a8f80,34.62,16.88,60.39,Slurry,H2O + Solids
-aluminum_pregnant_leach_solution,#afd3ed,,,,Aluminum Pregnant Leach Solution,Metal-bearing solution
-beryllium_pregnant_leach_solution,#9fd6c2,,,,Beryllium Pregnant Leach Solution,Metal-bearing solution
-lithium_pregnant_leach_solution,#e6c5cd,,,,Lithium Pregnant Leach Solution,Metal-bearing solution
-niobium_pregnant_leach_solution,#8c84b2,,,,Niobium Pregnant Leach Solution,Metal-bearing solution
-tantalum_pregnant_leach_solution,#8f9db8,,,,Tantalum Pregnant Leach Solution,Metal-bearing solution
-thorium_pregnant_leach_solution,#9fc78b,,,,Thorium Pregnant Leach Solution,Metal-bearing solution
-uranium_pregnant_leach_solution,#63c774,,,,Uranium Pregnant Leach Solution,Metal-bearing solution
-vanadium_pregnant_leach_solution,#84b8a6,,,,Vanadium Pregnant Leach Solution,Metal-bearing solution
+name,hex,hue_shift,saturation,brightness,displayName,tooltip,voltageTier
+1_2_dichloroethane,#bbc9b3,98.18,10.95,78.82,1 2 Dichloroethane,C2H4Cl2,MV
+1_3_butadiene,#caac91,28.42,28.22,79.22,1 3 Butadiene,C4H6,MV
+1_4_dioxane,#c2c0cf,248.00,7.25,81.18,1 4 Dioxane,C4H8O2,HV
+1_butanol,#aac2c7,190.34,14.57,78.04,1 Butanol,C4H9OH,MV
+1_pentanol,#c0c2bb,77.14,3.61,76.08,1 Pentanol,C5H11OH,HV
+1_propanol,#b3c9c6,171.82,10.95,78.82,1 Propanol,C3H7OH,MV
+acetaldehyde,#cfc9a4,51.63,20.77,81.18,Acetaldehyde,CH3CHO,MV
+acetic_acid,#cbbe98,44.71,25.12,79.61,Acetic Acid,CH3COOH,MV
+acetone,#b9bbcf,234.55,10.63,81.18,Acetone,C3H6O,MV
+acetonitrile,#abc9cd,187.06,16.59,80.39,Acetonitrile,CH3CN,HV
+acetylene,#d0b386,36.49,35.58,81.57,Acetylene,C2H2,LV
+actinium,#c3c3c3,0.00,0.00,76.47,Actinium,Actinium (Ac),HV
+allyl_alcohol,#cdc4a4,46.83,20.00,80.39,Allyl Alcohol,C3H6O,HV
+ammonia,#bcccd5,201.60,11.74,83.53,Ammonia,NH3,LV
+aniline,#af9485,21.43,24.00,68.63,Aniline,C6H5NH2,HV
+argon,#b9a7ce,267.69,18.93,80.78,Argon,Argon (Ar),MV
+arsenic,#a7a7a7,0.00,0.00,65.49,Arsenic,Arsenic (As),HV
+arsine,#b9bfb7,105.00,4.19,74.90,Arsine,AsH3,HV
+benzene,#c5c0c9,273.33,4.48,78.82,Benzene,C6H6,MV
+benzyl_alcohol,#c7b3a4,25.71,17.59,78.04,Benzyl Alcohol,C7H8O,HV
+berkelium,#b1b1b1,0.00,0.00,69.41,Berkelium,Berkelium (Bk),HV
+boron_trifluoride,#c7cca9,68.57,17.16,80.00,Boron Trifluoride,BF3,HV
+bromine,#b3918b,9.00,22.35,70.20,Bromine,Bromine (Br),MV
+bromoethane,#c0ac9c,26.67,18.75,75.29,Bromoethane,C2H5Br,MV
+bromomethane,#b7a49c,17.78,14.75,71.76,Bromomethane,CH3Br,MV
+butane,#c4a981,35.82,34.18,76.86,Butane,C4H10,LV
+butyric_acid,#bbb394,47.69,20.86,73.33,Butyric Acid,C4H8O2,HV
+cadmium,#a7a7a7,0.00,0.00,65.49,Cadmium,Cadmium (Cd),MV
+californium,#b1b1b1,0.00,0.00,69.41,Californium,Californium (Cf),HV
+carbon_dioxide,#c8d3d6,192.86,6.54,83.92,Carbon Dioxide,CO2,LV
+carbon_disulfide,#cdbe89,46.76,33.17,80.39,Carbon Disulfide,CS2,MV
+carbon_monoxide,#afb3b7,210.00,4.37,71.76,Carbon Monoxide,CO,LV
+carbon_tetrachloride,#aec7bd,156.00,12.56,78.04,Carbon Tetrachloride,CCl4,MV
+chlorine_dioxide,#c0c08e,60.00,26.04,75.29,Chlorine Dioxide,ClO2,HV
+chlorodifluoromethane,#b1cdca,173.57,13.66,80.39,Chlorodifluoromethane,CHClF2,HV
+chloroethane,#c8cea9,69.73,17.96,80.78,Chloroethane,C2H5Cl,MV
+chloroform,#b2c9bc,146.09,11.44,78.82,Chloroform,CHCl3,MV
+chloromethane,#c6cca3,68.78,20.10,80.00,Chloromethane,CH3Cl,MV
+curium,#b1b1b1,0.00,0.00,69.41,Curium,Curium (Cm),HV
+cyclohexane,#c1c7c8,188.57,3.50,78.43,Cyclohexane,C6H12,HV
+decane,#bba279,37.27,35.29,73.33,Decane,C10H22,MV
+dichlorodifluoromethane,#b3ccc6,165.60,12.25,80.00,Dichlorodifluoromethane,CCl2F2,EV
+dichloromethane,#b3c7c0,159.00,10.05,78.04,Dichloromethane,CH2Cl2,MV
+diethyl_ether,#bec0cd,232.00,7.32,80.39,Diethyl Ether,C4H10O,MV
+dimethyl_sulfoxide,#c9c098,48.98,24.38,78.82,Dimethyl Sulfoxide,(CH3)2SO,EV
+dimethylamine,#b7b3c9,250.91,10.95,78.82,Dimethylamine,(CH3)2NH,MV
+dimethylformamide,#b3c7c2,165.00,10.05,78.04,Dimethylformamide,HCON(CH3)2,EV
+dysprosium,#a7a7a7,0.00,0.00,65.49,Dysprosium,Dysprosium (Dy),UHV
+einsteinium,#b1b1b1,0.00,0.00,69.41,Einsteinium,Einsteinium (Es),HV
+erbium,#aeaeae,0.00,0.00,68.24,Erbium,Erbium (Er),UHV
+ethane,#cdc29c,46.53,23.90,80.39,Ethane,C2H6,LV
+ethanol,#afc7d0,196.36,15.87,81.57,Ethanol,C2H5OH,MV
+ethylamine,#b3c6d2,203.23,14.76,82.35,Ethylamine,C2H5NH2,MV
+ethylene,#d4c295,42.86,29.72,83.14,Ethylene,C2H4,LV
+ethylene_glycol,#90c7af,153.82,27.64,78.04,Ethylene Glycol,C2H6O2,HV
+europium,#c5c5c5,0.00,0.00,77.25,Europium,Europium (Eu),ZPM
+fermium,#b1b1b1,0.00,0.00,69.41,Fermium,Fermium (Fm),HV
+flerovium,#d3bebb,7.50,11.37,82.75,Flerovium,Flerovium,HV
+fluorine,#c3c8ac,70.71,14.00,78.43,Fluorine,Fluorine (F),EV
+galinstan,#dddfe2,216.00,2.21,88.63,Galinstan,Ga-In-Sn,HV
+formaldehyde,#cbd1d5,204.00,4.69,83.53,Formaldehyde,CH2O,MV
+formic_acid,#cdc29c,46.53,23.90,80.39,Formic Acid,HCOOH,MV
+germane,#c2c4c7,216.00,2.51,78.04,Germane,GeH4,HV
+germanium,#989898,0.00,0.00,59.61,Germanium,Germanium (Ge),HV
+glycerol,#cfc29c,44.71,24.64,81.18,Glycerol,C3H8O3,HV
+helium,#ba857a,10.31,34.41,72.94,Helium,Helium (He),MV
+heptane,#cbbe90,46.78,29.06,79.61,Heptane,C7H16,MV
+hexafluorobenzene,#c7cd90,65.90,29.76,80.39,Hexafluorobenzene,C6F6,EV
+hexane,#cec29d,45.31,23.79,80.78,Hexane,C6H14,MV
+holmium,#a2a2a2,0.00,0.00,63.53,Holmium,Holmium (Ho),UHV
+hydrochloric_acid,#c7cca4,67.50,19.61,80.00,Hydrochloric Acid,HCl,LV
+hydrogen,#b9b5b7,330.00,2.16,72.55,Hydrogen,Hydrogen (H),LV
+hydrogen_bromide,#c2b2a7,24.44,13.92,76.08,Hydrogen Bromide,HBr,HV
+hydrogen_chloride,#c9d0a5,69.77,20.67,81.57,Hydrogen Chloride,HCl,LV
+hydrogen_cyanide,#bfc4c8,206.67,4.50,78.43,Hydrogen Cyanide,HCN,HV
+hydrogen_fluoride,#cbd2aa,70.50,19.05,82.35,Hydrogen Fluoride,HF,MV
+hydrogen_iodide,#ada2a8,327.27,6.36,67.84,Hydrogen Iodide,HI,HV
+hydrogen_peroxide,#c6d3d6,191.25,7.48,83.92,Hydrogen Peroxide,H2O2,MV
+hydrogen_sulfide,#c9d0a6,70.00,20.19,81.57,Hydrogen Sulfide,H2S,MV
+iodine,#85708e,282.00,21.13,55.69,Iodine,Iodine (I),MV
+isobutane,#cab790,40.34,28.71,79.22,Isobutane,C4H10,LV
+isobutanol,#b3c0c7,201.00,10.05,78.04,Isobutanol,C4H9OH,MV
+isopropanol,#aec6d0,197.65,16.35,81.57,Isopropanol,C3H8O,MV
+krypton,#7da6a0,171.22,24.70,65.10,Krypton,Krypton (Kr),MV
+lutetium,#b5cea4,95.71,20.39,80.78,Lutetium,Lutetium (Lu),HV
+manganese,#c7c7c7,0.00,0.00,78.04,Manganese,Manganese (Mn),MV
+mendelevium,#b1b1b1,0.00,0.00,69.41,Mendelevium,Mendelevium (Md),HV
+methane,#cbc2af,40.71,13.79,79.61,Methane,CH4,LV
+mercury,#c6d1da,207.00,9.17,85.49,Mercury,Mercury (Hg),MV
+methanol,#b3c9d4,200.00,15.57,83.14,Methanol,CH3OH,MV
+methyl_ethyl_ketone,#cfbeaf,28.13,15.46,81.18,Methyl Ethyl Ketone,C4H8O,HV
+methylamine,#bbbbcd,240.00,8.78,80.39,Methylamine,CH3NH2,MV
+neon,#b9b5b7,330.00,2.16,72.55,Neon,Neon (Ne),MV
+nitric_acid,#c7b379,44.62,39.20,78.04,Nitric Acid,HNO3,MV
+nitric_oxide,#b6c0c8,206.67,9.00,78.43,Nitric Oxide,NO,MV
+nitrogen,#c2a9a6,6.43,14.43,76.08,Nitrogen,Nitrogen (N),LV
+nitrogen_dioxide,#a5867e,12.31,23.64,64.71,Nitrogen Dioxide,NO2,MV
+nitrous_oxide,#c1c2d0,236.00,7.21,81.57,Nitrous Oxide,N2O,MV
+nonane,#c2aa7d,39.13,35.57,76.08,Nonane,C9H20,MV
+octane,#c7b381,42.86,35.18,78.04,Octane,C8H18,MV
+oganesson,#828fae,222.27,25.29,68.24,Oganesson,Oganesson (Og),HV
+oleum,#b39c79,36.21,32.40,70.20,Oleum,H2SO4·xSO3,HV
+oxygen,#bcd6ef,209.41,21.34,93.73,Oxygen,Oxygen (O),LV
+pentane,#d0c9a8,49.50,19.23,81.57,Pentane,C5H12,MV
+phosgene,#c2ca9d,70.67,22.28,79.22,Phosgene,COCl2,HV
+phosphine,#d3d1bb,55.00,11.37,82.75,Phosphine,PH3,HV
+phosphoric_acid,#d0ccc0,45.00,7.69,81.57,Phosphoric Acid,H3PO4,MV
+polonium,#a2a2a2,0.00,0.00,63.53,Polonium,Polonium (Po),HV
+praseodymium,#ac83b9,285.56,29.19,72.55,Praseodymium,Praseodymium (Pr),ZPM
+promethium,#9e897f,19.35,19.62,61.96,Promethium,Promethium (Pm),ZPM
+propane,#cdb38e,35.24,30.73,80.39,Propane,C3H8,LV
+propionic_acid,#cbc2a4,46.15,19.21,79.61,Propionic Acid,C3H6O2,HV
+propylene,#d0be95,41.69,28.37,81.57,Propylene,C3H6,MV
+propylene_glycol,#b3cfcb,171.43,13.53,81.18,Propylene Glycol,C3H8O2,HV
+protactinium,#b3b3b3,0.00,0.00,70.20,Protactinium,Protactinium (Pa),UV
+pyridine,#cbbe98,44.71,25.12,79.61,Pyridine,C5H5N,HV
+radon,#af9e91,26.00,17.14,68.63,Radon,Radon (Rn),EV
+rhenium,#937fb0,264.49,27.84,69.02,Rhenium,Rhenium (Re),LuV
+scandium,#9b9b9b,0.00,0.00,60.78,Scandium,Scandium (Sc),HV
+seaborgium,#d3bebb,7.50,11.37,82.75,Seaborgium,Seaborgium,HV
+selenium,#c1c1c1,0.00,0.00,75.69,Selenium,Selenium (Se),HV
+silane,#c1c7cc,207.27,5.39,80.00,Silane,SiH4,HV
+styrene,#cec499,48.68,25.73,80.78,Styrene,C8H8,HV
+sulfur_dioxide,#cecd9d,58.78,23.79,80.78,Sulfur Dioxide,SO2,LV
+sulfur_hexafluoride,#cdc695,52.50,27.32,80.39,Sulfur Hexafluoride,SF6,HV
+sulfur_trioxide,#d0c295,45.76,28.37,81.57,Sulfur Trioxide,SO3,MV
+sulfuric_acid,#cbbe89,48.18,32.51,79.61,Sulfuric Acid,H2SO4,MV
+technetium,#b9b9b9,0.00,0.00,72.55,Technetium,Technetium (Tc),HV
+terbium,#b2b2b2,0.00,0.00,69.80,Terbium,Terbium (Tb),UHV
+tert_butanol,#bbcdd4,196.80,11.79,83.14,Tert Butanol,C4H9OH,MV
+tetrachloroethylene,#9fb3ac,159.00,11.17,70.20,Tetrachloroethylene,C2Cl4,HV
+tetrafluoroethane,#bbd2d4,184.80,11.79,83.14,Tetrafluoroethane,C2H2F4,EV
+tetrahydrofuran,#b3b9cd,226.15,12.68,80.39,Tetrahydrofuran,C4H8O,HV
+thulium,#a2bad2,210.00,22.86,82.35,Thulium,Thulium (Tm),UHV
+toluene,#c9bb8e,45.76,29.35,78.82,Toluene,C7H8,MV
+trichloroethylene,#a7beb7,161.74,12.11,74.51,Trichloroethylene,C2HCl3,HV
+trichlorofluoromethane,#c2c9a4,71.35,18.41,78.82,Trichlorofluoromethane,CCl3F,EV
+triethylamine,#b3bbc2,208.00,7.73,76.08,Triethylamine,C6H15N,HV
+trimethylamine,#b3b1c9,245.00,11.94,78.82,Trimethylamine,(CH3)3N,MV
+vinyl_chloride,#c7cca4,67.50,19.61,80.00,Vinyl Chloride,C2H3Cl,MV
+water,#a7c2d4,204.00,21.23,83.14,Water,H2O,LV
+xenon,#c6c3ca,265.71,3.47,79.22,Xenon,Xenon (Xe),MV
+xylene,#c7b385,41.82,33.17,78.04,Xylene,C8H10,HV
+yttrium,#a4a4a4,0.00,0.00,64.31,Yttrium,Yttrium (Y),HV
+alkali_solution,#c5d1d4,192.00,7.08,83.14,Alkali Solution,NaOH (aq),MV
+brine,#b5c6cf,200.77,12.56,81.18,Brine,NaCl (aq),LV
+flotation_water,#9eb8c7,201.95,20.60,78.04,Flotation Water,H2O + Frother,LV
+lubricant,#c7b685,44.55,33.17,78.04,Lubricant,Hydrocarbon Oil,MV
+quicksilver,#c6d1da,207.00,9.17,85.49,Quicksilver,Mercury (Hg),MV
+acid_tailings,#c2a05f,39.39,51.03,76.08,Acid Tailings,H2O + Sulfides,MV
+spent_acid,#a89c78,45.00,28.57,65.88,Spent Acid,H2SO4 (dilute spent),MV
+spent_caustic,#a8b0ab,142.50,4.55,69.02,Spent Caustic,NaOH (aq spent),MV
+spent_brine,#9aa8ae,198.00,11.49,68.24,Spent Brine,NaCl (aq spent),MV
+slurry,#9a8f80,34.62,16.88,60.39,Slurry,H2O + Solids,LV
+aluminum_pregnant_leach_solution,#afd3ed,,,,Aluminum Pregnant Leach Solution,Metal-bearing solution,EV
+beryllium_pregnant_leach_solution,#9fd6c2,,,,Beryllium Pregnant Leach Solution,Metal-bearing solution,EV
+lithium_pregnant_leach_solution,#e6c5cd,,,,Lithium Pregnant Leach Solution,Metal-bearing solution,EV
+niobium_pregnant_leach_solution,#8c84b2,,,,Niobium Pregnant Leach Solution,Metal-bearing solution,LuV
+tantalum_pregnant_leach_solution,#8f9db8,,,,Tantalum Pregnant Leach Solution,Metal-bearing solution,LuV
+thorium_pregnant_leach_solution,#9fc78b,,,,Thorium Pregnant Leach Solution,Metal-bearing solution,UV
+uranium_pregnant_leach_solution,#63c774,,,,Uranium Pregnant Leach Solution,Metal-bearing solution,UV
+vanadium_pregnant_leach_solution,#84b8a6,,,,Vanadium Pregnant Leach Solution,Metal-bearing solution,LuV

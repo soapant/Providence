@@ -9,973 +9,1135 @@
       "name": "1_2_dichloroethane",
       "displayName": "1 2 Dichloroethane",
       "texture": "assets/fluid/1_2_dichloroethane.png",
-      "tooltip": "C2H4Cl2"
+      "tooltip": "C2H4Cl2",
+      "tier": "MV"
     },
     {
       "name": "1_3_butadiene",
       "displayName": "1 3 Butadiene",
       "texture": "assets/fluid/1_3_butadiene.png",
-      "tooltip": "C4H6"
+      "tooltip": "C4H6",
+      "tier": "MV"
     },
     {
       "name": "1_4_dioxane",
       "displayName": "1 4 Dioxane",
       "texture": "assets/fluid/1_4_dioxane.png",
-      "tooltip": "C4H8O2"
+      "tooltip": "C4H8O2",
+      "tier": "HV"
     },
     {
       "name": "1_butanol",
       "displayName": "1 Butanol",
       "texture": "assets/fluid/1_butanol.png",
-      "tooltip": "C4H9OH"
+      "tooltip": "C4H9OH",
+      "tier": "MV"
     },
     {
       "name": "1_pentanol",
       "displayName": "1 Pentanol",
       "texture": "assets/fluid/1_pentanol.png",
-      "tooltip": "C5H11OH"
+      "tooltip": "C5H11OH",
+      "tier": "HV"
     },
     {
       "name": "1_propanol",
       "displayName": "1 Propanol",
       "texture": "assets/fluid/1_propanol.png",
-      "tooltip": "C3H7OH"
+      "tooltip": "C3H7OH",
+      "tier": "MV"
     },
     {
       "name": "acetaldehyde",
       "displayName": "Acetaldehyde",
       "texture": "assets/fluid/acetaldehyde.png",
-      "tooltip": "CH3CHO"
+      "tooltip": "CH3CHO",
+      "tier": "MV"
     },
     {
       "name": "acetic_acid",
       "displayName": "Acetic Acid",
       "texture": "assets/fluid/acetic_acid.png",
-      "tooltip": "CH3COOH"
+      "tooltip": "CH3COOH",
+      "tier": "MV"
     },
     {
       "name": "acetone",
       "displayName": "Acetone",
       "texture": "assets/fluid/acetone.png",
-      "tooltip": "C3H6O"
+      "tooltip": "C3H6O",
+      "tier": "MV"
     },
     {
       "name": "acetonitrile",
       "displayName": "Acetonitrile",
       "texture": "assets/fluid/acetonitrile.png",
-      "tooltip": "CH3CN"
+      "tooltip": "CH3CN",
+      "tier": "HV"
     },
     {
       "name": "acetylene",
       "displayName": "Acetylene",
       "texture": "assets/fluid/acetylene.png",
-      "tooltip": "C2H2"
+      "tooltip": "C2H2",
+      "tier": "LV"
     },
     {
       "name": "actinium",
       "displayName": "Actinium",
       "texture": "assets/fluid/actinium.png",
-      "tooltip": "Actinium (Ac)"
+      "tooltip": "Actinium (Ac)",
+      "tier": "HV"
     },
     {
       "name": "allyl_alcohol",
       "displayName": "Allyl Alcohol",
       "texture": "assets/fluid/allyl_alcohol.png",
-      "tooltip": "C3H6O"
+      "tooltip": "C3H6O",
+      "tier": "HV"
     },
     {
       "name": "ammonia",
       "displayName": "Ammonia",
       "texture": "assets/fluid/ammonia.png",
-      "tooltip": "NH3"
+      "tooltip": "NH3",
+      "tier": "LV"
     },
     {
       "name": "aniline",
       "displayName": "Aniline",
       "texture": "assets/fluid/aniline.png",
-      "tooltip": "C6H5NH2"
+      "tooltip": "C6H5NH2",
+      "tier": "HV"
     },
     {
       "name": "argon",
       "displayName": "Argon",
       "texture": "assets/fluid/argon.png",
-      "tooltip": "Argon (Ar)"
+      "tooltip": "Argon (Ar)",
+      "tier": "MV"
     },
     {
       "name": "arsenic",
       "displayName": "Arsenic",
       "texture": "assets/fluid/arsenic.png",
-      "tooltip": "Arsenic (As)"
+      "tooltip": "Arsenic (As)",
+      "tier": "HV"
     },
     {
       "name": "arsine",
       "displayName": "Arsine",
       "texture": "assets/fluid/arsine.png",
-      "tooltip": "AsH3"
+      "tooltip": "AsH3",
+      "tier": "HV"
     },
     {
       "name": "benzene",
       "displayName": "Benzene",
       "texture": "assets/fluid/benzene.png",
-      "tooltip": "C6H6"
+      "tooltip": "C6H6",
+      "tier": "MV"
     },
     {
       "name": "benzyl_alcohol",
       "displayName": "Benzyl Alcohol",
       "texture": "assets/fluid/benzyl_alcohol.png",
-      "tooltip": "C7H8O"
+      "tooltip": "C7H8O",
+      "tier": "HV"
     },
     {
       "name": "berkelium",
       "displayName": "Berkelium",
       "texture": "assets/fluid/berkelium.png",
-      "tooltip": "Berkelium (Bk)"
+      "tooltip": "Berkelium (Bk)",
+      "tier": "HV"
     },
     {
       "name": "boron_trifluoride",
       "displayName": "Boron Trifluoride",
       "texture": "assets/fluid/boron_trifluoride.png",
-      "tooltip": "BF3"
+      "tooltip": "BF3",
+      "tier": "HV"
     },
     {
       "name": "bromine",
       "displayName": "Bromine",
       "texture": "assets/fluid/bromine.png",
-      "tooltip": "Bromine (Br)"
+      "tooltip": "Bromine (Br)",
+      "tier": "MV"
     },
     {
       "name": "bromoethane",
       "displayName": "Bromoethane",
       "texture": "assets/fluid/bromoethane.png",
-      "tooltip": "C2H5Br"
+      "tooltip": "C2H5Br",
+      "tier": "MV"
     },
     {
       "name": "bromomethane",
       "displayName": "Bromomethane",
       "texture": "assets/fluid/bromomethane.png",
-      "tooltip": "CH3Br"
+      "tooltip": "CH3Br",
+      "tier": "MV"
     },
     {
       "name": "butane",
       "displayName": "Butane",
       "texture": "assets/fluid/butane.png",
-      "tooltip": "C4H10"
+      "tooltip": "C4H10",
+      "tier": "LV"
     },
     {
       "name": "butyric_acid",
       "displayName": "Butyric Acid",
       "texture": "assets/fluid/butyric_acid.png",
-      "tooltip": "C4H8O2"
+      "tooltip": "C4H8O2",
+      "tier": "HV"
     },
     {
       "name": "cadmium",
       "displayName": "Cadmium",
       "texture": "assets/fluid/cadmium.png",
-      "tooltip": "Cadmium (Cd)"
+      "tooltip": "Cadmium (Cd)",
+      "tier": "MV"
     },
     {
       "name": "californium",
       "displayName": "Californium",
       "texture": "assets/fluid/californium.png",
-      "tooltip": "Californium (Cf)"
+      "tooltip": "Californium (Cf)",
+      "tier": "HV"
     },
     {
       "name": "carbon_dioxide",
       "displayName": "Carbon Dioxide",
       "texture": "assets/fluid/carbon_dioxide.png",
-      "tooltip": "CO2"
+      "tooltip": "CO2",
+      "tier": "LV"
     },
     {
       "name": "carbon_disulfide",
       "displayName": "Carbon Disulfide",
       "texture": "assets/fluid/carbon_disulfide.png",
-      "tooltip": "CS2"
+      "tooltip": "CS2",
+      "tier": "MV"
     },
     {
       "name": "carbon_monoxide",
       "displayName": "Carbon Monoxide",
       "texture": "assets/fluid/carbon_monoxide.png",
-      "tooltip": "CO"
+      "tooltip": "CO",
+      "tier": "LV"
     },
     {
       "name": "carbon_tetrachloride",
       "displayName": "Carbon Tetrachloride",
       "texture": "assets/fluid/carbon_tetrachloride.png",
-      "tooltip": "CCl4"
+      "tooltip": "CCl4",
+      "tier": "MV"
     },
     {
       "name": "chlorine_dioxide",
       "displayName": "Chlorine Dioxide",
       "texture": "assets/fluid/chlorine_dioxide.png",
-      "tooltip": "ClO2"
+      "tooltip": "ClO2",
+      "tier": "HV"
     },
     {
       "name": "chlorodifluoromethane",
       "displayName": "Chlorodifluoromethane",
       "texture": "assets/fluid/chlorodifluoromethane.png",
-      "tooltip": "CHClF2"
+      "tooltip": "CHClF2",
+      "tier": "HV"
     },
     {
       "name": "chloroethane",
       "displayName": "Chloroethane",
       "texture": "assets/fluid/chloroethane.png",
-      "tooltip": "C2H5Cl"
+      "tooltip": "C2H5Cl",
+      "tier": "MV"
     },
     {
       "name": "chloroform",
       "displayName": "Chloroform",
       "texture": "assets/fluid/chloroform.png",
-      "tooltip": "CHCl3"
+      "tooltip": "CHCl3",
+      "tier": "MV"
     },
     {
       "name": "chloromethane",
       "displayName": "Chloromethane",
       "texture": "assets/fluid/chloromethane.png",
-      "tooltip": "CH3Cl"
+      "tooltip": "CH3Cl",
+      "tier": "MV"
     },
     {
       "name": "curium",
       "displayName": "Curium",
       "texture": "assets/fluid/curium.png",
-      "tooltip": "Curium (Cm)"
+      "tooltip": "Curium (Cm)",
+      "tier": "HV"
     },
     {
       "name": "cyclohexane",
       "displayName": "Cyclohexane",
       "texture": "assets/fluid/cyclohexane.png",
-      "tooltip": "C6H12"
+      "tooltip": "C6H12",
+      "tier": "HV"
     },
     {
       "name": "decane",
       "displayName": "Decane",
       "texture": "assets/fluid/decane.png",
-      "tooltip": "C10H22"
+      "tooltip": "C10H22",
+      "tier": "MV"
     },
     {
       "name": "dichlorodifluoromethane",
       "displayName": "Dichlorodifluoromethane",
       "texture": "assets/fluid/dichlorodifluoromethane.png",
-      "tooltip": "CCl2F2"
+      "tooltip": "CCl2F2",
+      "tier": "EV"
     },
     {
       "name": "dichloromethane",
       "displayName": "Dichloromethane",
       "texture": "assets/fluid/dichloromethane.png",
-      "tooltip": "CH2Cl2"
+      "tooltip": "CH2Cl2",
+      "tier": "MV"
     },
     {
       "name": "diethyl_ether",
       "displayName": "Diethyl Ether",
       "texture": "assets/fluid/diethyl_ether.png",
-      "tooltip": "C4H10O"
+      "tooltip": "C4H10O",
+      "tier": "MV"
     },
     {
       "name": "dimethyl_sulfoxide",
       "displayName": "Dimethyl Sulfoxide",
       "texture": "assets/fluid/dimethyl_sulfoxide.png",
-      "tooltip": "(CH3)2SO"
+      "tooltip": "(CH3)2SO",
+      "tier": "EV"
     },
     {
       "name": "dimethylamine",
       "displayName": "Dimethylamine",
       "texture": "assets/fluid/dimethylamine.png",
-      "tooltip": "(CH3)2NH"
+      "tooltip": "(CH3)2NH",
+      "tier": "MV"
     },
     {
       "name": "dimethylformamide",
       "displayName": "Dimethylformamide",
       "texture": "assets/fluid/dimethylformamide.png",
-      "tooltip": "HCON(CH3)2"
+      "tooltip": "HCON(CH3)2",
+      "tier": "EV"
     },
     {
       "name": "dysprosium",
       "displayName": "Dysprosium",
       "texture": "assets/fluid/dysprosium.png",
-      "tooltip": "Dysprosium (Dy)"
+      "tooltip": "Dysprosium (Dy)",
+      "tier": "UHV"
     },
     {
       "name": "einsteinium",
       "displayName": "Einsteinium",
       "texture": "assets/fluid/einsteinium.png",
-      "tooltip": "Einsteinium (Es)"
+      "tooltip": "Einsteinium (Es)",
+      "tier": "HV"
     },
     {
       "name": "erbium",
       "displayName": "Erbium",
       "texture": "assets/fluid/erbium.png",
-      "tooltip": "Erbium (Er)"
+      "tooltip": "Erbium (Er)",
+      "tier": "UHV"
     },
     {
       "name": "ethane",
       "displayName": "Ethane",
       "texture": "assets/fluid/ethane.png",
-      "tooltip": "C2H6"
+      "tooltip": "C2H6",
+      "tier": "LV"
     },
     {
       "name": "ethanol",
       "displayName": "Ethanol",
       "texture": "assets/fluid/ethanol.png",
-      "tooltip": "C2H5OH"
+      "tooltip": "C2H5OH",
+      "tier": "MV"
     },
     {
       "name": "ethylamine",
       "displayName": "Ethylamine",
       "texture": "assets/fluid/ethylamine.png",
-      "tooltip": "C2H5NH2"
+      "tooltip": "C2H5NH2",
+      "tier": "MV"
     },
     {
       "name": "ethylene",
       "displayName": "Ethylene",
       "texture": "assets/fluid/ethylene.png",
-      "tooltip": "C2H4"
+      "tooltip": "C2H4",
+      "tier": "LV"
     },
     {
       "name": "ethylene_glycol",
       "displayName": "Ethylene Glycol",
       "texture": "assets/fluid/ethylene_glycol.png",
-      "tooltip": "C2H6O2"
+      "tooltip": "C2H6O2",
+      "tier": "HV"
     },
     {
       "name": "europium",
       "displayName": "Europium",
       "texture": "assets/fluid/europium.png",
-      "tooltip": "Europium (Eu)"
+      "tooltip": "Europium (Eu)",
+      "tier": "ZPM"
     },
     {
       "name": "fermium",
       "displayName": "Fermium",
       "texture": "assets/fluid/fermium.png",
-      "tooltip": "Fermium (Fm)"
+      "tooltip": "Fermium (Fm)",
+      "tier": "HV"
     },
     {
       "name": "flerovium",
       "displayName": "Flerovium",
       "texture": "assets/fluid/flerovium.png",
-      "tooltip": "Flerovium"
+      "tooltip": "Flerovium",
+      "tier": "HV"
     },
     {
       "name": "fluorine",
       "displayName": "Fluorine",
       "texture": "assets/fluid/fluorine.png",
-      "tooltip": "Fluorine (F)"
+      "tooltip": "Fluorine (F)",
+      "tier": "EV"
     },
     {
       "name": "galinstan",
       "displayName": "Galinstan",
       "texture": "assets/fluid/galinstan.png",
-      "tooltip": "Ga-In-Sn"
+      "tooltip": "Ga-In-Sn",
+      "tier": "HV"
     },
     {
       "name": "formaldehyde",
       "displayName": "Formaldehyde",
       "texture": "assets/fluid/formaldehyde.png",
-      "tooltip": "CH2O"
+      "tooltip": "CH2O",
+      "tier": "MV"
     },
     {
       "name": "formic_acid",
       "displayName": "Formic Acid",
       "texture": "assets/fluid/formic_acid.png",
-      "tooltip": "HCOOH"
+      "tooltip": "HCOOH",
+      "tier": "MV"
     },
     {
       "name": "germane",
       "displayName": "Germane",
       "texture": "assets/fluid/germane.png",
-      "tooltip": "GeH4"
+      "tooltip": "GeH4",
+      "tier": "HV"
     },
     {
       "name": "germanium",
       "displayName": "Germanium",
       "texture": "assets/fluid/germanium.png",
-      "tooltip": "Germanium (Ge)"
+      "tooltip": "Germanium (Ge)",
+      "tier": "HV"
     },
     {
       "name": "glycerol",
       "displayName": "Glycerol",
       "texture": "assets/fluid/glycerol.png",
-      "tooltip": "C3H8O3"
+      "tooltip": "C3H8O3",
+      "tier": "HV"
     },
     {
       "name": "helium",
       "displayName": "Helium",
       "texture": "assets/fluid/helium.png",
-      "tooltip": "Helium (He)"
+      "tooltip": "Helium (He)",
+      "tier": "MV"
     },
     {
       "name": "heptane",
       "displayName": "Heptane",
       "texture": "assets/fluid/heptane.png",
-      "tooltip": "C7H16"
+      "tooltip": "C7H16",
+      "tier": "MV"
     },
     {
       "name": "hexafluorobenzene",
       "displayName": "Hexafluorobenzene",
       "texture": "assets/fluid/hexafluorobenzene.png",
-      "tooltip": "C6F6"
+      "tooltip": "C6F6",
+      "tier": "EV"
     },
     {
       "name": "hexane",
       "displayName": "Hexane",
       "texture": "assets/fluid/hexane.png",
-      "tooltip": "C6H14"
+      "tooltip": "C6H14",
+      "tier": "MV"
     },
     {
       "name": "holmium",
       "displayName": "Holmium",
       "texture": "assets/fluid/holmium.png",
-      "tooltip": "Holmium (Ho)"
+      "tooltip": "Holmium (Ho)",
+      "tier": "UHV"
     },
     {
       "name": "hydrochloric_acid",
       "displayName": "Hydrochloric Acid",
       "texture": "assets/fluid/hydrochloric_acid.png",
-      "tooltip": "HCl"
+      "tooltip": "HCl",
+      "tier": "LV"
     },
     {
       "name": "hydrogen",
       "displayName": "Hydrogen",
       "texture": "assets/fluid/hydrogen.png",
-      "tooltip": "Hydrogen (H)"
+      "tooltip": "Hydrogen (H)",
+      "tier": "LV"
     },
     {
       "name": "hydrogen_bromide",
       "displayName": "Hydrogen Bromide",
       "texture": "assets/fluid/hydrogen_bromide.png",
-      "tooltip": "HBr"
+      "tooltip": "HBr",
+      "tier": "HV"
     },
     {
       "name": "hydrogen_chloride",
       "displayName": "Hydrogen Chloride",
       "texture": "assets/fluid/hydrogen_chloride.png",
-      "tooltip": "HCl"
+      "tooltip": "HCl",
+      "tier": "LV"
     },
     {
       "name": "hydrogen_cyanide",
       "displayName": "Hydrogen Cyanide",
       "texture": "assets/fluid/hydrogen_cyanide.png",
-      "tooltip": "HCN"
+      "tooltip": "HCN",
+      "tier": "HV"
     },
     {
       "name": "hydrogen_fluoride",
       "displayName": "Hydrogen Fluoride",
       "texture": "assets/fluid/hydrogen_fluoride.png",
-      "tooltip": "HF"
+      "tooltip": "HF",
+      "tier": "MV"
     },
     {
       "name": "hydrogen_iodide",
       "displayName": "Hydrogen Iodide",
       "texture": "assets/fluid/hydrogen_iodide.png",
-      "tooltip": "HI"
+      "tooltip": "HI",
+      "tier": "HV"
     },
     {
       "name": "hydrogen_peroxide",
       "displayName": "Hydrogen Peroxide",
       "texture": "assets/fluid/hydrogen_peroxide.png",
-      "tooltip": "H2O2"
+      "tooltip": "H2O2",
+      "tier": "MV"
     },
     {
       "name": "hydrogen_sulfide",
       "displayName": "Hydrogen Sulfide",
       "texture": "assets/fluid/hydrogen_sulfide.png",
-      "tooltip": "H2S"
+      "tooltip": "H2S",
+      "tier": "MV"
     },
     {
       "name": "iodine",
       "displayName": "Iodine",
       "texture": "assets/fluid/iodine.png",
-      "tooltip": "Iodine (I)"
+      "tooltip": "Iodine (I)",
+      "tier": "MV"
     },
     {
       "name": "isobutane",
       "displayName": "Isobutane",
       "texture": "assets/fluid/isobutane.png",
-      "tooltip": "C4H10"
+      "tooltip": "C4H10",
+      "tier": "LV"
     },
     {
       "name": "isobutanol",
       "displayName": "Isobutanol",
       "texture": "assets/fluid/isobutanol.png",
-      "tooltip": "C4H9OH"
+      "tooltip": "C4H9OH",
+      "tier": "MV"
     },
     {
       "name": "isopropanol",
       "displayName": "Isopropanol",
       "texture": "assets/fluid/isopropanol.png",
-      "tooltip": "C3H8O"
+      "tooltip": "C3H8O",
+      "tier": "MV"
     },
     {
       "name": "krypton",
       "displayName": "Krypton",
       "texture": "assets/fluid/krypton.png",
-      "tooltip": "Krypton (Kr)"
+      "tooltip": "Krypton (Kr)",
+      "tier": "MV"
     },
     {
       "name": "lutetium",
       "displayName": "Lutetium",
       "texture": "assets/fluid/lutetium.png",
-      "tooltip": "Lutetium (Lu)"
+      "tooltip": "Lutetium (Lu)",
+      "tier": "HV"
     },
     {
       "name": "manganese",
       "displayName": "Manganese",
       "texture": "assets/fluid/manganese.png",
-      "tooltip": "Manganese (Mn)"
+      "tooltip": "Manganese (Mn)",
+      "tier": "MV"
     },
     {
       "name": "mendelevium",
       "displayName": "Mendelevium",
       "texture": "assets/fluid/mendelevium.png",
-      "tooltip": "Mendelevium (Md)"
+      "tooltip": "Mendelevium (Md)",
+      "tier": "HV"
     },
     {
       "name": "methane",
       "displayName": "Methane",
       "texture": "assets/fluid/methane.png",
-      "tooltip": "CH4"
+      "tooltip": "CH4",
+      "tier": "LV"
     },
     {
       "name": "mercury",
       "displayName": "Mercury",
       "texture": "assets/fluid/mercury.png",
-      "tooltip": "Mercury (Hg)"
+      "tooltip": "Mercury (Hg)",
+      "tier": "MV"
     },
     {
       "name": "methanol",
       "displayName": "Methanol",
       "texture": "assets/fluid/methanol.png",
-      "tooltip": "CH3OH"
+      "tooltip": "CH3OH",
+      "tier": "MV"
     },
     {
       "name": "methyl_ethyl_ketone",
       "displayName": "Methyl Ethyl Ketone",
       "texture": "assets/fluid/methyl_ethyl_ketone.png",
-      "tooltip": "C4H8O"
+      "tooltip": "C4H8O",
+      "tier": "HV"
     },
     {
       "name": "methylamine",
       "displayName": "Methylamine",
       "texture": "assets/fluid/methylamine.png",
-      "tooltip": "CH3NH2"
+      "tooltip": "CH3NH2",
+      "tier": "MV"
     },
     {
       "name": "neon",
       "displayName": "Neon",
       "texture": "assets/fluid/neon.png",
-      "tooltip": "Neon (Ne)"
+      "tooltip": "Neon (Ne)",
+      "tier": "MV"
     },
     {
       "name": "nitric_acid",
       "displayName": "Nitric Acid",
       "texture": "assets/fluid/nitric_acid.png",
-      "tooltip": "HNO3"
+      "tooltip": "HNO3",
+      "tier": "MV"
     },
     {
       "name": "nitric_oxide",
       "displayName": "Nitric Oxide",
       "texture": "assets/fluid/nitric_oxide.png",
-      "tooltip": "NO"
+      "tooltip": "NO",
+      "tier": "MV"
     },
     {
       "name": "nitrogen",
       "displayName": "Nitrogen",
       "texture": "assets/fluid/nitrogen.png",
-      "tooltip": "Nitrogen (N)"
+      "tooltip": "Nitrogen (N)",
+      "tier": "LV"
     },
     {
       "name": "nitrogen_dioxide",
       "displayName": "Nitrogen Dioxide",
       "texture": "assets/fluid/nitrogen_dioxide.png",
-      "tooltip": "NO2"
+      "tooltip": "NO2",
+      "tier": "MV"
     },
     {
       "name": "nitrous_oxide",
       "displayName": "Nitrous Oxide",
       "texture": "assets/fluid/nitrous_oxide.png",
-      "tooltip": "N2O"
+      "tooltip": "N2O",
+      "tier": "MV"
     },
     {
       "name": "nonane",
       "displayName": "Nonane",
       "texture": "assets/fluid/nonane.png",
-      "tooltip": "C9H20"
+      "tooltip": "C9H20",
+      "tier": "MV"
     },
     {
       "name": "octane",
       "displayName": "Octane",
       "texture": "assets/fluid/octane.png",
-      "tooltip": "C8H18"
+      "tooltip": "C8H18",
+      "tier": "MV"
     },
     {
       "name": "oganesson",
       "displayName": "Oganesson",
       "texture": "assets/fluid/oganesson.png",
-      "tooltip": "Oganesson (Og)"
+      "tooltip": "Oganesson (Og)",
+      "tier": "HV"
     },
     {
       "name": "oleum",
       "displayName": "Oleum",
       "texture": "assets/fluid/oleum.png",
-      "tooltip": "H2SO4\u00b7xSO3"
+      "tooltip": "H2SO4\u00b7xSO3",
+      "tier": "HV"
     },
     {
       "name": "oxygen",
       "displayName": "Oxygen",
       "texture": "assets/fluid/oxygen.png",
-      "tooltip": "Oxygen (O)"
+      "tooltip": "Oxygen (O)",
+      "tier": "LV"
     },
     {
       "name": "pentane",
       "displayName": "Pentane",
       "texture": "assets/fluid/pentane.png",
-      "tooltip": "C5H12"
+      "tooltip": "C5H12",
+      "tier": "MV"
     },
     {
       "name": "phosgene",
       "displayName": "Phosgene",
       "texture": "assets/fluid/phosgene.png",
-      "tooltip": "COCl2"
+      "tooltip": "COCl2",
+      "tier": "HV"
     },
     {
       "name": "phosphine",
       "displayName": "Phosphine",
       "texture": "assets/fluid/phosphine.png",
-      "tooltip": "PH3"
+      "tooltip": "PH3",
+      "tier": "HV"
     },
     {
       "name": "phosphoric_acid",
       "displayName": "Phosphoric Acid",
       "texture": "assets/fluid/phosphoric_acid.png",
-      "tooltip": "H3PO4"
+      "tooltip": "H3PO4",
+      "tier": "MV"
     },
     {
       "name": "polonium",
       "displayName": "Polonium",
       "texture": "assets/fluid/polonium.png",
-      "tooltip": "Polonium (Po)"
+      "tooltip": "Polonium (Po)",
+      "tier": "HV"
     },
     {
       "name": "praseodymium",
       "displayName": "Praseodymium",
       "texture": "assets/fluid/praseodymium.png",
-      "tooltip": "Praseodymium (Pr)"
+      "tooltip": "Praseodymium (Pr)",
+      "tier": "ZPM"
     },
     {
       "name": "promethium",
       "displayName": "Promethium",
       "texture": "assets/fluid/promethium.png",
-      "tooltip": "Promethium (Pm)"
+      "tooltip": "Promethium (Pm)",
+      "tier": "ZPM"
     },
     {
       "name": "propane",
       "displayName": "Propane",
       "texture": "assets/fluid/propane.png",
-      "tooltip": "C3H8"
+      "tooltip": "C3H8",
+      "tier": "LV"
     },
     {
       "name": "propionic_acid",
       "displayName": "Propionic Acid",
       "texture": "assets/fluid/propionic_acid.png",
-      "tooltip": "C3H6O2"
+      "tooltip": "C3H6O2",
+      "tier": "HV"
     },
     {
       "name": "propylene",
       "displayName": "Propylene",
       "texture": "assets/fluid/propylene.png",
-      "tooltip": "C3H6"
+      "tooltip": "C3H6",
+      "tier": "MV"
     },
     {
       "name": "propylene_glycol",
       "displayName": "Propylene Glycol",
       "texture": "assets/fluid/propylene_glycol.png",
-      "tooltip": "C3H8O2"
+      "tooltip": "C3H8O2",
+      "tier": "HV"
     },
     {
       "name": "protactinium",
       "displayName": "Protactinium",
       "texture": "assets/fluid/protactinium.png",
-      "tooltip": "Protactinium (Pa)"
+      "tooltip": "Protactinium (Pa)",
+      "tier": "UV"
     },
     {
       "name": "pyridine",
       "displayName": "Pyridine",
       "texture": "assets/fluid/pyridine.png",
-      "tooltip": "C5H5N"
+      "tooltip": "C5H5N",
+      "tier": "HV"
     },
     {
       "name": "radon",
       "displayName": "Radon",
       "texture": "assets/fluid/radon.png",
-      "tooltip": "Radon (Rn)"
+      "tooltip": "Radon (Rn)",
+      "tier": "EV"
     },
     {
       "name": "rhenium",
       "displayName": "Rhenium",
       "texture": "assets/fluid/rhenium.png",
-      "tooltip": "Rhenium (Re)"
+      "tooltip": "Rhenium (Re)",
+      "tier": "LuV"
     },
     {
       "name": "scandium",
       "displayName": "Scandium",
       "texture": "assets/fluid/scandium.png",
-      "tooltip": "Scandium (Sc)"
+      "tooltip": "Scandium (Sc)",
+      "tier": "HV"
     },
     {
       "name": "seaborgium",
       "displayName": "Seaborgium",
       "texture": "assets/fluid/seaborgium.png",
-      "tooltip": "Seaborgium"
+      "tooltip": "Seaborgium",
+      "tier": "HV"
     },
     {
       "name": "selenium",
       "displayName": "Selenium",
       "texture": "assets/fluid/selenium.png",
-      "tooltip": "Selenium (Se)"
+      "tooltip": "Selenium (Se)",
+      "tier": "HV"
     },
     {
       "name": "silane",
       "displayName": "Silane",
       "texture": "assets/fluid/silane.png",
-      "tooltip": "SiH4"
+      "tooltip": "SiH4",
+      "tier": "HV"
     },
     {
       "name": "styrene",
       "displayName": "Styrene",
       "texture": "assets/fluid/styrene.png",
-      "tooltip": "C8H8"
+      "tooltip": "C8H8",
+      "tier": "HV"
     },
     {
       "name": "sulfur_dioxide",
       "displayName": "Sulfur Dioxide",
       "texture": "assets/fluid/sulfur_dioxide.png",
-      "tooltip": "SO2"
+      "tooltip": "SO2",
+      "tier": "LV"
     },
     {
       "name": "sulfur_hexafluoride",
       "displayName": "Sulfur Hexafluoride",
       "texture": "assets/fluid/sulfur_hexafluoride.png",
-      "tooltip": "SF6"
+      "tooltip": "SF6",
+      "tier": "HV"
     },
     {
       "name": "sulfur_trioxide",
       "displayName": "Sulfur Trioxide",
       "texture": "assets/fluid/sulfur_trioxide.png",
-      "tooltip": "SO3"
+      "tooltip": "SO3",
+      "tier": "MV"
     },
     {
       "name": "sulfuric_acid",
       "displayName": "Sulfuric Acid",
       "texture": "assets/fluid/sulfuric_acid.png",
-      "tooltip": "H2SO4"
+      "tooltip": "H2SO4",
+      "tier": "MV"
     },
     {
       "name": "technetium",
       "displayName": "Technetium",
       "texture": "assets/fluid/technetium.png",
-      "tooltip": "Technetium (Tc)"
+      "tooltip": "Technetium (Tc)",
+      "tier": "HV"
     },
     {
       "name": "terbium",
       "displayName": "Terbium",
       "texture": "assets/fluid/terbium.png",
-      "tooltip": "Terbium (Tb)"
+      "tooltip": "Terbium (Tb)",
+      "tier": "UHV"
     },
     {
       "name": "tert_butanol",
       "displayName": "Tert Butanol",
       "texture": "assets/fluid/tert_butanol.png",
-      "tooltip": "C4H9OH"
+      "tooltip": "C4H9OH",
+      "tier": "MV"
     },
     {
       "name": "tetrachloroethylene",
       "displayName": "Tetrachloroethylene",
       "texture": "assets/fluid/tetrachloroethylene.png",
-      "tooltip": "C2Cl4"
+      "tooltip": "C2Cl4",
+      "tier": "HV"
     },
     {
       "name": "tetrafluoroethane",
       "displayName": "Tetrafluoroethane",
       "texture": "assets/fluid/tetrafluoroethane.png",
-      "tooltip": "C2H2F4"
+      "tooltip": "C2H2F4",
+      "tier": "EV"
     },
     {
       "name": "tetrahydrofuran",
       "displayName": "Tetrahydrofuran",
       "texture": "assets/fluid/tetrahydrofuran.png",
-      "tooltip": "C4H8O"
+      "tooltip": "C4H8O",
+      "tier": "HV"
     },
     {
       "name": "thulium",
       "displayName": "Thulium",
       "texture": "assets/fluid/thulium.png",
-      "tooltip": "Thulium (Tm)"
+      "tooltip": "Thulium (Tm)",
+      "tier": "UHV"
     },
     {
       "name": "toluene",
       "displayName": "Toluene",
       "texture": "assets/fluid/toluene.png",
-      "tooltip": "C7H8"
+      "tooltip": "C7H8",
+      "tier": "MV"
     },
     {
       "name": "trichloroethylene",
       "displayName": "Trichloroethylene",
       "texture": "assets/fluid/trichloroethylene.png",
-      "tooltip": "C2HCl3"
+      "tooltip": "C2HCl3",
+      "tier": "HV"
     },
     {
       "name": "trichlorofluoromethane",
       "displayName": "Trichlorofluoromethane",
       "texture": "assets/fluid/trichlorofluoromethane.png",
-      "tooltip": "CCl3F"
+      "tooltip": "CCl3F",
+      "tier": "EV"
     },
     {
       "name": "triethylamine",
       "displayName": "Triethylamine",
       "texture": "assets/fluid/triethylamine.png",
-      "tooltip": "C6H15N"
+      "tooltip": "C6H15N",
+      "tier": "HV"
     },
     {
       "name": "trimethylamine",
       "displayName": "Trimethylamine",
       "texture": "assets/fluid/trimethylamine.png",
-      "tooltip": "(CH3)3N"
+      "tooltip": "(CH3)3N",
+      "tier": "MV"
     },
     {
       "name": "vinyl_chloride",
       "displayName": "Vinyl Chloride",
       "texture": "assets/fluid/vinyl_chloride.png",
-      "tooltip": "C2H3Cl"
+      "tooltip": "C2H3Cl",
+      "tier": "MV"
     },
     {
       "name": "water",
       "displayName": "Water",
       "texture": "assets/fluid/water.png",
-      "tooltip": "H2O"
+      "tooltip": "H2O",
+      "tier": "LV"
     },
     {
       "name": "xenon",
       "displayName": "Xenon",
       "texture": "assets/fluid/xenon.png",
-      "tooltip": "Xenon (Xe)"
+      "tooltip": "Xenon (Xe)",
+      "tier": "MV"
     },
     {
       "name": "xylene",
       "displayName": "Xylene",
       "texture": "assets/fluid/xylene.png",
-      "tooltip": "C8H10"
+      "tooltip": "C8H10",
+      "tier": "HV"
     },
     {
       "name": "yttrium",
       "displayName": "Yttrium",
       "texture": "assets/fluid/yttrium.png",
-      "tooltip": "Yttrium (Y)"
+      "tooltip": "Yttrium (Y)",
+      "tier": "HV"
     },
     {
       "name": "alkali_solution",
       "displayName": "Alkali Solution",
       "texture": "assets/fluid/alkali_solution.png",
-      "tooltip": "NaOH (aq)"
+      "tooltip": "NaOH (aq)",
+      "tier": "MV"
     },
     {
       "name": "brine",
       "displayName": "Brine",
       "texture": "assets/fluid/brine.png",
-      "tooltip": "NaCl (aq)"
+      "tooltip": "NaCl (aq)",
+      "tier": "LV"
     },
     {
       "name": "flotation_water",
       "displayName": "Flotation Water",
       "texture": "assets/fluid/flotation_water.png",
-      "tooltip": "H2O + Frother"
+      "tooltip": "H2O + Frother",
+      "tier": "LV"
     },
     {
       "name": "lubricant",
       "displayName": "Lubricant",
       "texture": "assets/fluid/lubricant.png",
-      "tooltip": "Hydrocarbon Oil"
+      "tooltip": "Hydrocarbon Oil",
+      "tier": "MV"
     },
     {
       "name": "quicksilver",
       "displayName": "Quicksilver",
       "texture": "assets/fluid/quicksilver.png",
-      "tooltip": "Mercury (Hg)"
+      "tooltip": "Mercury (Hg)",
+      "tier": "MV"
     },
     {
       "name": "acid_tailings",
       "displayName": "Acid Tailings",
       "texture": "assets/fluid/acid_tailings.png",
-      "tooltip": "H2O + Sulfides"
+      "tooltip": "H2O + Sulfides",
+      "tier": "MV"
     },
     {
       "name": "spent_acid",
       "displayName": "Spent Acid",
       "texture": "assets/fluid/spent_acid.png",
-      "tooltip": "H2SO4 (dilute spent)"
+      "tooltip": "H2SO4 (dilute spent)",
+      "tier": "MV"
     },
     {
       "name": "spent_caustic",
       "displayName": "Spent Caustic",
       "texture": "assets/fluid/spent_caustic.png",
-      "tooltip": "NaOH (aq spent)"
+      "tooltip": "NaOH (aq spent)",
+      "tier": "MV"
     },
     {
       "name": "spent_brine",
       "displayName": "Spent Brine",
       "texture": "assets/fluid/spent_brine.png",
-      "tooltip": "NaCl (aq spent)"
+      "tooltip": "NaCl (aq spent)",
+      "tier": "MV"
     },
     {
       "name": "slurry",
       "displayName": "Slurry",
       "texture": "assets/fluid/slurry.png",
-      "tooltip": "H2O + Solids"
+      "tooltip": "H2O + Solids",
+      "tier": "LV"
     },
     {
       "name": "aluminum_pregnant_leach_solution",
       "displayName": "Aluminum Pregnant Leach Solution",
       "texture": "assets/fluid/aluminum_pregnant_leach_solution.png",
-      "tooltip": "Metal-bearing solution"
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
     },
     {
       "name": "beryllium_pregnant_leach_solution",
       "displayName": "Beryllium Pregnant Leach Solution",
       "texture": "assets/fluid/beryllium_pregnant_leach_solution.png",
-      "tooltip": "Metal-bearing solution"
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
     },
     {
       "name": "lithium_pregnant_leach_solution",
       "displayName": "Lithium Pregnant Leach Solution",
       "texture": "assets/fluid/lithium_pregnant_leach_solution.png",
-      "tooltip": "Metal-bearing solution"
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
     },
     {
       "name": "niobium_pregnant_leach_solution",
       "displayName": "Niobium Pregnant Leach Solution",
       "texture": "assets/fluid/niobium_pregnant_leach_solution.png",
-      "tooltip": "Metal-bearing solution"
+      "tooltip": "Metal-bearing solution",
+      "tier": "LuV"
     },
     {
       "name": "tantalum_pregnant_leach_solution",
       "displayName": "Tantalum Pregnant Leach Solution",
       "texture": "assets/fluid/tantalum_pregnant_leach_solution.png",
-      "tooltip": "Metal-bearing solution"
+      "tooltip": "Metal-bearing solution",
+      "tier": "LuV"
     },
     {
       "name": "thorium_pregnant_leach_solution",
       "displayName": "Thorium Pregnant Leach Solution",
       "texture": "assets/fluid/thorium_pregnant_leach_solution.png",
-      "tooltip": "Metal-bearing solution"
+      "tooltip": "Metal-bearing solution",
+      "tier": "UV"
     },
     {
       "name": "uranium_pregnant_leach_solution",
       "displayName": "Uranium Pregnant Leach Solution",
       "texture": "assets/fluid/uranium_pregnant_leach_solution.png",
-      "tooltip": "Metal-bearing solution"
+      "tooltip": "Metal-bearing solution",
+      "tier": "UV"
     },
     {
       "name": "vanadium_pregnant_leach_solution",
       "displayName": "Vanadium Pregnant Leach Solution",
       "texture": "assets/fluid/vanadium_pregnant_leach_solution.png",
-      "tooltip": "Metal-bearing solution"
+      "tooltip": "Metal-bearing solution",
+      "tier": "LuV"
     },
     {
       "name": "molten_aluminum",

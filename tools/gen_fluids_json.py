@@ -20,6 +20,7 @@ def load_rows(csv_path):
                 "displayName": (row.get("displayName") or "").strip(),
                 "tooltip": (row.get("tooltip") or "").strip(),
                 "hex": (row.get("hex") or "").strip(),
+                "tier": (row.get("voltageTier") or "").strip(),
             })
     return rows
 
@@ -81,12 +82,15 @@ def main():
     fluids.extend(extra)
     for r in fluid_rows:
         name = r["name"]
-        fluids.append({
+        entry = {
             "name": name,
             "displayName": r["displayName"] or titleize(name),
             "texture": f"assets/fluid/{name}.png",
             "tooltip": r["tooltip"],
-        })
+        }
+        if r["tier"]:
+            entry["tier"] = r["tier"]
+        fluids.append(entry)
     for r in material_rows:
         name = r["name"]
         mat_display = r["displayName"] or titleize(name)
