@@ -138,6 +138,39 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
 }
 
 #define MACHINE_RNG_KEY "__rng"
+#define MACHINE_PROV_GEN_CARRY_KEY "__provGenCarry"
+
+uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu) {
+  if (ctx == NULL || ctx->state == NULL || baseEu == 0)
+    return 0;
+  BlockEnergyStorage *e = MachineCtx_Energy(ctx, storage);
+  if (e == NULL || e->capacity == 0)
+    return 0;
+  uint64_t space = e->capacity > e->amount ? e->capacity - e->amount : 0;
+  if (space == 0)
+    return 0;
+  uint64_t euMilli =
+      baseEu > UINT64_MAX / PROVIDENCE_MULT_SCALE
+          ? UINT64_MAX
+          : baseEu * PROVIDENCE_MULT_SCALE;
+  const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
+  if (prov != NULL && prov->euMult > 0 &&
+      baseEu <= UINT64_MAX / (PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE))
+    euMilli = baseEu * PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE /
+              (uint64_t)prov->euMult;
+  int32_t carry = BlockState_GetInt(ctx->state, MACHINE_PROV_GEN_CARRY_KEY, 0);
+  if (carry < 0 || carry >= (int32_t)PROVIDENCE_MULT_SCALE)
+    carry = 0;
+  uint64_t total = euMilli + (uint64_t)carry;
+  uint64_t gen = total / PROVIDENCE_MULT_SCALE;
+  if (gen > space)
+    gen = space;
+  else
+    BlockState_SetInt(ctx->state, MACHINE_PROV_GEN_CARRY_KEY,
+                      (int32_t)(total % PROVIDENCE_MULT_SCALE));
+  e->amount += gen;
+  return gen;
+}
 
 static uint32_t Machine_RngNext(MachineContext *ctx) {
   uint32_t s = (uint32_t)BlockState_GetInt(ctx->state, MACHINE_RNG_KEY, 0);

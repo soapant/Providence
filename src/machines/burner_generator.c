@@ -29,10 +29,7 @@ static void BurnerGenTick(MachineContext *ctx) {
 
   int burnLeft = MachineCtx_GetProgress(ctx);
   if (burnLeft > 0) {
-    uint64_t space = e->capacity > e->amount ? e->capacity - e->amount : 0;
-    uint64_t gen = BURN_GEN_EU_PER_TICK;
-    if (gen > space) gen = space;
-    if (gen > 0) e->amount += gen;
+    Machine_GenerateEu(ctx, 0, BURN_GEN_EU_PER_TICK);
     burnLeft--;
     MachineCtx_SetProgress(ctx, burnLeft);
     return;

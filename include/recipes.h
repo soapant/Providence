@@ -234,6 +234,7 @@ bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
 int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
+uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu);
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 
 static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {

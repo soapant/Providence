@@ -5,6 +5,7 @@
 #include "fluids.h"
 #include "game.h"
 #include "capability.h"
+#include "providence.h"
 #include "deps/raymath.h"
 #include "deps/stb_ds.h"
 #include <string.h>
@@ -520,6 +521,57 @@ static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
     Gui_DrawRecipeArrow(screen, NULL);
 }
 
+static uint64_t GuiGeneratorRate(const struct MachineDef *m) {
+  if (m == NULL)
+    return 0;
+  if (m->energyStorageCount > 0 && m->energyStorages[0].maxExtract > 0)
+    return m->energyStorages[0].maxExtract;
+  return VoltageTier_EuPerTick((VoltageTier)m->voltageTier);
+}
+
+static void GuiHoverGeneratorInfo(GuiSlot *slot, GuiScreen *screen, void *user) {
+  (void)slot;
+  (void)screen;
+  const struct MachineDef *m = (const struct MachineDef *)user;
+  const char *tierName = VoltageTier_Name((VoltageTier)m->voltageTier);
+  uint8_t grade = 0;
+  if (screen->bound) {
+    MachineContext ctx = {0};
+    ctx.world = screen->boundWorld;
+    ctx.x = screen->boundX;
+    ctx.y = screen->boundY;
+    ctx.z = screen->boundZ;
+    ctx.state = World_GetBlockState(screen->boundWorld, screen->boundX,
+                                    screen->boundY, screen->boundZ);
+    ctx.def = m;
+    grade = Machine_Providence(&ctx);
+  }
+  uint64_t baseRate = GuiGeneratorRate(m);
+  uint64_t rateMilli = baseRate * PROVIDENCE_MULT_SCALE;
+  const ProvidenceTier *prov = Providence_Get((int)grade);
+  if (prov != NULL && prov->euMult > 0 &&
+      baseRate <= UINT64_MAX / (PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE))
+    rateMilli = baseRate * PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE /
+                (uint64_t)prov->euMult;
+  uint64_t whole = rateMilli / PROVIDENCE_MULT_SCALE;
+  uint64_t frac = (rateMilli % PROVIDENCE_MULT_SCALE) / 100u;
+  char rateText[32];
+  if (frac != 0)
+    snprintf(rateText, sizeof(rateText), "%llu.%llu",
+             (unsigned long long)whole, (unsigned long long)frac);
+  else
+    snprintf(rateText, sizeof(rateText), "%llu", (unsigned long long)whole);
+  char buf[64];
+  snprintf(buf, sizeof(buf), "%s EU/t (%s)", rateText,
+           tierName != NULL ? tierName : "?");
+  Vector2 mouse = GetMousePosition();
+  float tsize = Ui_Scale(18);
+  int tw = (int)Ui_MeasureTextMarkup(buf, tsize);
+  Rectangle tip = {mouse.x + 12.0f, mouse.y - 24.0f, (float)tw + 8.0f, 24.0f};
+  Ui_DrawPanelTex(uiTooltipTex, tip, WHITE);
+  Ui_DrawTextMarkup(buf, (Vector2){tip.x + 4.0f, tip.y + 3.0f}, tsize, WHITE);
+}
+
 int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
                                const struct MachineDef *m,
                                ItemStack *previewSlots, bool bound) {
@@ -565,6 +617,19 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
   }
   if (m->fluidTankCount > 0)
     added += Gui_AddMachineFluidStorages(screen, l, m);
+  if (m->kind == MACHINE_KIND_EU_PRODUCER) {
+    Rectangle r = {(float)(arrowRight + 12),
+                   (float)(centerY - l->slotSize / 2), (float)l->slotSize,
+                   (float)l->slotSize};
+    int idx = Gui_AddSlotEx(screen, r, NULL,
+                           GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_NO_QUICK |
+                               GUI_SLOT_FLAG_INFO,
+                           0, NULL);
+    if (idx >= 0) {
+      screen->slots[idx].onHover = GuiHoverGeneratorInfo;
+      screen->slots[idx].user = (void *)m;
+    }
+  }
   return added;
 }
 
@@ -1100,7 +1165,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                        (int)screen->scrollRect.width,
                        (int)screen->scrollRect.height);
     Texture2D slotTex = Ui_TexSlot();
-    Color tint = Ui_Tint(hot);
+    Color tint = (s->flags & GUI_SLOT_FLAG_INFO)
+                     ? (hot ? (Color){150, 150, 160, 255}
+                            : (Color){55, 55, 70, 255})
+                     : Ui_Tint(hot);
     if (slotTex.id != 0) {
       Ui_DrawPanelTex(slotTex, view, tint);
     } else {
