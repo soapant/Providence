@@ -32318,6 +32318,1464 @@
       "type": "material",
       "tags": "wire_fine",
       "tier": "MV"
+    },
+    {
+      "name": "Manganese Bolt",
+      "displayName": "Manganese Bolt",
+      "icon": "assets/item/misc/manganese_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Manganese Dust",
+      "displayName": "Small Manganese Dust",
+      "icon": "assets/item/misc/manganese_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Tiny Manganese Dust",
+      "displayName": "Tiny Manganese Dust",
+      "icon": "assets/item/misc/manganese_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Foil",
+      "displayName": "Manganese Foil",
+      "icon": "assets/item/misc/manganese_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Gear",
+      "displayName": "Manganese Gear",
+      "icon": "assets/item/misc/manganese_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Manganese Gear",
+      "displayName": "Small Manganese Gear",
+      "icon": "assets/item/misc/manganese_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Gem",
+      "displayName": "Manganese Gem",
+      "icon": "assets/item/misc/manganese_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "MV"
+    },
+    {
+      "name": "Chipped Manganese Gem",
+      "displayName": "Chipped Manganese Gem",
+      "icon": "assets/item/misc/manganese_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "MV"
+    },
+    {
+      "name": "Exquisite Manganese Gem",
+      "displayName": "Exquisite Manganese Gem",
+      "icon": "assets/item/misc/manganese_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "MV"
+    },
+    {
+      "name": "Flawed Manganese Gem",
+      "displayName": "Flawed Manganese Gem",
+      "icon": "assets/item/misc/manganese_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "MV"
+    },
+    {
+      "name": "Flawless Manganese Gem",
+      "displayName": "Flawless Manganese Gem",
+      "icon": "assets/item/misc/manganese_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Lens",
+      "displayName": "Manganese Lens",
+      "icon": "assets/item/misc/manganese_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Nugget",
+      "displayName": "Manganese Nugget",
+      "icon": "assets/item/misc/manganese_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Plate",
+      "displayName": "Manganese Plate",
+      "icon": "assets/item/misc/manganese_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "MV"
+    },
+    {
+      "name": "Dense Manganese Plate",
+      "displayName": "Dense Manganese Plate",
+      "icon": "assets/item/misc/manganese_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "MV"
+    },
+    {
+      "name": "Double Manganese Plate",
+      "displayName": "Double Manganese Plate",
+      "icon": "assets/item/misc/manganese_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Ring",
+      "displayName": "Manganese Ring",
+      "icon": "assets/item/misc/manganese_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Rod",
+      "displayName": "Manganese Rod",
+      "icon": "assets/item/misc/manganese_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "MV"
+    },
+    {
+      "name": "Long Manganese Rod",
+      "displayName": "Long Manganese Rod",
+      "icon": "assets/item/misc/manganese_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Rotor",
+      "displayName": "Manganese Rotor",
+      "icon": "assets/item/misc/manganese_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Round",
+      "displayName": "Manganese Round",
+      "icon": "assets/item/misc/manganese_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Screw",
+      "displayName": "Manganese Screw",
+      "icon": "assets/item/misc/manganese_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Small Parts",
+      "displayName": "Manganese Small Parts",
+      "icon": "assets/item/misc/manganese_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Spring",
+      "displayName": "Manganese Spring",
+      "icon": "assets/item/misc/manganese_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Manganese Spring",
+      "displayName": "Small Manganese Spring",
+      "icon": "assets/item/misc/manganese_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Turbine Blade",
+      "displayName": "Manganese Turbine Blade",
+      "icon": "assets/item/misc/manganese_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "MV"
+    },
+    {
+      "name": "Fine Manganese Wire",
+      "displayName": "Fine Manganese Wire",
+      "icon": "assets/item/misc/manganese_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Bolt",
+      "displayName": "Cadmium Bolt",
+      "icon": "assets/item/misc/cadmium_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Cadmium Dust",
+      "displayName": "Small Cadmium Dust",
+      "icon": "assets/item/misc/cadmium_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Tiny Cadmium Dust",
+      "displayName": "Tiny Cadmium Dust",
+      "icon": "assets/item/misc/cadmium_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Foil",
+      "displayName": "Cadmium Foil",
+      "icon": "assets/item/misc/cadmium_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Gear",
+      "displayName": "Cadmium Gear",
+      "icon": "assets/item/misc/cadmium_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Cadmium Gear",
+      "displayName": "Small Cadmium Gear",
+      "icon": "assets/item/misc/cadmium_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Gem",
+      "displayName": "Cadmium Gem",
+      "icon": "assets/item/misc/cadmium_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "MV"
+    },
+    {
+      "name": "Chipped Cadmium Gem",
+      "displayName": "Chipped Cadmium Gem",
+      "icon": "assets/item/misc/cadmium_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "MV"
+    },
+    {
+      "name": "Exquisite Cadmium Gem",
+      "displayName": "Exquisite Cadmium Gem",
+      "icon": "assets/item/misc/cadmium_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "MV"
+    },
+    {
+      "name": "Flawed Cadmium Gem",
+      "displayName": "Flawed Cadmium Gem",
+      "icon": "assets/item/misc/cadmium_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "MV"
+    },
+    {
+      "name": "Flawless Cadmium Gem",
+      "displayName": "Flawless Cadmium Gem",
+      "icon": "assets/item/misc/cadmium_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Lens",
+      "displayName": "Cadmium Lens",
+      "icon": "assets/item/misc/cadmium_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Nugget",
+      "displayName": "Cadmium Nugget",
+      "icon": "assets/item/misc/cadmium_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Plate",
+      "displayName": "Cadmium Plate",
+      "icon": "assets/item/misc/cadmium_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "MV"
+    },
+    {
+      "name": "Dense Cadmium Plate",
+      "displayName": "Dense Cadmium Plate",
+      "icon": "assets/item/misc/cadmium_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "MV"
+    },
+    {
+      "name": "Double Cadmium Plate",
+      "displayName": "Double Cadmium Plate",
+      "icon": "assets/item/misc/cadmium_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Ring",
+      "displayName": "Cadmium Ring",
+      "icon": "assets/item/misc/cadmium_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Rod",
+      "displayName": "Cadmium Rod",
+      "icon": "assets/item/misc/cadmium_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "MV"
+    },
+    {
+      "name": "Long Cadmium Rod",
+      "displayName": "Long Cadmium Rod",
+      "icon": "assets/item/misc/cadmium_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Rotor",
+      "displayName": "Cadmium Rotor",
+      "icon": "assets/item/misc/cadmium_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Round",
+      "displayName": "Cadmium Round",
+      "icon": "assets/item/misc/cadmium_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Screw",
+      "displayName": "Cadmium Screw",
+      "icon": "assets/item/misc/cadmium_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Small Parts",
+      "displayName": "Cadmium Small Parts",
+      "icon": "assets/item/misc/cadmium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Spring",
+      "displayName": "Cadmium Spring",
+      "icon": "assets/item/misc/cadmium_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Cadmium Spring",
+      "displayName": "Small Cadmium Spring",
+      "icon": "assets/item/misc/cadmium_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Turbine Blade",
+      "displayName": "Cadmium Turbine Blade",
+      "icon": "assets/item/misc/cadmium_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "MV"
+    },
+    {
+      "name": "Fine Cadmium Wire",
+      "displayName": "Fine Cadmium Wire",
+      "icon": "assets/item/misc/cadmium_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "MV"
+    },
+    {
+      "name": "Germanium Bolt",
+      "displayName": "Germanium Bolt",
+      "icon": "assets/item/misc/germanium_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Germanium Dust",
+      "displayName": "Small Germanium Dust",
+      "icon": "assets/item/misc/germanium_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Tiny Germanium Dust",
+      "displayName": "Tiny Germanium Dust",
+      "icon": "assets/item/misc/germanium_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Foil",
+      "displayName": "Germanium Foil",
+      "icon": "assets/item/misc/germanium_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Gear",
+      "displayName": "Germanium Gear",
+      "icon": "assets/item/misc/germanium_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Germanium Gear",
+      "displayName": "Small Germanium Gear",
+      "icon": "assets/item/misc/germanium_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Gem",
+      "displayName": "Germanium Gem",
+      "icon": "assets/item/misc/germanium_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "HV"
+    },
+    {
+      "name": "Chipped Germanium Gem",
+      "displayName": "Chipped Germanium Gem",
+      "icon": "assets/item/misc/germanium_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "HV"
+    },
+    {
+      "name": "Exquisite Germanium Gem",
+      "displayName": "Exquisite Germanium Gem",
+      "icon": "assets/item/misc/germanium_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawed Germanium Gem",
+      "displayName": "Flawed Germanium Gem",
+      "icon": "assets/item/misc/germanium_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawless Germanium Gem",
+      "displayName": "Flawless Germanium Gem",
+      "icon": "assets/item/misc/germanium_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Lens",
+      "displayName": "Germanium Lens",
+      "icon": "assets/item/misc/germanium_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Nugget",
+      "displayName": "Germanium Nugget",
+      "icon": "assets/item/misc/germanium_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Plate",
+      "displayName": "Germanium Plate",
+      "icon": "assets/item/misc/germanium_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "HV"
+    },
+    {
+      "name": "Dense Germanium Plate",
+      "displayName": "Dense Germanium Plate",
+      "icon": "assets/item/misc/germanium_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Germanium Plate",
+      "displayName": "Double Germanium Plate",
+      "icon": "assets/item/misc/germanium_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Ring",
+      "displayName": "Germanium Ring",
+      "icon": "assets/item/misc/germanium_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Rod",
+      "displayName": "Germanium Rod",
+      "icon": "assets/item/misc/germanium_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "HV"
+    },
+    {
+      "name": "Long Germanium Rod",
+      "displayName": "Long Germanium Rod",
+      "icon": "assets/item/misc/germanium_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Rotor",
+      "displayName": "Germanium Rotor",
+      "icon": "assets/item/misc/germanium_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Round",
+      "displayName": "Germanium Round",
+      "icon": "assets/item/misc/germanium_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Screw",
+      "displayName": "Germanium Screw",
+      "icon": "assets/item/misc/germanium_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Small Parts",
+      "displayName": "Germanium Small Parts",
+      "icon": "assets/item/misc/germanium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Spring",
+      "displayName": "Germanium Spring",
+      "icon": "assets/item/misc/germanium_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Germanium Spring",
+      "displayName": "Small Germanium Spring",
+      "icon": "assets/item/misc/germanium_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Turbine Blade",
+      "displayName": "Germanium Turbine Blade",
+      "icon": "assets/item/misc/germanium_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Fine Germanium Wire",
+      "displayName": "Fine Germanium Wire",
+      "icon": "assets/item/misc/germanium_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Bolt",
+      "displayName": "Selenium Bolt",
+      "icon": "assets/item/misc/selenium_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Selenium Dust",
+      "displayName": "Small Selenium Dust",
+      "icon": "assets/item/misc/selenium_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Tiny Selenium Dust",
+      "displayName": "Tiny Selenium Dust",
+      "icon": "assets/item/misc/selenium_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Foil",
+      "displayName": "Selenium Foil",
+      "icon": "assets/item/misc/selenium_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Gear",
+      "displayName": "Selenium Gear",
+      "icon": "assets/item/misc/selenium_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Selenium Gear",
+      "displayName": "Small Selenium Gear",
+      "icon": "assets/item/misc/selenium_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Gem",
+      "displayName": "Selenium Gem",
+      "icon": "assets/item/misc/selenium_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "HV"
+    },
+    {
+      "name": "Chipped Selenium Gem",
+      "displayName": "Chipped Selenium Gem",
+      "icon": "assets/item/misc/selenium_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "HV"
+    },
+    {
+      "name": "Exquisite Selenium Gem",
+      "displayName": "Exquisite Selenium Gem",
+      "icon": "assets/item/misc/selenium_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawed Selenium Gem",
+      "displayName": "Flawed Selenium Gem",
+      "icon": "assets/item/misc/selenium_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawless Selenium Gem",
+      "displayName": "Flawless Selenium Gem",
+      "icon": "assets/item/misc/selenium_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Lens",
+      "displayName": "Selenium Lens",
+      "icon": "assets/item/misc/selenium_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Nugget",
+      "displayName": "Selenium Nugget",
+      "icon": "assets/item/misc/selenium_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Plate",
+      "displayName": "Selenium Plate",
+      "icon": "assets/item/misc/selenium_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "HV"
+    },
+    {
+      "name": "Dense Selenium Plate",
+      "displayName": "Dense Selenium Plate",
+      "icon": "assets/item/misc/selenium_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Selenium Plate",
+      "displayName": "Double Selenium Plate",
+      "icon": "assets/item/misc/selenium_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Ring",
+      "displayName": "Selenium Ring",
+      "icon": "assets/item/misc/selenium_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Rod",
+      "displayName": "Selenium Rod",
+      "icon": "assets/item/misc/selenium_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "HV"
+    },
+    {
+      "name": "Long Selenium Rod",
+      "displayName": "Long Selenium Rod",
+      "icon": "assets/item/misc/selenium_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Rotor",
+      "displayName": "Selenium Rotor",
+      "icon": "assets/item/misc/selenium_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Round",
+      "displayName": "Selenium Round",
+      "icon": "assets/item/misc/selenium_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Screw",
+      "displayName": "Selenium Screw",
+      "icon": "assets/item/misc/selenium_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Small Parts",
+      "displayName": "Selenium Small Parts",
+      "icon": "assets/item/misc/selenium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Spring",
+      "displayName": "Selenium Spring",
+      "icon": "assets/item/misc/selenium_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Selenium Spring",
+      "displayName": "Small Selenium Spring",
+      "icon": "assets/item/misc/selenium_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Turbine Blade",
+      "displayName": "Selenium Turbine Blade",
+      "icon": "assets/item/misc/selenium_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Fine Selenium Wire",
+      "displayName": "Fine Selenium Wire",
+      "icon": "assets/item/misc/selenium_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "HV"
+    },
+    {
+      "name": "Rhenium Bolt",
+      "displayName": "Rhenium Bolt",
+      "icon": "assets/item/misc/rhenium_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "LuV"
+    },
+    {
+      "name": "Small Rhenium Dust",
+      "displayName": "Small Rhenium Dust",
+      "icon": "assets/item/misc/rhenium_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "LuV"
+    },
+    {
+      "name": "Tiny Rhenium Dust",
+      "displayName": "Tiny Rhenium Dust",
+      "icon": "assets/item/misc/rhenium_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Foil",
+      "displayName": "Rhenium Foil",
+      "icon": "assets/item/misc/rhenium_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Gear",
+      "displayName": "Rhenium Gear",
+      "icon": "assets/item/misc/rhenium_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "LuV"
+    },
+    {
+      "name": "Small Rhenium Gear",
+      "displayName": "Small Rhenium Gear",
+      "icon": "assets/item/misc/rhenium_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Gem",
+      "displayName": "Rhenium Gem",
+      "icon": "assets/item/misc/rhenium_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "LuV"
+    },
+    {
+      "name": "Chipped Rhenium Gem",
+      "displayName": "Chipped Rhenium Gem",
+      "icon": "assets/item/misc/rhenium_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "LuV"
+    },
+    {
+      "name": "Exquisite Rhenium Gem",
+      "displayName": "Exquisite Rhenium Gem",
+      "icon": "assets/item/misc/rhenium_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "LuV"
+    },
+    {
+      "name": "Flawed Rhenium Gem",
+      "displayName": "Flawed Rhenium Gem",
+      "icon": "assets/item/misc/rhenium_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "LuV"
+    },
+    {
+      "name": "Flawless Rhenium Gem",
+      "displayName": "Flawless Rhenium Gem",
+      "icon": "assets/item/misc/rhenium_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Lens",
+      "displayName": "Rhenium Lens",
+      "icon": "assets/item/misc/rhenium_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Nugget",
+      "displayName": "Rhenium Nugget",
+      "icon": "assets/item/misc/rhenium_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Plate",
+      "displayName": "Rhenium Plate",
+      "icon": "assets/item/misc/rhenium_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "LuV"
+    },
+    {
+      "name": "Dense Rhenium Plate",
+      "displayName": "Dense Rhenium Plate",
+      "icon": "assets/item/misc/rhenium_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "LuV"
+    },
+    {
+      "name": "Double Rhenium Plate",
+      "displayName": "Double Rhenium Plate",
+      "icon": "assets/item/misc/rhenium_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Ring",
+      "displayName": "Rhenium Ring",
+      "icon": "assets/item/misc/rhenium_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Rod",
+      "displayName": "Rhenium Rod",
+      "icon": "assets/item/misc/rhenium_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "LuV"
+    },
+    {
+      "name": "Long Rhenium Rod",
+      "displayName": "Long Rhenium Rod",
+      "icon": "assets/item/misc/rhenium_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Rotor",
+      "displayName": "Rhenium Rotor",
+      "icon": "assets/item/misc/rhenium_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Round",
+      "displayName": "Rhenium Round",
+      "icon": "assets/item/misc/rhenium_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Screw",
+      "displayName": "Rhenium Screw",
+      "icon": "assets/item/misc/rhenium_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Small Parts",
+      "displayName": "Rhenium Small Parts",
+      "icon": "assets/item/misc/rhenium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Spring",
+      "displayName": "Rhenium Spring",
+      "icon": "assets/item/misc/rhenium_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "LuV"
+    },
+    {
+      "name": "Small Rhenium Spring",
+      "displayName": "Small Rhenium Spring",
+      "icon": "assets/item/misc/rhenium_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Turbine Blade",
+      "displayName": "Rhenium Turbine Blade",
+      "icon": "assets/item/misc/rhenium_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "LuV"
+    },
+    {
+      "name": "Fine Rhenium Wire",
+      "displayName": "Fine Rhenium Wire",
+      "icon": "assets/item/misc/rhenium_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "LuV"
+    },
+    {
+      "name": "Mercury Bolt",
+      "displayName": "Mercury Bolt",
+      "icon": "assets/item/misc/mercury_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Mercury Dust",
+      "displayName": "Small Mercury Dust",
+      "icon": "assets/item/misc/mercury_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Tiny Mercury Dust",
+      "displayName": "Tiny Mercury Dust",
+      "icon": "assets/item/misc/mercury_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Foil",
+      "displayName": "Mercury Foil",
+      "icon": "assets/item/misc/mercury_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Gear",
+      "displayName": "Mercury Gear",
+      "icon": "assets/item/misc/mercury_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Mercury Gear",
+      "displayName": "Small Mercury Gear",
+      "icon": "assets/item/misc/mercury_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Gem",
+      "displayName": "Mercury Gem",
+      "icon": "assets/item/misc/mercury_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "MV"
+    },
+    {
+      "name": "Chipped Mercury Gem",
+      "displayName": "Chipped Mercury Gem",
+      "icon": "assets/item/misc/mercury_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "MV"
+    },
+    {
+      "name": "Exquisite Mercury Gem",
+      "displayName": "Exquisite Mercury Gem",
+      "icon": "assets/item/misc/mercury_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "MV"
+    },
+    {
+      "name": "Flawed Mercury Gem",
+      "displayName": "Flawed Mercury Gem",
+      "icon": "assets/item/misc/mercury_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "MV"
+    },
+    {
+      "name": "Flawless Mercury Gem",
+      "displayName": "Flawless Mercury Gem",
+      "icon": "assets/item/misc/mercury_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Lens",
+      "displayName": "Mercury Lens",
+      "icon": "assets/item/misc/mercury_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Nugget",
+      "displayName": "Mercury Nugget",
+      "icon": "assets/item/misc/mercury_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Plate",
+      "displayName": "Mercury Plate",
+      "icon": "assets/item/misc/mercury_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "MV"
+    },
+    {
+      "name": "Dense Mercury Plate",
+      "displayName": "Dense Mercury Plate",
+      "icon": "assets/item/misc/mercury_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "MV"
+    },
+    {
+      "name": "Double Mercury Plate",
+      "displayName": "Double Mercury Plate",
+      "icon": "assets/item/misc/mercury_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Ring",
+      "displayName": "Mercury Ring",
+      "icon": "assets/item/misc/mercury_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Rod",
+      "displayName": "Mercury Rod",
+      "icon": "assets/item/misc/mercury_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "MV"
+    },
+    {
+      "name": "Long Mercury Rod",
+      "displayName": "Long Mercury Rod",
+      "icon": "assets/item/misc/mercury_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Rotor",
+      "displayName": "Mercury Rotor",
+      "icon": "assets/item/misc/mercury_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Round",
+      "displayName": "Mercury Round",
+      "icon": "assets/item/misc/mercury_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Screw",
+      "displayName": "Mercury Screw",
+      "icon": "assets/item/misc/mercury_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Small Parts",
+      "displayName": "Mercury Small Parts",
+      "icon": "assets/item/misc/mercury_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Spring",
+      "displayName": "Mercury Spring",
+      "icon": "assets/item/misc/mercury_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "MV"
+    },
+    {
+      "name": "Small Mercury Spring",
+      "displayName": "Small Mercury Spring",
+      "icon": "assets/item/misc/mercury_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Turbine Blade",
+      "displayName": "Mercury Turbine Blade",
+      "icon": "assets/item/misc/mercury_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "MV"
+    },
+    {
+      "name": "Fine Mercury Wire",
+      "displayName": "Fine Mercury Wire",
+      "icon": "assets/item/misc/mercury_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "MV"
     }
   ]
 }

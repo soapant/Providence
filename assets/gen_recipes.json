@@ -26947,6 +26947,1228 @@
       "mode": 10
     },
     {
+      "id": "gen:furnace:manganese:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Manganese Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:wiremill:manganese:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:manganese:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:manganese:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Manganese Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:manganese:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:manganese:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:manganese:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:manganese:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:manganese:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:manganese:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:manganese:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Manganese Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Manganese Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:manganese:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
+      "id": "gen:wiremill:cadmium:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:cadmium:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:cadmium:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Cadmium Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:cadmium:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:cadmium:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:cadmium:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:cadmium:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:cadmium:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:cadmium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cadmium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Cadmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Cadmium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cadmium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
+      "id": "gen:wiremill:germanium:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:germanium:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:germanium:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Germanium Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:germanium:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:germanium:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:germanium:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:germanium:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:germanium:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:germanium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:germanium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Germanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Germanium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:germanium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
+      "id": "gen:wiremill:selenium:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:selenium:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:selenium:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Selenium Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:selenium:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:selenium:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:selenium:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:selenium:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:selenium:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:selenium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:selenium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Selenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Selenium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:selenium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
+      "id": "gen:wiremill:rhenium:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:rhenium:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:rhenium:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Rhenium Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:rhenium:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:rhenium:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:rhenium:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:rhenium:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:rhenium:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:rhenium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rhenium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Rhenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Rhenium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rhenium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
+      "id": "gen:furnace:mercury:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Mercury Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:wiremill:mercury:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:mercury:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:mercury:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Mercury Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:mercury:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:mercury:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:mercury:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:mercury:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:mercury:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:mercury:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:mercury:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Mercury Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Mercury Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:mercury:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:crafting_table:aluminum:ingot>block",
       "machine": "crafting_table",
       "shaped": true,
@@ -39976,6 +41198,594 @@
       "outputs": [
         {
           "item": "Redstone Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:manganese:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:manganese:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        },
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        },
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        },
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        },
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        },
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        },
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        },
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        },
+        {
+          "item": "Manganese Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:cadmium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:cadmium:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Cadmium Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:germanium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:germanium:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Germanium Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:selenium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:selenium:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Selenium Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:rhenium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:rhenium:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rhenium Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:mercury:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:mercury:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        },
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        },
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        },
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        },
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        },
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        },
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        },
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        },
+        {
+          "item": "Mercury Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Ingot",
           "count": 1
         }
       ]

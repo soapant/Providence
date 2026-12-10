@@ -603,6 +603,20 @@
       "dropItem": "Raw Redstone Ore"
     },
     {
+      "name": "Manganese Ore",
+      "tex": "assets/block/ores/manganese_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Manganese Ore"
+    },
+    {
+      "name": "Mercury Ore",
+      "tex": "assets/block/ores/mercury_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Mercury Ore"
+    },
+    {
       "name": "Aluminum Block",
       "tex": "assets/block/ores/aluminum_block.png",
       "solid": true,
@@ -1397,6 +1411,42 @@
     {
       "name": "Redstone Block",
       "tex": "assets/block/ores/redstone_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Manganese Block",
+      "tex": "assets/block/ores/manganese_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Cadmium Block",
+      "tex": "assets/block/ores/cadmium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Germanium Block",
+      "tex": "assets/block/ores/germanium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Selenium Block",
+      "tex": "assets/block/ores/selenium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rhenium Block",
+      "tex": "assets/block/ores/rhenium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Mercury Block",
+      "tex": "assets/block/ores/mercury_block.png",
       "solid": true,
       "hardness": 3.0
     },

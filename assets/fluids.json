@@ -1799,6 +1799,48 @@
       "texture": "assets/fluid/molten_redstone.png",
       "tooltip": "",
       "tier": "MV"
+    },
+    {
+      "name": "molten_manganese",
+      "displayName": "Molten Manganese",
+      "texture": "assets/fluid/molten_manganese.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "molten_cadmium",
+      "displayName": "Molten Cadmium",
+      "texture": "assets/fluid/molten_cadmium.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "molten_germanium",
+      "displayName": "Molten Germanium",
+      "texture": "assets/fluid/molten_germanium.png",
+      "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "molten_selenium",
+      "displayName": "Molten Selenium",
+      "texture": "assets/fluid/molten_selenium.png",
+      "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "molten_rhenium",
+      "displayName": "Molten Rhenium",
+      "texture": "assets/fluid/molten_rhenium.png",
+      "tooltip": "",
+      "tier": "LuV"
+    },
+    {
+      "name": "molten_mercury",
+      "displayName": "Molten Mercury",
+      "texture": "assets/fluid/molten_mercury.png",
+      "tooltip": "",
+      "tier": "MV"
     }
   ]
 }

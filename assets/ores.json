@@ -7156,6 +7156,366 @@
       "tier": "MV"
     },
     {
+      "name": "Concentrated Manganese",
+      "displayName": "Concentrated Manganese",
+      "icon": "assets/item/ores/manganese_concentrated.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "concentrated",
+      "tier": "MV"
+    },
+    {
+      "name": "Crushed Manganese",
+      "displayName": "Crushed Manganese",
+      "icon": "assets/item/ores/manganese_crushed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed",
+      "tier": "MV"
+    },
+    {
+      "name": "Purified Crushed Manganese",
+      "displayName": "Purified Crushed Manganese",
+      "icon": "assets/item/ores/manganese_crushed_purified.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed_purified",
+      "tier": "MV"
+    },
+    {
+      "name": "Refined Crushed Manganese",
+      "displayName": "Refined Crushed Manganese",
+      "icon": "assets/item/ores/manganese_crushed_refined.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed_refined",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Crystal",
+      "displayName": "Manganese Crystal",
+      "icon": "assets/item/ores/manganese_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Dust",
+      "displayName": "Manganese Dust",
+      "icon": "assets/item/ores/manganese_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MV"
+    },
+    {
+      "name": "Impure Manganese Dust",
+      "displayName": "Impure Manganese Dust",
+      "icon": "assets/item/ores/manganese_dust_impure.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_impure",
+      "tier": "MV"
+    },
+    {
+      "name": "Pure Manganese Dust",
+      "displayName": "Pure Manganese Dust",
+      "icon": "assets/item/ores/manganese_dust_pure.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_pure",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Ingot",
+      "displayName": "Manganese Ingot",
+      "icon": "assets/item/ores/manganese_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "MV"
+    },
+    {
+      "name": "Double Manganese Ingot",
+      "displayName": "Double Manganese Ingot",
+      "icon": "assets/item/ores/manganese_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Powder",
+      "displayName": "Manganese Powder",
+      "icon": "assets/item/ores/manganese_powder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "powder",
+      "tier": "MV"
+    },
+    {
+      "name": "Raw Manganese Ore",
+      "displayName": "Raw Manganese Ore",
+      "icon": "assets/item/ores/manganese_raw_ore.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "raw_ore",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Shard",
+      "displayName": "Manganese Shard",
+      "icon": "assets/item/ores/manganese_shard.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "shard",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Sludge",
+      "displayName": "Manganese Sludge",
+      "icon": "assets/item/ores/manganese_sludge.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sludge",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Crystal",
+      "displayName": "Cadmium Crystal",
+      "icon": "assets/item/ores/cadmium_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Ingot",
+      "displayName": "Cadmium Ingot",
+      "icon": "assets/item/ores/cadmium_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "MV"
+    },
+    {
+      "name": "Double Cadmium Ingot",
+      "displayName": "Double Cadmium Ingot",
+      "icon": "assets/item/ores/cadmium_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "MV"
+    },
+    {
+      "name": "Germanium Crystal",
+      "displayName": "Germanium Crystal",
+      "icon": "assets/item/ores/germanium_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "HV"
+    },
+    {
+      "name": "Germanium Ingot",
+      "displayName": "Germanium Ingot",
+      "icon": "assets/item/ores/germanium_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Germanium Ingot",
+      "displayName": "Double Germanium Ingot",
+      "icon": "assets/item/ores/germanium_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Crystal",
+      "displayName": "Selenium Crystal",
+      "icon": "assets/item/ores/selenium_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Ingot",
+      "displayName": "Selenium Ingot",
+      "icon": "assets/item/ores/selenium_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Selenium Ingot",
+      "displayName": "Double Selenium Ingot",
+      "icon": "assets/item/ores/selenium_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Rhenium Crystal",
+      "displayName": "Rhenium Crystal",
+      "icon": "assets/item/ores/rhenium_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "LuV"
+    },
+    {
+      "name": "Rhenium Ingot",
+      "displayName": "Rhenium Ingot",
+      "icon": "assets/item/ores/rhenium_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "LuV"
+    },
+    {
+      "name": "Double Rhenium Ingot",
+      "displayName": "Double Rhenium Ingot",
+      "icon": "assets/item/ores/rhenium_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "LuV"
+    },
+    {
+      "name": "Concentrated Mercury",
+      "displayName": "Concentrated Mercury",
+      "icon": "assets/item/ores/mercury_concentrated.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "concentrated",
+      "tier": "MV"
+    },
+    {
+      "name": "Crushed Mercury",
+      "displayName": "Crushed Mercury",
+      "icon": "assets/item/ores/mercury_crushed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed",
+      "tier": "MV"
+    },
+    {
+      "name": "Purified Crushed Mercury",
+      "displayName": "Purified Crushed Mercury",
+      "icon": "assets/item/ores/mercury_crushed_purified.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed_purified",
+      "tier": "MV"
+    },
+    {
+      "name": "Refined Crushed Mercury",
+      "displayName": "Refined Crushed Mercury",
+      "icon": "assets/item/ores/mercury_crushed_refined.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed_refined",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Crystal",
+      "displayName": "Mercury Crystal",
+      "icon": "assets/item/ores/mercury_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Dust",
+      "displayName": "Mercury Dust",
+      "icon": "assets/item/ores/mercury_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "MV"
+    },
+    {
+      "name": "Impure Mercury Dust",
+      "displayName": "Impure Mercury Dust",
+      "icon": "assets/item/ores/mercury_dust_impure.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_impure",
+      "tier": "MV"
+    },
+    {
+      "name": "Pure Mercury Dust",
+      "displayName": "Pure Mercury Dust",
+      "icon": "assets/item/ores/mercury_dust_pure.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_pure",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Ingot",
+      "displayName": "Mercury Ingot",
+      "icon": "assets/item/ores/mercury_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "MV"
+    },
+    {
+      "name": "Double Mercury Ingot",
+      "displayName": "Double Mercury Ingot",
+      "icon": "assets/item/ores/mercury_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Powder",
+      "displayName": "Mercury Powder",
+      "icon": "assets/item/ores/mercury_powder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "powder",
+      "tier": "MV"
+    },
+    {
+      "name": "Raw Mercury Ore",
+      "displayName": "Raw Mercury Ore",
+      "icon": "assets/item/ores/mercury_raw_ore.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "raw_ore",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Shard",
+      "displayName": "Mercury Shard",
+      "icon": "assets/item/ores/mercury_shard.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "shard",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Sludge",
+      "displayName": "Mercury Sludge",
+      "icon": "assets/item/ores/mercury_sludge.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sludge",
+      "tier": "MV"
+    },
+    {
       "name": "Aluminum Ore",
       "displayName": "Aluminum Ore",
       "icon": "assets/block/ores/aluminum_ore.png",
@@ -7477,6 +7837,24 @@
       "maxStack": 64,
       "type": "block",
       "block": "Redstone Ore",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Ore",
+      "displayName": "Manganese Ore",
+      "icon": "assets/block/ores/manganese_ore.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Manganese Ore",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Ore",
+      "displayName": "Mercury Ore",
+      "icon": "assets/block/ores/mercury_ore.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Mercury Ore",
       "tier": "MV"
     },
     {
@@ -8674,6 +9052,60 @@
       "maxStack": 64,
       "type": "block",
       "block": "Redstone Block",
+      "tier": "MV"
+    },
+    {
+      "name": "Manganese Block",
+      "displayName": "Manganese Block",
+      "icon": "assets/block/ores/manganese_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Manganese Block",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Block",
+      "displayName": "Cadmium Block",
+      "icon": "assets/block/ores/cadmium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Cadmium Block",
+      "tier": "MV"
+    },
+    {
+      "name": "Germanium Block",
+      "displayName": "Germanium Block",
+      "icon": "assets/block/ores/germanium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Germanium Block",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Block",
+      "displayName": "Selenium Block",
+      "icon": "assets/block/ores/selenium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Selenium Block",
+      "tier": "HV"
+    },
+    {
+      "name": "Rhenium Block",
+      "displayName": "Rhenium Block",
+      "icon": "assets/block/ores/rhenium_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Rhenium Block",
+      "tier": "LuV"
+    },
+    {
+      "name": "Mercury Block",
+      "displayName": "Mercury Block",
+      "icon": "assets/block/ores/mercury_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Mercury Block",
       "tier": "MV"
     }
   ]

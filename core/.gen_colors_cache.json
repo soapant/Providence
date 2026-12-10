@@ -643,6 +643,14 @@
     ],
     "hex": "#cbb4a4"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/cadmium_block.png": {
+    "base_sig": [
+      1796711194,
+      402
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/calcium_block.png": {
     "base_sig": [
       1796711194,
@@ -1085,6 +1093,14 @@
     ],
     "hex": "#bfc7cf"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/germanium_block.png": {
+    "base_sig": [
+      1796711194,
+      402
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/gold_block.png": {
     "base_sig": [
       1796711194,
@@ -1361,6 +1377,14 @@
     ],
     "hex": "#dadddf"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/manganese_block.png": {
+    "base_sig": [
+      1796711194,
+      402
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/manganese_bronze_block.png": {
     "base_sig": [
       1796711194,
@@ -1376,6 +1400,14 @@
     ],
     "hex": "#a69489"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/manganese_ore.png": {
+    "base_sig": [
+      1796711194,
+      515
+    ],
+    "hex": "#a89fa8",
+    "mode": "keep-gray"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/meitnerium_block.png": {
     "base_sig": [
       1796711194,
@@ -1390,6 +1422,22 @@
       457
     ],
     "hex": "#c6f1f1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/mercury_block.png": {
+    "base_sig": [
+      1796711194,
+      402
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/mercury_ore.png": {
+    "base_sig": [
+      1796711194,
+      565
+    ],
+    "hex": "#c4c7cc",
+    "mode": "keep-gray"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/mithril_block.png": {
     "base_sig": [
@@ -1819,6 +1867,14 @@
     "hex": "#c93b2b",
     "mode": "keep-gray"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/rhenium_block.png": {
+    "base_sig": [
+      1796711194,
+      402
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/rhodium_block.png": {
     "base_sig": [
       1796711194,
@@ -1923,6 +1979,14 @@
       515
     ],
     "hex": "#9e9d9a"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/selenium_block.png": {
+    "base_sig": [
+      1796711194,
+      402
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/block/ores/signalum_block.png": {
     "base_sig": [
@@ -3286,6 +3350,14 @@
     "hex": "#cbb4a4",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/molten_cadmium.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_calcium.png": {
     "base_sig": [
       1796711193,
@@ -3518,6 +3590,14 @@
     "hex": "#bfc7cf",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/molten_germanium.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_gold.png": {
     "base_sig": [
       1796711193,
@@ -3662,6 +3742,14 @@
     "hex": "#dadddf",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/molten_manganese.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_manganese_bronze.png": {
     "base_sig": [
       1796711193,
@@ -3680,10 +3768,11 @@
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_mercury.png": {
     "base_sig": [
-      1796446744,
+      1796711193,
       6292
     ],
-    "hex": "#c6d1da"
+    "hex": "#c4c7cc",
+    "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_mithril.png": {
     "base_sig": [
@@ -3909,6 +3998,14 @@
     "hex": "#c93b2b",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/molten_rhenium.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_rhodium.png": {
     "base_sig": [
       1796711193,
@@ -3963,6 +4060,14 @@
       6292
     ],
     "hex": "#9e9d9a",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/molten_selenium.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#8f9499",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_signalum.png": {
@@ -5859,6 +5964,78 @@
       163
     ],
     "hex": "#cbb4a4",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_end.png": {
+    "base_sig": [
+      1796711194,
+      334
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_side.png": {
+    "base_sig": [
+      1796711194,
+      274
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_side_1.png": {
+    "base_sig": [
+      1796711194,
+      118
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_side_16.png": {
+    "base_sig": [
+      1796711194,
+      176
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_side_2.png": {
+    "base_sig": [
+      1796711194,
+      136
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_side_32.png": {
+    "base_sig": [
+      1796711194,
+      190
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_side_4.png": {
+    "base_sig": [
+      1796711194,
+      151
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_side_64.png": {
+    "base_sig": [
+      1796711194,
+      202
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/cadmium_cable_side_8.png": {
+    "base_sig": [
+      1796711194,
+      163
+    ],
+    "hex": "#b5b7bd",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/cables/calcium_cable_end.png": {
@@ -7949,6 +8126,78 @@
     "hex": "#bfc7cf",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_end.png": {
+    "base_sig": [
+      1796711194,
+      334
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_side.png": {
+    "base_sig": [
+      1796711194,
+      274
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_side_1.png": {
+    "base_sig": [
+      1796711194,
+      118
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_side_16.png": {
+    "base_sig": [
+      1796711194,
+      176
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_side_2.png": {
+    "base_sig": [
+      1796711194,
+      136
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_side_32.png": {
+    "base_sig": [
+      1796711194,
+      190
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_side_4.png": {
+    "base_sig": [
+      1796711194,
+      151
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_side_64.png": {
+    "base_sig": [
+      1796711194,
+      202
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/germanium_cable_side_8.png": {
+    "base_sig": [
+      1796711194,
+      163
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/cables/gold_cable_end.png": {
     "base_sig": [
       1796711194,
@@ -9317,6 +9566,78 @@
     "hex": "#a69489",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_end.png": {
+    "base_sig": [
+      1796711194,
+      334
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_side.png": {
+    "base_sig": [
+      1796711194,
+      274
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_side_1.png": {
+    "base_sig": [
+      1796711194,
+      118
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_side_16.png": {
+    "base_sig": [
+      1796711194,
+      176
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_side_2.png": {
+    "base_sig": [
+      1796711194,
+      136
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_side_32.png": {
+    "base_sig": [
+      1796711194,
+      190
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_side_4.png": {
+    "base_sig": [
+      1796711194,
+      151
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_side_64.png": {
+    "base_sig": [
+      1796711194,
+      202
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/manganese_cable_side_8.png": {
+    "base_sig": [
+      1796711194,
+      163
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/cables/meitnerium_cable_end.png": {
     "base_sig": [
       1796711194,
@@ -9387,6 +9708,78 @@
       163
     ],
     "hex": "#c6f1f1",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_end.png": {
+    "base_sig": [
+      1796711194,
+      334
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_side.png": {
+    "base_sig": [
+      1796711194,
+      274
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_side_1.png": {
+    "base_sig": [
+      1796711194,
+      118
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_side_16.png": {
+    "base_sig": [
+      1796711194,
+      176
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_side_2.png": {
+    "base_sig": [
+      1796711194,
+      136
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_side_32.png": {
+    "base_sig": [
+      1796711194,
+      190
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_side_4.png": {
+    "base_sig": [
+      1796711194,
+      151
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_side_64.png": {
+    "base_sig": [
+      1796711194,
+      202
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/mercury_cable_side_8.png": {
+    "base_sig": [
+      1796711194,
+      163
+    ],
+    "hex": "#c4c7cc",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/cables/mithril_cable_end.png": {
@@ -11405,6 +11798,78 @@
     "hex": "#c93b2b",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_end.png": {
+    "base_sig": [
+      1796711194,
+      334
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_side.png": {
+    "base_sig": [
+      1796711194,
+      274
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_side_1.png": {
+    "base_sig": [
+      1796711194,
+      118
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_side_16.png": {
+    "base_sig": [
+      1796711194,
+      176
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_side_2.png": {
+    "base_sig": [
+      1796711194,
+      136
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_side_32.png": {
+    "base_sig": [
+      1796711194,
+      190
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_side_4.png": {
+    "base_sig": [
+      1796711194,
+      151
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_side_64.png": {
+    "base_sig": [
+      1796711194,
+      202
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rhenium_cable_side_8.png": {
+    "base_sig": [
+      1796711194,
+      163
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/cables/rhodium_cable_end.png": {
     "base_sig": [
       1796711194,
@@ -11907,6 +12372,78 @@
       163
     ],
     "hex": "#9e9d9a",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_end.png": {
+    "base_sig": [
+      1796711194,
+      334
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_side.png": {
+    "base_sig": [
+      1796711194,
+      274
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_side_1.png": {
+    "base_sig": [
+      1796711194,
+      118
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_side_16.png": {
+    "base_sig": [
+      1796711194,
+      176
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_side_2.png": {
+    "base_sig": [
+      1796711194,
+      136
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_side_32.png": {
+    "base_sig": [
+      1796711194,
+      190
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_side_4.png": {
+    "base_sig": [
+      1796711194,
+      151
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_side_64.png": {
+    "base_sig": [
+      1796711194,
+      202
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/selenium_cable_side_8.png": {
+    "base_sig": [
+      1796711194,
+      163
+    ],
+    "hex": "#8f9499",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/cables/signalum_cable_end.png": {
@@ -18814,6 +19351,222 @@
       260
     ],
     "hex": "#cbb4a4",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_bolt.png": {
+    "base_sig": [
+      1796711194,
+      261
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_dust_small.png": {
+    "base_sig": [
+      1796711194,
+      319
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_dust_tiny.png": {
+    "base_sig": [
+      1796711194,
+      245
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_foil.png": {
+    "base_sig": [
+      1796711194,
+      383
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_gear.png": {
+    "base_sig": [
+      1796711194,
+      418
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_gear_small.png": {
+    "base_sig": [
+      1796711194,
+      343
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_gem.png": {
+    "base_sig": [
+      1796711194,
+      360
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_gem_chipped.png": {
+    "base_sig": [
+      1796711194,
+      352
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_gem_exquisite.png": {
+    "base_sig": [
+      1796711194,
+      313
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_gem_flawed.png": {
+    "base_sig": [
+      1796711194,
+      363
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_gem_flawless.png": {
+    "base_sig": [
+      1796711194,
+      382
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_lens.png": {
+    "base_sig": [
+      1796711194,
+      321
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_nugget.png": {
+    "base_sig": [
+      1796711194,
+      287
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_plate.png": {
+    "base_sig": [
+      1796711194,
+      299
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_plate_dense.png": {
+    "base_sig": [
+      1796711194,
+      354
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_plate_double.png": {
+    "base_sig": [
+      1796711194,
+      327
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_ring.png": {
+    "base_sig": [
+      1796711194,
+      278
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_rod.png": {
+    "base_sig": [
+      1796711194,
+      251
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_rod_long.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_rotor.png": {
+    "base_sig": [
+      1796711194,
+      344
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_round.png": {
+    "base_sig": [
+      1796711194,
+      240
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_screw.png": {
+    "base_sig": [
+      1796711194,
+      286
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_small_parts.png": {
+    "base_sig": [
+      1796711194,
+      974
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_spring.png": {
+    "base_sig": [
+      1796711194,
+      337
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_spring_small.png": {
+    "base_sig": [
+      1796711194,
+      305
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_turbine_blade.png": {
+    "base_sig": [
+      1796711194,
+      314
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/cadmium_wire_fine.png": {
+    "base_sig": [
+      1796711194,
+      260
+    ],
+    "hex": "#b5b7bd",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/misc/calcium_bolt.png": {
@@ -34390,6 +35143,222 @@
     ],
     "hex": "#a7a9ab"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_bolt.png": {
+    "base_sig": [
+      1796711194,
+      261
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_dust_small.png": {
+    "base_sig": [
+      1796711194,
+      319
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_dust_tiny.png": {
+    "base_sig": [
+      1796711194,
+      245
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_foil.png": {
+    "base_sig": [
+      1796711194,
+      383
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_gear.png": {
+    "base_sig": [
+      1796711194,
+      418
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_gear_small.png": {
+    "base_sig": [
+      1796711194,
+      343
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_gem.png": {
+    "base_sig": [
+      1796711194,
+      360
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_gem_chipped.png": {
+    "base_sig": [
+      1796711194,
+      352
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_gem_exquisite.png": {
+    "base_sig": [
+      1796711194,
+      313
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_gem_flawed.png": {
+    "base_sig": [
+      1796711194,
+      363
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_gem_flawless.png": {
+    "base_sig": [
+      1796711194,
+      382
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_lens.png": {
+    "base_sig": [
+      1796711194,
+      321
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_nugget.png": {
+    "base_sig": [
+      1796711194,
+      287
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_plate.png": {
+    "base_sig": [
+      1796711194,
+      299
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_plate_dense.png": {
+    "base_sig": [
+      1796711194,
+      354
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_plate_double.png": {
+    "base_sig": [
+      1796711194,
+      327
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_ring.png": {
+    "base_sig": [
+      1796711194,
+      278
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_rod.png": {
+    "base_sig": [
+      1796711194,
+      251
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_rod_long.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_rotor.png": {
+    "base_sig": [
+      1796711194,
+      344
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_round.png": {
+    "base_sig": [
+      1796711194,
+      240
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_screw.png": {
+    "base_sig": [
+      1796711194,
+      286
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_small_parts.png": {
+    "base_sig": [
+      1796711194,
+      974
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_spring.png": {
+    "base_sig": [
+      1796711194,
+      337
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_spring_small.png": {
+    "base_sig": [
+      1796711194,
+      305
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_turbine_blade.png": {
+    "base_sig": [
+      1796711194,
+      314
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/germanium_wire_fine.png": {
+    "base_sig": [
+      1796711194,
+      260
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/misc/gold_bolt.png": {
     "base_sig": [
       1796711194,
@@ -39209,6 +40178,14 @@
     "hex": "#dadddf",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_bolt.png": {
+    "base_sig": [
+      1796711194,
+      261
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_bronze_bolt.png": {
     "base_sig": [
       1796711194,
@@ -39425,6 +40402,214 @@
     "hex": "#a69489",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_dust_small.png": {
+    "base_sig": [
+      1796711194,
+      319
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_dust_tiny.png": {
+    "base_sig": [
+      1796711194,
+      245
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_foil.png": {
+    "base_sig": [
+      1796711194,
+      383
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_gear.png": {
+    "base_sig": [
+      1796711194,
+      418
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_gear_small.png": {
+    "base_sig": [
+      1796711194,
+      343
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_gem.png": {
+    "base_sig": [
+      1796711194,
+      360
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_gem_chipped.png": {
+    "base_sig": [
+      1796711194,
+      352
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_gem_exquisite.png": {
+    "base_sig": [
+      1796711194,
+      313
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_gem_flawed.png": {
+    "base_sig": [
+      1796711194,
+      363
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_gem_flawless.png": {
+    "base_sig": [
+      1796711194,
+      382
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_lens.png": {
+    "base_sig": [
+      1796711194,
+      321
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_nugget.png": {
+    "base_sig": [
+      1796711194,
+      287
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_plate.png": {
+    "base_sig": [
+      1796711194,
+      299
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_plate_dense.png": {
+    "base_sig": [
+      1796711194,
+      354
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_plate_double.png": {
+    "base_sig": [
+      1796711194,
+      327
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_ring.png": {
+    "base_sig": [
+      1796711194,
+      278
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_rod.png": {
+    "base_sig": [
+      1796711194,
+      251
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_rod_long.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_rotor.png": {
+    "base_sig": [
+      1796711194,
+      344
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_round.png": {
+    "base_sig": [
+      1796711194,
+      240
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_screw.png": {
+    "base_sig": [
+      1796711194,
+      286
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_small_parts.png": {
+    "base_sig": [
+      1796711194,
+      974
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_spring.png": {
+    "base_sig": [
+      1796711194,
+      337
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_spring_small.png": {
+    "base_sig": [
+      1796711194,
+      305
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_turbine_blade.png": {
+    "base_sig": [
+      1796711194,
+      314
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/manganese_wire_fine.png": {
+    "base_sig": [
+      1796711194,
+      260
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/misc/meitnerium_bolt.png": {
     "base_sig": [
       1796711194,
@@ -39639,6 +40824,222 @@
       260
     ],
     "hex": "#c6f1f1",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_bolt.png": {
+    "base_sig": [
+      1796711194,
+      261
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_dust_small.png": {
+    "base_sig": [
+      1796711194,
+      319
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_dust_tiny.png": {
+    "base_sig": [
+      1796711194,
+      245
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_foil.png": {
+    "base_sig": [
+      1796711194,
+      383
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_gear.png": {
+    "base_sig": [
+      1796711194,
+      418
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_gear_small.png": {
+    "base_sig": [
+      1796711194,
+      343
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_gem.png": {
+    "base_sig": [
+      1796711194,
+      360
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_gem_chipped.png": {
+    "base_sig": [
+      1796711194,
+      352
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_gem_exquisite.png": {
+    "base_sig": [
+      1796711194,
+      313
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_gem_flawed.png": {
+    "base_sig": [
+      1796711194,
+      363
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_gem_flawless.png": {
+    "base_sig": [
+      1796711194,
+      382
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_lens.png": {
+    "base_sig": [
+      1796711194,
+      321
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_nugget.png": {
+    "base_sig": [
+      1796711194,
+      287
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_plate.png": {
+    "base_sig": [
+      1796711194,
+      299
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_plate_dense.png": {
+    "base_sig": [
+      1796711194,
+      354
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_plate_double.png": {
+    "base_sig": [
+      1796711194,
+      327
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_ring.png": {
+    "base_sig": [
+      1796711194,
+      278
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_rod.png": {
+    "base_sig": [
+      1796711194,
+      251
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_rod_long.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_rotor.png": {
+    "base_sig": [
+      1796711194,
+      344
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_round.png": {
+    "base_sig": [
+      1796711194,
+      240
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_screw.png": {
+    "base_sig": [
+      1796711194,
+      286
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_small_parts.png": {
+    "base_sig": [
+      1796711194,
+      974
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_spring.png": {
+    "base_sig": [
+      1796711194,
+      337
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_spring_small.png": {
+    "base_sig": [
+      1796711194,
+      305
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_turbine_blade.png": {
+    "base_sig": [
+      1796711194,
+      314
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/mercury_wire_fine.png": {
+    "base_sig": [
+      1796711194,
+      260
+    ],
+    "hex": "#c4c7cc",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/misc/mithril_bolt.png": {
@@ -49413,6 +50814,222 @@
     "hex": "#c93b2b",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_bolt.png": {
+    "base_sig": [
+      1796711194,
+      261
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_dust_small.png": {
+    "base_sig": [
+      1796711194,
+      319
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_dust_tiny.png": {
+    "base_sig": [
+      1796711194,
+      245
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_foil.png": {
+    "base_sig": [
+      1796711194,
+      383
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_gear.png": {
+    "base_sig": [
+      1796711194,
+      418
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_gear_small.png": {
+    "base_sig": [
+      1796711194,
+      343
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_gem.png": {
+    "base_sig": [
+      1796711194,
+      360
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_gem_chipped.png": {
+    "base_sig": [
+      1796711194,
+      352
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_gem_exquisite.png": {
+    "base_sig": [
+      1796711194,
+      313
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_gem_flawed.png": {
+    "base_sig": [
+      1796711194,
+      363
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_gem_flawless.png": {
+    "base_sig": [
+      1796711194,
+      382
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_lens.png": {
+    "base_sig": [
+      1796711194,
+      321
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_nugget.png": {
+    "base_sig": [
+      1796711194,
+      287
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_plate.png": {
+    "base_sig": [
+      1796711194,
+      299
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_plate_dense.png": {
+    "base_sig": [
+      1796711194,
+      354
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_plate_double.png": {
+    "base_sig": [
+      1796711194,
+      327
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_ring.png": {
+    "base_sig": [
+      1796711194,
+      278
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_rod.png": {
+    "base_sig": [
+      1796711194,
+      251
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_rod_long.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_rotor.png": {
+    "base_sig": [
+      1796711194,
+      344
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_round.png": {
+    "base_sig": [
+      1796711194,
+      240
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_screw.png": {
+    "base_sig": [
+      1796711194,
+      286
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_small_parts.png": {
+    "base_sig": [
+      1796711194,
+      974
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_spring.png": {
+    "base_sig": [
+      1796711194,
+      337
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_spring_small.png": {
+    "base_sig": [
+      1796711194,
+      305
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_turbine_blade.png": {
+    "base_sig": [
+      1796711194,
+      314
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rhenium_wire_fine.png": {
+    "base_sig": [
+      1796711194,
+      260
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/misc/rhodium_bolt.png": {
     "base_sig": [
       1796711194,
@@ -56510,6 +58127,222 @@
       286
     ],
     "hex": "#a7a9ab"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_bolt.png": {
+    "base_sig": [
+      1796711194,
+      261
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_dust_small.png": {
+    "base_sig": [
+      1796711194,
+      319
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_dust_tiny.png": {
+    "base_sig": [
+      1796711194,
+      245
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_foil.png": {
+    "base_sig": [
+      1796711194,
+      383
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_gear.png": {
+    "base_sig": [
+      1796711194,
+      418
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_gear_small.png": {
+    "base_sig": [
+      1796711194,
+      343
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_gem.png": {
+    "base_sig": [
+      1796711194,
+      360
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_gem_chipped.png": {
+    "base_sig": [
+      1796711194,
+      352
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_gem_exquisite.png": {
+    "base_sig": [
+      1796711194,
+      313
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_gem_flawed.png": {
+    "base_sig": [
+      1796711194,
+      363
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_gem_flawless.png": {
+    "base_sig": [
+      1796711194,
+      382
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_lens.png": {
+    "base_sig": [
+      1796711194,
+      321
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_nugget.png": {
+    "base_sig": [
+      1796711194,
+      287
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_plate.png": {
+    "base_sig": [
+      1796711194,
+      299
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_plate_dense.png": {
+    "base_sig": [
+      1796711194,
+      354
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_plate_double.png": {
+    "base_sig": [
+      1796711194,
+      327
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_ring.png": {
+    "base_sig": [
+      1796711194,
+      278
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_rod.png": {
+    "base_sig": [
+      1796711194,
+      251
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_rod_long.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_rotor.png": {
+    "base_sig": [
+      1796711194,
+      344
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_round.png": {
+    "base_sig": [
+      1796711194,
+      240
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_screw.png": {
+    "base_sig": [
+      1796711194,
+      286
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_small_parts.png": {
+    "base_sig": [
+      1796711194,
+      974
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_spring.png": {
+    "base_sig": [
+      1796711194,
+      337
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_spring_small.png": {
+    "base_sig": [
+      1796711194,
+      305
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_turbine_blade.png": {
+    "base_sig": [
+      1796711194,
+      314
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/selenium_wire_fine.png": {
+    "base_sig": [
+      1796711194,
+      260
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/misc/signalum_bolt.png": {
     "base_sig": [
@@ -68919,6 +70752,30 @@
     ],
     "hex": "#cbb4a4"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/cadmium_crystal.png": {
+    "base_sig": [
+      1796711194,
+      175
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/cadmium_ingot.png": {
+    "base_sig": [
+      1796711194,
+      341
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/cadmium_ingot_double.png": {
+    "base_sig": [
+      1796711194,
+      392
+    ],
+    "hex": "#b5b7bd",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/calcium_concentrated.png": {
     "base_sig": [
       1796348139,
@@ -79429,6 +81286,30 @@
     ],
     "hex": "#bfc7cf"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/germanium_crystal.png": {
+    "base_sig": [
+      1796711194,
+      175
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/germanium_ingot.png": {
+    "base_sig": [
+      1796711194,
+      341
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/germanium_ingot_double.png": {
+    "base_sig": [
+      1796711194,
+      392
+    ],
+    "hex": "#9ea3a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/gold_concentrated.png": {
     "base_sig": [
       1796711194,
@@ -84214,6 +86095,118 @@
     ],
     "hex": "#a69489"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_concentrated.png": {
+    "base_sig": [
+      1796711194,
+      182
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_crushed.png": {
+    "base_sig": [
+      1796711194,
+      5934
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_crushed_purified.png": {
+    "base_sig": [
+      1796711194,
+      874
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_crushed_refined.png": {
+    "base_sig": [
+      1796711194,
+      5814
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_crystal.png": {
+    "base_sig": [
+      1796711194,
+      175
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_dust_impure.png": {
+    "base_sig": [
+      1796711194,
+      331
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_dust_pure.png": {
+    "base_sig": [
+      1796711194,
+      821
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_ingot.png": {
+    "base_sig": [
+      1796711194,
+      341
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_ingot_double.png": {
+    "base_sig": [
+      1796711194,
+      392
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_powder.png": {
+    "base_sig": [
+      1796711194,
+      370
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_raw_ore.png": {
+    "base_sig": [
+      1796711194,
+      4842
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_shard.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/manganese_sludge.png": {
+    "base_sig": [
+      1796711194,
+      447
+    ],
+    "hex": "#a89fa8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/meitnerium_concentrated.png": {
     "base_sig": [
       1796348139,
@@ -84314,6 +86307,118 @@
       447
     ],
     "hex": "#c6f1f1"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_concentrated.png": {
+    "base_sig": [
+      1796711194,
+      182
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_crushed.png": {
+    "base_sig": [
+      1796711194,
+      5934
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_crushed_purified.png": {
+    "base_sig": [
+      1796711194,
+      874
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_crushed_refined.png": {
+    "base_sig": [
+      1796711194,
+      5814
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_crystal.png": {
+    "base_sig": [
+      1796711194,
+      175
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_dust_impure.png": {
+    "base_sig": [
+      1796711194,
+      331
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_dust_pure.png": {
+    "base_sig": [
+      1796711194,
+      821
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_ingot.png": {
+    "base_sig": [
+      1796711194,
+      341
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_ingot_double.png": {
+    "base_sig": [
+      1796711194,
+      392
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_powder.png": {
+    "base_sig": [
+      1796711194,
+      370
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_raw_ore.png": {
+    "base_sig": [
+      1796711194,
+      4842
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_shard.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/mercury_sludge.png": {
+    "base_sig": [
+      1796711194,
+      447
+    ],
+    "hex": "#c4c7cc",
+    "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/mithril_concentrated.png": {
     "base_sig": [
@@ -89107,6 +91212,30 @@
     "hex": "#c93b2b",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rhenium_crystal.png": {
+    "base_sig": [
+      1796711194,
+      175
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rhenium_ingot.png": {
+    "base_sig": [
+      1796711194,
+      341
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rhenium_ingot_double.png": {
+    "base_sig": [
+      1796711194,
+      392
+    ],
+    "hex": "#9ba0a6",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/ores/rhodium_concentrated.png": {
     "base_sig": [
       1796348139,
@@ -89813,6 +91942,30 @@
       447
     ],
     "hex": "#9e9d9a"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/selenium_crystal.png": {
+    "base_sig": [
+      1796711194,
+      175
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/selenium_ingot.png": {
+    "base_sig": [
+      1796711194,
+      341
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/selenium_ingot_double.png": {
+    "base_sig": [
+      1796711194,
+      392
+    ],
+    "hex": "#8f9499",
+    "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/shard_aluminum.png": {
     "base_sig": [
