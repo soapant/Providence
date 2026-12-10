@@ -416,8 +416,8 @@ static void GuiDrawMachineEnergyBar(GuiScreen *screen,
   int w = screen->panelW - 2 * GUI_SLOT_PAD;
   int h = 16;
   int x = screen->panelX + GUI_SLOT_PAD;
-  int y = screen->panelY + screen->panelH - h - GUI_SLOT_PAD;
-  DrawRectangle(x, y, w, h, (Color){20, 20, 20, 220});
+  int y = screen->panelY + GUI_SLOT_PAD;
+  DrawRectangle(x, y, w, h, (Color){39, 40, 59, 255});
   int fill = (int)(((double)amount / (double)capacity) * (double)w);
   if (fill > w)
     fill = w;
