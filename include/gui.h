@@ -70,6 +70,7 @@ struct GuiSlot {
   int fluidTank;
   uint32_t fluidCapacity;
   bool scrolled;
+  const char *cornerText;
 };
 
 struct GuiScreen {

@@ -887,6 +887,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                      Ui_Scale(20), 0, WHITE);
       }
     }
+    if (s->cornerText != NULL && s->cornerText[0] != '\0')
+      DrawTextEx(Ui_Font(), s->cornerText,
+                 (Vector2){(float)(x + w - 22), (float)(y + h - 15)},
+                 Ui_Scale(14), 0, (Color){255, 200, 80, 255});
     if (clip)
       EndScissorMode();
     if (hot && s->onHover != NULL)

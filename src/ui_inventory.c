@@ -408,6 +408,28 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
   }
 }
 
+static void RecipeViewMarkChances(const Recipe *r, GuiScreen *preview) {
+  static char chanceText[16][8];
+  int textCount = 0;
+  int oi = 0;
+  for (int i = 0; i < preview->slotCount && oi < r->outputCount; i++) {
+    GuiSlot *sl = &preview->slots[i];
+    if ((sl->flags & GUI_SLOT_FLAG_OUTPUT) == 0)
+      continue;
+    while (oi < r->outputCount && r->outputs[oi].amount == 0)
+      oi++;
+    if (oi >= r->outputCount)
+      break;
+    if (r->outputChance != NULL && r->outputChance[oi] < 100 &&
+        textCount < 16) {
+      snprintf(chanceText[textCount], sizeof(chanceText[0]), "%u%%",
+               (unsigned)r->outputChance[oi]);
+      sl->cornerText = chanceText[textCount++];
+    }
+    oi++;
+  }
+}
+
 static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!game->recipeOpen) return;
   bool machineMode = game->recipeMachine[0] != '\0';
@@ -511,6 +533,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   }
   }
 
+  RecipeViewMarkChances(r, &preview);
   GuiScreen_Draw(&preview, NULL);
   Gui_DrawMachineMode(&preview, (int)r->mode);
   GuiScreen_Free(&preview);

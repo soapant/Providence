@@ -290,13 +290,18 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
   if (screen == NULL || l == NULL || m == NULL)
     return 0;
   int step = l->slotSize + l->pad;
-  int rowsPerCol = (l->mainY - l->contentY) / step;
-  if (rowsPerCol < 1)
-    rowsPerCol = 1;
   int centerY = (l->contentY + l->mainY) / 2;
   int cx = screen->panelX + screen->panelW / 2;
   int arrowLeft = cx - 46;
   int arrowRight = cx + 50;
+  int leftCols = (arrowLeft - 12 - l->slotSize - (l->contentX + 12)) / step + 1;
+  int rightCols =
+      (screen->panelX + screen->panelW - l->pad - l->slotSize -
+       (arrowRight + 12)) / step + 1;
+  if (leftCols < 1)
+    leftCols = 1;
+  if (rightCols < 1)
+    rightCols = 1;
   int leftTotal = 0, rightTotal = 0;
   for (int i = 0; i < m->slotCount; i++) {
     if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
@@ -320,14 +325,13 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     bool out = m->slots[i].role == MACHINE_SLOT_OUTPUT;
     int idx = out ? rightSeen++ : leftSeen++;
     int total = out ? rightTotal : leftTotal;
-    int col = idx / rowsPerCol;
-    int row = idx % rowsPerCol;
-    int colCount = total - col * rowsPerCol;
-    if (colCount > rowsPerCol)
-      colCount = rowsPerCol;
+    int cols = out ? rightCols : leftCols;
+    int rowCount = (total + cols - 1) / cols;
+    int col = idx % cols;
+    int row = idx / cols;
     int x = out ? arrowRight + 12 + col * step
                 : arrowLeft - 12 - l->slotSize - col * step;
-    int yTop = centerY - (colCount * step - l->pad) / 2;
+    int yTop = centerY - (rowCount * step - l->pad) / 2;
     Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
                    (float)l->slotSize};
     if (Gui_AddMachineSlot(screen, r, m, i, previewSlots, bound) >= 0)
@@ -337,14 +341,13 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     bool out = !m->fluidTanks[t].input && m->fluidTanks[t].output;
     int idx = out ? rightSeen++ : leftSeen++;
     int total = out ? rightTotal : leftTotal;
-    int col = idx / rowsPerCol;
-    int row = idx % rowsPerCol;
-    int colCount = total - col * rowsPerCol;
-    if (colCount > rowsPerCol)
-      colCount = rowsPerCol;
+    int cols = out ? rightCols : leftCols;
+    int rowCount = (total + cols - 1) / cols;
+    int col = idx % cols;
+    int row = idx / cols;
     int x = out ? arrowRight + 12 + col * step
                 : arrowLeft - 12 - l->slotSize - col * step;
-    int yTop = centerY - (colCount * step - l->pad) / 2;
+    int yTop = centerY - (rowCount * step - l->pad) / 2;
     Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
                    (float)l->slotSize};
     if (Gui_AddFluidStorage(screen, r, t, m->fluidTanks[t].capacity) >= 0)
