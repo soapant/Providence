@@ -49,6 +49,7 @@ typedef struct GameState {
   ItemStack *dragOrigin;
   bool recipeOpen;
   ItemId recipeItem;
+  FluidId recipeFluid;
   int recipeIndex;
   int recipeMode; 
   char recipeMachine[64];

@@ -287,9 +287,32 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
 }
 
 
+static bool RecipeHasFluidIngredient(const Recipe *r, FluidId fid,
+                                    bool input) {
+  int n = input ? r->inputCount : r->outputCount;
+  const Ingredient *ings = input ? r->inputs : r->outputs;
+  for (int i = 0; i < n; i++)
+    if (ings[i].kind == INGREDIENT_FLUID && ings[i].fluid == fid &&
+        ings[i].amount > 0)
+      return true;
+  return false;
+}
+
 static int RecipeView_Indices(GameState *game, int *out, int max) {
   uint8_t tech = World_GetTechTier(&game->world);
   int n = 0;
+  if (game->recipeFluid != FLUID_NONE) {
+    int total = Recipes_Count();
+    for (int i = 0; i < total && n < max; i++) {
+      const Recipe *r = Recipes_Get(i);
+      if (r == NULL || r->techTier > tech)
+        continue;
+      if (RecipeHasFluidIngredient(r, game->recipeFluid,
+                                   game->recipeMode == 1))
+        out[n++] = i;
+    }
+    return n;
+  }
   if (game->recipeMachine[0] != '\0') {
     int total = Recipes_Count();
     for (int i = 0; i < total && n < max; i++) {
@@ -318,6 +341,7 @@ static void RecipeView_Open(GameState *game, ItemId id, int mode) {
   ItemId prevItem = game->recipeItem;
   int prevMode = game->recipeMode;
   game->recipeMachine[0] = '\0';
+  game->recipeFluid = FLUID_NONE;
   game->recipeItem = id;
   game->recipeMode = mode;
   int max = Recipes_Count();
@@ -333,9 +357,30 @@ static void RecipeView_Open(GameState *game, ItemId id, int mode) {
   game->recipeIndex = 0;
 }
 
+static void RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
+  FluidId prevFluid = game->recipeFluid;
+  int prevMode = game->recipeMode;
+  game->recipeFluid = id;
+  game->recipeMode = mode;
+  game->recipeItem = ITEM_NONE;
+  game->recipeMachine[0] = '\0';
+  int max = Recipes_Count();
+  int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
+  int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
+  free(indices);
+  if (count <= 0) {
+    game->recipeFluid = prevFluid;
+    game->recipeMode = prevMode;
+    return;
+  }
+  game->recipeOpen = true;
+  game->recipeIndex = 0;
+}
+
 static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   if (m == NULL) return;
   snprintf(game->recipeMachine, sizeof(game->recipeMachine), "%s", m->id);
+  game->recipeFluid = FLUID_NONE;
   game->recipeItem = ITEM_NONE;
   game->recipeMode = 0;
   int max = Recipes_Count();
@@ -475,7 +520,9 @@ static void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
 static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!game->recipeOpen) return;
   bool machineMode = game->recipeMachine[0] != '\0';
-  if (!machineMode && game->recipeItem == ITEM_NONE) return;
+  if (!machineMode && game->recipeItem == ITEM_NONE &&
+      game->recipeFluid == FLUID_NONE)
+    return;
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
@@ -684,7 +731,12 @@ void UiInventory_Update(GameState *game) {
         ItemStack st = Gui_GetSlotStack(sl);
         if (st.count > 0) rid = st.id;
       } else if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
-        if (slScreen->itemList != NULL && sl->index >= 0 && sl->index < slScreen->itemListCount) rid = slScreen->itemList[sl->index].id;
+        if (slScreen->itemList != NULL && sl->index >= 0 && sl->index < slScreen->itemListCount) {
+          if (sl->flags & GUI_SLOT_FLAG_FLUID_LIST)
+            RecipeView_OpenFluid(game, (FluidId)slScreen->itemList[sl->index].id, mode);
+          else
+            rid = slScreen->itemList[sl->index].id;
+        }
       } else {
         ItemStack st = Gui_GetSlotStack(sl);
         if (st.count > 0) rid = st.id;
