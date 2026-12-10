@@ -35,6 +35,23 @@
       ]
     },
     {
+      "id": "gen:furnace:aluminum:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Aluminum Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:aluminum:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -895,6 +912,23 @@
       ]
     },
     {
+      "id": "gen:furnace:antimony:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Antimony Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:antimony:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -1738,6 +1772,23 @@
       ]
     },
     {
+      "id": "gen:furnace:beryllium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Beryllium Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:beryllium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -2192,6 +2243,23 @@
         {
           "item": "Concentrated Bismuth",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:bismuth:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Bismuth Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -3656,6 +3724,23 @@
       ]
     },
     {
+      "id": "gen:furnace:carbon:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Carbon Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:carbon:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -4516,6 +4601,23 @@
       ]
     },
     {
+      "id": "gen:furnace:chromium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Chromium Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:chromium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -4772,6 +4874,23 @@
         {
           "item": "Concentrated Cobalt",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:cobalt:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Cobalt Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -5434,6 +5553,23 @@
         {
           "item": "Concentrated Copper",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:copper:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Copper Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -8086,6 +8222,23 @@
       ]
     },
     {
+      "id": "gen:furnace:gold:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Gold Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:gold:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -9144,6 +9297,23 @@
       ]
     },
     {
+      "id": "gen:furnace:iridium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Iridium Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:iridium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -10004,6 +10174,23 @@
       ]
     },
     {
+      "id": "gen:furnace:lead:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Lead Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:lead:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -10243,6 +10430,23 @@
         {
           "item": "Crushed Lithium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:lithium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Lithium Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -11905,6 +12109,23 @@
       ]
     },
     {
+      "id": "gen:furnace:molybdenum:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Molybdenum Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:molybdenum:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -13161,6 +13382,23 @@
       ]
     },
     {
+      "id": "gen:furnace:nickel:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Nickel Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:nickel:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -13598,6 +13836,23 @@
         {
           "item": "Crushed Niobium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:niobium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Niobium Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -14270,6 +14525,23 @@
       ]
     },
     {
+      "id": "gen:furnace:osmium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Osmium Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:osmium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -14526,6 +14798,23 @@
         {
           "item": "Concentrated Palladium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:palladium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Palladium Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -15386,6 +15675,23 @@
         {
           "item": "Concentrated Platinum",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:platinum:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Platinum Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -18236,6 +18542,23 @@
       ]
     },
     {
+      "id": "gen:furnace:silver:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Silver Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:silver:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -19871,6 +20194,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tantalum:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Tantalum Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:tantalum:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -20714,6 +21054,23 @@
       ]
     },
     {
+      "id": "gen:furnace:thorium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Thorium Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:thorium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -20980,6 +21337,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tin:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Tin Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:tin:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -21236,6 +21610,23 @@
         {
           "item": "Concentrated Titanium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:titanium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Titanium Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -21710,6 +22101,23 @@
       ]
     },
     {
+      "id": "gen:furnace:tungsten:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Tungsten Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:tungsten:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -22157,6 +22565,23 @@
       ]
     },
     {
+      "id": "gen:furnace:uranium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Uranium Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:uranium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -22396,6 +22821,23 @@
         {
           "item": "Crushed Vanadium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:vanadium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Vanadium Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -23464,6 +23906,23 @@
       ]
     },
     {
+      "id": "gen:furnace:zinc:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Zinc Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:zinc:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -23720,6 +24179,23 @@
         {
           "item": "Concentrated Zirconium",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:zirconium:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Zirconium Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -23996,6 +24472,23 @@
       ]
     },
     {
+      "id": "gen:furnace:iron:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Iron Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:iron:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -24252,6 +24745,23 @@
         {
           "item": "Concentrated Coal",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:coal:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Coal Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -26904,6 +27414,23 @@
       ]
     },
     {
+      "id": "gen:furnace:diamond:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Diamond Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:diamond:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -27170,6 +27697,23 @@
       ]
     },
     {
+      "id": "gen:furnace:lapis:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Lapis Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:lapis:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -27426,6 +27970,23 @@
         {
           "item": "Concentrated Emerald",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:emerald:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Emerald Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -27900,6 +28461,23 @@
       ]
     },
     {
+      "id": "gen:furnace:amethyst:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Amethyst Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:amethyst:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -28156,6 +28734,23 @@
         {
           "item": "Concentrated Quartz",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:quartz:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Quartz Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -28432,6 +29027,23 @@
       ]
     },
     {
+      "id": "gen:furnace:redstone:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Redstone Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:redstone:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -28688,6 +29300,23 @@
         {
           "item": "Concentrated Manganese",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:manganese:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Manganese Dust",
+          "count": 2
         }
       ],
       "outputs": [
@@ -29756,6 +30385,23 @@
       ]
     },
     {
+      "id": "gen:furnace:mercury:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Mercury Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:mercury:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -30804,6 +31450,23 @@
         {
           "item": "Concentrated Rock Salt",
           "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:rock_salt:dust_impure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Rock Salt Dust",
+          "count": 2
         }
       ],
       "outputs": [

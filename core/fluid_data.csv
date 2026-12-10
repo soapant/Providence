@@ -161,3 +161,23 @@ tantalum_pregnant_leach_solution,#8f9db8,,,,Tantalum Pregnant Leach Solution,Met
 thorium_pregnant_leach_solution,#9fc78b,,,,Thorium Pregnant Leach Solution,Metal-bearing solution,UV
 uranium_pregnant_leach_solution,#63c774,,,,Uranium Pregnant Leach Solution,Metal-bearing solution,UV
 vanadium_pregnant_leach_solution,#84b8a6,,,,Vanadium Pregnant Leach Solution,Metal-bearing solution,LuV
+tar,#201510,18.75,50.00,12.55,Tar,,MV
+coal_gas,#59626e,214.29,19.09,43.14,Coal Gas,,MV
+middle_oil,#a87838,34.29,66.67,65.88,Middle Oil,,MV
+creosote,#4c3a22,34.29,55.26,29.80,Creosote,,MV
+anthracene_oil,#87963a,69.78,61.33,58.82,Anthracene Oil,,MV
+pitch,#17120e,26.67,39.13,9.02,Pitch,,MV
+light_oil,#d8c878,50.00,44.44,84.71,Light Oil,,MV
+carbolic_oil,#7a5a34,32.57,57.38,47.84,Carbolic Oil,,MV
+naphthalene_oil,#c6b78e,43.93,28.28,77.65,Naphthalene Oil,,MV
+flue_gas,#9a9a96,60.00,2.60,60.39,Flue Gas,,MV
+aromatics,#c8a860,41.54,52.00,78.43,Aromatics,,MV
+tall_oil,#6a4a22,33.33,67.92,41.57,Tall Oil,,MV
+xylenol,#c8b040,49.41,68.00,78.43,Xylenol,,MV
+organic_solvent,#b0a890,45.00,18.18,69.02,Organic Solvent,,MV
+gasoline,#e0d090,48.00,35.71,87.84,Gasoline,,MV
+water_saline,#86aab8,196.80,27.17,72.16,Water Saline,,MV
+acidgas,#a8b068,66.67,40.91,69.02,Acidgas,,MV
+coal_slurry,#3a3a3a,0.00,0.00,22.75,Coal Slurry,,MV
+tailings,#6a6258,33.33,16.98,41.57,Tailings,,MV
+steam,#e6e6ea,240.00,1.71,91.76,Steam,,MV

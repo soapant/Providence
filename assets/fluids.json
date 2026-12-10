@@ -1140,6 +1140,146 @@
       "tier": "LuV"
     },
     {
+      "name": "tar",
+      "displayName": "Tar",
+      "texture": "assets/fluid/tar.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "coal_gas",
+      "displayName": "Coal Gas",
+      "texture": "assets/fluid/coal_gas.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "middle_oil",
+      "displayName": "Middle Oil",
+      "texture": "assets/fluid/middle_oil.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "creosote",
+      "displayName": "Creosote",
+      "texture": "assets/fluid/creosote.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "anthracene_oil",
+      "displayName": "Anthracene Oil",
+      "texture": "assets/fluid/anthracene_oil.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "pitch",
+      "displayName": "Pitch",
+      "texture": "assets/fluid/pitch.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "light_oil",
+      "displayName": "Light Oil",
+      "texture": "assets/fluid/light_oil.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "carbolic_oil",
+      "displayName": "Carbolic Oil",
+      "texture": "assets/fluid/carbolic_oil.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "naphthalene_oil",
+      "displayName": "Naphthalene Oil",
+      "texture": "assets/fluid/naphthalene_oil.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "flue_gas",
+      "displayName": "Flue Gas",
+      "texture": "assets/fluid/flue_gas.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "aromatics",
+      "displayName": "Aromatics",
+      "texture": "assets/fluid/aromatics.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "tall_oil",
+      "displayName": "Tall Oil",
+      "texture": "assets/fluid/tall_oil.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "xylenol",
+      "displayName": "Xylenol",
+      "texture": "assets/fluid/xylenol.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "organic_solvent",
+      "displayName": "Organic Solvent",
+      "texture": "assets/fluid/organic_solvent.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "gasoline",
+      "displayName": "Gasoline",
+      "texture": "assets/fluid/gasoline.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "water_saline",
+      "displayName": "Water Saline",
+      "texture": "assets/fluid/water_saline.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "acidgas",
+      "displayName": "Acidgas",
+      "texture": "assets/fluid/acidgas.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "coal_slurry",
+      "displayName": "Coal Slurry",
+      "texture": "assets/fluid/coal_slurry.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "tailings",
+      "displayName": "Tailings",
+      "texture": "assets/fluid/tailings.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "steam",
+      "displayName": "Steam",
+      "texture": "assets/fluid/steam.png",
+      "tooltip": "",
+      "tier": "MV"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",

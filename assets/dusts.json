@@ -591,6 +591,70 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Coke Dust",
+      "displayName": "Coke Dust",
+      "icon": "assets/item/dusts/coke_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Ash Dust",
+      "displayName": "Ash Dust",
+      "icon": "assets/item/dusts/ash_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Rich Clay Dust",
+      "displayName": "Rich Clay Dust",
+      "icon": "assets/item/dusts/rich_clay_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Rich Dust",
+      "displayName": "Rich Dust",
+      "icon": "assets/item/dusts/rich_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Chromite Sand Dust",
+      "displayName": "Chromite Sand Dust",
+      "icon": "assets/item/dusts/chromite_sand_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Tailings Dust",
+      "displayName": "Tailings Dust",
+      "icon": "assets/item/dusts/tailings_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Comb Dust",
+      "displayName": "Comb Dust",
+      "icon": "assets/item/dusts/comb_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Stone Brick Dust",
+      "displayName": "Stone Brick Dust",
+      "icon": "assets/item/dusts/stone_brick_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }

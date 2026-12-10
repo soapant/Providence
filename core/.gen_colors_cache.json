@@ -2622,6 +2622,14 @@
     "hex": "#c2a05f",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/acidgas.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#a8b068",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/actinium.png": {
     "base_sig": [
       1796711193,
@@ -2702,6 +2710,14 @@
     "hex": "#db9572",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/anthracene_oil.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#87963a",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/antimony_pregnant_leach_solution.png": {
     "base_sig": [
       1796919164,
@@ -2716,6 +2732,14 @@
       6292
     ],
     "hex": "#b9a7ce",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/aromatics.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#c8a860",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/arsenic.png": {
@@ -2942,6 +2966,14 @@
     "hex": "#b1b1b1",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/carbolic_oil.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#7a5a34",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/carbon_dioxide.png": {
     "base_sig": [
       1796711193,
@@ -3054,12 +3086,28 @@
     "hex": "#b4d5e0",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/coal_gas.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#59626e",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/coal_pregnant_leach_solution.png": {
     "base_sig": [
       1796919164,
       3126
     ],
     "hex": "#383a3d",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/coal_slurry.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#3a3a3a",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/cobalt_pregnant_leach_solution.png": {
@@ -3092,6 +3140,14 @@
       3126
     ],
     "hex": "#cd8b63",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/creosote.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#4c3a22",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/cupronickel_pregnant_leach_solution.png": {
@@ -3382,6 +3438,14 @@
     "hex": "#9eb8c7",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/flue_gas.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#9a9a96",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/fluorine.png": {
     "base_sig": [
       1796711193,
@@ -3436,6 +3500,14 @@
       3126
     ],
     "hex": "#a7c3d6",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/gasoline.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#e0d090",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/germane.png": {
@@ -3742,6 +3814,14 @@
     "hex": "#6f7d9e",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/light_oil.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#d8c878",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/lithium_pregnant_leach_solution.png": {
     "base_sig": [
       1796711193,
@@ -3884,6 +3964,14 @@
       6292
     ],
     "hex": "#bbbbcd",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/middle_oil.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#a87838",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/mithril_pregnant_leach_solution.png": {
@@ -5062,6 +5150,14 @@
     "hex": "#618faf",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/naphthalene_oil.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#c6b78e",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/naquadah_pregnant_leach_solution.png": {
     "base_sig": [
       1796919164,
@@ -5222,6 +5318,14 @@
     "hex": "#b39c79",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/organic_solvent.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#b0a890",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/orichalcum_pregnant_leach_solution.png": {
     "base_sig": [
       1796919164,
@@ -5308,6 +5412,14 @@
       3126
     ],
     "hex": "#a88876",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/pitch.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#17120e",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/platinum_pregnant_leach_solution.png": {
@@ -5694,6 +5806,14 @@
     "hex": "#dae7ed",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/steam.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#e6e6ea",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/steel_pregnant_leach_solution.png": {
     "base_sig": [
       1796919164,
@@ -5766,12 +5886,36 @@
     "hex": "#f5a95d",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/tailings.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#6a6258",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/tall_oil.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#6a4a22",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/tantalum_pregnant_leach_solution.png": {
     "base_sig": [
       1796711193,
       6292
     ],
     "hex": "#8f9db8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/tar.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#201510",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/technetium.png": {
@@ -5998,6 +6142,14 @@
     "hex": "#a7c2d4",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/water_saline.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#86aab8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/white_gold_pregnant_leach_solution.png": {
     "base_sig": [
       1796919164,
@@ -6036,6 +6188,14 @@
       6292
     ],
     "hex": "#c7b385",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/fluid/xylenol.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#c8b040",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/ytterbium_pregnant_leach_solution.png": {
@@ -16454,6 +16614,14 @@
     "hex": "#c4d6c7",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/ash_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#8a8a86",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/barite_dust.png": {
     "base_sig": [
       1796895748,
@@ -16582,6 +16750,14 @@
     "hex": "#6b6e75",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/chromite_sand_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#4a4a3a",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/cinnabar_dust.png": {
     "base_sig": [
       1796895748,
@@ -16598,12 +16774,28 @@
     "hex": "#524f4b",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/coke_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#2f2f33",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/columbite_dust.png": {
     "base_sig": [
       1796895748,
       326
     ],
     "hex": "#57595e",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/comb_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#c8b070",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/cornstarch_dust.png": {
@@ -16870,6 +17062,30 @@
     "hex": "#cf9ca8",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/rich_clay_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#b07850",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/rich_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#8a7a5a",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/rich_dust_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#8a7a5a",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/rutile_dust.png": {
     "base_sig": [
       1796895748,
@@ -16990,6 +17206,14 @@
     "hex": "#8a8d94",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/stone_brick_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#9a8a7a",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/stone_dust.png": {
     "base_sig": [
       1796895748,
@@ -17020,6 +17244,22 @@
       326
     ],
     "hex": "#d6c7c9",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/tailings_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#7a746a",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/dusts/tailings_dust_dust.png": {
+    "base_sig": [
+      1796895748,
+      326
+    ],
+    "hex": "#7a746a",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/dusts/talc_dust.png": {
