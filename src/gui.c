@@ -400,7 +400,14 @@ GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
 
 static uint64_t MaxStack(ItemId id) { return (uint64_t)Item_Get(id)->maxStack; }
 
-static bool GuiSlotAccepts(const GuiSlot *slot, ItemId id) {
+static bool GuiSlotAccepts(const GuiSlot *slot, ItemId id, uint64_t count) {
+  if (slot->worldBound && slot->world != NULL) {
+    BlockId bid =
+        (BlockId)World_GetBlock(slot->world, slot->wx, slot->wy, slot->wz);
+    const MachineDef *m = Block_GetMachineDef(bid);
+    if (m != NULL)
+      return Machine_SlotAccept(m, slot->wslot, id, count);
+  }
   return slot->acceptTag == NULL || Item_HasTag(id, slot->acceptTag);
 }
 
@@ -478,7 +485,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
         st = (ItemStack){0,0,0,0};
       changed = true;
     } else if (cur.count > 0 && (st.count == 0 || (st.id == cur.id && st.fluidId == cur.fluidId && st.fluidAmount == cur.fluidAmount)) &&
-               (st.count > 0 || GuiSlotAccepts(slot, cur.id))) {
+               (st.count > 0 || GuiSlotAccepts(slot, cur.id, 1))) {
       uint64_t maxs = MaxStack(cur.id);
       if (st.count == 0) {
         st = (ItemStack){cur.id, 0, cur.fluidId, cur.fluidAmount};
@@ -497,7 +504,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       st = (ItemStack){0, 0};
       changed = true;
     } else if (st.count == 0) {
-      if (GuiSlotAccepts(slot, cur.id)) {
+      if (GuiSlotAccepts(slot, cur.id, cur.count)) {
         st = cur;
         cur = (ItemStack){0};
         changed = true;
@@ -513,7 +520,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
           cur = (ItemStack){0,0,0,0};
         changed = true;
       }
-    } else if (GuiSlotAccepts(slot, cur.id)) {
+    } else if (GuiSlotAccepts(slot, cur.id, cur.count)) {
       ItemStack tmp = st;
       st = cur;
       cur = tmp;
@@ -544,7 +551,7 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
         if (srcIsInv && dIsInv) continue;
         if (!srcIsInv && !dIsInv) continue;
         bool tagged = d->acceptTag != NULL;
-        if (tagged && !Item_HasTag(src.id, d->acceptTag))
+        if (!GuiSlotAccepts(d, src.id, src.count))
           continue;
         if ((rank == 0) != tagged)
           continue;

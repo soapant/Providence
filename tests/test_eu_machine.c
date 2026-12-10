@@ -26,7 +26,7 @@ int main(void) {
   InitGame();
   const MachineDef *efDef = Machine_Find("electric_furnace");
   assert(efDef != NULL);
-  assert(efDef->hasProvidenceSlot);
+  assert(Machine_HasProvidenceSlot(efDef));
   assert(efDef->slotCount == 3);
   assert(efDef->slots[2].acceptTag != NULL &&
          strcmp(efDef->slots[2].acceptTag, "providence_core") == 0);

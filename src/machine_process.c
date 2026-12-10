@@ -151,8 +151,6 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
   return true;
 }
 
-#define MACHINE_RNG_KEY "__rng"
-#define MACHINE_PROV_GEN_CARRY_KEY "__provGenCarry"
 
 uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu) {
   if (ctx == NULL || ctx->state == NULL || baseEu == 0)
@@ -299,8 +297,6 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
   return true;
 }
 
-#define MACHINE_PROV_IN_CARRY_KEY "__provInCarry"
-#define MACHINE_PROV_OUT_CARRY_KEY "__provOutCarry"
 
 static int32_t Machine_LoadCarry(MachineContext *ctx, const char *key) {
   int32_t carry = BlockState_GetInt(ctx->state, key, 0);

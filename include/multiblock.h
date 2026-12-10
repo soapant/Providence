@@ -2,15 +2,11 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include "block.h"
+#include "block_keys.h"
 
 struct World;
 
 #define MB_ANY_BLOCK ((BlockId)0xFFFF)
-#define BLOCK_MB_FORMED_KEY "mbFormed"
-#define BLOCK_MB_FACING_KEY "mbFacing"
-#define BLOCK_MB_ROT_KEY "mbRot"
-#define BLOCK_MB_TIER_KEY "mbTier"
-#define BLOCK_MB_PROVIDENCE_KEY "mbProvidence"
 
 typedef struct MultiblockCell {
   int dx, dy, dz;

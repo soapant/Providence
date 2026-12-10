@@ -628,9 +628,11 @@ bool Machine_Register(MachineDef def) {
     return false;
   }
   bool addProvidence =
-      (def.kind == MACHINE_KIND_EU_CONSUMER ||
-       def.kind == MACHINE_KIND_EU_PRODUCER) &&
-      def.slotCount > 0 && !def.hasProvidenceSlot && !def.noProvidenceSlot;
+      def.providenceSlot != MACHINE_PROVIDENCE_SLOT_NEVER &&
+      (def.providenceSlot == MACHINE_PROVIDENCE_SLOT_ALWAYS ||
+       ((def.kind == MACHINE_KIND_EU_CONSUMER ||
+         def.kind == MACHINE_KIND_EU_PRODUCER) &&
+        def.slotCount > 0));
   int totalSlots = def.slotCount + (addProvidence ? 1 : 0);
   MachineDef copy = def;
   copy.slots = NULL;
@@ -638,7 +640,8 @@ bool Machine_Register(MachineDef def) {
     copy.slots = malloc((size_t)totalSlots * sizeof(MachineSlot));
     if (copy.slots == NULL)
       return false;
-    memcpy(copy.slots, def.slots, (size_t)def.slotCount * sizeof(MachineSlot));
+    if (def.slotCount > 0)
+      memcpy(copy.slots, def.slots, (size_t)def.slotCount * sizeof(MachineSlot));
   }
   if (addProvidence) {
     MachineSlot *ps = &copy.slots[def.slotCount];
@@ -646,8 +649,9 @@ bool Machine_Register(MachineDef def) {
     ps->role = MACHINE_SLOT_AUX;
     ps->acceptTag = "providence_core";
     copy.slotCount = totalSlots;
-    copy.hasProvidenceSlot = true;
   }
+  copy.providenceSlot = addProvidence ? MACHINE_PROVIDENCE_SLOT_ALWAYS
+                                     : MACHINE_PROVIDENCE_SLOT_NEVER;
   for (int i = 0; i < copy.slotCount; i++) {
     if (copy.slots[i].acceptTag == NULL)
       continue;

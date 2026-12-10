@@ -5,7 +5,7 @@
 #include "items.h"
 #include "fluids.h"
 
-#define RECIPE_MACHINE_NAME_MAX 32
+#define RECIPE_MACHINE_NAME_MAX 64
 #define RECIPE_TAG_LEN 32
 
 #define RECIPE_MACHINE_CRAFTING_TABLE "crafting_table"

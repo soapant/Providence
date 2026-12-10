@@ -166,7 +166,7 @@ static bool GuiMachineHasItemInput(const struct MachineDef *m) {
   if (m == NULL)
     return false;
   for (int i = 0; i < m->slotCount; i++) {
-    if (m->hasProvidenceSlot && i == m->slotCount - 1)
+    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
       continue;
     if (m->slots[i].role != MACHINE_SLOT_OUTPUT)
       return true;
@@ -293,7 +293,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
   int arrowRight = cx + 50;
   int leftTotal = 0, rightTotal = 0;
   for (int i = 0; i < m->slotCount; i++) {
-    if (m->hasProvidenceSlot && i == m->slotCount - 1)
+    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
       continue;
     if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
       rightTotal++;
@@ -303,7 +303,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
   int leftSeen = 0, rightSeen = 0;
   int added = 0;
   for (int i = 0; i < m->slotCount; i++) {
-    if (m->hasProvidenceSlot && i == m->slotCount - 1)
+    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
       continue;
     bool out = m->slots[i].role == MACHINE_SLOT_OUTPUT;
     int idx = out ? rightSeen++ : leftSeen++;
@@ -342,7 +342,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
 int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
                           const struct MachineDef *m, ItemStack *previewSlots,
                           bool bound) {
-  if (screen == NULL || l == NULL || m == NULL || !m->hasProvidenceSlot ||
+  if (screen == NULL || l == NULL || m == NULL || !Machine_HasProvidenceSlot(m) ||
       m->slotCount <= 0)
     return -1;
   Rectangle r = {(float)(l->panelX + l->panelW - l->pad - l->slotSize - 70),

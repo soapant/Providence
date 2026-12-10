@@ -34,8 +34,6 @@ typedef struct MachineSlot {
   uint8_t sides;
 } MachineSlot;
 
-#define MACHINE_FULL_TIME_KEY "__fullTime"
-#define MACHINE_MODE_KEY "__mode"
 #define MACHINE_MODE_MAX 32
 
 #define MACHINE_SLOTS(...) ((MachineSlot[]){__VA_ARGS__})
@@ -67,6 +65,12 @@ typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr, struct GuiLayout *
 
 typedef void (*MachineTickFn)(MachineContext *ctx);
 
+typedef enum MachineProvidenceSlot {
+  MACHINE_PROVIDENCE_SLOT_AUTO = 0,
+  MACHINE_PROVIDENCE_SLOT_ALWAYS = 1,
+  MACHINE_PROVIDENCE_SLOT_NEVER = 2,
+} MachineProvidenceSlot;
+
 typedef enum MachineKind {
   MACHINE_KIND_PRIMITIVE = 0,
   MACHINE_KIND_EU_CONSUMER = 1,
@@ -80,8 +84,7 @@ typedef struct MachineDef {
   int outputSlots;
   int slotCount;
   MachineSlot *slots;
-  bool hasProvidenceSlot;
-  bool noProvidenceSlot;
+  MachineProvidenceSlot providenceSlot;
   int fluidTankCount;
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
   int energyStorageCount;
@@ -104,6 +107,10 @@ typedef struct MachineContext {
 
 bool MachineInteractDefault(struct World *w, int x, int y, int z,
                              struct GameState *game);
+
+static inline bool Machine_HasProvidenceSlot(const MachineDef *m) {
+  return m != NULL && m->providenceSlot == MACHINE_PROVIDENCE_SLOT_ALWAYS;
+}
 bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
                   void (*fn)(MachineContext *ctx, void *ud), void *ud);
 
