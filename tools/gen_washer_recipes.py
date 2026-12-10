@@ -10,6 +10,8 @@ from common import cache_is_fresh, project_root, write_cache, write_json
 from gen_ores_json import form_display
 from material_csv import get, load_rows, optional
 
+TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
+
 CONFIG = {
     "machine": "ore_washer",
     "fluid_mb": 500,
@@ -78,6 +80,7 @@ def main():
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get("MV", 32) * CONFIG["energy_mult"]
+        ymult = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)] * 1.0
         fluid = optional(get(row, "wash_fluid"))
         fluid_out = optional(get(row, "wash_output_fluid"))
 
@@ -88,7 +91,7 @@ def main():
         outputs = []
         if method not in SOLUTION_METHODS:
             outputs.append({"item": form_display("concentrated", color),
-                            "count": 1})
+                            "count": max(1, int(round(ymult)))})
         if fluid_out and method not in DRY_METHODS:
             outputs.append({"fluid": fluid_out,
                             "amount": fluid_amount(CONFIG["fluid_out_mb"], tier_index)})

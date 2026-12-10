@@ -10,6 +10,8 @@ from common import cache_is_fresh, project_root, write_cache, write_json
 from gen_ores_json import color_display, form_display
 from material_csv import get, load_rows, optional, parse_weighted
 
+TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0]
+
 CONFIG = {
     "machine": "ore_mill",
     "mode": 1,
@@ -89,6 +91,7 @@ def main():
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
+        ymult = TIER_YIELD[min(tier_index, len(TIER_YIELD) - 1)] * 1.0
         fluid = optional(get(row, "crush_fluid"))
         fluid_out = optional(get(row, "crush_output_fluid"))
         chanced = parse_weighted(optional(get(row, "crush_chanced_outputs")))
@@ -99,7 +102,7 @@ def main():
             inputs.append({"fluid": fluid,
                            "amount": crush_fluid_amount(tier_index)})
         outputs = [{"item": form_display(CONFIG["output_form"], color),
-                    "count": CONFIG["output_count"]}]
+                    "count": max(1, int(round(CONFIG["output_count"] * ymult)))}]
         if fluid_out:
             outputs.append({"fluid": fluid_out,
                             "amount": crush_output_fluid_amount(tier_index)})

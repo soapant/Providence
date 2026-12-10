@@ -18,7 +18,7 @@
       "outputs": [
         {
           "item": "Crushed Aluminum",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -130,7 +130,7 @@
       "outputs": [
         {
           "item": "Crushed Beryllium",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -238,7 +238,7 @@
       "outputs": [
         {
           "item": "Crushed Carbon",
-          "count": 1
+          "count": 2
         },
         {
           "item": "Stone Dust",
@@ -346,7 +346,7 @@
       "outputs": [
         {
           "item": "Crushed Cobalt",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -458,7 +458,7 @@
       "outputs": [
         {
           "item": "Crushed Gold",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "slurry",
@@ -514,7 +514,7 @@
       "outputs": [
         {
           "item": "Crushed Iridium",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "slurry",
@@ -626,7 +626,7 @@
       "outputs": [
         {
           "item": "Crushed Lithium",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -682,7 +682,7 @@
       "outputs": [
         {
           "item": "Crushed Molybdenum",
-          "count": 1
+          "count": 4
         },
         {
           "fluid": "slurry",
@@ -738,7 +738,7 @@
       "outputs": [
         {
           "item": "Crushed Nickel",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -794,7 +794,7 @@
       "outputs": [
         {
           "item": "Crushed Niobium",
-          "count": 1
+          "count": 4
         },
         {
           "fluid": "slurry",
@@ -850,7 +850,7 @@
       "outputs": [
         {
           "item": "Crushed Osmium",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "slurry",
@@ -906,7 +906,7 @@
       "outputs": [
         {
           "item": "Crushed Palladium",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "slurry",
@@ -962,7 +962,7 @@
       "outputs": [
         {
           "item": "Crushed Platinum",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "slurry",
@@ -1018,7 +1018,7 @@
       "outputs": [
         {
           "item": "Crushed Silver",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "slurry",
@@ -1074,7 +1074,7 @@
       "outputs": [
         {
           "item": "Crushed Tantalum",
-          "count": 1
+          "count": 4
         },
         {
           "fluid": "slurry",
@@ -1130,7 +1130,7 @@
       "outputs": [
         {
           "item": "Crushed Thorium",
-          "count": 1
+          "count": 6
         },
         {
           "fluid": "slurry",
@@ -1242,7 +1242,7 @@
       "outputs": [
         {
           "item": "Crushed Titanium",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -1298,7 +1298,7 @@
       "outputs": [
         {
           "item": "Crushed Tungsten",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "slurry",
@@ -1354,7 +1354,7 @@
       "outputs": [
         {
           "item": "Crushed Uranium",
-          "count": 1
+          "count": 6
         },
         {
           "fluid": "slurry",
@@ -1410,7 +1410,7 @@
       "outputs": [
         {
           "item": "Crushed Vanadium",
-          "count": 1
+          "count": 4
         },
         {
           "fluid": "slurry",
@@ -1522,7 +1522,7 @@
       "outputs": [
         {
           "item": "Crushed Zirconium",
-          "count": 1
+          "count": 4
         },
         {
           "fluid": "slurry",
@@ -1690,7 +1690,7 @@
       "outputs": [
         {
           "item": "Crushed Diamond",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -1785,7 +1785,7 @@
       "outputs": [
         {
           "item": "Crushed Emerald",
-          "count": 1
+          "count": 2
         },
         {
           "item": "Schist Dust",
@@ -1833,7 +1833,7 @@
       "outputs": [
         {
           "item": "Crushed Amethyst",
-          "count": 1
+          "count": 2
         },
         {
           "item": "Basalt Dust",

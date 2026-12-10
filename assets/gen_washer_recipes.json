@@ -125,7 +125,7 @@
       "outputs": [
         {
           "item": "Concentrated Carbon",
-          "count": 1
+          "count": 2
         }
       ],
       "energy": {
@@ -181,7 +181,7 @@
       "outputs": [
         {
           "item": "Concentrated Cobalt",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "acid_tailings",
@@ -241,7 +241,7 @@
       "outputs": [
         {
           "item": "Concentrated Gold",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "slurry",
@@ -271,7 +271,7 @@
       "outputs": [
         {
           "item": "Concentrated Iridium",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "acid_tailings",
@@ -357,7 +357,7 @@
       "outputs": [
         {
           "item": "Concentrated Molybdenum",
-          "count": 1
+          "count": 4
         },
         {
           "fluid": "acid_tailings",
@@ -387,7 +387,7 @@
       "outputs": [
         {
           "item": "Concentrated Nickel",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "acid_tailings",
@@ -443,7 +443,7 @@
       "outputs": [
         {
           "item": "Concentrated Osmium",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "acid_tailings",
@@ -473,7 +473,7 @@
       "outputs": [
         {
           "item": "Concentrated Palladium",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "acid_tailings",
@@ -503,7 +503,7 @@
       "outputs": [
         {
           "item": "Concentrated Platinum",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "acid_tailings",
@@ -533,7 +533,7 @@
       "outputs": [
         {
           "item": "Concentrated Silver",
-          "count": 1
+          "count": 3
         },
         {
           "fluid": "acid_tailings",
@@ -645,7 +645,7 @@
       "outputs": [
         {
           "item": "Concentrated Titanium",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -675,7 +675,7 @@
       "outputs": [
         {
           "item": "Concentrated Tungsten",
-          "count": 1
+          "count": 5
         },
         {
           "fluid": "slurry",
@@ -787,7 +787,7 @@
       "outputs": [
         {
           "item": "Concentrated Zirconium",
-          "count": 1
+          "count": 4
         },
         {
           "fluid": "slurry",
@@ -877,7 +877,7 @@
       "outputs": [
         {
           "item": "Concentrated Diamond",
-          "count": 1
+          "count": 2
         },
         {
           "fluid": "slurry",
@@ -925,7 +925,7 @@
       "outputs": [
         {
           "item": "Concentrated Emerald",
-          "count": 1
+          "count": 2
         }
       ],
       "energy": {
@@ -947,7 +947,7 @@
       "outputs": [
         {
           "item": "Concentrated Amethyst",
-          "count": 1
+          "count": 2
         }
       ],
       "energy": {
