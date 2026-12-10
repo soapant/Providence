@@ -463,7 +463,6 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   ItemStack slots[slotTotal];
   memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
-  preview.onDraw = Gui_DrawRecipeArrow;
   bool built=false;
   if (m && m->buildGuiSlots) {
     RecipeViewFillSlots(r, m, slots);
@@ -534,6 +533,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   }
 
   RecipeViewMarkChances(r, &preview);
+  if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0)
+    preview.onDraw = Gui_DrawRecipeArrow;
   GuiScreen_Draw(&preview, NULL);
   Gui_DrawMachineMode(&preview, (int)r->mode);
   GuiScreen_Free(&preview);
@@ -602,7 +603,8 @@ void UiInventory_Update(GameState *game) {
 
   UpdateCraftingOutput(screen, game);
 
-  if (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U)) {
+  if (!game->guiSearchActive &&
+      (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U))) {
     int mode = IsKeyPressed(KEY_U) ? 1 : 0;
     ItemId rid = ITEM_NONE;
     if (game->recipeOpen && game->recipeItem != ITEM_NONE) rid = game->recipeItem;
