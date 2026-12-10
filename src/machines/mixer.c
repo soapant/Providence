@@ -19,11 +19,6 @@ static void MixerTick(MachineContext *ctx) {
 }
 
 static void MixerInit(void) {
-  static bool registered = false;
-  if (registered)
-    return;
-  registered = true;
-
   static MachineSlot slots[2] = {
       [MIXER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [MIXER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},

@@ -704,8 +704,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
+        "euPerTick": 8,
+        "minTier": "LV"
       }
     },
     {

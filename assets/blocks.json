@@ -617,6 +617,13 @@
       "dropItem": "Raw Mercury Ore"
     },
     {
+      "name": "Rock Salt Ore",
+      "tex": "assets/block/ores/rock_salt_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Rock Salt Ore"
+    },
+    {
       "name": "Aluminum Block",
       "tex": "assets/block/ores/aluminum_block.png",
       "solid": true,
@@ -1471,6 +1478,12 @@
     {
       "name": "Graphite Block",
       "tex": "assets/block/ores/graphite_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rock Salt Block",
+      "tex": "assets/block/ores/rock_salt_block.png",
       "solid": true,
       "hardness": 3.0
     },

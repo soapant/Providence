@@ -4353,6 +4353,109 @@
         "euPerTick": 32,
         "minTier": "MV"
       }
+    },
+    {
+      "id": "gen:ore_mill:rock_salt:crush1",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Rock Salt Ore",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Crushed Rock Salt",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Stone Dust",
+          "count": 1,
+          "chance": 24
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:rock_salt:crush2",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Rock Salt",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Purified Crushed Rock Salt",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        },
+        {
+          "item": "Calcite Dust",
+          "count": 1,
+          "chance": 12
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:ore_mill:rock_salt:crush3",
+      "machine": "ore_mill",
+      "mode": 1,
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Purified Crushed Rock Salt",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 100
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Refined Crushed Rock Salt",
+          "count": 1
+        },
+        {
+          "fluid": "slurry",
+          "amount": 100
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     }
   ]
 }

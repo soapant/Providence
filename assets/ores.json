@@ -8497,6 +8497,132 @@
       "tier": "LV"
     },
     {
+      "name": "Concentrated Rock Salt",
+      "displayName": "Concentrated Rock Salt",
+      "icon": "assets/item/ores/rock_salt_concentrated.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "concentrated",
+      "tier": "LV"
+    },
+    {
+      "name": "Crushed Rock Salt",
+      "displayName": "Crushed Rock Salt",
+      "icon": "assets/item/ores/rock_salt_crushed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed",
+      "tier": "LV"
+    },
+    {
+      "name": "Purified Crushed Rock Salt",
+      "displayName": "Purified Crushed Rock Salt",
+      "icon": "assets/item/ores/rock_salt_crushed_purified.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed_purified",
+      "tier": "LV"
+    },
+    {
+      "name": "Refined Crushed Rock Salt",
+      "displayName": "Refined Crushed Rock Salt",
+      "icon": "assets/item/ores/rock_salt_crushed_refined.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed_refined",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Crystal",
+      "displayName": "Rock Salt Crystal",
+      "icon": "assets/item/ores/rock_salt_crystal.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crystal",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Dust",
+      "displayName": "Rock Salt Dust",
+      "icon": "assets/item/ores/rock_salt_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "LV"
+    },
+    {
+      "name": "Impure Rock Salt Dust",
+      "displayName": "Impure Rock Salt Dust",
+      "icon": "assets/item/ores/rock_salt_dust_impure.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_impure",
+      "tier": "LV"
+    },
+    {
+      "name": "Pure Rock Salt Dust",
+      "displayName": "Pure Rock Salt Dust",
+      "icon": "assets/item/ores/rock_salt_dust_pure.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_pure",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Ingot",
+      "displayName": "Rock Salt Ingot",
+      "icon": "assets/item/ores/rock_salt_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "LV"
+    },
+    {
+      "name": "Double Rock Salt Ingot",
+      "displayName": "Double Rock Salt Ingot",
+      "icon": "assets/item/ores/rock_salt_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Powder",
+      "displayName": "Rock Salt Powder",
+      "icon": "assets/item/ores/rock_salt_powder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "powder",
+      "tier": "LV"
+    },
+    {
+      "name": "Raw Rock Salt Ore",
+      "displayName": "Raw Rock Salt Ore",
+      "icon": "assets/item/ores/rock_salt_raw_ore.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "raw_ore",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Shard",
+      "displayName": "Rock Salt Shard",
+      "icon": "assets/item/ores/rock_salt_shard.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "shard",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Sludge",
+      "displayName": "Rock Salt Sludge",
+      "icon": "assets/item/ores/rock_salt_sludge.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sludge",
+      "tier": "LV"
+    },
+    {
       "name": "Aluminum Ore",
       "displayName": "Aluminum Ore",
       "icon": "assets/block/ores/aluminum_ore.png",
@@ -8837,6 +8963,15 @@
       "type": "block",
       "block": "Mercury Ore",
       "tier": "MV"
+    },
+    {
+      "name": "Rock Salt Ore",
+      "displayName": "Rock Salt Ore",
+      "icon": "assets/block/ores/rock_salt_ore.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Rock Salt Ore",
+      "tier": "LV"
     },
     {
       "name": "Aluminum Block",
@@ -10123,6 +10258,15 @@
       "maxStack": 64,
       "type": "block",
       "block": "Graphite Block",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Block",
+      "displayName": "Rock Salt Block",
+      "icon": "assets/block/ores/rock_salt_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Rock Salt Block",
       "tier": "LV"
     }
   ]

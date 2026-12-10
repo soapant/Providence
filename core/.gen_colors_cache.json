@@ -1922,6 +1922,22 @@
     ],
     "hex": "#e3e5e7"
   },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/rock_salt_block.png": {
+    "base_sig": [
+      1796711194,
+      402
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/block/ores/rock_salt_ore.png": {
+    "base_sig": [
+      1796711194,
+      565
+    ],
+    "hex": "#f0f2f8",
+    "mode": "keep-gray"
+  },
   "/home/win/Programming/Projects/Providence/assets/block/ores/roentgenium_block.png": {
     "base_sig": [
       1796711194,
@@ -2640,8 +2656,8 @@
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/aluminum_pregnant_leach_solution.png": {
     "base_sig": [
-      1796711193,
-      6292
+      1796919164,
+      3126
     ],
     "hex": "#afd3ed",
     "mode": "full"
@@ -2776,8 +2792,8 @@
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/beryllium_pregnant_leach_solution.png": {
     "base_sig": [
-      1796711193,
-      6292
+      1796919164,
+      3126
     ],
     "hex": "#9fd6c2",
     "mode": "full"
@@ -3728,8 +3744,8 @@
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/lithium_pregnant_leach_solution.png": {
     "base_sig": [
-      1796711193,
-      6292
+      1796919164,
+      3126
     ],
     "hex": "#e6c5cd",
     "mode": "full"
@@ -4710,6 +4726,14 @@
     "hex": "#d5e3ed",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/molten_rock_salt.png": {
+    "base_sig": [
+      1796711193,
+      6292
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/molten_roentgenium.png": {
     "base_sig": [
       1796711193,
@@ -5096,8 +5120,8 @@
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/niobium_pregnant_leach_solution.png": {
     "base_sig": [
-      1796711193,
-      6292
+      1796919164,
+      3126
     ],
     "hex": "#8c84b2",
     "mode": "full"
@@ -5486,6 +5510,14 @@
     "hex": "#d5e3ed",
     "mode": "full"
   },
+  "/home/win/Programming/Projects/Providence/assets/fluid/rock_salt_pregnant_leach_solution.png": {
+    "base_sig": [
+      1796919164,
+      3126
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/fluid/roentgenium_pregnant_leach_solution.png": {
     "base_sig": [
       1796919164,
@@ -5736,8 +5768,8 @@
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/tantalum_pregnant_leach_solution.png": {
     "base_sig": [
-      1796711193,
-      6292
+      1796919164,
+      3126
     ],
     "hex": "#8f9db8",
     "mode": "full"
@@ -5824,8 +5856,8 @@
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/thorium_pregnant_leach_solution.png": {
     "base_sig": [
-      1796711193,
-      6292
+      1796919164,
+      3126
     ],
     "hex": "#9fc78b",
     "mode": "full"
@@ -5928,16 +5960,16 @@
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/uranium_pregnant_leach_solution.png": {
     "base_sig": [
-      1796711193,
-      6292
+      1796919164,
+      3126
     ],
     "hex": "#63c774",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/fluid/vanadium_pregnant_leach_solution.png": {
     "base_sig": [
-      1796711193,
-      6292
+      1796919164,
+      3126
     ],
     "hex": "#84b8a6",
     "mode": "full"
@@ -13524,6 +13556,78 @@
       163
     ],
     "hex": "#d5e3ed",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_end.png": {
+    "base_sig": [
+      1796711194,
+      334
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_side.png": {
+    "base_sig": [
+      1796711194,
+      274
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_side_1.png": {
+    "base_sig": [
+      1796711194,
+      118
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_side_16.png": {
+    "base_sig": [
+      1796711194,
+      176
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_side_2.png": {
+    "base_sig": [
+      1796711194,
+      136
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_side_32.png": {
+    "base_sig": [
+      1796711194,
+      190
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_side_4.png": {
+    "base_sig": [
+      1796711194,
+      151
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_side_64.png": {
+    "base_sig": [
+      1796711194,
+      202
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/cables/rock_salt_cable_side_8.png": {
+    "base_sig": [
+      1796711194,
+      163
+    ],
+    "hex": "#f0f2f8",
     "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/cables/roentgenium_cable_end.png": {
@@ -55249,6 +55353,222 @@
     ],
     "hex": "#a7a9ab"
   },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_bolt.png": {
+    "base_sig": [
+      1796711194,
+      261
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_dust_small.png": {
+    "base_sig": [
+      1796711194,
+      319
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_dust_tiny.png": {
+    "base_sig": [
+      1796711194,
+      245
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_foil.png": {
+    "base_sig": [
+      1796711194,
+      383
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_gear.png": {
+    "base_sig": [
+      1796711194,
+      418
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_gear_small.png": {
+    "base_sig": [
+      1796711194,
+      343
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_gem.png": {
+    "base_sig": [
+      1796711194,
+      360
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_gem_chipped.png": {
+    "base_sig": [
+      1796711194,
+      352
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_gem_exquisite.png": {
+    "base_sig": [
+      1796711194,
+      313
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_gem_flawed.png": {
+    "base_sig": [
+      1796711194,
+      363
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_gem_flawless.png": {
+    "base_sig": [
+      1796711194,
+      382
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_lens.png": {
+    "base_sig": [
+      1796711194,
+      321
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_nugget.png": {
+    "base_sig": [
+      1796711194,
+      287
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_plate.png": {
+    "base_sig": [
+      1796711194,
+      299
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_plate_dense.png": {
+    "base_sig": [
+      1796711194,
+      354
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_plate_double.png": {
+    "base_sig": [
+      1796711194,
+      327
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_ring.png": {
+    "base_sig": [
+      1796711194,
+      278
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_rod.png": {
+    "base_sig": [
+      1796711194,
+      251
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_rod_long.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_rotor.png": {
+    "base_sig": [
+      1796711194,
+      344
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_round.png": {
+    "base_sig": [
+      1796711194,
+      240
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_screw.png": {
+    "base_sig": [
+      1796711194,
+      286
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_small_parts.png": {
+    "base_sig": [
+      1796711194,
+      974
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_spring.png": {
+    "base_sig": [
+      1796711194,
+      337
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_spring_small.png": {
+    "base_sig": [
+      1796711194,
+      305
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_turbine_blade.png": {
+    "base_sig": [
+      1796711194,
+      314
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/misc/rock_salt_wire_fine.png": {
+    "base_sig": [
+      1796711194,
+      260
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
   "/home/win/Programming/Projects/Providence/assets/item/misc/rod_aluminum.png": {
     "base_sig": [
       1796524938,
@@ -94943,6 +95263,118 @@
       447
     ],
     "hex": "#e3e5e7"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_concentrated.png": {
+    "base_sig": [
+      1796711194,
+      182
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_crushed.png": {
+    "base_sig": [
+      1796711194,
+      5934
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_crushed_purified.png": {
+    "base_sig": [
+      1796711194,
+      874
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_crushed_refined.png": {
+    "base_sig": [
+      1796711194,
+      5814
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_crystal.png": {
+    "base_sig": [
+      1796711194,
+      175
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_dust.png": {
+    "base_sig": [
+      1796711194,
+      326
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_dust_impure.png": {
+    "base_sig": [
+      1796711194,
+      331
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_dust_pure.png": {
+    "base_sig": [
+      1796711194,
+      821
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_ingot.png": {
+    "base_sig": [
+      1796711194,
+      341
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_ingot_double.png": {
+    "base_sig": [
+      1796711194,
+      392
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_powder.png": {
+    "base_sig": [
+      1796711194,
+      370
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_raw_ore.png": {
+    "base_sig": [
+      1796711194,
+      4842
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_shard.png": {
+    "base_sig": [
+      1796711194,
+      238
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
+  },
+  "/home/win/Programming/Projects/Providence/assets/item/ores/rock_salt_sludge.png": {
+    "base_sig": [
+      1796711194,
+      447
+    ],
+    "hex": "#f0f2f8",
+    "mode": "full"
   },
   "/home/win/Programming/Projects/Providence/assets/item/ores/roentgenium_concentrated.png": {
     "base_sig": [

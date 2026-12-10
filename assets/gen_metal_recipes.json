@@ -3799,6 +3799,106 @@
         "euPerTick": 32,
         "minTier": "MV"
       }
+    },
+    {
+      "id": "gen:smelter:rock_salt:melt",
+      "machine": "smelter",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Rock Salt Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_rock_salt",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:rock_salt:ingot",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_rock_salt",
+          "amount": 1000
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:rock_salt:plate",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_rock_salt",
+          "amount": 1000
+        },
+        {
+          "item": "Plate Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Plate",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "id": "gen:casting_machine:rock_salt:rod",
+      "machine": "casting_machine",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "molten_rock_salt",
+          "amount": 1000
+        },
+        {
+          "item": "Rod Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Rod",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     }
   ]
 }

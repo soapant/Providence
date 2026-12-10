@@ -144,7 +144,7 @@ xenon,#c6c3ca,265.71,3.47,79.22,Xenon,Xenon (Xe),MV
 xylene,#c7b385,41.82,33.17,78.04,Xylene,C8H10,HV
 yttrium,#a4a4a4,0.00,0.00,64.31,Yttrium,Yttrium (Y),HV
 alkali_solution,#c5d1d4,192.00,7.08,83.14,Alkali Solution,NaOH (aq),EV
-brine,#b5c6cf,200.77,12.56,81.18,Brine,NaCl (aq),EV
+brine,#b5c6cf,200.77,12.56,81.18,Brine,NaCl (aq),LV
 flotation_water,#9eb8c7,201.95,20.60,78.04,Flotation Water,H2O + Frother,ULV
 lubricant,#c7b685,44.55,33.17,78.04,Lubricant,Hydrocarbon Oil,MV
 quicksilver,#c6d1da,207.00,9.17,85.49,Quicksilver,Mercury (Hg),MV

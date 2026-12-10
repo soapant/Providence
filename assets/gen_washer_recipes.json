@@ -1219,6 +1219,40 @@
         "euPerTick": 32,
         "minTier": "MV"
       }
+    },
+    {
+      "id": "gen:ore_washer:rock_salt:concentration",
+      "machine": "ore_washer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Refined Crushed Rock Salt",
+          "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Concentrated Rock Salt",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Sludge",
+          "count": 1
+        },
+        {
+          "fluid": "brine",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     }
   ]
 }

@@ -142,3 +142,4 @@ calcite,#f0ead8,45.00,10.00,94.12,Calcite,LV,6,no,0,,none,none,none,none,none,no
 pyrite,#d1b74f,48.00,62.20,81.96,Pyrite,LV,4,no,0,,none,none,none,none,none,none
 kaolin,#e6ddcf,36.52,10.00,90.20,Kaolin,ULV,8,no,0,,none,none,none,none,none,none
 graphite,#4b525c,215.29,18.48,36.08,Graphite,LV,8,no,0,,none,none,none,none,none,none
+rock_salt,#f0f2f8,220.00,4.00,95.00,Rock Salt,LV,12,yes,40,calcite:12,water,stone_dust:20;calcite:10,slurry,dissolve,water,brine

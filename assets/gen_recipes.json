@@ -30763,6 +30763,272 @@
       "mode": 10
     },
     {
+      "id": "gen:furnace:rock_salt:raw_ore>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Raw Rock Salt Ore",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:rock_salt:crushed>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Crushed Rock Salt",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:rock_salt:concentrated>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Rock Salt",
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:furnace:rock_salt:dust_pure>ingot",
+      "machine": "furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Rock Salt Dust",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:wiremill:rock_salt:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:rock_salt:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:rock_salt:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Rock Salt Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:rock_salt:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:rock_salt:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:rock_salt:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:rock_salt:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:rock_salt:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:bender:rock_salt:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rock_salt:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Rock Salt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Rock Salt Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rock_salt:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:crafting_table:aluminum:ingot>block",
       "machine": "crafting_table",
       "shaped": true,
@@ -44772,6 +45038,104 @@
       "outputs": [
         {
           "item": "Graphite Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:rock_salt:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:rock_salt:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        },
+        {
+          "item": "Rock Salt Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Ingot",
           "count": 1
         }
       ]

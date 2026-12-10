@@ -1025,7 +1025,7 @@
       "displayName": "Brine",
       "texture": "assets/fluid/brine.png",
       "tooltip": "NaCl (aq)",
-      "tier": "EV"
+      "tier": "LV"
     },
     {
       "name": "flotation_water",
@@ -2137,6 +2137,13 @@
       "name": "molten_graphite",
       "displayName": "Molten Graphite",
       "texture": "assets/fluid/molten_graphite.png",
+      "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "molten_rock_salt",
+      "displayName": "Molten Rock Salt",
+      "texture": "assets/fluid/molten_rock_salt.png",
       "tooltip": "",
       "tier": "LV"
     }

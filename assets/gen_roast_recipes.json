@@ -1075,6 +1075,36 @@
         "euPerTick": 32,
         "minTier": "MV"
       }
+    },
+    {
+      "id": "gen:reduction_furnace:rock_salt:reduce",
+      "machine": "reduction_furnace",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Concentrated Rock Salt",
+          "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Rock Salt Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     }
   ]
 }

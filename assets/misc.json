@@ -34748,6 +34748,249 @@
       "type": "material",
       "tags": "wire_fine",
       "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Bolt",
+      "displayName": "Rock Salt Bolt",
+      "icon": "assets/item/misc/rock_salt_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Rock Salt Dust",
+      "displayName": "Small Rock Salt Dust",
+      "icon": "assets/item/misc/rock_salt_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Tiny Rock Salt Dust",
+      "displayName": "Tiny Rock Salt Dust",
+      "icon": "assets/item/misc/rock_salt_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Foil",
+      "displayName": "Rock Salt Foil",
+      "icon": "assets/item/misc/rock_salt_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Gear",
+      "displayName": "Rock Salt Gear",
+      "icon": "assets/item/misc/rock_salt_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Rock Salt Gear",
+      "displayName": "Small Rock Salt Gear",
+      "icon": "assets/item/misc/rock_salt_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Gem",
+      "displayName": "Rock Salt Gem",
+      "icon": "assets/item/misc/rock_salt_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "LV"
+    },
+    {
+      "name": "Chipped Rock Salt Gem",
+      "displayName": "Chipped Rock Salt Gem",
+      "icon": "assets/item/misc/rock_salt_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "LV"
+    },
+    {
+      "name": "Exquisite Rock Salt Gem",
+      "displayName": "Exquisite Rock Salt Gem",
+      "icon": "assets/item/misc/rock_salt_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "LV"
+    },
+    {
+      "name": "Flawed Rock Salt Gem",
+      "displayName": "Flawed Rock Salt Gem",
+      "icon": "assets/item/misc/rock_salt_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "LV"
+    },
+    {
+      "name": "Flawless Rock Salt Gem",
+      "displayName": "Flawless Rock Salt Gem",
+      "icon": "assets/item/misc/rock_salt_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Lens",
+      "displayName": "Rock Salt Lens",
+      "icon": "assets/item/misc/rock_salt_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Nugget",
+      "displayName": "Rock Salt Nugget",
+      "icon": "assets/item/misc/rock_salt_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Plate",
+      "displayName": "Rock Salt Plate",
+      "icon": "assets/item/misc/rock_salt_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "LV"
+    },
+    {
+      "name": "Dense Rock Salt Plate",
+      "displayName": "Dense Rock Salt Plate",
+      "icon": "assets/item/misc/rock_salt_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "LV"
+    },
+    {
+      "name": "Double Rock Salt Plate",
+      "displayName": "Double Rock Salt Plate",
+      "icon": "assets/item/misc/rock_salt_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Ring",
+      "displayName": "Rock Salt Ring",
+      "icon": "assets/item/misc/rock_salt_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Rod",
+      "displayName": "Rock Salt Rod",
+      "icon": "assets/item/misc/rock_salt_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "LV"
+    },
+    {
+      "name": "Long Rock Salt Rod",
+      "displayName": "Long Rock Salt Rod",
+      "icon": "assets/item/misc/rock_salt_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Rotor",
+      "displayName": "Rock Salt Rotor",
+      "icon": "assets/item/misc/rock_salt_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Round",
+      "displayName": "Rock Salt Round",
+      "icon": "assets/item/misc/rock_salt_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Screw",
+      "displayName": "Rock Salt Screw",
+      "icon": "assets/item/misc/rock_salt_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Small Parts",
+      "displayName": "Rock Salt Small Parts",
+      "icon": "assets/item/misc/rock_salt_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Spring",
+      "displayName": "Rock Salt Spring",
+      "icon": "assets/item/misc/rock_salt_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "LV"
+    },
+    {
+      "name": "Small Rock Salt Spring",
+      "displayName": "Small Rock Salt Spring",
+      "icon": "assets/item/misc/rock_salt_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Turbine Blade",
+      "displayName": "Rock Salt Turbine Blade",
+      "icon": "assets/item/misc/rock_salt_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "LV"
+    },
+    {
+      "name": "Fine Rock Salt Wire",
+      "displayName": "Fine Rock Salt Wire",
+      "icon": "assets/item/misc/rock_salt_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "LV"
     }
   ]
 }
