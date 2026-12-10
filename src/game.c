@@ -443,9 +443,6 @@ void Game_Update(GameState *game) {
 
   game->hasTarget = World_Raycast(&game->world, origin, dir, &game->targetBlock,
                                   &game->targetNormal) != 0;
-  if (!game->hasTarget)
-    return;
-
   int bx = (int)game->targetBlock.x;
   int by = (int)game->targetBlock.y;
   int bz = (int)game->targetBlock.z;
@@ -461,62 +458,69 @@ void Game_Update(GameState *game) {
     bool used = Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT,
              IsMouseButtonDown(MOUSE_BUTTON_RIGHT) &&
                  !IsMouseButtonPressed(MOUSE_BUTTON_RIGHT));
-    int px = bx + (int)game->targetNormal.x;
-    int py = by + (int)game->targetNormal.y;
-    int pz = bz + (int)game->targetNormal.z;
+    if (game->hasTarget) {
+      int px = bx + (int)game->targetNormal.x;
+      int py = by + (int)game->targetNormal.y;
+      int pz = bz + (int)game->targetNormal.z;
 
-    bool crouching = game->player.crouching;
-    bool shiftHeld = crouching || IsKeyDown(KEY_LEFT_SHIFT) ||
-                     IsKeyDown(KEY_RIGHT_SHIFT) ||
-                     IsKeyDown(KEY_RIGHT_CONTROL);
-    if (!used && shiftHeld && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-      BlockId tbid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
-      BlockType *tbt = Block_GetType(tbid);
-      if (tbt != NULL && tbt->onCrouchInteract != NULL) {
-        BlockDir hitFace = game->targetNormal.x > 0.5f ? BLOCK_DIR_POS_X
-                             : game->targetNormal.x < -0.5f
-                                 ? BLOCK_DIR_NEG_X
-                             : game->targetNormal.y > 0.5f
-                                 ? BLOCK_DIR_POS_Y
-                             : game->targetNormal.y < -0.5f
-                                 ? BLOCK_DIR_NEG_Y
-                             : game->targetNormal.z > 0.5f
-                                 ? BLOCK_DIR_POS_Z
-                                 : BLOCK_DIR_NEG_Z;
-        BlockDir picked =
-            Block_PickArmDir(tbid, bx, by, bz, origin, dir);
-        BlockDir useFace = (int)picked >= 0 ? picked : hitFace;
-        if (tbt->onCrouchInteract(&game->world, bx, by, bz, useFace, game)) {
-          game->placeCooldown = 0.45f;
-          return;
+      bool crouching = game->player.crouching;
+      bool shiftHeld = crouching || IsKeyDown(KEY_LEFT_SHIFT) ||
+                       IsKeyDown(KEY_RIGHT_SHIFT) ||
+                       IsKeyDown(KEY_RIGHT_CONTROL);
+      if (!used && shiftHeld && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+        BlockId tbid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+        BlockType *tbt = Block_GetType(tbid);
+        if (tbt != NULL && tbt->onCrouchInteract != NULL) {
+          BlockDir hitFace = game->targetNormal.x > 0.5f ? BLOCK_DIR_POS_X
+                               : game->targetNormal.x < -0.5f
+                                   ? BLOCK_DIR_NEG_X
+                               : game->targetNormal.y > 0.5f
+                                   ? BLOCK_DIR_POS_Y
+                               : game->targetNormal.y < -0.5f
+                                   ? BLOCK_DIR_NEG_Y
+                               : game->targetNormal.z > 0.5f
+                                   ? BLOCK_DIR_POS_Z
+                                   : BLOCK_DIR_NEG_Z;
+          BlockDir picked =
+              Block_PickArmDir(tbid, bx, by, bz, origin, dir);
+          BlockDir useFace = (int)picked >= 0 ? picked : hitFace;
+          if (tbt->onCrouchInteract(&game->world, bx, by, bz, useFace, game)) {
+            game->placeCooldown = 0.45f;
+            return;
+          }
         }
       }
-    }
-    if (!used && !crouching && Block_Interact(&game->world, bx, by, bz, game)) {
-      game->placeCooldown = 0.45f;
-      return;
-    }
+      if (!used && !crouching && Block_Interact(&game->world, bx, by, bz, game)) {
+        game->placeCooldown = 0.45f;
+        return;
+      }
 
-    ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
-    Item *it = Item_Get(sel->id);
-    if (!used && sel->count > 0 && it->type == ITEM_TYPE_BLOCK && it->blockId != 0 &&
-        World_GetBlock(&game->world, px, py, pz) == 0 &&
-        !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
-      World_SetBlock(&game->world, px, py, pz, it->blockId);
+      ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+      Item *it = Item_Get(sel->id);
+      if (!used && sel->count > 0 && it->type == ITEM_TYPE_BLOCK && it->blockId != 0 &&
+          World_GetBlock(&game->world, px, py, pz) == 0 &&
+          !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
+        World_SetBlock(&game->world, px, py, pz, it->blockId);
       
-      Vector3 fwd = Vector3Subtract(game->player.camera.target,
-                                    game->player.camera.position);
-      fwd.y = 0.0f;
-      World_SetBlockFacing(&game->world, px, py, pz,
-                           (int)BlockFacing_FromForward(fwd));
-      sel->count--;
-      if (sel->count == 0)
-        sel->id = 0;
-      game->placeCooldown = 0.25f;
+        Vector3 fwd = Vector3Subtract(game->player.camera.target,
+                                      game->player.camera.position);
+        fwd.y = 0.0f;
+        World_SetBlockFacing(&game->world, px, py, pz,
+                             (int)BlockFacing_FromForward(fwd));
+        sel->count--;
+        if (sel->count == 0)
+          sel->id = 0;
+        game->placeCooldown = 0.25f;
+      } else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+        game->placeCooldown = 0.0f;
+      }
     } else if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
       game->placeCooldown = 0.0f;
     }
   }
+
+  if (!game->hasTarget)
+    return;
 
   if (!game->invOpen && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];

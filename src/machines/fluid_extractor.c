@@ -7,7 +7,7 @@
 
 #define FLUID_EXTRACTOR_IN_SLOT 0
 #define FLUID_EXTRACTOR_RECIPE_ID "fluid_extractor"
-#define FLUID_EXTRACTOR_TANK_CAPACITY 8000u
+#define FLUID_EXTRACTOR_TANK_CAPACITY 4000u
 
 static void FluidExtractorTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 20);
@@ -29,6 +29,7 @@ static void FluidExtractorInit(void) {
   MachineTierDef def = {0};
   def.baseName = "Fluid Extractor";
   def.tiers = tiers;
+  def.overlayTex = "assets/block/machines/fluid_heater_overlay.png";
   def.tierCount = VOLT_COUNT;
   def.machine.kind = MACHINE_KIND_EU_CONSUMER;
   def.machine.inputSlots = 1;
