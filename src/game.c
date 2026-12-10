@@ -167,6 +167,8 @@ void Game_Init(GameState *game) {
   game->recipeMode = 0;
   game->skipMouseDelta = false;
   game->guiSearchSelectAll = false;
+  game->guiSearch[0] = '\0';
+  game->guiSearchActive = false;
   game->placeCooldown = 0.0f;
   Ui_InitFont();
   uint64_t initialSeed = 0;

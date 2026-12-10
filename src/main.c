@@ -3,7 +3,7 @@
 
 int main(void) {
   SetTraceLogLevel(LOG_WARNING);
-  GameState game;
+  GameState game = {0};
   Game_Init(&game);
   DisableCursor();
   while (!WindowShouldClose() && !game.quit) {
