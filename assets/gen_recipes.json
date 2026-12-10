@@ -162,6 +162,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:aluminum:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:aluminum:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Aluminum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Aluminum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:aluminum:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:aluminum_bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -304,6 +358,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:aluminum_bronze:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Aluminum Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Bronze Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:aluminum_bronze:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Aluminum Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Aluminum Bronze Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:aluminum_bronze:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Aluminum Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Aluminum Bronze Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:americium:ingot>wire_1x",
@@ -450,6 +558,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:americium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Americium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Americium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:americium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Americium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Americium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:americium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Americium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Americium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:annealed_copper:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -592,6 +754,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:annealed_copper:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Annealed Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Annealed Copper Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:annealed_copper:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Annealed Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Annealed Copper Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:annealed_copper:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Annealed Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Annealed Copper Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:antimony:raw_ore>ingot",
@@ -755,6 +971,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:antimony:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:antimony:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Antimony Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Antimony Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:antimony:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Antimony Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:astatine:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -897,6 +1167,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:astatine:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Astatine Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Astatine Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:astatine:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Astatine Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Astatine Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:astatine:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Astatine Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Astatine Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:awakened_draconium:ingot>wire_1x",
@@ -1043,6 +1367,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:awakened_draconium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Awakened Draconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Awakened Draconium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:awakened_draconium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Awakened Draconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Awakened Draconium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:awakened_draconium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Awakened Draconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Awakened Draconium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:barium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -1185,6 +1563,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:barium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Barium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Barium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:barium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Barium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Barium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:barium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Barium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Barium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:beryllium:raw_ore>ingot",
@@ -1348,6 +1780,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:beryllium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:beryllium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Beryllium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Beryllium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:beryllium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:beryllium_copper:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -1490,6 +1976,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:beryllium_copper:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Beryllium Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Copper Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:beryllium_copper:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Beryllium Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Beryllium Copper Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:beryllium_copper:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Beryllium Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Beryllium Copper Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:bismuth:raw_ore>ingot",
@@ -1653,6 +2193,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:bismuth:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:bismuth:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Bismuth Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Bismuth Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:bismuth:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bismuth Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:blaze_alloy:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -1795,6 +2389,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:blaze_alloy:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Blaze Alloy Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Blaze Alloy Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:blaze_alloy:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Blaze Alloy Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Blaze Alloy Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:blaze_alloy:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Blaze Alloy Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Blaze Alloy Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:bohrium:ingot>wire_1x",
@@ -1941,6 +2589,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:bohrium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bohrium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bohrium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:bohrium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Bohrium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Bohrium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:bohrium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bohrium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bohrium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:boron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2083,6 +2785,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:boron:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Boron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Boron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:boron:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Boron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Boron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:boron:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Boron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Boron Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:brass:ingot>wire_1x",
@@ -2229,6 +2985,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:brass:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Brass Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Brass Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:brass:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Brass Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Brass Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:brass:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Brass Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Brass Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2373,6 +3183,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:bronze:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bronze Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:bronze:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Bronze Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:bronze:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bronze Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:calcium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2515,6 +3379,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:calcium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:calcium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Calcium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Calcium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:calcium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Calcium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:carbon:raw_ore>ingot",
@@ -2678,6 +3596,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:carbon:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:carbon:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Carbon Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Carbon Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:carbon:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:cast_iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2820,6 +3792,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:cast_iron:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cast Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cast Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cast_iron:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Cast Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Cast Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cast_iron:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cast Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cast Iron Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:cerium:ingot>wire_1x",
@@ -2966,6 +3992,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:cerium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cerium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cerium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cerium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Cerium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Cerium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cerium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cerium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cerium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:cesium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -3108,6 +4188,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:cesium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cesium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cesium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cesium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Cesium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Cesium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cesium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cesium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cesium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:chromium:raw_ore>ingot",
@@ -3271,6 +4405,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:chromium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:chromium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Chromium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Chromium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:chromium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:cobalt:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -3432,6 +4620,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:cobalt:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cobalt:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Cobalt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Cobalt Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cobalt:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cobalt Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:constantan:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -3576,6 +4818,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:constantan:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Constantan Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Constantan Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:constantan:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Constantan Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Constantan Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:constantan:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Constantan Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Constantan Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:copernicium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -3718,6 +5014,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:copernicium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Copernicium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copernicium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:copernicium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Copernicium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Copernicium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:copernicium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Copernicium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copernicium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:copper:raw_ore>ingot",
@@ -3881,6 +5231,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:copper:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:copper:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Copper Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:copper:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Copper Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:cupronickel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4023,6 +5427,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:cupronickel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cupronickel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cupronickel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cupronickel:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Cupronickel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Cupronickel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:cupronickel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cupronickel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Cupronickel Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:dark_steel:ingot>wire_1x",
@@ -4169,6 +5627,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:dark_steel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dark Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Dark Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:dark_steel:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Dark Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Dark Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:dark_steel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dark Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Dark Steel Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:darmstadtium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4311,6 +5823,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:darmstadtium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Darmstadtium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Darmstadtium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:darmstadtium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Darmstadtium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Darmstadtium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:darmstadtium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Darmstadtium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Darmstadtium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:draconium:ingot>wire_1x",
@@ -4457,6 +6023,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:draconium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Draconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Draconium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:draconium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Draconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Draconium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:draconium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Draconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Draconium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:dubnium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4599,6 +6219,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:dubnium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dubnium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Dubnium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:dubnium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Dubnium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Dubnium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:dubnium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dubnium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Dubnium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:duralumin:ingot>wire_1x",
@@ -4745,6 +6419,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:duralumin:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Duralumin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Duralumin Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:duralumin:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Duralumin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Duralumin Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:duralumin:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Duralumin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Duralumin Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:electrum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4887,6 +6615,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:electrum:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Electrum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Electrum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:electrum:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Electrum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Electrum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:electrum:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Electrum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Electrum Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:electrum_flux:ingot>wire_1x",
@@ -5033,6 +6815,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:electrum_flux:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Electrum Flux Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Electrum Flux Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:electrum_flux:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Electrum Flux Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Electrum Flux Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:electrum_flux:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Electrum Flux Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Electrum Flux Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:enderium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -5175,6 +7011,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:enderium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Enderium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Enderium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:enderium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Enderium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Enderium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:enderium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Enderium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Enderium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:gadolinium:ingot>wire_1x",
@@ -5321,6 +7211,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:gadolinium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gadolinium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gadolinium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:gadolinium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Gadolinium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Gadolinium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:gadolinium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gadolinium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gadolinium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:galinstan:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -5465,6 +7409,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:galinstan:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Galinstan Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Galinstan Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:galinstan:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Galinstan Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Galinstan Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:galinstan:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Galinstan Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Galinstan Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:gallium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -5607,6 +7605,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:gallium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gallium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gallium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:gallium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Gallium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Gallium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:gallium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gallium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gallium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:gold:raw_ore>ingot",
@@ -5770,6 +7822,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:gold:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:gold:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Gold Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:gold:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Gold Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:hafnium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -5912,6 +8018,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:hafnium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Hafnium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Hafnium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:hafnium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Hafnium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Hafnium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:hafnium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Hafnium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Hafnium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:hassium:ingot>wire_1x",
@@ -6058,6 +8218,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:hassium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Hassium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Hassium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:hassium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Hassium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Hassium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:hassium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Hassium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Hassium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:indium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -6202,6 +8416,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:indium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Indium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Indium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:indium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Indium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Indium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:indium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Indium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Indium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:invar:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -6344,6 +8612,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:invar:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Invar Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Invar Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:invar:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Invar Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Invar Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:invar:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Invar Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Invar Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:iridium:raw_ore>ingot",
@@ -6507,6 +8829,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:iridium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:iridium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Iridium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Iridium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:iridium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iridium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:kanthal:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -6649,6 +9025,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:kanthal:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kanthal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kanthal Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:kanthal:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Kanthal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Kanthal Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:kanthal:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kanthal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Kanthal Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:lanthanum:ingot>wire_1x",
@@ -6795,6 +9225,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:lanthanum:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lanthanum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lanthanum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lanthanum:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Lanthanum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Lanthanum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lanthanum:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lanthanum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lanthanum Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:lawrencium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -6937,6 +9421,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:lawrencium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lawrencium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lawrencium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lawrencium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Lawrencium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Lawrencium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lawrencium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lawrencium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lawrencium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:lead:raw_ore>ingot",
@@ -7100,6 +9638,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:lead:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lead:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Lead Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Lead Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lead:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lead Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:lithium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -7261,6 +9853,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:lithium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lithium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Lithium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Lithium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lithium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lithium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:livermorium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -7403,6 +10049,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:livermorium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Livermorium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Livermorium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:livermorium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Livermorium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Livermorium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:livermorium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Livermorium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Livermorium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:lumium:ingot>wire_1x",
@@ -7549,6 +10249,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:lumium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lumium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lumium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lumium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Lumium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Lumium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lumium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lumium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lumium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:magnalium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -7691,6 +10445,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:magnalium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Magnalium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Magnalium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:magnalium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Magnalium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Magnalium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:magnalium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Magnalium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Magnalium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:magnesium:ingot>wire_1x",
@@ -7837,6 +10645,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:magnesium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Magnesium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Magnesium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:magnesium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Magnesium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Magnesium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:magnesium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Magnesium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Magnesium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:manganese_bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -7979,6 +10841,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:manganese_bronze:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Bronze Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:manganese_bronze:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Manganese Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Manganese Bronze Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:manganese_bronze:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Manganese Bronze Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:meitnerium:ingot>wire_1x",
@@ -8125,6 +11041,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:meitnerium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Meitnerium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Meitnerium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:meitnerium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Meitnerium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Meitnerium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:meitnerium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Meitnerium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Meitnerium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:mithril:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -8267,6 +11237,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:mithril:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mithril Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mithril Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:mithril:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Mithril Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Mithril Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:mithril:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mithril Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Mithril Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:molybdenum:raw_ore>ingot",
@@ -8430,6 +11454,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:molybdenum:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:molybdenum:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Molybdenum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Molybdenum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:molybdenum:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:moscovium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -8572,6 +11650,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:moscovium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Moscovium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Moscovium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:moscovium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Moscovium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Moscovium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:moscovium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Moscovium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Moscovium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:naquadah:ingot>wire_1x",
@@ -8718,6 +11850,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:naquadah:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Naquadah Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Naquadah Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:naquadah:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Naquadah Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Naquadah Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:naquadah:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Naquadah Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Naquadah Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:neodymium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -8860,6 +12046,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:neodymium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neodymium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neodymium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:neodymium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Neodymium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Neodymium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:neodymium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neodymium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neodymium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:neptunium:ingot>wire_1x",
@@ -9006,6 +12246,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:neptunium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neptunium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neptunium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:neptunium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Neptunium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Neptunium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:neptunium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neptunium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neptunium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:nichrome:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9148,6 +12442,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:nichrome:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nichrome Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nichrome Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nichrome:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Nichrome Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Nichrome Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nichrome:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nichrome Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nichrome Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:nickel:raw_ore>ingot",
@@ -9311,6 +12659,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:nickel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nickel:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Nickel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Nickel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nickel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nickel Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:nihonium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9453,6 +12855,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:nihonium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nihonium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nihonium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nihonium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Nihonium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Nihonium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nihonium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nihonium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nihonium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:niobium:raw_ore>ingot",
@@ -9616,6 +13072,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:niobium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:niobium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Niobium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Niobium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:niobium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Niobium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:nobelium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9760,6 +13270,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:nobelium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nobelium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nobelium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nobelium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Nobelium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Nobelium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nobelium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nobelium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nobelium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:nordic_gold:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9902,6 +13466,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:nordic_gold:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nordic Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nordic Gold Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nordic_gold:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Nordic Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Nordic Gold Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:nordic_gold:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nordic Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Nordic Gold Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:osmium:raw_ore>ingot",
@@ -10065,6 +13683,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:osmium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:osmium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Osmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Osmium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:osmium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Osmium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:palladium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -10226,6 +13898,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:palladium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:palladium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Palladium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Palladium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:palladium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Palladium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:pewter:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -10368,6 +14094,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:pewter:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pewter Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pewter Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:pewter:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Pewter Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Pewter Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:pewter:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pewter Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pewter Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:phosphorus:ingot>wire_1x",
@@ -10514,6 +14294,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:phosphorus:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Phosphorus Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Phosphorus Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:phosphorus:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Phosphorus Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Phosphorus Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:phosphorus:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Phosphorus Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Phosphorus Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:pig_iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -10656,6 +14490,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:pig_iron:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pig Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pig Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:pig_iron:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Pig Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Pig Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:pig_iron:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pig Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pig Iron Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:platinum:raw_ore>ingot",
@@ -10819,6 +14707,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:platinum:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:platinum:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Platinum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Platinum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:platinum:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Platinum Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:plutonium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -10961,6 +14903,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:plutonium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Plutonium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Plutonium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:plutonium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Plutonium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Plutonium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:plutonium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Plutonium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Plutonium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:potassium:ingot>wire_1x",
@@ -11107,6 +15103,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:potassium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Potassium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Potassium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:potassium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Potassium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Potassium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:potassium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Potassium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Potassium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:red_hot_iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -11249,6 +15299,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:red_hot_iron:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Red Hot Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Red Hot Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:red_hot_iron:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Red Hot Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Red Hot Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:red_hot_iron:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Red Hot Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Red Hot Iron Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:rhodium:ingot>wire_1x",
@@ -11395,6 +15499,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:rhodium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhodium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhodium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rhodium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Rhodium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Rhodium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rhodium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhodium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rhodium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:roentgenium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -11537,6 +15695,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:roentgenium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Roentgenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Roentgenium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:roentgenium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Roentgenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Roentgenium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:roentgenium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Roentgenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Roentgenium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:rose_gold:ingot>wire_1x",
@@ -11683,6 +15895,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:rose_gold:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rose Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rose Gold Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rose_gold:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Rose Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Rose Gold Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rose_gold:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rose Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rose Gold Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:rubidium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -11825,6 +16091,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:rubidium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rubidium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rubidium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rubidium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Rubidium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Rubidium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rubidium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rubidium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rubidium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:ruthenium:ingot>wire_1x",
@@ -11971,6 +16291,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:ruthenium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Ruthenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Ruthenium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:ruthenium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Ruthenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Ruthenium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:ruthenium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Ruthenium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Ruthenium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:rutherfordium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12113,6 +16487,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:rutherfordium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rutherfordium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rutherfordium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rutherfordium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Rutherfordium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Rutherfordium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:rutherfordium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rutherfordium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rutherfordium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:samarium:ingot>wire_1x",
@@ -12259,6 +16687,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:samarium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Samarium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Samarium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:samarium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Samarium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Samarium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:samarium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Samarium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Samarium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:signalum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12401,6 +16883,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:signalum:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Signalum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Signalum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:signalum:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Signalum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Signalum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:signalum:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Signalum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Signalum Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:silicon:ingot>wire_1x",
@@ -12547,6 +17083,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:silicon:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:silicon:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Silicon Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Silicon Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:silicon:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:silicon_bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12689,6 +17279,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:silicon_bronze:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Bronze Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:silicon_bronze:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Silicon Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Silicon Bronze Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:silicon_bronze:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Bronze Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Bronze Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:silver:raw_ore>ingot",
@@ -12852,6 +17496,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:silver:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:silver:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Silver Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Silver Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:silver:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silver Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:sodium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12994,6 +17692,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:sodium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Sodium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Sodium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:sodium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Sodium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Sodium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:sodium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Sodium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Sodium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:solder:ingot>wire_1x",
@@ -13140,6 +17892,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:solder:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Solder Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Solder Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:solder:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Solder Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Solder Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:solder:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Solder Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Solder Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:stainless_steel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13282,6 +18088,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:stainless_steel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Stainless Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Stainless Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:stainless_steel:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Stainless Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Stainless Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:stainless_steel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Stainless Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Stainless Steel Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:steel:ingot>wire_1x",
@@ -13428,6 +18288,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:steel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:steel:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:steel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Steel Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:strontium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13570,6 +18484,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:strontium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Strontium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Strontium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:strontium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Strontium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Strontium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:strontium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Strontium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Strontium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:sulfur:ingot>wire_1x",
@@ -13716,6 +18684,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:sulfur:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Sulfur Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Sulfur Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:sulfur:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Sulfur Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Sulfur Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:sulfur:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Sulfur Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Sulfur Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:superheated_steel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13858,6 +18880,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:superheated_steel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Superheated Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Superheated Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:superheated_steel:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Superheated Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Superheated Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:superheated_steel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Superheated Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Superheated Steel Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:tantalum:raw_ore>ingot",
@@ -14021,6 +19097,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:tantalum:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tantalum:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Tantalum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Tantalum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tantalum:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tantalum Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:tellurium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -14163,6 +19293,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:tellurium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tellurium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tellurium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tellurium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Tellurium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Tellurium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tellurium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tellurium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tellurium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:tennessine:ingot>wire_1x",
@@ -14309,6 +19493,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:tennessine:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tennessine Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tennessine Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tennessine:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Tennessine Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Tennessine Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tennessine:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tennessine Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tennessine Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:thallium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -14451,6 +19689,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:thallium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thallium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thallium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:thallium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Thallium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Thallium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:thallium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thallium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thallium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:thorium:raw_ore>ingot",
@@ -14614,6 +19906,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:thorium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:thorium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Thorium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Thorium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:thorium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thorium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:tin:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -14773,6 +20119,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:tin:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tin:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Tin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Tin Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tin:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tin Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:titanium:raw_ore>ingot",
@@ -14936,6 +20336,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:titanium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:titanium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Titanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Titanium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:titanium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:titanium_nitride:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -15078,6 +20532,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:titanium_nitride:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Titanium Nitride Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Nitride Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:titanium_nitride:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Titanium Nitride Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Titanium Nitride Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:titanium_nitride:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Titanium Nitride Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Titanium Nitride Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:tungsten:raw_ore>ingot",
@@ -15241,6 +20749,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:tungsten:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tungsten:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Tungsten Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Tungsten Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tungsten:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:tungsten_carbide:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -15383,6 +20945,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:tungsten_carbide:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tungsten Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Carbide Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tungsten_carbide:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Tungsten Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Tungsten Carbide Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:tungsten_carbide:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tungsten Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Tungsten Carbide Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:uranium:raw_ore>ingot",
@@ -15546,6 +21162,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:uranium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:uranium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Uranium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Uranium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:uranium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Uranium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:vanadium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -15707,6 +21377,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:vanadium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:vanadium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Vanadium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Vanadium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:vanadium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vanadium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:vibranium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -15849,6 +21573,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:vibranium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Vibranium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vibranium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:vibranium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Vibranium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Vibranium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:vibranium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Vibranium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Vibranium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:white_gold:ingot>wire_1x",
@@ -15995,6 +21773,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:white_gold:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "White Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "White Gold Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:white_gold:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double White Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double White Gold Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:white_gold:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "White Gold Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "White Gold Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:woods_metal:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -16139,6 +21971,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:woods_metal:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Woods Metal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Woods Metal Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:woods_metal:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Woods Metal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Woods Metal Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:woods_metal:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Woods Metal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Woods Metal Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:ytterbium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -16281,6 +22167,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:ytterbium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Ytterbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Ytterbium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:ytterbium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Ytterbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Ytterbium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:ytterbium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Ytterbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Ytterbium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:zinc:raw_ore>ingot",
@@ -16444,6 +22384,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:zinc:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:zinc:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Zinc Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Zinc Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:zinc:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zinc Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:zirconium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -16603,6 +22597,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:zirconium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:zirconium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Zirconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Zirconium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:zirconium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Zirconium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:iron:raw_ore>ingot",
@@ -16766,6 +22814,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:iron:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:iron:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:iron:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Iron Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:coal:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -16927,6 +23029,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:coal:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:coal:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Coal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Coal Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:coal:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Coal Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:wrought_iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -17069,6 +23225,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:wrought_iron:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Wrought Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Wrought Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:wrought_iron:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Wrought Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Wrought Iron Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:wrought_iron:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Wrought Iron Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Wrought Iron Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:damascus_steel:ingot>wire_1x",
@@ -17215,6 +23425,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:damascus_steel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Damascus Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Damascus Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:damascus_steel:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Damascus Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Damascus Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:damascus_steel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Damascus Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Damascus Steel Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:orichalcum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -17357,6 +23621,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:orichalcum:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Orichalcum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Orichalcum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:orichalcum:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Orichalcum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Orichalcum Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:orichalcum:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Orichalcum Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Orichalcum Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:praseodymium:ingot>wire_1x",
@@ -17503,6 +23821,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:praseodymium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Praseodymium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Praseodymium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:praseodymium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Praseodymium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Praseodymium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:praseodymium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Praseodymium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Praseodymium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:promethium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -17645,6 +24017,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:promethium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Promethium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Promethium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:promethium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Promethium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Promethium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:promethium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Promethium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Promethium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:europium:ingot>wire_1x",
@@ -17791,6 +24217,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:europium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Europium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Europium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:europium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Europium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Europium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:europium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Europium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Europium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:terbium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -17933,6 +24413,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:terbium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Terbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Terbium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:terbium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Terbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Terbium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:terbium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Terbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Terbium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:dysprosium:ingot>wire_1x",
@@ -18079,6 +24613,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:dysprosium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dysprosium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Dysprosium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:dysprosium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Dysprosium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Dysprosium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:dysprosium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dysprosium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Dysprosium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:holmium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -18221,6 +24809,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:holmium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Holmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Holmium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:holmium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Holmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Holmium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:holmium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Holmium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Holmium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:wiremill:erbium:ingot>wire_1x",
@@ -18367,6 +25009,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:erbium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Erbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Erbium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:erbium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Erbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Erbium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:erbium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Erbium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Erbium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:thulium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -18511,6 +25207,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:thulium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thulium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thulium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:thulium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Thulium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Thulium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:thulium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thulium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Thulium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:protactinium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -18653,6 +25403,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:protactinium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Protactinium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Protactinium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:protactinium:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Protactinium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Protactinium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:protactinium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Protactinium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Protactinium Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:diamond:raw_ore>ingot",
@@ -18816,6 +25620,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:diamond:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:diamond:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Diamond Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Diamond Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:diamond:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:lapis:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -18975,6 +25833,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:lapis:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lapis:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Lapis Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Lapis Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:lapis:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:emerald:raw_ore>ingot",
@@ -19138,6 +26050,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:emerald:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:emerald:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Emerald Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Emerald Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:emerald:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:wiremill:obsidian:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -19280,6 +26246,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:obsidian:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Obsidian Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Obsidian Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:obsidian:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Obsidian Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Obsidian Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:obsidian:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Obsidian Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Obsidian Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:furnace:amethyst:raw_ore>ingot",
@@ -19443,6 +26463,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:amethyst:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:amethyst:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Amethyst Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Amethyst Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:amethyst:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:quartz:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -19604,6 +26678,60 @@
       "mode": 64
     },
     {
+      "id": "gen:bender:quartz:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:quartz:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Quartz Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Quartz Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:quartz:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
+    },
+    {
       "id": "gen:furnace:redstone:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -19763,6 +26891,60 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:bender:redstone:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:redstone:ingot_double>plate_double",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Double Redstone Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Double Redstone Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:bender:redstone:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Redstone Foil",
+          "count": 4
+        }
+      ],
+      "mode": 10
     },
     {
       "id": "gen:crafting_table:aluminum:ingot>block",
