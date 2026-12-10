@@ -1,14 +1,41 @@
 #include "csv.h"
+#include <stdlib.h>
 #include <string.h>
 
 bool Csv_ReadLine(FILE *f, char **buf, size_t *cap) {
   if (f == NULL || buf == NULL || cap == NULL)
     return false;
-  ssize_t n = getline(buf, cap, f);
-  if (n < 0)
+  if (*buf == NULL || *cap == 0) {
+    *cap = 256;
+    *buf = malloc(*cap);
+    if (*buf == NULL) {
+      *cap = 0;
+      return false;
+    }
+  }
+  size_t len = 0;
+  bool any = false;
+  (*buf)[0] = '\0';
+  for (;;) {
+    if (len + 1 >= *cap) {
+      size_t newCap = *cap * 2;
+      char *grown = realloc(*buf, newCap);
+      if (grown == NULL)
+        return false;
+      *buf = grown;
+      *cap = newCap;
+    }
+    if (fgets(*buf + len, (int)(*cap - len), f) == NULL)
+      break;
+    any = true;
+    len += strlen(*buf + len);
+    if (len > 0 && (*buf)[len - 1] == '\n')
+      break;
+  }
+  if (!any)
     return false;
-  while (n > 0 && ((*buf)[n - 1] == '\n' || (*buf)[n - 1] == '\r'))
-    (*buf)[--n] = '\0';
+  while (len > 0 && ((*buf)[len - 1] == '\n' || (*buf)[len - 1] == '\r'))
+    (*buf)[--len] = '\0';
   return true;
 }
 

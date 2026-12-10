@@ -79,14 +79,6 @@ static uint8_t RecipeTier(Recipe *r) {
   const MachineDef *m = Machine_Find(r->machine);
   if (m != NULL && m->voltageTier > need)
     need = m->voltageTier;
-  for (int j = 0; j < r->inputCount; j++) {
-    const Ingredient *ing = &r->inputs[j];
-    if (ing->kind != INGREDIENT_ITEM || ing->item == ITEM_NONE)
-      continue;
-    Item *in = Item_Get(ing->item);
-    if (in != NULL && in->tier > need)
-      need = in->tier;
-  }
   return need;
 }
 

@@ -49,7 +49,12 @@
           "count": 1,
           "chance": 6
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:macerator:antimony:ore_processing",
@@ -100,7 +105,12 @@
           "count": 1,
           "chance": 5
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
     },
     {
       "id": "gen:macerator:beryllium:ore_processing",
@@ -151,7 +161,12 @@
           "count": 1,
           "chance": 4
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:macerator:bismuth:ore_processing",
@@ -202,7 +217,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:macerator:carbon:ore_processing",
@@ -245,7 +265,12 @@
           "count": 1,
           "chance": 3
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:macerator:chromium:ore_processing",
@@ -296,7 +321,12 @@
           "count": 1,
           "chance": 3
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:macerator:cobalt:ore_processing",
@@ -347,7 +377,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:macerator:copper:ore_processing",
@@ -398,7 +433,12 @@
           "count": 1,
           "chance": 5
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:macerator:gold:ore_processing",
@@ -449,7 +489,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
     },
     {
       "id": "gen:macerator:iridium:ore_processing",
@@ -500,7 +545,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:macerator:lead:ore_processing",
@@ -551,7 +601,12 @@
           "count": 1,
           "chance": 6
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:macerator:lithium:ore_processing",
@@ -602,7 +657,12 @@
           "count": 1,
           "chance": 5
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:macerator:molybdenum:ore_processing",
@@ -653,7 +713,12 @@
           "count": 1,
           "chance": 5
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:macerator:nickel:ore_processing",
@@ -704,7 +769,12 @@
           "count": 1,
           "chance": 6
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:macerator:niobium:ore_processing",
@@ -755,7 +825,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:macerator:osmium:ore_processing",
@@ -806,7 +881,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:macerator:palladium:ore_processing",
@@ -857,7 +937,12 @@
           "count": 1,
           "chance": 10
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:macerator:platinum:ore_processing",
@@ -908,7 +993,12 @@
           "count": 1,
           "chance": 10
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:macerator:silver:ore_processing",
@@ -959,7 +1049,12 @@
           "count": 1,
           "chance": 12
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
     },
     {
       "id": "gen:macerator:tantalum:ore_processing",
@@ -1010,7 +1105,12 @@
           "count": 1,
           "chance": 6
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:macerator:thorium:ore_processing",
@@ -1061,7 +1161,12 @@
           "count": 1,
           "chance": 6
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
     },
     {
       "id": "gen:macerator:tin:ore_processing",
@@ -1112,7 +1217,12 @@
           "count": 1,
           "chance": 6
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:macerator:titanium:ore_processing",
@@ -1163,7 +1273,12 @@
           "count": 1,
           "chance": 6
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:macerator:tungsten:ore_processing",
@@ -1214,7 +1329,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:macerator:uranium:ore_processing",
@@ -1265,7 +1385,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
     },
     {
       "id": "gen:macerator:vanadium:ore_processing",
@@ -1316,7 +1441,12 @@
           "count": 1,
           "chance": 4
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:macerator:zinc:ore_processing",
@@ -1367,7 +1497,12 @@
           "count": 1,
           "chance": 4
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:macerator:zirconium:ore_processing",
@@ -1418,7 +1553,12 @@
           "count": 1,
           "chance": 3
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:macerator:iron:ore_processing",
@@ -1469,7 +1609,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:macerator:coal:ore_processing",
@@ -1520,7 +1665,12 @@
           "count": 1,
           "chance": 3
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:macerator:diamond:ore_processing",
@@ -1571,7 +1721,12 @@
           "count": 1,
           "chance": 5
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:macerator:lapis:ore_processing",
@@ -1609,7 +1764,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:macerator:emerald:ore_processing",
@@ -1652,7 +1812,12 @@
           "count": 1,
           "chance": 3
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:macerator:amethyst:ore_processing",
@@ -1690,7 +1855,12 @@
           "count": 1,
           "chance": 8
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:macerator:quartz:ore_processing",
@@ -1733,7 +1903,12 @@
           "count": 1,
           "chance": 3
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:macerator:redstone:ore_processing",
@@ -1784,7 +1959,12 @@
           "count": 1,
           "chance": 6
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:macerator:manganese:ore_processing",
@@ -1835,7 +2015,12 @@
           "count": 1,
           "chance": 4
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:macerator:mercury:ore_processing",
@@ -1886,7 +2071,12 @@
           "count": 1,
           "chance": 3
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     }
   ]
 }

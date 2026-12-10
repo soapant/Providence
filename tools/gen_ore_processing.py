@@ -22,16 +22,20 @@ CONFIG = {
     "fluid_tier_mult": 2,
     "fluid_min_tier": 1,
     "fluid_out_mb": 100,
+    "energy_mult": 1,
 }
 
 
-def load_voltage_indices(path):
+def load_voltage_data(path):
     indices = {}
+    eus = {}
     for i, row in enumerate(load_rows(path)):
         name = get(row, "name")
-        if name:
-            indices[name] = i
-    return indices
+        if not name:
+            continue
+        indices[name] = i
+        eus[name] = int(float(optional(get(row, "eu_per_tick")) or 0))
+    return indices, eus
 
 
 def byproduct_name(token):
@@ -75,14 +79,16 @@ def main():
         print(f"skip {args.out}")
         return
 
-    tier_indices = load_voltage_indices(args.voltage_csv)
+    tier_indices, tier_eus = load_voltage_data(args.voltage_csv)
     rows = load_rows(args.csv)
     recipes = []
     for row in rows:
         color = get(row, "name")
         if not color or get(row, "hasOre").lower() not in ("yes", "true", "1"):
             continue
-        tier_index = tier_indices.get(get(row, "maxTier"), 0)
+        tier_name = get(row, "maxTier")
+        tier_index = tier_indices.get(tier_name, 0)
+        eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
         fluid = optional(get(row, "crush_fluid"))
         fluid_out = optional(get(row, "crush_output_fluid"))
         chanced = parse_weighted(optional(get(row, "crush_chanced_outputs")))
@@ -108,6 +114,8 @@ def main():
             "shaped": False,
             "inputs": inputs,
             "outputs": outputs,
+            "energy": {"type": "eu", "euPerTick": eu_per_tick,
+                       "minTier": tier_name},
         })
 
     write_json(args.out, {"recipes": recipes})

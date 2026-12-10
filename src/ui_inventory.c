@@ -651,6 +651,19 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   GuiScreen_Draw(&preview, NULL);
   Gui_DrawMachineMode(&preview, (int)r->mode);
   GuiScreen_Free(&preview);
+  {
+    char stats[128];
+    if (r->energyType == RECIPE_ENERGY_EU) {
+      const char *tierName = VoltageTier_Name((VoltageTier)r->minTier);
+      snprintf(stats, sizeof(stats), "%s | %u EU/t | %u t",
+               tierName != NULL ? tierName : "?", (unsigned)r->euPerTick,
+               (unsigned)r->time);
+    } else {
+      snprintf(stats, sizeof(stats), "No energy | %u t", (unsigned)r->time);
+    }
+    DrawTextEx(Ui_Font(), stats, (Vector2){12, (float)(h - 52)},
+               Ui_Scale(18), 0, WHITE);
+  }
   DrawTextEx(Ui_Font(),"R: recipe  U: uses  ESC: close",(Vector2){12,(float)(h-28)},Ui_Scale(14),0,GRAY);
   free(indices);
 }

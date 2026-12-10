@@ -19,7 +19,12 @@
           "fluid": "pregnant_leach_solution",
           "amount": 4000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:ore_washer:antimony:concentration",
@@ -44,7 +49,12 @@
           "fluid": "acid_tailings",
           "amount": 1000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2,
+        "minTier": "ULV"
+      }
     },
     {
       "id": "gen:ore_washer:beryllium:concentration",
@@ -65,7 +75,12 @@
           "fluid": "pregnant_leach_solution",
           "amount": 4000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:ore_washer:bismuth:concentration",
@@ -90,7 +105,12 @@
           "fluid": "acid_tailings",
           "amount": 1000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:ore_washer:carbon:concentration",
@@ -107,7 +127,12 @@
           "item": "Concentrated Carbon",
           "count": 1
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:ore_washer:chromium:concentration",
@@ -132,7 +157,12 @@
           "fluid": "slurry",
           "amount": 2000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:ore_washer:cobalt:concentration",
@@ -157,7 +187,12 @@
           "fluid": "acid_tailings",
           "amount": 3000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:ore_washer:copper:concentration",
@@ -182,7 +217,12 @@
           "fluid": "acid_tailings",
           "amount": 1000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:ore_washer:gold:concentration",
@@ -207,7 +247,12 @@
           "fluid": "slurry",
           "amount": 5000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
     },
     {
       "id": "gen:ore_washer:iridium:concentration",
@@ -232,7 +277,12 @@
           "fluid": "acid_tailings",
           "amount": 7000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:ore_washer:lead:concentration",
@@ -257,7 +307,12 @@
           "fluid": "acid_tailings",
           "amount": 1000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:ore_washer:lithium:concentration",
@@ -278,7 +333,12 @@
           "fluid": "pregnant_leach_solution",
           "amount": 4000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:ore_washer:molybdenum:concentration",
@@ -303,7 +363,12 @@
           "fluid": "acid_tailings",
           "amount": 6000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:ore_washer:nickel:concentration",
@@ -328,7 +393,12 @@
           "fluid": "acid_tailings",
           "amount": 3000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:ore_washer:niobium:concentration",
@@ -349,7 +419,12 @@
           "fluid": "pregnant_leach_solution",
           "amount": 6000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:ore_washer:osmium:concentration",
@@ -374,7 +449,12 @@
           "fluid": "acid_tailings",
           "amount": 7000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:ore_washer:palladium:concentration",
@@ -399,7 +479,12 @@
           "fluid": "acid_tailings",
           "amount": 7000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:ore_washer:platinum:concentration",
@@ -424,7 +509,12 @@
           "fluid": "acid_tailings",
           "amount": 7000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:ore_washer:silver:concentration",
@@ -449,7 +539,12 @@
           "fluid": "acid_tailings",
           "amount": 5000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
     },
     {
       "id": "gen:ore_washer:tantalum:concentration",
@@ -470,7 +565,12 @@
           "fluid": "pregnant_leach_solution",
           "amount": 6000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:ore_washer:thorium:concentration",
@@ -491,7 +591,12 @@
           "fluid": "pregnant_leach_solution",
           "amount": 8000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
     },
     {
       "id": "gen:ore_washer:tin:concentration",
@@ -516,7 +621,12 @@
           "fluid": "slurry",
           "amount": 2000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:ore_washer:titanium:concentration",
@@ -541,7 +651,12 @@
           "fluid": "slurry",
           "amount": 4000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:ore_washer:tungsten:concentration",
@@ -566,7 +681,12 @@
           "fluid": "slurry",
           "amount": 7000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
     },
     {
       "id": "gen:ore_washer:uranium:concentration",
@@ -587,7 +707,12 @@
           "fluid": "pregnant_leach_solution",
           "amount": 8000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
     },
     {
       "id": "gen:ore_washer:vanadium:concentration",
@@ -608,7 +733,12 @@
           "fluid": "pregnant_leach_solution",
           "amount": 6000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:ore_washer:zinc:concentration",
@@ -633,7 +763,12 @@
           "fluid": "acid_tailings",
           "amount": 2000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:ore_washer:zirconium:concentration",
@@ -658,7 +793,12 @@
           "fluid": "slurry",
           "amount": 6000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
     },
     {
       "id": "gen:ore_washer:iron:concentration",
@@ -683,7 +823,12 @@
           "fluid": "slurry",
           "amount": 1000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:ore_washer:coal:concentration",
@@ -708,7 +853,12 @@
           "fluid": "slurry",
           "amount": 1000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
     },
     {
       "id": "gen:ore_washer:diamond:concentration",
@@ -733,7 +883,12 @@
           "fluid": "slurry",
           "amount": 4000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
     },
     {
       "id": "gen:ore_washer:lapis:concentration",
@@ -750,7 +905,12 @@
           "item": "Concentrated Lapis",
           "count": 1
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:ore_washer:emerald:concentration",
@@ -767,7 +927,12 @@
           "item": "Concentrated Emerald",
           "count": 1
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:ore_washer:amethyst:concentration",
@@ -784,7 +949,12 @@
           "item": "Concentrated Amethyst",
           "count": 1
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
     },
     {
       "id": "gen:ore_washer:quartz:concentration",
@@ -801,7 +971,12 @@
           "item": "Concentrated Quartz",
           "count": 1
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:ore_washer:redstone:concentration",
@@ -826,7 +1001,12 @@
           "fluid": "acid_tailings",
           "amount": 2000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:ore_washer:manganese:concentration",
@@ -851,7 +1031,12 @@
           "fluid": "slurry",
           "amount": 2000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     },
     {
       "id": "gen:ore_washer:mercury:concentration",
@@ -876,7 +1061,12 @@
           "fluid": "acid_tailings",
           "amount": 2000
         }
-      ]
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     }
   ]
 }

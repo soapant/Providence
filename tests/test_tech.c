@@ -53,8 +53,17 @@ int main(void) {
   ItemId widget = Item_FromName("Tech Test Widget");
   assert(widget != ITEM_NONE);
 
+  MachineSlot gateSlot = {.role = MACHINE_SLOT_INPUT};
+  MachineDef gateMachine = {0};
+  strcpy(gateMachine.id, "tech_gate_machine");
+  strcpy(gateMachine.name, "Tech Gate Machine");
+  gateMachine.voltageTier = VOLT_LV;
+  gateMachine.slotCount = 1;
+  gateMachine.slots = &gateSlot;
+  assert(Machine_Register(gateMachine));
+
   Recipe r = {0};
-  strcpy(r.machine, "crafting_table");
+  strcpy(r.machine, "tech_gate_machine");
   r.inputCount = 1;
   r.inputs = calloc(1, sizeof(Ingredient));
   r.inputs[0] =
@@ -79,7 +88,7 @@ int main(void) {
   MachineContext ctx = {0};
   ctx.world = &w;
   ctx.state = &st;
-  ctx.def = Machine_Find("crafting_table");
+  ctx.def = Machine_Find("tech_gate_machine");
   assert(ctx.def != NULL);
   ItemStack inputs[1] = {{lvScience, 1, 0, 0}};
   assert(Machine_FindRecipe(&ctx, inputs, 1, RECIPE_ENERGY_NONE) == NULL);

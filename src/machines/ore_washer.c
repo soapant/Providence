@@ -27,14 +27,15 @@ static void OreWasherInit(void) {
       [ORE_WASHER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
   };
   VoltageTier tiers[VOLT_COUNT];
-  for (int t = 0; t < VOLT_COUNT; t++)
-    tiers[t] = (VoltageTier)t;
+  int tierCount = 0;
+  for (int t = VOLT_MV; t < VOLT_COUNT; t++)
+    tiers[tierCount++] = (VoltageTier)t;
 
   MachineTierDef def = {0};
   def.baseName = "Ore Washer";
   def.overlayTex = "assets/block/machines/ore_washer_overlay.png";
   def.tiers = tiers;
-  def.tierCount = VOLT_COUNT;
+  def.tierCount = tierCount;
   def.machine.kind = MACHINE_KIND_EU_CONSUMER;
   def.machine.inputSlots = 1;
   def.machine.outputSlots = 1;
