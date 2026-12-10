@@ -17,10 +17,6 @@ static void ElectricFurnaceTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 20);
 }
 
-static bool ElectricFurnaceInteract(struct World *w, int x, int y, int z, struct GameState *game) {
-  return Gui_OpenMachine(game, w, x, y, z, Machine_Find("electric_furnace"));
-}
-
 REGISTER_MACHINE(electric_furnace, "Electric Furnace",
                  (.id = "electric_furnace", .name = "Electric Furnace", .inputSlots = 1,
                   .outputSlots = 1, .slotCount = 2, .kind = MACHINE_KIND_EU_CONSUMER,
@@ -37,4 +33,4 @@ REGISTER_MACHINE(electric_furnace, "Electric Furnace",
                                        "assets/block/furnace_side.png",
                                        "assets/block/furnace_front.png"),
                   .solid = true, .drop = "Electric Furnace", .tickInterval = 1,
-                  .tickOnPlace = true, .onInteract = ElectricFurnaceInteract));
+                  .tickOnPlace = true, .onInteract = MachineInteractDefault));

@@ -1,5 +1,7 @@
 #include "world_internal.h"
 #include "machines.h"
+#include "game.h"
+#include "gui.h"
 #include "providence.h"
 
 int MachineCtx_GetProgress(MachineContext *ctx) {
@@ -71,6 +73,14 @@ static void SnapshotRelease(BlockState *s, bool pooled) {
   free(s->fluids);
   free(s->energy);
   free(s);
+}
+
+bool MachineInteractDefault(struct World *w, int x, int y, int z,
+                             struct GameState *game) {
+  const MachineDef *m = Block_GetMachineDef((BlockId)World_GetBlock(w, x, y, z));
+  if (m == NULL)
+    return false;
+  return Gui_OpenMachine(game, w, x, y, z, m);
 }
 
 bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
@@ -350,6 +360,38 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   return true;
 }
 
+static bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
+  const MachineDef *m = ctx->def;
+  bool anyInput = false;
+  for (int i = 0; i < m->energyStorageCount; i++)
+    if (m->energyStorages[i].input) {
+      anyInput = true;
+      break;
+    }
+  uint64_t available = 0;
+  for (int i = 0; i < m->energyStorageCount; i++) {
+    if (anyInput && !m->energyStorages[i].input)
+      continue;
+    BlockEnergyStorage *es = MachineCtx_Energy(ctx, i);
+    if (es != NULL)
+      available += es->amount;
+  }
+  if (available < eu)
+    return false;
+  uint64_t remaining = eu;
+  for (int i = 0; i < m->energyStorageCount && remaining > 0; i++) {
+    if (anyInput && !m->energyStorages[i].input)
+      continue;
+    BlockEnergyStorage *es = MachineCtx_Energy(ctx, i);
+    if (es == NULL)
+      continue;
+    uint64_t take = es->amount < remaining ? es->amount : remaining;
+    es->amount -= take;
+    remaining -= take;
+  }
+  return true;
+}
+
 bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
                            uint32_t defaultTime) {
   if (!ctx || !ctx->def || !ctx->state)
@@ -454,9 +496,6 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   }
 
   if (r->energyType == RECIPE_ENERGY_EU) {
-    BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
-    if (!e)
-      return false;
     int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
                                            (VoltageTier)r->minTier);
     uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
@@ -475,10 +514,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     }
     if (euPerTick64 > UINT32_MAX)
       euPerTick64 = UINT32_MAX;
-    uint64_t euPerTick = euPerTick64;
-    if (e->amount < euPerTick)
+    if (!Machine_PayEu(ctx, euPerTick64))
       return false;
-    e->amount -= euPerTick;
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime)
       return Machine_FinishRecipe(ctx, r, inputSlots, inN, outputSlots, outN,

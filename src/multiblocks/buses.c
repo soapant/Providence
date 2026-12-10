@@ -75,14 +75,6 @@ static void FluidBusBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
   Gui_AddMachineFluidStorages(scr, l, m);
 }
 
-static bool BusInteract(struct World *w, int x, int y, int z,
-                        struct GameState *game) {
-  const MachineDef *m = Block_GetMachineDef((BlockId)World_GetBlock(w, x, y, z));
-  if (m == NULL)
-    return false;
-  return Gui_OpenMachine(game, w, x, y, z, m);
-}
-
 static bool EnergyHatchInteract(struct World *w, int x, int y, int z,
                                 struct GameState *game) {
   (void)w;
@@ -212,7 +204,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   b.onInteract = (variant == BUS_VARIANT_ENERGY_INPUT ||
                   variant == BUS_VARIANT_ENERGY_OUTPUT)
                      ? EnergyHatchInteract
-                     : BusInteract;
+                     : MachineInteractDefault;
   b.busKind = kBusVariantKind[variant];
   BlockId bid = Block_Register(b);
   Machine_Register(m);
@@ -257,7 +249,7 @@ static void ProvidenceHatchRegister(int level) {
   b.drop = name;
   b.machine = m.id;
   b.onBroken = MachineOnBroken;
-  b.onInteract = BusInteract;
+  b.onInteract = MachineInteractDefault;
   b.busKind = BUS_PROVIDENCE;
   BlockId bid = Block_Register(b);
   Machine_Register(m);

@@ -17,6 +17,8 @@ static int recipeCount;
 
 static MachineDef *machines;
 static int machineCount;
+static struct { char *key; int value; } *machineIdMap;
+static bool machineIdMapReady;
 
 typedef struct {
   int key;
@@ -156,14 +158,6 @@ static void RecipeBucket_IndexRecipe(RecipeBucket *b, const Recipe *r,
   }
 }
 
-int Machine_FindIndex(const char *id) {
-  if (id == NULL)
-    return -1;
-  for (int i = 0; i < machineCount; i++)
-    if (strcasecmp(machines[i].id, id) == 0)
-      return i;
-  return -1;
-}
 
 void Recipes_Register(Recipe recipe) {
   int index = recipeCount;
@@ -606,6 +600,11 @@ void Machines_Shutdown(void) {
   arrsetlen(machineBuckets, 0);
   arrsetlen(machines, 0);
   machineCount = 0;
+  if (machineIdMapReady) {
+    shfree(machineIdMap);
+    machineIdMap = NULL;
+    machineIdMapReady = false;
+  }
 }
 
 bool Machine_Register(MachineDef def) {
@@ -631,7 +630,7 @@ bool Machine_Register(MachineDef def) {
   bool addProvidence =
       (def.kind == MACHINE_KIND_EU_CONSUMER ||
        def.kind == MACHINE_KIND_EU_PRODUCER) &&
-      def.slotCount > 0 && !def.hasProvidenceSlot;
+      def.slotCount > 0 && !def.hasProvidenceSlot && !def.noProvidenceSlot;
   int totalSlots = def.slotCount + (addProvidence ? 1 : 0);
   MachineDef copy = def;
   copy.slots = NULL;
@@ -664,6 +663,11 @@ bool Machine_Register(MachineDef def) {
   arrpush(machines, copy);
   arrpush(machineBuckets, (RecipeBucket){0});
   machineCount = (int)arrlen(machines);
+  if (!machineIdMapReady) {
+    sh_new_strdup(machineIdMap);
+    machineIdMapReady = true;
+  }
+  shput(machineIdMap, machines[machineCount - 1].id, machineCount - 1);
   return true;
 }
 
@@ -691,13 +695,23 @@ bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
   return true;
 }
 
-const MachineDef *Machine_Find(const char *id) {
+int Machine_FindIndex(const char *id) {
   if (id == NULL)
-    return NULL;
+    return -1;
+  if (machineIdMapReady) {
+    ptrdiff_t idx = shgeti(machineIdMap, id);
+    if (idx >= 0)
+      return (int)idx;
+  }
   for (int i = 0; i < machineCount; i++)
     if (strcasecmp(machines[i].id, id) == 0)
-      return &machines[i];
-  return NULL;
+      return i;
+  return -1;
+}
+
+const MachineDef *Machine_Find(const char *id) {
+  int idx = Machine_FindIndex(id);
+  return idx >= 0 ? &machines[idx] : NULL;
 }
 
 int Machine_Count(void) { return machineCount; }

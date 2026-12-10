@@ -43,10 +43,6 @@ static void BurnerGenTick(MachineContext *ctx) {
   }
 }
 
-static bool BurnerInteract(struct World *w, int x, int y, int z, struct GameState *game) {
-  return Gui_OpenMachine(game, w, x, y, z, Machine_Find("burner_generator"));
-}
-
 REGISTER_MACHINE(burner_generator, "Burner Generator",
                  (.id = "burner_generator", .name = "Burner Generator", .inputSlots = 0,
                   .outputSlots = 0, .slotCount = 1, .kind = MACHINE_KIND_EU_PRODUCER,
@@ -62,4 +58,4 @@ REGISTER_MACHINE(burner_generator, "Burner Generator",
                                        "assets/block/furnace_side.png",
                                        "assets/block/furnace_front.png"),
                   .solid = true, .drop = "Burner Generator", .tickInterval = 1,
-                  .tickOnPlace = true, .onInteract = BurnerInteract));
+                  .tickOnPlace = true, .onInteract = MachineInteractDefault));

@@ -81,6 +81,7 @@ typedef struct MachineDef {
   int slotCount;
   MachineSlot *slots;
   bool hasProvidenceSlot;
+  bool noProvidenceSlot;
   int fluidTankCount;
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
   int energyStorageCount;
@@ -101,6 +102,8 @@ typedef struct MachineContext {
   const MachineDef *def;
 } MachineContext;
 
+bool MachineInteractDefault(struct World *w, int x, int y, int z,
+                             struct GameState *game);
 bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
                   void (*fn)(MachineContext *ctx, void *ud), void *ud);
 

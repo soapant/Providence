@@ -86,6 +86,7 @@ int main(void) {
   def.fluidTankCount = 2;
   def.fluidTanks[0] = (MachineFluidTankDef){.capacity = 1000, .input = true};
   def.fluidTanks[1] = (MachineFluidTankDef){.capacity = 1000, .output = true};
+  def.fluidTankCount = 2;
   assert(Machine_Register(def));
 
   const char *path = "test_recipe_v2.json";
