@@ -77,7 +77,7 @@ def main():
             continue
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
-        eu_per_tick = tier_eus.get(tier_name, 2) * CONFIG["energy_mult"]
+        eu_per_tick = tier_eus.get("MV", 32) * CONFIG["energy_mult"]
         fluid = optional(get(row, "wash_fluid"))
         fluid_out = optional(get(row, "wash_output_fluid"))
 
@@ -101,7 +101,7 @@ def main():
             "inputs": inputs,
             "outputs": outputs,
             "energy": {"type": "eu", "euPerTick": eu_per_tick,
-                       "minTier": tier_name},
+                       "minTier": "MV"},
         })
 
     write_json(args.out, {"recipes": recipes})
