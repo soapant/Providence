@@ -1101,7 +1101,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
     const char *txt = screen->search[0] ? screen->search : "search...";
     Vector2 tpos = {(float)(boxX + 4), (float)(boxY) - 1};
-    float tsize = Ui_Scale(26);
+    float tsize = Ui_Scale(52);
     if (screen->searchActive && screen->searchSelectAll && screen->search[0]) {
       float selW = MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x;
       DrawRectangle((int)tpos.x, (int)tpos.y + 4, (int)selW, (int)(tsize * 0.8f),
@@ -1113,7 +1113,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       float tw = screen->search[0]
                      ? MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x
                      : 0.0f;
-      DrawRectangle((int)(tpos.x + tw + 2), (int)tpos.y + 6, 2,
+      DrawRectangle((int)(tpos.x + tw + 2), (int)tpos.y + 12, 2,
                     (int)tsize / 1.5, WHITE);
     }
   }

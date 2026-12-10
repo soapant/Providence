@@ -259,7 +259,7 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   screen->showSearch = true;
   screen->searchRect =
       (Rectangle){(float)(x + pad), (float)searchY, (float)(width - 2 * pad),
-                  22.0f};
+                  52.0f};
   RebuildItemListCache(game->guiSearch, World_GetTechTier(&game->world));
   screen->itemList = cachedItemList;
   screen->itemListKind = cachedItemKind;
