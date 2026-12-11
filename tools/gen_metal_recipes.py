@@ -36,12 +36,28 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
         pure = form_display("dust_pure", color)
         ingot = form_display("ingot", color)
 
+        process = get(row, "process")
+
+        if color == "mercury":
+            cast_tier = stage_tier(tier_name, CONFIG["casting"], tier_names, offsets)
+            recipes.append({
+                "id": f"gen:{CONFIG['casting']}:{color}:ingot",
+                "machine": CONFIG["casting"],
+                "shaped": False,
+                "inputs": [{"fluid": "mercury", "amount": CONFIG["molten_mb"]},
+                           {"item": "Ingot Casting Mold", "count": 1}],
+                "outputs": [{"item": ingot, "count": cast_count}],
+                "energy": energy(cast_tier, tier_eus, CONFIG["energy_mult"]),
+            })
+            continue
+
         if color in NONMETALS:
+            feed = "Coke Dust" if color == "coal" else pure
             recipes.append({
                 "id": f"gen:furnace:{color}:ingot",
                 "machine": "furnace",
                 "shaped": False,
-                "inputs": [{"item": pure, "count": 1}],
+                "inputs": [{"item": feed, "count": 1}],
                 "outputs": [{"item": ingot, "count": 1}],
             })
             recipes.append({
@@ -64,6 +80,33 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
 
         molten = f"molten_{color}"
         cast_count = stage_yield(tier_index, 2.0)
+
+        if process == "blast":
+            cast_tier = stage_tier(tier_name, CONFIG["casting"], tier_names, offsets)
+            for form, mold in CAST_FORMS:
+                recipes.append({
+                    "id": f"gen:{CONFIG['casting']}:{color}:{form}",
+                    "machine": CONFIG["casting"],
+                    "shaped": False,
+                    "inputs": [{"fluid": molten, "amount": CONFIG["molten_mb"]},
+                               {"item": mold, "count": 1}],
+                    "outputs": [{"item": form_display(form, color), "count": cast_count}],
+                    "energy": energy(cast_tier, tier_eus, CONFIG["energy_mult"]),
+                })
+            continue
+
+        if color == "mercury":
+            cast_tier = stage_tier(tier_name, CONFIG["casting"], tier_names, offsets)
+            recipes.append({
+                "id": f"gen:{CONFIG['casting']}:{color}:ingot",
+                "machine": CONFIG["casting"],
+                "shaped": False,
+                "inputs": [{"fluid": "mercury", "amount": CONFIG["molten_mb"]},
+                           {"item": "Ingot Casting Mold", "count": 1}],
+                "outputs": [{"item": ingot, "count": cast_count}],
+                "energy": energy(cast_tier, tier_eus, CONFIG["energy_mult"]),
+            })
+            continue
 
         smelt_tier = stage_tier(tier_name, CONFIG["smelter"], tier_names, offsets)
         recipes.append({

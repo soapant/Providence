@@ -190,3 +190,16 @@ ammonium_chloride,#e3e6e8,0,0,0,Ammonium Chloride,NH4Cl,MV
 cyanide_solution,#dfe8e2,0,0,0,Cyanide Solution,NaCN,MV
 zirconium_tetrachloride,#cdc6bb,0,0,0,Zirconium Tetrachloride,ZrCl4,HV
 air,#c8d8e8,210.00,10.00,90.00,Air,N2 + O2 + Ar,LV
+ore_slurry,#6f6758,0,0,0,Ore Slurry,,LV
+barren_cyanide_solution,#d6ddd4,0,0,0,Barren Cyanide Solution,NaCN (spent),MV
+spent_lye,#d8d8d0,0,0,0,Spent Lye,NaOH (spent),MV
+red_mud,#8a4a3a,0,0,0,Red Mud,,LV
+ore_slurry,#6f6758,0.00,0.00,42.00,Ore Slurry,,LV
+barren_cyanide_solution,#d6ddd4,0.00,0.00,86.00,Barren Cyanide Solution,NaCN (spent),MV
+spent_lye,#d8d8d0,0.00,0.00,85.00,Spent Lye,NaOH (spent),MV
+red_mud,#8a4a3a,0.00,0.00,54.00,Red Mud,,LV
+sodium_aluminate_solution,#d8ddd8,0.00,0.00,86.00,Sodium Aluminate Solution,NaAl(OH)4,HV
+zinc_sulfate_solution,#d6dde2,0.00,0.00,86.00,Zinc Sulfate Solution,ZnSO4,MV
+gold_pregnant_solution,#e2d58a,0.00,0.00,86.00,Gold Pregnant Solution,Au(CN)2-,HV
+silver_pregnant_solution,#d9dde2,0.00,0.00,86.00,Silver Pregnant Solution,Ag(CN)2-,HV
+pgm_pregnant_solution,#d2c7a0,0.00,0.00,82.00,PGM Pregnant Solution,,HV

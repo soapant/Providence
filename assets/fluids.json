@@ -1343,6 +1343,97 @@
       "tier": "LV"
     },
     {
+      "name": "ore_slurry",
+      "displayName": "Ore Slurry",
+      "texture": "assets/fluid/ore_slurry.png",
+      "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "barren_cyanide_solution",
+      "displayName": "Barren Cyanide Solution",
+      "texture": "assets/fluid/barren_cyanide_solution.png",
+      "tooltip": "NaCN (spent)",
+      "tier": "MV"
+    },
+    {
+      "name": "spent_lye",
+      "displayName": "Spent Lye",
+      "texture": "assets/fluid/spent_lye.png",
+      "tooltip": "NaOH (spent)",
+      "tier": "MV"
+    },
+    {
+      "name": "red_mud",
+      "displayName": "Red Mud",
+      "texture": "assets/fluid/red_mud.png",
+      "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "ore_slurry",
+      "displayName": "Ore Slurry",
+      "texture": "assets/fluid/ore_slurry.png",
+      "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "barren_cyanide_solution",
+      "displayName": "Barren Cyanide Solution",
+      "texture": "assets/fluid/barren_cyanide_solution.png",
+      "tooltip": "NaCN (spent)",
+      "tier": "MV"
+    },
+    {
+      "name": "spent_lye",
+      "displayName": "Spent Lye",
+      "texture": "assets/fluid/spent_lye.png",
+      "tooltip": "NaOH (spent)",
+      "tier": "MV"
+    },
+    {
+      "name": "red_mud",
+      "displayName": "Red Mud",
+      "texture": "assets/fluid/red_mud.png",
+      "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "sodium_aluminate_solution",
+      "displayName": "Sodium Aluminate Solution",
+      "texture": "assets/fluid/sodium_aluminate_solution.png",
+      "tooltip": "NaAl(OH)4",
+      "tier": "HV"
+    },
+    {
+      "name": "zinc_sulfate_solution",
+      "displayName": "Zinc Sulfate Solution",
+      "texture": "assets/fluid/zinc_sulfate_solution.png",
+      "tooltip": "ZnSO4",
+      "tier": "MV"
+    },
+    {
+      "name": "gold_pregnant_solution",
+      "displayName": "Gold Pregnant Solution",
+      "texture": "assets/fluid/gold_pregnant_solution.png",
+      "tooltip": "Au(CN)2-",
+      "tier": "HV"
+    },
+    {
+      "name": "silver_pregnant_solution",
+      "displayName": "Silver Pregnant Solution",
+      "texture": "assets/fluid/silver_pregnant_solution.png",
+      "tooltip": "Ag(CN)2-",
+      "tier": "HV"
+    },
+    {
+      "name": "pgm_pregnant_solution",
+      "displayName": "PGM Pregnant Solution",
+      "texture": "assets/fluid/pgm_pregnant_solution.png",
+      "tooltip": "",
+      "tier": "HV"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",

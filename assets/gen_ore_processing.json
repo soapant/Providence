@@ -20,7 +20,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -60,7 +60,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -100,7 +100,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -135,7 +135,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -175,7 +175,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -215,7 +215,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -250,7 +250,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -290,7 +290,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -330,7 +330,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -365,7 +365,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -405,7 +405,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -445,7 +445,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -571,7 +571,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -611,7 +611,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -651,7 +651,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -686,7 +686,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 300
         },
         {
@@ -726,7 +726,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 300
         },
         {
@@ -766,7 +766,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 300
         },
         {
@@ -801,7 +801,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -841,7 +841,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -881,7 +881,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -916,7 +916,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 500
         },
         {
@@ -956,7 +956,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 500
         },
         {
@@ -996,7 +996,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 500
         },
         {
@@ -1031,7 +1031,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1071,7 +1071,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1111,7 +1111,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1146,7 +1146,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -1186,7 +1186,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -1226,7 +1226,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -1261,7 +1261,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -1301,7 +1301,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -1341,7 +1341,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -1376,7 +1376,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -1416,7 +1416,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -1456,7 +1456,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -1491,7 +1491,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 300
         },
         {
@@ -1531,7 +1531,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 300
         },
         {
@@ -1571,7 +1571,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 300
         },
         {
@@ -1606,7 +1606,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -1646,7 +1646,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -1686,7 +1686,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -1721,7 +1721,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1761,7 +1761,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1801,7 +1801,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1836,7 +1836,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1876,7 +1876,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1916,7 +1916,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1951,7 +1951,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -1991,7 +1991,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -2031,7 +2031,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -2066,7 +2066,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 500
         },
         {
@@ -2106,7 +2106,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 500
         },
         {
@@ -2146,7 +2146,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 500
         },
         {
@@ -2181,7 +2181,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -2221,7 +2221,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -2261,7 +2261,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -2296,7 +2296,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 800
         },
         {
@@ -2336,7 +2336,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 800
         },
         {
@@ -2376,7 +2376,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 800
         },
         {
@@ -2411,7 +2411,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -2451,7 +2451,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -2491,7 +2491,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -2526,7 +2526,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -2566,7 +2566,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -2606,7 +2606,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -2641,7 +2641,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -2681,7 +2681,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -2721,7 +2721,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 700
         },
         {
@@ -2756,7 +2756,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 800
         },
         {
@@ -2796,7 +2796,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 800
         },
         {
@@ -2836,7 +2836,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 800
         },
         {
@@ -2871,7 +2871,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -2911,7 +2911,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -2951,7 +2951,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -2986,7 +2986,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -3026,7 +3026,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -3066,7 +3066,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -3101,7 +3101,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -3141,7 +3141,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -3181,7 +3181,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 600
         },
         {
@@ -3216,7 +3216,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -3256,7 +3256,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -3296,7 +3296,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -3331,7 +3331,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -3371,7 +3371,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -3411,7 +3411,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -3446,7 +3446,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -3486,7 +3486,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -3526,7 +3526,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 400
         },
         {
@@ -3915,7 +3915,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -3955,7 +3955,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -3995,7 +3995,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -4030,7 +4030,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -4070,7 +4070,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -4110,7 +4110,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -4145,7 +4145,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -4185,7 +4185,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -4225,7 +4225,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 200
         },
         {
@@ -4260,7 +4260,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -4295,7 +4295,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         },
         {
@@ -4330,7 +4330,7 @@
           "count": 1
         },
         {
-          "fluid": "slurry",
+          "fluid": "ore_slurry",
           "amount": 100
         }
       ],

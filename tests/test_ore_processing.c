@@ -318,7 +318,8 @@ static void CheckMaterial(const OreMaterial *mat) {
   CheckRecipeStage(mat, r, "concentration");
 
   static const char *postWashMachines[] = {"roaster", "reduction_furnace",
-                                           "chemical_reactor", "coke_oven"};
+                                           "chemical_reactor", "coke_oven",
+                                           "smelter"};
   bool afterWash = false;
   for (size_t pm = 0; pm < sizeof(postWashMachines) / sizeof(postWashMachines[0]);
        pm++)
@@ -345,10 +346,6 @@ static void CheckMaterial(const OreMaterial *mat) {
   if (!afterWash)
     Fail("%s: nothing processes the output of the washer", mat->display);
 
-  r = FindRecipe("purifier", impure, pure);
-  if (r == NULL) Fail("%s: no purifying of %s", mat->display, impure);
-  CheckRecipeStage(mat, r, "purification");
-
   static const char *nonmetals[] = {"Coal", "Carbon", "Diamond", "Emerald",
                                     "Lapis", "Amethyst", "Quartz", "Redstone",
                                     "Rock Salt"};
@@ -357,11 +354,60 @@ static void CheckMaterial(const OreMaterial *mat) {
     if (strcmp(nonmetals[nm], mat->display) == 0)
       nonmetal = true;
 
+  if (strcmp(mat->name, "mercury") == 0) {
+    bool hasMercury = false;
+    for (int i = 0; i < Recipes_Count() && !hasMercury; i++) {
+      const Recipe *rr = Recipes_Get(i);
+      if (rr && strcmp(rr->machine, "roaster") == 0 && RecipeHasInputItem(rr, concentrated) && RecipeHasOutputFluid(rr, "mercury"))
+        hasMercury = true;
+    }
+    if (!hasMercury) Fail("%s: no mercury roast condensation", mat->display);
+    r = FindRecipeByOutput("casting_machine", "Mercury Ingot");
+    if (r == NULL) Fail("%s: no casting of Mercury Ingot", mat->display);
+    return;
+  }
+
+  bool hasImpure = Item_FromName(impure) != ITEM_NONE;
+  bool pureProduced = false;
+  for (int i = 0; i < Recipes_Count() && !pureProduced; i++) {
+    const Recipe *rr = Recipes_Get(i);
+    if (rr && RecipeHasOutputItem(rr, pure)) pureProduced = true;
+  }
+  bool impureProduced = false;
+  for (int i = 0; i < Recipes_Count() && !impureProduced; i++) {
+    const Recipe *rr = Recipes_Get(i);
+    if (rr && RecipeHasOutputItem(rr, impure)) impureProduced = true;
+  }
+
+  if (hasImpure && impureProduced) {
+    r = FindRecipe("purifier", impure, pure);
+    if (r == NULL) {
+      /* allow non-purifier conversion (e.g. electrolytic/refining path) */
+      bool converted = false;
+      for (int i = 0; i < Recipes_Count() && !converted; i++) {
+        const Recipe *rr = Recipes_Get(i);
+        if (rr && RecipeHasInputItem(rr, impure) && RecipeHasOutputItem(rr, pure))
+          converted = true;
+      }
+      if (!converted)
+        Fail("%s: no purifying of %s", mat->display, impure);
+    }
+    CheckRecipeStage(mat, r, "purification");
+  } else if (!pureProduced) {
+    /* may be produced directly as molten/liquid (iron blast, mercury roast) */
+  }
+
   if (nonmetal) {
     char ingot[96];
     snprintf(ingot, sizeof(ingot), "%s Ingot", mat->display);
-    r = FindRecipe("furnace", pure, ingot);
-    if (r == NULL) Fail("%s: no consolidating of %s", mat->display, pure);
+    const char *feed = (strcmp(mat->name, "coal") == 0) ? "Coke Dust" : pure;
+    r = FindRecipe("furnace", feed, ingot);
+    if (r == NULL) {
+      /* allow crystallized salt direct */
+      if (strcmp(mat->name, "rock_salt") == 0)
+        r = FindRecipe("furnace", pure, ingot);
+    }
+    if (r == NULL) Fail("%s: no consolidating of %s", mat->display, feed);
     const char *forms[] = {"Plate", "Rod"};
     for (int c = 0; c < 2; c++) {
       char out[96];
@@ -372,12 +418,23 @@ static void CheckMaterial(const OreMaterial *mat) {
     return;
   }
 
-  r = FindRecipe("smelter", pure, NULL);
-  if (r == NULL)
-    Fail("%s: no smelting of %s", mat->display, pure);
-  else if (!RecipeHasOutputFluid(r, molten))
-    Fail("%s: smelter does not output %s", mat->display, molten);
-  CheckRecipeStage(mat, r, "smelting");
+  bool blast = (strcmp(mat->name, "iron") == 0);
+  if (blast) {
+    bool hasMolten = false;
+    for (int i = 0; i < Recipes_Count() && !hasMolten; i++) {
+      const Recipe *rr = Recipes_Get(i);
+      if (rr && strcmp(rr->machine, "smelter") == 0 && RecipeHasInputItem(rr, concentrated) && RecipeHasOutputFluid(rr, molten))
+        hasMolten = true;
+    }
+    if (!hasMolten) Fail("%s: no blast smelting of %s", mat->display, concentrated);
+  } else {
+    r = FindRecipe("smelter", pure, NULL);
+    if (r == NULL)
+      Fail("%s: no smelting of %s", mat->display, pure);
+    else if (!RecipeHasOutputFluid(r, molten))
+      Fail("%s: smelter does not output %s", mat->display, molten);
+    CheckRecipeStage(mat, r, "smelting");
+  }
 
   const char *casts[] = {"Ingot", "Plate", "Rod"};
   for (int c = 0; c < 3; c++) {

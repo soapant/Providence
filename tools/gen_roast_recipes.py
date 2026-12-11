@@ -78,20 +78,13 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "machine": CONFIG["machine"],
                 "shaped": False,
                 "inputs": [{"item": form_display("crystal", color), "count": 1}],
-                "outputs": [{"item": impure, "count": 1}],
+                "outputs": [{"item": form_display("dust_pure", color), "count": 1}],
                 "energy": tier_energy(tier_name, CONFIG["machine"], tier_names,
                                       tier_eus, offsets),
             })
         elif process == "dissolve":
-            recipes.append({
-                "id": f"gen:{CONFIG['machine']}:{color}:dry",
-                "machine": CONFIG["machine"],
-                "shaped": False,
-                "inputs": [{"item": form_display("crystal", color), "count": 1}],
-                "outputs": [{"item": impure, "count": 1}],
-                "energy": tier_energy(tier_name, CONFIG["machine"], tier_names,
-                                      tier_eus, offsets),
-            })
+            # crystallizer produces pure salt directly
+            pass
         elif process == "cyanide":
             recipes.append({
                 "id": "gen:chemical_reactor:%s:cyanide" % color,
@@ -147,7 +140,7 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "shaped": False,
                 "inputs": [{"fluid": f"{color}_tetrachloride", "amount": gas},
                            {"fluid": "molten_magnesium", "amount": gas // 2}],
-                "outputs": [{"item": impure, "count": ymult},
+                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
                             {"fluid": "magnesium_chloride", "amount": gas // 2}],
                 "energy": tier_energy(tier_name, "chemical_reactor",
                                       tier_names, tier_eus, offsets),
@@ -158,9 +151,56 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "machine": "coke_oven",
                 "shaped": False,
                 "inputs": [{"item": concentrated, "count": 1}],
-                "outputs": [{"item": impure, "count": ymult},
+                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
                             {"fluid": "tar", "amount": gas // 2}],
                 "energy": tier_energy(tier_name, "coke_oven", tier_names,
+                                      tier_eus, offsets),
+            })
+        elif process == "coal_coke":
+            recipes.append({
+                "id": f"gen:coke_oven:{color}:coke",
+                "machine": "coke_oven",
+                "shaped": False,
+                "inputs": [{"item": concentrated, "count": 1}],
+                "outputs": [{"item": "Coke Dust", "count": ymult},
+                            {"fluid": "tar", "amount": gas // 2}],
+                "energy": tier_energy(tier_name, "coke_oven", tier_names,
+                                      tier_eus, offsets),
+            })
+        elif process == "mercury_roast":
+            recipes.append({
+                "id": f"gen:{CONFIG['machine']}:{color}:roast",
+                "machine": CONFIG["machine"],
+                "shaped": False,
+                "inputs": [{"item": concentrated, "count": 1},
+                           {"fluid": "oxygen", "amount": gas}],
+                "outputs": [{"fluid": "mercury", "amount": 1000},
+                            {"fluid": "sulfur_dioxide", "amount": gas * 2 // 3}],
+                "energy": tier_energy(tier_name, CONFIG["machine"], tier_names,
+                                      tier_eus, offsets),
+            })
+        elif process == "blast":
+            recipes.append({
+                "id": f"gen:smelter:{color}:blast",
+                "machine": "smelter",
+                "shaped": False,
+                "inputs": [{"item": concentrated, "count": 1},
+                           {"item": form_display("dust", "carbon"), "count": 1}],
+                "outputs": [{"fluid": f"molten_{color}", "amount": 1000},
+                            {"item": "Slag Dust", "count": 1}],
+                "energy": tier_energy(tier_name, "smelter", tier_names,
+                                      tier_eus, offsets),
+            })
+        elif process == "zinc_roast":
+            recipes.append({
+                "id": f"gen:{CONFIG['machine']}:{color}:roast",
+                "machine": CONFIG["machine"],
+                "shaped": False,
+                "inputs": [{"item": concentrated, "count": 1},
+                           {"fluid": "oxygen", "amount": gas}],
+                "outputs": [{"item": impure, "count": ymult},
+                            {"fluid": "sulfur_dioxide", "amount": gas * 2 // 3}],
+                "energy": tier_energy(tier_name, CONFIG["machine"], tier_names,
                                       tier_eus, offsets),
             })
     return recipes

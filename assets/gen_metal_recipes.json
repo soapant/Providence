@@ -2752,28 +2752,6 @@
       }
     },
     {
-      "id": "gen:smelter:iron:melt",
-      "machine": "smelter",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Pure Iron Dust",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "fluid": "molten_iron",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
-    },
-    {
       "id": "gen:casting_machine:iron:ingot",
       "machine": "casting_machine",
       "shaped": false,
@@ -2857,7 +2835,7 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "Pure Coal Dust",
+          "item": "Coke Dust",
           "count": 1
         }
       ],
@@ -3309,34 +3287,12 @@
       }
     },
     {
-      "id": "gen:smelter:mercury:melt",
-      "machine": "smelter",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Pure Mercury Dust",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "fluid": "molten_mercury",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
       "id": "gen:casting_machine:mercury:ingot",
       "machine": "casting_machine",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_mercury",
+          "fluid": "mercury",
           "amount": 1000
         },
         {
@@ -3347,58 +3303,6 @@
       "outputs": [
         {
           "item": "Mercury Ingot",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:mercury:plate",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_mercury",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Mercury Plate",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:mercury:rod",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_mercury",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Mercury Rod",
           "count": 1
         }
       ],

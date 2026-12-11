@@ -12,7 +12,7 @@
       ],
       "outputs": [
         {
-          "item": "Impure Aluminum Dust",
+          "item": "Pure Aluminum Dust",
           "count": 1
         }
       ],
@@ -568,7 +568,7 @@
       ],
       "outputs": [
         {
-          "item": "Impure Titanium Dust",
+          "item": "Pure Titanium Dust",
           "count": 2
         },
         {
@@ -692,7 +692,7 @@
       ],
       "outputs": [
         {
-          "item": "Impure Zirconium Dust",
+          "item": "Pure Zirconium Dust",
           "count": 3
         },
         {
@@ -707,8 +707,8 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:iron:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:smelter:iron:blast",
+      "machine": "smelter",
       "shaped": false,
       "inputs": [
         {
@@ -722,8 +722,8 @@
       ],
       "outputs": [
         {
-          "item": "Impure Iron Dust",
-          "count": 1
+          "fluid": "molten_iron",
+          "amount": 1000
         },
         {
           "item": "Slag Dust",
@@ -732,8 +732,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
+        "euPerTick": 128,
+        "minTier": "HV"
       }
     },
     {
@@ -748,7 +748,7 @@
       ],
       "outputs": [
         {
-          "item": "Impure Coal Dust",
+          "item": "Coke Dust",
           "count": 1
         },
         {
@@ -948,8 +948,8 @@
       ],
       "outputs": [
         {
-          "item": "Impure Mercury Dust",
-          "count": 1
+          "fluid": "mercury",
+          "amount": 1000
         },
         {
           "fluid": "sulfur_dioxide",
@@ -960,28 +960,6 @@
         "type": "eu",
         "euPerTick": 128,
         "minTier": "HV"
-      }
-    },
-    {
-      "id": "gen:roaster:rock_salt:dry",
-      "machine": "roaster",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Rock Salt Crystal",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Rock Salt Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
       }
     }
   ]

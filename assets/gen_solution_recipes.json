@@ -1,36 +1,6 @@
 {
   "recipes": [
     {
-      "id": "gen:purifier:aluminum:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Aluminum Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Aluminum Dust",
-          "count": 2
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
       "id": "gen:crystallizer:aluminum:crystal",
       "machine": "crystallizer",
       "shaped": false,
@@ -46,7 +16,7 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_lye",
           "amount": 2000
         }
       ],
@@ -136,7 +106,7 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_lye",
           "amount": 2000
         }
       ],
@@ -316,7 +286,7 @@
           "count": 2
         },
         {
-          "fluid": "tailings",
+          "fluid": "barren_cyanide_solution",
           "amount": 1000
         }
       ],
@@ -548,7 +518,7 @@
           "count": 3
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_lye",
           "amount": 3000
         }
       ],
@@ -668,7 +638,7 @@
           "count": 2
         },
         {
-          "fluid": "tailings",
+          "fluid": "barren_cyanide_solution",
           "amount": 1000
         }
       ],
@@ -728,7 +698,7 @@
           "count": 3
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_lye",
           "amount": 3000
         }
       ],
@@ -788,7 +758,7 @@
           "count": 4
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_lye",
           "amount": 4000
         }
       ],
@@ -826,36 +796,6 @@
         "type": "eu",
         "euPerTick": 512,
         "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:purifier:titanium:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Titanium Dust",
-          "count": 1
-        },
-        {
-          "fluid": "titanium_tetrachloride",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Titanium Dust",
-          "count": 2
-        },
-        {
-          "fluid": "tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
       }
     },
     {
@@ -938,7 +878,7 @@
           "count": 4
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_lye",
           "amount": 4000
         }
       ],
@@ -998,7 +938,7 @@
           "count": 3
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_lye",
           "amount": 3000
         }
       ],
@@ -1036,96 +976,6 @@
         "type": "eu",
         "euPerTick": 512,
         "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:purifier:zirconium:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Zirconium Dust",
-          "count": 1
-        },
-        {
-          "fluid": "zirconium_tetrachloride",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Zirconium Dust",
-          "count": 3
-        },
-        {
-          "fluid": "tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
-      }
-    },
-    {
-      "id": "gen:purifier:iron:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Iron Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Iron Dust",
-          "count": 1
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
-    },
-    {
-      "id": "gen:purifier:coal:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Coal Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Coal Dust",
-          "count": 1
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
       }
     },
     {
@@ -1339,67 +1189,7 @@
       }
     },
     {
-      "id": "gen:purifier:mercury:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Mercury Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Mercury Dust",
-          "count": 1
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:purifier:rock_salt:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Rock Salt Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Rock Salt Dust",
-          "count": 1
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
-    },
-    {
-      "id": "gen:crystallizer:rock_salt:crystal",
+      "id": "gen:crystallizer:rock_salt:salt",
       "machine": "crystallizer",
       "shaped": false,
       "inputs": [
@@ -1410,7 +1200,7 @@
       ],
       "outputs": [
         {
-          "item": "Rock Salt Crystal",
+          "item": "Pure Rock Salt Dust",
           "count": 1
         },
         {
