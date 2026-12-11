@@ -36,8 +36,8 @@ static float lastSavedPitch = 0.0f;
 static bool saveSnapshotValid = false;
 
 static bool SameStack(ItemStack a, ItemStack b) {
-  return a.id == b.id && a.count == b.count && a.fluidId == b.fluidId &&
-         a.fluidAmount == b.fluidAmount;
+  return a.id == b.id && a.count == b.count && a.fluid.id == b.fluid.id &&
+         a.fluid.amount == b.fluid.amount;
 }
 
 static bool Game_SaveDirty(GameState *game) {
@@ -163,12 +163,12 @@ void Game_Init(GameState *game) {
   game->dragCount = 0;
   memset(game->dragStacks, 0, sizeof(game->dragStacks));
   game->dragOrigin = NULL;
-  game->recipeOpen = false;
-  game->recipeItem = 0;
-  game->recipeFluid = FLUID_NONE;
-  game->recipeMachine[0] = '\0';
-  game->recipeIndex = 0;
-  game->recipeMode = 0;
+  game->recipeView.open = false;
+  game->recipeView.item = 0;
+  game->recipeView.fluid = FLUID_NONE;
+  game->recipeView.machine[0] = '\0';
+  game->recipeView.index = 0;
+  game->recipeView.mode = 0;
   game->skipMouseDelta = false;
   game->guiSearchSelectAll = false;
   game->guiSearch[0] = '\0';
@@ -254,8 +254,8 @@ void Game_Update(GameState *game) {
   }
 
   if (IsKeyPressed(KEY_E) && !(game->invOpen && game->guiSearchActive)) {
-    if (game->invOpen && game->recipeOpen) {
-      game->recipeOpen = false;
+    if (game->invOpen && game->recipeView.open) {
+      game->recipeView.open = false;
     } else {
       game->invOpen = !game->invOpen;
       if (game->invOpen) {
@@ -269,7 +269,7 @@ void Game_Update(GameState *game) {
         game->skipMouseDelta = true;
         game->guiOpen = false;
         game->guiSearchActive = false;
-        game->recipeOpen = false;
+        game->recipeView.open = false;
       }
     }
   }
@@ -634,7 +634,7 @@ void Game_Draw3D(GameState *game) {
   for (int i = 0; i < arrlen(game->drops); i++) {
     if (!game->drops[i].active)
       continue;
-    ItemStack dropStack = {game->drops[i].id, game->drops[i].count, 0, 0};
+    ItemStack dropStack = {game->drops[i].id, game->drops[i].count, {0, 0}};
     DrawItemWorld(&dropStack, game->player.camera, game->drops[i].pos, game->drops[i].rot);
   }
 }
@@ -820,7 +820,7 @@ static void DrawTargetInfo(GameState *game) {
 
   ItemId iconItem = Item_ForBlock(bid);
   if (iconItem != ITEM_NONE) {
-    ItemStack ist = {iconItem, 1, 0, 0};
+    ItemStack ist = {iconItem, 1, {0, 0}};
     DrawStackIcon(&ist, (float)x + pad, (float)y + pad, iconSize);
   }
   Color title = WHITE;

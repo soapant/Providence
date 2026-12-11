@@ -41,8 +41,8 @@ typedef struct {
   unsigned int time;
   RecipeEnergyType energyType;
   uint32_t euPerTick;
-  uint8_t minTier;
-  uint8_t techTier;
+  uint8_t voltageFloor;
+  uint8_t scienceTier;
   uint8_t mode;
 } Recipe;
 
@@ -70,18 +70,12 @@ void Recipes_LoadFileAppend(const char *path);
 int Recipes_Count(void);
 const Recipe *Recipes_Get(int index);
 Recipe *Recipes_GetMutable(int index);
-const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs,
-                                  int inputCount);
-const Recipe *Recipes_MatchShapeless(const char *machine,
-                                     const ItemStack *inputs, int inputCount);
 const Recipe *Recipes_Match(const char *machine, const ItemStack *inputs,
                             int inputCount);
 void Recipes_Consume(const Recipe *recipe, ItemStack *inputs, int inputCount);
 void Recipes_ConsumeProvidence(const Recipe *recipe, ItemStack *inputs,
                                int inputCount, uint32_t multMilli,
                                int32_t *carry);
-const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,
-                                 int slotCount);
 const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
                                     int itemCount, const FluidStack *fluids,
                                     int fluidCount);
@@ -123,8 +117,8 @@ static inline bool Ingredient_ToStack(const Ingredient *ing, ItemStack *out) {
       if (it != NULL && it->fluidCapacity > 0) {
         out->id = i;
         out->count = 1;
-        out->fluidId = ing->fluid;
-        out->fluidAmount = ing->amount;
+        out->fluid.id = ing->fluid;
+        out->fluid.amount = ing->amount;
         return true;
       }
     }

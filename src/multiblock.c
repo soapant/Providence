@@ -681,8 +681,8 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
 static bool MultiblockStacksCompatible(ItemStack dst, ItemStack src) {
   if (dst.count == 0 || dst.id == ITEM_NONE)
     return true;
-  return dst.id == src.id && dst.fluidId == src.fluidId &&
-         (src.fluidId == 0 || dst.fluidAmount == src.fluidAmount);
+  return dst.id == src.id && dst.fluid.id == src.fluid.id &&
+         (src.fluid.id == 0 || dst.fluid.amount == src.fluid.amount);
 }
 
 static void MultiblockPumpItemsIn(struct World *world, int bx, int by, int bz,

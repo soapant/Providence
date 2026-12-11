@@ -996,7 +996,7 @@ static void EnsureRuntimeStateForBlockState(BlockState **slotRef, BlockId id) {
   if (sc > 0 && st->slotCount < sc) {
     ItemStack *nslots = (ItemStack *)realloc(st->slots, (size_t)sc * sizeof(ItemStack));
     if (nslots) {
-      for (int i = st->slotCount; i < sc; i++) nslots[i] = (ItemStack){ITEM_NONE, 0, 0, 0};
+      for (int i = st->slotCount; i < sc; i++) nslots[i] = (ItemStack){ITEM_NONE, 0, {0, 0}};
       st->slots = nslots;
       st->slotCount = sc;
       st->slotCap = sc;

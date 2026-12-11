@@ -24,3 +24,12 @@ int Json_Len(const Json *j);
 const Json *Json_At(const Json *j, int index);
 const Json *Json_Get(const Json *j, const char *key);
 bool Json_IsNull(const Json *j);
+
+typedef struct {
+  char file[256];
+  int line;
+  int column;
+  char message[96];
+} JsonError;
+
+const JsonError *Json_LastError(void);

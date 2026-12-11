@@ -18,6 +18,15 @@ typedef struct {
   bool active;
 } DroppedItem;
 
+typedef struct RecipeViewState {
+  bool open;
+  ItemId item;
+  FluidId fluid;
+  int index;
+  int mode;
+  char machine[64];
+} RecipeViewState;
+
 typedef struct GameState {
   World world;
   Player player;
@@ -47,12 +56,7 @@ typedef struct GameState {
   int dragCount;
   ItemStack *dragStacks[128];
   ItemStack *dragOrigin;
-  bool recipeOpen;
-  ItemId recipeItem;
-  FluidId recipeFluid;
-  int recipeIndex;
-  int recipeMode; 
-  char recipeMachine[64];
+  RecipeViewState recipeView;
   bool skipMouseDelta;
 } GameState;
 

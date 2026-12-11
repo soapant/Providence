@@ -5,7 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_ores_json import color_display, form_display, load_colors, load_ore_flags, load_leach_flags
+from material_names import color_display, form_display, load_colors, load_ore_flags, load_leach_flags
 
 RELATIONS = [
     {"machine": "furnace", "in": "raw_ore", "in_count": 4, "out": "ingot", "out_count": 1},

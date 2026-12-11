@@ -95,19 +95,19 @@ int main(void) {
   assert(Recipes_Count() == 2);
 
   ItemStack grid[9] = {0};
-  grid[0] = (ItemStack){log, 1, 0, 0};
+  grid[0] = (ItemStack){log, 1, {0, 0}};
   const Recipe *tm = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, grid, 9);
   assert(tm != NULL);
   Recipes_Consume(tm, grid, 9);
   assert(grid[0].count == 0);
 
   ItemStack wrong[9] = {0};
-  wrong[0] = (ItemStack){stone, 1, 0, 0};
+  wrong[0] = (ItemStack){stone, 1, {0, 0}};
   assert(Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, wrong, 9) == NULL);
 
   BlockState st = {0};
   assert(BlockState_EnsureSlots(&st, 2));
-  st.slots[0] = (ItemStack){log, 2, 0, 0};
+  st.slots[0] = (ItemStack){log, 2, {0, 0}};
   assert(BlockStateEnsureFluids(&st, 2));
   st.fluids[0] = (BlockFluidTank){.id = water, .amount = 500, .capacity = 1000};
   st.fluids[1] = (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};

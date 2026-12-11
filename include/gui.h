@@ -57,6 +57,8 @@ struct GuiSlot {
   Rectangle rect;
   ItemStack *stack;
   ItemStack ghost;
+  FluidStack ghostFluid;
+  FluidId fluidEntry;
   ItemStack worldCache;
   unsigned flags;
   int index;

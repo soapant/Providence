@@ -92,7 +92,7 @@ int main(void) {
 
   ItemCapability itemSrc = {0};
   assert(World_GetItemCapability(&w, 10, y, z, &itemSrc));
-  assert(ItemCap_Set(&itemSrc, 0, (ItemStack){Item_FromName("Stick"), 5, 0, 0}));
+  assert(ItemCap_Set(&itemSrc, 0, (ItemStack){Item_FromName("Stick"), 5, {0, 0}}));
   ItemCapability itemPart = {0};
   assert(World_GetItemCapabilityOnSide(&w, 5, y, z, BLOCK_DIR_NEG_X, &itemPart));
   assert(itemPart.x == 4 && itemPart.y == y && itemPart.z == z);

@@ -468,8 +468,8 @@ static bool WriteStack(FILE *f, const ItemStack *s) {
   const char *name =
       (s != NULL && s->id != ITEM_NONE) ? Item_Get(s->id)->name : "";
   uint64_t count = (s != NULL) ? s->count : 0;
-  const char *fname = (s && s->fluidId!=0) ? Fluid_Get(s->fluidId)->name : "";
-  uint64_t famt = s ? s->fluidAmount : 0;
+  const char *fname = (s && s->fluid.id!=0) ? Fluid_Get(s->fluid.id)->name : "";
+  uint64_t famt = s ? s->fluid.amount : 0;
   return WriteStr(f, name) && fwrite(&count, sizeof(count), 1, f) == 1 && WriteStr(f, fname) && fwrite(&famt,sizeof(famt),1,f)==1;
 }
 
@@ -486,8 +486,8 @@ static bool ReadStackV4(const unsigned char **pp, const unsigned char *end,
   p += 1;
   s->id = id;
   s->count = count;
-  s->fluidId = 0;
-  s->fluidAmount = 0;
+  s->fluid.id = 0;
+  s->fluid.amount = 0;
   *pp = p;
   return true;
 }
@@ -500,7 +500,7 @@ static bool ReadStackV7(const unsigned char **pp, const unsigned char *end,
   uint8_t count = **pp; (*pp)++;
   s->id = name[0] ? Item_FromName(name) : ITEM_NONE;
   s->count = (s->id == ITEM_NONE) ? 0 : count;
-  s->fluidId = 0; s->fluidAmount = 0;
+  s->fluid.id = 0; s->fluid.amount = 0;
   return true;
 }
 
@@ -520,8 +520,8 @@ static bool ReadStack(const unsigned char **pp, const unsigned char *end,
   memcpy(&famt, *pp, 4); (*pp)+=4;
   s->id = name[0] ? Item_FromName(name) : ITEM_NONE;
   s->count = (s->id == ITEM_NONE) ? 0 : count;
-  s->fluidId = (fname[0] && s->id!=ITEM_NONE) ? Fluid_FromName(fname) : 0;
-  s->fluidAmount = (s->fluidId!=0) ? famt : 0;
+  s->fluid.id = (fname[0] && s->id!=ITEM_NONE) ? Fluid_FromName(fname) : 0;
+  s->fluid.amount = (s->fluid.id!=0) ? famt : 0;
   return true;
 }
 
@@ -545,8 +545,8 @@ static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
   (*pp) += sizeof(famt);
   s->id = name[0] ? Item_FromName(name) : ITEM_NONE;
   s->count = (s->id == ITEM_NONE) ? 0 : count;
-  s->fluidId = (fname[0] && s->id != ITEM_NONE) ? Fluid_FromName(fname) : 0;
-  s->fluidAmount = (s->fluidId != 0) ? famt : 0;
+  s->fluid.id = (fname[0] && s->id != ITEM_NONE) ? Fluid_FromName(fname) : 0;
+  s->fluid.amount = (s->fluid.id != 0) ? famt : 0;
   return true;
 }
 

@@ -116,11 +116,11 @@ int main(void) {
   BlockState *gs = World_EnsureBlockState(&w, 0, y, z);
   assert(gs);
   BlockState_EnsureSlots(gs, 1);
-  gs->slots[0] = (ItemStack){Item_FromName("Stick"), 10, 0, 0};
+  gs->slots[0] = (ItemStack){Item_FromName("Stick"), 10, {0, 0}};
   BlockState *fs = World_EnsureBlockState(&w, 2, y, z);
   assert(fs);
   BlockState_EnsureSlots(fs, 2);
-  fs->slots[0] = (ItemStack){Item_FromName("Sand"), 1, 0, 0};
+  fs->slots[0] = (ItemStack){Item_FromName("Sand"), 1, {0, 0}};
 
   for (int i = 0; i < 600; i++)
     World_Tick(&w);
@@ -183,7 +183,7 @@ int main(void) {
         ItemStack brassNuggets[9];
         for (int gi = 0; gi < 9; gi++)
           brassNuggets[gi] =
-              (ItemStack){Item_FromName("Brass Nugget"), 1, 0, 0};
+              (ItemStack){Item_FromName("Brass Nugget"), 1, {0, 0}};
         const Recipe *brassRecipe =
             Recipes_Match("crafting_table", brassNuggets, 9);
         assert(brassRecipe != NULL);
@@ -202,7 +202,7 @@ int main(void) {
         ItemStack ingotGrid[9];
         for (int gi = 0; gi < 9; gi++)
           ingotGrid[gi] =
-              (ItemStack){Item_FromName("Aluminum Ingot"), 1, 0, 0};
+              (ItemStack){Item_FromName("Aluminum Ingot"), 1, {0, 0}};
         const Recipe *blockRecipe =
             Recipes_Match("crafting_table", ingotGrid, 9);
         assert(blockRecipe != NULL);
@@ -257,7 +257,7 @@ int main(void) {
     BlockState *isrc = World_EnsureBlockState(&w, 44, y, z);
     assert(isrc);
     BlockState_EnsureSlots(isrc, 3);
-    isrc->slots[0] = (ItemStack){Item_FromName("Stick"), 10, 0, 0};
+    isrc->slots[0] = (ItemStack){Item_FromName("Stick"), 10, {0, 0}};
     BlockType *ibt = Block_GetType(itemConduit);
     assert(ibt && ibt->onCrouchInteract);
     assert(ibt->onCrouchInteract(&w, 45, y, z, BLOCK_DIR_POS_X, NULL));
@@ -280,14 +280,14 @@ int main(void) {
   ItemCapability srcCap = {0}, dstCap = {0};
   assert(World_GetItemCapability(&w, 30, y, z, &srcCap));
   assert(World_GetItemCapability(&w, 32, y, z, &dstCap));
-  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Stick"), 5, 0, 0}));
+  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Stick"), 5, {0, 0}}));
   assert(ItemCap_TransferOnSide(&srcCap, 0, &dstCap, 1, 5, BLOCK_DIR_POS_X,
                                 BLOCK_DIR_NEG_X) == 5);
-  assert(ItemCap_Set(&dstCap, 1, (ItemStack){0, 0, 0, 0}));
-  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Dirt"), 5, 0, 0}));
+  assert(ItemCap_Set(&dstCap, 1, (ItemStack){0, 0, {0, 0}}));
+  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Dirt"), 5, {0, 0}}));
   assert(ItemCap_TransferOnSide(&srcCap, 0, &dstCap, 1, 5, BLOCK_DIR_POS_X,
                                 BLOCK_DIR_NEG_X) == 0);
-  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Stick"), 5, 0, 0}));
+  assert(ItemCap_Set(&srcCap, 0, (ItemStack){Item_FromName("Stick"), 5, {0, 0}}));
   assert(ItemCap_TransferOnSide(&srcCap, 0, &dstCap, 2, 5, BLOCK_DIR_POS_X,
                                 BLOCK_DIR_NEG_X) == 0);
 
@@ -297,7 +297,7 @@ int main(void) {
   ItemCapability conduitCap = {&w, 40, y, z, 1};
   assert(ItemCap_Ensure(&conduitCap, 1));
   assert(ItemCap_Set(&conduitCap, 0,
-                     (ItemStack){Item_FromName("Stick"), 3, 0, 0}));
+                     (ItemStack){Item_FromName("Stick"), 3, {0, 0}}));
   w.dropFn = CountDrop;
   gDropCount = 0;
   World_SetBlock(&w, 40, y, z, BLOCK_AIR);
@@ -308,7 +308,7 @@ int main(void) {
   ItemCapability furnaceCap = {0};
   assert(World_GetItemCapability(&w, 42, y, z, &furnaceCap));
   assert(ItemCap_Set(&furnaceCap, 0,
-                     (ItemStack){Item_FromName("Sand"), 2, 0, 0}));
+                     (ItemStack){Item_FromName("Sand"), 2, {0, 0}}));
   gDropCount = 0;
   World_SetBlock(&w, 42, y, z, BLOCK_AIR);
   assert(gDropCount == 1);

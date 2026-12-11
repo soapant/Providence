@@ -338,7 +338,7 @@ static bool RecipeEnergyFromJson(const Json *j, Recipe *r, const char *path,
                                  int recipeIndex) {
   r->energyType = RECIPE_ENERGY_NONE;
   r->euPerTick = 0;
-  r->minTier = 0;
+  r->voltageFloor = 0;
   const Json *e = Json_Get(j, "energy");
   if (e == NULL || Json_IsNull(e)) return true;
   if (Json_Type(e) != JSON_OBJECT) {
@@ -372,24 +372,24 @@ static bool RecipeEnergyFromJson(const Json *j, Recipe *r, const char *path,
         TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier unknown '%s'", path, recipeIndex, Json_Str(mt));
         return false;
       }
-      r->minTier = (uint8_t)def->tier;
+      r->voltageFloor = (uint8_t)def->tier;
     } else if (Json_Type(mt) == JSON_NUM) {
       int t = (int)Json_Num(mt, -1);
       if (t < 0 || t >= VOLT_COUNT) {
         TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier invalid", path, recipeIndex);
         return false;
       }
-      r->minTier = (uint8_t)t;
+      r->voltageFloor = (uint8_t)t;
     } else {
       TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier invalid", path, recipeIndex);
       return false;
     }
   } else {
-    r->minTier = 0;
+    r->voltageFloor = 0;
   }
   if (r->energyType == RECIPE_ENERGY_NONE) {
     r->euPerTick = 0;
-    r->minTier = 0;
+    r->voltageFloor = 0;
   }
   return true;
 }
@@ -413,7 +413,9 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
 
   Json *root = Json_ParseFile(path);
   if (root == NULL) {
-    TraceLog(LOG_WARNING, "[recipes] failed to parse %s", path);
+    const JsonError *err = Json_LastError();
+    TraceLog(LOG_WARNING, "[recipes] failed to parse %s:%d:%d: %s", path,
+             err->line, err->column, err->message);
     return;
   }
 
@@ -457,11 +459,11 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
       if (Json_Type(techTierJson) == JSON_STRING) {
         const VoltageTierDef *td = VoltageTier_Find(Json_Str(techTierJson));
         if (td != NULL)
-          r.techTier = (uint8_t)td->tier;
+          r.scienceTier = (uint8_t)td->tier;
       } else {
         int t = (int)Json_Num(techTierJson, 0);
         if (t >= 0 && t < VOLT_COUNT)
-          r.techTier = (uint8_t)t;
+          r.scienceTier = (uint8_t)t;
       }
     }
     const Json *inputs = Json_Get(j, "inputs");
@@ -868,7 +870,7 @@ static bool FluidIngredientsMatch(const Recipe *r, const FluidStack *fluids,
   return true;
 }
 
-const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs,
+static const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs,
                                   int inputCount) {
   int mi = Machine_FindIndex(machine);
   if (mi < 0)
@@ -885,7 +887,7 @@ const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs,
   return NULL;
 }
 
-const Recipe *Recipes_MatchShapeless(const char *machine,
+static const Recipe *Recipes_MatchShapeless(const char *machine,
                                      const ItemStack *inputs, int inputCount) {
   int mi = Machine_FindIndex(machine);
   if (mi < 0)
@@ -990,11 +992,6 @@ const Recipe *Recipes_MatchExtendedMode(const char *machine,
                                         uint8_t mode) {
   return RecipesMatchExtendedMode(machine, items, itemCount, fluids, fluidCount,
                                   mode);
-}
-
-const Recipe *Recipes_MatchSlots(const char *machine, const ItemStack *slots,
-                                 int slotCount) {
-  return Recipes_Match(machine, slots, slotCount);
 }
 
 static void ConsumeOne(ItemStack *s, uint64_t amount) {

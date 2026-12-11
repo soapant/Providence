@@ -17,7 +17,7 @@ static FluidId SlotFluid(GuiSlot *sl) {
 }
 
 static bool StacksMatch(ItemStack a, ItemStack b) {
-  return a.id == b.id && a.fluidId == b.fluidId && a.fluidAmount == b.fluidAmount;
+  return a.id == b.id && a.fluid.id == b.fluid.id && a.fluid.amount == b.fluid.amount;
 }
 
 static bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item) {
@@ -68,7 +68,7 @@ static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
     dst[i].count += move;
     src->count -= move;
     if (src->count == 0) {
-      *src = (ItemStack){0,0,0,0};
+      *src = (ItemStack){0, 0, {0, 0}};
       return;
     }
   }
@@ -76,7 +76,7 @@ static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
     if (&dst[i] == src || dst[i].count != 0)
       continue;
     dst[i] = *src;
-    *src = (ItemStack){0,0,0,0};
+    *src = (ItemStack){0, 0, {0, 0}};
     return;
   }
 }
@@ -174,8 +174,8 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
     Item *it = Item_Get((ItemId)i);
     if (it->type == ITEM_TYPE_NONE || it->name == NULL || it->name[0] == 0)
       continue;
-    if (it->tier > techTier) {
-      bool nextScience = it->tier == (uint8_t)(techTier + 1) &&
+    if (it->scienceTier > techTier) {
+      bool nextScience = it->scienceTier == (uint8_t)(techTier + 1) &&
                          Item_HasTag((ItemId)i, "science");
       if (!nextScience)
         continue;
@@ -197,7 +197,7 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
     Fluid *fl = Fluid_Get((FluidId)i);
     if (fl == NULL || fl->name == NULL || fl->name[0] == 0)
       continue;
-    if (fl->tier > techTier)
+    if (fl->scienceTier > techTier)
       continue;
     if (needle[0]) {
       char hay[64];
@@ -268,17 +268,19 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     if (idx < screen->itemListCount &&
         screen->itemListKind[idx] == ITEM_LIST_ENTRY_FLUID)
       flags |= GUI_SLOT_FLAG_FLUID_LIST;
-    Gui_AddSlot(screen,
-                (Rectangle){(float)(x + pad + c * (slotSize + pad)),
-                            (float)(y + gridY + r * (slotSize + pad)),
-                            (float)slotSize, (float)slotSize},
-                st, flags, idx);
+    int slotIdx = Gui_AddSlot(screen,
+                              (Rectangle){(float)(x + pad + c * (slotSize + pad)),
+                                          (float)(y + gridY + r * (slotSize + pad)),
+                                          (float)slotSize, (float)slotSize},
+                              st, flags, idx);
+    if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
+      screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
   }
   for (int i = 0; i < ITEM_HISTORY_SLOTS; i++) {
     itemHistoryStacks[i] = (ItemStack){0};
     if (i < game->world.itemHistoryCount &&
         game->world.itemHistory[i] != ITEM_NONE)
-      itemHistoryStacks[i] = (ItemStack){game->world.itemHistory[i], 1, 0, 0};
+      itemHistoryStacks[i] = (ItemStack){game->world.itemHistory[i], 1, {0, 0}};
     int r = i / ITEM_LIST_COLS, c = i % ITEM_LIST_COLS;
     Gui_AddSlot(screen,
                 (Rectangle){(float)(x + pad + c * step),
@@ -306,36 +308,36 @@ static bool RecipeHasFluidIngredient(const Recipe *r, FluidId fid,
 static int RecipeView_Indices(GameState *game, int *out, int max) {
   uint8_t tech = World_GetTechTier(&game->world);
   int n = 0;
-  if (game->recipeFluid != FLUID_NONE) {
+  if (game->recipeView.fluid != FLUID_NONE) {
     int total = Recipes_Count();
     for (int i = 0; i < total && n < max; i++) {
       const Recipe *r = Recipes_Get(i);
-      if (r == NULL || r->techTier > tech)
+      if (r == NULL || r->scienceTier > tech)
         continue;
-      if (RecipeHasFluidIngredient(r, game->recipeFluid,
-                                   game->recipeMode == 1))
+      if (RecipeHasFluidIngredient(r, game->recipeView.fluid,
+                                   game->recipeView.mode == 1))
         out[n++] = i;
     }
     return n;
   }
-  if (game->recipeMachine[0] != '\0') {
+  if (game->recipeView.machine[0] != '\0') {
     int total = Recipes_Count();
     for (int i = 0; i < total && n < max; i++) {
       const Recipe *r = Recipes_Get(i);
-      if (r == NULL || r->techTier > tech)
+      if (r == NULL || r->scienceTier > tech)
         continue;
-      if (strcmp(r->machine, game->recipeMachine) != 0)
+      if (strcmp(r->machine, game->recipeView.machine) != 0)
         continue;
       out[n++] = i;
     }
     return n;
   }
-  if (game->recipeItem == ITEM_NONE) return 0;
-  int count = game->recipeMode == 0 ? Recipes_FindByOutput(game->recipeItem, out, max)
-                                   : Recipes_FindByInput(game->recipeItem, out, max);
+  if (game->recipeView.item == ITEM_NONE) return 0;
+  int count = game->recipeView.mode == 0 ? Recipes_FindByOutput(game->recipeView.item, out, max)
+                                   : Recipes_FindByInput(game->recipeView.item, out, max);
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(out[i]);
-    if (r == NULL || r->techTier > tech)
+    if (r == NULL || r->scienceTier > tech)
       continue;
     out[n++] = out[i];
   }
@@ -343,43 +345,43 @@ static int RecipeView_Indices(GameState *game, int *out, int max) {
 }
 
 static void RecipeView_Open(GameState *game, ItemId id, int mode) {
-  ItemId prevItem = game->recipeItem;
-  int prevMode = game->recipeMode;
-  game->recipeMachine[0] = '\0';
-  game->recipeFluid = FLUID_NONE;
-  game->recipeItem = id;
-  game->recipeMode = mode;
+  ItemId prevItem = game->recipeView.item;
+  int prevMode = game->recipeView.mode;
+  game->recipeView.machine[0] = '\0';
+  game->recipeView.fluid = FLUID_NONE;
+  game->recipeView.item = id;
+  game->recipeView.mode = mode;
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   free(indices);
   if (count <= 0) {
-    game->recipeItem = prevItem;
-    game->recipeMode = prevMode;
+    game->recipeView.item = prevItem;
+    game->recipeView.mode = prevMode;
     return;
   }
-  game->recipeOpen = true;
-  game->recipeIndex = 0;
+  game->recipeView.open = true;
+  game->recipeView.index = 0;
 }
 
 static void RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
-  FluidId prevFluid = game->recipeFluid;
-  int prevMode = game->recipeMode;
-  game->recipeFluid = id;
-  game->recipeMode = mode;
-  game->recipeItem = ITEM_NONE;
-  game->recipeMachine[0] = '\0';
+  FluidId prevFluid = game->recipeView.fluid;
+  int prevMode = game->recipeView.mode;
+  game->recipeView.fluid = id;
+  game->recipeView.mode = mode;
+  game->recipeView.item = ITEM_NONE;
+  game->recipeView.machine[0] = '\0';
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   free(indices);
   if (count <= 0) {
-    game->recipeFluid = prevFluid;
-    game->recipeMode = prevMode;
+    game->recipeView.fluid = prevFluid;
+    game->recipeView.mode = prevMode;
     return;
   }
-  game->recipeOpen = true;
-  game->recipeIndex = 0;
+  game->recipeView.open = true;
+  game->recipeView.index = 0;
 }
 
 static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
@@ -387,20 +389,20 @@ static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   const char *mid = (m->recipeId != NULL && m->recipeId[0] != '\0')
                         ? m->recipeId
                         : m->id;
-  snprintf(game->recipeMachine, sizeof(game->recipeMachine), "%s", mid);
-  game->recipeFluid = FLUID_NONE;
-  game->recipeItem = ITEM_NONE;
-  game->recipeMode = 0;
+  snprintf(game->recipeView.machine, sizeof(game->recipeView.machine), "%s", mid);
+  game->recipeView.fluid = FLUID_NONE;
+  game->recipeView.item = ITEM_NONE;
+  game->recipeView.mode = 0;
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   free(indices);
   if (count <= 0) {
-    game->recipeMachine[0] = '\0';
+    game->recipeView.machine[0] = '\0';
     return;
   }
-  game->recipeOpen = true;
-  game->recipeIndex = 0;
+  game->recipeView.open = true;
+  game->recipeView.index = 0;
 }
 
 static void RecipeView_Activate(GameState *game, ItemId id, int mode,
@@ -415,7 +417,7 @@ static void RecipeView_Activate(GameState *game, ItemId id, int mode,
     RecipeView_OpenMachine(game, machine);
   else
     RecipeView_Open(game, id, mode);
-  if (pushHistory && game->recipeOpen)
+  if (pushHistory && game->recipeView.open)
     ItemHistory_Push(&game->world, id);
 }
 
@@ -501,7 +503,7 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
           if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
             matches[mi++] = (ItemId)ii;
         int pick = (int)(GetTime() * 1.0) % matchCount;
-        slots[si] = (ItemStack){matches[pick], 1, 0, 0};
+        slots[si] = (ItemStack){matches[pick], 1, {0, 0}};
         free(matches);
       }
     }
@@ -548,8 +550,8 @@ static void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
               r->inputs[inIdx].amount == 0))
         inIdx++;
       if (inIdx < r->inputCount) {
-        sl->ghost = (ItemStack){0, 0, r->inputs[inIdx].fluid,
-                                r->inputs[inIdx].amount};
+        sl->ghostFluid = (FluidStack){r->inputs[inIdx].fluid,
+                                     (uint32_t)r->inputs[inIdx].amount};
         inIdx++;
       }
     } else if (m->fluidTanks[t].output) {
@@ -558,8 +560,8 @@ static void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
               r->outputs[outIdx].amount == 0))
         outIdx++;
       if (outIdx < r->outputCount) {
-        sl->ghost = (ItemStack){0, 0, r->outputs[outIdx].fluid,
-                                r->outputs[outIdx].amount};
+        sl->ghostFluid = (FluidStack){r->outputs[outIdx].fluid,
+                                     (uint32_t)r->outputs[outIdx].amount};
         outIdx++;
       }
     }
@@ -567,18 +569,18 @@ static void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
 }
 
 static void RecipeView_Draw(GameState *game, int w, int h) {
-  if (!game->recipeOpen) return;
-  bool machineMode = game->recipeMachine[0] != '\0';
-  if (!machineMode && game->recipeItem == ITEM_NONE &&
-      game->recipeFluid == FLUID_NONE)
+  if (!game->recipeView.open) return;
+  bool machineMode = game->recipeView.machine[0] != '\0';
+  if (!machineMode && game->recipeView.item == ITEM_NONE &&
+      game->recipeView.fluid == FLUID_NONE)
     return;
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
-  if (count <= 0) { free(indices); game->recipeOpen = false; return; }
-  if (game->recipeIndex < 0) game->recipeIndex = 0;
-  if (game->recipeIndex >= count) game->recipeIndex = count - 1;
-  const Recipe *r = Recipes_Get(indices[game->recipeIndex]);
+  if (count <= 0) { free(indices); game->recipeView.open = false; return; }
+  if (game->recipeView.index < 0) game->recipeView.index = 0;
+  if (game->recipeView.index >= count) game->recipeView.index = count - 1;
+  const Recipe *r = Recipes_Get(indices[game->recipeView.index]);
   if (!r) { free(indices); return; }
 
   DrawRectangle(0,0,w,h,(Color){0,0,0,120});
@@ -644,14 +646,14 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     Color rc = canNav && CheckCollisionPointRec(mouse, rightArrow) ? YELLOW : (canNav ? WHITE : GRAY);
     DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x + 4, leftArrow.y - 8}, Ui_Scale(34), 0, lc);
     DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x + 4, rightArrow.y - 8}, Ui_Scale(34), 0, rc);
-    const char *pt = TextFormat("%d/%d", game->recipeIndex + 1, count);
+    const char *pt = TextFormat("%d/%d", game->recipeView.index + 1, count);
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(30), 0);
     DrawTextEx(Ui_Font(), pt, (Vector2){cx - ts.x * 0.5f - 5.0f, ay - 5.0f}, Ui_Scale(30), 0, WHITE);
     if (canNav && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       if (CheckCollisionPointRec(mouse, leftArrow))
-        game->recipeIndex = (game->recipeIndex - 1 + count) % count;
+        game->recipeView.index = (game->recipeView.index - 1 + count) % count;
       else if (CheckCollisionPointRec(mouse, rightArrow))
-        game->recipeIndex = (game->recipeIndex + 1) % count;
+        game->recipeView.index = (game->recipeView.index + 1) % count;
     }
   }
   if (!machineMode) {
@@ -685,7 +687,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       }
       if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
           CheckCollisionPointRec(GetMousePosition(), mrect))
-        game->recipeIndex = i;
+        game->recipeView.index = i;
       tabX += 54;
     }
   }
@@ -727,16 +729,16 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     RecipeView_Activate(game, hoverRecipeItem, hoverRecipeMode, true);
   {
     VoltageTier machineTier = m != NULL ? (VoltageTier)m->voltageTier
-                                        : (VoltageTier)r->minTier;
-    int steps = VoltageTier_OverclockSteps(machineTier, (VoltageTier)r->minTier);
+                                        : (VoltageTier)r->voltageFloor;
+    int steps = VoltageTier_OverclockSteps(machineTier, (VoltageTier)r->voltageFloor);
     uint32_t baseTime = r->time > 0 ? r->time : 40;
     unsigned time = VoltageTier_OcMinTicks(baseTime, steps);
-    uint64_t eu = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
+    uint64_t eu = VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
     if (eu == 0)
       eu = r->euPerTick;
     if (eu > UINT32_MAX)
       eu = UINT32_MAX;
-    VoltageTier volts = steps > 0 ? machineTier : (VoltageTier)r->minTier;
+    VoltageTier volts = steps > 0 ? machineTier : (VoltageTier)r->voltageFloor;
     const char *tierName = VoltageTier_Name(volts);
     char line[192];
     snprintf(line, sizeof(line), "Time: %u t   EU/t: %u   Voltage: %s", time,
@@ -776,7 +778,7 @@ void UiInventory_Update(GameState *game) {
     sl = Gui_HitTest(&right, m, &hovered);
     slScreen = &right;
   }
-  if (game->recipeOpen) {
+  if (game->recipeView.open) {
     GuiLayout l = Gui_MakeLayout(game->w, game->h);
     Rectangle panel = {(float)l.panelX, (float)l.panelY, (float)l.panelW,
                        (float)l.panelH};
@@ -827,8 +829,8 @@ void UiInventory_Update(GameState *game) {
     int mode = IsKeyPressed(KEY_U) ? 1 : 0;
     ItemId rid = ITEM_NONE;
     FluidId rfid = FLUID_NONE;
-    if (game->recipeOpen && game->recipeItem != ITEM_NONE)
-      rid = game->recipeItem;
+    if (game->recipeView.open && game->recipeView.item != ITEM_NONE)
+      rid = game->recipeView.item;
     RecipeView_SlotTarget(sl, slScreen, &rid, &rfid);
     if (rfid != FLUID_NONE) {
       RecipeView_OpenFluid(game, rfid, mode);
@@ -837,14 +839,14 @@ void UiInventory_Update(GameState *game) {
     }
   }
 
-  if (leftPressed && !game->recipeOpen && game->guiOpen &&
+  if (leftPressed && !game->recipeView.open && game->guiOpen &&
       game->gui.machineIndex >= 0 &&
       CheckCollisionPointRec(m, Gui_RecipeArrowRect(&game->gui))) {
     RecipeView_OpenMachine(game, Machine_Get(game->gui.machineIndex));
     sl = NULL;
   }
 
-  if ((leftPressed || rightPressed) && !game->recipeOpen && game->guiOpen) {
+  if ((leftPressed || rightPressed) && !game->recipeView.open && game->guiOpen) {
     BlockState *modeSt = World_GetBlockState(
         &game->world, game->guiBlockX, game->guiBlockY, game->guiBlockZ);
     int mode = modeSt != NULL ? BlockState_GetInt(modeSt, MACHINE_MODE_KEY, 0) : 0;
@@ -904,12 +906,13 @@ void UiInventory_Update(GameState *game) {
     if ((sl->flags & GUI_SLOT_FLAG_FLUID_LIST) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !ItemStack_IsEmpty(&game->cursorStack)) {
       Item *cit = Item_Get(game->cursorStack.id);
       if (cit && cit->fluidCapacity > 0) {
-        ItemStack fs = Gui_GetSlotStack(sl);
-        FluidId fid = (FluidId)fs.id;
-        if (fid != FLUID_NONE && (game->cursorStack.fluidId == 0 || game->cursorStack.fluidId == fid)) {
-          uint32_t space = cit->fluidCapacity - game->cursorStack.fluidAmount;
+        FluidStack fs = {0, 0};
+        GuiSlot_Fluid(sl, &fs, NULL);
+        FluidId fid = fs.id;
+        if (fid != FLUID_NONE && (game->cursorStack.fluid.id == 0 || game->cursorStack.fluid.id == fid)) {
+          uint32_t space = cit->fluidCapacity - game->cursorStack.fluid.amount;
           uint32_t move = space > cit->fluidCapacity ? cit->fluidCapacity : space;
-          if (move > 0) { game->cursorStack.fluidId = fid; game->cursorStack.fluidAmount += move; }
+          if (move > 0) { game->cursorStack.fluid.id = fid; game->cursorStack.fluid.amount += move; }
         }
       }
     }
@@ -977,11 +980,11 @@ void UiInventory_Update(GameState *game) {
             }
           if (!_seen && game->dragCount < 128) {
             if (sl->stack->count == 0)
-              *sl->stack = (ItemStack){game->cursorStack.id, 0, game->cursorStack.fluidId, game->cursorStack.fluidAmount};
+              *sl->stack = (ItemStack){game->cursorStack.id, 0, {game->cursorStack.fluid.id, game->cursorStack.fluid.amount}};
             sl->stack->count++;
             game->cursorStack.count--;
             if (game->cursorStack.count == 0)
-              game->cursorStack = (ItemStack){0,0,0,0};
+              game->cursorStack = (ItemStack){0, 0, {0, 0}};
             game->dragStacks[game->dragCount++] = sl->stack;
           }
         }
@@ -1098,7 +1101,7 @@ void UiInventory_Update(GameState *game) {
     game->guiSearchSelectAll = false;
   }
   if (IsKeyPressed(KEY_ESCAPE)) {
-    if (game->recipeOpen) game->recipeOpen = false;
+    if (game->recipeView.open) game->recipeView.open = false;
     else { game->invOpen = false; game->guiSearchActive = false; game->guiSearchSelectAll = false; DisableCursor(); GetMouseDelta(); game->skipMouseDelta = true; }
   }
 }
@@ -1119,7 +1122,7 @@ void UiInventory_Draw(GameState *game) {
   bool hasRight = screen->showItemList;
   if (hasRight)
     BuildItemListScreen(game, &right);
-  if (!game->recipeOpen)
+  if (!game->recipeView.open)
     GuiScreen_Draw(screen, hasRight ? NULL : &game->cursorStack);
   if (hasRight) {
     GuiScreen_Draw(&right, &game->cursorStack);
@@ -1139,7 +1142,7 @@ void UiInventory_Draw(GameState *game) {
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(18), 0);
     DrawTextEx(Ui_Font(), pt, (Vector2){right.panelX + (right.panelW-ts.x)/2 - 6, right.panelY}, Ui_Scale(26), 0, WHITE);
   }
-  if (!game->recipeOpen && screen->slotCount > 0 && !game->guiOpen) {
+  if (!game->recipeView.open && screen->slotCount > 0 && !game->guiOpen) {
     for (int i = 0; i < screen->slotCount; i++) {
       GuiSlot *cs = &screen->slots[i];
       if ((cs->flags & GUI_SLOT_FLAG_GHOST) &&
@@ -1150,7 +1153,7 @@ void UiInventory_Draw(GameState *game) {
             Ui_Scale(22), 0, WHITE);
     }
   }
-  if (game->recipeOpen)
+  if (game->recipeView.open)
     RecipeView_Draw(game, game->w, game->h);
   if (!game->guiOpen)
     GuiScreen_Free(&tmp);

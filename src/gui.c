@@ -437,17 +437,17 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       return;
     uint64_t maxs = MaxStack(slotStack->id);
     if (button == GUI_MOUSE_RIGHT) {
-      if (cursor->count == 0 || (cursor->id == slotStack->id && cursor->fluidId == slotStack->fluidId && cursor->fluidAmount == slotStack->fluidAmount)) {
+      if (cursor->count == 0 || (cursor->id == slotStack->id && cursor->fluid.id == slotStack->fluid.id && cursor->fluid.amount == slotStack->fluid.amount)) {
         if (cursor->id == 0)
-          *cursor = (ItemStack){slotStack->id, 0, slotStack->fluidId, slotStack->fluidAmount};
+          *cursor = (ItemStack){slotStack->id, 0, {slotStack->fluid.id, slotStack->fluid.amount}};
         if (cursor->count < maxs)
           cursor->count++;
       }
     } else {
-      if (cursor->id == slotStack->id && cursor->fluidId == slotStack->fluidId && cursor->fluidAmount == slotStack->fluidAmount && cursor->count < maxs)
+      if (cursor->id == slotStack->id && cursor->fluid.id == slotStack->fluid.id && cursor->fluid.amount == slotStack->fluid.amount && cursor->count < maxs)
         cursor->count += 1;
       else {
-        *cursor = (ItemStack){slotStack->id, 1, slotStack->fluidId, slotStack->fluidAmount};
+        *cursor = (ItemStack){slotStack->id, 1, {slotStack->fluid.id, slotStack->fluid.amount}};
       }
     }
     return;
@@ -461,11 +461,11 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       *cursor = slotStackVal;
       slotStackVal = (ItemStack){0, 0};
       changed = true;
-    } else if (cursor->id == slotStackVal.id && cursor->fluidId == slotStackVal.fluidId && cursor->fluidAmount == slotStackVal.fluidAmount &&
+    } else if (cursor->id == slotStackVal.id && cursor->fluid.id == slotStackVal.fluid.id && cursor->fluid.amount == slotStackVal.fluid.amount &&
                cursor->count + slotStackVal.count <=
                    MaxStack(slotStackVal.id)) {
       cursor->count += slotStackVal.count;
-      slotStackVal = (ItemStack){0,0,0,0};
+      slotStackVal = (ItemStack){0, 0, {0, 0}};
       changed = true;
     }
     if (changed)
@@ -483,19 +483,19 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       cur.count = half;
       st.count -= half;
       if (st.count == 0)
-        st = (ItemStack){0,0,0,0};
+        st = (ItemStack){0, 0, {0, 0}};
       changed = true;
-    } else if (cur.count > 0 && (st.count == 0 || (st.id == cur.id && st.fluidId == cur.fluidId && st.fluidAmount == cur.fluidAmount)) &&
+    } else if (cur.count > 0 && (st.count == 0 || (st.id == cur.id && st.fluid.id == cur.fluid.id && st.fluid.amount == cur.fluid.amount)) &&
                (st.count > 0 || GuiSlotAccepts(slot, cur.id, 1))) {
       uint64_t maxs = MaxStack(cur.id);
       if (st.count == 0) {
-        st = (ItemStack){cur.id, 0, cur.fluidId, cur.fluidAmount};
+        st = (ItemStack){cur.id, 0, {cur.fluid.id, cur.fluid.amount}};
       }
       if (st.count < maxs) {
         st.count++;
         cur.count--;
         if (cur.count == 0)
-          cur = (ItemStack){0,0,0,0};
+          cur = (ItemStack){0, 0, {0, 0}};
         changed = true;
       }
     }
@@ -510,7 +510,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
         cur = (ItemStack){0};
         changed = true;
       }
-    } else if (st.id == cur.id && st.fluidId == cur.fluidId && st.fluidAmount == cur.fluidAmount) {
+    } else if (st.id == cur.id && st.fluid.id == cur.fluid.id && st.fluid.amount == cur.fluid.amount) {
       uint64_t maxs = MaxStack(st.id);
       uint64_t space = maxs - st.count;
       uint64_t move = cur.count < space ? cur.count : space;
@@ -518,7 +518,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
         st.count += move;
         cur.count -= move;
         if (cur.count == 0)
-          cur = (ItemStack){0,0,0,0};
+          cur = (ItemStack){0, 0, {0, 0}};
         changed = true;
       }
     } else if (GuiSlotAccepts(slot, cur.id, cur.count)) {
@@ -558,22 +558,22 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
           continue;
         ItemStack dst = Gui_GetSlotStack(d);
         if (pass == 0) {
-          if (dst.count > 0 && dst.id == src.id && dst.fluidId == src.fluidId &&
-              dst.fluidAmount == src.fluidAmount && dst.count < maxs) {
+          if (dst.count > 0 && dst.id == src.id && dst.fluid.id == src.fluid.id &&
+              dst.fluid.amount == src.fluid.amount && dst.count < maxs) {
             uint64_t move =
                 maxs - dst.count < src.count ? maxs - dst.count : src.count;
             dst.count += move;
             src.count -= move;
             GuiSlotWrite(d, dst);
             if (src.count == 0) {
-              src = (ItemStack){0,0,0,0};
+              src = (ItemStack){0, 0, {0, 0}};
               GuiSlotWrite(srcSlot, src);
               return;
             }
           }
         } else if (dst.count == 0) {
           dst = src;
-          src = (ItemStack){0,0,0,0};
+          src = (ItemStack){0, 0, {0, 0}};
           GuiSlotWrite(d, dst);
           GuiSlotWrite(srcSlot, src);
           return;
@@ -772,8 +772,8 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
     Rectangle src = ItemUV_ToSrcRect(Item_GetIconUV(st->id));
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, WHITE);
   }
-  if (it->hasOverlay && st->fluidId != 0 && st->fluidAmount > 0) {
-    Fluid *fl = Fluid_Get(st->fluidId);
+  if (it->hasOverlay && st->fluid.id != 0 && st->fluid.amount > 0) {
+    Fluid *fl = Fluid_Get(st->fluid.id);
     Rectangle src = ItemUV_ToSrcRect(ItemUV_FromTile(it->overlayTile));
     Color c = fl ? fl->color : WHITE;
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, c);
@@ -799,21 +799,19 @@ bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity) {
   FluidStack fs = {0, 0};
   uint32_t cap = slot->fluidCapacity;
   if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
-    ItemStack st = Gui_GetSlotStack(slot);
-    if (st.count <= 0) {
+    if (slot->fluidEntry == FLUID_NONE) {
       if (out) *out = fs;
       if (capacity) *capacity = cap;
       return false;
     }
-    fs.id = (FluidId)st.id;
-    fs.amount = st.count;
+    fs.id = slot->fluidEntry;
+    fs.amount = 1;
   } else if (slot->flags & GUI_SLOT_FLAG_FLUID_TANK) {
     if (slot->world) {
       FluidCapability fc = {slot->world, slot->wx, slot->wy, slot->wz, 0};
       FluidCap_Get(&fc, slot->fluidTank, &fs, &cap);
-    } else if (slot->ghost.fluidAmount > 0) {
-      fs.id = slot->ghost.fluidId;
-      fs.amount = slot->ghost.fluidAmount;
+    } else if (slot->ghostFluid.amount > 0) {
+      fs = slot->ghostFluid;
     }
     if (cap == 0)
       cap = slot->fluidCapacity;
@@ -911,7 +909,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       DrawRectangleLines(x+4, y+4, w-8, h-8, (Color){80,80,80,180});
     } else if (draw != NULL && draw->count > 0) {
       if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
-        Fluid *fl = Fluid_Get((FluidId)draw->id);
+        Fluid *fl = Fluid_Get(s->fluidEntry);
         DrawFluidTexture(fl, (Rectangle){(float)x + 4, (float)y + 4,
                                          (float)(w - 8), (float)(h - 8)});
       } else {
@@ -986,7 +984,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     char tagLine[192]; tagLine[0] = 0;
     bool showTags = IsKeyDown(KEY_TAB);
     if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
-      Fluid *fl = Fluid_Get((FluidId)hotStack.id);
+      Fluid *fl = Fluid_Get(hotSlot->fluidEntry);
       name = (fl && fl->displayName) ? fl->displayName
              : (fl && fl->name)      ? fl->name
                                      : "?";
@@ -998,10 +996,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
              : (it && it->name)              ? it->name
                                              : "?";
       if (it && it->fluidCapacity > 0) {
-        if (hotStack.fluidId && hotStack.fluidAmount > 0) {
-          Fluid *fl = Fluid_Get(hotStack.fluidId);
+        if (hotStack.fluid.id && hotStack.fluid.amount > 0) {
+          Fluid *fl = Fluid_Get(hotStack.fluid.id);
           const char *fn = (fl && fl->displayName) ? fl->displayName : (fl&&fl->name)?fl->name:"Fluid";
-          snprintf(extra, sizeof(extra), "%s %u/%u mB", fn, (unsigned)hotStack.fluidAmount, (unsigned)it->fluidCapacity);
+          snprintf(extra, sizeof(extra), "%s %u/%u mB", fn, (unsigned)hotStack.fluid.amount, (unsigned)it->fluidCapacity);
         } else {
           snprintf(extra, sizeof(extra), "Empty 0/%u mB", (unsigned)it->fluidCapacity);
         }

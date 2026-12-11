@@ -9,3 +9,4 @@ world.save.tmp
 /nob.exe
 /tools/__pycache__
 /docs
+core/.gen_*_cache.json

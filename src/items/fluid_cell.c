@@ -25,21 +25,21 @@ static bool FluidContainerUse(Item *item, ItemStack *stack, struct GameState *ga
       FluidStack fs={0,0}; uint32_t tcap=0;
       if (!FluidCap_Get(&fc,t,&fs,&tcap)) continue;
       if (fs.id==FLUID_NONE || fs.amount==0) continue;
-      if (stack->fluidId!=0 && stack->fluidId!=fs.id) continue;
-      uint32_t space = cap - stack->fluidAmount;
+      if (stack->fluid.id!=0 && stack->fluid.id!=fs.id) continue;
+      uint32_t space = cap - stack->fluid.amount;
       if (space==0) return true;
       uint32_t moved = FluidCap_Remove(&fc,t,fs.id, space);
-      if (moved>0) { stack->fluidId = fs.id; stack->fluidAmount += moved; return true; }
+      if (moved>0) { stack->fluid.id = fs.id; stack->fluid.amount += moved; return true; }
     }
     return false;
   }
   if (button == ITEM_USE_LEFT) {
-    if (stack->fluidId==0 || stack->fluidAmount==0) return false;
+    if (stack->fluid.id==0 || stack->fluid.amount==0) return false;
     for (int t=0;t<FluidCap_TankCount(&fc);t++) {
-      uint32_t moved = FluidCap_Add(&fc,t,stack->fluidId, stack->fluidAmount);
+      uint32_t moved = FluidCap_Add(&fc,t,stack->fluid.id, stack->fluid.amount);
       if (moved>0) {
-        stack->fluidAmount -= moved;
-        if (stack->fluidAmount==0) stack->fluidId = 0;
+        stack->fluid.amount -= moved;
+        if (stack->fluid.amount==0) stack->fluid.id = 0;
         return true;
       }
     }

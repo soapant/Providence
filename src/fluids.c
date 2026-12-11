@@ -137,7 +137,7 @@ FluidId Fluid_Register(FluidDef def) {
   registry[id].name = owned.name;
   registry[id].displayName = owned.displayName;
   registry[id].tooltip = owned.tooltip;
-  registry[id].tier = owned.tier;
+  registry[id].scienceTier = owned.scienceTier;
   registry[id].color = (Color){255,255,255,255};
   if (owned.texture != NULL) {
     registry[id].color = FluidColorFromTexture(owned.texture);

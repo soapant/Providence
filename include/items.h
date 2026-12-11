@@ -1,5 +1,6 @@
 #pragma once
 #include "deps/raylib.h"
+#include "fluids.h"
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -12,13 +13,11 @@ struct Item;
 #define ITEM_ATLAS_SIZE 4096
 
 typedef uint16_t ItemId;
-typedef uint16_t FluidId;
 
 typedef struct {
   ItemId id;
   uint64_t count;
-  FluidId fluidId;
-  uint64_t fluidAmount;
+  FluidStack fluid;
 } ItemStack;
 
 typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack,
@@ -50,7 +49,7 @@ typedef struct {
   const char *tooltip;
   uint32_t fluidCapacity;
   const char *slotIcon;
-  uint8_t tier;
+  uint8_t scienceTier;
 } ItemDef;
 
 typedef struct Item {
@@ -69,7 +68,7 @@ typedef struct Item {
   uint32_t fluidCapacity;
   uint16_t slotIconTile;
   bool hasSlotIcon;
-  uint8_t tier;
+  uint8_t scienceTier;
   char **parsedTags;
   int parsedTagCount;
   bool tagsParsed;

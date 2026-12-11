@@ -235,7 +235,7 @@ int main(void) {
   assert(World_GetItemCapability(&w, 9, -20, 10, &partCap));
   assert(partCap.x == 10 && partCap.y == -20 && partCap.z == 10);
   assert(ItemCap_Set(&partCap, 1,
-                      (ItemStack){Item_FromName("Stick"), 5, 0, 0}));
+                      (ItemStack){Item_FromName("Stick"), 5, {0, 0}}));
   ItemStack slot = {0};
   assert(World_BlockStateGetSlot(&w, 10, -20, 10, 1, &slot));
   assert(slot.count == 5 && slot.id == Item_FromName("Stick"));
@@ -345,7 +345,7 @@ int main(void) {
   World_SetBlock(&w, -19, -21, 10, stone);
   World_SetBlock(&w, -20, -19, 10, stone);
   assert(World_BlockStateSetSlot(
-      &w, -20, -20, 10, 0, (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
+      &w, -20, -20, 10, 0, (ItemStack){Item_FromName("Stick"), 1, {0, 0}}));
   for (int i = 0; i < 24; i++)
     World_Tick(&w);
   ItemStack fslot = {0};
@@ -402,7 +402,7 @@ int main(void) {
   assert(!Multiblock_IsFormed(&w, -20, -20, 10));
   assert(!ResolvesTo(&w, -21, -21, 10, -20, -20, 10));
   assert(World_BlockStateSetSlot(
-      &w, -20, -20, 10, 0, (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
+      &w, -20, -20, 10, 0, (ItemStack){Item_FromName("Stick"), 1, {0, 0}}));
   for (int i = 0; i < 24; i++)
     World_Tick(&w);
   ItemStack fin = {0}, fout = {0};
@@ -443,9 +443,9 @@ int main(void) {
   }
   assert(reformed);
   assert(World_BlockStateSetSlot(&w, -20, -20, 10, 1,
-                                 (ItemStack){0, 0, 0, 0}));
+                                 (ItemStack){0, 0, {0, 0}}));
   assert(World_BlockStateSetSlot(&w, -20, -20, 10, 0,
-                                 (ItemStack){0, 0, 0, 0}));
+                                 (ItemStack){0, 0, {0, 0}}));
   bool detached = false;
   for (int i = 0; i < 600 && !detached; i++) {
     World_Update(&w, (Vector3){200, 0, 200});
@@ -459,8 +459,8 @@ int main(void) {
       World_FindDetachedStateLocked(&w, -20, -20, 10, &detachedId);
   assert(dstate != NULL && detachedId == fakeCtrl);
   assert(dstate->slotCount >= 2);
-  dstate->slots[0] = (ItemStack){Item_FromName("Stick"), 1, 0, 0};
-  dstate->slots[1] = (ItemStack){0, 0, 0, 0};
+  dstate->slots[0] = (ItemStack){Item_FromName("Stick"), 1, {0, 0}};
+  dstate->slots[1] = (ItemStack){0, 0, {0, 0}};
   WORLD_UNLOCK(&w);
   for (int i = 0; i < 100; i++)
     World_Tick(&w);
@@ -516,7 +516,7 @@ int main(void) {
   assert(tmpCap.slotCount == 1 && tmpCap.x == -19 && tmpCap.y == -20 &&
          tmpCap.z == 20);
   assert(!Block_Interact(&w, -20, -20, 20, game));
-  assert(ItemCap_Set(&tmpCap, 0, (ItemStack){Item_FromName("Stick"), 3, 0, 0}));
+  assert(ItemCap_Set(&tmpCap, 0, (ItemStack){Item_FromName("Stick"), 3, {0, 0}}));
   bool busProcessed = false;
   for (int i = 0; i < 120 && !busProcessed; i++) {
     World_Tick(&w);
@@ -567,9 +567,9 @@ int main(void) {
   ItemCapability megaIn = {0};
   assert(World_GetItemCapability(&w, 19, -20, 20, &megaIn));
   assert(ItemCap_Set(&megaIn, 0,
-                     (ItemStack){Item_FromName("Sand"), 1, 0, 0}));
+                     (ItemStack){Item_FromName("Sand"), 1, {0, 0}}));
   assert(ItemCap_Set(&megaIn, 1,
-                     (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
+                     (ItemStack){Item_FromName("Stick"), 1, {0, 0}}));
   bool megaSmelted = false;
   for (int i = 0; i < 800 && !megaSmelted; i++) {
     World_Tick(&w);
@@ -588,7 +588,7 @@ int main(void) {
   World_EnsureBlockRuntimeState(&w, 20, -20, 21, provHatch);
   ItemCapability provCap = {0};
   assert(World_GetItemCapability(&w, 20, -20, 21, &provCap));
-  assert(ItemCap_Set(&provCap, 0, (ItemStack){provCore, 1, 0, 0}));
+  assert(ItemCap_Set(&provCap, 0, (ItemStack){provCore, 1, {0, 0}}));
   for (int i = 0; i < 4; i++)
     World_Tick(&w);
   assert(Multiblock_IsFormed(&w, 20, -20, 20));
@@ -599,8 +599,8 @@ int main(void) {
   assert(prov3 != NULL);
   uint64_t expectGlass =
       1 + (uint64_t)prov3->outputMult / PROVIDENCE_MULT_SCALE;
-  assert(ItemCap_Set(&megaIn, 0, (ItemStack){Item_FromName("Sand"), 1, 0, 0}));
-  assert(ItemCap_Set(&megaIn, 1, (ItemStack){Item_FromName("Stick"), 1, 0, 0}));
+  assert(ItemCap_Set(&megaIn, 0, (ItemStack){Item_FromName("Sand"), 1, {0, 0}}));
+  assert(ItemCap_Set(&megaIn, 1, (ItemStack){Item_FromName("Stick"), 1, {0, 0}}));
   bool provSmelted = false;
   for (int i = 0; i < 800 && !provSmelted; i++) {
     World_Tick(&w);

@@ -45,7 +45,7 @@ static void InitGame(void) {
   td.machine.kind = MACHINE_KIND_PRIMITIVE;
   td.machine.recipeId = "nonconsumable_test";
   td.machine.tickFn = NonConsumableTick;
-  assert(MachineTiers_Register(&td) == 1);
+  assert(MachineTiers_Register(&td));
 
   Block_InitRegistry();
   Item_LoadManifest("assets/items.json");

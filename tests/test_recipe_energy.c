@@ -38,9 +38,9 @@ int main(void) {
   const Recipe *r0 = Recipes_Get(0);
   const Recipe *r1 = Recipes_Get(1);
   const Recipe *r2 = Recipes_Get(2);
-  assert(r0 && r0->energyType == RECIPE_ENERGY_NONE && r0->euPerTick == 0 && r0->minTier == 0);
-  assert(r1 && r1->energyType == RECIPE_ENERGY_EU && r1->euPerTick == 32 && r1->minTier == VOLT_MV);
-  assert(r2 && r2->energyType == RECIPE_ENERGY_EU && r2->euPerTick == 8 && r2->minTier == VOLT_LV);
+  assert(r0 && r0->energyType == RECIPE_ENERGY_NONE && r0->euPerTick == 0 && r0->voltageFloor == 0);
+  assert(r1 && r1->energyType == RECIPE_ENERGY_EU && r1->euPerTick == 32 && r1->voltageFloor == VOLT_MV);
+  assert(r2 && r2->energyType == RECIPE_ENERGY_EU && r2->euPerTick == 8 && r2->voltageFloor == VOLT_LV);
 
   writeFile(p,
     "{\"recipes\":["

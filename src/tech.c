@@ -64,10 +64,10 @@ static void ApplyBlockTiers(void) {
     if (item != ITEM_NONE) {
       Item *it = Item_Get(item);
       if (it != NULL) {
-        if (it->tier > need)
-          need = it->tier;
-        else if (it->tier < need)
-          it->tier = need;
+        if (it->scienceTier > need)
+          need = it->scienceTier;
+        else if (it->scienceTier < need)
+          it->scienceTier = need;
       }
     }
     bt->minTier = need;
@@ -75,7 +75,7 @@ static void ApplyBlockTiers(void) {
 }
 
 static uint8_t RecipeTier(Recipe *r) {
-  uint8_t need = r->techTier;
+  uint8_t need = r->scienceTier;
   const MachineDef *m = Machine_Find(r->machine);
   if (m != NULL && m->voltageTier > need)
     need = m->voltageTier;
@@ -86,8 +86,8 @@ void Tech_Init(void) {
   for (ItemId i = 1; i < Item_Count(); i++) {
     Item *it = Item_Get(i);
     int t = TierFromName(it->name);
-    if (t > (int)it->tier)
-      it->tier = (uint8_t)t;
+    if (t > (int)it->scienceTier)
+      it->scienceTier = (uint8_t)t;
   }
   ApplyBlockTiers();
   for (int pass = 0; pass < VOLT_COUNT; pass++) {
@@ -97,8 +97,8 @@ void Tech_Init(void) {
       if (r == NULL)
         continue;
       uint8_t need = RecipeTier(r);
-      if (need > r->techTier) {
-        r->techTier = need;
+      if (need > r->scienceTier) {
+        r->scienceTier = need;
         changed = true;
       }
       for (int o = 0; o < r->outputCount; o++) {
@@ -108,8 +108,8 @@ void Tech_Init(void) {
         if (r->outputChance != NULL && r->outputChance[o] < 100)
           continue;
         Item *out = Item_Get(ing->item);
-        if (out != NULL && out->tier < need) {
-          out->tier = need;
+        if (out != NULL && out->scienceTier < need) {
+          out->scienceTier = need;
           changed = true;
         }
       }

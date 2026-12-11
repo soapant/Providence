@@ -20,8 +20,29 @@ struct Json {
 
 typedef struct {
   const char *p;
+  const char *start;
   bool ok;
 } Parser;
+
+static JsonError lastError;
+
+static void SetError(Parser *ps, const char *message) {
+  ps->ok = false;
+  int line = 1, column = 1;
+  for (const char *q = ps->start; q < ps->p && *q; q++) {
+    if (*q == '\n') {
+      line++;
+      column = 1;
+    } else {
+      column++;
+    }
+  }
+  lastError.line = line;
+  lastError.column = column;
+  snprintf(lastError.message, sizeof(lastError.message), "%s", message);
+}
+
+const JsonError *Json_LastError(void) { return &lastError; }
 
 static Json *parseValue(Parser *ps);
 
@@ -56,7 +77,9 @@ static void SkipWs(Parser *ps) {
 static bool Expect(Parser *ps, char c) {
   SkipWs(ps);
   if (*ps->p != c) {
-    ps->ok = false;
+    char msg[64];
+    snprintf(msg, sizeof(msg), "expected '%c'", c);
+    SetError(ps, msg);
     return false;
   }
   ps->p++;
@@ -66,14 +89,14 @@ static bool Expect(Parser *ps, char c) {
 static char *parseStringRaw(Parser *ps) {
   SkipWs(ps);
   if (*ps->p != '"') {
-    ps->ok = false;
+    SetError(ps, "unexpected input");
     return NULL;
   }
   ps->p++;
   size_t cap = 16, len = 0;
   char *buf = malloc(cap);
   if (buf == NULL) {
-    ps->ok = false;
+    SetError(ps, "unexpected input");
     return NULL;
   }
   while (*ps->p && *ps->p != '"') {
@@ -120,7 +143,7 @@ static char *parseStringRaw(Parser *ps) {
       char *nb = realloc(buf, cap);
       if (nb == NULL) {
         free(buf);
-        ps->ok = false;
+        SetError(ps, "unexpected input");
         return NULL;
       }
       buf = nb;
@@ -129,7 +152,7 @@ static char *parseStringRaw(Parser *ps) {
   }
   if (*ps->p != '"') {
     free(buf);
-    ps->ok = false;
+    SetError(ps, "unexpected input");
     return NULL;
   }
   ps->p++;
@@ -172,7 +195,7 @@ static Json *parseNumber(Parser *ps) {
       ps->p++;
   }
   if (ps->p == start) {
-    ps->ok = false;
+    SetError(ps, "unexpected input");
     return NULL;
   }
   Json *j = Json_New(JSON_NUM);
@@ -218,7 +241,7 @@ static void ObjectPut(Json *obj, char *key, Json *value) {
 static Json *parseArray(Parser *ps) {
   Json *arr = Json_New(JSON_ARRAY);
   if (arr == NULL) {
-    ps->ok = false;
+    SetError(ps, "unexpected input");
     return NULL;
   }
   ps->p++;
@@ -244,7 +267,7 @@ static Json *parseArray(Parser *ps) {
       ps->p++;
       return arr;
     }
-    ps->ok = false;
+    SetError(ps, "unexpected input");
     Json_Free(arr);
     return NULL;
   }
@@ -255,7 +278,7 @@ static Json *parseArray(Parser *ps) {
 static Json *parseObject(Parser *ps) {
   Json *obj = Json_New(JSON_OBJECT);
   if (obj == NULL) {
-    ps->ok = false;
+    SetError(ps, "unexpected input");
     return NULL;
   }
   ps->p++;
@@ -293,7 +316,7 @@ static Json *parseObject(Parser *ps) {
       ps->p++;
       return obj;
     }
-    ps->ok = false;
+    SetError(ps, "unexpected input");
     Json_Free(obj);
     return NULL;
   }
@@ -307,7 +330,7 @@ static bool MatchLit(Parser *ps, const char *lit) {
     ps->p += n;
     return true;
   }
-  ps->ok = false;
+  SetError(ps, "unexpected input");
   return false;
 }
 
@@ -345,14 +368,15 @@ static Json *parseValue(Parser *ps) {
   }
   if (c == '-' || c == '+' || isdigit((unsigned char)c) || c == '.')
     return parseNumber(ps);
-  ps->ok = false;
+  SetError(ps, "unexpected input");
   return NULL;
 }
 
 Json *Json_Parse(const char *text) {
   if (text == NULL)
     return NULL;
-  Parser ps = {text, true};
+  memset(&lastError, 0, sizeof(lastError));
+  Parser ps = {text, text, true};
   Json *j = parseValue(&ps);
   SkipWs(&ps);
   if (!ps.ok) {
@@ -383,6 +407,8 @@ Json *Json_ParseFile(const char *path) {
   fclose(f);
   Json *j = Json_Parse(buf);
   free(buf);
+  if (j == NULL)
+    snprintf(lastError.file, sizeof(lastError.file), "%s", path);
   return j;
 }
 

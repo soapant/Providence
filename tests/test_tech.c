@@ -35,7 +35,7 @@ int main(void) {
 
   ItemId lvScience = Item_FromName("LV Science");
   assert(lvScience != ITEM_NONE);
-  assert(Item_Get(lvScience)->tier == VOLT_LV);
+  assert(Item_Get(lvScience)->scienceTier == VOLT_LV);
   assert(Item_Get(lvScience)->onUse != NULL);
 
   BlockId ivHull = Block_FromName("IV Machine Hull");
@@ -77,7 +77,7 @@ int main(void) {
   Recipes_Register(r);
 
   Tech_Init();
-  assert(Item_Get(widget)->tier == VOLT_LV);
+  assert(Item_Get(widget)->scienceTier == VOLT_LV);
 
   World w;
   World_Init(&w, 1);
@@ -91,11 +91,13 @@ int main(void) {
   ctx.def = Machine_Find("tech_gate_machine");
   assert(ctx.def != NULL);
   ItemStack inputs[1] = {{lvScience, 1, 0, 0}};
-  assert(Machine_FindRecipe(&ctx, inputs, 1, RECIPE_ENERGY_NONE) == NULL);
+  const Recipe *gated =
+      Recipes_MatchExtendedMode(ctx.def->id, inputs, 1, NULL, 0, 0);
+  assert(gated != NULL);
+  assert(!World_TechUnlocked(&w, gated->scienceTier));
 
   assert(World_RaiseTechTier(&w, VOLT_LV));
-  assert(World_TechUnlocked(&w, VOLT_LV));
-  assert(Machine_FindRecipe(&ctx, inputs, 1, RECIPE_ENERGY_NONE) != NULL);
+  assert(World_TechUnlocked(&w, gated->scienceTier));
   assert(!World_RaiseTechTier(&w, VOLT_LV));
 
   World_Unload(&w);

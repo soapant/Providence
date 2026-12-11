@@ -16,7 +16,7 @@ static bool ScienceUse(Item *item, ItemStack *stack, struct GameState *game,
     return false;
   if (button != ITEM_USE_RIGHT)
     return false;
-  if (!World_RaiseTechTier(&game->world, item->tier))
+  if (!World_RaiseTechTier(&game->world, item->scienceTier))
     return false;
   if (stack->count > 0)
     stack->count--;
@@ -51,7 +51,7 @@ void Science_Init(void) {
     def.icon = icon;
     def.maxStack = 64;
     def.type = ITEM_TYPE_MATERIAL;
-    def.tier = (uint8_t)t;
+    def.scienceTier = (uint8_t)t;
     def.tags = "science";
     def.onUse = ScienceUse;
     Item_Register(def);

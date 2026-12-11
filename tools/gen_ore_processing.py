@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import project_root
-from gen_ores_json import color_display, form_display
+from material_names import color_display, form_display
 from material_csv import get, load_rows, optional, parse_weighted
 from ore_recipes import energy, fluid_amount, run_generator, stage_tier, TIER_YIELD
 

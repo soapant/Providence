@@ -276,7 +276,7 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
         placed = true;
       }
     } else {
-      ItemStack out = {ing->item, amount, 0, 0};
+      ItemStack out = {ing->item, amount, {0, 0}};
       for (int i = 0; i < outN && !placed; i++) {
         if (ItemStack_CanMerge(&itemTmp[i], out.id, out.count)) {
           ItemStack_Merge(&itemTmp[i], out.id, out.count);
@@ -445,13 +445,13 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
       ctx->state->progress = 0;
     return false;
   }
-  if (!World_TechUnlocked(ctx->world, r->techTier)) {
+  if (!World_TechUnlocked(ctx->world, r->scienceTier)) {
     if (ctx->state->progress != 0)
       ctx->state->progress = 0;
     return false;
   }
   if (r->energyType == RECIPE_ENERGY_EU &&
-      r->minTier > (uint8_t)Machine_EffectiveTier(ctx)) {
+      r->voltageFloor > (uint8_t)Machine_EffectiveTier(ctx)) {
     if (ctx->state->progress != 0)
       ctx->state->progress = 0;
     return false;
@@ -496,8 +496,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
 
   if (r->energyType == RECIPE_ENERGY_EU) {
     int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
-                                           (VoltageTier)r->minTier);
-    uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->minTier, steps);
+                                           (VoltageTier)r->voltageFloor);
+    uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
     uint32_t fullTime =
         Machine_ProvidenceTime(ctx, VoltageTier_OcMinTicks(baseTime, steps));

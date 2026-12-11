@@ -389,6 +389,28 @@ int main(int argc, char **argv) {
   }
 
   if (do_test) {
+    const char *game_lib = "build/libgame.a";
+    Nob_File_Paths lib_objs = {0};
+    for (size_t i = 0; i < objs.count; i++) {
+      const char *o = objs.items[i];
+      if (strstr(o, "/main.c.o") != NULL || strstr(o, "\\main.c.o") != NULL)
+        continue;
+      nob_da_append(&lib_objs, o);
+    }
+    int lib_rebuild =
+        nob_needs_rebuild(game_lib, (const char **)lib_objs.items, lib_objs.count);
+    if (lib_rebuild < 0)
+      return 1;
+    if (lib_rebuild > 0) {
+      if (nob_file_exists(game_lib))
+        nob_delete_file(game_lib);
+      Nob_Cmd ar = {0};
+      nob_cmd_append(&ar, "ar", "rcs", game_lib);
+      for (size_t i = 0; i < lib_objs.count; i++)
+        nob_cmd_append(&ar, lib_objs.items[i]);
+      if (!nob_cmd_run(&ar))
+        return 1;
+    }
     Nob_File_Paths test_srcs = {0};
     if (!nob_mkdir_if_not_exists("build/tests"))
       return 1;
@@ -459,12 +481,8 @@ int main(int argc, char **argv) {
         if (strstr(src, subset_tests[st]) != NULL)
           link_game = false;
       if (link_game) {
-        for (size_t j = 0; j < objs.count; j++) {
-          const char *o = objs.items[j];
-          if (strstr(o, "/main.c.o") != NULL || strstr(o, "\\main.c.o") != NULL)
-            continue;
-          nob_cmd_append(&cmd, o);
-        }
+        nob_cmd_append(&cmd, "-Wl,--whole-archive", "build/libgame.a",
+                       "-Wl,--no-whole-archive");
       } else {
         nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "src/energy_tier.c",
                        "src/csv.c", "src/stb_ds_impl.c");

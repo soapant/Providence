@@ -147,14 +147,14 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
   return Machine_RegisterBlock(&m, &b, td->iconTex) != BLOCK_AIR ? 1 : 0;
 }
 
-int MachineTiers_Register(const MachineTierDef *def) {
+bool MachineTiers_Register(const MachineTierDef *def) {
   if (def == NULL || def->baseName == NULL || def->tiers == NULL)
-    return 0;
+    return false;
   const char *recipeId = def->machine.recipeId;
   if (recipeId != NULL && recipeId[0] != '\0' &&
       Machine_FindIndex(recipeId) < 0) {
     if (strlen(recipeId) >= RECIPE_MACHINE_NAME_MAX)
-      return 0;
+      return false;
     VoltageTier minTier = VOLT_COUNT;
     for (int i = 0; i < def->tierCount; i++)
       if (def->tiers[i] < minTier)
@@ -166,10 +166,11 @@ int MachineTiers_Register(const MachineTierDef *def) {
     logical.providenceSlot = MACHINE_PROVIDENCE_SLOT_NEVER;
     Machine_Register(logical);
   }
-  int registered = 0;
+  bool ok = false;
   for (int i = 0; i < def->tierCount; i++)
-    registered += MachineTierRegisterOne(def, def->tiers[i]);
-  return registered;
+    if (MachineTierRegisterOne(def, def->tiers[i]))
+      ok = true;
+  return ok;
 }
 
 static void SimpleMachineTick(MachineContext *ctx) {
@@ -179,14 +180,14 @@ static void SimpleMachineTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, time);
 }
 
-int Machine_RegisterSimple(const SimpleMachineDef *d) {
+bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   if (d == NULL || d->baseName == NULL)
-    return 0;
+    return false;
   static const char *done[128];
   static int doneCount = 0;
   for (int i = 0; i < doneCount; i++)
     if (strcmp(done[i], d->baseName) == 0)
-      return 0;
+      return false;
   if (doneCount < (int)(sizeof(done) / sizeof(done[0])))
     done[doneCount++] = d->baseName;
 

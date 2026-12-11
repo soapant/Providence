@@ -162,19 +162,6 @@ static inline uint8_t Machine_Providence(const MachineContext *ctx) {
   return grade;
 }
 
-static inline const Recipe *Machine_FindRecipe(const MachineContext *ctx, const ItemStack *inputs, int inputCount,
-                                               RecipeEnergyType energyType) {
-  if (!ctx || !ctx->def) return NULL;
-  const Recipe *r = Recipes_MatchSlots(ctx->def->id, inputs, inputCount);
-  if (!r) return NULL;
-  if (r->energyType != energyType) return NULL;
-  if (!World_TechUnlocked(ctx->world, r->techTier)) return NULL;
-  if (energyType == RECIPE_ENERGY_EU) {
-    if (r->minTier > (uint8_t)Machine_EffectiveTier(ctx)) return NULL;
-  }
-  return r;
-}
-
 static inline bool Machine_CanOutputRecipe(const Recipe *r, const ItemStack *output) {
   const Ingredient *res = Recipe_Output(r);
   ItemStack st;

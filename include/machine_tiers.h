@@ -15,7 +15,7 @@ typedef struct MachineTierDef {
   void *ud;
 } MachineTierDef;
 
-int MachineTiers_Register(const MachineTierDef *def);
+bool MachineTiers_Register(const MachineTierDef *def);
 
 typedef struct SimpleMachineDef {
   const char *baseName;
@@ -32,4 +32,4 @@ typedef struct SimpleMachineDef {
   uint32_t defaultTime;
 } SimpleMachineDef;
 
-int Machine_RegisterSimple(const SimpleMachineDef *def);
+bool Machine_RegisterSimple(const SimpleMachineDef *def);

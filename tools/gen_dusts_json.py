@@ -5,7 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import project_root, write_json
-from gen_ores_json import color_display
+from material_names import color_display
 from material_csv import get, load_rows
 
 

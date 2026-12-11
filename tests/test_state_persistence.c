@@ -91,7 +91,7 @@ int main(void) {
   BlockState *st = World_GetBlockState(&w, bx, by, bz);
   assert(st);
   BlockState_EnsureSlots(st, 1);
-  st->slots[0] = (ItemStack){Item_FromName("Stick"), 7, 0, 0};
+  st->slots[0] = (ItemStack){Item_FromName("Stick"), 7, {0, 0}};
   st->progress = 42;
 
   EnergyCapability ec = {0};

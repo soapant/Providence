@@ -200,9 +200,9 @@ static void CheckRecipeStage(const OreMaterial *mat, const Recipe *r,
   int expected = (int)mat->tier + offset;
   if (expected >= VOLT_COUNT)
     expected = VOLT_COUNT - 1;
-  if ((int)r->minTier != expected)
+  if ((int)r->voltageFloor != expected)
     Fail("%s %s: %s minTier %s, expected %s", mat->display, what, r->machine,
-         VoltageTier_Name((VoltageTier)r->minTier),
+         VoltageTier_Name((VoltageTier)r->voltageFloor),
          VoltageTier_Name((VoltageTier)expected));
 }
 
