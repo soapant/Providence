@@ -18,7 +18,7 @@ static void writeFile(const char *path, const char *text) {
 }
 
 int main(void) {
-  SetTraceLogLevel(LOG_WARNING);
+  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1,1,"t");
   VoltageTier_LoadData("core/voltage_data.csv");

@@ -19,7 +19,7 @@ static void wi32(FILE *f, int32_t v) { fwrite(&v, 4, 1, f); }
 static void wf(FILE *f, float v) { fwrite(&v, 4, 1, f); }
 
 int main(void) {
-  SetTraceLogLevel(LOG_WARNING);
+  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
 

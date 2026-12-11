@@ -397,7 +397,7 @@ static void CheckJsonNames(const char *path) {
 }
 
 int main(void) {
-  SetTraceLogLevel(LOG_WARNING);
+  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   GameState game = {0};
   Game_Init(&game);

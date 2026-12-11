@@ -11,7 +11,7 @@
 #include "capability.h"
 
 static void InitGame(void) {
-  SetTraceLogLevel(LOG_WARNING);
+  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
 

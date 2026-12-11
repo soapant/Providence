@@ -56,7 +56,7 @@ static void CountDrop(World *world, Vector3 pos, ItemId id, int count,
 }
 
 static void InitGame(void) {
-  SetTraceLogLevel(LOG_WARNING);
+  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
 

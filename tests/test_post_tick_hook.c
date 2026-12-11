@@ -15,7 +15,7 @@ static void Hook(World *w, uint64_t t, void *ud) {
 }
 
 int main(void) {
-  SetTraceLogLevel(LOG_WARNING);
+  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
 
