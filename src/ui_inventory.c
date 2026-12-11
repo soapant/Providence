@@ -605,12 +605,18 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     if (pageIndices[i] == currentGlobal) { page = i; break; }
 
   GuiLayout l = Gui_MakeLayout(w,h);
+  int headerH = 130;
+  float cx = (float)l.panelX + (float)l.panelW * 0.5f;
+  float machineY = (float)l.panelY - 88.0f;
+  float pageY = (float)l.panelY - 46.0f;
+  int drawPanelY = l.panelY - headerH;
+  int drawPanelH = l.panelH + headerH;
+  Rectangle mLeft = {cx - 170.0f, machineY, 32.0f, 32.0f};
+  Rectangle mRight = {cx + 138.0f, machineY, 32.0f, 32.0f};
+  Rectangle pLeft = {cx - 96.0f, pageY, 32.0f, 32.0f};
+  Rectangle pRight = {cx + 64.0f, pageY, 32.0f, 32.0f};
   {
-    float cx = (float)l.panelX + (float)l.panelW * 0.5f;
     Vector2 mouse = GetMousePosition();
-    float machineY = (float)l.panelY - 88.0f;
-    Rectangle mLeft = {cx - 170.0f, machineY, 32.0f, 32.0f};
-    Rectangle mRight = {cx + 138.0f, machineY, 32.0f, 32.0f};
     if (machineCount > 1 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       int newMachine = machineIndex;
       if (CheckCollisionPointRec(mouse, mLeft))
@@ -638,9 +644,6 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     page = 0;
     for (int i = 0; i < pageCount; i++)
       if (pageIndices[i] == indices[game->recipeView.index]) { page = i; break; }
-    float pageY = (float)l.panelY - 46.0f;
-    Rectangle pLeft = {cx - 96.0f, pageY, 32.0f, 32.0f};
-    Rectangle pRight = {cx + 64.0f, pageY, 32.0f, 32.0f};
     if (pageCount > 1 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       if (CheckCollisionPointRec(mouse, pLeft))
         page = (page - 1 + pageCount) % pageCount;
@@ -655,6 +658,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!r) { free(indices); return; }
 
   DrawRectangle(0,0,w,h,(Color){0,0,0,120});
+  Ui_DrawPanelTex(Ui_TexMainPanel(), (Rectangle){(float)l.panelX,(float)drawPanelY,(float)l.panelW,(float)drawPanelH}, WHITE);
   const MachineDef *m = Machine_Find(r->machine);
   GuiScreen preview={0};
   int genericCount = r->inputCount + r->outputCount;
@@ -704,27 +708,21 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   }
 
   {
-    float cx = (float)l.panelX + (float)l.panelW * 0.5f;
     Vector2 mouse = GetMousePosition();
-    float machineY = (float)l.panelY - 88.0f;
-    Rectangle mLeft = {cx - 170.0f, machineY, 32.0f, 32.0f};
-    Rectangle mRight = {cx + 138.0f, machineY, 32.0f, 32.0f};
     bool canMachine = machineCount > 1;
+    bool canPage = pageCount > 1;
     Color mlc = canMachine && CheckCollisionPointRec(mouse, mLeft) ? YELLOW : (canMachine ? WHITE : GRAY);
     Color mrc = canMachine && CheckCollisionPointRec(mouse, mRight) ? YELLOW : (canMachine ? WHITE : GRAY);
+    Color plc = canPage && CheckCollisionPointRec(mouse, pLeft) ? YELLOW : (canPage ? WHITE : GRAY);
+    Color prc = canPage && CheckCollisionPointRec(mouse, pRight) ? YELLOW : (canPage ? WHITE : GRAY);
+    DrawRectangleRec((Rectangle){mLeft.x - 4, machineY - 6, (mRight.x + mRight.width) - (mLeft.x - 4) + 4, 30}, (Color){39, 40, 59, 255});
+    DrawRectangleRec((Rectangle){pLeft.x - 4, pageY - 6, (pRight.x + pRight.width) - (pLeft.x - 4) + 4, 30}, (Color){39, 40, 59, 255});
     DrawTextEx(Ui_Font(), "<", (Vector2){mLeft.x + 6, mLeft.y - 8}, Ui_Scale(34), 0, mlc);
     DrawTextEx(Ui_Font(), ">", (Vector2){mRight.x + 4, mRight.y - 8}, Ui_Scale(34), 0, mrc);
     const MachineDef *mnDef = Machine_Find(r->machine);
     const char *mn = (mnDef && mnDef->name[0]) ? mnDef->name : ((m && m->name[0]) ? m->name : r->machine);
     Vector2 mts = MeasureTextEx(Ui_Font(), mn, Ui_Scale(30), 0);
     DrawTextEx(Ui_Font(), mn, (Vector2){cx - mts.x * 0.5f, machineY - 6.0f}, Ui_Scale(30), 0, WHITE);
-
-    float pageY = (float)l.panelY - 46.0f;
-    Rectangle pLeft = {cx - 96.0f, pageY, 32.0f, 32.0f};
-    Rectangle pRight = {cx + 64.0f, pageY, 32.0f, 32.0f};
-    bool canPage = pageCount > 1;
-    Color plc = canPage && CheckCollisionPointRec(mouse, pLeft) ? YELLOW : (canPage ? WHITE : GRAY);
-    Color prc = canPage && CheckCollisionPointRec(mouse, pRight) ? YELLOW : (canPage ? WHITE : GRAY);
     DrawTextEx(Ui_Font(), "<", (Vector2){pLeft.x + 4, pLeft.y - 8}, Ui_Scale(34), 0, plc);
     DrawTextEx(Ui_Font(), ">", (Vector2){pRight.x + 4, pRight.y - 8}, Ui_Scale(34), 0, prc);
     const char *pt = TextFormat("Page %d of %d", page + 1, pageCount);
