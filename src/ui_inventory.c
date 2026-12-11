@@ -450,22 +450,6 @@ static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
   return true;
 }
 
-static ItemId MachineDisplayItem(const char *machine) {
-  if (machine == NULL)
-    return ITEM_NONE;
-  ItemId direct = Item_FromName(machine);
-  if (direct != ITEM_NONE)
-    return direct;
-  for (ItemId i = 1; i < Item_Count(); i++) {
-    Item *it = Item_Get(i);
-    if (it == NULL || it->blockId == 0)
-      continue;
-    const MachineDef *m = Block_GetMachineDef(it->blockId);
-    if (m != NULL && m->recipeId != NULL && strcmp(m->recipeId, machine) == 0)
-      return i;
-  }
-  return ITEM_NONE;
-}
 
 static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
                                ItemStack *slots) {
@@ -586,9 +570,41 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   if (count <= 0) { free(indices); game->recipeView.open = false; return; }
+
+  const char *machines[count > 0 ? count : 1];
+  int machineCount = 0;
+  for (int i = 0; i < count; i++) {
+    const Recipe *rr = Recipes_Get(indices[i]);
+    if (rr == NULL) continue;
+    bool dup = false;
+    for (int k = 0; k < machineCount; k++)
+      if (strcmp(machines[k], rr->machine) == 0) { dup = true; break; }
+    if (!dup) machines[machineCount++] = rr->machine;
+  }
+  if (machineCount <= 0) { free(indices); game->recipeView.open = false; return; }
+
   if (game->recipeView.index < 0) game->recipeView.index = 0;
   if (game->recipeView.index >= count) game->recipeView.index = count - 1;
-  const Recipe *r = Recipes_Get(indices[game->recipeView.index]);
+  int currentGlobal = indices[game->recipeView.index];
+  const Recipe *cur = Recipes_Get(currentGlobal);
+  const char *curMachine = (cur != NULL) ? cur->machine : machines[0];
+  int machineIndex = 0;
+  for (int k = 0; k < machineCount; k++)
+    if (strcmp(machines[k], curMachine) == 0) { machineIndex = k; break; }
+
+  int pageIndices[count > 0 ? count : 1];
+  int pageCount = 0;
+  for (int i = 0; i < count; i++) {
+    const Recipe *rr = Recipes_Get(indices[i]);
+    if (rr != NULL && strcmp(rr->machine, machines[machineIndex]) == 0)
+      pageIndices[pageCount++] = indices[i];
+  }
+  if (pageCount <= 0) { free(indices); game->recipeView.open = false; return; }
+  int page = 0;
+  for (int i = 0; i < pageCount; i++)
+    if (pageIndices[i] == currentGlobal) { page = i; break; }
+
+  const Recipe *r = Recipes_Get(pageIndices[page]);
   if (!r) { free(indices); return; }
 
   DrawRectangle(0,0,w,h,(Color){0,0,0,120});
@@ -641,62 +657,55 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
   }
 
-  
-  int tabY = preview.panelY - 52;
   {
     float cx = (float)preview.panelX + (float)preview.panelW * 0.5f;
-    float ay = (float)preview.panelY - 46.0f;
-    Rectangle leftArrow = {cx - 96.0f, ay, 32.0f, 32.0f};
-    Rectangle rightArrow = {cx + 64.0f, ay, 32.0f, 32.0f};
     Vector2 mouse = GetMousePosition();
-    bool canNav = count > 1;
-    Color lc = canNav && CheckCollisionPointRec(mouse, leftArrow) ? YELLOW : (canNav ? WHITE : GRAY);
-    Color rc = canNav && CheckCollisionPointRec(mouse, rightArrow) ? YELLOW : (canNav ? WHITE : GRAY);
-    DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x + 4, leftArrow.y - 8}, Ui_Scale(34), 0, lc);
-    DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x + 4, rightArrow.y - 8}, Ui_Scale(34), 0, rc);
-    const char *pt = TextFormat("%d/%d", game->recipeView.index + 1, count);
-    Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(30), 0);
-    DrawTextEx(Ui_Font(), pt, (Vector2){cx - ts.x * 0.5f - 5.0f, ay - 5.0f}, Ui_Scale(30), 0, WHITE);
-    if (canNav && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-      if (CheckCollisionPointRec(mouse, leftArrow))
-        game->recipeView.index = (game->recipeView.index - 1 + count) % count;
-      else if (CheckCollisionPointRec(mouse, rightArrow))
-        game->recipeView.index = (game->recipeView.index + 1) % count;
-    }
-  }
-  if (!machineMode) {
-    int tabX = preview.panelX + 2;
-    int seenCap = count > 0 ? count : 1;
-    const char *seen[seenCap];
-    int seenCount = 0;
-    for (int i = 0; i < count; i++) {
-      const Recipe *rr = Recipes_Get(indices[i]);
-      if (rr == NULL)
-        continue;
-      bool dup = false;
-      for (int k = 0; k < seenCount; k++)
-        if (strcmp(seen[k], rr->machine) == 0) {
-          dup = true;
-          break;
+    float machineY = (float)preview.panelY - 88.0f;
+    Rectangle mLeft = {cx - 170.0f, machineY, 32.0f, 32.0f};
+    Rectangle mRight = {cx + 138.0f, machineY, 32.0f, 32.0f};
+    bool canMachine = machineCount > 1;
+    Color mlc = canMachine && CheckCollisionPointRec(mouse, mLeft) ? YELLOW : (canMachine ? WHITE : GRAY);
+    Color mrc = canMachine && CheckCollisionPointRec(mouse, mRight) ? YELLOW : (canMachine ? WHITE : GRAY);
+    DrawTextEx(Ui_Font(), "<", (Vector2){mLeft.x + 6, mLeft.y - 8}, Ui_Scale(34), 0, mlc);
+    DrawTextEx(Ui_Font(), ">", (Vector2){mRight.x + 4, mRight.y - 8}, Ui_Scale(34), 0, mrc);
+    const char *mn = (m && m->name[0]) ? m->name : r->machine;
+    Vector2 mts = MeasureTextEx(Ui_Font(), mn, Ui_Scale(30), 0);
+    DrawTextEx(Ui_Font(), mn, (Vector2){cx - mts.x * 0.5f, machineY - 6.0f}, Ui_Scale(30), 0, WHITE);
+    if (canMachine && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+      if (CheckCollisionPointRec(mouse, mLeft))
+        machineIndex = (machineIndex - 1 + machineCount) % machineCount;
+      else if (CheckCollisionPointRec(mouse, mRight))
+        machineIndex = (machineIndex + 1) % machineCount;
+      if (strcmp(machines[machineIndex], r->machine) != 0) {
+        for (int i = 0; i < count; i++) {
+          const Recipe *rr = Recipes_Get(indices[i]);
+          if (rr != NULL && strcmp(rr->machine, machines[machineIndex]) == 0) {
+            game->recipeView.index = i;
+            free(indices);
+            return;
+          }
         }
-      if (dup)
-        continue;
-      seen[seenCount++] = rr->machine;
-      const MachineDef *rm = Machine_Find(rr->machine);
-      const char *mn = (rm && rm->name[0]) ? rm->name : rr->machine;
-      ItemId mi = MachineDisplayItem(mn);
-      Rectangle mrect = {(float)tabX, (float)tabY - 2, 48, 48};
-      bool sel = strcmp(rr->machine, r->machine) == 0;
-      DrawRectangleRec(mrect, (Color){40, 40, 40, 220});
-      DrawRectangleLinesEx(mrect, 2, sel ? YELLOW : GRAY);
-      if (mi != ITEM_NONE) {
-        ItemStack mst = {mi, 1};
-        DrawStackIcon(&mst, mrect.x + 4, mrect.y + 4, 40);
       }
-      if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
-          CheckCollisionPointRec(GetMousePosition(), mrect))
-        game->recipeView.index = i;
-      tabX += 54;
+    }
+
+    float pageY = (float)preview.panelY - 46.0f;
+    Rectangle pLeft = {cx - 96.0f, pageY, 32.0f, 32.0f};
+    Rectangle pRight = {cx + 64.0f, pageY, 32.0f, 32.0f};
+    bool canPage = pageCount > 1;
+    Color plc = canPage && CheckCollisionPointRec(mouse, pLeft) ? YELLOW : (canPage ? WHITE : GRAY);
+    Color prc = canPage && CheckCollisionPointRec(mouse, pRight) ? YELLOW : (canPage ? WHITE : GRAY);
+    DrawTextEx(Ui_Font(), "<", (Vector2){pLeft.x + 4, pLeft.y - 8}, Ui_Scale(34), 0, plc);
+    DrawTextEx(Ui_Font(), ">", (Vector2){pRight.x + 4, pRight.y - 8}, Ui_Scale(34), 0, prc);
+    const char *pt = TextFormat("Page %d of %d", page + 1, pageCount);
+    Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(28), 0);
+    DrawTextEx(Ui_Font(), pt, (Vector2){cx - ts.x * 0.5f, pageY - 5.0f}, Ui_Scale(28), 0, WHITE);
+    if (canPage && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+      if (CheckCollisionPointRec(mouse, pLeft))
+        page = (page - 1 + pageCount) % pageCount;
+      else if (CheckCollisionPointRec(mouse, pRight))
+        page = (page + 1) % pageCount;
+      for (int i = 0; i < count; i++)
+        if (indices[i] == pageIndices[page]) { game->recipeView.index = i; break; }
     }
   }
 
@@ -748,16 +757,19 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       eu = UINT32_MAX;
     VoltageTier volts = steps > 0 ? machineTier : (VoltageTier)r->voltageFloor;
     const char *tierName = VoltageTier_Name(volts);
-    char line[192];
-    snprintf(line, sizeof(line), "Time: %u t   EU/t: %u   Voltage: %s", time,
-             (unsigned)eu, tierName != NULL ? tierName : "-");
+    const char *tierColor = VoltageTier_Color(volts);
+    if (tierName == NULL) tierName = "-";
+    if (tierColor == NULL) tierColor = "FFFFFF";
+    char line[256];
+    snprintf(line, sizeof(line), "Time: %u t   EU/t: %u   Voltage: ^%s%s^r",
+             time, (unsigned)eu, tierColor, tierName);
     float fontSize = Ui_Scale(20);
-    Vector2 size = MeasureTextEx(Ui_Font(), line, fontSize, 0);
-    DrawTextEx(Ui_Font(), line,
-               (Vector2){(float)preview.panelX +
-                             ((float)preview.panelW - size.x) * 0.5f,
-                         (float)preview.panelY + 8.0f},
-               fontSize, 0, WHITE);
+    float w = Ui_MeasureTextMarkup(line, fontSize);
+    Ui_DrawTextMarkup(line,
+                   (Vector2){(float)preview.panelX +
+                                 ((float)preview.panelW - w) * 0.5f,
+                             (float)preview.panelY + 8.0f},
+                   fontSize, WHITE);
   }
   free(indices);
 }
