@@ -161,7 +161,7 @@ bool MachineTiers_Register(const MachineTierDef *def) {
         minTier = def->tiers[i];
     MachineDef logical = def->machine;
     memcpy(logical.id, recipeId, strlen(recipeId) + 1);
-    memcpy(logical.name, recipeId, strlen(recipeId) + 1);
+    snprintf(logical.name, sizeof(logical.name), "%s", def->baseName);
     logical.voltageTier = minTier < VOLT_COUNT ? (uint8_t)minTier : 0;
     logical.providenceSlot = MACHINE_PROVIDENCE_SLOT_NEVER;
     Machine_Register(logical);

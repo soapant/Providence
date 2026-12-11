@@ -668,7 +668,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     Color mrc = canMachine && CheckCollisionPointRec(mouse, mRight) ? YELLOW : (canMachine ? WHITE : GRAY);
     DrawTextEx(Ui_Font(), "<", (Vector2){mLeft.x + 6, mLeft.y - 8}, Ui_Scale(34), 0, mlc);
     DrawTextEx(Ui_Font(), ">", (Vector2){mRight.x + 4, mRight.y - 8}, Ui_Scale(34), 0, mrc);
-    const char *mn = (m && m->name[0]) ? m->name : r->machine;
+    const MachineDef *mnDef = Machine_Find(r->machine);
+    const char *mn = (mnDef && mnDef->name[0]) ? mnDef->name : ((m && m->name[0]) ? m->name : r->machine);
     Vector2 mts = MeasureTextEx(Ui_Font(), mn, Ui_Scale(30), 0);
     DrawTextEx(Ui_Font(), mn, (Vector2){cx - mts.x * 0.5f, machineY - 6.0f}, Ui_Scale(30), 0, WHITE);
     if (canMachine && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
