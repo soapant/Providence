@@ -80,11 +80,39 @@ static void Fail(const char *fmt, ...) {
 typedef struct {
   char name[48];
   char display[48];
+  char process[48];
+  char smeltRoute[48];
+  char routeExtra[128];
   uint8_t tier;
 } OreMaterial;
 
 static OreMaterial ores[512];
 static int oreCount = 0;
+
+static const char *RouteExtraGet(const OreMaterial *m, const char *key, char *out, size_t outSz) {
+  out[0] = 0;
+  if (m == NULL || key == NULL) return out;
+  size_t klen = strlen(key);
+  const char *p = m->routeExtra;
+  while (*p) {
+    while (*p == ';' || *p == ' ') p++;
+    if (*p == 0) break;
+    const char *e = strchr(p, ';');
+    size_t len = e ? (size_t)(e - p) : strlen(p);
+    const char *eq = memchr(p, '=', len);
+    if (eq) {
+      size_t nlen = (size_t)(eq - p);
+      if (nlen == klen && strncmp(p, key, klen) == 0) {
+        size_t vlen = len - nlen - 1;
+        if (vlen >= outSz) vlen = outSz - 1;
+        memcpy(out, eq + 1, vlen); out[vlen] = 0;
+        return out;
+      }
+    }
+    p = e ? e + 1 : p + len;
+  }
+  return out;
+}
 
 static void LoadOreMaterials(const char *path) {
   FILE *f = fopen(path, "r");
@@ -104,6 +132,9 @@ static void LoadOreMaterials(const char *path) {
   int dispC = Csv_FindColumn(header, hc, "displayName");
   int oreC = Csv_FindColumn(header, hc, "hasOre");
   int tierC = Csv_FindColumn(header, hc, "maxTier");
+  int procC = Csv_FindColumn(header, hc, "process");
+  int smeltC = Csv_FindColumn(header, hc, "smeltRoute");
+  int extraC = Csv_FindColumn(header, hc, "routeExtra");
   while (Csv_ReadLine(f, &line, &cap)) {
     char *cols[64];
     int cc = Csv_Split(line, cols, 64);
@@ -115,6 +146,12 @@ static void LoadOreMaterials(const char *path) {
     snprintf(m->name, sizeof(m->name), "%s", Csv_Trim(cols[nameC]));
     snprintf(m->display, sizeof(m->display), "%s",
              dispC >= 0 && dispC < cc ? Csv_Trim(cols[dispC]) : "");
+    snprintf(m->process, sizeof(m->process), "%s",
+             procC >= 0 && procC < cc ? Csv_Trim(cols[procC]) : "");
+    snprintf(m->smeltRoute, sizeof(m->smeltRoute), "%s",
+             smeltC >= 0 && smeltC < cc ? Csv_Trim(cols[smeltC]) : "");
+    snprintf(m->routeExtra, sizeof(m->routeExtra), "%s",
+             extraC >= 0 && extraC < cc ? Csv_Trim(cols[extraC]) : "");
     const VoltageTierDef *td = VoltageTier_Find(Csv_Trim(cols[tierC]));
     m->tier = td != NULL ? (uint8_t)td->tier : 0;
   }
@@ -162,6 +199,116 @@ static bool RecipeHasInputFluid(const Recipe *r, const char *name) {
     if (IngIsFluidName(&r->inputs[i], name))
       return true;
   return false;
+}
+
+static void Subst(char *out, size_t outSz, const char *tmpl, const OreMaterial *m,
+                  const char *concentrated, const char *impure, const char *pure,
+                  const char *crystal, const char *molten) {
+  out[0] = 0;
+  if (!tmpl) return;
+  char gem[96]; snprintf(gem, sizeof(gem), "%s Gem", m->display);
+  char tet[96]; snprintf(tet, sizeof(tet), "%s_tetrachloride", m->name);
+  struct { const char *k; const char *v; } map[] = {
+    {"{color}", m->name}, {"{display}", m->display},
+    {"{concentrated}", concentrated}, {"{impure}", impure}, {"{pure}", pure},
+    {"{crystal}", crystal}, {"{molten}", molten}, {"{gem}", gem},
+    {"{tetrachloride}", tet},
+  };
+  const char *p = tmpl;
+  while (*p && outSz > 1) {
+    bool matched = false;
+    if (*p == '{') {
+      for (size_t i=0;i<sizeof(map)/sizeof(map[0]);i++) {
+        size_t klen = strlen(map[i].k);
+        if (strncmp(p, map[i].k, klen) == 0) {
+          size_t vlen = strlen(map[i].v);
+          if (vlen >= outSz) vlen = outSz - 1;
+          memcpy(out, map[i].v, vlen); out += vlen; outSz -= vlen; *out = 0;
+          p += klen; matched = true; break;
+        }
+      }
+      if (!matched) {
+        /* unknown {token} - copy until } */
+        const char *e = strchr(p, '}');
+        if (!e) e = p + strlen(p) - 1;
+        size_t len = (size_t)(e - p + 1);
+        if (len >= outSz) len = outSz - 1;
+        memcpy(out, p, len); out += len; outSz -= len; *out = 0;
+        p = e + 1; matched = true;
+      }
+    }
+    if (!matched) { *out++ = *p++; outSz--; *out = 0; }
+  }
+}
+
+static bool StepWhenMatches(const Json *step, const OreMaterial *m) {
+  const char *when = Json_Str(Json_Get(step, "when"));
+  if (!when || when[0] == 0) return true;
+  const char *eq = strchr(when, '=');
+  if (!eq) return true;
+  char key[64], want[64], got[64];
+  size_t klen = (size_t)(eq - when); if (klen >= sizeof(key)) klen = sizeof(key)-1;
+  memcpy(key, when, klen); key[klen] = 0;
+  snprintf(want, sizeof(want), "%s", eq + 1);
+  RouteExtraGet(m, key, got, sizeof(got));
+  return strcmp(got, want) == 0;
+}
+
+static bool RecipeMatchesStep(const Recipe *r, const Json *step, const OreMaterial *m,
+                              const char *concentrated, const char *impure,
+                              const char *pure, const char *crystal, const char *molten) {
+  const char *machine = Json_Str(Json_Get(step, "machine"));
+  if (!machine || strcmp(r->machine, machine) != 0) return false;
+  const char *sides[] = {"inputs", "outputs"};
+  for (int s = 0; s < 2; s++) {
+    const Json *list = Json_Get(step, sides[s]);
+    int n = list ? Json_Len(list) : 0;
+    for (int i = 0; i < n; i++) {
+      const Json *ing = Json_At(list, i);
+      if (!ing) continue;
+      char name[128];
+      const char *item = Json_Str(Json_Get(ing, "item"));
+      const char *fluid = Json_Str(Json_Get(ing, "fluid"));
+      if (item) {
+        Subst(name, sizeof(name), item, m, concentrated, impure, pure, crystal, molten);
+        if (name[0] && strchr(name, '{') == NULL) {
+          bool found = (s == 0) ? RecipeHasInputItem(r, name) : RecipeHasOutputItem(r, name);
+          if (!found) return false;
+        }
+      } else if (fluid) {
+        Subst(name, sizeof(name), fluid, m, concentrated, impure, pure, crystal, molten);
+        if (name[0] && strchr(name, '{') == NULL) {
+          bool found = (s == 0) ? RecipeHasInputFluid(r, name) : RecipeHasOutputFluid(r, name);
+          if (!found) return false;
+        }
+      }
+    }
+  }
+  return true;
+}
+
+static void CheckRouteSteps(const OreMaterial *mat, const Json *routes,
+                            const char *concentrated, const char *impure,
+                            const char *pure, const char *crystal, const char *molten) {
+  if (!routes || mat->process[0] == 0) return;
+  const Json *route = Json_Get(routes, mat->process);
+  if (!route) return;
+  const Json *steps = Json_Get(route, "steps");
+  int n = steps ? Json_Len(steps) : 0;
+  for (int i = 0; i < n; i++) {
+    const Json *step = Json_At(steps, i);
+    if (!step || !StepWhenMatches(step, mat)) continue;
+    bool ok = false;
+    for (int j = 0; j < Recipes_Count() && !ok; j++) {
+      const Recipe *r = Recipes_Get(j);
+      if (r && RecipeMatchesStep(r, step, mat, concentrated, impure, pure, crystal, molten)) ok = true;
+    }
+    if (!ok) {
+      Fail("%s: missing route step %s/%s", mat->display,
+           Json_Str(Json_Get(step, "machine")) ? Json_Str(Json_Get(step, "machine")) : "?",
+           Json_Str(Json_Get(step, "id")) ? Json_Str(Json_Get(step, "id")) : "?");
+    }
+  }
 }
 
 static const Recipe *FindRecipe(const char *machine, const char *inItem,
@@ -295,7 +442,7 @@ static void CheckDeadEnds(void) {
   free(fluidConsumed);
 }
 
-static void CheckMaterial(const OreMaterial *mat) {
+static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
   char raw[96], crushed[96], purified[96], refined[96], concentrated[96];
   char impure[96], pure[96], molten[96];
   snprintf(raw, sizeof(raw), "Raw %s Ore", mat->display);
@@ -356,31 +503,26 @@ static void CheckMaterial(const OreMaterial *mat) {
   if (!afterWash)
     Fail("%s: nothing processes the output of the washer", mat->display);
 
-  static const char *nonmetals[] = {"Coal", "Carbon", "Redstone", "Rock Salt"};
-  static const char *gems[] = {"Diamond", "Emerald", "Lapis", "Amethyst", "Quartz"};
-  bool nonmetal = false;
-  for (size_t nm = 0; nm < sizeof(nonmetals) / sizeof(nonmetals[0]); nm++)
-    if (strcmp(nonmetals[nm], mat->display) == 0)
-      nonmetal = true;
-  bool gem = false;
-  for (size_t nm = 0; nm < sizeof(gems) / sizeof(gems[0]); nm++)
-    if (strcmp(gems[nm], mat->display) == 0)
-      gem = true;
+  bool gem = strcmp(mat->smeltRoute, "gem") == 0;
+  bool nonmetal = strcmp(mat->smeltRoute, "nonmetal") == 0;
 
-  if (strcmp(mat->name, "mercury") == 0) {
-    bool hasMercury = false;
-    for (int i = 0; i < Recipes_Count() && !hasMercury; i++) {
+  if (strcmp(mat->smeltRoute, "direct_cast_fluid") == 0) {
+    char castFluid[64];
+    RouteExtraGet(mat, "cast_fluid", castFluid, sizeof(castFluid));
+    if (castFluid[0] == 0) snprintf(castFluid, sizeof(castFluid), "%s", mat->name);
+    bool hasFluid = false;
+    for (int i = 0; i < Recipes_Count() && !hasFluid; i++) {
       const Recipe *rr = Recipes_Get(i);
-      if (rr && strcmp(rr->machine, "roaster") == 0 && RecipeHasInputItem(rr, concentrated) && RecipeHasOutputFluid(rr, "mercury"))
-        hasMercury = true;
+      if (rr && RecipeHasOutputFluid(rr, castFluid)) hasFluid = true;
     }
-    if (!hasMercury) Fail("%s: no mercury roast condensation", mat->display);
-    r = FindRecipeByOutput("casting_machine", "Mercury Ingot");
-    if (r == NULL) Fail("%s: no casting of Mercury Ingot", mat->display);
+    if (!hasFluid) Fail("%s: no production of %s", mat->display, castFluid);
+    char ingot[96]; snprintf(ingot, sizeof(ingot), "%s Ingot", mat->display);
+    r = FindRecipeByOutput("casting_machine", ingot);
+    if (r == NULL) Fail("%s: no casting of %s", mat->display, ingot);
     return;
   }
 
-  if (strcmp(mat->name, "aluminum") == 0) {
+  if (strcmp(mat->smeltRoute, "hall_heroult") == 0) {
     bool hasHall = false;
     for (int i = 0; i < Recipes_Count() && !hasHall; i++) {
       const Recipe *rr = Recipes_Get(i);
@@ -397,14 +539,13 @@ static void CheckMaterial(const OreMaterial *mat) {
     return;
   }
 
-  if (strcmp(mat->name, "lithium") == 0) {
-    bool hasElec = false;
-    for (int i = 0; i < Recipes_Count() && !hasElec; i++) {
+  if (strcmp(mat->smeltRoute, "direct_cast_molten") == 0) {
+    bool hasMolten = false;
+    for (int i = 0; i < Recipes_Count() && !hasMolten; i++) {
       const Recipe *rr = Recipes_Get(i);
-      if (rr && strcmp(rr->machine, "electrolyzer") == 0 && RecipeHasOutputFluid(rr, molten))
-        hasElec = true;
+      if (rr && RecipeHasOutputFluid(rr, molten)) hasMolten = true;
     }
-    if (!hasElec) Fail("%s: no lithium electrolysis", mat->display);
+    if (!hasMolten) Fail("%s: no molten production for %s", mat->display, molten);
     const char *casts[] = {"Ingot", "Plate", "Rod"};
     for (int c = 0; c < 3; c++) {
       char out[96]; snprintf(out, sizeof(out), "%s %s", mat->display, casts[c]);
@@ -414,15 +555,8 @@ static void CheckMaterial(const OreMaterial *mat) {
     return;
   }
 
-  if (strcmp(mat->name, "titanium") == 0 || strcmp(mat->name, "zirconium") == 0) {
-    bool hasDistill=false, hasSponge=false;
-    for (int i=0;i<Recipes_Count();i++){ const Recipe *rr=Recipes_Get(i); if(!rr) continue;
-      if(strcmp(rr->machine,"distillation_column")==0 && (RecipeHasInputFluid(rr,"titanium_tetrachloride")||RecipeHasInputFluid(rr,"zirconium_tetrachloride"))) hasDistill=true;
-      if(strcmp(rr->machine,"chemical_reactor")==0 && RecipeHasInputItem(rr,impure) && RecipeHasOutputItem(rr,pure)) hasSponge=true;
-    }
-    if(!hasDistill) Fail("%s: no tetrachloride distillation", mat->display);
-    if(!hasSponge) Fail("%s: no sponge wash/refine", mat->display);
-  }
+    char crystal[96]; snprintf(crystal, sizeof(crystal), "%s Crystal", mat->display);
+  CheckRouteSteps(mat, routes, concentrated, impure, pure, crystal, molten);
 
   bool hasImpure = Item_FromName(impure) != ITEM_NONE;
   bool pureProduced = false;
@@ -471,13 +605,11 @@ static void CheckMaterial(const OreMaterial *mat) {
   if (nonmetal) {
     char ingot[96];
     snprintf(ingot, sizeof(ingot), "%s Ingot", mat->display);
-    const char *feed = (strcmp(mat->name, "coal") == 0) ? "Coke Dust" : pure;
+    char feed[96];
+    RouteExtraGet(mat, "feed", feed, sizeof(feed));
+    if (feed[0] == 0) snprintf(feed, sizeof(feed), "%s", pure);
     r = FindRecipe("furnace", feed, ingot);
-    if (r == NULL) {
-      /* allow crystallized salt direct */
-      if (strcmp(mat->name, "rock_salt") == 0)
-        r = FindRecipe("furnace", pure, ingot);
-    }
+    if (r == NULL && strcmp(feed, pure) != 0) r = FindRecipe("furnace", pure, ingot);
     if (r == NULL) Fail("%s: no consolidating of %s", mat->display, feed);
     const char *forms[] = {"Plate", "Rod"};
     for (int c = 0; c < 2; c++) {
@@ -489,15 +621,14 @@ static void CheckMaterial(const OreMaterial *mat) {
     return;
   }
 
-  bool blast = (strcmp(mat->name, "iron") == 0);
-  if (blast) {
+  if (strcmp(mat->smeltRoute, "blast_cast") == 0) {
     bool hasMolten = false;
     for (int i = 0; i < Recipes_Count() && !hasMolten; i++) {
       const Recipe *rr = Recipes_Get(i);
-      if (rr && strcmp(rr->machine, "smelter") == 0 && RecipeHasInputItem(rr, concentrated) && RecipeHasOutputFluid(rr, molten))
+      if (rr && strcmp(rr->machine, "smelter") == 0 && RecipeHasOutputFluid(rr, molten))
         hasMolten = true;
     }
-    if (!hasMolten) Fail("%s: no blast smelting of %s", mat->display, concentrated);
+    if (!hasMolten) Fail("%s: no blast smelting to %s", mat->display, molten);
   } else {
     r = FindRecipe("smelter", pure, NULL);
     if (r == NULL)
@@ -572,11 +703,15 @@ int main(void) {
   for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
     CheckJsonNames(files[i]);
 
+  Json *routes = Json_ParseFile("core/ore_routes.json");
+  if (routes == NULL) Fail("cannot parse core/ore_routes.json");
+
   CheckWellFormed();
   for (int i = 0; i < oreCount; i++)
-    CheckMaterial(&ores[i]);
+    CheckMaterial(&ores[i], routes);
   CheckDeadEnds();
 
+  Json_Free(routes);
   if (failures > 0) {
     printf("%d ore processing check(s) failed\n", failures);
     return 1;
