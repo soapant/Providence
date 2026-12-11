@@ -2147,6 +2147,342 @@
         "euPerTick": 32,
         "minTier": "MV"
       }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "brine",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 500
+        },
+        {
+          "fluid": "chlorine",
+          "amount": 250
+        },
+        {
+          "fluid": "hydrogen",
+          "amount": 250
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 500
+        },
+        {
+          "fluid": "carbon_dioxide",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "sodium_carbonate",
+          "amount": 500
+        },
+        {
+          "fluid": "water",
+          "amount": 250
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 16,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "fluorine",
+          "amount": 600
+        },
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 300
+        },
+        {
+          "item": "Pure Aluminum Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "cryolite",
+          "amount": 500
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "HV"
+      }
+    },
+    {
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "red_mud",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 250
+        },
+        {
+          "fluid": "tailings",
+          "amount": 500
+        },
+        {
+          "item": "Slag Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "evaporator",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "spent_brine",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "brine",
+          "amount": 500
+        },
+        {
+          "item": "Salt Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "barren_cyanide_solution",
+          "amount": 1000
+        },
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "cyanide_solution",
+          "amount": 1000
+        },
+        {
+          "fluid": "water",
+          "amount": 250
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "HV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 500
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "carbon_monoxide",
+          "amount": 500
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "carbon_dioxide",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "hydrogen_cyanide",
+          "amount": 500
+        },
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "cyanide_solution",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 16,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "spent_lye",
+          "amount": 1000
+        },
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        },
+        {
+          "fluid": "tailings",
+          "amount": 250
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 16,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "acid_tailings",
+          "amount": 1000
+        },
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        },
+        {
+          "fluid": "tailings",
+          "amount": 250
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 16,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "distillation_column",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "sodium_hydroxide_solution",
+          "amount": 750
+        },
+        {
+          "fluid": "water",
+          "amount": 250
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 16,
+        "minTier": "MV"
+      }
     }
   ]
 }

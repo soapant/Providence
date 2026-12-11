@@ -244,12 +244,12 @@
       ],
       "outputs": [
         {
-          "item": "Pure Lithium Dust",
-          "count": 2
+          "fluid": "lithium_chloride_solution",
+          "amount": 2000
         },
         {
           "fluid": "spent_brine",
-          "amount": 2000
+          "amount": 1000
         }
       ],
       "energy": {

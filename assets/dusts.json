@@ -655,6 +655,48 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Sodium Carbonate Dust",
+      "displayName": "Sodium Carbonate Dust",
+      "type": "material",
+      "maxStack": 64,
+      "texture": "assets/item/dust/sodium_carbonate_dust.png"
+    },
+    {
+      "name": "Calcium Hydroxide Dust",
+      "displayName": "Calcium Hydroxide Dust",
+      "type": "material",
+      "maxStack": 64,
+      "texture": "assets/item/dust/calcium_hydroxide_dust.png"
+    },
+    {
+      "name": "Sodium Hydroxide Dust",
+      "displayName": "Sodium Hydroxide Dust",
+      "type": "material",
+      "maxStack": 64,
+      "texture": "assets/item/dust/sodium_hydroxide_dust.png"
+    },
+    {
+      "name": "Cryolite Dust",
+      "displayName": "Cryolite Dust",
+      "type": "material",
+      "maxStack": 64,
+      "texture": "assets/item/dust/cryolite_dust.png"
+    },
+    {
+      "name": "Calcium Fluoride Dust",
+      "displayName": "Calcium Fluoride Dust",
+      "type": "material",
+      "maxStack": 64,
+      "texture": "assets/item/dust/calcium_fluoride_dust.png"
+    },
+    {
+      "name": "Aluminum Hydroxide Dust",
+      "displayName": "Aluminum Hydroxide Dust",
+      "type": "material",
+      "maxStack": 64,
+      "texture": "assets/item/dust/aluminum_hydroxide_dust.png"
     }
   ]
 }

@@ -14,6 +14,7 @@
 #define CHEM_TANK_IN_C 2
 #define CHEM_TANK_OUT_A 3
 #define CHEM_TANK_OUT_B 4
+#define CHEM_TANK_OUT_C 5
 #define CHEM_RECIPE_ID "chemical_reactor"
 #define CHEM_TANK_CAPACITY 4000u
 
@@ -34,13 +35,14 @@ static void ChemicalReactorInit(void) {
       .slotCount = 4,
       .inputSlots = 2,
       .outputSlots = 2,
-      .fluidTankCount = 5,
+      .fluidTankCount = 6,
       .fluidTanks = {
           [0] = {.capacity = CHEM_TANK_CAPACITY, .input = true},
           [1] = {.capacity = CHEM_TANK_CAPACITY, .input = true},
           [2] = {.capacity = CHEM_TANK_CAPACITY, .input = true},
           [3] = {.capacity = CHEM_TANK_CAPACITY, .output = true},
           [4] = {.capacity = CHEM_TANK_CAPACITY, .output = true},
+          [5] = {.capacity = CHEM_TANK_CAPACITY, .output = true},
       },
       .defaultTime = 40,
   };

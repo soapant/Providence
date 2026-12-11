@@ -5,15 +5,20 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define SMELT_IN_SLOT 0
-#define SMELT_OUT_SLOT 1
-#define SMELT_TANK_OUT 0
+#define SMELT_IN_A_SLOT 0
+#define SMELT_IN_B_SLOT 1
+#define SMELT_OUT_A_SLOT 2
+#define SMELT_OUT_B_SLOT 3
+#define SMELT_TANK_OUT_A 0
+#define SMELT_TANK_OUT_B 1
 #define SMELT_RECIPE_ID "smelter"
 #define SMELT_TANK_CAPACITY 4000u
 
-static MachineSlot slots[2] = {
-      [SMELT_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [SMELT_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+static MachineSlot slots[4] = {
+      [SMELT_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
+      [SMELT_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
+      [SMELT_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+      [SMELT_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void SmelterInit(void) {
@@ -23,12 +28,13 @@ static void SmelterInit(void) {
       .recipeId = SMELT_RECIPE_ID,
       .minTier = VOLT_UV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 1,
+      .slotCount = 4,
+      .inputSlots = 2,
+      .outputSlots = 2,
+      .fluidTankCount = 2,
       .fluidTanks = {
           [0] = {.capacity = SMELT_TANK_CAPACITY, .output = true},
+          [1] = {.capacity = SMELT_TANK_CAPACITY, .output = true},
       },
       .defaultTime = 20,
   };

@@ -215,7 +215,37 @@
       }
     },
     {
-      "id": "gen:chemical_reactor:copper:leach",
+      "id": "gen:roaster:copper:convert",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Copper Dust",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Copper Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 250
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "id": "gen:chemical_reactor:copper:acid_leach",
       "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
@@ -226,12 +256,20 @@
         {
           "fluid": "sulfuric_acid",
           "amount": 500
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 125
         }
       ],
       "outputs": [
         {
           "fluid": "copper_sulfate_solution",
           "amount": 500
+        },
+        {
+          "item": "Slag Dust",
+          "count": 1
         }
       ],
       "energy": {
@@ -258,6 +296,10 @@
         {
           "fluid": "sulfuric_acid",
           "amount": 250
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 125
         }
       ],
       "energy": {
@@ -416,6 +458,10 @@
         {
           "fluid": "sulfur_dioxide",
           "amount": 166
+        },
+        {
+          "fluid": "carbon_dioxide",
+          "amount": 166
         }
       ],
       "energy": {
@@ -425,16 +471,42 @@
       }
     },
     {
+      "id": "gen:roaster:lead:soften",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Lead Dust",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Lead Dust",
+          "count": 1
+        },
+        {
+          "item": "Slag Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
       "id": "gen:electrolyzer:lithium:electrowin",
       "machine": "electrolyzer",
       "shaped": false,
       "inputs": [
         {
-          "item": "Pure Lithium Dust",
-          "count": 1
-        },
-        {
-          "fluid": "brine",
+          "fluid": "lithium_chloride_solution",
           "amount": 2000
         }
       ],
@@ -500,12 +572,64 @@
       ],
       "outputs": [
         {
-          "item": "Pure Molybdenum Dust",
-          "count": 3
+          "item": "Impure Molybdenum Dust",
+          "count": 1
         },
         {
           "fluid": "spent_lye",
           "amount": 1500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:crystallizer:molybdenum:apt",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Molybdenum Dust",
+          "count": 1
+        },
+        {
+          "fluid": "ammonia",
+          "amount": 1500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Molybdenum Crystal",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 131072,
+        "minTier": "UV"
+      }
+    },
+    {
+      "id": "gen:roaster:molybdenum:calcine",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Molybdenum Crystal",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Molybdenum Dust",
+          "count": 3
+        },
+        {
+          "fluid": "ammonia",
+          "amount": 750
         }
       ],
       "energy": {
@@ -549,6 +673,88 @@
       }
     },
     {
+      "id": "gen:roaster:nickel:convert",
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Nickel Dust",
+          "count": 1
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 1500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Impure Nickel Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfur_dioxide",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:chemical_reactor:nickel:leach",
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Nickel Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 1500
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "nickel_sulfate_solution",
+          "amount": 1500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
+      "id": "gen:electrolyzer:nickel:electrowin",
+      "machine": "electrolyzer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "nickel_sulfate_solution",
+          "amount": 1500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Nickel Dust",
+          "count": 1
+        },
+        {
+          "fluid": "sulfuric_acid",
+          "amount": 750
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
       "id": "gen:chemical_reactor:osmium:leach",
       "machine": "chemical_reactor",
       "shaped": false,
@@ -583,13 +789,17 @@
       }
     },
     {
-      "id": "gen:chemical_reactor:osmium:precipitate",
+      "id": "gen:chemical_reactor:osmium:oxidize",
       "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
           "fluid": "pgm_chloride_solution",
           "amount": 3500
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 1750
         },
         {
           "fluid": "sodium_hydroxide_solution",
@@ -869,6 +1079,32 @@
       }
     },
     {
+      "id": "gen:distillation_column:titanium:purify_tetrachloride",
+      "machine": "distillation_column",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "titanium_tetrachloride",
+          "amount": 2000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "titanium_tetrachloride",
+          "amount": 1800
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 200
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
       "id": "gen:chemical_reactor:titanium:kroll",
       "machine": "chemical_reactor",
       "shaped": false,
@@ -884,11 +1120,41 @@
       ],
       "outputs": [
         {
-          "item": "Pure Titanium Dust",
+          "item": "Impure Titanium Dust",
           "count": 2
         },
         {
           "fluid": "magnesium_chloride",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:chemical_reactor:titanium:sponge_wash",
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Titanium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "hydrochloric_acid",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Titanium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "spent_lye",
           "amount": 1000
         }
       ],
@@ -1057,6 +1323,32 @@
       }
     },
     {
+      "id": "gen:distillation_column:zirconium:purify_tetrachloride",
+      "machine": "distillation_column",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "zirconium_tetrachloride",
+          "amount": 3000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "zirconium_tetrachloride",
+          "amount": 2700
+        },
+        {
+          "fluid": "acid_tailings",
+          "amount": 300
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 8192,
+        "minTier": "LuV"
+      }
+    },
+    {
       "id": "gen:chemical_reactor:zirconium:kroll",
       "machine": "chemical_reactor",
       "shaped": false,
@@ -1072,11 +1364,41 @@
       ],
       "outputs": [
         {
-          "item": "Pure Zirconium Dust",
+          "item": "Impure Zirconium Dust",
           "count": 3
         },
         {
           "fluid": "magnesium_chloride",
+          "amount": 1500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:chemical_reactor:zirconium:sponge_wash",
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Impure Zirconium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "hydrochloric_acid",
+          "amount": 1500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Pure Zirconium Dust",
+          "count": 1
+        },
+        {
+          "fluid": "spent_lye",
           "amount": 1500
         }
       ],
@@ -1177,6 +1499,28 @@
       }
     },
     {
+      "id": "gen:wiremill:diamond:gem",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Diamond Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Diamond Gem",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 512,
+        "minTier": "EV"
+      }
+    },
+    {
       "id": "gen:ore_washer:lapis:cut",
       "machine": "ore_washer",
       "shaped": false,
@@ -1204,6 +1548,28 @@
         "type": "eu",
         "euPerTick": 128,
         "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:wiremill:lapis:gem",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Lapis Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Lapis Gem",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {
@@ -1237,6 +1603,28 @@
       }
     },
     {
+      "id": "gen:wiremill:emerald:gem",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Emerald Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Emerald Gem",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
       "id": "gen:ore_washer:amethyst:cut",
       "machine": "ore_washer",
       "shaped": false,
@@ -1267,6 +1655,28 @@
       }
     },
     {
+      "id": "gen:wiremill:amethyst:gem",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Amethyst Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Amethyst Gem",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
       "id": "gen:ore_washer:quartz:cut",
       "machine": "ore_washer",
       "shaped": false,
@@ -1294,6 +1704,28 @@
         "type": "eu",
         "euPerTick": 128,
         "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:wiremill:quartz:gem",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pure Quartz Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quartz Gem",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
       }
     },
     {

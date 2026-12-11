@@ -40,6 +40,9 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
 
         process = get(row, "process")
 
+        if process == "gem_cut":
+            continue
+
         if color == "mercury":
             cast_tier = stage_tier(tier_name, CONFIG["casting"], tier_names, offsets)
             recipes.append({

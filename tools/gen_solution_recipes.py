@@ -96,8 +96,8 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "shaped": False,
                 "inputs": [{"fluid": solution, "amount": amount},
                            {"fluid": "sodium_carbonate", "amount": amount // 2}],
-                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
-                            {"fluid": "spent_brine", "amount": amount}],
+                "outputs": [{"fluid": "lithium_chloride_solution", "amount": amount},
+                            {"fluid": "spent_brine", "amount": amount // 2}],
                 "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
             })
             continue

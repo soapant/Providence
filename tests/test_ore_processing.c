@@ -157,6 +157,13 @@ static bool RecipeHasOutputFluid(const Recipe *r, const char *name) {
   return false;
 }
 
+static bool RecipeHasInputFluid(const Recipe *r, const char *name) {
+  for (int i = 0; i < r->inputCount; i++)
+    if (IngIsFluidName(&r->inputs[i], name))
+      return true;
+  return false;
+}
+
 static const Recipe *FindRecipe(const char *machine, const char *inItem,
                                 const char *outItem) {
   for (int i = 0; i < Recipes_Count(); i++) {
@@ -349,13 +356,16 @@ static void CheckMaterial(const OreMaterial *mat) {
   if (!afterWash)
     Fail("%s: nothing processes the output of the washer", mat->display);
 
-  static const char *nonmetals[] = {"Coal", "Carbon", "Diamond", "Emerald",
-                                    "Lapis", "Amethyst", "Quartz", "Redstone",
-                                    "Rock Salt"};
+  static const char *nonmetals[] = {"Coal", "Carbon", "Redstone", "Rock Salt"};
+  static const char *gems[] = {"Diamond", "Emerald", "Lapis", "Amethyst", "Quartz"};
   bool nonmetal = false;
   for (size_t nm = 0; nm < sizeof(nonmetals) / sizeof(nonmetals[0]); nm++)
     if (strcmp(nonmetals[nm], mat->display) == 0)
       nonmetal = true;
+  bool gem = false;
+  for (size_t nm = 0; nm < sizeof(gems) / sizeof(gems[0]); nm++)
+    if (strcmp(gems[nm], mat->display) == 0)
+      gem = true;
 
   if (strcmp(mat->name, "mercury") == 0) {
     bool hasMercury = false;
@@ -404,6 +414,16 @@ static void CheckMaterial(const OreMaterial *mat) {
     return;
   }
 
+  if (strcmp(mat->name, "titanium") == 0 || strcmp(mat->name, "zirconium") == 0) {
+    bool hasDistill=false, hasSponge=false;
+    for (int i=0;i<Recipes_Count();i++){ const Recipe *rr=Recipes_Get(i); if(!rr) continue;
+      if(strcmp(rr->machine,"distillation_column")==0 && (RecipeHasInputFluid(rr,"titanium_tetrachloride")||RecipeHasInputFluid(rr,"zirconium_tetrachloride"))) hasDistill=true;
+      if(strcmp(rr->machine,"chemical_reactor")==0 && RecipeHasInputItem(rr,impure) && RecipeHasOutputItem(rr,pure)) hasSponge=true;
+    }
+    if(!hasDistill) Fail("%s: no tetrachloride distillation", mat->display);
+    if(!hasSponge) Fail("%s: no sponge wash/refine", mat->display);
+  }
+
   bool hasImpure = Item_FromName(impure) != ITEM_NONE;
   bool pureProduced = false;
   for (int i = 0; i < Recipes_Count() && !pureProduced; i++) {
@@ -438,6 +458,14 @@ static void CheckMaterial(const OreMaterial *mat) {
     if (r) CheckRecipeStage(mat, r, "purification");
   } else if (!pureProduced) {
     /* may be produced directly as molten/liquid (iron blast, mercury roast) */
+  }
+
+  if (gem) {
+    char gemName[96];
+    snprintf(gemName, sizeof(gemName), "%s Gem", mat->display);
+    r = FindRecipeByOutput("wiremill", gemName);
+    if (r == NULL) Fail("%s: no gem cutting of %s", mat->display, pure);
+    return;
   }
 
   if (nonmetal) {

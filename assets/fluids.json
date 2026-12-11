@@ -1406,13 +1406,6 @@
       "tier": "HV"
     },
     {
-      "name": "carbon_monoxide_gas",
-      "displayName": "Carbon Monoxide",
-      "texture": "assets/fluid/carbon_monoxide_gas.png",
-      "tooltip": "CO",
-      "tier": "LV"
-    },
-    {
       "name": "sodium_hydroxide_solution",
       "displayName": "Sodium Hydroxide Solution",
       "texture": "assets/fluid/sodium_hydroxide_solution.png",

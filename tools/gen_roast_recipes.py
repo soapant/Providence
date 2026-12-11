@@ -137,13 +137,34 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                                       tier_names, tier_eus, offsets),
             })
             recipes.append({
+                "id": f"gen:distillation_column:{color}:purify_tetrachloride",
+                 "machine": "distillation_column",
+                "shaped": False,
+                "inputs": [{"fluid": f"{color}_tetrachloride", "amount": gas}],
+                "outputs": [{"fluid": f"{color}_tetrachloride", "amount": gas * 9 // 10},
+                            {"fluid": "acid_tailings", "amount": gas // 10}],
+                "energy": tier_energy(tier_name, "distillation_column",
+                                      tier_names, tier_eus, offsets),
+            })
+            recipes.append({
                 "id": f"gen:chemical_reactor:{color}:kroll",
                 "machine": "chemical_reactor",
                 "shaped": False,
                 "inputs": [{"fluid": f"{color}_tetrachloride", "amount": gas},
                            {"fluid": "molten_magnesium", "amount": gas // 2}],
-                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                "outputs": [{"item": f"{form_display('dust_impure', color)}", "count": ymult},
                             {"fluid": "magnesium_chloride", "amount": gas // 2}],
+                "energy": tier_energy(tier_name, "chemical_reactor",
+                                      tier_names, tier_eus, offsets),
+            })
+            recipes.append({
+                "id": f"gen:chemical_reactor:{color}:sponge_wash",
+                "machine": "chemical_reactor",
+                "shaped": False,
+                "inputs": [{"item": form_display("dust_impure", color), "count": 1},
+                           {"fluid": "hydrochloric_acid", "amount": gas // 2}],
+                "outputs": [{"item": form_display("dust_pure", color), "count": 1},
+                            {"fluid": "spent_lye", "amount": gas // 2}],
                 "energy": tier_energy(tier_name, "chemical_reactor",
                                       tier_names, tier_eus, offsets),
             })
@@ -254,12 +275,25 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                                       tier_eus, offsets),
             })
             recipes.append({
-                "id": f"gen:chemical_reactor:{color}:leach",
+                "id": f"gen:roaster:{color}:convert",
+                "machine": "roaster",
+                "shaped": False,
+                "inputs": [{"item": impure, "count": 1},
+                           {"fluid": "oxygen", "amount": gas}],
+                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                            {"fluid": "sulfur_dioxide", "amount": gas // 2}],
+                "energy": tier_energy(tier_name, "roaster", tier_names,
+                                      tier_eus, offsets),
+            })
+            recipes.append({
+                "id": f"gen:chemical_reactor:{color}:acid_leach",
                 "machine": "chemical_reactor",
                 "shaped": False,
                 "inputs": [{"item": impure, "count": 1},
-                           {"fluid": "sulfuric_acid", "amount": gas}],
-                "outputs": [{"fluid": "copper_sulfate_solution", "amount": gas}],
+                           {"fluid": "sulfuric_acid", "amount": gas},
+                           {"fluid": "oxygen", "amount": gas // 4}],
+                "outputs": [{"fluid": "copper_sulfate_solution", "amount": gas},
+                            {"item": "Slag Dust", "count": 1}],
                 "energy": tier_energy(tier_name, "chemical_reactor", tier_names,
                                       tier_eus, offsets),
             })
@@ -269,7 +303,8 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "shaped": False,
                 "inputs": [{"fluid": "copper_sulfate_solution", "amount": gas}],
                 "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
-                            {"fluid": "sulfuric_acid", "amount": gas // 2}],
+                            {"fluid": "sulfuric_acid", "amount": gas // 2},
+                            {"fluid": "oxygen", "amount": gas // 4}],
                 "energy": tier_energy(tier_name, "electrolyzer", tier_names,
                                       tier_eus, offsets),
             })
@@ -286,6 +321,37 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "energy": tier_energy(tier_name, "smelter", tier_names,
                                       tier_eus, offsets),
             })
+            recipes.append({
+                "id": f"gen:roaster:{color}:convert",
+                "machine": "roaster",
+                "shaped": False,
+                "inputs": [{"item": impure, "count": 1},
+                           {"fluid": "oxygen", "amount": gas}],
+                "outputs": [{"item": impure, "count": 1},
+                            {"fluid": "sulfur_dioxide", "amount": gas // 3}],
+                "energy": tier_energy(tier_name, "roaster", tier_names,
+                                      tier_eus, offsets),
+            })
+            recipes.append({
+                "id": f"gen:chemical_reactor:{color}:leach",
+                "machine": "chemical_reactor",
+                "shaped": False,
+                "inputs": [{"item": impure, "count": 1},
+                           {"fluid": "sulfuric_acid", "amount": gas}],
+                "outputs": [{"fluid": "nickel_sulfate_solution", "amount": gas}],
+                "energy": tier_energy(tier_name, "chemical_reactor", tier_names,
+                                      tier_eus, offsets),
+            })
+            recipes.append({
+                "id": f"gen:electrolyzer:{color}:electrowin",
+                "machine": "electrolyzer",
+                "shaped": False,
+                "inputs": [{"fluid": "nickel_sulfate_solution", "amount": gas}],
+                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                            {"fluid": "sulfuric_acid", "amount": gas // 2}],
+                "energy": tier_energy(tier_name, "electrolyzer", tier_names,
+                                      tier_eus, offsets),
+            })
         elif process == "lead_smelting":
             recipes.append({
                 "id": f"gen:smelter:{color}:bullion",
@@ -295,8 +361,20 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                            {"item": form_display("dust", "carbon"), "count": 1}],
                 "outputs": [{"item": impure, "count": ymult},
                             {"item": "Slag Dust", "count": 1},
-                            {"fluid": "sulfur_dioxide", "amount": gas // 3}],
+                            {"fluid": "sulfur_dioxide", "amount": gas // 3},
+                            {"fluid": "carbon_dioxide", "amount": gas // 3}],
                 "energy": tier_energy(tier_name, "smelter", tier_names,
+                                      tier_eus, offsets),
+            })
+            recipes.append({
+                "id": f"gen:roaster:{color}:soften",
+                "machine": "roaster",
+                "shaped": False,
+                "inputs": [{"item": impure, "count": 1},
+                           {"fluid": "oxygen", "amount": gas // 2}],
+                "outputs": [{"item": form_display("dust_pure", color), "count": 1},
+                            {"item": "Slag Dust", "count": 1}],
+                "energy": tier_energy(tier_name, "roaster", tier_names,
                                       tier_eus, offsets),
             })
         elif process == "moly_roast":
@@ -317,9 +395,29 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "shaped": False,
                 "inputs": [{"item": impure, "count": 1},
                            {"fluid": "ammonia", "amount": gas}],
-                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                "outputs": [{"item": form_display("dust_impure", color), "count": 1},
                             {"fluid": "spent_lye", "amount": gas // 2}],
                 "energy": tier_energy(tier_name, "chemical_reactor", tier_names,
+                                      tier_eus, offsets),
+            })
+            recipes.append({
+                "id": f"gen:crystallizer:{color}:apt",
+                "machine": "crystallizer",
+                "shaped": False,
+                "inputs": [{"item": form_display("dust_impure", color), "count": 1},
+                           {"fluid": "ammonia", "amount": gas // 2}],
+                "outputs": [{"item": form_display("crystal", color), "count": 1}],
+                "energy": tier_energy(tier_name, "crystallizer", tier_names,
+                                      tier_eus, offsets),
+            })
+            recipes.append({
+                "id": f"gen:roaster:{color}:calcine",
+                "machine": "roaster",
+                "shaped": False,
+                "inputs": [{"item": form_display("crystal", color), "count": 1}],
+                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                            {"fluid": "ammonia", "amount": gas // 4}],
+                "energy": tier_energy(tier_name, "roaster", tier_names,
                                       tier_eus, offsets),
             })
         elif process == "aluminum_bayer":
@@ -338,8 +436,7 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "id": f"gen:electrolyzer:{color}:electrowin",
                 "machine": "electrolyzer",
                 "shaped": False,
-                "inputs": [{"item": form_display("dust_pure", color), "count": 1},
-                           {"fluid": "brine", "amount": gas}],
+                "inputs": [{"fluid": "lithium_chloride_solution", "amount": gas}],
                 "outputs": [{"fluid": f"molten_{color}", "amount": 1000},
                             {"fluid": "chlorine", "amount": gas // 2}],
                 "energy": tier_energy(tier_name, "electrolyzer", tier_names,
@@ -404,20 +501,50 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "energy": tier_energy(tier_name, "chemical_reactor", tier_names,
                                       tier_eus, offsets),
             })
-            precipitant = "ammonium_chloride" if color in ("platinum", "iridium") else "sodium_hydroxide_solution"
-            waste = "acid_tailings" if precipitant == "ammonium_chloride" else "spent_lye"
-            recipes.append({
-                "id": f"gen:chemical_reactor:{color}:precipitate",
-                "machine": "chemical_reactor",
-                "shaped": False,
-                "inputs": [{"fluid": "pgm_chloride_solution", "amount": gas},
-                           {"fluid": precipitant, "amount": gas // 2}],
-                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
-                            {"fluid": waste, "amount": gas}],
-                "energy": tier_energy(tier_name, "chemical_reactor", tier_names,
-                                      tier_eus, offsets),
-            })
+            # selective recovery: Pt/Ir as ammonium-chloro complexes, Pd/Rh as hydroxide, Ru/Os as oxidized hydroxide precipitates
+            if color in ("platinum", "iridium"):
+                recipes.append({
+                    "id": f"gen:chemical_reactor:{color}:precipitate",
+                    "machine": "chemical_reactor",
+                    "shaped": False,
+                    "inputs": [{"fluid": "pgm_chloride_solution", "amount": gas},
+                               {"fluid": "ammonium_chloride", "amount": gas // 2}],
+                    "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                                {"fluid": "acid_tailings", "amount": gas}],
+                    "energy": tier_energy(tier_name, "chemical_reactor", tier_names,
+                                          tier_eus, offsets),
+                })
+            elif color in ("ruthenium", "osmium"):
+                recipes.append({
+                    "id": f"gen:chemical_reactor:{color}:oxidize",
+                    "machine": "chemical_reactor",
+                    "shaped": False,
+                    "inputs": [{"fluid": "pgm_chloride_solution", "amount": gas},
+                               {"fluid": "oxygen", "amount": gas // 2},
+                               {"fluid": "sodium_hydroxide_solution", "amount": gas // 2}],
+                    "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                                {"fluid": "spent_lye", "amount": gas}],
+                    "energy": tier_energy(tier_name, "chemical_reactor", tier_names,
+                                          tier_eus, offsets),
+                })
+            else:
+                recipes.append({
+                    "id": f"gen:chemical_reactor:{color}:precipitate",
+                    "machine": "chemical_reactor",
+                    "shaped": False,
+                    "inputs": [{"fluid": "pgm_chloride_solution", "amount": gas},
+                               {"fluid": "sodium_hydroxide_solution", "amount": gas // 2}],
+                    "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                                {"fluid": "spent_lye", "amount": gas}],
+                    "energy": tier_energy(tier_name, "chemical_reactor", tier_names,
+                                          tier_eus, offsets),
+                })
         elif process == "gem_cut":
+            gem_map = {
+                "diamond":"Diamond Gem","emerald":"Emerald Gem","amethyst":"Amethyst Gem",
+                "quartz":"Quartz Gem","lapis":"Lapis Gem","ruby":"Ruby Gem","sapphire":"Sapphire Gem",
+            }
+            gem = gem_map.get(color, f"{form_display('dust_pure', color)}")
             recipes.append({
                 "id": f"gen:ore_washer:{color}:cut",
                 "machine": "ore_washer",
@@ -427,6 +554,15 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
                             {"fluid": "tailings", "amount": gas}],
                 "energy": tier_energy(tier_name, "ore_washer", tier_names,
+                                      tier_eus, offsets),
+            })
+            recipes.append({
+                "id": f"gen:wiremill:{color}:gem",
+                "machine": "wiremill",
+                "shaped": False,
+                "inputs": [{"item": form_display("dust_pure", color), "count": 1}],
+                "outputs": [{"item": gem, "count": 1}],
+                "energy": tier_energy(tier_name, "wiremill", tier_names,
                                       tier_eus, offsets),
             })
         elif process == "graphite_purify":

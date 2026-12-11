@@ -8,6 +8,7 @@
 #define COKE_IN_SLOT 0
 #define COKE_OUT_SLOT 1
 #define COKE_GAS_TANK 0
+#define COKE_GAS_TANK_B 1
 #define COKE_RECIPE_ID "coke_oven"
 #define COKE_TANK_CAPACITY 4000u
 
@@ -26,9 +27,10 @@ static void CokeOvenInit(void) {
       .slotCount = 2,
       .inputSlots = 1,
       .outputSlots = 1,
-      .fluidTankCount = 1,
+      .fluidTankCount = 2,
       .fluidTanks = {
           [0] = {.capacity = COKE_TANK_CAPACITY, .output = true},
+          [1] = {.capacity = COKE_TANK_CAPACITY, .output = true},
       },
       .defaultTime = 200,
   };
