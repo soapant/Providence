@@ -6,7 +6,7 @@ import json
 import os
 
 from common import cache_is_fresh, project_root, write_cache, write_json
-from material_csv import get, load_rows, offset_tier, optional
+from material_csv import get, load_rows, offset_tier, optional, parse_weighted
 
 TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0,
               12.0, 16.0, 20.0, 24.0, 32.0]
@@ -61,8 +61,9 @@ def energy(tier_name, eus, mult=1, overclock=None):
 def signature(paths, config):
     h = hashlib.sha256()
     for path in paths:
-        with open(path, "rb") as f:
-            h.update(f.read())
+        if path and os.path.exists(path):
+            with open(path, "rb") as f:
+                h.update(f.read())
         h.update(b"\0")
     h.update(json.dumps(config, sort_keys=True).encode("utf-8"))
     return h.hexdigest()
@@ -74,13 +75,14 @@ def run_generator(config, out_path, cache_path, script_file, build):
     ap.add_argument("--csv", default=os.path.join(root, "core", "material_data.csv"))
     ap.add_argument("--voltage-csv", default=os.path.join(root, "core", "voltage_data.csv"))
     ap.add_argument("--stage-csv", default=os.path.join(root, "core", "stage_tiers.csv"))
+    ap.add_argument("--routes-json", default=os.path.join(root, "core", "ore_routes.json"))
     ap.add_argument("--out", default=out_path)
     ap.add_argument("--cache", default=cache_path)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
     sig = signature([args.csv, args.voltage_csv, args.stage_csv,
-                     os.path.abspath(script_file)], config)
+                     args.routes_json, os.path.abspath(script_file)], config)
     if not args.force and cache_is_fresh(args.cache, sig):
         print(f"skip {args.out}")
         return

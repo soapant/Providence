@@ -1,0 +1,1279 @@
+{
+  "roast": {
+    "steps": [
+      {
+        "id": "roast",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas2_3}"
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "reduce": {
+    "steps": [
+      {
+        "id": "reduce",
+        "machine": "reduction_furnace",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "item": "Carbon Dust",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "item": "Slag Dust",
+            "count": 1
+          },
+          {
+            "fluid": "carbon_dioxide",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "sinter": {
+    "steps": [
+      {
+        "id": "sinter",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "crystallize": {
+    "steps": [
+      {
+        "id": "calcine",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{crystal}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": 1
+          },
+          {
+            "fluid": "steam",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "purifier": false,
+    "solution": {
+      "mode": "crystallize_or_precipitate"
+    }
+  },
+  "dissolve": {
+    "steps": [],
+    "purifier": false,
+    "solution": {
+      "mode": "crystallize_dissolve"
+    }
+  },
+  "cyanide": {
+    "steps": [
+      {
+        "id": "cyanide",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "cyanide_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "tailings",
+            "amount": "{gas}"
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "chloride": {
+    "steps": [
+      {
+        "id": "chloride",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "hydrochloric_acid",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "chlorine",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "tailings",
+            "amount": "{gas}"
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "clean": {
+    "steps": [
+      {
+        "id": "clean",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "kroll": {
+    "steps": [
+      {
+        "id": "chlorinate",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "chlorine",
+            "amount": "{gas}"
+          },
+          {
+            "item": "Carbon Dust",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "{tetrachloride}",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "carbon_monoxide",
+            "amount": "{gas}"
+          }
+        ]
+      },
+      {
+        "id": "purify_tetrachloride",
+        "machine": "distillation_column",
+        "inputs": [
+          {
+            "fluid": "{tetrachloride}",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "{tetrachloride}",
+            "amount": "{gas_9_10}"
+          },
+          {
+            "fluid": "acid_tailings",
+            "amount": "{gas_1_10}"
+          }
+        ]
+      },
+      {
+        "id": "kroll",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "fluid": "{tetrachloride}",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "molten_magnesium",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "magnesium_chloride",
+            "amount": "{gas_half}"
+          }
+        ]
+      },
+      {
+        "id": "sponge_wash",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "hydrochloric_acid",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": 1
+          },
+          {
+            "fluid": "spent_lye",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "coke": {
+    "steps": [
+      {
+        "id": "coke",
+        "machine": "coke_oven",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "tar",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "coal_coke": {
+    "steps": [
+      {
+        "id": "coke",
+        "machine": "coke_oven",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "Coke Dust",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "tar",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "mercury_roast": {
+    "steps": [
+      {
+        "id": "roast",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "mercury",
+            "amount": 1000
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas2_3}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "blast": {
+    "steps": [
+      {
+        "id": "blast",
+        "machine": "smelter",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "item": "Carbon Dust",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "{molten}",
+            "amount": 1000
+          },
+          {
+            "item": "Slag Dust",
+            "count": 1
+          },
+          {
+            "fluid": "carbon_dioxide",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "zinc_leach": {
+    "steps": [
+      {
+        "id": "roast",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas2_3}"
+          }
+        ]
+      },
+      {
+        "id": "leach",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "sulfuric_acid",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "zinc_sulfate_solution",
+            "amount": "{gas}"
+          },
+          {
+            "item": "Slag Dust",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "electrowin",
+        "machine": "electrolyzer",
+        "inputs": [
+          {
+            "fluid": "zinc_sulfate_solution",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "sulfuric_acid",
+            "amount": "{gas_half}"
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "copper_smelting": {
+    "steps": [
+      {
+        "id": "matte",
+        "machine": "smelter",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "item": "Sand",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "item": "Slag Dust",
+            "count": 1
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas_half}"
+          }
+        ]
+      },
+      {
+        "id": "convert",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas_half}"
+          }
+        ]
+      },
+      {
+        "id": "acid_leach",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "sulfuric_acid",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas_quarter}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "copper_sulfate_solution",
+            "amount": "{gas}"
+          },
+          {
+            "item": "Slag Dust",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "electrowin",
+        "machine": "electrolyzer",
+        "inputs": [
+          {
+            "fluid": "copper_sulfate_solution",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "sulfuric_acid",
+            "amount": "{gas_half}"
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas_quarter}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "nickel_smelting": {
+    "steps": [
+      {
+        "id": "matte",
+        "machine": "smelter",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "item": "Sand",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "item": "Slag Dust",
+            "count": 1
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas_half}"
+          }
+        ]
+      },
+      {
+        "id": "convert",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas_third}"
+          }
+        ]
+      },
+      {
+        "id": "leach",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "sulfuric_acid",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "nickel_sulfate_solution",
+            "amount": "{gas}"
+          }
+        ]
+      },
+      {
+        "id": "electrowin",
+        "machine": "electrolyzer",
+        "inputs": [
+          {
+            "fluid": "nickel_sulfate_solution",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "sulfuric_acid",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "lead_smelting": {
+    "steps": [
+      {
+        "id": "bullion",
+        "machine": "smelter",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "item": "Carbon Dust",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "item": "Slag Dust",
+            "count": 1
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas_third}"
+          },
+          {
+            "fluid": "carbon_dioxide",
+            "amount": "{gas_third}"
+          }
+        ]
+      },
+      {
+        "id": "soften",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": 1
+          },
+          {
+            "item": "Slag Dust",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "purifier": true
+  },
+  "moly_roast": {
+    "steps": [
+      {
+        "id": "roast",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas2_3}"
+          }
+        ]
+      },
+      {
+        "id": "ammonia_leach",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "ammonia",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "spent_lye",
+            "amount": "{gas_half}"
+          }
+        ]
+      },
+      {
+        "id": "apt",
+        "machine": "crystallizer",
+        "inputs": [
+          {
+            "item": "{impure}",
+            "count": 1
+          },
+          {
+            "fluid": "ammonia",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{crystal}",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "calcine",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{crystal}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "ammonia",
+            "amount": "{gas_quarter}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "aluminum_bayer": {
+    "steps": [
+      {
+        "id": "calcine",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{crystal}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": 1
+          },
+          {
+            "fluid": "steam",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "solution": {
+      "id": "crystal",
+      "machine": "crystallizer",
+      "inputs": [
+        {
+          "fluid": "{solution}",
+          "amount": "{amount}"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "{crystal}",
+          "count": "{ymult}"
+        },
+        {
+          "fluid": "red_mud",
+          "amount": "{amount_half}"
+        }
+      ]
+    },
+    "purifier": false
+  },
+  "lithium_brine": {
+    "steps": [
+      {
+        "id": "electrowin",
+        "machine": "electrolyzer",
+        "inputs": [
+          {
+            "fluid": "lithium_chloride_solution",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "{molten}",
+            "amount": 1000
+          },
+          {
+            "fluid": "chlorine",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "solution": {
+      "id": "carbonate",
+      "machine": "chemical_reactor",
+      "inputs": [
+        {
+          "fluid": "{solution}",
+          "amount": "{amount}"
+        },
+        {
+          "fluid": "{precipitant}",
+          "amount": "{amount_half}"
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "lithium_chloride_solution",
+          "amount": "{amount}"
+        },
+        {
+          "fluid": "spent_brine",
+          "amount": "{amount_half}"
+        }
+      ]
+    },
+    "purifier": false
+  },
+  "gold_cyanide": {
+    "steps": [
+      {
+        "id": "leach",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "cyanide_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "pregnant_gold_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "tailings",
+            "amount": "{gas_half}"
+          }
+        ]
+      },
+      {
+        "id": "electrowin",
+        "machine": "electrolyzer",
+        "inputs": [
+          {
+            "fluid": "pregnant_gold_solution",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "barren_cyanide_solution",
+            "amount": "{gas}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "silver_cyanide": {
+    "steps": [
+      {
+        "id": "leach",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "cyanide_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "pregnant_silver_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "tailings",
+            "amount": "{gas_half}"
+          }
+        ]
+      },
+      {
+        "id": "electrowin",
+        "machine": "electrolyzer",
+        "inputs": [
+          {
+            "fluid": "pregnant_silver_solution",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "barren_cyanide_solution",
+            "amount": "{gas}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "pgm_separation": {
+    "steps": [
+      {
+        "id": "leach",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "hydrochloric_acid",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "chlorine",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "fluid": "pgm_chloride_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "tailings",
+            "amount": "{gas_half}"
+          }
+        ]
+      },
+      {
+        "id": "precipitate",
+        "machine": "chemical_reactor",
+        "when": "pgm_mode=ammonium",
+        "inputs": [
+          {
+            "fluid": "pgm_chloride_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "{precipitant}",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "acid_tailings",
+            "amount": "{gas}"
+          }
+        ]
+      },
+      {
+        "id": "oxidize",
+        "machine": "chemical_reactor",
+        "when": "pgm_mode=oxidize",
+        "inputs": [
+          {
+            "fluid": "pgm_chloride_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas_half}"
+          },
+          {
+            "fluid": "{precipitant}",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "spent_lye",
+            "amount": "{gas}"
+          }
+        ]
+      },
+      {
+        "id": "precipitate",
+        "machine": "chemical_reactor",
+        "when": "pgm_mode=hydroxide",
+        "inputs": [
+          {
+            "fluid": "pgm_chloride_solution",
+            "amount": "{gas}"
+          },
+          {
+            "fluid": "{precipitant}",
+            "amount": "{gas_half}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "spent_lye",
+            "amount": "{gas}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "gem_cut": {
+    "steps": [
+      {
+        "id": "cut",
+        "machine": "ore_washer",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "water",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "tailings",
+            "amount": "{gas}"
+          }
+        ]
+      },
+      {
+        "id": "gem",
+        "machine": "wiremill",
+        "inputs": [
+          {
+            "item": "{pure}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{gem}",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "graphite_purify": {
+    "steps": [
+      {
+        "id": "purify",
+        "machine": "chemical_reactor",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "{precipitant}",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "acid_tailings",
+            "amount": "{gas}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "redstone_roast": {
+    "steps": [
+      {
+        "id": "roast",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{concentrated}",
+            "count": 1
+          },
+          {
+            "fluid": "oxygen",
+            "amount": "{gas}"
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": "{ymult}"
+          },
+          {
+            "fluid": "sulfur_dioxide",
+            "amount": "{gas2_3}"
+          }
+        ]
+      }
+    ],
+    "purifier": false
+  },
+  "precipitate": {
+    "steps": [],
+    "purifier": true,
+    "solution": {
+      "mode": "crystallize_or_precipitate"
+    }
+  }
+}
