@@ -431,7 +431,11 @@ static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
     return true;
   }
   ItemId id = ITEM_NONE;
-  if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
+  if (sl->flags & GUI_SLOT_FLAG_HISTORY) {
+    ItemStack st = Gui_GetSlotStack(sl);
+    if (st.count > 0)
+      id = st.id;
+  } else if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
     if (slScreen != NULL && slScreen->itemList != NULL && sl->index >= 0 &&
         sl->index < slScreen->itemListCount)
       id = slScreen->itemList[sl->index].id;
@@ -510,7 +514,8 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
   }
 }
 
-static void RecipeViewMarkChances(const Recipe *r, GuiScreen *preview) {
+static void RecipeViewMarkChances(const Recipe *r, const MachineDef *m,
+                                  GuiScreen *preview) {
   static char chanceText[16][8];
   int textCount = 0;
   int oi = 0;
@@ -518,7 +523,10 @@ static void RecipeViewMarkChances(const Recipe *r, GuiScreen *preview) {
     GuiSlot *sl = &preview->slots[i];
     if ((sl->flags & GUI_SLOT_FLAG_OUTPUT) == 0)
       continue;
-    while (oi < r->outputCount && r->outputs[oi].amount == 0)
+    while (oi < r->outputCount &&
+           (r->outputs[oi].amount == 0 ||
+            (r->outputs[oi].kind == INGREDIENT_FLUID && m != NULL &&
+             m->fluidTankCount > 0)))
       oi++;
     if (oi >= r->outputCount)
       break;
@@ -693,7 +701,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   }
 
   RecipeViewFillTanks(r, m, &preview);
-  RecipeViewMarkChances(r, &preview);
+  RecipeViewMarkChances(r, m, &preview);
   if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0)
     preview.onDraw = Gui_DrawRecipeArrow;
   GuiScreen_Draw(&preview, NULL);
