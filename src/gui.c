@@ -889,24 +889,27 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       FluidStack fs = {0, 0};
       uint32_t cap = 0;
       GuiSlot_Fluid(s, &fs, &cap);
-      if (fs.amount > 0 && cap > 0) {
+      if (fs.amount > 0) {
         Fluid *fl = Fluid_Get(fs.id);
-        float fill = (float)fs.amount / (float)cap;
-        if (fill > 1.0f) fill = 1.0f;
-        int innerH = h - 8;
-        int fillH = (int)(innerH * fill);
-        if (fillH < 8)
-          fillH = 4;
-        if (fillH > innerH)
-          fillH = innerH;
-        if (fl && fl->hasTexture) {
-          Rectangle dst = {(float)x+4,(float)(y+4+innerH-fillH),(float)(w-8),(float)fillH};
+        Rectangle dst = {(float)x + 4, (float)y + 4, (float)(w - 8),
+                         (float)(h - 8)};
+        if (fl && fl->hasTexture)
           DrawFluidTexture(fl, dst);
-        } else {
-          DrawRectangle(x+4, y+4+innerH-fillH, w-8, fillH, (Color){60,120,200,220});
-        }
+        else
+          DrawRectangleRec(dst, (Color){60, 120, 200, 220});
+        char amt[24];
+        if (fs.amount % 1000 == 0)
+          snprintf(amt, sizeof(amt), "%ub", (unsigned)(fs.amount / 1000));
+        else
+          snprintf(amt, sizeof(amt), "%umb", (unsigned)fs.amount);
+        float fsiz = Ui_Scale(20);
+        Vector2 ts = MeasureTextEx(Ui_Font(), amt, fsiz, 0);
+        DrawTextEx(Ui_Font(), amt,
+                   (Vector2){(float)x + ((float)w - ts.x) * 0.5f,
+                             (float)(y + h - 2) - ts.y},
+                   fsiz, 0, WHITE);
       }
-      DrawRectangleLines(x+4, y+4, w-8, h-8, (Color){80,80,80,180});
+      DrawRectangleLines(x + 4, y + 4, w - 8, h - 8, (Color){80, 80, 80, 180});
     } else if (draw != NULL && draw->count > 0) {
       if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
         Fluid *fl = Fluid_Get(s->fluidEntry);
