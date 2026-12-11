@@ -1483,10 +1483,24 @@
       "tier": "EV"
     },
     {
+      "name": "aluminum_bronze_pregnant_leach_solution",
+      "displayName": "Aluminum Bronze Pregnant Leach Solution",
+      "texture": "assets/fluid/aluminum_bronze_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
+    },
+    {
       "name": "molten_americium",
       "displayName": "Molten Americium",
       "texture": "assets/fluid/molten_americium.png",
       "tooltip": "",
+      "tier": "UV"
+    },
+    {
+      "name": "americium_pregnant_leach_solution",
+      "displayName": "Americium Pregnant Leach Solution",
+      "texture": "assets/fluid/americium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UV"
     },
     {
@@ -1497,10 +1511,24 @@
       "tier": "EV"
     },
     {
+      "name": "annealed_copper_pregnant_leach_solution",
+      "displayName": "Annealed Copper Pregnant Leach Solution",
+      "texture": "assets/fluid/annealed_copper_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
+    },
+    {
       "name": "molten_antimony",
       "displayName": "Molten Antimony",
       "texture": "assets/fluid/molten_antimony.png",
       "tooltip": "",
+      "tier": "ULV"
+    },
+    {
+      "name": "antimony_pregnant_leach_solution",
+      "displayName": "Antimony Pregnant Leach Solution",
+      "texture": "assets/fluid/antimony_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ULV"
     },
     {
@@ -1511,6 +1539,13 @@
       "tier": "MAX"
     },
     {
+      "name": "astatine_pregnant_leach_solution",
+      "displayName": "Astatine Pregnant Leach Solution",
+      "texture": "assets/fluid/astatine_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MAX"
+    },
+    {
       "name": "molten_awakened_draconium",
       "displayName": "Molten Awakened Draconium",
       "texture": "assets/fluid/molten_awakened_draconium.png",
@@ -1518,10 +1553,24 @@
       "tier": "MAX"
     },
     {
+      "name": "awakened_draconium_pregnant_leach_solution",
+      "displayName": "Awakened Draconium Pregnant Leach Solution",
+      "texture": "assets/fluid/awakened_draconium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MAX"
+    },
+    {
       "name": "molten_barium",
       "displayName": "Molten Barium",
       "texture": "assets/fluid/molten_barium.png",
       "tooltip": "",
+      "tier": "ZPM"
+    },
+    {
+      "name": "barium_pregnant_leach_solution",
+      "displayName": "Barium Pregnant Leach Solution",
+      "texture": "assets/fluid/barium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ZPM"
     },
     {
@@ -1539,10 +1588,24 @@
       "tier": "EV"
     },
     {
+      "name": "beryllium_copper_pregnant_leach_solution",
+      "displayName": "Beryllium Copper Pregnant Leach Solution",
+      "texture": "assets/fluid/beryllium_copper_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
+    },
+    {
       "name": "molten_bismuth",
       "displayName": "Molten Bismuth",
       "texture": "assets/fluid/molten_bismuth.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "bismuth_pregnant_leach_solution",
+      "displayName": "Bismuth Pregnant Leach Solution",
+      "texture": "assets/fluid/bismuth_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     },
     {
@@ -1553,10 +1616,24 @@
       "tier": "UEV"
     },
     {
+      "name": "blaze_alloy_pregnant_leach_solution",
+      "displayName": "Blaze Alloy Pregnant Leach Solution",
+      "texture": "assets/fluid/blaze_alloy_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UEV"
+    },
+    {
       "name": "molten_bohrium",
       "displayName": "Molten Bohrium",
       "texture": "assets/fluid/molten_bohrium.png",
       "tooltip": "",
+      "tier": "UIV"
+    },
+    {
+      "name": "bohrium_pregnant_leach_solution",
+      "displayName": "Bohrium Pregnant Leach Solution",
+      "texture": "assets/fluid/bohrium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UIV"
     },
     {
@@ -1567,10 +1644,24 @@
       "tier": "HV"
     },
     {
+      "name": "boron_pregnant_leach_solution",
+      "displayName": "Boron Pregnant Leach Solution",
+      "texture": "assets/fluid/boron_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_brass",
       "displayName": "Molten Brass",
       "texture": "assets/fluid/molten_brass.png",
       "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "brass_pregnant_leach_solution",
+      "displayName": "Brass Pregnant Leach Solution",
+      "texture": "assets/fluid/brass_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "MV"
     },
     {
@@ -1581,10 +1672,24 @@
       "tier": "MV"
     },
     {
+      "name": "bronze_pregnant_leach_solution",
+      "displayName": "Bronze Pregnant Leach Solution",
+      "texture": "assets/fluid/bronze_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_calcium",
       "displayName": "Molten Calcium",
       "texture": "assets/fluid/molten_calcium.png",
       "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "calcium_pregnant_leach_solution",
+      "displayName": "Calcium Pregnant Leach Solution",
+      "texture": "assets/fluid/calcium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "MV"
     },
     {
@@ -1595,10 +1700,24 @@
       "tier": "HV"
     },
     {
+      "name": "carbon_pregnant_leach_solution",
+      "displayName": "Carbon Pregnant Leach Solution",
+      "texture": "assets/fluid/carbon_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_cast_iron",
       "displayName": "Molten Cast Iron",
       "texture": "assets/fluid/molten_cast_iron.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "cast_iron_pregnant_leach_solution",
+      "displayName": "Cast Iron Pregnant Leach Solution",
+      "texture": "assets/fluid/cast_iron_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     },
     {
@@ -1609,10 +1728,24 @@
       "tier": "ZPM"
     },
     {
+      "name": "cerium_pregnant_leach_solution",
+      "displayName": "Cerium Pregnant Leach Solution",
+      "texture": "assets/fluid/cerium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "ZPM"
+    },
+    {
       "name": "molten_cesium",
       "displayName": "Molten Cesium",
       "texture": "assets/fluid/molten_cesium.png",
       "tooltip": "",
+      "tier": "IV"
+    },
+    {
+      "name": "cesium_pregnant_leach_solution",
+      "displayName": "Cesium Pregnant Leach Solution",
+      "texture": "assets/fluid/cesium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "IV"
     },
     {
@@ -1623,10 +1756,24 @@
       "tier": "MV"
     },
     {
+      "name": "chromium_pregnant_leach_solution",
+      "displayName": "Chromium Pregnant Leach Solution",
+      "texture": "assets/fluid/chromium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_cobalt",
       "displayName": "Molten Cobalt",
       "texture": "assets/fluid/molten_cobalt.png",
       "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "cobalt_pregnant_leach_solution",
+      "displayName": "Cobalt Pregnant Leach Solution",
+      "texture": "assets/fluid/cobalt_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "HV"
     },
     {
@@ -1637,10 +1784,24 @@
       "tier": "HV"
     },
     {
+      "name": "constantan_pregnant_leach_solution",
+      "displayName": "Constantan Pregnant Leach Solution",
+      "texture": "assets/fluid/constantan_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_copernicium",
       "displayName": "Molten Copernicium",
       "texture": "assets/fluid/molten_copernicium.png",
       "tooltip": "",
+      "tier": "UXV"
+    },
+    {
+      "name": "copernicium_pregnant_leach_solution",
+      "displayName": "Copernicium Pregnant Leach Solution",
+      "texture": "assets/fluid/copernicium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UXV"
     },
     {
@@ -1651,10 +1812,24 @@
       "tier": "LV"
     },
     {
+      "name": "copper_pregnant_leach_solution",
+      "displayName": "Copper Pregnant Leach Solution",
+      "texture": "assets/fluid/copper_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LV"
+    },
+    {
       "name": "molten_cupronickel",
       "displayName": "Molten Cupronickel",
       "texture": "assets/fluid/molten_cupronickel.png",
       "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "cupronickel_pregnant_leach_solution",
+      "displayName": "Cupronickel Pregnant Leach Solution",
+      "texture": "assets/fluid/cupronickel_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "HV"
     },
     {
@@ -1665,10 +1840,24 @@
       "tier": "MV"
     },
     {
+      "name": "dark_steel_pregnant_leach_solution",
+      "displayName": "Dark Steel Pregnant Leach Solution",
+      "texture": "assets/fluid/dark_steel_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_darmstadtium",
       "displayName": "Molten Darmstadtium",
       "texture": "assets/fluid/molten_darmstadtium.png",
       "tooltip": "",
+      "tier": "UXV"
+    },
+    {
+      "name": "darmstadtium_pregnant_leach_solution",
+      "displayName": "Darmstadtium Pregnant Leach Solution",
+      "texture": "assets/fluid/darmstadtium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UXV"
     },
     {
@@ -1679,10 +1868,24 @@
       "tier": "UMV"
     },
     {
+      "name": "draconium_pregnant_leach_solution",
+      "displayName": "Draconium Pregnant Leach Solution",
+      "texture": "assets/fluid/draconium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UMV"
+    },
+    {
       "name": "molten_dubnium",
       "displayName": "Molten Dubnium",
       "texture": "assets/fluid/molten_dubnium.png",
       "tooltip": "",
+      "tier": "UEV"
+    },
+    {
+      "name": "dubnium_pregnant_leach_solution",
+      "displayName": "Dubnium Pregnant Leach Solution",
+      "texture": "assets/fluid/dubnium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UEV"
     },
     {
@@ -1693,10 +1896,24 @@
       "tier": "EV"
     },
     {
+      "name": "duralumin_pregnant_leach_solution",
+      "displayName": "Duralumin Pregnant Leach Solution",
+      "texture": "assets/fluid/duralumin_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
+    },
+    {
       "name": "molten_electrum",
       "displayName": "Molten Electrum",
       "texture": "assets/fluid/molten_electrum.png",
       "tooltip": "",
+      "tier": "IV"
+    },
+    {
+      "name": "electrum_pregnant_leach_solution",
+      "displayName": "Electrum Pregnant Leach Solution",
+      "texture": "assets/fluid/electrum_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "IV"
     },
     {
@@ -1707,10 +1924,24 @@
       "tier": "IV"
     },
     {
+      "name": "electrum_flux_pregnant_leach_solution",
+      "displayName": "Electrum Flux Pregnant Leach Solution",
+      "texture": "assets/fluid/electrum_flux_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "IV"
+    },
+    {
       "name": "molten_enderium",
       "displayName": "Molten Enderium",
       "texture": "assets/fluid/molten_enderium.png",
       "tooltip": "",
+      "tier": "UEV"
+    },
+    {
+      "name": "enderium_pregnant_leach_solution",
+      "displayName": "Enderium Pregnant Leach Solution",
+      "texture": "assets/fluid/enderium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UEV"
     },
     {
@@ -1721,10 +1952,24 @@
       "tier": "UHV"
     },
     {
+      "name": "gadolinium_pregnant_leach_solution",
+      "displayName": "Gadolinium Pregnant Leach Solution",
+      "texture": "assets/fluid/gadolinium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UHV"
+    },
+    {
       "name": "molten_galinstan",
       "displayName": "Molten Galinstan",
       "texture": "assets/fluid/molten_galinstan.png",
       "tooltip": "",
+      "tier": "ULV"
+    },
+    {
+      "name": "galinstan_pregnant_leach_solution",
+      "displayName": "Galinstan Pregnant Leach Solution",
+      "texture": "assets/fluid/galinstan_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ULV"
     },
     {
@@ -1735,10 +1980,24 @@
       "tier": "HV"
     },
     {
+      "name": "gallium_pregnant_leach_solution",
+      "displayName": "Gallium Pregnant Leach Solution",
+      "texture": "assets/fluid/gallium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_gold",
       "displayName": "Molten Gold",
       "texture": "assets/fluid/molten_gold.png",
       "tooltip": "",
+      "tier": "IV"
+    },
+    {
+      "name": "gold_pregnant_leach_solution",
+      "displayName": "Gold Pregnant Leach Solution",
+      "texture": "assets/fluid/gold_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "IV"
     },
     {
@@ -1749,10 +2008,24 @@
       "tier": "LuV"
     },
     {
+      "name": "hafnium_pregnant_leach_solution",
+      "displayName": "Hafnium Pregnant Leach Solution",
+      "texture": "assets/fluid/hafnium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LuV"
+    },
+    {
       "name": "molten_hassium",
       "displayName": "Molten Hassium",
       "texture": "assets/fluid/molten_hassium.png",
       "tooltip": "",
+      "tier": "UIV"
+    },
+    {
+      "name": "hassium_pregnant_leach_solution",
+      "displayName": "Hassium Pregnant Leach Solution",
+      "texture": "assets/fluid/hassium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UIV"
     },
     {
@@ -1763,10 +2036,24 @@
       "tier": "HV"
     },
     {
+      "name": "indium_pregnant_leach_solution",
+      "displayName": "Indium Pregnant Leach Solution",
+      "texture": "assets/fluid/indium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_invar",
       "displayName": "Molten Invar",
       "texture": "assets/fluid/molten_invar.png",
       "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "invar_pregnant_leach_solution",
+      "displayName": "Invar Pregnant Leach Solution",
+      "texture": "assets/fluid/invar_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "HV"
     },
     {
@@ -1777,10 +2064,24 @@
       "tier": "ZPM"
     },
     {
+      "name": "iridium_pregnant_leach_solution",
+      "displayName": "Iridium Pregnant Leach Solution",
+      "texture": "assets/fluid/iridium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "ZPM"
+    },
+    {
       "name": "molten_kanthal",
       "displayName": "Molten Kanthal",
       "texture": "assets/fluid/molten_kanthal.png",
       "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "kanthal_pregnant_leach_solution",
+      "displayName": "Kanthal Pregnant Leach Solution",
+      "texture": "assets/fluid/kanthal_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "HV"
     },
     {
@@ -1791,6 +2092,13 @@
       "tier": "ZPM"
     },
     {
+      "name": "lanthanum_pregnant_leach_solution",
+      "displayName": "Lanthanum Pregnant Leach Solution",
+      "texture": "assets/fluid/lanthanum_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "ZPM"
+    },
+    {
       "name": "molten_lawrencium",
       "displayName": "Molten Lawrencium",
       "texture": "assets/fluid/molten_lawrencium.png",
@@ -1798,10 +2106,24 @@
       "tier": "OpV"
     },
     {
+      "name": "lawrencium_pregnant_leach_solution",
+      "displayName": "Lawrencium Pregnant Leach Solution",
+      "texture": "assets/fluid/lawrencium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "OpV"
+    },
+    {
       "name": "molten_lead",
       "displayName": "Molten Lead",
       "texture": "assets/fluid/molten_lead.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "lead_pregnant_leach_solution",
+      "displayName": "Lead Pregnant Leach Solution",
+      "texture": "assets/fluid/lead_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     },
     {
@@ -1819,10 +2141,24 @@
       "tier": "OpV"
     },
     {
+      "name": "livermorium_pregnant_leach_solution",
+      "displayName": "Livermorium Pregnant Leach Solution",
+      "texture": "assets/fluid/livermorium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "OpV"
+    },
+    {
       "name": "molten_lumium",
       "displayName": "Molten Lumium",
       "texture": "assets/fluid/molten_lumium.png",
       "tooltip": "",
+      "tier": "UHV"
+    },
+    {
+      "name": "lumium_pregnant_leach_solution",
+      "displayName": "Lumium Pregnant Leach Solution",
+      "texture": "assets/fluid/lumium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UHV"
     },
     {
@@ -1833,10 +2169,24 @@
       "tier": "EV"
     },
     {
+      "name": "magnalium_pregnant_leach_solution",
+      "displayName": "Magnalium Pregnant Leach Solution",
+      "texture": "assets/fluid/magnalium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
+    },
+    {
       "name": "molten_magnesium",
       "displayName": "Molten Magnesium",
       "texture": "assets/fluid/molten_magnesium.png",
       "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "magnesium_pregnant_leach_solution",
+      "displayName": "Magnesium Pregnant Leach Solution",
+      "texture": "assets/fluid/magnesium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "MV"
     },
     {
@@ -1847,10 +2197,24 @@
       "tier": "MV"
     },
     {
+      "name": "manganese_bronze_pregnant_leach_solution",
+      "displayName": "Manganese Bronze Pregnant Leach Solution",
+      "texture": "assets/fluid/manganese_bronze_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_meitnerium",
       "displayName": "Molten Meitnerium",
       "texture": "assets/fluid/molten_meitnerium.png",
       "tooltip": "",
+      "tier": "UMV"
+    },
+    {
+      "name": "meitnerium_pregnant_leach_solution",
+      "displayName": "Meitnerium Pregnant Leach Solution",
+      "texture": "assets/fluid/meitnerium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UMV"
     },
     {
@@ -1861,10 +2225,24 @@
       "tier": "UXV"
     },
     {
+      "name": "mithril_pregnant_leach_solution",
+      "displayName": "Mithril Pregnant Leach Solution",
+      "texture": "assets/fluid/mithril_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UXV"
+    },
+    {
       "name": "molten_molybdenum",
       "displayName": "Molten Molybdenum",
       "texture": "assets/fluid/molten_molybdenum.png",
       "tooltip": "",
+      "tier": "LuV"
+    },
+    {
+      "name": "molybdenum_pregnant_leach_solution",
+      "displayName": "Molybdenum Pregnant Leach Solution",
+      "texture": "assets/fluid/molybdenum_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LuV"
     },
     {
@@ -1875,10 +2253,24 @@
       "tier": "OpV"
     },
     {
+      "name": "moscovium_pregnant_leach_solution",
+      "displayName": "Moscovium Pregnant Leach Solution",
+      "texture": "assets/fluid/moscovium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "OpV"
+    },
+    {
       "name": "molten_naquadah",
       "displayName": "Molten Naquadah",
       "texture": "assets/fluid/molten_naquadah.png",
       "tooltip": "",
+      "tier": "UIV"
+    },
+    {
+      "name": "naquadah_pregnant_leach_solution",
+      "displayName": "Naquadah Pregnant Leach Solution",
+      "texture": "assets/fluid/naquadah_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UIV"
     },
     {
@@ -1889,10 +2281,24 @@
       "tier": "ZPM"
     },
     {
+      "name": "neodymium_pregnant_leach_solution",
+      "displayName": "Neodymium Pregnant Leach Solution",
+      "texture": "assets/fluid/neodymium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "ZPM"
+    },
+    {
       "name": "molten_neptunium",
       "displayName": "Molten Neptunium",
       "texture": "assets/fluid/molten_neptunium.png",
       "tooltip": "",
+      "tier": "UV"
+    },
+    {
+      "name": "neptunium_pregnant_leach_solution",
+      "displayName": "Neptunium Pregnant Leach Solution",
+      "texture": "assets/fluid/neptunium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UV"
     },
     {
@@ -1903,6 +2309,13 @@
       "tier": "HV"
     },
     {
+      "name": "nichrome_pregnant_leach_solution",
+      "displayName": "Nichrome Pregnant Leach Solution",
+      "texture": "assets/fluid/nichrome_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_nickel",
       "displayName": "Molten Nickel",
       "texture": "assets/fluid/molten_nickel.png",
@@ -1910,10 +2323,24 @@
       "tier": "HV"
     },
     {
+      "name": "nickel_pregnant_leach_solution",
+      "displayName": "Nickel Pregnant Leach Solution",
+      "texture": "assets/fluid/nickel_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_nihonium",
       "displayName": "Molten Nihonium",
       "texture": "assets/fluid/molten_nihonium.png",
       "tooltip": "",
+      "tier": "OpV"
+    },
+    {
+      "name": "nihonium_pregnant_leach_solution",
+      "displayName": "Nihonium Pregnant Leach Solution",
+      "texture": "assets/fluid/nihonium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "OpV"
     },
     {
@@ -1931,10 +2358,24 @@
       "tier": "OpV"
     },
     {
+      "name": "nobelium_pregnant_leach_solution",
+      "displayName": "Nobelium Pregnant Leach Solution",
+      "texture": "assets/fluid/nobelium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "OpV"
+    },
+    {
       "name": "molten_nordic_gold",
       "displayName": "Molten Nordic Gold",
       "texture": "assets/fluid/molten_nordic_gold.png",
       "tooltip": "",
+      "tier": "IV"
+    },
+    {
+      "name": "nordic_gold_pregnant_leach_solution",
+      "displayName": "Nordic Gold Pregnant Leach Solution",
+      "texture": "assets/fluid/nordic_gold_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "IV"
     },
     {
@@ -1945,10 +2386,24 @@
       "tier": "ZPM"
     },
     {
+      "name": "osmium_pregnant_leach_solution",
+      "displayName": "Osmium Pregnant Leach Solution",
+      "texture": "assets/fluid/osmium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "ZPM"
+    },
+    {
       "name": "molten_palladium",
       "displayName": "Molten Palladium",
       "texture": "assets/fluid/molten_palladium.png",
       "tooltip": "",
+      "tier": "ZPM"
+    },
+    {
+      "name": "palladium_pregnant_leach_solution",
+      "displayName": "Palladium Pregnant Leach Solution",
+      "texture": "assets/fluid/palladium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ZPM"
     },
     {
@@ -1959,10 +2414,24 @@
       "tier": "LV"
     },
     {
+      "name": "pewter_pregnant_leach_solution",
+      "displayName": "Pewter Pregnant Leach Solution",
+      "texture": "assets/fluid/pewter_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LV"
+    },
+    {
       "name": "molten_phosphorus",
       "displayName": "Molten Phosphorus",
       "texture": "assets/fluid/molten_phosphorus.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "phosphorus_pregnant_leach_solution",
+      "displayName": "Phosphorus Pregnant Leach Solution",
+      "texture": "assets/fluid/phosphorus_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     },
     {
@@ -1973,10 +2442,24 @@
       "tier": "LV"
     },
     {
+      "name": "pig_iron_pregnant_leach_solution",
+      "displayName": "Pig Iron Pregnant Leach Solution",
+      "texture": "assets/fluid/pig_iron_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LV"
+    },
+    {
       "name": "molten_platinum",
       "displayName": "Molten Platinum",
       "texture": "assets/fluid/molten_platinum.png",
       "tooltip": "",
+      "tier": "ZPM"
+    },
+    {
+      "name": "platinum_pregnant_leach_solution",
+      "displayName": "Platinum Pregnant Leach Solution",
+      "texture": "assets/fluid/platinum_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ZPM"
     },
     {
@@ -1987,10 +2470,24 @@
       "tier": "UV"
     },
     {
+      "name": "plutonium_pregnant_leach_solution",
+      "displayName": "Plutonium Pregnant Leach Solution",
+      "texture": "assets/fluid/plutonium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UV"
+    },
+    {
       "name": "molten_potassium",
       "displayName": "Molten Potassium",
       "texture": "assets/fluid/molten_potassium.png",
       "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "potassium_pregnant_leach_solution",
+      "displayName": "Potassium Pregnant Leach Solution",
+      "texture": "assets/fluid/potassium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "MV"
     },
     {
@@ -2001,10 +2498,24 @@
       "tier": "MV"
     },
     {
+      "name": "red_hot_iron_pregnant_leach_solution",
+      "displayName": "Red Hot Iron Pregnant Leach Solution",
+      "texture": "assets/fluid/red_hot_iron_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_rhodium",
       "displayName": "Molten Rhodium",
       "texture": "assets/fluid/molten_rhodium.png",
       "tooltip": "",
+      "tier": "ZPM"
+    },
+    {
+      "name": "rhodium_pregnant_leach_solution",
+      "displayName": "Rhodium Pregnant Leach Solution",
+      "texture": "assets/fluid/rhodium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ZPM"
     },
     {
@@ -2015,10 +2526,24 @@
       "tier": "UXV"
     },
     {
+      "name": "roentgenium_pregnant_leach_solution",
+      "displayName": "Roentgenium Pregnant Leach Solution",
+      "texture": "assets/fluid/roentgenium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UXV"
+    },
+    {
       "name": "molten_rose_gold",
       "displayName": "Molten Rose Gold",
       "texture": "assets/fluid/molten_rose_gold.png",
       "tooltip": "",
+      "tier": "IV"
+    },
+    {
+      "name": "rose_gold_pregnant_leach_solution",
+      "displayName": "Rose Gold Pregnant Leach Solution",
+      "texture": "assets/fluid/rose_gold_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "IV"
     },
     {
@@ -2029,10 +2554,24 @@
       "tier": "IV"
     },
     {
+      "name": "rubidium_pregnant_leach_solution",
+      "displayName": "Rubidium Pregnant Leach Solution",
+      "texture": "assets/fluid/rubidium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "IV"
+    },
+    {
       "name": "molten_ruthenium",
       "displayName": "Molten Ruthenium",
       "texture": "assets/fluid/molten_ruthenium.png",
       "tooltip": "",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ruthenium_pregnant_leach_solution",
+      "displayName": "Ruthenium Pregnant Leach Solution",
+      "texture": "assets/fluid/ruthenium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ZPM"
     },
     {
@@ -2043,10 +2582,24 @@
       "tier": "UEV"
     },
     {
+      "name": "rutherfordium_pregnant_leach_solution",
+      "displayName": "Rutherfordium Pregnant Leach Solution",
+      "texture": "assets/fluid/rutherfordium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UEV"
+    },
+    {
       "name": "molten_samarium",
       "displayName": "Molten Samarium",
       "texture": "assets/fluid/molten_samarium.png",
       "tooltip": "",
+      "tier": "ZPM"
+    },
+    {
+      "name": "samarium_pregnant_leach_solution",
+      "displayName": "Samarium Pregnant Leach Solution",
+      "texture": "assets/fluid/samarium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ZPM"
     },
     {
@@ -2057,10 +2610,24 @@
       "tier": "UHV"
     },
     {
+      "name": "signalum_pregnant_leach_solution",
+      "displayName": "Signalum Pregnant Leach Solution",
+      "texture": "assets/fluid/signalum_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UHV"
+    },
+    {
       "name": "molten_silicon",
       "displayName": "Molten Silicon",
       "texture": "assets/fluid/molten_silicon.png",
       "tooltip": "",
+      "tier": "EV"
+    },
+    {
+      "name": "silicon_pregnant_leach_solution",
+      "displayName": "Silicon Pregnant Leach Solution",
+      "texture": "assets/fluid/silicon_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "EV"
     },
     {
@@ -2071,10 +2638,24 @@
       "tier": "EV"
     },
     {
+      "name": "silicon_bronze_pregnant_leach_solution",
+      "displayName": "Silicon Bronze Pregnant Leach Solution",
+      "texture": "assets/fluid/silicon_bronze_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
+    },
+    {
       "name": "molten_silver",
       "displayName": "Molten Silver",
       "texture": "assets/fluid/molten_silver.png",
       "tooltip": "",
+      "tier": "IV"
+    },
+    {
+      "name": "silver_pregnant_leach_solution",
+      "displayName": "Silver Pregnant Leach Solution",
+      "texture": "assets/fluid/silver_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "IV"
     },
     {
@@ -2085,10 +2666,24 @@
       "tier": "MV"
     },
     {
+      "name": "sodium_pregnant_leach_solution",
+      "displayName": "Sodium Pregnant Leach Solution",
+      "texture": "assets/fluid/sodium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_solder",
       "displayName": "Molten Solder",
       "texture": "assets/fluid/molten_solder.png",
       "tooltip": "",
+      "tier": "ULV"
+    },
+    {
+      "name": "solder_pregnant_leach_solution",
+      "displayName": "Solder Pregnant Leach Solution",
+      "texture": "assets/fluid/solder_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ULV"
     },
     {
@@ -2099,10 +2694,24 @@
       "tier": "HV"
     },
     {
+      "name": "stainless_steel_pregnant_leach_solution",
+      "displayName": "Stainless Steel Pregnant Leach Solution",
+      "texture": "assets/fluid/stainless_steel_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_steel",
       "displayName": "Molten Steel",
       "texture": "assets/fluid/molten_steel.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "steel_pregnant_leach_solution",
+      "displayName": "Steel Pregnant Leach Solution",
+      "texture": "assets/fluid/steel_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     },
     {
@@ -2113,6 +2722,13 @@
       "tier": "IV"
     },
     {
+      "name": "strontium_pregnant_leach_solution",
+      "displayName": "Strontium Pregnant Leach Solution",
+      "texture": "assets/fluid/strontium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "IV"
+    },
+    {
       "name": "molten_sulfur",
       "displayName": "Molten Sulfur",
       "texture": "assets/fluid/molten_sulfur.png",
@@ -2120,10 +2736,24 @@
       "tier": "LV"
     },
     {
+      "name": "sulfur_pregnant_leach_solution",
+      "displayName": "Sulfur Pregnant Leach Solution",
+      "texture": "assets/fluid/sulfur_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LV"
+    },
+    {
       "name": "molten_superheated_steel",
       "displayName": "Molten Superheated Steel",
       "texture": "assets/fluid/molten_superheated_steel.png",
       "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "superheated_steel_pregnant_leach_solution",
+      "displayName": "Superheated Steel Pregnant Leach Solution",
+      "texture": "assets/fluid/superheated_steel_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "MV"
     },
     {
@@ -2141,6 +2771,13 @@
       "tier": "HV"
     },
     {
+      "name": "tellurium_pregnant_leach_solution",
+      "displayName": "Tellurium Pregnant Leach Solution",
+      "texture": "assets/fluid/tellurium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_tennessine",
       "displayName": "Molten Tennessine",
       "texture": "assets/fluid/molten_tennessine.png",
@@ -2148,10 +2785,24 @@
       "tier": "OpV"
     },
     {
+      "name": "tennessine_pregnant_leach_solution",
+      "displayName": "Tennessine Pregnant Leach Solution",
+      "texture": "assets/fluid/tennessine_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "OpV"
+    },
+    {
       "name": "molten_thallium",
       "displayName": "Molten Thallium",
       "texture": "assets/fluid/molten_thallium.png",
       "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "thallium_pregnant_leach_solution",
+      "displayName": "Thallium Pregnant Leach Solution",
+      "texture": "assets/fluid/thallium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "HV"
     },
     {
@@ -2169,10 +2820,24 @@
       "tier": "MV"
     },
     {
+      "name": "tin_pregnant_leach_solution",
+      "displayName": "Tin Pregnant Leach Solution",
+      "texture": "assets/fluid/tin_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_titanium",
       "displayName": "Molten Titanium",
       "texture": "assets/fluid/molten_titanium.png",
       "tooltip": "",
+      "tier": "EV"
+    },
+    {
+      "name": "titanium_pregnant_leach_solution",
+      "displayName": "Titanium Pregnant Leach Solution",
+      "texture": "assets/fluid/titanium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "EV"
     },
     {
@@ -2183,6 +2848,13 @@
       "tier": "IV"
     },
     {
+      "name": "titanium_nitride_pregnant_leach_solution",
+      "displayName": "Titanium Nitride Pregnant Leach Solution",
+      "texture": "assets/fluid/titanium_nitride_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "IV"
+    },
+    {
       "name": "molten_tungsten",
       "displayName": "Molten Tungsten",
       "texture": "assets/fluid/molten_tungsten.png",
@@ -2190,10 +2862,24 @@
       "tier": "ZPM"
     },
     {
+      "name": "tungsten_pregnant_leach_solution",
+      "displayName": "Tungsten Pregnant Leach Solution",
+      "texture": "assets/fluid/tungsten_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "ZPM"
+    },
+    {
       "name": "molten_tungsten_carbide",
       "displayName": "Molten Tungsten Carbide",
       "texture": "assets/fluid/molten_tungsten_carbide.png",
       "tooltip": "",
+      "tier": "LuV"
+    },
+    {
+      "name": "tungsten_carbide_pregnant_leach_solution",
+      "displayName": "Tungsten Carbide Pregnant Leach Solution",
+      "texture": "assets/fluid/tungsten_carbide_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LuV"
     },
     {
@@ -2218,10 +2904,24 @@
       "tier": "MAX"
     },
     {
+      "name": "vibranium_pregnant_leach_solution",
+      "displayName": "Vibranium Pregnant Leach Solution",
+      "texture": "assets/fluid/vibranium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MAX"
+    },
+    {
       "name": "molten_white_gold",
       "displayName": "Molten White Gold",
       "texture": "assets/fluid/molten_white_gold.png",
       "tooltip": "",
+      "tier": "IV"
+    },
+    {
+      "name": "white_gold_pregnant_leach_solution",
+      "displayName": "White Gold Pregnant Leach Solution",
+      "texture": "assets/fluid/white_gold_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "IV"
     },
     {
@@ -2232,10 +2932,24 @@
       "tier": "ULV"
     },
     {
+      "name": "woods_metal_pregnant_leach_solution",
+      "displayName": "Woods Metal Pregnant Leach Solution",
+      "texture": "assets/fluid/woods_metal_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "ULV"
+    },
+    {
       "name": "molten_ytterbium",
       "displayName": "Molten Ytterbium",
       "texture": "assets/fluid/molten_ytterbium.png",
       "tooltip": "",
+      "tier": "UHV"
+    },
+    {
+      "name": "ytterbium_pregnant_leach_solution",
+      "displayName": "Ytterbium Pregnant Leach Solution",
+      "texture": "assets/fluid/ytterbium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UHV"
     },
     {
@@ -2246,10 +2960,24 @@
       "tier": "MV"
     },
     {
+      "name": "zinc_pregnant_leach_solution",
+      "displayName": "Zinc Pregnant Leach Solution",
+      "texture": "assets/fluid/zinc_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_zirconium",
       "displayName": "Molten Zirconium",
       "texture": "assets/fluid/molten_zirconium.png",
       "tooltip": "",
+      "tier": "LuV"
+    },
+    {
+      "name": "zirconium_pregnant_leach_solution",
+      "displayName": "Zirconium Pregnant Leach Solution",
+      "texture": "assets/fluid/zirconium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LuV"
     },
     {
@@ -2260,10 +2988,24 @@
       "tier": "LV"
     },
     {
+      "name": "iron_pregnant_leach_solution",
+      "displayName": "Iron Pregnant Leach Solution",
+      "texture": "assets/fluid/iron_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LV"
+    },
+    {
       "name": "molten_coal",
       "displayName": "Molten Coal",
       "texture": "assets/fluid/molten_coal.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "coal_pregnant_leach_solution",
+      "displayName": "Coal Pregnant Leach Solution",
+      "texture": "assets/fluid/coal_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     },
     {
@@ -2274,10 +3016,24 @@
       "tier": "LV"
     },
     {
+      "name": "wrought_iron_pregnant_leach_solution",
+      "displayName": "Wrought Iron Pregnant Leach Solution",
+      "texture": "assets/fluid/wrought_iron_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LV"
+    },
+    {
       "name": "molten_damascus_steel",
       "displayName": "Molten Damascus Steel",
       "texture": "assets/fluid/molten_damascus_steel.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "damascus_steel_pregnant_leach_solution",
+      "displayName": "Damascus Steel Pregnant Leach Solution",
+      "texture": "assets/fluid/damascus_steel_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     },
     {
@@ -2288,10 +3044,24 @@
       "tier": "UXV"
     },
     {
+      "name": "orichalcum_pregnant_leach_solution",
+      "displayName": "Orichalcum Pregnant Leach Solution",
+      "texture": "assets/fluid/orichalcum_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UXV"
+    },
+    {
       "name": "molten_praseodymium",
       "displayName": "Molten Praseodymium",
       "texture": "assets/fluid/molten_praseodymium.png",
       "tooltip": "",
+      "tier": "ZPM"
+    },
+    {
+      "name": "praseodymium_pregnant_leach_solution",
+      "displayName": "Praseodymium Pregnant Leach Solution",
+      "texture": "assets/fluid/praseodymium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ZPM"
     },
     {
@@ -2302,10 +3072,24 @@
       "tier": "ZPM"
     },
     {
+      "name": "promethium_pregnant_leach_solution",
+      "displayName": "Promethium Pregnant Leach Solution",
+      "texture": "assets/fluid/promethium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "ZPM"
+    },
+    {
       "name": "molten_europium",
       "displayName": "Molten Europium",
       "texture": "assets/fluid/molten_europium.png",
       "tooltip": "",
+      "tier": "ZPM"
+    },
+    {
+      "name": "europium_pregnant_leach_solution",
+      "displayName": "Europium Pregnant Leach Solution",
+      "texture": "assets/fluid/europium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ZPM"
     },
     {
@@ -2316,10 +3100,24 @@
       "tier": "UHV"
     },
     {
+      "name": "terbium_pregnant_leach_solution",
+      "displayName": "Terbium Pregnant Leach Solution",
+      "texture": "assets/fluid/terbium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UHV"
+    },
+    {
       "name": "molten_dysprosium",
       "displayName": "Molten Dysprosium",
       "texture": "assets/fluid/molten_dysprosium.png",
       "tooltip": "",
+      "tier": "UHV"
+    },
+    {
+      "name": "dysprosium_pregnant_leach_solution",
+      "displayName": "Dysprosium Pregnant Leach Solution",
+      "texture": "assets/fluid/dysprosium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UHV"
     },
     {
@@ -2330,10 +3128,24 @@
       "tier": "UHV"
     },
     {
+      "name": "holmium_pregnant_leach_solution",
+      "displayName": "Holmium Pregnant Leach Solution",
+      "texture": "assets/fluid/holmium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UHV"
+    },
+    {
       "name": "molten_erbium",
       "displayName": "Molten Erbium",
       "texture": "assets/fluid/molten_erbium.png",
       "tooltip": "",
+      "tier": "UHV"
+    },
+    {
+      "name": "erbium_pregnant_leach_solution",
+      "displayName": "Erbium Pregnant Leach Solution",
+      "texture": "assets/fluid/erbium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UHV"
     },
     {
@@ -2344,10 +3156,24 @@
       "tier": "UHV"
     },
     {
+      "name": "thulium_pregnant_leach_solution",
+      "displayName": "Thulium Pregnant Leach Solution",
+      "texture": "assets/fluid/thulium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "UHV"
+    },
+    {
       "name": "molten_protactinium",
       "displayName": "Molten Protactinium",
       "texture": "assets/fluid/molten_protactinium.png",
       "tooltip": "",
+      "tier": "UV"
+    },
+    {
+      "name": "protactinium_pregnant_leach_solution",
+      "displayName": "Protactinium Pregnant Leach Solution",
+      "texture": "assets/fluid/protactinium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "UV"
     },
     {
@@ -2358,10 +3184,24 @@
       "tier": "EV"
     },
     {
+      "name": "diamond_pregnant_leach_solution",
+      "displayName": "Diamond Pregnant Leach Solution",
+      "texture": "assets/fluid/diamond_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "EV"
+    },
+    {
       "name": "molten_lapis",
       "displayName": "Molten Lapis",
       "texture": "assets/fluid/molten_lapis.png",
       "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "lapis_pregnant_leach_solution",
+      "displayName": "Lapis Pregnant Leach Solution",
+      "texture": "assets/fluid/lapis_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "MV"
     },
     {
@@ -2372,10 +3212,24 @@
       "tier": "HV"
     },
     {
+      "name": "emerald_pregnant_leach_solution",
+      "displayName": "Emerald Pregnant Leach Solution",
+      "texture": "assets/fluid/emerald_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_obsidian",
       "displayName": "Molten Obsidian",
       "texture": "assets/fluid/molten_obsidian.png",
       "tooltip": "",
+      "tier": "EV"
+    },
+    {
+      "name": "obsidian_pregnant_leach_solution",
+      "displayName": "Obsidian Pregnant Leach Solution",
+      "texture": "assets/fluid/obsidian_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "EV"
     },
     {
@@ -2386,10 +3240,24 @@
       "tier": "HV"
     },
     {
+      "name": "amethyst_pregnant_leach_solution",
+      "displayName": "Amethyst Pregnant Leach Solution",
+      "texture": "assets/fluid/amethyst_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_quartz",
       "displayName": "Molten Quartz",
       "texture": "assets/fluid/molten_quartz.png",
       "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "quartz_pregnant_leach_solution",
+      "displayName": "Quartz Pregnant Leach Solution",
+      "texture": "assets/fluid/quartz_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "MV"
     },
     {
@@ -2400,10 +3268,24 @@
       "tier": "MV"
     },
     {
+      "name": "redstone_pregnant_leach_solution",
+      "displayName": "Redstone Pregnant Leach Solution",
+      "texture": "assets/fluid/redstone_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_manganese",
       "displayName": "Molten Manganese",
       "texture": "assets/fluid/molten_manganese.png",
       "tooltip": "",
+      "tier": "MV"
+    },
+    {
+      "name": "manganese_pregnant_leach_solution",
+      "displayName": "Manganese Pregnant Leach Solution",
+      "texture": "assets/fluid/manganese_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "MV"
     },
     {
@@ -2414,10 +3296,24 @@
       "tier": "MV"
     },
     {
+      "name": "cadmium_pregnant_leach_solution",
+      "displayName": "Cadmium Pregnant Leach Solution",
+      "texture": "assets/fluid/cadmium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_germanium",
       "displayName": "Molten Germanium",
       "texture": "assets/fluid/molten_germanium.png",
       "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "germanium_pregnant_leach_solution",
+      "displayName": "Germanium Pregnant Leach Solution",
+      "texture": "assets/fluid/germanium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "HV"
     },
     {
@@ -2428,10 +3324,24 @@
       "tier": "HV"
     },
     {
+      "name": "selenium_pregnant_leach_solution",
+      "displayName": "Selenium Pregnant Leach Solution",
+      "texture": "assets/fluid/selenium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "HV"
+    },
+    {
       "name": "molten_rhenium",
       "displayName": "Molten Rhenium",
       "texture": "assets/fluid/molten_rhenium.png",
       "tooltip": "",
+      "tier": "LuV"
+    },
+    {
+      "name": "rhenium_pregnant_leach_solution",
+      "displayName": "Rhenium Pregnant Leach Solution",
+      "texture": "assets/fluid/rhenium_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LuV"
     },
     {
@@ -2442,10 +3352,24 @@
       "tier": "MV"
     },
     {
+      "name": "mercury_pregnant_leach_solution",
+      "displayName": "Mercury Pregnant Leach Solution",
+      "texture": "assets/fluid/mercury_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "MV"
+    },
+    {
       "name": "molten_calcite",
       "displayName": "Molten Calcite",
       "texture": "assets/fluid/molten_calcite.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "calcite_pregnant_leach_solution",
+      "displayName": "Calcite Pregnant Leach Solution",
+      "texture": "assets/fluid/calcite_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     },
     {
@@ -2456,10 +3380,24 @@
       "tier": "LV"
     },
     {
+      "name": "pyrite_pregnant_leach_solution",
+      "displayName": "Pyrite Pregnant Leach Solution",
+      "texture": "assets/fluid/pyrite_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LV"
+    },
+    {
       "name": "molten_kaolin",
       "displayName": "Molten Kaolin",
       "texture": "assets/fluid/molten_kaolin.png",
       "tooltip": "",
+      "tier": "ULV"
+    },
+    {
+      "name": "kaolin_pregnant_leach_solution",
+      "displayName": "Kaolin Pregnant Leach Solution",
+      "texture": "assets/fluid/kaolin_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "ULV"
     },
     {
@@ -2470,10 +3408,24 @@
       "tier": "LV"
     },
     {
+      "name": "graphite_pregnant_leach_solution",
+      "displayName": "Graphite Pregnant Leach Solution",
+      "texture": "assets/fluid/graphite_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
+      "tier": "LV"
+    },
+    {
       "name": "molten_rock_salt",
       "displayName": "Molten Rock Salt",
       "texture": "assets/fluid/molten_rock_salt.png",
       "tooltip": "",
+      "tier": "LV"
+    },
+    {
+      "name": "rock_salt_pregnant_leach_solution",
+      "displayName": "Rock Salt Pregnant Leach Solution",
+      "texture": "assets/fluid/rock_salt_pregnant_leach_solution.png",
+      "tooltip": "Metal-bearing solution",
       "tier": "LV"
     }
   ]

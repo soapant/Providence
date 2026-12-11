@@ -80,6 +80,7 @@ def main():
 
     fluids = []
     fluids.extend(extra)
+    seen = set()
     for r in fluid_rows:
         name = r["name"]
         entry = {
@@ -91,6 +92,7 @@ def main():
         if r["tier"]:
             entry["tier"] = r["tier"]
         fluids.append(entry)
+        seen.add(name)
     for r in material_rows:
         name = r["name"]
         mat_display = r["displayName"] or titleize(name)
@@ -103,6 +105,20 @@ def main():
         if name in material_tiers:
             entry["tier"] = material_tiers[name]
         fluids.append(entry)
+        seen.add(entry["name"])
+
+        pregnant_name = f"{name}_pregnant_leach_solution"
+        if pregnant_name not in seen:
+            p = {
+                "name": pregnant_name,
+                "displayName": f"{mat_display} Pregnant Leach Solution",
+                "texture": f"assets/fluid/{pregnant_name}.png",
+                "tooltip": "Metal-bearing solution",
+            }
+            if name in material_tiers:
+                p["tier"] = material_tiers[name]
+            fluids.append(p)
+            seen.add(pregnant_name)
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     tmp = args.out + ".tmp"
