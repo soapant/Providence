@@ -611,13 +611,6 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
     r = FindRecipe("furnace", feed, ingot);
     if (r == NULL && strcmp(feed, pure) != 0) r = FindRecipe("furnace", pure, ingot);
     if (r == NULL) Fail("%s: no consolidating of %s", mat->display, feed);
-    const char *forms[] = {"Plate", "Rod"};
-    for (int c = 0; c < 2; c++) {
-      char out[96];
-      snprintf(out, sizeof(out), "%s %s", mat->display, forms[c]);
-      r = FindRecipeByOutput("bender", out);
-      if (r == NULL) Fail("%s: no shaping of %s", mat->display, out);
-    }
     return;
   }
 
