@@ -189,3 +189,4 @@ titanium_tetrachloride,#c9c2b4,0,0,0,Titanium Tetrachloride,TiCl4,HV
 ammonium_chloride,#e3e6e8,0,0,0,Ammonium Chloride,NH4Cl,MV
 cyanide_solution,#dfe8e2,0,0,0,Cyanide Solution,NaCN,MV
 zirconium_tetrachloride,#cdc6bb,0,0,0,Zirconium Tetrachloride,ZrCl4,HV
+air,#c8d8e8,210.00,10.00,90.00,Air,N2 + O2 + Ar,LV

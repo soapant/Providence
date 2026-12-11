@@ -9,6 +9,7 @@
 #define ELECTRO_TANK_WATER 0
 #define ELECTRO_TANK_OXYGEN 1
 #define ELECTRO_TANK_HYDROGEN 2
+#define ELECTRO_TANK_EXTRA 3
 #define ELECTRO_RECIPE_ID "electrolyzer"
 #define ELECTRO_TANK_CAPACITY 4000u
 
@@ -26,11 +27,12 @@ static void ElectrolyzerInit(void) {
       .slotCount = 1,
       .inputSlots = 0,
       .outputSlots = 1,
-      .fluidTankCount = 3,
+      .fluidTankCount = 4,
       .fluidTanks = {
           [0] = {.capacity = ELECTRO_TANK_CAPACITY, .input = true},
           [1] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
           [2] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
+          [3] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
       },
       .defaultTime = 20,
   };

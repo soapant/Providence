@@ -1869,6 +1869,259 @@
         "euPerTick": 32,
         "minTier": "MV"
       }
+    },
+    {
+      "machine": "electrolyzer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "air",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "nitrogen",
+          "amount": 780
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 210
+        },
+        {
+          "fluid": "argon",
+          "amount": 10
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "electrolyzer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "brine",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "chlorine",
+          "amount": 250
+        },
+        {
+          "fluid": "hydrogen",
+          "amount": 250
+        },
+        {
+          "fluid": "alkali_solution",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "electrolyzer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "magnesium_chloride",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_magnesium",
+          "amount": 500
+        },
+        {
+          "fluid": "chlorine",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "EV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "chlorine",
+          "amount": 250
+        },
+        {
+          "fluid": "hydrogen",
+          "amount": 250
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "hydrochloric_acid",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "nitrogen",
+          "amount": 500
+        },
+        {
+          "fluid": "hydrogen",
+          "amount": 1500
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "ammonia",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "ammonia",
+          "amount": 500
+        },
+        {
+          "fluid": "hydrochloric_acid",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "ammonium_chloride",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "methane",
+          "amount": 500
+        },
+        {
+          "fluid": "ammonia",
+          "amount": 500
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 750
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "hydrogen_cyanide",
+          "amount": 500
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "hydrogen_cyanide",
+          "amount": 1000
+        },
+        {
+          "fluid": "alkali_solution",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "cyanide_solution",
+          "amount": 1000
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "alkali_solution",
+          "amount": 1000
+        },
+        {
+          "fluid": "carbon_dioxide",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "sodium_carbonate",
+          "amount": 1000
+        },
+        {
+          "fluid": "water",
+          "amount": 500
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
     }
   ]
 }

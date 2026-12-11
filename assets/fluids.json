@@ -1336,6 +1336,13 @@
       "tier": "HV"
     },
     {
+      "name": "air",
+      "displayName": "Air",
+      "texture": "assets/fluid/air.png",
+      "tooltip": "N2 + O2 + Ar",
+      "tier": "LV"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",
