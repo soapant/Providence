@@ -401,8 +401,8 @@
       }
     },
     {
-      "id": "gen:smelter:carbon:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:carbon:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -412,53 +412,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_carbon",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:carbon:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_carbon",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Carbon Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:carbon:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:carbon:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_carbon",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Carbon Ingot",
           "count": 1
         }
       ],
@@ -467,38 +432,24 @@
           "item": "Carbon Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:carbon:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:carbon:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_carbon",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Carbon Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Carbon Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
       "id": "gen:smelter:chromium:melt",
@@ -2901,8 +2852,8 @@
       }
     },
     {
-      "id": "gen:smelter:coal:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:coal:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -2912,53 +2863,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_coal",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:coal:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_coal",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Coal Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:coal:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:coal:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_coal",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Coal Ingot",
           "count": 1
         }
       ],
@@ -2967,42 +2883,28 @@
           "item": "Coal Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:coal:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:coal:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_coal",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Coal Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Coal Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
+      ]
     },
     {
-      "id": "gen:smelter:diamond:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:diamond:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -3012,53 +2914,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_diamond",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:diamond:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_diamond",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Diamond Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:diamond:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:diamond:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_diamond",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Diamond Ingot",
           "count": 1
         }
       ],
@@ -3067,42 +2934,28 @@
           "item": "Diamond Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:diamond:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:diamond:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_diamond",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Diamond Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Diamond Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
+      ]
     },
     {
-      "id": "gen:smelter:lapis:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:lapis:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -3112,53 +2965,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_lapis",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:lapis:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_lapis",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Lapis Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:lapis:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:lapis:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_lapis",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Lapis Ingot",
           "count": 1
         }
       ],
@@ -3167,42 +2985,28 @@
           "item": "Lapis Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:lapis:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:lapis:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_lapis",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Lapis Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Lapis Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
-      "id": "gen:smelter:emerald:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:emerald:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -3212,53 +3016,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_emerald",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:emerald:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_emerald",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Emerald Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:emerald:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:emerald:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_emerald",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Emerald Ingot",
           "count": 1
         }
       ],
@@ -3267,42 +3036,28 @@
           "item": "Emerald Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:emerald:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:emerald:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_emerald",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Emerald Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Emerald Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
-      "id": "gen:smelter:amethyst:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:amethyst:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -3312,53 +3067,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_amethyst",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:amethyst:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_amethyst",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Amethyst Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:amethyst:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:amethyst:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_amethyst",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Amethyst Ingot",
           "count": 1
         }
       ],
@@ -3367,42 +3087,28 @@
           "item": "Amethyst Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:amethyst:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:amethyst:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_amethyst",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Amethyst Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Amethyst Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
+      ]
     },
     {
-      "id": "gen:smelter:quartz:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:quartz:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -3412,53 +3118,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_quartz",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:quartz:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_quartz",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Quartz Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:quartz:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:quartz:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_quartz",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Quartz Ingot",
           "count": 1
         }
       ],
@@ -3467,42 +3138,28 @@
           "item": "Quartz Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:quartz:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:quartz:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_quartz",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Quartz Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Quartz Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
-      "id": "gen:smelter:redstone:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:redstone:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -3512,53 +3169,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_redstone",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:redstone:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_redstone",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Redstone Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:redstone:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:redstone:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_redstone",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Redstone Ingot",
           "count": 1
         }
       ],
@@ -3567,38 +3189,24 @@
           "item": "Redstone Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:redstone:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:redstone:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_redstone",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Redstone Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Redstone Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
+      ]
     },
     {
       "id": "gen:smelter:manganese:melt",
@@ -3801,8 +3409,8 @@
       }
     },
     {
-      "id": "gen:smelter:rock_salt:melt",
-      "machine": "smelter",
+      "id": "gen:furnace:rock_salt:ingot",
+      "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
@@ -3812,53 +3420,18 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_rock_salt",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
-    },
-    {
-      "id": "gen:casting_machine:rock_salt:ingot",
-      "machine": "casting_machine",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "molten_rock_salt",
-          "amount": 1000
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
           "item": "Rock Salt Ingot",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:rock_salt:plate",
-      "machine": "casting_machine",
+      "id": "gen:bender:rock_salt:plate",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_rock_salt",
-          "amount": 1000
-        },
-        {
-          "item": "Plate Casting Mold",
+          "item": "Rock Salt Ingot",
           "count": 1
         }
       ],
@@ -3867,38 +3440,24 @@
           "item": "Rock Salt Plate",
           "count": 1
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
+      ]
     },
     {
-      "id": "gen:casting_machine:rock_salt:rod",
-      "machine": "casting_machine",
+      "id": "gen:bender:rock_salt:rod",
+      "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_rock_salt",
-          "amount": 1000
-        },
-        {
-          "item": "Rod Casting Mold",
+          "item": "Rock Salt Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Rock Salt Rod",
-          "count": 1
+          "count": 2
         }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
+      ]
     }
   ]
 }

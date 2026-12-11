@@ -53,28 +53,6 @@
       }
     },
     {
-      "id": "gen:roaster:beryllium:calcine",
-      "machine": "roaster",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Beryllium Crystal",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Beryllium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
-    },
-    {
       "id": "gen:roaster:bismuth:roast",
       "machine": "roaster",
       "shaped": false,
@@ -105,26 +83,18 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:carbon:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:roaster:carbon:clean",
+      "machine": "roaster",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Carbon",
-          "count": 1
-        },
-        {
-          "item": "Carbon Dust",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Carbon Dust",
-          "count": 1
-        },
-        {
-          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -225,8 +195,8 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:gold:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:chemical_reactor:gold:cyanide",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
@@ -234,8 +204,12 @@
           "count": 1
         },
         {
-          "item": "Carbon Dust",
-          "count": 1
+          "fluid": "cyanide_solution",
+          "amount": 2500
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 1250
         }
       ],
       "outputs": [
@@ -244,8 +218,8 @@
           "count": 2
         },
         {
-          "item": "Slag Dust",
-          "count": 1
+          "fluid": "tailings",
+          "amount": 2500
         }
       ],
       "energy": {
@@ -255,8 +229,8 @@
       }
     },
     {
-      "id": "gen:roaster:iridium:roast",
-      "machine": "roaster",
+      "id": "gen:chemical_reactor:iridium:chloride",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
@@ -264,8 +238,12 @@
           "count": 1
         },
         {
-          "fluid": "oxygen",
+          "fluid": "hydrochloric_acid",
           "amount": 3500
+        },
+        {
+          "fluid": "chlorine",
+          "amount": 1750
         }
       ],
       "outputs": [
@@ -274,8 +252,8 @@
           "count": 3
         },
         {
-          "fluid": "sulfur_dioxide",
-          "amount": 2333
+          "fluid": "tailings",
+          "amount": 3500
         }
       ],
       "energy": {
@@ -312,28 +290,6 @@
         "type": "eu",
         "euPerTick": 32,
         "minTier": "MV"
-      }
-    },
-    {
-      "id": "gen:roaster:lithium:calcine",
-      "machine": "roaster",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Lithium Crystal",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Lithium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
       }
     },
     {
@@ -397,30 +353,8 @@
       }
     },
     {
-      "id": "gen:roaster:niobium:calcine",
-      "machine": "roaster",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Niobium Crystal",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Niobium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
-      }
-    },
-    {
-      "id": "gen:roaster:osmium:roast",
-      "machine": "roaster",
+      "id": "gen:chemical_reactor:osmium:chloride",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
@@ -428,8 +362,12 @@
           "count": 1
         },
         {
-          "fluid": "oxygen",
+          "fluid": "hydrochloric_acid",
           "amount": 3500
+        },
+        {
+          "fluid": "chlorine",
+          "amount": 1750
         }
       ],
       "outputs": [
@@ -438,8 +376,8 @@
           "count": 3
         },
         {
-          "fluid": "sulfur_dioxide",
-          "amount": 2333
+          "fluid": "tailings",
+          "amount": 3500
         }
       ],
       "energy": {
@@ -449,8 +387,8 @@
       }
     },
     {
-      "id": "gen:roaster:palladium:roast",
-      "machine": "roaster",
+      "id": "gen:chemical_reactor:palladium:chloride",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
@@ -458,8 +396,12 @@
           "count": 1
         },
         {
-          "fluid": "oxygen",
+          "fluid": "hydrochloric_acid",
           "amount": 3500
+        },
+        {
+          "fluid": "chlorine",
+          "amount": 1750
         }
       ],
       "outputs": [
@@ -468,8 +410,8 @@
           "count": 3
         },
         {
-          "fluid": "sulfur_dioxide",
-          "amount": 2333
+          "fluid": "tailings",
+          "amount": 3500
         }
       ],
       "energy": {
@@ -479,8 +421,8 @@
       }
     },
     {
-      "id": "gen:roaster:platinum:roast",
-      "machine": "roaster",
+      "id": "gen:chemical_reactor:platinum:chloride",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
@@ -488,8 +430,12 @@
           "count": 1
         },
         {
-          "fluid": "oxygen",
+          "fluid": "hydrochloric_acid",
           "amount": 3500
+        },
+        {
+          "fluid": "chlorine",
+          "amount": 1750
         }
       ],
       "outputs": [
@@ -498,8 +444,8 @@
           "count": 3
         },
         {
-          "fluid": "sulfur_dioxide",
-          "amount": 2333
+          "fluid": "tailings",
+          "amount": 3500
         }
       ],
       "energy": {
@@ -509,8 +455,8 @@
       }
     },
     {
-      "id": "gen:roaster:silver:roast",
-      "machine": "roaster",
+      "id": "gen:chemical_reactor:silver:cyanide",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
@@ -518,8 +464,12 @@
           "count": 1
         },
         {
-          "fluid": "oxygen",
+          "fluid": "cyanide_solution",
           "amount": 2500
+        },
+        {
+          "fluid": "oxygen",
+          "amount": 1250
         }
       ],
       "outputs": [
@@ -528,58 +478,14 @@
           "count": 2
         },
         {
-          "fluid": "sulfur_dioxide",
-          "amount": 1666
+          "fluid": "tailings",
+          "amount": 2500
         }
       ],
       "energy": {
         "type": "eu",
         "euPerTick": 8192,
         "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:roaster:tantalum:calcine",
-      "machine": "roaster",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Tantalum Crystal",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Tantalum Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
-      }
-    },
-    {
-      "id": "gen:roaster:thorium:calcine",
-      "machine": "roaster",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Thorium Crystal",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Thorium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 524288,
-        "minTier": "UHV"
       }
     },
     {
@@ -613,13 +519,17 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:titanium:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:chemical_reactor:titanium:chlorinate",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Titanium",
           "count": 1
+        },
+        {
+          "fluid": "chlorine",
+          "amount": 2000
         },
         {
           "item": "Carbon Dust",
@@ -628,12 +538,42 @@
       ],
       "outputs": [
         {
+          "fluid": "titanium_tetrachloride",
+          "amount": 2000
+        },
+        {
+          "fluid": "carbon_monoxide",
+          "amount": 2000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 2048,
+        "minTier": "IV"
+      }
+    },
+    {
+      "id": "gen:chemical_reactor:titanium:kroll",
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "titanium_tetrachloride",
+          "amount": 2000
+        },
+        {
+          "fluid": "molten_magnesium",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
           "item": "Impure Titanium Dust",
           "count": 2
         },
         {
-          "item": "Slag Dust",
-          "count": 1
+          "fluid": "magnesium_chloride",
+          "amount": 1000
         }
       ],
       "energy": {
@@ -673,50 +613,6 @@
       }
     },
     {
-      "id": "gen:roaster:uranium:calcine",
-      "machine": "roaster",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Uranium Crystal",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Uranium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 524288,
-        "minTier": "UHV"
-      }
-    },
-    {
-      "id": "gen:roaster:vanadium:calcine",
-      "machine": "roaster",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Vanadium Crystal",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Vanadium Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
-      }
-    },
-    {
       "id": "gen:roaster:zinc:roast",
       "machine": "roaster",
       "shaped": false,
@@ -747,13 +643,17 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:zirconium:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:chemical_reactor:zirconium:chlorinate",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Zirconium",
           "count": 1
+        },
+        {
+          "fluid": "chlorine",
+          "amount": 3000
         },
         {
           "item": "Carbon Dust",
@@ -762,12 +662,42 @@
       ],
       "outputs": [
         {
+          "fluid": "zirconium_tetrachloride",
+          "amount": 3000
+        },
+        {
+          "fluid": "carbon_monoxide",
+          "amount": 3000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32768,
+        "minTier": "ZPM"
+      }
+    },
+    {
+      "id": "gen:chemical_reactor:zirconium:kroll",
+      "machine": "chemical_reactor",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "zirconium_tetrachloride",
+          "amount": 3000
+        },
+        {
+          "fluid": "molten_magnesium",
+          "amount": 1500
+        }
+      ],
+      "outputs": [
+        {
           "item": "Impure Zirconium Dust",
           "count": 3
         },
         {
-          "item": "Slag Dust",
-          "count": 1
+          "fluid": "magnesium_chloride",
+          "amount": 1500
         }
       ],
       "energy": {
@@ -807,16 +737,12 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:coal:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:coke_oven:coal:coke",
+      "machine": "coke_oven",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Coal",
-          "count": 1
-        },
-        {
-          "item": "Carbon Dust",
           "count": 1
         }
       ],
@@ -826,8 +752,8 @@
           "count": 1
         },
         {
-          "item": "Slag Dust",
-          "count": 1
+          "fluid": "tar",
+          "amount": 250
         }
       ],
       "energy": {
@@ -837,16 +763,12 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:diamond:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:roaster:diamond:clean",
+      "machine": "roaster",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Diamond",
-          "count": 1
-        },
-        {
-          "item": "Carbon Dust",
           "count": 1
         }
       ],
@@ -854,10 +776,6 @@
         {
           "item": "Impure Diamond Dust",
           "count": 2
-        },
-        {
-          "item": "Slag Dust",
-          "count": 1
         }
       ],
       "energy": {
@@ -867,26 +785,18 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:lapis:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:roaster:lapis:clean",
+      "machine": "roaster",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Lapis",
-          "count": 1
-        },
-        {
-          "item": "Carbon Dust",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Lapis Dust",
-          "count": 1
-        },
-        {
-          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -897,16 +807,12 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:emerald:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:roaster:emerald:clean",
+      "machine": "roaster",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Emerald",
-          "count": 1
-        },
-        {
-          "item": "Carbon Dust",
           "count": 1
         }
       ],
@@ -914,10 +820,6 @@
         {
           "item": "Impure Emerald Dust",
           "count": 1
-        },
-        {
-          "item": "Slag Dust",
-          "count": 1
         }
       ],
       "energy": {
@@ -927,16 +829,12 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:amethyst:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:roaster:amethyst:clean",
+      "machine": "roaster",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Amethyst",
-          "count": 1
-        },
-        {
-          "item": "Carbon Dust",
           "count": 1
         }
       ],
@@ -944,10 +842,6 @@
         {
           "item": "Impure Amethyst Dust",
           "count": 1
-        },
-        {
-          "item": "Slag Dust",
-          "count": 1
         }
       ],
       "energy": {
@@ -957,26 +851,18 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:quartz:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:roaster:quartz:clean",
+      "machine": "roaster",
       "shaped": false,
       "inputs": [
         {
           "item": "Concentrated Quartz",
-          "count": 1
-        },
-        {
-          "item": "Carbon Dust",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Quartz Dust",
-          "count": 1
-        },
-        {
-          "item": "Slag Dust",
           "count": 1
         }
       ],
@@ -1077,26 +963,18 @@
       }
     },
     {
-      "id": "gen:reduction_furnace:rock_salt:reduce",
-      "machine": "reduction_furnace",
+      "id": "gen:roaster:rock_salt:dry",
+      "machine": "roaster",
       "shaped": false,
       "inputs": [
         {
-          "item": "Concentrated Rock Salt",
-          "count": 1
-        },
-        {
-          "item": "Carbon Dust",
+          "item": "Rock Salt Crystal",
           "count": 1
         }
       ],
       "outputs": [
         {
           "item": "Impure Rock Salt Dust",
-          "count": 1
-        },
-        {
-          "item": "Slag Dust",
           "count": 1
         }
       ],

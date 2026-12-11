@@ -317,8 +317,13 @@ static void CheckMaterial(const OreMaterial *mat) {
   if (r == NULL) Fail("%s: no washing of %s", mat->display, refined);
   CheckRecipeStage(mat, r, "concentration");
 
-  bool afterWash = FindRecipe("roaster", concentrated, NULL) != NULL ||
-                  FindRecipe("reduction_furnace", concentrated, NULL) != NULL;
+  static const char *postWashMachines[] = {"roaster", "reduction_furnace",
+                                           "chemical_reactor", "coke_oven"};
+  bool afterWash = false;
+  for (size_t pm = 0; pm < sizeof(postWashMachines) / sizeof(postWashMachines[0]);
+       pm++)
+    if (FindRecipe(postWashMachines[pm], concentrated, NULL) != NULL)
+      afterWash = true;
   if (r != NULL) {
     for (int k = 0; k < r->outputCount && !afterWash; k++) {
       if (r->outputs[k].kind != INGREDIENT_FLUID)
@@ -343,6 +348,29 @@ static void CheckMaterial(const OreMaterial *mat) {
   r = FindRecipe("purifier", impure, pure);
   if (r == NULL) Fail("%s: no purifying of %s", mat->display, impure);
   CheckRecipeStage(mat, r, "purification");
+
+  static const char *nonmetals[] = {"Coal", "Carbon", "Diamond", "Emerald",
+                                    "Lapis", "Amethyst", "Quartz", "Redstone",
+                                    "Rock Salt"};
+  bool nonmetal = false;
+  for (size_t nm = 0; nm < sizeof(nonmetals) / sizeof(nonmetals[0]); nm++)
+    if (strcmp(nonmetals[nm], mat->display) == 0)
+      nonmetal = true;
+
+  if (nonmetal) {
+    char ingot[96];
+    snprintf(ingot, sizeof(ingot), "%s Ingot", mat->display);
+    r = FindRecipe("furnace", pure, ingot);
+    if (r == NULL) Fail("%s: no consolidating of %s", mat->display, pure);
+    const char *forms[] = {"Plate", "Rod"};
+    for (int c = 0; c < 2; c++) {
+      char out[96];
+      snprintf(out, sizeof(out), "%s %s", mat->display, forms[c]);
+      r = FindRecipeByOutput("bender", out);
+      if (r == NULL) Fail("%s: no shaping of %s", mat->display, out);
+    }
+    return;
+  }
 
   r = FindRecipe("smelter", pure, NULL);
   if (r == NULL)

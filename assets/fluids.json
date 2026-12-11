@@ -1280,6 +1280,62 @@
       "tier": "MV"
     },
     {
+      "name": "chlorine",
+      "displayName": "Chlorine",
+      "texture": "assets/fluid/chlorine.png",
+      "tooltip": "Cl2",
+      "tier": "MV"
+    },
+    {
+      "name": "cryolite",
+      "displayName": "Cryolite",
+      "texture": "assets/fluid/cryolite.png",
+      "tooltip": "Na3AlF6",
+      "tier": "HV"
+    },
+    {
+      "name": "magnesium_chloride",
+      "displayName": "Magnesium Chloride",
+      "texture": "assets/fluid/magnesium_chloride.png",
+      "tooltip": "MgCl2",
+      "tier": "MV"
+    },
+    {
+      "name": "sodium_carbonate",
+      "displayName": "Sodium Carbonate",
+      "texture": "assets/fluid/sodium_carbonate.png",
+      "tooltip": "Na2CO3",
+      "tier": "LV"
+    },
+    {
+      "name": "titanium_tetrachloride",
+      "displayName": "Titanium Tetrachloride",
+      "texture": "assets/fluid/titanium_tetrachloride.png",
+      "tooltip": "TiCl4",
+      "tier": "HV"
+    },
+    {
+      "name": "ammonium_chloride",
+      "displayName": "Ammonium Chloride",
+      "texture": "assets/fluid/ammonium_chloride.png",
+      "tooltip": "NH4Cl",
+      "tier": "MV"
+    },
+    {
+      "name": "cyanide_solution",
+      "displayName": "Cyanide Solution",
+      "texture": "assets/fluid/cyanide_solution.png",
+      "tooltip": "NaCN",
+      "tier": "MV"
+    },
+    {
+      "name": "zirconium_tetrachloride",
+      "displayName": "Zirconium Tetrachloride",
+      "texture": "assets/fluid/zirconium_tetrachloride.png",
+      "tooltip": "ZrCl4",
+      "tier": "HV"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",

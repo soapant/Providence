@@ -16,6 +16,22 @@ CONFIG = {
     "energy_mult": 1,
 }
 
+PURIFY_WASTE = {
+    "sulfuric_acid": "acid_tailings",
+    "hydrochloric_acid": "acid_tailings",
+    "hydrogen_fluoride": "acid_tailings",
+    "hydrogen_cyanide": "tailings",
+    "cyanide_solution": "tailings",
+    "ammonium_chloride": "tailings",
+    "titanium_tetrachloride": "tailings",
+    "zirconium_tetrachloride": "tailings",
+    "water": "spent_brine",
+}
+
+PRECIPITANT_WASTE = {
+    "sodium_carbonate": "spent_brine",
+}
+
 
 def build(args, tier_names, tier_indices, tier_eus, offsets):
     recipes = []
@@ -23,49 +39,60 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
         color = get(row, "name")
         if not color or get(row, "hasOre").lower() not in ("yes", "true", "1"):
             continue
+        process = optional(get(row, "process"))
+        purify = optional(get(row, "purify_fluid"))
+        precipitant = optional(get(row, "precipitant"))
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         ymult = stage_yield(tier_index, 1.5)
 
         tier = stage_tier(tier_name, "purifier", tier_names, offsets)
-        recipes.append({
+        purifier = {
             "id": f"gen:purifier:{color}:pure",
             "machine": "purifier",
             "shaped": False,
-            "inputs": [{"item": form_display("dust_impure", color), "count": 1},
-                       {"fluid": "sulfuric_acid", "amount": 1000}],
-            "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
-                        {"fluid": "acid_tailings", "amount": 1000}],
+            "inputs": [{"item": form_display("dust_impure", color), "count": 1}],
+            "outputs": [{"item": form_display("dust_pure", color), "count": ymult}],
             "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
-        })
+        }
+        if purify:
+            purifier["inputs"].append({"fluid": purify, "amount": 1000})
+            purifier["outputs"].append(
+                {"fluid": PURIFY_WASTE.get(purify, "acid_tailings"),
+                 "amount": 1000})
+        recipes.append(purifier)
 
-        if optional(get(row, "concentration")) != "leach":
-            continue
         solution = optional(get(row, "wash_output_fluid"))
-        if not solution:
+        if process not in ("precipitate", "crystallize", "dissolve") or not solution:
             continue
         amount = fluid_amount(CONFIG["fluid_mb"], tier_index,
                               CONFIG["fluid_min_tier"],
                               CONFIG["fluid_tier_mult"])
-        tier = stage_tier(tier_name, CONFIG["machine"], tier_names, offsets)
-        recipes.append({
-            "id": f"gen:{CONFIG['machine']}:{color}:precipitation",
-            "machine": CONFIG["machine"],
-            "shaped": False,
-            "inputs": [{"fluid": solution, "amount": amount},
-                       {"fluid": "hydrogen_sulfide", "amount": amount // 2}],
-            "outputs": [{"item": form_display("dust_impure", color), "count": ymult},
-                        {"fluid": "acid_tailings", "amount": amount}],
-            "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
-        })
+        if precipitant:
+            tier = stage_tier(tier_name, CONFIG["machine"], tier_names, offsets)
+            recipes.append({
+                "id": f"gen:{CONFIG['machine']}:{color}:precipitation",
+                "machine": CONFIG["machine"],
+                "shaped": False,
+                "inputs": [{"fluid": solution, "amount": amount},
+                           {"fluid": precipitant, "amount": amount // 2}],
+                "outputs": [{"item": form_display("dust_impure", color),
+                             "count": ymult},
+                            {"fluid": PRECIPITANT_WASTE.get(precipitant,
+                                                           "acid_tailings"),
+                             "amount": amount}],
+                "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
+            })
+            continue
         tier = stage_tier(tier_name, "crystallizer", tier_names, offsets)
+        waste = "spent_brine" if process == "dissolve" else "acid_tailings"
         recipes.append({
             "id": f"gen:crystallizer:{color}:crystal",
             "machine": "crystallizer",
             "shaped": False,
             "inputs": [{"fluid": solution, "amount": amount}],
             "outputs": [{"item": form_display("crystal", color), "count": ymult},
-                        {"fluid": "acid_tailings", "amount": amount}],
+                        {"fluid": waste, "amount": amount}],
             "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
         })
     return recipes

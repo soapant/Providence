@@ -526,6 +526,31 @@
       }
     },
     {
+      "machine": "filter_press",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "tailings",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        },
+        {
+          "item": "Tailings Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "LV"
+      }
+    },
+    {
       "machine": "acid_plant",
       "shaped": false,
       "inputs": [

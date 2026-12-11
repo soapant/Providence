@@ -181,3 +181,11 @@ acidgas,#a8b068,66.67,40.91,69.02,Acidgas,,MV
 coal_slurry,#3a3a3a,0.00,0.00,22.75,Coal Slurry,,MV
 tailings,#6a6258,33.33,16.98,41.57,Tailings,,MV
 steam,#e6e6ea,240.00,1.71,91.76,Steam,,MV
+chlorine,#d8e46a,0,0,0,Chlorine,Cl2,MV
+cryolite,#e6e9e4,0,0,0,Cryolite,Na3AlF6,HV
+magnesium_chloride,#cfd6cf,0,0,0,Magnesium Chloride,MgCl2,MV
+sodium_carbonate,#dadfd8,0,0,0,Sodium Carbonate,Na2CO3,LV
+titanium_tetrachloride,#c9c2b4,0,0,0,Titanium Tetrachloride,TiCl4,HV
+ammonium_chloride,#e3e6e8,0,0,0,Ammonium Chloride,NH4Cl,MV
+cyanide_solution,#dfe8e2,0,0,0,Cyanide Solution,NaCN,MV
+zirconium_tetrachloride,#cdc6bb,0,0,0,Zirconium Tetrachloride,ZrCl4,HV

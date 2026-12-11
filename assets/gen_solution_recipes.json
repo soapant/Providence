@@ -10,7 +10,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -20,38 +20,8 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:precipitation_tank:aluminum:precipitation",
-      "machine": "precipitation_tank",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "aluminum_pregnant_leach_solution",
-          "amount": 2000
-        },
-        {
-          "fluid": "hydrogen_sulfide",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Impure Aluminum Dust",
-          "count": 2
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 2000
         }
       ],
       "energy": {
@@ -96,7 +66,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrochloric_acid",
           "amount": 1000
         }
       ],
@@ -126,7 +96,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrogen_fluoride",
           "amount": 1000
         }
       ],
@@ -156,39 +126,13 @@
           "amount": 2000
         },
         {
-          "fluid": "hydrogen_sulfide",
+          "fluid": "ammonia",
           "amount": 1000
         }
       ],
       "outputs": [
         {
           "item": "Impure Beryllium Dust",
-          "count": 2
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 2000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:crystallizer:beryllium:crystal",
-      "machine": "crystallizer",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "beryllium_pregnant_leach_solution",
-          "amount": 2000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Beryllium Crystal",
           "count": 2
         },
         {
@@ -212,7 +156,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrochloric_acid",
           "amount": 1000
         }
       ],
@@ -242,7 +186,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrochloric_acid",
           "amount": 1000
         }
       ],
@@ -362,7 +306,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "cyanide_solution",
           "amount": 1000
         }
       ],
@@ -372,7 +316,7 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "tailings",
           "amount": 1000
         }
       ],
@@ -392,7 +336,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "ammonium_chloride",
           "amount": 1000
         }
       ],
@@ -402,7 +346,7 @@
           "count": 3
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "tailings",
           "amount": 1000
         }
       ],
@@ -420,20 +364,12 @@
         {
           "item": "Impure Lead Dust",
           "count": 1
-        },
-        {
-          "fluid": "sulfuric_acid",
-          "amount": 1000
         }
       ],
       "outputs": [
         {
           "item": "Pure Lead Dust",
           "count": 1
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 1000
         }
       ],
       "energy": {
@@ -452,7 +388,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -462,7 +398,7 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -482,7 +418,7 @@
           "amount": 2000
         },
         {
-          "fluid": "hydrogen_sulfide",
+          "fluid": "sodium_carbonate",
           "amount": 1000
         }
       ],
@@ -492,33 +428,7 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
-          "amount": 2000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:crystallizer:lithium:crystal",
-      "machine": "crystallizer",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "lithium_pregnant_leach_solution",
-          "amount": 2000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Lithium Crystal",
-          "count": 2
-        },
-        {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 2000
         }
       ],
@@ -538,7 +448,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "ammonia",
           "amount": 1000
         }
       ],
@@ -598,7 +508,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrogen_fluoride",
           "amount": 1000
         }
       ],
@@ -628,39 +538,13 @@
           "amount": 3000
         },
         {
-          "fluid": "hydrogen_sulfide",
+          "fluid": "ammonia",
           "amount": 1500
         }
       ],
       "outputs": [
         {
           "item": "Impure Niobium Dust",
-          "count": 3
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 3000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
-      }
-    },
-    {
-      "id": "gen:crystallizer:niobium:crystal",
-      "machine": "crystallizer",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "niobium_pregnant_leach_solution",
-          "amount": 3000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Niobium Crystal",
           "count": 3
         },
         {
@@ -684,7 +568,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrochloric_acid",
           "amount": 1000
         }
       ],
@@ -714,7 +598,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrochloric_acid",
           "amount": 1000
         }
       ],
@@ -744,7 +628,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "ammonium_chloride",
           "amount": 1000
         }
       ],
@@ -754,7 +638,7 @@
           "count": 3
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "tailings",
           "amount": 1000
         }
       ],
@@ -774,7 +658,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "cyanide_solution",
           "amount": 1000
         }
       ],
@@ -784,7 +668,7 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "tailings",
           "amount": 1000
         }
       ],
@@ -804,7 +688,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrogen_fluoride",
           "amount": 1000
         }
       ],
@@ -834,39 +718,13 @@
           "amount": 3000
         },
         {
-          "fluid": "hydrogen_sulfide",
+          "fluid": "ammonia",
           "amount": 1500
         }
       ],
       "outputs": [
         {
           "item": "Impure Tantalum Dust",
-          "count": 3
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 3000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
-      }
-    },
-    {
-      "id": "gen:crystallizer:tantalum:crystal",
-      "machine": "crystallizer",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "tantalum_pregnant_leach_solution",
-          "amount": 3000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Tantalum Crystal",
           "count": 3
         },
         {
@@ -920,39 +778,13 @@
           "amount": 4000
         },
         {
-          "fluid": "hydrogen_sulfide",
+          "fluid": "ammonia",
           "amount": 2000
         }
       ],
       "outputs": [
         {
           "item": "Impure Thorium Dust",
-          "count": 4
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 4000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2097152,
-        "minTier": "UEV"
-      }
-    },
-    {
-      "id": "gen:crystallizer:thorium:crystal",
-      "machine": "crystallizer",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "thorium_pregnant_leach_solution",
-          "amount": 4000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Thorium Crystal",
           "count": 4
         },
         {
@@ -976,7 +808,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrochloric_acid",
           "amount": 1000
         }
       ],
@@ -1006,7 +838,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "titanium_tetrachloride",
           "amount": 1000
         }
       ],
@@ -1016,7 +848,7 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "tailings",
           "amount": 1000
         }
       ],
@@ -1036,7 +868,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "ammonia",
           "amount": 1000
         }
       ],
@@ -1096,39 +928,13 @@
           "amount": 4000
         },
         {
-          "fluid": "hydrogen_sulfide",
+          "fluid": "ammonia",
           "amount": 2000
         }
       ],
       "outputs": [
         {
           "item": "Impure Uranium Dust",
-          "count": 4
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 4000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2097152,
-        "minTier": "UEV"
-      }
-    },
-    {
-      "id": "gen:crystallizer:uranium:crystal",
-      "machine": "crystallizer",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "uranium_pregnant_leach_solution",
-          "amount": 4000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Uranium Crystal",
           "count": 4
         },
         {
@@ -1182,39 +988,13 @@
           "amount": 3000
         },
         {
-          "fluid": "hydrogen_sulfide",
+          "fluid": "ammonia",
           "amount": 1500
         }
       ],
       "outputs": [
         {
           "item": "Impure Vanadium Dust",
-          "count": 3
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 3000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
-      }
-    },
-    {
-      "id": "gen:crystallizer:vanadium:crystal",
-      "machine": "crystallizer",
-      "shaped": false,
-      "inputs": [
-        {
-          "fluid": "vanadium_pregnant_leach_solution",
-          "amount": 3000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Vanadium Crystal",
           "count": 3
         },
         {
@@ -1268,7 +1048,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "zirconium_tetrachloride",
           "amount": 1000
         }
       ],
@@ -1278,7 +1058,7 @@
           "count": 3
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "tailings",
           "amount": 1000
         }
       ],
@@ -1298,7 +1078,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1308,7 +1088,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -1328,7 +1108,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1338,7 +1118,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -1358,7 +1138,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1368,7 +1148,7 @@
           "count": 2
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -1388,7 +1168,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1398,7 +1178,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -1418,7 +1198,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1428,7 +1208,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -1448,7 +1228,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1458,7 +1238,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -1478,7 +1258,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "hydrochloric_acid",
           "amount": 1000
         }
       ],
@@ -1508,7 +1288,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1518,7 +1298,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -1568,7 +1348,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1578,7 +1358,7 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
         }
       ],
@@ -1598,7 +1378,7 @@
           "count": 1
         },
         {
-          "fluid": "sulfuric_acid",
+          "fluid": "water",
           "amount": 1000
         }
       ],
@@ -1608,8 +1388,34 @@
           "count": 1
         },
         {
-          "fluid": "acid_tailings",
+          "fluid": "spent_brine",
           "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 128,
+        "minTier": "HV"
+      }
+    },
+    {
+      "id": "gen:crystallizer:rock_salt:crystal",
+      "machine": "crystallizer",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "brine",
+          "amount": 500
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Rock Salt Crystal",
+          "count": 1
+        },
+        {
+          "fluid": "spent_brine",
+          "amount": 500
         }
       ],
       "energy": {

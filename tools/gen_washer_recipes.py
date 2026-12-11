@@ -51,7 +51,6 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
         if method not in SOLUTION_METHODS:
             outputs.append({"item": form_display("concentrated", color),
                             "count": max(1, int(round(ymult)))})
-        outputs.append({"item": form_display("sludge", color), "count": 1})
         if fluid_out and method not in DRY_METHODS:
             amount = fluid_amount(CONFIG["fluid_out_mb"], tier_index,
                                   CONFIG["fluid_min_tier"],
@@ -68,16 +67,6 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
             "inputs": inputs,
             "outputs": outputs,
             "energy": energy(stage_tier_name, tier_eus, CONFIG["energy_mult"]),
-        })
-
-        press_tier = stage_tier(tier_name, "filter_press", tier_names, offsets)
-        recipes.append({
-            "id": f"gen:filter_press:{color}:sludge",
-            "machine": "filter_press",
-            "shaped": False,
-            "inputs": [{"item": form_display("sludge", color), "count": 1}],
-            "outputs": [{"fluid": "slurry", "amount": CONFIG["fluid_out_mb"]}],
-            "energy": energy(press_tier, tier_eus, CONFIG["energy_mult"]),
         })
     return recipes
 

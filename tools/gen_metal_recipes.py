@@ -21,6 +21,9 @@ CAST_FORMS = (
     ("rod", "Rod Casting Mold"),
 )
 
+NONMETALS = ("coal", "carbon", "diamond", "emerald", "lapis", "amethyst",
+             "quartz", "redstone", "rock_salt")
+
 
 def build(args, tier_names, tier_indices, tier_eus, offsets):
     recipes = []
@@ -30,6 +33,35 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
             continue
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
+        pure = form_display("dust_pure", color)
+        ingot = form_display("ingot", color)
+
+        if color in NONMETALS:
+            recipes.append({
+                "id": f"gen:furnace:{color}:ingot",
+                "machine": "furnace",
+                "shaped": False,
+                "inputs": [{"item": pure, "count": 1}],
+                "outputs": [{"item": ingot, "count": 1}],
+            })
+            recipes.append({
+                "id": f"gen:bender:{color}:plate",
+                "machine": "bender",
+                "shaped": False,
+                "inputs": [{"item": ingot, "count": 1}],
+                "outputs": [{"item": form_display("plate", color),
+                             "count": 1}],
+            })
+            recipes.append({
+                "id": f"gen:bender:{color}:rod",
+                "machine": "bender",
+                "shaped": False,
+                "inputs": [{"item": ingot, "count": 1}],
+                "outputs": [{"item": form_display("rod", color),
+                             "count": 2}],
+            })
+            continue
+
         molten = f"molten_{color}"
         cast_count = stage_yield(tier_index, 2.0)
 
@@ -38,7 +70,7 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
             "id": f"gen:{CONFIG['smelter']}:{color}:melt",
             "machine": CONFIG["smelter"],
             "shaped": False,
-            "inputs": [{"item": form_display("dust_pure", color), "count": 1}],
+            "inputs": [{"item": pure, "count": 1}],
             "outputs": [{"fluid": molten, "amount": CONFIG["molten_mb"]}],
             "energy": energy(smelt_tier, tier_eus, CONFIG["energy_mult"]),
         })
