@@ -122,8 +122,12 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
   memcpy(m.id, id, strlen(id) + 1);
   memcpy(m.name, name, strlen(name) + 1);
   m.voltageTier = (uint8_t)tier;
-  if (m.fluidTankCount > 0 && tier > 0) {
-    uint64_t mult = 1ull << (2 * (int)tier);
+  if (m.fluidTankCount > 0) {
+    uint64_t mult = 1ull;
+    for (int step = 0; step < (int)tier; step++) {
+      mult *= 4ull;
+      if (mult > (uint64_t)UINT32_MAX) { mult = (uint64_t)UINT32_MAX; break; }
+    }
     for (int i = 0; i < m.fluidTankCount; i++) {
       uint64_t cap = (uint64_t)m.fluidTanks[i].capacity * mult;
       m.fluidTanks[i].capacity = cap > UINT32_MAX ? UINT32_MAX : (uint32_t)cap;
