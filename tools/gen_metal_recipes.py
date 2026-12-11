@@ -107,20 +107,6 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "inputs": [{"item": feed, "count": 1}],
                 "outputs": [{"item": ingot, "count": 1}],
             })
-            recipes.append({
-                "id": f"gen:bender:{color}:plate",
-                "machine": "bender",
-                "shaped": False,
-                "inputs": [{"item": ingot, "count": 1}],
-                "outputs": [{"item": form_display("plate", color), "count": 1}],
-            })
-            recipes.append({
-                "id": f"gen:bender:{color}:rod",
-                "machine": "bender",
-                "shaped": False,
-                "inputs": [{"item": ingot, "count": 1}],
-                "outputs": [{"item": form_display("rod", color), "count": 2}],
-            })
             continue
 
         # default metal: smelt dust to molten, then cast

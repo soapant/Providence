@@ -21,9 +21,6 @@ RELATIONS = [
     {"machine": "wiremill", "mode": 16, "in": "ingot", "in_count": 8, "out_wire": 16, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 32, "in": "ingot", "in_count": 16, "out_wire": 32, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 64, "in": "ingot", "in_count": 32, "out_wire": 64, "out_count": 1, "any_material": True},
-    {"machine": "bender", "mode": 1, "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "any_material": True},
-    {"machine": "bender", "mode": 1, "in": "ingot_double", "in_count": 1, "out": "plate_double", "out_count": 1, "any_material": True},
-    {"machine": "bender", "mode": 10, "in": "ingot", "in_count": 1, "out": "foil", "out_count": 4, "any_material": True},
 ]
 
 SHAPED_RELATIONS = [

@@ -430,40 +430,6 @@
       ]
     },
     {
-      "id": "gen:bender:carbon:plate",
-      "machine": "bender",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Carbon Ingot",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Carbon Plate",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "id": "gen:bender:carbon:rod",
-      "machine": "bender",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Carbon Ingot",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Carbon Rod",
-          "count": 2
-        }
-      ]
-    },
-    {
       "id": "gen:smelter:chromium:melt",
       "machine": "smelter",
       "shaped": false,
@@ -2837,40 +2803,6 @@
       ]
     },
     {
-      "id": "gen:bender:coal:plate",
-      "machine": "bender",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Coal Ingot",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Coal Plate",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "id": "gen:bender:coal:rod",
-      "machine": "bender",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Coal Ingot",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Coal Rod",
-          "count": 2
-        }
-      ]
-    },
-    {
       "id": "gen:furnace:redstone:ingot",
       "machine": "furnace",
       "shaped": false,
@@ -2884,40 +2816,6 @@
         {
           "item": "Redstone Ingot",
           "count": 1
-        }
-      ]
-    },
-    {
-      "id": "gen:bender:redstone:plate",
-      "machine": "bender",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Redstone Ingot",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Redstone Plate",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "id": "gen:bender:redstone:rod",
-      "machine": "bender",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Redstone Ingot",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Redstone Rod",
-          "count": 2
         }
       ]
     },
@@ -3061,40 +2959,6 @@
         {
           "item": "Rock Salt Ingot",
           "count": 1
-        }
-      ]
-    },
-    {
-      "id": "gen:bender:rock_salt:plate",
-      "machine": "bender",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Rock Salt Ingot",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Rock Salt Plate",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "id": "gen:bender:rock_salt:rod",
-      "machine": "bender",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Rock Salt Ingot",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Rock Salt Rod",
-          "count": 2
         }
       ]
     }
