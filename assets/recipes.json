@@ -925,19 +925,19 @@
       "outputs": [
         {
           "fluid": "middle_oil",
-          "amount": 30
+          "amount": 10
         },
         {
           "fluid": "creosote",
-          "amount": 24
+          "amount": 8
         },
         {
           "fluid": "anthracene_oil",
-          "amount": 75
+          "amount": 27
         },
         {
           "fluid": "pitch",
-          "amount": 140
+          "amount": 55
         }
       ],
       "energy": {
@@ -1032,11 +1032,11 @@
       "outputs": [
         {
           "fluid": "flue_gas",
-          "amount": 500
+          "amount": 200
         },
         {
           "fluid": "carbon_dioxide",
-          "amount": 100
+          "amount": 50
         },
         {
           "fluid": "aromatics",
@@ -1674,9 +1674,9 @@
       ],
       "outputs": [
         {
-          "item": "Gold Plate",
+          "item": "Gold Dust",
           "count": 1,
-          "chance": 50
+          "chance": 5
         }
       ],
       "energy": {
@@ -1696,9 +1696,9 @@
       ],
       "outputs": [
         {
-          "item": "Silver Plate",
+          "item": "Silver Dust",
           "count": 1,
-          "chance": 30
+          "chance": 3
         }
       ],
       "energy": {
@@ -1787,6 +1787,81 @@
         {
           "fluid": "steam",
           "amount": 1000
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "roaster",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Dust",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Quicklime Dust",
+          "count": 1
+        },
+        {
+          "fluid": "carbon_dioxide",
+          "amount": 100
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "LV"
+      }
+    },
+    {
+      "machine": "centrifuge",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Coke Dust",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Carbon Dust",
+          "count": 2
+        },
+        {
+          "item": "Ash Dust",
+          "count": 1
+        }
+      ],
+      "energy": {
+        "type": "eu",
+        "euPerTick": 32,
+        "minTier": "MV"
+      }
+    },
+    {
+      "machine": "evaporator",
+      "shaped": false,
+      "inputs": [
+        {
+          "fluid": "water_saline",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "water",
+          "amount": 200
+        },
+        {
+          "item": "Rock Salt Dust",
+          "count": 1
         }
       ],
       "energy": {

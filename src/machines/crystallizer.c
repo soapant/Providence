@@ -26,9 +26,10 @@ static void CrystallizerInit(void) {
       .slotCount = 2,
       .inputSlots = 1,
       .outputSlots = 1,
-      .fluidTankCount = 1,
+      .fluidTankCount = 2,
       .fluidTanks = {
           [0] = {.capacity = CRYSTAL_TANK_CAPACITY, .input = true},
+          [1] = {.capacity = CRYSTAL_TANK_CAPACITY, .output = true},
       },
       .defaultTime = 40,
   };

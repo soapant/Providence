@@ -27,10 +27,11 @@ static void PrecipitationTankInit(void) {
       .slotCount = 2,
       .inputSlots = 1,
       .outputSlots = 1,
-      .fluidTankCount = 2,
+      .fluidTankCount = 3,
       .fluidTanks = {
           [0] = {.capacity = PRECIP_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = PRECIP_TANK_CAPACITY, .output = true},
+          [1] = {.capacity = PRECIP_TANK_CAPACITY, .input = true},
+          [2] = {.capacity = PRECIP_TANK_CAPACITY, .output = true},
       },
       .defaultTime = 40,
   };

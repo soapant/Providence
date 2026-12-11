@@ -5,8 +5,6 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define MIXER_IN_SLOT 0
-#define MIXER_OUT_SLOT 1
 #define MIXER_TANK_IN_A 0
 #define MIXER_TANK_IN_B 1
 #define MIXER_TANK_IN_C 2
@@ -14,9 +12,12 @@
 #define MIXER_RECIPE_ID "mixer"
 #define MIXER_TANK_CAPACITY 4000u
 
-static MachineSlot slots[2] = {
-      [MIXER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [MIXER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+static MachineSlot slots[5] = {
+      [0] = {.role = MACHINE_SLOT_INPUT},
+      [1] = {.role = MACHINE_SLOT_INPUT},
+      [2] = {.role = MACHINE_SLOT_INPUT},
+      [3] = {.role = MACHINE_SLOT_INPUT},
+      [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void MixerInit(void) {
@@ -26,8 +27,8 @@ static void MixerInit(void) {
       .recipeId = MIXER_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
+      .slotCount = 5,
+      .inputSlots = 4,
       .outputSlots = 1,
       .fluidTankCount = 4,
       .fluidTanks = {
