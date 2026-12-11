@@ -12,8 +12,9 @@
 #include "capability.h"
 
 static void InitGame(void) {
+  SetTraceLogLevel(LOG_WARNING);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
-  InitWindow(1,1,"t"); SetTraceLogLevel(LOG_NONE);
+  InitWindow(1,1,"t");
   Block_LoadManifest("assets/blocks.json"); Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_LoadManifest("assets/blocks.json"); Block_InitRegistry();
   Item_LoadManifest("assets/items.json"); Item_InitRegistry();

@@ -14,9 +14,10 @@
 #include "science.h"
 
 static void InitGame(void) {
+  SetTraceLogLevel(LOG_WARNING);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
-  SetTraceLogLevel(LOG_NONE);
+
   Block_LoadManifest("assets/blocks.json");
   VoltageTier_LoadData("core/voltage_data.csv");
   Science_Init();

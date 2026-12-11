@@ -56,9 +56,10 @@ static void CountDrop(World *world, Vector3 pos, ItemId id, int count,
 }
 
 static void InitGame(void) {
+  SetTraceLogLevel(LOG_WARNING);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
-  SetTraceLogLevel(LOG_NONE);
+
   Block_LoadManifest("assets/blocks.json");
   VoltageTier_LoadData("core/voltage_data.csv");
   MaterialData_Load("core/material_data.csv");

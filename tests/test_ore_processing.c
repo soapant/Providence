@@ -397,9 +397,11 @@ static void CheckJsonNames(const char *path) {
 }
 
 int main(void) {
+  SetTraceLogLevel(LOG_WARNING);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   GameState game = {0};
   Game_Init(&game);
+
 
   LoadOreMaterials("core/material_data.csv");
   LoadStageTiers("core/stage_tiers.csv");

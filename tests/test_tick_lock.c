@@ -23,9 +23,10 @@ REGISTER_MACHINE(lock_test, "Lock Test",
                   .drop = "Lock Test", .tickInterval = 1, .tickOnPlace = true));
 
 int main(void) {
+  SetTraceLogLevel(LOG_WARNING);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
-  SetTraceLogLevel(LOG_NONE);
+
   Block_LoadManifest("assets/blocks.json");
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
