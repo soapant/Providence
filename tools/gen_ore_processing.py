@@ -10,7 +10,6 @@ from ore_recipes import energy, fluid_amount, run_generator, stage_tier, TIER_YI
 
 CONFIG = {
     "machine": "ore_mill",
-    "mode": 1,
     "byproduct_form": "dust",
     "fluid_mb": 100,
     "fluid_tier_mult": 1,
@@ -72,7 +71,6 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
             recipes.append({
                 "id": f"gen:{CONFIG['machine']}:{color}:crush{stage_index + 1}",
                 "machine": CONFIG["machine"],
-                "mode": CONFIG["mode"],
                 "shaped": False,
                 "inputs": inputs,
                 "outputs": outputs,
