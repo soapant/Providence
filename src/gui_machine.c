@@ -312,21 +312,27 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     leftCols = 1;
   if (rightCols < 1)
     rightCols = 1;
-  int leftTotal = 0, rightTotal = 0;
+  int leftItems = 0, rightItems = 0, leftFluids = 0, rightFluids = 0;
   for (int i = 0; i < m->slotCount; i++) {
     if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
       continue;
     if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
-      rightTotal++;
+      rightItems++;
     else
-      leftTotal++;
+      leftItems++;
   }
   for (int t = 0; t < m->fluidTankCount; t++) {
     if (m->fluidTanks[t].input)
-      leftTotal++;
+      leftFluids++;
     else if (m->fluidTanks[t].output)
-      rightTotal++;
+      rightFluids++;
   }
+  int leftItemRows = leftItems > 0 ? (leftItems + leftCols - 1) / leftCols : 0;
+  int rightItemRows = rightItems > 0 ? (rightItems + rightCols - 1) / rightCols : 0;
+  int leftFluidRows = leftFluids > 0 ? (leftFluids + leftCols - 1) / leftCols : 0;
+  int rightFluidRows = rightFluids > 0 ? (rightFluids + rightCols - 1) / rightCols : 0;
+  int leftRows = leftItemRows + leftFluidRows;
+  int rightRows = rightItemRows + rightFluidRows;
   int leftSeen = 0, rightSeen = 0;
   int added = 0;
   for (int i = 0; i < m->slotCount; i++) {
@@ -334,9 +340,8 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
       continue;
     bool out = m->slots[i].role == MACHINE_SLOT_OUTPUT;
     int idx = out ? rightSeen++ : leftSeen++;
-    int total = out ? rightTotal : leftTotal;
     int cols = out ? rightCols : leftCols;
-    int rowCount = (total + cols - 1) / cols;
+    int rowCount = out ? rightRows : leftRows;
     int col = idx % cols;
     int row = idx / cols;
     int x = out ? arrowRight + 12 + col * step
@@ -347,14 +352,16 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     if (Gui_AddMachineSlot(screen, r, m, i, previewSlots, bound) >= 0)
       added++;
   }
+  leftSeen = 0;
+  rightSeen = 0;
   for (int t = 0; t < m->fluidTankCount; t++) {
     bool out = !m->fluidTanks[t].input && m->fluidTanks[t].output;
     int idx = out ? rightSeen++ : leftSeen++;
-    int total = out ? rightTotal : leftTotal;
     int cols = out ? rightCols : leftCols;
-    int rowCount = (total + cols - 1) / cols;
+    int rowCount = out ? rightRows : leftRows;
+    int itemRows = out ? rightItemRows : leftItemRows;
     int col = idx % cols;
-    int row = idx / cols;
+    int row = itemRows + idx / cols;
     int x = out ? arrowRight + 12 + col * step
                 : arrowLeft - 12 - l->slotSize - col * step;
     int yTop = centerY - (rowCount * step - l->pad) / 2;
