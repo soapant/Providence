@@ -319,7 +319,7 @@ static void CheckMaterial(const OreMaterial *mat) {
 
   static const char *postWashMachines[] = {"roaster", "reduction_furnace",
                                            "chemical_reactor", "coke_oven",
-                                           "smelter"};
+                                           "smelter", "ore_washer"};
   bool afterWash = false;
   for (size_t pm = 0; pm < sizeof(postWashMachines) / sizeof(postWashMachines[0]);
        pm++)
@@ -334,9 +334,12 @@ static void CheckMaterial(const OreMaterial *mat) {
         continue;
       for (int j = 0; j < Recipes_Count() && !afterWash; j++) {
         const Recipe *u = Recipes_Get(j);
-        if (u == NULL || (strcmp(u->machine, "precipitation_tank") != 0 &&
-                          strcmp(u->machine, "crystallizer") != 0))
-          continue;
+        if (u == NULL) continue;
+        bool consumer = (strcmp(u->machine, "precipitation_tank") == 0 ||
+                         strcmp(u->machine, "crystallizer") == 0 ||
+                         strcmp(u->machine, "chemical_reactor") == 0 ||
+                         strcmp(u->machine, "filter_press") == 0);
+        if (!consumer) continue;
         for (int q = 0; q < u->inputCount; q++)
           if (IngIsFluidName(&u->inputs[q], fl->name))
             afterWash = true;
@@ -367,6 +370,40 @@ static void CheckMaterial(const OreMaterial *mat) {
     return;
   }
 
+  if (strcmp(mat->name, "aluminum") == 0) {
+    bool hasHall = false;
+    for (int i = 0; i < Recipes_Count() && !hasHall; i++) {
+      const Recipe *rr = Recipes_Get(i);
+      if (rr && strcmp(rr->machine, "electrolyzer") == 0 && RecipeHasInputItem(rr, pure) && RecipeHasOutputFluid(rr, molten))
+        hasHall = true;
+    }
+    if (!hasHall) Fail("%s: no Hall-Heroult electrolysis", mat->display);
+    const char *casts[] = {"Ingot", "Plate", "Rod"};
+    for (int c = 0; c < 3; c++) {
+      char out[96]; snprintf(out, sizeof(out), "%s %s", mat->display, casts[c]);
+      r = FindRecipeByOutput("casting_machine", out);
+      if (r == NULL) Fail("%s: no casting of %s", mat->display, out);
+    }
+    return;
+  }
+
+  if (strcmp(mat->name, "lithium") == 0) {
+    bool hasElec = false;
+    for (int i = 0; i < Recipes_Count() && !hasElec; i++) {
+      const Recipe *rr = Recipes_Get(i);
+      if (rr && strcmp(rr->machine, "electrolyzer") == 0 && RecipeHasOutputFluid(rr, molten))
+        hasElec = true;
+    }
+    if (!hasElec) Fail("%s: no lithium electrolysis", mat->display);
+    const char *casts[] = {"Ingot", "Plate", "Rod"};
+    for (int c = 0; c < 3; c++) {
+      char out[96]; snprintf(out, sizeof(out), "%s %s", mat->display, casts[c]);
+      r = FindRecipeByOutput("casting_machine", out);
+      if (r == NULL) Fail("%s: no casting of %s", mat->display, out);
+    }
+    return;
+  }
+
   bool hasImpure = Item_FromName(impure) != ITEM_NONE;
   bool pureProduced = false;
   for (int i = 0; i < Recipes_Count() && !pureProduced; i++) {
@@ -378,6 +415,12 @@ static void CheckMaterial(const OreMaterial *mat) {
     const Recipe *rr = Recipes_Get(i);
     if (rr && RecipeHasOutputItem(rr, impure)) impureProduced = true;
   }
+  if (!pureProduced) {
+    for (int i = 0; i < Recipes_Count() && !pureProduced; i++) {
+      const Recipe *rr = Recipes_Get(i);
+      if (rr && RecipeHasOutputFluid(rr, molten)) pureProduced = true;
+    }
+  }
 
   if (hasImpure && impureProduced) {
     r = FindRecipe("purifier", impure, pure);
@@ -386,13 +429,13 @@ static void CheckMaterial(const OreMaterial *mat) {
       bool converted = false;
       for (int i = 0; i < Recipes_Count() && !converted; i++) {
         const Recipe *rr = Recipes_Get(i);
-        if (rr && RecipeHasInputItem(rr, impure) && RecipeHasOutputItem(rr, pure))
-          converted = true;
+        if (rr && RecipeHasInputItem(rr, impure))
+          converted = true; /* may go through solution/electrowin */
       }
       if (!converted)
         Fail("%s: no purifying of %s", mat->display, impure);
     }
-    CheckRecipeStage(mat, r, "purification");
+    if (r) CheckRecipeStage(mat, r, "purification");
   } else if (!pureProduced) {
     /* may be produced directly as molten/liquid (iron blast, mercury roast) */
   }

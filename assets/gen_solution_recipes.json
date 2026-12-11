@@ -6,7 +6,7 @@
       "shaped": false,
       "inputs": [
         {
-          "fluid": "aluminum_pregnant_leach_solution",
+          "fluid": "sodium_aluminate_solution",
           "amount": 2000
         }
       ],
@@ -16,8 +16,8 @@
           "count": 2
         },
         {
-          "fluid": "spent_lye",
-          "amount": 2000
+          "fluid": "red_mud",
+          "amount": 1000
         }
       ],
       "energy": {
@@ -147,36 +147,6 @@
       }
     },
     {
-      "id": "gen:purifier:carbon:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Carbon Dust",
-          "count": 1
-        },
-        {
-          "fluid": "hydrochloric_acid",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Carbon Dust",
-          "count": 1
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
-    },
-    {
       "id": "gen:purifier:chromium:pure",
       "machine": "purifier",
       "shaped": false,
@@ -237,96 +207,6 @@
       }
     },
     {
-      "id": "gen:purifier:copper:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Copper Dust",
-          "count": 1
-        },
-        {
-          "fluid": "sulfuric_acid",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Copper Dust",
-          "count": 1
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      }
-    },
-    {
-      "id": "gen:purifier:gold:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Gold Dust",
-          "count": 1
-        },
-        {
-          "fluid": "cyanide_solution",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Gold Dust",
-          "count": 2
-        },
-        {
-          "fluid": "barren_cyanide_solution",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
-      }
-    },
-    {
-      "id": "gen:purifier:iridium:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Iridium Dust",
-          "count": 1
-        },
-        {
-          "fluid": "ammonium_chloride",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Iridium Dust",
-          "count": 3
-        },
-        {
-          "fluid": "tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 524288,
-        "minTier": "UHV"
-      }
-    },
-    {
       "id": "gen:purifier:lead:pure",
       "machine": "purifier",
       "shaped": false,
@@ -349,38 +229,8 @@
       }
     },
     {
-      "id": "gen:purifier:lithium:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Lithium Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Lithium Dust",
-          "count": 2
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:precipitation_tank:lithium:precipitation",
-      "machine": "precipitation_tank",
+      "id": "gen:chemical_reactor:lithium:carbonate",
+      "machine": "chemical_reactor",
       "shaped": false,
       "inputs": [
         {
@@ -394,7 +244,7 @@
       ],
       "outputs": [
         {
-          "item": "Impure Lithium Dust",
+          "item": "Pure Lithium Dust",
           "count": 2
         },
         {
@@ -404,38 +254,8 @@
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:purifier:molybdenum:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Molybdenum Dust",
-          "count": 1
-        },
-        {
-          "fluid": "ammonia",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Molybdenum Dust",
-          "count": 3
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
+        "euPerTick": 2048,
+        "minTier": "IV"
       }
     },
     {
@@ -526,126 +346,6 @@
         "type": "eu",
         "euPerTick": 131072,
         "minTier": "UV"
-      }
-    },
-    {
-      "id": "gen:purifier:osmium:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Osmium Dust",
-          "count": 1
-        },
-        {
-          "fluid": "hydrochloric_acid",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Osmium Dust",
-          "count": 3
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 524288,
-        "minTier": "UHV"
-      }
-    },
-    {
-      "id": "gen:purifier:palladium:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Palladium Dust",
-          "count": 1
-        },
-        {
-          "fluid": "hydrochloric_acid",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Palladium Dust",
-          "count": 3
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 524288,
-        "minTier": "UHV"
-      }
-    },
-    {
-      "id": "gen:purifier:platinum:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Platinum Dust",
-          "count": 1
-        },
-        {
-          "fluid": "ammonium_chloride",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Platinum Dust",
-          "count": 3
-        },
-        {
-          "fluid": "tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 524288,
-        "minTier": "UHV"
-      }
-    },
-    {
-      "id": "gen:purifier:silver:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Silver Dust",
-          "count": 1
-        },
-        {
-          "fluid": "cyanide_solution",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Silver Dust",
-          "count": 2
-        },
-        {
-          "fluid": "barren_cyanide_solution",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
       }
     },
     {
@@ -946,216 +646,6 @@
         "type": "eu",
         "euPerTick": 131072,
         "minTier": "UV"
-      }
-    },
-    {
-      "id": "gen:purifier:zinc:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Zinc Dust",
-          "count": 1
-        },
-        {
-          "fluid": "sulfuric_acid",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Zinc Dust",
-          "count": 1
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:purifier:diamond:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Diamond Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Diamond Dust",
-          "count": 2
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      }
-    },
-    {
-      "id": "gen:purifier:lapis:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Lapis Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Lapis Dust",
-          "count": 1
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:purifier:emerald:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Emerald Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Emerald Dust",
-          "count": 1
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
-    },
-    {
-      "id": "gen:purifier:amethyst:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Amethyst Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Amethyst Dust",
-          "count": 1
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      }
-    },
-    {
-      "id": "gen:purifier:quartz:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Quartz Dust",
-          "count": 1
-        },
-        {
-          "fluid": "hydrochloric_acid",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Quartz Dust",
-          "count": 1
-        },
-        {
-          "fluid": "acid_tailings",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      }
-    },
-    {
-      "id": "gen:purifier:redstone:pure",
-      "machine": "purifier",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Impure Redstone Dust",
-          "count": 1
-        },
-        {
-          "fluid": "water",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "item": "Pure Redstone Dust",
-          "count": 1
-        },
-        {
-          "fluid": "spent_brine",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
       }
     },
     {

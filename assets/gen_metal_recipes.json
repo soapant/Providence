@@ -1,25 +1,37 @@
 {
   "recipes": [
     {
-      "id": "gen:smelter:aluminum:melt",
-      "machine": "smelter",
+      "id": "gen:electrolyzer:aluminum:hall_heroult",
+      "machine": "electrolyzer",
       "shaped": false,
       "inputs": [
         {
           "item": "Pure Aluminum Dust",
           "count": 1
+        },
+        {
+          "item": "Carbon Dust",
+          "count": 1
+        },
+        {
+          "fluid": "cryolite",
+          "amount": 100
         }
       ],
       "outputs": [
         {
           "fluid": "molten_aluminum",
           "amount": 1000
+        },
+        {
+          "fluid": "carbon_dioxide",
+          "amount": 500
         }
       ],
       "energy": {
         "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
+        "euPerTick": 512,
+        "minTier": "EV"
       }
     },
     {
@@ -1049,28 +1061,6 @@
         "type": "eu",
         "euPerTick": 128,
         "minTier": "HV"
-      }
-    },
-    {
-      "id": "gen:smelter:lithium:melt",
-      "machine": "smelter",
-      "shaped": false,
-      "inputs": [
-        {
-          "item": "Pure Lithium Dust",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "fluid": "molten_lithium",
-          "amount": 1000
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
       }
     },
     {

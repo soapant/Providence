@@ -48,7 +48,12 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
         ymult = stage_yield(tier_index, 1.5)
 
         tier = stage_tier(tier_name, "purifier", tier_names, offsets)
-        if process not in ("kroll", "coal_coke", "mercury_roast", "blast", "crystallize", "dissolve"):
+        skip_purifier = process in (
+            "kroll", "coal_coke", "mercury_roast", "blast", "crystallize", "dissolve",
+            "zinc_leach", "copper_smelting", "moly_roast", "aluminum_bayer", "lithium_brine",
+            "gold_cyanide", "silver_cyanide", "pgm_separation", "gem_cut", "graphite_purify",
+            "redstone_roast")
+        if not skip_purifier:
             purifier = {
                 "id": f"gen:purifier:{color}:pure",
                 "machine": "purifier",
@@ -62,11 +67,40 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 purifier["outputs"].append(
                     {"fluid": PURIFY_WASTE.get(purify, "acid_tailings"),
                      "amount": 1000})
-            elif process not in ("mercury_roast",):
-                pass
             recipes.append(purifier)
 
         solution = optional(get(row, "wash_output_fluid"))
+        if process in ("aluminum_bayer",):
+            amount = fluid_amount(CONFIG["fluid_mb"], tier_index,
+                                  CONFIG["fluid_min_tier"],
+                                  CONFIG["fluid_tier_mult"])
+            tier = stage_tier(tier_name, "crystallizer", tier_names, offsets)
+            recipes.append({
+                "id": f"gen:crystallizer:{color}:crystal",
+                "machine": "crystallizer",
+                "shaped": False,
+                "inputs": [{"fluid": solution, "amount": amount}],
+                "outputs": [{"item": form_display("crystal", color), "count": ymult},
+                            {"fluid": "red_mud", "amount": amount // 2}],
+                "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
+            })
+            continue
+        if process in ("lithium_brine",):
+            amount = fluid_amount(CONFIG["fluid_mb"], tier_index,
+                                  CONFIG["fluid_min_tier"],
+                                  CONFIG["fluid_tier_mult"])
+            tier = stage_tier(tier_name, "chemical_reactor", tier_names, offsets)
+            recipes.append({
+                "id": f"gen:chemical_reactor:{color}:carbonate",
+                "machine": "chemical_reactor",
+                "shaped": False,
+                "inputs": [{"fluid": solution, "amount": amount},
+                           {"fluid": "sodium_carbonate", "amount": amount // 2}],
+                "outputs": [{"item": form_display("dust_pure", color), "count": ymult},
+                            {"fluid": "spent_brine", "amount": amount}],
+                "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
+            })
+            continue
         if process not in ("precipitate", "crystallize", "dissolve") or not solution:
             continue
         amount = fluid_amount(CONFIG["fluid_mb"], tier_index,

@@ -3549,12 +3549,20 @@
         {
           "item": "Raw Lapis Ore",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
         }
       ],
       "outputs": [
         {
           "item": "Crushed Lapis",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 200
         },
         {
           "item": "Limestone Dust",
@@ -3581,12 +3589,20 @@
         {
           "item": "Crushed Lapis",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
         }
       ],
       "outputs": [
         {
           "item": "Purified Crushed Lapis",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 200
         },
         {
           "item": "Calcite Dust",
@@ -3608,12 +3624,20 @@
         {
           "item": "Purified Crushed Lapis",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
         }
       ],
       "outputs": [
         {
           "item": "Refined Crushed Lapis",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 200
         },
         {
           "item": "Pyrite Dust",
@@ -3635,12 +3659,20 @@
         {
           "item": "Raw Emerald Ore",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
         }
       ],
       "outputs": [
         {
           "item": "Crushed Emerald",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 300
         },
         {
           "item": "Schist Dust",
@@ -3667,12 +3699,20 @@
         {
           "item": "Crushed Emerald",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
         }
       ],
       "outputs": [
         {
           "item": "Purified Crushed Emerald",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 300
         },
         {
           "item": "Quartz Dust",
@@ -3699,12 +3739,20 @@
         {
           "item": "Purified Crushed Emerald",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
         }
       ],
       "outputs": [
         {
           "item": "Refined Crushed Emerald",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 300
         },
         {
           "item": "Aluminum Dust",
@@ -3726,12 +3774,20 @@
         {
           "item": "Raw Amethyst Ore",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
         }
       ],
       "outputs": [
         {
           "item": "Crushed Amethyst",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 300
         },
         {
           "item": "Basalt Dust",
@@ -3758,12 +3814,20 @@
         {
           "item": "Crushed Amethyst",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
         }
       ],
       "outputs": [
         {
           "item": "Purified Crushed Amethyst",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 300
         },
         {
           "item": "Quartz Dust",
@@ -3785,12 +3849,20 @@
         {
           "item": "Purified Crushed Amethyst",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 300
         }
       ],
       "outputs": [
         {
           "item": "Refined Crushed Amethyst",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 300
         },
         {
           "item": "Calcite Dust",
@@ -3812,12 +3884,20 @@
         {
           "item": "Raw Quartz Ore",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
         }
       ],
       "outputs": [
         {
           "item": "Crushed Quartz",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 200
         },
         {
           "item": "Granite Dust",
@@ -3844,12 +3924,20 @@
         {
           "item": "Crushed Quartz",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
         }
       ],
       "outputs": [
         {
           "item": "Purified Crushed Quartz",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 200
         },
         {
           "item": "Silica Dust",
@@ -3876,12 +3964,20 @@
         {
           "item": "Purified Crushed Quartz",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 200
         }
       ],
       "outputs": [
         {
           "item": "Refined Crushed Quartz",
           "count": 1
+        },
+        {
+          "fluid": "ore_slurry",
+          "amount": 200
         },
         {
           "item": "Kaolin Dust",

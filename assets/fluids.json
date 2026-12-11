@@ -1371,34 +1371,6 @@
       "tier": "LV"
     },
     {
-      "name": "ore_slurry",
-      "displayName": "Ore Slurry",
-      "texture": "assets/fluid/ore_slurry.png",
-      "tooltip": "",
-      "tier": "LV"
-    },
-    {
-      "name": "barren_cyanide_solution",
-      "displayName": "Barren Cyanide Solution",
-      "texture": "assets/fluid/barren_cyanide_solution.png",
-      "tooltip": "NaCN (spent)",
-      "tier": "MV"
-    },
-    {
-      "name": "spent_lye",
-      "displayName": "Spent Lye",
-      "texture": "assets/fluid/spent_lye.png",
-      "tooltip": "NaOH (spent)",
-      "tier": "MV"
-    },
-    {
-      "name": "red_mud",
-      "displayName": "Red Mud",
-      "texture": "assets/fluid/red_mud.png",
-      "tooltip": "",
-      "tier": "LV"
-    },
-    {
       "name": "sodium_aluminate_solution",
       "displayName": "Sodium Aluminate Solution",
       "texture": "assets/fluid/sodium_aluminate_solution.png",
@@ -1432,6 +1404,76 @@
       "texture": "assets/fluid/pgm_pregnant_solution.png",
       "tooltip": "",
       "tier": "HV"
+    },
+    {
+      "name": "carbon_monoxide_gas",
+      "displayName": "Carbon Monoxide",
+      "texture": "assets/fluid/carbon_monoxide_gas.png",
+      "tooltip": "CO",
+      "tier": "LV"
+    },
+    {
+      "name": "sodium_hydroxide_solution",
+      "displayName": "Sodium Hydroxide Solution",
+      "texture": "assets/fluid/sodium_hydroxide_solution.png",
+      "tooltip": "NaOH",
+      "tier": "MV"
+    },
+    {
+      "name": "molten_alumina",
+      "displayName": "Molten Alumina",
+      "texture": "assets/fluid/molten_alumina.png",
+      "tooltip": "Al2O3",
+      "tier": "HV"
+    },
+    {
+      "name": "copper_sulfate_solution",
+      "displayName": "Copper Sulfate Solution",
+      "texture": "assets/fluid/copper_sulfate_solution.png",
+      "tooltip": "CuSO4",
+      "tier": "MV"
+    },
+    {
+      "name": "nickel_sulfate_solution",
+      "displayName": "Nickel Sulfate Solution",
+      "texture": "assets/fluid/nickel_sulfate_solution.png",
+      "tooltip": "NiSO4",
+      "tier": "MV"
+    },
+    {
+      "name": "pregnant_gold_solution",
+      "displayName": "Pregnant Gold Solution",
+      "texture": "assets/fluid/pregnant_gold_solution.png",
+      "tooltip": "Au(CN)2-",
+      "tier": "HV"
+    },
+    {
+      "name": "pregnant_silver_solution",
+      "displayName": "Pregnant Silver Solution",
+      "texture": "assets/fluid/pregnant_silver_solution.png",
+      "tooltip": "Ag(CN)2-",
+      "tier": "HV"
+    },
+    {
+      "name": "pgm_chloride_solution",
+      "displayName": "PGM Chloride Solution",
+      "texture": "assets/fluid/pgm_chloride_solution.png",
+      "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "molten_cryolite",
+      "displayName": "Molten Cryolite",
+      "texture": "assets/fluid/molten_cryolite.png",
+      "tooltip": "Na3AlF6",
+      "tier": "HV"
+    },
+    {
+      "name": "lithium_chloride_solution",
+      "displayName": "Lithium Chloride Solution",
+      "texture": "assets/fluid/lithium_chloride_solution.png",
+      "tooltip": "LiCl",
+      "tier": "MV"
     },
     {
       "name": "molten_aluminum",

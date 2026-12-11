@@ -10,13 +10,13 @@
           "count": 1
         },
         {
-          "fluid": "alkali_solution",
+          "fluid": "sodium_hydroxide_solution",
           "amount": 2000
         }
       ],
       "outputs": [
         {
-          "fluid": "aluminum_pregnant_leach_solution",
+          "fluid": "sodium_aluminate_solution",
           "amount": 2000
         }
       ],
@@ -898,12 +898,20 @@
         {
           "item": "Refined Crushed Lapis",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
         }
       ],
       "outputs": [
         {
           "item": "Concentrated Lapis",
           "count": 1
+        },
+        {
+          "fluid": "tailings",
+          "amount": 1000
         }
       ],
       "energy": {
@@ -920,12 +928,20 @@
         {
           "item": "Refined Crushed Emerald",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1500
         }
       ],
       "outputs": [
         {
           "item": "Concentrated Emerald",
           "count": 1
+        },
+        {
+          "fluid": "tailings",
+          "amount": 1500
         }
       ],
       "energy": {
@@ -942,12 +958,20 @@
         {
           "item": "Refined Crushed Amethyst",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1500
         }
       ],
       "outputs": [
         {
           "item": "Concentrated Amethyst",
           "count": 1
+        },
+        {
+          "fluid": "tailings",
+          "amount": 1500
         }
       ],
       "energy": {
@@ -964,12 +988,20 @@
         {
           "item": "Refined Crushed Quartz",
           "count": 1
+        },
+        {
+          "fluid": "water",
+          "amount": 1000
         }
       ],
       "outputs": [
         {
           "item": "Concentrated Quartz",
           "count": 1
+        },
+        {
+          "fluid": "tailings",
+          "amount": 1000
         }
       ],
       "energy": {
