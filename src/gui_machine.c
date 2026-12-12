@@ -217,7 +217,12 @@ Rectangle Gui_MachineModeRect(const GuiScreen *screen, int mode) {
 
 void Gui_DrawMachineMode(GuiScreen *screen, int mode) {
   Rectangle r = Gui_MachineModeRect(screen, mode);
-  DrawRectangleRec(r, (Color){39, 40, 59, 255});
+  bool hot = CheckCollisionPointRec(GetMousePosition(), r);
+  Color tint = Ui_Tint(hot);
+  Color bg = {(unsigned char)(39 * tint.r / 255),
+              (unsigned char)(40 * tint.g / 255),
+              (unsigned char)(59 * tint.b / 255), 255};
+  DrawRectangleRec(r, bg);
   DrawRectangleLinesEx(r, 1, (Color){120, 120, 140, 200});
   DrawTextEx(Ui_Font(), GuiMachineModeLabel(mode),
              (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20), 0, WHITE);
