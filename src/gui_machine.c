@@ -65,6 +65,8 @@ static void GuiHoverGeneratorInfo(GuiSlot *slot, GuiScreen *screen, void *user) 
   Ui_DrawTextMarkup(buf, (Vector2){tip.x + 4.0f, tip.y + 3.0f}, tsize, WHITE);
 }
 
+static float GuiMachineModeWidth(int mode);
+
 static void GuiDrawMachineEnergyBar(GuiScreen *screen,
                                     const struct MachineDef *m) {
   if (m == NULL || !screen->bound || m->energyStorageCount <= 0)
@@ -75,7 +77,15 @@ static void GuiDrawMachineEnergyBar(GuiScreen *screen,
                                 &capacity) ||
       capacity == 0)
     return;
-  int w = screen->panelW - 2 * GUI_SLOT_PAD;
+  BlockState *modeState = World_GetBlockState(screen->boundWorld,
+                                              screen->boundX, screen->boundY,
+                                              screen->boundZ);
+  int machineMode =
+      modeState != NULL ? BlockState_GetInt(modeState, MACHINE_MODE_KEY, 0) : 0;
+  int w = screen->panelW - 2 * GUI_SLOT_PAD -
+          (int)GuiMachineModeWidth(machineMode) - GUI_SLOT_PAD;
+  if (w < 60)
+    w = 60;
   int h = 16;
   int x = screen->panelX + GUI_SLOT_PAD;
   int y = screen->panelY + GUI_SLOT_PAD;
@@ -180,21 +190,24 @@ static const char *GuiMachineModeLabel(int mode) {
   return "Mode: none";
 }
 
-Rectangle Gui_MachineModeRect(const GuiScreen *screen, int mode) {
-  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
-  int contentY = screen->panelY + GUI_SLOT_PAD + 20;
-  int mainY = contentY + 3 * step + 32;
+static float GuiMachineModeWidth(int mode) {
   float width = MeasureTextEx(Ui_Font(), GuiMachineModeLabel(mode),
                               Ui_Scale(20), 0).x + 12.0f;
   if (width < 70.0f)
     width = 70.0f;
-  return (Rectangle){(float)(screen->panelX + GUI_SLOT_PAD + 8),
-                     (float)(mainY - 30), width, 24.0f};
+  return width;
+}
+
+Rectangle Gui_MachineModeRect(const GuiScreen *screen, int mode) {
+  float width = GuiMachineModeWidth(mode);
+  return (Rectangle){(float)(screen->panelX + screen->panelW -
+                              GUI_SLOT_PAD - (int)width),
+                     (float)(screen->panelY + GUI_SLOT_PAD), width, 24.0f};
 }
 
 void Gui_DrawMachineMode(GuiScreen *screen, int mode) {
   Rectangle r = Gui_MachineModeRect(screen, mode);
-  DrawRectangleRec(r, (Color){20, 20, 28, 200});
+  DrawRectangleRec(r, (Color){39, 40, 59, 255});
   DrawRectangleLinesEx(r, 1, (Color){120, 120, 140, 200});
   DrawTextEx(Ui_Font(), GuiMachineModeLabel(mode),
              (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20), 0, WHITE);
