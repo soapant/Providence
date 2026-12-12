@@ -558,6 +558,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Vfd"
+    },
+    {
+      "name": "Resin",
+      "icon": "assets/item/resin.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Resin"
     }
   ]
 }
