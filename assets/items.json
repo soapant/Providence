@@ -700,6 +700,42 @@
       "displayName": "Vfd"
     },
     {
+      "name": "ULV Breaker",
+      "displayName": "ULV Breaker",
+      "icon": "assets/item/voltages/voltage_ulv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Chip",
+      "displayName": "ULV Chip",
+      "icon": "assets/item/voltages/voltage_ulv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Connector",
+      "displayName": "ULV Connector",
+      "icon": "assets/item/voltages/voltage_ulv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Contactor",
+      "displayName": "ULV Contactor",
+      "icon": "assets/item/voltages/voltage_ulv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
       "name": "ULV Conveyor Module",
       "displayName": "ULV Conveyor Module",
       "icon": "assets/item/voltages/voltage_ulv_conveyor_module.png",
@@ -763,6 +799,15 @@
       "tier": "ULV"
     },
     {
+      "name": "ULV Fuse",
+      "displayName": "ULV Fuse",
+      "icon": "assets/item/voltages/voltage_ulv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
       "name": "ULV Robot Arm",
       "displayName": "ULV Robot Arm",
       "icon": "assets/item/voltages/voltage_ulv_robot_arm.png",
@@ -788,6 +833,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "ULV"
+    },
+    {
+      "name": "LV Breaker",
+      "displayName": "LV Breaker",
+      "icon": "assets/item/voltages/voltage_lv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Chip",
+      "displayName": "LV Chip",
+      "icon": "assets/item/voltages/voltage_lv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Connector",
+      "displayName": "LV Connector",
+      "icon": "assets/item/voltages/voltage_lv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Contactor",
+      "displayName": "LV Contactor",
+      "icon": "assets/item/voltages/voltage_lv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
     },
     {
       "name": "LV Conveyor Module",
@@ -853,6 +934,15 @@
       "tier": "LV"
     },
     {
+      "name": "LV Fuse",
+      "displayName": "LV Fuse",
+      "icon": "assets/item/voltages/voltage_lv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
       "name": "LV Robot Arm",
       "displayName": "LV Robot Arm",
       "icon": "assets/item/voltages/voltage_lv_robot_arm.png",
@@ -878,6 +968,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "LV"
+    },
+    {
+      "name": "MV Breaker",
+      "displayName": "MV Breaker",
+      "icon": "assets/item/voltages/voltage_mv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Chip",
+      "displayName": "MV Chip",
+      "icon": "assets/item/voltages/voltage_mv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Connector",
+      "displayName": "MV Connector",
+      "icon": "assets/item/voltages/voltage_mv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Contactor",
+      "displayName": "MV Contactor",
+      "icon": "assets/item/voltages/voltage_mv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
     },
     {
       "name": "MV Conveyor Module",
@@ -943,6 +1069,15 @@
       "tier": "MV"
     },
     {
+      "name": "MV Fuse",
+      "displayName": "MV Fuse",
+      "icon": "assets/item/voltages/voltage_mv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
       "name": "MV Robot Arm",
       "displayName": "MV Robot Arm",
       "icon": "assets/item/voltages/voltage_mv_robot_arm.png",
@@ -968,6 +1103,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "MV"
+    },
+    {
+      "name": "HV Breaker",
+      "displayName": "HV Breaker",
+      "icon": "assets/item/voltages/voltage_hv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Chip",
+      "displayName": "HV Chip",
+      "icon": "assets/item/voltages/voltage_hv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Connector",
+      "displayName": "HV Connector",
+      "icon": "assets/item/voltages/voltage_hv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Contactor",
+      "displayName": "HV Contactor",
+      "icon": "assets/item/voltages/voltage_hv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
     },
     {
       "name": "HV Conveyor Module",
@@ -1033,6 +1204,15 @@
       "tier": "HV"
     },
     {
+      "name": "HV Fuse",
+      "displayName": "HV Fuse",
+      "icon": "assets/item/voltages/voltage_hv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
       "name": "HV Robot Arm",
       "displayName": "HV Robot Arm",
       "icon": "assets/item/voltages/voltage_hv_robot_arm.png",
@@ -1058,6 +1238,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "HV"
+    },
+    {
+      "name": "EV Breaker",
+      "displayName": "EV Breaker",
+      "icon": "assets/item/voltages/voltage_ev_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Chip",
+      "displayName": "EV Chip",
+      "icon": "assets/item/voltages/voltage_ev_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Connector",
+      "displayName": "EV Connector",
+      "icon": "assets/item/voltages/voltage_ev_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Contactor",
+      "displayName": "EV Contactor",
+      "icon": "assets/item/voltages/voltage_ev_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
     },
     {
       "name": "EV Conveyor Module",
@@ -1123,6 +1339,15 @@
       "tier": "EV"
     },
     {
+      "name": "EV Fuse",
+      "displayName": "EV Fuse",
+      "icon": "assets/item/voltages/voltage_ev_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
       "name": "EV Robot Arm",
       "displayName": "EV Robot Arm",
       "icon": "assets/item/voltages/voltage_ev_robot_arm.png",
@@ -1148,6 +1373,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "EV"
+    },
+    {
+      "name": "IV Breaker",
+      "displayName": "IV Breaker",
+      "icon": "assets/item/voltages/voltage_iv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Chip",
+      "displayName": "IV Chip",
+      "icon": "assets/item/voltages/voltage_iv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Connector",
+      "displayName": "IV Connector",
+      "icon": "assets/item/voltages/voltage_iv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Contactor",
+      "displayName": "IV Contactor",
+      "icon": "assets/item/voltages/voltage_iv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
     },
     {
       "name": "IV Conveyor Module",
@@ -1213,6 +1474,15 @@
       "tier": "IV"
     },
     {
+      "name": "IV Fuse",
+      "displayName": "IV Fuse",
+      "icon": "assets/item/voltages/voltage_iv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
       "name": "IV Robot Arm",
       "displayName": "IV Robot Arm",
       "icon": "assets/item/voltages/voltage_iv_robot_arm.png",
@@ -1238,6 +1508,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "IV"
+    },
+    {
+      "name": "LuV Breaker",
+      "displayName": "LuV Breaker",
+      "icon": "assets/item/voltages/voltage_luv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Chip",
+      "displayName": "LuV Chip",
+      "icon": "assets/item/voltages/voltage_luv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Connector",
+      "displayName": "LuV Connector",
+      "icon": "assets/item/voltages/voltage_luv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Contactor",
+      "displayName": "LuV Contactor",
+      "icon": "assets/item/voltages/voltage_luv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
     },
     {
       "name": "LuV Conveyor Module",
@@ -1303,6 +1609,15 @@
       "tier": "LuV"
     },
     {
+      "name": "LuV Fuse",
+      "displayName": "LuV Fuse",
+      "icon": "assets/item/voltages/voltage_luv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
       "name": "LuV Robot Arm",
       "displayName": "LuV Robot Arm",
       "icon": "assets/item/voltages/voltage_luv_robot_arm.png",
@@ -1328,6 +1643,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "LuV"
+    },
+    {
+      "name": "ZPM Breaker",
+      "displayName": "ZPM Breaker",
+      "icon": "assets/item/voltages/voltage_zpm_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Chip",
+      "displayName": "ZPM Chip",
+      "icon": "assets/item/voltages/voltage_zpm_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Connector",
+      "displayName": "ZPM Connector",
+      "icon": "assets/item/voltages/voltage_zpm_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Contactor",
+      "displayName": "ZPM Contactor",
+      "icon": "assets/item/voltages/voltage_zpm_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
     },
     {
       "name": "ZPM Conveyor Module",
@@ -1393,6 +1744,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "ZPM Fuse",
+      "displayName": "ZPM Fuse",
+      "icon": "assets/item/voltages/voltage_zpm_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
       "name": "ZPM Robot Arm",
       "displayName": "ZPM Robot Arm",
       "icon": "assets/item/voltages/voltage_zpm_robot_arm.png",
@@ -1418,6 +1778,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "ZPM"
+    },
+    {
+      "name": "UV Breaker",
+      "displayName": "UV Breaker",
+      "icon": "assets/item/voltages/voltage_uv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Chip",
+      "displayName": "UV Chip",
+      "icon": "assets/item/voltages/voltage_uv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Connector",
+      "displayName": "UV Connector",
+      "icon": "assets/item/voltages/voltage_uv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Contactor",
+      "displayName": "UV Contactor",
+      "icon": "assets/item/voltages/voltage_uv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
     },
     {
       "name": "UV Conveyor Module",
@@ -1483,6 +1879,15 @@
       "tier": "UV"
     },
     {
+      "name": "UV Fuse",
+      "displayName": "UV Fuse",
+      "icon": "assets/item/voltages/voltage_uv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
       "name": "UV Robot Arm",
       "displayName": "UV Robot Arm",
       "icon": "assets/item/voltages/voltage_uv_robot_arm.png",
@@ -1508,6 +1913,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "UV"
+    },
+    {
+      "name": "UHV Breaker",
+      "displayName": "UHV Breaker",
+      "icon": "assets/item/voltages/voltage_uhv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Chip",
+      "displayName": "UHV Chip",
+      "icon": "assets/item/voltages/voltage_uhv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Connector",
+      "displayName": "UHV Connector",
+      "icon": "assets/item/voltages/voltage_uhv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Contactor",
+      "displayName": "UHV Contactor",
+      "icon": "assets/item/voltages/voltage_uhv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
     },
     {
       "name": "UHV Conveyor Module",
@@ -1573,6 +2014,15 @@
       "tier": "UHV"
     },
     {
+      "name": "UHV Fuse",
+      "displayName": "UHV Fuse",
+      "icon": "assets/item/voltages/voltage_uhv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
       "name": "UHV Robot Arm",
       "displayName": "UHV Robot Arm",
       "icon": "assets/item/voltages/voltage_uhv_robot_arm.png",
@@ -1598,6 +2048,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "UHV"
+    },
+    {
+      "name": "UEV Breaker",
+      "displayName": "UEV Breaker",
+      "icon": "assets/item/voltages/voltage_uev_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Chip",
+      "displayName": "UEV Chip",
+      "icon": "assets/item/voltages/voltage_uev_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Connector",
+      "displayName": "UEV Connector",
+      "icon": "assets/item/voltages/voltage_uev_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Contactor",
+      "displayName": "UEV Contactor",
+      "icon": "assets/item/voltages/voltage_uev_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
     },
     {
       "name": "UEV Conveyor Module",
@@ -1663,6 +2149,15 @@
       "tier": "UEV"
     },
     {
+      "name": "UEV Fuse",
+      "displayName": "UEV Fuse",
+      "icon": "assets/item/voltages/voltage_uev_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
       "name": "UEV Robot Arm",
       "displayName": "UEV Robot Arm",
       "icon": "assets/item/voltages/voltage_uev_robot_arm.png",
@@ -1688,6 +2183,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "UEV"
+    },
+    {
+      "name": "UIV Breaker",
+      "displayName": "UIV Breaker",
+      "icon": "assets/item/voltages/voltage_uiv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Chip",
+      "displayName": "UIV Chip",
+      "icon": "assets/item/voltages/voltage_uiv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Connector",
+      "displayName": "UIV Connector",
+      "icon": "assets/item/voltages/voltage_uiv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Contactor",
+      "displayName": "UIV Contactor",
+      "icon": "assets/item/voltages/voltage_uiv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
     },
     {
       "name": "UIV Conveyor Module",
@@ -1753,6 +2284,15 @@
       "tier": "UIV"
     },
     {
+      "name": "UIV Fuse",
+      "displayName": "UIV Fuse",
+      "icon": "assets/item/voltages/voltage_uiv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
       "name": "UIV Robot Arm",
       "displayName": "UIV Robot Arm",
       "icon": "assets/item/voltages/voltage_uiv_robot_arm.png",
@@ -1778,6 +2318,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "UIV"
+    },
+    {
+      "name": "UMV Breaker",
+      "displayName": "UMV Breaker",
+      "icon": "assets/item/voltages/voltage_umv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Chip",
+      "displayName": "UMV Chip",
+      "icon": "assets/item/voltages/voltage_umv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Connector",
+      "displayName": "UMV Connector",
+      "icon": "assets/item/voltages/voltage_umv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Contactor",
+      "displayName": "UMV Contactor",
+      "icon": "assets/item/voltages/voltage_umv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
     },
     {
       "name": "UMV Conveyor Module",
@@ -1843,6 +2419,15 @@
       "tier": "UMV"
     },
     {
+      "name": "UMV Fuse",
+      "displayName": "UMV Fuse",
+      "icon": "assets/item/voltages/voltage_umv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
       "name": "UMV Robot Arm",
       "displayName": "UMV Robot Arm",
       "icon": "assets/item/voltages/voltage_umv_robot_arm.png",
@@ -1868,6 +2453,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "UMV"
+    },
+    {
+      "name": "UXV Breaker",
+      "displayName": "UXV Breaker",
+      "icon": "assets/item/voltages/voltage_uxv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Chip",
+      "displayName": "UXV Chip",
+      "icon": "assets/item/voltages/voltage_uxv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Connector",
+      "displayName": "UXV Connector",
+      "icon": "assets/item/voltages/voltage_uxv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Contactor",
+      "displayName": "UXV Contactor",
+      "icon": "assets/item/voltages/voltage_uxv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
     },
     {
       "name": "UXV Conveyor Module",
@@ -1933,6 +2554,15 @@
       "tier": "UXV"
     },
     {
+      "name": "UXV Fuse",
+      "displayName": "UXV Fuse",
+      "icon": "assets/item/voltages/voltage_uxv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
       "name": "UXV Robot Arm",
       "displayName": "UXV Robot Arm",
       "icon": "assets/item/voltages/voltage_uxv_robot_arm.png",
@@ -1958,6 +2588,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "UXV"
+    },
+    {
+      "name": "OpV Breaker",
+      "displayName": "OpV Breaker",
+      "icon": "assets/item/voltages/voltage_opv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Chip",
+      "displayName": "OpV Chip",
+      "icon": "assets/item/voltages/voltage_opv_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Connector",
+      "displayName": "OpV Connector",
+      "icon": "assets/item/voltages/voltage_opv_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Contactor",
+      "displayName": "OpV Contactor",
+      "icon": "assets/item/voltages/voltage_opv_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
     },
     {
       "name": "OpV Conveyor Module",
@@ -2023,6 +2689,15 @@
       "tier": "OpV"
     },
     {
+      "name": "OpV Fuse",
+      "displayName": "OpV Fuse",
+      "icon": "assets/item/voltages/voltage_opv_fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
       "name": "OpV Robot Arm",
       "displayName": "OpV Robot Arm",
       "icon": "assets/item/voltages/voltage_opv_robot_arm.png",
@@ -2048,6 +2723,42 @@
       "type": "material",
       "tags": "voltage",
       "tier": "OpV"
+    },
+    {
+      "name": "MAX Breaker",
+      "displayName": "MAX Breaker",
+      "icon": "assets/item/voltages/voltage_max_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Chip",
+      "displayName": "MAX Chip",
+      "icon": "assets/item/voltages/voltage_max_chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Connector",
+      "displayName": "MAX Connector",
+      "icon": "assets/item/voltages/voltage_max_connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Contactor",
+      "displayName": "MAX Contactor",
+      "icon": "assets/item/voltages/voltage_max_contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
     },
     {
       "name": "MAX Conveyor Module",
@@ -2107,6 +2818,15 @@
       "name": "MAX Fluid Regulator",
       "displayName": "MAX Fluid Regulator",
       "icon": "assets/item/voltages/voltage_max_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Fuse",
+      "displayName": "MAX Fuse",
+      "icon": "assets/item/voltages/voltage_max_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
