@@ -1356,7 +1356,7 @@ bool World_RaiseTechTier(World *world, uint8_t tier) {
   return true;
 }
 
-void World_Init(World *world, uint64_t seed) {
+static void World_InitCommon(World *world, uint64_t seed, bool syncGenerate) {
   memset(world, 0, sizeof(*world));
   world->seed = seed;
   World_InitSaveSections();
@@ -1377,14 +1377,16 @@ void World_Init(World *world, uint64_t seed) {
   stream->syncFallback = true;
   world->schedulingEnabled = true;
 
-  for (int cx = -2; cx <= 2; cx++) {
-    for (int cz = -2; cz <= 2; cz++) {
-      EnqueueIfMissing(world, cx, cz);
+  if (syncGenerate) {
+    for (int cx = -2; cx <= 2; cx++) {
+      for (int cz = -2; cz <= 2; cz++) {
+        EnqueueIfMissing(world, cx, cz);
+      }
     }
-  }
 
-  StreamFlush(world);
-  DrainCompleted(world, INT_MAX);
+    StreamFlush(world);
+    DrainCompleted(world, INT_MAX);
+  }
   stream->syncFallback = false;
 
   if (PlatformThreadCreate(&stream->thread, WorkerMain, world)) {
@@ -1392,6 +1394,14 @@ void World_Init(World *world, uint64_t seed) {
   } else {
     stream->syncFallback = true;
   }
+}
+
+void World_Init(World *world, uint64_t seed) {
+  World_InitCommon(world, seed, true);
+}
+
+void World_InitDeferred(World *world, uint64_t seed) {
+  World_InitCommon(world, seed, false);
 }
 
 void World_Update(World *world, Vector3 playerPos) {

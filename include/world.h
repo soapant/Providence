@@ -229,6 +229,7 @@ typedef struct World {
 } World;
 
 void World_Init(World *world, uint64_t seed);
+void World_InitDeferred(World *world, uint64_t seed);
 uint8_t World_GetTechTier(World *world);
 bool World_SetTechTier(World *world, uint8_t tier);
 bool World_RaiseTechTier(World *world, uint8_t tier);

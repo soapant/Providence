@@ -86,6 +86,20 @@ static Shader fogShader;
 static int fogLocViewPos;
 static int fogLocFogStart;
 static int fogLocFogEnd;
+static bool fogReady = false;
+
+static void Game_EnsureFogShader(void) {
+  if (fogReady)
+    return;
+  fogShader = LoadShader("assets/shaders/fog.vs", "assets/shaders/fog.fs");
+  fogLocViewPos = GetShaderLocation(fogShader, "viewPos");
+  fogLocFogStart = GetShaderLocation(fogShader, "fogStart");
+  fogLocFogEnd = GetShaderLocation(fogShader, "fogEnd");
+  Vector4 fogColor = {0.78f, 0.78f, 0.78f, 1.0f};
+  SetShaderValue(fogShader, GetShaderLocation(fogShader, "fogColor"), &fogColor,
+                 SHADER_UNIFORM_VEC4);
+  fogReady = true;
+}
 
 static void Game_Autosave(GameState *game) {
   if (!Game_SaveDirty(game)) {
@@ -148,13 +162,6 @@ void Game_InitData(void) {
 void Game_Init(GameState *game) {
   InitWindow(WIDTH, HEIGHT, "VoxelGame");
   SetExitKey(KEY_NULL);
-  fogShader = LoadShader("assets/shaders/fog.vs", "assets/shaders/fog.fs");
-  fogLocViewPos = GetShaderLocation(fogShader, "viewPos");
-  fogLocFogStart = GetShaderLocation(fogShader, "fogStart");
-  fogLocFogEnd = GetShaderLocation(fogShader, "fogEnd");
-  Vector4 fogColor = {0.78f, 0.78f, 0.78f, 1.0f};
-  SetShaderValue(fogShader, GetShaderLocation(fogShader, "fogColor"), &fogColor,
-                 SHADER_UNIFORM_VEC4);
   Game_InitData();
   game->h = HEIGHT;
   game->w = WIDTH;
@@ -184,9 +191,11 @@ void Game_Init(GameState *game) {
   game->placeCooldown = 0.0f;
   Ui_InitFont();
   uint64_t initialSeed = 0;
+  bool saveExists = false;
   {
     FILE *probe = fopen(SAVE_PATH, "rb");
     if (probe != NULL) {
+      saveExists = true;
       unsigned char hdr[20];
       if (fread(hdr, 1, sizeof(hdr), probe) == sizeof(hdr)) {
         uint32_t ver = 0;
@@ -204,7 +213,10 @@ void Game_Init(GameState *game) {
         initialSeed = 1;
     }
   }
-  World_Init(&game->world, initialSeed);
+  if (saveExists)
+    World_InitDeferred(&game->world, initialSeed);
+  else
+    World_Init(&game->world, initialSeed);
   game->world.dropFn = GameSpawnDrop;
   game->world.dropCtx = game;
 
@@ -611,6 +623,7 @@ void Game_Draw3D(GameState *game) {
   float fogEnd = (float)(game->world.render_distance * CHUNK_SIZE);
   float fogStart = fogEnd - (float)CHUNK_SIZE;
   Vector3 camPos = game->player.camera.position;
+  Game_EnsureFogShader();
   SetShaderValue(fogShader, fogLocViewPos, &camPos, SHADER_UNIFORM_VEC3);
   SetShaderValue(fogShader, fogLocFogStart, &fogStart, SHADER_UNIFORM_FLOAT);
   SetShaderValue(fogShader, fogLocFogEnd, &fogEnd, SHADER_UNIFORM_FLOAT);
@@ -891,6 +904,7 @@ void Game_Shutdown(GameState *game) {
   Fluid_UnloadRegistry();
   Item_UnloadRegistry();
   Ui_UnloadFont();
-  UnloadShader(fogShader);
+  if (fogReady)
+    UnloadShader(fogShader);
   CloseWindow();
 }
