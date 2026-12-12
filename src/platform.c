@@ -1,6 +1,8 @@
 #include "platform.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <time.h>
 
 #if defined(_WIN32)
 void PlatformMutexInit(PlatformMutex *mutex) {
@@ -64,6 +66,30 @@ bool Platform_ReplaceFile(const char *src, const char *dst) {
                      MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
 }
 
+static uint64_t Platform_QpcFrequency(void) {
+  static uint64_t freq = 0;
+  if (freq == 0) {
+    LARGE_INTEGER f;
+    QueryPerformanceFrequency(&f);
+    freq = (uint64_t)f.QuadPart;
+  }
+  return freq;
+}
+
+uint64_t Platform_NowMicros(void) {
+  LARGE_INTEGER c;
+  QueryPerformanceCounter(&c);
+  return (uint64_t)((double)c.QuadPart * 1000000.0 /
+                    (double)Platform_QpcFrequency());
+}
+
+uint64_t Platform_NowNanos(void) {
+  LARGE_INTEGER c;
+  QueryPerformanceCounter(&c);
+  return (uint64_t)((double)c.QuadPart * 1000000000.0 /
+                    (double)Platform_QpcFrequency());
+}
+
 #else
 
 void PlatformMutexInit(PlatformMutex *mutex) {
@@ -122,4 +148,33 @@ bool Platform_ReplaceFile(const char *src, const char *dst) {
   return rename(src, dst) == 0;
 }
 
+uint64_t Platform_NowMicros(void) {
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (uint64_t)ts.tv_sec * 1000000ULL + (uint64_t)ts.tv_nsec / 1000ULL;
+}
+
+uint64_t Platform_NowNanos(void) {
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
+}
+
 #endif
+
+bool Platform_ProfileEnabled(void) {
+  static int enabled = -1;
+  if (enabled < 0) {
+    const char *value = getenv("PROVIDENCE_PROFILE");
+    enabled = (value != NULL && strcmp(value, "0") == 0) ? 0 : 1;
+  }
+  return enabled != 0;
+}
+
+void Platform_ProfileLog(const char *label, uint64_t startMicros) {
+  if (!Platform_ProfileEnabled())
+    return;
+  uint64_t elapsed = Platform_NowMicros() - startMicros;
+  fprintf(stderr, "[profile] %-24s %9.3f ms\n", label,
+          (double)elapsed / 1000.0);
+}

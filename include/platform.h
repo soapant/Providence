@@ -1,5 +1,6 @@
 #pragma once
 #include <stdbool.h>
+#include <stdint.h>
 
 #if defined(_WIN32)
 #define WIN32_LEAN_AND_MEAN
@@ -37,3 +38,24 @@ bool PlatformThreadCreate(PlatformThread *thread, PlatformThreadFunc func,
 void PlatformThreadJoin(PlatformThread thread);
 
 bool Platform_ReplaceFile(const char *src, const char *dst);
+
+uint64_t Platform_NowMicros(void);
+uint64_t Platform_NowNanos(void);
+bool Platform_ProfileEnabled(void);
+void Platform_ProfileLog(const char *label, uint64_t startMicros);
+
+typedef struct {
+  const char *label;
+  uint64_t start;
+} PlatformTimer;
+
+static inline PlatformTimer Platform_TimerStart(const char *label) {
+  PlatformTimer timer;
+  timer.label = label;
+  timer.start = Platform_NowMicros();
+  return timer;
+}
+
+static inline void Platform_TimerStop(PlatformTimer *timer) {
+  Platform_ProfileLog(timer->label, timer->start);
+}

@@ -117,15 +117,22 @@ typedef struct {
   const char *tags;
 } ItemSeed;
 
-static int FindTile(const char **paths, int *npaths, const char *p) {
+static int FindTile(const char **paths, int *npaths, uint32_t *slots, int mask,
+                    const char *p) {
   if (p == NULL)
     return 0;
-  for (int i = 0; i < *npaths; i++) {
-    if (strcmp(paths[i], p) == 0)
-      return i;
+  int idx = (int)(ItemHashStr(p) & (uint64_t)mask);
+  for (;;) {
+    uint32_t slot = slots[idx];
+    if (slot == 0) {
+      paths[*npaths] = p;
+      slots[idx] = (uint32_t)(*npaths) + 1;
+      return (*npaths)++;
+    }
+    if (strcmp(paths[slot - 1], p) == 0)
+      return (int)(slot - 1);
+    idx = (idx + 1) & mask;
   }
-  paths[*npaths] = p;
-  return (*npaths)++;
 }
 
 void Item_InitRegistry(void) {
@@ -144,42 +151,68 @@ void Item_InitRegistry(void) {
 
   ItemBuild *all = NULL;
   int allCount = 0;
+  int mergeCap = 16;
+  while (mergeCap < pendingItemCount * 2 + 16)
+    mergeCap <<= 1;
+  uint32_t *mergeSlots = calloc((size_t)mergeCap, sizeof(uint32_t));
+  int mergeMask = mergeCap - 1;
   for (int i = 0; i < pendingItemCount; i++) {
     ItemDef d = pendingItemDefs[i];
-    bool merged = false;
-    for (int j = 0; j < allCount; j++) {
-      if (all[j].def.name && d.name && strcmp(all[j].def.name, d.name) == 0) {
-        ItemUseFn prevUse = all[j].def.onUse;
-        uint32_t prevCap = all[j].def.fluidCapacity;
-        const char *prevOverlay = all[j].def.overlayIcon;
-        const char *prevSlotIcon = all[j].def.slotIcon;
-        all[j].def = d;
-        if (all[j].def.onUse == NULL) all[j].def.onUse = prevUse;
-        if (all[j].def.fluidCapacity == 0) all[j].def.fluidCapacity = prevCap;
-        if (all[j].def.overlayIcon == NULL) all[j].def.overlayIcon = prevOverlay;
-        if (all[j].def.slotIcon == NULL) all[j].def.slotIcon = prevSlotIcon;
-        all[j].blockName = NULL;
-        merged = true;
-        break;
+    int found = -1;
+    if (d.name != NULL) {
+      int idx = (int)(ItemHashStr(d.name) & (uint64_t)mergeMask);
+      for (;;) {
+        uint32_t slot = mergeSlots[idx];
+        if (slot == 0)
+          break;
+        if (all[slot - 1].def.name != NULL &&
+            strcmp(all[slot - 1].def.name, d.name) == 0) {
+          found = (int)(slot - 1);
+          break;
+        }
+        idx = (idx + 1) & mergeMask;
       }
     }
-    if (!merged) {
+    if (found >= 0) {
+      ItemUseFn prevUse = all[found].def.onUse;
+      uint32_t prevCap = all[found].def.fluidCapacity;
+      const char *prevOverlay = all[found].def.overlayIcon;
+      const char *prevSlotIcon = all[found].def.slotIcon;
+      all[found].def = d;
+      if (all[found].def.onUse == NULL) all[found].def.onUse = prevUse;
+      if (all[found].def.fluidCapacity == 0) all[found].def.fluidCapacity = prevCap;
+      if (all[found].def.overlayIcon == NULL) all[found].def.overlayIcon = prevOverlay;
+      if (all[found].def.slotIcon == NULL) all[found].def.slotIcon = prevSlotIcon;
+      all[found].blockName = NULL;
+    } else {
       ItemBuild entry = {d, NULL};
       arrpush(all, entry);
+      if (d.name != NULL) {
+        int idx = (int)(ItemHashStr(d.name) & (uint64_t)mergeMask);
+        while (mergeSlots[idx] != 0)
+          idx = (idx + 1) & mergeMask;
+        mergeSlots[idx] = (uint32_t)allCount + 1;
+      }
       allCount++;
     }
   }
+  free(mergeSlots);
 
   size_t allocCount = (size_t)(allCount > 0 ? allCount : 1);
   const char **paths = malloc(sizeof(char *) * (allocCount * 3 + 16));
+  int tileCap = 16;
+  while (tileCap < (int)allocCount * 6 + 32)
+    tileCap <<= 1;
+  uint32_t *tileSlots = calloc((size_t)tileCap, sizeof(uint32_t));
+  int tileMask = tileCap - 1;
   uint16_t *tileIndex = malloc(sizeof(uint16_t) * allocCount);
   uint16_t *overlayIndex = malloc(sizeof(uint16_t) * allocCount);
   uint16_t *slotIndex = malloc(sizeof(uint16_t) * allocCount);
   int npaths = 0;
   for (int i=0;i<allCount;i++) {
-    tileIndex[i] = (uint16_t)FindTile(paths, &npaths, all[i].def.icon);
-    overlayIndex[i] = all[i].def.overlayIcon ? (uint16_t)FindTile(paths,&npaths,all[i].def.overlayIcon) : 0;
-    slotIndex[i] = all[i].def.slotIcon ? (uint16_t)FindTile(paths,&npaths,all[i].def.slotIcon) : 0;
+    tileIndex[i] = (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, all[i].def.icon);
+    overlayIndex[i] = all[i].def.overlayIcon ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, all[i].def.overlayIcon) : 0;
+    slotIndex[i] = all[i].def.slotIcon ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, all[i].def.slotIcon) : 0;
   }
 
   int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
@@ -294,6 +327,7 @@ void Item_InitRegistry(void) {
     arrpush(registry, autoItem);
   }
   free(paths);
+  free(tileSlots);
   free(tileIndex);
   free(overlayIndex);
   free(slotIndex);
