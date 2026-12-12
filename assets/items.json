@@ -371,41 +371,6 @@
       "displayName": "Extruder Mold Small Pipe"
     },
     {
-      "name": "Anode",
-      "icon": "assets/item/anode.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Anode"
-    },
-    {
-      "name": "Baffles",
-      "icon": "assets/item/baffles.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Baffles"
-    },
-    {
-      "name": "Breaker",
-      "icon": "assets/item/breaker.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Breaker"
-    },
-    {
-      "name": "Busbar",
-      "icon": "assets/item/busbar.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Busbar"
-    },
-    {
-      "name": "Cathode Blank",
-      "icon": "assets/item/cathode_blank.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Cathode Blank"
-    },
-    {
       "name": "Ceramic Fibre Insulation",
       "icon": "assets/item/ceramic_fibre_insulation.png",
       "maxStack": 64,
@@ -418,34 +383,6 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Ceramic Tiles"
-    },
-    {
-      "name": "Channel",
-      "icon": "assets/item/channel.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Channel"
-    },
-    {
-      "name": "Chip",
-      "icon": "assets/item/chip.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Chip"
-    },
-    {
-      "name": "Connector",
-      "icon": "assets/item/connector.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Connector"
-    },
-    {
-      "name": "Contactor",
-      "icon": "assets/item/contactor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Contactor"
     },
     {
       "name": "Cotter Pin",
@@ -462,46 +399,11 @@
       "displayName": "Dowel Pin"
     },
     {
-      "name": "Flotation Rotor",
-      "icon": "assets/item/flotation_rotor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Flotation Rotor"
-    },
-    {
       "name": "Flow Meter",
       "icon": "assets/item/flow_meter.png",
       "maxStack": 64,
       "type": "material",
       "displayName": "Flow Meter"
-    },
-    {
-      "name": "Froth Launder",
-      "icon": "assets/item/froth_launder.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Froth Launder"
-    },
-    {
-      "name": "Furnace Shell",
-      "icon": "assets/item/furnace_shell.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Furnace Shell"
-    },
-    {
-      "name": "Fuse",
-      "icon": "assets/item/fuse.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Fuse"
-    },
-    {
-      "name": "Gas Tank",
-      "icon": "assets/item/gas_tank.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Gas Tank"
     },
     {
       "name": "Gasket",
@@ -525,53 +427,11 @@
       "displayName": "Grease"
     },
     {
-      "name": "Grinding Balls",
-      "icon": "assets/item/grinding_balls.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Grinding Balls"
-    },
-    {
-      "name": "Headstock",
-      "icon": "assets/item/headstock.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Headstock"
-    },
-    {
-      "name": "I Beam",
-      "icon": "assets/item/i_beam.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "I Beam"
-    },
-    {
-      "name": "Lathe Chuck",
-      "icon": "assets/item/lathe_chuck.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Lathe Chuck"
-    },
-    {
-      "name": "Leadscrew",
-      "icon": "assets/item/leadscrew.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Leadscrew"
-    },
-    {
       "name": "Level Sensor",
       "icon": "assets/item/level_sensor.png",
       "maxStack": 64,
       "type": "material",
       "displayName": "Level Sensor"
-    },
-    {
-      "name": "Linear Guide",
-      "icon": "assets/item/linear_guide.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Linear Guide"
     },
     {
       "name": "Lip Seal",
