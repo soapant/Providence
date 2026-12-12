@@ -204,193 +204,52 @@
       "tags": "fluid_container"
     },
     {
-      "name": "Diamond Gem",
-      "displayName": "Diamond Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/diamond_gem.png"
-    },
-    {
-      "name": "Flawed Diamond Gem",
-      "displayName": "Flawed Diamond Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawed_diamond_gem.png"
-    },
-    {
-      "name": "Flawless Diamond Gem",
-      "displayName": "Flawless Diamond Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawless_diamond_gem.png"
-    },
-    {
-      "name": "Emerald Gem",
-      "displayName": "Emerald Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/emerald_gem.png"
-    },
-    {
-      "name": "Flawed Emerald Gem",
-      "displayName": "Flawed Emerald Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawed_emerald_gem.png"
-    },
-    {
-      "name": "Flawless Emerald Gem",
-      "displayName": "Flawless Emerald Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawless_emerald_gem.png"
-    },
-    {
-      "name": "Amethyst Gem",
-      "displayName": "Amethyst Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/amethyst_gem.png"
-    },
-    {
-      "name": "Flawed Amethyst Gem",
-      "displayName": "Flawed Amethyst Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawed_amethyst_gem.png"
-    },
-    {
-      "name": "Flawless Amethyst Gem",
-      "displayName": "Flawless Amethyst Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawless_amethyst_gem.png"
-    },
-    {
-      "name": "Quartz Gem",
-      "displayName": "Quartz Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/quartz_gem.png"
-    },
-    {
-      "name": "Flawed Quartz Gem",
-      "displayName": "Flawed Quartz Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawed_quartz_gem.png"
-    },
-    {
-      "name": "Flawless Quartz Gem",
-      "displayName": "Flawless Quartz Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawless_quartz_gem.png"
-    },
-    {
-      "name": "Lapis Gem",
-      "displayName": "Lapis Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/lapis_gem.png"
-    },
-    {
-      "name": "Flawed Lapis Gem",
-      "displayName": "Flawed Lapis Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawed_lapis_gem.png"
-    },
-    {
-      "name": "Flawless Lapis Gem",
-      "displayName": "Flawless Lapis Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawless_lapis_gem.png"
-    },
-    {
       "name": "Ruby Gem",
       "displayName": "Ruby Gem",
       "type": "material",
       "maxStack": 64,
-      "texture": "assets/item/gem/ruby_gem.png"
+      "icon": "assets/item/gem/ruby_gem.png",
+      "tags": "gem"
     },
     {
       "name": "Flawed Ruby Gem",
       "displayName": "Flawed Ruby Gem",
       "type": "material",
       "maxStack": 64,
-      "texture": "assets/item/gem/flawed_ruby_gem.png"
+      "icon": "assets/item/gem/flawed_ruby_gem.png",
+      "tags": "gem_flawed"
     },
     {
       "name": "Flawless Ruby Gem",
       "displayName": "Flawless Ruby Gem",
       "type": "material",
       "maxStack": 64,
-      "texture": "assets/item/gem/flawless_ruby_gem.png"
+      "icon": "assets/item/gem/flawless_ruby_gem.png",
+      "tags": "gem_flawless"
     },
     {
       "name": "Sapphire Gem",
       "displayName": "Sapphire Gem",
       "type": "material",
       "maxStack": 64,
-      "texture": "assets/item/gem/sapphire_gem.png"
+      "icon": "assets/item/gem/sapphire_gem.png",
+      "tags": "gem"
     },
     {
       "name": "Flawed Sapphire Gem",
       "displayName": "Flawed Sapphire Gem",
       "type": "material",
       "maxStack": 64,
-      "texture": "assets/item/gem/flawed_sapphire_gem.png"
+      "icon": "assets/item/gem/flawed_sapphire_gem.png",
+      "tags": "gem_flawed"
     },
     {
       "name": "Flawless Sapphire Gem",
       "displayName": "Flawless Sapphire Gem",
       "type": "material",
       "maxStack": 64,
-      "texture": "assets/item/gem/flawless_sapphire_gem.png"
-    },
-    {
-      "name": "Redstone Gem",
-      "displayName": "Redstone Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/redstone_gem.png"
-    },
-    {
-      "name": "Flawed Redstone Gem",
-      "displayName": "Flawed Redstone Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawed_redstone_gem.png"
-    },
-    {
-      "name": "Flawless Redstone Gem",
-      "displayName": "Flawless Redstone Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawless_redstone_gem.png"
-    },
-    {
-      "name": "Coal Gem",
-      "displayName": "Coal Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/coal_gem.png"
-    },
-    {
-      "name": "Flawed Coal Gem",
-      "displayName": "Flawed Coal Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawed_coal_gem.png"
-    },
-    {
-      "name": "Flawless Coal Gem",
-      "displayName": "Flawless Coal Gem",
-      "type": "material",
-      "maxStack": 64,
-      "texture": "assets/item/gem/flawless_coal_gem.png"
+      "icon": "assets/item/gem/flawless_sapphire_gem.png",
+      "tags": "gem_flawless"
     },
     {
       "name": "Extruder Mold Bottle",
