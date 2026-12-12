@@ -12,3 +12,4 @@ world.save.tmp
 core/.gen_*_cache.json
 game_dump.json
 *.txt
+assets/atlas/

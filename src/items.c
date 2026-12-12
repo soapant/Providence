@@ -2,6 +2,7 @@
 #include "block.h"
 #include "energy_tier.h"
 #include "json.h"
+#include "atlas_bake.h"
 #include "deps/stb_ds.h"
 #include <string.h>
 #include <stdio.h>
@@ -20,6 +21,77 @@ static ItemDef *pendingItemDefs;
 static int pendingItemCount = 0;
 static char **itemOwnedStrings;
 static char *ItemOwnStr(const char *s){ if(!s) return NULL; char *d=strdup(s); if(d) arrpush(itemOwnedStrings, d); return d; }
+
+static uint32_t *itemNameHashSlots;
+static int itemNameHashCap = 0;
+static ItemId itemHashIndexed = 0;
+
+static uint64_t ItemHashStr(const char *s) {
+  uint64_t h = 1469598103934665603ULL;
+  for (; *s; s++) {
+    h ^= (unsigned char)*s;
+    h *= 1099511628211ULL;
+  }
+  return h;
+}
+
+static void ItemHashInsert(ItemId id) {
+  const char *name = registry[id].name;
+  if (name == NULL)
+    return;
+  int mask = itemNameHashCap - 1;
+  int idx = (int)(ItemHashStr(name) & (uint64_t)mask);
+  for (;;) {
+    uint32_t slot = itemNameHashSlots[idx];
+    if (slot == 0) {
+      itemNameHashSlots[idx] = (uint32_t)id + 1;
+      return;
+    }
+    if (strcmp(registry[slot - 1].name, name) == 0)
+      return;
+    idx = (idx + 1) & mask;
+  }
+}
+
+static void ItemHashSync(void) {
+  if (itemNameHashSlots != NULL && itemHashIndexed == itemCount)
+    return;
+  if (itemNameHashSlots == NULL || itemHashIndexed > itemCount ||
+      itemNameHashCap < (int)itemCount * 2 + 16) {
+    int need = 16;
+    while (need < (int)itemCount * 2 + 16)
+      need <<= 1;
+    free(itemNameHashSlots);
+    itemNameHashSlots = calloc((size_t)need, sizeof(uint32_t));
+    itemNameHashCap = need;
+    itemHashIndexed = 0;
+  }
+  for (ItemId i = itemHashIndexed; i < itemCount; i++)
+    ItemHashInsert(i);
+  itemHashIndexed = itemCount;
+}
+
+static ItemId *itemByBlock;
+static int itemByBlockCap = 0;
+static ItemId itemByBlockForCount = 0;
+static int itemByBlockForBlocks = 0;
+
+static void ItemRebuildBlockTable(void) {
+  int bc = (int)Block_Count();
+  free(itemByBlock);
+  itemByBlock = malloc(sizeof(ItemId) * (size_t)(bc > 0 ? bc : 1));
+  for (int i = 0; i < bc; i++)
+    itemByBlock[i] = ITEM_NONE;
+  itemByBlockCap = bc;
+  itemByBlockForCount = itemCount;
+  itemByBlockForBlocks = bc;
+  for (ItemId i = 1; i < itemCount; i++) {
+    if (registry[i].type == ITEM_TYPE_BLOCK &&
+        (int)registry[i].blockId < bc &&
+        itemByBlock[registry[i].blockId] == ITEM_NONE)
+        itemByBlock[registry[i].blockId] = i;
+  }
+}
 
 ItemId Item_Register(ItemDef def) {
   ItemDef copy = def;
@@ -57,6 +129,8 @@ static int FindTile(const char **paths, int *npaths, const char *p) {
 }
 
 void Item_InitRegistry(void) {
+  itemCount = 0;
+  itemHashIndexed = 0;
   arrsetlen(registry, pendingItemCount + 1);
   memset(registry, 0, sizeof(Item) * (size_t)(pendingItemCount + 1));
   registry[0].name = "none";
@@ -113,30 +187,62 @@ void Item_InitRegistry(void) {
     tilesPerRow = 16;
   atlasTilesPerRow = tilesPerRow;
   atlasPixelSize = tilesPerRow * ITEM_ICON_SIZE;
-  Image atlasImage =
-      GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
-  for (int i = 0; i < npaths; i++) {
-    if (paths[i] == NULL)
-      continue;
-    Image tile = LoadImage(paths[i]);
-    if (tile.width > ITEM_ICON_SIZE || tile.height > ITEM_ICON_SIZE) {
-      Rectangle crop = {0, 0,
-                        (float)(tile.width < ITEM_ICON_SIZE ? tile.width
-                                                            : ITEM_ICON_SIZE),
-                        (float)(tile.height < ITEM_ICON_SIZE ? tile.height
-                                                             : ITEM_ICON_SIZE)};
-      ImageCrop(&tile, crop);
+
+  uint64_t atlasSig = 1469598103934665603ULL;
+  atlasSig = AtlasBakeSigAdd(atlasSig, "items");
+  {
+    char sigBuf[64];
+    snprintf(sigBuf, sizeof(sigBuf), "%d:%d:%d", npaths, tilesPerRow,
+             ITEM_ICON_SIZE);
+    atlasSig = AtlasBakeSigAdd(atlasSig, sigBuf);
+  }
+  for (int i = 0; i < npaths; i++)
+    atlasSig = AtlasBakeSigAdd(atlasSig, paths[i]);
+
+  Image atlasImage = {0};
+  bool bakedLoaded = false;
+  if (!g_bakeAtlasMode &&
+      AtlasBakeMetaMatches("assets/atlas/items.meta", atlasSig, npaths,
+                           tilesPerRow, atlasPixelSize)) {
+    atlasImage = LoadImage("assets/atlas/items.png");
+    if (atlasImage.width == atlasPixelSize &&
+        atlasImage.height == atlasPixelSize)
+      bakedLoaded = true;
+    else if (atlasImage.data != NULL)
+      UnloadImage(atlasImage);
+  }
+  if (!bakedLoaded) {
+    atlasImage =
+        GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
+    for (int i = 0; i < npaths; i++) {
+      if (paths[i] == NULL)
+        continue;
+      Image tile = LoadImage(paths[i]);
+      if (tile.width > ITEM_ICON_SIZE || tile.height > ITEM_ICON_SIZE) {
+        Rectangle crop = {0, 0,
+                          (float)(tile.width < ITEM_ICON_SIZE ? tile.width
+                                                              : ITEM_ICON_SIZE),
+                          (float)(tile.height < ITEM_ICON_SIZE ? tile.height
+                                                               : ITEM_ICON_SIZE)};
+        ImageCrop(&tile, crop);
+      }
+      int tileX = (i % tilesPerRow) * ITEM_ICON_SIZE;
+      int tileY = (i / tilesPerRow) * ITEM_ICON_SIZE;
+      int offX = (ITEM_ICON_SIZE - tile.width) / 2;
+      int offY = (ITEM_ICON_SIZE - tile.height) / 2;
+      if (offX < 0)
+        offX = 0;
+      if (offY < 0)
+        offY = 0;
+      ImageDrawImage(&atlasImage, tile, tileX + offX, tileY + offY, WHITE);
+      UnloadImage(tile);
     }
-    int tileX = (i % tilesPerRow) * ITEM_ICON_SIZE;
-    int tileY = (i / tilesPerRow) * ITEM_ICON_SIZE;
-    int offX = (ITEM_ICON_SIZE - tile.width) / 2;
-    int offY = (ITEM_ICON_SIZE - tile.height) / 2;
-    if (offX < 0)
-      offX = 0;
-    if (offY < 0)
-      offY = 0;
-    ImageDrawImage(&atlasImage, tile, tileX + offX, tileY + offY, WHITE);
-    UnloadImage(tile);
+    if (g_bakeAtlasMode) {
+      AtlasBakeEnsureDir();
+      ExportImage(atlasImage, "assets/atlas/items.png");
+      AtlasBakeWriteMeta("assets/atlas/items.meta", atlasSig, npaths,
+                         tilesPerRow, atlasPixelSize);
+    }
   }
   atlasTexture = LoadTextureFromImage(atlasImage);
   UnloadImage(atlasImage);
@@ -295,6 +401,19 @@ void Item_LoadManifest(const char *path) {
 ItemId Item_FromName(const char *name) {
   if (name == NULL)
     return ITEM_NONE;
+  ItemHashSync();
+  if (itemNameHashSlots != NULL) {
+    int mask = itemNameHashCap - 1;
+    int idx = (int)(ItemHashStr(name) & (uint64_t)mask);
+    for (;;) {
+      uint32_t slot = itemNameHashSlots[idx];
+      if (slot == 0)
+        break;
+      if (strcmp(registry[slot - 1].name, name) == 0)
+        return (ItemId)(slot - 1);
+      idx = (idx + 1) & mask;
+    }
+  }
   for (ItemId i = 0; i < itemCount; i++) {
     if (registry[i].name != NULL && strcmp(registry[i].name, name) == 0)
       return i;
@@ -303,6 +422,15 @@ ItemId Item_FromName(const char *name) {
 }
 
 ItemId Item_ForBlock(uint16_t blockId) {
+  if (itemByBlock != NULL && itemByBlockForCount == itemCount &&
+      itemByBlockForBlocks == (int)Block_Count() &&
+      (int)blockId < itemByBlockCap)
+    return itemByBlock[blockId];
+  if (itemCount > 0) {
+    ItemRebuildBlockTable();
+    if ((int)blockId < itemByBlockCap)
+      return itemByBlock[blockId];
+  }
   for (ItemId i = 0; i < itemCount; i++) {
     if (registry[i].type == ITEM_TYPE_BLOCK && registry[i].blockId == blockId)
       return i;

@@ -12,7 +12,10 @@
 #include "tech.h"
 #include "deps/stb_ds.h"
 #include "module_init.h"
+#include "atlas_bake.h"
 #include "deps/raymath.h"
+
+bool g_bakeAtlasMode = false;
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>

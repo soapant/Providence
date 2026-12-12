@@ -268,6 +268,11 @@ static bool gen_textures(bool force) {
     if (!nob_cmd_run(&cmd))
       return false;
   }
+  cmd.count = 0;
+  nob_cmd_append(&cmd, BIN_OUTPUT, "--bake-atlas");
+  nob_log(NOB_INFO, "Baking pre-built texture atlases...");
+  if (!nob_cmd_run(&cmd))
+    return false;
   return true;
 }
 

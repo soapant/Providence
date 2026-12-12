@@ -23,6 +23,63 @@ static void FluidEnsureId(FluidId id) {
   }
 }
 
+static uint32_t *fluidNameHashSlots;
+static int fluidNameHashCap = 0;
+static FluidId fluidHashIndexed = 1;
+
+static uint64_t FluidHashStr(const char *s) {
+  uint64_t h = 1469598103934665603ULL;
+  for (; *s; s++) {
+    h ^= (unsigned char)tolower((unsigned char)*s);
+    h *= 1099511628211ULL;
+  }
+  return h;
+}
+
+static void FluidHashInsert(FluidId id) {
+  const char *name = registry[id].name;
+  if (name == NULL)
+    return;
+  int mask = fluidNameHashCap - 1;
+  int idx = (int)(FluidHashStr(name) & (uint64_t)mask);
+  for (;;) {
+    uint32_t slot = fluidNameHashSlots[idx];
+    if (slot == 0) {
+      fluidNameHashSlots[idx] = id;
+      return;
+    }
+    if (registry[slot].name != NULL &&
+        strcasecmp(registry[slot].name, name) == 0)
+      return;
+    idx = (idx + 1) & mask;
+  }
+}
+
+static void FluidHashSync(void) {
+  if (fluidNameHashSlots != NULL && fluidHashIndexed == fluidCount)
+    return;
+  if (fluidNameHashSlots == NULL || fluidHashIndexed > fluidCount ||
+      fluidNameHashCap < (int)fluidCount * 2 + 16) {
+    int need = 16;
+    while (need < (int)fluidCount * 2 + 16)
+      need <<= 1;
+    free(fluidNameHashSlots);
+    fluidNameHashSlots = calloc((size_t)need, sizeof(uint32_t));
+    fluidNameHashCap = need;
+    fluidHashIndexed = 1;
+  }
+  for (FluidId i = fluidHashIndexed; i < fluidCount; i++)
+    FluidHashInsert(i);
+  fluidHashIndexed = fluidCount;
+}
+
+static void FluidHashReset(void) {
+  if (fluidNameHashSlots != NULL)
+    memset(fluidNameHashSlots, 0,
+           sizeof(uint32_t) * (size_t)fluidNameHashCap);
+  fluidHashIndexed = 1;
+}
+
 static char *OwnStr(const char *s) {
   if (s == NULL)
     return NULL;
@@ -50,6 +107,7 @@ void Fluid_UnloadRegistry(void) {
   arrsetlen(pendingDefs, 0);
   arrsetlen(pendingIds, 0);
   fluidCount = FLUID_COUNT;
+  FluidHashReset();
 }
 
 static Color FluidColorFromTexture(const char *path) {
@@ -104,6 +162,7 @@ void Fluid_InitRegistry(void) {
   registry[FLUID_NONE].tooltip = NULL;
   registry[FLUID_NONE].color = (Color){255,255,255,255};
   fluidCount = FLUID_COUNT;
+  FluidHashReset();
   for (int i = 0; i < (int)arrlen(pendingIds); i++) {
     FluidId id = pendingIds[i];
     if (id == FLUID_NONE)
@@ -166,6 +225,20 @@ Fluid *Fluid_Get(FluidId id) {
 FluidId Fluid_FromName(const char *name) {
   if (name == NULL)
     return FLUID_NONE;
+  FluidHashSync();
+  if (fluidNameHashSlots != NULL) {
+    int mask = fluidNameHashCap - 1;
+    int idx = (int)(FluidHashStr(name) & (uint64_t)mask);
+    for (;;) {
+      uint32_t slot = fluidNameHashSlots[idx];
+      if (slot == 0)
+        break;
+      if (registry[slot].name != NULL &&
+          strcasecmp(registry[slot].name, name) == 0)
+        return (FluidId)slot;
+      idx = (idx + 1) & mask;
+    }
+  }
   for (FluidId i = 1; i < fluidCount; i++) {
     if (registry[i].name != NULL && strcasecmp(registry[i].name, name) == 0)
       return i;

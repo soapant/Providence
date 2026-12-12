@@ -8,6 +8,7 @@
 #include "capability.h"
 #include "items.h"
 #include "json.h"
+#include "atlas_bake.h"
 #include "deps/stb_ds.h"
 #include <string.h>
 #include <stdlib.h>
@@ -240,28 +241,60 @@ void Block_InitRegistry(void) {
     tilesPerRow = MIN_TILES_PER_ROW;
   atlasTilesPerRow = tilesPerRow;
   atlasPixelSize = tilesPerRow * TEXTURE_SIZE;
-  Image atlasImage =
-      GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
-  for (int i = 0; i < npaths; i++) {
-    Image tile = LoadImage(paths[i]);
-    if (tile.width > TEXTURE_SIZE || tile.height > TEXTURE_SIZE) {
-      Rectangle crop = {0, 0,
-                        (float)(tile.width < TEXTURE_SIZE ? tile.width
-                                                          : TEXTURE_SIZE),
-                        (float)(tile.height < TEXTURE_SIZE ? tile.height
-                                                           : TEXTURE_SIZE)};
-      ImageCrop(&tile, crop);
+
+  uint64_t atlasSig = 1469598103934665603ULL;
+  atlasSig = AtlasBakeSigAdd(atlasSig, "blocks");
+  {
+    char sigBuf[64];
+    snprintf(sigBuf, sizeof(sigBuf), "%d:%d:%d", npaths, tilesPerRow,
+             TEXTURE_SIZE);
+    atlasSig = AtlasBakeSigAdd(atlasSig, sigBuf);
+  }
+  for (int i = 0; i < npaths; i++)
+    atlasSig = AtlasBakeSigAdd(atlasSig, paths[i]);
+
+  Image atlasImage = {0};
+  bool bakedLoaded = false;
+  if (!g_bakeAtlasMode &&
+      AtlasBakeMetaMatches("assets/atlas/blocks.meta", atlasSig, npaths,
+                           tilesPerRow, atlasPixelSize)) {
+    atlasImage = LoadImage("assets/atlas/blocks.png");
+    if (atlasImage.width == atlasPixelSize &&
+        atlasImage.height == atlasPixelSize)
+      bakedLoaded = true;
+    else if (atlasImage.data != NULL)
+      UnloadImage(atlasImage);
+  }
+  if (!bakedLoaded) {
+    atlasImage =
+        GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
+    for (int i = 0; i < npaths; i++) {
+      Image tile = LoadImage(paths[i]);
+      if (tile.width > TEXTURE_SIZE || tile.height > TEXTURE_SIZE) {
+        Rectangle crop = {0, 0,
+                          (float)(tile.width < TEXTURE_SIZE ? tile.width
+                                                            : TEXTURE_SIZE),
+                          (float)(tile.height < TEXTURE_SIZE ? tile.height
+                                                             : TEXTURE_SIZE)};
+        ImageCrop(&tile, crop);
+      }
+      int tileX = (i % tilesPerRow) * TEXTURE_SIZE;
+      int tileY = (i / tilesPerRow) * TEXTURE_SIZE;
+      int offX = (TEXTURE_SIZE - tile.width) / 2;
+      int offY = (TEXTURE_SIZE - tile.height) / 2;
+      if (offX < 0)
+        offX = 0;
+      if (offY < 0)
+        offY = 0;
+      ImageDrawImage(&atlasImage, tile, tileX + offX, tileY + offY, WHITE);
+      UnloadImage(tile);
     }
-    int tileX = (i % tilesPerRow) * TEXTURE_SIZE;
-    int tileY = (i / tilesPerRow) * TEXTURE_SIZE;
-    int offX = (TEXTURE_SIZE - tile.width) / 2;
-    int offY = (TEXTURE_SIZE - tile.height) / 2;
-    if (offX < 0)
-      offX = 0;
-    if (offY < 0)
-      offY = 0;
-    ImageDrawImage(&atlasImage, tile, tileX + offX, tileY + offY, WHITE);
-    UnloadImage(tile);
+    if (g_bakeAtlasMode) {
+      AtlasBakeEnsureDir();
+      ExportImage(atlasImage, "assets/atlas/blocks.png");
+      AtlasBakeWriteMeta("assets/atlas/blocks.meta", atlasSig, npaths,
+                         tilesPerRow, atlasPixelSize);
+    }
   }
   if (atlasTexture.id != 0)
     UnloadTexture(atlasTexture);
@@ -344,9 +377,71 @@ BlockType *Block_GetType(BlockId id) {
   return &registry[id];
 }
 
+static uint32_t *blockNameHashSlots;
+static int blockNameHashCap = 0;
+static BlockId blockHashIndexed = 0;
+
+static uint64_t BlockHashStr(const char *s) {
+  uint64_t h = 1469598103934665603ULL;
+  for (; *s; s++) {
+    h ^= (unsigned char)*s;
+    h *= 1099511628211ULL;
+  }
+  return h;
+}
+
+static void BlockHashInsert(BlockId id) {
+  const char *name = defs[id].name;
+  if (name == NULL)
+    return;
+  int mask = blockNameHashCap - 1;
+  int idx = (int)(BlockHashStr(name) & (uint64_t)mask);
+  for (;;) {
+    uint32_t slot = blockNameHashSlots[idx];
+    if (slot == 0) {
+      blockNameHashSlots[idx] = (uint32_t)id + 1;
+      return;
+    }
+    if (strcmp(defs[slot - 1].name, name) == 0)
+      return;
+    idx = (idx + 1) & mask;
+  }
+}
+
+static void BlockHashSync(void) {
+  if (blockNameHashSlots != NULL && blockHashIndexed == blockCount)
+    return;
+  if (blockNameHashSlots == NULL || blockHashIndexed > blockCount ||
+      blockNameHashCap < (int)blockCount * 2 + 16) {
+    int need = 16;
+    while (need < (int)blockCount * 2 + 16)
+      need <<= 1;
+    free(blockNameHashSlots);
+    blockNameHashSlots = calloc((size_t)need, sizeof(uint32_t));
+    blockNameHashCap = need;
+    blockHashIndexed = 0;
+  }
+  for (BlockId i = blockHashIndexed; i < blockCount; i++)
+    BlockHashInsert(i);
+  blockHashIndexed = blockCount;
+}
+
 BlockId Block_FromName(const char *name) {
   if (!name)
     return BLOCK_AIR;
+  BlockHashSync();
+  if (blockNameHashSlots != NULL) {
+    int mask = blockNameHashCap - 1;
+    int idx = (int)(BlockHashStr(name) & (uint64_t)mask);
+    for (;;) {
+      uint32_t slot = blockNameHashSlots[idx];
+      if (slot == 0)
+        break;
+      if (strcmp(defs[slot - 1].name, name) == 0)
+        return (BlockId)(slot - 1);
+      idx = (idx + 1) & mask;
+    }
+  }
   for (BlockId i = 0; i < blockCount; i++)
     if (registry[i].name && strcmp(registry[i].name, name) == 0)
       return i;

@@ -1,5 +1,6 @@
 #include "deps/raylib.h"
 #include "game.h"
+#include "atlas_bake.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -28,12 +29,25 @@ static int RunDump(const char *path) {
   return 0;
 }
 
+static int RunBakeAtlas(void) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Atlas Bake");
+  g_bakeAtlasMode = true;
+  Game_InitData();
+  CloseWindow();
+  return 0;
+}
+
 int main(int argc, char **argv) {
   const char *dumpPath = NULL;
   bool doCheck = false;
+  bool doBakeAtlas = false;
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--check") == 0) {
       doCheck = true;
+    } else if (strcmp(argv[i], "--bake-atlas") == 0) {
+      doBakeAtlas = true;
     } else if (strcmp(argv[i], "--dump") == 0) {
       dumpPath = "build/game_dump.json";
       if (i + 1 < argc && argv[i + 1][0] != '-')
@@ -42,6 +56,8 @@ int main(int argc, char **argv) {
   }
   if (doCheck)
     return RunCheck();
+  if (doBakeAtlas)
+    return RunBakeAtlas();
   if (dumpPath != NULL)
     return RunDump(dumpPath);
 
