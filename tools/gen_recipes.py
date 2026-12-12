@@ -21,6 +21,7 @@ RELATIONS = [
     {"machine": "wiremill", "mode": 16, "in": "ingot", "in_count": 8, "out_wire": 16, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 32, "in": "ingot", "in_count": 16, "out_wire": 32, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 64, "in": "ingot", "in_count": 32, "out_wire": 64, "out_count": 1, "any_material": True},
+    {"machine": "fluid_extractor", "in": "ingot", "in_count": 1, "out_fluid": "molten_{color}", "out_amount": 144, "in_extra": [{"item": "Ingot Casting Mold", "count": 1}], "any_material": True},
 ]
 
 SHAPED_RELATIONS = [
@@ -50,18 +51,24 @@ def main():
                 continue
             if rel["in"] == "concentrated" and color in leach:
                 continue
-            if rel.get("out_wire") is not None:
+            if rel.get("out_fluid") is not None:
+                out_fluid = rel["out_fluid"].replace("{color}", color)
+                out_slug = out_fluid
+                output = {"fluid": out_fluid, "amount": rel["out_amount"]}
+            elif rel.get("out_wire") is not None:
                 out_name = f"{color_display(color)} {rel['out_wire']}x Wire"
                 out_slug = f"wire_{rel['out_wire']}x"
+                output = {"item": out_name, "count": rel["out_count"]}
             else:
                 out_name = form_display(rel["out"], color)
                 out_slug = rel["out"]
+                output = {"item": out_name, "count": rel["out_count"]}
             entry = {
                 "id": f"gen:{rel['machine']}:{color}:{rel['in']}>{out_slug}",
                 "machine": rel["machine"],
                 "shaped": False,
-                "inputs": [{"item": form_display(rel["in"], color), "count": rel["in_count"]}],
-                "outputs": [{"item": out_name, "count": rel["out_count"]}],
+                "inputs": [{"item": form_display(rel["in"], color), "count": rel["in_count"]}] + rel.get("in_extra", []),
+                "outputs": [output],
             }
             if rel.get("mode") is not None:
                 entry["mode"] = rel["mode"]

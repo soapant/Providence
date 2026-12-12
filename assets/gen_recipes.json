@@ -213,6 +213,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:aluminum:ingot>molten_aluminum",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Aluminum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_aluminum",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:aluminum_bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -355,6 +376,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:aluminum_bronze:ingot>molten_aluminum_bronze",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Aluminum Bronze Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_aluminum_bronze",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:americium:ingot>wire_1x",
@@ -501,6 +543,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:americium:ingot>molten_americium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Americium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_americium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:annealed_copper:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -643,6 +706,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:annealed_copper:ingot>molten_annealed_copper",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Annealed Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_annealed_copper",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:antimony:raw_ore>ingot",
@@ -874,6 +958,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:antimony:ingot>molten_antimony",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Antimony Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_antimony",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:astatine:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -1016,6 +1121,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:astatine:ingot>molten_astatine",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Astatine Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_astatine",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:awakened_draconium:ingot>wire_1x",
@@ -1162,6 +1288,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:awakened_draconium:ingot>molten_awakened_draconium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Awakened Draconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_awakened_draconium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:barium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -1304,6 +1451,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:barium:ingot>molten_barium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Barium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_barium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:beryllium:raw_ore>ingot",
@@ -1518,6 +1686,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:beryllium:ingot>molten_beryllium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Beryllium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_beryllium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:beryllium_copper:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -1660,6 +1849,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:beryllium_copper:ingot>molten_beryllium_copper",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Beryllium Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_beryllium_copper",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:bismuth:raw_ore>ingot",
@@ -1891,6 +2101,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:bismuth:ingot>molten_bismuth",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bismuth Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_bismuth",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:blaze_alloy:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2033,6 +2264,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:blaze_alloy:ingot>molten_blaze_alloy",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Blaze Alloy Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_blaze_alloy",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:bohrium:ingot>wire_1x",
@@ -2179,6 +2431,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:bohrium:ingot>molten_bohrium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bohrium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_bohrium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:boron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2321,6 +2594,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:boron:ingot>molten_boron",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Boron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_boron",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:brass:ingot>wire_1x",
@@ -2467,6 +2761,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:brass:ingot>molten_brass",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Brass Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_brass",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2611,6 +2926,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:bronze:ingot>molten_bronze",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bronze Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_bronze",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:calcium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -2753,6 +3089,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:calcium:ingot>molten_calcium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_calcium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:carbon:raw_ore>ingot",
@@ -2984,6 +3341,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:carbon:ingot>molten_carbon",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Carbon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_carbon",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:cast_iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -3126,6 +3504,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:cast_iron:ingot>molten_cast_iron",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cast Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_cast_iron",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:cerium:ingot>wire_1x",
@@ -3272,6 +3671,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:cerium:ingot>molten_cerium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cerium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_cerium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:cesium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -3414,6 +3834,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:cesium:ingot>molten_cesium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cesium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_cesium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:chromium:raw_ore>ingot",
@@ -3645,6 +4086,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:chromium:ingot>molten_chromium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_chromium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:cobalt:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -3874,6 +4336,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:cobalt:ingot>molten_cobalt",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cobalt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_cobalt",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:constantan:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4018,6 +4501,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:constantan:ingot>molten_constantan",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Constantan Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_constantan",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:copernicium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4160,6 +4664,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:copernicium:ingot>molten_copernicium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Copernicium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_copernicium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:copper:raw_ore>ingot",
@@ -4391,6 +4916,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:copper:ingot>molten_copper",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Copper Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_copper",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:cupronickel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4533,6 +5079,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:cupronickel:ingot>molten_cupronickel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cupronickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_cupronickel",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:dark_steel:ingot>wire_1x",
@@ -4679,6 +5246,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:dark_steel:ingot>molten_dark_steel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dark Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_dark_steel",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:darmstadtium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -4821,6 +5409,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:darmstadtium:ingot>molten_darmstadtium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Darmstadtium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_darmstadtium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:draconium:ingot>wire_1x",
@@ -4967,6 +5576,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:draconium:ingot>molten_draconium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Draconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_draconium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:dubnium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -5109,6 +5739,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:dubnium:ingot>molten_dubnium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dubnium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_dubnium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:duralumin:ingot>wire_1x",
@@ -5255,6 +5906,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:duralumin:ingot>molten_duralumin",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Duralumin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_duralumin",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:electrum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -5397,6 +6069,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:electrum:ingot>molten_electrum",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Electrum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_electrum",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:electrum_flux:ingot>wire_1x",
@@ -5543,6 +6236,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:electrum_flux:ingot>molten_electrum_flux",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Electrum Flux Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_electrum_flux",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:enderium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -5685,6 +6399,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:enderium:ingot>molten_enderium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Enderium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_enderium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:gadolinium:ingot>wire_1x",
@@ -5831,6 +6566,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:gadolinium:ingot>molten_gadolinium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gadolinium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_gadolinium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:galinstan:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -5975,6 +6731,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:galinstan:ingot>molten_galinstan",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Galinstan Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_galinstan",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:gallium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -6117,6 +6894,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:gallium:ingot>molten_gallium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gallium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_gallium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:gold:raw_ore>ingot",
@@ -6348,6 +7146,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:gold:ingot>molten_gold",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_gold",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:hafnium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -6490,6 +7309,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:hafnium:ingot>molten_hafnium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Hafnium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_hafnium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:hassium:ingot>wire_1x",
@@ -6636,6 +7476,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:hassium:ingot>molten_hassium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Hassium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_hassium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:indium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -6780,6 +7641,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:indium:ingot>molten_indium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Indium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_indium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:invar:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -6922,6 +7804,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:invar:ingot>molten_invar",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Invar Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_invar",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:iridium:raw_ore>ingot",
@@ -7153,6 +8056,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:iridium:ingot>molten_iridium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iridium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_iridium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:kanthal:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -7295,6 +8219,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:kanthal:ingot>molten_kanthal",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kanthal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_kanthal",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:lanthanum:ingot>wire_1x",
@@ -7441,6 +8386,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:lanthanum:ingot>molten_lanthanum",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lanthanum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lanthanum",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:lawrencium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -7583,6 +8549,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:lawrencium:ingot>molten_lawrencium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lawrencium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lawrencium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:lead:raw_ore>ingot",
@@ -7814,6 +8801,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:lead:ingot>molten_lead",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lead Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lead",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:lithium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -8026,6 +9034,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:lithium:ingot>molten_lithium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lithium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lithium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:livermorium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -8168,6 +9197,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:livermorium:ingot>molten_livermorium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Livermorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_livermorium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:lumium:ingot>wire_1x",
@@ -8314,6 +9364,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:lumium:ingot>molten_lumium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lumium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lumium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:magnalium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -8456,6 +9527,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:magnalium:ingot>molten_magnalium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Magnalium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_magnalium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:magnesium:ingot>wire_1x",
@@ -8602,6 +9694,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:magnesium:ingot>molten_magnesium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Magnesium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_magnesium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:manganese_bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -8744,6 +9857,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:manganese_bronze:ingot>molten_manganese_bronze",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Bronze Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_manganese_bronze",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:meitnerium:ingot>wire_1x",
@@ -8890,6 +10024,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:meitnerium:ingot>molten_meitnerium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Meitnerium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_meitnerium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:mithril:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9032,6 +10187,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:mithril:ingot>molten_mithril",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mithril Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_mithril",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:molybdenum:raw_ore>ingot",
@@ -9263,6 +10439,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:molybdenum:ingot>molten_molybdenum",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Molybdenum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_molybdenum",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:moscovium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9405,6 +10602,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:moscovium:ingot>molten_moscovium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Moscovium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_moscovium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:naquadah:ingot>wire_1x",
@@ -9551,6 +10769,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:naquadah:ingot>molten_naquadah",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Naquadah Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_naquadah",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:neodymium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9693,6 +10932,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:neodymium:ingot>molten_neodymium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neodymium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_neodymium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:neptunium:ingot>wire_1x",
@@ -9839,6 +11099,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:neptunium:ingot>molten_neptunium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neptunium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_neptunium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:nichrome:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -9981,6 +11262,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:nichrome:ingot>molten_nichrome",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nichrome Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_nichrome",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:nickel:raw_ore>ingot",
@@ -10212,6 +11514,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:nickel:ingot>molten_nickel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nickel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_nickel",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:nihonium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -10354,6 +11677,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:nihonium:ingot>molten_nihonium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nihonium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_nihonium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:niobium:raw_ore>ingot",
@@ -10568,6 +11912,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:niobium:ingot>molten_niobium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Niobium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_niobium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:nobelium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -10712,6 +12077,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:nobelium:ingot>molten_nobelium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nobelium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_nobelium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:nordic_gold:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -10854,6 +12240,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:nordic_gold:ingot>molten_nordic_gold",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Nordic Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_nordic_gold",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:osmium:raw_ore>ingot",
@@ -11085,6 +12492,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:osmium:ingot>molten_osmium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Osmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_osmium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:palladium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -11314,6 +12742,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:palladium:ingot>molten_palladium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Palladium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_palladium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:pewter:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -11456,6 +12905,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:pewter:ingot>molten_pewter",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pewter Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_pewter",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:phosphorus:ingot>wire_1x",
@@ -11602,6 +13072,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:phosphorus:ingot>molten_phosphorus",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Phosphorus Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_phosphorus",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:pig_iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -11744,6 +13235,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:pig_iron:ingot>molten_pig_iron",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pig Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_pig_iron",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:platinum:raw_ore>ingot",
@@ -11975,6 +13487,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:platinum:ingot>molten_platinum",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Platinum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_platinum",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:plutonium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12117,6 +13650,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:plutonium:ingot>molten_plutonium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Plutonium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_plutonium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:potassium:ingot>wire_1x",
@@ -12263,6 +13817,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:potassium:ingot>molten_potassium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Potassium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_potassium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:red_hot_iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12405,6 +13980,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:red_hot_iron:ingot>molten_red_hot_iron",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Red Hot Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_red_hot_iron",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:rhodium:ingot>wire_1x",
@@ -12551,6 +14147,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:rhodium:ingot>molten_rhodium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhodium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_rhodium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:roentgenium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12693,6 +14310,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:roentgenium:ingot>molten_roentgenium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Roentgenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_roentgenium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:rose_gold:ingot>wire_1x",
@@ -12839,6 +14477,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:rose_gold:ingot>molten_rose_gold",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rose Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_rose_gold",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:rubidium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -12981,6 +14640,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:rubidium:ingot>molten_rubidium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rubidium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_rubidium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:ruthenium:ingot>wire_1x",
@@ -13127,6 +14807,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:ruthenium:ingot>molten_ruthenium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Ruthenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_ruthenium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:rutherfordium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13269,6 +14970,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:rutherfordium:ingot>molten_rutherfordium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rutherfordium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_rutherfordium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:samarium:ingot>wire_1x",
@@ -13415,6 +15137,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:samarium:ingot>molten_samarium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Samarium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_samarium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:signalum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13557,6 +15300,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:signalum:ingot>molten_signalum",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Signalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_signalum",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:silicon:ingot>wire_1x",
@@ -13703,6 +15467,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:silicon:ingot>molten_silicon",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_silicon",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:silicon_bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -13845,6 +15630,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:silicon_bronze:ingot>molten_silicon_bronze",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Bronze Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_silicon_bronze",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:silver:raw_ore>ingot",
@@ -14076,6 +15882,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:silver:ingot>molten_silver",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silver Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_silver",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:sodium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -14218,6 +16045,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:sodium:ingot>molten_sodium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Sodium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_sodium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:solder:ingot>wire_1x",
@@ -14364,6 +16212,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:solder:ingot>molten_solder",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Solder Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_solder",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:stainless_steel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -14506,6 +16375,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:stainless_steel:ingot>molten_stainless_steel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Stainless Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_stainless_steel",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:steel:ingot>wire_1x",
@@ -14652,6 +16542,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:steel:ingot>molten_steel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_steel",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:strontium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -14794,6 +16705,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:strontium:ingot>molten_strontium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Strontium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_strontium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:sulfur:ingot>wire_1x",
@@ -14940,6 +16872,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:sulfur:ingot>molten_sulfur",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Sulfur Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_sulfur",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:superheated_steel:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -15082,6 +17035,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:superheated_steel:ingot>molten_superheated_steel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Superheated Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_superheated_steel",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:tantalum:raw_ore>ingot",
@@ -15296,6 +17270,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:tantalum:ingot>molten_tantalum",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tantalum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tantalum",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tellurium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -15438,6 +17433,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:tellurium:ingot>molten_tellurium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tellurium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tellurium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:tennessine:ingot>wire_1x",
@@ -15584,6 +17600,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:tennessine:ingot>molten_tennessine",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tennessine Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tennessine",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:thallium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -15726,6 +17763,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:thallium:ingot>molten_thallium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thallium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_thallium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:thorium:raw_ore>ingot",
@@ -15938,6 +17996,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:thorium:ingot>molten_thorium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thorium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_thorium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:tin:raw_ore>ingot",
@@ -16169,6 +18248,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:tin:ingot>molten_tin",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tin",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:titanium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -16398,6 +18498,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:titanium:ingot>molten_titanium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Titanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_titanium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:titanium_nitride:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -16540,6 +18661,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:titanium_nitride:ingot>molten_titanium_nitride",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Titanium Nitride Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_titanium_nitride",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:tungsten:raw_ore>ingot",
@@ -16771,6 +18913,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:tungsten:ingot>molten_tungsten",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tungsten Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tungsten",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:tungsten_carbide:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -16913,6 +19076,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:tungsten_carbide:ingot>molten_tungsten_carbide",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Tungsten Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_tungsten_carbide",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:uranium:raw_ore>ingot",
@@ -17127,6 +19311,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:uranium:ingot>molten_uranium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Uranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_uranium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:vanadium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -17339,6 +19544,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:vanadium:ingot>molten_vanadium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Vanadium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_vanadium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:vibranium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -17481,6 +19707,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:vibranium:ingot>molten_vibranium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Vibranium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_vibranium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:white_gold:ingot>wire_1x",
@@ -17627,6 +19874,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:white_gold:ingot>molten_white_gold",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "White Gold Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_white_gold",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:woods_metal:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -17771,6 +20039,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:woods_metal:ingot>molten_woods_metal",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Woods Metal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_woods_metal",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:ytterbium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -17913,6 +20202,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:ytterbium:ingot>molten_ytterbium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Ytterbium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_ytterbium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:zinc:raw_ore>ingot",
@@ -18144,6 +20454,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:zinc:ingot>molten_zinc",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zinc Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_zinc",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:zirconium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -18371,6 +20702,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:zirconium:ingot>molten_zirconium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Zirconium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_zirconium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:iron:raw_ore>ingot",
@@ -18602,6 +20954,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:iron:ingot>molten_iron",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_iron",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:coal:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -18831,6 +21204,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:coal:ingot>molten_coal",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Coal Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_coal",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:wrought_iron:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -18973,6 +21367,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:wrought_iron:ingot>molten_wrought_iron",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Wrought Iron Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_wrought_iron",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:damascus_steel:ingot>wire_1x",
@@ -19119,6 +21534,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:damascus_steel:ingot>molten_damascus_steel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Damascus Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_damascus_steel",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:orichalcum:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -19261,6 +21697,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:orichalcum:ingot>molten_orichalcum",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Orichalcum Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_orichalcum",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:praseodymium:ingot>wire_1x",
@@ -19407,6 +21864,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:praseodymium:ingot>molten_praseodymium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Praseodymium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_praseodymium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:promethium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -19549,6 +22027,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:promethium:ingot>molten_promethium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Promethium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_promethium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:europium:ingot>wire_1x",
@@ -19695,6 +22194,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:europium:ingot>molten_europium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Europium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_europium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:terbium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -19837,6 +22357,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:terbium:ingot>molten_terbium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Terbium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_terbium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:dysprosium:ingot>wire_1x",
@@ -19983,6 +22524,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:dysprosium:ingot>molten_dysprosium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Dysprosium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_dysprosium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:holmium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -20125,6 +22687,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:holmium:ingot>molten_holmium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Holmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_holmium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:erbium:ingot>wire_1x",
@@ -20271,6 +22854,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:erbium:ingot>molten_erbium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Erbium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_erbium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:thulium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -20415,6 +23019,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:thulium:ingot>molten_thulium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Thulium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_thulium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:protactinium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -20557,6 +23182,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:protactinium:ingot>molten_protactinium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Protactinium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_protactinium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:diamond:raw_ore>ingot",
@@ -20788,6 +23434,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:diamond:ingot>molten_diamond",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Diamond Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_diamond",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:lapis:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -21015,6 +23682,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:lapis:ingot>molten_lapis",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Lapis Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_lapis",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:emerald:raw_ore>ingot",
@@ -21246,6 +23934,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:emerald:ingot>molten_emerald",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Emerald Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_emerald",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:obsidian:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -21388,6 +24097,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:obsidian:ingot>molten_obsidian",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Obsidian Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_obsidian",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:amethyst:raw_ore>ingot",
@@ -21619,6 +24349,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:amethyst:ingot>molten_amethyst",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Amethyst Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_amethyst",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:quartz:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -21846,6 +24597,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:quartz:ingot>molten_quartz",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Quartz Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_quartz",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:redstone:raw_ore>ingot",
@@ -22077,6 +24849,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:redstone:ingot>molten_redstone",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Redstone Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_redstone",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:furnace:manganese:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
@@ -22306,6 +25099,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:manganese:ingot>molten_manganese",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Manganese Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_manganese",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:cadmium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -22448,6 +25262,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:cadmium:ingot>molten_cadmium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Cadmium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_cadmium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:germanium:ingot>wire_1x",
@@ -22594,6 +25429,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:germanium:ingot>molten_germanium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Germanium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_germanium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:selenium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -22738,6 +25594,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:selenium:ingot>molten_selenium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Selenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_selenium",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:rhenium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -22880,6 +25757,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:rhenium:ingot>molten_rhenium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rhenium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_rhenium",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:mercury:raw_ore>ingot",
@@ -23111,6 +26009,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:mercury:ingot>molten_mercury",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Mercury Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_mercury",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:calcite:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -23253,6 +26172,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:calcite:ingot>molten_calcite",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Calcite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_calcite",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:wiremill:pyrite:ingot>wire_1x",
@@ -23399,6 +26339,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:pyrite:ingot>molten_pyrite",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Pyrite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_pyrite",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:kaolin:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -23543,6 +26504,27 @@
       "mode": 64
     },
     {
+      "id": "gen:fluid_extractor:kaolin:ingot>molten_kaolin",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Kaolin Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_kaolin",
+          "amount": 144
+        }
+      ]
+    },
+    {
       "id": "gen:wiremill:graphite:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -23685,6 +26667,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:graphite:ingot>molten_graphite",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Graphite Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_graphite",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:furnace:rock_salt:raw_ore>ingot",
@@ -23914,6 +26917,27 @@
         }
       ],
       "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:rock_salt:ingot>molten_rock_salt",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Rock Salt Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_rock_salt",
+          "amount": 144
+        }
+      ]
     },
     {
       "id": "gen:crafting_table:aluminum:ingot>block",
