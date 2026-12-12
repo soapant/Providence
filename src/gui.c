@@ -690,6 +690,9 @@ Model Drop_GetCubeModel(uint16_t bid) {
   return model;
 }
 
+static Rectangle guiClipRect;
+static bool guiClipActive;
+
 static RenderTexture2D ItemPreview(BlockId bid) {
   static RenderTexture2D *cache;
   static bool *loaded;
@@ -704,6 +707,8 @@ static RenderTexture2D ItemPreview(BlockId bid) {
   }
   if (loaded[bid])
     return cache[bid];
+  if (guiClipActive)
+    EndScissorMode();
   RenderTexture2D rt = LoadRenderTexture(64, 64);
   BeginTextureMode(rt);
   ClearBackground((Color){0, 0, 0, 0});
@@ -714,11 +719,14 @@ static RenderTexture2D ItemPreview(BlockId bid) {
   cam.fovy = 35.0f;
   cam.projection = CAMERA_PERSPECTIVE;
   BeginMode3D(cam);
-  
+
   DrawModelEx(Drop_GetCubeModel(bid), (Vector3){0, 0, 0}, (Vector3){0, 1, 0},
               45.0f, (Vector3){1, 1, 1}, WHITE);
   EndMode3D();
   EndTextureMode();
+  if (guiClipActive)
+    BeginScissorMode((int)guiClipRect.x, (int)guiClipRect.y,
+                     (int)guiClipRect.width, (int)guiClipRect.height);
   cache[bid] = rt;
   loaded[bid] = true;
   return rt;
@@ -860,10 +868,13 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int x = (int)view.x, y = (int)view.y, w = (int)view.width,
         h = (int)view.height;
     bool hot = GuiSlotHoverable(screen, s, mouse);
-    if (clip)
+    if (clip) {
+      guiClipRect = screen->scrollRect;
+      guiClipActive = true;
       BeginScissorMode((int)screen->scrollRect.x, (int)screen->scrollRect.y,
                        (int)screen->scrollRect.width,
                        (int)screen->scrollRect.height);
+    }
     Texture2D slotTex = Ui_TexSlot();
     Color tint = (s->flags & GUI_SLOT_FLAG_INFO)
                      ? (hot ? (Color){150, 150, 160, 255}
@@ -930,8 +941,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       DrawTextEx(Ui_Font(), s->cornerText,
                  (Vector2){(float)(x + w - 22), (float)(y + h - 15)},
                  Ui_Scale(14), 0, (Color){255, 200, 80, 255});
-    if (clip)
+    if (clip) {
+      guiClipActive = false;
       EndScissorMode();
+    }
     if (hot && s->onHover != NULL)
       s->onHover(s, screen, s->user);
   }
