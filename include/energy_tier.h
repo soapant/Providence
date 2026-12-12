@@ -30,7 +30,7 @@ typedef struct VoltageTierDef {
   const char *color;
 } VoltageTierDef;
 
-bool VoltageTier_LoadData(const char *csvPath);
+bool VoltageTier_LoadData(const char *jsonPath);
 const VoltageTierDef *VoltageTier_Get(VoltageTier tier);
 const VoltageTierDef *VoltageTier_Find(const char *name);
 const char *VoltageTier_Name(VoltageTier tier);

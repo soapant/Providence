@@ -1,5 +1,5 @@
 #include "material_data.h"
-#include "csv.h"
+#include "json.h"
 #include "module_init.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -22,73 +22,55 @@ static void MaterialCopyField(char *dst, size_t cap, const char *src) {
 }
 
 static bool MaterialFlagTruthy(const char *v) {
+  if (v == NULL)
+    return false;
   return strcasecmp(v, "yes") == 0 || strcasecmp(v, "true") == 0 ||
          strcmp(v, "1") == 0;
 }
 
-bool MaterialData_Load(const char *csvPath) {
+static uint32_t MaterialNum(const Json *j, uint32_t def) {
+  const char *s = Json_Str(j);
+  if (s == NULL || s[0] == '\0')
+    return def;
+  return (uint32_t)strtoul(s, NULL, 10);
+}
+
+bool MaterialData_Load(const char *jsonPath) {
   if (materialLoaded)
     return true;
-  if (csvPath == NULL)
+  if (jsonPath == NULL)
     return false;
-  FILE *f = fopen(csvPath, "r");
-  if (f == NULL) {
-    fprintf(stderr, "WARN: could not load material data: %s\n", csvPath);
-    return false;
-  }
-  char *line = NULL;
-  size_t lineCap = 0;
-  if (!Csv_ReadLine(f, &line, &lineCap)) {
-    free(line);
-    fclose(f);
+  Json *root = Json_ParseFile(jsonPath);
+  if (root == NULL) {
+    fprintf(stderr, "WARN: could not load material data: %s\n", jsonPath);
     return false;
   }
-  char *hdr[16] = {0};
-  int nh = Csv_Split(line, hdr, 16);
-  int iName = Csv_FindColumn(hdr, nh, "name");
-  int iHex = Csv_FindColumn(hdr, nh, "hex");
-  int iDisp = Csv_FindColumn(hdr, nh, "displayName");
-  int iTier = Csv_FindColumn(hdr, nh, "maxTier");
-  int iLoss = Csv_FindColumn(hdr, nh, "euLossPerBlock");
-  int iHas = Csv_FindColumn(hdr, nh, "hasOre");
-  int iWeight = Csv_FindColumn(hdr, nh, "veinWeight");
-  int iComp = Csv_FindColumn(hdr, nh, "companions");
-  if (iName < 0) {
-    fprintf(stderr, "WARN: material data missing 'name' column: %s\n", csvPath);
-    fclose(f);
-    return false;
-  }
-  while (materialCount < MATERIAL_MAX &&
-         Csv_ReadLine(f, &line, &lineCap)) {
-    char *fields[16] = {0};
-    int nf = Csv_Split(line, fields, 16);
-    if (nf <= iName)
+  const Json *rows = Json_Type(root) == JSON_ARRAY ? root
+                                                  : Json_Get(root, "materials");
+  int count = Json_Len(rows);
+  for (int i = 0; i < count && materialCount < MATERIAL_MAX; i++) {
+    const Json *el = Json_At(rows, i);
+    if (Json_Type(el) != JSON_OBJECT)
       continue;
-    for (int i = 0; i < nf; i++)
-      fields[i] = Csv_Trim(fields[i]);
-    if (fields[iName][0] == '\0')
+    const char *name = Json_Str(Json_Get(el, "name"));
+    if (name == NULL || name[0] == '\0')
       continue;
     MaterialData *m = &materials[materialCount];
     memset(m, 0, sizeof(*m));
-    MaterialCopyField(m->name, sizeof(m->name), fields[iName]);
-    if (iHex >= 0 && iHex < nf)
-      MaterialCopyField(m->hex, sizeof(m->hex), fields[iHex]);
-    if (iDisp >= 0 && iDisp < nf)
-      MaterialCopyField(m->displayName, sizeof(m->displayName), fields[iDisp]);
-    if (iTier >= 0 && iTier < nf)
-      MaterialCopyField(m->maxTier, sizeof(m->maxTier), fields[iTier]);
-    if (iLoss >= 0 && iLoss < nf)
-      m->euLossPerBlock = (uint32_t)strtoul(fields[iLoss], NULL, 10);
-    if (iHas >= 0 && iHas < nf)
-      m->hasOre = MaterialFlagTruthy(fields[iHas]);
-    if (iWeight >= 0 && iWeight < nf)
-      m->veinWeight = atoi(fields[iWeight]);
-    if (iComp >= 0 && iComp < nf)
-      MaterialCopyField(m->companions, sizeof(m->companions), fields[iComp]);
+    MaterialCopyField(m->name, sizeof(m->name), name);
+    MaterialCopyField(m->hex, sizeof(m->hex), Json_Str(Json_Get(el, "hex")));
+    MaterialCopyField(m->displayName, sizeof(m->displayName),
+                      Json_Str(Json_Get(el, "displayName")));
+    MaterialCopyField(m->maxTier, sizeof(m->maxTier),
+                      Json_Str(Json_Get(el, "maxTier")));
+    m->euLossPerBlock = MaterialNum(Json_Get(el, "euLossPerBlock"), 0);
+    m->hasOre = MaterialFlagTruthy(Json_Str(Json_Get(el, "hasOre")));
+    m->veinWeight = (int)MaterialNum(Json_Get(el, "veinWeight"), 0);
+    MaterialCopyField(m->companions, sizeof(m->companions),
+                      Json_Str(Json_Get(el, "companions")));
     materialCount++;
   }
-  free(line);
-  fclose(f);
+  Json_Free(root);
   materialLoaded = true;
   return true;
 }
@@ -112,6 +94,6 @@ const MaterialData *MaterialData_Find(const char *name) {
 }
 
 static void MaterialDataModule(void) {
-  MaterialData_Load("core/material_data.csv");
+  MaterialData_Load("core/material_data.json");
 }
 REGISTER_MODULE(MODULE_PRIO_MATERIAL_DATA, MaterialDataModule);

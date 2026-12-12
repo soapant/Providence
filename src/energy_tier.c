@@ -1,5 +1,5 @@
 #include "energy_tier.h"
-#include "csv.h"
+#include "json.h"
 #include "module_init.h"
 #include <limits.h>
 #include <stddef.h>
@@ -16,55 +16,49 @@ static char kTierColors[VOLT_COUNT][TIER_COLOR_MAX];
 static VoltageTierDef kTiers[VOLT_COUNT];
 static bool kTiersLoaded;
 
-bool VoltageTier_LoadData(const char *csvPath) {
+bool VoltageTier_LoadData(const char *jsonPath) {
   if (kTiersLoaded)
     return true;
-  if (csvPath == NULL)
+  if (jsonPath == NULL)
     return false;
-  FILE *f = fopen(csvPath, "r");
-  if (f == NULL) {
-    fprintf(stderr, "WARN: could not load voltage data: %s\n", csvPath);
+  Json *root = Json_ParseFile(jsonPath);
+  if (root == NULL) {
+    fprintf(stderr, "WARN: could not load voltage data: %s\n", jsonPath);
     return false;
   }
+  const Json *rows = Json_Type(root) == JSON_ARRAY ? root
+                                                  : Json_Get(root, "tiers");
   VoltageTierDef defs[VOLT_COUNT] = {0};
   char names[VOLT_COUNT][TIER_NAME_MAX] = {{0}};
   char colors[VOLT_COUNT][TIER_COLOR_MAX] = {{0}};
-  char *line = NULL;
-  size_t lineCap = 0;
-  bool header = true;
   int row = 0;
-  while (row < VOLT_COUNT && Csv_ReadLine(f, &line, &lineCap)) {
-    char *trimmed = Csv_Trim(line);
-    if (*trimmed == '\0' || *trimmed == '#')
+  int count = Json_Len(rows);
+  for (int i = 0; i < count && row < VOLT_COUNT; i++) {
+    const Json *el = Json_At(rows, i);
+    if (Json_Type(el) != JSON_OBJECT)
       continue;
-    if (header) {
-      header = false;
+    const char *name = Json_Str(Json_Get(el, "name"));
+    if (name == NULL || name[0] == '\0')
       continue;
-    }
-    char *fields[4] = {0};
-    int n = Csv_Split(trimmed, fields, 4);
-    if (n < 4)
-      continue;
-    for (int i = 0; i < n; i++)
-      fields[i] = Csv_Trim(fields[i]);
-    if (fields[0][0] == '\0')
-      continue;
-    snprintf(names[row], TIER_NAME_MAX, "%s", fields[0]);
-    snprintf(colors[row], TIER_COLOR_MAX, "%s", fields[1]);
+    const char *color = Json_Str(Json_Get(el, "color"));
+    const char *eu = Json_Str(Json_Get(el, "eu_per_tick"));
+    const char *oc = Json_Str(Json_Get(el, "can_overclock"));
+    snprintf(names[row], TIER_NAME_MAX, "%s", name);
+    snprintf(colors[row], TIER_COLOR_MAX, "%s", color != NULL ? color : "");
     defs[row].tier = (VoltageTier)row;
     defs[row].name = names[row];
-    defs[row].euPerTick = (uint32_t)strtoul(fields[2], NULL, 10);
-    defs[row].canOverclock = strcasecmp(fields[3], "true") == 0 ||
-                             strcasecmp(fields[3], "yes") == 0 ||
-                             strcmp(fields[3], "1") == 0;
+    defs[row].euPerTick = (uint32_t)strtoul(eu != NULL ? eu : "0", NULL, 10);
+    defs[row].canOverclock = oc != NULL &&
+                             (strcasecmp(oc, "true") == 0 ||
+                              strcasecmp(oc, "yes") == 0 ||
+                              strcmp(oc, "1") == 0);
     defs[row].color = colors[row];
     row++;
   }
-  free(line);
-  fclose(f);
+  Json_Free(root);
   if (row != VOLT_COUNT) {
     fprintf(stderr, "WARN: voltage data has %d rows, expected %d: %s\n", row,
-            VOLT_COUNT, csvPath);
+            VOLT_COUNT, jsonPath);
     return false;
   }
   memcpy(kTierNames, names, sizeof(kTierNames));
@@ -150,6 +144,6 @@ VoltageTier VoltageTier_FromVoltage(uint64_t voltage) {
 }
 
 static void VoltageTierModule(void) {
-  VoltageTier_LoadData("core/voltage_data.csv");
+  VoltageTier_LoadData("core/voltage_data.json");
 }
 REGISTER_MODULE(MODULE_PRIO_VOLTAGE_DATA, VoltageTierModule);

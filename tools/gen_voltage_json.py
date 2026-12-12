@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import argparse
-import csv
 import hashlib
 import json
 import os
@@ -9,13 +8,14 @@ from common import (cache_is_fresh, project_root, read_json, rel, write_cache,
                     write_json)
 
 
-def load_tiers(csv_path):
+def load_tiers(data_path):
+    with open(data_path, encoding="utf-8") as f:
+        rows = json.load(f)
     tiers = []
-    with open(csv_path, newline="") as f:
-        for row in csv.DictReader(f):
-            name = (row.get("name") or "").strip()
-            if name:
-                tiers.append(name)
+    for row in rows:
+        name = (row.get("name") or "").strip()
+        if name:
+            tiers.append(name)
     return tiers
 
 
@@ -96,14 +96,14 @@ def signature(tiers, tex_dir):
 def main():
     root = project_root()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=os.path.join(root, "core", "voltage_data.csv"))
+    ap.add_argument("--data", default=os.path.join(root, "core", "voltage_data.json"))
     ap.add_argument("--tex-dir", default=os.path.join(root, "assets", "block", "casings"))
     ap.add_argument("--blocks-out", default=os.path.join(root, "assets", "blocks.json"))
     ap.add_argument("--cache", default=os.path.join(root, "core", ".gen_voltage_cache.json"))
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
-    tiers = load_tiers(args.csv)
+    tiers = load_tiers(args.data)
     sig = signature(tiers, args.tex_dir)
     if not args.force and cache_is_fresh(args.cache, sig):
         print(f"skip {args.blocks_out}")

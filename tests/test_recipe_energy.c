@@ -21,7 +21,7 @@ int main(void) {
   SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1,1,"t");
-  VoltageTier_LoadData("core/voltage_data.csv");
+  VoltageTier_LoadData("core/voltage_data.json");
   Block_LoadManifest("assets/blocks.json"); Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_LoadManifest("assets/blocks.json"); Block_InitRegistry();
   Item_LoadManifest("assets/items.json"); Item_InitRegistry();

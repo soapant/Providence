@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Shared material naming helpers for the data generators."""
 
-import csv
+from material_data import load_rows
 
 
 FORM_NAMES = {
@@ -49,59 +49,45 @@ FORM_NAMES = {
 }
 
 
-def load_colors(csv_path):
-    colors = []
-    with open(csv_path, newline="") as f:
-        r = csv.DictReader(f)
-        for row in r:
-            name = (row.get("name") or row.get("Name") or "").strip()
-            if not name:
-                continue
-            colors.append(name)
-    return colors
-
-
-def load_ore_flags(csv_path):
+def load_flag_column(data_path, column):
     flags = set()
-    with open(csv_path, newline="") as f:
-        for row in csv.DictReader(f):
-            name = (row.get("name") or "").strip()
-            val = (row.get("hasOre") or "").strip().lower()
-            if name and val in ("yes", "true", "1"):
-                flags.add(name)
+    for row in load_rows(data_path):
+        name = (row.get("name") or "").strip()
+        val = (row.get(column) or "").strip().lower()
+        if name and val in ("yes", "true", "1"):
+            flags.add(name)
     return flags
 
 
-def load_leach_flags(csv_path):
+def load_colors(data_path):
+    return [r["name"] for r in load_rows(data_path) if (r.get("name") or "").strip()]
+
+
+def load_ore_flags(data_path):
+    return load_flag_column(data_path, "hasOre")
+
+
+def load_leach_flags(data_path):
     flags = set()
-    with open(csv_path, newline="") as f:
-        for row in csv.DictReader(f):
-            name = (row.get("name") or "").strip()
-            method = (row.get("concentration") or "").strip().lower()
-            if name and method == "leach":
-                flags.add(name)
+    for row in load_rows(data_path):
+        name = (row.get("name") or "").strip()
+        method = (row.get("concentration") or "").strip().lower()
+        if name and method == "leach":
+            flags.add(name)
     return flags
 
 
-def load_crystal_flags(csv_path):
-    flags = set()
-    with open(csv_path, newline="") as f:
-        for row in csv.DictReader(f):
-            name = (row.get("name") or "").strip()
-            val = (row.get("hasCrystal") or "").strip().lower()
-            if name and val in ("yes", "true", "1"):
-                flags.add(name)
-    return flags
+def load_crystal_flags(data_path):
+    return load_flag_column(data_path, "hasCrystal")
 
 
-def load_material_tiers(csv_path):
+def load_material_tiers(data_path):
     tiers = {}
-    with open(csv_path, newline="") as f:
-        for row in csv.DictReader(f):
-            name = (row.get("name") or "").strip()
-            tier = (row.get("maxTier") or "").strip()
-            if name and tier:
-                tiers[name] = tier
+    for row in load_rows(data_path):
+        name = (row.get("name") or "").strip()
+        tier = (row.get("maxTier") or "").strip()
+        if name and tier:
+            tiers[name] = tier
     return tiers
 
 

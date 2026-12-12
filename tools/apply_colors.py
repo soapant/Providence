@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 import argparse
-import csv
 import hashlib
 import json
 import os
+import sys
 import struct
 import zlib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from material_data import load_rows
+from material_names import load_flag_column
 
 
 def read_png_rgba(path):
@@ -240,39 +244,30 @@ def render_output(rgba, rgb, keep_gray, under):
     return tinted
 
 
-def load_colors(csv_path):
+def load_colors(data_path):
     rows = []
-    with open(csv_path, newline='') as f:
-        r = csv.DictReader(f)
-        for row in r:
-            name = row.get('name') or row.get('Name')
-            hexcol = row.get('hex') or row.get('Hex') or row.get('color')
-            if not name or not hexcol:
-                continue
-            hexcol = hexcol.strip().lower()
-            rows.append((name.strip(), hexcol, hex_to_rgb(hexcol)))
+    for row in load_rows(data_path):
+        name = (row.get('name') or '').strip()
+        hexcol = (row.get('hex') or row.get('color') or '').strip().lower()
+        if not name or not hexcol:
+            continue
+        rows.append((name, hexcol, hex_to_rgb(hexcol)))
     if not rows:
-        raise ValueError(f'no colors loaded from {csv_path}')
+        raise ValueError(f'no colors loaded from {data_path}')
     return rows
 
 
-def load_flags(csv_path, column):
-    flags = set()
-    with open(csv_path, newline='') as f:
-        for row in csv.DictReader(f):
-            nm = (row.get('name') or '').strip()
-            if nm and (row.get(column) or '').strip().lower() in ('yes', 'true', '1'):
-                flags.add(nm)
-    return flags
+def load_flags(data_path, column):
+    return load_flag_column(data_path, column)
 
 
 def main():
     ap = argparse.ArgumentParser(
-        description='Apply molten color CSV to a base PNG, generating one file per color.',
-        usage='python3 tools/apply_colors.py <base.png> [base2.png ...] [--csv core/material_data.csv] [--out-dir DIR] [--override] [--prefix PREFIX] [--drop-stem] [--force]',
+        description='Apply material colors to base PNGs, generating one file per color.',
+        usage='python3 tools/apply_colors.py <base.png> [base2.png ...] [--data core/material_data.json] [--out-dir DIR] [--override] [--prefix PREFIX] [--drop-stem] [--force]',
     )
     ap.add_argument('pngs', nargs='*', help='Input base PNG file(s)')
-    ap.add_argument('--csv', default=os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'core', 'material_data.csv')), help='Color CSV (default: core/material_data.csv)')
+    ap.add_argument('--data', default=os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'core', 'material_data.json')), help='Material data JSON (default: core/material_data.json)')
     ap.add_argument('--out-dir', default=None, help='Output directory (default: same directory as each input PNG)')
     ap.add_argument('--override', action='store_true', help='Overwrite existing output PNGs instead of skipping')
     ap.add_argument('--force', action='store_true', help='Regenerate outputs even when cache indicates they are up to date')
@@ -290,19 +285,19 @@ def main():
         ap.print_usage()
         raise SystemExit(2)
 
-    colors = load_colors(args.csv)
+    colors = load_colors(args.data)
     under = None
     if args.composite_under:
         under = read_png_rgba(args.composite_under)
     if args.require_flag:
-        flagged = load_flags(args.csv, args.require_flag)
+        flagged = load_flags(args.data, args.require_flag)
         colors = [c for c in colors if c[0] in flagged]
     exclude_forms_no_ore = None
     ore_flags = None
     if args.exclude_forms_no_ore:
         exclude_forms_no_ore = {f.strip() for f in args.exclude_forms_no_ore.split(',') if f.strip()}
-        ore_flags = load_flags(args.csv, 'hasOre')
-    cache_path = os.path.join(os.path.dirname(os.path.abspath(args.csv)), '.gen_colors_cache.json')
+        ore_flags = load_flags(args.data, 'hasOre')
+    cache_path = os.path.join(os.path.dirname(os.path.abspath(args.data)), '.gen_colors_cache.json')
     cache = {}
     if os.path.exists(cache_path):
         try:

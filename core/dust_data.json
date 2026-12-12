@@ -1,0 +1,576 @@
+[
+  {
+    "name": "stone",
+    "hex": "#9b9a97",
+    "hue_shift": "45.00",
+    "saturation": "2.58",
+    "brightness": "60.78"
+  },
+  {
+    "name": "silica",
+    "hex": "#e3dccb",
+    "hue_shift": "42.50",
+    "saturation": "10.57",
+    "brightness": "89.02"
+  },
+  {
+    "name": "granite",
+    "hex": "#b09f98",
+    "hue_shift": "17.50",
+    "saturation": "13.64",
+    "brightness": "69.02"
+  },
+  {
+    "name": "pegmatite",
+    "hex": "#d6c4b4",
+    "hue_shift": "28.24",
+    "saturation": "15.89",
+    "brightness": "83.92"
+  },
+  {
+    "name": "limestone",
+    "hex": "#d9d4c3",
+    "hue_shift": "46.36",
+    "saturation": "10.14",
+    "brightness": "85.10"
+  },
+  {
+    "name": "serpentine",
+    "hex": "#6f8a74",
+    "hue_shift": "131.11",
+    "saturation": "19.57",
+    "brightness": "54.12"
+  },
+  {
+    "name": "iron_oxide",
+    "hex": "#9c5a3c",
+    "hue_shift": "18.75",
+    "saturation": "61.54",
+    "brightness": "61.18"
+  },
+  {
+    "name": "red_mud",
+    "hex": "#8a3f2b",
+    "hue_shift": "12.63",
+    "saturation": "68.84",
+    "brightness": "54.12"
+  },
+  {
+    "name": "carbonatite",
+    "hex": "#bfb8ab",
+    "hue_shift": "39.00",
+    "saturation": "10.47",
+    "brightness": "74.90"
+  },
+  {
+    "name": "kimberlite",
+    "hex": "#56635a",
+    "hue_shift": "138.46",
+    "saturation": "13.13",
+    "brightness": "38.82"
+  },
+  {
+    "name": "schist",
+    "hex": "#7b7f86",
+    "hue_shift": "218.18",
+    "saturation": "8.21",
+    "brightness": "52.55"
+  },
+  {
+    "name": "basalt",
+    "hex": "#3f4247",
+    "hue_shift": "217.50",
+    "saturation": "11.27",
+    "brightness": "27.84"
+  },
+  {
+    "name": "shale",
+    "hex": "#4d4a47",
+    "hue_shift": "30.00",
+    "saturation": "7.79",
+    "brightness": "30.20"
+  },
+  {
+    "name": "galena",
+    "hex": "#878c9c",
+    "hue_shift": "225.00",
+    "saturation": "13.40",
+    "brightness": "61.18"
+  },
+  {
+    "name": "sphalerite",
+    "hex": "#b5a993",
+    "hue_shift": "38.82",
+    "saturation": "18.92",
+    "brightness": "70.98"
+  },
+  {
+    "name": "chalcopyrite",
+    "hex": "#c7a763",
+    "hue_shift": "40.97",
+    "saturation": "49.80",
+    "brightness": "78.04"
+  },
+  {
+    "name": "cassiterite",
+    "hex": "#9c9492",
+    "hue_shift": "12.00",
+    "saturation": "6.19",
+    "brightness": "61.18"
+  },
+  {
+    "name": "chromite",
+    "hex": "#6b6e75",
+    "hue_shift": "222.00",
+    "saturation": "8.47",
+    "brightness": "45.88"
+  },
+  {
+    "name": "magnetite",
+    "hex": "#474a50",
+    "hue_shift": "220.00",
+    "saturation": "11.25",
+    "brightness": "31.37"
+  },
+  {
+    "name": "hematite",
+    "hex": "#9e4c3b",
+    "hue_shift": "9.84",
+    "saturation": "62.65",
+    "brightness": "61.96"
+  },
+  {
+    "name": "limonite",
+    "hex": "#b38547",
+    "hue_shift": "34.44",
+    "saturation": "60.15",
+    "brightness": "70.20"
+  },
+  {
+    "name": "bauxite",
+    "hex": "#b87d56",
+    "hue_shift": "23.87",
+    "saturation": "53.25",
+    "brightness": "72.16"
+  },
+  {
+    "name": "scheelite",
+    "hex": "#d6d2c4",
+    "hue_shift": "46.67",
+    "saturation": "8.33",
+    "brightness": "83.92"
+  },
+  {
+    "name": "wolframite",
+    "hex": "#5e5b61",
+    "hue_shift": "270.00",
+    "saturation": "6.19",
+    "brightness": "38.04"
+  },
+  {
+    "name": "molybdenite",
+    "hex": "#6f7680",
+    "hue_shift": "215.29",
+    "saturation": "13.46",
+    "brightness": "50.20"
+  },
+  {
+    "name": "cinnabar",
+    "hex": "#b83a2d",
+    "hue_shift": "6.00",
+    "saturation": "75.46",
+    "brightness": "72.16"
+  },
+  {
+    "name": "stibnite",
+    "hex": "#8a8d94",
+    "hue_shift": "222.86",
+    "saturation": "6.85",
+    "brightness": "58.04"
+  },
+  {
+    "name": "bornite",
+    "hex": "#9e6b8e",
+    "hue_shift": "318.82",
+    "saturation": "32.38",
+    "brightness": "61.96"
+  },
+  {
+    "name": "pentlandite",
+    "hex": "#b8ab8b",
+    "hue_shift": "42.35",
+    "saturation": "24.49",
+    "brightness": "72.16"
+  },
+  {
+    "name": "garnierite",
+    "hex": "#7aa885",
+    "hue_shift": "134.48",
+    "saturation": "27.36",
+    "brightness": "65.88"
+  },
+  {
+    "name": "pyrolusite",
+    "hex": "#4a484d",
+    "hue_shift": "260.00",
+    "saturation": "6.67",
+    "brightness": "30.20"
+  },
+  {
+    "name": "rhodochrosite",
+    "hex": "#cf9ca8",
+    "hue_shift": "345.88",
+    "saturation": "24.64",
+    "brightness": "81.18"
+  },
+  {
+    "name": "ilmenite",
+    "hex": "#595c63",
+    "hue_shift": "222.00",
+    "saturation": "10.00",
+    "brightness": "38.82"
+  },
+  {
+    "name": "rutile",
+    "hex": "#9e4736",
+    "hue_shift": "10.29",
+    "saturation": "65.81",
+    "brightness": "61.96"
+  },
+  {
+    "name": "zircon",
+    "hex": "#cbb39c",
+    "hue_shift": "29.39",
+    "saturation": "23.37",
+    "brightness": "79.61"
+  },
+  {
+    "name": "monazite",
+    "hex": "#bfa278",
+    "hue_shift": "35.14",
+    "saturation": "37.39",
+    "brightness": "74.90"
+  },
+  {
+    "name": "bastnasite",
+    "hex": "#c79779",
+    "hue_shift": "23.23",
+    "saturation": "39.24",
+    "brightness": "78.04"
+  },
+  {
+    "name": "spodumene",
+    "hex": "#cfc7be",
+    "hue_shift": "31.76",
+    "saturation": "8.02",
+    "brightness": "81.18"
+  },
+  {
+    "name": "lepidolite",
+    "hex": "#b89ec4",
+    "hue_shift": "281.25",
+    "saturation": "19.39",
+    "brightness": "76.86"
+  },
+  {
+    "name": "columbite",
+    "hex": "#57595e",
+    "hue_shift": "222.86",
+    "saturation": "7.23",
+    "brightness": "36.86"
+  },
+  {
+    "name": "tantalite",
+    "hex": "#525459",
+    "hue_shift": "222.86",
+    "saturation": "7.69",
+    "brightness": "34.90"
+  },
+  {
+    "name": "pitchblende",
+    "hex": "#3b3e42",
+    "hue_shift": "214.29",
+    "saturation": "10.81",
+    "brightness": "25.88"
+  },
+  {
+    "name": "carnotite",
+    "hex": "#d9c559",
+    "hue_shift": "50.63",
+    "saturation": "58.82",
+    "brightness": "85.10"
+  },
+  {
+    "name": "apatite",
+    "hex": "#c4d6c7",
+    "hue_shift": "130.91",
+    "saturation": "8.11",
+    "brightness": "83.92"
+  },
+  {
+    "name": "fluorite",
+    "hex": "#9ec4c9",
+    "hue_shift": "187.06",
+    "saturation": "21.52",
+    "brightness": "78.82"
+  },
+  {
+    "name": "barite",
+    "hex": "#d9d5cc",
+    "hue_shift": "41.54",
+    "saturation": "5.96",
+    "brightness": "85.10"
+  },
+  {
+    "name": "gypsum",
+    "hex": "#e6e3da",
+    "hue_shift": "45.00",
+    "saturation": "5.22",
+    "brightness": "90.20"
+  },
+  {
+    "name": "halite",
+    "hex": "#e3e5e6",
+    "hue_shift": "200.00",
+    "saturation": "1.30",
+    "brightness": "90.20"
+  },
+  {
+    "name": "sylvite",
+    "hex": "#d6c7c9",
+    "hue_shift": "352.00",
+    "saturation": "6.98",
+    "brightness": "83.92"
+  },
+  {
+    "name": "borax",
+    "hex": "#e8e5dc",
+    "hue_shift": "45.00",
+    "saturation": "5.17",
+    "brightness": "90.98"
+  },
+  {
+    "name": "dolomite",
+    "hex": "#cfc9bc",
+    "hue_shift": "40.91",
+    "saturation": "9.32",
+    "brightness": "81.18"
+  },
+  {
+    "name": "feldspar",
+    "hex": "#d4c4b8",
+    "hue_shift": "25.71",
+    "saturation": "13.27",
+    "brightness": "83.14"
+  },
+  {
+    "name": "mica",
+    "hex": "#9e9a8e",
+    "hue_shift": "45.00",
+    "saturation": "10.11",
+    "brightness": "61.96"
+  },
+  {
+    "name": "talc",
+    "hex": "#c7d1ca",
+    "hue_shift": "138.00",
+    "saturation": "4.81",
+    "brightness": "81.96"
+  },
+  {
+    "name": "bentonite",
+    "hex": "#bfb39b",
+    "hue_shift": "40.00",
+    "saturation": "18.87",
+    "brightness": "74.90"
+  },
+  {
+    "name": "diatomaceous_earth",
+    "hex": "#e6e2d5",
+    "hue_shift": "46.67",
+    "saturation": "7.61",
+    "brightness": "90.20"
+  },
+  {
+    "name": "perlite",
+    "hex": "#d1ccc4",
+    "hue_shift": "36.92",
+    "saturation": "5.99",
+    "brightness": "81.96"
+  },
+  {
+    "name": "pumice",
+    "hex": "#c4bfb8",
+    "hue_shift": "35.00",
+    "saturation": "5.98",
+    "brightness": "76.86"
+  },
+  {
+    "name": "fly_ash",
+    "hex": "#6e6d6b",
+    "hue_shift": "40.00",
+    "saturation": "2.70",
+    "brightness": "43.14"
+  },
+  {
+    "name": "slag",
+    "hex": "#5c5852",
+    "hue_shift": "37.50",
+    "saturation": "10.81",
+    "brightness": "36.08"
+  },
+  {
+    "name": "clinker",
+    "hex": "#524f4b",
+    "hue_shift": "34.29",
+    "saturation": "8.54",
+    "brightness": "32.16"
+  },
+  {
+    "name": "portland_cement",
+    "hex": "#b8b5ad",
+    "hue_shift": "43.64",
+    "saturation": "5.95",
+    "brightness": "72.16"
+  },
+  {
+    "name": "quicklime",
+    "hex": "#dedbd2",
+    "hue_shift": "45.00",
+    "saturation": "4.89",
+    "brightness": "87.06"
+  },
+  {
+    "name": "hydrated_lime",
+    "hex": "#e8e6e1",
+    "hue_shift": "45.00",
+    "saturation": "3.16",
+    "brightness": "90.98"
+  },
+  {
+    "name": "soda_ash",
+    "hex": "#e3e1dc",
+    "hue_shift": "42.86",
+    "saturation": "3.04",
+    "brightness": "89.02"
+  },
+  {
+    "name": "activated_carbon",
+    "hex": "#2b2c2e",
+    "hue_shift": "220.00",
+    "saturation": "6.98",
+    "brightness": "18.04"
+  },
+  {
+    "name": "soot",
+    "hex": "#242426",
+    "hue_shift": "240.00",
+    "saturation": "5.56",
+    "brightness": "14.90"
+  },
+  {
+    "name": "charcoal",
+    "hex": "#453f3b",
+    "hue_shift": "24.00",
+    "saturation": "14.49",
+    "brightness": "27.06"
+  },
+  {
+    "name": "sawdust",
+    "hex": "#c9ab82",
+    "hue_shift": "34.15",
+    "saturation": "35.34",
+    "brightness": "78.82"
+  },
+  {
+    "name": "cornstarch",
+    "hex": "#f2efe6",
+    "hue_shift": "45.00",
+    "saturation": "5.08",
+    "brightness": "94.90"
+  },
+  {
+    "name": "wheat_flour",
+    "hex": "#ede8dc",
+    "hue_shift": "43.64",
+    "saturation": "7.45",
+    "brightness": "92.94"
+  },
+  {
+    "name": "sugar",
+    "hex": "#f5f4f0",
+    "hue_shift": "48.00",
+    "saturation": "2.56",
+    "brightness": "96.08"
+  },
+  {
+    "name": "salt",
+    "hex": "#ebebea",
+    "hue_shift": "60.00",
+    "saturation": "0.68",
+    "brightness": "92.16"
+  },
+  {
+    "name": "chalk",
+    "hex": "#e6e3dc",
+    "hue_shift": "42.00",
+    "saturation": "4.30",
+    "brightness": "90.20"
+  },
+  {
+    "name": "coke",
+    "hex": "#2f2f33",
+    "hue_shift": "240.00",
+    "saturation": "7.84",
+    "brightness": "20.00"
+  },
+  {
+    "name": "ash",
+    "hex": "#8a8a86",
+    "hue_shift": "60.00",
+    "saturation": "2.90",
+    "brightness": "54.12"
+  },
+  {
+    "name": "rich_clay",
+    "hex": "#b07850",
+    "hue_shift": "25.00",
+    "saturation": "54.55",
+    "brightness": "69.02"
+  },
+  {
+    "name": "rich",
+    "hex": "#8a7a5a",
+    "hue_shift": "40.00",
+    "saturation": "34.78",
+    "brightness": "54.12"
+  },
+  {
+    "name": "chromite_sand",
+    "hex": "#4a4a3a",
+    "hue_shift": "60.00",
+    "saturation": "21.62",
+    "brightness": "29.02"
+  },
+  {
+    "name": "tailings",
+    "hex": "#7a746a",
+    "hue_shift": "37.50",
+    "saturation": "13.11",
+    "brightness": "47.84"
+  },
+  {
+    "name": "comb",
+    "hex": "#c8b070",
+    "hue_shift": "43.64",
+    "saturation": "44.00",
+    "brightness": "78.43"
+  },
+  {
+    "name": "stone_brick",
+    "hex": "#9a8a7a",
+    "hue_shift": "30.00",
+    "saturation": "20.78",
+    "brightness": "60.39"
+  }
+]

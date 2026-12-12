@@ -1,0 +1,1928 @@
+[
+  {
+    "name": "1_2_dichloroethane",
+    "hex": "#bbc9b3",
+    "hue_shift": "98.18",
+    "saturation": "10.95",
+    "brightness": "78.82",
+    "displayName": "1 2 Dichloroethane",
+    "tooltip": "C2H4Cl2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "1_3_butadiene",
+    "hex": "#caac91",
+    "hue_shift": "28.42",
+    "saturation": "28.22",
+    "brightness": "79.22",
+    "displayName": "1 3 Butadiene",
+    "tooltip": "C4H6",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "1_4_dioxane",
+    "hex": "#c2c0cf",
+    "hue_shift": "248.00",
+    "saturation": "7.25",
+    "brightness": "81.18",
+    "displayName": "1 4 Dioxane",
+    "tooltip": "C4H8O2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "1_butanol",
+    "hex": "#aac2c7",
+    "hue_shift": "190.34",
+    "saturation": "14.57",
+    "brightness": "78.04",
+    "displayName": "1 Butanol",
+    "tooltip": "C4H9OH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "1_pentanol",
+    "hex": "#c0c2bb",
+    "hue_shift": "77.14",
+    "saturation": "3.61",
+    "brightness": "76.08",
+    "displayName": "1 Pentanol",
+    "tooltip": "C5H11OH",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "1_propanol",
+    "hex": "#b3c9c6",
+    "hue_shift": "171.82",
+    "saturation": "10.95",
+    "brightness": "78.82",
+    "displayName": "1 Propanol",
+    "tooltip": "C3H7OH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "acetaldehyde",
+    "hex": "#cfc9a4",
+    "hue_shift": "51.63",
+    "saturation": "20.77",
+    "brightness": "81.18",
+    "displayName": "Acetaldehyde",
+    "tooltip": "CH3CHO",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "acetic_acid",
+    "hex": "#cbbe98",
+    "hue_shift": "44.71",
+    "saturation": "25.12",
+    "brightness": "79.61",
+    "displayName": "Acetic Acid",
+    "tooltip": "CH3COOH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "acetone",
+    "hex": "#b9bbcf",
+    "hue_shift": "234.55",
+    "saturation": "10.63",
+    "brightness": "81.18",
+    "displayName": "Acetone",
+    "tooltip": "C3H6O",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "acetonitrile",
+    "hex": "#abc9cd",
+    "hue_shift": "187.06",
+    "saturation": "16.59",
+    "brightness": "80.39",
+    "displayName": "Acetonitrile",
+    "tooltip": "CH3CN",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "acetylene",
+    "hex": "#d0b386",
+    "hue_shift": "36.49",
+    "saturation": "35.58",
+    "brightness": "81.57",
+    "displayName": "Acetylene",
+    "tooltip": "C2H2",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "actinium",
+    "hex": "#c3c3c3",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "76.47",
+    "displayName": "Actinium",
+    "tooltip": "Actinium (Ac)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "allyl_alcohol",
+    "hex": "#cdc4a4",
+    "hue_shift": "46.83",
+    "saturation": "20.00",
+    "brightness": "80.39",
+    "displayName": "Allyl Alcohol",
+    "tooltip": "C3H6O",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "ammonia",
+    "hex": "#bcccd5",
+    "hue_shift": "201.60",
+    "saturation": "11.74",
+    "brightness": "83.53",
+    "displayName": "Ammonia",
+    "tooltip": "NH3",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "aniline",
+    "hex": "#af9485",
+    "hue_shift": "21.43",
+    "saturation": "24.00",
+    "brightness": "68.63",
+    "displayName": "Aniline",
+    "tooltip": "C6H5NH2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "argon",
+    "hex": "#b9a7ce",
+    "hue_shift": "267.69",
+    "saturation": "18.93",
+    "brightness": "80.78",
+    "displayName": "Argon",
+    "tooltip": "Argon (Ar)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "arsenic",
+    "hex": "#a7a7a7",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "65.49",
+    "displayName": "Arsenic",
+    "tooltip": "Arsenic (As)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "arsine",
+    "hex": "#b9bfb7",
+    "hue_shift": "105.00",
+    "saturation": "4.19",
+    "brightness": "74.90",
+    "displayName": "Arsine",
+    "tooltip": "AsH3",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "benzene",
+    "hex": "#c5c0c9",
+    "hue_shift": "273.33",
+    "saturation": "4.48",
+    "brightness": "78.82",
+    "displayName": "Benzene",
+    "tooltip": "C6H6",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "benzyl_alcohol",
+    "hex": "#c7b3a4",
+    "hue_shift": "25.71",
+    "saturation": "17.59",
+    "brightness": "78.04",
+    "displayName": "Benzyl Alcohol",
+    "tooltip": "C7H8O",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "berkelium",
+    "hex": "#b1b1b1",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "69.41",
+    "displayName": "Berkelium",
+    "tooltip": "Berkelium (Bk)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "boron_trifluoride",
+    "hex": "#c7cca9",
+    "hue_shift": "68.57",
+    "saturation": "17.16",
+    "brightness": "80.00",
+    "displayName": "Boron Trifluoride",
+    "tooltip": "BF3",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "bromine",
+    "hex": "#b3918b",
+    "hue_shift": "9.00",
+    "saturation": "22.35",
+    "brightness": "70.20",
+    "displayName": "Bromine",
+    "tooltip": "Bromine (Br)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "bromoethane",
+    "hex": "#c0ac9c",
+    "hue_shift": "26.67",
+    "saturation": "18.75",
+    "brightness": "75.29",
+    "displayName": "Bromoethane",
+    "tooltip": "C2H5Br",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "bromomethane",
+    "hex": "#b7a49c",
+    "hue_shift": "17.78",
+    "saturation": "14.75",
+    "brightness": "71.76",
+    "displayName": "Bromomethane",
+    "tooltip": "CH3Br",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "butane",
+    "hex": "#c4a981",
+    "hue_shift": "35.82",
+    "saturation": "34.18",
+    "brightness": "76.86",
+    "displayName": "Butane",
+    "tooltip": "C4H10",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "butyric_acid",
+    "hex": "#bbb394",
+    "hue_shift": "47.69",
+    "saturation": "20.86",
+    "brightness": "73.33",
+    "displayName": "Butyric Acid",
+    "tooltip": "C4H8O2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "cadmium",
+    "hex": "#a7a7a7",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "65.49",
+    "displayName": "Cadmium",
+    "tooltip": "Cadmium (Cd)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "californium",
+    "hex": "#b1b1b1",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "69.41",
+    "displayName": "Californium",
+    "tooltip": "Californium (Cf)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "carbon_dioxide",
+    "hex": "#c8d3d6",
+    "hue_shift": "192.86",
+    "saturation": "6.54",
+    "brightness": "83.92",
+    "displayName": "Carbon Dioxide",
+    "tooltip": "CO2",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "carbon_disulfide",
+    "hex": "#cdbe89",
+    "hue_shift": "46.76",
+    "saturation": "33.17",
+    "brightness": "80.39",
+    "displayName": "Carbon Disulfide",
+    "tooltip": "CS2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "carbon_monoxide",
+    "hex": "#afb3b7",
+    "hue_shift": "210.00",
+    "saturation": "4.37",
+    "brightness": "71.76",
+    "displayName": "Carbon Monoxide",
+    "tooltip": "CO",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "carbon_tetrachloride",
+    "hex": "#aec7bd",
+    "hue_shift": "156.00",
+    "saturation": "12.56",
+    "brightness": "78.04",
+    "displayName": "Carbon Tetrachloride",
+    "tooltip": "CCl4",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "chlorine_dioxide",
+    "hex": "#c0c08e",
+    "hue_shift": "60.00",
+    "saturation": "26.04",
+    "brightness": "75.29",
+    "displayName": "Chlorine Dioxide",
+    "tooltip": "ClO2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "chlorodifluoromethane",
+    "hex": "#b1cdca",
+    "hue_shift": "173.57",
+    "saturation": "13.66",
+    "brightness": "80.39",
+    "displayName": "Chlorodifluoromethane",
+    "tooltip": "CHClF2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "chloroethane",
+    "hex": "#c8cea9",
+    "hue_shift": "69.73",
+    "saturation": "17.96",
+    "brightness": "80.78",
+    "displayName": "Chloroethane",
+    "tooltip": "C2H5Cl",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "chloroform",
+    "hex": "#b2c9bc",
+    "hue_shift": "146.09",
+    "saturation": "11.44",
+    "brightness": "78.82",
+    "displayName": "Chloroform",
+    "tooltip": "CHCl3",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "chloromethane",
+    "hex": "#c6cca3",
+    "hue_shift": "68.78",
+    "saturation": "20.10",
+    "brightness": "80.00",
+    "displayName": "Chloromethane",
+    "tooltip": "CH3Cl",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "curium",
+    "hex": "#b1b1b1",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "69.41",
+    "displayName": "Curium",
+    "tooltip": "Curium (Cm)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "cyclohexane",
+    "hex": "#c1c7c8",
+    "hue_shift": "188.57",
+    "saturation": "3.50",
+    "brightness": "78.43",
+    "displayName": "Cyclohexane",
+    "tooltip": "C6H12",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "decane",
+    "hex": "#bba279",
+    "hue_shift": "37.27",
+    "saturation": "35.29",
+    "brightness": "73.33",
+    "displayName": "Decane",
+    "tooltip": "C10H22",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "dichlorodifluoromethane",
+    "hex": "#b3ccc6",
+    "hue_shift": "165.60",
+    "saturation": "12.25",
+    "brightness": "80.00",
+    "displayName": "Dichlorodifluoromethane",
+    "tooltip": "CCl2F2",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "dichloromethane",
+    "hex": "#b3c7c0",
+    "hue_shift": "159.00",
+    "saturation": "10.05",
+    "brightness": "78.04",
+    "displayName": "Dichloromethane",
+    "tooltip": "CH2Cl2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "diethyl_ether",
+    "hex": "#bec0cd",
+    "hue_shift": "232.00",
+    "saturation": "7.32",
+    "brightness": "80.39",
+    "displayName": "Diethyl Ether",
+    "tooltip": "C4H10O",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "dimethyl_sulfoxide",
+    "hex": "#c9c098",
+    "hue_shift": "48.98",
+    "saturation": "24.38",
+    "brightness": "78.82",
+    "displayName": "Dimethyl Sulfoxide",
+    "tooltip": "(CH3)2SO",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "dimethylamine",
+    "hex": "#b7b3c9",
+    "hue_shift": "250.91",
+    "saturation": "10.95",
+    "brightness": "78.82",
+    "displayName": "Dimethylamine",
+    "tooltip": "(CH3)2NH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "dimethylformamide",
+    "hex": "#b3c7c2",
+    "hue_shift": "165.00",
+    "saturation": "10.05",
+    "brightness": "78.04",
+    "displayName": "Dimethylformamide",
+    "tooltip": "HCON(CH3)2",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "dysprosium",
+    "hex": "#a7a7a7",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "65.49",
+    "displayName": "Dysprosium",
+    "tooltip": "Dysprosium (Dy)",
+    "voltageTier": "UHV"
+  },
+  {
+    "name": "einsteinium",
+    "hex": "#b1b1b1",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "69.41",
+    "displayName": "Einsteinium",
+    "tooltip": "Einsteinium (Es)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "erbium",
+    "hex": "#aeaeae",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "68.24",
+    "displayName": "Erbium",
+    "tooltip": "Erbium (Er)",
+    "voltageTier": "UHV"
+  },
+  {
+    "name": "ethane",
+    "hex": "#cdc29c",
+    "hue_shift": "46.53",
+    "saturation": "23.90",
+    "brightness": "80.39",
+    "displayName": "Ethane",
+    "tooltip": "C2H6",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "ethanol",
+    "hex": "#afc7d0",
+    "hue_shift": "196.36",
+    "saturation": "15.87",
+    "brightness": "81.57",
+    "displayName": "Ethanol",
+    "tooltip": "C2H5OH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "ethylamine",
+    "hex": "#b3c6d2",
+    "hue_shift": "203.23",
+    "saturation": "14.76",
+    "brightness": "82.35",
+    "displayName": "Ethylamine",
+    "tooltip": "C2H5NH2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "ethylene",
+    "hex": "#d4c295",
+    "hue_shift": "42.86",
+    "saturation": "29.72",
+    "brightness": "83.14",
+    "displayName": "Ethylene",
+    "tooltip": "C2H4",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "ethylene_glycol",
+    "hex": "#90c7af",
+    "hue_shift": "153.82",
+    "saturation": "27.64",
+    "brightness": "78.04",
+    "displayName": "Ethylene Glycol",
+    "tooltip": "C2H6O2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "europium",
+    "hex": "#c5c5c5",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "77.25",
+    "displayName": "Europium",
+    "tooltip": "Europium (Eu)",
+    "voltageTier": "ZPM"
+  },
+  {
+    "name": "fermium",
+    "hex": "#b1b1b1",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "69.41",
+    "displayName": "Fermium",
+    "tooltip": "Fermium (Fm)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "flerovium",
+    "hex": "#d3bebb",
+    "hue_shift": "7.50",
+    "saturation": "11.37",
+    "brightness": "82.75",
+    "displayName": "Flerovium",
+    "tooltip": "Flerovium",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "fluorine",
+    "hex": "#c3c8ac",
+    "hue_shift": "70.71",
+    "saturation": "14.00",
+    "brightness": "78.43",
+    "displayName": "Fluorine",
+    "tooltip": "Fluorine (F)",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "galinstan",
+    "hex": "#dddfe2",
+    "hue_shift": "216.00",
+    "saturation": "2.21",
+    "brightness": "88.63",
+    "displayName": "Galinstan",
+    "tooltip": "Ga-In-Sn",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "formaldehyde",
+    "hex": "#cbd1d5",
+    "hue_shift": "204.00",
+    "saturation": "4.69",
+    "brightness": "83.53",
+    "displayName": "Formaldehyde",
+    "tooltip": "CH2O",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "formic_acid",
+    "hex": "#cdc29c",
+    "hue_shift": "46.53",
+    "saturation": "23.90",
+    "brightness": "80.39",
+    "displayName": "Formic Acid",
+    "tooltip": "HCOOH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "germane",
+    "hex": "#c2c4c7",
+    "hue_shift": "216.00",
+    "saturation": "2.51",
+    "brightness": "78.04",
+    "displayName": "Germane",
+    "tooltip": "GeH4",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "germanium",
+    "hex": "#989898",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "59.61",
+    "displayName": "Germanium",
+    "tooltip": "Germanium (Ge)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "glycerol",
+    "hex": "#cfc29c",
+    "hue_shift": "44.71",
+    "saturation": "24.64",
+    "brightness": "81.18",
+    "displayName": "Glycerol",
+    "tooltip": "C3H8O3",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "helium",
+    "hex": "#ba857a",
+    "hue_shift": "10.31",
+    "saturation": "34.41",
+    "brightness": "72.94",
+    "displayName": "Helium",
+    "tooltip": "Helium (He)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "heptane",
+    "hex": "#cbbe90",
+    "hue_shift": "46.78",
+    "saturation": "29.06",
+    "brightness": "79.61",
+    "displayName": "Heptane",
+    "tooltip": "C7H16",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "hexafluorobenzene",
+    "hex": "#c7cd90",
+    "hue_shift": "65.90",
+    "saturation": "29.76",
+    "brightness": "80.39",
+    "displayName": "Hexafluorobenzene",
+    "tooltip": "C6F6",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "hexane",
+    "hex": "#cec29d",
+    "hue_shift": "45.31",
+    "saturation": "23.79",
+    "brightness": "80.78",
+    "displayName": "Hexane",
+    "tooltip": "C6H14",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "holmium",
+    "hex": "#a2a2a2",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "63.53",
+    "displayName": "Holmium",
+    "tooltip": "Holmium (Ho)",
+    "voltageTier": "UHV"
+  },
+  {
+    "name": "hydrochloric_acid",
+    "hex": "#c7cca4",
+    "hue_shift": "67.50",
+    "saturation": "19.61",
+    "brightness": "80.00",
+    "displayName": "Hydrochloric Acid",
+    "tooltip": "HCl",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "hydrogen",
+    "hex": "#b9b5b7",
+    "hue_shift": "330.00",
+    "saturation": "2.16",
+    "brightness": "72.55",
+    "displayName": "Hydrogen",
+    "tooltip": "Hydrogen (H)",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "hydrogen_bromide",
+    "hex": "#c2b2a7",
+    "hue_shift": "24.44",
+    "saturation": "13.92",
+    "brightness": "76.08",
+    "displayName": "Hydrogen Bromide",
+    "tooltip": "HBr",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "hydrogen_chloride",
+    "hex": "#c9d0a5",
+    "hue_shift": "69.77",
+    "saturation": "20.67",
+    "brightness": "81.57",
+    "displayName": "Hydrogen Chloride",
+    "tooltip": "HCl",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "hydrogen_cyanide",
+    "hex": "#bfc4c8",
+    "hue_shift": "206.67",
+    "saturation": "4.50",
+    "brightness": "78.43",
+    "displayName": "Hydrogen Cyanide",
+    "tooltip": "HCN",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "hydrogen_fluoride",
+    "hex": "#cbd2aa",
+    "hue_shift": "70.50",
+    "saturation": "19.05",
+    "brightness": "82.35",
+    "displayName": "Hydrogen Fluoride",
+    "tooltip": "HF",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "hydrogen_iodide",
+    "hex": "#ada2a8",
+    "hue_shift": "327.27",
+    "saturation": "6.36",
+    "brightness": "67.84",
+    "displayName": "Hydrogen Iodide",
+    "tooltip": "HI",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "hydrogen_peroxide",
+    "hex": "#c6d3d6",
+    "hue_shift": "191.25",
+    "saturation": "7.48",
+    "brightness": "83.92",
+    "displayName": "Hydrogen Peroxide",
+    "tooltip": "H2O2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "hydrogen_sulfide",
+    "hex": "#c9d0a6",
+    "hue_shift": "70.00",
+    "saturation": "20.19",
+    "brightness": "81.57",
+    "displayName": "Hydrogen Sulfide",
+    "tooltip": "H2S",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "iodine",
+    "hex": "#85708e",
+    "hue_shift": "282.00",
+    "saturation": "21.13",
+    "brightness": "55.69",
+    "displayName": "Iodine",
+    "tooltip": "Iodine (I)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "isobutane",
+    "hex": "#cab790",
+    "hue_shift": "40.34",
+    "saturation": "28.71",
+    "brightness": "79.22",
+    "displayName": "Isobutane",
+    "tooltip": "C4H10",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "isobutanol",
+    "hex": "#b3c0c7",
+    "hue_shift": "201.00",
+    "saturation": "10.05",
+    "brightness": "78.04",
+    "displayName": "Isobutanol",
+    "tooltip": "C4H9OH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "isopropanol",
+    "hex": "#aec6d0",
+    "hue_shift": "197.65",
+    "saturation": "16.35",
+    "brightness": "81.57",
+    "displayName": "Isopropanol",
+    "tooltip": "C3H8O",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "krypton",
+    "hex": "#7da6a0",
+    "hue_shift": "171.22",
+    "saturation": "24.70",
+    "brightness": "65.10",
+    "displayName": "Krypton",
+    "tooltip": "Krypton (Kr)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "lutetium",
+    "hex": "#b5cea4",
+    "hue_shift": "95.71",
+    "saturation": "20.39",
+    "brightness": "80.78",
+    "displayName": "Lutetium",
+    "tooltip": "Lutetium (Lu)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "manganese",
+    "hex": "#c7c7c7",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "78.04",
+    "displayName": "Manganese",
+    "tooltip": "Manganese (Mn)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "mendelevium",
+    "hex": "#b1b1b1",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "69.41",
+    "displayName": "Mendelevium",
+    "tooltip": "Mendelevium (Md)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "methane",
+    "hex": "#cbc2af",
+    "hue_shift": "40.71",
+    "saturation": "13.79",
+    "brightness": "79.61",
+    "displayName": "Methane",
+    "tooltip": "CH4",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "mercury",
+    "hex": "#c6d1da",
+    "hue_shift": "207.00",
+    "saturation": "9.17",
+    "brightness": "85.49",
+    "displayName": "Mercury",
+    "tooltip": "Mercury (Hg)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "methanol",
+    "hex": "#b3c9d4",
+    "hue_shift": "200.00",
+    "saturation": "15.57",
+    "brightness": "83.14",
+    "displayName": "Methanol",
+    "tooltip": "CH3OH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "methyl_ethyl_ketone",
+    "hex": "#cfbeaf",
+    "hue_shift": "28.13",
+    "saturation": "15.46",
+    "brightness": "81.18",
+    "displayName": "Methyl Ethyl Ketone",
+    "tooltip": "C4H8O",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "methylamine",
+    "hex": "#bbbbcd",
+    "hue_shift": "240.00",
+    "saturation": "8.78",
+    "brightness": "80.39",
+    "displayName": "Methylamine",
+    "tooltip": "CH3NH2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "neon",
+    "hex": "#b9b5b7",
+    "hue_shift": "330.00",
+    "saturation": "2.16",
+    "brightness": "72.55",
+    "displayName": "Neon",
+    "tooltip": "Neon (Ne)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "nitric_acid",
+    "hex": "#c7b379",
+    "hue_shift": "44.62",
+    "saturation": "39.20",
+    "brightness": "78.04",
+    "displayName": "Nitric Acid",
+    "tooltip": "HNO3",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "nitric_oxide",
+    "hex": "#b6c0c8",
+    "hue_shift": "206.67",
+    "saturation": "9.00",
+    "brightness": "78.43",
+    "displayName": "Nitric Oxide",
+    "tooltip": "NO",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "nitrogen",
+    "hex": "#c2a9a6",
+    "hue_shift": "6.43",
+    "saturation": "14.43",
+    "brightness": "76.08",
+    "displayName": "Nitrogen",
+    "tooltip": "Nitrogen (N)",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "nitrogen_dioxide",
+    "hex": "#a5867e",
+    "hue_shift": "12.31",
+    "saturation": "23.64",
+    "brightness": "64.71",
+    "displayName": "Nitrogen Dioxide",
+    "tooltip": "NO2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "nitrous_oxide",
+    "hex": "#c1c2d0",
+    "hue_shift": "236.00",
+    "saturation": "7.21",
+    "brightness": "81.57",
+    "displayName": "Nitrous Oxide",
+    "tooltip": "N2O",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "nonane",
+    "hex": "#c2aa7d",
+    "hue_shift": "39.13",
+    "saturation": "35.57",
+    "brightness": "76.08",
+    "displayName": "Nonane",
+    "tooltip": "C9H20",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "octane",
+    "hex": "#c7b381",
+    "hue_shift": "42.86",
+    "saturation": "35.18",
+    "brightness": "78.04",
+    "displayName": "Octane",
+    "tooltip": "C8H18",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "oganesson",
+    "hex": "#828fae",
+    "hue_shift": "222.27",
+    "saturation": "25.29",
+    "brightness": "68.24",
+    "displayName": "Oganesson",
+    "tooltip": "Oganesson (Og)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "oleum",
+    "hex": "#b39c79",
+    "hue_shift": "36.21",
+    "saturation": "32.40",
+    "brightness": "70.20",
+    "displayName": "Oleum",
+    "tooltip": "H2SO4\u00b7xSO3",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "oxygen",
+    "hex": "#bcd6ef",
+    "hue_shift": "209.41",
+    "saturation": "21.34",
+    "brightness": "93.73",
+    "displayName": "Oxygen",
+    "tooltip": "Oxygen (O)",
+    "voltageTier": "ULV"
+  },
+  {
+    "name": "pentane",
+    "hex": "#d0c9a8",
+    "hue_shift": "49.50",
+    "saturation": "19.23",
+    "brightness": "81.57",
+    "displayName": "Pentane",
+    "tooltip": "C5H12",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "phosgene",
+    "hex": "#c2ca9d",
+    "hue_shift": "70.67",
+    "saturation": "22.28",
+    "brightness": "79.22",
+    "displayName": "Phosgene",
+    "tooltip": "COCl2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "phosphine",
+    "hex": "#d3d1bb",
+    "hue_shift": "55.00",
+    "saturation": "11.37",
+    "brightness": "82.75",
+    "displayName": "Phosphine",
+    "tooltip": "PH3",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "phosphoric_acid",
+    "hex": "#d0ccc0",
+    "hue_shift": "45.00",
+    "saturation": "7.69",
+    "brightness": "81.57",
+    "displayName": "Phosphoric Acid",
+    "tooltip": "H3PO4",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "polonium",
+    "hex": "#a2a2a2",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "63.53",
+    "displayName": "Polonium",
+    "tooltip": "Polonium (Po)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "praseodymium",
+    "hex": "#ac83b9",
+    "hue_shift": "285.56",
+    "saturation": "29.19",
+    "brightness": "72.55",
+    "displayName": "Praseodymium",
+    "tooltip": "Praseodymium (Pr)",
+    "voltageTier": "ZPM"
+  },
+  {
+    "name": "promethium",
+    "hex": "#9e897f",
+    "hue_shift": "19.35",
+    "saturation": "19.62",
+    "brightness": "61.96",
+    "displayName": "Promethium",
+    "tooltip": "Promethium (Pm)",
+    "voltageTier": "ZPM"
+  },
+  {
+    "name": "propane",
+    "hex": "#cdb38e",
+    "hue_shift": "35.24",
+    "saturation": "30.73",
+    "brightness": "80.39",
+    "displayName": "Propane",
+    "tooltip": "C3H8",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "propionic_acid",
+    "hex": "#cbc2a4",
+    "hue_shift": "46.15",
+    "saturation": "19.21",
+    "brightness": "79.61",
+    "displayName": "Propionic Acid",
+    "tooltip": "C3H6O2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "propylene",
+    "hex": "#d0be95",
+    "hue_shift": "41.69",
+    "saturation": "28.37",
+    "brightness": "81.57",
+    "displayName": "Propylene",
+    "tooltip": "C3H6",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "propylene_glycol",
+    "hex": "#b3cfcb",
+    "hue_shift": "171.43",
+    "saturation": "13.53",
+    "brightness": "81.18",
+    "displayName": "Propylene Glycol",
+    "tooltip": "C3H8O2",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "protactinium",
+    "hex": "#b3b3b3",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "70.20",
+    "displayName": "Protactinium",
+    "tooltip": "Protactinium (Pa)",
+    "voltageTier": "UV"
+  },
+  {
+    "name": "pyridine",
+    "hex": "#cbbe98",
+    "hue_shift": "44.71",
+    "saturation": "25.12",
+    "brightness": "79.61",
+    "displayName": "Pyridine",
+    "tooltip": "C5H5N",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "radon",
+    "hex": "#af9e91",
+    "hue_shift": "26.00",
+    "saturation": "17.14",
+    "brightness": "68.63",
+    "displayName": "Radon",
+    "tooltip": "Radon (Rn)",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "rhenium",
+    "hex": "#937fb0",
+    "hue_shift": "264.49",
+    "saturation": "27.84",
+    "brightness": "69.02",
+    "displayName": "Rhenium",
+    "tooltip": "Rhenium (Re)",
+    "voltageTier": "LuV"
+  },
+  {
+    "name": "scandium",
+    "hex": "#9b9b9b",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "60.78",
+    "displayName": "Scandium",
+    "tooltip": "Scandium (Sc)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "seaborgium",
+    "hex": "#d3bebb",
+    "hue_shift": "7.50",
+    "saturation": "11.37",
+    "brightness": "82.75",
+    "displayName": "Seaborgium",
+    "tooltip": "Seaborgium",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "selenium",
+    "hex": "#c1c1c1",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "75.69",
+    "displayName": "Selenium",
+    "tooltip": "Selenium (Se)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "silane",
+    "hex": "#c1c7cc",
+    "hue_shift": "207.27",
+    "saturation": "5.39",
+    "brightness": "80.00",
+    "displayName": "Silane",
+    "tooltip": "SiH4",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "styrene",
+    "hex": "#cec499",
+    "hue_shift": "48.68",
+    "saturation": "25.73",
+    "brightness": "80.78",
+    "displayName": "Styrene",
+    "tooltip": "C8H8",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "sulfur_dioxide",
+    "hex": "#cecd9d",
+    "hue_shift": "58.78",
+    "saturation": "23.79",
+    "brightness": "80.78",
+    "displayName": "Sulfur Dioxide",
+    "tooltip": "SO2",
+    "voltageTier": "ULV"
+  },
+  {
+    "name": "sulfur_hexafluoride",
+    "hex": "#cdc695",
+    "hue_shift": "52.50",
+    "saturation": "27.32",
+    "brightness": "80.39",
+    "displayName": "Sulfur Hexafluoride",
+    "tooltip": "SF6",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "sulfur_trioxide",
+    "hex": "#d0c295",
+    "hue_shift": "45.76",
+    "saturation": "28.37",
+    "brightness": "81.57",
+    "displayName": "Sulfur Trioxide",
+    "tooltip": "SO3",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "sulfuric_acid",
+    "hex": "#cbbe89",
+    "hue_shift": "48.18",
+    "saturation": "32.51",
+    "brightness": "79.61",
+    "displayName": "Sulfuric Acid",
+    "tooltip": "H2SO4",
+    "voltageTier": "ULV"
+  },
+  {
+    "name": "technetium",
+    "hex": "#b9b9b9",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "72.55",
+    "displayName": "Technetium",
+    "tooltip": "Technetium (Tc)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "terbium",
+    "hex": "#b2b2b2",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "69.80",
+    "displayName": "Terbium",
+    "tooltip": "Terbium (Tb)",
+    "voltageTier": "UHV"
+  },
+  {
+    "name": "tert_butanol",
+    "hex": "#bbcdd4",
+    "hue_shift": "196.80",
+    "saturation": "11.79",
+    "brightness": "83.14",
+    "displayName": "Tert Butanol",
+    "tooltip": "C4H9OH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "tetrachloroethylene",
+    "hex": "#9fb3ac",
+    "hue_shift": "159.00",
+    "saturation": "11.17",
+    "brightness": "70.20",
+    "displayName": "Tetrachloroethylene",
+    "tooltip": "C2Cl4",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "tetrafluoroethane",
+    "hex": "#bbd2d4",
+    "hue_shift": "184.80",
+    "saturation": "11.79",
+    "brightness": "83.14",
+    "displayName": "Tetrafluoroethane",
+    "tooltip": "C2H2F4",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "tetrahydrofuran",
+    "hex": "#b3b9cd",
+    "hue_shift": "226.15",
+    "saturation": "12.68",
+    "brightness": "80.39",
+    "displayName": "Tetrahydrofuran",
+    "tooltip": "C4H8O",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "thulium",
+    "hex": "#a2bad2",
+    "hue_shift": "210.00",
+    "saturation": "22.86",
+    "brightness": "82.35",
+    "displayName": "Thulium",
+    "tooltip": "Thulium (Tm)",
+    "voltageTier": "UHV"
+  },
+  {
+    "name": "toluene",
+    "hex": "#c9bb8e",
+    "hue_shift": "45.76",
+    "saturation": "29.35",
+    "brightness": "78.82",
+    "displayName": "Toluene",
+    "tooltip": "C7H8",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "trichloroethylene",
+    "hex": "#a7beb7",
+    "hue_shift": "161.74",
+    "saturation": "12.11",
+    "brightness": "74.51",
+    "displayName": "Trichloroethylene",
+    "tooltip": "C2HCl3",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "trichlorofluoromethane",
+    "hex": "#c2c9a4",
+    "hue_shift": "71.35",
+    "saturation": "18.41",
+    "brightness": "78.82",
+    "displayName": "Trichlorofluoromethane",
+    "tooltip": "CCl3F",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "triethylamine",
+    "hex": "#b3bbc2",
+    "hue_shift": "208.00",
+    "saturation": "7.73",
+    "brightness": "76.08",
+    "displayName": "Triethylamine",
+    "tooltip": "C6H15N",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "trimethylamine",
+    "hex": "#b3b1c9",
+    "hue_shift": "245.00",
+    "saturation": "11.94",
+    "brightness": "78.82",
+    "displayName": "Trimethylamine",
+    "tooltip": "(CH3)3N",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "vinyl_chloride",
+    "hex": "#c7cca4",
+    "hue_shift": "67.50",
+    "saturation": "19.61",
+    "brightness": "80.00",
+    "displayName": "Vinyl Chloride",
+    "tooltip": "C2H3Cl",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "water",
+    "hex": "#a7c2d4",
+    "hue_shift": "204.00",
+    "saturation": "21.23",
+    "brightness": "83.14",
+    "displayName": "Water",
+    "tooltip": "H2O",
+    "voltageTier": "ULV"
+  },
+  {
+    "name": "xenon",
+    "hex": "#c6c3ca",
+    "hue_shift": "265.71",
+    "saturation": "3.47",
+    "brightness": "79.22",
+    "displayName": "Xenon",
+    "tooltip": "Xenon (Xe)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "xylene",
+    "hex": "#c7b385",
+    "hue_shift": "41.82",
+    "saturation": "33.17",
+    "brightness": "78.04",
+    "displayName": "Xylene",
+    "tooltip": "C8H10",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "yttrium",
+    "hex": "#a4a4a4",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "64.31",
+    "displayName": "Yttrium",
+    "tooltip": "Yttrium (Y)",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "alkali_solution",
+    "hex": "#c5d1d4",
+    "hue_shift": "192.00",
+    "saturation": "7.08",
+    "brightness": "83.14",
+    "displayName": "Alkali Solution",
+    "tooltip": "NaOH (aq)",
+    "voltageTier": "EV"
+  },
+  {
+    "name": "brine",
+    "hex": "#b5c6cf",
+    "hue_shift": "200.77",
+    "saturation": "12.56",
+    "brightness": "81.18",
+    "displayName": "Brine",
+    "tooltip": "NaCl (aq)",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "flotation_water",
+    "hex": "#9eb8c7",
+    "hue_shift": "201.95",
+    "saturation": "20.60",
+    "brightness": "78.04",
+    "displayName": "Flotation Water",
+    "tooltip": "H2O + Frother",
+    "voltageTier": "ULV"
+  },
+  {
+    "name": "lubricant",
+    "hex": "#c7b685",
+    "hue_shift": "44.55",
+    "saturation": "33.17",
+    "brightness": "78.04",
+    "displayName": "Lubricant",
+    "tooltip": "Hydrocarbon Oil",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "quicksilver",
+    "hex": "#c6d1da",
+    "hue_shift": "207.00",
+    "saturation": "9.17",
+    "brightness": "85.49",
+    "displayName": "Quicksilver",
+    "tooltip": "Mercury (Hg)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "acid_tailings",
+    "hex": "#c2a05f",
+    "hue_shift": "39.39",
+    "saturation": "51.03",
+    "brightness": "76.08",
+    "displayName": "Acid Tailings",
+    "tooltip": "H2O + Sulfides",
+    "voltageTier": "ULV"
+  },
+  {
+    "name": "spent_acid",
+    "hex": "#a89c78",
+    "hue_shift": "45.00",
+    "saturation": "28.57",
+    "brightness": "65.88",
+    "displayName": "Spent Acid",
+    "tooltip": "H2SO4 (dilute spent)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "spent_caustic",
+    "hex": "#a8b0ab",
+    "hue_shift": "142.50",
+    "saturation": "4.55",
+    "brightness": "69.02",
+    "displayName": "Spent Caustic",
+    "tooltip": "NaOH (aq spent)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "spent_brine",
+    "hex": "#9aa8ae",
+    "hue_shift": "198.00",
+    "saturation": "11.49",
+    "brightness": "68.24",
+    "displayName": "Spent Brine",
+    "tooltip": "NaCl (aq spent)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "slurry",
+    "hex": "#9a8f80",
+    "hue_shift": "34.62",
+    "saturation": "16.88",
+    "brightness": "60.39",
+    "displayName": "Slurry",
+    "tooltip": "H2O + Solids",
+    "voltageTier": "ULV"
+  },
+  {
+    "name": "tar",
+    "hex": "#201510",
+    "hue_shift": "18.75",
+    "saturation": "50.00",
+    "brightness": "12.55",
+    "displayName": "Tar",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "coal_gas",
+    "hex": "#59626e",
+    "hue_shift": "214.29",
+    "saturation": "19.09",
+    "brightness": "43.14",
+    "displayName": "Coal Gas",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "middle_oil",
+    "hex": "#a87838",
+    "hue_shift": "34.29",
+    "saturation": "66.67",
+    "brightness": "65.88",
+    "displayName": "Middle Oil",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "creosote",
+    "hex": "#4c3a22",
+    "hue_shift": "34.29",
+    "saturation": "55.26",
+    "brightness": "29.80",
+    "displayName": "Creosote",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "anthracene_oil",
+    "hex": "#87963a",
+    "hue_shift": "69.78",
+    "saturation": "61.33",
+    "brightness": "58.82",
+    "displayName": "Anthracene Oil",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "pitch",
+    "hex": "#17120e",
+    "hue_shift": "26.67",
+    "saturation": "39.13",
+    "brightness": "9.02",
+    "displayName": "Pitch",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "light_oil",
+    "hex": "#d8c878",
+    "hue_shift": "50.00",
+    "saturation": "44.44",
+    "brightness": "84.71",
+    "displayName": "Light Oil",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "carbolic_oil",
+    "hex": "#7a5a34",
+    "hue_shift": "32.57",
+    "saturation": "57.38",
+    "brightness": "47.84",
+    "displayName": "Carbolic Oil",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "naphthalene_oil",
+    "hex": "#c6b78e",
+    "hue_shift": "43.93",
+    "saturation": "28.28",
+    "brightness": "77.65",
+    "displayName": "Naphthalene Oil",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "flue_gas",
+    "hex": "#9a9a96",
+    "hue_shift": "60.00",
+    "saturation": "2.60",
+    "brightness": "60.39",
+    "displayName": "Flue Gas",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "aromatics",
+    "hex": "#c8a860",
+    "hue_shift": "41.54",
+    "saturation": "52.00",
+    "brightness": "78.43",
+    "displayName": "Aromatics",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "tall_oil",
+    "hex": "#6a4a22",
+    "hue_shift": "33.33",
+    "saturation": "67.92",
+    "brightness": "41.57",
+    "displayName": "Tall Oil",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "xylenol",
+    "hex": "#c8b040",
+    "hue_shift": "49.41",
+    "saturation": "68.00",
+    "brightness": "78.43",
+    "displayName": "Xylenol",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "organic_solvent",
+    "hex": "#b0a890",
+    "hue_shift": "45.00",
+    "saturation": "18.18",
+    "brightness": "69.02",
+    "displayName": "Organic Solvent",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "gasoline",
+    "hex": "#e0d090",
+    "hue_shift": "48.00",
+    "saturation": "35.71",
+    "brightness": "87.84",
+    "displayName": "Gasoline",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "water_saline",
+    "hex": "#86aab8",
+    "hue_shift": "196.80",
+    "saturation": "27.17",
+    "brightness": "72.16",
+    "displayName": "Water Saline",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "acidgas",
+    "hex": "#a8b068",
+    "hue_shift": "66.67",
+    "saturation": "40.91",
+    "brightness": "69.02",
+    "displayName": "Acidgas",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "coal_slurry",
+    "hex": "#3a3a3a",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "22.75",
+    "displayName": "Coal Slurry",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "tailings",
+    "hex": "#6a6258",
+    "hue_shift": "33.33",
+    "saturation": "16.98",
+    "brightness": "41.57",
+    "displayName": "Tailings",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "steam",
+    "hex": "#e6e6ea",
+    "hue_shift": "240.00",
+    "saturation": "1.71",
+    "brightness": "91.76",
+    "displayName": "Steam",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "chlorine",
+    "hex": "#d8e46a",
+    "displayName": "Chlorine",
+    "tooltip": "Cl2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "cryolite",
+    "hex": "#e6e9e4",
+    "displayName": "Cryolite",
+    "tooltip": "Na3AlF6",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "magnesium_chloride",
+    "hex": "#cfd6cf",
+    "displayName": "Magnesium Chloride",
+    "tooltip": "MgCl2",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "sodium_carbonate",
+    "hex": "#dadfd8",
+    "displayName": "Sodium Carbonate",
+    "tooltip": "Na2CO3",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "titanium_tetrachloride",
+    "hex": "#c9c2b4",
+    "displayName": "Titanium Tetrachloride",
+    "tooltip": "TiCl4",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "ammonium_chloride",
+    "hex": "#e3e6e8",
+    "displayName": "Ammonium Chloride",
+    "tooltip": "NH4Cl",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "cyanide_solution",
+    "hex": "#dfe8e2",
+    "displayName": "Cyanide Solution",
+    "tooltip": "NaCN",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "zirconium_tetrachloride",
+    "hex": "#cdc6bb",
+    "displayName": "Zirconium Tetrachloride",
+    "tooltip": "ZrCl4",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "air",
+    "hex": "#c8d8e8",
+    "hue_shift": "210.00",
+    "saturation": "10.00",
+    "brightness": "90.00",
+    "displayName": "Air",
+    "tooltip": "N2 + O2 + Ar",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "ore_slurry",
+    "hex": "#6f6758",
+    "displayName": "Ore Slurry",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "barren_cyanide_solution",
+    "hex": "#d6ddd4",
+    "displayName": "Barren Cyanide Solution",
+    "tooltip": "NaCN (spent)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "spent_lye",
+    "hex": "#d8d8d0",
+    "displayName": "Spent Lye",
+    "tooltip": "NaOH (spent)",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "red_mud",
+    "hex": "#8a4a3a",
+    "displayName": "Red Mud",
+    "voltageTier": "LV"
+  },
+  {
+    "name": "sodium_aluminate_solution",
+    "hex": "#d8ddd8",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "86.00",
+    "displayName": "Sodium Aluminate Solution",
+    "tooltip": "NaAl(OH)4",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "zinc_sulfate_solution",
+    "hex": "#d6dde2",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "86.00",
+    "displayName": "Zinc Sulfate Solution",
+    "tooltip": "ZnSO4",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "gold_pregnant_solution",
+    "hex": "#e2d58a",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "86.00",
+    "displayName": "Gold Pregnant Solution",
+    "tooltip": "Au(CN)2-",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "silver_pregnant_solution",
+    "hex": "#d9dde2",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "86.00",
+    "displayName": "Silver Pregnant Solution",
+    "tooltip": "Ag(CN)2-",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "pgm_pregnant_solution",
+    "hex": "#d2c7a0",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "82.00",
+    "displayName": "PGM Pregnant Solution",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "sodium_hydroxide_solution",
+    "hex": "#dde3df",
+    "displayName": "Sodium Hydroxide Solution",
+    "tooltip": "NaOH",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "molten_alumina",
+    "hex": "#e8dcc8",
+    "displayName": "Molten Alumina",
+    "tooltip": "Al2O3",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "copper_sulfate_solution",
+    "hex": "#6aaad8",
+    "displayName": "Copper Sulfate Solution",
+    "tooltip": "CuSO4",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "nickel_sulfate_solution",
+    "hex": "#7fcf9a",
+    "displayName": "Nickel Sulfate Solution",
+    "tooltip": "NiSO4",
+    "voltageTier": "MV"
+  },
+  {
+    "name": "pregnant_gold_solution",
+    "hex": "#e2d58a",
+    "displayName": "Pregnant Gold Solution",
+    "tooltip": "Au(CN)2-",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "pregnant_silver_solution",
+    "hex": "#d9dde2",
+    "displayName": "Pregnant Silver Solution",
+    "tooltip": "Ag(CN)2-",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "pgm_chloride_solution",
+    "hex": "#d2c7a0",
+    "displayName": "PGM Chloride Solution",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "molten_cryolite",
+    "hex": "#e6e9e4",
+    "displayName": "Molten Cryolite",
+    "tooltip": "Na3AlF6",
+    "voltageTier": "HV"
+  },
+  {
+    "name": "lithium_chloride_solution",
+    "hex": "#dbe3e6",
+    "hue_shift": "0.00",
+    "saturation": "0.00",
+    "brightness": "86.00",
+    "displayName": "Lithium Chloride Solution",
+    "tooltip": "LiCl",
+    "voltageTier": "MV"
+  }
+]

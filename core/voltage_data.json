@@ -1,0 +1,97 @@
+[
+  {
+    "name": "ULV",
+    "color": "C0C0C0",
+    "eu_per_tick": "2"
+  },
+  {
+    "name": "LV",
+    "color": "808080",
+    "eu_per_tick": "8",
+    "can_overclock": "true"
+  },
+  {
+    "name": "MV",
+    "color": "2196F3",
+    "eu_per_tick": "32",
+    "can_overclock": "true"
+  },
+  {
+    "name": "HV",
+    "color": "FF9800",
+    "eu_per_tick": "128",
+    "can_overclock": "true"
+  },
+  {
+    "name": "EV",
+    "color": "8A2BE2",
+    "eu_per_tick": "512",
+    "can_overclock": "true"
+  },
+  {
+    "name": "IV",
+    "color": "1E88E5",
+    "eu_per_tick": "2048",
+    "can_overclock": "true"
+  },
+  {
+    "name": "LuV",
+    "color": "F48FB1",
+    "eu_per_tick": "8192",
+    "can_overclock": "true"
+  },
+  {
+    "name": "ZPM",
+    "color": "E53935",
+    "eu_per_tick": "32768",
+    "can_overclock": "true"
+  },
+  {
+    "name": "UV",
+    "color": "1B5E20",
+    "eu_per_tick": "131072",
+    "can_overclock": "true"
+  },
+  {
+    "name": "UHV",
+    "color": "FF6B6B",
+    "eu_per_tick": "524288",
+    "can_overclock": "true"
+  },
+  {
+    "name": "UEV",
+    "color": "81C784",
+    "eu_per_tick": "2097152",
+    "can_overclock": "true"
+  },
+  {
+    "name": "UIV",
+    "color": "0D47A1",
+    "eu_per_tick": "8388608",
+    "can_overclock": "true"
+  },
+  {
+    "name": "UMV",
+    "color": "9C27B0",
+    "eu_per_tick": "33554432",
+    "can_overclock": "true"
+  },
+  {
+    "name": "UXV",
+    "color": "FF5500",
+    "eu_per_tick": "134217728",
+    "can_overclock": "true"
+  },
+  {
+    "name": "OpV",
+    "color": "00008B",
+    "eu_per_tick": "536870912",
+    "can_overclock": "true"
+  },
+  {
+    "name": "MAX",
+    "color": "FFFFFF",
+    "eu_per_tick": "2147483648",
+    "can_overclock": "true"
+  }
+]

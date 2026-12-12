@@ -5,7 +5,6 @@
 #include "fluids.h"
 #include "energy_tier.h"
 #include "json.h"
-#include "csv.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,7 +13,7 @@
 
 static void Fail(const char *fmt, ...);
 
-// Stage separation comes from core/stage_tiers.csv (shared with the
+// Stage separation comes from core/stage_tiers.json (shared with the
 // generators): each stage of the ore line sits some voltage tiers above the
 // material's own tier, e.g. crushed = +0, concentrated = +1, pure = +2.
 typedef struct {
@@ -26,32 +25,24 @@ static StageRow stageRows[32];
 static int stageRowCount = 0;
 
 static void LoadStageTiers(const char *path) {
-  FILE *f = fopen(path, "r");
-  if (f == NULL) {
+  Json *root = Json_ParseFile(path);
+  if (root == NULL) {
     Fail("cannot open %s", path);
     return;
   }
-  char *line = NULL;
-  size_t cap = 0;
-  if (!Csv_ReadLine(f, &line, &cap)) {
-    fclose(f);
-    return;
-  }
-  char *header[16];
-  int hc = Csv_Split(line, header, 16);
-  int machC = Csv_FindColumn(header, hc, "machine");
-  int offC = Csv_FindColumn(header, hc, "offset");
-  while (Csv_ReadLine(f, &line, &cap)) {
-    char *cols[16];
-    int cc = Csv_Split(line, cols, 16);
-    if (machC >= cc || offC >= cc)
+  const Json *rows = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "rows");
+  int n = Json_Len(rows);
+  for (int i = 0; i < n && stageRowCount < 32; i++) {
+    const Json *el = Json_At(rows, i);
+    const char *machine = Json_Str(Json_Get(el, "machine"));
+    if (machine == NULL)
       continue;
     StageRow *s = &stageRows[stageRowCount++];
-    snprintf(s->machine, sizeof(s->machine), "%s", Csv_Trim(cols[machC]));
-    s->offset = atoi(Csv_Trim(cols[offC]));
+    snprintf(s->machine, sizeof(s->machine), "%s", machine);
+    const char *offset = Json_Str(Json_Get(el, "offset"));
+    s->offset = offset != NULL ? atoi(offset) : 0;
   }
-  free(line);
-  fclose(f);
+  Json_Free(root);
 }
 
 static int StageOffset(const char *machine) {
@@ -115,48 +106,37 @@ static const char *RouteExtraGet(const OreMaterial *m, const char *key, char *ou
 }
 
 static void LoadOreMaterials(const char *path) {
-  FILE *f = fopen(path, "r");
-  if (f == NULL) {
+  Json *root = Json_ParseFile(path);
+  if (root == NULL) {
     Fail("cannot open %s", path);
     return;
   }
-  char *line = NULL;
-  size_t cap = 0;
-  if (!Csv_ReadLine(f, &line, &cap)) {
-    fclose(f);
-    return;
-  }
-  char *header[64];
-  int hc = Csv_Split(line, header, 64);
-  int nameC = Csv_FindColumn(header, hc, "name");
-  int dispC = Csv_FindColumn(header, hc, "displayName");
-  int oreC = Csv_FindColumn(header, hc, "hasOre");
-  int tierC = Csv_FindColumn(header, hc, "maxTier");
-  int procC = Csv_FindColumn(header, hc, "process");
-  int smeltC = Csv_FindColumn(header, hc, "smeltRoute");
-  int extraC = Csv_FindColumn(header, hc, "routeExtra");
-  while (Csv_ReadLine(f, &line, &cap)) {
-    char *cols[64];
-    int cc = Csv_Split(line, cols, 64);
-    if (nameC >= cc || oreC >= cc || tierC >= cc)
+  const Json *rows = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "materials");
+  int n = Json_Len(rows);
+  for (int i = 0; i < n; i++) {
+    const Json *el = Json_At(rows, i);
+    const char *name = Json_Str(Json_Get(el, "name"));
+    const char *hasOre = Json_Str(Json_Get(el, "hasOre"));
+    const char *tier = Json_Str(Json_Get(el, "maxTier"));
+    if (name == NULL || hasOre == NULL || tier == NULL)
       continue;
-    if (strcasecmp(Csv_Trim(cols[oreC]), "yes") != 0)
+    if (strcasecmp(hasOre, "yes") != 0)
       continue;
     OreMaterial *m = &ores[oreCount++];
-    snprintf(m->name, sizeof(m->name), "%s", Csv_Trim(cols[nameC]));
-    snprintf(m->display, sizeof(m->display), "%s",
-             dispC >= 0 && dispC < cc ? Csv_Trim(cols[dispC]) : "");
-    snprintf(m->process, sizeof(m->process), "%s",
-             procC >= 0 && procC < cc ? Csv_Trim(cols[procC]) : "");
+    snprintf(m->name, sizeof(m->name), "%s", name);
+    const char *disp = Json_Str(Json_Get(el, "displayName"));
+    snprintf(m->display, sizeof(m->display), "%s", disp != NULL ? disp : "");
+    const char *proc = Json_Str(Json_Get(el, "process"));
+    snprintf(m->process, sizeof(m->process), "%s", proc != NULL ? proc : "");
+    const char *smelt = Json_Str(Json_Get(el, "smeltRoute"));
     snprintf(m->smeltRoute, sizeof(m->smeltRoute), "%s",
-             smeltC >= 0 && smeltC < cc ? Csv_Trim(cols[smeltC]) : "");
-    snprintf(m->routeExtra, sizeof(m->routeExtra), "%s",
-             extraC >= 0 && extraC < cc ? Csv_Trim(cols[extraC]) : "");
-    const VoltageTierDef *td = VoltageTier_Find(Csv_Trim(cols[tierC]));
+             smelt != NULL ? smelt : "smelt_cast");
+    const char *extra = Json_Str(Json_Get(el, "routeExtra"));
+    snprintf(m->routeExtra, sizeof(m->routeExtra), "%s", extra != NULL ? extra : "");
+    const VoltageTierDef *td = VoltageTier_Find(tier);
     m->tier = td != NULL ? (uint8_t)td->tier : 0;
   }
-  free(line);
-  fclose(f);
+  Json_Free(root);
 }
 
 static bool IngIsItem(const Ingredient *ing, const char *name) {
@@ -683,8 +663,8 @@ int main(void) {
   Game_Init(&game);
 
 
-  LoadOreMaterials("core/material_data.csv");
-  LoadStageTiers("core/stage_tiers.csv");
+  LoadOreMaterials("core/material_data.json");
+  LoadStageTiers("core/stage_tiers.json");
   if (oreCount == 0)
     Fail("no ore materials loaded");
 

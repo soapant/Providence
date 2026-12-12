@@ -61,8 +61,8 @@ static void InitGame(void) {
   InitWindow(1, 1, "t");
 
   Block_LoadManifest("assets/blocks.json");
-  VoltageTier_LoadData("core/voltage_data.csv");
-  MaterialData_Load("core/material_data.csv");
+  VoltageTier_LoadData("core/voltage_data.json");
+  MaterialData_Load("core/material_data.json");
   Cable_RegisterMaterials();
   RegisterTestFluidPipe();
   Module_InitPriority(MODULE_PRIO_CONDUIT_CONTENT);

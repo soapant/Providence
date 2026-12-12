@@ -42,7 +42,7 @@ typedef struct {
   const char *dir;
   const char *suffix;
   const char *name;
-  const char *csv;
+  const char *data;
   bool override;
   bool variant_group;
   const char *exclude_forms_no_ore;
@@ -69,7 +69,7 @@ static void gen_stamp_path(const GenTextureStep *step, char *out, size_t cap) {
   char key[512];
   snprintf(key, sizeof(key), "%s|%s|%s|%s|%d|%d|%s|%s|%d|%d|%s|%s|%s",
            step->dir, step->suffix ? step->suffix : "",
-           step->name ? step->name : "", step->csv ? step->csv : "",
+           step->name ? step->name : "", step->data ? step->data : "",
            step->override, step->variant_group,
            step->name_template ? step->name_template : "",
            step->strip_prefix ? step->strip_prefix : "", step->lower_names,
@@ -148,8 +148,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     Nob_File_Paths inputs = {0};
     for (size_t i = 0; i < files.count; i++)
       nob_da_append(&inputs, files.items[i]);
-    if (step->csv && step->csv[0])
-      nob_da_append(&inputs, step->csv);
+    if (step->data && step->data[0])
+      nob_da_append(&inputs, step->data);
     if (step->composite_under && step->composite_under[0])
       nob_da_append(&inputs, step->composite_under);
     int stale = gen_count_outputs(step) <= 0
@@ -164,7 +164,7 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   Nob_Cmd cmd = {0};
   nob_cmd_append(&cmd, "python3", "tools/apply_colors.py");
   for (size_t i = 0; i < files.count; i++) nob_cmd_append(&cmd, files.items[i]);
-  if (step->csv && step->csv[0]) nob_cmd_append(&cmd, "--csv", step->csv);
+  if (step->data && step->data[0]) nob_cmd_append(&cmd, "--data", step->data);
   if (step->override) nob_cmd_append(&cmd, "--override");
   if (force) nob_cmd_append(&cmd, "--force");
   if (step->variant_group) nob_cmd_append(&cmd, "--variant-group");
@@ -208,18 +208,18 @@ static bool gen_textures(bool force) {
     }
   }
   static const GenTextureStep steps[] = {
-      {.dir = "assets/item/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,dust_pure,powder,raw_ore,shard,sludge", .exclude_name = "crystal_base.png"},
-      {.dir = "assets/item/ores", .name = "crystal_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_crystal", .require_flag = true, .flag_column = "hasCrystal"},
-      {.dir = "assets/item/dusts", .suffix = "_base.png", .csv = "core/dust_data.csv", .override = true, .name_template = "{color}_{form}"},
-      {.dir = "assets/item/misc", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
-      {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/fluid_data.csv", .override = true, .name_template = "{color}"},
-      {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "molten_{color}"},
-      {.dir = "assets/fluid", .name = "pregnant_fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_pregnant_leach_solution", .require_flag = true, .flag_column = "hasPLS"},
-      {.dir = "assets/item/cables", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
-      {.dir = "assets/block/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .keep_gray = true, .exclude_name = "block_base.png"},
-      {.dir = "assets/block/ores", .name = "block_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_block"},
-      {.dir = "assets/block/casings", .suffix = "_base.png", .csv = "core/voltage_data.csv", .override = true, .name_template = "{color}_{form}", .lower_names = true},
-      {.dir = "assets/item/sciences", .suffix = "_base.png", .csv = "core/voltage_data.csv", .override = true, .name_template = "{color}_{form}", .lower_names = true},
+      {.dir = "assets/item/ores", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,dust_pure,powder,raw_ore,shard,sludge", .exclude_name = "crystal_base.png"},
+      {.dir = "assets/item/ores", .name = "crystal_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_crystal", .require_flag = true, .flag_column = "hasCrystal"},
+      {.dir = "assets/item/dusts", .suffix = "_base.png", .data = "core/dust_data.json", .override = true, .name_template = "{color}_{form}"},
+      {.dir = "assets/item/misc", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}"},
+      {.dir = "assets/fluid", .name = "fluid_base.png", .data = "core/fluid_data.json", .override = true, .name_template = "{color}"},
+      {.dir = "assets/fluid", .name = "fluid_base.png", .data = "core/material_data.json", .override = true, .name_template = "molten_{color}"},
+      {.dir = "assets/fluid", .name = "pregnant_fluid_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_pregnant_leach_solution", .require_flag = true, .flag_column = "hasPLS"},
+      {.dir = "assets/item/cables", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}"},
+      {.dir = "assets/block/ores", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .keep_gray = true, .exclude_name = "block_base.png"},
+      {.dir = "assets/block/ores", .name = "block_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_block"},
+      {.dir = "assets/block/casings", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
+      {.dir = "assets/item/sciences", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;
@@ -239,7 +239,7 @@ static bool gen_textures(bool force) {
   if (!nob_cmd_run(&cmd)) return false;
   cmd.count = 0;
   static const char *gen_skip[] = {"apply_colors.py", "common.py",
-                                   "material_csv.py", "ore_recipes.py",
+                                   "material_data.py", "ore_recipes.py",
                                    "gen_ores_json.py"};
   Nob_File_Paths gen_tools = {0};
   if (!nob_read_entire_dir("tools", &gen_tools))
@@ -447,7 +447,7 @@ int main(int argc, char **argv) {
     for (size_t j = 0; j < objs.count; j++)
       nob_da_append(&test_deps, objs.items[j]);
     const char *subset_deps[] = {
-        "src/recipes.c", "src/json.c", "src/energy_tier.c", "src/csv.c",
+        "src/recipes.c", "src/json.c", "src/energy_tier.c",
         "src/stb_ds_impl.c", "tests/stubs/world_blockstate_edit_stub.c"};
     for (size_t s = 0; s < sizeof(subset_deps) / sizeof(subset_deps[0]); s++) {
       if (nob_file_exists(subset_deps[s]))
@@ -504,7 +504,7 @@ int main(int argc, char **argv) {
                        "-Wl,--no-whole-archive");
       } else {
         nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "src/energy_tier.c",
-                       "src/csv.c", "src/stb_ds_impl.c");
+                       "src/stb_ds_impl.c");
         nob_cmd_append(&cmd, "tests/stubs/world_blockstate_edit_stub.c");
         nob_cmd_append(&cmd, "tests/stubs/item_registry_stub.c");
       }

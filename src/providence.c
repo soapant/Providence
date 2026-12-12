@@ -1,5 +1,5 @@
 #include "providence.h"
-#include "csv.h"
+#include "json.h"
 #include "module_init.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -47,73 +47,51 @@ static uint32_t ProvidenceParseMult(const char *field) {
   return value > UINT32_MAX ? UINT32_MAX : (uint32_t)value;
 }
 
-bool Providence_LoadData(const char *csvPath) {
+bool Providence_LoadData(const char *jsonPath) {
   if (providenceLoaded)
     return true;
-  if (csvPath == NULL)
+  if (jsonPath == NULL)
     return false;
-  FILE *f = fopen(csvPath, "r");
-  if (f == NULL) {
-    fprintf(stderr, "WARN: could not load providence data: %s\n", csvPath);
-    return false;
-  }
-  char *line = NULL;
-  size_t lineCap = 0;
-  if (!Csv_ReadLine(f, &line, &lineCap)) {
-    free(line);
-    fclose(f);
+  Json *root = Json_ParseFile(jsonPath);
+  if (root == NULL) {
+    fprintf(stderr, "WARN: could not load providence data: %s\n", jsonPath);
     return false;
   }
-  char *hdr[8] = {0};
-  int nh = Csv_Split(line, hdr, 8);
-  int iTier = Csv_FindColumn(hdr, nh, "tier");
-  int iEu = Csv_FindColumn(hdr, nh, "eu_mult");
-  int iIn = Csv_FindColumn(hdr, nh, "input_mult");
-  int iOut = Csv_FindColumn(hdr, nh, "output_mult");
-  int iTime = Csv_FindColumn(hdr, nh, "time_mult");  int iColor = Csv_FindColumn(hdr, nh, "color");
-
-  if (iTier < 0) {
-    fprintf(stderr, "WARN: providence data missing 'tier' column: %s\n",
-            csvPath);
-    free(line);
-    fclose(f);
-    return false;
-  }
-  while (Csv_ReadLine(f, &line, &lineCap)) {
-    char *fields[8] = {0};
-    int nf = Csv_Split(line, fields, 8);
-    if (nf <= iTier)
+  const Json *rows = Json_Type(root) == JSON_ARRAY ? root
+                                                  : Json_Get(root, "tiers");
+  int count = Json_Len(rows);
+  for (int i = 0; i < count; i++) {
+    const Json *el = Json_At(rows, i);
+    if (Json_Type(el) != JSON_OBJECT)
       continue;
-    for (int i = 0; i < nf; i++)
-      fields[i] = Csv_Trim(fields[i]);
-    if (fields[iTier][0] == '\0')
+    const char *tierStr = Json_Str(Json_Get(el, "tier"));
+    if (tierStr == NULL || tierStr[0] == '\0')
       continue;
-    int tier = atoi(fields[iTier]);
+    int tier = atoi(tierStr);
     if (tier <= 0 || tier >= PROVIDENCE_MAX_TIERS)
       continue;
     ProvidenceTier *t = &providenceTiers[tier];
     t->tier = tier;
-    t->euMult = (iEu >= 0 && iEu < nf)
-                    ? ProvidenceParseMult(fields[iEu])
-                    : PROVIDENCE_MULT_SCALE;
-    t->inputMult = (iIn >= 0 && iIn < nf)
-                       ? ProvidenceParseMult(fields[iIn])
-                       : PROVIDENCE_MULT_SCALE;
-    t->outputMult = (iOut >= 0 && iOut < nf)
-                        ? ProvidenceParseMult(fields[iOut])
-                        : PROVIDENCE_MULT_SCALE;
-    t->timeMult = (iTime >= 0 && iTime < nf)
-                      ? ProvidenceParseMult(fields[iTime])
-                      : PROVIDENCE_MULT_SCALE;
+    t->euMult = ProvidenceParseMult(Json_Str(Json_Get(el, "eu_mult")));
+    t->inputMult = ProvidenceParseMult(Json_Str(Json_Get(el, "input_mult")));
+    t->outputMult = ProvidenceParseMult(Json_Str(Json_Get(el, "output_mult")));
+    t->timeMult = ProvidenceParseMult(Json_Str(Json_Get(el, "time_mult")));
     providenceColorCount[tier] = 0;
-    if (iColor >= 0 && iColor < nf && fields[iColor][0] != '\0') {
-      char *cursor = fields[iColor];
+    const char *colorField = Json_Str(Json_Get(el, "color"));
+    if (colorField != NULL && colorField[0] != '\0') {
+      char colors[256];
+      snprintf(colors, sizeof(colors), "%s", colorField);
+      char *cursor = colors;
       while (*cursor != '\0' &&
              providenceColorCount[tier] < PROVIDENCE_MAX_COLORS) {
         char *sep = strchr(cursor, ';');
         if (sep != NULL)
           *sep = '\0';
-        Csv_Trim(cursor);
+        while (*cursor == ' ' || *cursor == '\t')
+          cursor++;
+        size_t len = strlen(cursor);
+        while (len > 0 && (cursor[len - 1] == ' ' || cursor[len - 1] == '\t'))
+          cursor[--len] = '\0';
         if (*cursor != '\0')
           snprintf(providenceColors[tier][providenceColorCount[tier]++], 8,
                    "%s", cursor);
@@ -127,8 +105,7 @@ bool Providence_LoadData(const char *csvPath) {
                "FFFFFF");
     t->color = providenceColors[tier][0];
   }
-  free(line);
-  fclose(f);
+  Json_Free(root);
   providenceLoaded = true;
   return true;
 }
@@ -158,7 +135,7 @@ const ProvidenceTier *Providence_Get(int tier) {
 }
 
 static void ProvidenceDataModule(void) {
-  Providence_LoadData("core/providence_data.csv");
+  Providence_LoadData("core/providence_data.json");
 }
 REGISTER_MODULE(MODULE_PRIO_PROVIDENCE_DATA, ProvidenceDataModule);
 

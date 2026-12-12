@@ -5,7 +5,7 @@
 #include <string.h>
 
 int main(void) {
-  VoltageTier_LoadData("core/voltage_data.csv");
+  VoltageTier_LoadData("core/voltage_data.json");
   assert(VOLT_COUNT == 16);
   assert(strcmp(VoltageTier_Name(VOLT_ULV), "ULV") == 0);
   assert(strcmp(VoltageTier_Name(VOLT_MAX), "MAX") == 0);

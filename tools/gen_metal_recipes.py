@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import project_root
 from material_names import form_display
-from material_csv import get, load_rows, optional, parse_weighted
+from material_data import get, load_rows, optional, parse_weighted
 from ore_recipes import energy, run_generator, stage_tier, stage_yield
 
 CONFIG = {
@@ -38,7 +38,7 @@ def route_extra(row):
 
 def build(args, tier_names, tier_indices, tier_eus, offsets):
     recipes = []
-    for row in load_rows(args.csv):
+    for row in load_rows(args.data):
         color = get(row, "name")
         if not color or get(row, "hasOre").lower() not in ("yes", "true", "1"):
             continue

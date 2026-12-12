@@ -132,8 +132,8 @@ static void InitGame(void) {
   InitWindow(1, 1, "t");
 
   Block_LoadManifest("assets/blocks.json");
-  VoltageTier_LoadData("core/voltage_data.csv");
-  Providence_LoadData("core/providence_data.csv");
+  VoltageTier_LoadData("core/voltage_data.json");
+  Providence_LoadData("core/providence_data.json");
   Buses_Init();
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();

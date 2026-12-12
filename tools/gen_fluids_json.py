@@ -2,16 +2,15 @@
 import argparse
 
 from common import cache_is_fresh, write_cache
-import csv
+from material_data import load_rows as load_data_rows
 import hashlib
 import json
 import os
 
 
-def load_rows(csv_path):
+def load_fluid_rows(data_path):
     rows = []
-    with open(csv_path, newline="") as f:
-        for row in csv.DictReader(f):
+    for row in json.load(open(data_path, encoding="utf-8")):
             name = (row.get("name") or "").strip()
             if not name:
                 continue
@@ -31,14 +30,13 @@ def titleize(name):
     return " ".join(part.capitalize() for part in name.split("_") if part)
 
 
-def load_material_tiers(csv_path):
+def load_material_tiers(json_path):
     tiers = {}
-    with open(csv_path, newline="") as f:
-        for row in csv.DictReader(f):
-            name = (row.get("name") or "").strip()
-            tier = (row.get("maxTier") or "").strip()
-            if name and tier:
-                tiers[name] = tier
+    for row in load_data_rows(json_path):
+        name = (row.get("name") or "").strip()
+        tier = (row.get("maxTier") or "").strip()
+        if name and tier:
+            tiers[name] = tier
     return tiers
 
 
@@ -56,16 +54,16 @@ def sig_for(paths, extra):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fluids-csv", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "fluid_data.csv")))
-    ap.add_argument("--materials-csv", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_data.csv")))
+    ap.add_argument("--fluids-data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "fluid_data.json")))
+    ap.add_argument("--materials-data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_data.json")))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "fluids.json")))
     ap.add_argument("--cache", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", ".gen_fluids_cache.json")))
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
-    fluid_rows = load_rows(args.fluids_csv)
-    material_rows = load_rows(args.materials_csv)
-    material_tiers = load_material_tiers(args.materials_csv)
+    fluid_rows = load_fluid_rows(args.fluids_data)
+    material_rows = load_data_rows(args.materials_data)
+    material_tiers = load_material_tiers(args.materials_data)
 
     extra = [
         {
@@ -74,7 +72,7 @@ def main():
             "texture": "assets/block/lava_still.png",
         }
     ]
-    sig = sig_for([args.fluids_csv, args.materials_csv], extra + [material_tiers])
+    sig = sig_for([args.fluids_data, args.materials_data], extra + [material_tiers])
     if (not args.force and os.path.exists(args.out)
             and cache_is_fresh(args.cache, sig)):
         print(f"skip {args.out}")

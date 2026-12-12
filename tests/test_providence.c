@@ -5,7 +5,7 @@
 
 int main(void) {
   assert(Providence_Get(1) == NULL);
-  assert(Providence_LoadData("core/providence_data.csv"));
+  assert(Providence_LoadData("core/providence_data.json"));
   for (int t = 1; t <= 12; t++) {
     const ProvidenceTier *pt = Providence_Get(t);
     assert(pt != NULL && pt->tier == t);

@@ -14,7 +14,7 @@ typedef struct ProvidenceTier {
   const char *color;
 } ProvidenceTier;
 
-bool Providence_LoadData(const char *csvPath);
+bool Providence_LoadData(const char *jsonPath);
 const ProvidenceTier *Providence_Get(int tier);
 int Providence_GradeFromName(const char *name);
 const char *Providence_Color(int tier);

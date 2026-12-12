@@ -6,7 +6,7 @@ import json
 import os
 
 from common import cache_is_fresh, project_root, write_cache, write_json
-from material_csv import get, load_rows, offset_tier, optional, parse_weighted
+from material_data import get, load_rows, offset_tier, optional, parse_weighted
 
 TIER_YIELD = [1.0, 1.2, 1.4, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0,
               12.0, 16.0, 20.0, 24.0, 32.0]
@@ -72,23 +72,23 @@ def signature(paths, config):
 def run_generator(config, out_path, cache_path, script_file, build):
     root = project_root()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=os.path.join(root, "core", "material_data.csv"))
-    ap.add_argument("--voltage-csv", default=os.path.join(root, "core", "voltage_data.csv"))
-    ap.add_argument("--stage-csv", default=os.path.join(root, "core", "stage_tiers.csv"))
+    ap.add_argument("--data", default=os.path.join(root, "core", "material_data.json"))
+    ap.add_argument("--voltage-data", default=os.path.join(root, "core", "voltage_data.json"))
+    ap.add_argument("--stage-data", default=os.path.join(root, "core", "stage_tiers.json"))
     ap.add_argument("--routes-json", default=os.path.join(root, "core", "ore_routes.json"))
     ap.add_argument("--out", default=out_path)
     ap.add_argument("--cache", default=cache_path)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
-    sig = signature([args.csv, args.voltage_csv, args.stage_csv,
+    sig = signature([args.data, args.voltage_data, args.stage_data,
                      args.routes_json, os.path.abspath(script_file)], config)
     if not args.force and cache_is_fresh(args.cache, sig):
         print(f"skip {args.out}")
         return
 
-    tier_names, tier_indices, tier_eus = load_voltage_data(args.voltage_csv)
-    offsets = load_stage_offsets(args.stage_csv)
+    tier_names, tier_indices, tier_eus = load_voltage_data(args.voltage_data)
+    offsets = load_stage_offsets(args.stage_data)
     recipes = build(args, tier_names, tier_indices, tier_eus, offsets)
     write_json(args.out, {"recipes": recipes})
     write_cache(args.cache, {"sig": sig, "count": len(recipes)})

@@ -20,7 +20,7 @@ static void InitGame(void) {
   Block_LoadManifest("assets/blocks.json");
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
-  MaterialData_Load("core/material_data.csv");
+  MaterialData_Load("core/material_data.json");
   OreGen_LoadData();
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");

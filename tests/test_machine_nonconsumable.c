@@ -27,7 +27,7 @@ static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
 
-  VoltageTier_LoadData("core/voltage_data.csv");
+  VoltageTier_LoadData("core/voltage_data.json");
   Block_LoadManifest("assets/blocks.json");
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   static MachineSlot slots[] = {

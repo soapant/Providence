@@ -6,7 +6,6 @@ from material_names import (FORM_NAMES, color_display, form_display,
                             load_colors, load_crystal_flags,
                             load_leach_flags, load_material_tiers,
                             load_ore_flags)
-import csv
 import hashlib
 import json
 import os
@@ -90,7 +89,7 @@ def inputs_signature(colors, dir_bases):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_data.csv")))
+    ap.add_argument("--data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_data.json")))
     ap.add_argument("--ores-dir", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "item", "ores")))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "ores.json")))
     ap.add_argument("--cache", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", ".gen_ores_cache.json")))
@@ -102,11 +101,11 @@ def main():
     ap.add_argument("--block-ores-dir", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "block", "ores")))
     args = ap.parse_args()
 
-    colors = load_colors(args.csv)
-    ore_flags = load_ore_flags(args.csv)
-    leach_flags = load_leach_flags(args.csv)
-    crystal_flags = load_crystal_flags(args.csv)
-    tiers = load_material_tiers(args.csv)
+    colors = load_colors(args.data)
+    ore_flags = load_ore_flags(args.data)
+    leach_flags = load_leach_flags(args.data)
+    crystal_flags = load_crystal_flags(args.data)
+    tiers = load_material_tiers(args.data)
     dir_bases = []
     if os.path.isdir(args.ores_dir):
         dir_bases.append((args.ores_dir, collect_bases(args.ores_dir)))
@@ -150,7 +149,7 @@ def main():
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
     if args.gen_blocks:
-        ore_flags = load_ore_flags(args.csv)
+        ore_flags = load_ore_flags(args.data)
         generated = []
         for color in colors:
             if color not in ore_flags:

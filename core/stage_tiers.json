@@ -1,0 +1,49 @@
+[
+  {
+    "machine": "ore_mill"
+  },
+  {
+    "machine": "ore_washer",
+    "offset": "1"
+  },
+  {
+    "machine": "filter_press",
+    "offset": "1"
+  },
+  {
+    "machine": "roaster",
+    "offset": "1"
+  },
+  {
+    "machine": "reduction_furnace",
+    "offset": "1"
+  },
+  {
+    "machine": "purifier",
+    "offset": "2"
+  },
+  {
+    "machine": "precipitation_tank",
+    "offset": "2"
+  },
+  {
+    "machine": "crystallizer",
+    "offset": "2"
+  },
+  {
+    "machine": "smelter",
+    "offset": "2"
+  },
+  {
+    "machine": "casting_machine",
+    "offset": "2"
+  },
+  {
+    "machine": "chemical_reactor",
+    "offset": "1"
+  },
+  {
+    "machine": "coke_oven",
+    "offset": "1"
+  }
+]
