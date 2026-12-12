@@ -153,13 +153,6 @@ spent_acid,#a89c78,45.00,28.57,65.88,Spent Acid,H2SO4 (dilute spent),MV
 spent_caustic,#a8b0ab,142.50,4.55,69.02,Spent Caustic,NaOH (aq spent),MV
 spent_brine,#9aa8ae,198.00,11.49,68.24,Spent Brine,NaCl (aq spent),MV
 slurry,#9a8f80,34.62,16.88,60.39,Slurry,H2O + Solids,ULV
-beryllium_pregnant_leach_solution,#9fd6c2,,,,Beryllium Pregnant Leach Solution,Metal-bearing solution,EV
-lithium_pregnant_leach_solution,#e6c5cd,,,,Lithium Pregnant Leach Solution,Metal-bearing solution,EV
-niobium_pregnant_leach_solution,#8c84b2,,,,Niobium Pregnant Leach Solution,Metal-bearing solution,LuV
-tantalum_pregnant_leach_solution,#8f9db8,,,,Tantalum Pregnant Leach Solution,Metal-bearing solution,LuV
-thorium_pregnant_leach_solution,#9fc78b,,,,Thorium Pregnant Leach Solution,Metal-bearing solution,UV
-uranium_pregnant_leach_solution,#63c774,,,,Uranium Pregnant Leach Solution,Metal-bearing solution,UV
-vanadium_pregnant_leach_solution,#84b8a6,,,,Vanadium Pregnant Leach Solution,Metal-bearing solution,LuV
 tar,#201510,18.75,50.00,12.55,Tar,,MV
 coal_gas,#59626e,214.29,19.09,43.14,Coal Gas,,MV
 middle_oil,#a87838,34.29,66.67,65.88,Middle Oil,,MV
