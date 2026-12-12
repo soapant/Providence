@@ -23,7 +23,7 @@ If a change doesn't fit that, it probably won't be merged, however well it's wri
 
 The game is written in **C**.
 
-- **PamelCase** for functions and identifiers.
+- **PascalCase** for functions and identifiers.
 - **Modular.** Split code into small, focused modules with clear responsibilities.
 - **One machine per file.** Each machine lives in its own file.
 - **No machine-specific logic in the engine.** Internals (the machine runtime, energy, transport, recipe handling) must stay generic. Don't add `if (machine == X)` special cases or hardcode details of one machine into shared code. Anything specific to a machine belongs in that machine's file.

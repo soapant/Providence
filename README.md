@@ -2,7 +2,7 @@
 
 A solo, hardcoded, no-mod **voxel automation game** built around one merged recipe economy: realistic recipes from **GregTech New Horizons (GTNH)** and **Pyanodons**, with **GTNH-style energy** and a custom **Providence** output-multiplication system on top.
 
-> **Status: early development.** There are no releases yet, and the game currently has only a couple of recipes. Almost everything below is the **design plan**, not what exists today. Expect it to change.
+> **Status: early development.** There are no releases yet,Almost everything below is the **design plan**, not what exists today. Expect it to change.
 
 Works on **Linux and Windows**.
 
@@ -65,38 +65,20 @@ One transport abstraction (a graph of endpoints and edges) is used twice, with o
 - **Late:** an AE2-style smart layer on the same graph, with filters, priority, cells, patterns, autocrafting, requests, fluid routing and scale.
 
 ### Science and tech
-A merged Factorio and GTNH model with **one science pack per era** as currency: steam, electricity, MV, HV, EV, IV, LuV, ZPM, UV, Providence. Complex chemistry is kept.
+A merged Factorio and GTNH model with **one science pack per era** as currency: ULV,LV, MV, HV, EV, IV, LuV, ZPM, UV, Providence. Complex chemistry is kept.
 
 - **Three gates, all required:** tech unlocked, voltage tier reached, and Providence level.
 - **Hidden until unlocked:** locked recipes aren't shown.
 - Science packs are automated recipes in the merged graph.
 - Science purchases Providence tiers (plus materials and the previous ingot), and Providence scales science production in turn.
 
-### Ores and materials
-One ore per metal. The canonical chain is:
-
-`ore → crushed/dust → [wash] → dust → ingot`, plus `molten → cast` and byproducts.
-
-It escalates in three tiers:
-
-| Tier | Processing |
-|---|---|
-| **0: Manual** | Poor smelt ratio, no byproducts. |
-| **Steam** | First crushing machine, better yield, first byproduct. Fluids start here. |
-| **Electric** | Crush, wash, purify, with recovery, molten metal, casting, additives and a probabilistic bonus. |
-
-Escalation means better yield, fewer steps, more recovery and casting, not more variants. Each tier is strictly better than the last, and Providence ×k applies on top.
-
 ## Roadmap
-
 1. **Backbone:** world and block simplicity, machine runtime, energy, transport, recipe schema.
 2. **Recipe pipeline:** merge the GTNH and Pyanodons recipe sets.
 3. **Progression layer:** voltage tiers, then one science pack per era, then the Providence ingot chain, then Providence machine variants.
 
 ## Contributing
-
 Pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first so you know what the game is going for.
 
 ## License
-
 MPL-2.0. See [LICENSE](LICENSE). Some assets are from [Weft](https://github.com/Weft-Rust/Weft); see [NOTICE.md](NOTICE.md).
