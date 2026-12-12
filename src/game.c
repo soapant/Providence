@@ -739,7 +739,7 @@ static void DrawTargetInfo(GameState *game) {
         mbDef->recipeId ? mbDef->recipeId : mbDef->id, inBuf, inN, fluidBuf,
         fluidN);
     if (r != NULL)
-      recipeTime = r->time != 0 ? r->time : 40;
+      recipeTime = r->time != 0 ? r->time : TICK_HZ;
   }
   if (st) {
     for (int i = 0; i < st->slotCount && lineCount < 16; i++) {

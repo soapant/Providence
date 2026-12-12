@@ -31,7 +31,7 @@ static void CrystallizerInit(void) {
           [0] = {.capacity = CRYSTAL_TANK_CAPACITY, .input = true},
           [1] = {.capacity = CRYSTAL_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 40,
+      .defaultTime = TICK_HZ,
   };
   Machine_RegisterSimple(&def);
 }

@@ -769,7 +769,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     VoltageTier machineTier = m != NULL ? (VoltageTier)m->voltageTier
                                         : (VoltageTier)r->voltageFloor;
     int steps = VoltageTier_OverclockSteps(machineTier, (VoltageTier)r->voltageFloor);
-    uint32_t baseTime = r->time > 0 ? r->time : 40;
+    uint32_t baseTime = r->time > 0 ? r->time : TICK_HZ;
     unsigned time = VoltageTier_OcMinTicks(baseTime, steps);
     uint64_t eu = VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
     if (eu == 0)

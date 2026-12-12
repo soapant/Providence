@@ -12,7 +12,7 @@
 #define WORLD_HEIGHT 256
 #define WORLD_HEIGHT_BASE (-WORLD_HEIGHT / 2)
 
-#define TICK_HZ 40
+#define TICK_HZ 20
 #define TICK_DT (1.0f / (float)TICK_HZ)
 
 #define RANDOM_TICK_SPEED 3

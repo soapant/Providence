@@ -30,7 +30,7 @@ static const Multiblock megaPatterns[] = {MB_PATTERN_AO_MAX(megaFlatCells, 8)};
 static const MultiblockSet megaSet = {megaPatterns, 1};
 
 static void MegaFurnaceTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, MEGA_FUEL_SLOT, MEGA_FUEL_TAG, 40);
+  Machine_ProcessRecipe(ctx, MEGA_FUEL_SLOT, MEGA_FUEL_TAG, TICK_HZ);
 }
 
 static void MegaFurnaceInit(void) {

@@ -44,7 +44,7 @@ static void ChemicalReactorInit(void) {
           [4] = {.capacity = CHEM_TANK_CAPACITY, .output = true},
           [5] = {.capacity = CHEM_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 40,
+      .defaultTime = TICK_HZ,
   };
   Machine_RegisterSimple(&def);
 }
