@@ -369,6 +369,1775 @@
       "maxStack": 16,
       "type": "material",
       "displayName": "Extruder Mold Small Pipe"
+    },
+    {
+      "name": "Anode",
+      "icon": "assets/item/anode.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Anode"
+    },
+    {
+      "name": "Baffles",
+      "icon": "assets/item/baffles.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Baffles"
+    },
+    {
+      "name": "Breaker",
+      "icon": "assets/item/breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Breaker"
+    },
+    {
+      "name": "Busbar",
+      "icon": "assets/item/busbar.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Busbar"
+    },
+    {
+      "name": "Cathode Blank",
+      "icon": "assets/item/cathode_blank.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Cathode Blank"
+    },
+    {
+      "name": "Ceramic Fibre Insulation",
+      "icon": "assets/item/ceramic_fibre_insulation.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Ceramic Fibre Insulation"
+    },
+    {
+      "name": "Ceramic Tiles",
+      "icon": "assets/item/ceramic_tiles.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Ceramic Tiles"
+    },
+    {
+      "name": "Channel",
+      "icon": "assets/item/channel.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Channel"
+    },
+    {
+      "name": "Chip",
+      "icon": "assets/item/chip.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Chip"
+    },
+    {
+      "name": "Connector",
+      "icon": "assets/item/connector.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Connector"
+    },
+    {
+      "name": "Contactor",
+      "icon": "assets/item/contactor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Contactor"
+    },
+    {
+      "name": "Cotter Pin",
+      "icon": "assets/item/cotter_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Cotter Pin"
+    },
+    {
+      "name": "Dowel Pin",
+      "icon": "assets/item/dowel_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Dowel Pin"
+    },
+    {
+      "name": "Flotation Rotor",
+      "icon": "assets/item/flotation_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Flotation Rotor"
+    },
+    {
+      "name": "Flow Meter",
+      "icon": "assets/item/flow_meter.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Flow Meter"
+    },
+    {
+      "name": "Froth Launder",
+      "icon": "assets/item/froth_launder.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Froth Launder"
+    },
+    {
+      "name": "Furnace Shell",
+      "icon": "assets/item/furnace_shell.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Furnace Shell"
+    },
+    {
+      "name": "Fuse",
+      "icon": "assets/item/fuse.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Fuse"
+    },
+    {
+      "name": "Gas Tank",
+      "icon": "assets/item/gas_tank.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Gas Tank"
+    },
+    {
+      "name": "Gasket",
+      "icon": "assets/item/gasket.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Gasket"
+    },
+    {
+      "name": "Gland Packing",
+      "icon": "assets/item/gland_packing.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Gland Packing"
+    },
+    {
+      "name": "Grease",
+      "icon": "assets/item/grease.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Grease"
+    },
+    {
+      "name": "Grinding Balls",
+      "icon": "assets/item/grinding_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Grinding Balls"
+    },
+    {
+      "name": "Headstock",
+      "icon": "assets/item/headstock.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Headstock"
+    },
+    {
+      "name": "I Beam",
+      "icon": "assets/item/i_beam.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "I Beam"
+    },
+    {
+      "name": "Lathe Chuck",
+      "icon": "assets/item/lathe_chuck.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Lathe Chuck"
+    },
+    {
+      "name": "Leadscrew",
+      "icon": "assets/item/leadscrew.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Leadscrew"
+    },
+    {
+      "name": "Level Sensor",
+      "icon": "assets/item/level_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Level Sensor"
+    },
+    {
+      "name": "Linear Guide",
+      "icon": "assets/item/linear_guide.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Linear Guide"
+    },
+    {
+      "name": "Lip Seal",
+      "icon": "assets/item/lip_seal.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Lip Seal"
+    },
+    {
+      "name": "Mechanical Seal",
+      "icon": "assets/item/mechanical_seal.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Mechanical Seal"
+    },
+    {
+      "name": "O Ring",
+      "icon": "assets/item/o_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "O Ring"
+    },
+    {
+      "name": "Paint",
+      "icon": "assets/item/paint.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Paint"
+    },
+    {
+      "name": "Pierced Billet",
+      "icon": "assets/item/pierced_billet.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Pierced Billet"
+    },
+    {
+      "name": "Plain Bushing",
+      "icon": "assets/item/plain_bushing.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Plain Bushing"
+    },
+    {
+      "name": "Plc",
+      "icon": "assets/item/plc.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Plc"
+    },
+    {
+      "name": "Pressure Sensor",
+      "icon": "assets/item/pressure_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Pressure Sensor"
+    },
+    {
+      "name": "Rectifier",
+      "icon": "assets/item/rectifier.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Rectifier"
+    },
+    {
+      "name": "Retaining Ring",
+      "icon": "assets/item/retaining_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Retaining Ring"
+    },
+    {
+      "name": "Rubber Liners",
+      "icon": "assets/item/rubber_liners.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Rubber Liners"
+    },
+    {
+      "name": "Screens",
+      "icon": "assets/item/screens.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Screens"
+    },
+    {
+      "name": "Slots",
+      "icon": "assets/item/slots.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Slots"
+    },
+    {
+      "name": "Swing Jaw",
+      "icon": "assets/item/swing_jaw.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Swing Jaw"
+    },
+    {
+      "name": "Tailstock",
+      "icon": "assets/item/tailstock.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Tailstock"
+    },
+    {
+      "name": "Thermocouple",
+      "icon": "assets/item/thermocouple.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Thermocouple"
+    },
+    {
+      "name": "Toggle Plate",
+      "icon": "assets/item/toggle_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Toggle Plate"
+    },
+    {
+      "name": "Vfd",
+      "icon": "assets/item/vfd.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Vfd"
+    },
+    {
+      "name": "ULV Conveyor Module",
+      "displayName": "ULV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_ulv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Electric Motor",
+      "displayName": "ULV Electric Motor",
+      "icon": "assets/item/voltages/voltage_ulv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Electric Piston",
+      "displayName": "ULV Electric Piston",
+      "icon": "assets/item/voltages/voltage_ulv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Electric Pump",
+      "displayName": "ULV Electric Pump",
+      "icon": "assets/item/voltages/voltage_ulv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Emitter",
+      "displayName": "ULV Emitter",
+      "icon": "assets/item/voltages/voltage_ulv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Field Generator",
+      "displayName": "ULV Field Generator",
+      "icon": "assets/item/voltages/voltage_ulv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Fluid Regulator",
+      "displayName": "ULV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_ulv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Robot Arm",
+      "displayName": "ULV Robot Arm",
+      "icon": "assets/item/voltages/voltage_ulv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Sensor",
+      "displayName": "ULV Sensor",
+      "icon": "assets/item/voltages/voltage_ulv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Voltage Coil",
+      "displayName": "ULV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_ulv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "LV Conveyor Module",
+      "displayName": "LV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_lv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Electric Motor",
+      "displayName": "LV Electric Motor",
+      "icon": "assets/item/voltages/voltage_lv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Electric Piston",
+      "displayName": "LV Electric Piston",
+      "icon": "assets/item/voltages/voltage_lv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Electric Pump",
+      "displayName": "LV Electric Pump",
+      "icon": "assets/item/voltages/voltage_lv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Emitter",
+      "displayName": "LV Emitter",
+      "icon": "assets/item/voltages/voltage_lv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Field Generator",
+      "displayName": "LV Field Generator",
+      "icon": "assets/item/voltages/voltage_lv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Fluid Regulator",
+      "displayName": "LV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_lv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Robot Arm",
+      "displayName": "LV Robot Arm",
+      "icon": "assets/item/voltages/voltage_lv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Sensor",
+      "displayName": "LV Sensor",
+      "icon": "assets/item/voltages/voltage_lv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Voltage Coil",
+      "displayName": "LV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_lv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "MV Conveyor Module",
+      "displayName": "MV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_mv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Electric Motor",
+      "displayName": "MV Electric Motor",
+      "icon": "assets/item/voltages/voltage_mv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Electric Piston",
+      "displayName": "MV Electric Piston",
+      "icon": "assets/item/voltages/voltage_mv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Electric Pump",
+      "displayName": "MV Electric Pump",
+      "icon": "assets/item/voltages/voltage_mv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Emitter",
+      "displayName": "MV Emitter",
+      "icon": "assets/item/voltages/voltage_mv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Field Generator",
+      "displayName": "MV Field Generator",
+      "icon": "assets/item/voltages/voltage_mv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Fluid Regulator",
+      "displayName": "MV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_mv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Robot Arm",
+      "displayName": "MV Robot Arm",
+      "icon": "assets/item/voltages/voltage_mv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Sensor",
+      "displayName": "MV Sensor",
+      "icon": "assets/item/voltages/voltage_mv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Voltage Coil",
+      "displayName": "MV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_mv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "HV Conveyor Module",
+      "displayName": "HV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_hv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Electric Motor",
+      "displayName": "HV Electric Motor",
+      "icon": "assets/item/voltages/voltage_hv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Electric Piston",
+      "displayName": "HV Electric Piston",
+      "icon": "assets/item/voltages/voltage_hv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Electric Pump",
+      "displayName": "HV Electric Pump",
+      "icon": "assets/item/voltages/voltage_hv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Emitter",
+      "displayName": "HV Emitter",
+      "icon": "assets/item/voltages/voltage_hv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Field Generator",
+      "displayName": "HV Field Generator",
+      "icon": "assets/item/voltages/voltage_hv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Fluid Regulator",
+      "displayName": "HV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_hv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Robot Arm",
+      "displayName": "HV Robot Arm",
+      "icon": "assets/item/voltages/voltage_hv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Sensor",
+      "displayName": "HV Sensor",
+      "icon": "assets/item/voltages/voltage_hv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Voltage Coil",
+      "displayName": "HV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_hv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "EV Conveyor Module",
+      "displayName": "EV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_ev_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Electric Motor",
+      "displayName": "EV Electric Motor",
+      "icon": "assets/item/voltages/voltage_ev_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Electric Piston",
+      "displayName": "EV Electric Piston",
+      "icon": "assets/item/voltages/voltage_ev_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Electric Pump",
+      "displayName": "EV Electric Pump",
+      "icon": "assets/item/voltages/voltage_ev_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Emitter",
+      "displayName": "EV Emitter",
+      "icon": "assets/item/voltages/voltage_ev_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Field Generator",
+      "displayName": "EV Field Generator",
+      "icon": "assets/item/voltages/voltage_ev_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Fluid Regulator",
+      "displayName": "EV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_ev_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Robot Arm",
+      "displayName": "EV Robot Arm",
+      "icon": "assets/item/voltages/voltage_ev_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Sensor",
+      "displayName": "EV Sensor",
+      "icon": "assets/item/voltages/voltage_ev_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Voltage Coil",
+      "displayName": "EV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_ev_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "IV Conveyor Module",
+      "displayName": "IV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_iv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Electric Motor",
+      "displayName": "IV Electric Motor",
+      "icon": "assets/item/voltages/voltage_iv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Electric Piston",
+      "displayName": "IV Electric Piston",
+      "icon": "assets/item/voltages/voltage_iv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Electric Pump",
+      "displayName": "IV Electric Pump",
+      "icon": "assets/item/voltages/voltage_iv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Emitter",
+      "displayName": "IV Emitter",
+      "icon": "assets/item/voltages/voltage_iv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Field Generator",
+      "displayName": "IV Field Generator",
+      "icon": "assets/item/voltages/voltage_iv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Fluid Regulator",
+      "displayName": "IV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_iv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Robot Arm",
+      "displayName": "IV Robot Arm",
+      "icon": "assets/item/voltages/voltage_iv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Sensor",
+      "displayName": "IV Sensor",
+      "icon": "assets/item/voltages/voltage_iv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Voltage Coil",
+      "displayName": "IV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_iv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "LuV Conveyor Module",
+      "displayName": "LuV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_luv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Electric Motor",
+      "displayName": "LuV Electric Motor",
+      "icon": "assets/item/voltages/voltage_luv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Electric Piston",
+      "displayName": "LuV Electric Piston",
+      "icon": "assets/item/voltages/voltage_luv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Electric Pump",
+      "displayName": "LuV Electric Pump",
+      "icon": "assets/item/voltages/voltage_luv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Emitter",
+      "displayName": "LuV Emitter",
+      "icon": "assets/item/voltages/voltage_luv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Field Generator",
+      "displayName": "LuV Field Generator",
+      "icon": "assets/item/voltages/voltage_luv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Fluid Regulator",
+      "displayName": "LuV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_luv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Robot Arm",
+      "displayName": "LuV Robot Arm",
+      "icon": "assets/item/voltages/voltage_luv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Sensor",
+      "displayName": "LuV Sensor",
+      "icon": "assets/item/voltages/voltage_luv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Voltage Coil",
+      "displayName": "LuV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_luv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "ZPM Conveyor Module",
+      "displayName": "ZPM Conveyor Module",
+      "icon": "assets/item/voltages/voltage_zpm_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Electric Motor",
+      "displayName": "ZPM Electric Motor",
+      "icon": "assets/item/voltages/voltage_zpm_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Electric Piston",
+      "displayName": "ZPM Electric Piston",
+      "icon": "assets/item/voltages/voltage_zpm_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Electric Pump",
+      "displayName": "ZPM Electric Pump",
+      "icon": "assets/item/voltages/voltage_zpm_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Emitter",
+      "displayName": "ZPM Emitter",
+      "icon": "assets/item/voltages/voltage_zpm_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Field Generator",
+      "displayName": "ZPM Field Generator",
+      "icon": "assets/item/voltages/voltage_zpm_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Fluid Regulator",
+      "displayName": "ZPM Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_zpm_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Robot Arm",
+      "displayName": "ZPM Robot Arm",
+      "icon": "assets/item/voltages/voltage_zpm_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Sensor",
+      "displayName": "ZPM Sensor",
+      "icon": "assets/item/voltages/voltage_zpm_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Voltage Coil",
+      "displayName": "ZPM Voltage Coil",
+      "icon": "assets/item/voltages/voltage_zpm_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "UV Conveyor Module",
+      "displayName": "UV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_uv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Electric Motor",
+      "displayName": "UV Electric Motor",
+      "icon": "assets/item/voltages/voltage_uv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Electric Piston",
+      "displayName": "UV Electric Piston",
+      "icon": "assets/item/voltages/voltage_uv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Electric Pump",
+      "displayName": "UV Electric Pump",
+      "icon": "assets/item/voltages/voltage_uv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Emitter",
+      "displayName": "UV Emitter",
+      "icon": "assets/item/voltages/voltage_uv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Field Generator",
+      "displayName": "UV Field Generator",
+      "icon": "assets/item/voltages/voltage_uv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Fluid Regulator",
+      "displayName": "UV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_uv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Robot Arm",
+      "displayName": "UV Robot Arm",
+      "icon": "assets/item/voltages/voltage_uv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Sensor",
+      "displayName": "UV Sensor",
+      "icon": "assets/item/voltages/voltage_uv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Voltage Coil",
+      "displayName": "UV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_uv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UHV Conveyor Module",
+      "displayName": "UHV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_uhv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Electric Motor",
+      "displayName": "UHV Electric Motor",
+      "icon": "assets/item/voltages/voltage_uhv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Electric Piston",
+      "displayName": "UHV Electric Piston",
+      "icon": "assets/item/voltages/voltage_uhv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Electric Pump",
+      "displayName": "UHV Electric Pump",
+      "icon": "assets/item/voltages/voltage_uhv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Emitter",
+      "displayName": "UHV Emitter",
+      "icon": "assets/item/voltages/voltage_uhv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Field Generator",
+      "displayName": "UHV Field Generator",
+      "icon": "assets/item/voltages/voltage_uhv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Fluid Regulator",
+      "displayName": "UHV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_uhv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Robot Arm",
+      "displayName": "UHV Robot Arm",
+      "icon": "assets/item/voltages/voltage_uhv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Sensor",
+      "displayName": "UHV Sensor",
+      "icon": "assets/item/voltages/voltage_uhv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Voltage Coil",
+      "displayName": "UHV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_uhv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UEV Conveyor Module",
+      "displayName": "UEV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_uev_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Electric Motor",
+      "displayName": "UEV Electric Motor",
+      "icon": "assets/item/voltages/voltage_uev_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Electric Piston",
+      "displayName": "UEV Electric Piston",
+      "icon": "assets/item/voltages/voltage_uev_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Electric Pump",
+      "displayName": "UEV Electric Pump",
+      "icon": "assets/item/voltages/voltage_uev_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Emitter",
+      "displayName": "UEV Emitter",
+      "icon": "assets/item/voltages/voltage_uev_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Field Generator",
+      "displayName": "UEV Field Generator",
+      "icon": "assets/item/voltages/voltage_uev_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Fluid Regulator",
+      "displayName": "UEV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_uev_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Robot Arm",
+      "displayName": "UEV Robot Arm",
+      "icon": "assets/item/voltages/voltage_uev_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Sensor",
+      "displayName": "UEV Sensor",
+      "icon": "assets/item/voltages/voltage_uev_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Voltage Coil",
+      "displayName": "UEV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_uev_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UIV Conveyor Module",
+      "displayName": "UIV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_uiv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Electric Motor",
+      "displayName": "UIV Electric Motor",
+      "icon": "assets/item/voltages/voltage_uiv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Electric Piston",
+      "displayName": "UIV Electric Piston",
+      "icon": "assets/item/voltages/voltage_uiv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Electric Pump",
+      "displayName": "UIV Electric Pump",
+      "icon": "assets/item/voltages/voltage_uiv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Emitter",
+      "displayName": "UIV Emitter",
+      "icon": "assets/item/voltages/voltage_uiv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Field Generator",
+      "displayName": "UIV Field Generator",
+      "icon": "assets/item/voltages/voltage_uiv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Fluid Regulator",
+      "displayName": "UIV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_uiv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Robot Arm",
+      "displayName": "UIV Robot Arm",
+      "icon": "assets/item/voltages/voltage_uiv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Sensor",
+      "displayName": "UIV Sensor",
+      "icon": "assets/item/voltages/voltage_uiv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Voltage Coil",
+      "displayName": "UIV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_uiv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UMV Conveyor Module",
+      "displayName": "UMV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_umv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Electric Motor",
+      "displayName": "UMV Electric Motor",
+      "icon": "assets/item/voltages/voltage_umv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Electric Piston",
+      "displayName": "UMV Electric Piston",
+      "icon": "assets/item/voltages/voltage_umv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Electric Pump",
+      "displayName": "UMV Electric Pump",
+      "icon": "assets/item/voltages/voltage_umv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Emitter",
+      "displayName": "UMV Emitter",
+      "icon": "assets/item/voltages/voltage_umv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Field Generator",
+      "displayName": "UMV Field Generator",
+      "icon": "assets/item/voltages/voltage_umv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Fluid Regulator",
+      "displayName": "UMV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_umv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Robot Arm",
+      "displayName": "UMV Robot Arm",
+      "icon": "assets/item/voltages/voltage_umv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Sensor",
+      "displayName": "UMV Sensor",
+      "icon": "assets/item/voltages/voltage_umv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Voltage Coil",
+      "displayName": "UMV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_umv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UXV Conveyor Module",
+      "displayName": "UXV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_uxv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Electric Motor",
+      "displayName": "UXV Electric Motor",
+      "icon": "assets/item/voltages/voltage_uxv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Electric Piston",
+      "displayName": "UXV Electric Piston",
+      "icon": "assets/item/voltages/voltage_uxv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Electric Pump",
+      "displayName": "UXV Electric Pump",
+      "icon": "assets/item/voltages/voltage_uxv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Emitter",
+      "displayName": "UXV Emitter",
+      "icon": "assets/item/voltages/voltage_uxv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Field Generator",
+      "displayName": "UXV Field Generator",
+      "icon": "assets/item/voltages/voltage_uxv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Fluid Regulator",
+      "displayName": "UXV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_uxv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Robot Arm",
+      "displayName": "UXV Robot Arm",
+      "icon": "assets/item/voltages/voltage_uxv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Sensor",
+      "displayName": "UXV Sensor",
+      "icon": "assets/item/voltages/voltage_uxv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Voltage Coil",
+      "displayName": "UXV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_uxv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "OpV Conveyor Module",
+      "displayName": "OpV Conveyor Module",
+      "icon": "assets/item/voltages/voltage_opv_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Electric Motor",
+      "displayName": "OpV Electric Motor",
+      "icon": "assets/item/voltages/voltage_opv_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Electric Piston",
+      "displayName": "OpV Electric Piston",
+      "icon": "assets/item/voltages/voltage_opv_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Electric Pump",
+      "displayName": "OpV Electric Pump",
+      "icon": "assets/item/voltages/voltage_opv_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Emitter",
+      "displayName": "OpV Emitter",
+      "icon": "assets/item/voltages/voltage_opv_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Field Generator",
+      "displayName": "OpV Field Generator",
+      "icon": "assets/item/voltages/voltage_opv_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Fluid Regulator",
+      "displayName": "OpV Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_opv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Robot Arm",
+      "displayName": "OpV Robot Arm",
+      "icon": "assets/item/voltages/voltage_opv_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Sensor",
+      "displayName": "OpV Sensor",
+      "icon": "assets/item/voltages/voltage_opv_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Voltage Coil",
+      "displayName": "OpV Voltage Coil",
+      "icon": "assets/item/voltages/voltage_opv_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "MAX Conveyor Module",
+      "displayName": "MAX Conveyor Module",
+      "icon": "assets/item/voltages/voltage_max_conveyor_module.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Electric Motor",
+      "displayName": "MAX Electric Motor",
+      "icon": "assets/item/voltages/voltage_max_electric_motor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Electric Piston",
+      "displayName": "MAX Electric Piston",
+      "icon": "assets/item/voltages/voltage_max_electric_piston.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Electric Pump",
+      "displayName": "MAX Electric Pump",
+      "icon": "assets/item/voltages/voltage_max_electric_pump.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Emitter",
+      "displayName": "MAX Emitter",
+      "icon": "assets/item/voltages/voltage_max_emitter.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Field Generator",
+      "displayName": "MAX Field Generator",
+      "icon": "assets/item/voltages/voltage_max_field_generator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Fluid Regulator",
+      "displayName": "MAX Fluid Regulator",
+      "icon": "assets/item/voltages/voltage_max_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Robot Arm",
+      "displayName": "MAX Robot Arm",
+      "icon": "assets/item/voltages/voltage_max_robot_arm.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Sensor",
+      "displayName": "MAX Sensor",
+      "icon": "assets/item/voltages/voltage_max_sensor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Voltage Coil",
+      "displayName": "MAX Voltage Coil",
+      "icon": "assets/item/voltages/voltage_max_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
     }
   ]
 }

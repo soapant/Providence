@@ -190,7 +190,7 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
 static bool gen_textures(bool force) {
   if (!nob_mkdir_if_not_exists("build/gen_stamps")) return false;
   if (force) {
-    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/dusts", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/casings", "assets/item/sciences"};
+    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/dusts", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/casings", "assets/item/sciences", "assets/item/voltages"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
       if (!gen_force_clean_dir(dirs[i])) return false;
     }
@@ -220,6 +220,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/block/ores", .name = "block_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_block"},
       {.dir = "assets/block/casings", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
       {.dir = "assets/item/sciences", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
+      {.dir = "assets/item/voltages", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "voltage_{color}_{form}", .lower_names = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;
