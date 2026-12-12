@@ -145,7 +145,7 @@ def main():
     ap.add_argument("--tex-dir", default=os.path.join(root, "assets", "block", "casings"))
     ap.add_argument("--blocks-out", default=os.path.join(root, "assets", "blocks.json"))
     ap.add_argument("--item-dir", default=os.path.join(root, "assets", "item", "voltages"))
-    ap.add_argument("--items-out", default=os.path.join(root, "assets", "items.json"))
+    ap.add_argument("--items-out", default=os.path.join(root, "assets", "voltages.json"))
     ap.add_argument("--cache", default=os.path.join(root, "core", ".gen_voltage_cache.json"))
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()

@@ -130,6 +130,7 @@ void Game_InitData(void) {
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");
   Item_LoadManifest("assets/items.json");
+  Item_LoadManifest("assets/voltages.json");
   Item_LoadManifest("assets/providence.json");
   Item_LoadManifest("assets/dusts.json");
   Item_InitRegistry();
