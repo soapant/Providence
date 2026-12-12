@@ -77,6 +77,7 @@ typedef struct Item {
 #define ITEM_NONE ((ItemId)0)
 
 void Item_InitRegistry(void);
+void Item_FlushPendingAtlas(void);
 ItemId Item_Register(ItemDef def);
 Item *Item_Get(ItemId id);
 ItemUV Item_GetIconUV(ItemId id);

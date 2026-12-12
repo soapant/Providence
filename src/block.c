@@ -20,6 +20,8 @@
 static BlockType *registry;
 static BlockDef *defs;
 static Texture2D atlasTexture;
+static Image pendingAtlasImage;
+static bool hasPendingAtlas;
 static BlockId blockCount = 0;
 static bool builtinsReady = false;
 static int atlasTilesPerRow = MIN_TILES_PER_ROW;
@@ -195,13 +197,24 @@ BlockId Block_Register(BlockDef def) {
   return (BlockId)(blockCount - 1);
 }
 
-static int FindTile(const char **paths, int *npaths, const char *p) {
-  for (int i = 0; i < *npaths; i++) {
-    if (strcmp(paths[i], p) == 0)
-      return i;
+static uint64_t BlockHashStr(const char *s);
+
+static int FindTile(const char **paths, int *npaths, uint32_t *slots, int mask,
+                    const char *p) {
+  if (p == NULL)
+    return 0;
+  int idx = (int)(BlockHashStr(p) & (uint64_t)mask);
+  for (;;) {
+    uint32_t slot = slots[idx];
+    if (slot == 0) {
+      paths[*npaths] = p;
+      slots[idx] = (uint32_t)(*npaths) + 1;
+      return (*npaths)++;
+    }
+    if (strcmp(paths[slot - 1], p) == 0)
+      return (int)(slot - 1);
+    idx = (idx + 1) & mask;
   }
-  paths[*npaths] = p;
-  return (*npaths)++;
 }
 
 void Block_InitRegistry(void) {
@@ -211,6 +224,11 @@ void Block_InitRegistry(void) {
 
   const char **paths =
       malloc(sizeof(char *) * ((size_t)blockCount * 8 + 16));
+  int tileCap = 16;
+  while (tileCap < blockCount * 16 + 32)
+    tileCap <<= 1;
+  uint32_t *tileSlots = calloc((size_t)tileCap, sizeof(uint32_t));
+  int tileMask = tileCap - 1;
   int npaths = 0;
   uint16_t(*tileIndex)[6] =
       malloc(sizeof(uint16_t[6]) * (size_t)(blockCount > 0 ? blockCount : 1));
@@ -229,11 +247,12 @@ void Block_InitRegistry(void) {
         tileIndex[b][f] = 0;
         continue;
       }
-      tileIndex[b][f] = (uint16_t)FindTile(paths, &npaths, p);
+      tileIndex[b][f] =
+          (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, p);
     }
-    slotTileIndex[b] = defs[b].slotTex ? (uint16_t)FindTile(paths, &npaths, defs[b].slotTex) : tileIndex[b][1];
-    armTileIndex[b] = defs[b].armTex ? (uint16_t)FindTile(paths, &npaths, defs[b].armTex) : tileIndex[b][2];
-    overlayTileIndex[b] = defs[b].overlayTex ? (uint16_t)FindTile(paths, &npaths, defs[b].overlayTex) : tileIndex[b][3];
+    slotTileIndex[b] = defs[b].slotTex ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, defs[b].slotTex) : tileIndex[b][1];
+    armTileIndex[b] = defs[b].armTex ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, defs[b].armTex) : tileIndex[b][2];
+    overlayTileIndex[b] = defs[b].overlayTex ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, defs[b].overlayTex) : tileIndex[b][3];
   }
 
   int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
@@ -301,8 +320,14 @@ void Block_InitRegistry(void) {
   }
   if (atlasTexture.id != 0)
     UnloadTexture(atlasTexture);
-  atlasTexture = LoadTextureFromImage(atlasImage);
-  UnloadImage(atlasImage);
+  atlasTexture.id = 0;
+  if (g_deferTextureUploads) {
+    pendingAtlasImage = atlasImage;
+    hasPendingAtlas = true;
+  } else {
+    atlasTexture = LoadTextureFromImage(atlasImage);
+    UnloadImage(atlasImage);
+  }
 
   for (BlockId b = 0; b < blockCount; b++) {
     BlockDef *d = &defs[b];
@@ -357,6 +382,7 @@ void Block_InitRegistry(void) {
         d->machine != NULL ? (int16_t)Machine_FindIndex(d->machine) : -1;
   }
   free(paths);
+  free(tileSlots);
   free(tileIndex);
   free(slotTileIndex);
   free(armTileIndex);
@@ -798,7 +824,23 @@ void Block_LoadManifest(const char *path) {
   Json_Free(root);
 }
 
+void Block_FlushPendingAtlas(void) {
+  if (!hasPendingAtlas)
+    return;
+  if (atlasTexture.id != 0)
+    UnloadTexture(atlasTexture);
+  atlasTexture = LoadTextureFromImage(pendingAtlasImage);
+  UnloadImage(pendingAtlasImage);
+  pendingAtlasImage = (Image){0};
+  hasPendingAtlas = false;
+}
+
 void Block_UnloadRegistry(void) {
+  if (hasPendingAtlas) {
+    UnloadImage(pendingAtlasImage);
+    pendingAtlasImage = (Image){0};
+    hasPendingAtlas = false;
+  }
   if (atlasTexture.id != 0)
     UnloadTexture(atlasTexture);
   atlasTexture.id = 0;

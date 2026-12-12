@@ -6,6 +6,7 @@
 #include <sys/stat.h>
 
 extern bool g_bakeAtlasMode;
+extern bool g_deferTextureUploads;
 
 static inline uint64_t AtlasBakeSigAdd(uint64_t h, const char *s) {
   if (s != NULL) {

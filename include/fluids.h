@@ -24,7 +24,9 @@ typedef struct {
   const char *displayName;
   const char *tooltip;
   Texture2D texture;
+  const char *texturePath;
   bool hasTexture;
+  bool texturePending;
   Color color;
   uint8_t scienceTier;
 } Fluid;
@@ -36,6 +38,7 @@ FluidId Fluid_Register(FluidDef def);
 Fluid *Fluid_Get(FluidId id);
 FluidId Fluid_FromName(const char *name);
 FluidId Fluid_Count(void);
+void Fluid_FlushPendingTextures(void);
 void Fluid_LoadManifest(const char *path);
 void Fluid_UnloadRegistry(void);
 

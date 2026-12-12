@@ -14,6 +14,8 @@
 
 static Item *registry;
 static Texture2D atlasTexture;
+static Image pendingAtlasImage;
+static bool hasPendingAtlas;
 static int atlasTilesPerRow = MIN_TILES_PER_ROW;
 static int atlasPixelSize = ITEM_ATLAS_SIZE;
 static ItemId itemCount = 0;
@@ -280,8 +282,13 @@ void Item_InitRegistry(void) {
                          tilesPerRow, atlasPixelSize);
     }
   }
-  atlasTexture = LoadTextureFromImage(atlasImage);
-  UnloadImage(atlasImage);
+  if (g_deferTextureUploads) {
+    pendingAtlasImage = atlasImage;
+    hasPendingAtlas = true;
+  } else {
+    atlasTexture = LoadTextureFromImage(atlasImage);
+    UnloadImage(atlasImage);
+  }
 
   for (int i = 0; i < allCount; i++) {
     int ri = i + 1;
@@ -570,6 +577,15 @@ bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count) {
   return true;
 }
 
+void Item_FlushPendingAtlas(void) {
+  if (!hasPendingAtlas)
+    return;
+  atlasTexture = LoadTextureFromImage(pendingAtlasImage);
+  UnloadImage(pendingAtlasImage);
+  pendingAtlasImage = (Image){0};
+  hasPendingAtlas = false;
+}
+
 void Item_UnloadRegistry(void) {
   if (registry != NULL) {
     for (int i = 0; i < itemCount; i++) {
@@ -580,6 +596,11 @@ void Item_UnloadRegistry(void) {
       registry[i].parsedTagCount = 0;
       registry[i].tagsParsed = false;
     }
+  }
+  if (hasPendingAtlas) {
+    UnloadImage(pendingAtlasImage);
+    pendingAtlasImage = (Image){0};
+    hasPendingAtlas = false;
   }
   UnloadTexture(atlasTexture);
 }

@@ -1,4 +1,5 @@
 #include "fluids.h"
+#include "atlas_bake.h"
 #include "json.h"
 #include "energy_tier.h"
 #include "deps/stb_ds.h"
@@ -95,6 +96,19 @@ static void Fluid_UnloadTextures(void) {
       UnloadTexture(registry[i].texture);
       registry[i].hasTexture = false;
     }
+    registry[i].texturePending = false;
+  }
+}
+
+void Fluid_FlushPendingTextures(void) {
+  for (FluidId i = 1; i < fluidCount && i < (FluidId)arrlen(registry); i++) {
+    if (!registry[i].texturePending)
+      continue;
+    registry[i].texturePending = false;
+    if (registry[i].texturePath != NULL) {
+      registry[i].texture = LoadTexture(registry[i].texturePath);
+      registry[i].hasTexture = registry[i].texture.id != 0;
+    }
   }
 }
 
@@ -145,8 +159,13 @@ static void ApplyDefToRegistry(FluidId id, FluidDef def) {
   registry[id].color = (Color){255,255,255,255};
   if (def.texture != NULL) {
     registry[id].color = FluidColorFromTexture(def.texture);
-    registry[id].texture = LoadTexture(def.texture);
-    registry[id].hasTexture = registry[id].texture.id != 0;
+    registry[id].texturePath = def.texture;
+    if (g_deferTextureUploads) {
+      registry[id].texturePending = true;
+    } else {
+      registry[id].texture = LoadTexture(def.texture);
+      registry[id].hasTexture = registry[id].texture.id != 0;
+    }
   }
 }
 
@@ -155,7 +174,9 @@ void Fluid_InitRegistry(void) {
   FluidEnsureId(FLUID_NONE);
   for (int i = 0; i < fluidCount && i < (int)arrlen(registry); i++) {
     registry[i].texture = (Texture2D){0};
+    registry[i].texturePath = NULL;
     registry[i].hasTexture = false;
+    registry[i].texturePending = false;
   }
   registry[FLUID_NONE].name = "none";
   registry[FLUID_NONE].displayName = "None";
@@ -200,8 +221,13 @@ FluidId Fluid_Register(FluidDef def) {
   registry[id].color = (Color){255,255,255,255};
   if (owned.texture != NULL) {
     registry[id].color = FluidColorFromTexture(owned.texture);
-    registry[id].texture = LoadTexture(owned.texture);
-    registry[id].hasTexture = registry[id].texture.id != 0;
+    registry[id].texturePath = owned.texture;
+    if (g_deferTextureUploads) {
+      registry[id].texturePending = true;
+    } else {
+      registry[id].texture = LoadTexture(owned.texture);
+      registry[id].hasTexture = registry[id].texture.id != 0;
+    }
   }
   fluidCount = id + 1;
   return id;

@@ -14,9 +14,11 @@
 #include "module_init.h"
 #include "atlas_bake.h"
 #include "embedded_assets.h"
+#include "platform.h"
 #include "deps/raymath.h"
 
 bool g_bakeAtlasMode = false;
+bool g_deferTextureUploads = false;
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -161,10 +163,26 @@ void Game_InitData(void) {
   Tech_Init();
 }
 
+static void GameInitDataThread(void *arg) {
+  (void)arg;
+  Game_InitData();
+}
+
 void Game_Init(GameState *game) {
+  g_deferTextureUploads = true;
+  PlatformThread dataThread;
+  bool threaded =
+      PlatformThreadCreate(&dataThread, GameInitDataThread, NULL);
   InitWindow(WIDTH, HEIGHT, "VoxelGame");
   SetExitKey(KEY_NULL);
-  Game_InitData();
+  if (threaded)
+    PlatformThreadJoin(dataThread);
+  else
+    Game_InitData();
+  g_deferTextureUploads = false;
+  Item_FlushPendingAtlas();
+  Block_FlushPendingAtlas();
+  Fluid_FlushPendingTextures();
   game->h = HEIGHT;
   game->w = WIDTH;
   game->hotbarSlot = 0;
