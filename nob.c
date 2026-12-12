@@ -354,6 +354,7 @@ static void print_usage(const char *prog) {
   printf("  -r, --run           Build and run \n");
   printf("  -d, --dump [path]   Build and dump all registered game data to JSON \n");
   printf("  -c, --check         Build and validate all registered game data \n");
+  printf("  -W<cat>, -Wno-<cat>  Filter check categories (e.g. -Wno-fluid-no-consumer, -Witem-tier) \n");
   printf("  -t, --test          Build and run tests \n");
   printf("  -g, --gen-textures  Generate textures \n");
   printf("  -f, --force         Force regenerate (with -g: delete generated textures/json) \n");
@@ -365,6 +366,7 @@ int main(int argc, char **argv) {
   bool do_run = false;
   bool do_dump = false;
   bool do_check = false;
+  Nob_File_Paths check_filters = {0};
   const char *dump_path = "build/game_dump.json";
   bool do_test = false;
   bool do_gen_textures = false;
@@ -389,6 +391,10 @@ int main(int argc, char **argv) {
     else if (strcmp("-h", arg) == 0 || strcmp("--help", arg) == 0) {
       print_usage(argv[0]);
       return 0;
+    } else if (strncmp(arg, "-W", 2) == 0 ||
+               (arg[0] == '-' && arg[1] != '-' &&
+                strchr(arg + 1, '-') != NULL)) {
+      nob_da_append(&check_filters, strdup(arg));
     } else {
       nob_log(NOB_ERROR, "Unknown argument: %s", arg);
       print_usage(argv[0]);
@@ -679,6 +685,8 @@ int main(int argc, char **argv) {
   if (do_check) {
     Nob_Cmd check_cmd = {0};
     nob_cmd_append(&check_cmd, BIN_OUTPUT, "--check");
+    for (size_t i = 0; i < check_filters.count; i++)
+      nob_cmd_append(&check_cmd, check_filters.items[i]);
     if (!nob_cmd_run(&check_cmd)) {
       nob_log(NOB_ERROR, "Data check reported errors");
       return 1;

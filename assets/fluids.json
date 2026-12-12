@@ -1371,6 +1371,76 @@
       "tier": "MV"
     },
     {
+      "name": "raw_rubber",
+      "displayName": "Raw Rubber",
+      "texture": "assets/fluid/raw_rubber.png",
+      "tooltip": "(C5H8)n",
+      "tier": "LV"
+    },
+    {
+      "name": "natural_rubber",
+      "displayName": "Natural Rubber",
+      "texture": "assets/fluid/natural_rubber.png",
+      "tooltip": "(C5H8)n",
+      "tier": "LV"
+    },
+    {
+      "name": "styrene_butadiene_rubber",
+      "displayName": "Styrene Butadiene Rubber",
+      "texture": "assets/fluid/styrene_butadiene_rubber.png",
+      "tooltip": "(C8H8)x(C4H6)y",
+      "tier": "MV"
+    },
+    {
+      "name": "polybutadiene_rubber",
+      "displayName": "Polybutadiene Rubber",
+      "texture": "assets/fluid/polybutadiene_rubber.png",
+      "tooltip": "(C4H6)n",
+      "tier": "MV"
+    },
+    {
+      "name": "butyl_rubber",
+      "displayName": "Butyl Rubber",
+      "texture": "assets/fluid/butyl_rubber.png",
+      "tooltip": "(C4H8)n(C5H8)m",
+      "tier": "MV"
+    },
+    {
+      "name": "nitrile_rubber",
+      "displayName": "Nitrile Rubber",
+      "texture": "assets/fluid/nitrile_rubber.png",
+      "tooltip": "(C4H6)x(C3H3N)y",
+      "tier": "HV"
+    },
+    {
+      "name": "neoprene_rubber",
+      "displayName": "Neoprene Rubber",
+      "texture": "assets/fluid/neoprene_rubber.png",
+      "tooltip": "(C4H5Cl)n",
+      "tier": "HV"
+    },
+    {
+      "name": "epdm_rubber",
+      "displayName": "EPDM Rubber",
+      "texture": "assets/fluid/epdm_rubber.png",
+      "tooltip": "(C2H4)x(C3H6)y(Diene)z",
+      "tier": "HV"
+    },
+    {
+      "name": "silicone_rubber",
+      "displayName": "Silicone Rubber",
+      "texture": "assets/fluid/silicone_rubber.png",
+      "tooltip": "[R2SiO]n",
+      "tier": "EV"
+    },
+    {
+      "name": "fluoroelastomer",
+      "displayName": "Fluoroelastomer",
+      "texture": "assets/fluid/fluoroelastomer.png",
+      "tooltip": "(C2H2F2)x(C3F6)y",
+      "tier": "LuV"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",

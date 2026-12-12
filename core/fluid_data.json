@@ -2066,5 +2066,115 @@
     "tooltip": "LiCl",
     "voltageTier": "MV",
     "timeValue": 1.5
+  },
+  {
+    "name": "raw_rubber",
+    "hex": "#c8b98a",
+    "hue_shift": "45.38",
+    "saturation": "30.95",
+    "brightness": "78.43",
+    "displayName": "Raw Rubber",
+    "tooltip": "(C5H8)",
+    "voltageTier": "LV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "natural_rubber",
+    "hex": "#c4b07e",
+    "hue_shift": "43.08",
+    "saturation": "35.71",
+    "brightness": "76.86",
+    "displayName": "Natural Rubber",
+    "tooltip": "(C5H8)",
+    "voltageTier": "LV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "styrene_butadiene_rubber",
+    "hex": "#bcb598",
+    "hue_shift": "48.00",
+    "saturation": "19.23",
+    "brightness": "73.73",
+    "displayName": "Styrene Butadiene Rubber",
+    "tooltip": "(C8H8)(C4H6)",
+    "voltageTier": "MV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "polybutadiene_rubber",
+    "hex": "#b8b094",
+    "hue_shift": "47.22",
+    "saturation": "19.57",
+    "brightness": "72.16",
+    "displayName": "Polybutadiene Rubber",
+    "tooltip": "(C4H6)",
+    "voltageTier": "MV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "butyl_rubber",
+    "hex": "#9ea8ad",
+    "hue_shift": "200.00",
+    "saturation": "8.57",
+    "brightness": "67.84",
+    "displayName": "Butyl Rubber",
+    "tooltip": "(C4H8)(C5H8)",
+    "voltageTier": "MV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "nitrile_rubber",
+    "hex": "#9b9994",
+    "hue_shift": "42.86",
+    "saturation": "4.52",
+    "brightness": "60.78",
+    "displayName": "Nitrile Rubber",
+    "tooltip": "(C4H6)(C3H3N)",
+    "voltageTier": "HV",
+    "timeValue": 1.75
+  },
+  {
+    "name": "neoprene_rubber",
+    "hex": "#989e9c",
+    "hue_shift": "162.00",
+    "saturation": "3.80",
+    "brightness": "61.96",
+    "displayName": "Neoprene Rubber",
+    "tooltip": "(C4H5Cl)",
+    "voltageTier": "HV",
+    "timeValue": 1.75
+  },
+  {
+    "name": "epdm_rubber",
+    "hex": "#a5a7a9",
+    "hue_shift": "210.00",
+    "saturation": "2.38",
+    "brightness": "66.27",
+    "displayName": "EPDM Rubber",
+    "tooltip": "(C2H4)(C3H6)(Diene)",
+    "voltageTier": "HV",
+    "timeValue": 1.75
+  },
+  {
+    "name": "silicone_rubber",
+    "hex": "#c4cbd1",
+    "hue_shift": "207.69",
+    "saturation": "6.22",
+    "brightness": "81.96",
+    "displayName": "Silicone Rubber",
+    "tooltip": "[R2SiO]",
+    "voltageTier": "EV",
+    "timeValue": 2.0
+  },
+  {
+    "name": "fluoroelastomer",
+    "hex": "#b7b9a4",
+    "hue_shift": "65.45",
+    "saturation": "11.34",
+    "brightness": "72.55",
+    "displayName": "Fluoroelastomer",
+    "tooltip": "(C2H2F2)(C3F6)",
+    "voltageTier": "LuV",
+    "timeValue": 2.5
   }
 ]

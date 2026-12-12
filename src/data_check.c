@@ -15,7 +15,88 @@ typedef struct {
   int warnings;
 } CheckCtx;
 
+static const char *checkCategories[] = {
+    "recipe-machine",    "recipe-empty-slot", "recipe-empty",
+    "recipe-shaped",     "tag-unknown",       "machine-capacity",
+    "duplicate-recipe",  "item-tier",         "fluid-tier",
+    "item-no-producer",  "item-no-consumer",  "item-orphan",
+    "fluid-no-producer", "fluid-no-consumer", "fluid-orphan",
+    "machine-no-recipes",
+};
+static const char *checkOnly[32];
+static int checkOnlyCount;
+static const char *checkSuppress[32];
+static int checkSuppressCount;
+static bool checkSuppressAll;
+
+static bool CheckCategoryKnown(const char *cat) {
+  for (size_t i = 0; i < sizeof(checkCategories) / sizeof(checkCategories[0]);
+       i++)
+    if (strcmp(checkCategories[i], cat) == 0)
+      return true;
+  return false;
+}
+
+static bool CheckCategoryVisible(const char *cat) {
+  if (checkSuppressAll)
+    return false;
+  for (int i = 0; i < checkSuppressCount; i++)
+    if (strcmp(checkSuppress[i], cat) == 0)
+      return false;
+  if (checkOnlyCount == 0)
+    return true;
+  for (int i = 0; i < checkOnlyCount; i++)
+    if (strcmp(checkOnly[i], cat) == 0)
+      return true;
+  return false;
+}
+
+void Game_CheckFilterArg(const char *arg) {
+  if (arg == NULL)
+    return;
+  const char *spec = arg;
+  bool suppress = false;
+  if (strncmp(spec, "-Wno-", 5) == 0) {
+    suppress = true;
+    spec += 5;
+  } else if (strncmp(spec, "-W", 2) == 0) {
+    spec += 2;
+  } else if (spec[0] == '-') {
+    spec += 1;
+  } else {
+    return;
+  }
+  if (spec[0] == '\0')
+    return;
+  if (strcmp(spec, "all") == 0) {
+    if (suppress)
+      checkSuppressAll = true;
+    else {
+      checkOnlyCount = 0;
+      checkSuppressAll = false;
+    }
+    return;
+  }
+  if (!CheckCategoryKnown(spec)) {
+    fprintf(stderr, "unknown check category '%s' (known:", spec);
+    for (size_t i = 0;
+         i < sizeof(checkCategories) / sizeof(checkCategories[0]); i++)
+      fprintf(stderr, " %s", checkCategories[i]);
+    fprintf(stderr, ")\n");
+    return;
+  }
+  if (suppress) {
+    if (checkSuppressCount < 32)
+      checkSuppress[checkSuppressCount++] = strdup(spec);
+  } else {
+    if (checkOnlyCount < 32)
+      checkOnly[checkOnlyCount++] = strdup(spec);
+  }
+}
+
 static void Err(CheckCtx *c, const char *cat, const char *fmt, ...) {
+  if (!CheckCategoryVisible(cat))
+    return;
   va_list ap;
   va_start(ap, fmt);
   fprintf(c->out, "[check] ERROR %s: ", cat);
@@ -26,6 +107,8 @@ static void Err(CheckCtx *c, const char *cat, const char *fmt, ...) {
 }
 
 static void Warn(CheckCtx *c, const char *cat, const char *fmt, ...) {
+  if (!CheckCategoryVisible(cat))
+    return;
   va_list ap;
   va_start(ap, fmt);
   fprintf(c->out, "[check] WARN %s: ", cat);
