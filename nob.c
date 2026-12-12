@@ -214,7 +214,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/item/misc", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/fluid_data.csv", .override = true, .name_template = "{color}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "molten_{color}"},
-      {.dir = "assets/fluid", .name = "pregnant_fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_pregnant_leach_solution"},
+      {.dir = "assets/fluid", .name = "pregnant_fluid_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_pregnant_leach_solution", .require_flag = true, .flag_column = "hasPLS"},
       {.dir = "assets/item/cables", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/block/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .keep_gray = true, .exclude_name = "block_base.png"},
       {.dir = "assets/block/ores", .name = "block_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_block"},

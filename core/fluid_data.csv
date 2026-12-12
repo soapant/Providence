@@ -153,7 +153,6 @@ spent_acid,#a89c78,45.00,28.57,65.88,Spent Acid,H2SO4 (dilute spent),MV
 spent_caustic,#a8b0ab,142.50,4.55,69.02,Spent Caustic,NaOH (aq spent),MV
 spent_brine,#9aa8ae,198.00,11.49,68.24,Spent Brine,NaCl (aq spent),MV
 slurry,#9a8f80,34.62,16.88,60.39,Slurry,H2O + Solids,ULV
-aluminum_pregnant_leach_solution,#afd3ed,,,,Aluminum Pregnant Leach Solution,Metal-bearing solution,EV
 beryllium_pregnant_leach_solution,#9fd6c2,,,,Beryllium Pregnant Leach Solution,Metal-bearing solution,EV
 lithium_pregnant_leach_solution,#e6c5cd,,,,Lithium Pregnant Leach Solution,Metal-bearing solution,EV
 niobium_pregnant_leach_solution,#8c84b2,,,,Niobium Pregnant Leach Solution,Metal-bearing solution,LuV

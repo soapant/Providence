@@ -21,6 +21,8 @@ def load_rows(csv_path):
                 "tooltip": (row.get("tooltip") or "").strip(),
                 "hex": (row.get("hex") or "").strip(),
                 "tier": (row.get("voltageTier") or "").strip(),
+                "hasPLS": (row.get("hasPLS") or "").strip().lower()
+                          in ("yes", "true", "1"),
             })
     return rows
 
@@ -108,7 +110,7 @@ def main():
         seen.add(entry["name"])
 
         pregnant_name = f"{name}_pregnant_leach_solution"
-        if pregnant_name not in seen:
+        if r.get("hasPLS") and pregnant_name not in seen:
             p = {
                 "name": pregnant_name,
                 "displayName": f"{mat_display} Pregnant Leach Solution",
