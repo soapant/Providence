@@ -10,3 +10,4 @@ world.save.tmp
 /tools/__pycache__
 /docs
 core/.gen_*_cache.json
+game_dump.json

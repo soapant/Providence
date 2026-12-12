@@ -1,7 +1,35 @@
 #include "deps/raylib.h"
 #include "game.h"
+#include <stdio.h>
+#include <string.h>
 
-int main(void) {
+static int RunDump(const char *path) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Data Dump");
+  Game_InitData();
+  bool ok = Game_DumpData(path);
+  CloseWindow();
+  if (!ok) {
+    fprintf(stderr, "failed to write dump: %s\n", path);
+    return 1;
+  }
+  printf("%s\n", path);
+  return 0;
+}
+
+int main(int argc, char **argv) {
+  const char *dumpPath = NULL;
+  for (int i = 1; i < argc; i++) {
+    if (strcmp(argv[i], "--dump") == 0) {
+      dumpPath = "build/game_dump.json";
+      if (i + 1 < argc && argv[i + 1][0] != '-')
+        dumpPath = argv[++i];
+    }
+  }
+  if (dumpPath != NULL)
+    return RunDump(dumpPath);
+
   SetTraceLogLevel(LOG_WARNING);
   GameState game = {0};
   Game_Init(&game);

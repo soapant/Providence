@@ -125,16 +125,7 @@ static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count,
   d->active = true;
 }
 
-void Game_Init(GameState *game) {
-  InitWindow(WIDTH, HEIGHT, "VoxelGame");
-  SetExitKey(KEY_NULL);
-  fogShader = LoadShader("assets/shaders/fog.vs", "assets/shaders/fog.fs");
-  fogLocViewPos = GetShaderLocation(fogShader, "viewPos");
-  fogLocFogStart = GetShaderLocation(fogShader, "fogStart");
-  fogLocFogEnd = GetShaderLocation(fogShader, "fogEnd");
-  Vector4 fogColor = {0.78f, 0.78f, 0.78f, 1.0f};
-  SetShaderValue(fogShader, GetShaderLocation(fogShader, "fogColor"), &fogColor,
-                 SHADER_UNIFORM_VEC4);
+void Game_InitData(void) {
   Module_InitAll();
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");
@@ -148,6 +139,19 @@ void Game_Init(GameState *game) {
   Fluid_LoadManifest("assets/fluids.json");
   Recipes_Init();
   Tech_Init();
+}
+
+void Game_Init(GameState *game) {
+  InitWindow(WIDTH, HEIGHT, "VoxelGame");
+  SetExitKey(KEY_NULL);
+  fogShader = LoadShader("assets/shaders/fog.vs", "assets/shaders/fog.fs");
+  fogLocViewPos = GetShaderLocation(fogShader, "viewPos");
+  fogLocFogStart = GetShaderLocation(fogShader, "fogStart");
+  fogLocFogEnd = GetShaderLocation(fogShader, "fogEnd");
+  Vector4 fogColor = {0.78f, 0.78f, 0.78f, 1.0f};
+  SetShaderValue(fogShader, GetShaderLocation(fogShader, "fogColor"), &fogColor,
+                 SHADER_UNIFORM_VEC4);
+  Game_InitData();
   game->h = HEIGHT;
   game->w = WIDTH;
   game->hotbarSlot = 0;
