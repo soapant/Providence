@@ -391,6 +391,125 @@
       "type": "material",
       "maxStack": 64,
       "texture": "assets/item/gem/flawless_coal_gem.png"
+    },
+    {
+      "name": "Extruder Mold Bottle",
+      "icon": "assets/item/bottle_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Bottle"
+    },
+    {
+      "name": "Extruder Mold Ingot",
+      "icon": "assets/item/ingot_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Ingot"
+    },
+    {
+      "name": "Extruder Mold Wire",
+      "icon": "assets/item/wire_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Wire"
+    },
+    {
+      "name": "Extruder Mold Normal Pipe",
+      "icon": "assets/item/normal_pipe_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Normal Pipe"
+    },
+    {
+      "name": "Extruder Mold Ring",
+      "icon": "assets/item/ring_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Ring"
+    },
+    {
+      "name": "Extruder Mold Foil",
+      "icon": "assets/item/foil_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Foil"
+    },
+    {
+      "name": "Extruder Mold Tiny Pipe",
+      "icon": "assets/item/tiny_pipe_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Tiny Pipe"
+    },
+    {
+      "name": "Extruder Mold Plate",
+      "icon": "assets/item/plate_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Plate"
+    },
+    {
+      "name": "Extruder Mold Huge Pipe",
+      "icon": "assets/item/huge_pipe_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Huge Pipe"
+    },
+    {
+      "name": "Extruder Mold Gear",
+      "icon": "assets/item/gear_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Gear"
+    },
+    {
+      "name": "Extruder Mold Small Gear",
+      "icon": "assets/item/small_gear_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Small Gear"
+    },
+    {
+      "name": "Extruder Mold Rotor",
+      "icon": "assets/item/rotor_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Rotor"
+    },
+    {
+      "name": "Extruder Mold Bolt",
+      "icon": "assets/item/bolt_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Bolt"
+    },
+    {
+      "name": "Extruder Mold Rod",
+      "icon": "assets/item/rod_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Rod"
+    },
+    {
+      "name": "Extruder Mold Block",
+      "icon": "assets/item/block_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Block"
+    },
+    {
+      "name": "Extruder Mold Cell",
+      "icon": "assets/item/cell_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Cell"
+    },
+    {
+      "name": "Extruder Mold Small Pipe",
+      "icon": "assets/item/small_pipe_extruder_mold.png",
+      "maxStack": 16,
+      "type": "material",
+      "displayName": "Extruder Mold Small Pipe"
     }
   ]
 }

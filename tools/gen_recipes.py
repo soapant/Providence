@@ -21,7 +21,20 @@ RELATIONS = [
     {"machine": "wiremill", "mode": 16, "in": "ingot", "in_count": 8, "out_wire": 16, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 32, "in": "ingot", "in_count": 16, "out_wire": 32, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 64, "in": "ingot", "in_count": 32, "out_wire": 64, "out_count": 1, "any_material": True},
-    {"machine": "fluid_extractor", "in": "ingot", "in_count": 1, "out_fluid": "molten_{color}", "out_amount": 144, "in_extra": [{"item": "Ingot Casting Mold", "count": 1}], "any_material": True},
+    {"machine": "fluid_extractor", "in": "ingot", "in_count": 1, "out_fluid": "molten_{color}", "out_amount": 144, "nonconsumable": [{"item": "Ingot Casting Mold", "count": 1}], "any_material": True},
+    {"machine": "bender", "mode": 1, "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "any_material": True},
+    {"machine": "bender", "mode": 1, "in": "ingot_double", "in_count": 1, "out": "plate_double", "out_count": 1, "any_material": True},
+    {"machine": "bender", "mode": 10, "in": "ingot", "in_count": 1, "out": "foil", "out_count": 8, "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "nonconsumable": [{"item": "Extruder Mold Plate", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rod", "out_count": 2, "nonconsumable": [{"item": "Extruder Mold Rod", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "bolt", "out_count": 4, "nonconsumable": [{"item": "Extruder Mold Bolt", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "ring", "out_count": 4, "nonconsumable": [{"item": "Extruder Mold Ring", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear", "out_count": 1, "nonconsumable": [{"item": "Extruder Mold Gear", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear_small", "out_count": 2, "nonconsumable": [{"item": "Extruder Mold Small Gear", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rotor", "out_count": 1, "nonconsumable": [{"item": "Extruder Mold Rotor", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "foil", "out_count": 4, "nonconsumable": [{"item": "Extruder Mold Foil", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 9, "out": "block", "out_count": 1, "nonconsumable": [{"item": "Extruder Mold Block", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out_wire": 1, "out_count": 2, "nonconsumable": [{"item": "Extruder Mold Wire", "count": 1}], "any_material": True},
 ]
 
 SHAPED_RELATIONS = [
@@ -67,7 +80,7 @@ def main():
                 "id": f"gen:{rel['machine']}:{color}:{rel['in']}>{out_slug}",
                 "machine": rel["machine"],
                 "shaped": False,
-                "inputs": [{"item": form_display(rel["in"], color), "count": rel["in_count"]}] + rel.get("in_extra", []),
+                "inputs": [{"item": form_display(rel["in"], color), "count": rel["in_count"]}] + rel.get("nonconsumable", []),
                 "outputs": [output],
             }
             if rel.get("mode") is not None:
