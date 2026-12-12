@@ -178,7 +178,7 @@ int main(void) {
       assert(Item_FromName(obt->dropItemName) != ITEM_NONE);
       assert(Item_FromName(obt->dropItemName) ==
              Item_FromName("Raw Aluminum Ore"));
-      assert(Item_FromName("Brass Crystal") != ITEM_NONE);
+      assert(Item_FromName("Aluminum Crystal") != ITEM_NONE);
       assert(Item_FromName("Brass Ingot") != ITEM_NONE);
       {
         ItemStack brassNuggets[9];

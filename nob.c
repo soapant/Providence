@@ -49,6 +49,7 @@ typedef struct {
   const char *exclude_name;
   const char *name_template;
   bool require_flag;
+  const char *flag_column;
   bool keep_gray;
   const char *strip_prefix;
   bool lower_names;
@@ -66,12 +67,15 @@ static uint64_t gen_fnv64(const char *s) {
 
 static void gen_stamp_path(const GenTextureStep *step, char *out, size_t cap) {
   char key[512];
-  snprintf(key, sizeof(key), "%s|%s|%s|%s|%d|%d|%s|%s|%d|%d|%s", step->dir,
-           step->suffix ? step->suffix : "", step->name ? step->name : "",
-           step->csv ? step->csv : "", step->override, step->variant_group,
+  snprintf(key, sizeof(key), "%s|%s|%s|%s|%d|%d|%s|%s|%d|%d|%s|%s|%s",
+           step->dir, step->suffix ? step->suffix : "",
+           step->name ? step->name : "", step->csv ? step->csv : "",
+           step->override, step->variant_group,
            step->name_template ? step->name_template : "",
            step->strip_prefix ? step->strip_prefix : "", step->lower_names,
-           step->keep_gray, step->composite_under ? step->composite_under : "");
+           step->keep_gray, step->composite_under ? step->composite_under : "",
+           step->exclude_name ? step->exclude_name : "",
+           step->flag_column ? step->flag_column : "");
   snprintf(out, cap, "build/gen_stamps/%016llx.stamp",
            (unsigned long long)gen_fnv64(key));
 }
@@ -166,7 +170,9 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   if (step->variant_group) nob_cmd_append(&cmd, "--variant-group");
   if (step->name_template && step->name_template[0])
     nob_cmd_append(&cmd, "--name-template", step->name_template);
-  if (step->require_flag) nob_cmd_append(&cmd, "--require-flag", "hasOre");
+  if (step->require_flag)
+    nob_cmd_append(&cmd, "--require-flag",
+                   step->flag_column ? step->flag_column : "hasOre");
   if (step->keep_gray) nob_cmd_append(&cmd, "--keep-gray");
   if (step->exclude_forms_no_ore && step->exclude_forms_no_ore[0])
     nob_cmd_append(&cmd, "--exclude-forms-no-ore",
@@ -202,7 +208,8 @@ static bool gen_textures(bool force) {
     }
   }
   static const GenTextureStep steps[] = {
-      {.dir = "assets/item/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,dust_pure,powder,raw_ore,shard,sludge"},
+      {.dir = "assets/item/ores", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,dust_pure,powder,raw_ore,shard,sludge", .exclude_name = "crystal_base.png"},
+      {.dir = "assets/item/ores", .name = "crystal_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_crystal", .require_flag = true, .flag_column = "hasCrystal"},
       {.dir = "assets/item/dusts", .suffix = "_base.png", .csv = "core/dust_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/item/misc", .suffix = "_base.png", .csv = "core/material_data.csv", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .csv = "core/fluid_data.csv", .override = true, .name_template = "{color}"},

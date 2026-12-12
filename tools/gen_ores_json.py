@@ -3,8 +3,9 @@ import argparse
 
 from common import cache_is_fresh, write_cache
 from material_names import (FORM_NAMES, color_display, form_display,
-                            load_colors, load_leach_flags,
-                            load_material_tiers, load_ore_flags)
+                            load_colors, load_crystal_flags,
+                            load_leach_flags, load_material_tiers,
+                            load_ore_flags)
 import csv
 import hashlib
 import json
@@ -40,7 +41,7 @@ def collect_bases(dirpath):
     return bases
 
 
-def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None, tiers=None, leach_flags=None):
+def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None, tiers=None, leach_flags=None, crystal_flags=None):
     items = []
     for ores_dir, bases in dir_bases:
         ores_dir_abs = os.path.abspath(ores_dir)
@@ -49,6 +50,8 @@ def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="c
                 if ore_flags is not None and color not in ore_flags and form_key in NO_ORE_EXCLUDED_FORMS:
                     continue
                 if leach_flags is not None and color in leach_flags and form_key == "concentrated":
+                    continue
+                if crystal_flags is not None and form_key == "crystal" and color not in crystal_flags:
                     continue
                 display = form_display(form_key, color)
                 icon_name = f"{color}_{form_key}.png" if name_style == "color_form" else base_file.replace("_base", f"_{color}")
@@ -102,6 +105,7 @@ def main():
     colors = load_colors(args.csv)
     ore_flags = load_ore_flags(args.csv)
     leach_flags = load_leach_flags(args.csv)
+    crystal_flags = load_crystal_flags(args.csv)
     tiers = load_material_tiers(args.csv)
     dir_bases = []
     if os.path.isdir(args.ores_dir):
@@ -131,9 +135,11 @@ def main():
                     matched_color = color
                     break
             excluded = (
-                matched_form in NO_ORE_EXCLUDED_FORMS
-                and matched_color is not None
-                and matched_color not in ore_flags
+                matched_color is not None
+                and ((matched_form in NO_ORE_EXCLUDED_FORMS
+                      and matched_color not in ore_flags)
+                     or (matched_form == "crystal"
+                         and matched_color not in crystal_flags))
             )
             if matched_form and (matched_form not in valid_forms or excluded):
                 os.remove(os.path.join(dirpath, name))
@@ -197,7 +203,7 @@ def main():
         os.replace(tmp, args.blocks_out)
         print(args.blocks_out)
 
-    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1" + "|" + json.dumps(tiers, sort_keys=True) + "|" + json.dumps(sorted(leach_flags))
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1" + "|" + json.dumps(tiers, sort_keys=True) + "|" + json.dumps(sorted(leach_flags)) + "|" + json.dumps(sorted(crystal_flags))
 
     if (not args.force and os.path.exists(args.out)
             and cache_is_fresh(args.cache, sig)):
@@ -205,7 +211,7 @@ def main():
         return
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags, tiers=tiers, leach_flags=leach_flags)
+    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags, tiers=tiers, leach_flags=leach_flags, crystal_flags=crystal_flags)
     if args.gen_blocks:
         for color in colors:
             if color not in ore_flags:

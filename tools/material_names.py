@@ -83,6 +83,17 @@ def load_leach_flags(csv_path):
     return flags
 
 
+def load_crystal_flags(csv_path):
+    flags = set()
+    with open(csv_path, newline="") as f:
+        for row in csv.DictReader(f):
+            name = (row.get("name") or "").strip()
+            val = (row.get("hasCrystal") or "").strip().lower()
+            if name and val in ("yes", "true", "1"):
+                flags.add(name)
+    return flags
+
+
 def load_material_tiers(csv_path):
     tiers = {}
     with open(csv_path, newline="") as f:

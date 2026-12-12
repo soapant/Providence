@@ -61,13 +61,14 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
         process = optional(get(row, "process"))
         purify = optional(get(row, "purify_fluid"))
         precipitant = optional(get(row, "precipitant"))
+        has_crystal = (get(row, "hasCrystal") or "").strip().lower() in ("yes", "true", "1")
         tier_name = get(row, "maxTier")
         tier_index = tier_indices.get(tier_name, 0)
         ymult = stage_yield(tier_index, 1.5)
         route = routes.get(process, {})
         emit_purifier = route.get("purifier", True)
 
-        if emit_purifier:
+        if emit_purifier and not has_crystal:
             tier = stage_tier(tier_name, "purifier", tier_names, offsets)
             purifier = {
                 "id": f"gen:purifier:{color}:pure",
@@ -119,29 +120,46 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
         if mode == "crystallize_or_precipitate":
             if precipitant:
                 tier = stage_tier(tier_name, CONFIG["machine"], tier_names, offsets)
+                solid = (form_display("crystal", color) if has_crystal
+                         else form_display("dust_impure", color))
                 recipes.append({
                     "id": f"gen:{CONFIG['machine']}:{color}:precipitation",
                     "machine": CONFIG["machine"],
                     "shaped": False,
                     "inputs": [{"fluid": solution, "amount": amount},
                                {"fluid": precipitant, "amount": amount // 2}],
-                    "outputs": [{"item": form_display("dust_impure", color),
-                                 "count": ymult},
+                    "outputs": [{"item": solid, "count": ymult},
                                 {"fluid": PRECIPITANT_WASTE.get(precipitant, "acid_tailings"),
                                  "amount": amount}],
                     "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
                 })
-                continue
-            tier = stage_tier(tier_name, "crystallizer", tier_names, offsets)
-            recipes.append({
-                "id": f"gen:crystallizer:{color}:crystal",
-                "machine": "crystallizer",
-                "shaped": False,
-                "inputs": [{"fluid": solution, "amount": amount}],
-                "outputs": [{"item": form_display("crystal", color), "count": ymult},
-                            {"fluid": "spent_lye", "amount": amount}],
-                "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
-            })
+            else:
+                tier = stage_tier(tier_name, "crystallizer", tier_names, offsets)
+                solid = (form_display("crystal", color) if has_crystal
+                         else form_display("dust_pure", color))
+                recipes.append({
+                    "id": f"gen:crystallizer:{color}:crystal",
+                    "machine": "crystallizer",
+                    "shaped": False,
+                    "inputs": [{"fluid": solution, "amount": amount}],
+                    "outputs": [{"item": solid, "count": ymult},
+                                {"fluid": "spent_lye", "amount": amount}],
+                    "energy": energy(tier, tier_eus, CONFIG["energy_mult"]),
+                })
+            if has_crystal:
+                ctier = stage_tier(tier_name, "roaster", tier_names, offsets)
+                recipes.append({
+                    "id": f"gen:roaster:{color}:calcine",
+                    "machine": "roaster",
+                    "shaped": False,
+                    "inputs": [{"item": form_display("crystal", color),
+                                "count": 1}],
+                    "outputs": [{"item": form_display("dust_pure", color),
+                                 "count": ymult},
+                                {"fluid": "steam",
+                                 "amount": max(1, amount // 2)}],
+                    "energy": energy(ctier, tier_eus, CONFIG["energy_mult"]),
+                })
         elif mode == "crystallize_dissolve":
             tier = stage_tier(tier_name, "crystallizer", tier_names, offsets)
             recipes.append({
