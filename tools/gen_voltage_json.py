@@ -75,7 +75,7 @@ def build_items(tiers, item_dir, root):
     for tier in tiers:
         low = tier.lower()
         for form in forms:
-            tex_name = f"voltage_{low}_{form}.png"
+            tex_name = f"{low}_{form}.png"
             tex_abs = os.path.join(item_dir, tex_name)
             if not os.path.exists(tex_abs):
                 continue

@@ -702,7 +702,7 @@
     {
       "name": "ULV Breaker",
       "displayName": "ULV Breaker",
-      "icon": "assets/item/voltages/voltage_ulv_breaker.png",
+      "icon": "assets/item/voltages/ulv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -711,7 +711,7 @@
     {
       "name": "ULV Chip",
       "displayName": "ULV Chip",
-      "icon": "assets/item/voltages/voltage_ulv_chip.png",
+      "icon": "assets/item/voltages/ulv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -720,7 +720,7 @@
     {
       "name": "ULV Connector",
       "displayName": "ULV Connector",
-      "icon": "assets/item/voltages/voltage_ulv_connector.png",
+      "icon": "assets/item/voltages/ulv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -729,7 +729,7 @@
     {
       "name": "ULV Contactor",
       "displayName": "ULV Contactor",
-      "icon": "assets/item/voltages/voltage_ulv_contactor.png",
+      "icon": "assets/item/voltages/ulv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -738,7 +738,7 @@
     {
       "name": "ULV Conveyor Module",
       "displayName": "ULV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_ulv_conveyor_module.png",
+      "icon": "assets/item/voltages/ulv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -747,7 +747,7 @@
     {
       "name": "ULV Electric Motor",
       "displayName": "ULV Electric Motor",
-      "icon": "assets/item/voltages/voltage_ulv_electric_motor.png",
+      "icon": "assets/item/voltages/ulv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -756,7 +756,7 @@
     {
       "name": "ULV Electric Piston",
       "displayName": "ULV Electric Piston",
-      "icon": "assets/item/voltages/voltage_ulv_electric_piston.png",
+      "icon": "assets/item/voltages/ulv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -765,7 +765,7 @@
     {
       "name": "ULV Electric Pump",
       "displayName": "ULV Electric Pump",
-      "icon": "assets/item/voltages/voltage_ulv_electric_pump.png",
+      "icon": "assets/item/voltages/ulv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -774,7 +774,7 @@
     {
       "name": "ULV Emitter",
       "displayName": "ULV Emitter",
-      "icon": "assets/item/voltages/voltage_ulv_emitter.png",
+      "icon": "assets/item/voltages/ulv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -783,7 +783,7 @@
     {
       "name": "ULV Field Generator",
       "displayName": "ULV Field Generator",
-      "icon": "assets/item/voltages/voltage_ulv_field_generator.png",
+      "icon": "assets/item/voltages/ulv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -792,7 +792,7 @@
     {
       "name": "ULV Fluid Regulator",
       "displayName": "ULV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_ulv_fluid_regulator.png",
+      "icon": "assets/item/voltages/ulv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -801,7 +801,7 @@
     {
       "name": "ULV Fuse",
       "displayName": "ULV Fuse",
-      "icon": "assets/item/voltages/voltage_ulv_fuse.png",
+      "icon": "assets/item/voltages/ulv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -810,7 +810,7 @@
     {
       "name": "ULV Robot Arm",
       "displayName": "ULV Robot Arm",
-      "icon": "assets/item/voltages/voltage_ulv_robot_arm.png",
+      "icon": "assets/item/voltages/ulv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -819,7 +819,7 @@
     {
       "name": "ULV Sensor",
       "displayName": "ULV Sensor",
-      "icon": "assets/item/voltages/voltage_ulv_sensor.png",
+      "icon": "assets/item/voltages/ulv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -828,7 +828,7 @@
     {
       "name": "ULV Voltage Coil",
       "displayName": "ULV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_ulv_voltage_coil.png",
+      "icon": "assets/item/voltages/ulv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -837,7 +837,7 @@
     {
       "name": "LV Breaker",
       "displayName": "LV Breaker",
-      "icon": "assets/item/voltages/voltage_lv_breaker.png",
+      "icon": "assets/item/voltages/lv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -846,7 +846,7 @@
     {
       "name": "LV Chip",
       "displayName": "LV Chip",
-      "icon": "assets/item/voltages/voltage_lv_chip.png",
+      "icon": "assets/item/voltages/lv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -855,7 +855,7 @@
     {
       "name": "LV Connector",
       "displayName": "LV Connector",
-      "icon": "assets/item/voltages/voltage_lv_connector.png",
+      "icon": "assets/item/voltages/lv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -864,7 +864,7 @@
     {
       "name": "LV Contactor",
       "displayName": "LV Contactor",
-      "icon": "assets/item/voltages/voltage_lv_contactor.png",
+      "icon": "assets/item/voltages/lv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -873,7 +873,7 @@
     {
       "name": "LV Conveyor Module",
       "displayName": "LV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_lv_conveyor_module.png",
+      "icon": "assets/item/voltages/lv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -882,7 +882,7 @@
     {
       "name": "LV Electric Motor",
       "displayName": "LV Electric Motor",
-      "icon": "assets/item/voltages/voltage_lv_electric_motor.png",
+      "icon": "assets/item/voltages/lv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -891,7 +891,7 @@
     {
       "name": "LV Electric Piston",
       "displayName": "LV Electric Piston",
-      "icon": "assets/item/voltages/voltage_lv_electric_piston.png",
+      "icon": "assets/item/voltages/lv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -900,7 +900,7 @@
     {
       "name": "LV Electric Pump",
       "displayName": "LV Electric Pump",
-      "icon": "assets/item/voltages/voltage_lv_electric_pump.png",
+      "icon": "assets/item/voltages/lv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -909,7 +909,7 @@
     {
       "name": "LV Emitter",
       "displayName": "LV Emitter",
-      "icon": "assets/item/voltages/voltage_lv_emitter.png",
+      "icon": "assets/item/voltages/lv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -918,7 +918,7 @@
     {
       "name": "LV Field Generator",
       "displayName": "LV Field Generator",
-      "icon": "assets/item/voltages/voltage_lv_field_generator.png",
+      "icon": "assets/item/voltages/lv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -927,7 +927,7 @@
     {
       "name": "LV Fluid Regulator",
       "displayName": "LV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_lv_fluid_regulator.png",
+      "icon": "assets/item/voltages/lv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -936,7 +936,7 @@
     {
       "name": "LV Fuse",
       "displayName": "LV Fuse",
-      "icon": "assets/item/voltages/voltage_lv_fuse.png",
+      "icon": "assets/item/voltages/lv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -945,7 +945,7 @@
     {
       "name": "LV Robot Arm",
       "displayName": "LV Robot Arm",
-      "icon": "assets/item/voltages/voltage_lv_robot_arm.png",
+      "icon": "assets/item/voltages/lv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -954,7 +954,7 @@
     {
       "name": "LV Sensor",
       "displayName": "LV Sensor",
-      "icon": "assets/item/voltages/voltage_lv_sensor.png",
+      "icon": "assets/item/voltages/lv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -963,7 +963,7 @@
     {
       "name": "LV Voltage Coil",
       "displayName": "LV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_lv_voltage_coil.png",
+      "icon": "assets/item/voltages/lv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -972,7 +972,7 @@
     {
       "name": "MV Breaker",
       "displayName": "MV Breaker",
-      "icon": "assets/item/voltages/voltage_mv_breaker.png",
+      "icon": "assets/item/voltages/mv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -981,7 +981,7 @@
     {
       "name": "MV Chip",
       "displayName": "MV Chip",
-      "icon": "assets/item/voltages/voltage_mv_chip.png",
+      "icon": "assets/item/voltages/mv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -990,7 +990,7 @@
     {
       "name": "MV Connector",
       "displayName": "MV Connector",
-      "icon": "assets/item/voltages/voltage_mv_connector.png",
+      "icon": "assets/item/voltages/mv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -999,7 +999,7 @@
     {
       "name": "MV Contactor",
       "displayName": "MV Contactor",
-      "icon": "assets/item/voltages/voltage_mv_contactor.png",
+      "icon": "assets/item/voltages/mv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1008,7 +1008,7 @@
     {
       "name": "MV Conveyor Module",
       "displayName": "MV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_mv_conveyor_module.png",
+      "icon": "assets/item/voltages/mv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1017,7 +1017,7 @@
     {
       "name": "MV Electric Motor",
       "displayName": "MV Electric Motor",
-      "icon": "assets/item/voltages/voltage_mv_electric_motor.png",
+      "icon": "assets/item/voltages/mv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1026,7 +1026,7 @@
     {
       "name": "MV Electric Piston",
       "displayName": "MV Electric Piston",
-      "icon": "assets/item/voltages/voltage_mv_electric_piston.png",
+      "icon": "assets/item/voltages/mv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1035,7 +1035,7 @@
     {
       "name": "MV Electric Pump",
       "displayName": "MV Electric Pump",
-      "icon": "assets/item/voltages/voltage_mv_electric_pump.png",
+      "icon": "assets/item/voltages/mv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1044,7 +1044,7 @@
     {
       "name": "MV Emitter",
       "displayName": "MV Emitter",
-      "icon": "assets/item/voltages/voltage_mv_emitter.png",
+      "icon": "assets/item/voltages/mv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1053,7 +1053,7 @@
     {
       "name": "MV Field Generator",
       "displayName": "MV Field Generator",
-      "icon": "assets/item/voltages/voltage_mv_field_generator.png",
+      "icon": "assets/item/voltages/mv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1062,7 +1062,7 @@
     {
       "name": "MV Fluid Regulator",
       "displayName": "MV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_mv_fluid_regulator.png",
+      "icon": "assets/item/voltages/mv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1071,7 +1071,7 @@
     {
       "name": "MV Fuse",
       "displayName": "MV Fuse",
-      "icon": "assets/item/voltages/voltage_mv_fuse.png",
+      "icon": "assets/item/voltages/mv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1080,7 +1080,7 @@
     {
       "name": "MV Robot Arm",
       "displayName": "MV Robot Arm",
-      "icon": "assets/item/voltages/voltage_mv_robot_arm.png",
+      "icon": "assets/item/voltages/mv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1089,7 +1089,7 @@
     {
       "name": "MV Sensor",
       "displayName": "MV Sensor",
-      "icon": "assets/item/voltages/voltage_mv_sensor.png",
+      "icon": "assets/item/voltages/mv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1098,7 +1098,7 @@
     {
       "name": "MV Voltage Coil",
       "displayName": "MV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_mv_voltage_coil.png",
+      "icon": "assets/item/voltages/mv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1107,7 +1107,7 @@
     {
       "name": "HV Breaker",
       "displayName": "HV Breaker",
-      "icon": "assets/item/voltages/voltage_hv_breaker.png",
+      "icon": "assets/item/voltages/hv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1116,7 +1116,7 @@
     {
       "name": "HV Chip",
       "displayName": "HV Chip",
-      "icon": "assets/item/voltages/voltage_hv_chip.png",
+      "icon": "assets/item/voltages/hv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1125,7 +1125,7 @@
     {
       "name": "HV Connector",
       "displayName": "HV Connector",
-      "icon": "assets/item/voltages/voltage_hv_connector.png",
+      "icon": "assets/item/voltages/hv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1134,7 +1134,7 @@
     {
       "name": "HV Contactor",
       "displayName": "HV Contactor",
-      "icon": "assets/item/voltages/voltage_hv_contactor.png",
+      "icon": "assets/item/voltages/hv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1143,7 +1143,7 @@
     {
       "name": "HV Conveyor Module",
       "displayName": "HV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_hv_conveyor_module.png",
+      "icon": "assets/item/voltages/hv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1152,7 +1152,7 @@
     {
       "name": "HV Electric Motor",
       "displayName": "HV Electric Motor",
-      "icon": "assets/item/voltages/voltage_hv_electric_motor.png",
+      "icon": "assets/item/voltages/hv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1161,7 +1161,7 @@
     {
       "name": "HV Electric Piston",
       "displayName": "HV Electric Piston",
-      "icon": "assets/item/voltages/voltage_hv_electric_piston.png",
+      "icon": "assets/item/voltages/hv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1170,7 +1170,7 @@
     {
       "name": "HV Electric Pump",
       "displayName": "HV Electric Pump",
-      "icon": "assets/item/voltages/voltage_hv_electric_pump.png",
+      "icon": "assets/item/voltages/hv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1179,7 +1179,7 @@
     {
       "name": "HV Emitter",
       "displayName": "HV Emitter",
-      "icon": "assets/item/voltages/voltage_hv_emitter.png",
+      "icon": "assets/item/voltages/hv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1188,7 +1188,7 @@
     {
       "name": "HV Field Generator",
       "displayName": "HV Field Generator",
-      "icon": "assets/item/voltages/voltage_hv_field_generator.png",
+      "icon": "assets/item/voltages/hv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1197,7 +1197,7 @@
     {
       "name": "HV Fluid Regulator",
       "displayName": "HV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_hv_fluid_regulator.png",
+      "icon": "assets/item/voltages/hv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1206,7 +1206,7 @@
     {
       "name": "HV Fuse",
       "displayName": "HV Fuse",
-      "icon": "assets/item/voltages/voltage_hv_fuse.png",
+      "icon": "assets/item/voltages/hv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1215,7 +1215,7 @@
     {
       "name": "HV Robot Arm",
       "displayName": "HV Robot Arm",
-      "icon": "assets/item/voltages/voltage_hv_robot_arm.png",
+      "icon": "assets/item/voltages/hv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1224,7 +1224,7 @@
     {
       "name": "HV Sensor",
       "displayName": "HV Sensor",
-      "icon": "assets/item/voltages/voltage_hv_sensor.png",
+      "icon": "assets/item/voltages/hv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1233,7 +1233,7 @@
     {
       "name": "HV Voltage Coil",
       "displayName": "HV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_hv_voltage_coil.png",
+      "icon": "assets/item/voltages/hv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1242,7 +1242,7 @@
     {
       "name": "EV Breaker",
       "displayName": "EV Breaker",
-      "icon": "assets/item/voltages/voltage_ev_breaker.png",
+      "icon": "assets/item/voltages/ev_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1251,7 +1251,7 @@
     {
       "name": "EV Chip",
       "displayName": "EV Chip",
-      "icon": "assets/item/voltages/voltage_ev_chip.png",
+      "icon": "assets/item/voltages/ev_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1260,7 +1260,7 @@
     {
       "name": "EV Connector",
       "displayName": "EV Connector",
-      "icon": "assets/item/voltages/voltage_ev_connector.png",
+      "icon": "assets/item/voltages/ev_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1269,7 +1269,7 @@
     {
       "name": "EV Contactor",
       "displayName": "EV Contactor",
-      "icon": "assets/item/voltages/voltage_ev_contactor.png",
+      "icon": "assets/item/voltages/ev_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1278,7 +1278,7 @@
     {
       "name": "EV Conveyor Module",
       "displayName": "EV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_ev_conveyor_module.png",
+      "icon": "assets/item/voltages/ev_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1287,7 +1287,7 @@
     {
       "name": "EV Electric Motor",
       "displayName": "EV Electric Motor",
-      "icon": "assets/item/voltages/voltage_ev_electric_motor.png",
+      "icon": "assets/item/voltages/ev_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1296,7 +1296,7 @@
     {
       "name": "EV Electric Piston",
       "displayName": "EV Electric Piston",
-      "icon": "assets/item/voltages/voltage_ev_electric_piston.png",
+      "icon": "assets/item/voltages/ev_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1305,7 +1305,7 @@
     {
       "name": "EV Electric Pump",
       "displayName": "EV Electric Pump",
-      "icon": "assets/item/voltages/voltage_ev_electric_pump.png",
+      "icon": "assets/item/voltages/ev_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1314,7 +1314,7 @@
     {
       "name": "EV Emitter",
       "displayName": "EV Emitter",
-      "icon": "assets/item/voltages/voltage_ev_emitter.png",
+      "icon": "assets/item/voltages/ev_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1323,7 +1323,7 @@
     {
       "name": "EV Field Generator",
       "displayName": "EV Field Generator",
-      "icon": "assets/item/voltages/voltage_ev_field_generator.png",
+      "icon": "assets/item/voltages/ev_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1332,7 +1332,7 @@
     {
       "name": "EV Fluid Regulator",
       "displayName": "EV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_ev_fluid_regulator.png",
+      "icon": "assets/item/voltages/ev_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1341,7 +1341,7 @@
     {
       "name": "EV Fuse",
       "displayName": "EV Fuse",
-      "icon": "assets/item/voltages/voltage_ev_fuse.png",
+      "icon": "assets/item/voltages/ev_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1350,7 +1350,7 @@
     {
       "name": "EV Robot Arm",
       "displayName": "EV Robot Arm",
-      "icon": "assets/item/voltages/voltage_ev_robot_arm.png",
+      "icon": "assets/item/voltages/ev_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1359,7 +1359,7 @@
     {
       "name": "EV Sensor",
       "displayName": "EV Sensor",
-      "icon": "assets/item/voltages/voltage_ev_sensor.png",
+      "icon": "assets/item/voltages/ev_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1368,7 +1368,7 @@
     {
       "name": "EV Voltage Coil",
       "displayName": "EV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_ev_voltage_coil.png",
+      "icon": "assets/item/voltages/ev_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1377,7 +1377,7 @@
     {
       "name": "IV Breaker",
       "displayName": "IV Breaker",
-      "icon": "assets/item/voltages/voltage_iv_breaker.png",
+      "icon": "assets/item/voltages/iv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1386,7 +1386,7 @@
     {
       "name": "IV Chip",
       "displayName": "IV Chip",
-      "icon": "assets/item/voltages/voltage_iv_chip.png",
+      "icon": "assets/item/voltages/iv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1395,7 +1395,7 @@
     {
       "name": "IV Connector",
       "displayName": "IV Connector",
-      "icon": "assets/item/voltages/voltage_iv_connector.png",
+      "icon": "assets/item/voltages/iv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1404,7 +1404,7 @@
     {
       "name": "IV Contactor",
       "displayName": "IV Contactor",
-      "icon": "assets/item/voltages/voltage_iv_contactor.png",
+      "icon": "assets/item/voltages/iv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1413,7 +1413,7 @@
     {
       "name": "IV Conveyor Module",
       "displayName": "IV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_iv_conveyor_module.png",
+      "icon": "assets/item/voltages/iv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1422,7 +1422,7 @@
     {
       "name": "IV Electric Motor",
       "displayName": "IV Electric Motor",
-      "icon": "assets/item/voltages/voltage_iv_electric_motor.png",
+      "icon": "assets/item/voltages/iv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1431,7 +1431,7 @@
     {
       "name": "IV Electric Piston",
       "displayName": "IV Electric Piston",
-      "icon": "assets/item/voltages/voltage_iv_electric_piston.png",
+      "icon": "assets/item/voltages/iv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1440,7 +1440,7 @@
     {
       "name": "IV Electric Pump",
       "displayName": "IV Electric Pump",
-      "icon": "assets/item/voltages/voltage_iv_electric_pump.png",
+      "icon": "assets/item/voltages/iv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1449,7 +1449,7 @@
     {
       "name": "IV Emitter",
       "displayName": "IV Emitter",
-      "icon": "assets/item/voltages/voltage_iv_emitter.png",
+      "icon": "assets/item/voltages/iv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1458,7 +1458,7 @@
     {
       "name": "IV Field Generator",
       "displayName": "IV Field Generator",
-      "icon": "assets/item/voltages/voltage_iv_field_generator.png",
+      "icon": "assets/item/voltages/iv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1467,7 +1467,7 @@
     {
       "name": "IV Fluid Regulator",
       "displayName": "IV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_iv_fluid_regulator.png",
+      "icon": "assets/item/voltages/iv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1476,7 +1476,7 @@
     {
       "name": "IV Fuse",
       "displayName": "IV Fuse",
-      "icon": "assets/item/voltages/voltage_iv_fuse.png",
+      "icon": "assets/item/voltages/iv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1485,7 +1485,7 @@
     {
       "name": "IV Robot Arm",
       "displayName": "IV Robot Arm",
-      "icon": "assets/item/voltages/voltage_iv_robot_arm.png",
+      "icon": "assets/item/voltages/iv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1494,7 +1494,7 @@
     {
       "name": "IV Sensor",
       "displayName": "IV Sensor",
-      "icon": "assets/item/voltages/voltage_iv_sensor.png",
+      "icon": "assets/item/voltages/iv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1503,7 +1503,7 @@
     {
       "name": "IV Voltage Coil",
       "displayName": "IV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_iv_voltage_coil.png",
+      "icon": "assets/item/voltages/iv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1512,7 +1512,7 @@
     {
       "name": "LuV Breaker",
       "displayName": "LuV Breaker",
-      "icon": "assets/item/voltages/voltage_luv_breaker.png",
+      "icon": "assets/item/voltages/luv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1521,7 +1521,7 @@
     {
       "name": "LuV Chip",
       "displayName": "LuV Chip",
-      "icon": "assets/item/voltages/voltage_luv_chip.png",
+      "icon": "assets/item/voltages/luv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1530,7 +1530,7 @@
     {
       "name": "LuV Connector",
       "displayName": "LuV Connector",
-      "icon": "assets/item/voltages/voltage_luv_connector.png",
+      "icon": "assets/item/voltages/luv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1539,7 +1539,7 @@
     {
       "name": "LuV Contactor",
       "displayName": "LuV Contactor",
-      "icon": "assets/item/voltages/voltage_luv_contactor.png",
+      "icon": "assets/item/voltages/luv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1548,7 +1548,7 @@
     {
       "name": "LuV Conveyor Module",
       "displayName": "LuV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_luv_conveyor_module.png",
+      "icon": "assets/item/voltages/luv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1557,7 +1557,7 @@
     {
       "name": "LuV Electric Motor",
       "displayName": "LuV Electric Motor",
-      "icon": "assets/item/voltages/voltage_luv_electric_motor.png",
+      "icon": "assets/item/voltages/luv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1566,7 +1566,7 @@
     {
       "name": "LuV Electric Piston",
       "displayName": "LuV Electric Piston",
-      "icon": "assets/item/voltages/voltage_luv_electric_piston.png",
+      "icon": "assets/item/voltages/luv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1575,7 +1575,7 @@
     {
       "name": "LuV Electric Pump",
       "displayName": "LuV Electric Pump",
-      "icon": "assets/item/voltages/voltage_luv_electric_pump.png",
+      "icon": "assets/item/voltages/luv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1584,7 +1584,7 @@
     {
       "name": "LuV Emitter",
       "displayName": "LuV Emitter",
-      "icon": "assets/item/voltages/voltage_luv_emitter.png",
+      "icon": "assets/item/voltages/luv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1593,7 +1593,7 @@
     {
       "name": "LuV Field Generator",
       "displayName": "LuV Field Generator",
-      "icon": "assets/item/voltages/voltage_luv_field_generator.png",
+      "icon": "assets/item/voltages/luv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1602,7 +1602,7 @@
     {
       "name": "LuV Fluid Regulator",
       "displayName": "LuV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_luv_fluid_regulator.png",
+      "icon": "assets/item/voltages/luv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1611,7 +1611,7 @@
     {
       "name": "LuV Fuse",
       "displayName": "LuV Fuse",
-      "icon": "assets/item/voltages/voltage_luv_fuse.png",
+      "icon": "assets/item/voltages/luv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1620,7 +1620,7 @@
     {
       "name": "LuV Robot Arm",
       "displayName": "LuV Robot Arm",
-      "icon": "assets/item/voltages/voltage_luv_robot_arm.png",
+      "icon": "assets/item/voltages/luv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1629,7 +1629,7 @@
     {
       "name": "LuV Sensor",
       "displayName": "LuV Sensor",
-      "icon": "assets/item/voltages/voltage_luv_sensor.png",
+      "icon": "assets/item/voltages/luv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1638,7 +1638,7 @@
     {
       "name": "LuV Voltage Coil",
       "displayName": "LuV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_luv_voltage_coil.png",
+      "icon": "assets/item/voltages/luv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1647,7 +1647,7 @@
     {
       "name": "ZPM Breaker",
       "displayName": "ZPM Breaker",
-      "icon": "assets/item/voltages/voltage_zpm_breaker.png",
+      "icon": "assets/item/voltages/zpm_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1656,7 +1656,7 @@
     {
       "name": "ZPM Chip",
       "displayName": "ZPM Chip",
-      "icon": "assets/item/voltages/voltage_zpm_chip.png",
+      "icon": "assets/item/voltages/zpm_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1665,7 +1665,7 @@
     {
       "name": "ZPM Connector",
       "displayName": "ZPM Connector",
-      "icon": "assets/item/voltages/voltage_zpm_connector.png",
+      "icon": "assets/item/voltages/zpm_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1674,7 +1674,7 @@
     {
       "name": "ZPM Contactor",
       "displayName": "ZPM Contactor",
-      "icon": "assets/item/voltages/voltage_zpm_contactor.png",
+      "icon": "assets/item/voltages/zpm_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1683,7 +1683,7 @@
     {
       "name": "ZPM Conveyor Module",
       "displayName": "ZPM Conveyor Module",
-      "icon": "assets/item/voltages/voltage_zpm_conveyor_module.png",
+      "icon": "assets/item/voltages/zpm_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1692,7 +1692,7 @@
     {
       "name": "ZPM Electric Motor",
       "displayName": "ZPM Electric Motor",
-      "icon": "assets/item/voltages/voltage_zpm_electric_motor.png",
+      "icon": "assets/item/voltages/zpm_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1701,7 +1701,7 @@
     {
       "name": "ZPM Electric Piston",
       "displayName": "ZPM Electric Piston",
-      "icon": "assets/item/voltages/voltage_zpm_electric_piston.png",
+      "icon": "assets/item/voltages/zpm_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1710,7 +1710,7 @@
     {
       "name": "ZPM Electric Pump",
       "displayName": "ZPM Electric Pump",
-      "icon": "assets/item/voltages/voltage_zpm_electric_pump.png",
+      "icon": "assets/item/voltages/zpm_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1719,7 +1719,7 @@
     {
       "name": "ZPM Emitter",
       "displayName": "ZPM Emitter",
-      "icon": "assets/item/voltages/voltage_zpm_emitter.png",
+      "icon": "assets/item/voltages/zpm_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1728,7 +1728,7 @@
     {
       "name": "ZPM Field Generator",
       "displayName": "ZPM Field Generator",
-      "icon": "assets/item/voltages/voltage_zpm_field_generator.png",
+      "icon": "assets/item/voltages/zpm_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1737,7 +1737,7 @@
     {
       "name": "ZPM Fluid Regulator",
       "displayName": "ZPM Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_zpm_fluid_regulator.png",
+      "icon": "assets/item/voltages/zpm_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1746,7 +1746,7 @@
     {
       "name": "ZPM Fuse",
       "displayName": "ZPM Fuse",
-      "icon": "assets/item/voltages/voltage_zpm_fuse.png",
+      "icon": "assets/item/voltages/zpm_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1755,7 +1755,7 @@
     {
       "name": "ZPM Robot Arm",
       "displayName": "ZPM Robot Arm",
-      "icon": "assets/item/voltages/voltage_zpm_robot_arm.png",
+      "icon": "assets/item/voltages/zpm_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1764,7 +1764,7 @@
     {
       "name": "ZPM Sensor",
       "displayName": "ZPM Sensor",
-      "icon": "assets/item/voltages/voltage_zpm_sensor.png",
+      "icon": "assets/item/voltages/zpm_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1773,7 +1773,7 @@
     {
       "name": "ZPM Voltage Coil",
       "displayName": "ZPM Voltage Coil",
-      "icon": "assets/item/voltages/voltage_zpm_voltage_coil.png",
+      "icon": "assets/item/voltages/zpm_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1782,7 +1782,7 @@
     {
       "name": "UV Breaker",
       "displayName": "UV Breaker",
-      "icon": "assets/item/voltages/voltage_uv_breaker.png",
+      "icon": "assets/item/voltages/uv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1791,7 +1791,7 @@
     {
       "name": "UV Chip",
       "displayName": "UV Chip",
-      "icon": "assets/item/voltages/voltage_uv_chip.png",
+      "icon": "assets/item/voltages/uv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1800,7 +1800,7 @@
     {
       "name": "UV Connector",
       "displayName": "UV Connector",
-      "icon": "assets/item/voltages/voltage_uv_connector.png",
+      "icon": "assets/item/voltages/uv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1809,7 +1809,7 @@
     {
       "name": "UV Contactor",
       "displayName": "UV Contactor",
-      "icon": "assets/item/voltages/voltage_uv_contactor.png",
+      "icon": "assets/item/voltages/uv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1818,7 +1818,7 @@
     {
       "name": "UV Conveyor Module",
       "displayName": "UV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_uv_conveyor_module.png",
+      "icon": "assets/item/voltages/uv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1827,7 +1827,7 @@
     {
       "name": "UV Electric Motor",
       "displayName": "UV Electric Motor",
-      "icon": "assets/item/voltages/voltage_uv_electric_motor.png",
+      "icon": "assets/item/voltages/uv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1836,7 +1836,7 @@
     {
       "name": "UV Electric Piston",
       "displayName": "UV Electric Piston",
-      "icon": "assets/item/voltages/voltage_uv_electric_piston.png",
+      "icon": "assets/item/voltages/uv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1845,7 +1845,7 @@
     {
       "name": "UV Electric Pump",
       "displayName": "UV Electric Pump",
-      "icon": "assets/item/voltages/voltage_uv_electric_pump.png",
+      "icon": "assets/item/voltages/uv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1854,7 +1854,7 @@
     {
       "name": "UV Emitter",
       "displayName": "UV Emitter",
-      "icon": "assets/item/voltages/voltage_uv_emitter.png",
+      "icon": "assets/item/voltages/uv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1863,7 +1863,7 @@
     {
       "name": "UV Field Generator",
       "displayName": "UV Field Generator",
-      "icon": "assets/item/voltages/voltage_uv_field_generator.png",
+      "icon": "assets/item/voltages/uv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1872,7 +1872,7 @@
     {
       "name": "UV Fluid Regulator",
       "displayName": "UV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_uv_fluid_regulator.png",
+      "icon": "assets/item/voltages/uv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1881,7 +1881,7 @@
     {
       "name": "UV Fuse",
       "displayName": "UV Fuse",
-      "icon": "assets/item/voltages/voltage_uv_fuse.png",
+      "icon": "assets/item/voltages/uv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1890,7 +1890,7 @@
     {
       "name": "UV Robot Arm",
       "displayName": "UV Robot Arm",
-      "icon": "assets/item/voltages/voltage_uv_robot_arm.png",
+      "icon": "assets/item/voltages/uv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1899,7 +1899,7 @@
     {
       "name": "UV Sensor",
       "displayName": "UV Sensor",
-      "icon": "assets/item/voltages/voltage_uv_sensor.png",
+      "icon": "assets/item/voltages/uv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1908,7 +1908,7 @@
     {
       "name": "UV Voltage Coil",
       "displayName": "UV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_uv_voltage_coil.png",
+      "icon": "assets/item/voltages/uv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1917,7 +1917,7 @@
     {
       "name": "UHV Breaker",
       "displayName": "UHV Breaker",
-      "icon": "assets/item/voltages/voltage_uhv_breaker.png",
+      "icon": "assets/item/voltages/uhv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1926,7 +1926,7 @@
     {
       "name": "UHV Chip",
       "displayName": "UHV Chip",
-      "icon": "assets/item/voltages/voltage_uhv_chip.png",
+      "icon": "assets/item/voltages/uhv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1935,7 +1935,7 @@
     {
       "name": "UHV Connector",
       "displayName": "UHV Connector",
-      "icon": "assets/item/voltages/voltage_uhv_connector.png",
+      "icon": "assets/item/voltages/uhv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1944,7 +1944,7 @@
     {
       "name": "UHV Contactor",
       "displayName": "UHV Contactor",
-      "icon": "assets/item/voltages/voltage_uhv_contactor.png",
+      "icon": "assets/item/voltages/uhv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1953,7 +1953,7 @@
     {
       "name": "UHV Conveyor Module",
       "displayName": "UHV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_uhv_conveyor_module.png",
+      "icon": "assets/item/voltages/uhv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1962,7 +1962,7 @@
     {
       "name": "UHV Electric Motor",
       "displayName": "UHV Electric Motor",
-      "icon": "assets/item/voltages/voltage_uhv_electric_motor.png",
+      "icon": "assets/item/voltages/uhv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1971,7 +1971,7 @@
     {
       "name": "UHV Electric Piston",
       "displayName": "UHV Electric Piston",
-      "icon": "assets/item/voltages/voltage_uhv_electric_piston.png",
+      "icon": "assets/item/voltages/uhv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1980,7 +1980,7 @@
     {
       "name": "UHV Electric Pump",
       "displayName": "UHV Electric Pump",
-      "icon": "assets/item/voltages/voltage_uhv_electric_pump.png",
+      "icon": "assets/item/voltages/uhv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1989,7 +1989,7 @@
     {
       "name": "UHV Emitter",
       "displayName": "UHV Emitter",
-      "icon": "assets/item/voltages/voltage_uhv_emitter.png",
+      "icon": "assets/item/voltages/uhv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1998,7 +1998,7 @@
     {
       "name": "UHV Field Generator",
       "displayName": "UHV Field Generator",
-      "icon": "assets/item/voltages/voltage_uhv_field_generator.png",
+      "icon": "assets/item/voltages/uhv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2007,7 +2007,7 @@
     {
       "name": "UHV Fluid Regulator",
       "displayName": "UHV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_uhv_fluid_regulator.png",
+      "icon": "assets/item/voltages/uhv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2016,7 +2016,7 @@
     {
       "name": "UHV Fuse",
       "displayName": "UHV Fuse",
-      "icon": "assets/item/voltages/voltage_uhv_fuse.png",
+      "icon": "assets/item/voltages/uhv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2025,7 +2025,7 @@
     {
       "name": "UHV Robot Arm",
       "displayName": "UHV Robot Arm",
-      "icon": "assets/item/voltages/voltage_uhv_robot_arm.png",
+      "icon": "assets/item/voltages/uhv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2034,7 +2034,7 @@
     {
       "name": "UHV Sensor",
       "displayName": "UHV Sensor",
-      "icon": "assets/item/voltages/voltage_uhv_sensor.png",
+      "icon": "assets/item/voltages/uhv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2043,7 +2043,7 @@
     {
       "name": "UHV Voltage Coil",
       "displayName": "UHV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_uhv_voltage_coil.png",
+      "icon": "assets/item/voltages/uhv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2052,7 +2052,7 @@
     {
       "name": "UEV Breaker",
       "displayName": "UEV Breaker",
-      "icon": "assets/item/voltages/voltage_uev_breaker.png",
+      "icon": "assets/item/voltages/uev_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2061,7 +2061,7 @@
     {
       "name": "UEV Chip",
       "displayName": "UEV Chip",
-      "icon": "assets/item/voltages/voltage_uev_chip.png",
+      "icon": "assets/item/voltages/uev_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2070,7 +2070,7 @@
     {
       "name": "UEV Connector",
       "displayName": "UEV Connector",
-      "icon": "assets/item/voltages/voltage_uev_connector.png",
+      "icon": "assets/item/voltages/uev_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2079,7 +2079,7 @@
     {
       "name": "UEV Contactor",
       "displayName": "UEV Contactor",
-      "icon": "assets/item/voltages/voltage_uev_contactor.png",
+      "icon": "assets/item/voltages/uev_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2088,7 +2088,7 @@
     {
       "name": "UEV Conveyor Module",
       "displayName": "UEV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_uev_conveyor_module.png",
+      "icon": "assets/item/voltages/uev_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2097,7 +2097,7 @@
     {
       "name": "UEV Electric Motor",
       "displayName": "UEV Electric Motor",
-      "icon": "assets/item/voltages/voltage_uev_electric_motor.png",
+      "icon": "assets/item/voltages/uev_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2106,7 +2106,7 @@
     {
       "name": "UEV Electric Piston",
       "displayName": "UEV Electric Piston",
-      "icon": "assets/item/voltages/voltage_uev_electric_piston.png",
+      "icon": "assets/item/voltages/uev_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2115,7 +2115,7 @@
     {
       "name": "UEV Electric Pump",
       "displayName": "UEV Electric Pump",
-      "icon": "assets/item/voltages/voltage_uev_electric_pump.png",
+      "icon": "assets/item/voltages/uev_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2124,7 +2124,7 @@
     {
       "name": "UEV Emitter",
       "displayName": "UEV Emitter",
-      "icon": "assets/item/voltages/voltage_uev_emitter.png",
+      "icon": "assets/item/voltages/uev_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2133,7 +2133,7 @@
     {
       "name": "UEV Field Generator",
       "displayName": "UEV Field Generator",
-      "icon": "assets/item/voltages/voltage_uev_field_generator.png",
+      "icon": "assets/item/voltages/uev_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2142,7 +2142,7 @@
     {
       "name": "UEV Fluid Regulator",
       "displayName": "UEV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_uev_fluid_regulator.png",
+      "icon": "assets/item/voltages/uev_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2151,7 +2151,7 @@
     {
       "name": "UEV Fuse",
       "displayName": "UEV Fuse",
-      "icon": "assets/item/voltages/voltage_uev_fuse.png",
+      "icon": "assets/item/voltages/uev_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2160,7 +2160,7 @@
     {
       "name": "UEV Robot Arm",
       "displayName": "UEV Robot Arm",
-      "icon": "assets/item/voltages/voltage_uev_robot_arm.png",
+      "icon": "assets/item/voltages/uev_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2169,7 +2169,7 @@
     {
       "name": "UEV Sensor",
       "displayName": "UEV Sensor",
-      "icon": "assets/item/voltages/voltage_uev_sensor.png",
+      "icon": "assets/item/voltages/uev_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2178,7 +2178,7 @@
     {
       "name": "UEV Voltage Coil",
       "displayName": "UEV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_uev_voltage_coil.png",
+      "icon": "assets/item/voltages/uev_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2187,7 +2187,7 @@
     {
       "name": "UIV Breaker",
       "displayName": "UIV Breaker",
-      "icon": "assets/item/voltages/voltage_uiv_breaker.png",
+      "icon": "assets/item/voltages/uiv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2196,7 +2196,7 @@
     {
       "name": "UIV Chip",
       "displayName": "UIV Chip",
-      "icon": "assets/item/voltages/voltage_uiv_chip.png",
+      "icon": "assets/item/voltages/uiv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2205,7 +2205,7 @@
     {
       "name": "UIV Connector",
       "displayName": "UIV Connector",
-      "icon": "assets/item/voltages/voltage_uiv_connector.png",
+      "icon": "assets/item/voltages/uiv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2214,7 +2214,7 @@
     {
       "name": "UIV Contactor",
       "displayName": "UIV Contactor",
-      "icon": "assets/item/voltages/voltage_uiv_contactor.png",
+      "icon": "assets/item/voltages/uiv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2223,7 +2223,7 @@
     {
       "name": "UIV Conveyor Module",
       "displayName": "UIV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_uiv_conveyor_module.png",
+      "icon": "assets/item/voltages/uiv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2232,7 +2232,7 @@
     {
       "name": "UIV Electric Motor",
       "displayName": "UIV Electric Motor",
-      "icon": "assets/item/voltages/voltage_uiv_electric_motor.png",
+      "icon": "assets/item/voltages/uiv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2241,7 +2241,7 @@
     {
       "name": "UIV Electric Piston",
       "displayName": "UIV Electric Piston",
-      "icon": "assets/item/voltages/voltage_uiv_electric_piston.png",
+      "icon": "assets/item/voltages/uiv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2250,7 +2250,7 @@
     {
       "name": "UIV Electric Pump",
       "displayName": "UIV Electric Pump",
-      "icon": "assets/item/voltages/voltage_uiv_electric_pump.png",
+      "icon": "assets/item/voltages/uiv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2259,7 +2259,7 @@
     {
       "name": "UIV Emitter",
       "displayName": "UIV Emitter",
-      "icon": "assets/item/voltages/voltage_uiv_emitter.png",
+      "icon": "assets/item/voltages/uiv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2268,7 +2268,7 @@
     {
       "name": "UIV Field Generator",
       "displayName": "UIV Field Generator",
-      "icon": "assets/item/voltages/voltage_uiv_field_generator.png",
+      "icon": "assets/item/voltages/uiv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2277,7 +2277,7 @@
     {
       "name": "UIV Fluid Regulator",
       "displayName": "UIV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_uiv_fluid_regulator.png",
+      "icon": "assets/item/voltages/uiv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2286,7 +2286,7 @@
     {
       "name": "UIV Fuse",
       "displayName": "UIV Fuse",
-      "icon": "assets/item/voltages/voltage_uiv_fuse.png",
+      "icon": "assets/item/voltages/uiv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2295,7 +2295,7 @@
     {
       "name": "UIV Robot Arm",
       "displayName": "UIV Robot Arm",
-      "icon": "assets/item/voltages/voltage_uiv_robot_arm.png",
+      "icon": "assets/item/voltages/uiv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2304,7 +2304,7 @@
     {
       "name": "UIV Sensor",
       "displayName": "UIV Sensor",
-      "icon": "assets/item/voltages/voltage_uiv_sensor.png",
+      "icon": "assets/item/voltages/uiv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2313,7 +2313,7 @@
     {
       "name": "UIV Voltage Coil",
       "displayName": "UIV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_uiv_voltage_coil.png",
+      "icon": "assets/item/voltages/uiv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2322,7 +2322,7 @@
     {
       "name": "UMV Breaker",
       "displayName": "UMV Breaker",
-      "icon": "assets/item/voltages/voltage_umv_breaker.png",
+      "icon": "assets/item/voltages/umv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2331,7 +2331,7 @@
     {
       "name": "UMV Chip",
       "displayName": "UMV Chip",
-      "icon": "assets/item/voltages/voltage_umv_chip.png",
+      "icon": "assets/item/voltages/umv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2340,7 +2340,7 @@
     {
       "name": "UMV Connector",
       "displayName": "UMV Connector",
-      "icon": "assets/item/voltages/voltage_umv_connector.png",
+      "icon": "assets/item/voltages/umv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2349,7 +2349,7 @@
     {
       "name": "UMV Contactor",
       "displayName": "UMV Contactor",
-      "icon": "assets/item/voltages/voltage_umv_contactor.png",
+      "icon": "assets/item/voltages/umv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2358,7 +2358,7 @@
     {
       "name": "UMV Conveyor Module",
       "displayName": "UMV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_umv_conveyor_module.png",
+      "icon": "assets/item/voltages/umv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2367,7 +2367,7 @@
     {
       "name": "UMV Electric Motor",
       "displayName": "UMV Electric Motor",
-      "icon": "assets/item/voltages/voltage_umv_electric_motor.png",
+      "icon": "assets/item/voltages/umv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2376,7 +2376,7 @@
     {
       "name": "UMV Electric Piston",
       "displayName": "UMV Electric Piston",
-      "icon": "assets/item/voltages/voltage_umv_electric_piston.png",
+      "icon": "assets/item/voltages/umv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2385,7 +2385,7 @@
     {
       "name": "UMV Electric Pump",
       "displayName": "UMV Electric Pump",
-      "icon": "assets/item/voltages/voltage_umv_electric_pump.png",
+      "icon": "assets/item/voltages/umv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2394,7 +2394,7 @@
     {
       "name": "UMV Emitter",
       "displayName": "UMV Emitter",
-      "icon": "assets/item/voltages/voltage_umv_emitter.png",
+      "icon": "assets/item/voltages/umv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2403,7 +2403,7 @@
     {
       "name": "UMV Field Generator",
       "displayName": "UMV Field Generator",
-      "icon": "assets/item/voltages/voltage_umv_field_generator.png",
+      "icon": "assets/item/voltages/umv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2412,7 +2412,7 @@
     {
       "name": "UMV Fluid Regulator",
       "displayName": "UMV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_umv_fluid_regulator.png",
+      "icon": "assets/item/voltages/umv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2421,7 +2421,7 @@
     {
       "name": "UMV Fuse",
       "displayName": "UMV Fuse",
-      "icon": "assets/item/voltages/voltage_umv_fuse.png",
+      "icon": "assets/item/voltages/umv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2430,7 +2430,7 @@
     {
       "name": "UMV Robot Arm",
       "displayName": "UMV Robot Arm",
-      "icon": "assets/item/voltages/voltage_umv_robot_arm.png",
+      "icon": "assets/item/voltages/umv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2439,7 +2439,7 @@
     {
       "name": "UMV Sensor",
       "displayName": "UMV Sensor",
-      "icon": "assets/item/voltages/voltage_umv_sensor.png",
+      "icon": "assets/item/voltages/umv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2448,7 +2448,7 @@
     {
       "name": "UMV Voltage Coil",
       "displayName": "UMV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_umv_voltage_coil.png",
+      "icon": "assets/item/voltages/umv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2457,7 +2457,7 @@
     {
       "name": "UXV Breaker",
       "displayName": "UXV Breaker",
-      "icon": "assets/item/voltages/voltage_uxv_breaker.png",
+      "icon": "assets/item/voltages/uxv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2466,7 +2466,7 @@
     {
       "name": "UXV Chip",
       "displayName": "UXV Chip",
-      "icon": "assets/item/voltages/voltage_uxv_chip.png",
+      "icon": "assets/item/voltages/uxv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2475,7 +2475,7 @@
     {
       "name": "UXV Connector",
       "displayName": "UXV Connector",
-      "icon": "assets/item/voltages/voltage_uxv_connector.png",
+      "icon": "assets/item/voltages/uxv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2484,7 +2484,7 @@
     {
       "name": "UXV Contactor",
       "displayName": "UXV Contactor",
-      "icon": "assets/item/voltages/voltage_uxv_contactor.png",
+      "icon": "assets/item/voltages/uxv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2493,7 +2493,7 @@
     {
       "name": "UXV Conveyor Module",
       "displayName": "UXV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_uxv_conveyor_module.png",
+      "icon": "assets/item/voltages/uxv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2502,7 +2502,7 @@
     {
       "name": "UXV Electric Motor",
       "displayName": "UXV Electric Motor",
-      "icon": "assets/item/voltages/voltage_uxv_electric_motor.png",
+      "icon": "assets/item/voltages/uxv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2511,7 +2511,7 @@
     {
       "name": "UXV Electric Piston",
       "displayName": "UXV Electric Piston",
-      "icon": "assets/item/voltages/voltage_uxv_electric_piston.png",
+      "icon": "assets/item/voltages/uxv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2520,7 +2520,7 @@
     {
       "name": "UXV Electric Pump",
       "displayName": "UXV Electric Pump",
-      "icon": "assets/item/voltages/voltage_uxv_electric_pump.png",
+      "icon": "assets/item/voltages/uxv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2529,7 +2529,7 @@
     {
       "name": "UXV Emitter",
       "displayName": "UXV Emitter",
-      "icon": "assets/item/voltages/voltage_uxv_emitter.png",
+      "icon": "assets/item/voltages/uxv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2538,7 +2538,7 @@
     {
       "name": "UXV Field Generator",
       "displayName": "UXV Field Generator",
-      "icon": "assets/item/voltages/voltage_uxv_field_generator.png",
+      "icon": "assets/item/voltages/uxv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2547,7 +2547,7 @@
     {
       "name": "UXV Fluid Regulator",
       "displayName": "UXV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_uxv_fluid_regulator.png",
+      "icon": "assets/item/voltages/uxv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2556,7 +2556,7 @@
     {
       "name": "UXV Fuse",
       "displayName": "UXV Fuse",
-      "icon": "assets/item/voltages/voltage_uxv_fuse.png",
+      "icon": "assets/item/voltages/uxv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2565,7 +2565,7 @@
     {
       "name": "UXV Robot Arm",
       "displayName": "UXV Robot Arm",
-      "icon": "assets/item/voltages/voltage_uxv_robot_arm.png",
+      "icon": "assets/item/voltages/uxv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2574,7 +2574,7 @@
     {
       "name": "UXV Sensor",
       "displayName": "UXV Sensor",
-      "icon": "assets/item/voltages/voltage_uxv_sensor.png",
+      "icon": "assets/item/voltages/uxv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2583,7 +2583,7 @@
     {
       "name": "UXV Voltage Coil",
       "displayName": "UXV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_uxv_voltage_coil.png",
+      "icon": "assets/item/voltages/uxv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2592,7 +2592,7 @@
     {
       "name": "OpV Breaker",
       "displayName": "OpV Breaker",
-      "icon": "assets/item/voltages/voltage_opv_breaker.png",
+      "icon": "assets/item/voltages/opv_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2601,7 +2601,7 @@
     {
       "name": "OpV Chip",
       "displayName": "OpV Chip",
-      "icon": "assets/item/voltages/voltage_opv_chip.png",
+      "icon": "assets/item/voltages/opv_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2610,7 +2610,7 @@
     {
       "name": "OpV Connector",
       "displayName": "OpV Connector",
-      "icon": "assets/item/voltages/voltage_opv_connector.png",
+      "icon": "assets/item/voltages/opv_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2619,7 +2619,7 @@
     {
       "name": "OpV Contactor",
       "displayName": "OpV Contactor",
-      "icon": "assets/item/voltages/voltage_opv_contactor.png",
+      "icon": "assets/item/voltages/opv_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2628,7 +2628,7 @@
     {
       "name": "OpV Conveyor Module",
       "displayName": "OpV Conveyor Module",
-      "icon": "assets/item/voltages/voltage_opv_conveyor_module.png",
+      "icon": "assets/item/voltages/opv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2637,7 +2637,7 @@
     {
       "name": "OpV Electric Motor",
       "displayName": "OpV Electric Motor",
-      "icon": "assets/item/voltages/voltage_opv_electric_motor.png",
+      "icon": "assets/item/voltages/opv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2646,7 +2646,7 @@
     {
       "name": "OpV Electric Piston",
       "displayName": "OpV Electric Piston",
-      "icon": "assets/item/voltages/voltage_opv_electric_piston.png",
+      "icon": "assets/item/voltages/opv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2655,7 +2655,7 @@
     {
       "name": "OpV Electric Pump",
       "displayName": "OpV Electric Pump",
-      "icon": "assets/item/voltages/voltage_opv_electric_pump.png",
+      "icon": "assets/item/voltages/opv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2664,7 +2664,7 @@
     {
       "name": "OpV Emitter",
       "displayName": "OpV Emitter",
-      "icon": "assets/item/voltages/voltage_opv_emitter.png",
+      "icon": "assets/item/voltages/opv_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2673,7 +2673,7 @@
     {
       "name": "OpV Field Generator",
       "displayName": "OpV Field Generator",
-      "icon": "assets/item/voltages/voltage_opv_field_generator.png",
+      "icon": "assets/item/voltages/opv_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2682,7 +2682,7 @@
     {
       "name": "OpV Fluid Regulator",
       "displayName": "OpV Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_opv_fluid_regulator.png",
+      "icon": "assets/item/voltages/opv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2691,7 +2691,7 @@
     {
       "name": "OpV Fuse",
       "displayName": "OpV Fuse",
-      "icon": "assets/item/voltages/voltage_opv_fuse.png",
+      "icon": "assets/item/voltages/opv_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2700,7 +2700,7 @@
     {
       "name": "OpV Robot Arm",
       "displayName": "OpV Robot Arm",
-      "icon": "assets/item/voltages/voltage_opv_robot_arm.png",
+      "icon": "assets/item/voltages/opv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2709,7 +2709,7 @@
     {
       "name": "OpV Sensor",
       "displayName": "OpV Sensor",
-      "icon": "assets/item/voltages/voltage_opv_sensor.png",
+      "icon": "assets/item/voltages/opv_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2718,7 +2718,7 @@
     {
       "name": "OpV Voltage Coil",
       "displayName": "OpV Voltage Coil",
-      "icon": "assets/item/voltages/voltage_opv_voltage_coil.png",
+      "icon": "assets/item/voltages/opv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2727,7 +2727,7 @@
     {
       "name": "MAX Breaker",
       "displayName": "MAX Breaker",
-      "icon": "assets/item/voltages/voltage_max_breaker.png",
+      "icon": "assets/item/voltages/max_breaker.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2736,7 +2736,7 @@
     {
       "name": "MAX Chip",
       "displayName": "MAX Chip",
-      "icon": "assets/item/voltages/voltage_max_chip.png",
+      "icon": "assets/item/voltages/max_chip.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2745,7 +2745,7 @@
     {
       "name": "MAX Connector",
       "displayName": "MAX Connector",
-      "icon": "assets/item/voltages/voltage_max_connector.png",
+      "icon": "assets/item/voltages/max_connector.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2754,7 +2754,7 @@
     {
       "name": "MAX Contactor",
       "displayName": "MAX Contactor",
-      "icon": "assets/item/voltages/voltage_max_contactor.png",
+      "icon": "assets/item/voltages/max_contactor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2763,7 +2763,7 @@
     {
       "name": "MAX Conveyor Module",
       "displayName": "MAX Conveyor Module",
-      "icon": "assets/item/voltages/voltage_max_conveyor_module.png",
+      "icon": "assets/item/voltages/max_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2772,7 +2772,7 @@
     {
       "name": "MAX Electric Motor",
       "displayName": "MAX Electric Motor",
-      "icon": "assets/item/voltages/voltage_max_electric_motor.png",
+      "icon": "assets/item/voltages/max_electric_motor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2781,7 +2781,7 @@
     {
       "name": "MAX Electric Piston",
       "displayName": "MAX Electric Piston",
-      "icon": "assets/item/voltages/voltage_max_electric_piston.png",
+      "icon": "assets/item/voltages/max_electric_piston.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2790,7 +2790,7 @@
     {
       "name": "MAX Electric Pump",
       "displayName": "MAX Electric Pump",
-      "icon": "assets/item/voltages/voltage_max_electric_pump.png",
+      "icon": "assets/item/voltages/max_electric_pump.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2799,7 +2799,7 @@
     {
       "name": "MAX Emitter",
       "displayName": "MAX Emitter",
-      "icon": "assets/item/voltages/voltage_max_emitter.png",
+      "icon": "assets/item/voltages/max_emitter.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2808,7 +2808,7 @@
     {
       "name": "MAX Field Generator",
       "displayName": "MAX Field Generator",
-      "icon": "assets/item/voltages/voltage_max_field_generator.png",
+      "icon": "assets/item/voltages/max_field_generator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2817,7 +2817,7 @@
     {
       "name": "MAX Fluid Regulator",
       "displayName": "MAX Fluid Regulator",
-      "icon": "assets/item/voltages/voltage_max_fluid_regulator.png",
+      "icon": "assets/item/voltages/max_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2826,7 +2826,7 @@
     {
       "name": "MAX Fuse",
       "displayName": "MAX Fuse",
-      "icon": "assets/item/voltages/voltage_max_fuse.png",
+      "icon": "assets/item/voltages/max_fuse.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2835,7 +2835,7 @@
     {
       "name": "MAX Robot Arm",
       "displayName": "MAX Robot Arm",
-      "icon": "assets/item/voltages/voltage_max_robot_arm.png",
+      "icon": "assets/item/voltages/max_robot_arm.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2844,7 +2844,7 @@
     {
       "name": "MAX Sensor",
       "displayName": "MAX Sensor",
-      "icon": "assets/item/voltages/voltage_max_sensor.png",
+      "icon": "assets/item/voltages/max_sensor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2853,7 +2853,7 @@
     {
       "name": "MAX Voltage Coil",
       "displayName": "MAX Voltage Coil",
-      "icon": "assets/item/voltages/voltage_max_voltage_coil.png",
+      "icon": "assets/item/voltages/max_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",

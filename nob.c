@@ -226,7 +226,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/block/ores", .name = "block_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_block"},
       {.dir = "assets/block/casings", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
       {.dir = "assets/item/sciences", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
-      {.dir = "assets/item/voltages", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "voltage_{color}_{form}", .lower_names = true},
+      {.dir = "assets/item/voltages", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force)) return false;
