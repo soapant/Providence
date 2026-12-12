@@ -11,3 +11,4 @@ world.save.tmp
 /docs
 core/.gen_*_cache.json
 game_dump.json
+*.txt
