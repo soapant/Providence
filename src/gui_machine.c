@@ -393,8 +393,30 @@ int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
   if (screen == NULL || l == NULL || m == NULL || !Machine_HasProvidenceSlot(m) ||
       m->slotCount <= 0)
     return -1;
-  Rectangle r = {(float)(l->contentX + 12), (float)l->contentY,
-                 (float)l->slotSize, (float)l->slotSize};
+  int step = l->slotSize + l->pad;
+  int centerY = (l->contentY + l->mainY) / 2;
+  int cx = screen->panelX + screen->panelW / 2;
+  int arrowLeft = cx - 46;
+  int leftCols = (arrowLeft - 12 - l->slotSize - (l->contentX + 12)) / step + 1;
+  if (leftCols < 1)
+    leftCols = 1;
+  int leftItems = 0, leftFluids = 0;
+  for (int i = 0; i < m->slotCount - 1; i++) {
+    if (m->slots[i].role != MACHINE_SLOT_OUTPUT)
+      leftItems++;
+  }
+  for (int t = 0; t < m->fluidTankCount; t++) {
+    if (m->fluidTanks[t].input)
+      leftFluids++;
+  }
+  int leftRows = (leftItems > 0 ? (leftItems + leftCols - 1) / leftCols : 0) +
+                 (leftFluids > 0 ? (leftFluids + leftCols - 1) / leftCols : 0);
+  if (leftRows < 1)
+    leftRows = 1;
+  int x = arrowLeft - 12 - l->slotSize - (leftCols + 1) * step;
+  int yTop = centerY - (leftRows * step - l->pad) / 2;
+  int y = yTop + (leftRows - 1) * step;
+  Rectangle r = {(float)x, (float)y, (float)l->slotSize, (float)l->slotSize};
   return Gui_AddMachineSlot(screen, r, m, m->slotCount - 1, previewSlots,
                             bound);
 }
