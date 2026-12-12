@@ -1,0 +1,443 @@
+#include "game.h"
+#include "machines.h"
+#include "recipes.h"
+#include "items.h"
+#include "fluids.h"
+#include "energy_tier.h"
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+  FILE *out;
+  int errors;
+  int warnings;
+} CheckCtx;
+
+static void Err(CheckCtx *c, const char *cat, const char *fmt, ...) {
+  va_list ap;
+  va_start(ap, fmt);
+  fprintf(c->out, "[check] ERROR %s: ", cat);
+  vfprintf(c->out, fmt, ap);
+  fputc('\n', c->out);
+  va_end(ap);
+  c->errors++;
+}
+
+static void Warn(CheckCtx *c, const char *cat, const char *fmt, ...) {
+  va_list ap;
+  va_start(ap, fmt);
+  fprintf(c->out, "[check] WARN %s: ", cat);
+  vfprintf(c->out, fmt, ap);
+  fputc('\n', c->out);
+  va_end(ap);
+  c->warnings++;
+}
+
+static const char *TierName(uint8_t tier) {
+  return tier < VOLT_COUNT ? VoltageTier_Name((VoltageTier)tier) : "?";
+}
+
+static const char *ItemName(ItemId id) {
+  const Item *it = Item_Get(id);
+  return it != NULL ? it->name : "?";
+}
+
+static const char *FluidName(FluidId id) {
+  const Fluid *fl = Fluid_Get(id);
+  return fl != NULL ? fl->name : "?";
+}
+
+static void IngredientText(const Ingredient *ing, char *buf, size_t cap) {
+  if (ing == NULL || ing->amount == 0) {
+    snprintf(buf, cap, "empty");
+    return;
+  }
+  switch (ing->kind) {
+  case INGREDIENT_ITEM:
+    snprintf(buf, cap, "%s x%llu", ItemName(ing->item),
+             (unsigned long long)ing->amount);
+    break;
+  case INGREDIENT_FLUID:
+    snprintf(buf, cap, "%s %llu mB", FluidName(ing->fluid),
+             (unsigned long long)ing->amount);
+    break;
+  case INGREDIENT_TAG:
+    snprintf(buf, cap, "tag:%s x%llu",
+             ing->tagCount > 0 ? ing->tags[0] : "?",
+             (unsigned long long)ing->amount);
+    break;
+  default:
+    snprintf(buf, cap, "?");
+    break;
+  }
+}
+
+static bool IngredientEq(const Ingredient *a, const Ingredient *b) {
+  if (a->amount != b->amount || a->kind != b->kind)
+    return false;
+  switch (a->kind) {
+  case INGREDIENT_ITEM:
+    return a->item == b->item;
+  case INGREDIENT_FLUID:
+    return a->fluid == b->fluid;
+  case INGREDIENT_TAG:
+    if (a->tagCount != b->tagCount)
+      return false;
+    for (int i = 0; i < a->tagCount; i++)
+      if (strcmp(a->tags[i], b->tags[i]) != 0)
+        return false;
+    return true;
+  default:
+    return true;
+  }
+}
+
+static bool RecipeInputsEq(const Recipe *a, const Recipe *b) {
+  if (a->inputCount != b->inputCount)
+    return false;
+  for (int i = 0; i < a->inputCount; i++)
+    if (!IngredientEq(&a->inputs[i], &b->inputs[i]))
+      return false;
+  return true;
+}
+
+static bool RecipeOutputsEq(const Recipe *a, const Recipe *b) {
+  if (a->outputCount != b->outputCount)
+    return false;
+  for (int i = 0; i < a->outputCount; i++) {
+    if (!IngredientEq(&a->outputs[i], &b->outputs[i]))
+      return false;
+    if (a->outputChance[i] != b->outputChance[i])
+      return false;
+  }
+  return true;
+}
+
+static int EffectiveGate(const Recipe *r, const MachineDef *m) {
+  int gate = r->voltageFloor;
+  if (m != NULL && (int)m->voltageTier > gate)
+    gate = m->voltageTier;
+  return gate;
+}
+
+static void CheckMachineExists(CheckCtx *c) {
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    if (Machine_Find(r->machine) == NULL)
+      Err(c, "recipe-machine", "recipe #%d uses unknown machine '%s'", i,
+          r->machine);
+  }
+}
+
+static void CheckMachinesHaveRecipes(CheckCtx *c) {
+  int count = Recipes_Count();
+  int mcount = Machine_Count();
+  for (int mi = 0; mi < mcount; mi++) {
+    const MachineDef *m = Machine_Get(mi);
+    if (m->recipeId == NULL || m->recipeId[0] == 0)
+      continue;
+    bool found = false;
+    for (int i = 0; i < count && !found; i++) {
+      const Recipe *r = Recipes_Get(i);
+      const MachineDef *rm = Machine_Find(r->machine);
+      if (rm != NULL && rm->recipeId != NULL && rm->recipeId[0] != 0 &&
+          strcmp(rm->recipeId, m->recipeId) == 0)
+        found = true;
+    }
+    if (!found) {
+      bool already = false;
+      for (int prev = 0; prev < mi && !already; prev++) {
+        const MachineDef *pm = Machine_Get(prev);
+        if (pm->recipeId != NULL && pm->recipeId[0] != 0 &&
+            strcmp(pm->recipeId, m->recipeId) == 0)
+          already = true;
+      }
+      if (!already)
+        Warn(c, "machine-no-recipes",
+             "machine '%s' (recipeId '%s') has no recipes", m->id, m->recipeId);
+    }
+  }
+}
+
+static void CheckRecipeShape(CheckCtx *c) {
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    int nonEmptyIn = 0;
+    for (int k = 0; k < r->inputCount; k++) {
+      if (r->inputs[k].amount == 0) {
+        if (!r->shaped)
+          Err(c, "recipe-empty-slot",
+              "recipe #%d (%s) has an empty input slot but is not shaped", i,
+              r->machine);
+      } else {
+        nonEmptyIn++;
+      }
+    }
+    if (nonEmptyIn == 0)
+      Err(c, "recipe-empty", "recipe #%d (%s) has no inputs", i, r->machine);
+    int nonEmptyOut = 0;
+    for (int k = 0; k < r->outputCount; k++)
+      if (r->outputs[k].amount > 0)
+        nonEmptyOut++;
+    if (nonEmptyOut == 0)
+      Err(c, "recipe-empty", "recipe #%d (%s) has no outputs", i, r->machine);
+    if (r->shaped && r->inputCount != 9)
+      Err(c, "recipe-shaped",
+          "shaped recipe #%d (%s) has %d input slots (expected 9)", i,
+          r->machine, r->inputCount);
+  }
+}
+
+static void CheckTags(CheckCtx *c) {
+  int count = Recipes_Count();
+  int icount = (int)Item_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    for (int k = 0; k < r->inputCount; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      if (ing->amount == 0 || ing->kind != INGREDIENT_TAG)
+        continue;
+      for (int t = 0; t < ing->tagCount; t++) {
+        bool found = false;
+        for (int id = 1; id < icount && !found; id++)
+          if (Item_HasTag((ItemId)id, ing->tags[t]))
+            found = true;
+        if (!found)
+          Err(c, "tag-unknown",
+              "recipe #%d (%s) uses tag '%s' but no item has it", i,
+              r->machine, ing->tags[t]);
+      }
+    }
+  }
+}
+
+static void CheckOrphans(CheckCtx *c) {
+  int icount = (int)Item_Count();
+  int fcount = (int)Fluid_Count();
+  unsigned char *iprod = calloc((size_t)icount, 1);
+  unsigned char *icons = calloc((size_t)icount, 1);
+  unsigned char *fprod = calloc((size_t)fcount, 1);
+  unsigned char *fcons = calloc((size_t)fcount, 1);
+  if (iprod == NULL || icons == NULL || fprod == NULL || fcons == NULL) {
+    free(iprod); free(icons); free(fprod); free(fcons);
+    return;
+  }
+
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    for (int k = 0; k < r->inputCount; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      if (ing->amount == 0)
+        continue;
+      if (ing->kind == INGREDIENT_ITEM && ing->item < icount)
+        icons[ing->item] = 1;
+      else if (ing->kind == INGREDIENT_FLUID && ing->fluid < fcount)
+        fcons[ing->fluid] = 1;
+      else if (ing->kind == INGREDIENT_TAG) {
+        for (int id = 1; id < icount; id++)
+          for (int t = 0; t < ing->tagCount; t++)
+            if (Item_HasTag((ItemId)id, ing->tags[t]))
+              icons[id] = 1;
+      }
+    }
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      if (ing->amount == 0 || r->outputChance[k] == 0)
+        continue;
+      if (ing->kind == INGREDIENT_ITEM && ing->item < icount)
+        iprod[ing->item] = 1;
+      else if (ing->kind == INGREDIENT_FLUID && ing->fluid < fcount)
+        fprod[ing->fluid] = 1;
+    }
+  }
+
+  for (int i = 1; i < icount; i++) {
+    bool prod = iprod[i] != 0, cons = icons[i] != 0;
+    if (!prod && cons)
+      Err(c, "item-no-producer", "item '%s' is used but never produced",
+          ItemName((ItemId)i));
+    else if (prod && !cons)
+      Warn(c, "item-no-consumer", "item '%s' is produced but never used",
+           ItemName((ItemId)i));
+    else if (!prod && !cons)
+      Warn(c, "item-orphan", "item '%s' has no producer or consumer",
+           ItemName((ItemId)i));
+  }
+  for (int i = 1; i < fcount; i++) {
+    bool prod = fprod[i] != 0, cons = fcons[i] != 0;
+    if (!prod && cons)
+      Err(c, "fluid-no-producer", "fluid '%s' is used but never produced",
+          FluidName((FluidId)i));
+    else if (prod && !cons)
+      Warn(c, "fluid-no-consumer", "fluid '%s' is produced but never used",
+           FluidName((FluidId)i));
+    else if (!prod && !cons)
+      Warn(c, "fluid-orphan", "fluid '%s' has no producer or consumer",
+           FluidName((FluidId)i));
+  }
+
+  free(iprod); free(icons); free(fprod); free(fcons);
+}
+
+static void CheckTiers(CheckCtx *c) {
+  int count = Recipes_Count();
+  int icount = (int)Item_Count();
+  int fcount = (int)Fluid_Count();
+  int *imin = malloc((size_t)icount * sizeof(int));
+  int *fmin = malloc((size_t)fcount * sizeof(int));
+  if (imin == NULL || fmin == NULL) {
+    free(imin);
+    free(fmin);
+    return;
+  }
+  for (int i = 0; i < icount; i++)
+    imin[i] = -1;
+  for (int i = 0; i < fcount; i++)
+    fmin[i] = -1;
+
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    const MachineDef *m = Machine_Find(r->machine);
+    int gate = EffectiveGate(r, m);
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      if (ing->amount == 0 || r->outputChance[k] == 0)
+        continue;
+      if (ing->kind == INGREDIENT_ITEM && ing->item < icount) {
+        if (imin[ing->item] < 0 || gate < imin[ing->item])
+          imin[ing->item] = gate;
+      } else if (ing->kind == INGREDIENT_FLUID && ing->fluid < fcount) {
+        if (fmin[ing->fluid] < 0 || gate < fmin[ing->fluid])
+          fmin[ing->fluid] = gate;
+      }
+    }
+  }
+
+  for (int i = 1; i < icount; i++) {
+    if (imin[i] < 0)
+      continue;
+    const Item *it = Item_Get((ItemId)i);
+    int declared = it != NULL ? it->scienceTier : 0;
+    if (imin[i] > declared)
+      Err(c, "item-tier",
+          "item '%s' declared tier %s but can only be made at %s+", it->name,
+          TierName((uint8_t)declared), TierName((uint8_t)imin[i]));
+  }
+  for (int i = 1; i < fcount; i++) {
+    if (fmin[i] < 0)
+      continue;
+    const Fluid *fl = Fluid_Get((FluidId)i);
+    int declared = fl != NULL ? fl->scienceTier : 0;
+    if (fmin[i] > declared)
+      Err(c, "fluid-tier",
+          "fluid '%s' declared tier %s but can only be made at %s+", fl->name,
+          TierName((uint8_t)declared), TierName((uint8_t)fmin[i]));
+  }
+
+  free(imin);
+  free(fmin);
+}
+
+static void CheckCapacity(CheckCtx *c) {
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    const MachineDef *m = Machine_Find(r->machine);
+    if (m == NULL)
+      continue;
+    int itemIn = 0, fluidIn = 0, itemOut = 0, fluidOut = 0;
+    for (int k = 0; k < r->inputCount; k++) {
+      if (r->inputs[k].amount == 0)
+        continue;
+      if (r->inputs[k].kind == INGREDIENT_FLUID)
+        fluidIn++;
+      else
+        itemIn++;
+    }
+    for (int k = 0; k < r->outputCount; k++) {
+      if (r->outputs[k].amount == 0 || r->outputChance[k] == 0)
+        continue;
+      if (r->outputs[k].kind == INGREDIENT_FLUID)
+        fluidOut++;
+      else
+        itemOut++;
+    }
+    int tankIn = 0, tankOut = 0;
+    for (int t = 0; t < m->fluidTankCount; t++) {
+      if (m->fluidTanks[t].input)
+        tankIn++;
+      if (m->fluidTanks[t].output)
+        tankOut++;
+    }
+    int itemInSlots = 0;
+    for (int sl = 0; sl < m->slotCount; sl++)
+      if (m->slots[sl].role == MACHINE_SLOT_INPUT ||
+          m->slots[sl].role == MACHINE_SLOT_NONCONSUMABLE)
+        itemInSlots++;
+    if (itemIn > itemInSlots)
+      Err(c, "machine-capacity",
+          "recipe #%d (%s) has %d item inputs but machine has %d input slots",
+          i, m->id, itemIn, itemInSlots);
+    if (itemOut > m->outputSlots)
+      Err(c, "machine-capacity",
+          "recipe #%d (%s) has %d item outputs but machine has %d output slots",
+          i, m->id, itemOut, m->outputSlots);
+    if (fluidIn > tankIn)
+      Err(c, "machine-capacity",
+          "recipe #%d (%s) has %d fluid inputs but machine has %d input tanks",
+          i, m->id, fluidIn, tankIn);
+    if (fluidOut > tankOut)
+      Err(c, "machine-capacity",
+          "recipe #%d (%s) has %d fluid outputs but machine has %d output tanks",
+          i, m->id, fluidOut, tankOut);
+    if (r->shaped && m->inputSlots < 9)
+      Err(c, "machine-capacity",
+          "shaped recipe #%d (%s) needs 9 input slots but machine has %d", i,
+          m->id, m->inputSlots);
+  }
+}
+
+static void CheckDuplicates(CheckCtx *c) {
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *a = Recipes_Get(i);
+    for (int j = i + 1; j < count; j++) {
+      const Recipe *b = Recipes_Get(j);
+      if (strcmp(a->machine, b->machine) != 0)
+        continue;
+      if (a->mode != b->mode)
+        continue;
+      if (a->shaped != b->shaped)
+        continue;
+      if (!RecipeInputsEq(a, b) || !RecipeOutputsEq(a, b))
+        continue;
+      char out[128];
+      IngredientText(a->outputCount > 0 ? &a->outputs[0] : NULL, out,
+                     sizeof(out));
+      Err(c, "duplicate-recipe",
+          "recipes #%d and #%d are identical (%s, mode %d, output %s)", i, j,
+          a->machine, (int)a->mode, out);
+    }
+  }
+}
+
+int Game_CheckData(FILE *out) {
+  if (out == NULL)
+    out = stdout;
+  CheckCtx c = {.out = out, .errors = 0, .warnings = 0};
+  CheckMachineExists(&c);
+  CheckRecipeShape(&c);
+  CheckTags(&c);
+  CheckCapacity(&c);
+  CheckDuplicates(&c);
+  CheckTiers(&c);
+  CheckOrphans(&c);
+  CheckMachinesHaveRecipes(&c);
+  fprintf(out, "[check] %d errors, %d warnings\n", c.errors, c.warnings);
+  return c.errors;
+}

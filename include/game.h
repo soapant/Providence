@@ -1,5 +1,6 @@
 #pragma once
 #include "deps/raylib.h"
+#include <stdio.h>
 #include "world.h"
 #include "player.h"
 #include "items.h"
@@ -63,6 +64,7 @@ typedef struct GameState {
 void Game_InitData(void);
 void Game_Init(GameState *game);
 bool Game_DumpData(const char *path);
+int Game_CheckData(FILE *out);
 void Game_Update(GameState *game);
 void Game_Draw2D(GameState *game);
 void Game_Draw3D(GameState *game);

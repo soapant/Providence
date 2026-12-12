@@ -261,6 +261,7 @@ static void print_usage(const char *prog) {
   nob_log(NOB_INFO, "Usage: %s [options]", prog);
   nob_log(NOB_INFO, "  -r, --run           Build and run");
   nob_log(NOB_INFO, "  -d, --dump [path]   Build and dump all registered game data to JSON");
+  nob_log(NOB_INFO, "  -c, --check         Build and validate all registered game data");
   nob_log(NOB_INFO, "  -t, --test          Build and run tests");
   nob_log(NOB_INFO, "  -g, --gen-textures  Generate textures");
   nob_log(NOB_INFO, "  -f, --force         Force regenerate (with -g: delete generated textures/json)");
@@ -271,6 +272,7 @@ int main(int argc, char **argv) {
   NOB_GO_REBUILD_URSELF(argc, argv);
   bool do_run = false;
   bool do_dump = false;
+  bool do_check = false;
   const char *dump_path = "build/game_dump.json";
   bool do_test = false;
   bool do_gen_textures = false;
@@ -284,6 +286,8 @@ int main(int argc, char **argv) {
       if (i + 1 < argc && argv[i + 1][0] != '-')
         dump_path = argv[++i];
     }
+    else if (strcmp("-c", arg) == 0 || strcmp("--check", arg) == 0)
+      do_check = true;
     else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0)
       do_test = true;
     else if (strcmp("-g", arg) == 0 || strcmp("--gen-textures", arg) == 0)
@@ -542,6 +546,16 @@ int main(int argc, char **argv) {
       return 1;
     }
     nob_log(NOB_INFO, "Dumped game data to %s", dump_path);
+  }
+
+  if (do_check) {
+    Nob_Cmd check_cmd = {0};
+    nob_cmd_append(&check_cmd, BIN_OUTPUT, "--check");
+    if (!nob_cmd_run(&check_cmd)) {
+      nob_log(NOB_ERROR, "Data check reported errors");
+      return 1;
+    }
+    nob_log(NOB_INFO, "Data check passed");
   }
 
   if (do_run) {
