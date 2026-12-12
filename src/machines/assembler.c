@@ -5,7 +5,6 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define ASSEMBLER_OUT_SLOT 6
 #define ASSEMBLER_RECIPE_ID "assembler"
 #define ASSEMBLER_TANK_CAPACITY 4000u
 
@@ -16,7 +15,10 @@ static MachineSlot assemblerSlots[] = {
       [3] = {.role = MACHINE_SLOT_INPUT},
       [4] = {.role = MACHINE_SLOT_INPUT},
       [5] = {.role = MACHINE_SLOT_INPUT},
-      [ASSEMBLER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+      [6] = {.role = MACHINE_SLOT_INPUT},
+      [7] = {.role = MACHINE_SLOT_INPUT},
+      [8] = {.role = MACHINE_SLOT_INPUT},
+      [9] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void AssemblerInit(void) {
@@ -26,8 +28,8 @@ static void AssemblerInit(void) {
       .recipeId = ASSEMBLER_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = assemblerSlots,
-      .slotCount = 7,
-      .inputSlots = 6,
+      .slotCount = 10,
+      .inputSlots = 9,
       .outputSlots = 1,
       .fluidTankCount = 3,
       .fluidTanks = {

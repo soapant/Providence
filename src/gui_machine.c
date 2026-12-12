@@ -102,11 +102,22 @@ static void GuiDrawMachineEnergyBar(GuiScreen *screen,
              Ui_Scale(18), 0, WHITE);
 }
 
+static void GuiScreenContentRange(const GuiScreen *screen, int *contentY,
+                                  int *mainY) {
+  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
+  if (screen->mainY > 0) {
+    *contentY = screen->contentY;
+    *mainY = screen->mainY;
+    return;
+  }
+  *contentY = screen->panelY + GUI_SLOT_PAD + 20;
+  *mainY = *contentY + 3 * step + 32;
+}
+
 void Gui_DrawRecipeArrow(GuiScreen *screen, void *user) {
   (void)user;
-  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
-  int contentY = screen->panelY + GUI_SLOT_PAD + 20;
-  int mainY = contentY + 3 * step + 32;
+  int contentY, mainY;
+  GuiScreenContentRange(screen, &contentY, &mainY);
   float cx = (float)screen->panelX + (float)screen->panelW * 0.5f;
   float cy = (float)(contentY + mainY) * 0.5f;
   Vector2 mouse = GetMousePosition();
@@ -164,9 +175,8 @@ void Gui_DrawRecipeArrow(GuiScreen *screen, void *user) {
 }
 
 Rectangle Gui_RecipeArrowRect(const GuiScreen *screen) {
-  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
-  int contentY = screen->panelY + GUI_SLOT_PAD + 20;
-  int mainY = contentY + 3 * step + 32;
+  int contentY, mainY;
+  GuiScreenContentRange(screen, &contentY, &mainY);
   float cx = (float)screen->panelX + (float)screen->panelW * 0.5f;
   float cy = (float)(contentY + mainY) * 0.5f;
   return (Rectangle){cx - 52.0f, cy - 30.0f, 108.0f, 60.0f};
@@ -238,8 +248,11 @@ bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int 
   if (m->slotCount > 0) { ItemCapability ic={w,x,y,z,m->slotCount}; ItemCap_Ensure(&ic, m->slotCount); }
   if (m->fluidTankCount > 0) { FluidCapability fc={w,x,y,z,m->fluidTankCount}; FluidCap_Ensure(&fc, m->fluidTankCount); }
   GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  GuiLayout_FitMachine(&l, m, game->h);
   GuiScreen_Clear(&game->gui);
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, m->name);
+  game->gui.contentY = l.contentY;
+  game->gui.mainY = l.mainY;
   GuiScreen_BindWorld(&game->gui, w, x, y, z);
   game->gui.showItemList = true;
   if (m->buildGuiSlots) {
@@ -398,6 +411,59 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     }
   }
   return added;
+}
+
+void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m,
+                          int screenH) {
+  if (l == NULL || m == NULL)
+    return;
+  int step = l->slotSize + l->pad;
+  int cx = l->panelX + l->panelW / 2;
+  int arrowLeft = cx - 46;
+  int arrowRight = cx + 50;
+  int leftCols =
+      (arrowLeft - 12 - l->slotSize - (l->contentX + 12)) / step + 1;
+  int rightCols = (l->panelX + l->panelW - l->pad - l->slotSize -
+                   (arrowRight + 12)) / step + 1;
+  if (leftCols < 1)
+    leftCols = 1;
+  if (rightCols < 1)
+    rightCols = 1;
+  int leftItems = 0, rightItems = 0, leftFluids = 0, rightFluids = 0;
+  for (int i = 0; i < m->slotCount; i++) {
+    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
+      continue;
+    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
+      rightItems++;
+    else
+      leftItems++;
+  }
+  for (int t = 0; t < m->fluidTankCount; t++) {
+    if (m->fluidTanks[t].input)
+      leftFluids++;
+    else if (m->fluidTanks[t].output)
+      rightFluids++;
+  }
+  int leftRows = (leftItems > 0 ? (leftItems + leftCols - 1) / leftCols : 0) +
+                 (leftFluids > 0 ? (leftFluids + leftCols - 1) / leftCols : 0);
+  int rightRows =
+      (rightItems > 0 ? (rightItems + rightCols - 1) / rightCols : 0) +
+      (rightFluids > 0 ? (rightFluids + rightCols - 1) / rightCols : 0);
+  int rows = leftRows > rightRows ? leftRows : rightRows;
+  if (rows <= 3)
+    return;
+  int newPanelH = l->panelH + (rows - 3) * step;
+  int maxPanelH = screenH - 2 * l->pad;
+  if (newPanelH > maxPanelH)
+    newPanelH = maxPanelH;
+  int actualGrow = newPanelH - l->panelH;
+  if (actualGrow <= 0)
+    return;
+  int oldPanelY = l->panelY;
+  l->panelH = newPanelH;
+  l->panelY = (screenH - newPanelH) / 2;
+  l->contentY += l->panelY - oldPanelY;
+  l->mainY += (l->panelY - oldPanelY) + actualGrow;
 }
 
 int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,

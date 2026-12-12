@@ -80,6 +80,7 @@ struct GuiScreen {
   int slotCount;
   int slotCap;
   int panelX, panelY, panelW, panelH;
+  int contentY, mainY;
   char title[GUI_TITLE_MAX];
   void *ctx;
   char search[64];
@@ -132,6 +133,7 @@ typedef struct GuiLayout {
   int mainX, mainY;
 } GuiLayout;
 GuiLayout Gui_MakeLayout(int screenW, int screenH);
+void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m, int screenH);
 void Gui_DrawRecipeArrow(GuiScreen *screen, void *user);
 Rectangle Gui_RecipeArrowRect(const GuiScreen *screen);
 Rectangle Gui_MachineModeRect(const GuiScreen *screen, int mode);

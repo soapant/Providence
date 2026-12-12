@@ -657,9 +657,13 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   const Recipe *r = Recipes_Get(pageIndices[page]);
   if (!r) { free(indices); return; }
 
+  const MachineDef *m = Machine_Find(r->machine);
+  if (m != NULL)
+    GuiLayout_FitMachine(&l, m, h);
+  drawPanelY = l.panelY - headerH;
+  drawPanelH = l.panelH + headerH;
   DrawRectangle(0,0,w,h,(Color){0,0,0,120});
   Ui_DrawPanelTex(Ui_TexMainPanel(), (Rectangle){(float)l.panelX,(float)drawPanelY,(float)l.panelW,(float)drawPanelH}, WHITE);
-  const MachineDef *m = Machine_Find(r->machine);
   GuiScreen preview={0};
   int genericCount = r->inputCount + r->outputCount;
   MachineSlot genericSlots[genericCount > 0 ? genericCount : 1];
@@ -677,6 +681,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   ItemStack slots[slotTotal];
   memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
+  preview.contentY = l.contentY;
+  preview.mainY = l.mainY;
   bool built=false;
   if (m && m->buildGuiSlots) {
     RecipeViewFillSlots(r, m, slots);
@@ -822,6 +828,9 @@ void UiInventory_Update(GameState *game) {
   }
   if (game->recipeView.open) {
     GuiLayout l = Gui_MakeLayout(game->w, game->h);
+    const MachineDef *pm = Machine_Get(game->gui.machineIndex);
+    if (pm != NULL)
+      GuiLayout_FitMachine(&l, pm, game->h);
     Rectangle panel = {(float)l.panelX, (float)l.panelY, (float)l.panelW,
                        (float)l.panelH};
     if (CheckCollisionPointRec(m, panel)) {
