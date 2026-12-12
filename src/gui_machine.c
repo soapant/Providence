@@ -420,7 +420,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
 
 void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m,
                           int screenH) {
-  if (l == NULL || m == NULL)
+  if (l == NULL || m == NULL || m->buildGuiSlots != NULL)
     return;
   int step = l->slotSize + l->pad;
   int cx = l->panelX + l->panelW / 2;
