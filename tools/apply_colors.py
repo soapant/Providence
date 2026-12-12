@@ -261,6 +261,14 @@ def load_flags(data_path, column):
     return load_flag_column(data_path, column)
 
 
+def load_part_materials(path):
+    if not path:
+        return None
+    with open(path, encoding='utf-8') as f:
+        data = json.load(f)
+    return {str(k): {str(m) for m in v} for k, v in data.items()}
+
+
 def main():
     ap = argparse.ArgumentParser(
         description='Apply material colors to base PNGs, generating one file per color.',
@@ -279,6 +287,7 @@ def main():
     ap.add_argument('--require-flag', default=None, help='Only generate colors whose COLUMN value is truthy (yes/true/1), e.g. hasOre')
     ap.add_argument('--keep-gray', action='store_true', help='Leave bright near-grey pixels (stone) unchanged; only tint saturated or dark pixels')
     ap.add_argument('--exclude-forms-no-ore', default=None, help='Comma list of forms to skip for colors whose hasOre column is not yes')
+    ap.add_argument('--part-materials', default=None, help='JSON file mapping form -> allowed material names; forms present in the file are only generated for those materials')
     args = ap.parse_args()
 
     if not args.pngs:
@@ -292,6 +301,7 @@ def main():
     if args.require_flag:
         flagged = load_flags(args.data, args.require_flag)
         colors = [c for c in colors if c[0] in flagged]
+    part_materials = load_part_materials(args.part_materials)
     exclude_forms_no_ore = None
     ore_flags = None
     if args.exclude_forms_no_ore:
@@ -317,6 +327,15 @@ def main():
         out_dir = args.out_dir or (os.path.dirname(sorted(args.pngs)[0]) or '.')
         os.makedirs(out_dir, exist_ok=True)
         for name, hexcol, rgb in colors:
+            if part_materials is not None:
+                # form of the variant chosen for this color (hash-determined below)
+                _idx = int.from_bytes(hashlib.sha256(name.encode('utf-8')).digest()[:8], 'big') % len(variants)
+                _vstem = os.path.splitext(os.path.basename(variants[_idx][0]))[0]
+                _vform = _vstem[:-5] if _vstem.endswith('_base') else _vstem
+                if args.strip_prefix and _vform.startswith(args.strip_prefix):
+                    _vform = _vform[len(args.strip_prefix):]
+                if _vform in part_materials and name not in part_materials[_vform]:
+                    continue
             idx = int.from_bytes(hashlib.sha256(name.encode('utf-8')).digest()[:8], 'big') % len(variants)
             _, base_sig, w, h, rgba = variants[idx]
             vstem = os.path.splitext(os.path.basename(variants[idx][0]))[0]
@@ -365,6 +384,9 @@ def main():
         if args.strip_prefix and form_key.startswith(args.strip_prefix):
             form_key = form_key[len(args.strip_prefix):]
         for name, hexcol, rgb in colors:
+            if (part_materials is not None and form_key in part_materials
+                    and name not in part_materials[form_key]):
+                continue
             if (exclude_forms_no_ore is not None and ore_flags is not None
                     and form_key in exclude_forms_no_ore
                     and name not in ore_flags):

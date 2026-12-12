@@ -54,9 +54,15 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_data.json")))
     ap.add_argument("--voltage-data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "voltage_data.json")))
+    ap.add_argument("--part-materials", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "part_materials.json")))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "gen_recipes.json")))
     args = ap.parse_args()
 
+    part_materials = {}
+    if args.part_materials and os.path.exists(args.part_materials):
+        with open(args.part_materials, encoding="utf-8") as f:
+            part_materials = {str(k): {str(m) for m in v}
+                              for k, v in json.load(f).items()}
     colors = load_colors(args.data)
     flags = load_ore_flags(args.data)
     leach = load_leach_flags(args.data)
@@ -70,6 +76,9 @@ def main():
             if not rel.get("any_material") and color not in flags:
                 continue
             if rel["in"] == "concentrated" and color in leach:
+                continue
+            out_form = rel.get("out")
+            if out_form is not None and out_form in part_materials and color not in part_materials[out_form]:
                 continue
             if rel.get("out_fluid") is not None:
                 out_fluid = rel["out_fluid"].replace("{color}", color)

@@ -1,0 +1,91 @@
+{
+  "anode": [
+    "lead",
+    "titanium",
+    "stainless_steel",
+    "graphite",
+    "platinum"
+  ],
+  "cathode_blank": [
+    "stainless_steel",
+    "aluminum",
+    "titanium",
+    "copper"
+  ],
+  "busbar": [
+    "copper",
+    "aluminum",
+    "silver"
+  ],
+  "i_beam": [
+    "steel",
+    "stainless_steel",
+    "aluminum",
+    "titanium"
+  ],
+  "channel": [
+    "steel",
+    "stainless_steel",
+    "aluminum",
+    "titanium"
+  ],
+  "baffles": [
+    "steel",
+    "stainless_steel",
+    "aluminum",
+    "titanium"
+  ],
+  "gas_tank": [
+    "steel",
+    "stainless_steel",
+    "titanium"
+  ],
+  "furnace_shell": [
+    "steel",
+    "stainless_steel",
+    "nichrome"
+  ],
+  "flotation_rotor": [
+    "steel",
+    "stainless_steel",
+    "titanium"
+  ],
+  "froth_launder": [
+    "steel",
+    "stainless_steel",
+    "titanium"
+  ],
+  "grinding_balls": [
+    "cast_iron",
+    "steel",
+    "tungsten_carbide"
+  ],
+  "lathe_chuck": [
+    "cast_iron",
+    "steel",
+    "stainless_steel",
+    "titanium",
+    "tungsten_carbide"
+  ],
+  "leadscrew": [
+    "cast_iron",
+    "steel",
+    "stainless_steel",
+    "titanium",
+    "tungsten_carbide"
+  ],
+  "linear_guide": [
+    "cast_iron",
+    "steel",
+    "stainless_steel",
+    "titanium",
+    "tungsten_carbide"
+  ],
+  "headstock": [
+    "cast_iron",
+    "steel",
+    "stainless_steel",
+    "titanium",
+    "tungsten_carbide"
+  ]
+}

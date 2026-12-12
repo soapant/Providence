@@ -50,6 +50,7 @@ typedef struct {
   const char *name_template;
   bool require_flag;
   const char *flag_column;
+  const char *part_materials;
   bool keep_gray;
   const char *strip_prefix;
   bool lower_names;
@@ -67,7 +68,7 @@ static uint64_t gen_fnv64(const char *s) {
 
 static void gen_stamp_path(const GenTextureStep *step, char *out, size_t cap) {
   char key[512];
-  snprintf(key, sizeof(key), "%s|%s|%s|%s|%d|%d|%s|%s|%d|%d|%s|%s|%s",
+  snprintf(key, sizeof(key), "%s|%s|%s|%s|%d|%d|%s|%s|%d|%d|%s|%s|%s|%s",
            step->dir, step->suffix ? step->suffix : "",
            step->name ? step->name : "", step->data ? step->data : "",
            step->override, step->variant_group,
@@ -75,7 +76,8 @@ static void gen_stamp_path(const GenTextureStep *step, char *out, size_t cap) {
            step->strip_prefix ? step->strip_prefix : "", step->lower_names,
            step->keep_gray, step->composite_under ? step->composite_under : "",
            step->exclude_name ? step->exclude_name : "",
-           step->flag_column ? step->flag_column : "");
+           step->flag_column ? step->flag_column : "",
+           step->part_materials ? step->part_materials : "");
   snprintf(out, cap, "build/gen_stamps/%016llx.stamp",
            (unsigned long long)gen_fnv64(key));
 }
@@ -152,6 +154,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
       nob_da_append(&inputs, step->data);
     if (step->composite_under && step->composite_under[0])
       nob_da_append(&inputs, step->composite_under);
+    if (step->part_materials && step->part_materials[0])
+      nob_da_append(&inputs, step->part_materials);
     int stale = gen_count_outputs(step) <= 0
                     ? 1
                     : nob_needs_rebuild(stampPath, inputs.items, inputs.count);
@@ -174,6 +178,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     nob_cmd_append(&cmd, "--require-flag",
                    step->flag_column ? step->flag_column : "hasOre");
   if (step->keep_gray) nob_cmd_append(&cmd, "--keep-gray");
+  if (step->part_materials && step->part_materials[0])
+    nob_cmd_append(&cmd, "--part-materials", step->part_materials);
   if (step->exclude_forms_no_ore && step->exclude_forms_no_ore[0])
     nob_cmd_append(&cmd, "--exclude-forms-no-ore",
                    step->exclude_forms_no_ore);
@@ -211,7 +217,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/item/ores", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,dust_pure,powder,raw_ore,shard,sludge", .exclude_name = "crystal_base.png"},
       {.dir = "assets/item/ores", .name = "crystal_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_crystal", .require_flag = true, .flag_column = "hasCrystal"},
       {.dir = "assets/item/dusts", .suffix = "_base.png", .data = "core/dust_data.json", .override = true, .name_template = "{color}_{form}"},
-      {.dir = "assets/item/misc", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}"},
+      {.dir = "assets/item/misc", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}", .part_materials = "core/part_materials.json"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .data = "core/fluid_data.json", .override = true, .name_template = "{color}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .data = "core/material_data.json", .override = true, .name_template = "molten_{color}"},
       {.dir = "assets/fluid", .name = "pregnant_fluid_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_pregnant_leach_solution", .require_flag = true, .flag_column = "hasPLS"},

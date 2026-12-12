@@ -40,7 +40,15 @@ def collect_bases(dirpath):
     return bases
 
 
-def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None, tiers=None, leach_flags=None, crystal_flags=None):
+def load_part_materials(path):
+    if not path or not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return {str(k): {str(m) for m in v} for k, v in data.items()}
+
+
+def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="color_form", ore_flags=None, tiers=None, leach_flags=None, crystal_flags=None, part_materials=None):
     items = []
     for ores_dir, bases in dir_bases:
         ores_dir_abs = os.path.abspath(ores_dir)
@@ -51,6 +59,8 @@ def build_items(colors, dir_bases, project_root, tag_prefix="ore", name_style="c
                 if leach_flags is not None and color in leach_flags and form_key == "concentrated":
                     continue
                 if crystal_flags is not None and form_key == "crystal" and color not in crystal_flags:
+                    continue
+                if part_materials is not None and form_key in part_materials and color not in part_materials[form_key]:
                     continue
                 display = form_display(form_key, color)
                 icon_name = f"{color}_{form_key}.png" if name_style == "color_form" else base_file.replace("_base", f"_{color}")
@@ -90,6 +100,7 @@ def inputs_signature(colors, dir_bases):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_data.json")))
+    ap.add_argument("--part-materials", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "part_materials.json")))
     ap.add_argument("--ores-dir", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "item", "ores")))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "ores.json")))
     ap.add_argument("--cache", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", ".gen_ores_cache.json")))
@@ -105,6 +116,7 @@ def main():
     ore_flags = load_ore_flags(args.data)
     leach_flags = load_leach_flags(args.data)
     crystal_flags = load_crystal_flags(args.data)
+    part_materials = load_part_materials(args.part_materials)
     tiers = load_material_tiers(args.data)
     dir_bases = []
     if os.path.isdir(args.ores_dir):
@@ -138,7 +150,9 @@ def main():
                 and ((matched_form in NO_ORE_EXCLUDED_FORMS
                       and matched_color not in ore_flags)
                      or (matched_form == "crystal"
-                         and matched_color not in crystal_flags))
+                         and matched_color not in crystal_flags)
+                     or (matched_form in part_materials
+                         and matched_color not in part_materials[matched_form]))
             )
             if matched_form and (matched_form not in valid_forms or excluded):
                 os.remove(os.path.join(dirpath, name))
@@ -202,7 +216,7 @@ def main():
         os.replace(tmp, args.blocks_out)
         print(args.blocks_out)
 
-    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1" + "|" + json.dumps(tiers, sort_keys=True) + "|" + json.dumps(sorted(leach_flags)) + "|" + json.dumps(sorted(crystal_flags))
+    sig = inputs_signature(colors, dir_bases) + "|" + args.tag + "|" + args.name_style + ("|blocks3" if args.gen_blocks else "") + "|noore1" + "|" + json.dumps(tiers, sort_keys=True) + "|" + json.dumps(sorted(leach_flags)) + "|" + json.dumps(sorted(crystal_flags)) + "|" + json.dumps({k: sorted(v) for k, v in part_materials.items()}, sort_keys=True)
 
     if (not args.force and os.path.exists(args.out)
             and cache_is_fresh(args.cache, sig)):
@@ -210,7 +224,7 @@ def main():
         return
 
     project_root = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags, tiers=tiers, leach_flags=leach_flags, crystal_flags=crystal_flags)
+    items = build_items(colors, dir_bases, project_root, tag_prefix=args.tag, name_style=args.name_style, ore_flags=ore_flags, tiers=tiers, leach_flags=leach_flags, crystal_flags=crystal_flags, part_materials=part_materials)
     if args.gen_blocks:
         for color in colors:
             if color not in ore_flags:

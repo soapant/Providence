@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "name": "Aluminum Baffles",
+      "displayName": "Aluminum Baffles",
+      "icon": "assets/item/misc/aluminum_baffles.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "baffles",
+      "tier": "EV"
+    },
+    {
       "name": "Aluminum Ball",
       "displayName": "Aluminum Ball",
       "icon": "assets/item/misc/aluminum_ball.png",
@@ -55,12 +64,39 @@
       "tier": "EV"
     },
     {
+      "name": "Aluminum Busbar",
+      "displayName": "Aluminum Busbar",
+      "icon": "assets/item/misc/aluminum_busbar.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "busbar",
+      "tier": "EV"
+    },
+    {
       "name": "Aluminum Carriage",
       "displayName": "Aluminum Carriage",
       "icon": "assets/item/misc/aluminum_carriage.png",
       "maxStack": 64,
       "type": "material",
       "tags": "carriage",
+      "tier": "EV"
+    },
+    {
+      "name": "Aluminum Cathode Blank",
+      "displayName": "Aluminum Cathode Blank",
+      "icon": "assets/item/misc/aluminum_cathode_blank.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "cathode_blank",
+      "tier": "EV"
+    },
+    {
+      "name": "Aluminum Channel",
+      "displayName": "Aluminum Channel",
+      "icon": "assets/item/misc/aluminum_channel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "channel",
       "tier": "EV"
     },
     {
@@ -241,6 +277,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "hook",
+      "tier": "EV"
+    },
+    {
+      "name": "Aluminum I Beam",
+      "displayName": "Aluminum I Beam",
+      "icon": "assets/item/misc/aluminum_i_beam.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "i_beam",
       "tier": "EV"
     },
     {
@@ -9793,6 +9838,24 @@
       "tier": "LV"
     },
     {
+      "name": "Cast Iron Grinding Balls",
+      "displayName": "Cast Iron Grinding Balls",
+      "icon": "assets/item/misc/cast_iron_grinding_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "grinding_balls",
+      "tier": "LV"
+    },
+    {
+      "name": "Cast Iron Headstock",
+      "displayName": "Cast Iron Headstock",
+      "icon": "assets/item/misc/cast_iron_headstock.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "headstock",
+      "tier": "LV"
+    },
+    {
       "name": "Cast Iron Hook",
       "displayName": "Cast Iron Hook",
       "icon": "assets/item/misc/cast_iron_hook.png",
@@ -9820,6 +9883,24 @@
       "tier": "LV"
     },
     {
+      "name": "Cast Iron Lathe Chuck",
+      "displayName": "Cast Iron Lathe Chuck",
+      "icon": "assets/item/misc/cast_iron_lathe_chuck.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lathe_chuck",
+      "tier": "LV"
+    },
+    {
+      "name": "Cast Iron Leadscrew",
+      "displayName": "Cast Iron Leadscrew",
+      "icon": "assets/item/misc/cast_iron_leadscrew.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leadscrew",
+      "tier": "LV"
+    },
+    {
       "name": "Cast Iron Leaf Spring",
       "displayName": "Cast Iron Leaf Spring",
       "icon": "assets/item/misc/cast_iron_leaf_spring.png",
@@ -9835,6 +9916,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "lens",
+      "tier": "LV"
+    },
+    {
+      "name": "Cast Iron Linear Guide",
+      "displayName": "Cast Iron Linear Guide",
+      "icon": "assets/item/misc/cast_iron_linear_guide.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "linear_guide",
       "tier": "LV"
     },
     {
@@ -13330,12 +13420,30 @@
       "tier": "LV"
     },
     {
+      "name": "Copper Busbar",
+      "displayName": "Copper Busbar",
+      "icon": "assets/item/misc/copper_busbar.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "busbar",
+      "tier": "LV"
+    },
+    {
       "name": "Copper Carriage",
       "displayName": "Copper Carriage",
       "icon": "assets/item/misc/copper_carriage.png",
       "maxStack": 64,
       "type": "material",
       "tags": "carriage",
+      "tier": "LV"
+    },
+    {
+      "name": "Copper Cathode Blank",
+      "displayName": "Copper Cathode Blank",
+      "icon": "assets/item/misc/copper_cathode_blank.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "cathode_blank",
       "tier": "LV"
     },
     {
@@ -24958,6 +25066,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Lead Anode",
+      "displayName": "Lead Anode",
+      "icon": "assets/item/misc/lead_anode.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "anode",
+      "tier": "LV"
+    },
+    {
       "name": "Lead Ball",
       "displayName": "Lead Ball",
       "icon": "assets/item/misc/lead_ball.png",
@@ -32536,6 +32653,15 @@
       "tier": "HV"
     },
     {
+      "name": "Nichrome Furnace Shell",
+      "displayName": "Nichrome Furnace Shell",
+      "icon": "assets/item/misc/nichrome_furnace_shell.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "furnace_shell",
+      "tier": "HV"
+    },
+    {
       "name": "Nichrome Gear",
       "displayName": "Nichrome Gear",
       "icon": "assets/item/misc/nichrome_gear.png",
@@ -38231,6 +38357,15 @@
       "type": "material",
       "tags": "worm_gear",
       "tier": "LV"
+    },
+    {
+      "name": "Platinum Anode",
+      "displayName": "Platinum Anode",
+      "icon": "assets/item/misc/platinum_anode.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "anode",
+      "tier": "ZPM"
     },
     {
       "name": "Platinum Ball",
@@ -45721,6 +45856,15 @@
       "tier": "IV"
     },
     {
+      "name": "Silver Busbar",
+      "displayName": "Silver Busbar",
+      "icon": "assets/item/misc/silver_busbar.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "busbar",
+      "tier": "IV"
+    },
+    {
       "name": "Silver Carriage",
       "displayName": "Silver Carriage",
       "icon": "assets/item/misc/silver_carriage.png",
@@ -47260,6 +47404,24 @@
       "tier": "ULV"
     },
     {
+      "name": "Stainless Steel Anode",
+      "displayName": "Stainless Steel Anode",
+      "icon": "assets/item/misc/stainless_steel_anode.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "anode",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Baffles",
+      "displayName": "Stainless Steel Baffles",
+      "icon": "assets/item/misc/stainless_steel_baffles.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "baffles",
+      "tier": "HV"
+    },
+    {
       "name": "Stainless Steel Ball",
       "displayName": "Stainless Steel Ball",
       "icon": "assets/item/misc/stainless_steel_ball.png",
@@ -47320,6 +47482,24 @@
       "maxStack": 64,
       "type": "material",
       "tags": "carriage",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Cathode Blank",
+      "displayName": "Stainless Steel Cathode Blank",
+      "icon": "assets/item/misc/stainless_steel_cathode_blank.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "cathode_blank",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Channel",
+      "displayName": "Stainless Steel Channel",
+      "icon": "assets/item/misc/stainless_steel_channel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "channel",
       "tier": "HV"
     },
     {
@@ -47395,12 +47575,48 @@
       "tier": "HV"
     },
     {
+      "name": "Stainless Steel Flotation Rotor",
+      "displayName": "Stainless Steel Flotation Rotor",
+      "icon": "assets/item/misc/stainless_steel_flotation_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flotation_rotor",
+      "tier": "HV"
+    },
+    {
       "name": "Stainless Steel Foil",
       "displayName": "Stainless Steel Foil",
       "icon": "assets/item/misc/stainless_steel_foil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "foil",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Froth Launder",
+      "displayName": "Stainless Steel Froth Launder",
+      "icon": "assets/item/misc/stainless_steel_froth_launder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "froth_launder",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Furnace Shell",
+      "displayName": "Stainless Steel Furnace Shell",
+      "icon": "assets/item/misc/stainless_steel_furnace_shell.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "furnace_shell",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Gas Tank",
+      "displayName": "Stainless Steel Gas Tank",
+      "icon": "assets/item/misc/stainless_steel_gas_tank.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gas_tank",
       "tier": "HV"
     },
     {
@@ -47494,12 +47710,30 @@
       "tier": "HV"
     },
     {
+      "name": "Stainless Steel Headstock",
+      "displayName": "Stainless Steel Headstock",
+      "icon": "assets/item/misc/stainless_steel_headstock.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "headstock",
+      "tier": "HV"
+    },
+    {
       "name": "Stainless Steel Hook",
       "displayName": "Stainless Steel Hook",
       "icon": "assets/item/misc/stainless_steel_hook.png",
       "maxStack": 64,
       "type": "material",
       "tags": "hook",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel I Beam",
+      "displayName": "Stainless Steel I Beam",
+      "icon": "assets/item/misc/stainless_steel_i_beam.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "i_beam",
       "tier": "HV"
     },
     {
@@ -47521,6 +47755,24 @@
       "tier": "HV"
     },
     {
+      "name": "Stainless Steel Lathe Chuck",
+      "displayName": "Stainless Steel Lathe Chuck",
+      "icon": "assets/item/misc/stainless_steel_lathe_chuck.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lathe_chuck",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Leadscrew",
+      "displayName": "Stainless Steel Leadscrew",
+      "icon": "assets/item/misc/stainless_steel_leadscrew.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leadscrew",
+      "tier": "HV"
+    },
+    {
       "name": "Stainless Steel Leaf Spring",
       "displayName": "Stainless Steel Leaf Spring",
       "icon": "assets/item/misc/stainless_steel_leaf_spring.png",
@@ -47536,6 +47788,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "lens",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Linear Guide",
+      "displayName": "Stainless Steel Linear Guide",
+      "icon": "assets/item/misc/stainless_steel_linear_guide.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "linear_guide",
       "tier": "HV"
     },
     {
@@ -47791,6 +48052,15 @@
       "tier": "HV"
     },
     {
+      "name": "Steel Baffles",
+      "displayName": "Steel Baffles",
+      "icon": "assets/item/misc/steel_baffles.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "baffles",
+      "tier": "LV"
+    },
+    {
       "name": "Steel Ball",
       "displayName": "Steel Ball",
       "icon": "assets/item/misc/steel_ball.png",
@@ -47851,6 +48121,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "carriage",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel Channel",
+      "displayName": "Steel Channel",
+      "icon": "assets/item/misc/steel_channel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "channel",
       "tier": "LV"
     },
     {
@@ -47926,12 +48205,48 @@
       "tier": "LV"
     },
     {
+      "name": "Steel Flotation Rotor",
+      "displayName": "Steel Flotation Rotor",
+      "icon": "assets/item/misc/steel_flotation_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flotation_rotor",
+      "tier": "LV"
+    },
+    {
       "name": "Steel Foil",
       "displayName": "Steel Foil",
       "icon": "assets/item/misc/steel_foil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "foil",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel Froth Launder",
+      "displayName": "Steel Froth Launder",
+      "icon": "assets/item/misc/steel_froth_launder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "froth_launder",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel Furnace Shell",
+      "displayName": "Steel Furnace Shell",
+      "icon": "assets/item/misc/steel_furnace_shell.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "furnace_shell",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel Gas Tank",
+      "displayName": "Steel Gas Tank",
+      "icon": "assets/item/misc/steel_gas_tank.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gas_tank",
       "tier": "LV"
     },
     {
@@ -48025,12 +48340,39 @@
       "tier": "LV"
     },
     {
+      "name": "Steel Grinding Balls",
+      "displayName": "Steel Grinding Balls",
+      "icon": "assets/item/misc/steel_grinding_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "grinding_balls",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel Headstock",
+      "displayName": "Steel Headstock",
+      "icon": "assets/item/misc/steel_headstock.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "headstock",
+      "tier": "LV"
+    },
+    {
       "name": "Steel Hook",
       "displayName": "Steel Hook",
       "icon": "assets/item/misc/steel_hook.png",
       "maxStack": 64,
       "type": "material",
       "tags": "hook",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel I Beam",
+      "displayName": "Steel I Beam",
+      "icon": "assets/item/misc/steel_i_beam.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "i_beam",
       "tier": "LV"
     },
     {
@@ -48052,6 +48394,24 @@
       "tier": "LV"
     },
     {
+      "name": "Steel Lathe Chuck",
+      "displayName": "Steel Lathe Chuck",
+      "icon": "assets/item/misc/steel_lathe_chuck.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lathe_chuck",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel Leadscrew",
+      "displayName": "Steel Leadscrew",
+      "icon": "assets/item/misc/steel_leadscrew.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leadscrew",
+      "tier": "LV"
+    },
+    {
       "name": "Steel Leaf Spring",
       "displayName": "Steel Leaf Spring",
       "icon": "assets/item/misc/steel_leaf_spring.png",
@@ -48067,6 +48427,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "lens",
+      "tier": "LV"
+    },
+    {
+      "name": "Steel Linear Guide",
+      "displayName": "Steel Linear Guide",
+      "icon": "assets/item/misc/steel_linear_guide.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "linear_guide",
       "tier": "LV"
     },
     {
@@ -53101,6 +53470,24 @@
       "tier": "MV"
     },
     {
+      "name": "Titanium Anode",
+      "displayName": "Titanium Anode",
+      "icon": "assets/item/misc/titanium_anode.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "anode",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Baffles",
+      "displayName": "Titanium Baffles",
+      "icon": "assets/item/misc/titanium_baffles.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "baffles",
+      "tier": "EV"
+    },
+    {
       "name": "Titanium Ball",
       "displayName": "Titanium Ball",
       "icon": "assets/item/misc/titanium_ball.png",
@@ -53161,6 +53548,24 @@
       "maxStack": 64,
       "type": "material",
       "tags": "carriage",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Cathode Blank",
+      "displayName": "Titanium Cathode Blank",
+      "icon": "assets/item/misc/titanium_cathode_blank.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "cathode_blank",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Channel",
+      "displayName": "Titanium Channel",
+      "icon": "assets/item/misc/titanium_channel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "channel",
       "tier": "EV"
     },
     {
@@ -53236,12 +53641,39 @@
       "tier": "EV"
     },
     {
+      "name": "Titanium Flotation Rotor",
+      "displayName": "Titanium Flotation Rotor",
+      "icon": "assets/item/misc/titanium_flotation_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flotation_rotor",
+      "tier": "EV"
+    },
+    {
       "name": "Titanium Foil",
       "displayName": "Titanium Foil",
       "icon": "assets/item/misc/titanium_foil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "foil",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Froth Launder",
+      "displayName": "Titanium Froth Launder",
+      "icon": "assets/item/misc/titanium_froth_launder.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "froth_launder",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Gas Tank",
+      "displayName": "Titanium Gas Tank",
+      "icon": "assets/item/misc/titanium_gas_tank.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gas_tank",
       "tier": "EV"
     },
     {
@@ -53335,12 +53767,30 @@
       "tier": "EV"
     },
     {
+      "name": "Titanium Headstock",
+      "displayName": "Titanium Headstock",
+      "icon": "assets/item/misc/titanium_headstock.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "headstock",
+      "tier": "EV"
+    },
+    {
       "name": "Titanium Hook",
       "displayName": "Titanium Hook",
       "icon": "assets/item/misc/titanium_hook.png",
       "maxStack": 64,
       "type": "material",
       "tags": "hook",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium I Beam",
+      "displayName": "Titanium I Beam",
+      "icon": "assets/item/misc/titanium_i_beam.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "i_beam",
       "tier": "EV"
     },
     {
@@ -53362,6 +53812,24 @@
       "tier": "EV"
     },
     {
+      "name": "Titanium Lathe Chuck",
+      "displayName": "Titanium Lathe Chuck",
+      "icon": "assets/item/misc/titanium_lathe_chuck.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lathe_chuck",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Leadscrew",
+      "displayName": "Titanium Leadscrew",
+      "icon": "assets/item/misc/titanium_leadscrew.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leadscrew",
+      "tier": "EV"
+    },
+    {
       "name": "Titanium Leaf Spring",
       "displayName": "Titanium Leaf Spring",
       "icon": "assets/item/misc/titanium_leaf_spring.png",
@@ -53377,6 +53845,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "lens",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Linear Guide",
+      "displayName": "Titanium Linear Guide",
+      "icon": "assets/item/misc/titanium_linear_guide.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "linear_guide",
       "tier": "EV"
     },
     {
@@ -54928,6 +55405,24 @@
       "tier": "LuV"
     },
     {
+      "name": "Tungsten Carbide Grinding Balls",
+      "displayName": "Tungsten Carbide Grinding Balls",
+      "icon": "assets/item/misc/tungsten_carbide_grinding_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "grinding_balls",
+      "tier": "LuV"
+    },
+    {
+      "name": "Tungsten Carbide Headstock",
+      "displayName": "Tungsten Carbide Headstock",
+      "icon": "assets/item/misc/tungsten_carbide_headstock.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "headstock",
+      "tier": "LuV"
+    },
+    {
       "name": "Tungsten Carbide Hook",
       "displayName": "Tungsten Carbide Hook",
       "icon": "assets/item/misc/tungsten_carbide_hook.png",
@@ -54955,6 +55450,24 @@
       "tier": "LuV"
     },
     {
+      "name": "Tungsten Carbide Lathe Chuck",
+      "displayName": "Tungsten Carbide Lathe Chuck",
+      "icon": "assets/item/misc/tungsten_carbide_lathe_chuck.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lathe_chuck",
+      "tier": "LuV"
+    },
+    {
+      "name": "Tungsten Carbide Leadscrew",
+      "displayName": "Tungsten Carbide Leadscrew",
+      "icon": "assets/item/misc/tungsten_carbide_leadscrew.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leadscrew",
+      "tier": "LuV"
+    },
+    {
       "name": "Tungsten Carbide Leaf Spring",
       "displayName": "Tungsten Carbide Leaf Spring",
       "icon": "assets/item/misc/tungsten_carbide_leaf_spring.png",
@@ -54970,6 +55483,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "lens",
+      "tier": "LuV"
+    },
+    {
+      "name": "Tungsten Carbide Linear Guide",
+      "displayName": "Tungsten Carbide Linear Guide",
+      "icon": "assets/item/misc/tungsten_carbide_linear_guide.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "linear_guide",
       "tier": "LuV"
     },
     {
@@ -75401,6 +75923,15 @@
       "type": "material",
       "tags": "worm_gear",
       "tier": "ULV"
+    },
+    {
+      "name": "Graphite Anode",
+      "displayName": "Graphite Anode",
+      "icon": "assets/item/misc/graphite_anode.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "anode",
+      "tier": "LV"
     },
     {
       "name": "Graphite Ball",
