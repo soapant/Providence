@@ -272,14 +272,14 @@ static bool gen_textures(bool force) {
 }
 
 static void print_usage(const char *prog) {
-  nob_log(NOB_INFO, "Usage: %s [options]", prog);
-  nob_log(NOB_INFO, "  -r, --run           Build and run");
-  nob_log(NOB_INFO, "  -d, --dump [path]   Build and dump all registered game data to JSON");
-  nob_log(NOB_INFO, "  -c, --check         Build and validate all registered game data");
-  nob_log(NOB_INFO, "  -t, --test          Build and run tests");
-  nob_log(NOB_INFO, "  -g, --gen-textures  Generate textures");
-  nob_log(NOB_INFO, "  -f, --force         Force regenerate (with -g: delete generated textures/json)");
-  nob_log(NOB_INFO, "  -h, --help          Show this help");
+  printf("Usage: %s [options] \n", prog);
+  printf("  -r, --run           Build and run \n");
+  printf("  -d, --dump [path]   Build and dump all registered game data to JSON \n");
+  printf("  -c, --check         Build and validate all registered game data \n");
+  printf("  -t, --test          Build and run tests \n");
+  printf("  -g, --gen-textures  Generate textures \n");
+  printf("  -f, --force         Force regenerate (with -g: delete generated textures/json) \n");
+  printf("  -h, --help          Show this help \n");
 }
 
 int main(int argc, char **argv) {
