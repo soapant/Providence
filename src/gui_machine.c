@@ -214,9 +214,10 @@ static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
   const struct MachineDef *m = Machine_Get(screen->machineIndex);
   if (GuiMachineKindIsEu(m))
     GuiDrawMachineEnergyBar(screen, m);
-  if (GuiMachineHasItemInput(m))
+  if (!m->noRecipeOverlay && GuiMachineHasItemInput(m))
     Gui_DrawRecipeArrow(screen, NULL);
-  GuiDrawMachineMode(screen);
+  if (!m->noRecipeOverlay)
+    GuiDrawMachineMode(screen);
 }
 
 bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int z, const struct MachineDef *m) {

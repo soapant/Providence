@@ -97,6 +97,7 @@ typedef struct MachineDef {
   const MultiblockSet *multiblock;
   const char *recipeId;
   uint32_t defaultTime;
+  bool noRecipeOverlay;
 } MachineDef;
 
 typedef struct MachineContext {
