@@ -19,7 +19,8 @@
     "wash_output_fluid": "sodium_aluminate_solution",
     "process": "aluminum_bayer",
     "smeltRoute": "hall_heroult",
-    "hasCrystal": "yes"
+    "hasCrystal": "yes",
+    "timeValue": 0.84
   },
   {
     "name": "aluminum_bronze",
@@ -29,7 +30,8 @@
     "brightness": "90.20",
     "displayName": "Aluminum Bronze",
     "maxTier": "EV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.09
   },
   {
     "name": "americium",
@@ -39,7 +41,8 @@
     "brightness": "52.16",
     "displayName": "Americium",
     "maxTier": "UV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.4
   },
   {
     "name": "annealed_copper",
@@ -48,7 +51,8 @@
     "saturation": "47.95",
     "brightness": "85.88",
     "displayName": "Annealed Copper",
-    "maxTier": "EV"
+    "maxTier": "EV",
+    "timeValue": 1.12
   },
   {
     "name": "antimony",
@@ -68,7 +72,8 @@
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
     "process": "roast",
-    "purify_fluid": "hydrochloric_acid"
+    "purify_fluid": "hydrochloric_acid",
+    "timeValue": 0.82
   },
   {
     "name": "astatine",
@@ -78,7 +83,8 @@
     "brightness": "42.75",
     "displayName": "Astatine",
     "maxTier": "MAX",
-    "euLossPerBlock": "4"
+    "euLossPerBlock": "4",
+    "timeValue": 8.0
   },
   {
     "name": "awakened_draconium",
@@ -87,7 +93,8 @@
     "saturation": "18.75",
     "brightness": "75.29",
     "displayName": "Awakened Draconium",
-    "maxTier": "MAX"
+    "maxTier": "MAX",
+    "timeValue": 9.0
   },
   {
     "name": "barium",
@@ -97,7 +104,8 @@
     "brightness": "74.51",
     "displayName": "Barium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.88
   },
   {
     "name": "beryllium",
@@ -121,7 +129,8 @@
     "purify_fluid": "hydrogen_fluoride",
     "precipitant": "ammonia",
     "hasCrystal": "yes",
-    "hasPLS": "yes"
+    "hasPLS": "yes",
+    "timeValue": 1.26
   },
   {
     "name": "beryllium_copper",
@@ -131,7 +140,8 @@
     "brightness": "85.88",
     "displayName": "Beryllium Copper",
     "maxTier": "EV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 1.05
   },
   {
     "name": "bismuth",
@@ -152,7 +162,8 @@
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
     "process": "roast",
-    "purify_fluid": "hydrochloric_acid"
+    "purify_fluid": "hydrochloric_acid",
+    "timeValue": 0.58
   },
   {
     "name": "blaze_alloy",
@@ -162,7 +173,8 @@
     "brightness": "72.16",
     "displayName": "Blaze Alloy",
     "maxTier": "UEV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 3.0
   },
   {
     "name": "bohrium",
@@ -172,7 +184,8 @@
     "brightness": "79.22",
     "displayName": "Bohrium",
     "maxTier": "UIV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 5.0
   },
   {
     "name": "boron",
@@ -182,7 +195,8 @@
     "brightness": "60.00",
     "displayName": "Boron",
     "maxTier": "HV",
-    "euLossPerBlock": "6"
+    "euLossPerBlock": "6",
+    "timeValue": 2.0
   },
   {
     "name": "brass",
@@ -192,7 +206,8 @@
     "brightness": "87.84",
     "displayName": "Brass",
     "maxTier": "MV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 1.02
   },
   {
     "name": "bronze",
@@ -202,7 +217,8 @@
     "brightness": "76.08",
     "displayName": "Bronze",
     "maxTier": "MV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 1.03
   },
   {
     "name": "calcium",
@@ -212,7 +228,8 @@
     "brightness": "80.39",
     "displayName": "Calcium",
     "maxTier": "MV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.96
   },
   {
     "name": "carbon",
@@ -231,7 +248,8 @@
     "process": "graphite_purify",
     "purify_fluid": "hydrochloric_acid",
     "precipitant": "hydrochloric_acid",
-    "smeltRoute": "nonmetal"
+    "smeltRoute": "nonmetal",
+    "timeValue": 1.2
   },
   {
     "name": "cast_iron",
@@ -241,7 +259,8 @@
     "brightness": "63.92",
     "displayName": "Cast Iron",
     "maxTier": "LV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.2
   },
   {
     "name": "cerium",
@@ -251,7 +270,8 @@
     "brightness": "68.63",
     "displayName": "Cerium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 0.93
   },
   {
     "name": "cesium",
@@ -261,7 +281,8 @@
     "brightness": "84.31",
     "displayName": "Cesium",
     "maxTier": "IV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.5
   },
   {
     "name": "chromium",
@@ -282,7 +303,8 @@
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
     "process": "reduce",
-    "purify_fluid": "sulfuric_acid"
+    "purify_fluid": "sulfuric_acid",
+    "timeValue": 1.67
   },
   {
     "name": "cobalt",
@@ -303,7 +325,8 @@
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
     "process": "roast",
-    "purify_fluid": "sulfuric_acid"
+    "purify_fluid": "sulfuric_acid",
+    "timeValue": 1.4
   },
   {
     "name": "constantan",
@@ -313,7 +336,8 @@
     "brightness": "85.88",
     "displayName": "Constantan",
     "maxTier": "HV",
-    "euLossPerBlock": "6"
+    "euLossPerBlock": "6",
+    "timeValue": 1.23
   },
   {
     "name": "copernicium",
@@ -323,7 +347,8 @@
     "brightness": "81.18",
     "displayName": "Copernicium",
     "maxTier": "UXV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 6.0
   },
   {
     "name": "copper",
@@ -342,7 +367,8 @@
     "concentration": "flotation",
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
-    "process": "copper_smelting"
+    "process": "copper_smelting",
+    "timeValue": 1.12
   },
   {
     "name": "cupronickel",
@@ -352,7 +378,8 @@
     "brightness": "80.00",
     "displayName": "Cupronickel",
     "maxTier": "HV",
-    "euLossPerBlock": "6"
+    "euLossPerBlock": "6",
+    "timeValue": 1.18
   },
   {
     "name": "dark_steel",
@@ -362,7 +389,8 @@
     "brightness": "45.88",
     "displayName": "Dark Steel",
     "maxTier": "MV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.6
   },
   {
     "name": "darmstadtium",
@@ -372,7 +400,8 @@
     "brightness": "85.88",
     "displayName": "Darmstadtium",
     "maxTier": "UXV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 6.0
   },
   {
     "name": "draconium",
@@ -381,7 +410,8 @@
     "saturation": "15.15",
     "brightness": "64.71",
     "displayName": "Draconium",
-    "maxTier": "UMV"
+    "maxTier": "UMV",
+    "timeValue": 5.0
   },
   {
     "name": "dubnium",
@@ -391,7 +421,8 @@
     "brightness": "73.73",
     "displayName": "Dubnium",
     "maxTier": "UEV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 4.0
   },
   {
     "name": "duralumin",
@@ -401,7 +432,8 @@
     "brightness": "87.84",
     "displayName": "Duralumin",
     "maxTier": "EV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 0.83
   },
   {
     "name": "electrum",
@@ -411,7 +443,8 @@
     "brightness": "94.90",
     "displayName": "Electrum",
     "maxTier": "IV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 1.07
   },
   {
     "name": "electrum_flux",
@@ -420,7 +453,8 @@
     "saturation": "26.92",
     "brightness": "81.57",
     "displayName": "Electrum Flux",
-    "maxTier": "IV"
+    "maxTier": "IV",
+    "timeValue": 1.8
   },
   {
     "name": "enderium",
@@ -429,7 +463,8 @@
     "saturation": "32.16",
     "brightness": "78.04",
     "displayName": "Enderium",
-    "maxTier": "UEV"
+    "maxTier": "UEV",
+    "timeValue": 4.0
   },
   {
     "name": "gadolinium",
@@ -439,7 +474,8 @@
     "brightness": "70.59",
     "displayName": "Gadolinium",
     "maxTier": "UHV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.28
   },
   {
     "name": "galinstan",
@@ -449,7 +485,8 @@
     "brightness": "92.16",
     "displayName": "Galinstan",
     "maxTier": "ULV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 0.5
   },
   {
     "name": "gallium",
@@ -459,7 +496,8 @@
     "brightness": "83.92",
     "displayName": "Gallium",
     "maxTier": "HV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.5
   },
   {
     "name": "gold",
@@ -479,7 +517,8 @@
     "concentration": "gravity",
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
-    "process": "gold_cyanide"
+    "process": "gold_cyanide",
+    "timeValue": 1.11
   },
   {
     "name": "hafnium",
@@ -489,7 +528,8 @@
     "brightness": "68.63",
     "displayName": "Hafnium",
     "maxTier": "LuV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.89
   },
   {
     "name": "hassium",
@@ -499,7 +539,8 @@
     "brightness": "84.31",
     "displayName": "Hassium",
     "maxTier": "UIV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 5.0
   },
   {
     "name": "indium",
@@ -509,7 +550,8 @@
     "brightness": "92.16",
     "displayName": "Indium",
     "maxTier": "HV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 0.5
   },
   {
     "name": "invar",
@@ -519,7 +561,8 @@
     "brightness": "78.04",
     "displayName": "Invar",
     "maxTier": "HV",
-    "euLossPerBlock": "5"
+    "euLossPerBlock": "5",
+    "timeValue": 1.35
   },
   {
     "name": "iridium",
@@ -541,7 +584,8 @@
     "process": "pgm_separation",
     "precipitant": "ammonium_chloride",
     "routeExtra": "pgm_mode=ammonium",
-    "hasCrystal": "yes"
+    "hasCrystal": "yes",
+    "timeValue": 2.03
   },
   {
     "name": "kanthal",
@@ -551,7 +595,8 @@
     "brightness": "80.00",
     "displayName": "Kanthal",
     "maxTier": "HV",
-    "euLossPerBlock": "8"
+    "euLossPerBlock": "8",
+    "timeValue": 1.4
   },
   {
     "name": "lanthanum",
@@ -561,7 +606,8 @@
     "brightness": "77.25",
     "displayName": "Lanthanum",
     "maxTier": "ZPM",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.01
   },
   {
     "name": "lawrencium",
@@ -570,7 +616,8 @@
     "saturation": "0.00",
     "brightness": "68.24",
     "displayName": "Lawrencium",
-    "maxTier": "OpV"
+    "maxTier": "OpV",
+    "timeValue": 7.0
   },
   {
     "name": "lead",
@@ -590,7 +637,8 @@
     "concentration": "flotation",
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
-    "process": "lead_smelting"
+    "process": "lead_smelting",
+    "timeValue": 0.62
   },
   {
     "name": "lithium",
@@ -613,7 +661,8 @@
     "process": "lithium_brine",
     "precipitant": "sodium_carbonate",
     "smeltRoute": "direct_cast_molten",
-    "hasPLS": "yes"
+    "hasPLS": "yes",
+    "timeValue": 0.52
   },
   {
     "name": "livermorium",
@@ -623,7 +672,8 @@
     "brightness": "55.29",
     "displayName": "Livermorium",
     "maxTier": "OpV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 7.0
   },
   {
     "name": "lumium",
@@ -632,7 +682,8 @@
     "saturation": "32.06",
     "brightness": "81.96",
     "displayName": "Lumium",
-    "maxTier": "UHV"
+    "maxTier": "UHV",
+    "timeValue": 3.0
   },
   {
     "name": "magnalium",
@@ -642,7 +693,8 @@
     "brightness": "90.20",
     "displayName": "Magnalium",
     "maxTier": "EV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 0.8
   },
   {
     "name": "magnesium",
@@ -652,7 +704,8 @@
     "brightness": "90.20",
     "displayName": "Magnesium",
     "maxTier": "MV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 0.83
   },
   {
     "name": "manganese_bronze",
@@ -662,7 +715,8 @@
     "brightness": "67.84",
     "displayName": "Manganese Bronze",
     "maxTier": "MV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.0
   },
   {
     "name": "meitnerium",
@@ -672,7 +726,8 @@
     "brightness": "94.51",
     "displayName": "Meitnerium",
     "maxTier": "UMV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 5.5
   },
   {
     "name": "mithril",
@@ -681,7 +736,8 @@
     "saturation": "60.87",
     "brightness": "72.16",
     "displayName": "Mithril",
-    "maxTier": "UXV"
+    "maxTier": "UXV",
+    "timeValue": 5.5
   },
   {
     "name": "molybdenum",
@@ -702,7 +758,8 @@
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
     "process": "moly_roast",
-    "hasCrystal": "yes"
+    "hasCrystal": "yes",
+    "timeValue": 2.15
   },
   {
     "name": "moscovium",
@@ -712,7 +769,8 @@
     "brightness": "68.63",
     "displayName": "Moscovium",
     "maxTier": "OpV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 7.0
   },
   {
     "name": "naquadah",
@@ -721,7 +779,8 @@
     "saturation": "48.77",
     "brightness": "79.61",
     "displayName": "Naquadah",
-    "maxTier": "UIV"
+    "maxTier": "UIV",
+    "timeValue": 4.5
   },
   {
     "name": "neodymium",
@@ -731,7 +790,8 @@
     "brightness": "71.76",
     "displayName": "Neodymium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.08
   },
   {
     "name": "neptunium",
@@ -741,7 +801,8 @@
     "brightness": "46.67",
     "displayName": "Neptunium",
     "maxTier": "UV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.0
   },
   {
     "name": "nichrome",
@@ -751,7 +812,8 @@
     "brightness": "58.04",
     "displayName": "Nichrome",
     "maxTier": "HV",
-    "euLossPerBlock": "8"
+    "euLossPerBlock": "8",
+    "timeValue": 1.33
   },
   {
     "name": "nickel",
@@ -771,7 +833,8 @@
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
     "process": "nickel_smelting",
-    "purify_fluid": "sulfuric_acid"
+    "purify_fluid": "sulfuric_acid",
+    "timeValue": 1.37
   },
   {
     "name": "nihonium",
@@ -781,7 +844,8 @@
     "brightness": "88.63",
     "displayName": "Nihonium",
     "maxTier": "OpV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 7.0
   },
   {
     "name": "niobium",
@@ -804,7 +868,8 @@
     "purify_fluid": "hydrogen_fluoride",
     "precipitant": "ammonia",
     "hasCrystal": "yes",
-    "hasPLS": "yes"
+    "hasPLS": "yes",
+    "timeValue": 2.15
   },
   {
     "name": "nobelium",
@@ -814,7 +879,8 @@
     "brightness": "71.37",
     "displayName": "Nobelium",
     "maxTier": "OpV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 7.0
   },
   {
     "name": "nordic_gold",
@@ -824,7 +890,8 @@
     "brightness": "78.04",
     "displayName": "Nordic Gold",
     "maxTier": "IV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 1.07
   },
   {
     "name": "osmium",
@@ -846,7 +913,8 @@
     "process": "pgm_separation",
     "precipitant": "sodium_hydroxide_solution",
     "routeExtra": "pgm_mode=oxidize",
-    "hasCrystal": "yes"
+    "hasCrystal": "yes",
+    "timeValue": 2.55
   },
   {
     "name": "palladium",
@@ -869,7 +937,8 @@
     "process": "pgm_separation",
     "precipitant": "sodium_hydroxide_solution",
     "routeExtra": "pgm_mode=hydroxide",
-    "hasCrystal": "yes"
+    "hasCrystal": "yes",
+    "timeValue": 1.6
   },
   {
     "name": "pewter",
@@ -879,7 +948,8 @@
     "brightness": "78.04",
     "displayName": "Pewter",
     "maxTier": "LV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.55
   },
   {
     "name": "phosphorus",
@@ -889,7 +959,8 @@
     "brightness": "94.90",
     "displayName": "Phosphorus",
     "maxTier": "LV",
-    "euLossPerBlock": "10"
+    "euLossPerBlock": "10",
+    "timeValue": 0.6
   },
   {
     "name": "pig_iron",
@@ -899,7 +970,8 @@
     "brightness": "65.88",
     "displayName": "Pig Iron",
     "maxTier": "LV",
-    "euLossPerBlock": "4"
+    "euLossPerBlock": "4",
+    "timeValue": 1.17
   },
   {
     "name": "platinum",
@@ -922,7 +994,8 @@
     "process": "pgm_separation",
     "precipitant": "ammonium_chloride",
     "routeExtra": "pgm_mode=ammonium",
-    "hasCrystal": "yes"
+    "hasCrystal": "yes",
+    "timeValue": 1.75
   },
   {
     "name": "plutonium",
@@ -932,7 +1005,8 @@
     "brightness": "63.14",
     "displayName": "Plutonium",
     "maxTier": "UV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.2
   },
   {
     "name": "potassium",
@@ -942,7 +1016,8 @@
     "brightness": "84.71",
     "displayName": "Potassium",
     "maxTier": "MV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.5
   },
   {
     "name": "red_hot_iron",
@@ -952,7 +1027,8 @@
     "brightness": "94.90",
     "displayName": "Red Hot Iron",
     "maxTier": "MV",
-    "euLossPerBlock": "4"
+    "euLossPerBlock": "4",
+    "timeValue": 1.4
   },
   {
     "name": "rhodium",
@@ -962,7 +1038,8 @@
     "brightness": "92.94",
     "displayName": "Rhodium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 1.85
   },
   {
     "name": "roentgenium",
@@ -972,7 +1049,8 @@
     "brightness": "92.55",
     "displayName": "Roentgenium",
     "maxTier": "UXV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 6.0
   },
   {
     "name": "rose_gold",
@@ -982,7 +1060,8 @@
     "brightness": "92.16",
     "displayName": "Rose Gold",
     "maxTier": "IV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 1.0
   },
   {
     "name": "rubidium",
@@ -992,7 +1071,8 @@
     "brightness": "78.43",
     "displayName": "Rubidium",
     "maxTier": "IV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.5
   },
   {
     "name": "ruthenium",
@@ -1002,7 +1082,8 @@
     "brightness": "85.88",
     "displayName": "Ruthenium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 2.1
   },
   {
     "name": "rutherfordium",
@@ -1012,7 +1093,8 @@
     "brightness": "78.82",
     "displayName": "Rutherfordium",
     "maxTier": "UEV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 4.0
   },
   {
     "name": "samarium",
@@ -1022,7 +1104,8 @@
     "brightness": "61.96",
     "displayName": "Samarium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.11
   },
   {
     "name": "signalum",
@@ -1031,7 +1114,8 @@
     "saturation": "62.05",
     "brightness": "87.84",
     "displayName": "Signalum",
-    "maxTier": "UHV"
+    "maxTier": "UHV",
+    "timeValue": 3.5
   },
   {
     "name": "silicon",
@@ -1041,7 +1125,8 @@
     "brightness": "76.08",
     "displayName": "Silicon",
     "maxTier": "EV",
-    "euLossPerBlock": "6"
+    "euLossPerBlock": "6",
+    "timeValue": 1.45
   },
   {
     "name": "silicon_bronze",
@@ -1051,7 +1136,8 @@
     "brightness": "87.84",
     "displayName": "Silicon Bronze",
     "maxTier": "EV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.07
   },
   {
     "name": "silver",
@@ -1070,7 +1156,8 @@
     "concentration": "flotation",
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
-    "process": "silver_cyanide"
+    "process": "silver_cyanide",
+    "timeValue": 1.04
   },
   {
     "name": "sodium",
@@ -1080,7 +1167,8 @@
     "brightness": "85.88",
     "displayName": "Sodium",
     "maxTier": "MV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.5
   },
   {
     "name": "solder",
@@ -1090,7 +1178,8 @@
     "brightness": "85.88",
     "displayName": "Solder",
     "maxTier": "ULV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.52
   },
   {
     "name": "stainless_steel",
@@ -1100,7 +1189,8 @@
     "brightness": "92.94",
     "displayName": "Stainless Steel",
     "maxTier": "HV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.5
   },
   {
     "name": "steel",
@@ -1110,7 +1200,8 @@
     "brightness": "87.84",
     "displayName": "Steel",
     "maxTier": "LV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.4
   },
   {
     "name": "strontium",
@@ -1120,7 +1211,8 @@
     "brightness": "87.45",
     "displayName": "Strontium",
     "maxTier": "IV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.92
   },
   {
     "name": "sulfur",
@@ -1130,7 +1222,8 @@
     "brightness": "92.16",
     "displayName": "Sulfur",
     "maxTier": "LV",
-    "euLossPerBlock": "14"
+    "euLossPerBlock": "14",
+    "timeValue": 0.6
   },
   {
     "name": "superheated_steel",
@@ -1140,7 +1233,8 @@
     "brightness": "96.08",
     "displayName": "Superheated Steel",
     "maxTier": "MV",
-    "euLossPerBlock": "4"
+    "euLossPerBlock": "4",
+    "timeValue": 1.9
   },
   {
     "name": "tantalum",
@@ -1164,7 +1258,8 @@
     "purify_fluid": "hydrogen_fluoride",
     "precipitant": "ammonia",
     "hasCrystal": "yes",
-    "hasPLS": "yes"
+    "hasPLS": "yes",
+    "timeValue": 2.5
   },
   {
     "name": "tellurium",
@@ -1174,7 +1269,8 @@
     "brightness": "83.92",
     "displayName": "Tellurium",
     "maxTier": "HV",
-    "euLossPerBlock": "5"
+    "euLossPerBlock": "5",
+    "timeValue": 0.7
   },
   {
     "name": "tennessine",
@@ -1184,7 +1280,8 @@
     "brightness": "51.76",
     "displayName": "Tennessine",
     "maxTier": "OpV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 7.0
   },
   {
     "name": "thallium",
@@ -1194,7 +1291,8 @@
     "brightness": "61.57",
     "displayName": "Thallium",
     "maxTier": "HV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.6
   },
   {
     "name": "thorium",
@@ -1218,7 +1316,8 @@
     "purify_fluid": "sulfuric_acid",
     "precipitant": "ammonia",
     "hasCrystal": "yes",
-    "hasPLS": "yes"
+    "hasPLS": "yes",
+    "timeValue": 1.75
   },
   {
     "name": "tin",
@@ -1238,7 +1337,8 @@
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
     "process": "reduce",
-    "purify_fluid": "hydrochloric_acid"
+    "purify_fluid": "hydrochloric_acid",
+    "timeValue": 0.55
   },
   {
     "name": "titanium",
@@ -1258,7 +1358,8 @@
     "concentration": "magnetic",
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
-    "process": "kroll"
+    "process": "kroll",
+    "timeValue": 1.6
   },
   {
     "name": "titanium_nitride",
@@ -1268,7 +1369,8 @@
     "brightness": "96.08",
     "displayName": "Titanium Nitride",
     "maxTier": "IV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 2.35
   },
   {
     "name": "tungsten",
@@ -1289,7 +1391,8 @@
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
     "process": "reduce",
-    "purify_fluid": "ammonia"
+    "purify_fluid": "ammonia",
+    "timeValue": 2.68
   },
   {
     "name": "tungsten_carbide",
@@ -1299,7 +1402,8 @@
     "brightness": "47.84",
     "displayName": "Tungsten Carbide",
     "maxTier": "LuV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 2.9
   },
   {
     "name": "uranium",
@@ -1322,7 +1426,8 @@
     "purify_fluid": "sulfuric_acid",
     "precipitant": "ammonia",
     "hasCrystal": "yes",
-    "hasPLS": "yes"
+    "hasPLS": "yes",
+    "timeValue": 1.45
   },
   {
     "name": "vanadium",
@@ -1346,7 +1451,8 @@
     "purify_fluid": "sulfuric_acid",
     "precipitant": "ammonia",
     "hasCrystal": "yes",
-    "hasPLS": "yes"
+    "hasPLS": "yes",
+    "timeValue": 1.75
   },
   {
     "name": "vibranium",
@@ -1355,7 +1461,8 @@
     "saturation": "27.33",
     "brightness": "63.14",
     "displayName": "Vibranium",
-    "maxTier": "MAX"
+    "maxTier": "MAX",
+    "timeValue": 8.0
   },
   {
     "name": "white_gold",
@@ -1365,7 +1472,8 @@
     "brightness": "92.16",
     "displayName": "White Gold",
     "maxTier": "IV",
-    "euLossPerBlock": "1"
+    "euLossPerBlock": "1",
+    "timeValue": 1.07
   },
   {
     "name": "woods_metal",
@@ -1375,7 +1483,8 @@
     "brightness": "85.88",
     "displayName": "Woods Metal",
     "maxTier": "ULV",
-    "euLossPerBlock": "4"
+    "euLossPerBlock": "4",
+    "timeValue": 0.5
   },
   {
     "name": "ytterbium",
@@ -1385,7 +1494,8 @@
     "brightness": "63.14",
     "displayName": "Ytterbium",
     "maxTier": "UHV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 0.95
   },
   {
     "name": "zinc",
@@ -1405,7 +1515,8 @@
     "concentration": "flotation",
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
-    "process": "zinc_leach"
+    "process": "zinc_leach",
+    "timeValue": 0.68
   },
   {
     "name": "zirconium",
@@ -1425,7 +1536,8 @@
     "concentration": "gravity",
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
-    "process": "kroll"
+    "process": "kroll",
+    "timeValue": 1.75
   },
   {
     "name": "iron",
@@ -1446,7 +1558,8 @@
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
     "process": "blast",
-    "smeltRoute": "blast_cast"
+    "smeltRoute": "blast_cast",
+    "timeValue": 1.43
   },
   {
     "name": "coal",
@@ -1469,7 +1582,8 @@
     "process": "coal_coke",
     "purify_fluid": "water",
     "smeltRoute": "nonmetal",
-    "routeExtra": "feed=Coke Dust"
+    "routeExtra": "feed=Coke Dust",
+    "timeValue": 0.9
   },
   {
     "name": "wrought_iron",
@@ -1479,7 +1593,8 @@
     "brightness": "80.00",
     "displayName": "Wrought Iron",
     "maxTier": "LV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.4
   },
   {
     "name": "damascus_steel",
@@ -1489,7 +1604,8 @@
     "brightness": "65.88",
     "displayName": "Damascus Steel",
     "maxTier": "LV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.7
   },
   {
     "name": "orichalcum",
@@ -1498,7 +1614,8 @@
     "saturation": "85.07",
     "brightness": "78.82",
     "displayName": "Orichalcum",
-    "maxTier": "UXV"
+    "maxTier": "UXV",
+    "timeValue": 6.0
   },
   {
     "name": "praseodymium",
@@ -1508,7 +1625,8 @@
     "brightness": "76.86",
     "displayName": "Praseodymium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.02
   },
   {
     "name": "promethium",
@@ -1518,7 +1636,8 @@
     "brightness": "73.73",
     "displayName": "Promethium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.3
   },
   {
     "name": "europium",
@@ -1528,7 +1647,8 @@
     "brightness": "76.86",
     "displayName": "Europium",
     "maxTier": "ZPM",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 0.95
   },
   {
     "name": "terbium",
@@ -1538,7 +1658,8 @@
     "brightness": "72.94",
     "displayName": "Terbium",
     "maxTier": "UHV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.3
   },
   {
     "name": "dysprosium",
@@ -1548,7 +1669,8 @@
     "brightness": "71.37",
     "displayName": "Dysprosium",
     "maxTier": "UHV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.34
   },
   {
     "name": "holmium",
@@ -1558,7 +1680,8 @@
     "brightness": "72.55",
     "displayName": "Holmium",
     "maxTier": "UHV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.38
   },
   {
     "name": "erbium",
@@ -1568,7 +1691,8 @@
     "brightness": "71.76",
     "displayName": "Erbium",
     "maxTier": "UHV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.42
   },
   {
     "name": "thulium",
@@ -1578,7 +1702,8 @@
     "brightness": "72.16",
     "displayName": "Thulium",
     "maxTier": "UHV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 1.43
   },
   {
     "name": "protactinium",
@@ -1588,7 +1713,8 @@
     "brightness": "65.88",
     "displayName": "Protactinium",
     "maxTier": "UV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.75
   },
   {
     "name": "diamond",
@@ -1611,7 +1737,8 @@
     "process": "gem_cut",
     "purify_fluid": "water",
     "smeltRoute": "gem",
-    "productForm": "gem"
+    "productForm": "gem",
+    "timeValue": 2.5
   },
   {
     "name": "lapis",
@@ -1634,7 +1761,8 @@
     "process": "gem_cut",
     "purify_fluid": "water",
     "smeltRoute": "gem",
-    "productForm": "gem"
+    "productForm": "gem",
+    "timeValue": 1.2
   },
   {
     "name": "emerald",
@@ -1657,7 +1785,8 @@
     "process": "gem_cut",
     "purify_fluid": "water",
     "smeltRoute": "gem",
-    "productForm": "gem"
+    "productForm": "gem",
+    "timeValue": 1.8
   },
   {
     "name": "obsidian",
@@ -1667,7 +1796,8 @@
     "brightness": "18.04",
     "displayName": "Obsidian",
     "maxTier": "EV",
-    "euLossPerBlock": "16"
+    "euLossPerBlock": "16",
+    "timeValue": 1.3
   },
   {
     "name": "amethyst",
@@ -1690,7 +1820,8 @@
     "process": "gem_cut",
     "purify_fluid": "water",
     "smeltRoute": "gem",
-    "productForm": "gem"
+    "productForm": "gem",
+    "timeValue": 1.5
   },
   {
     "name": "quartz",
@@ -1713,7 +1844,8 @@
     "process": "gem_cut",
     "purify_fluid": "hydrochloric_acid",
     "smeltRoute": "gem",
-    "productForm": "gem"
+    "productForm": "gem",
+    "timeValue": 1.5
   },
   {
     "name": "redstone",
@@ -1735,7 +1867,8 @@
     "wash_output_fluid": "tailings",
     "process": "redstone_roast",
     "purify_fluid": "water",
-    "smeltRoute": "nonmetal"
+    "smeltRoute": "nonmetal",
+    "timeValue": 0.8
   },
   {
     "name": "manganese",
@@ -1756,7 +1889,8 @@
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
     "process": "reduce",
-    "purify_fluid": "sulfuric_acid"
+    "purify_fluid": "sulfuric_acid",
+    "timeValue": 1.23
   },
   {
     "name": "cadmium",
@@ -1766,7 +1900,8 @@
     "brightness": "76.08",
     "displayName": "Cadmium",
     "maxTier": "MV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 0.61
   },
   {
     "name": "germanium",
@@ -1776,7 +1911,8 @@
     "brightness": "67.84",
     "displayName": "Germanium",
     "maxTier": "HV",
-    "euLossPerBlock": "3"
+    "euLossPerBlock": "3",
+    "timeValue": 1.1
   },
   {
     "name": "selenium",
@@ -1786,7 +1922,8 @@
     "brightness": "65.88",
     "displayName": "Selenium",
     "maxTier": "HV",
-    "euLossPerBlock": "4"
+    "euLossPerBlock": "4",
+    "timeValue": 0.55
   },
   {
     "name": "rhenium",
@@ -1796,7 +1933,8 @@
     "brightness": "69.80",
     "displayName": "Rhenium",
     "maxTier": "LuV",
-    "euLossPerBlock": "2"
+    "euLossPerBlock": "2",
+    "timeValue": 2.52
   },
   {
     "name": "mercury",
@@ -1818,7 +1956,8 @@
     "wash_output_fluid": "tailings",
     "process": "mercury_roast",
     "smeltRoute": "direct_cast_fluid",
-    "routeExtra": "cast_fluid=mercury"
+    "routeExtra": "cast_fluid=mercury",
+    "timeValue": 0.5
   },
   {
     "name": "calcite",
@@ -1828,7 +1967,8 @@
     "brightness": "94.12",
     "displayName": "Calcite",
     "maxTier": "LV",
-    "euLossPerBlock": "6"
+    "euLossPerBlock": "6",
+    "timeValue": 0.9
   },
   {
     "name": "pyrite",
@@ -1838,7 +1978,8 @@
     "brightness": "81.96",
     "displayName": "Pyrite",
     "maxTier": "LV",
-    "euLossPerBlock": "4"
+    "euLossPerBlock": "4",
+    "timeValue": 1.1
   },
   {
     "name": "kaolin",
@@ -1848,7 +1989,8 @@
     "brightness": "90.20",
     "displayName": "Kaolin",
     "maxTier": "ULV",
-    "euLossPerBlock": "8"
+    "euLossPerBlock": "8",
+    "timeValue": 0.6
   },
   {
     "name": "graphite",
@@ -1858,7 +2000,8 @@
     "brightness": "36.08",
     "displayName": "Graphite",
     "maxTier": "LV",
-    "euLossPerBlock": "8"
+    "euLossPerBlock": "8",
+    "timeValue": 1.3
   },
   {
     "name": "rock_salt",
@@ -1879,6 +2022,7 @@
     "wash_fluid": "water",
     "wash_output_fluid": "brine",
     "process": "dissolve",
-    "smeltRoute": "nonmetal"
+    "smeltRoute": "nonmetal",
+    "timeValue": 0.7
   }
 ]

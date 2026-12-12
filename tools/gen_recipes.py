@@ -23,18 +23,18 @@ RELATIONS = [
     {"machine": "wiremill", "mode": 32, "in": "ingot", "in_count": 16, "out_wire": 32, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 64, "in": "ingot", "in_count": 32, "out_wire": 64, "out_count": 1, "any_material": True},
     {"machine": "fluid_extractor", "in": "ingot", "in_count": 1, "out_fluid": "molten_{color}", "out_amount": 144, "nonconsumable": [{"item": "Ingot Casting Mold", "count": 1}], "any_material": True},
-    {"machine": "bender", "mode": 1, "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "time": 20, "any_material": True},
-    {"machine": "bender", "mode": 10, "in": "ingot", "in_count": 1, "out": "foil", "out_count": 8, "time": 20, "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "time": 20, "nonconsumable": [{"item": "Extruder Mold Plate", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rod", "out_count": 2, "time": 20, "nonconsumable": [{"item": "Extruder Mold Rod", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "bolt", "out_count": 4, "time": 20, "nonconsumable": [{"item": "Extruder Mold Bolt", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "ring", "out_count": 4, "time": 20, "nonconsumable": [{"item": "Extruder Mold Ring", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear", "out_count": 1, "time": 20, "nonconsumable": [{"item": "Extruder Mold Gear", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear_small", "out_count": 2, "time": 20, "nonconsumable": [{"item": "Extruder Mold Small Gear", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rotor", "out_count": 1, "time": 20, "nonconsumable": [{"item": "Extruder Mold Rotor", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "foil", "out_count": 4, "time": 20, "nonconsumable": [{"item": "Extruder Mold Foil", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 9, "out": "block", "out_count": 1, "time": 20, "nonconsumable": [{"item": "Extruder Mold Block", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out_wire": 1, "out_count": 2, "time": 20, "nonconsumable": [{"item": "Extruder Mold Wire", "count": 1}], "any_material": True},
+    {"machine": "bender", "mode": 1, "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "time_mult": 1.0, "any_material": True},
+    {"machine": "bender", "mode": 10, "in": "ingot", "in_count": 1, "out": "foil", "out_count": 8, "time_mult": 0.5, "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "time_mult": 1.0, "nonconsumable": [{"item": "Extruder Mold Plate", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rod", "out_count": 2, "time_mult": 0.5, "nonconsumable": [{"item": "Extruder Mold Rod", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "bolt", "out_count": 4, "time_mult": 0.25, "nonconsumable": [{"item": "Extruder Mold Bolt", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "ring", "out_count": 4, "time_mult": 0.5, "nonconsumable": [{"item": "Extruder Mold Ring", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear", "out_count": 1, "time_mult": 2.0, "nonconsumable": [{"item": "Extruder Mold Gear", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear_small", "out_count": 2, "time_mult": 1.0, "nonconsumable": [{"item": "Extruder Mold Small Gear", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rotor", "out_count": 1, "time_mult": 3.0, "nonconsumable": [{"item": "Extruder Mold Rotor", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "foil", "out_count": 4, "time_mult": 0.25, "nonconsumable": [{"item": "Extruder Mold Foil", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 9, "out": "block", "out_count": 1, "time_mult": 4.5, "nonconsumable": [{"item": "Extruder Mold Block", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out_wire": 1, "out_count": 2, "time_mult": 0.5, "nonconsumable": [{"item": "Extruder Mold Wire", "count": 1}], "any_material": True},
 ]
 
 SHAPED_RELATIONS = [
@@ -45,6 +45,8 @@ SHAPED_RELATIONS = [
 ]
 
 CUSTOM_RECIPES = []
+
+BASE_TIME = 20
 
 
 def main():
@@ -90,8 +92,8 @@ def main():
             }
             if rel.get("mode") is not None:
                 entry["mode"] = rel["mode"]
-            if rel.get("time") is not None:
-                entry["time"] = max(1, int(round(rel["time"] * time_value)))
+            if rel.get("time_mult") is not None:
+                entry["time"] = max(1, int(round(BASE_TIME * rel["time_mult"] * time_value)))
             if rel.get("tier") is not None:
                 entry["energy"] = {"type": "eu",
                                    "euPerTick": tier_eu.get(rel["tier"], 2),
