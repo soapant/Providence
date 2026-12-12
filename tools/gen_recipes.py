@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from material_names import color_display, form_display, load_colors, load_ore_flags, load_leach_flags
+from material_data import load_rows
 
 RELATIONS = [
     {"machine": "furnace", "in": "raw_ore", "in_count": 4, "out": "ingot", "out_count": 1},
@@ -22,19 +23,18 @@ RELATIONS = [
     {"machine": "wiremill", "mode": 32, "in": "ingot", "in_count": 16, "out_wire": 32, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 64, "in": "ingot", "in_count": 32, "out_wire": 64, "out_count": 1, "any_material": True},
     {"machine": "fluid_extractor", "in": "ingot", "in_count": 1, "out_fluid": "molten_{color}", "out_amount": 144, "nonconsumable": [{"item": "Ingot Casting Mold", "count": 1}], "any_material": True},
-    {"machine": "bender", "mode": 1, "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "any_material": True},
-    {"machine": "bender", "mode": 1, "in": "ingot_double", "in_count": 1, "out": "plate_double", "out_count": 1, "any_material": True},
-    {"machine": "bender", "mode": 10, "in": "ingot", "in_count": 1, "out": "foil", "out_count": 8, "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "nonconsumable": [{"item": "Extruder Mold Plate", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rod", "out_count": 2, "nonconsumable": [{"item": "Extruder Mold Rod", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "bolt", "out_count": 4, "nonconsumable": [{"item": "Extruder Mold Bolt", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "ring", "out_count": 4, "nonconsumable": [{"item": "Extruder Mold Ring", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear", "out_count": 1, "nonconsumable": [{"item": "Extruder Mold Gear", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear_small", "out_count": 2, "nonconsumable": [{"item": "Extruder Mold Small Gear", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rotor", "out_count": 1, "nonconsumable": [{"item": "Extruder Mold Rotor", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "foil", "out_count": 4, "nonconsumable": [{"item": "Extruder Mold Foil", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 9, "out": "block", "out_count": 1, "nonconsumable": [{"item": "Extruder Mold Block", "count": 1}], "any_material": True},
-    {"machine": "extruder", "in": "ingot", "in_count": 1, "out_wire": 1, "out_count": 2, "nonconsumable": [{"item": "Extruder Mold Wire", "count": 1}], "any_material": True},
+    {"machine": "bender", "mode": 1, "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "time": 20, "any_material": True},
+    {"machine": "bender", "mode": 10, "in": "ingot", "in_count": 1, "out": "foil", "out_count": 8, "time": 20, "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "time": 20, "nonconsumable": [{"item": "Extruder Mold Plate", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rod", "out_count": 2, "time": 20, "nonconsumable": [{"item": "Extruder Mold Rod", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "bolt", "out_count": 4, "time": 20, "nonconsumable": [{"item": "Extruder Mold Bolt", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "ring", "out_count": 4, "time": 20, "nonconsumable": [{"item": "Extruder Mold Ring", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear", "out_count": 1, "time": 20, "nonconsumable": [{"item": "Extruder Mold Gear", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "gear_small", "out_count": 2, "time": 20, "nonconsumable": [{"item": "Extruder Mold Small Gear", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "rotor", "out_count": 1, "time": 20, "nonconsumable": [{"item": "Extruder Mold Rotor", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "foil", "out_count": 4, "time": 20, "nonconsumable": [{"item": "Extruder Mold Foil", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 9, "out": "block", "out_count": 1, "time": 20, "nonconsumable": [{"item": "Extruder Mold Block", "count": 1}], "any_material": True},
+    {"machine": "extruder", "in": "ingot", "in_count": 1, "out_wire": 1, "out_count": 2, "time": 20, "nonconsumable": [{"item": "Extruder Mold Wire", "count": 1}], "any_material": True},
 ]
 
 SHAPED_RELATIONS = [
@@ -51,14 +51,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "material_data.json")))
+    ap.add_argument("--voltage-data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "voltage_data.json")))
     ap.add_argument("--out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "gen_recipes.json")))
     args = ap.parse_args()
 
     colors = load_colors(args.data)
     flags = load_ore_flags(args.data)
     leach = load_leach_flags(args.data)
+    material_rows = {r["name"]: r for r in load_rows(args.data)}
+    tier_eu = {r["name"]: int(float(r.get("eu_per_tick") or 0))
+               for r in load_rows(args.voltage_data)}
     recipes = []
     for color in colors:
+        time_value = float(material_rows.get(color, {}).get("timeValue") or 1)
         for rel in RELATIONS:
             if not rel.get("any_material") and color not in flags:
                 continue
@@ -86,8 +91,12 @@ def main():
             if rel.get("mode") is not None:
                 entry["mode"] = rel["mode"]
             if rel.get("time") is not None:
-                entry["time"] = rel["time"]
-            if rel.get("energy") is not None:
+                entry["time"] = max(1, int(round(rel["time"] * time_value)))
+            if rel.get("tier") is not None:
+                entry["energy"] = {"type": "eu",
+                                   "euPerTick": tier_eu.get(rel["tier"], 2),
+                                   "minTier": rel["tier"]}
+            elif rel.get("energy") is not None:
                 entry["energy"] = {"type": "eu", "euPerTick": rel["energy"][0], "minTier": rel["energy"][1]}
             recipes.append(entry)
     for color in colors:

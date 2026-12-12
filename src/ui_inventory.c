@@ -782,8 +782,9 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     if (tierName == NULL) tierName = "-";
     if (tierColor == NULL) tierColor = "FFFFFF";
     char line[256];
-    snprintf(line, sizeof(line), "Time: %u t   EU/t: %u   Voltage: ^%s%s^r",
-             time, (unsigned)eu, tierColor, tierName);
+    float seconds = (float)time / (float)TICK_HZ;
+    snprintf(line, sizeof(line), "Time: %.1f s   EU/t: %u   Voltage: ^%s%s^r",
+             seconds, (unsigned)eu, tierColor, tierName);
     float fontSize = Ui_Scale(20);
     float w = Ui_MeasureTextMarkup(line, fontSize);
     Ui_DrawTextMarkup(line,
