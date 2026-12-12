@@ -1530,16 +1530,6 @@
     "voltageTier": "MV"
   },
   {
-    "name": "slurry",
-    "hex": "#9a8f80",
-    "hue_shift": "34.62",
-    "saturation": "16.88",
-    "brightness": "60.39",
-    "displayName": "Slurry",
-    "tooltip": "H2O + Solids",
-    "voltageTier": "ULV"
-  },
-  {
     "name": "tar",
     "hex": "#201510",
     "hue_shift": "18.75",
@@ -1832,47 +1822,11 @@
     "voltageTier": "MV"
   },
   {
-    "name": "gold_pregnant_solution",
-    "hex": "#e2d58a",
-    "hue_shift": "0.00",
-    "saturation": "0.00",
-    "brightness": "86.00",
-    "displayName": "Gold Pregnant Solution",
-    "tooltip": "Au(CN)2-",
-    "voltageTier": "HV"
-  },
-  {
-    "name": "silver_pregnant_solution",
-    "hex": "#d9dde2",
-    "hue_shift": "0.00",
-    "saturation": "0.00",
-    "brightness": "86.00",
-    "displayName": "Silver Pregnant Solution",
-    "tooltip": "Ag(CN)2-",
-    "voltageTier": "HV"
-  },
-  {
-    "name": "pgm_pregnant_solution",
-    "hex": "#d2c7a0",
-    "hue_shift": "0.00",
-    "saturation": "0.00",
-    "brightness": "82.00",
-    "displayName": "PGM Pregnant Solution",
-    "voltageTier": "HV"
-  },
-  {
     "name": "sodium_hydroxide_solution",
     "hex": "#dde3df",
     "displayName": "Sodium Hydroxide Solution",
     "tooltip": "NaOH",
     "voltageTier": "MV"
-  },
-  {
-    "name": "molten_alumina",
-    "hex": "#e8dcc8",
-    "displayName": "Molten Alumina",
-    "tooltip": "Al2O3",
-    "voltageTier": "HV"
   },
   {
     "name": "copper_sulfate_solution",
@@ -1906,13 +1860,6 @@
     "name": "pgm_chloride_solution",
     "hex": "#d2c7a0",
     "displayName": "PGM Chloride Solution",
-    "voltageTier": "HV"
-  },
-  {
-    "name": "molten_cryolite",
-    "hex": "#e6e9e4",
-    "displayName": "Molten Cryolite",
-    "tooltip": "Na3AlF6",
     "voltageTier": "HV"
   },
   {

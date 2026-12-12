@@ -1077,13 +1077,6 @@
       "tier": "MV"
     },
     {
-      "name": "slurry",
-      "displayName": "Slurry",
-      "texture": "assets/fluid/slurry.png",
-      "tooltip": "H2O + Solids",
-      "tier": "ULV"
-    },
-    {
       "name": "tar",
       "displayName": "Tar",
       "texture": "assets/fluid/tar.png",
@@ -1329,39 +1322,11 @@
       "tier": "MV"
     },
     {
-      "name": "gold_pregnant_solution",
-      "displayName": "Gold Pregnant Solution",
-      "texture": "assets/fluid/gold_pregnant_solution.png",
-      "tooltip": "Au(CN)2-",
-      "tier": "HV"
-    },
-    {
-      "name": "silver_pregnant_solution",
-      "displayName": "Silver Pregnant Solution",
-      "texture": "assets/fluid/silver_pregnant_solution.png",
-      "tooltip": "Ag(CN)2-",
-      "tier": "HV"
-    },
-    {
-      "name": "pgm_pregnant_solution",
-      "displayName": "PGM Pregnant Solution",
-      "texture": "assets/fluid/pgm_pregnant_solution.png",
-      "tooltip": "",
-      "tier": "HV"
-    },
-    {
       "name": "sodium_hydroxide_solution",
       "displayName": "Sodium Hydroxide Solution",
       "texture": "assets/fluid/sodium_hydroxide_solution.png",
       "tooltip": "NaOH",
       "tier": "MV"
-    },
-    {
-      "name": "molten_alumina",
-      "displayName": "Molten Alumina",
-      "texture": "assets/fluid/molten_alumina.png",
-      "tooltip": "Al2O3",
-      "tier": "HV"
     },
     {
       "name": "copper_sulfate_solution",
@@ -1396,13 +1361,6 @@
       "displayName": "PGM Chloride Solution",
       "texture": "assets/fluid/pgm_chloride_solution.png",
       "tooltip": "",
-      "tier": "HV"
-    },
-    {
-      "name": "molten_cryolite",
-      "displayName": "Molten Cryolite",
-      "texture": "assets/fluid/molten_cryolite.png",
-      "tooltip": "Na3AlF6",
       "tier": "HV"
     },
     {

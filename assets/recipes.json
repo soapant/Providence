@@ -505,31 +505,6 @@
       "shaped": false,
       "inputs": [
         {
-          "fluid": "slurry",
-          "amount": 1000
-        }
-      ],
-      "outputs": [
-        {
-          "fluid": "water",
-          "amount": 1000
-        },
-        {
-          "item": "Slag Dust",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32,
-        "minTier": "LV"
-      }
-    },
-    {
-      "machine": "filter_press",
-      "shaped": false,
-      "inputs": [
-        {
           "fluid": "ore_slurry",
           "amount": 1000
         }
