@@ -11,6 +11,22 @@
 #define BIN_OUTPUT BUILD_FOLDER "/providence"
 #endif
 
+static const char *embedded_stub_c =
+    "const unsigned char *providence_items_atlas_png = 0;\n"
+    "const unsigned int providence_items_atlas_png_len = 0;\n"
+    "const unsigned long long providence_items_atlas_sig = 0;\n"
+    "const int providence_items_atlas_npaths = 0;\n"
+    "const int providence_items_atlas_tilesPerRow = 0;\n"
+    "const int providence_items_atlas_pixelSize = 0;\n"
+    "const unsigned char *providence_blocks_atlas_png = 0;\n"
+    "const unsigned int providence_blocks_atlas_png_len = 0;\n"
+    "const unsigned long long providence_blocks_atlas_sig = 0;\n"
+    "const int providence_blocks_atlas_npaths = 0;\n"
+    "const int providence_blocks_atlas_tilesPerRow = 0;\n"
+    "const int providence_blocks_atlas_pixelSize = 0;\n"
+    "const unsigned char *providence_assets_pack = 0;\n"
+    "const unsigned int providence_assets_pack_len = 0;\n";
+
 static Nob_File_Paths sources = {0};
 static Nob_File_Paths headers = {0};
 
@@ -247,7 +263,7 @@ static bool gen_textures(bool force) {
   cmd.count = 0;
   static const char *gen_skip[] = {"apply_colors.py", "common.py",
                                    "material_data.py", "ore_recipes.py",
-                                   "gen_ores_json.py"};
+                                   "gen_ores_json.py", "gen_embedded.py"};
   Nob_File_Paths gen_tools = {0};
   if (!nob_read_entire_dir("tools", &gen_tools))
     return false;
@@ -268,12 +284,69 @@ static bool gen_textures(bool force) {
     if (!nob_cmd_run(&cmd))
       return false;
   }
-  cmd.count = 0;
-  nob_cmd_append(&cmd, BIN_OUTPUT, "--bake-atlas");
-  nob_log(NOB_INFO, "Baking pre-built texture atlases...");
-  if (!nob_cmd_run(&cmd))
-    return false;
   return true;
+}
+
+static bool build_link_game(Nob_File_Paths *objs) {
+  nob_log(NOB_INFO, "Linking %s...", BIN_OUTPUT);
+  Nob_Cmd cmd = {0};
+  nob_cc(&cmd);
+  nob_cmd_append(&cmd, "-o", BIN_OUTPUT);
+  for (size_t i = 0; i < objs->count; ++i) {
+    nob_cmd_append(&cmd, objs->items[i]);
+  }
+#ifdef _WIN32
+  nob_cmd_append(&cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
+  nob_cmd_append(&cmd, "-lraylib");
+  nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
+  nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
+#else
+  nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
+  nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
+  nob_cmd_append(&cmd, "-pthread");
+#endif
+  nob_cmd_append(&cmd, "-lm");
+  nob_cmd_append(&cmd, "-O3", "-Wno-missing-field-initializers");
+  if (!nob_cmd_run(&cmd)) {
+    return false;
+  }
+  return true;
+}
+
+static uint64_t atlasHashAcc;
+
+static uint64_t atlas_hash_add(uint64_t h, const char *path) {
+  struct stat st;
+  uint64_t fh = 1469598103934665603ULL;
+  for (const char *p = path; *p; p++) {
+    fh ^= (unsigned char)*p;
+    fh *= 1099511628211ULL;
+  }
+  if (stat(path, &st) == 0) {
+    fh ^= (uint64_t)st.st_size + 0x9e3779b97f4a7c15ULL + (fh << 6) + (fh >> 2);
+    fh ^= (uint64_t)st.st_mtime * 1099511628211ULL;
+  } else {
+    fh ^= 0xdeadbeefULL;
+  }
+  return h + fh;
+}
+
+static bool atlas_collect_file(Nob_Walk_Entry entry) {
+  if (entry.type == NOB_FILE_REGULAR) {
+    atlasHashAcc = atlas_hash_add(atlasHashAcc, entry.path);
+  }
+  return true;
+}
+
+static uint64_t atlas_inputs_hash(void) {
+  uint64_t h = 1469598103934665603ULL;
+  const char *files[] = {"src/items.c", "src/block.c"};
+  for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
+    h = atlas_hash_add(h, files[i]);
+  atlasHashAcc = h;
+  nob_walk_dir("assets", atlas_collect_file);
+  nob_walk_dir("core", atlas_collect_file);
+  return atlasHashAcc;
 }
 
 static void print_usage(const char *prog) {
@@ -345,6 +418,13 @@ int main(int argc, char **argv) {
     return 1;
   }
 
+  if (!nob_file_exists("build/embedded_data.c")) {
+    if (!nob_write_entire_file("build/embedded_data.c", embedded_stub_c,
+                               strlen(embedded_stub_c)))
+      return 1;
+  }
+  nob_da_append(&sources, strdup("build/embedded_data.c"));
+
   bool any_compiled = false;
   Nob_Procs procs = {0};
   size_t max_procs = nob_nprocs() ? nob_nprocs() : 4;
@@ -391,32 +471,61 @@ int main(int argc, char **argv) {
       nob_needs_rebuild(BIN_OUTPUT, (const char **)objs.items, objs.count) != 0;
 
   if (needs_link) {
-    nob_log(NOB_INFO, "Linking %s...", BIN_OUTPUT);
-    Nob_Cmd cmd = {0};
-    nob_cc(&cmd);
-    nob_cmd_append(&cmd, "-o", BIN_OUTPUT);
-    for (size_t i = 0; i < objs.count; ++i) {
-      nob_cmd_append(&cmd, objs.items[i]);
-    }
-#ifdef _WIN32
-    nob_cmd_append(&cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
-    nob_cmd_append(&cmd, "-lraylib");
-    nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
-    nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
-#else
-    nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
-    nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
-    nob_cmd_append(&cmd, "-pthread");
-#endif
-    nob_cmd_append(&cmd, "-lm");
-    nob_cmd_append(&cmd, "-O3","-Wno-missing-field-initializers");
-
-    if (!nob_cmd_run(&cmd)) {
+    if (!build_link_game(&objs))
       return 1;
-    }
     nob_log(NOB_INFO, "Build successful!");
   } else {
     nob_log(NOB_INFO, "Binaries are up to date.");
+  }
+
+  {
+    uint64_t atlasHash = atlas_inputs_hash();
+    uint64_t stampHash = 0;
+    bool stampOk = false;
+    Nob_String_Builder stamp = {0};
+    if (nob_read_entire_file("build/atlas_stamp.txt", &stamp) &&
+        stamp.count > 0) {
+      char stampBuf[32];
+      size_t n = stamp.count < sizeof(stampBuf) - 1 ? stamp.count
+                                                     : sizeof(stampBuf) - 1;
+      memcpy(stampBuf, stamp.items, n);
+      stampBuf[n] = '\0';
+      stampHash = strtoull(stampBuf, NULL, 10);
+      stampOk = (stampHash == atlasHash);
+    }
+    nob_sb_free(stamp);
+    if (!stampOk) {
+      nob_log(NOB_INFO, "Baking texture atlases into executable...");
+      Nob_Cmd bake = {0};
+      nob_cmd_append(&bake, BIN_OUTPUT, "--bake-atlas");
+      if (!nob_cmd_run(&bake))
+        return 1;
+      Nob_Cmd gen = {0};
+      nob_cmd_append(&gen, "python3", "tools/gen_embedded.py");
+      if (!nob_cmd_run(&gen))
+        return 1;
+      Nob_Cmd cc = {0};
+      nob_cc(&cc);
+      nob_cmd_append(&cc, "-Wall", "-Wextra", "-ggdb", "-O3",
+                     "-Wno-missing-field-initializers");
+      nob_cmd_append(&cc, "-Iinclude");
+#ifndef _WIN32
+      nob_cmd_append(&cc, "-pthread");
+#endif
+      nob_cmd_append(&cc, "-c", "build/embedded_data.c");
+      nob_cmd_append(&cc, "-o", strdup(get_obj_path("build/embedded_data.c")));
+      if (!nob_cmd_run(&cc))
+        return 1;
+      if (!build_link_game(&objs))
+        return 1;
+      char stampBuf[32];
+      snprintf(stampBuf, sizeof(stampBuf), "%llu\n",
+               (unsigned long long)atlasHash);
+      if (!nob_write_entire_file("build/atlas_stamp.txt", stampBuf,
+                                 strlen(stampBuf)))
+        return 1;
+      nob_log(NOB_INFO, "Build successful!");
+    }
   }
 
   if (do_test) {

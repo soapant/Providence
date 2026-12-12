@@ -38,6 +38,7 @@ bool PlatformThreadCreate(PlatformThread *thread, PlatformThreadFunc func,
 void PlatformThreadJoin(PlatformThread thread);
 
 bool Platform_ReplaceFile(const char *src, const char *dst);
+bool Platform_MakeDirectory(const char *path);
 
 uint64_t Platform_NowMicros(void);
 uint64_t Platform_NowNanos(void);

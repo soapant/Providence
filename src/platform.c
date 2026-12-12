@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <errno.h>
+#include <sys/stat.h>
 
 #if defined(_WIN32)
 void PlatformMutexInit(PlatformMutex *mutex) {
@@ -64,6 +66,10 @@ void PlatformThreadJoin(PlatformThread thread) {
 bool Platform_ReplaceFile(const char *src, const char *dst) {
   return MoveFileExA(src, dst,
                      MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != 0;
+}
+
+bool Platform_MakeDirectory(const char *path) {
+  return CreateDirectoryA(path, NULL) != 0 || GetLastError() == ERROR_ALREADY_EXISTS;
 }
 
 static uint64_t Platform_QpcFrequency(void) {
@@ -146,6 +152,10 @@ void PlatformThreadJoin(PlatformThread thread) { pthread_join(thread, NULL); }
 
 bool Platform_ReplaceFile(const char *src, const char *dst) {
   return rename(src, dst) == 0;
+}
+
+bool Platform_MakeDirectory(const char *path) {
+  return mkdir(path, 0755) == 0 || errno == EEXIST;
 }
 
 uint64_t Platform_NowMicros(void) {

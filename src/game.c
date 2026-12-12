@@ -13,6 +13,7 @@
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "atlas_bake.h"
+#include "embedded_assets.h"
 #include "deps/raymath.h"
 
 bool g_bakeAtlasMode = false;
@@ -143,6 +144,7 @@ static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count,
 }
 
 void Game_InitData(void) {
+  EmbeddedAssets_EnsureExtracted();
   Module_InitAll();
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");

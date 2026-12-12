@@ -20,24 +20,21 @@ static inline uint64_t AtlasBakeSigAdd(uint64_t h, const char *s) {
 }
 
 static inline void AtlasBakeEnsureDir(void) {
-  mkdir("assets/atlas", 0755);
+  mkdir("build/atlas", 0755);
 }
 
-static inline bool AtlasBakeMetaMatches(const char *metaPath, uint64_t sig,
-                                        int npaths, int tilesPerRow,
-                                        int pixelSize) {
-  FILE *f = fopen(metaPath, "r");
-  if (f == NULL)
-    return false;
-  unsigned long long s = 0;
-  int np = 0, tpr = 0, px = 0;
-  bool ok = false;
-  if (fscanf(f, "%llu %d %d %d", &s, &np, &tpr, &px) == 4)
-    ok = (s == (unsigned long long)sig && np == npaths && tpr == tilesPerRow &&
-          px == pixelSize);
-  fclose(f);
-  return ok;
-}
+extern const unsigned char *providence_items_atlas_png;
+extern const unsigned int providence_items_atlas_png_len;
+extern const unsigned long long providence_items_atlas_sig;
+extern const int providence_items_atlas_npaths;
+extern const int providence_items_atlas_tilesPerRow;
+extern const int providence_items_atlas_pixelSize;
+extern const unsigned char *providence_blocks_atlas_png;
+extern const unsigned int providence_blocks_atlas_png_len;
+extern const unsigned long long providence_blocks_atlas_sig;
+extern const int providence_blocks_atlas_npaths;
+extern const int providence_blocks_atlas_tilesPerRow;
+extern const int providence_blocks_atlas_pixelSize;
 
 static inline void AtlasBakeWriteMeta(const char *metaPath, uint64_t sig,
                                       int npaths, int tilesPerRow,

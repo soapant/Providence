@@ -234,10 +234,13 @@ void Item_InitRegistry(void) {
 
   Image atlasImage = {0};
   bool bakedLoaded = false;
-  if (!g_bakeAtlasMode &&
-      AtlasBakeMetaMatches("assets/atlas/items.meta", atlasSig, npaths,
-                           tilesPerRow, atlasPixelSize)) {
-    atlasImage = LoadImage("assets/atlas/items.png");
+  if (!g_bakeAtlasMode && providence_items_atlas_png != NULL &&
+      providence_items_atlas_sig == atlasSig &&
+      providence_items_atlas_npaths == npaths &&
+      providence_items_atlas_tilesPerRow == tilesPerRow &&
+      providence_items_atlas_pixelSize == atlasPixelSize) {
+    atlasImage = LoadImageFromMemory(".png", providence_items_atlas_png,
+                                     (int)providence_items_atlas_png_len);
     if (atlasImage.width == atlasPixelSize &&
         atlasImage.height == atlasPixelSize)
       bakedLoaded = true;
@@ -272,8 +275,8 @@ void Item_InitRegistry(void) {
     }
     if (g_bakeAtlasMode) {
       AtlasBakeEnsureDir();
-      ExportImage(atlasImage, "assets/atlas/items.png");
-      AtlasBakeWriteMeta("assets/atlas/items.meta", atlasSig, npaths,
+      ExportImage(atlasImage, "build/atlas/items.png");
+      AtlasBakeWriteMeta("build/atlas/items.meta", atlasSig, npaths,
                          tilesPerRow, atlasPixelSize);
     }
   }
