@@ -44,6 +44,9 @@ static const VoltageRelation voltageRelations[] = {
     {"1 SMC Core + 6 material_winding + 1 material_cage + 1 Steel Shaft + 1 "
      "Cast Iron Housing + 2 Ball Bearing + 1 Resin",
      "1 voltage_motor", 0, 0},
+    {"1 SMC Core + 6 material_winding + 2 Neodymium Magnet + 1 Steel Shaft + "
+     "1 Cast Iron Housing + 2 Ball Bearing + 1 Resin",
+     "1 voltage_motor", 0, 0},
     {"1 material_barrel + 1 material_piston_rod + 1 material_piston_head + 1 "
      "material_base_cap + 1 material_gland + 2 Lip Seal",
      "1 voltage_piston", 0, 0},
@@ -83,6 +86,16 @@ static const VoltageRelation voltageRelations[] = {
     {"8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 "
      "material_busbar + 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium",
      "1 voltage_field_generator", 1, 0},
+    {"1 material_frame + 1 material_casing + 1 material_pin + 1 "
+     "material_piston_body + 1 material_piston_head + 1 material_piston_rod + "
+     "1 material_winding + 2 Ball Bearing + 1 Plc",
+     "1 voltage_robot_arm", 0, 0},
+    {"1 material_case + 1 material_probe + 1 material_winding + 1 SMC Core + "
+     "1 Rectifier + 1 Contact Pin + 1 Gasket",
+     "1 voltage_sensor", 0, 0},
+    {"1 material_casing + 1 material_busbar + 1 material_winding + 1 Solid "
+     "Core + 1 Contact Pin + 1 Contact Tip + 1 Steel Spring + 1 Gasket",
+     "1 voltage_breaker", 0, 0},
 };
 
 static const char *const genericRelations[] = {
@@ -279,42 +292,7 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
 }
 
 RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
-  RelationVoltageTierRecipes(VOLT_LV, false);
-  recipe("1 SMC Core + 6 Tin Winding + 1 Tin Cage + 1 Steel Shaft + 1 Cast "
-         "Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
-  recipe(
-      "1 SMC Core + 6 Tin Winding + 2 Neodymium Magnet + 1 Steel Shaft + 1 "
-      "Cast Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
-  recipe("1 Tin Barrel + 1 Tin Piston Rod + 1 Tin Piston Head + 1 Tin Base Cap "
-         "+ 1 Tin Gland + 2 Lip Seal -> 1 ULV Electric Piston");
-  recipe("1 Tin Piston Body + 3 Tin Piston Ring + 1 Tin Pin -> 1 ULV Electric "
-         "Piston");
-  recipe("1 Tin Casing + 1 Tin Impeller + 1 Steel Shaft + 1 Mechanical Seal + "
-         "2 Ball Bearing + 1 ULV Electric Motor -> 1 ULV Electric Pump");
-  recipe(
-      "2 Tin Channel + 2 Tin Rollers + 2 Steel Shaft + 4 Ball Bearing + 2 Tin "
-      "Pulley + 1 Tin Gear + 1 ULV Electric Motor -> 1 ULV Conveyor Module");
-  recipe("1 Molded Housing + 2 Contact Tip + 2 Tin Busbar + 4 Tin Winding + 1 "
-         "Solid Core + 2 Tin Plate + 1 Steel Spring -> 1 ULV Contactor");
-  recipe("1 Tin 1x Wire + 1 Ceramic Tube + 1 Quartz Dust + 2 Brass Ring -> 1 "
-         "ULV Fuse");
-  recipe("2 Contact Pin + 1 Tin Casing + 1 Molded Housing -> 1 ULV Connector");
-  recipe("1 Silicon Die + 1 Tin Frame + 1 Tin 1x Wire + 1 Molding Compound + 1 "
-         "Tin Casing -> 1 ULV Chip");
-  recipe(
-      "1 Tin Probe + 1 ULV Chip + 1 ULV Connector + 1 Resin -> 1 Level Sensor");
-  recipe("1 Tin Flow Tube + 4 Tin Winding + 2 Platinum Foil + 1 ULV Chip + 1 "
-         "ULV Connector -> 1 Flow Meter");
-  recipe("1 Chromel 1x Wire + 1 Alumel 1x Wire + 1 Tin Sheath + 1 Magnesium "
-         "Oxide Dust + 1 ULV Connector -> 1 Thermocouple");
-  recipe("1 LED Die + 1 Aluminium Frame + 1 Gold 1x Wire + 1 Aluminium Lens + "
-         "1 Molding Compound + 1 ULV Chip -> 1 ULV Emitter");
-  recipe("1 Piezo Disc + 1 Molded Housing -> 1 ULV Emitter");
-  recipe("16 Tin Winding + 1 Solid Core + 2 Resin + 1 ULV Chip + 1 Tin Busbar "
-         "-> 1 ULV Field Generator");
-  recipe("8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 ULV Chip + 1 Tin Busbar "
-         "+ 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium -> 1 ULV "
-         "Field Generator");
+  RelationVoltageTierRecipes(VOLT_ULV, false);
   for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
        i++)
     recipe(genericRelations[i]);
