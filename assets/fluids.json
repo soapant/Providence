@@ -1469,6 +1469,27 @@
       "tier": "MV"
     },
     {
+      "name": "natural_gas",
+      "displayName": "Natural Gas",
+      "texture": "assets/fluid/natural_gas.png",
+      "tooltip": "CH4 + He + N2 + CO2",
+      "tier": "MV"
+    },
+    {
+      "name": "photoresist",
+      "displayName": "Photoresist",
+      "texture": "assets/fluid/photoresist.png",
+      "tooltip": "Resin + Acetone",
+      "tier": "EV"
+    },
+    {
+      "name": "trichlorosilane",
+      "displayName": "Trichlorosilane",
+      "texture": "assets/fluid/trichlorosilane.png",
+      "tooltip": "SiHCl3",
+      "tier": "HV"
+    },
+    {
       "name": "molten_aluminium",
       "displayName": "Molten Aluminium",
       "texture": "assets/fluid/molten_aluminium.png",
