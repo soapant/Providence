@@ -10,9 +10,9 @@ typedef struct {
   const char *output;
   int mode;
   double timeMult;
-} GenVoltageRelation;
+} VoltageRelation;
 
-static const GenVoltageRelation genVoltageRelations[] = {
+static const VoltageRelation voltageRelations[] = {
     {"1 SMC Core + 6 material_winding + 1 material_cage + 1 Steel Shaft + 1 Cast Iron Housing + 2 Ball Bearing + 1 Resin", "1 voltage_motor", 0, 0},
     {"1 material_barrel + 1 material_piston_rod + 1 material_piston_head + 1 material_base_cap + 1 material_gland + 2 Lip Seal", "1 voltage_piston", 0, 0},
     {"1 material_piston_body + 3 material_piston_ring + 1 material_pin", "1 voltage_piston", 1, 0},
@@ -31,35 +31,54 @@ static const GenVoltageRelation genVoltageRelations[] = {
     {"8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 material_busbar + 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium", "1 voltage_field_generator", 1, 0},
 };
 
-static const char *const genGenericRelations[] = {
+static const char *const genericRelations[] = {
     "1 Copper Clad Laminate + 1 material_wire + 2 Solder 1x Wire + 50mB ferric_chloride -> 1 Circuit Board",
     "6 Steel Ball + 1 Steel Retainer + 1 Grease -> 1 Ball Bearing",
     "1 Rubber + 1 Tin Case + 1 Tin Spring -> 1 Lip Seal",
 };
 
-static long GenRelationTicks(double timeMult, const MaterialData *mat) {
+static void RelationMaterials(void) {
+  static bool loaded = false;
+  if (!loaded) {
+    MaterialData_Load("core/material_data.json");
+    loaded = true;
+  }
+}
+
+typedef void (*RelationMaterialFn)(const MaterialData *mat);
+
+static void RelationForEachMaterial(RelationMaterialFn fn) {
+  RelationMaterials();
+  for (int i = 0; i < MaterialData_Count(); i++) {
+    const MaterialData *mat = MaterialData_Get(i);
+    if (mat != NULL)
+      fn(mat);
+  }
+}
+
+static long RelationTicks(double timeMult, const MaterialData *mat) {
   double tv = mat != NULL && mat->timeValue > 0 ? mat->timeValue : 1.0;
   long t = (long)llrint(20.0 * timeMult * tv);
   return t < 1 ? 1 : t;
 }
 
-RECIPE_MODULE(GenAssemblerRecipes, "assembler", VOLT_LV) {
-  MaterialData_Load("core/material_data.json");
+RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
+  RelationMaterials();
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     const VoltageTierDef *td = VoltageTier_Get(t);
     if (td == NULL || td->ingotMaterial == NULL ||
         td->ingotMaterial[0] == '\0')
       continue;
     const MaterialData *mat = MaterialData_Find(td->ingotMaterial);
-    for (size_t i = 0; i < sizeof(genVoltageRelations) /
-                               sizeof(genVoltageRelations[0]);
+    for (size_t i = 0; i < sizeof(voltageRelations) /
+                               sizeof(voltageRelations[0]);
          i++) {
-      const GenVoltageRelation *rel = &genVoltageRelations[i];
+      const VoltageRelation *rel = &voltageRelations[i];
       char buf[1024];
       int n = snprintf(buf, sizeof(buf), "%s -> %s", rel->inputs, rel->output);
       if (rel->timeMult > 0)
         n += snprintf(buf + n, sizeof(buf) - (size_t)n, " | %ldt",
-                      GenRelationTicks(rel->timeMult, mat));
+                      RelationTicks(rel->timeMult, mat));
       n += snprintf(buf + n, sizeof(buf) - (size_t)n, " | %llueu",
                     (unsigned long long)VoltageTier_EuPerTick(t));
       if (rel->mode != 0)
@@ -67,13 +86,12 @@ RECIPE_MODULE(GenAssemblerRecipes, "assembler", VOLT_LV) {
       recipe_tier(t, buf);
     }
   }
-  for (size_t i = 0; i < sizeof(genGenericRelations) /
-                             sizeof(genGenericRelations[0]);
-       i++)
-    recipe_tier(VOLT_ULV, genGenericRelations[i]);
+  for (size_t i = 0;
+       i < sizeof(genericRelations) / sizeof(genericRelations[0]); i++)
+    recipe_tier(VOLT_ULV, genericRelations[i]);
 }
 
-RECIPE_MODULE(GenCraftingRecipes, "crafting_table", VOLT_ULV) {
+RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
   recipe("1 SMC Core + 6 Tin Winding + 1 Tin Cage + 1 Steel Shaft + 1 Cast Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
   recipe("1 SMC Core + 6 Tin Winding + 2 Neodymium Magnet + 1 Steel Shaft + 1 Cast Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
   recipe("1 Tin Barrel + 1 Tin Piston Rod + 1 Tin Piston Head + 1 Tin Base Cap + 1 Tin Gland + 2 Lip Seal -> 1 ULV Electric Piston");
@@ -91,14 +109,13 @@ RECIPE_MODULE(GenCraftingRecipes, "crafting_table", VOLT_ULV) {
   recipe("1 Piezo Disc + 1 Molded Housing -> 1 ULV Emitter");
   recipe("16 Tin Winding + 1 Solid Core + 2 Resin + 1 ULV Chip + 1 Tin Busbar -> 1 ULV Field Generator");
   recipe("8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 ULV Chip + 1 Tin Busbar + 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium -> 1 ULV Field Generator");
-  for (size_t i = 0; i < sizeof(genGenericRelations) /
-                             sizeof(genGenericRelations[0]);
-       i++)
-    recipe(genGenericRelations[i]);
+  for (size_t i = 0;
+       i < sizeof(genericRelations) / sizeof(genericRelations[0]); i++)
+    recipe(genericRelations[i]);
 }
 
-static void GenFormName(char *buf, size_t cap, const char *form,
-                        const char *color) {
+static void RelationFormName(char *buf, size_t cap, const char *form,
+                             const char *color) {
   static const struct {
     const char *form;
     const char *tmpl;
@@ -134,18 +151,18 @@ static void GenFormName(char *buf, size_t cap, const char *form,
   snprintf(buf, cap, "%s %s", color, title);
 }
 
-RECIPE_MODULE(GenFurnaceRecipes, "furnace", VOLT_ULV) {
-  MaterialData_Load("core/material_data.json");
-  for (int i = 0; i < MaterialData_Count(); i++) {
-    const MaterialData *mat = MaterialData_Get(i);
-    if (mat == NULL || !mat->hasOre)
-      continue;
-    char inName[192], outName[192], buf[512];
-    GenFormName(inName, sizeof(inName), "raw_ore", mat->displayName);
-    GenFormName(outName, sizeof(outName), "ingot", mat->displayName);
-    snprintf(buf, sizeof(buf), "6 %s -> 1 %s", inName, outName);
-    recipe(buf);
-  }
+static void RelationFurnaceMaterial(const MaterialData *mat) {
+  if (!mat->hasOre)
+    return;
+  char inName[192], outName[192], buf[512];
+  RelationFormName(inName, sizeof(inName), "raw_ore", mat->displayName);
+  RelationFormName(outName, sizeof(outName), "ingot", mat->displayName);
+  snprintf(buf, sizeof(buf), "6 %s -> 1 %s", inName, outName);
+  recipe(buf);
+}
+
+RECIPE_MODULE(FurnaceRelationRecipes, "furnace", VOLT_ULV) {
+  RelationForEachMaterial(RelationFurnaceMaterial);
 }
 
 typedef struct {
@@ -153,49 +170,45 @@ typedef struct {
   int outWire;
   int outCount;
   int mode;
-} GenWireRelation;
+} WireRelation;
 
-static const GenWireRelation genWireRelations[] = {
+static const WireRelation wireRelations[] = {
     {1, 1, 2, 1},  {1, 2, 1, 2}, {1, 0, 8, 3},   {2, 4, 1, 4},
     {4, 8, 1, 8},  {8, 16, 1, 16}, {16, 32, 1, 32}, {32, 64, 1, 64},
 };
 
-RECIPE_MODULE(GenWiremillRecipes, "wiremill", VOLT_ULV) {
-  MaterialData_Load("core/material_data.json");
-  for (int i = 0; i < MaterialData_Count(); i++) {
-    const MaterialData *mat = MaterialData_Get(i);
-    if (mat == NULL)
-      continue;
-    char inName[192];
-    GenFormName(inName, sizeof(inName), "ingot", mat->displayName);
-    for (size_t r = 0; r < sizeof(genWireRelations) /
-                                  sizeof(genWireRelations[0]);
-         r++) {
-      const GenWireRelation *rel = &genWireRelations[r];
-      char outName[192], buf[512];
-      if (rel->outWire > 0)
-        snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
-                 rel->outWire);
-      else
-        GenFormName(outName, sizeof(outName), "wire_fine", mat->displayName);
-      snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount,
-               inName, rel->outCount, outName, rel->mode);
-      recipe(buf);
-    }
+static void RelationWiremillMaterial(const MaterialData *mat) {
+  char inName[192];
+  RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
+  for (size_t r = 0; r < sizeof(wireRelations) / sizeof(wireRelations[0]);
+       r++) {
+    const WireRelation *rel = &wireRelations[r];
+    char outName[192], buf[512];
+    if (rel->outWire > 0)
+      snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
+               rel->outWire);
+    else
+      RelationFormName(outName, sizeof(outName), "wire_fine",
+                       mat->displayName);
+    snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount,
+             inName, rel->outCount, outName, rel->mode);
+    recipe(buf);
   }
 }
 
-RECIPE_MODULE(GenFluidExtractorRecipes, "fluid_extractor", VOLT_ULV) {
-  MaterialData_Load("core/material_data.json");
-  for (int i = 0; i < MaterialData_Count(); i++) {
-    const MaterialData *mat = MaterialData_Get(i);
-    if (mat == NULL)
-      continue;
-    char inName[192], buf[512];
-    GenFormName(inName, sizeof(inName), "ingot", mat->displayName);
-    snprintf(buf, sizeof(buf), "1 %s -> 144mB molten_%s", inName, mat->name);
-    recipe(buf);
-  }
+RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
+  RelationForEachMaterial(RelationWiremillMaterial);
+}
+
+static void RelationFluidExtractorMaterial(const MaterialData *mat) {
+  char inName[192], buf[512];
+  RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
+  snprintf(buf, sizeof(buf), "1 %s -> 144mB molten_%s", inName, mat->name);
+  recipe(buf);
+}
+
+RECIPE_MODULE(FluidExtractorRelationRecipes, "fluid_extractor", VOLT_ULV) {
+  RelationForEachMaterial(RelationFluidExtractorMaterial);
 }
 
 typedef struct {
@@ -203,33 +216,31 @@ typedef struct {
   int outCount;
   int mode;
   double timeMult;
-} GenBenderRelation;
+} BenderRelation;
 
-static const GenBenderRelation genBenderRelations[] = {
+static const BenderRelation benderRelations[] = {
     {"plate", 1, 1, 1.0},
     {"foil", 8, 10, 0.5},
 };
 
-RECIPE_MODULE(GenBenderRecipes, "bender", VOLT_ULV) {
-  MaterialData_Load("core/material_data.json");
-  for (int i = 0; i < MaterialData_Count(); i++) {
-    const MaterialData *mat = MaterialData_Get(i);
-    if (mat == NULL)
-      continue;
-    char inName[192];
-    GenFormName(inName, sizeof(inName), "ingot", mat->displayName);
-    for (size_t r = 0; r < sizeof(genBenderRelations) /
-                                  sizeof(genBenderRelations[0]);
-         r++) {
-      const GenBenderRelation *rel = &genBenderRelations[r];
-      char outName[192], buf[512];
-      GenFormName(outName, sizeof(outName), rel->outForm, mat->displayName);
-      snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d", 1,
-               inName, rel->outCount, outName,
-               GenRelationTicks(rel->timeMult, mat), rel->mode);
-      recipe(buf);
-    }
+static void RelationBenderMaterial(const MaterialData *mat) {
+  char inName[192];
+  RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
+  for (size_t r = 0; r < sizeof(benderRelations) / sizeof(benderRelations[0]);
+       r++) {
+    const BenderRelation *rel = &benderRelations[r];
+    char outName[192], buf[512];
+    RelationFormName(outName, sizeof(outName), rel->outForm,
+                     mat->displayName);
+    snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
+             rel->outCount, outName, RelationTicks(rel->timeMult, mat),
+             rel->mode);
+    recipe(buf);
   }
+}
+
+RECIPE_MODULE(BenderRelationRecipes, "bender", VOLT_ULV) {
+  RelationForEachMaterial(RelationBenderMaterial);
 }
 
 typedef struct {
@@ -239,9 +250,9 @@ typedef struct {
   int outWire;
   double timeMult;
   const char *mold;
-} GenExtruderRelation;
+} ExtruderRelation;
 
-static const GenExtruderRelation genExtruderRelations[] = {
+static const ExtruderRelation extruderRelations[] = {
     {"plate", 1, 1, 0, 1.0, "Extruder Mold Plate"},
     {"rod", 1, 2, 0, 0.5, "Extruder Mold Rod"},
     {"bolt", 1, 4, 0, 0.25, "Extruder Mold Bolt"},
@@ -254,61 +265,57 @@ static const GenExtruderRelation genExtruderRelations[] = {
     {NULL, 1, 2, 1, 0.5, "Extruder Mold Wire"},
 };
 
-RECIPE_MODULE(GenExtruderRecipes, "extruder", VOLT_ULV) {
-  MaterialData_Load("core/material_data.json");
-  for (int i = 0; i < MaterialData_Count(); i++) {
-    const MaterialData *mat = MaterialData_Get(i);
-    if (mat == NULL)
-      continue;
-    char inName[192];
-    GenFormName(inName, sizeof(inName), "ingot", mat->displayName);
-    for (size_t r = 0; r < sizeof(genExtruderRelations) /
-                                  sizeof(genExtruderRelations[0]);
-         r++) {
-      const GenExtruderRelation *rel = &genExtruderRelations[r];
-      char outName[192], buf[512];
-      if (rel->outForm != NULL)
-        GenFormName(outName, sizeof(outName), rel->outForm, mat->displayName);
-      else
-        snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
-                 rel->outWire);
-      snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt",
-               rel->inCount, inName, rel->mold, rel->outCount, outName,
-               GenRelationTicks(rel->timeMult, mat));
-      recipe(buf);
-    }
+static void RelationExtruderMaterial(const MaterialData *mat) {
+  char inName[192];
+  RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
+  for (size_t r = 0; r < sizeof(extruderRelations) /
+                              sizeof(extruderRelations[0]);
+       r++) {
+    const ExtruderRelation *rel = &extruderRelations[r];
+    char outName[192], buf[512];
+    if (rel->outForm != NULL)
+      RelationFormName(outName, sizeof(outName), rel->outForm,
+                       mat->displayName);
+    else
+      snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
+               rel->outWire);
+    snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt",
+             rel->inCount, inName, rel->mold, rel->outCount, outName,
+             RelationTicks(rel->timeMult, mat));
+    recipe(buf);
   }
+}
+
+RECIPE_MODULE(ExtruderRelationRecipes, "extruder", VOLT_ULV) {
+  RelationForEachMaterial(RelationExtruderMaterial);
 }
 
 typedef struct {
   const char *inForm;
   const char *outForm;
-} GenShapedRelation;
+} ShapedRelation;
 
-static const GenShapedRelation genShapedRelations[] = {
+static const ShapedRelation shapedRelations[] = {
     {"ingot", "block"},
     {"nugget", "ingot"},
 };
 
-RECIPE_MODULE(GenShapedRecipes, "crafting_table", VOLT_ULV) {
-  MaterialData_Load("core/material_data.json");
-  for (int i = 0; i < MaterialData_Count(); i++) {
-    const MaterialData *mat = MaterialData_Get(i);
-    if (mat == NULL)
-      continue;
-    for (size_t r = 0; r < sizeof(genShapedRelations) /
-                                  sizeof(genShapedRelations[0]);
-         r++) {
-      char inName[192], outName[192], outBuf[256], keyBuf[256];
-      GenFormName(inName, sizeof(inName), genShapedRelations[r].inForm,
-                  mat->displayName);
-      GenFormName(outName, sizeof(outName), genShapedRelations[r].outForm,
-                  mat->displayName);
-      snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
-      snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
-      const char *keys[1] = {keyBuf};
-      Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III",
-                         keys, 1);
-    }
+static void RelationShapedMaterial(const MaterialData *mat) {
+  for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
+       r++) {
+    char inName[192], outName[192], outBuf[256], keyBuf[256];
+    RelationFormName(inName, sizeof(inName), shapedRelations[r].inForm,
+                     mat->displayName);
+    RelationFormName(outName, sizeof(outName), shapedRelations[r].outForm,
+                     mat->displayName);
+    snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
+    snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
+    const char *keys[1] = {keyBuf};
+    Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys,
+                       1);
   }
+}
+
+RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
+  RelationForEachMaterial(RelationShapedMaterial);
 }
