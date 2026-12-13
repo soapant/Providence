@@ -34,27 +34,42 @@ typedef struct EnergyCapability {
   int storageCount;
 } EnergyCapability;
 
-bool World_GetFluidCapability(struct World *world, int x, int y, int z, FluidCapability *out);
-bool World_GetItemCapability(struct World *world, int x, int y, int z, ItemCapability *out);
-bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyCapability *out);
-bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, FluidCapability *out);
-bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, ItemCapability *out);
-bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, EnergyCapability *out);
-bool World_SetBlockController(struct World *world, int x, int y, int z, int cx, int cy, int cz);
+bool World_GetFluidCapability(struct World *world, int x, int y, int z,
+                              FluidCapability *out);
+bool World_GetItemCapability(struct World *world, int x, int y, int z,
+                             ItemCapability *out);
+bool World_GetEnergyCapability(struct World *world, int x, int y, int z,
+                               EnergyCapability *out);
+bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z,
+                                    BlockDir side, FluidCapability *out);
+bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z,
+                                   BlockDir side, ItemCapability *out);
+bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z,
+                                     BlockDir side, EnergyCapability *out);
+bool World_SetBlockController(struct World *world, int x, int y, int z, int cx,
+                              int cy, int cz);
 bool World_ClearBlockController(struct World *world, int x, int y, int z);
-bool World_GetBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ);
-bool World_ResolveBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ);
-bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank, BlockDir side);
-bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, BlockDir side);
+bool World_GetBlockController(struct World *world, int x, int y, int z,
+                              int *outX, int *outY, int *outZ);
+bool World_ResolveBlockController(struct World *world, int x, int y, int z,
+                                  int *outX, int *outY, int *outZ);
+bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank,
+                             BlockDir side);
+bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage,
+                                 BlockDir side);
 bool EnergyCap_StorageCanReceive(const EnergyCapability *cap, int storage);
 bool EnergyCap_StorageCanExtract(const EnergyCapability *cap, int storage);
 
 int FluidCap_TankCount(const FluidCapability *cap);
 bool FluidCap_Ensure(const FluidCapability *cap, int count);
-bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out, uint32_t *capacity);
-bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, uint32_t amount, uint32_t capacity);
-uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id, uint32_t amount);
-uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id, uint32_t amount);
+bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out,
+                  uint32_t *capacity);
+bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id,
+                  uint32_t amount, uint32_t capacity);
+uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
+                      uint32_t amount);
+uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
+                         uint32_t amount);
 uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
                                  const FluidCapability *dst, int dstTank,
                                  uint32_t amount, BlockDir srcSide,
@@ -71,10 +86,21 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
 
 int EnergyCap_StorageCount(const EnergyCapability *cap);
 bool EnergyCap_Ensure(const EnergyCapability *cap, int count);
-bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount, uint64_t *capacity);
-uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint64_t amount);
-uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint64_t amount);
-bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity);
-bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity, uint64_t maxReceive, uint64_t maxExtract);
-uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount);
-uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount, BlockDir srcSide, BlockDir dstSide);
+bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount,
+                   uint64_t *capacity);
+uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage,
+                       uint64_t amount);
+uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage,
+                          uint64_t amount);
+bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount,
+                   uint64_t capacity);
+bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint64_t amount,
+                     uint64_t capacity, uint64_t maxReceive,
+                     uint64_t maxExtract);
+uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
+                            const EnergyCapability *dst, int dstStorage,
+                            uint64_t amount);
+uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
+                                  const EnergyCapability *dst, int dstStorage,
+                                  uint64_t amount, BlockDir srcSide,
+                                  BlockDir dstSide);

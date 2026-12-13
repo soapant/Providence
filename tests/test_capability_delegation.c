@@ -81,10 +81,11 @@ int main(void) {
 
   EnergyCapability srcCap = {0}, partCap = {0};
   assert(World_GetEnergyCapability(&w, 0, y, z, &srcCap));
-  assert(World_GetEnergyCapabilityOnSide(&w, 2, y, z, BLOCK_DIR_NEG_X, &partCap));
+  assert(
+      World_GetEnergyCapabilityOnSide(&w, 2, y, z, BLOCK_DIR_NEG_X, &partCap));
   assert(partCap.x == 1 && partCap.y == y && partCap.z == z);
-  assert(EnergyCap_TransferOnSide(&srcCap, 0, &partCap, 0, 100,
-                                  BLOCK_DIR_POS_X, BLOCK_DIR_NEG_X) == 40);
+  assert(EnergyCap_TransferOnSide(&srcCap, 0, &partCap, 0, 100, BLOCK_DIR_POS_X,
+                                  BLOCK_DIR_NEG_X) == 40);
   uint64_t amt = 0, capv = 0;
   assert(World_BlockStateGetEnergy(&w, 1, y, z, 0, &amt, &capv) && amt == 40);
   uint64_t pamt = 999;
@@ -93,12 +94,14 @@ int main(void) {
 
   ItemCapability itemSrc = {0};
   assert(World_GetItemCapability(&w, 10, y, z, &itemSrc));
-  assert(ItemCap_Set(&itemSrc, 0, (ItemStack){Item_FromName("Stick"), 5, {0, 0}}));
+  assert(
+      ItemCap_Set(&itemSrc, 0, (ItemStack){Item_FromName("Stick"), 5, {0, 0}}));
   ItemCapability itemPart = {0};
-  assert(World_GetItemCapabilityOnSide(&w, 5, y, z, BLOCK_DIR_NEG_X, &itemPart));
+  assert(
+      World_GetItemCapabilityOnSide(&w, 5, y, z, BLOCK_DIR_NEG_X, &itemPart));
   assert(itemPart.x == 4 && itemPart.y == y && itemPart.z == z);
-  assert(ItemCap_TransferOnSide(&itemSrc, 0, &itemPart, 1, 5,
-                                BLOCK_DIR_POS_X, BLOCK_DIR_NEG_X) == 5);
+  assert(ItemCap_TransferOnSide(&itemSrc, 0, &itemPart, 1, 5, BLOCK_DIR_POS_X,
+                                BLOCK_DIR_NEG_X) == 5);
   ItemStack slot = {0};
   assert(World_BlockStateGetSlot(&w, 4, y, z, 1, &slot));
   assert(slot.count == 5 && slot.id == Item_FromName("Stick"));
@@ -130,8 +133,8 @@ int main(void) {
   assert(World_SetBlockController(&w, 2, y, z, 1, y, z));
 
   const char *path = "/tmp/pv_ctrl.save";
-  assert(World_Save(&w, (Vector3){0, 0, 0}, 0, 0, path, NULL, 0, NULL, 0,
-                    NULL, 0));
+  assert(World_Save(&w, (Vector3){0, 0, 0}, 0, 0, path, NULL, 0, NULL, 0, NULL,
+                    0));
   World_Unload(&w);
 
   World w2;
@@ -140,8 +143,8 @@ int main(void) {
   Vector3 pos;
   float yaw, pitch;
   int hs;
-  assert(World_Load(&w2, &pos, &yaw, &pitch, path, NULL, 0, NULL, 0, NULL,
-                    &hs));
+  assert(
+      World_Load(&w2, &pos, &yaw, &pitch, path, NULL, 0, NULL, 0, NULL, &hs));
   for (int i = 0; i < 300; i++)
     World_Update(&w2, (Vector3){0, 0, 0});
   assert(World_ResolveBlockController(&w2, 5, y, z, &rx, &ry, &rz));

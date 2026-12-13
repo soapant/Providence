@@ -27,8 +27,8 @@ bool VoltageTier_LoadData(const char *jsonPath) {
     fprintf(stderr, "WARN: could not load voltage data: %s\n", jsonPath);
     return false;
   }
-  const Json *rows = Json_Type(root) == JSON_ARRAY ? root
-                                                  : Json_Get(root, "tiers");
+  const Json *rows =
+      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "tiers");
   VoltageTierDef defs[VOLT_COUNT] = {0};
   char names[VOLT_COUNT][TIER_NAME_MAX] = {{0}};
   char colors[VOLT_COUNT][TIER_COLOR_MAX] = {{0}};
@@ -50,10 +50,9 @@ bool VoltageTier_LoadData(const char *jsonPath) {
     defs[row].tier = (VoltageTier)row;
     defs[row].name = names[row];
     defs[row].euPerTick = (uint32_t)strtoul(eu != NULL ? eu : "0", NULL, 10);
-    defs[row].canOverclock = oc != NULL &&
-                             (strcasecmp(oc, "true") == 0 ||
-                              strcasecmp(oc, "yes") == 0 ||
-                              strcmp(oc, "1") == 0);
+    defs[row].canOverclock =
+        oc != NULL && (strcasecmp(oc, "true") == 0 ||
+                       strcasecmp(oc, "yes") == 0 || strcmp(oc, "1") == 0);
     defs[row].color = colors[row];
     const char *mat = Json_Str(Json_Get(el, "ingotMaterial"));
     snprintf(mats[row], sizeof(mats[row]), "%s", mat != NULL ? mat : "");
@@ -115,20 +114,28 @@ bool VoltageTier_CanOverclock(VoltageTier tier) {
   return d && d->canOverclock;
 }
 
-int VoltageTier_OverclockSteps(VoltageTier machineTier, VoltageTier recipeTier) {
-  if (machineTier < 0 || machineTier >= VOLT_COUNT) return 0;
-  if (recipeTier < 0 || recipeTier >= VOLT_COUNT) return 0;
-  if (!VoltageTier_CanOverclock(machineTier)) return 0;
-  if (machineTier <= recipeTier) return 0;
+int VoltageTier_OverclockSteps(VoltageTier machineTier,
+                               VoltageTier recipeTier) {
+  if (machineTier < 0 || machineTier >= VOLT_COUNT)
+    return 0;
+  if (recipeTier < 0 || recipeTier >= VOLT_COUNT)
+    return 0;
+  if (!VoltageTier_CanOverclock(machineTier))
+    return 0;
+  if (machineTier <= recipeTier)
+    return 0;
   return (int)machineTier - (int)recipeTier;
 }
 
 uint64_t VoltageTier_OcEuPerTick(VoltageTier recipeTier, int steps) {
   uint64_t eu = VoltageTier_EuPerTick(recipeTier);
-  if (eu == 0) return 0;
-  if (steps < 0) steps = 0;
+  if (eu == 0)
+    return 0;
+  if (steps < 0)
+    steps = 0;
   for (int i = 0; i < steps; i++) {
-    if (eu > (UINT64_MAX / 4u)) return UINT64_MAX;
+    if (eu > (UINT64_MAX / 4u))
+      return UINT64_MAX;
     eu *= 4u;
   }
   return eu;
@@ -136,7 +143,8 @@ uint64_t VoltageTier_OcEuPerTick(VoltageTier recipeTier, int steps) {
 
 uint32_t VoltageTier_OcMinTicks(uint32_t baseTicks, int steps) {
   uint32_t t = baseTicks == 0 ? 1u : baseTicks;
-  if (steps < 0) steps = 0;
+  if (steps < 0)
+    steps = 0;
   for (int i = 0; i < steps && t > 1u; i++) {
     t = (t + 1u) / 2u;
   }
@@ -153,4 +161,5 @@ VoltageTier VoltageTier_FromVoltage(uint64_t voltage) {
 static void VoltageTierModule(void) {
   VoltageTier_LoadData("core/voltage_data.json");
 }
+
 REGISTER_MODULE(MODULE_PRIO_VOLTAGE_DATA, VoltageTierModule);

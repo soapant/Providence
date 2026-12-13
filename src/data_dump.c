@@ -15,11 +15,21 @@ static void JStr(FILE *f, const char *s) {
   if (s != NULL) {
     for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
       switch (*p) {
-      case '"': fputs("\\\"", f); break;
-      case '\\': fputs("\\\\", f); break;
-      case '\n': fputs("\\n", f); break;
-      case '\r': fputs("\\r", f); break;
-      case '\t': fputs("\\t", f); break;
+      case '"':
+        fputs("\\\"", f);
+        break;
+      case '\\':
+        fputs("\\\\", f);
+        break;
+      case '\n':
+        fputs("\\n", f);
+        break;
+      case '\r':
+        fputs("\\r", f);
+        break;
+      case '\t':
+        fputs("\\t", f);
+        break;
       default:
         if (*p < 0x20)
           fprintf(f, "\\u%04x", *p);
@@ -39,21 +49,30 @@ static const char *TierName(uint8_t tier) {
 
 static const char *SlotRoleName(MachineSlotRole role) {
   switch (role) {
-  case MACHINE_SLOT_INPUT: return "input";
-  case MACHINE_SLOT_OUTPUT: return "output";
-  case MACHINE_SLOT_AUX: return "aux";
-  case MACHINE_SLOT_NONCONSUMABLE: return "nonconsumable";
+  case MACHINE_SLOT_INPUT:
+    return "input";
+  case MACHINE_SLOT_OUTPUT:
+    return "output";
+  case MACHINE_SLOT_AUX:
+    return "aux";
+  case MACHINE_SLOT_NONCONSUMABLE:
+    return "nonconsumable";
   }
   return "unknown";
 }
 
 static const char *ItemTypeName(ItemType type) {
   switch (type) {
-  case ITEM_TYPE_NONE: return "none";
-  case ITEM_TYPE_BLOCK: return "block";
-  case ITEM_TYPE_TOOL: return "tool";
-  case ITEM_TYPE_MATERIAL: return "material";
-  case ITEM_TYPE_CONSUMABLE: return "consumable";
+  case ITEM_TYPE_NONE:
+    return "none";
+  case ITEM_TYPE_BLOCK:
+    return "block";
+  case ITEM_TYPE_TOOL:
+    return "tool";
+  case ITEM_TYPE_MATERIAL:
+    return "material";
+  case ITEM_TYPE_CONSUMABLE:
+    return "consumable";
   }
   return "unknown";
 }
@@ -133,8 +152,8 @@ static void DumpMachines(FILE *f) {
       JStr(f, sl->acceptTag);
       fputs(", \"hasAcceptFn\": ", f);
       fputs(sl->accept != NULL ? "true" : "false", f);
-      fprintf(f, ", \"max\": %d, \"takeOnly\": %s, \"sides\": %u}",
-              sl->max, sl->takeOnly ? "true" : "false", (unsigned)sl->sides);
+      fprintf(f, ", \"max\": %d, \"takeOnly\": %s, \"sides\": %u}", sl->max,
+              sl->takeOnly ? "true" : "false", (unsigned)sl->sides);
     }
     fputs("],\n", f);
 
@@ -144,9 +163,10 @@ static void DumpMachines(FILE *f) {
       const MachineFluidTankDef *tank = &m->fluidTanks[t];
       if (t > 0)
         fputc(',', f);
-      fprintf(f, "{\"capacity\": %u, \"input\": %s, \"output\": %s, \"fluidTag\": ",
-              tank->capacity, tank->input ? "true" : "false",
-              tank->output ? "true" : "false");
+      fprintf(
+          f, "{\"capacity\": %u, \"input\": %s, \"output\": %s, \"fluidTag\": ",
+          tank->capacity, tank->input ? "true" : "false",
+          tank->output ? "true" : "false");
       JStr(f, tank->fluidTag);
       fprintf(f, ", \"sides\": %u}", (unsigned)tank->sides);
     }
@@ -158,14 +178,13 @@ static void DumpMachines(FILE *f) {
       const MachineEnergyStorageDef *es = &m->energyStorages[e];
       if (e > 0)
         fputc(',', f);
-      fprintf(f,
-              "{\"capacity\": %llu, \"maxReceive\": %llu, \"maxExtract\": %llu, "
-              "\"input\": %s, \"output\": %s, \"sides\": %u, \"tier\": ",
-              (unsigned long long)es->capacity,
-              (unsigned long long)es->maxReceive,
-              (unsigned long long)es->maxExtract,
-              es->input ? "true" : "false", es->output ? "true" : "false",
-              (unsigned)es->sides);
+      fprintf(
+          f,
+          "{\"capacity\": %llu, \"maxReceive\": %llu, \"maxExtract\": %llu, "
+          "\"input\": %s, \"output\": %s, \"sides\": %u, \"tier\": ",
+          (unsigned long long)es->capacity, (unsigned long long)es->maxReceive,
+          (unsigned long long)es->maxExtract, es->input ? "true" : "false",
+          es->output ? "true" : "false", (unsigned)es->sides);
       if (es->hasTier)
         JStr(f, TierName((uint8_t)es->tier));
       else

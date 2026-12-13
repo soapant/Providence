@@ -12,7 +12,7 @@
 #define EVAP_RECIPE_ID "evaporator"
 
 static MachineSlot slots[1] = {
-      [EVAP_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [EVAP_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void EvaporatorInit(void) {
@@ -26,13 +26,15 @@ static void EvaporatorInit(void) {
       .inputSlots = 0,
       .outputSlots = 1,
       .fluidTankCount = 3,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-          [2] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+              [2] = {.output = true},
+          },
       .defaultTime = 220,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, EvaporatorInit);

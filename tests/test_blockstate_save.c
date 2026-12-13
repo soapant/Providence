@@ -55,7 +55,8 @@ int main(void) {
   assert(st2 && st2->slotCount >= 3);
   assert(st2->slots[0].id == Item_FromName("Cobblestone") &&
          st2->slots[0].count == 5);
-  assert(st2->slots[1].id == Item_FromName("Stick") && st2->slots[1].count == 2);
+  assert(st2->slots[1].id == Item_FromName("Stick") &&
+         st2->slots[1].count == 2);
   assert(st2->progress == 7);
   assert(BlockState_GetInt(st2, "facing", -1) == 2);
   unlink("/tmp/pvbs.save");

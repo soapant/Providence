@@ -19,10 +19,10 @@
 #define COLUMN_RECIPE_ID "distillation_column"
 
 static MachineSlot slots[4] = {
-      [COLUMN_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [COLUMN_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [COLUMN_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [COLUMN_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [COLUMN_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [COLUMN_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [COLUMN_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [COLUMN_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void DistillationColumnInit(void) {
@@ -36,17 +36,19 @@ static void DistillationColumnInit(void) {
       .inputSlots = 2,
       .outputSlots = 2,
       .fluidTankCount = 7,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.input = true},
-          [2] = {.input = true},
-          [3] = {.output = true},
-          [4] = {.output = true},
-          [5] = {.output = true},
-          [6] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.input = true},
+              [2] = {.input = true},
+              [3] = {.output = true},
+              [4] = {.output = true},
+              [5] = {.output = true},
+              [6] = {.output = true},
+          },
       .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, DistillationColumnInit);

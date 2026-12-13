@@ -19,7 +19,7 @@ static void FurnaceInit(void) {
   static MachineSlot slots[] = {
       [FURNACE_INPUT_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [FURNACE_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
-                            .acceptTag = FURNACE_FUEL_TAG},
+                             .acceptTag = FURNACE_FUEL_TAG},
       [FURNACE_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
   };
   MachineDef m = {
@@ -42,4 +42,5 @@ static void FurnaceInit(void) {
   };
   Machine_RegisterBlock(&m, &b, NULL);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, FurnaceInit);

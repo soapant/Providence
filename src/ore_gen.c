@@ -85,12 +85,11 @@ static int OreFindEntry(const char *name, int len) {
   return -1;
 }
 
-
 void OreGen_LoadData(void) {
   if (oreLoaded)
     return;
 
-  char(*companionStrs)[MATERIAL_COMPANIONS_MAX] =
+  char (*companionStrs)[MATERIAL_COMPANIONS_MAX] =
       calloc(ORE_MAX_ENTRIES, MATERIAL_COMPANIONS_MAX);
   if (companionStrs == NULL)
     return;
@@ -224,7 +223,7 @@ static void OrePlaceVein(Chunk *chunk, const OreVein *vein) {
         if (OrePlaceBlock(chunk, wx, wy, wz, e->oreBlock) && ++placed >= 14)
           goto veinDone;
       }
-  veinDone:;
+veinDone:;
 }
 
 static void OreRollVein(uint64_t *rng, int entryIdx, int setOriginX,
@@ -232,8 +231,8 @@ static void OreRollVein(uint64_t *rng, int entryIdx, int setOriginX,
   out->entryIdx = entryIdx;
   out->originX = setOriginX + (int)OreRandBelow(rng, ORE_SET_SIZE);
   out->originZ = setOriginZ + (int)OreRandBelow(rng, ORE_SET_SIZE);
-  out->originY = ORE_MIN_Y +
-                 (int)OreRandBelow(rng, (uint32_t)(ORE_MAX_Y - ORE_MIN_Y + 1));
+  out->originY =
+      ORE_MIN_Y + (int)OreRandBelow(rng, (uint32_t)(ORE_MAX_Y - ORE_MIN_Y + 1));
   out->radius = 1 + (int)OreRandBelow(rng, 2);
   out->veinSalt = OreMix(*rng ^ 0x1111111111111111ULL);
 }
@@ -328,7 +327,6 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
       scatterCount = 32 + (int)OreRandBelow(&rng, 33);
   }
 
-
   if (scatterIdx >= 0) {
     const OreEntry *e = &oreEntries[scatterIdx];
     uint64_t srng = OreMix(rng ^ 0x3333333333333333ULL);
@@ -340,7 +338,6 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
       OrePlaceBlock(chunk, wx, wy, wz, e->oreBlock);
     }
   }
-
 }
 
 bool OreGen_NearestVein(uint64_t seed, int x, int z, int *outEntryIdx,
@@ -445,4 +442,5 @@ bool OreGen_VeinAt(uint64_t seed, int x, int y, int z, char *outName,
 }
 
 static void OreGenModule(void) { OreGen_LoadData(); }
+
 REGISTER_MODULE(MODULE_PRIO_ORE_GEN, OreGenModule);

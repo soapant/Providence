@@ -14,9 +14,9 @@
 #define ROAST_RECIPE_ID "roaster"
 
 static MachineSlot slots[3] = {
-      [ROAST_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [ROAST_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [ROAST_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [ROAST_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [ROAST_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [ROAST_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void RoasterInit(void) {
@@ -30,13 +30,15 @@ static void RoasterInit(void) {
       .inputSlots = 1,
       .outputSlots = 2,
       .fluidTankCount = 3,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-          [2] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+              [2] = {.output = true},
+          },
       .defaultTime = 60,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, RoasterInit);

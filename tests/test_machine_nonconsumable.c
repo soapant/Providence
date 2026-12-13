@@ -54,17 +54,16 @@ static void InitGame(void) {
   Recipes_Init();
 
   const char *path = "/tmp/pv_nonconsumable_recipes.json";
-  writeFile(path,
-            "{\"recipes\":["
-            "{\"machine\":\"nonconsumable_test\",\"mode\":1,"
-            "\"inputs\":[{\"item\":\"Sand\",\"count\":1},"
-            "{\"item\":\"Stick\",\"count\":1}],"
-            "\"outputs\":[{\"item\":\"Glass\",\"count\":1}]},"
-            "{\"machine\":\"nonconsumable_test\",\"mode\":2,"
-            "\"inputs\":[{\"item\":\"Sand\",\"count\":1},"
-            "{\"item\":\"Stick\",\"count\":1}],"
-            "\"outputs\":[{\"item\":\"Oak Planks\",\"count\":1}]}"
-            "]}");
+  writeFile(path, "{\"recipes\":["
+                  "{\"machine\":\"nonconsumable_test\",\"mode\":1,"
+                  "\"inputs\":[{\"item\":\"Sand\",\"count\":1},"
+                  "{\"item\":\"Stick\",\"count\":1}],"
+                  "\"outputs\":[{\"item\":\"Glass\",\"count\":1}]},"
+                  "{\"machine\":\"nonconsumable_test\",\"mode\":2,"
+                  "\"inputs\":[{\"item\":\"Sand\",\"count\":1},"
+                  "{\"item\":\"Stick\",\"count\":1}],"
+                  "\"outputs\":[{\"item\":\"Oak Planks\",\"count\":1}]}"
+                  "]}");
   Recipes_LoadFile(path);
 }
 

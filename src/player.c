@@ -47,13 +47,16 @@ static float Player_TargetEyeHeight(const Player *player) {
 }
 
 static float Player_EyeHeight(const Player *player) {
-  return player->eyeHeight > 0.0f ? player->eyeHeight : Player_TargetEyeHeight(player);
+  return player->eyeHeight > 0.0f ? player->eyeHeight
+                                  : Player_TargetEyeHeight(player);
 }
 
 static float Player_HeightForEye(float eyeH) {
   float t = (eyeH - CROUCH_EYE_HEIGHT) / (EYE_HEIGHT - CROUCH_EYE_HEIGHT);
-  if (t < 0.0f) t = 0.0f;
-  if (t > 1.0f) t = 1.0f;
+  if (t < 0.0f)
+    t = 0.0f;
+  if (t > 1.0f)
+    t = 1.0f;
   return CROUCH_HEIGHT + (PLAYER_HEIGHT - CROUCH_HEIGHT) * t;
 }
 
@@ -287,26 +290,31 @@ void Player_UpdateEx(Player *player, World *world, bool ignoreMouseDelta) {
   } else if (player->crouching) {
     Vector3 eye = player->camera.position;
     Vector3 feet = (Vector3){eye.x, eye.y - Player_EyeHeight(player), eye.z};
-    bool blocked = Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
-                                   feet.z - PLAYER_HALF_WIDTH,
-                                   feet.x + PLAYER_HALF_WIDTH, feet.y + PLAYER_HEIGHT,
-                                   feet.z + PLAYER_HALF_WIDTH);
-    if (!blocked) player->crouching = false;
+    bool blocked =
+        Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
+                        feet.z - PLAYER_HALF_WIDTH, feet.x + PLAYER_HALF_WIDTH,
+                        feet.y + PLAYER_HEIGHT, feet.z + PLAYER_HALF_WIDTH);
+    if (!blocked)
+      player->crouching = false;
   }
 
   float targetEye = Player_TargetEyeHeight(player);
   float eyeSpeed = 8.0f * dt;
   if (player->eyeHeight < targetEye) {
     player->eyeHeight += eyeSpeed;
-    if (player->eyeHeight > targetEye) player->eyeHeight = targetEye;
+    if (player->eyeHeight > targetEye)
+      player->eyeHeight = targetEye;
   } else if (player->eyeHeight > targetEye) {
     player->eyeHeight -= eyeSpeed;
-    if (player->eyeHeight < targetEye) player->eyeHeight = targetEye;
+    if (player->eyeHeight < targetEye)
+      player->eyeHeight = targetEye;
   }
 
   float speed = 4.5f;
-  if (player->crouching) speed = 2.2f;
-  else if (IsKeyDown(KEY_LEFT_SHIFT)) speed = 8.0f;
+  if (player->crouching)
+    speed = 2.2f;
+  else if (IsKeyDown(KEY_LEFT_SHIFT))
+    speed = 8.0f;
   bool wantJump = IsKeyDown(KEY_SPACE);
 
   Player_Step(player, world, move, speed, wantJump, dt);

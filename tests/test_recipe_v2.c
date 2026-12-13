@@ -44,10 +44,12 @@ static const char *RECIPES_JSON =
 static const char *INDEX_JSON =
     "{\"recipes\":["
     "{\"machine\":\"test_machine\","
-    "\"inputs\":[{\"tag\":[\"fuel\"],\"count\":1},{\"item\":\"Sand\",\"count\":1}],"
+    "\"inputs\":[{\"tag\":[\"fuel\"],\"count\":1},{\"item\":\"Sand\",\"count\":"
+    "1}],"
     "\"outputs\":[{\"item\":\"Glass\",\"count\":1}]},"
     "{\"machine\":\"test_machine\","
-    "\"inputs\":[{\"item\":\"Sand\",\"count\":1},{\"item\":\"Stick\",\"count\":1}],"
+    "\"inputs\":[{\"item\":\"Sand\",\"count\":1},{\"item\":\"Stick\",\"count\":"
+    "1}],"
     "\"outputs\":[{\"item\":\"Dirt\",\"count\":1}]},"
     "{\"machine\":\"test_machine\","
     "\"inputs\":[{\"tag\":[\"fuel\"],\"count\":1}],"
@@ -111,7 +113,8 @@ int main(void) {
   st.slots[0] = (ItemStack){log, 2, {0, 0}};
   assert(BlockStateEnsureFluids(&st, 2));
   st.fluids[0] = (BlockFluidTank){.id = water, .amount = 500, .capacity = 1000};
-  st.fluids[1] = (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};
+  st.fluids[1] =
+      (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};
 
   MachineContext ctx = {NULL, 0, 0, 0, &st, &def};
   for (int i = 0; i < 5; i++)

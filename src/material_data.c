@@ -45,8 +45,8 @@ bool MaterialData_Load(const char *jsonPath) {
     fprintf(stderr, "WARN: could not load material data: %s\n", jsonPath);
     return false;
   }
-  const Json *rows = Json_Type(root) == JSON_ARRAY ? root
-                                                  : Json_Get(root, "materials");
+  const Json *rows =
+      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "materials");
   int count = Json_Len(rows);
   for (int i = 0; i < count && materialCount < MATERIAL_MAX; i++) {
     const Json *el = Json_At(rows, i);
@@ -106,4 +106,5 @@ void MaterialData_ForEachMaterial(void (*fn)(const MaterialData *mat)) {
 static void MaterialDataModule(void) {
   MaterialData_Load("core/material_data.json");
 }
+
 REGISTER_MODULE(MODULE_PRIO_MATERIAL_DATA, MaterialDataModule);

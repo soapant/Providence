@@ -12,8 +12,8 @@
 #define PRECIP_RECIPE_ID "precipitation_tank"
 
 static MachineSlot slots[2] = {
-      [PRECIP_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [PRECIP_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [PRECIP_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [PRECIP_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void PrecipitationTankInit(void) {
@@ -27,13 +27,15 @@ static void PrecipitationTankInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 3,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.input = true},
-          [2] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.input = true},
+              [2] = {.output = true},
+          },
       .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, PrecipitationTankInit);

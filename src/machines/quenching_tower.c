@@ -14,7 +14,7 @@
 #define QUENCH_RECIPE_ID "quenching_tower"
 
 static MachineSlot slots[1] = {
-      [QUENCH_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [QUENCH_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void QuenchingTowerInit(void) {
@@ -28,15 +28,17 @@ static void QuenchingTowerInit(void) {
       .inputSlots = 0,
       .outputSlots = 1,
       .fluidTankCount = 5,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.input = true},
-          [2] = {.output = true},
-          [3] = {.output = true},
-          [4] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.input = true},
+              [2] = {.output = true},
+              [3] = {.output = true},
+              [4] = {.output = true},
+          },
       .defaultTime = 150,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, QuenchingTowerInit);

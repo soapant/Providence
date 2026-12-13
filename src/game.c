@@ -174,8 +174,7 @@ static void GameInitDataThread(void *arg) {
 void Game_Init(GameState *game) {
   g_deferTextureUploads = true;
   PlatformThread dataThread;
-  bool threaded =
-      PlatformThreadCreate(&dataThread, GameInitDataThread, NULL);
+  bool threaded = PlatformThreadCreate(&dataThread, GameInitDataThread, NULL);
   InitWindow(WIDTH, HEIGHT, "VoxelGame");
   SetExitKey(KEY_NULL);
   if (threaded)
@@ -503,8 +502,8 @@ void Game_Update(GameState *game) {
   if (placeWant) {
     ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
     bool used = Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT,
-             IsMouseButtonDown(MOUSE_BUTTON_RIGHT) &&
-                 !IsMouseButtonPressed(MOUSE_BUTTON_RIGHT));
+                         IsMouseButtonDown(MOUSE_BUTTON_RIGHT) &&
+                             !IsMouseButtonPressed(MOUSE_BUTTON_RIGHT));
     if (game->hasTarget) {
       int px = bx + (int)game->targetNormal.x;
       int py = by + (int)game->targetNormal.y;
@@ -518,18 +517,13 @@ void Game_Update(GameState *game) {
         BlockId tbid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
         BlockType *tbt = Block_GetType(tbid);
         if (tbt != NULL && tbt->onCrouchInteract != NULL) {
-          BlockDir hitFace = game->targetNormal.x > 0.5f ? BLOCK_DIR_POS_X
-                               : game->targetNormal.x < -0.5f
-                                   ? BLOCK_DIR_NEG_X
-                               : game->targetNormal.y > 0.5f
-                                   ? BLOCK_DIR_POS_Y
-                               : game->targetNormal.y < -0.5f
-                                   ? BLOCK_DIR_NEG_Y
-                               : game->targetNormal.z > 0.5f
-                                   ? BLOCK_DIR_POS_Z
-                                   : BLOCK_DIR_NEG_Z;
-          BlockDir picked =
-              Block_PickArmDir(tbid, bx, by, bz, origin, dir);
+          BlockDir hitFace = game->targetNormal.x > 0.5f    ? BLOCK_DIR_POS_X
+                             : game->targetNormal.x < -0.5f ? BLOCK_DIR_NEG_X
+                             : game->targetNormal.y > 0.5f  ? BLOCK_DIR_POS_Y
+                             : game->targetNormal.y < -0.5f ? BLOCK_DIR_NEG_Y
+                             : game->targetNormal.z > 0.5f  ? BLOCK_DIR_POS_Z
+                                                            : BLOCK_DIR_NEG_Z;
+          BlockDir picked = Block_PickArmDir(tbid, bx, by, bz, origin, dir);
           BlockDir useFace = (int)picked >= 0 ? picked : hitFace;
           if (tbt->onCrouchInteract(&game->world, bx, by, bz, useFace, game)) {
             game->placeCooldown = 0.45f;
@@ -537,18 +531,19 @@ void Game_Update(GameState *game) {
           }
         }
       }
-      if (!used && !crouching && Block_Interact(&game->world, bx, by, bz, game)) {
+      if (!used && !crouching &&
+          Block_Interact(&game->world, bx, by, bz, game)) {
         game->placeCooldown = 0.45f;
         return;
       }
 
       ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
       Item *it = Item_Get(sel->id);
-      if (!used && sel->count > 0 && it->type == ITEM_TYPE_BLOCK && it->blockId != 0 &&
-          World_GetBlock(&game->world, px, py, pz) == 0 &&
+      if (!used && sel->count > 0 && it->type == ITEM_TYPE_BLOCK &&
+          it->blockId != 0 && World_GetBlock(&game->world, px, py, pz) == 0 &&
           !Player_BlockCollidesWithPlayer(&game->player, px, py, pz)) {
         World_SetBlock(&game->world, px, py, pz, it->blockId);
-      
+
         Vector3 fwd = Vector3Subtract(game->player.camera.target,
                                       game->player.camera.position);
         fwd.y = 0.0f;
@@ -596,32 +591,32 @@ void Game_Update(GameState *game) {
       } else {
         game->breakProgress += GetFrameTime() * multi;
         if (game->breakProgress >= need) {
-        BlockId dropBlock = bt->drop;
-        ItemId dropItem = ITEM_NONE;
-        if (bt->dropItemName != NULL) {
-          if (bt->dropItemId == ITEM_NONE)
-            bt->dropItemId = Item_FromName(bt->dropItemName);
-          dropItem = bt->dropItemId;
-        } else if (dropBlock != BLOCK_AIR) {
-          dropItem = Item_ForBlock(dropBlock);
+          BlockId dropBlock = bt->drop;
+          ItemId dropItem = ITEM_NONE;
+          if (bt->dropItemName != NULL) {
+            if (bt->dropItemId == ITEM_NONE)
+              bt->dropItemId = Item_FromName(bt->dropItemName);
+            dropItem = bt->dropItemId;
+          } else if (dropBlock != BLOCK_AIR) {
+            dropItem = Item_ForBlock(dropBlock);
+          }
+          World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
+          if (dropItem != ITEM_NONE) {
+            Vector3 pos =
+                (Vector3){(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
+            Vector3 vel = (Vector3){0.0f, 3.0f, 0.0f};
+            DroppedItem *d = GameAllocDrop(game);
+            d->pos = pos;
+            d->vel = vel;
+            d->id = dropItem;
+            d->count = 1;
+            d->rot = 0.0f;
+            d->pickupDelay = 0.5f;
+            d->active = true;
+          }
+          game->breakProgress = 0.0f;
+          game->breakX = game->breakY = game->breakZ = INT_MIN;
         }
-        World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
-        if (dropItem != ITEM_NONE) {
-          Vector3 pos =
-              (Vector3){(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
-          Vector3 vel = (Vector3){0.0f, 3.0f, 0.0f};
-          DroppedItem *d = GameAllocDrop(game);
-          d->pos = pos;
-          d->vel = vel;
-          d->id = dropItem;
-          d->count = 1;
-          d->rot = 0.0f;
-          d->pickupDelay = 0.5f;
-          d->active = true;
-        }
-        game->breakProgress = 0.0f;
-        game->breakX = game->breakY = game->breakZ = INT_MIN;
-      }
       }
     }
   } else {
@@ -681,7 +676,8 @@ void Game_Draw3D(GameState *game) {
     if (!game->drops[i].active)
       continue;
     ItemStack dropStack = {game->drops[i].id, game->drops[i].count, {0, 0}};
-    DrawItemWorld(&dropStack, game->player.camera, game->drops[i].pos, game->drops[i].rot);
+    DrawItemWorld(&dropStack, game->player.camera, game->drops[i].pos,
+                  game->drops[i].rot);
   }
 }
 
@@ -700,23 +696,23 @@ void Game_DrawHotbar(GameState *game) {
     Texture2D slotTex = Ui_TexSlot();
     Color tint = Ui_Tint(selected);
     if (slotTex.id != 0) {
-      Ui_DrawPanelTex(slotTex, (Rectangle){(float)x,(float)y,(float)slotSize,(float)slotSize}, tint);
+      Ui_DrawPanelTex(
+          slotTex,
+          (Rectangle){(float)x, (float)y, (float)slotSize, (float)slotSize},
+          tint);
     } else {
       DrawRectangle(x, y, slotSize, slotSize, (Color){0, 0, 0, 120});
-      if (selected) DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
+      if (selected)
+        DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
     }
 
     ItemStack *st = &game->mainInv[27 + i];
     if (st->count > 0) {
       DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
-      DrawTextEx(
-          Ui_Font(),
-          TextFormat("%llu", (unsigned long long)st->count),
-          (Vector2){
-              (float)(x + slotSize - (st->count <= 10 ? 15 : 18)),
-              (float)(y + slotSize - 20)
-          },
-          Ui_Scale(20), 0, WHITE);
+      DrawTextEx(Ui_Font(), TextFormat("%llu", (unsigned long long)st->count),
+                 (Vector2){(float)(x + slotSize - (st->count <= 10 ? 15 : 18)),
+                           (float)(y + slotSize - 20)},
+                 Ui_Scale(20), 0, WHITE);
     }
   }
 
@@ -730,10 +726,13 @@ void Game_DrawHotbar(GameState *game) {
 void Game_DrawInventory(GameState *game) { UiInventory_Draw(game); }
 
 static void DrawTargetInfo(GameState *game) {
-  if (!game->hasTarget) return;
-  int bx=(int)game->targetBlock.x, by=(int)game->targetBlock.y, bz=(int)game->targetBlock.z;
+  if (!game->hasTarget)
+    return;
+  int bx = (int)game->targetBlock.x, by = (int)game->targetBlock.y,
+      bz = (int)game->targetBlock.z;
   BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
-  if (bid == BLOCK_AIR) return;
+  if (bid == BLOCK_AIR)
+    return;
   BlockType *bt = Block_GetType(bid);
   const char *name = (bt && bt->name) ? bt->name : "Unknown";
 
@@ -771,43 +770,55 @@ static void DrawTargetInfo(GameState *game) {
          i++)
       if (mbDef->slots[i].role == MACHINE_SLOT_INPUT)
         inBuf[inN++] = st->slots[i];
-    for (int i = 0; i < mbDef->fluidTankCount && i < st->fluidCount &&
-                    fluidN < fluidCap;
+    for (int i = 0;
+         i < mbDef->fluidTankCount && i < st->fluidCount && fluidN < fluidCap;
          i++)
       if (mbDef->fluidTanks[i].input)
         fluidBuf[fluidN++] =
             (FluidStack){st->fluids[i].id, st->fluids[i].amount};
-    const Recipe *r = Recipes_MatchExtended(
-        mbDef->recipeId ? mbDef->recipeId : mbDef->id, inBuf, inN, fluidBuf,
-        fluidN);
+    const Recipe *r =
+        Recipes_MatchExtended(mbDef->recipeId ? mbDef->recipeId : mbDef->id,
+                              inBuf, inN, fluidBuf, fluidN);
     if (r != NULL)
       recipeTime = r->time != 0 ? r->time : TICK_HZ;
   }
   if (st) {
     for (int i = 0; i < st->slotCount && lineCount < 16; i++) {
-      if (st->slots[i].id == 0 || st->slots[i].count == 0) continue;
-      if (Item_HasTag(st->slots[i].id, "providence_core")) continue;
+      if (st->slots[i].id == 0 || st->slots[i].count == 0)
+        continue;
+      if (Item_HasTag(st->slots[i].id, "providence_core"))
+        continue;
       Item *it = Item_Get(st->slots[i].id);
-      snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%llu", (it&&it->name)?it->name:"item", (unsigned long long)st->slots[i].count);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%llu",
+               (it && it->name) ? it->name : "item",
+               (unsigned long long)st->slots[i].count);
     }
     for (int i = 0; i < st->energyCount && lineCount < 16; i++) {
       uint64_t a = st->energy[i].amount, c = st->energy[i].capacity;
-      if (c == 0 && a == 0) continue;
-      snprintf(lines[lineCount++], sizeof(lines[0]), "EU: %llu/%llu", (unsigned long long)a, (unsigned long long)c);
+      if (c == 0 && a == 0)
+        continue;
+      snprintf(lines[lineCount++], sizeof(lines[0]), "EU: %llu/%llu",
+               (unsigned long long)a, (unsigned long long)c);
     }
     for (int i = 0; i < st->fluidCount && lineCount < 16; i++) {
       FluidStack fs = {st->fluids[i].id, st->fluids[i].amount};
       uint32_t cap = st->fluids[i].capacity;
-      if (cap == 0 && fs.amount == 0 && fs.id == 0) continue;
+      if (cap == 0 && fs.amount == 0 && fs.id == 0)
+        continue;
       Fluid *fl = Fluid_Get(fs.id);
-      const char *fn = (fl && fl->name) ? fl->name : (fs.id==0?"Empty":"fluid");
-      snprintf(lines[lineCount++], sizeof(lines[0]), "%s: %u/%u", fn, fs.amount, cap);
+      const char *fn =
+          (fl && fl->name) ? fl->name : (fs.id == 0 ? "Empty" : "fluid");
+      snprintf(lines[lineCount++], sizeof(lines[0]), "%s: %u/%u", fn, fs.amount,
+               cap);
     }
     if (recipeTime > 0 && lineCount < 16) {
       int pct = (int)((long long)st->progress * 100 / recipeTime);
-      if (pct > 100) pct = 100;
+      if (pct > 100)
+        pct = 100;
       snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d%%", pct);
-    } else if (st->progress > 0 && lineCount < 16) snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d", st->progress);
+    } else if (st->progress > 0 && lineCount < 16)
+      snprintf(lines[lineCount++], sizeof(lines[0]), "Progress: %d",
+               st->progress);
     if (mbDef != NULL && lineCount < 16) {
       MachineContext provCtx = {0};
       provCtx.world = &game->world;
@@ -851,18 +862,20 @@ static void DrawTargetInfo(GameState *game) {
   float pad = 10.0f;
   float textXOff = pad + iconSize + 8.0f;
   float w = 220.0f;
-  for (int i=0;i<lineCount;i++) {
-    float tw = Ui_MeasureTextMarkup(lines[i], Ui_Scale(i==0?20:16));
+  for (int i = 0; i < lineCount; i++) {
+    float tw = Ui_MeasureTextMarkup(lines[i], Ui_Scale(i == 0 ? 20 : 16));
     float need = textXOff + tw + pad;
-    if (need > w) w = need;
+    if (need > w)
+      w = need;
   }
   float lineH0 = 24.0f, lineH = 18.0f;
-  float h = pad + lineH0 + (lineCount > 1 ? (lineCount-1)*lineH : 0) + pad;
-  if (h < pad + iconSize + pad) h = pad + iconSize + pad;
-  int x = game->w/2 - (int)(w/2);
+  float h = pad + lineH0 + (lineCount > 1 ? (lineCount - 1) * lineH : 0) + pad;
+  if (h < pad + iconSize + pad)
+    h = pad + iconSize + pad;
+  int x = game->w / 2 - (int)(w / 2);
   int y = 18;
   Texture2D bg = Ui_TexTargetInfoPanel();
-  Ui_DrawPanelTex(bg, (Rectangle){(float)x,(float)y,w,h}, WHITE);
+  Ui_DrawPanelTex(bg, (Rectangle){(float)x, (float)y, w, h}, WHITE);
 
   ItemId iconItem = Item_ForBlock(bid);
   if (iconItem != ITEM_NONE) {
@@ -870,23 +883,27 @@ static void DrawTargetInfo(GameState *game) {
     DrawStackIcon(&ist, (float)x + pad, (float)y + pad, iconSize);
   }
   Color title = WHITE;
-  DrawTextEx(Ui_Font(), lines[0], (Vector2){(float)x + textXOff, (float)y + pad}, Ui_Scale(20), 0, title);
+  DrawTextEx(Ui_Font(), lines[0],
+             (Vector2){(float)x + textXOff, (float)y + pad}, Ui_Scale(20), 0,
+             title);
   float yy = (float)y + pad + lineH0;
-  for (int i=1;i<lineCount;i++) {
-    Ui_DrawTextMarkup(lines[i], (Vector2){(float)x + textXOff, yy}, Ui_Scale(20), LIGHTGRAY);
+  for (int i = 1; i < lineCount; i++) {
+    Ui_DrawTextMarkup(lines[i], (Vector2){(float)x + textXOff, yy},
+                      Ui_Scale(20), LIGHTGRAY);
     yy += lineH;
   }
 }
 
 static void DrawPauseButton(Rectangle r, const char *label) {
   bool hot = CheckCollisionPointRec(GetMousePosition(), r);
-  DrawRectangleRec(r, hot ? (Color){80, 80, 90, 230} : (Color){40, 40, 50, 230});
+  DrawRectangleRec(r,
+                   hot ? (Color){80, 80, 90, 230} : (Color){40, 40, 50, 230});
   DrawRectangleLinesEx(r, 2, hot ? YELLOW : GRAY);
   Vector2 ts = MeasureTextEx(Ui_Font(), label, Ui_Scale(24), 0);
-  DrawTextEx(Ui_Font(), label,
-             (Vector2){r.x + (r.width - ts.x) * 0.5f,
-                       r.y + (r.height - ts.y) * 0.5f},
-             Ui_Scale(24), 0, WHITE);
+  DrawTextEx(
+      Ui_Font(), label,
+      (Vector2){r.x + (r.width - ts.x) * 0.5f, r.y + (r.height - ts.y) * 0.5f},
+      Ui_Scale(24), 0, WHITE);
 }
 
 static void Game_DrawPauseMenu(GameState *game) {
@@ -934,9 +951,8 @@ static void DrawDebugOverlay(GameState *game) {
   {
     char veinName[64] = "";
     int ox = 0, oy = 0, oz = 0, radius = 0, veinCount = 0;
-    if (OreGen_VeinAt(game->world.seed, px, py, pz, veinName,
-                        sizeof(veinName), &ox, &oy, &oz, &radius,
-                        &veinCount)) {
+    if (OreGen_VeinAt(game->world.seed, px, py, pz, veinName, sizeof(veinName),
+                      &ox, &oy, &oz, &radius, &veinCount)) {
       snprintf(lines[n++], sizeof(lines[0]), "Vein: %s",
                veinName[0] ? veinName : "?");
     } else {
@@ -1009,12 +1025,14 @@ static void DrawDebugOverlay(GameState *game) {
         labelLen = (int)sizeof(label) - 1;
       memcpy(label, lines[i], (size_t)labelLen);
       label[labelLen] = '\0';
-      DrawTextEx(Ui_Font(), label, (Vector2){bg.x + pad, bg.y + pad + i * lineH},
-                 fontSize, 0, (Color){170, 220, 255, 255});
-      DrawTextEx(Ui_Font(), lines[i] + labelLen,
-                 (Vector2){bg.x + pad + MeasureTextEx(Ui_Font(), label, fontSize, 0).x,
-                           bg.y + pad + i * lineH},
-                 fontSize, 0, col);
+      DrawTextEx(Ui_Font(), label,
+                 (Vector2){bg.x + pad, bg.y + pad + i * lineH}, fontSize, 0,
+                 (Color){170, 220, 255, 255});
+      DrawTextEx(
+          Ui_Font(), lines[i] + labelLen,
+          (Vector2){bg.x + pad + MeasureTextEx(Ui_Font(), label, fontSize, 0).x,
+                    bg.y + pad + i * lineH},
+          fontSize, 0, col);
     } else {
       DrawTextEx(Ui_Font(), lines[i],
                  (Vector2){bg.x + pad, bg.y + pad + i * lineH}, fontSize, 0,

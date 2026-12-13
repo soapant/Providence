@@ -12,8 +12,8 @@
 #define COKE_RECIPE_ID "coke_oven"
 
 static MachineSlot slots[2] = {
-      [COKE_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [COKE_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [COKE_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [COKE_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void CokeOvenInit(void) {
@@ -27,12 +27,14 @@ static void CokeOvenInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 2,
-      .fluidTanks = {
-          [0] = {.output = true},
-          [1] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.output = true},
+              [1] = {.output = true},
+          },
       .defaultTime = 1200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, CokeOvenInit);

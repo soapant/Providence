@@ -9,11 +9,13 @@ int MachineCtx_GetProgress(MachineContext *ctx) {
 }
 
 void MachineCtx_SetProgress(MachineContext *ctx, int progress) {
-  if (ctx && ctx->state) ctx->state->progress = progress;
+  if (ctx && ctx->state)
+    ctx->state->progress = progress;
 }
 
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot) {
-  if (!ctx || !ctx->state || !ctx->def || slot < 0 || slot >= ctx->def->slotCount)
+  if (!ctx || !ctx->state || !ctx->def || slot < 0 ||
+      slot >= ctx->def->slotCount)
     return NULL;
   return BlockState_Slot(ctx->state, slot);
 }
@@ -39,9 +41,11 @@ static bool BlockState_CopyInto(BlockState *dst, const BlockState *src) {
       !BlockStateEnsureEnergy(dst, src->energyCount))
     return false;
   dst->fluidCount = src->fluidCount;
-  memcpy(dst->fluids, src->fluids, sizeof(BlockFluidTank) * (size_t)src->fluidCount);
+  memcpy(dst->fluids, src->fluids,
+         sizeof(BlockFluidTank) * (size_t)src->fluidCount);
   dst->energyCount = src->energyCount;
-  memcpy(dst->energy, src->energy, sizeof(BlockEnergyStorage) * (size_t)src->energyCount);
+  memcpy(dst->energy, src->energy,
+         sizeof(BlockEnergyStorage) * (size_t)src->energyCount);
   return true;
 }
 
@@ -76,8 +80,9 @@ static void SnapshotRelease(BlockState *s, bool pooled) {
 }
 
 bool MachineInteractDefault(struct World *w, int x, int y, int z,
-                             struct GameState *game) {
-  const MachineDef *m = Block_GetMachineDef((BlockId)World_GetBlock(w, x, y, z));
+                            struct GameState *game) {
+  const MachineDef *m =
+      Block_GetMachineDef((BlockId)World_GetBlock(w, x, y, z));
   if (m == NULL)
     return false;
   if (m->multiblock &&
@@ -151,7 +156,6 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
   return true;
 }
 
-
 uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu) {
   if (ctx == NULL || ctx->state == NULL || baseEu == 0)
     return 0;
@@ -161,10 +165,9 @@ uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu) {
   uint64_t space = e->capacity > e->amount ? e->capacity - e->amount : 0;
   if (space == 0)
     return 0;
-  uint64_t euMilli =
-      baseEu > UINT64_MAX / PROVIDENCE_MULT_SCALE
-          ? UINT64_MAX
-          : baseEu * PROVIDENCE_MULT_SCALE;
+  uint64_t euMilli = baseEu > UINT64_MAX / PROVIDENCE_MULT_SCALE
+                         ? UINT64_MAX
+                         : baseEu * PROVIDENCE_MULT_SCALE;
   const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
   if (prov != NULL && prov->euMult > 0 &&
       baseEu <= UINT64_MAX / (PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE))
@@ -233,9 +236,9 @@ static uint32_t Machine_ProvidenceTime(MachineContext *ctx, uint32_t time) {
 
 static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
                                const int *outputSlots, int outN,
-                               const int *outTanks, int outTankN,
-                               bool chanced, bool commit, uint32_t outMult,
-                               int32_t carryIn, int32_t *carryOut) {
+                               const int *outTanks, int outTankN, bool chanced,
+                               bool commit, uint32_t outMult, int32_t carryIn,
+                               int32_t *carryOut) {
   ItemStack itemTmp[outN > 0 ? outN : 1];
   BlockFluidTank fluidTmp[outTankN > 0 ? outTankN : 1];
   for (int i = 0; i < outN; i++) {
@@ -256,9 +259,9 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
       continue;
     if (isChanced && !Machine_RollChance(ctx, r->outputChance[o]))
       continue;
-    uint64_t amount = Machine_ScaleAmount(
-        ing->amount, outMult, carryIn,
-        isChanced || carryOut == NULL ? NULL : carryOut);
+    uint64_t amount =
+        Machine_ScaleAmount(ing->amount, outMult, carryIn,
+                            isChanced || carryOut == NULL ? NULL : carryOut);
     if (amount == 0)
       continue;
     bool placed = false;
@@ -296,7 +299,6 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
   }
   return true;
 }
-
 
 static int32_t Machine_LoadCarry(MachineContext *ctx, const char *key) {
   int32_t carry = BlockState_GetInt(ctx->state, key, 0);
@@ -391,8 +393,8 @@ static bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
   return true;
 }
 
-bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
-                           uint32_t defaultTime) {
+bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
+                           const char *fuelTag, uint32_t defaultTime) {
   if (!ctx || !ctx->def || !ctx->state)
     return false;
   const MachineDef *m = ctx->def;
@@ -403,9 +405,12 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   int nonConsumableSlots[slotTotal];
   int inN = 0, outN = 0, ncN = 0;
   for (int i = 0; i < m->slotCount; i++) {
-    if (m->slots[i].role == MACHINE_SLOT_INPUT) inputSlots[inN++] = i;
-    else if (m->slots[i].role == MACHINE_SLOT_OUTPUT) outputSlots[outN++] = i;
-    else if (m->slots[i].role == MACHINE_SLOT_NONCONSUMABLE) nonConsumableSlots[ncN++] = i;
+    if (m->slots[i].role == MACHINE_SLOT_INPUT)
+      inputSlots[inN++] = i;
+    else if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
+      outputSlots[outN++] = i;
+    else if (m->slots[i].role == MACHINE_SLOT_NONCONSUMABLE)
+      nonConsumableSlots[ncN++] = i;
   }
   if (outN <= 0)
     return false;
@@ -418,8 +423,10 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   int outTanks[tankCap];
   int inTankN = 0, outTankN = 0;
   for (int i = 0; i < tankCount; i++) {
-    if (m->fluidTanks[i].input) inTanks[inTankN++] = i;
-    if (m->fluidTanks[i].output) outTanks[outTankN++] = i;
+    if (m->fluidTanks[i].input)
+      inTanks[inTankN++] = i;
+    if (m->fluidTanks[i].output)
+      outTanks[outTankN++] = i;
   }
 
   int matchN = inN + ncN;
@@ -458,8 +465,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   }
   {
     const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
-    uint32_t outMult =
-        prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
+    uint32_t outMult = prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
     int32_t outCarry = Machine_LoadCarry(ctx, MACHINE_PROV_OUT_CARRY_KEY);
     if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN,
                             false, false, outMult, outCarry, NULL))
@@ -497,7 +503,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
   if (r->energyType == RECIPE_ENERGY_EU) {
     int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
                                            (VoltageTier)r->voltageFloor);
-    uint64_t euPerTick64 = VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
+    uint64_t euPerTick64 =
+        VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
     uint32_t fullTime =
         Machine_ProvidenceTime(ctx, VoltageTier_OcMinTicks(baseTime, steps));
@@ -507,7 +514,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTa
     {
       const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
       if (prov != NULL && prov->euMult != PROVIDENCE_MULT_SCALE) {
-        uint64_t scaled = Machine_ScaleAmount(euPerTick64, prov->euMult, 0, NULL);
+        uint64_t scaled =
+            Machine_ScaleAmount(euPerTick64, prov->euMult, 0, NULL);
         euPerTick64 = scaled > 0 ? scaled : 1;
       }
     }

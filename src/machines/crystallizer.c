@@ -11,8 +11,8 @@
 #define CRYSTAL_RECIPE_ID "crystallizer"
 
 static MachineSlot slots[2] = {
-      [CRYSTAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [CRYSTAL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CRYSTAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [CRYSTAL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void CrystallizerInit(void) {
@@ -26,12 +26,14 @@ static void CrystallizerInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 2,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+          },
       .defaultTime = 600,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, CrystallizerInit);

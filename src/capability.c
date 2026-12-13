@@ -19,42 +19,62 @@ typedef struct CapCtx {
   int origBusKind;
 } CapCtx;
 
-bool World_GetBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ) {
-  if (!world) return false;
-  return World_BlockStateReadController(world, x, y, z, outX, outY, outZ,
-                                        NULL, NULL, NULL);
+bool World_GetBlockController(struct World *world, int x, int y, int z,
+                              int *outX, int *outY, int *outZ) {
+  if (!world)
+    return false;
+  return World_BlockStateReadController(world, x, y, z, outX, outY, outZ, NULL,
+                                        NULL, NULL);
 }
 
-bool World_ResolveBlockController(struct World *world, int x, int y, int z, int *outX, int *outY, int *outZ) {
-  if (outX) *outX = x;
-  if (outY) *outY = y;
-  if (outZ) *outZ = z;
-  if (!world) return false;
+bool World_ResolveBlockController(struct World *world, int x, int y, int z,
+                                  int *outX, int *outY, int *outZ) {
+  if (outX)
+    *outX = x;
+  if (outY)
+    *outY = y;
+  if (outZ)
+    *outZ = z;
+  if (!world)
+    return false;
   int cx, cy, cz;
   int32_t formed = 0;
   int ctrlHasMarkers = 0;
   if (!World_BlockStateReadController(world, x, y, z, &cx, &cy, &cz, NULL,
                                       &formed, &ctrlHasMarkers))
     return false;
-  if (cx == x && cy == y && cz == z) return false;
+  if (cx == x && cy == y && cz == z)
+    return false;
   BlockId ctrlBid = (BlockId)World_GetBlock(world, cx, cy, cz);
-  if (ctrlBid == BLOCK_AIR) return false;
-  if (ctrlHasMarkers) return false;
-  if (formed == 0) return false;
-  if (outX) *outX = cx;
-  if (outY) *outY = cy;
-  if (outZ) *outZ = cz;
+  if (ctrlBid == BLOCK_AIR)
+    return false;
+  if (ctrlHasMarkers)
+    return false;
+  if (formed == 0)
+    return false;
+  if (outX)
+    *outX = cx;
+  if (outY)
+    *outY = cy;
+  if (outZ)
+    *outZ = cz;
   return true;
 }
 
-bool World_SetBlockController(struct World *world, int x, int y, int z, int cx, int cy, int cz) {
-  if (!world) return false;
-  if (cx == x && cy == y && cz == z) return false;
-  if ((BlockId)World_GetBlock(world, x, y, z) == BLOCK_AIR) return false;
+bool World_SetBlockController(struct World *world, int x, int y, int z, int cx,
+                              int cy, int cz) {
+  if (!world)
+    return false;
+  if (cx == x && cy == y && cz == z)
+    return false;
+  if ((BlockId)World_GetBlock(world, x, y, z) == BLOCK_AIR)
+    return false;
   BlockId ctrlBid = (BlockId)World_GetBlock(world, cx, cy, cz);
-  if (ctrlBid == BLOCK_AIR) return false;
+  if (ctrlBid == BLOCK_AIR)
+    return false;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
-  if (!st) return false;
+  if (!st)
+    return false;
   bool ok = BlockState_SetInt(st, BLOCK_CTRL_X_KEY, (int32_t)cx);
   ok = BlockState_SetInt(st, BLOCK_CTRL_Y_KEY, (int32_t)cy) && ok;
   ok = BlockState_SetInt(st, BLOCK_CTRL_Z_KEY, (int32_t)cz) && ok;
@@ -64,9 +84,11 @@ bool World_SetBlockController(struct World *world, int x, int y, int z, int cx, 
 }
 
 bool World_ClearBlockController(struct World *world, int x, int y, int z) {
-  if (!world) return false;
+  if (!world)
+    return false;
   BlockState *st = World_GetBlockState(world, x, y, z);
-  if (!st) return true;
+  if (!st)
+    return true;
   bool ok = BlockState_Clear(st, BLOCK_CTRL_X_KEY);
   ok = BlockState_Clear(st, BLOCK_CTRL_Y_KEY) && ok;
   ok = BlockState_Clear(st, BLOCK_CTRL_Z_KEY) && ok;
@@ -77,40 +99,54 @@ bool World_ClearBlockController(struct World *world, int x, int y, int z) {
 }
 
 static bool CapCtx_Init(struct World *world, int x, int y, int z, CapCtx *out) {
-  if (out) *out = (CapCtx){0};
-  if (!world || !out) return false;
+  if (out)
+    *out = (CapCtx){0};
+  if (!world || !out)
+    return false;
   out->world = world;
-  out->x = x; out->y = y; out->z = z;
+  out->x = x;
+  out->y = y;
+  out->z = z;
   out->bid = (BlockId)World_GetBlock(world, x, y, z);
-  if (out->bid == BLOCK_AIR) return false;
+  if (out->bid == BLOCK_AIR)
+    return false;
   out->bt = Block_GetType(out->bid);
   out->m = Block_GetMachineDef(out->bid);
   out->origBusKind = out->bt != NULL ? out->bt->busKind : BUS_NONE;
-  out->facing = (BlockFacing)BlockFacing_Normalize(World_GetBlockFacing(world, x, y, z));
+  out->facing =
+      (BlockFacing)BlockFacing_Normalize(World_GetBlockFacing(world, x, y, z));
   int cx, cy, cz;
   if (out->origBusKind == BUS_NONE &&
       World_ResolveBlockController(world, x, y, z, &cx, &cy, &cz)) {
-    out->x = cx; out->y = cy; out->z = cz;
+    out->x = cx;
+    out->y = cy;
+    out->z = cz;
     out->bid = (BlockId)World_GetBlock(world, cx, cy, cz);
     out->bt = Block_GetType(out->bid);
     out->m = Block_GetMachineDef(out->bid);
-    out->facing = (BlockFacing)BlockFacing_Normalize(World_GetBlockFacing(world, cx, cy, cz));
+    out->facing = (BlockFacing)BlockFacing_Normalize(
+        World_GetBlockFacing(world, cx, cy, cz));
   }
   return true;
 }
 
 static BlockDir CapLocalSide(const CapCtx *ctx, BlockDir worldSide) {
-  return BlockDir_WorldToLocal(worldSide, ctx ? ctx->facing : BLOCK_FACING_NEG_Z);
+  return BlockDir_WorldToLocal(worldSide,
+                               ctx ? ctx->facing : BLOCK_FACING_NEG_Z);
 }
 
-static bool FluidPortAllowsSide(const CapCtx *ctx, int tank, BlockDir worldSide) {
-  if (!ctx || worldSide < 0 || worldSide >= BLOCK_DIR_COUNT) return false;
+static bool FluidPortAllowsSide(const CapCtx *ctx, int tank,
+                                BlockDir worldSide) {
+  if (!ctx || worldSide < 0 || worldSide >= BLOCK_DIR_COUNT)
+    return false;
   BlockDir side = CapLocalSide(ctx, worldSide);
   if (ctx->m != NULL) {
-    if (tank < 0 || tank >= ctx->m->fluidTankCount) return false;
+    if (tank < 0 || tank >= ctx->m->fluidTankCount)
+      return false;
     return BlockSide_Has(ctx->m->fluidTanks[tank].sides, side);
   }
-  if (ctx->bt == NULL) return false;
+  if (ctx->bt == NULL)
+    return false;
   for (int i = 0; i < ctx->bt->fluidPortCount; i++) {
     if (ctx->bt->fluidPorts[i].tank == tank)
       return BlockSide_Has(ctx->bt->fluidPorts[i].sides, side);
@@ -118,14 +154,18 @@ static bool FluidPortAllowsSide(const CapCtx *ctx, int tank, BlockDir worldSide)
   return false;
 }
 
-static bool EnergyPortAllowsSide(const CapCtx *ctx, int storage, BlockDir worldSide) {
-  if (!ctx || worldSide < 0 || worldSide >= BLOCK_DIR_COUNT) return false;
+static bool EnergyPortAllowsSide(const CapCtx *ctx, int storage,
+                                 BlockDir worldSide) {
+  if (!ctx || worldSide < 0 || worldSide >= BLOCK_DIR_COUNT)
+    return false;
   BlockDir side = CapLocalSide(ctx, worldSide);
   if (ctx->m != NULL) {
-    if (storage < 0 || storage >= ctx->m->energyStorageCount) return false;
+    if (storage < 0 || storage >= ctx->m->energyStorageCount)
+      return false;
     return BlockSide_Has(ctx->m->energyStorages[storage].sides, side);
   }
-  if (ctx->bt == NULL) return false;
+  if (ctx->bt == NULL)
+    return false;
   for (int i = 0; i < ctx->bt->energyPortCount; i++) {
     if (ctx->bt->energyPorts[i].storage == storage)
       return BlockSide_Has(ctx->bt->energyPorts[i].sides, side);
@@ -134,113 +174,195 @@ static bool EnergyPortAllowsSide(const CapCtx *ctx, int storage, BlockDir worldS
 }
 
 static bool EnergyCanReceive(const CapCtx *ctx, int storage) {
-  if (!ctx) return false;
+  if (!ctx)
+    return false;
   if (ctx->m != NULL) {
-    if (storage < 0 || storage >= ctx->m->energyStorageCount) return false;
+    if (storage < 0 || storage >= ctx->m->energyStorageCount)
+      return false;
     return ctx->m->energyStorages[storage].input;
   }
-  if (ctx->bt == NULL) return false;
+  if (ctx->bt == NULL)
+    return false;
   for (int i = 0; i < ctx->bt->energyPortCount; i++)
-    if (ctx->bt->energyPorts[i].storage == storage) return ctx->bt->energyPorts[i].canReceive;
+    if (ctx->bt->energyPorts[i].storage == storage)
+      return ctx->bt->energyPorts[i].canReceive;
   return false;
 }
 
 static bool EnergyCanExtract(const CapCtx *ctx, int storage) {
-  if (!ctx) return false;
+  if (!ctx)
+    return false;
   if (ctx->m != NULL) {
-    if (storage < 0 || storage >= ctx->m->energyStorageCount) return false;
+    if (storage < 0 || storage >= ctx->m->energyStorageCount)
+      return false;
     return ctx->m->energyStorages[storage].output;
   }
-  if (ctx->bt == NULL) return false;
+  if (ctx->bt == NULL)
+    return false;
   for (int i = 0; i < ctx->bt->energyPortCount; i++)
-    if (ctx->bt->energyPorts[i].storage == storage) return ctx->bt->energyPorts[i].canExtract;
+    if (ctx->bt->energyPorts[i].storage == storage)
+      return ctx->bt->energyPorts[i].canExtract;
   return false;
 }
 
-bool World_GetFluidCapability(struct World *world, int x, int y, int z, FluidCapability *out) {
-  if (out) *out = (FluidCapability){0};
+bool World_GetFluidCapability(struct World *world, int x, int y, int z,
+                              FluidCapability *out) {
+  if (out)
+    *out = (FluidCapability){0};
   CapCtx ctx;
-  if (!out || !CapCtx_Init(world, x, y, z, &ctx)) return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE) return false;
-  int count = ctx.m ? ctx.m->fluidTankCount : (ctx.bt ? ctx.bt->fluidPortCount : 0);
-  if (count <= 0) return false;
-  if (ctx.m == NULL && count > BLOCK_FLUID_TANKS_MAX) count = BLOCK_FLUID_TANKS_MAX;
+  if (!out || !CapCtx_Init(world, x, y, z, &ctx))
+    return false;
+  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+    return false;
+  int count =
+      ctx.m ? ctx.m->fluidTankCount : (ctx.bt ? ctx.bt->fluidPortCount : 0);
+  if (count <= 0)
+    return false;
+  if (ctx.m == NULL && count > BLOCK_FLUID_TANKS_MAX)
+    count = BLOCK_FLUID_TANKS_MAX;
   *out = (FluidCapability){world, ctx.x, ctx.y, ctx.z, count};
   return true;
 }
 
-bool World_GetItemCapability(struct World *world, int x, int y, int z, ItemCapability *out) {
-  if (out) *out = (ItemCapability){0};
+bool World_GetItemCapability(struct World *world, int x, int y, int z,
+                             ItemCapability *out) {
+  if (out)
+    *out = (ItemCapability){0};
   CapCtx ctx;
-  if (!out || !CapCtx_Init(world, x, y, z, &ctx)) return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE) return false;
-  int count = ctx.m ? ctx.m->slotCount : World_BlockStateSlotCount(world, ctx.x, ctx.y, ctx.z);
-  if (count <= 0) return false;
+  if (!out || !CapCtx_Init(world, x, y, z, &ctx))
+    return false;
+  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+    return false;
+  int count = ctx.m ? ctx.m->slotCount
+                    : World_BlockStateSlotCount(world, ctx.x, ctx.y, ctx.z);
+  if (count <= 0)
+    return false;
   *out = (ItemCapability){world, ctx.x, ctx.y, ctx.z, count};
   return true;
 }
 
-bool World_GetEnergyCapability(struct World *world, int x, int y, int z, EnergyCapability *out) {
-  if (out) *out = (EnergyCapability){0};
+bool World_GetEnergyCapability(struct World *world, int x, int y, int z,
+                               EnergyCapability *out) {
+  if (out)
+    *out = (EnergyCapability){0};
   CapCtx ctx;
-  if (!out || !CapCtx_Init(world, x, y, z, &ctx)) return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE) return false;
-  int count = ctx.m ? ctx.m->energyStorageCount : (ctx.bt ? ctx.bt->energyPortCount : 0);
-  if (count <= 0) return false;
-  if (ctx.m == NULL && count > BLOCK_ENERGY_STORAGES_MAX) count = BLOCK_ENERGY_STORAGES_MAX;
+  if (!out || !CapCtx_Init(world, x, y, z, &ctx))
+    return false;
+  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+    return false;
+  int count = ctx.m ? ctx.m->energyStorageCount
+                    : (ctx.bt ? ctx.bt->energyPortCount : 0);
+  if (count <= 0)
+    return false;
+  if (ctx.m == NULL && count > BLOCK_ENERGY_STORAGES_MAX)
+    count = BLOCK_ENERGY_STORAGES_MAX;
   *out = (EnergyCapability){world, ctx.x, ctx.y, ctx.z, count};
   return true;
 }
 
-bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, FluidCapability *out) {
-  if (!World_GetFluidCapability(world, x, y, z, out)) return false;
+bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z,
+                                    BlockDir side, FluidCapability *out) {
+  if (!World_GetFluidCapability(world, x, y, z, out))
+    return false;
   CapCtx ctx;
-  if (!CapCtx_Init(world, x, y, z, &ctx)) { *out = (FluidCapability){0}; return false; }
+  if (!CapCtx_Init(world, x, y, z, &ctx)) {
+    *out = (FluidCapability){0};
+    return false;
+  }
   for (int t = 0; t < out->tankCount; t++) {
-    if (FluidPortAllowsSide(&ctx, t, side)) return true;
+    if (FluidPortAllowsSide(&ctx, t, side))
+      return true;
   }
   *out = (FluidCapability){0};
   return false;
 }
 
-static bool ItemPortAllowsSide(const CapCtx *ctx, int slot, BlockDir worldSide) {
-  if (!ctx || worldSide < 0 || worldSide >= BLOCK_DIR_COUNT) return false;
+static bool ItemPortAllowsSide(const CapCtx *ctx, int slot,
+                               BlockDir worldSide) {
+  if (!ctx || worldSide < 0 || worldSide >= BLOCK_DIR_COUNT)
+    return false;
   BlockDir side = CapLocalSide(ctx, worldSide);
   if (ctx->m != NULL) {
-    if (slot < 0 || slot >= ctx->m->slotCount) return false;
+    if (slot < 0 || slot >= ctx->m->slotCount)
+      return false;
     return BlockSide_Has(ctx->m->slots[slot].sides, side);
   }
   return true;
 }
 
-bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, ItemCapability *out) {
-  if (!World_GetItemCapability(world, x, y, z, out)) return false;
+bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z,
+                                   BlockDir side, ItemCapability *out) {
+  if (!World_GetItemCapability(world, x, y, z, out))
+    return false;
   CapCtx ctx;
-  if (!CapCtx_Init(world, x, y, z, &ctx)) { *out = (ItemCapability){0}; return false; }
+  if (!CapCtx_Init(world, x, y, z, &ctx)) {
+    *out = (ItemCapability){0};
+    return false;
+  }
   for (int t = 0; t < out->slotCount; t++) {
-    if (ItemPortAllowsSide(&ctx, t, side)) return true;
+    if (ItemPortAllowsSide(&ctx, t, side))
+      return true;
   }
   *out = (ItemCapability){0};
   return false;
 }
 
-bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z, BlockDir side, EnergyCapability *out) {
-  if (!World_GetEnergyCapability(world, x, y, z, out)) return false;
+bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z,
+                                     BlockDir side, EnergyCapability *out) {
+  if (!World_GetEnergyCapability(world, x, y, z, out))
+    return false;
   CapCtx ctx;
-  if (!CapCtx_Init(world, x, y, z, &ctx)) { *out = (EnergyCapability){0}; return false; }
+  if (!CapCtx_Init(world, x, y, z, &ctx)) {
+    *out = (EnergyCapability){0};
+    return false;
+  }
   for (int s = 0; s < out->storageCount; s++) {
-    if (EnergyPortAllowsSide(&ctx, s, side)) return true;
+    if (EnergyPortAllowsSide(&ctx, s, side))
+      return true;
   }
   *out = (EnergyCapability){0};
   return false;
 }
 
-int FluidCap_TankCount(const FluidCapability *cap) { return cap ? cap->tankCount : 0; }
-bool FluidCap_Ensure(const FluidCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureFluids(cap->world, cap->x, cap->y, cap->z, count); }
-bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out, uint32_t *capacity) { return cap && cap->world && World_BlockStateGetFluid(cap->world, cap->x, cap->y, cap->z, tank, out, capacity); }
-bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, uint32_t amount, uint32_t capacity) { return cap && cap->world && World_BlockStateSetFluid(cap->world, cap->x, cap->y, cap->z, tank, id, amount, capacity); }
-uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id, uint32_t amount) { return cap && cap->world ? World_BlockStateAddFluid(cap->world, cap->x, cap->y, cap->z, tank, id, amount) : 0; }
-uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id, uint32_t amount) { return cap && cap->world ? World_BlockStateRemoveFluid(cap->world, cap->x, cap->y, cap->z, tank, id, amount) : 0; }
+int FluidCap_TankCount(const FluidCapability *cap) {
+  return cap ? cap->tankCount : 0;
+}
+
+bool FluidCap_Ensure(const FluidCapability *cap, int count) {
+  return cap && cap->world &&
+         World_BlockStateEnsureFluids(cap->world, cap->x, cap->y, cap->z,
+                                      count);
+}
+
+bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out,
+                  uint32_t *capacity) {
+  return cap && cap->world &&
+         World_BlockStateGetFluid(cap->world, cap->x, cap->y, cap->z, tank, out,
+                                  capacity);
+}
+
+bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id,
+                  uint32_t amount, uint32_t capacity) {
+  return cap && cap->world &&
+         World_BlockStateSetFluid(cap->world, cap->x, cap->y, cap->z, tank, id,
+                                  amount, capacity);
+}
+
+uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
+                      uint32_t amount) {
+  return cap && cap->world
+             ? World_BlockStateAddFluid(cap->world, cap->x, cap->y, cap->z,
+                                        tank, id, amount)
+             : 0;
+}
+
+uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
+                         uint32_t amount) {
+  return cap && cap->world
+             ? World_BlockStateRemoveFluid(cap->world, cap->x, cap->y, cap->z,
+                                           tank, id, amount)
+             : 0;
+}
 
 static bool FluidTankCanFill(const CapCtx *ctx, int tank) {
   if (ctx == NULL)
@@ -337,23 +459,39 @@ uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
   return added;
 }
 
-bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank, BlockDir side) {
+bool FluidCap_TankAllowsSide(const FluidCapability *cap, int tank,
+                             BlockDir side) {
   CapCtx ctx;
-  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return false;
+  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
+    return false;
   return FluidPortAllowsSide(&ctx, tank, side);
 }
 
-int ItemCap_SlotCount(const ItemCapability *cap) { return cap ? cap->slotCount : 0; }
-bool ItemCap_Ensure(const ItemCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureSlots(cap->world, cap->x, cap->y, cap->z, count); }
-bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out) { return cap && cap->world && World_BlockStateGetSlot(cap->world, cap->x, cap->y, cap->z, slot, out); }
-bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack) { return cap && cap->world && World_BlockStateSetSlot(cap->world, cap->x, cap->y, cap->z, slot, stack); }
+int ItemCap_SlotCount(const ItemCapability *cap) {
+  return cap ? cap->slotCount : 0;
+}
+
+bool ItemCap_Ensure(const ItemCapability *cap, int count) {
+  return cap && cap->world &&
+         World_BlockStateEnsureSlots(cap->world, cap->x, cap->y, cap->z, count);
+}
+
+bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out) {
+  return cap && cap->world &&
+         World_BlockStateGetSlot(cap->world, cap->x, cap->y, cap->z, slot, out);
+}
+
+bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack) {
+  return cap && cap->world &&
+         World_BlockStateSetSlot(cap->world, cap->x, cap->y, cap->z, slot,
+                                 stack);
+}
 
 uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
                                 const ItemCapability *dst, int dstSlot,
                                 uint64_t maxAmount, BlockDir srcSide,
                                 BlockDir dstSide) {
-  if (!src || !dst || !src->world || src->world != dst->world ||
-      maxAmount == 0)
+  if (!src || !dst || !src->world || src->world != dst->world || maxAmount == 0)
     return 0;
   if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 ||
       dstSide >= BLOCK_DIR_COUNT)
@@ -372,16 +510,16 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
     return 0;
   if (!ItemCap_Get(dst, dstSlot, &ds))
     return 0;
-  bool compatible =
-      ds.count == 0 ||
-      (ds.id == ss.id && ds.fluid.id == ss.fluid.id &&
-       (ss.fluid.id == 0 || ds.fluid.amount == ss.fluid.amount));
+  bool compatible = ds.count == 0 ||
+                    (ds.id == ss.id && ds.fluid.id == ss.fluid.id &&
+                     (ss.fluid.id == 0 || ds.fluid.amount == ss.fluid.amount));
   if (!compatible)
     return 0;
   uint16_t maxStack = Item_Get(ss.id)->maxStack;
   if (maxStack == 0)
     return 0;
-  uint64_t space = (uint64_t)maxStack > ds.count ? (uint64_t)maxStack - ds.count : 0;
+  uint64_t space =
+      (uint64_t)maxStack > ds.count ? (uint64_t)maxStack - ds.count : 0;
   uint64_t move = ss.count < maxAmount ? ss.count : maxAmount;
   if (move > space)
     move = space;
@@ -403,61 +541,120 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
   return move;
 }
 
-int EnergyCap_StorageCount(const EnergyCapability *cap) { return cap ? cap->storageCount : 0; }
-bool EnergyCap_Ensure(const EnergyCapability *cap, int count) { return cap && cap->world && World_BlockStateEnsureEnergy(cap->world, cap->x, cap->y, cap->z, count); }
-bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount, uint64_t *capacity) {
-  if (amount) *amount = 0;
-  if (capacity) *capacity = 0;
-  return cap && cap->world && World_BlockStateGetEnergy(cap->world, cap->x, cap->y, cap->z, storage, amount, capacity);
+int EnergyCap_StorageCount(const EnergyCapability *cap) {
+  return cap ? cap->storageCount : 0;
 }
-bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity) { return cap && cap->world && World_BlockStateSetEnergy(cap->world, cap->x, cap->y, cap->z, storage, amount, capacity); }
-bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint64_t amount, uint64_t capacity, uint64_t maxReceive, uint64_t maxExtract) { return cap && cap->world && World_BlockStateSetEnergyEx(cap->world, cap->x, cap->y, cap->z, storage, amount, capacity, maxReceive, maxExtract); }
 
-uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage, uint64_t amount) {
+bool EnergyCap_Ensure(const EnergyCapability *cap, int count) {
+  return cap && cap->world &&
+         World_BlockStateEnsureEnergy(cap->world, cap->x, cap->y, cap->z,
+                                      count);
+}
+
+bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount,
+                   uint64_t *capacity) {
+  if (amount)
+    *amount = 0;
+  if (capacity)
+    *capacity = 0;
+  return cap && cap->world &&
+         World_BlockStateGetEnergy(cap->world, cap->x, cap->y, cap->z, storage,
+                                   amount, capacity);
+}
+
+bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount,
+                   uint64_t capacity) {
+  return cap && cap->world &&
+         World_BlockStateSetEnergy(cap->world, cap->x, cap->y, cap->z, storage,
+                                   amount, capacity);
+}
+
+bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint64_t amount,
+                     uint64_t capacity, uint64_t maxReceive,
+                     uint64_t maxExtract) {
+  return cap && cap->world &&
+         World_BlockStateSetEnergyEx(cap->world, cap->x, cap->y, cap->z,
+                                     storage, amount, capacity, maxReceive,
+                                     maxExtract);
+}
+
+uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage,
+                       uint64_t amount) {
   CapCtx ctx;
-  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return 0;
-  if (!EnergyCanReceive(&ctx, storage)) return 0;
-  return World_BlockStateAddEnergy(cap->world, cap->x, cap->y, cap->z, storage, amount);
+  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
+    return 0;
+  if (!EnergyCanReceive(&ctx, storage))
+    return 0;
+  return World_BlockStateAddEnergy(cap->world, cap->x, cap->y, cap->z, storage,
+                                   amount);
 }
 
-uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage, uint64_t amount) {
+uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage,
+                          uint64_t amount) {
   CapCtx ctx;
-  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return 0;
-  if (!EnergyCanExtract(&ctx, storage)) return 0;
-  return World_BlockStateRemoveEnergy(cap->world, cap->x, cap->y, cap->z, storage, amount);
+  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
+    return 0;
+  if (!EnergyCanExtract(&ctx, storage))
+    return 0;
+  return World_BlockStateRemoveEnergy(cap->world, cap->x, cap->y, cap->z,
+                                      storage, amount);
 }
 
-uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount) {
-  if (!src || !dst || !src->world || src->world != dst->world) return 0;
-  return World_BlockStateTransferEnergy(src->world, src->x, src->y, src->z, srcStorage, dst->x, dst->y, dst->z, dstStorage, amount);
+uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
+                            const EnergyCapability *dst, int dstStorage,
+                            uint64_t amount) {
+  if (!src || !dst || !src->world || src->world != dst->world)
+    return 0;
+  return World_BlockStateTransferEnergy(src->world, src->x, src->y, src->z,
+                                        srcStorage, dst->x, dst->y, dst->z,
+                                        dstStorage, amount);
 }
 
-uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage, const EnergyCapability *dst, int dstStorage, uint64_t amount, BlockDir srcSide, BlockDir dstSide) {
+uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
+                                  const EnergyCapability *dst, int dstStorage,
+                                  uint64_t amount, BlockDir srcSide,
+                                  BlockDir dstSide) {
   CapCtx srcCtx, dstCtx;
-  if (!src || !dst || !src->world || src->world != dst->world) return 0;
-  if (amount == 0) return 0;
-  if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 || dstSide >= BLOCK_DIR_COUNT) return 0;
-  if (!CapCtx_Init(src->world, src->x, src->y, src->z, &srcCtx)) return 0;
-  if (!CapCtx_Init(dst->world, dst->x, dst->y, dst->z, &dstCtx)) return 0;
-  if (!EnergyPortAllowsSide(&srcCtx, srcStorage, srcSide) || !EnergyPortAllowsSide(&dstCtx, dstStorage, dstSide)) return 0;
-  if (!EnergyCanExtract(&srcCtx, srcStorage) || !EnergyCanReceive(&dstCtx, dstStorage)) return 0;
-  return World_BlockStateTransferEnergy(src->world, src->x, src->y, src->z, srcStorage, dst->x, dst->y, dst->z, dstStorage, amount);
+  if (!src || !dst || !src->world || src->world != dst->world)
+    return 0;
+  if (amount == 0)
+    return 0;
+  if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 ||
+      dstSide >= BLOCK_DIR_COUNT)
+    return 0;
+  if (!CapCtx_Init(src->world, src->x, src->y, src->z, &srcCtx))
+    return 0;
+  if (!CapCtx_Init(dst->world, dst->x, dst->y, dst->z, &dstCtx))
+    return 0;
+  if (!EnergyPortAllowsSide(&srcCtx, srcStorage, srcSide) ||
+      !EnergyPortAllowsSide(&dstCtx, dstStorage, dstSide))
+    return 0;
+  if (!EnergyCanExtract(&srcCtx, srcStorage) ||
+      !EnergyCanReceive(&dstCtx, dstStorage))
+    return 0;
+  return World_BlockStateTransferEnergy(src->world, src->x, src->y, src->z,
+                                        srcStorage, dst->x, dst->y, dst->z,
+                                        dstStorage, amount);
 }
 
 bool EnergyCap_StorageCanReceive(const EnergyCapability *cap, int storage) {
   CapCtx ctx;
-  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return false;
+  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
+    return false;
   return EnergyCanReceive(&ctx, storage);
 }
 
 bool EnergyCap_StorageCanExtract(const EnergyCapability *cap, int storage) {
   CapCtx ctx;
-  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return false;
+  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
+    return false;
   return EnergyCanExtract(&ctx, storage);
 }
 
-bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage, BlockDir side) {
+bool EnergyCap_StorageAllowsSide(const EnergyCapability *cap, int storage,
+                                 BlockDir side) {
   CapCtx ctx;
-  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx)) return false;
+  if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
+    return false;
   return EnergyPortAllowsSide(&ctx, storage, side);
 }

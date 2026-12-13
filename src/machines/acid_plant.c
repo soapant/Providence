@@ -13,7 +13,7 @@
 #define ACID_RECIPE_ID "acid_plant"
 
 static MachineSlot slots[1] = {
-      [ACID_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [ACID_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void AcidPlantInit(void) {
@@ -27,14 +27,16 @@ static void AcidPlantInit(void) {
       .inputSlots = 0,
       .outputSlots = 1,
       .fluidTankCount = 4,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.input = true},
-          [2] = {.input = true},
-          [3] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.input = true},
+              [2] = {.input = true},
+              [3] = {.output = true},
+          },
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, AcidPlantInit);

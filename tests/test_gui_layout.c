@@ -6,8 +6,8 @@
 #include <stdio.h>
 
 static bool RectsOverlap(Rectangle a, Rectangle b) {
-  return a.x < b.x + b.width && b.x < a.x + a.width &&
-         a.y < b.y + b.height && b.y < a.y + a.height;
+  return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height &&
+         b.y < a.y + a.height;
 }
 
 static void AssertNoOverlaps(const GuiScreen *s) {
@@ -28,8 +28,7 @@ int main(void) {
   GuiLayout_FitMachine(&l, assembler, 1080);
   int leftItems = 0, leftFluids = 0;
   for (int i = 0; i < assembler->slotCount; i++) {
-    if (Machine_HasProvidenceSlot(assembler) &&
-        i == assembler->slotCount - 1)
+    if (Machine_HasProvidenceSlot(assembler) && i == assembler->slotCount - 1)
       continue;
     if (assembler->slots[i].role != MACHINE_SLOT_OUTPUT)
       leftItems++;
@@ -107,13 +106,9 @@ int main(void) {
   assert(cs.slotCount == 27);
   AssertNoOverlaps(&cs);
 
-                                                                      
-                                                                        
-                        
   {
     GuiLayout sl = Gui_MakeLayout(1920, 1080);
-    float sy = (float)(sl.panelY - 130) - 4.0f -
-               (float)(sl.slotSize * 3 / 4);
+    float sy = (float)(sl.panelY - 130) - 4.0f - (float)(sl.slotSize * 3 / 4);
     Rectangle sL = Gui_MachineStripLeftRect(&sl, sy);
     Rectangle sR = Gui_MachineStripRightRect(&sl, sy);
     assert(sL.x == (float)sl.panelX);

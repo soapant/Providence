@@ -41,4 +41,5 @@ static void ChestInit(void) {
   };
   Machine_RegisterBlock(&m, &b, NULL);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ChestInit);

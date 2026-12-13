@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 int main(void) {
   Test_ResetItems();
   ItemId log = Test_AddItem("Oak Log");
@@ -23,7 +22,8 @@ int main(void) {
   r.outputs = calloc(1, sizeof(Ingredient));
   r.outputChance = calloc(1, sizeof(uint8_t));
   r.inputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = log, .amount = 1};
-  r.outputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 4};
+  r.outputs[0] =
+      (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 4};
   r.outputChance[0] = 100;
   Recipes_Register(r);
 

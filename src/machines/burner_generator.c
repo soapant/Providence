@@ -15,10 +15,13 @@
 
 static void BurnerGenTick(MachineContext *ctx) {
   ItemStack *fuel = MachineCtx_Slot(ctx, BURN_FUEL_SLOT);
-  if (!fuel || !ctx->state) return;
-  if (ctx->state->energyCount <= 0) return;
+  if (!fuel || !ctx->state)
+    return;
+  if (ctx->state->energyCount <= 0)
+    return;
   BlockEnergyStorage *e = &ctx->state->energy[0];
-  if (e->capacity == 0) return;
+  if (e->capacity == 0)
+    return;
 
   int burnLeft = MachineCtx_GetProgress(ctx);
   if (burnLeft > 0) {
@@ -28,17 +31,18 @@ static void BurnerGenTick(MachineContext *ctx) {
     return;
   }
 
-  if (e->amount >= e->capacity) return;
+  if (e->amount >= e->capacity)
+    return;
   if (!ItemStack_IsEmpty(fuel) && Item_HasTag(fuel->id, BURN_FUEL_TAG)) {
-    if (--fuel->count == 0) ItemStack_Clear(fuel);
+    if (--fuel->count == 0)
+      ItemStack_Clear(fuel);
     MachineCtx_SetProgress(ctx, (int)BURN_BURN_TICKS);
   }
 }
 
 static void BurnerGeneratorInit(void) {
   static MachineSlot slots[] = {
-      [BURN_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
-                          .acceptTag = BURN_FUEL_TAG},
+      [BURN_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX, .acceptTag = BURN_FUEL_TAG},
   };
   MachineDef m = {
       .id = "burner_generator",
@@ -63,4 +67,5 @@ static void BurnerGeneratorInit(void) {
   };
   Machine_RegisterBlock(&m, &b, NULL);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, BurnerGeneratorInit);

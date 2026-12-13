@@ -13,13 +13,13 @@
 #define CENT_RECIPE_ID "centrifuge"
 
 static MachineSlot slots[1 + CENT_OUTPUT_COUNT] = {
-      [CENT_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [CENT_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [CENT_OUT_SLOT + 1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [CENT_OUT_SLOT + 2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [CENT_OUT_SLOT + 3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [CENT_OUT_SLOT + 4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [CENT_OUT_SLOT + 5] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CENT_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [CENT_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CENT_OUT_SLOT + 1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CENT_OUT_SLOT + 2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CENT_OUT_SLOT + 3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CENT_OUT_SLOT + 4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CENT_OUT_SLOT + 5] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void CentrifugeInit(void) {
@@ -33,12 +33,14 @@ static void CentrifugeInit(void) {
       .inputSlots = 1,
       .outputSlots = CENT_OUTPUT_COUNT,
       .fluidTankCount = 2,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+          },
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, CentrifugeInit);

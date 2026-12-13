@@ -15,9 +15,9 @@
 #define ELECTRO_RECIPE_ID "electrolyzer"
 
 static MachineSlot slots[3] = {
-      [ELECTRO_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [ELECTRO_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [ELECTRO_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [ELECTRO_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [ELECTRO_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [ELECTRO_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void ElectrolyzerInit(void) {
@@ -31,14 +31,16 @@ static void ElectrolyzerInit(void) {
       .inputSlots = 2,
       .outputSlots = 1,
       .fluidTankCount = 4,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-          [2] = {.output = true},
-          [3] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+              [2] = {.output = true},
+              [3] = {.output = true},
+          },
       .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ElectrolyzerInit);

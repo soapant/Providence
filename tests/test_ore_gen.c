@@ -125,8 +125,8 @@ int main(void) {
   assert(differs);
 
   const char *path = "/tmp/pv_ore_seed.save";
-  assert(World_Save(&w3, (Vector3){0, 0, 0}, 0, 0, path, NULL, 0, NULL, 0,
-                    NULL, 0));
+  assert(World_Save(&w3, (Vector3){0, 0, 0}, 0, 0, path, NULL, 0, NULL, 0, NULL,
+                    0));
   World_Unload(&w3);
 
   World w4;
@@ -135,8 +135,8 @@ int main(void) {
   Vector3 pos;
   float yaw, pitch;
   int hs;
-  assert(World_Load(&w4, &pos, &yaw, &pitch, path, NULL, 0, NULL, 0, NULL,
-                    &hs));
+  assert(
+      World_Load(&w4, &pos, &yaw, &pitch, path, NULL, 0, NULL, 0, NULL, &hs));
   assert(w4.seed == 999);
   World_Unload(&w4);
 

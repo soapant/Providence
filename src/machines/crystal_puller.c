@@ -8,9 +8,9 @@
 #define CRYSTAL_PULLER_RECIPE_ID "crystal_puller"
 
 static MachineSlot crystalPullerSlots[] = {
-      [0] = {.role = MACHINE_SLOT_INPUT},
-      [1] = {.role = MACHINE_SLOT_INPUT},
-      [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void CrystalPullerInit(void) {
@@ -24,11 +24,13 @@ static void CrystalPullerInit(void) {
       .inputSlots = 2,
       .outputSlots = 1,
       .fluidTankCount = 1,
-      .fluidTanks = {
-          [0] = {.input = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+          },
       .defaultTime = 1200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, CrystalPullerInit);

@@ -7,7 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
 int main(void) {
   Test_ResetItems();
   ItemId plank = Test_AddItem("Oak Planks"), stick = Test_AddItem("Stick");
@@ -20,15 +19,18 @@ int main(void) {
   r.outputCount = 1;
   r.outputs = calloc(1, sizeof(Ingredient));
   r.outputChance = calloc(1, sizeof(uint8_t));
-  r.inputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 1};
-  r.inputs[3] = (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 1};
-  r.outputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = stick, .amount = 4};
+  r.inputs[0] =
+      (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 1};
+  r.inputs[3] =
+      (Ingredient){.kind = INGREDIENT_ITEM, .item = plank, .amount = 1};
+  r.outputs[0] =
+      (Ingredient){.kind = INGREDIENT_ITEM, .item = stick, .amount = 4};
   r.outputChance[0] = 100;
   Recipes_Register(r);
 
   ItemStack grid[9] = {0};
   grid[4] = (ItemStack){plank, 1};
-  grid[7] = (ItemStack){plank, 1}; 
+  grid[7] = (ItemStack){plank, 1};
   const Recipe *m = Recipes_Match("crafting_table", grid, 9);
   assert(m != NULL);
   Recipes_Consume(m, grid, 9);

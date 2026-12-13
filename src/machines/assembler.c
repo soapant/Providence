@@ -8,16 +8,16 @@
 #define ASSEMBLER_RECIPE_ID "assembler"
 
 static MachineSlot assemblerSlots[] = {
-      [0] = {.role = MACHINE_SLOT_INPUT},
-      [1] = {.role = MACHINE_SLOT_INPUT},
-      [2] = {.role = MACHINE_SLOT_INPUT},
-      [3] = {.role = MACHINE_SLOT_INPUT},
-      [4] = {.role = MACHINE_SLOT_INPUT},
-      [5] = {.role = MACHINE_SLOT_INPUT},
-      [6] = {.role = MACHINE_SLOT_INPUT},
-      [7] = {.role = MACHINE_SLOT_INPUT},
-      [8] = {.role = MACHINE_SLOT_INPUT},
-      [9] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_INPUT},
+    [3] = {.role = MACHINE_SLOT_INPUT},
+    [4] = {.role = MACHINE_SLOT_INPUT},
+    [5] = {.role = MACHINE_SLOT_INPUT},
+    [6] = {.role = MACHINE_SLOT_INPUT},
+    [7] = {.role = MACHINE_SLOT_INPUT},
+    [8] = {.role = MACHINE_SLOT_INPUT},
+    [9] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void AssemblerInit(void) {
@@ -31,13 +31,15 @@ static void AssemblerInit(void) {
       .inputSlots = 9,
       .outputSlots = 1,
       .fluidTankCount = 3,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.input = true},
-          [2] = {.input = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.input = true},
+              [2] = {.input = true},
+          },
       .defaultTime = 140,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, AssemblerInit);

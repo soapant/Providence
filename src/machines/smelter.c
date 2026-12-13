@@ -14,10 +14,10 @@
 #define SMELT_RECIPE_ID "smelter"
 
 static MachineSlot slots[4] = {
-      [SMELT_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [SMELT_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [SMELT_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [SMELT_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [SMELT_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [SMELT_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [SMELT_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [SMELT_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void SmelterInit(void) {
@@ -31,12 +31,14 @@ static void SmelterInit(void) {
       .inputSlots = 2,
       .outputSlots = 2,
       .fluidTankCount = 2,
-      .fluidTanks = {
-          [0] = {.output = true},
-          [1] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.output = true},
+              [1] = {.output = true},
+          },
       .defaultTime = 240,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, SmelterInit);

@@ -11,8 +11,8 @@
 #define CAST_RECIPE_ID "casting_machine"
 
 static MachineSlot slots[2] = {
-      [CAST_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
-      [CAST_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CAST_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
+    [CAST_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void CastingMachineInit(void) {
@@ -26,11 +26,13 @@ static void CastingMachineInit(void) {
       .inputSlots = 0,
       .outputSlots = 1,
       .fluidTankCount = 1,
-      .fluidTanks = {
-          [0] = {.input = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+          },
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, CastingMachineInit);

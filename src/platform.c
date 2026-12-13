@@ -69,7 +69,8 @@ bool Platform_ReplaceFile(const char *src, const char *dst) {
 }
 
 bool Platform_MakeDirectory(const char *path) {
-  return CreateDirectoryA(path, NULL) != 0 || GetLastError() == ERROR_ALREADY_EXISTS;
+  return CreateDirectoryA(path, NULL) != 0 ||
+         GetLastError() == ERROR_ALREADY_EXISTS;
 }
 
 static uint64_t Platform_QpcFrequency(void) {

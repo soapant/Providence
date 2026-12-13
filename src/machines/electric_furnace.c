@@ -44,4 +44,5 @@ static void ElectricFurnaceInit(void) {
   };
   Machine_RegisterBlock(&m, &b, NULL);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ElectricFurnaceInit);

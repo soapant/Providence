@@ -12,7 +12,7 @@
 #define FILTER_RECIPE_ID "filter_press"
 
 static MachineSlot slots[1] = {
-      [FILTER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [FILTER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void FilterPressInit(void) {
@@ -26,13 +26,15 @@ static void FilterPressInit(void) {
       .inputSlots = 0,
       .outputSlots = 1,
       .fluidTankCount = 3,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-          [2] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+              [2] = {.output = true},
+          },
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, FilterPressInit);

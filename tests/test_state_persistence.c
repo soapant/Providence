@@ -76,7 +76,8 @@ static bool WaitGone(World *w, Vector3 pos, int x, int y, int z, int max) {
 
 int main(void) {
   InitGame();
-  World w; World_Init(&w, 0);
+  World w;
+  World_Init(&w, 0);
   w.render_distance = 1;
 
   Vector3 far = {64, 0, 64};
@@ -108,7 +109,8 @@ int main(void) {
     assert(World_BlockStateSetFluid(&w, bx, by, bz, t, Fluid_FromName("water"),
                                     100 + t, 1000 + t));
   for (int e = 1; e < 10; e++)
-    assert(World_BlockStateSetEnergyEx(&w, bx, by, bz, e, 10 + e, 100 + e, 5, 5));
+    assert(
+        World_BlockStateSetEnergyEx(&w, bx, by, bz, e, 10 + e, 100 + e, 5, 5));
   for (int k = 0; k < 40; k++) {
     char key[32];
     snprintf(key, sizeof(key), "testKv%d", k);
@@ -126,22 +128,29 @@ int main(void) {
 
   assert(WaitGone(&w, home, bx, by, bz, 600));
 
-  ItemStack mainInv[36]; memset(mainInv, 0, sizeof(mainInv));
-  ItemStack craftInv[9]; memset(craftInv, 0, sizeof(craftInv));
+  ItemStack mainInv[36];
+  memset(mainInv, 0, sizeof(mainInv));
+  ItemStack craftInv[9];
+  memset(craftInv, 0, sizeof(craftInv));
   ItemStack cursor = {0};
   assert(World_SetTechTier(&w, VOLT_IV));
   const char *path = "test_state_persistence.save";
-  assert(World_Save(&w, home, 0, 0, path, mainInv, 36, craftInv, 9, &cursor, 0));
+  assert(
+      World_Save(&w, home, 0, 0, path, mainInv, 36, craftInv, 9, &cursor, 0));
 
   World_Unload(&w);
 
   World_Init(&w, 0);
   w.render_distance = 1;
   Pump(&w, home, 5);
-  ItemStack m2[36]; memset(m2, 0, sizeof(m2));
-  ItemStack c2[9]; memset(c2, 0, sizeof(c2));
-  ItemStack cur2 = {0}; int hs = 0;
-  Vector3 pos; float yaw, pitch;
+  ItemStack m2[36];
+  memset(m2, 0, sizeof(m2));
+  ItemStack c2[9];
+  memset(c2, 0, sizeof(c2));
+  ItemStack cur2 = {0};
+  int hs = 0;
+  Vector3 pos;
+  float yaw, pitch;
   if (!World_Load(&w, &pos, &yaw, &pitch, path, m2, 36, c2, 9, &cur2, &hs))
     return 2;
   assert(WaitChunk(&w, far, bx, -40, bz, 600));
@@ -161,7 +170,8 @@ int main(void) {
   assert(amount == 123);
   assert(cap == 2000);
 
-  FluidStack fs = {0}; uint32_t fcap = 0;
+  FluidStack fs = {0};
+  uint32_t fcap = 0;
   assert(World_BlockStateGetFluid(&w, bx, by, bz, 0, &fs, &fcap));
   assert(fs.id == Fluid_FromName("water"));
   assert(fs.amount == 321);

@@ -10,8 +10,8 @@
 #define WIREMILL_RECIPE_ID "wiremill"
 
 static MachineSlot wiremillSlots[] = {
-      [WIREMILL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [WIREMILL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [WIREMILL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [WIREMILL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void WiremillInit(void) {
@@ -29,4 +29,5 @@ static void WiremillInit(void) {
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, WiremillInit);

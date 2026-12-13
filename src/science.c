@@ -57,4 +57,5 @@ void Science_Init(void) {
     Item_Register(def);
   }
 }
+
 REGISTER_MODULE(130, Science_Init);

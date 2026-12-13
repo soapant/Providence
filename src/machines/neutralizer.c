@@ -12,8 +12,8 @@
 #define NEUTRAL_RECIPE_ID "neutralizer"
 
 static MachineSlot slots[2] = {
-      [NEUTRAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [NEUTRAL_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [NEUTRAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [NEUTRAL_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void NeutralizerInit(void) {
@@ -27,12 +27,14 @@ static void NeutralizerInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 2,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+          },
       .defaultTime = 150,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, NeutralizerInit);

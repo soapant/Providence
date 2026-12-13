@@ -8,9 +8,9 @@
 #define WAFER_SAW_RECIPE_ID "wafer_saw"
 
 static MachineSlot waferSawSlots[] = {
-      [0] = {.role = MACHINE_SLOT_INPUT},
-      [1] = {.role = MACHINE_SLOT_INPUT},
-      [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void WaferSawInit(void) {
@@ -28,4 +28,5 @@ static void WaferSawInit(void) {
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, WaferSawInit);

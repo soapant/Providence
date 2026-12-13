@@ -59,8 +59,10 @@ typedef struct MachineEnergyStorageDef {
 
 typedef struct MachineDef MachineDef;
 typedef struct MachineContext MachineContext;
-typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr, struct GuiLayout *l,
-                                       struct GameState *game, const MachineDef *m,
+typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr,
+                                       struct GuiLayout *l,
+                                       struct GameState *game,
+                                       const MachineDef *m,
                                        ItemStack *previewSlots, bool bound);
 
 typedef void (*MachineTickFn)(MachineContext *ctx);
@@ -108,26 +110,26 @@ typedef struct MachineContext {
 } MachineContext;
 
 bool MachineInteractDefault(struct World *w, int x, int y, int z,
-                             struct GameState *game);
+                            struct GameState *game);
 
 #define MACHINE_DEFAULT_TANK_CAPACITY 4000u
 
 static inline uint32_t MachineTankCapacity(const MachineFluidTankDef *tank) {
   return tank != NULL && tank->capacity > 0 ? tank->capacity
-                                             : MACHINE_DEFAULT_TANK_CAPACITY;
+                                            : MACHINE_DEFAULT_TANK_CAPACITY;
 }
 
 static inline bool Machine_HasProvidenceSlot(const MachineDef *m) {
   return m != NULL && m->providenceSlot == MACHINE_PROVIDENCE_SLOT_ALWAYS;
 }
+
 bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
                   void (*fn)(MachineContext *ctx, void *ud), void *ud);
 
 void Machines_Init(void);
 void Machines_Shutdown(void);
 bool Machine_Register(MachineDef def);
-BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b,
-                              const char *iconTex);
+BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex);
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
                         uint64_t count);
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
@@ -170,7 +172,8 @@ static inline uint8_t Machine_Providence(const MachineContext *ctx) {
   return grade;
 }
 
-static inline bool Machine_CanOutputRecipe(const Recipe *r, const ItemStack *output) {
+static inline bool Machine_CanOutputRecipe(const Recipe *r,
+                                           const ItemStack *output) {
   const Ingredient *res = Recipe_Output(r);
   ItemStack st;
   if (res == NULL || res->amount == 0 || !Ingredient_ToStack(res, &st))
@@ -178,15 +181,19 @@ static inline bool Machine_CanOutputRecipe(const Recipe *r, const ItemStack *out
   return ItemStack_CanMerge(output, st.id, st.count);
 }
 
-static inline BlockEnergyStorage *MachineCtx_Energy(MachineContext *ctx, int storage) {
-  if (!ctx || !ctx->state || !ctx->def) return NULL;
-  if (storage < 0 || storage >= ctx->def->energyStorageCount) return NULL;
-  if (storage >= ctx->state->energyCount) return NULL;
+static inline BlockEnergyStorage *MachineCtx_Energy(MachineContext *ctx,
+                                                    int storage) {
+  if (!ctx || !ctx->state || !ctx->def)
+    return NULL;
+  if (storage < 0 || storage >= ctx->def->energyStorageCount)
+    return NULL;
+  if (storage >= ctx->state->energyCount)
+    return NULL;
   return &ctx->state->energy[storage];
 }
 
-bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot, const char *fuelTag,
-                           uint32_t defaultTime);
+bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
+                           const char *fuelTag, uint32_t defaultTime);
 
 #define RVG_UNWRAP(...) __VA_ARGS__
 const MachineDef *Machine_Find(const char *id);

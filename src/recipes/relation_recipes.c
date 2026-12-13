@@ -41,33 +41,60 @@ typedef struct {
 } ShapedRelation;
 
 static const VoltageRelation voltageRelations[] = {
-    {"1 SMC Core + 6 material_winding + 1 material_cage + 1 Steel Shaft + 1 Cast Iron Housing + 2 Ball Bearing + 1 Resin", "1 voltage_motor", 0, 0},
-    {"1 material_barrel + 1 material_piston_rod + 1 material_piston_head + 1 material_base_cap + 1 material_gland + 2 Lip Seal", "1 voltage_piston", 0, 0},
-    {"1 material_piston_body + 3 material_piston_ring + 1 material_pin", "1 voltage_piston", 1, 0},
-    {"1 material_casing + 1 material_impeller + 1 Steel Shaft + 1 Mechanical Seal + 2 Ball Bearing + 1 voltage_motor", "1 voltage_pump", 0, 0},
-    {"2 material_channel + 2 material_rollers + 2 Steel Shaft + 4 Ball Bearing + 2 material_pulley + 1 material_gear + 1 voltage_motor", "1 voltage_conveyor", 0, 0},
-    {"1 Molded Housing + 2 Contact Tip + 2 material_busbar + 4 material_winding + 1 Solid Core + 2 material_plate + 1 Steel Spring", "1 voltage_contactor", 0, 0},
-    {"1 material_wire + 1 Ceramic Tube + 1 Quartz Dust + 2 Brass Ring", "1 voltage_fuse", 0, 0},
-    {"2 Contact Pin + 1 material_casing + 1 Molded Housing", "1 voltage_connector", 0, 0},
-    {"1 Silicon Die + 1 material_frame + 1 material_wire + 1 Molding Compound + 1 material_casing", "1 voltage_chip", 0, 0},
-    {"1 material_probe + 1 voltage_chip + 1 voltage_connector + 1 Resin", "1 Level Sensor", 0, 0},
-    {"1 material_flow_tube + 4 material_winding + 2 Platinum Foil + 1 voltage_chip + 1 voltage_connector", "1 Flow Meter", 0, 0},
-    {"1 Chromel 1x Wire + 1 Alumel 1x Wire + 1 material_sheath + 1 Magnesium Oxide Dust + 1 voltage_connector", "1 Thermocouple", 0, 0},
-    {"1 LED Die + 1 Aluminium Frame + 1 Gold 1x Wire + 1 Aluminium Lens + 1 Molding Compound + 1 voltage_chip", "1 voltage_emitter", 0, 0},
+    {"1 SMC Core + 6 material_winding + 1 material_cage + 1 Steel Shaft + 1 "
+     "Cast Iron Housing + 2 Ball Bearing + 1 Resin",
+     "1 voltage_motor", 0, 0},
+    {"1 material_barrel + 1 material_piston_rod + 1 material_piston_head + 1 "
+     "material_base_cap + 1 material_gland + 2 Lip Seal",
+     "1 voltage_piston", 0, 0},
+    {"1 material_piston_body + 3 material_piston_ring + 1 material_pin",
+     "1 voltage_piston", 1, 0},
+    {"1 material_casing + 1 material_impeller + 1 Steel Shaft + 1 Mechanical "
+     "Seal + 2 Ball Bearing + 1 voltage_motor",
+     "1 voltage_pump", 0, 0},
+    {"2 material_channel + 2 material_rollers + 2 Steel Shaft + 4 Ball Bearing "
+     "+ 2 material_pulley + 1 material_gear + 1 voltage_motor",
+     "1 voltage_conveyor", 0, 0},
+    {"1 Molded Housing + 2 Contact Tip + 2 material_busbar + 4 "
+     "material_winding + 1 Solid Core + 2 material_plate + 1 Steel Spring",
+     "1 voltage_contactor", 0, 0},
+    {"1 material_wire + 1 Ceramic Tube + 1 Quartz Dust + 2 Brass Ring",
+     "1 voltage_fuse", 0, 0},
+    {"2 Contact Pin + 1 material_casing + 1 Molded Housing",
+     "1 voltage_connector", 0, 0},
+    {"1 Silicon Die + 1 material_frame + 1 material_wire + 1 Molding Compound "
+     "+ 1 material_casing",
+     "1 voltage_chip", 0, 0},
+    {"1 material_probe + 1 voltage_chip + 1 voltage_connector + 1 Resin",
+     "1 Level Sensor", 0, 0},
+    {"1 material_flow_tube + 4 material_winding + 2 Platinum Foil + 1 "
+     "voltage_chip + 1 voltage_connector",
+     "1 Flow Meter", 0, 0},
+    {"1 Chromel 1x Wire + 1 Alumel 1x Wire + 1 material_sheath + 1 Magnesium "
+     "Oxide Dust + 1 voltage_connector",
+     "1 Thermocouple", 0, 0},
+    {"1 LED Die + 1 Aluminium Frame + 1 Gold 1x Wire + 1 Aluminium Lens + 1 "
+     "Molding Compound + 1 voltage_chip",
+     "1 voltage_emitter", 0, 0},
     {"1 Piezo Disc + 1 Molded Housing", "1 voltage_emitter", 1, 0},
-    {"16 material_winding + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 material_busbar", "1 voltage_field_generator", 0, 0},
-    {"8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 material_busbar + 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium", "1 voltage_field_generator", 1, 0},
+    {"16 material_winding + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 "
+     "material_busbar",
+     "1 voltage_field_generator", 0, 0},
+    {"8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 "
+     "material_busbar + 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium",
+     "1 voltage_field_generator", 1, 0},
 };
 
 static const char *const genericRelations[] = {
-    "1 Copper Clad Laminate + 1 material_wire + 2 Solder 1x Wire + 50mB ferric_chloride -> 1 Circuit Board",
+    "1 Copper Clad Laminate + 1 material_wire + 2 Solder 1x Wire + 50mB "
+    "ferric_chloride -> 1 Circuit Board",
     "6 Steel Ball + 1 Steel Retainer + 1 Grease -> 1 Ball Bearing",
     "1 Rubber + 1 Tin Case + 1 Tin Spring -> 1 Lip Seal",
 };
 
 static const WireRelation wireRelations[] = {
-    {1, 1, 2, 1},  {1, 2, 1, 2}, {1, 0, 8, 3},   {2, 4, 1, 4},
-    {4, 8, 1, 8},  {8, 16, 1, 16}, {16, 32, 1, 32}, {32, 64, 1, 64},
+    {1, 1, 2, 1}, {1, 2, 1, 2},   {1, 0, 8, 3},    {2, 4, 1, 4},
+    {4, 8, 1, 8}, {8, 16, 1, 16}, {16, 32, 1, 32}, {32, 64, 1, 64},
 };
 
 static const BenderRelation benderRelations[] = {
@@ -105,13 +132,11 @@ static void RelationFormName(char *buf, size_t cap, const char *form,
     const char *form;
     const char *tmpl;
   } specials[] = {
-      {"raw_ore", "Raw %s Ore"},
-      {"gear_small", "Small %s Gear"},
-      {"wire_fine", "Fine %s Wire"},
-      {"rod_long", "Long %s Rod"},
-      {"dust_pure", "Pure %s Dust"},
-      {"crystal", "%s Crystal"},
+      {"raw_ore", "Raw %s Ore"},     {"gear_small", "Small %s Gear"},
+      {"wire_fine", "Fine %s Wire"}, {"rod_long", "Long %s Rod"},
+      {"dust_pure", "Pure %s Dust"}, {"crystal", "%s Crystal"},
   };
+
   for (size_t i = 0; i < sizeof(specials) / sizeof(specials[0]); i++) {
     if (strcmp(specials[i].form, form) == 0) {
       snprintf(buf, cap, specials[i].tmpl, color);
@@ -157,10 +182,9 @@ static void RelationWiremillMaterial(const MaterialData *mat) {
       snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
                rel->outWire);
     else
-      RelationFormName(outName, sizeof(outName), "wire_fine",
-                       mat->displayName);
-    snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount,
-             inName, rel->outCount, outName, rel->mode);
+      RelationFormName(outName, sizeof(outName), "wire_fine", mat->displayName);
+    snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount, inName,
+             rel->outCount, outName, rel->mode);
     recipe(buf);
   }
 }
@@ -179,8 +203,7 @@ static void RelationBenderMaterial(const MaterialData *mat) {
        r++) {
     const BenderRelation *rel = &benderRelations[r];
     char outName[192], buf[512];
-    RelationFormName(outName, sizeof(outName), rel->outForm,
-                     mat->displayName);
+    RelationFormName(outName, sizeof(outName), rel->outForm, mat->displayName);
     snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
              rel->outCount, outName, RelationTicks(rel->timeMult, mat),
              rel->mode);
@@ -191,9 +214,8 @@ static void RelationBenderMaterial(const MaterialData *mat) {
 static void RelationExtruderMaterial(const MaterialData *mat) {
   char inName[192];
   RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
-  for (size_t r = 0; r < sizeof(extruderRelations) /
-                              sizeof(extruderRelations[0]);
-       r++) {
+  for (size_t r = 0;
+       r < sizeof(extruderRelations) / sizeof(extruderRelations[0]); r++) {
     const ExtruderRelation *rel = &extruderRelations[r];
     char outName[192], buf[512];
     if (rel->outForm != NULL)
@@ -202,8 +224,8 @@ static void RelationExtruderMaterial(const MaterialData *mat) {
     else
       snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
                rel->outWire);
-    snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt",
-             rel->inCount, inName, rel->mold, rel->outCount, outName,
+    snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount,
+             inName, rel->mold, rel->outCount, outName,
              RelationTicks(rel->timeMult, mat));
     recipe(buf);
   }
@@ -228,13 +250,11 @@ static void RelationShapedMaterial(const MaterialData *mat) {
 RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     const VoltageTierDef *td = VoltageTier_Get(t);
-    if (td == NULL || td->ingotMaterial == NULL ||
-        td->ingotMaterial[0] == '\0')
+    if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
       continue;
     const MaterialData *mat = MaterialData_Find(td->ingotMaterial);
-    for (size_t i = 0; i < sizeof(voltageRelations) /
-                               sizeof(voltageRelations[0]);
-         i++) {
+    for (size_t i = 0;
+         i < sizeof(voltageRelations) / sizeof(voltageRelations[0]); i++) {
       const VoltageRelation *rel = &voltageRelations[i];
       char buf[1024];
       int n = snprintf(buf, sizeof(buf), "%s -> %s", rel->inputs, rel->output);
@@ -248,31 +268,49 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
       recipe_tier(t, buf);
     }
   }
-  for (size_t i = 0;
-       i < sizeof(genericRelations) / sizeof(genericRelations[0]); i++)
+  for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
+       i++)
     recipe_tier(VOLT_ULV, genericRelations[i]);
 }
 
 RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
-  recipe("1 SMC Core + 6 Tin Winding + 1 Tin Cage + 1 Steel Shaft + 1 Cast Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
-  recipe("1 SMC Core + 6 Tin Winding + 2 Neodymium Magnet + 1 Steel Shaft + 1 Cast Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
-  recipe("1 Tin Barrel + 1 Tin Piston Rod + 1 Tin Piston Head + 1 Tin Base Cap + 1 Tin Gland + 2 Lip Seal -> 1 ULV Electric Piston");
-  recipe("1 Tin Piston Body + 3 Tin Piston Ring + 1 Tin Pin -> 1 ULV Electric Piston");
-  recipe("1 Tin Casing + 1 Tin Impeller + 1 Steel Shaft + 1 Mechanical Seal + 2 Ball Bearing + 1 ULV Electric Motor -> 1 ULV Electric Pump");
-  recipe("2 Tin Channel + 2 Tin Rollers + 2 Steel Shaft + 4 Ball Bearing + 2 Tin Pulley + 1 Tin Gear + 1 ULV Electric Motor -> 1 ULV Conveyor Module");
-  recipe("1 Molded Housing + 2 Contact Tip + 2 Tin Busbar + 4 Tin Winding + 1 Solid Core + 2 Tin Plate + 1 Steel Spring -> 1 ULV Contactor");
-  recipe("1 Tin 1x Wire + 1 Ceramic Tube + 1 Quartz Dust + 2 Brass Ring -> 1 ULV Fuse");
+  recipe("1 SMC Core + 6 Tin Winding + 1 Tin Cage + 1 Steel Shaft + 1 Cast "
+         "Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
+  recipe(
+      "1 SMC Core + 6 Tin Winding + 2 Neodymium Magnet + 1 Steel Shaft + 1 "
+      "Cast Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
+  recipe("1 Tin Barrel + 1 Tin Piston Rod + 1 Tin Piston Head + 1 Tin Base Cap "
+         "+ 1 Tin Gland + 2 Lip Seal -> 1 ULV Electric Piston");
+  recipe("1 Tin Piston Body + 3 Tin Piston Ring + 1 Tin Pin -> 1 ULV Electric "
+         "Piston");
+  recipe("1 Tin Casing + 1 Tin Impeller + 1 Steel Shaft + 1 Mechanical Seal + "
+         "2 Ball Bearing + 1 ULV Electric Motor -> 1 ULV Electric Pump");
+  recipe(
+      "2 Tin Channel + 2 Tin Rollers + 2 Steel Shaft + 4 Ball Bearing + 2 Tin "
+      "Pulley + 1 Tin Gear + 1 ULV Electric Motor -> 1 ULV Conveyor Module");
+  recipe("1 Molded Housing + 2 Contact Tip + 2 Tin Busbar + 4 Tin Winding + 1 "
+         "Solid Core + 2 Tin Plate + 1 Steel Spring -> 1 ULV Contactor");
+  recipe("1 Tin 1x Wire + 1 Ceramic Tube + 1 Quartz Dust + 2 Brass Ring -> 1 "
+         "ULV Fuse");
   recipe("2 Contact Pin + 1 Tin Casing + 1 Molded Housing -> 1 ULV Connector");
-  recipe("1 Silicon Die + 1 Tin Frame + 1 Tin 1x Wire + 1 Molding Compound + 1 Tin Casing -> 1 ULV Chip");
-  recipe("1 Tin Probe + 1 ULV Chip + 1 ULV Connector + 1 Resin -> 1 Level Sensor");
-  recipe("1 Tin Flow Tube + 4 Tin Winding + 2 Platinum Foil + 1 ULV Chip + 1 ULV Connector -> 1 Flow Meter");
-  recipe("1 Chromel 1x Wire + 1 Alumel 1x Wire + 1 Tin Sheath + 1 Magnesium Oxide Dust + 1 ULV Connector -> 1 Thermocouple");
-  recipe("1 LED Die + 1 Aluminium Frame + 1 Gold 1x Wire + 1 Aluminium Lens + 1 Molding Compound + 1 ULV Chip -> 1 ULV Emitter");
+  recipe("1 Silicon Die + 1 Tin Frame + 1 Tin 1x Wire + 1 Molding Compound + 1 "
+         "Tin Casing -> 1 ULV Chip");
+  recipe(
+      "1 Tin Probe + 1 ULV Chip + 1 ULV Connector + 1 Resin -> 1 Level Sensor");
+  recipe("1 Tin Flow Tube + 4 Tin Winding + 2 Platinum Foil + 1 ULV Chip + 1 "
+         "ULV Connector -> 1 Flow Meter");
+  recipe("1 Chromel 1x Wire + 1 Alumel 1x Wire + 1 Tin Sheath + 1 Magnesium "
+         "Oxide Dust + 1 ULV Connector -> 1 Thermocouple");
+  recipe("1 LED Die + 1 Aluminium Frame + 1 Gold 1x Wire + 1 Aluminium Lens + "
+         "1 Molding Compound + 1 ULV Chip -> 1 ULV Emitter");
   recipe("1 Piezo Disc + 1 Molded Housing -> 1 ULV Emitter");
-  recipe("16 Tin Winding + 1 Solid Core + 2 Resin + 1 ULV Chip + 1 Tin Busbar -> 1 ULV Field Generator");
-  recipe("8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 ULV Chip + 1 Tin Busbar + 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium -> 1 ULV Field Generator");
-  for (size_t i = 0;
-       i < sizeof(genericRelations) / sizeof(genericRelations[0]); i++)
+  recipe("16 Tin Winding + 1 Solid Core + 2 Resin + 1 ULV Chip + 1 Tin Busbar "
+         "-> 1 ULV Field Generator");
+  recipe("8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 ULV Chip + 1 Tin Busbar "
+         "+ 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium -> 1 ULV "
+         "Field Generator");
+  for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
+       i++)
     recipe(genericRelations[i]);
 }
 

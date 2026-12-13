@@ -91,20 +91,20 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
 int Recipes_DefErrorCount(void);
 
 #define recipe(str_) Recipe_Parse(__FILE__, __LINE__, (str_))
-#define recipe_tier(tier_, str_) \
+#define recipe_tier(tier_, str_)                                               \
   Recipe_ParseTier(__FILE__, __LINE__, (tier_), (str_))
-#define shaped(out_, r1_, r2_, r3_, ...)                                     \
-  Recipe_ParseShaped(__FILE__, __LINE__, (out_), (r1_), (r2_), (r3_),        \
-                     (const char *[]){__VA_ARGS__},                          \
-                     (int)(sizeof((const char *[]){__VA_ARGS__}) /           \
-                           sizeof(const char *)))
-#define RECIPE_MODULE(fn_, machine_, tier_)                                  \
-  static void fn_(void);                                                     \
-  static void fn_##_register(void) {                                         \
-    Recipes_SetContext((machine_), (tier_));                                 \
-    fn_();                                                                   \
-  }                                                                          \
-  REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, fn_##_register);              \
+#define shaped(out_, r1_, r2_, r3_, ...)                                       \
+  Recipe_ParseShaped(                                                          \
+      __FILE__, __LINE__, (out_), (r1_), (r2_), (r3_),                         \
+      (const char *[]){__VA_ARGS__},                                           \
+      (int)(sizeof((const char *[]){__VA_ARGS__}) / sizeof(const char *)))
+#define RECIPE_MODULE(fn_, machine_, tier_)                                    \
+  static void fn_(void);                                                       \
+  static void fn_##_register(void) {                                           \
+    Recipes_SetContext((machine_), (tier_));                                   \
+    fn_();                                                                     \
+  }                                                                            \
+  REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, fn_##_register);                \
   static void fn_(void)
 
 static inline bool Ingredient_IsEmpty(const Ingredient *ing) {
@@ -142,8 +142,8 @@ const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
                                     int fluidCount);
 const Recipe *Recipes_MatchExtendedMode(const char *machine,
                                         const ItemStack *items, int itemCount,
-                                        const FluidStack *fluids, int fluidCount,
-                                        uint8_t mode);
+                                        const FluidStack *fluids,
+                                        int fluidCount, uint8_t mode);
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots,
                           int slotCount);
 const Ingredient *Recipe_Output(const Recipe *recipe);

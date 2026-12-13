@@ -16,8 +16,8 @@
 #define TAR_RECIPE_ID "tar_processing_unit"
 
 static MachineSlot slots[2] = {
-      [TAR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [TAR_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [TAR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [TAR_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void TarProcessingUnitInit(void) {
@@ -31,16 +31,18 @@ static void TarProcessingUnitInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 6,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.input = true},
-          [2] = {.output = true},
-          [3] = {.output = true},
-          [4] = {.output = true},
-          [5] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.input = true},
+              [2] = {.output = true},
+              [3] = {.output = true},
+              [4] = {.output = true},
+              [5] = {.output = true},
+          },
       .defaultTime = 300,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, TarProcessingUnitInit);

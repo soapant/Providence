@@ -101,8 +101,7 @@ static BlockId MultiblockResolveName(const char *name) {
       return multiblockNameCache[i].id;
   }
   BlockId id = Block_FromName(name);
-  arrpush(multiblockNameCache,
-          ((MultiblockNameCacheEntry){name, id}));
+  arrpush(multiblockNameCache, ((MultiblockNameCacheEntry){name, id}));
   return id;
 }
 
@@ -150,9 +149,9 @@ static bool MultiblockCellMatches(const MultiblockCell *cell, BlockId actual) {
 
 static bool MultiblockCellLinkable(struct World *world, int x, int y, int z,
                                    const Multiblock *pattern,
-                                   const MultiblockCell *cell, int facingOverride,
-                                   int rotOverride, int *outX, int *outY,
-                                   int *outZ) {
+                                   const MultiblockCell *cell,
+                                   int facingOverride, int rotOverride,
+                                   int *outX, int *outY, int *outZ) {
   int px, py, pz;
   MultiblockCellPos(world, x, y, z, pattern, cell, facingOverride, rotOverride,
                     &px, &py, &pz);
@@ -171,8 +170,8 @@ static bool MultiblockCellLinkable(struct World *world, int x, int y, int z,
 
 static void MultiblockUnlinkOwn(struct World *world, int x, int y, int z,
                                 const Multiblock *pattern) {
-  int storedFacing = World_BlockStateGetInt(world, x, y, z, BLOCK_MB_FACING_KEY,
-                                            INT32_MIN);
+  int storedFacing =
+      World_BlockStateGetInt(world, x, y, z, BLOCK_MB_FACING_KEY, INT32_MIN);
   int storedRot = World_BlockStateGetInt(world, x, y, z, BLOCK_MB_ROT_KEY, -1);
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
@@ -182,8 +181,8 @@ static void MultiblockUnlinkOwn(struct World *world, int x, int y, int z,
     if (px == x && py == y && pz == z)
       continue;
     int cx, cy, cz;
-    if (World_GetBlockController(world, px, py, pz, &cx, &cy, &cz) &&
-        cx == x && cy == y && cz == z)
+    if (World_GetBlockController(world, px, py, pz, &cx, &cy, &cz) && cx == x &&
+        cy == y && cz == z)
       World_ClearBlockController(world, px, py, pz);
   }
 }
@@ -233,8 +232,8 @@ static uint64_t MultiblockComputeHash(struct World *world, int x, int y, int z,
   for (int cx = cx0; cx <= cx1; cx++) {
     for (int cz = cz0; cz <= cz1; cz++) {
       Chunk *chunk = ChunkMap_Find(world, cx, cz);
-      uint64_t v = chunk != NULL ? (uint64_t)chunk->blockVersion
-                                 : 0xFFFFFFFFFFFFFFFFULL;
+      uint64_t v =
+          chunk != NULL ? (uint64_t)chunk->blockVersion : 0xFFFFFFFFFFFFFFFFULL;
       v ^= (uint64_t)(uint32_t)cx * 0x9E3779B97F4A7C15ULL ^
            (uint64_t)(uint32_t)cz * 0xC2B2AE3D27D4EB4FULL;
       h = MultiblockMix(h, v);
@@ -310,14 +309,14 @@ static void MultiblockCacheStore(struct World *world, int x, int y, int z,
   for (int i = 0; i < 8; i++) {
     MultiblockCacheEntry *e =
         &world->mbCache[(start + i) & (MULTIBLOCK_CACHE_SIZE - 1)];
-    if (!e->valid || (e->x == x && e->y == y && e->z == z &&
-                      e->pattern == pattern)) {
+    if (!e->valid ||
+        (e->x == x && e->y == y && e->z == z && e->pattern == pattern)) {
       target = e;
       break;
     }
   }
-  *target = (MultiblockCacheEntry){x, y, z, pattern, hash, (int8_t)status,
-                                   (int8_t)rot, true};
+  *target = (MultiblockCacheEntry){
+      x, y, z, pattern, hash, (int8_t)status, (int8_t)rot, true};
   WORLD_UNLOCK(world);
 }
 
@@ -414,8 +413,7 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
-    MultiblockCellPos(world, x, y, z, pattern, cell, facing, -1, &px, &py,
-                      &pz);
+    MultiblockCellPos(world, x, y, z, pattern, cell, facing, -1, &px, &py, &pz);
     bool loaded;
     if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) {
       loaded = true;
@@ -492,7 +490,7 @@ MultiblockStatus Multiblock_Check(struct World *world, int x, int y, int z,
 }
 
 static bool Multiblock_FormMatched(struct World *world, int x, int y, int z,
-                                 const Multiblock *pattern, int matchedRot) {
+                                   const Multiblock *pattern, int matchedRot) {
   if (!world || !pattern)
     return false;
   int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
@@ -517,16 +515,14 @@ static bool Multiblock_FormMatched(struct World *world, int x, int y, int z,
     } else {
       int32_t storedFacing = World_BlockStateGetInt(
           world, x, y, z, BLOCK_MB_FACING_KEY, INT32_MIN);
-      sameOrientation =
-          storedFacing == World_GetBlockFacing(world, x, y, z);
+      sameOrientation = storedFacing == World_GetBlockFacing(world, x, y, z);
     }
     if (sameOrientation) {
       bool allLinked = true;
       for (int i = 0; i < pattern->cellCount; i++) {
         int px, py, pz;
-        if (!MultiblockCellLinkable(world, x, y, z, pattern,
-                                    &pattern->cells[i], facing, matchedRot,
-                                    &px, &py, &pz))
+        if (!MultiblockCellLinkable(world, x, y, z, pattern, &pattern->cells[i],
+                                    facing, matchedRot, &px, &py, &pz))
           continue;
         int cx, cy, cz;
         if (!World_GetBlockController(world, px, py, pz, &cx, &cy, &cz) ||
@@ -594,9 +590,8 @@ bool Multiblock_TickValidate(struct World *world, int x, int y, int z,
   int matchedRot = -1;
   bool formedBefore = false;
   uint64_t hash = 0;
-  MultiblockStatus status = Multiblock_MatchEx(world, x, y, z, pattern,
-                                               &matchedRot, &formedBefore,
-                                               &hash);
+  MultiblockStatus status = Multiblock_MatchEx(
+      world, x, y, z, pattern, &matchedRot, &formedBefore, &hash);
   if (status == MB_OK) {
     if (formedBefore)
       return true;
@@ -625,9 +620,8 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
     int rot = -1;
     bool formedBefore = false;
     uint64_t hash = 0;
-    MultiblockStatus status = Multiblock_MatchEx(world, x, y, z,
-                                                  &set->patterns[i], &rot,
-                                                  &formedBefore, &hash);
+    MultiblockStatus status = Multiblock_MatchEx(
+        world, x, y, z, &set->patterns[i], &rot, &formedBefore, &hash);
     if (status == MB_OK && okIndex < 0) {
       okIndex = i;
       okRot = rot;
@@ -652,8 +646,8 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
       }
       formed = Multiblock_FormMatched(world, x, y, z, &set->patterns[okIndex],
                                       okRot);
-      MultiblockCacheMarkFormed(world, x, y, z, &set->patterns[okIndex],
-                                 okHash, formed);
+      MultiblockCacheMarkFormed(world, x, y, z, &set->patterns[okIndex], okHash,
+                                formed);
     }
   } else if (allIncomplete) {
     for (int i = 0; i < set->patternCount; i++)
@@ -670,9 +664,9 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
     if (formed) {
       BlockState_SetInt(state, BLOCK_MB_FACING_KEY,
                         World_GetBlockFacing(world, x, y, z));
-      BlockState_SetInt(state, BLOCK_MB_ROT_KEY,
-                        World_BlockStateGetInt(world, x, y, z, BLOCK_MB_ROT_KEY,
-                                               -1));
+      BlockState_SetInt(
+          state, BLOCK_MB_ROT_KEY,
+          World_BlockStateGetInt(world, x, y, z, BLOCK_MB_ROT_KEY, -1));
     }
   }
   return formed;
@@ -686,8 +680,7 @@ static bool MultiblockStacksCompatible(ItemStack dst, ItemStack src) {
 }
 
 static void MultiblockPumpItemsIn(struct World *world, int bx, int by, int bz,
-                                  BlockState *ctrl,
-                                  const MachineDef *ctrlDef) {
+                                  BlockState *ctrl, const MachineDef *ctrlDef) {
   const MachineDef *busDef =
       Block_GetMachineDef((BlockId)World_GetBlock(world, bx, by, bz));
   if (busDef == NULL)
@@ -701,41 +694,41 @@ static void MultiblockPumpItemsIn(struct World *world, int bx, int by, int bz,
     if (maxStack == 0)
       continue;
     for (int pass = 0; pass < 2; pass++) {
-     if (src.count == 0)
-       break;
-     for (int cs = 0; cs < ctrlDef->slotCount && cs < ctrl->slotCount; cs++) {
-      bool auxTagged = ctrlDef->slots[cs].role == MACHINE_SLOT_AUX &&
-                       ctrlDef->slots[cs].acceptTag != NULL;
-      if (pass == 0 && !auxTagged)
-        continue;
-      if (pass == 1 && auxTagged)
-        continue;
-      if (ctrlDef->slots[cs].role == MACHINE_SLOT_OUTPUT)
-        continue;
-      ItemStack dst = ctrl->slots[cs];
-      if (!MultiblockStacksCompatible(dst, src))
-        continue;
-      uint64_t space =
-          (uint64_t)maxStack > dst.count ? (uint64_t)maxStack - dst.count : 0;
-      uint64_t move = src.count < space ? src.count : space;
-      if (move == 0)
-        continue;
-      if (!Machine_SlotAccept(ctrlDef, cs, src.id, move))
-        continue;
-      if (dst.count == 0) {
-        dst = src;
-        dst.count = move;
-      } else {
-        dst.count += move;
-      }
-      src.count -= move;
-      if (src.count == 0)
-        ItemStack_Clear(&src);
-      ctrl->slots[cs] = dst;
-      World_BlockStateSetSlot(world, bx, by, bz, bs, src);
       if (src.count == 0)
         break;
-     }
+      for (int cs = 0; cs < ctrlDef->slotCount && cs < ctrl->slotCount; cs++) {
+        bool auxTagged = ctrlDef->slots[cs].role == MACHINE_SLOT_AUX &&
+                         ctrlDef->slots[cs].acceptTag != NULL;
+        if (pass == 0 && !auxTagged)
+          continue;
+        if (pass == 1 && auxTagged)
+          continue;
+        if (ctrlDef->slots[cs].role == MACHINE_SLOT_OUTPUT)
+          continue;
+        ItemStack dst = ctrl->slots[cs];
+        if (!MultiblockStacksCompatible(dst, src))
+          continue;
+        uint64_t space =
+            (uint64_t)maxStack > dst.count ? (uint64_t)maxStack - dst.count : 0;
+        uint64_t move = src.count < space ? src.count : space;
+        if (move == 0)
+          continue;
+        if (!Machine_SlotAccept(ctrlDef, cs, src.id, move))
+          continue;
+        if (dst.count == 0) {
+          dst = src;
+          dst.count = move;
+        } else {
+          dst.count += move;
+        }
+        src.count -= move;
+        if (src.count == 0)
+          ItemStack_Clear(&src);
+        ctrl->slots[cs] = dst;
+        World_BlockStateSetSlot(world, bx, by, bz, bs, src);
+        if (src.count == 0)
+          break;
+      }
     }
   }
 }
@@ -786,8 +779,7 @@ static void MultiblockPumpItemsOut(struct World *world, int bx, int by, int bz,
 }
 
 static void MultiblockPumpFluidIn(struct World *world, int bx, int by, int bz,
-                                  BlockState *ctrl,
-                                  const MachineDef *ctrlDef) {
+                                  BlockState *ctrl, const MachineDef *ctrlDef) {
   FluidStack src = {0};
   uint32_t srcCap = 0;
   if (!World_BlockStateGetFluid(world, bx, by, bz, 0, &src, &srcCap) ||
@@ -800,8 +792,8 @@ static void MultiblockPumpFluidIn(struct World *world, int bx, int by, int bz,
     BlockFluidTank *dst = &ctrl->fluids[ct];
     if (dst->amount > 0 && dst->id != src.id)
       continue;
-    uint32_t dstCap = dst->capacity != 0 ? dst->capacity
-                                         : ctrlDef->fluidTanks[ct].capacity;
+    uint32_t dstCap =
+        dst->capacity != 0 ? dst->capacity : ctrlDef->fluidTanks[ct].capacity;
     uint32_t space = dstCap > dst->amount ? dstCap - dst->amount : 0;
     uint32_t move = src.amount < space ? src.amount : space;
     if (move == 0)
@@ -851,7 +843,7 @@ static void MultiblockPumpEnergyIn(struct World *world, int bx, int by, int bz,
                                    const MachineDef *ctrlDef) {
   uint64_t amount = 0, cap = 0, maxReceive = 0, maxExtract = 0;
   if (!World_BlockStateGetEnergyEx(world, bx, by, bz, 0, &amount, &cap,
-                                    &maxReceive, &maxExtract) ||
+                                   &maxReceive, &maxExtract) ||
       amount == 0)
     return;
   for (int cs = 0; cs < ctrlDef->energyStorageCount && cs < ctrl->energyCount;
@@ -859,8 +851,8 @@ static void MultiblockPumpEnergyIn(struct World *world, int bx, int by, int bz,
     if (!ctrlDef->energyStorages[cs].input)
       continue;
     BlockEnergyStorage *dst = &ctrl->energy[cs];
-    uint64_t space = dst->capacity > dst->amount ? dst->capacity - dst->amount
-                                                 : 0;
+    uint64_t space =
+        dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
     uint64_t move = amount < maxExtract ? amount : maxExtract;
     if (move > space)
       move = space;
@@ -881,7 +873,7 @@ static void MultiblockPumpEnergyOut(struct World *world, int bx, int by, int bz,
                                     const MachineDef *ctrlDef) {
   uint64_t busAmount = 0, busCap = 0, busMaxReceive = 0, busMaxExtract = 0;
   if (!World_BlockStateGetEnergyEx(world, bx, by, bz, 0, &busAmount, &busCap,
-                                    &busMaxReceive, &busMaxExtract))
+                                   &busMaxReceive, &busMaxExtract))
     return;
   for (int cs = 0; cs < ctrlDef->energyStorageCount && cs < ctrl->energyCount;
        cs++) {
@@ -1022,8 +1014,7 @@ static void MultiblockDescribeCell(const MultiblockCell *cell, char *out,
     out[0] = '\0';
     for (int i = 0; i < cell->anyOfCount; i++) {
       BlockType *bt = Block_GetType(cell->anyOf[i]);
-      const char *name =
-          bt != NULL && bt->name != NULL ? bt->name : "?";
+      const char *name = bt != NULL && bt->name != NULL ? bt->name : "?";
       size_t len = strlen(out);
       if (len > 0 && len + 1 < outSize)
         snprintf(out + len, outSize - len, " or ");
@@ -1046,8 +1037,7 @@ static void MultiblockDescribeCell(const MultiblockCell *cell, char *out,
     return;
   }
   BlockType *bt = Block_GetType(cell->id);
-  snprintf(out, outSize, "%s",
-           bt != NULL && bt->name != NULL ? bt->name : "?");
+  snprintf(out, outSize, "%s", bt != NULL && bt->name != NULL ? bt->name : "?");
 }
 
 bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
@@ -1113,8 +1103,7 @@ bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
       if (mismatches == 0 && !busOver)
         return false;
       bool better = !found || mismatches < bestMismatches ||
-                    (mismatches == bestMismatches && busOver &&
-                     !bestBusOver);
+                    (mismatches == bestMismatches && busOver && !bestBusOver);
       if (better) {
         found = true;
         bestMismatches = mismatches;

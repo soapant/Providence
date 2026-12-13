@@ -22,9 +22,13 @@ typedef struct World World;
 struct BlockState;
 struct EditIndex;
 struct Multiblock;
-typedef bool (*WorldSaveSectionWriteFn)(World *world, uint32_t *type, uint32_t *len, unsigned char **data, void *ud);
-typedef bool (*WorldSaveSectionReadFn)(World *world, const unsigned char *data, uint32_t len, void *ud);
-bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write, WorldSaveSectionReadFn read, void *ud);
+typedef bool (*WorldSaveSectionWriteFn)(World *world, uint32_t *type,
+                                        uint32_t *len, unsigned char **data,
+                                        void *ud);
+typedef bool (*WorldSaveSectionReadFn)(World *world, const unsigned char *data,
+                                       uint32_t len, void *ud);
+bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write,
+                               WorldSaveSectionReadFn read, void *ud);
 
 typedef enum {
   CHUNK_QUEUED = 0,
@@ -157,6 +161,7 @@ typedef struct SaveAuxRef {
 } SaveAuxRef;
 
 #define MULTIBLOCK_CACHE_SIZE 256
+
 typedef struct MultiblockCacheEntry {
   int x, y, z;
   const struct Multiblock *pattern;
@@ -237,11 +242,13 @@ bool World_RaiseTechTier(World *world, uint8_t tier);
 static inline bool World_TechUnlocked(const World *world, uint8_t tier) {
   return world == NULL || tier <= world->techTier;
 }
+
 void World_Update(World *world, Vector3 playerPos);
 void World_Draw(World *world, Camera3D camera, Shader shader);
 int World_GetBlock(World *world, int x, int y, int z);
 void World_SetBlock(World *world, int x, int y, int z, BlockId id);
-void World_EnsureBlockRuntimeState(World *world, int x, int y, int z, BlockId id);
+void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
+                                   BlockId id);
 bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
                 const char *path, const ItemStack *mainInv, int mainInvCount,
                 const ItemStack *craftInv, int craftInvCount,
@@ -263,7 +270,7 @@ void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type,
 void World_ScheduleTickPriority(World *world, int x, int y, int z, BlockId type,
                                 uint32_t delayTicks, int priority);
 int World_GetTint(World *world, int x, int y, int z);
-                                                                    
+
 BlockState *World_GetBlockState(World *world, int x, int y, int z);
 BlockState *World_EnsureBlockState(World *world, int x, int y, int z);
 void World_ClearBlockState(World *world, int x, int y, int z);
@@ -305,20 +312,21 @@ bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
 bool World_BlockStateSetEnergyEx(World *world, int x, int y, int z, int storage,
                                  uint64_t amount, uint64_t capacity,
                                  uint64_t maxReceive, uint64_t maxExtract);
-uint64_t World_BlockStateAddEnergy(World *world, int x, int y, int z, int storage,
-                                   uint64_t amount);
-uint64_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z, int storage,
-                                      uint64_t amount);
+uint64_t World_BlockStateAddEnergy(World *world, int x, int y, int z,
+                                   int storage, uint64_t amount);
+uint64_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z,
+                                      int storage, uint64_t amount);
 uint64_t World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
                                         int sStorage, int dx, int dy, int dz,
                                         int dStorage, uint64_t amount);
-uint64_t World_BlockStateAddEnergyInternal(World *world, int x, int y, int z, int storage,
-                                           uint64_t amount);
-uint64_t World_BlockStateRemoveEnergyInternal(World *world, int x, int y, int z, int storage,
-                                              uint64_t amount);
-uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy, int sz,
-                                                int sStorage, int dx, int dy, int dz,
-                                                int dStorage, uint64_t amount);
+uint64_t World_BlockStateAddEnergyInternal(World *world, int x, int y, int z,
+                                           int storage, uint64_t amount);
+uint64_t World_BlockStateRemoveEnergyInternal(World *world, int x, int y, int z,
+                                              int storage, uint64_t amount);
+uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
+                                                int sz, int sStorage, int dx,
+                                                int dy, int dz, int dStorage,
+                                                uint64_t amount);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint64_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);

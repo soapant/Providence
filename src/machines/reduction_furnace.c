@@ -13,10 +13,10 @@
 #define REDUCTION_RECIPE_ID "reduction_furnace"
 
 static MachineSlot slots[4] = {
-      [REDUCTION_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [REDUCTION_REDUCTANT_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [REDUCTION_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [REDUCTION_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [REDUCTION_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [REDUCTION_REDUCTANT_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [REDUCTION_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [REDUCTION_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void ReductionFurnaceInit(void) {
@@ -30,11 +30,13 @@ static void ReductionFurnaceInit(void) {
       .inputSlots = 2,
       .outputSlots = 2,
       .fluidTankCount = 1,
-      .fluidTanks = {
-          [0] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.output = true},
+          },
       .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ReductionFurnaceInit);

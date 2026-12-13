@@ -10,7 +10,9 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-static uint64_t ItemMaxStack(ItemId id) { return (uint64_t)Item_Get(id)->maxStack; }
+static uint64_t ItemMaxStack(ItemId id) {
+  return (uint64_t)Item_Get(id)->maxStack;
+}
 
 static FluidId SlotFluid(GuiSlot *sl) {
   FluidStack fs = {0, 0};
@@ -18,7 +20,8 @@ static FluidId SlotFluid(GuiSlot *sl) {
 }
 
 static bool StacksMatch(ItemStack a, ItemStack b) {
-  return a.id == b.id && a.fluid.id == b.fluid.id && a.fluid.amount == b.fluid.amount;
+  return a.id == b.id && a.fluid.id == b.fluid.id &&
+         a.fluid.amount == b.fluid.amount;
 }
 
 static bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item) {
@@ -84,8 +87,10 @@ static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
 
 static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
   ItemStack ss = Gui_GetSlotStack(sl);
-  if (ss.count == 0) return;
-  if (!game->guiOpen && sl->stack >= game->craftInv && sl->stack < game->craftInv + 9) {
+  if (ss.count == 0)
+    return;
+  if (!game->guiOpen && sl->stack >= game->craftInv &&
+      sl->stack < game->craftInv + 9) {
     MoveRaw(sl->stack, game->mainInv, 36);
     return;
   }
@@ -108,11 +113,14 @@ static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
 }
 
 static void UpdateCraftingOutput(GuiScreen *screen, GameState *game) {
-  if (game->guiOpen) return;
+  if (game->guiOpen)
+    return;
   for (int i = 0; i < screen->slotCount; i++) {
     GuiSlot *cs = &screen->slots[i];
-    if ((cs->flags & GUI_SLOT_FLAG_GHOST) && (cs->flags & GUI_SLOT_FLAG_OUTPUT)) {
-      const Recipe *r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
+    if ((cs->flags & GUI_SLOT_FLAG_GHOST) &&
+        (cs->flags & GUI_SLOT_FLAG_OUTPUT)) {
+      const Recipe *r =
+          Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE, game->craftInv, 9);
       cs->ghost = (ItemStack){0};
       if (r != NULL)
         Ingredient_ToStack(Recipe_Output(r), &cs->ghost);
@@ -128,18 +136,19 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
   int craftGroupW = 3 * (l.slotSize + l.pad) + l.slotSize;
   int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
   int craftY = l.contentY;
-  Gui_AddSlotGrid(screen, craftX, craftY, 3, 3, l.slotSize, l.pad, game->craftInv,
-                  GUI_SLOT_FLAG_NONE, 0);
+  Gui_AddSlotGrid(screen, craftX, craftY, 3, 3, l.slotSize, l.pad,
+                  game->craftInv, GUI_SLOT_FLAG_NONE, 0);
   int outX = craftX + 3 * (l.slotSize + l.pad) + 30;
   int outY = craftY + (3 * l.slotSize + 2 * l.pad) / 2 - l.slotSize / 2;
-  Gui_AddSlotEx(
-      screen,
-      (Rectangle){(float)outX, (float)outY, (float)l.slotSize, (float)l.slotSize},
-      NULL,
-      GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT | GUI_SLOT_FLAG_GHOST |
-          GUI_SLOT_FLAG_NO_QUICK,
-      0, NULL);
-  Gui_AppendInventory(screen, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
+  Gui_AddSlotEx(screen,
+                (Rectangle){(float)outX, (float)outY, (float)l.slotSize,
+                            (float)l.slotSize},
+                NULL,
+                GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT |
+                    GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK,
+                0, NULL);
+  Gui_AppendInventory(screen, game->mainInv, 36, l.mainX, l.mainY, l.slotSize,
+                      l.pad);
   UpdateCraftingOutput(screen, game);
 }
 
@@ -156,8 +165,10 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
   if (needed > cachedItemCap) {
     free(cachedItemList);
     free(cachedItemKind);
-    cachedItemList = malloc(sizeof(ItemStack) * (size_t)(needed > 0 ? needed : 1));
-    cachedItemKind = malloc(sizeof(unsigned char) * (size_t)(needed > 0 ? needed : 1));
+    cachedItemList =
+        malloc(sizeof(ItemStack) * (size_t)(needed > 0 ? needed : 1));
+    cachedItemKind =
+        malloc(sizeof(unsigned char) * (size_t)(needed > 0 ? needed : 1));
     cachedItemCap = needed;
     cachedItemValid = false;
   }
@@ -228,7 +239,6 @@ static int ItemListHistoryY(int panelY) {
   return panelY + gridY + ITEM_LIST_ROWS * step + GUI_SLOT_PAD + 12;
 }
 
-
 static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
   int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
@@ -244,9 +254,8 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   screen->searchActive = game->guiSearchActive;
   screen->searchSelectAll = game->guiSearchActive && game->guiSearchSelectAll;
   screen->showSearch = true;
-  screen->searchRect =
-      (Rectangle){(float)(x + pad), (float)searchY, (float)(width - 2 * pad),
-                  52.0f};
+  screen->searchRect = (Rectangle){(float)(x + pad), (float)searchY,
+                                   (float)(width - 2 * pad), 52.0f};
   RebuildItemListCache(game->guiSearch, World_GetTechTier(&game->world));
   screen->itemList = cachedItemList;
   screen->itemListKind = cachedItemKind;
@@ -254,10 +263,13 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   screen->itemListCap = cachedItemCap;
   screen->itemListCount = cachedItemList != NULL ? cachedItemCount : 0;
   int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
-  int maxPage = screen->itemListCount > 0 ? (screen->itemListCount - 1) / visible : 0;
+  int maxPage =
+      screen->itemListCount > 0 ? (screen->itemListCount - 1) / visible : 0;
   int page = screen->itemListScroll;
-  if (page < 0) page = 0;
-  if (page > maxPage) page = maxPage;
+  if (page < 0)
+    page = 0;
+  if (page > maxPage)
+    page = maxPage;
   screen->itemListScroll = page;
   game->gui.itemListScroll = page;
   int start = page * visible;
@@ -269,11 +281,12 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     if (idx < screen->itemListCount &&
         screen->itemListKind[idx] == ITEM_LIST_ENTRY_FLUID)
       flags |= GUI_SLOT_FLAG_FLUID_LIST;
-    int slotIdx = Gui_AddSlot(screen,
-                              (Rectangle){(float)(x + pad + c * (slotSize + pad)),
-                                          (float)(y + gridY + r * (slotSize + pad)),
-                                          (float)slotSize, (float)slotSize},
-                              st, flags, idx);
+    int slotIdx =
+        Gui_AddSlot(screen,
+                    (Rectangle){(float)(x + pad + c * (slotSize + pad)),
+                                (float)(y + gridY + r * (slotSize + pad)),
+                                (float)slotSize, (float)slotSize},
+                    st, flags, idx);
     if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
       screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
   }
@@ -294,9 +307,7 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   }
 }
 
-
-static bool RecipeHasFluidIngredient(const Recipe *r, FluidId fid,
-                                    bool input) {
+static bool RecipeHasFluidIngredient(const Recipe *r, FluidId fid, bool input) {
   int n = input ? r->inputCount : r->outputCount;
   const Ingredient *ings = input ? r->inputs : r->outputs;
   for (int i = 0; i < n; i++)
@@ -333,9 +344,11 @@ static int RecipeView_Indices(GameState *game, int *out, int max) {
     }
     return n;
   }
-  if (game->recipeView.item == ITEM_NONE) return 0;
-  int count = game->recipeView.mode == 0 ? Recipes_FindByOutput(game->recipeView.item, out, max)
-                                   : Recipes_FindByInput(game->recipeView.item, out, max);
+  if (game->recipeView.item == ITEM_NONE)
+    return 0;
+  int count = game->recipeView.mode == 0
+                  ? Recipes_FindByOutput(game->recipeView.item, out, max)
+                  : Recipes_FindByInput(game->recipeView.item, out, max);
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(out[i]);
     if (r == NULL || r->scienceTier > tech)
@@ -395,12 +408,13 @@ static bool RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
 }
 
 static bool RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
-  if (m == NULL) return false;
+  if (m == NULL)
+    return false;
   RecipeViewState prev = game->recipeView;
-  const char *mid = (m->recipeId != NULL && m->recipeId[0] != '\0')
-                        ? m->recipeId
-                        : m->id;
-  snprintf(game->recipeView.machine, sizeof(game->recipeView.machine), "%s", mid);
+  const char *mid =
+      (m->recipeId != NULL && m->recipeId[0] != '\0') ? m->recipeId : m->id;
+  snprintf(game->recipeView.machine, sizeof(game->recipeView.machine), "%s",
+           mid);
   game->recipeView.fluid = FLUID_NONE;
   game->recipeView.item = ITEM_NONE;
   game->recipeView.mode = 0;
@@ -463,9 +477,8 @@ static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
   return true;
 }
 
-
 static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
-                               ItemStack *slots) {
+                                ItemStack *slots) {
   int sc = m->slotCount;
   for (int si = 0, ii = 0; si < sc && ii < r->inputCount; si++) {
     if (m->slots[si].role == MACHINE_SLOT_OUTPUT ||
@@ -473,8 +486,7 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
       continue;
     while (ii < r->inputCount &&
            (r->inputs[ii].amount == 0 ||
-            (r->inputs[ii].kind == INGREDIENT_FLUID &&
-             m->fluidTankCount > 0)))
+            (r->inputs[ii].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)))
       ii++;
     if (ii < r->inputCount)
       Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
@@ -484,8 +496,7 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
       continue;
     while (oi < r->outputCount &&
            (r->outputs[oi].amount == 0 ||
-            (r->outputs[oi].kind == INGREDIENT_FLUID &&
-             m->fluidTankCount > 0)))
+            (r->outputs[oi].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)))
       oi++;
     if (oi < r->outputCount)
       Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
@@ -521,10 +532,9 @@ static void RecipeViewMarkChances(const Recipe *r, const MachineDef *m,
     GuiSlot *sl = &preview->slots[i];
     if ((sl->flags & GUI_SLOT_FLAG_OUTPUT) == 0)
       continue;
-    while (oi < r->outputCount &&
-           (r->outputs[oi].amount == 0 ||
-            (r->outputs[oi].kind == INGREDIENT_FLUID && m != NULL &&
-             m->fluidTankCount > 0)))
+    while (oi < r->outputCount && (r->outputs[oi].amount == 0 ||
+                                   (r->outputs[oi].kind == INGREDIENT_FLUID &&
+                                    m != NULL && m->fluidTankCount > 0)))
       oi++;
     if (oi >= r->outputCount)
       break;
@@ -557,7 +567,7 @@ static void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
         inIdx++;
       if (inIdx < r->inputCount) {
         sl->ghostFluid = (FluidStack){r->inputs[inIdx].fluid,
-                                     (uint32_t)r->inputs[inIdx].amount};
+                                      (uint32_t)r->inputs[inIdx].amount};
         inIdx++;
       }
     } else if (m->fluidTanks[t].output) {
@@ -567,7 +577,7 @@ static void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
         outIdx++;
       if (outIdx < r->outputCount) {
         sl->ghostFluid = (FluidStack){r->outputs[outIdx].fluid,
-                                     (uint32_t)r->outputs[outIdx].amount};
+                                      (uint32_t)r->outputs[outIdx].amount};
         outIdx++;
       }
     }
@@ -651,7 +661,8 @@ static bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
 }
 
 static void RecipeView_Draw(GameState *game, int w, int h) {
-  if (!game->recipeView.open) return;
+  if (!game->recipeView.open)
+    return;
   bool machineMode = game->recipeView.machine[0] != '\0';
   if (!machineMode && game->recipeView.item == ITEM_NONE &&
       game->recipeView.fluid == FLUID_NONE)
@@ -659,19 +670,32 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
-  if (count <= 0) { free(indices); game->recipeView.open = false; return; }
+  if (count <= 0) {
+    free(indices);
+    game->recipeView.open = false;
+    return;
+  }
 
   const char *machines[count > 0 ? count : 1];
   int machineCount = 0;
   for (int i = 0; i < count; i++) {
     const Recipe *rr = Recipes_Get(indices[i]);
-    if (rr == NULL) continue;
+    if (rr == NULL)
+      continue;
     bool dup = false;
     for (int k = 0; k < machineCount; k++)
-      if (strcmp(machines[k], rr->machine) == 0) { dup = true; break; }
-    if (!dup) machines[machineCount++] = rr->machine;
+      if (strcmp(machines[k], rr->machine) == 0) {
+        dup = true;
+        break;
+      }
+    if (!dup)
+      machines[machineCount++] = rr->machine;
   }
-  if (machineCount <= 0) { free(indices); game->recipeView.open = false; return; }
+  if (machineCount <= 0) {
+    free(indices);
+    game->recipeView.open = false;
+    return;
+  }
   for (int k = 1; k < machineCount; k++) {
     if (strcmp(machines[k], RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
       const char *ct = machines[k];
@@ -681,14 +705,19 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
   }
 
-  if (game->recipeView.index < 0) game->recipeView.index = 0;
-  if (game->recipeView.index >= count) game->recipeView.index = count - 1;
+  if (game->recipeView.index < 0)
+    game->recipeView.index = 0;
+  if (game->recipeView.index >= count)
+    game->recipeView.index = count - 1;
   int currentGlobal = indices[game->recipeView.index];
   const Recipe *cur = Recipes_Get(currentGlobal);
   const char *curMachine = (cur != NULL) ? cur->machine : machines[0];
   int machineIndex = 0;
   for (int k = 0; k < machineCount; k++)
-    if (strcmp(machines[k], curMachine) == 0) { machineIndex = k; break; }
+    if (strcmp(machines[k], curMachine) == 0) {
+      machineIndex = k;
+      break;
+    }
 
   int pageIndices[count > 0 ? count : 1];
   int pageCount = 0;
@@ -697,12 +726,19 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     if (rr != NULL && strcmp(rr->machine, machines[machineIndex]) == 0)
       pageIndices[pageCount++] = indices[i];
   }
-  if (pageCount <= 0) { free(indices); game->recipeView.open = false; return; }
+  if (pageCount <= 0) {
+    free(indices);
+    game->recipeView.open = false;
+    return;
+  }
   int page = 0;
   for (int i = 0; i < pageCount; i++)
-    if (pageIndices[i] == currentGlobal) { page = i; break; }
+    if (pageIndices[i] == currentGlobal) {
+      page = i;
+      break;
+    }
 
-  GuiLayout l = Gui_MakeLayout(w,h);
+  GuiLayout l = Gui_MakeLayout(w, h);
   GuiLayout lBase = l;
   const MachineDef *curM = Machine_Find(curMachine);
   if (curM != NULL)
@@ -759,10 +795,17 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       if (rr != NULL && strcmp(rr->machine, machines[machineIndex]) == 0)
         pageIndices[pageCount++] = indices[i];
     }
-    if (pageCount <= 0) { free(indices); game->recipeView.open = false; return; }
+    if (pageCount <= 0) {
+      free(indices);
+      game->recipeView.open = false;
+      return;
+    }
     page = 0;
     for (int i = 0; i < pageCount; i++)
-      if (pageIndices[i] == indices[game->recipeView.index]) { page = i; break; }
+      if (pageIndices[i] == indices[game->recipeView.index]) {
+        page = i;
+        break;
+      }
     if (pageCount > 1 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       if (CheckCollisionPointRec(mouse, pLeft))
         page = (page - 1 + pageCount) % pageCount;
@@ -770,11 +813,17 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         page = (page + 1) % pageCount;
     }
     for (int i = 0; i < count; i++)
-      if (indices[i] == pageIndices[page]) { game->recipeView.index = i; break; }
+      if (indices[i] == pageIndices[page]) {
+        game->recipeView.index = i;
+        break;
+      }
   }
 
   const Recipe *r = Recipes_Get(pageIndices[page]);
-  if (!r) { free(indices); return; }
+  if (!r) {
+    free(indices);
+    return;
+  }
 
   const MachineDef *m = Machine_Find(r->machine);
   int genericCount = r->inputCount + r->outputCount;
@@ -796,9 +845,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   ItemStack slots[slotTotal];
   memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
   MachineSlot filteredSlots[slotTotal];
-  MachineFluidTankDef filteredTanks[m != NULL && m->fluidTankCount > 0
-                                        ? m->fluidTankCount
-                                        : 1];
+  MachineFluidTankDef
+      filteredTanks[m != NULL && m->fluidTankCount > 0 ? m->fluidTankCount : 1];
   ItemStack filteredStacks[slotTotal];
   MachineDef filteredM;
   const MachineDef *drawM = layoutM;
@@ -828,13 +876,17 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       sRight = Gui_MachineStripRightRect(&l, stripY);
     }
   }
-  DrawRectangle(0,0,w,h,(Color){0,0,0,120});
-  Ui_DrawPanelTex(Ui_TexMainPanel(), (Rectangle){(float)l.panelX,(float)drawPanelY,(float)l.panelW,(float)drawPanelH}, WHITE);
-  GuiScreen preview={0};
-  GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
+  DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
+  Ui_DrawPanelTex(Ui_TexMainPanel(),
+                  (Rectangle){(float)l.panelX, (float)drawPanelY,
+                              (float)l.panelW, (float)drawPanelH},
+                  WHITE);
+  GuiScreen preview = {0};
+  GuiScreen_Init(&preview, l.panelX, l.panelY, l.panelW, l.panelH,
+                 (m && m->name[0]) ? m->name : r->machine);
   preview.contentY = l.contentY;
   preview.mainY = l.mainY;
-  bool built=false;
+  bool built = false;
   if (m && m->buildGuiSlots) {
     RecipeViewFillSlots(r, m, slots);
     if (RecipeViewBuildFilteredDef(r, m, slots, &filteredM, filteredSlots,
@@ -845,20 +897,40 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
     m->buildGuiSlots(&preview, &l, game, drawM, drawSlots, false);
     Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
-    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
-    built=true;
-  } else if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE)==0) {
+    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY,
+                        l.slotSize, l.pad);
+    built = true;
+  } else if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
     int craftGroupW = 3 * (l.slotSize + l.pad) + l.slotSize;
     int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
     int craftY = l.contentY;
     int craftInputs = r->inputCount < 9 ? r->inputCount : 9;
-    for(int i=0;i<craftInputs;i++) Ingredient_ToStack(&r->inputs[i], &slots[i]);
+    for (int i = 0; i < craftInputs; i++)
+      Ingredient_ToStack(&r->inputs[i], &slots[i]);
     Ingredient_ToStack(Recipe_Output(r), &slots[9]);
-    for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(l.slotSize+l.pad)),(float)(craftY+yy*(l.slotSize+l.pad)),(float)l.slotSize,(float)l.slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
-    int outX=craftX+3*(l.slotSize+l.pad)+30, outY=craftY+(3*l.slotSize+2*l.pad)/2-l.slotSize/2;
-    Gui_AddSlotEx(&preview,(Rectangle){(float)outX,(float)outY,(float)l.slotSize,(float)l.slotSize}, &slots[9], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 9, NULL);
-    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
-    built=true;
+    for (int yy = 0; yy < 3; yy++)
+      for (int xx = 0; xx < 3; xx++) {
+        int i = yy * 3 + xx;
+        Gui_AddSlotEx(&preview,
+                      (Rectangle){(float)(craftX + xx * (l.slotSize + l.pad)),
+                                  (float)(craftY + yy * (l.slotSize + l.pad)),
+                                  (float)l.slotSize, (float)l.slotSize},
+                      &slots[i],
+                      GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_NO_QUICK, i,
+                      NULL);
+      }
+    int outX = craftX + 3 * (l.slotSize + l.pad) + 30,
+        outY = craftY + (3 * l.slotSize + 2 * l.pad) / 2 - l.slotSize / 2;
+    Gui_AddSlotEx(&preview,
+                  (Rectangle){(float)outX, (float)outY, (float)l.slotSize,
+                              (float)l.slotSize},
+                  &slots[9],
+                  GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT |
+                      GUI_SLOT_FLAG_NO_QUICK,
+                  9, NULL);
+    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY,
+                        l.slotSize, l.pad);
+    built = true;
   }
   if (!built) {
     if (!preFilled)
@@ -869,21 +941,39 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         m->buildGuiExtras(&preview, &l, game, m, slots, false);
       Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
     }
-    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
+    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY,
+                        l.slotSize, l.pad);
   }
 
   {
     Vector2 mouse = GetMousePosition();
     bool canMachine = machineCount > 1;
     bool canPage = pageCount > 1;
-    Color mlc = canMachine && CheckCollisionPointRec(mouse, mLeft) ? YELLOW : (canMachine ? WHITE : GRAY);
-    Color mrc = canMachine && CheckCollisionPointRec(mouse, mRight) ? YELLOW : (canMachine ? WHITE : GRAY);
-    Color plc = canPage && CheckCollisionPointRec(mouse, pLeft) ? YELLOW : (canPage ? WHITE : GRAY);
-    Color prc = canPage && CheckCollisionPointRec(mouse, pRight) ? YELLOW : (canPage ? WHITE : GRAY);
-    Color slc = canMachine && CheckCollisionPointRec(mouse, sLeft) ? YELLOW : (canMachine ? WHITE : GRAY);
-    Color src2 = canMachine && CheckCollisionPointRec(mouse, sRight) ? YELLOW : (canMachine ? WHITE : GRAY);
-    DrawTextEx(Ui_Font(), "<", (Vector2){sLeft.x + 6, sLeft.y + (sLeft.height - 34.0f) * 0.5f}, Ui_Scale(34), 0, slc);
-    DrawTextEx(Ui_Font(), ">", (Vector2){sRight.x + 4, sRight.y + (sRight.height - 34.0f) * 0.5f}, Ui_Scale(34), 0, src2);
+    Color mlc = canMachine && CheckCollisionPointRec(mouse, mLeft)
+                    ? YELLOW
+                    : (canMachine ? WHITE : GRAY);
+    Color mrc = canMachine && CheckCollisionPointRec(mouse, mRight)
+                    ? YELLOW
+                    : (canMachine ? WHITE : GRAY);
+    Color plc = canPage && CheckCollisionPointRec(mouse, pLeft)
+                    ? YELLOW
+                    : (canPage ? WHITE : GRAY);
+    Color prc = canPage && CheckCollisionPointRec(mouse, pRight)
+                    ? YELLOW
+                    : (canPage ? WHITE : GRAY);
+    Color slc = canMachine && CheckCollisionPointRec(mouse, sLeft)
+                    ? YELLOW
+                    : (canMachine ? WHITE : GRAY);
+    Color src2 = canMachine && CheckCollisionPointRec(mouse, sRight)
+                     ? YELLOW
+                     : (canMachine ? WHITE : GRAY);
+    DrawTextEx(Ui_Font(), "<",
+               (Vector2){sLeft.x + 6, sLeft.y + (sLeft.height - 34.0f) * 0.5f},
+               Ui_Scale(34), 0, slc);
+    DrawTextEx(
+        Ui_Font(), ">",
+        (Vector2){sRight.x + 4, sRight.y + (sRight.height - 34.0f) * 0.5f},
+        Ui_Scale(34), 0, src2);
     int vis = Gui_MachineStripVisibleCount(&l, machineCount);
     for (int k = 0; k < vis; k++) {
       Rectangle br = Gui_MachineStripBlockRect(&l, stripY, k);
@@ -899,19 +989,33 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       else if (CheckCollisionPointRec(mouse, br))
         DrawRectangleLinesEx(br, 2, WHITE);
     }
-    DrawRectangleRec((Rectangle){mLeft.x - 4, machineY - 6, (mRight.x + mRight.width) - (mLeft.x - 4) + 4, 30}, (Color){39, 40, 59, 255});
-    DrawRectangleRec((Rectangle){pLeft.x - 4, pageY - 6, (pRight.x + pRight.width) - (pLeft.x - 4) + 4, 30}, (Color){39, 40, 59, 255});
-    DrawTextEx(Ui_Font(), "<", (Vector2){mLeft.x + 6, mLeft.y - 8}, Ui_Scale(34), 0, mlc);
-    DrawTextEx(Ui_Font(), ">", (Vector2){mRight.x + 4, mRight.y - 8}, Ui_Scale(34), 0, mrc);
+    DrawRectangleRec((Rectangle){mLeft.x - 4, machineY - 6,
+                                 (mRight.x + mRight.width) - (mLeft.x - 4) + 4,
+                                 30},
+                     (Color){39, 40, 59, 255});
+    DrawRectangleRec((Rectangle){pLeft.x - 4, pageY - 6,
+                                 (pRight.x + pRight.width) - (pLeft.x - 4) + 4,
+                                 30},
+                     (Color){39, 40, 59, 255});
+    DrawTextEx(Ui_Font(), "<", (Vector2){mLeft.x + 6, mLeft.y - 8},
+               Ui_Scale(34), 0, mlc);
+    DrawTextEx(Ui_Font(), ">", (Vector2){mRight.x + 4, mRight.y - 8},
+               Ui_Scale(34), 0, mrc);
     const MachineDef *mnDef = Machine_Find(r->machine);
-    const char *mn = (mnDef && mnDef->name[0]) ? mnDef->name : ((m && m->name[0]) ? m->name : r->machine);
+    const char *mn = (mnDef && mnDef->name[0])
+                         ? mnDef->name
+                         : ((m && m->name[0]) ? m->name : r->machine);
     Vector2 mts = MeasureTextEx(Ui_Font(), mn, Ui_Scale(30), 0);
-    DrawTextEx(Ui_Font(), mn, (Vector2){cx - mts.x * 0.5f, machineY - 6.0f}, Ui_Scale(30), 0, WHITE);
-    DrawTextEx(Ui_Font(), "<", (Vector2){pLeft.x + 4, pLeft.y - 9}, Ui_Scale(34), 0, plc);
-    DrawTextEx(Ui_Font(), ">", (Vector2){pRight.x + 12, pRight.y - 9}, Ui_Scale(34), 0, prc);
+    DrawTextEx(Ui_Font(), mn, (Vector2){cx - mts.x * 0.5f, machineY - 6.0f},
+               Ui_Scale(30), 0, WHITE);
+    DrawTextEx(Ui_Font(), "<", (Vector2){pLeft.x + 4, pLeft.y - 9},
+               Ui_Scale(34), 0, plc);
+    DrawTextEx(Ui_Font(), ">", (Vector2){pRight.x + 12, pRight.y - 9},
+               Ui_Scale(34), 0, prc);
     const char *pt = TextFormat("Page %d of %d", page + 1, pageCount);
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(28), 0);
-    DrawTextEx(Ui_Font(), pt, (Vector2){cx - ts.x * 0.5f, pageY - 5.0f}, Ui_Scale(28), 0, WHITE);
+    DrawTextEx(Ui_Font(), pt, (Vector2){cx - ts.x * 0.5f, pageY - 5.0f},
+               Ui_Scale(28), 0, WHITE);
   }
 
   RecipeViewFillTanks(r, tankM, &preview);
@@ -928,7 +1032,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     if (IsKeyPressed(KEY_R) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       hoverRecipeAction = true;
       hoverRecipeMode = 0;
-    } else if (IsKeyPressed(KEY_U) || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+    } else if (IsKeyPressed(KEY_U) ||
+               IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
       hoverRecipeAction = true;
       hoverRecipeMode = 1;
     }
@@ -950,13 +1055,14 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   else if (hoverRecipeItem != ITEM_NONE)
     RecipeView_Activate(game, hoverRecipeItem, hoverRecipeMode, true);
   if (r->energyType == RECIPE_ENERGY_EU) {
-    VoltageTier machineTier = m != NULL ? (VoltageTier)m->voltageTier
-                                        : (VoltageTier)r->voltageFloor;
-    int steps = VoltageTier_OverclockSteps(machineTier, (VoltageTier)r->voltageFloor);
-    uint32_t baseTime = r->time > 0 ? r->time
-                                    : (m != NULL && m->defaultTime > 0
-                                           ? m->defaultTime
-                                           : (uint32_t)TICK_HZ);
+    VoltageTier machineTier =
+        m != NULL ? (VoltageTier)m->voltageTier : (VoltageTier)r->voltageFloor;
+    int steps =
+        VoltageTier_OverclockSteps(machineTier, (VoltageTier)r->voltageFloor);
+    uint32_t baseTime =
+        r->time > 0 ? r->time
+                    : (m != NULL && m->defaultTime > 0 ? m->defaultTime
+                                                       : (uint32_t)TICK_HZ);
     unsigned time = VoltageTier_OcMinTicks(baseTime, steps);
     uint64_t eu = VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
     if (eu == 0)
@@ -966,23 +1072,27 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     VoltageTier volts = steps > 0 ? machineTier : (VoltageTier)r->voltageFloor;
     const char *tierName = VoltageTier_Name(volts);
     const char *tierColor = VoltageTier_Color(volts);
-    if (tierName == NULL) tierName = "-";
-    if (tierColor == NULL) tierColor = "FFFFFF";
+    if (tierName == NULL)
+      tierName = "-";
+    if (tierColor == NULL)
+      tierColor = "FFFFFF";
     char line[256];
     float seconds = (float)time / (float)TICK_HZ;
-    snprintf(line, sizeof(line), "Time: %.1f s   Total EU: %llu   Voltage: ^%s%s^r",
-             seconds, (unsigned long long)eu * (unsigned long long)time,
-             tierColor, tierName);
+    snprintf(line, sizeof(line),
+             "Time: %.1f s   Total EU: %llu   Voltage: ^%s%s^r", seconds,
+             (unsigned long long)eu * (unsigned long long)time, tierColor,
+             tierName);
     float fontSize = Ui_Scale(20);
     float w = Ui_MeasureTextMarkup(line, fontSize);
-    Ui_DrawTextMarkup(line,
-                   (Vector2){(float)preview.panelX +
-                                 ((float)preview.panelW - w) * 0.5f,
-                             (float)preview.panelY + 8.0f},
-                   fontSize, WHITE);
+    Ui_DrawTextMarkup(
+        line,
+        (Vector2){(float)preview.panelX + ((float)preview.panelW - w) * 0.5f,
+                  (float)preview.panelY + 8.0f},
+        fontSize, WHITE);
   }
   free(indices);
 }
+
 void UiInventory_Update(GameState *game) {
   if (!game->invOpen)
     return;
@@ -1023,15 +1133,20 @@ void UiInventory_Update(GameState *game) {
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && hasRight) {
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
-    int maxPage = right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
-    Rectangle leftArrow = {(float)(right.panelX + 8), (float)(right.panelY + 4), 24, 20};
-    Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32), (float)(right.panelY + 4), 24, 20};
+    int maxPage =
+        right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
+    Rectangle leftArrow = {(float)(right.panelX + 8), (float)(right.panelY + 4),
+                           24, 20};
+    Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32),
+                            (float)(right.panelY + 4), 24, 20};
     if (CheckCollisionPointRec(m, leftArrow)) {
       game->gui.itemListScroll--;
-      if (game->gui.itemListScroll < 0) game->gui.itemListScroll = maxPage;
+      if (game->gui.itemListScroll < 0)
+        game->gui.itemListScroll = maxPage;
     } else if (CheckCollisionPointRec(m, rightArrow)) {
       game->gui.itemListScroll++;
-      if (game->gui.itemListScroll > maxPage) game->gui.itemListScroll = 0;
+      if (game->gui.itemListScroll > maxPage)
+        game->gui.itemListScroll = 0;
     }
   }
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
@@ -1057,8 +1172,7 @@ void UiInventory_Update(GameState *game) {
 
   UpdateCraftingOutput(screen, game);
 
-  if (!game->guiSearchActive &&
-      (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U))) {
+  if (!game->guiSearchActive && (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U))) {
     int mode = IsKeyPressed(KEY_U) ? 1 : 0;
     ItemId rid = ITEM_NONE;
     FluidId rfid = FLUID_NONE;
@@ -1079,16 +1193,20 @@ void UiInventory_Update(GameState *game) {
     sl = NULL;
   }
 
-  if ((leftPressed || rightPressed) && !game->recipeView.open && game->guiOpen) {
-    BlockState *modeSt = World_GetBlockState(
-        &game->world, game->guiBlockX, game->guiBlockY, game->guiBlockZ);
-    int mode = modeSt != NULL ? BlockState_GetInt(modeSt, MACHINE_MODE_KEY, 0) : 0;
+  if ((leftPressed || rightPressed) && !game->recipeView.open &&
+      game->guiOpen) {
+    BlockState *modeSt = World_GetBlockState(&game->world, game->guiBlockX,
+                                             game->guiBlockY, game->guiBlockZ);
+    int mode =
+        modeSt != NULL ? BlockState_GetInt(modeSt, MACHINE_MODE_KEY, 0) : 0;
     if (modeSt != NULL &&
         CheckCollisionPointRec(m, Gui_MachineModeRect(&game->gui, mode))) {
       int delta = shift ? 5 : 1;
       mode += leftPressed ? delta : -delta;
-      if (mode < 0) mode = 0;
-      if (mode > MACHINE_MODE_MAX) mode = MACHINE_MODE_MAX;
+      if (mode < 0)
+        mode = 0;
+      if (mode > MACHINE_MODE_MAX)
+        mode = MACHINE_MODE_MAX;
       BlockState_SetInt(modeSt, MACHINE_MODE_KEY, mode);
       sl = NULL;
     }
@@ -1132,8 +1250,8 @@ void UiInventory_Update(GameState *game) {
     if (sl->worldBound && sl->world != NULL) {
       ItemCapability ic = {sl->world, sl->wx, sl->wy, sl->wz, 0};
       ItemStack cur = {0};
-      if (World_BlockStateGetSlot(sl->world, sl->wx, sl->wy, sl->wz,
-                                   sl->wslot, &cur) &&
+      if (World_BlockStateGetSlot(sl->world, sl->wx, sl->wy, sl->wz, sl->wslot,
+                                  &cur) &&
           cur.count > 0 && cur.id != ITEM_NONE) {
         ItemStack drop = cur;
         if (ctrl)
@@ -1151,7 +1269,6 @@ void UiInventory_Update(GameState *game) {
       Game_DropGuiStack(game, sl->stack, ctrl);
     }
     if ((IsKeyPressed(KEY_Q) || ctrl) && (leftPressed || rightPressed)) {
-                                                                      
     }
     if (ctrl && IsKeyPressed(KEY_Q))
       sl = NULL;
@@ -1170,16 +1287,23 @@ void UiInventory_Update(GameState *game) {
     }
   }
   if (sl != NULL) {
-    if ((sl->flags & GUI_SLOT_FLAG_FLUID_LIST) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !ItemStack_IsEmpty(&game->cursorStack)) {
+    if ((sl->flags & GUI_SLOT_FLAG_FLUID_LIST) &&
+        IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+        !ItemStack_IsEmpty(&game->cursorStack)) {
       Item *cit = Item_Get(game->cursorStack.id);
       if (cit && cit->fluidCapacity > 0) {
         FluidStack fs = {0, 0};
         GuiSlot_Fluid(sl, &fs, NULL);
         FluidId fid = fs.id;
-        if (fid != FLUID_NONE && (game->cursorStack.fluid.id == 0 || game->cursorStack.fluid.id == fid)) {
+        if (fid != FLUID_NONE && (game->cursorStack.fluid.id == 0 ||
+                                  game->cursorStack.fluid.id == fid)) {
           uint32_t space = cit->fluidCapacity - game->cursorStack.fluid.amount;
-          uint32_t move = space > cit->fluidCapacity ? cit->fluidCapacity : space;
-          if (move > 0) { game->cursorStack.fluid.id = fid; game->cursorStack.fluid.amount += move; }
+          uint32_t move =
+              space > cit->fluidCapacity ? cit->fluidCapacity : space;
+          if (move > 0) {
+            game->cursorStack.fluid.id = fid;
+            game->cursorStack.fluid.amount += move;
+          }
         }
       }
     }
@@ -1202,11 +1326,11 @@ void UiInventory_Update(GameState *game) {
             AddToInventory(game->mainInv, 36, res);
           }
         } else {
-          bool canTake = res.count > 0 &&
-                         ((game->cursorStack.count == 0) ||
-                          (StacksMatch(game->cursorStack, res) &&
-                           game->cursorStack.count + res.count <=
-                               (uint64_t)Item_Get(res.id)->maxStack));
+          bool canTake =
+              res.count > 0 && ((game->cursorStack.count == 0) ||
+                                (StacksMatch(game->cursorStack, res) &&
+                                 game->cursorStack.count + res.count <=
+                                     (uint64_t)Item_Get(res.id)->maxStack));
           if (canTake) {
             Recipes_Consume(r, game->craftInv, 9);
             if (game->cursorStack.id == 0)
@@ -1237,7 +1361,8 @@ void UiInventory_Update(GameState *game) {
           !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) &&
           game->cursorStack.count > 0) {
         uint64_t _maxs = (uint64_t)Item_Get(game->cursorStack.id)->maxStack;
-        if ((sl->stack->count == 0 || StacksMatch(*sl->stack, game->cursorStack)) &&
+        if ((sl->stack->count == 0 ||
+             StacksMatch(*sl->stack, game->cursorStack)) &&
             sl->stack->count < _maxs) {
           bool _seen = false;
           for (int _di = 0; _di < game->dragCount; _di++)
@@ -1247,7 +1372,10 @@ void UiInventory_Update(GameState *game) {
             }
           if (!_seen && game->dragCount < 128) {
             if (sl->stack->count == 0)
-              *sl->stack = (ItemStack){game->cursorStack.id, 0, {game->cursorStack.fluid.id, game->cursorStack.fluid.amount}};
+              *sl->stack = (ItemStack){
+                  game->cursorStack.id,
+                  0,
+                  {game->cursorStack.fluid.id, game->cursorStack.fluid.amount}};
             sl->stack->count++;
             game->cursorStack.count--;
             if (game->cursorStack.count == 0)
@@ -1262,30 +1390,45 @@ void UiInventory_Update(GameState *game) {
         static GuiSlot *lastClickSlot = NULL;
         static ItemId lastClickId = ITEM_NONE;
         double now = GetTime();
-        bool dbl = (now - lastClickTime) <= 0.35 && lastClickSlot == sl && game->cursorStack.count > 0 &&
+        bool dbl = (now - lastClickTime) <= 0.35 && lastClickSlot == sl &&
+                   game->cursorStack.count > 0 &&
                    game->cursorStack.id == lastClickId;
-        if (dbl && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && !(sl->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
+        if (dbl && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) &&
+            !(sl->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
           uint64_t maxs = ItemMaxStack(game->cursorStack.id);
-          for (int pass = 0; pass < 2 && game->cursorStack.count < maxs; pass++) {
+          for (int pass = 0; pass < 2 && game->cursorStack.count < maxs;
+               pass++) {
             GuiScreen *screens[2] = {screen, hasRight ? &right : NULL};
             for (int si = 0; si < 2 && game->cursorStack.count < maxs; si++) {
               GuiScreen *sc = screens[si];
-              if (!sc) continue;
-              for (int i = 0; i < sc->slotCount && game->cursorStack.count < maxs; i++) {
+              if (!sc)
+                continue;
+              for (int i = 0;
+                   i < sc->slotCount && game->cursorStack.count < maxs; i++) {
                 GuiSlot *d = &sc->slots[i];
-                if ((d->flags & GUI_SLOT_FLAG_ITEM_LIST) || (d->flags & GUI_SLOT_FLAG_FLUID_TANK) ||
-                    (d->flags & GUI_SLOT_FLAG_GHOST)) continue;
-                if (d == sl) continue;
+                if ((d->flags & GUI_SLOT_FLAG_ITEM_LIST) ||
+                    (d->flags & GUI_SLOT_FLAG_FLUID_TANK) ||
+                    (d->flags & GUI_SLOT_FLAG_GHOST))
+                  continue;
+                if (d == sl)
+                  continue;
                 ItemStack dv = Gui_GetSlotStack(d);
-                if (dv.count <= 0 || !StacksMatch(dv, game->cursorStack)) continue;
+                if (dv.count <= 0 || !StacksMatch(dv, game->cursorStack))
+                  continue;
                 bool full = dv.count >= maxs;
-                if ((pass == 0 && full) || (pass == 1 && !full)) continue;
+                if ((pass == 0 && full) || (pass == 1 && !full))
+                  continue;
                 uint64_t move = maxs - game->cursorStack.count;
-                if (move > dv.count) move = dv.count;
+                if (move > dv.count)
+                  move = dv.count;
                 dv.count -= move;
-                if (dv.count == 0) ItemStack_Clear(&dv);
-                if (d->worldBound && d->world) World_BlockStateSetSlot(d->world, d->wx, d->wy, d->wz, d->wslot, dv);
-                else if (d->stack) *d->stack = dv;
+                if (dv.count == 0)
+                  ItemStack_Clear(&dv);
+                if (d->worldBound && d->world)
+                  World_BlockStateSetSlot(d->world, d->wx, d->wy, d->wz,
+                                          d->wslot, dv);
+                else if (d->stack)
+                  *d->stack = dv;
                 game->cursorStack.count += move;
               }
             }
@@ -1294,20 +1437,33 @@ void UiInventory_Update(GameState *game) {
             ItemStack dv = Gui_GetSlotStack(sl);
             if (dv.count > 0 && StacksMatch(dv, game->cursorStack)) {
               uint64_t move = maxs - game->cursorStack.count;
-              if (move > dv.count) move = dv.count;
+              if (move > dv.count)
+                move = dv.count;
               dv.count -= move;
-              if (dv.count == 0) ItemStack_Clear(&dv);
-              if (sl->worldBound && sl->world) World_BlockStateSetSlot(sl->world, sl->wx, sl->wy, sl->wz, sl->wslot, dv);
-              else if (sl->stack) *sl->stack = dv;
+              if (dv.count == 0)
+                ItemStack_Clear(&dv);
+              if (sl->worldBound && sl->world)
+                World_BlockStateSetSlot(sl->world, sl->wx, sl->wy, sl->wz,
+                                        sl->wslot, dv);
+              else if (sl->stack)
+                *sl->stack = dv;
               game->cursorStack.count += move;
             }
           }
-          lastClickTime = 0.0; lastClickSlot = NULL; lastClickId = ITEM_NONE;
-          game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL;
+          lastClickTime = 0.0;
+          lastClickSlot = NULL;
+          lastClickId = ITEM_NONE;
+          game->dragBtn = 0;
+          game->dragCount = 0;
+          game->dragOrigin = NULL;
         } else {
           GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen);
-          lastClickTime = now; lastClickSlot = sl; lastClickId = game->cursorStack.id;
-          game->dragBtn = 0; game->dragCount = 0; game->dragOrigin = NULL;
+          lastClickTime = now;
+          lastClickSlot = sl;
+          lastClickId = game->cursorStack.id;
+          game->dragBtn = 0;
+          game->dragCount = 0;
+          game->dragOrigin = NULL;
         }
       } else if (rightPressed && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY)) {
         uint64_t cursorBefore = game->cursorStack.count;
@@ -1316,7 +1472,8 @@ void UiInventory_Update(GameState *game) {
           game->dragBtn = 2;
           game->dragCount = 0;
           game->dragOrigin = NULL;
-          if (cursorBefore > 0 && sl->stack != NULL && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST))
+          if (cursorBefore > 0 && sl->stack != NULL &&
+              !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST))
             game->dragStacks[game->dragCount++] = sl->stack;
         } else {
           game->dragBtn = 0;
@@ -1368,8 +1525,16 @@ void UiInventory_Update(GameState *game) {
     game->guiSearchSelectAll = false;
   }
   if (IsKeyPressed(KEY_ESCAPE)) {
-    if (game->recipeView.open) game->recipeView.open = false;
-    else { game->invOpen = false; game->guiSearchActive = false; game->guiSearchSelectAll = false; DisableCursor(); GetMouseDelta(); game->skipMouseDelta = true; }
+    if (game->recipeView.open)
+      game->recipeView.open = false;
+    else {
+      game->invOpen = false;
+      game->guiSearchActive = false;
+      game->guiSearchSelectAll = false;
+      DisableCursor();
+      GetMouseDelta();
+      game->skipMouseDelta = true;
+    }
   }
 }
 
@@ -1394,20 +1559,30 @@ void UiInventory_Draw(GameState *game) {
   if (hasRight) {
     GuiScreen_Draw(&right, &game->cursorStack);
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
-    int maxPage = right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
+    int maxPage =
+        right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
     int page = right.itemListScroll;
-    Rectangle leftArrow = {(float)(right.panelX + 8), (float)(right.panelY + 4), 24, 20};
-    Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32), (float)(right.panelY + 4), 24, 20};
-    Color lc = CheckCollisionPointRec(GetMousePosition(), leftArrow) ? YELLOW : WHITE;
-    Color rc = CheckCollisionPointRec(GetMousePosition(), rightArrow) ? YELLOW : WHITE;
-    DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x+4, leftArrow.y - 8}, Ui_Scale(34), 0, maxPage>0?lc:GRAY);
-    DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x+4, rightArrow.y - 8}, Ui_Scale(34), 0, maxPage>0?rc:GRAY);
+    Rectangle leftArrow = {(float)(right.panelX + 8), (float)(right.panelY + 4),
+                           24, 20};
+    Rectangle rightArrow = {(float)(right.panelX + right.panelW - 32),
+                            (float)(right.panelY + 4), 24, 20};
+    Color lc =
+        CheckCollisionPointRec(GetMousePosition(), leftArrow) ? YELLOW : WHITE;
+    Color rc =
+        CheckCollisionPointRec(GetMousePosition(), rightArrow) ? YELLOW : WHITE;
+    DrawTextEx(Ui_Font(), "<", (Vector2){leftArrow.x + 4, leftArrow.y - 8},
+               Ui_Scale(34), 0, maxPage > 0 ? lc : GRAY);
+    DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x + 4, rightArrow.y - 8},
+               Ui_Scale(34), 0, maxPage > 0 ? rc : GRAY);
     int sepY = ItemListHistoryY(right.panelY) - 9;
     DrawRectangle(right.panelX + 8, sepY, right.panelW - 16, 2,
                   (Color){160, 160, 160, 220});
-    const char *pt = TextFormat("%d/%d", page+1, maxPage+1);
+    const char *pt = TextFormat("%d/%d", page + 1, maxPage + 1);
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(18), 0);
-    DrawTextEx(Ui_Font(), pt, (Vector2){right.panelX + (right.panelW-ts.x)/2 - 6, right.panelY}, Ui_Scale(26), 0, WHITE);
+    DrawTextEx(
+        Ui_Font(), pt,
+        (Vector2){right.panelX + (right.panelW - ts.x) / 2 - 6, right.panelY},
+        Ui_Scale(26), 0, WHITE);
   }
   if (!game->recipeView.open && screen->slotCount > 0 && !game->guiOpen) {
     for (int i = 0; i < screen->slotCount; i++) {

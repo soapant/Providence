@@ -18,10 +18,10 @@
 #define CHEM_RECIPE_ID "chemical_reactor"
 
 static MachineSlot slots[4] = {
-      [CHEM_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [CHEM_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [CHEM_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [CHEM_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CHEM_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [CHEM_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [CHEM_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [CHEM_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void ChemicalReactorInit(void) {
@@ -35,16 +35,18 @@ static void ChemicalReactorInit(void) {
       .inputSlots = 2,
       .outputSlots = 2,
       .fluidTankCount = 6,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.input = true},
-          [2] = {.input = true},
-          [3] = {.output = true},
-          [4] = {.output = true},
-          [5] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.input = true},
+              [2] = {.input = true},
+              [3] = {.output = true},
+              [4] = {.output = true},
+              [5] = {.output = true},
+          },
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ChemicalReactorInit);

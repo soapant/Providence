@@ -13,7 +13,8 @@ int main(void) {
   assert(VoltageTier_EuPerTick(VOLT_LV) == 8u);
   assert(VoltageTier_EuPerTick(VOLT_MAX) == 2147483648ull);
   for (int i = VOLT_LV; i < VOLT_COUNT; i++) {
-    assert(VoltageTier_EuPerTick((VoltageTier)i) == VoltageTier_EuPerTick((VoltageTier)(i - 1)) * 4ull);
+    assert(VoltageTier_EuPerTick((VoltageTier)i) ==
+           VoltageTier_EuPerTick((VoltageTier)(i - 1)) * 4ull);
   }
   assert(!VoltageTier_CanOverclock(VOLT_ULV));
   assert(VoltageTier_CanOverclock(VOLT_LV));
@@ -21,8 +22,8 @@ int main(void) {
   assert(VoltageTier_OverclockSteps(VOLT_LV, VOLT_LV) == 0);
   assert(VoltageTier_OverclockSteps(VOLT_MV, VOLT_LV) == 1);
   assert(VoltageTier_OverclockSteps(VOLT_ULV, VOLT_ULV) == 0);
-  assert(VoltageTier_OverclockSteps(VOLT_ULV, VOLT_LV) == 0); 
-  assert(VoltageTier_OverclockSteps(VOLT_MV, VOLT_ULV) == 2); 
+  assert(VoltageTier_OverclockSteps(VOLT_ULV, VOLT_LV) == 0);
+  assert(VoltageTier_OverclockSteps(VOLT_MV, VOLT_ULV) == 2);
 
   assert(VoltageTier_OcEuPerTick(VOLT_LV, 0) == 8ull);
   assert(VoltageTier_OcEuPerTick(VOLT_LV, 1) == 32ull);

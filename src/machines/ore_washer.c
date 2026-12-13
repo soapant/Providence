@@ -13,9 +13,10 @@
 #define ORE_WASHER_RECIPE_ID "ore_washer"
 
 static MachineSlot slots[3] = {
-      [ORE_WASHER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [ORE_WASHER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-      [ORE_WASHER_TAILINGS_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [ORE_WASHER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [ORE_WASHER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [ORE_WASHER_TAILINGS_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
+                                  .takeOnly = true},
 };
 
 static void OreWasherInit(void) {
@@ -29,12 +30,14 @@ static void OreWasherInit(void) {
       .inputSlots = 1,
       .outputSlots = 2,
       .fluidTankCount = 2,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+          },
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, OreWasherInit);

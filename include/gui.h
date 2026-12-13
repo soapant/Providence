@@ -11,7 +11,8 @@ struct World;
 Font Ui_Font(void);
 Texture2D Ui_TexTooltip(void);
 float Ui_MeasureTextMarkup(const char *text, float fontSize);
-void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize, Color base);
+void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
+                       Color base);
 float Ui_Scale(int size);
 void Ui_InitFont(void);
 void Ui_UnloadFont(void);
@@ -118,13 +119,16 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
                   unsigned flags, int index, const char *acceptTag);
 int Gui_AddMachineSlotBound(GuiScreen *screen, Rectangle rect,
                             const struct MachineDef *m, int slotIdx);
-int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect, const struct MachineDef *m, int slotIdx, ItemStack *previewSlots, bool bound);
+int Gui_AddMachineSlot(GuiScreen *screen, Rectangle rect,
+                       const struct MachineDef *m, int slotIdx,
+                       ItemStack *previewSlots, bool bound);
 void Gui_BeginScrollArea(GuiScreen *screen, Rectangle viewport);
 void Gui_EndScrollArea(GuiScreen *screen);
 void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse);
 int Gui_AddMachineSlotsScrolled(GuiScreen *screen, const struct MachineDef *m,
-                               ItemStack *previewSlots, bool bound,
-                               Rectangle viewport);
+                                ItemStack *previewSlots, bool bound,
+                                Rectangle viewport);
+
 typedef struct GuiLayout {
   int slotSize;
   int pad;
@@ -132,8 +136,10 @@ typedef struct GuiLayout {
   int contentX, contentY;
   int mainX, mainY;
 } GuiLayout;
+
 GuiLayout Gui_MakeLayout(int screenW, int screenH);
-void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m, int screenH);
+void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m,
+                          int screenH);
 void Gui_DrawRecipeArrow(GuiScreen *screen, void *user);
 Rectangle Gui_RecipeArrowRect(const GuiScreen *screen);
 Rectangle Gui_MachineModeRect(const GuiScreen *screen, int mode);
@@ -148,13 +154,15 @@ int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
 int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
                                const struct MachineDef *m,
                                ItemStack *previewSlots, bool bound);
-void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y, int z);
+void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y,
+                         int z);
 bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity);
-int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
-                        int tank, uint32_t capacity);
+int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect, int tank,
+                        uint32_t capacity);
 int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
                                 const struct MachineDef *m);
-bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y, int z, const struct MachineDef *m);
+bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y,
+                     int z, const struct MachineDef *m);
 int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
                     int slotSize, int pad, ItemStack *base, unsigned flags,
                     int startIndex);
@@ -166,6 +174,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
                    GuiScreen *screen);
 void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip);
 void DrawStackIcon(const ItemStack *st, float x, float y, float size);
-void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos, float rot);
+void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
+                   float rot);
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor);
 Model Drop_GetCubeModel(uint16_t bid);

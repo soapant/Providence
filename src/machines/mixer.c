@@ -12,11 +12,11 @@
 #define MIXER_RECIPE_ID "mixer"
 
 static MachineSlot slots[5] = {
-      [0] = {.role = MACHINE_SLOT_INPUT},
-      [1] = {.role = MACHINE_SLOT_INPUT},
-      [2] = {.role = MACHINE_SLOT_INPUT},
-      [3] = {.role = MACHINE_SLOT_INPUT},
-      [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_INPUT},
+    [3] = {.role = MACHINE_SLOT_INPUT},
+    [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void MixerInit(void) {
@@ -30,14 +30,16 @@ static void MixerInit(void) {
       .inputSlots = 4,
       .outputSlots = 1,
       .fluidTankCount = 4,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.input = true},
-          [2] = {.input = true},
-          [3] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.input = true},
+              [2] = {.input = true},
+              [3] = {.output = true},
+          },
       .defaultTime = 100,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, MixerInit);

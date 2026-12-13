@@ -8,8 +8,8 @@
 #define WINDING_MACHINE_RECIPE_ID "winding_machine"
 
 static MachineSlot windingMachineSlots[] = {
-      [0] = {.role = MACHINE_SLOT_INPUT},
-      [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void WindingMachineInit(void) {
@@ -23,11 +23,13 @@ static void WindingMachineInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 1,
-      .fluidTanks = {
-          [0] = {.input = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+          },
       .defaultTime = 100,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, WindingMachineInit);

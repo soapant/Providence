@@ -68,11 +68,14 @@ bool BlockStateEnsureKV(BlockState *st, int count);
 void RecordEdit(World *world, int x, int y, int z, BlockId id);
 void QueueMesh(World *world, Chunk *chunk);
 void ChunkTickableRebuild(Chunk *c);
-void ChunkTickableUpdate(Chunk *c, int lx, int ly, int lz, BlockId oldId, BlockId newId);
+void ChunkTickableUpdate(Chunk *c, int lx, int ly, int lz, BlockId oldId,
+                         BlockId newId);
 void SeedChunkTicksLocked(World *world, Chunk *chunk);
 void TickRemoveChunkLocked(World *world, int cx, int cz);
-void ScheduleTickLocked(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks);
-void ScheduleTickLockedPrio(World *world, int x, int y, int z, BlockId type, uint32_t delayTicks, int priority);
+void ScheduleTickLocked(World *world, int x, int y, int z, BlockId type,
+                        uint32_t delayTicks);
+void ScheduleTickLockedPrio(World *world, int x, int y, int z, BlockId type,
+                            uint32_t delayTicks, int priority);
 void World_ClearBlockStateLocked(Chunk *c, int lx, int ly, int lz);
 void World_ApplyPendingFluids(World *world);
 void World_ApplyPendingEnergy(World *world);
@@ -97,6 +100,6 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
               int aoBR, int aoTR, int aoTL, float faceShade, int tint);
 void PushFaceTinted(Vector3 *vertices, Vector3 *normals, float *texcoords,
                     unsigned char *colors, int *vertCount, Vector3 bl,
-                    Vector3 br, Vector3 tr, Vector3 tl, Vector3 norm, FaceUV fuv,
-                    int aoBL, int aoBR, int aoTR, int aoTL, float faceShade,
-                    int tintR, int tintG, int tintB);
+                    Vector3 br, Vector3 tr, Vector3 tl, Vector3 norm,
+                    FaceUV fuv, int aoBL, int aoBR, int aoTR, int aoTL,
+                    float faceShade, int tintR, int tintG, int tintB);

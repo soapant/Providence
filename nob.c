@@ -123,15 +123,20 @@ static int gen_count_outputs(const GenTextureStep *step) {
 
 static bool gen_force_clean_dir(const char *dir) {
   Nob_File_Paths children = {0};
-  if (!nob_read_entire_dir(dir, &children)) return false;
+  if (!nob_read_entire_dir(dir, &children))
+    return false;
   for (size_t i = 0; i < children.count; i++) {
     const char *child = children.items[i];
-    if (strcmp(child, ".") == 0 || strcmp(child, "..") == 0) continue;
+    if (strcmp(child, ".") == 0 || strcmp(child, "..") == 0)
+      continue;
     const char *path = nob_temp_sprintf("%s/%s", dir, child);
-    if (!nob_sv_ends_with_cstr(nob_sv_from_cstr(child), ".png")) continue;
-    if (nob_sv_ends_with_cstr(nob_sv_from_cstr(child), "_base.png")) continue;
+    if (!nob_sv_ends_with_cstr(nob_sv_from_cstr(child), ".png"))
+      continue;
+    if (nob_sv_ends_with_cstr(nob_sv_from_cstr(child), "_base.png"))
+      continue;
     nob_log(NOB_INFO, "force: deleting %s", path);
-    if (!nob_delete_file(path)) return false;
+    if (!nob_delete_file(path))
+      return false;
   }
   return true;
 }
@@ -145,7 +150,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   }
   for (size_t i = 0; i < children.count; i++) {
     const char *child = children.items[i];
-    if (strcmp(child, ".") == 0 || strcmp(child, "..") == 0) continue;
+    if (strcmp(child, ".") == 0 || strcmp(child, "..") == 0)
+      continue;
     bool match = false;
     if (step->suffix) {
       match = nob_sv_ends_with_cstr(nob_sv_from_cstr(child), step->suffix);
@@ -154,7 +160,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     }
     if (step->exclude_name && strcmp(child, step->exclude_name) == 0)
       match = false;
-    if (!match) continue;
+    if (!match)
+      continue;
     nob_da_append(&files, nob_temp_sprintf("%s/%s", step->dir, child));
   }
   if (files.count == 0) {
@@ -186,98 +193,191 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   }
   Nob_Cmd cmd = {0};
   nob_cmd_append(&cmd, "python3", "tools/apply_colors.py");
-  for (size_t i = 0; i < files.count; i++) nob_cmd_append(&cmd, files.items[i]);
-  if (step->data && step->data[0]) nob_cmd_append(&cmd, "--data", step->data);
-  if (step->override) nob_cmd_append(&cmd, "--override");
-  if (force) nob_cmd_append(&cmd, "--force");
-  if (step->variant_group) nob_cmd_append(&cmd, "--variant-group");
+  for (size_t i = 0; i < files.count; i++)
+    nob_cmd_append(&cmd, files.items[i]);
+  if (step->data && step->data[0])
+    nob_cmd_append(&cmd, "--data", step->data);
+  if (step->override)
+    nob_cmd_append(&cmd, "--override");
+  if (force)
+    nob_cmd_append(&cmd, "--force");
+  if (step->variant_group)
+    nob_cmd_append(&cmd, "--variant-group");
   if (step->name_template && step->name_template[0])
     nob_cmd_append(&cmd, "--name-template", step->name_template);
   if (step->require_flag)
     nob_cmd_append(&cmd, "--require-flag",
                    step->flag_column ? step->flag_column : "hasOre");
-  if (step->keep_gray) nob_cmd_append(&cmd, "--keep-gray");
+  if (step->keep_gray)
+    nob_cmd_append(&cmd, "--keep-gray");
   if (step->part_materials && step->part_materials[0])
     nob_cmd_append(&cmd, "--part-materials", step->part_materials);
   if (step->voltage_materials_only)
     nob_cmd_append(&cmd, "--only-tier-materials");
   if (step->exclude_forms_no_ore && step->exclude_forms_no_ore[0])
-    nob_cmd_append(&cmd, "--exclude-forms-no-ore",
-                   step->exclude_forms_no_ore);
+    nob_cmd_append(&cmd, "--exclude-forms-no-ore", step->exclude_forms_no_ore);
   if (step->strip_prefix && step->strip_prefix[0])
     nob_cmd_append(&cmd, "--strip-prefix", step->strip_prefix);
   if (step->lower_names)
     nob_cmd_append(&cmd, "--lower-names");
   if (step->composite_under && step->composite_under[0])
     nob_cmd_append(&cmd, "--composite-under", step->composite_under);
-  if (!nob_cmd_run(&cmd)) return false;
+  if (!nob_cmd_run(&cmd))
+    return false;
   return nob_write_entire_file(stampPath, "ok\n", 3);
 }
 
 static bool gen_textures(bool force) {
-  if (!nob_mkdir_if_not_exists("build/gen_stamps")) return false;
+  if (!nob_mkdir_if_not_exists("build/gen_stamps"))
+    return false;
   if (force) {
-    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/dusts", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/casings", "assets/item/sciences", "assets/item/voltages", "assets/item/voltage_materials"};
+    const char *dirs[] = {
+        "assets/fluid",         "assets/item/ores",
+        "assets/item/dusts",    "assets/item/cables",
+        "assets/item/misc",     "assets/block/ores",
+        "assets/block/casings", "assets/item/sciences",
+        "assets/item/voltages", "assets/item/voltage_materials"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
-      if (!gen_force_clean_dir(dirs[i])) return false;
+      if (!gen_force_clean_dir(dirs[i]))
+        return false;
     }
     if (nob_file_exists("assets/ores.json")) {
       nob_log(NOB_INFO, "force: deleting assets/ores.json");
-      if (!nob_delete_file("assets/ores.json")) return false;
+      if (!nob_delete_file("assets/ores.json"))
+        return false;
     }
     if (nob_file_exists("assets/fluids.json")) {
       nob_log(NOB_INFO, "force: deleting assets/fluids.json");
-      if (!nob_delete_file("assets/fluids.json")) return false;
+      if (!nob_delete_file("assets/fluids.json"))
+        return false;
     }
     if (nob_file_exists("assets/misc.json")) {
       nob_log(NOB_INFO, "force: deleting assets/misc.json");
-      if (!nob_delete_file("assets/misc.json")) return false;
+      if (!nob_delete_file("assets/misc.json"))
+        return false;
     }
   }
   static const GenTextureStep steps[] = {
-      {.dir = "assets/item/ores", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}", .exclude_forms_no_ore = "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,dust_pure,powder,raw_ore,shard,sludge", .exclude_name = "crystal_base.png"},
-      {.dir = "assets/item/ores", .name = "crystal_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_crystal", .require_flag = true, .flag_column = "hasCrystal"},
-      {.dir = "assets/item/dusts", .suffix = "_base.png", .data = "core/dust_data.json", .override = true, .name_template = "{color}_{form}"},
-      {.dir = "assets/item/misc", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}", .part_materials = "core/part_materials.json"},
-      {.dir = "assets/item/voltage_materials", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}", .voltage_materials_only = true},
-      {.dir = "assets/fluid", .name = "fluid_base.png", .data = "core/fluid_data.json", .override = true, .name_template = "{color}"},
-      {.dir = "assets/fluid", .name = "fluid_base.png", .data = "core/material_data.json", .override = true, .name_template = "molten_{color}"},
-      {.dir = "assets/fluid", .name = "pregnant_fluid_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_pregnant_leach_solution", .require_flag = true, .flag_column = "hasPLS"},
-      {.dir = "assets/item/cables", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}"},
-      {.dir = "assets/block/ores", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .variant_group = true, .name_template = "{color}_ore", .require_flag = true, .keep_gray = true, .exclude_name = "block_base.png"},
-      {.dir = "assets/block/ores", .name = "block_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_block"},
-      {.dir = "assets/block/casings", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
-      {.dir = "assets/item/sciences", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
-      {.dir = "assets/item/voltages", .suffix = "_base.png", .data = "core/voltage_data.json", .override = true, .name_template = "{color}_{form}", .lower_names = true},
+      {.dir = "assets/item/ores",
+       .suffix = "_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .name_template = "{color}_{form}",
+       .exclude_forms_no_ore =
+           "concentrated,crushed,crushed_purified,crushed_refined,dust_impure,"
+           "dust_pure,powder,raw_ore,shard,sludge",
+       .exclude_name = "crystal_base.png"},
+      {.dir = "assets/item/ores",
+       .name = "crystal_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .name_template = "{color}_crystal",
+       .require_flag = true,
+       .flag_column = "hasCrystal"},
+      {.dir = "assets/item/dusts",
+       .suffix = "_base.png",
+       .data = "core/dust_data.json",
+       .override = true,
+       .name_template = "{color}_{form}"},
+      {.dir = "assets/item/misc",
+       .suffix = "_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .name_template = "{color}_{form}",
+       .part_materials = "core/part_materials.json"},
+      {.dir = "assets/item/voltage_materials",
+       .suffix = "_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .name_template = "{color}_{form}",
+       .voltage_materials_only = true},
+      {.dir = "assets/fluid",
+       .name = "fluid_base.png",
+       .data = "core/fluid_data.json",
+       .override = true,
+       .name_template = "{color}"},
+      {.dir = "assets/fluid",
+       .name = "fluid_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .name_template = "molten_{color}"},
+      {.dir = "assets/fluid",
+       .name = "pregnant_fluid_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .name_template = "{color}_pregnant_leach_solution",
+       .require_flag = true,
+       .flag_column = "hasPLS"},
+      {.dir = "assets/item/cables",
+       .suffix = "_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .name_template = "{color}_{form}"},
+      {.dir = "assets/block/ores",
+       .suffix = "_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .variant_group = true,
+       .name_template = "{color}_ore",
+       .require_flag = true,
+       .keep_gray = true,
+       .exclude_name = "block_base.png"},
+      {.dir = "assets/block/ores",
+       .name = "block_base.png",
+       .data = "core/material_data.json",
+       .override = true,
+       .name_template = "{color}_block"},
+      {.dir = "assets/block/casings",
+       .suffix = "_base.png",
+       .data = "core/voltage_data.json",
+       .override = true,
+       .name_template = "{color}_{form}",
+       .lower_names = true},
+      {.dir = "assets/item/sciences",
+       .suffix = "_base.png",
+       .data = "core/voltage_data.json",
+       .override = true,
+       .name_template = "{color}_{form}",
+       .lower_names = true},
+      {.dir = "assets/item/voltages",
+       .suffix = "_base.png",
+       .data = "core/voltage_data.json",
+       .override = true,
+       .name_template = "{color}_{form}",
+       .lower_names = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
-    if (!gen_textures_run_step(&steps[i], force)) return false;
+    if (!gen_textures_run_step(&steps[i], force))
+      return false;
   }
   Nob_Cmd cmd = {0};
   nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py", "--gen-blocks");
-  if (force) nob_cmd_append(&cmd, "--force");
-  if (!nob_cmd_run(&cmd)) return false;
+  if (force)
+    nob_cmd_append(&cmd, "--force");
+  if (!nob_cmd_run(&cmd))
+    return false;
   cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py",
-                 "--ores-dir", "assets/item/misc",
-                 "--out", "assets/misc.json",
-                 "--cache", "core/.gen_misc_cache.json",
-                 "--tag", "misc",
-                 "--name-style", "color_form");
-  if (force) nob_cmd_append(&cmd, "--force");
-  if (!nob_cmd_run(&cmd)) return false;
+  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py", "--ores-dir",
+                 "assets/item/misc", "--out", "assets/misc.json", "--cache",
+                 "core/.gen_misc_cache.json", "--tag", "misc", "--name-style",
+                 "color_form");
+  if (force)
+    nob_cmd_append(&cmd, "--force");
+  if (!nob_cmd_run(&cmd))
+    return false;
   cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py",
-                 "--ores-dir", "assets/item/voltage_materials",
-                 "--out", "assets/voltage_materials.json",
-                 "--cache", "core/.gen_voltage_materials_cache.json",
-                 "--tag", "voltage_material",
-                 "--name-style", "color_form",
+  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py", "--ores-dir",
+                 "assets/item/voltage_materials", "--out",
+                 "assets/voltage_materials.json", "--cache",
+                 "core/.gen_voltage_materials_cache.json", "--tag",
+                 "voltage_material", "--name-style", "color_form",
                  "--only-tier-materials");
-  if (force) nob_cmd_append(&cmd, "--force");
-  if (!nob_cmd_run(&cmd)) return false;
+  if (force)
+    nob_cmd_append(&cmd, "--force");
+  if (!nob_cmd_run(&cmd))
+    return false;
   cmd.count = 0;
-  static const char *gen_skip[] = {"apply_colors.py", "common.py",
+  static const char *gen_skip[] = {"apply_colors.py",  "common.py",
                                    "material_data.py", "ore_recipes.py",
                                    "gen_ores_json.py", "gen_embedded.py"};
   Nob_File_Paths gen_tools = {0};
@@ -312,10 +412,12 @@ static bool build_link_game(Nob_File_Paths *objs) {
     nob_cmd_append(&cmd, objs->items[i]);
   }
 #ifdef _WIN32
-  nob_cmd_append(&cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
+  nob_cmd_append(&cmd,
+                 "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
   nob_cmd_append(&cmd, "-lraylib");
   nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
-  nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
+  nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt",
+                 "-static");
 #else
   nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
   nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
@@ -368,13 +470,18 @@ static uint64_t atlas_inputs_hash(void) {
 static void print_usage(const char *prog) {
   printf("Usage: %s [options] \n", prog);
   printf("  -r, --run           Build and run \n");
-  printf("  -d, --dump [path]   Build and dump all registered game data to JSON \n");
-  printf("  -c, --check         Build and validate all registered game data \n");
-  printf("  -W<cat>, -Wno-<cat>  Filter check categories (e.g. -Wno-fluid-no-consumer, -Witem-tier) \n");
-  printf("  -error, --errors-only  Only show check errors (hide warnings); -warnings/--warnings-only does the reverse \n");
+  printf("  -d, --dump [path]   Build and dump all registered game data to "
+         "JSON \n");
+  printf(
+      "  -c, --check         Build and validate all registered game data \n");
+  printf("  -W<cat>, -Wno-<cat>  Filter check categories (e.g. "
+         "-Wno-fluid-no-consumer, -Witem-tier) \n");
+  printf("  -error, --errors-only  Only show check errors (hide warnings); "
+         "-warnings/--warnings-only does the reverse \n");
   printf("  -t, --test          Build and run tests \n");
   printf("  -g, --gen-textures  Generate textures \n");
-  printf("  -f, --force         Force regenerate (with -g: delete generated textures/json) \n");
+  printf("  -f, --force         Force regenerate (with -g: delete generated "
+         "textures/json) \n");
   printf("  -h, --help          Show this help \n");
 }
 
@@ -396,8 +503,7 @@ int main(int argc, char **argv) {
       do_dump = true;
       if (i + 1 < argc && argv[i + 1][0] != '-')
         dump_path = argv[++i];
-    }
-    else if (strcmp("-c", arg) == 0 || strcmp("--check", arg) == 0)
+    } else if (strcmp("-c", arg) == 0 || strcmp("--check", arg) == 0)
       do_check = true;
     else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0)
       do_test = true;
@@ -469,7 +575,8 @@ int main(int argc, char **argv) {
     if (nob_needs_rebuild(obj, inputs.items, inputs.count)) {
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Wno-missing-field-initializers");
+      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3",
+                     "-Wno-missing-field-initializers");
       nob_cmd_append(&cmd, "-Iinclude");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
@@ -514,7 +621,7 @@ int main(int argc, char **argv) {
         stamp.count > 0) {
       char stampBuf[32];
       size_t n = stamp.count < sizeof(stampBuf) - 1 ? stamp.count
-                                                     : sizeof(stampBuf) - 1;
+                                                    : sizeof(stampBuf) - 1;
       memcpy(stampBuf, stamp.items, n);
       stampBuf[n] = '\0';
       stampHash = strtoull(stampBuf, NULL, 10);
@@ -564,8 +671,8 @@ int main(int argc, char **argv) {
         continue;
       nob_da_append(&lib_objs, o);
     }
-    int lib_rebuild =
-        nob_needs_rebuild(game_lib, (const char **)lib_objs.items, lib_objs.count);
+    int lib_rebuild = nob_needs_rebuild(game_lib, (const char **)lib_objs.items,
+                                        lib_objs.count);
     if (lib_rebuild < 0)
       return 1;
     if (lib_rebuild > 0) {
@@ -594,15 +701,16 @@ int main(int argc, char **argv) {
       nob_da_append(&test_deps, headers.items[h]);
     for (size_t j = 0; j < objs.count; j++)
       nob_da_append(&test_deps, objs.items[j]);
-    const char *subset_deps[] = {
-        "src/recipes.c", "src/json.c", "src/energy_tier.c",
-        "src/stb_ds_impl.c", "tests/stubs/world_blockstate_edit_stub.c"};
+    const char *subset_deps[] = {"src/recipes.c", "src/json.c",
+                                 "src/energy_tier.c", "src/stb_ds_impl.c",
+                                 "tests/stubs/world_blockstate_edit_stub.c"};
     for (size_t s = 0; s < sizeof(subset_deps) / sizeof(subset_deps[0]); s++) {
       if (nob_file_exists(subset_deps[s]))
         nob_da_append(&test_deps, strdup(subset_deps[s]));
     }
 #ifdef _WIN32
-    const char *test_raylib = "C:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib\\libraylib.a";
+    const char *test_raylib =
+        "C:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib\\libraylib.a";
 #else
     const char *test_raylib = "external/libraylib.a";
 #endif
@@ -636,7 +744,8 @@ int main(int argc, char **argv) {
       }
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Iinclude","-Wno-missing-field-initializers");
+      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Iinclude",
+                     "-Wno-missing-field-initializers");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
 #endif
@@ -657,10 +766,12 @@ int main(int argc, char **argv) {
         nob_cmd_append(&cmd, "tests/stubs/item_registry_stub.c");
       }
 #ifdef _WIN32
-      nob_cmd_append(&cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
+      nob_cmd_append(
+          &cmd, "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
       nob_cmd_append(&cmd, "-lraylib");
       nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
-      nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
+      nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt",
+                     "-static");
 #else
       nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
       nob_cmd_append(&cmd, nob_temp_sprintf("-Wl,-rpath,%s/external",
@@ -691,7 +802,8 @@ int main(int argc, char **argv) {
   }
 
   if (do_gen_textures) {
-    if (!gen_textures(do_force)) return 1;
+    if (!gen_textures(do_force))
+      return 1;
   }
 
   if (do_dump) {
@@ -725,5 +837,3 @@ int main(int argc, char **argv) {
 
   return 0;
 }
-
-

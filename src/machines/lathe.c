@@ -8,9 +8,9 @@
 #define LATHE_RECIPE_ID "lathe"
 
 static MachineSlot latheSlots[] = {
-      [0] = {.role = MACHINE_SLOT_INPUT},
-      [1] = {.role = MACHINE_SLOT_INPUT},
-      [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void LatheInit(void) {
@@ -28,4 +28,5 @@ static void LatheInit(void) {
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, LatheInit);

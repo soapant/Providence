@@ -95,7 +95,7 @@ typedef void (*BlockNeighborFn)(struct World *world, int x, int y, int z,
 typedef bool (*BlockInteractFn)(struct World *world, int x, int y, int z,
                                 struct GameState *game);
 typedef bool (*BlockCrouchInteractFn)(struct World *world, int x, int y, int z,
-                                     BlockDir face, struct GameState *game);
+                                      BlockDir face, struct GameState *game);
 typedef void (*BlockPlacedFn)(struct World *world, int x, int y, int z,
                               BlockId id, BlockId oldId);
 typedef void (*BlockBrokenFn)(struct World *world, int x, int y, int z,

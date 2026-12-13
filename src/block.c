@@ -46,7 +46,11 @@ static void EnsureBuiltins(void) {
     return;
   builtinsReady = true;
   static const BlockDef builtins[] = {
-      {.name="Air", .tex=BLOCK_TEX_ALL(NULL), .solid=false, .transparent=true, .hardness=0.0f},
+      {.name = "Air",
+       .tex = BLOCK_TEX_ALL(NULL),
+       .solid = false,
+       .transparent = true,
+       .hardness = 0.0f},
   };
   int n = (int)(sizeof(builtins) / sizeof(builtins[0]));
   for (int i = 0; i < n; i++) {
@@ -82,7 +86,7 @@ BlockId Block_Register(BlockDef def) {
         for (int f = 0; f < 6; f++) {
           if (def.tex[f] != d->tex[f]) {
             if (d->tex[f])
-              free((void*)d->tex[f]);
+              free((void *)d->tex[f]);
             d->tex[f] = StrDupOrNull(def.tex[f]);
           }
         }
@@ -92,17 +96,17 @@ BlockId Block_Register(BlockDef def) {
         d->shape = def.shape;
       if (def.slotTex && def.slotTex != d->slotTex) {
         if (d->slotTex)
-          free((void*)d->slotTex);
+          free((void *)d->slotTex);
         d->slotTex = StrDupOrNull(def.slotTex);
       }
       if (def.armTex && def.armTex != d->armTex) {
         if (d->armTex)
-          free((void*)d->armTex);
+          free((void *)d->armTex);
         d->armTex = StrDupOrNull(def.armTex);
       }
       if (def.overlayTex && def.overlayTex != d->overlayTex) {
         if (d->overlayTex)
-          free((void*)d->overlayTex);
+          free((void *)d->overlayTex);
         d->overlayTex = StrDupOrNull(def.overlayTex);
       }
       if (def.cableAmps > 0) {
@@ -128,12 +132,12 @@ BlockId Block_Register(BlockDef def) {
       d->light = def.light;
       if (def.drop && def.drop != d->drop) {
         if (d->drop)
-          free((void*)d->drop);
+          free((void *)d->drop);
         d->drop = StrDupOrNull(def.drop);
       }
       if (def.dropItem && def.dropItem != d->dropItem) {
         if (d->dropItem)
-          free((void*)d->dropItem);
+          free((void *)d->dropItem);
         d->dropItem = StrDupOrNull(def.dropItem);
       }
       if (def.tick)
@@ -157,7 +161,7 @@ BlockId Block_Register(BlockDef def) {
         d->onCrouchInteract = def.onCrouchInteract;
       if (def.machine && def.machine != d->machine) {
         if (d->machine)
-          free((void*)d->machine);
+          free((void *)d->machine);
         d->machine = StrDupOrNull(def.machine);
       }
       if (def.onPlaced)
@@ -176,13 +180,15 @@ BlockId Block_Register(BlockDef def) {
         d->fluidPortCount = def.fluidPortCount > BLOCK_FLUID_TANKS_MAX
                                 ? BLOCK_FLUID_TANKS_MAX
                                 : def.fluidPortCount;
-        for (int fp=0; fp<d->fluidPortCount; fp++) d->fluidPorts[fp] = def.fluidPorts[fp];
+        for (int fp = 0; fp < d->fluidPortCount; fp++)
+          d->fluidPorts[fp] = def.fluidPorts[fp];
       }
       if (def.energyPortCount > 0) {
         d->energyPortCount = def.energyPortCount > BLOCK_ENERGY_STORAGES_MAX
                                  ? BLOCK_ENERGY_STORAGES_MAX
                                  : def.energyPortCount;
-        for (int ep=0; ep<d->energyPortCount; ep++) d->energyPorts[ep] = def.energyPorts[ep];
+        for (int ep = 0; ep < d->energyPortCount; ep++)
+          d->energyPorts[ep] = def.energyPorts[ep];
       }
       return i;
     }
@@ -222,15 +228,14 @@ void Block_InitRegistry(void) {
   arrsetlen(registry, blockCount);
   memset(registry, 0, sizeof(BlockType) * (size_t)blockCount);
 
-  const char **paths =
-      malloc(sizeof(char *) * ((size_t)blockCount * 8 + 16));
+  const char **paths = malloc(sizeof(char *) * ((size_t)blockCount * 8 + 16));
   int tileCap = 16;
   while (tileCap < blockCount * 16 + 32)
     tileCap <<= 1;
   uint32_t *tileSlots = calloc((size_t)tileCap, sizeof(uint32_t));
   int tileMask = tileCap - 1;
   int npaths = 0;
-  uint16_t(*tileIndex)[6] =
+  uint16_t (*tileIndex)[6] =
       malloc(sizeof(uint16_t[6]) * (size_t)(blockCount > 0 ? blockCount : 1));
   uint16_t *slotTileIndex =
       malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
@@ -250,9 +255,18 @@ void Block_InitRegistry(void) {
       tileIndex[b][f] =
           (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, p);
     }
-    slotTileIndex[b] = defs[b].slotTex ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, defs[b].slotTex) : tileIndex[b][1];
-    armTileIndex[b] = defs[b].armTex ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, defs[b].armTex) : tileIndex[b][2];
-    overlayTileIndex[b] = defs[b].overlayTex ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, defs[b].overlayTex) : tileIndex[b][3];
+    slotTileIndex[b] = defs[b].slotTex
+                           ? (uint16_t)FindTile(paths, &npaths, tileSlots,
+                                                tileMask, defs[b].slotTex)
+                           : tileIndex[b][1];
+    armTileIndex[b] = defs[b].armTex
+                          ? (uint16_t)FindTile(paths, &npaths, tileSlots,
+                                               tileMask, defs[b].armTex)
+                          : tileIndex[b][2];
+    overlayTileIndex[b] = defs[b].overlayTex
+                              ? (uint16_t)FindTile(paths, &npaths, tileSlots,
+                                                   tileMask, defs[b].overlayTex)
+                              : tileIndex[b][3];
   }
 
   int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
@@ -293,11 +307,10 @@ void Block_InitRegistry(void) {
     for (int i = 0; i < npaths; i++) {
       Image tile = LoadImage(paths[i]);
       if (tile.width > TEXTURE_SIZE || tile.height > TEXTURE_SIZE) {
-        Rectangle crop = {0, 0,
-                          (float)(tile.width < TEXTURE_SIZE ? tile.width
-                                                            : TEXTURE_SIZE),
-                          (float)(tile.height < TEXTURE_SIZE ? tile.height
-                                                             : TEXTURE_SIZE)};
+        Rectangle crop = {
+            0, 0,
+            (float)(tile.width < TEXTURE_SIZE ? tile.width : TEXTURE_SIZE),
+            (float)(tile.height < TEXTURE_SIZE ? tile.height : TEXTURE_SIZE)};
         ImageCrop(&tile, crop);
       }
       int tileX = (i % tilesPerRow) * TEXTURE_SIZE;
@@ -358,9 +371,11 @@ void Block_InitRegistry(void) {
     registry[b].onLoad = d->onLoad;
     registry[b].schemaVersion = d->schemaVersion;
     registry[b].fluidPortCount = d->fluidPortCount;
-    for (int fp=0; fp<4; fp++) registry[b].fluidPorts[fp] = d->fluidPorts[fp];
+    for (int fp = 0; fp < 4; fp++)
+      registry[b].fluidPorts[fp] = d->fluidPorts[fp];
     registry[b].energyPortCount = d->energyPortCount;
-    for (int ep=0; ep<4; ep++) registry[b].energyPorts[ep] = d->energyPorts[ep];
+    for (int ep = 0; ep < 4; ep++)
+      registry[b].energyPorts[ep] = d->energyPorts[ep];
     registry[b].slotTile = slotTileIndex[b];
     registry[b].hasSlotTex = d->slotTex != NULL;
     registry[b].dropItemName = d->dropItem;
@@ -474,8 +489,9 @@ BlockId Block_FromName(const char *name) {
   for (BlockId i = 0; i < blockCount; i++)
     if (registry[i].name && strcmp(registry[i].name, name) == 0)
       return i;
-  for (BlockId i = 0; i < blockCount;
-         i++) if (defs[i].name && strcmp(defs[i].name, name) == 0) return i;
+  for (BlockId i = 0; i < blockCount; i++)
+    if (defs[i].name && strcmp(defs[i].name, name) == 0)
+      return i;
   return BLOCK_AIR;
 }
 
@@ -586,9 +602,8 @@ uint32_t Block_GetConnectKindMask(BlockId id) {
 float Block_GetConnectThickness(BlockId id) {
   if (id >= blockCount)
     return 0.0f;
-  return registry[id].connectThickness > 0.0f
-             ? registry[id].connectThickness
-             : registry[id].cableThickness;
+  return registry[id].connectThickness > 0.0f ? registry[id].connectThickness
+                                              : registry[id].cableThickness;
 }
 
 uint32_t Block_GetEnergyLossPerBlock(BlockId id) {
@@ -601,8 +616,7 @@ VoltageTier Block_GetEnergyStorageTier(BlockId id, int storage) {
     return (VoltageTier)-1;
   const MachineDef *m = Block_GetMachineDef(id);
   if (m != NULL) {
-    if (storage < m->energyStorageCount &&
-        m->energyStorages[storage].hasTier)
+    if (storage < m->energyStorageCount && m->energyStorages[storage].hasTier)
       return m->energyStorages[storage].tier;
     return (VoltageTier)m->voltageTier;
   }
@@ -738,8 +752,7 @@ void Block_LoadManifest(const char *path) {
           (strcmp(shapeName, "connectable") == 0 ||
            strcmp(shapeName, "cable") == 0 ||
            strcmp(shapeName, "conduit") == 0 ||
-           strcmp(shapeName, "pipe") == 0 ||
-           strcmp(shapeName, "duct") == 0))
+           strcmp(shapeName, "pipe") == 0 || strcmp(shapeName, "duct") == 0))
         def.shape = BLOCK_SHAPE_CONNECTABLE;
       else if (shapeName != NULL && strcmp(shapeName, "cube") == 0)
         def.shape = BLOCK_SHAPE_CUBE;
@@ -756,11 +769,11 @@ void Block_LoadManifest(const char *path) {
           def.connectKindMask = mask;
       }
       if (Json_Get(j, "connectKindMask"))
-        def.connectKindMask =
-            (uint32_t)Json_Num(Json_Get(j, "connectKindMask"), def.connectKindMask);
+        def.connectKindMask = (uint32_t)Json_Num(Json_Get(j, "connectKindMask"),
+                                                 def.connectKindMask);
       if (Json_Get(j, "connectThickness"))
-        def.connectThickness =
-            (float)Json_Num(Json_Get(j, "connectThickness"), def.connectThickness);
+        def.connectThickness = (float)Json_Num(Json_Get(j, "connectThickness"),
+                                               def.connectThickness);
       if (Json_Get(j, "energyLossPerBlock"))
         def.energyLossPerBlock = (uint32_t)Json_Num(
             Json_Get(j, "energyLossPerBlock"), def.energyLossPerBlock);
@@ -807,10 +820,14 @@ void Block_LoadManifest(const char *path) {
       const char *side = Json_Str(Json_Get(j, "texSide"));
       const char *front = Json_Str(Json_Get(j, "texFront"));
       if (tex || top || bottom || side || front) {
-        if (!top) top = tex;
-        if (!bottom) bottom = top ? top : tex;
-        if (!side) side = tex;
-        if (!front) front = side;
+        if (!top)
+          top = tex;
+        if (!bottom)
+          bottom = top ? top : tex;
+        if (!side)
+          side = tex;
+        if (!front)
+          front = side;
         def.tex[0] = bottom;
         def.tex[1] = top;
         def.tex[2] = side;
@@ -918,7 +935,7 @@ BlockFacing BlockFacing_Opposite(BlockFacing facing) {
 }
 
 BlockFacing BlockFacing_RotateY(BlockFacing facing, int steps) {
-  static const int order[4] = {0, 3, 2, 1};                                 
+  static const int order[4] = {0, 3, 2, 1};
   int f = BlockFacing_Normalize((int)facing);
   int idx = 0;
   for (int i = 0; i < 4; i++)
@@ -943,41 +960,70 @@ int BlockFacing_TextureFace(BlockFacing facing, int geomFace) {
 int BlockDir_IsHorizontal(BlockDir dir) { return dir >= BLOCK_DIR_NEG_X; }
 
 BlockDir BlockDir_RotateY(BlockDir dir, int steps) {
-  if (dir == BLOCK_DIR_NEG_Y || dir == BLOCK_DIR_POS_Y) return dir;
-  static const BlockDir order[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z, BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
+  if (dir == BLOCK_DIR_NEG_Y || dir == BLOCK_DIR_POS_Y)
+    return dir;
+  static const BlockDir order[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z,
+                                    BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
   int idx = 0;
-  for (int i = 0; i < 4; i++) if (order[i] == dir) { idx = i; break; }
+  for (int i = 0; i < 4; i++)
+    if (order[i] == dir) {
+      idx = i;
+      break;
+    }
   int n = (idx + steps) % 4;
-  if (n < 0) n += 4;
+  if (n < 0)
+    n += 4;
   return order[n];
 }
 
 BlockDir BlockDir_LocalToWorld(BlockDir local, BlockFacing facing) {
-  if (local == BLOCK_DIR_NEG_Y || local == BLOCK_DIR_POS_Y) return local;
-  static const BlockDir frontOrder[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z, BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
+  if (local == BLOCK_DIR_NEG_Y || local == BLOCK_DIR_POS_Y)
+    return local;
+  static const BlockDir frontOrder[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z,
+                                         BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
   BlockFacing f = (BlockFacing)BlockFacing_Normalize((int)facing);
   BlockDir frontWorld = BLOCK_DIR_NEG_Z;
-  if (f == BLOCK_FACING_NEG_X) frontWorld = BLOCK_DIR_NEG_X;
-  else if (f == BLOCK_FACING_NEG_Z) frontWorld = BLOCK_DIR_NEG_Z;
-  else if (f == BLOCK_FACING_POS_X) frontWorld = BLOCK_DIR_POS_X;
-  else if (f == BLOCK_FACING_POS_Z) frontWorld = BLOCK_DIR_POS_Z;
+  if (f == BLOCK_FACING_NEG_X)
+    frontWorld = BLOCK_DIR_NEG_X;
+  else if (f == BLOCK_FACING_NEG_Z)
+    frontWorld = BLOCK_DIR_NEG_Z;
+  else if (f == BLOCK_FACING_POS_X)
+    frontWorld = BLOCK_DIR_POS_X;
+  else if (f == BLOCK_FACING_POS_Z)
+    frontWorld = BLOCK_DIR_POS_Z;
   int from = 1, to = 1;
-  for (int i = 0; i < 4; i++) { if (frontOrder[i] == BLOCK_DIR_NEG_Z) from = i; if (frontOrder[i] == frontWorld) to = i; }
+  for (int i = 0; i < 4; i++) {
+    if (frontOrder[i] == BLOCK_DIR_NEG_Z)
+      from = i;
+    if (frontOrder[i] == frontWorld)
+      to = i;
+  }
   int rot = to - from;
   return BlockDir_RotateY(local, rot);
 }
 
 BlockDir BlockDir_WorldToLocal(BlockDir world, BlockFacing facing) {
-  if (world == BLOCK_DIR_NEG_Y || world == BLOCK_DIR_POS_Y) return world;
-  static const BlockDir frontOrder[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z, BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
+  if (world == BLOCK_DIR_NEG_Y || world == BLOCK_DIR_POS_Y)
+    return world;
+  static const BlockDir frontOrder[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z,
+                                         BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
   BlockFacing f = (BlockFacing)BlockFacing_Normalize((int)facing);
   BlockDir frontWorld = BLOCK_DIR_NEG_Z;
-  if (f == BLOCK_FACING_NEG_X) frontWorld = BLOCK_DIR_NEG_X;
-  else if (f == BLOCK_FACING_NEG_Z) frontWorld = BLOCK_DIR_NEG_Z;
-  else if (f == BLOCK_FACING_POS_X) frontWorld = BLOCK_DIR_POS_X;
-  else if (f == BLOCK_FACING_POS_Z) frontWorld = BLOCK_DIR_POS_Z;
+  if (f == BLOCK_FACING_NEG_X)
+    frontWorld = BLOCK_DIR_NEG_X;
+  else if (f == BLOCK_FACING_NEG_Z)
+    frontWorld = BLOCK_DIR_NEG_Z;
+  else if (f == BLOCK_FACING_POS_X)
+    frontWorld = BLOCK_DIR_POS_X;
+  else if (f == BLOCK_FACING_POS_Z)
+    frontWorld = BLOCK_DIR_POS_Z;
   int from = 1, to = 1;
-  for (int i = 0; i < 4; i++) { if (frontOrder[i] == BLOCK_DIR_NEG_Z) from = i; if (frontOrder[i] == frontWorld) to = i; }
+  for (int i = 0; i < 4; i++) {
+    if (frontOrder[i] == BLOCK_DIR_NEG_Z)
+      from = i;
+    if (frontOrder[i] == frontWorld)
+      to = i;
+  }
   int rot = to - from;
   return BlockDir_RotateY(world, -rot);
 }
@@ -1014,8 +1060,12 @@ void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz) {
     *dz = oz;
 }
 
-static void BlockManifestModule(void) { Block_LoadManifest("assets/blocks.json"); }
+static void BlockManifestModule(void) {
+  Block_LoadManifest("assets/blocks.json");
+}
+
 REGISTER_MODULE(MODULE_PRIO_BLOCK_MANIFEST, BlockManifestModule);
 
 static void BlockRegistryModule(void) { Block_InitRegistry(); }
+
 REGISTER_MODULE(MODULE_PRIO_BLOCK_REGISTRY, BlockRegistryModule);

@@ -22,7 +22,15 @@ static ItemId itemCount = 0;
 static ItemDef *pendingItemDefs;
 static int pendingItemCount = 0;
 static char **itemOwnedStrings;
-static char *ItemOwnStr(const char *s){ if(!s) return NULL; char *d=strdup(s); if(d) arrpush(itemOwnedStrings, d); return d; }
+
+static char *ItemOwnStr(const char *s) {
+  if (!s)
+    return NULL;
+  char *d = strdup(s);
+  if (d)
+    arrpush(itemOwnedStrings, d);
+  return d;
+}
 
 static uint32_t *itemNameHashSlots;
 static int itemNameHashCap = 0;
@@ -88,10 +96,9 @@ static void ItemRebuildBlockTable(void) {
   itemByBlockForCount = itemCount;
   itemByBlockForBlocks = bc;
   for (ItemId i = 1; i < itemCount; i++) {
-    if (registry[i].type == ITEM_TYPE_BLOCK &&
-        (int)registry[i].blockId < bc &&
+    if (registry[i].type == ITEM_TYPE_BLOCK && (int)registry[i].blockId < bc &&
         itemByBlock[registry[i].blockId] == ITEM_NONE)
-        itemByBlock[registry[i].blockId] = i;
+      itemByBlock[registry[i].blockId] = i;
   }
 }
 
@@ -181,10 +188,14 @@ void Item_InitRegistry(void) {
       const char *prevOverlay = all[found].def.overlayIcon;
       const char *prevSlotIcon = all[found].def.slotIcon;
       all[found].def = d;
-      if (all[found].def.onUse == NULL) all[found].def.onUse = prevUse;
-      if (all[found].def.fluidCapacity == 0) all[found].def.fluidCapacity = prevCap;
-      if (all[found].def.overlayIcon == NULL) all[found].def.overlayIcon = prevOverlay;
-      if (all[found].def.slotIcon == NULL) all[found].def.slotIcon = prevSlotIcon;
+      if (all[found].def.onUse == NULL)
+        all[found].def.onUse = prevUse;
+      if (all[found].def.fluidCapacity == 0)
+        all[found].def.fluidCapacity = prevCap;
+      if (all[found].def.overlayIcon == NULL)
+        all[found].def.overlayIcon = prevOverlay;
+      if (all[found].def.slotIcon == NULL)
+        all[found].def.slotIcon = prevSlotIcon;
       all[found].blockName = NULL;
     } else {
       ItemBuild entry = {d, NULL};
@@ -211,10 +222,17 @@ void Item_InitRegistry(void) {
   uint16_t *overlayIndex = malloc(sizeof(uint16_t) * allocCount);
   uint16_t *slotIndex = malloc(sizeof(uint16_t) * allocCount);
   int npaths = 0;
-  for (int i=0;i<allCount;i++) {
-    tileIndex[i] = (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, all[i].def.icon);
-    overlayIndex[i] = all[i].def.overlayIcon ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, all[i].def.overlayIcon) : 0;
-    slotIndex[i] = all[i].def.slotIcon ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, all[i].def.slotIcon) : 0;
+  for (int i = 0; i < allCount; i++) {
+    tileIndex[i] = (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask,
+                                      all[i].def.icon);
+    overlayIndex[i] = all[i].def.overlayIcon
+                          ? (uint16_t)FindTile(paths, &npaths, tileSlots,
+                                               tileMask, all[i].def.overlayIcon)
+                          : 0;
+    slotIndex[i] = all[i].def.slotIcon
+                       ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask,
+                                            all[i].def.slotIcon)
+                       : 0;
   }
 
   int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
@@ -257,11 +275,11 @@ void Item_InitRegistry(void) {
         continue;
       Image tile = LoadImage(paths[i]);
       if (tile.width > ITEM_ICON_SIZE || tile.height > ITEM_ICON_SIZE) {
-        Rectangle crop = {0, 0,
-                          (float)(tile.width < ITEM_ICON_SIZE ? tile.width
-                                                              : ITEM_ICON_SIZE),
-                          (float)(tile.height < ITEM_ICON_SIZE ? tile.height
-                                                               : ITEM_ICON_SIZE)};
+        Rectangle crop = {
+            0, 0,
+            (float)(tile.width < ITEM_ICON_SIZE ? tile.width : ITEM_ICON_SIZE),
+            (float)(tile.height < ITEM_ICON_SIZE ? tile.height
+                                                 : ITEM_ICON_SIZE)};
         ImageCrop(&tile, crop);
       }
       int tileX = (i % tilesPerRow) * ITEM_ICON_SIZE;
@@ -303,7 +321,7 @@ void Item_InitRegistry(void) {
     registry[ri].maxStack = all[i].def.maxStack;
     registry[ri].type = all[i].def.type;
     registry[ri].blockId = all[i].blockName ? Block_FromName(all[i].blockName)
-                                           : all[i].def.blockId;
+                                            : all[i].def.blockId;
     registry[ri].hardnessMulti = all[i].def.hardnessMulti;
     registry[ri].onUse = all[i].def.onUse;
     registry[ri].tags = all[i].def.tags;
@@ -558,8 +576,10 @@ bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count) {
   if (dst->id != id)
     return false;
   Item *it = Item_Get(id);
-  if (it && it->fluidCapacity > 0) return false;
-  if (dst->fluid.id != 0 || dst->fluid.amount != 0) return false;
+  if (it && it->fluidCapacity > 0)
+    return false;
+  if (dst->fluid.id != 0 || dst->fluid.amount != 0)
+    return false;
   if (dst->count >= max)
     return false;
   return count <= max - dst->count;

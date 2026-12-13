@@ -11,9 +11,9 @@
 #define EXTRUDER_RECIPE_ID "extruder"
 
 static MachineSlot extruderSlots[] = {
-      [EXTRUDER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [EXTRUDER_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
-      [EXTRUDER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [EXTRUDER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [EXTRUDER_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
+    [EXTRUDER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void ExtruderInit(void) {
@@ -31,4 +31,5 @@ static void ExtruderInit(void) {
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ExtruderInit);

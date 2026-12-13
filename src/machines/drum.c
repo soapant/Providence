@@ -10,7 +10,9 @@ static void DrumInit(void) {
       .id = "drum",
       .name = "Drum",
       .fluidTankCount = 1,
-      .fluidTanks = {{.capacity = DRUM_CAPACITY, .input = true, .output = true}},
+      .fluidTanks = {{.capacity = DRUM_CAPACITY,
+                      .input = true,
+                      .output = true}},
   };
   BlockDef b = {
       .name = "Drum",
@@ -22,10 +24,9 @@ static void DrumInit(void) {
       .onInteract = MachineInteractDefault,
   };
   b.fluidPortCount = 1;
-  b.fluidPorts[0] = (BlockFluidPort){.tank = 0,
-                                    .capacity = DRUM_CAPACITY,
-                                    .canFill = true,
-                                    .canDrain = true};
+  b.fluidPorts[0] = (BlockFluidPort){
+      .tank = 0, .capacity = DRUM_CAPACITY, .canFill = true, .canDrain = true};
   Machine_RegisterBlock(&m, &b, NULL);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, DrumInit);

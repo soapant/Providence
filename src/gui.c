@@ -31,7 +31,8 @@ float Ui_Scale(int size) { return (float)size; }
 
 static Texture2D UiLoadTex(const char *path) {
   Texture2D t = LoadTexture(path);
-  if (t.id != 0) SetTextureFilter(t, TEXTURE_FILTER_POINT);
+  if (t.id != 0)
+    SetTextureFilter(t, TEXTURE_FILTER_POINT);
   return t;
 }
 
@@ -52,11 +53,16 @@ void Ui_InitFont(void) {
 void Ui_UnloadFont(void) {
   UnloadFont(uiFont);
   if (uiTexLoaded) {
-    if (uiSlotTex.id) UnloadTexture(uiSlotTex);
-    if (uiMainPanelTex.id) UnloadTexture(uiMainPanelTex);
-    if (uiTargetInfoPanelTex.id) UnloadTexture(uiTargetInfoPanelTex);
-    if (uiSearchBoxTex.id) UnloadTexture(uiSearchBoxTex);
-    if (uiTooltipTex.id) UnloadTexture(uiTooltipTex);
+    if (uiSlotTex.id)
+      UnloadTexture(uiSlotTex);
+    if (uiMainPanelTex.id)
+      UnloadTexture(uiMainPanelTex);
+    if (uiTargetInfoPanelTex.id)
+      UnloadTexture(uiTargetInfoPanelTex);
+    if (uiSearchBoxTex.id)
+      UnloadTexture(uiSearchBoxTex);
+    if (uiTooltipTex.id)
+      UnloadTexture(uiTooltipTex);
     uiSlotTex = (Texture2D){0};
     uiMainPanelTex = (Texture2D){0};
     uiTargetInfoPanelTex = (Texture2D){0};
@@ -67,13 +73,18 @@ void Ui_UnloadFont(void) {
 }
 
 Texture2D Ui_TexSlot(void) { return uiSlotTex; }
+
 Texture2D Ui_TexMainPanel(void) { return uiMainPanelTex; }
+
 Texture2D Ui_TexTargetInfoPanel(void) { return uiTargetInfoPanelTex; }
 
 void Ui_DrawPanelTex(Texture2D tex, Rectangle dst, Color tint) {
-  if (tex.id == 0) { DrawRectangleRec(dst, (Color){0,0,0,150}); return; }
-  Rectangle src = {0,0,(float)tex.width,(float)tex.height};
-  DrawTexturePro(tex, src, dst, (Vector2){0,0}, 0, tint);
+  if (tex.id == 0) {
+    DrawRectangleRec(dst, (Color){0, 0, 0, 150});
+    return;
+  }
+  Rectangle src = {0, 0, (float)tex.width, (float)tex.height};
+  DrawTexturePro(tex, src, dst, (Vector2){0, 0}, 0, tint);
 }
 
 Color Ui_Tint(bool highlighted) {
@@ -81,82 +92,144 @@ Color Ui_Tint(bool highlighted) {
 }
 
 static int Ui_HexNibble(char c) {
-  if (c >= '0' && c <= '9') return c - '0';
-  if (c >= 'a' && c <= 'f') return 10 + c - 'a';
-  if (c >= 'A' && c <= 'F') return 10 + c - 'A';
+  if (c >= '0' && c <= '9')
+    return c - '0';
+  if (c >= 'a' && c <= 'f')
+    return 10 + c - 'a';
+  if (c >= 'A' && c <= 'F')
+    return 10 + c - 'A';
   return -1;
 }
 
 static bool Ui_ParseColorMarkup(const char *p, Color *out, size_t *adv) {
-  if (p[0] != '^' || p[1] == '\0') return false;
-  if ((p[1] == 'r' || p[1] == 'R') && (p[2] == '\0' || p[2] == ' ' || !isxdigit((unsigned char)p[2]) || !isxdigit((unsigned char)p[3]) || !isxdigit((unsigned char)p[4]) || !isxdigit((unsigned char)p[5]) || !isxdigit((unsigned char)p[6]) || !isxdigit((unsigned char)p[7]))) {
-                                     
+  if (p[0] != '^' || p[1] == '\0')
+    return false;
+  if ((p[1] == 'r' || p[1] == 'R') &&
+      (p[2] == '\0' || p[2] == ' ' || !isxdigit((unsigned char)p[2]) ||
+       !isxdigit((unsigned char)p[3]) || !isxdigit((unsigned char)p[4]) ||
+       !isxdigit((unsigned char)p[5]) || !isxdigit((unsigned char)p[6]) ||
+       !isxdigit((unsigned char)p[7]))) {
   }
   if (p[1] == 'r' || p[1] == 'R') {
-                                                                                            
-    int n1=Ui_HexNibble(p[2]), n2=Ui_HexNibble(p[3]), n3=Ui_HexNibble(p[4]), n4=Ui_HexNibble(p[5]), n5=Ui_HexNibble(p[6]), n6=Ui_HexNibble(p[7]);
-    if (!(n1>=0&&n2>=0&&n3>=0&&n4>=0&&n5>=0&&n6>=0)) { *adv = 2; return true; }
+
+    int n1 = Ui_HexNibble(p[2]), n2 = Ui_HexNibble(p[3]),
+        n3 = Ui_HexNibble(p[4]), n4 = Ui_HexNibble(p[5]),
+        n5 = Ui_HexNibble(p[6]), n6 = Ui_HexNibble(p[7]);
+    if (!(n1 >= 0 && n2 >= 0 && n3 >= 0 && n4 >= 0 && n5 >= 0 && n6 >= 0)) {
+      *adv = 2;
+      return true;
+    }
   }
-  int r1=Ui_HexNibble(p[1]), r2=Ui_HexNibble(p[2]), g1=Ui_HexNibble(p[3]), g2=Ui_HexNibble(p[4]), b1=Ui_HexNibble(p[5]), b2=Ui_HexNibble(p[6]);
-  if (r1<0||r2<0||g1<0||g2<0||b1<0||b2<0) return false;
-  out->r = (unsigned char)(r1*16+r2);
-  out->g = (unsigned char)(g1*16+g2);
-  out->b = (unsigned char)(b1*16+b2);
+  int r1 = Ui_HexNibble(p[1]), r2 = Ui_HexNibble(p[2]), g1 = Ui_HexNibble(p[3]),
+      g2 = Ui_HexNibble(p[4]), b1 = Ui_HexNibble(p[5]), b2 = Ui_HexNibble(p[6]);
+  if (r1 < 0 || r2 < 0 || g1 < 0 || g2 < 0 || b1 < 0 || b2 < 0)
+    return false;
+  out->r = (unsigned char)(r1 * 16 + r2);
+  out->g = (unsigned char)(g1 * 16 + g2);
+  out->b = (unsigned char)(b1 * 16 + b2);
   out->a = 255;
   *adv = 7;
   return true;
 }
 
 float Ui_MeasureTextMarkup(const char *text, float fontSize) {
-  if (!text) return 0.0f;
+  if (!text)
+    return 0.0f;
   float w = 0.0f;
   char buf[512];
   int bi = 0;
-  for (const char *p = text; *p; ) {
+  for (const char *p = text; *p;) {
     if (*p == '^' && (p[1] == 'r' || p[1] == 'R')) {
-      int n1=Ui_HexNibble(p[2]), n2=Ui_HexNibble(p[3]), n3=Ui_HexNibble(p[4]), n4=Ui_HexNibble(p[5]), n5=Ui_HexNibble(p[6]), n6=Ui_HexNibble(p[7]);
-      bool isColor = (n1>=0&&n2>=0&&n3>=0&&n4>=0&&n5>=0&&n6>=0);
-      if (!isColor) { if (bi>0){ buf[bi]=0; w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; bi=0;} p+=2; continue; }
+      int n1 = Ui_HexNibble(p[2]), n2 = Ui_HexNibble(p[3]),
+          n3 = Ui_HexNibble(p[4]), n4 = Ui_HexNibble(p[5]),
+          n5 = Ui_HexNibble(p[6]), n6 = Ui_HexNibble(p[7]);
+      bool isColor =
+          (n1 >= 0 && n2 >= 0 && n3 >= 0 && n4 >= 0 && n5 >= 0 && n6 >= 0);
+      if (!isColor) {
+        if (bi > 0) {
+          buf[bi] = 0;
+          w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
+          bi = 0;
+        }
+        p += 2;
+        continue;
+      }
     }
     if (*p == '^') {
-      size_t adv=0; Color dummy;
-      if (Ui_ParseColorMarkup(p, &dummy, &adv)) { if (bi>0){ buf[bi]=0; w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; bi=0;} p+=adv; continue; }
+      size_t adv = 0;
+      Color dummy;
+      if (Ui_ParseColorMarkup(p, &dummy, &adv)) {
+        if (bi > 0) {
+          buf[bi] = 0;
+          w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
+          bi = 0;
+        }
+        p += adv;
+        continue;
+      }
     }
-    if (bi < (int)sizeof(buf)-1) buf[bi++] = *p;
+    if (bi < (int)sizeof(buf) - 1)
+      buf[bi++] = *p;
     p++;
   }
-  if (bi>0) { buf[bi]=0; w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; }
+  if (bi > 0) {
+    buf[bi] = 0;
+    w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
+  }
   return w;
 }
 
-void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize, Color base) {
-  if (!text) return;
+void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
+                       Color base) {
+  if (!text)
+    return;
   Color cur = base;
   char buf[512];
   int bi = 0;
   float x = pos.x;
-  for (const char *p = text; *p; ) {
+  for (const char *p = text; *p;) {
     if (*p == '^' && (p[1] == 'r' || p[1] == 'R')) {
-      int n1=Ui_HexNibble(p[2]), n2=Ui_HexNibble(p[3]), n3=Ui_HexNibble(p[4]), n4=Ui_HexNibble(p[5]), n5=Ui_HexNibble(p[6]), n6=Ui_HexNibble(p[7]);
-      bool isColor = (n1>=0&&n2>=0&&n3>=0&&n4>=0&&n5>=0&&n6>=0);
+      int n1 = Ui_HexNibble(p[2]), n2 = Ui_HexNibble(p[3]),
+          n3 = Ui_HexNibble(p[4]), n4 = Ui_HexNibble(p[5]),
+          n5 = Ui_HexNibble(p[6]), n6 = Ui_HexNibble(p[7]);
+      bool isColor =
+          (n1 >= 0 && n2 >= 0 && n3 >= 0 && n4 >= 0 && n5 >= 0 && n6 >= 0);
       if (!isColor) {
-        if (bi>0){ buf[bi]=0; DrawTextEx(Ui_Font(), buf, (Vector2){x,pos.y}, fontSize, 0, cur); x += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; bi=0; }
-        cur = base; p += 2; continue;
+        if (bi > 0) {
+          buf[bi] = 0;
+          DrawTextEx(Ui_Font(), buf, (Vector2){x, pos.y}, fontSize, 0, cur);
+          x += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
+          bi = 0;
+        }
+        cur = base;
+        p += 2;
+        continue;
       }
     }
     if (*p == '^') {
-      size_t adv=0; Color next = cur;
+      size_t adv = 0;
+      Color next = cur;
       if (Ui_ParseColorMarkup(p, &next, &adv)) {
-        if (bi>0){ buf[bi]=0; DrawTextEx(Ui_Font(), buf, (Vector2){x,pos.y}, fontSize, 0, cur); x += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x; bi=0; }
-        cur = next; p += adv; continue;
+        if (bi > 0) {
+          buf[bi] = 0;
+          DrawTextEx(Ui_Font(), buf, (Vector2){x, pos.y}, fontSize, 0, cur);
+          x += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
+          bi = 0;
+        }
+        cur = next;
+        p += adv;
+        continue;
       }
     }
-    if (bi < (int)sizeof(buf)-1) buf[bi++] = *p;
+    if (bi < (int)sizeof(buf) - 1)
+      buf[bi++] = *p;
     p++;
   }
-  if (bi>0) { buf[bi]=0; DrawTextEx(Ui_Font(), buf, (Vector2){x,pos.y}, fontSize, 0, cur); }
+  if (bi > 0) {
+    buf[bi] = 0;
+    DrawTextEx(Ui_Font(), buf, (Vector2){x, pos.y}, fontSize, 0, cur);
+  }
 }
-
 
 void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
                     int panelH, const char *title) {
@@ -172,10 +245,14 @@ void GuiScreen_Init(GuiScreen *screen, int panelX, int panelY, int panelW,
   }
 }
 
-void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y, int z) {
-  if (!screen) return;
+void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y,
+                         int z) {
+  if (!screen)
+    return;
   screen->boundWorld = world;
-  screen->boundX = x; screen->boundY = y; screen->boundZ = z;
+  screen->boundX = x;
+  screen->boundY = y;
+  screen->boundZ = z;
   screen->bound = world != NULL;
 }
 
@@ -243,9 +320,8 @@ void Gui_EndScrollArea(GuiScreen *screen) {
     return;
   screen->scrollBuilding = false;
   int visibleH = (int)screen->scrollRect.height;
-  screen->scrollMax = screen->scrollContentH > visibleH
-                          ? screen->scrollContentH - visibleH
-                          : 0;
+  screen->scrollMax =
+      screen->scrollContentH > visibleH ? screen->scrollContentH - visibleH : 0;
   if (screen->scrollY > screen->scrollMax)
     screen->scrollY = screen->scrollMax;
 }
@@ -299,13 +375,17 @@ static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
     *slot->stack = st;
 }
 
-int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect,
-                        int tank, uint32_t capacity) {
-  int idx = Gui_AddSlotEx(screen, rect, NULL, GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_NO_QUICK, tank, NULL);
+int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect, int tank,
+                        uint32_t capacity) {
+  int idx = Gui_AddSlotEx(screen, rect, NULL,
+                          GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_NO_QUICK,
+                          tank, NULL);
   if (idx >= 0 && screen->bound) {
     GuiSlot *sl = &screen->slots[idx];
     sl->world = screen->boundWorld;
-    sl->wx = screen->boundX; sl->wy = screen->boundY; sl->wz = screen->boundZ;
+    sl->wx = screen->boundX;
+    sl->wy = screen->boundY;
+    sl->wz = screen->boundZ;
     sl->fluidTank = tank;
     sl->fluidCapacity = capacity;
   } else if (idx >= 0) {
@@ -362,7 +442,8 @@ GuiLayout Gui_MakeLayout(int screenW, int screenH) {
   l.pad = 4;
   int mainW = 9 * (l.slotSize + l.pad) + l.pad;
   l.panelW = mainW + l.pad * 2;
-  l.panelH = 4 * (l.slotSize + l.pad) + 3 * (l.slotSize + l.pad) + l.pad * 2 + 100;
+  l.panelH =
+      4 * (l.slotSize + l.pad) + 3 * (l.slotSize + l.pad) + l.pad * 2 + 100;
   l.panelX = (screenW - l.panelW) / 2;
   l.panelY = (screenH - l.panelW) / 2;
   l.contentX = l.panelX + l.pad;
@@ -429,7 +510,8 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       slot->stack == NULL)
     return;
 
-  if (slot->flags & GUI_SLOT_FLAG_FLUID_TANK) return;
+  if (slot->flags & GUI_SLOT_FLAG_FLUID_TANK)
+    return;
   if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
     if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST)
       return;
@@ -437,17 +519,25 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       return;
     uint64_t maxs = MaxStack(slotStack->id);
     if (button == GUI_MOUSE_RIGHT) {
-      if (cursor->count == 0 || (cursor->id == slotStack->id && cursor->fluid.id == slotStack->fluid.id && cursor->fluid.amount == slotStack->fluid.amount)) {
+      if (cursor->count == 0 ||
+          (cursor->id == slotStack->id &&
+           cursor->fluid.id == slotStack->fluid.id &&
+           cursor->fluid.amount == slotStack->fluid.amount)) {
         if (cursor->id == 0)
-          *cursor = (ItemStack){slotStack->id, 0, {slotStack->fluid.id, slotStack->fluid.amount}};
+          *cursor = (ItemStack){
+              slotStack->id, 0, {slotStack->fluid.id, slotStack->fluid.amount}};
         if (cursor->count < maxs)
           cursor->count++;
       }
     } else {
-      if (cursor->id == slotStack->id && cursor->fluid.id == slotStack->fluid.id && cursor->fluid.amount == slotStack->fluid.amount && cursor->count < maxs)
+      if (cursor->id == slotStack->id &&
+          cursor->fluid.id == slotStack->fluid.id &&
+          cursor->fluid.amount == slotStack->fluid.amount &&
+          cursor->count < maxs)
         cursor->count += 1;
       else {
-        *cursor = (ItemStack){slotStack->id, 1, {slotStack->fluid.id, slotStack->fluid.amount}};
+        *cursor = (ItemStack){
+            slotStack->id, 1, {slotStack->fluid.id, slotStack->fluid.amount}};
       }
     }
     return;
@@ -461,7 +551,9 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       *cursor = slotStackVal;
       slotStackVal = (ItemStack){0, 0};
       changed = true;
-    } else if (cursor->id == slotStackVal.id && cursor->fluid.id == slotStackVal.fluid.id && cursor->fluid.amount == slotStackVal.fluid.amount &&
+    } else if (cursor->id == slotStackVal.id &&
+               cursor->fluid.id == slotStackVal.fluid.id &&
+               cursor->fluid.amount == slotStackVal.fluid.amount &&
                cursor->count + slotStackVal.count <=
                    MaxStack(slotStackVal.id)) {
       cursor->count += slotStackVal.count;
@@ -485,7 +577,10 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       if (st.count == 0)
         st = (ItemStack){0, 0, {0, 0}};
       changed = true;
-    } else if (cur.count > 0 && (st.count == 0 || (st.id == cur.id && st.fluid.id == cur.fluid.id && st.fluid.amount == cur.fluid.amount)) &&
+    } else if (cur.count > 0 &&
+               (st.count == 0 ||
+                (st.id == cur.id && st.fluid.id == cur.fluid.id &&
+                 st.fluid.amount == cur.fluid.amount)) &&
                (st.count > 0 || GuiSlotAccepts(slot, cur.id, 1))) {
       uint64_t maxs = MaxStack(cur.id);
       if (st.count == 0) {
@@ -510,7 +605,8 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
         cur = (ItemStack){0};
         changed = true;
       }
-    } else if (st.id == cur.id && st.fluid.id == cur.fluid.id && st.fluid.amount == cur.fluid.amount) {
+    } else if (st.id == cur.id && st.fluid.id == cur.fluid.id &&
+               st.fluid.amount == cur.fluid.amount) {
       uint64_t maxs = MaxStack(st.id);
       uint64_t space = maxs - st.count;
       uint64_t move = cur.count < space ? cur.count : space;
@@ -535,11 +631,15 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
 }
 
 void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
-  if (srcSlot == NULL || slots == NULL) return;
+  if (srcSlot == NULL || slots == NULL)
+    return;
   ItemStack src = Gui_GetSlotStack(srcSlot);
-  if (src.count == 0) return;
+  if (src.count == 0)
+    return;
   uint64_t maxs = MaxStack(src.id);
-  bool srcIsInv = !srcSlot->worldBound && (srcSlot->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 && (srcSlot->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
+  bool srcIsInv = !srcSlot->worldBound &&
+                  (srcSlot->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
+                  (srcSlot->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
   for (int pass = 0; pass < 2; pass++) {
     for (int rank = 0; rank < 2; rank++) {
       for (int i = 0; i < n; i++) {
@@ -548,9 +648,12 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
             (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
             (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
           continue;
-        bool dIsInv = !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
-        if (srcIsInv && dIsInv) continue;
-        if (!srcIsInv && !dIsInv) continue;
+        bool dIsInv =
+            !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
+        if (srcIsInv && dIsInv)
+          continue;
+        if (!srcIsInv && !dIsInv)
+          continue;
         bool tagged = d->acceptTag != NULL;
         if (!GuiSlotAccepts(d, src.id, src.count))
           continue;
@@ -558,7 +661,8 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
           continue;
         ItemStack dst = Gui_GetSlotStack(d);
         if (pass == 0) {
-          if (dst.count > 0 && dst.id == src.id && dst.fluid.id == src.fluid.id &&
+          if (dst.count > 0 && dst.id == src.id &&
+              dst.fluid.id == src.fluid.id &&
               dst.fluid.amount == src.fluid.amount && dst.count < maxs) {
             uint64_t move =
                 maxs - dst.count < src.count ? maxs - dst.count : src.count;
@@ -628,8 +732,10 @@ Model Drop_GetCubeModel(uint16_t bid) {
   int vi = 0, ti = 0;
   for (int f = 0; f < 6; f++) {
     int uvFace = f;
-    if (f == 0) uvFace = 3;
-    else if (f == 3) uvFace = 2;
+    if (f == 0)
+      uvFace = 3;
+    else if (f == 3)
+      uvFace = 2;
     FaceUV fuv2 = Block_GetFaceUV(bid, uvFace);
     float uvs[4][2] = {{fuv2.u0, fuv2.v1},
                        {fuv2.u1, fuv2.v1},
@@ -656,10 +762,8 @@ Model Drop_GetCubeModel(uint16_t bid) {
   }
   if (hasOverlay) {
     FaceUV ouv = Block_GetOverlayUV(bid);
-    float uvs[4][2] = {{ouv.u0, ouv.v1},
-                       {ouv.u1, ouv.v1},
-                       {ouv.u1, ouv.v0},
-                       {ouv.u0, ouv.v0}};
+    float uvs[4][2] = {
+        {ouv.u0, ouv.v1}, {ouv.u1, ouv.v1}, {ouv.u1, ouv.v0}, {ouv.u0, ouv.v0}};
     int base = vi;
     for (int c = 0; c < 4; c++) {
       Vector3 p = corners[faces[0][c]];
@@ -753,12 +857,13 @@ static Rectangle ItemUV_ToSrcRect(ItemUV uv) {
 }
 
 void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
-  if (st == NULL || st->id == ITEM_NONE) return;
+  if (st == NULL || st->id == ITEM_NONE)
+    return;
   Item *it = Item_Get(st->id);
-  float snapped = size >= (float)ITEM_ICON_SIZE
-                      ? floorf(size / (float)ITEM_ICON_SIZE) *
-                            (float)ITEM_ICON_SIZE
-                      : size;
+  float snapped =
+      size >= (float)ITEM_ICON_SIZE
+          ? floorf(size / (float)ITEM_ICON_SIZE) * (float)ITEM_ICON_SIZE
+          : size;
   float inset = (size - snapped) / 2.0f;
   Rectangle dst = {x + inset, y + inset, snapped, snapped};
   if (it->hasSlotIcon) {
@@ -767,8 +872,7 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
   } else if (it->blockId != 0 && Block_HasSlotTex(it->blockId)) {
     Texture2D atlas = Block_GetAtlasTexture();
     FaceUV uv = Block_GetSlotUV(it->blockId);
-    Rectangle src = {uv.u0 * (float)atlas.width,
-                     uv.v0 * (float)atlas.height,
+    Rectangle src = {uv.u0 * (float)atlas.width, uv.v0 * (float)atlas.height,
                      (uv.u1 - uv.u0) * (float)atlas.width,
                      (uv.v1 - uv.v0) * (float)atlas.height};
     DrawTexturePro(atlas, src, dst, (Vector2){0, 0}, 0, WHITE);
@@ -788,16 +892,19 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
   }
 }
 
-void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos, float rot) {
-  if (st == NULL || st->id == ITEM_NONE) return;
+void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
+                   float rot) {
+  if (st == NULL || st->id == ITEM_NONE)
+    return;
   Item *it = Item_Get(st->id);
   if (it->blockId != 0) {
     DrawModelEx(Drop_GetCubeModel(it->blockId), pos, (Vector3){1, 0, 0}, rot,
                 (Vector3){1, 1, 1}, WHITE);
   } else {
     Rectangle src = ItemUV_ToSrcRect(Item_GetIconUV(st->id));
-    DrawBillboardPro(camera, Item_GetAtlasTexture(), src, pos, (Vector3){0, 1, 0},
-                     (Vector2){0.5f, 0.5f}, (Vector2){0.5f, 0.5f}, 0, WHITE);
+    DrawBillboardPro(camera, Item_GetAtlasTexture(), src, pos,
+                     (Vector3){0, 1, 0}, (Vector2){0.5f, 0.5f},
+                     (Vector2){0.5f, 0.5f}, 0, WHITE);
   }
 }
 
@@ -808,8 +915,10 @@ bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity) {
   uint32_t cap = slot->fluidCapacity;
   if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
     if (slot->fluidEntry == FLUID_NONE) {
-      if (out) *out = fs;
-      if (capacity) *capacity = cap;
+      if (out)
+        *out = fs;
+      if (capacity)
+        *capacity = cap;
       return false;
     }
     fs.id = slot->fluidEntry;
@@ -826,8 +935,10 @@ bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity) {
   } else {
     return false;
   }
-  if (out) *out = fs;
-  if (capacity) *capacity = cap;
+  if (out)
+    *out = fs;
+  if (capacity)
+    *capacity = cap;
   return fs.id != FLUID_NONE && fs.amount > 0;
 }
 
@@ -850,8 +961,10 @@ static void DrawFluidTexture(Fluid *fl, Rectangle dst) {
 }
 
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
-  Rectangle panel = {(float)screen->panelX,(float)screen->panelY,(float)screen->panelW,(float)screen->panelH};
-  bool rightItemList = (screen->title[0] && strcmp(screen->title, "Items") == 0);
+  Rectangle panel = {(float)screen->panelX, (float)screen->panelY,
+                     (float)screen->panelW, (float)screen->panelH};
+  bool rightItemList =
+      (screen->title[0] && strcmp(screen->title, "Items") == 0);
   if (!rightItemList)
     Ui_DrawPanelTex(Ui_TexMainPanel(), panel, WHITE);
   Vector2 mouse = GetMousePosition();
@@ -876,10 +989,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                        (int)screen->scrollRect.height);
     }
     Texture2D slotTex = Ui_TexSlot();
-    Color tint = (s->flags & GUI_SLOT_FLAG_INFO)
-                     ? (hot ? (Color){150, 150, 160, 255}
-                            : (Color){55, 55, 70, 255})
-                     : Ui_Tint(hot);
+    Color tint =
+        (s->flags & GUI_SLOT_FLAG_INFO)
+            ? (hot ? (Color){150, 150, 160, 255} : (Color){55, 55, 70, 255})
+            : Ui_Tint(hot);
     if (slotTex.id != 0) {
       Ui_DrawPanelTex(slotTex, view, tint);
     } else {
@@ -974,30 +1087,40 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       hotSlot != NULL ? Gui_GetSlotStack(hotSlot) : (ItemStack){0};
 
   if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
-    FluidStack fs={0,0}; uint32_t cap=0;
+    FluidStack fs = {0, 0};
+    uint32_t cap = 0;
     GuiSlot_Fluid(hotSlot, &fs, &cap);
     const char *name = "Empty";
     char amtBuf[64];
     if (fs.id != FLUID_NONE && fs.amount > 0) {
       Fluid *fl = Fluid_Get(fs.id);
-      name = (fl && fl->displayName) ? fl->displayName : (fl&&fl->name)?fl->name:"Fluid";
+      name = (fl && fl->displayName) ? fl->displayName
+             : (fl && fl->name)      ? fl->name
+                                     : "Fluid";
     }
-    snprintf(amtBuf, sizeof(amtBuf), "%u / %u mB", (unsigned)fs.amount, (unsigned)cap);
+    snprintf(amtBuf, sizeof(amtBuf), "%u / %u mB", (unsigned)fs.amount,
+             (unsigned)cap);
     int nameW = (int)Ui_MeasureTextMarkup(name, Ui_Scale(20));
     int tagsW = (int)Ui_MeasureTextMarkup(amtBuf, Ui_Scale(20));
     int boxW = (nameW > tagsW ? nameW : tagsW) + 8;
     int boxH = 44;
     int tx = (int)mouse.x + 12;
     int ty = (int)mouse.y - 16;
-    Ui_DrawPanelTex(uiTooltipTex, (Rectangle){(float)tx,(float)ty,(float)boxW,(float)boxH}, WHITE);
-    Ui_DrawTextMarkup(name, (Vector2){(float)tx + 4, (float)ty + 2}, Ui_Scale(20), WHITE);
-    Ui_DrawTextMarkup(amtBuf, (Vector2){(float)tx + 4, (float)ty + 22}, Ui_Scale(20), LIGHTGRAY);
+    Ui_DrawPanelTex(uiTooltipTex,
+                    (Rectangle){(float)tx, (float)ty, (float)boxW, (float)boxH},
+                    WHITE);
+    Ui_DrawTextMarkup(name, (Vector2){(float)tx + 4, (float)ty + 2},
+                      Ui_Scale(20), WHITE);
+    Ui_DrawTextMarkup(amtBuf, (Vector2){(float)tx + 4, (float)ty + 22},
+                      Ui_Scale(20), LIGHTGRAY);
   } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
     const char *lines[4];
     int lineCount = 0;
-    char extra[96]; extra[0] = 0;
-    char tagLine[192]; tagLine[0] = 0;
+    char extra[96];
+    extra[0] = 0;
+    char tagLine[192];
+    tagLine[0] = 0;
     bool showTags = IsKeyDown(KEY_TAB);
     if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
       Fluid *fl = Fluid_Get(hotSlot->fluidEntry);
@@ -1014,10 +1137,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       if (it && it->fluidCapacity > 0) {
         if (hotStack.fluid.id && hotStack.fluid.amount > 0) {
           Fluid *fl = Fluid_Get(hotStack.fluid.id);
-          const char *fn = (fl && fl->displayName) ? fl->displayName : (fl&&fl->name)?fl->name:"Fluid";
-          snprintf(extra, sizeof(extra), "%s %u/%u mB", fn, (unsigned)hotStack.fluid.amount, (unsigned)it->fluidCapacity);
+          const char *fn = (fl && fl->displayName) ? fl->displayName
+                           : (fl && fl->name)      ? fl->name
+                                                   : "Fluid";
+          snprintf(extra, sizeof(extra), "%s %u/%u mB", fn,
+                   (unsigned)hotStack.fluid.amount,
+                   (unsigned)it->fluidCapacity);
         } else {
-          snprintf(extra, sizeof(extra), "Empty 0/%u mB", (unsigned)it->fluidCapacity);
+          snprintf(extra, sizeof(extra), "Empty 0/%u mB",
+                   (unsigned)it->fluidCapacity);
         }
         lines[lineCount++] = extra;
       }
@@ -1031,16 +1159,22 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int boxW = (int)Ui_MeasureTextMarkup(name, Ui_Scale(20));
     for (int i = 0; i < lineCount; i++) {
       int lw = (int)Ui_MeasureTextMarkup(lines[i], Ui_Scale(20));
-      if (lw > boxW) boxW = lw;
+      if (lw > boxW)
+        boxW = lw;
     }
     boxW += 8;
     int boxH = 22 + lineCount * 18 + 4;
     int bx = (int)mouse.x + 30;
     int by = (int)mouse.y - 10;
-    Ui_DrawPanelTex(uiTooltipTex, (Rectangle){(float)bx,(float)by,(float)boxW,(float)boxH}, WHITE);
-    Ui_DrawTextMarkup(name, (Vector2){(float)(bx + 4), (float)(by + 4)}, Ui_Scale(20), WHITE);
+    Ui_DrawPanelTex(uiTooltipTex,
+                    (Rectangle){(float)bx, (float)by, (float)boxW, (float)boxH},
+                    WHITE);
+    Ui_DrawTextMarkup(name, (Vector2){(float)(bx + 4), (float)(by + 4)},
+                      Ui_Scale(20), WHITE);
     for (int i = 0; i < lineCount; i++)
-      Ui_DrawTextMarkup(lines[i], (Vector2){(float)(bx + 4), (float)(by + 22 + i * 18)}, Ui_Scale(20), LIGHTGRAY);
+      Ui_DrawTextMarkup(lines[i],
+                        (Vector2){(float)(bx + 4), (float)(by + 22 + i * 18)},
+                        Ui_Scale(20), LIGHTGRAY);
   }
 
   if (screen->showSearch) {
@@ -1056,12 +1190,12 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                          screen->searchActive ? YELLOW : LIGHTGRAY);
     }
     const char *txt = screen->search[0] ? screen->search : "search...";
-    Vector2 tpos = {(float)(boxX + 4), (float)(boxY) - 1};
+    Vector2 tpos = {(float)(boxX + 4), (float)(boxY)-1};
     float tsize = Ui_Scale(52);
     if (screen->searchActive && screen->searchSelectAll && screen->search[0]) {
       float selW = MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x;
-      DrawRectangle((int)tpos.x, (int)tpos.y + 4, (int)selW, (int)(tsize * 0.8f),
-                    (Color){60, 120, 200, 180});
+      DrawRectangle((int)tpos.x, (int)tpos.y + 4, (int)selW,
+                    (int)(tsize * 0.8f), (Color){60, 120, 200, 180});
     }
     DrawTextEx(Ui_Font(), txt, tpos, tsize, 0,
                screen->search[0] ? WHITE : GRAY);
@@ -1073,7 +1207,6 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                     (int)tsize / 1.5, WHITE);
     }
   }
-
 
   if (cursor != NULL && cursor->count > 0) {
     Vector2 m = mouse;

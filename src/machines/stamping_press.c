@@ -8,8 +8,8 @@
 #define STAMPING_PRESS_RECIPE_ID "stamping_press"
 
 static MachineSlot stampingPressSlots[] = {
-      [0] = {.role = MACHINE_SLOT_INPUT},
-      [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void StampingPressInit(void) {
@@ -27,4 +27,5 @@ static void StampingPressInit(void) {
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, StampingPressInit);

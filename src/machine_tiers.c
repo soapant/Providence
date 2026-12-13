@@ -18,7 +18,6 @@ static void MachineTierLowerName(const char *in, char *out, size_t cap) {
   out[i] = '\0';
 }
 
-
 static void MachineTierTickEdit(MachineContext *ctx, void *ud) {
   (void)ud;
   const MachineDef *m = ctx->def;
@@ -48,8 +47,7 @@ static void MachineTierTickDef(struct World *w, int x, int y, int z, BlockId id,
   Machine_Edit(w, x, y, z, Machine_Get(index), MachineTierTickEdit, NULL);
 }
 
-BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b,
-                              const char *iconTex) {
+BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex) {
   if (m == NULL || b == NULL || m->id[0] == '\0')
     return BLOCK_AIR;
   if (b->name == NULL)
@@ -178,8 +176,8 @@ bool MachineTiers_Register(const MachineTierDef *def) {
     snprintf(logical.name, sizeof(logical.name), "%s", def->baseName);
     logical.voltageTier = minTier < VOLT_COUNT ? (uint8_t)minTier : 0;
     logical.providenceSlot = MACHINE_PROVIDENCE_SLOT_NEVER;
-    MachineTierScaleTankCapacities(
-        &logical, minTier < VOLT_COUNT ? minTier : VOLT_ULV);
+    MachineTierScaleTankCapacities(&logical,
+                                   minTier < VOLT_COUNT ? minTier : VOLT_ULV);
     Machine_Register(logical);
   }
   bool ok = false;

@@ -146,7 +146,8 @@ static float ValueNoise3(uint64_t seed, float x, float y, float z) {
   float a = Hash01(seed, ix, iy, iz), b = Hash01(seed, ix + 1, iy, iz);
   float c = Hash01(seed, ix, iy, iz + 1), d = Hash01(seed, ix + 1, iy, iz + 1);
   float e = Hash01(seed, ix, iy + 1, iz), f = Hash01(seed, ix + 1, iy + 1, iz);
-  float g = Hash01(seed, ix, iy + 1, iz + 1), h = Hash01(seed, ix + 1, iy + 1, iz + 1);
+  float g = Hash01(seed, ix, iy + 1, iz + 1),
+        h = Hash01(seed, ix + 1, iy + 1, iz + 1);
 
   float v00 = a + (b - a) * sx;
   float v01 = c + (d - c) * sx;
@@ -237,8 +238,6 @@ void QueueMesh(World *world, Chunk *chunk) {
   QueueJob(world->stream, JOB_MESH, chunk->chunkX, chunk->chunkZ);
 }
 
-
-
 static void EnqueueIfMissing(World *world, int cx, int cz) {
   if (ChunkMap_Find(world, cx, cz) != NULL)
     return;
@@ -263,8 +262,8 @@ static void EnqueueIfMissing(World *world, int cx, int cz) {
 
 static void PruneFarChunksLocked(World *world, int pcx, int pcz) {
   int rd = world->render_distance;
-  Chunk **farChunks = malloc(sizeof(Chunk *) *
-                       (size_t)(world->capacity > 0 ? world->capacity : 1));
+  Chunk **farChunks = malloc(
+      sizeof(Chunk *) * (size_t)(world->capacity > 0 ? world->capacity : 1));
   int farCount = 0;
   for (int i = 0; i < world->capacity; i++) {
     Chunk *c = world->table[i];
@@ -319,7 +318,6 @@ static void RescanAround(World *world, int pcx, int pcz) {
   PruneFarChunksLocked(world, pcx, pcz);
   WORLD_UNLOCK(world);
 }
-
 
 typedef struct {
   int *items;
@@ -386,7 +384,8 @@ static EditBucket *EditIndex_Find(struct EditIndex *ei, int cx, int cz) {
   }
 }
 
-static EditBucket *EditIndex_FindOrCreate(struct EditIndex *ei, int cx, int cz) {
+static EditBucket *EditIndex_FindOrCreate(struct EditIndex *ei, int cx,
+                                          int cz) {
   if (ei == NULL)
     return NULL;
   if (ei->capacity == 0 || (ei->count + 1) * 10 >= ei->capacity * 7) {
@@ -428,9 +427,9 @@ void RecordEdit(World *world, int x, int y, int z, BlockId id) {
   if (world->editIndex == NULL)
     world->editIndex = calloc(1, sizeof(*world->editIndex));
   EditBucket *bucket =
-      world->editIndex
-          ? EditIndex_FindOrCreate(world->editIndex, ChunkCoord(x), ChunkCoord(z))
-          : NULL;
+      world->editIndex ? EditIndex_FindOrCreate(world->editIndex, ChunkCoord(x),
+                                                ChunkCoord(z))
+                       : NULL;
   if (bucket != NULL) {
     for (int i = 0; i < bucket->count; i++) {
       Edit *e = &world->edits[bucket->items[i]];
@@ -456,7 +455,6 @@ void RecordEdit(World *world, int x, int y, int z, BlockId id) {
   if (bucket != NULL)
     EditBucket_Push(bucket, world->editCount - 1);
 }
-
 
 int BlockAtRel(const Chunk *nb[3][3], int rx, int iy, int rz) {
   if (iy < 0 || iy >= WORLD_HEIGHT)
@@ -502,8 +500,8 @@ static bool MeshStateCtrl(BlockState *st, int *outX, int *outY, int *outZ) {
 static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
                            int gy, int gz, BlockState *bst, int busFacing,
                            BlockId busId, int *outFacing) {
-  static const int dirs[6][3] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0},
-                                 {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+  static const int dirs[6][3] = {{1, 0, 0},  {-1, 0, 0}, {0, 1, 0},
+                                 {0, -1, 0}, {0, 0, 1},  {0, 0, -1}};
   *outFacing = busFacing;
   BlockType *selfBt = Block_GetType(busId);
   if (selfBt != NULL && selfBt->busKind == BUS_PROVIDENCE)
@@ -603,12 +601,11 @@ static int AO_XY(const Chunk *nb[3][3], int x, int iy, int z, int ox, int oy) {
   return 3 - (s1 + s2 + c);
 }
 
-
 void PushFaceTinted(Vector3 *vertices, Vector3 *normals, float *texcoords,
-                     unsigned char *colors, int *vertCount, Vector3 bl,
-                     Vector3 br, Vector3 tr, Vector3 tl, Vector3 norm,
-                     FaceUV fuv, int aoBL, int aoBR, int aoTR, int aoTL,
-                     float faceShade, int tintR, int tintG, int tintB) {
+                    unsigned char *colors, int *vertCount, Vector3 bl,
+                    Vector3 br, Vector3 tr, Vector3 tl, Vector3 norm,
+                    FaceUV fuv, int aoBL, int aoBR, int aoTR, int aoTL,
+                    float faceShade, int tintR, int tintG, int tintB) {
   float aoShade[4] = {0.45f, 0.65f, 0.82f, 1.0f};
 
   Vector3 cornerPos[4] = {bl, br, tr, tl};
@@ -646,10 +643,9 @@ void PushFaceTinted(Vector3 *vertices, Vector3 *normals, float *texcoords,
 }
 
 void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
-                     unsigned char *colors, int *vertCount, Vector3 bl,
-                     Vector3 br, Vector3 tr, Vector3 tl, Vector3 norm,
-                     FaceUV fuv, int aoBL, int aoBR, int aoTR, int aoTL,
-                     float faceShade, int tint) {
+              unsigned char *colors, int *vertCount, Vector3 bl, Vector3 br,
+              Vector3 tr, Vector3 tl, Vector3 norm, FaceUV fuv, int aoBL,
+              int aoBR, int aoTR, int aoTL, float faceShade, int tint) {
   PushFaceTinted(vertices, normals, texcoords, colors, vertCount, bl, br, tr,
                  tl, norm, fuv, aoBL, aoBR, aoTR, aoTL, faceShade, tint, tint,
                  tint);
@@ -708,8 +704,8 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         float fz = (float)gz;
 
         if (Block_IsConnectable(blockId)) {
-          Connectable_PushMesh(vertices, normals, texcoords, colors, &vertCount, nb, x,
-                    iy, z, blockId, fx, fy, fz, tint);
+          Connectable_PushMesh(vertices, normals, texcoords, colors, &vertCount,
+                               nb, x, iy, z, blockId, fx, fy, fz, tint);
           continue;
         }
 
@@ -735,7 +731,8 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         FaceUV uvBack = Block_GetFaceUV(blockId, tfBack);
         const float overlayEps = 0.002f;
         bool hasOverlay = Block_HasOverlayTex(blockId);
-        FaceUV overlayUV = hasOverlay ? Block_GetOverlayUV(blockId) : (FaceUV){0};
+        FaceUV overlayUV =
+            hasOverlay ? Block_GetOverlayUV(blockId) : (FaceUV){0};
         {
           BlockType *bt = Block_GetType(blockId);
           if (bt != NULL && bt->busKind != BUS_NONE) {
@@ -762,47 +759,43 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         }
 
         if (faceTop) {
-          PushFace(vertices, normals, texcoords, colors, &vertCount,
-                   (Vector3){fx, fy + 1.0f, fz + 1.0f},
-                   (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
-                   (Vector3){fx + 1.0f, fy + 1.0f, fz},
-                   (Vector3){fx, fy + 1.0f, fz}, (Vector3){0, 1, 0},
-                   uvTop, AO_XZ(nb, x, iy + 1, z, -1, +1),
-                   AO_XZ(nb, x, iy + 1, z, +1, +1),
-                   AO_XZ(nb, x, iy + 1, z, +1, -1),
-                   AO_XZ(nb, x, iy + 1, z, -1, -1), 1.0f, tint);
+          PushFace(
+              vertices, normals, texcoords, colors, &vertCount,
+              (Vector3){fx, fy + 1.0f, fz + 1.0f},
+              (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
+              (Vector3){fx + 1.0f, fy + 1.0f, fz}, (Vector3){fx, fy + 1.0f, fz},
+              (Vector3){0, 1, 0}, uvTop, AO_XZ(nb, x, iy + 1, z, -1, +1),
+              AO_XZ(nb, x, iy + 1, z, +1, +1), AO_XZ(nb, x, iy + 1, z, +1, -1),
+              AO_XZ(nb, x, iy + 1, z, -1, -1), 1.0f, tint);
         }
         if (faceBottom) {
-          PushFace(vertices, normals, texcoords, colors, &vertCount,
-                   (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy, fz},
-                   (Vector3){fx + 1.0f, fy, fz + 1.0f},
-                   (Vector3){fx, fy, fz + 1.0f}, (Vector3){0, -1, 0},
-                   uvBottom, AO_XZ(nb, x, iy - 1, z, -1, -1),
-                   AO_XZ(nb, x, iy - 1, z, +1, -1),
-                   AO_XZ(nb, x, iy - 1, z, +1, +1),
-                   AO_XZ(nb, x, iy - 1, z, -1, +1), 0.5f, tint);
+          PushFace(
+              vertices, normals, texcoords, colors, &vertCount,
+              (Vector3){fx, fy, fz}, (Vector3){fx + 1.0f, fy, fz},
+              (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx, fy, fz + 1.0f},
+              (Vector3){0, -1, 0}, uvBottom, AO_XZ(nb, x, iy - 1, z, -1, -1),
+              AO_XZ(nb, x, iy - 1, z, +1, -1), AO_XZ(nb, x, iy - 1, z, +1, +1),
+              AO_XZ(nb, x, iy - 1, z, -1, +1), 0.5f, tint);
         }
         if (faceLeft) {
           PushFace(
               vertices, normals, texcoords, colors, &vertCount,
               (Vector3){fx, fy, fz}, (Vector3){fx, fy, fz + 1.0f},
               (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){fx, fy + 1.0f, fz},
-              (Vector3){-1, 0, 0}, uvLeft,
-              AO_YZ(nb, x - 1, iy, z, -1, -1), AO_YZ(nb, x - 1, iy, z, -1, +1),
-              AO_YZ(nb, x - 1, iy, z, +1, +1), AO_YZ(nb, x - 1, iy, z, +1, -1),
-              0.72f, tint);
+              (Vector3){-1, 0, 0}, uvLeft, AO_YZ(nb, x - 1, iy, z, -1, -1),
+              AO_YZ(nb, x - 1, iy, z, -1, +1), AO_YZ(nb, x - 1, iy, z, +1, +1),
+              AO_YZ(nb, x - 1, iy, z, +1, -1), 0.72f, tint);
           if (tfLeft == 3 && hasOverlay) {
-            PushFace(
-                vertices, normals, texcoords, colors, &vertCount,
-                (Vector3){fx - overlayEps, fy, fz},
-                (Vector3){fx - overlayEps, fy, fz + 1.0f},
-                (Vector3){fx - overlayEps, fy + 1.0f, fz + 1.0f},
-                (Vector3){fx - overlayEps, fy + 1.0f, fz}, (Vector3){-1, 0, 0},
-                overlayUV,
-                AO_YZ(nb, x - 1, iy, z, -1, -1),
-                AO_YZ(nb, x - 1, iy, z, -1, +1),
-                AO_YZ(nb, x - 1, iy, z, +1, +1),
-                AO_YZ(nb, x - 1, iy, z, +1, -1), 0.72f, tint);
+            PushFace(vertices, normals, texcoords, colors, &vertCount,
+                     (Vector3){fx - overlayEps, fy, fz},
+                     (Vector3){fx - overlayEps, fy, fz + 1.0f},
+                     (Vector3){fx - overlayEps, fy + 1.0f, fz + 1.0f},
+                     (Vector3){fx - overlayEps, fy + 1.0f, fz},
+                     (Vector3){-1, 0, 0}, overlayUV,
+                     AO_YZ(nb, x - 1, iy, z, -1, -1),
+                     AO_YZ(nb, x - 1, iy, z, -1, +1),
+                     AO_YZ(nb, x - 1, iy, z, +1, +1),
+                     AO_YZ(nb, x - 1, iy, z, +1, -1), 0.72f, tint);
           }
         }
         if (faceRight) {
@@ -811,22 +804,20 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               (Vector3){fx + 1.0f, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz},
               (Vector3){fx + 1.0f, fy + 1.0f, fz},
               (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f}, (Vector3){1, 0, 0},
-              uvRight,
-              AO_YZ(nb, x + 1, iy, z, -1, +1), AO_YZ(nb, x + 1, iy, z, -1, -1),
-              AO_YZ(nb, x + 1, iy, z, +1, -1), AO_YZ(nb, x + 1, iy, z, +1, +1),
-              0.72f, tint);
+              uvRight, AO_YZ(nb, x + 1, iy, z, -1, +1),
+              AO_YZ(nb, x + 1, iy, z, -1, -1), AO_YZ(nb, x + 1, iy, z, +1, -1),
+              AO_YZ(nb, x + 1, iy, z, +1, +1), 0.72f, tint);
           if (tfRight == 3 && hasOverlay) {
-            PushFace(
-                vertices, normals, texcoords, colors, &vertCount,
-                (Vector3){fx + 1.0f + overlayEps, fy, fz + 1.0f},
-                (Vector3){fx + 1.0f + overlayEps, fy, fz},
-                (Vector3){fx + 1.0f + overlayEps, fy + 1.0f, fz},
-                (Vector3){fx + 1.0f + overlayEps, fy + 1.0f, fz + 1.0f},
-                (Vector3){1, 0, 0}, overlayUV,
-                AO_YZ(nb, x + 1, iy, z, -1, +1),
-                AO_YZ(nb, x + 1, iy, z, -1, -1),
-                AO_YZ(nb, x + 1, iy, z, +1, -1),
-                AO_YZ(nb, x + 1, iy, z, +1, +1), 0.72f, tint);
+            PushFace(vertices, normals, texcoords, colors, &vertCount,
+                     (Vector3){fx + 1.0f + overlayEps, fy, fz + 1.0f},
+                     (Vector3){fx + 1.0f + overlayEps, fy, fz},
+                     (Vector3){fx + 1.0f + overlayEps, fy + 1.0f, fz},
+                     (Vector3){fx + 1.0f + overlayEps, fy + 1.0f, fz + 1.0f},
+                     (Vector3){1, 0, 0}, overlayUV,
+                     AO_YZ(nb, x + 1, iy, z, -1, +1),
+                     AO_YZ(nb, x + 1, iy, z, -1, -1),
+                     AO_YZ(nb, x + 1, iy, z, +1, -1),
+                     AO_YZ(nb, x + 1, iy, z, +1, +1), 0.72f, tint);
           }
         }
         if (faceFront) {
@@ -834,23 +825,21 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               vertices, normals, texcoords, colors, &vertCount,
               (Vector3){fx, fy, fz + 1.0f}, (Vector3){fx + 1.0f, fy, fz + 1.0f},
               (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f},
-              (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){0, 0, 1},
-              uvFront,
+              (Vector3){fx, fy + 1.0f, fz + 1.0f}, (Vector3){0, 0, 1}, uvFront,
               AO_XY(nb, x, iy, z + 1, -1, -1), AO_XY(nb, x, iy, z + 1, +1, -1),
               AO_XY(nb, x, iy, z + 1, +1, +1), AO_XY(nb, x, iy, z + 1, -1, +1),
               0.88f, tint);
           if (tfFront == 3 && hasOverlay) {
-            PushFace(
-                vertices, normals, texcoords, colors, &vertCount,
-                (Vector3){fx, fy, fz + 1.0f + overlayEps},
-                (Vector3){fx + 1.0f, fy, fz + 1.0f + overlayEps},
-                (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f + overlayEps},
-                (Vector3){fx, fy + 1.0f, fz + 1.0f + overlayEps},
-                (Vector3){0, 0, 1}, overlayUV,
-                AO_XY(nb, x, iy, z + 1, -1, -1),
-                AO_XY(nb, x, iy, z + 1, +1, -1),
-                AO_XY(nb, x, iy, z + 1, +1, +1),
-                AO_XY(nb, x, iy, z + 1, -1, +1), 0.88f, tint);
+            PushFace(vertices, normals, texcoords, colors, &vertCount,
+                     (Vector3){fx, fy, fz + 1.0f + overlayEps},
+                     (Vector3){fx + 1.0f, fy, fz + 1.0f + overlayEps},
+                     (Vector3){fx + 1.0f, fy + 1.0f, fz + 1.0f + overlayEps},
+                     (Vector3){fx, fy + 1.0f, fz + 1.0f + overlayEps},
+                     (Vector3){0, 0, 1}, overlayUV,
+                     AO_XY(nb, x, iy, z + 1, -1, -1),
+                     AO_XY(nb, x, iy, z + 1, +1, -1),
+                     AO_XY(nb, x, iy, z + 1, +1, +1),
+                     AO_XY(nb, x, iy, z + 1, -1, +1), 0.88f, tint);
           }
         }
         if (faceBack) {
@@ -858,22 +847,20 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
               vertices, normals, texcoords, colors, &vertCount,
               (Vector3){fx + 1.0f, fy, fz}, (Vector3){fx, fy, fz},
               (Vector3){fx, fy + 1.0f, fz}, (Vector3){fx + 1.0f, fy + 1.0f, fz},
-              (Vector3){0, 0, -1}, uvBack,
-              AO_XY(nb, x, iy, z - 1, +1, -1), AO_XY(nb, x, iy, z - 1, -1, -1),
-              AO_XY(nb, x, iy, z - 1, -1, +1), AO_XY(nb, x, iy, z - 1, +1, +1),
-              0.88f, tint);
+              (Vector3){0, 0, -1}, uvBack, AO_XY(nb, x, iy, z - 1, +1, -1),
+              AO_XY(nb, x, iy, z - 1, -1, -1), AO_XY(nb, x, iy, z - 1, -1, +1),
+              AO_XY(nb, x, iy, z - 1, +1, +1), 0.88f, tint);
           if (tfBack == 3 && hasOverlay) {
-            PushFace(
-                vertices, normals, texcoords, colors, &vertCount,
-                (Vector3){fx + 1.0f, fy, fz - overlayEps},
-                (Vector3){fx, fy, fz - overlayEps},
-                (Vector3){fx, fy + 1.0f, fz - overlayEps},
-                (Vector3){fx + 1.0f, fy + 1.0f, fz - overlayEps},
-                (Vector3){0, 0, -1}, overlayUV,
-                AO_XY(nb, x, iy, z - 1, +1, -1),
-                AO_XY(nb, x, iy, z - 1, -1, -1),
-                AO_XY(nb, x, iy, z - 1, -1, +1),
-                AO_XY(nb, x, iy, z - 1, +1, +1), 0.88f, tint);
+            PushFace(vertices, normals, texcoords, colors, &vertCount,
+                     (Vector3){fx + 1.0f, fy, fz - overlayEps},
+                     (Vector3){fx, fy, fz - overlayEps},
+                     (Vector3){fx, fy + 1.0f, fz - overlayEps},
+                     (Vector3){fx + 1.0f, fy + 1.0f, fz - overlayEps},
+                     (Vector3){0, 0, -1}, overlayUV,
+                     AO_XY(nb, x, iy, z - 1, +1, -1),
+                     AO_XY(nb, x, iy, z - 1, -1, -1),
+                     AO_XY(nb, x, iy, z - 1, -1, +1),
+                     AO_XY(nb, x, iy, z - 1, +1, +1), 0.88f, tint);
           }
         }
       }
@@ -925,8 +912,9 @@ static void ApplyEditsToChunk(World *world, Chunk *chunk) {
     Edit *e = &world->edits[bucket->items[i]];
     if (e->y < WORLD_HEIGHT_BASE || e->y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
-    chunk->blocks[LocalCoord(e->x)][e->y - WORLD_HEIGHT_BASE]
-                 [LocalCoord(e->z)] = e->id;
+    chunk
+        ->blocks[LocalCoord(e->x)][e->y - WORLD_HEIGHT_BASE][LocalCoord(e->z)] =
+        e->id;
   }
 }
 
@@ -1219,15 +1207,13 @@ int World_GetBlock(World *world, int x, int y, int z) {
   return out;
 }
 
-
 typedef struct {
-  int nx, ny, nz; 
-  int sx, sy, sz; 
-  BlockId nid;    
-  BlockId srcid;  
+  int nx, ny, nz;
+  int sx, sy, sz;
+  BlockId nid;
+  BlockId srcid;
   BlockNeighborFn fn;
 } NeighborNotify;
-
 
 void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
   if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
@@ -1304,7 +1290,8 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
       int nly = ny - WORLD_HEIGHT_BASE;
       BlockId nid = nc->blocks[nlx][nly][nlz];
       BlockType *nbt = Block_GetType(nid);
-      if (nbt->tickOnNeighborChange && (nbt->tick != NULL || nbt->tickDef != NULL))
+      if (nbt->tickOnNeighborChange &&
+          (nbt->tick != NULL || nbt->tickDef != NULL))
         ScheduleTickLocked(world, nx, ny, nz, nid, 1);
       if (nbt->onNeighborChanged != NULL) {
         notes[noteCount++] = (NeighborNotify){
@@ -1337,7 +1324,6 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     nt->fn(world, nt->nx, nt->ny, nt->nz, nt->sx, nt->sy, nt->sz, nt->srcid,
            now);
   }
-
 }
 
 uint8_t World_GetTechTier(World *world) { return world ? world->techTier : 0; }
@@ -1599,13 +1585,15 @@ void World_Unload(World *world) {
     }
     free(c);
   }
-  for (int i=0;i<world->pendingBlockStateCount;i++) {
+  for (int i = 0; i < world->pendingBlockStateCount; i++) {
     free(world->pendingBlockStates[i].slots);
     free(world->pendingBlockStates[i].kv);
   }
   free(world->pendingBlockStates);
-  for (int i=0;i<world->pendingFluidCount;i++) free(world->pendingFluids[i].fluids);
-  for (int i=0;i<world->pendingEnergyCount;i++) free(world->pendingEnergy[i].energy);
+  for (int i = 0; i < world->pendingFluidCount; i++)
+    free(world->pendingFluids[i].fluids);
+  for (int i = 0; i < world->pendingEnergyCount; i++)
+    free(world->pendingEnergy[i].energy);
   World_DetachedStatesFreeLocked(world);
   free(world->table);
   free(world->drawList);
@@ -1651,4 +1639,3 @@ void World_Unload(World *world) {
 
   Block_UnloadRegistry();
 }
-

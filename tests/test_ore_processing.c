@@ -13,9 +13,6 @@
 
 static void Fail(const char *fmt, ...);
 
-                                                                     
-                                                                            
-                                                                        
 typedef struct {
   char machine[48];
   int offset;
@@ -30,7 +27,8 @@ static void LoadStageTiers(const char *path) {
     Fail("cannot open %s", path);
     return;
   }
-  const Json *rows = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "rows");
+  const Json *rows =
+      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "rows");
   int n = Json_Len(rows);
   for (int i = 0; i < n && stageRowCount < 32; i++) {
     const Json *el = Json_At(rows, i);
@@ -80,14 +78,18 @@ typedef struct {
 static OreMaterial ores[512];
 static int oreCount = 0;
 
-static const char *RouteExtraGet(const OreMaterial *m, const char *key, char *out, size_t outSz) {
+static const char *RouteExtraGet(const OreMaterial *m, const char *key,
+                                 char *out, size_t outSz) {
   out[0] = 0;
-  if (m == NULL || key == NULL) return out;
+  if (m == NULL || key == NULL)
+    return out;
   size_t klen = strlen(key);
   const char *p = m->routeExtra;
   while (*p) {
-    while (*p == ';' || *p == ' ') p++;
-    if (*p == 0) break;
+    while (*p == ';' || *p == ' ')
+      p++;
+    if (*p == 0)
+      break;
     const char *e = strchr(p, ';');
     size_t len = e ? (size_t)(e - p) : strlen(p);
     const char *eq = memchr(p, '=', len);
@@ -95,8 +97,10 @@ static const char *RouteExtraGet(const OreMaterial *m, const char *key, char *ou
       size_t nlen = (size_t)(eq - p);
       if (nlen == klen && strncmp(p, key, klen) == 0) {
         size_t vlen = len - nlen - 1;
-        if (vlen >= outSz) vlen = outSz - 1;
-        memcpy(out, eq + 1, vlen); out[vlen] = 0;
+        if (vlen >= outSz)
+          vlen = outSz - 1;
+        memcpy(out, eq + 1, vlen);
+        out[vlen] = 0;
         return out;
       }
     }
@@ -111,7 +115,8 @@ static void LoadOreMaterials(const char *path) {
     Fail("cannot open %s", path);
     return;
   }
-  const Json *rows = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "materials");
+  const Json *rows =
+      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "materials");
   int n = Json_Len(rows);
   for (int i = 0; i < n; i++) {
     const Json *el = Json_At(rows, i);
@@ -132,7 +137,8 @@ static void LoadOreMaterials(const char *path) {
     snprintf(m->smeltRoute, sizeof(m->smeltRoute), "%s",
              smelt != NULL ? smelt : "smelt_cast");
     const char *extra = Json_Str(Json_Get(el, "routeExtra"));
-    snprintf(m->routeExtra, sizeof(m->routeExtra), "%s", extra != NULL ? extra : "");
+    snprintf(m->routeExtra, sizeof(m->routeExtra), "%s",
+             extra != NULL ? extra : "");
     const VoltageTierDef *td = VoltageTier_Find(tier);
     m->tier = td != NULL ? (uint8_t)td->tier : 0;
   }
@@ -181,85 +187,129 @@ static bool RecipeHasInputFluid(const Recipe *r, const char *name) {
   return false;
 }
 
-static void Subst(char *out, size_t outSz, const char *tmpl, const OreMaterial *m,
-                  const char *concentrated, const char *impure, const char *pure,
-                  const char *crystal, const char *molten) {
+static void Subst(char *out, size_t outSz, const char *tmpl,
+                  const OreMaterial *m, const char *concentrated,
+                  const char *impure, const char *pure, const char *crystal,
+                  const char *molten) {
   out[0] = 0;
-  if (!tmpl) return;
-  char gem[96]; snprintf(gem, sizeof(gem), "%s Gem", m->display);
-  char tet[96]; snprintf(tet, sizeof(tet), "%s_tetrachloride", m->name);
-  struct { const char *k; const char *v; } map[] = {
-    {"{color}", m->name}, {"{display}", m->display},
-    {"{concentrated}", concentrated}, {"{impure}", impure}, {"{pure}", pure},
-    {"{crystal}", crystal}, {"{molten}", molten}, {"{gem}", gem},
-    {"{tetrachloride}", tet},
+  if (!tmpl)
+    return;
+  char gem[96];
+  snprintf(gem, sizeof(gem), "%s Gem", m->display);
+  char tet[96];
+  snprintf(tet, sizeof(tet), "%s_tetrachloride", m->name);
+
+  struct {
+    const char *k;
+    const char *v;
+  } map[] = {
+      {"{color}", m->name},
+      {"{display}", m->display},
+      {"{concentrated}", concentrated},
+      {"{impure}", impure},
+      {"{pure}", pure},
+      {"{crystal}", crystal},
+      {"{molten}", molten},
+      {"{gem}", gem},
+      {"{tetrachloride}", tet},
   };
+
   const char *p = tmpl;
   while (*p && outSz > 1) {
     bool matched = false;
     if (*p == '{') {
-      for (size_t i=0;i<sizeof(map)/sizeof(map[0]);i++) {
+      for (size_t i = 0; i < sizeof(map) / sizeof(map[0]); i++) {
         size_t klen = strlen(map[i].k);
         if (strncmp(p, map[i].k, klen) == 0) {
           size_t vlen = strlen(map[i].v);
-          if (vlen >= outSz) vlen = outSz - 1;
-          memcpy(out, map[i].v, vlen); out += vlen; outSz -= vlen; *out = 0;
-          p += klen; matched = true; break;
+          if (vlen >= outSz)
+            vlen = outSz - 1;
+          memcpy(out, map[i].v, vlen);
+          out += vlen;
+          outSz -= vlen;
+          *out = 0;
+          p += klen;
+          matched = true;
+          break;
         }
       }
       if (!matched) {
-                                            
+
         const char *e = strchr(p, '}');
-        if (!e) e = p + strlen(p) - 1;
+        if (!e)
+          e = p + strlen(p) - 1;
         size_t len = (size_t)(e - p + 1);
-        if (len >= outSz) len = outSz - 1;
-        memcpy(out, p, len); out += len; outSz -= len; *out = 0;
-        p = e + 1; matched = true;
+        if (len >= outSz)
+          len = outSz - 1;
+        memcpy(out, p, len);
+        out += len;
+        outSz -= len;
+        *out = 0;
+        p = e + 1;
+        matched = true;
       }
     }
-    if (!matched) { *out++ = *p++; outSz--; *out = 0; }
+    if (!matched) {
+      *out++ = *p++;
+      outSz--;
+      *out = 0;
+    }
   }
 }
 
 static bool StepWhenMatches(const Json *step, const OreMaterial *m) {
   const char *when = Json_Str(Json_Get(step, "when"));
-  if (!when || when[0] == 0) return true;
+  if (!when || when[0] == 0)
+    return true;
   const char *eq = strchr(when, '=');
-  if (!eq) return true;
+  if (!eq)
+    return true;
   char key[64], want[64], got[64];
-  size_t klen = (size_t)(eq - when); if (klen >= sizeof(key)) klen = sizeof(key)-1;
-  memcpy(key, when, klen); key[klen] = 0;
+  size_t klen = (size_t)(eq - when);
+  if (klen >= sizeof(key))
+    klen = sizeof(key) - 1;
+  memcpy(key, when, klen);
+  key[klen] = 0;
   snprintf(want, sizeof(want), "%s", eq + 1);
   RouteExtraGet(m, key, got, sizeof(got));
   return strcmp(got, want) == 0;
 }
 
-static bool RecipeMatchesStep(const Recipe *r, const Json *step, const OreMaterial *m,
-                              const char *concentrated, const char *impure,
-                              const char *pure, const char *crystal, const char *molten) {
+static bool RecipeMatchesStep(const Recipe *r, const Json *step,
+                              const OreMaterial *m, const char *concentrated,
+                              const char *impure, const char *pure,
+                              const char *crystal, const char *molten) {
   const char *machine = Json_Str(Json_Get(step, "machine"));
-  if (!machine || strcmp(r->machine, machine) != 0) return false;
+  if (!machine || strcmp(r->machine, machine) != 0)
+    return false;
   const char *sides[] = {"inputs", "outputs"};
   for (int s = 0; s < 2; s++) {
     const Json *list = Json_Get(step, sides[s]);
     int n = list ? Json_Len(list) : 0;
     for (int i = 0; i < n; i++) {
       const Json *ing = Json_At(list, i);
-      if (!ing) continue;
+      if (!ing)
+        continue;
       char name[128];
       const char *item = Json_Str(Json_Get(ing, "item"));
       const char *fluid = Json_Str(Json_Get(ing, "fluid"));
       if (item) {
-        Subst(name, sizeof(name), item, m, concentrated, impure, pure, crystal, molten);
+        Subst(name, sizeof(name), item, m, concentrated, impure, pure, crystal,
+              molten);
         if (name[0] && strchr(name, '{') == NULL) {
-          bool found = (s == 0) ? RecipeHasInputItem(r, name) : RecipeHasOutputItem(r, name);
-          if (!found) return false;
+          bool found = (s == 0) ? RecipeHasInputItem(r, name)
+                                : RecipeHasOutputItem(r, name);
+          if (!found)
+            return false;
         }
       } else if (fluid) {
-        Subst(name, sizeof(name), fluid, m, concentrated, impure, pure, crystal, molten);
+        Subst(name, sizeof(name), fluid, m, concentrated, impure, pure, crystal,
+              molten);
         if (name[0] && strchr(name, '{') == NULL) {
-          bool found = (s == 0) ? RecipeHasInputFluid(r, name) : RecipeHasOutputFluid(r, name);
-          if (!found) return false;
+          bool found = (s == 0) ? RecipeHasInputFluid(r, name)
+                                : RecipeHasOutputFluid(r, name);
+          if (!found)
+            return false;
         }
       }
     }
@@ -269,24 +319,33 @@ static bool RecipeMatchesStep(const Recipe *r, const Json *step, const OreMateri
 
 static void CheckRouteSteps(const OreMaterial *mat, const Json *routes,
                             const char *concentrated, const char *impure,
-                            const char *pure, const char *crystal, const char *molten) {
-  if (!routes || mat->process[0] == 0) return;
+                            const char *pure, const char *crystal,
+                            const char *molten) {
+  if (!routes || mat->process[0] == 0)
+    return;
   const Json *route = Json_Get(routes, mat->process);
-  if (!route) return;
+  if (!route)
+    return;
   const Json *steps = Json_Get(route, "steps");
   int n = steps ? Json_Len(steps) : 0;
   for (int i = 0; i < n; i++) {
     const Json *step = Json_At(steps, i);
-    if (!step || !StepWhenMatches(step, mat)) continue;
+    if (!step || !StepWhenMatches(step, mat))
+      continue;
     bool ok = false;
     for (int j = 0; j < Recipes_Count() && !ok; j++) {
       const Recipe *r = Recipes_Get(j);
-      if (r && RecipeMatchesStep(r, step, mat, concentrated, impure, pure, crystal, molten)) ok = true;
+      if (r && RecipeMatchesStep(r, step, mat, concentrated, impure, pure,
+                                 crystal, molten))
+        ok = true;
     }
     if (!ok) {
       Fail("%s: missing route step %s/%s", mat->display,
-           Json_Str(Json_Get(step, "machine")) ? Json_Str(Json_Get(step, "machine")) : "?",
-           Json_Str(Json_Get(step, "id")) ? Json_Str(Json_Get(step, "id")) : "?");
+           Json_Str(Json_Get(step, "machine"))
+               ? Json_Str(Json_Get(step, "machine"))
+               : "?",
+           Json_Str(Json_Get(step, "id")) ? Json_Str(Json_Get(step, "id"))
+                                          : "?");
     }
   }
 }
@@ -370,9 +429,9 @@ static bool EndsWith(const char *s, const char *suffix) {
 }
 
 static bool IsMainlineForm(const char *n) {
-  static const char *prefixes[] = {"Crushed ", "Purified Crushed ",
+  static const char *prefixes[] = {"Crushed ",         "Purified Crushed ",
                                    "Refined Crushed ", "Concentrated ",
-                                   "Impure ", "Pure "};
+                                   "Impure ",          "Pure "};
   for (size_t i = 0; i < sizeof(prefixes) / sizeof(prefixes[0]); i++)
     if (strncmp(n, prefixes[i], strlen(prefixes[i])) == 0)
       return true;
@@ -412,7 +471,8 @@ static void CheckDeadEnds(void) {
       } else if (ing->kind == INGREDIENT_FLUID && ing->fluid > 0 &&
                  ing->fluid < Fluid_Count() && !fluidConsumed[ing->fluid]) {
         Fluid *fl = Fluid_Get(ing->fluid);
-        if (fl != NULL && fl->name != NULL && strstr(fl->name, "pregnant") != NULL)
+        if (fl != NULL && fl->name != NULL &&
+            strstr(fl->name, "pregnant") != NULL)
           Fail("%s output by %s is not used by any recipe", fl->name,
                r->machine);
       }
@@ -436,27 +496,31 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
 
   const Recipe *r;
   r = FindRecipe("ore_mill", raw, crushed);
-  if (r == NULL) Fail("%s: no milling of %s", mat->display, raw);
+  if (r == NULL)
+    Fail("%s: no milling of %s", mat->display, raw);
   CheckRecipeStage(mat, r, "crush 1");
 
   r = FindRecipe("ore_mill", crushed, purified);
-  if (r == NULL) Fail("%s: no milling of %s", mat->display, crushed);
+  if (r == NULL)
+    Fail("%s: no milling of %s", mat->display, crushed);
   CheckRecipeStage(mat, r, "crush 2");
 
   r = FindRecipe("ore_mill", purified, refined);
-  if (r == NULL) Fail("%s: no milling of %s", mat->display, purified);
+  if (r == NULL)
+    Fail("%s: no milling of %s", mat->display, purified);
   CheckRecipeStage(mat, r, "crush 3");
 
   r = FindRecipe("ore_washer", refined, NULL);
-  if (r == NULL) Fail("%s: no washing of %s", mat->display, refined);
+  if (r == NULL)
+    Fail("%s: no washing of %s", mat->display, refined);
   CheckRecipeStage(mat, r, "concentration");
 
-  static const char *postWashMachines[] = {"roaster", "reduction_furnace",
-                                           "chemical_reactor", "coke_oven",
-                                           "smelter", "ore_washer"};
+  static const char *postWashMachines[] = {
+      "roaster",   "reduction_furnace", "chemical_reactor",
+      "coke_oven", "smelter",           "ore_washer"};
   bool afterWash = false;
-  for (size_t pm = 0; pm < sizeof(postWashMachines) / sizeof(postWashMachines[0]);
-       pm++)
+  for (size_t pm = 0;
+       pm < sizeof(postWashMachines) / sizeof(postWashMachines[0]); pm++)
     if (FindRecipe(postWashMachines[pm], concentrated, NULL) != NULL)
       afterWash = true;
   if (r != NULL) {
@@ -468,12 +532,14 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
         continue;
       for (int j = 0; j < Recipes_Count() && !afterWash; j++) {
         const Recipe *u = Recipes_Get(j);
-        if (u == NULL) continue;
+        if (u == NULL)
+          continue;
         bool consumer = (strcmp(u->machine, "precipitation_tank") == 0 ||
                          strcmp(u->machine, "crystallizer") == 0 ||
                          strcmp(u->machine, "chemical_reactor") == 0 ||
                          strcmp(u->machine, "filter_press") == 0);
-        if (!consumer) continue;
+        if (!consumer)
+          continue;
         for (int q = 0; q < u->inputCount; q++)
           if (IngIsFluidName(&u->inputs[q], fl->name))
             afterWash = true;
@@ -489,16 +555,21 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
   if (strcmp(mat->smeltRoute, "direct_cast_fluid") == 0) {
     char castFluid[64];
     RouteExtraGet(mat, "cast_fluid", castFluid, sizeof(castFluid));
-    if (castFluid[0] == 0) snprintf(castFluid, sizeof(castFluid), "%s", mat->name);
+    if (castFluid[0] == 0)
+      snprintf(castFluid, sizeof(castFluid), "%s", mat->name);
     bool hasFluid = false;
     for (int i = 0; i < Recipes_Count() && !hasFluid; i++) {
       const Recipe *rr = Recipes_Get(i);
-      if (rr && RecipeHasOutputFluid(rr, castFluid)) hasFluid = true;
+      if (rr && RecipeHasOutputFluid(rr, castFluid))
+        hasFluid = true;
     }
-    if (!hasFluid) Fail("%s: no production of %s", mat->display, castFluid);
-    char ingot[96]; snprintf(ingot, sizeof(ingot), "%s Ingot", mat->display);
+    if (!hasFluid)
+      Fail("%s: no production of %s", mat->display, castFluid);
+    char ingot[96];
+    snprintf(ingot, sizeof(ingot), "%s Ingot", mat->display);
     r = FindRecipeByOutput("casting_machine", ingot);
-    if (r == NULL) Fail("%s: no casting of %s", mat->display, ingot);
+    if (r == NULL)
+      Fail("%s: no casting of %s", mat->display, ingot);
     return;
   }
 
@@ -506,15 +577,19 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
     bool hasHall = false;
     for (int i = 0; i < Recipes_Count() && !hasHall; i++) {
       const Recipe *rr = Recipes_Get(i);
-      if (rr && strcmp(rr->machine, "electrolyzer") == 0 && RecipeHasInputItem(rr, pure) && RecipeHasOutputFluid(rr, molten))
+      if (rr && strcmp(rr->machine, "electrolyzer") == 0 &&
+          RecipeHasInputItem(rr, pure) && RecipeHasOutputFluid(rr, molten))
         hasHall = true;
     }
-    if (!hasHall) Fail("%s: no Hall-Heroult electrolysis", mat->display);
+    if (!hasHall)
+      Fail("%s: no Hall-Heroult electrolysis", mat->display);
     const char *casts[] = {"Ingot", "Plate", "Rod"};
     for (int c = 0; c < 3; c++) {
-      char out[96]; snprintf(out, sizeof(out), "%s %s", mat->display, casts[c]);
+      char out[96];
+      snprintf(out, sizeof(out), "%s %s", mat->display, casts[c]);
       r = FindRecipeByOutput("casting_machine", out);
-      if (r == NULL) Fail("%s: no casting of %s", mat->display, out);
+      if (r == NULL)
+        Fail("%s: no casting of %s", mat->display, out);
     }
     return;
   }
@@ -523,62 +598,71 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
     bool hasMolten = false;
     for (int i = 0; i < Recipes_Count() && !hasMolten; i++) {
       const Recipe *rr = Recipes_Get(i);
-      if (rr && RecipeHasOutputFluid(rr, molten)) hasMolten = true;
+      if (rr && RecipeHasOutputFluid(rr, molten))
+        hasMolten = true;
     }
-    if (!hasMolten) Fail("%s: no molten production for %s", mat->display, molten);
+    if (!hasMolten)
+      Fail("%s: no molten production for %s", mat->display, molten);
     const char *casts[] = {"Ingot", "Plate", "Rod"};
     for (int c = 0; c < 3; c++) {
-      char out[96]; snprintf(out, sizeof(out), "%s %s", mat->display, casts[c]);
+      char out[96];
+      snprintf(out, sizeof(out), "%s %s", mat->display, casts[c]);
       r = FindRecipeByOutput("casting_machine", out);
-      if (r == NULL) Fail("%s: no casting of %s", mat->display, out);
+      if (r == NULL)
+        Fail("%s: no casting of %s", mat->display, out);
     }
     return;
   }
 
-    char crystal[96]; snprintf(crystal, sizeof(crystal), "%s Crystal", mat->display);
+  char crystal[96];
+  snprintf(crystal, sizeof(crystal), "%s Crystal", mat->display);
   CheckRouteSteps(mat, routes, concentrated, impure, pure, crystal, molten);
 
   bool hasImpure = Item_FromName(impure) != ITEM_NONE;
   bool pureProduced = false;
   for (int i = 0; i < Recipes_Count() && !pureProduced; i++) {
     const Recipe *rr = Recipes_Get(i);
-    if (rr && RecipeHasOutputItem(rr, pure)) pureProduced = true;
+    if (rr && RecipeHasOutputItem(rr, pure))
+      pureProduced = true;
   }
   bool impureProduced = false;
   for (int i = 0; i < Recipes_Count() && !impureProduced; i++) {
     const Recipe *rr = Recipes_Get(i);
-    if (rr && RecipeHasOutputItem(rr, impure)) impureProduced = true;
+    if (rr && RecipeHasOutputItem(rr, impure))
+      impureProduced = true;
   }
   if (!pureProduced) {
     for (int i = 0; i < Recipes_Count() && !pureProduced; i++) {
       const Recipe *rr = Recipes_Get(i);
-      if (rr && RecipeHasOutputFluid(rr, molten)) pureProduced = true;
+      if (rr && RecipeHasOutputFluid(rr, molten))
+        pureProduced = true;
     }
   }
 
   if (hasImpure && impureProduced) {
     r = FindRecipe("purifier", impure, pure);
     if (r == NULL) {
-                                                                           
+
       bool converted = false;
       for (int i = 0; i < Recipes_Count() && !converted; i++) {
         const Recipe *rr = Recipes_Get(i);
         if (rr && RecipeHasInputItem(rr, impure))
-          converted = true;                                         
+          converted = true;
       }
       if (!converted)
         Fail("%s: no purifying of %s", mat->display, impure);
     }
-    if (r) CheckRecipeStage(mat, r, "purification");
+    if (r)
+      CheckRecipeStage(mat, r, "purification");
   } else if (!pureProduced) {
-                                                                               
   }
 
   if (gem) {
     char gemName[96];
     snprintf(gemName, sizeof(gemName), "%s Gem", mat->display);
     r = FindRecipeByOutput("wiremill", gemName);
-    if (r == NULL) Fail("%s: no gem cutting of %s", mat->display, pure);
+    if (r == NULL)
+      Fail("%s: no gem cutting of %s", mat->display, pure);
     return;
   }
 
@@ -587,10 +671,13 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
     snprintf(ingot, sizeof(ingot), "%s Ingot", mat->display);
     char feed[96];
     RouteExtraGet(mat, "feed", feed, sizeof(feed));
-    if (feed[0] == 0) snprintf(feed, sizeof(feed), "%s", pure);
+    if (feed[0] == 0)
+      snprintf(feed, sizeof(feed), "%s", pure);
     r = FindRecipe("furnace", feed, ingot);
-    if (r == NULL && strcmp(feed, pure) != 0) r = FindRecipe("furnace", pure, ingot);
-    if (r == NULL) Fail("%s: no consolidating of %s", mat->display, feed);
+    if (r == NULL && strcmp(feed, pure) != 0)
+      r = FindRecipe("furnace", pure, ingot);
+    if (r == NULL)
+      Fail("%s: no consolidating of %s", mat->display, feed);
     return;
   }
 
@@ -598,10 +685,12 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
     bool hasMolten = false;
     for (int i = 0; i < Recipes_Count() && !hasMolten; i++) {
       const Recipe *rr = Recipes_Get(i);
-      if (rr && strcmp(rr->machine, "smelter") == 0 && RecipeHasOutputFluid(rr, molten))
+      if (rr && strcmp(rr->machine, "smelter") == 0 &&
+          RecipeHasOutputFluid(rr, molten))
         hasMolten = true;
     }
-    if (!hasMolten) Fail("%s: no blast smelting to %s", mat->display, molten);
+    if (!hasMolten)
+      Fail("%s: no blast smelting to %s", mat->display, molten);
   } else {
     r = FindRecipe("smelter", pure, NULL);
     if (r == NULL)
@@ -616,7 +705,8 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
     char out[96];
     snprintf(out, sizeof(out), "%s %s", mat->display, casts[c]);
     r = FindRecipeByOutput("casting_machine", out);
-    if (r == NULL) Fail("%s: no casting of %s", mat->display, out);
+    if (r == NULL)
+      Fail("%s: no casting of %s", mat->display, out);
     CheckRecipeStage(mat, r, casts[c]);
   }
 }
@@ -644,12 +734,12 @@ static void CheckJsonNames(const char *path) {
           continue;
         const char *item = Json_Str(Json_Get(ing, "item"));
         if (item != NULL && Item_FromName(item) == ITEM_NONE)
-          Fail("%s recipe %d %s[%d]: unknown item '%s'", path, i, sides[s],
-               k, item);
+          Fail("%s recipe %d %s[%d]: unknown item '%s'", path, i, sides[s], k,
+               item);
         const char *fluid = Json_Str(Json_Get(ing, "fluid"));
         if (fluid != NULL && Fluid_FromName(fluid) == FLUID_NONE)
-          Fail("%s recipe %d %s[%d]: unknown fluid '%s'", path, i, sides[s],
-               k, fluid);
+          Fail("%s recipe %d %s[%d]: unknown fluid '%s'", path, i, sides[s], k,
+               fluid);
       }
     }
   }
@@ -661,7 +751,6 @@ int main(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   GameState game = {0};
   Game_Init(&game);
-
 
   LoadOreMaterials("core/material_data.json");
   LoadStageTiers("core/stage_tiers.json");
@@ -676,7 +765,8 @@ int main(void) {
     CheckJsonNames(files[i]);
 
   Json *routes = Json_ParseFile("core/ore_routes.json");
-  if (routes == NULL) Fail("cannot parse core/ore_routes.json");
+  if (routes == NULL)
+    Fail("cannot parse core/ore_routes.json");
 
   CheckWellFormed();
   for (int i = 0; i < oreCount; i++)

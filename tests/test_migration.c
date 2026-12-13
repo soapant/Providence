@@ -104,8 +104,8 @@ int main(void) {
 
   World wProbe;
   World_Init(&wProbe, 1);
-  assert(World_Load(&wProbe, NULL, NULL, NULL, "/tmp/pv12.save", NULL, 0,
-                    NULL, 0, NULL, NULL));
+  assert(World_Load(&wProbe, NULL, NULL, NULL, "/tmp/pv12.save", NULL, 0, NULL,
+                    0, NULL, NULL));
   World_Unload(&wProbe);
 
   World w3;
@@ -114,14 +114,14 @@ int main(void) {
   Vector3 pos3;
   float yaw3, pitch3;
   int hs3 = 0;
-  assert(World_Load(&w3, &pos3, &yaw3, &pitch3, "/tmp/pv11.save", NULL, 0,
-                    NULL, 0, NULL, &hs3));
+  assert(World_Load(&w3, &pos3, &yaw3, &pitch3, "/tmp/pv11.save", NULL, 0, NULL,
+                    0, NULL, &hs3));
   assert(w3.seed == 777);
   assert(pos3.x == 1 && pos3.y == 2 && pos3.z == 3);
   assert(yaw3 == 0.25f && pitch3 == 0.5f);
   BlockId stoneId = Block_FromName("Stone");
-  for (int i = 0;
-       i < 600 && World_GetBlock(&w3, 5, -30, 7) != (int)stoneId; i++) {
+  for (int i = 0; i < 600 && World_GetBlock(&w3, 5, -30, 7) != (int)stoneId;
+       i++) {
     World_Update(&w3, (Vector3){0, 0, 0});
     WaitTime(0.002);
   }

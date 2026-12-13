@@ -8,11 +8,11 @@
 #define HYDRAULIC_PRESS_RECIPE_ID "hydraulic_press"
 
 static MachineSlot hydraulicPressSlots[] = {
-      [0] = {.role = MACHINE_SLOT_INPUT},
-      [1] = {.role = MACHINE_SLOT_INPUT},
-      [2] = {.role = MACHINE_SLOT_INPUT},
-      [3] = {.role = MACHINE_SLOT_INPUT},
-      [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_INPUT},
+    [3] = {.role = MACHINE_SLOT_INPUT},
+    [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void HydraulicPressInit(void) {
@@ -30,4 +30,5 @@ static void HydraulicPressInit(void) {
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, HydraulicPressInit);

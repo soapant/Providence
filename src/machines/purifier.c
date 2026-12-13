@@ -12,8 +12,8 @@
 #define PURIFY_RECIPE_ID "purifier"
 
 static MachineSlot slots[2] = {
-      [PURIFY_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [PURIFY_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [PURIFY_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [PURIFY_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void PurifierInit(void) {
@@ -27,12 +27,14 @@ static void PurifierInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 2,
-      .fluidTanks = {
-          [0] = {.input = true},
-          [1] = {.output = true},
-      },
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+              [1] = {.output = true},
+          },
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, PurifierInit);

@@ -57,8 +57,8 @@ bool Providence_LoadData(const char *jsonPath) {
     fprintf(stderr, "WARN: could not load providence data: %s\n", jsonPath);
     return false;
   }
-  const Json *rows = Json_Type(root) == JSON_ARRAY ? root
-                                                  : Json_Get(root, "tiers");
+  const Json *rows =
+      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "tiers");
   int count = Json_Len(rows);
   for (int i = 0; i < count; i++) {
     const Json *el = Json_At(rows, i);
@@ -137,6 +137,7 @@ const ProvidenceTier *Providence_Get(int tier) {
 static void ProvidenceDataModule(void) {
   Providence_LoadData("core/providence_data.json");
 }
+
 REGISTER_MODULE(MODULE_PRIO_PROVIDENCE_DATA, ProvidenceDataModule);
 
 int Providence_GradeFromName(const char *name) {

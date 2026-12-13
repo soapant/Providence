@@ -10,8 +10,8 @@
 #define BENDER_RECIPE_ID "bender"
 
 static MachineSlot benderSlots[] = {
-      [BENDER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [BENDER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [BENDER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
+    [BENDER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void BenderInit(void) {
@@ -29,4 +29,5 @@ static void BenderInit(void) {
   };
   Machine_RegisterSimple(&def);
 }
+
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, BenderInit);

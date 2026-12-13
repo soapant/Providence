@@ -78,8 +78,8 @@ REGISTER_MACHINE(fake_mb, "Fake Multiblock Controller",
                  (.id = "fake_multiblock", .name = "Fake Multiblock Controller",
                   .inputSlots = 1, .outputSlots = 1, .slotCount = 2,
                   .slots = MACHINE_SLOTS([0] = {.role = MACHINE_SLOT_INPUT},
-                            [1] = {.role = MACHINE_SLOT_OUTPUT,
-                                   .takeOnly = true}),
+                                         [1] = {.role = MACHINE_SLOT_OUTPUT,
+                                                .takeOnly = true}),
                   .tickFn = FakeMbTick),
                  (.name = "Fake Multiblock Controller",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
@@ -116,8 +116,8 @@ REGISTER_MACHINE(fake_bus_mb, "Fake Bus Controller",
                  (.id = "fake_bus_mb", .name = "Fake Bus Controller",
                   .inputSlots = 1, .outputSlots = 1, .slotCount = 2,
                   .slots = MACHINE_SLOTS([0] = {.role = MACHINE_SLOT_INPUT},
-                            [1] = {.role = MACHINE_SLOT_OUTPUT,
-                                   .takeOnly = true}),
+                                         [1] = {.role = MACHINE_SLOT_OUTPUT,
+                                                .takeOnly = true}),
                   .tickFn = FakeBusTick, .multiblock = &fakeBusSet),
                  (.name = "Fake Bus Controller",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
@@ -210,9 +210,12 @@ int main(void) {
 
   BlockId casingAlts[2] = {stone, dirt};
   MultiblockCell cellsA[7] = {
-      MB_CELL(0, 0, 0, furnace),       MB_CELL(-1, 0, 0, stone),
-      MB_CELL(1, 0, 0, stone),         MB_CELL(0, 1, 0, stone),
-      MB_CELL_ANY(0, 0, -1),           MB_CELL_ANYOF(1, 1, 0, casingAlts),
+      MB_CELL(0, 0, 0, furnace),
+      MB_CELL(-1, 0, 0, stone),
+      MB_CELL(1, 0, 0, stone),
+      MB_CELL(0, 1, 0, stone),
+      MB_CELL_ANY(0, 0, -1),
+      MB_CELL_ANYOF(1, 1, 0, casingAlts),
       MB_CELL_OPTIONAL(0, 0, 1, stone),
   };
   Multiblock patternA = MB_PATTERN(cellsA);
@@ -235,8 +238,8 @@ int main(void) {
   ItemCapability partCap = {0};
   assert(World_GetItemCapability(&w, 9, -20, 10, &partCap));
   assert(partCap.x == 10 && partCap.y == -20 && partCap.z == 10);
-  assert(ItemCap_Set(&partCap, 1,
-                      (ItemStack){Item_FromName("Stick"), 5, {0, 0}}));
+  assert(
+      ItemCap_Set(&partCap, 1, (ItemStack){Item_FromName("Stick"), 5, {0, 0}}));
   ItemStack slot = {0};
   assert(World_BlockStateGetSlot(&w, 10, -20, 10, 1, &slot));
   assert(slot.count == 5 && slot.id == Item_FromName("Stick"));
@@ -275,8 +278,10 @@ int main(void) {
   World_SetBlock(&w, -9, -20, -10, stone);
   World_SetBlock(&w, -10, -20, -9, stone);
   MultiblockCell cellsC[4] = {
-      MB_CELL(0, 0, 0, furnace), MB_CELL(2, 0, 0, stone),
-      MB_CELL(1, 0, 0, stone),   MB_CELL(0, 0, 1, stone),
+      MB_CELL(0, 0, 0, furnace),
+      MB_CELL(2, 0, 0, stone),
+      MB_CELL(1, 0, 0, stone),
+      MB_CELL(0, 0, 1, stone),
   };
   Multiblock patternC = MB_PATTERN(cellsC);
   assert(Multiblock_Check(&w, -10, -20, -10, &patternC) == MB_INCOMPLETE);
@@ -391,8 +396,8 @@ int main(void) {
     World_Tick(&w);
     ItemStack in = {0}, out = {0};
     if (World_BlockStateGetSlot(&w, -20, -20, 10, 0, &in) &&
-        World_BlockStateGetSlot(&w, -20, -20, 10, 1, &out) &&
-        out.count == 1 && in.count == 0)
+        World_BlockStateGetSlot(&w, -20, -20, 10, 1, &out) && out.count == 1 &&
+        in.count == 0)
       fakeProcessed = true;
   }
   assert(fakeProcessed);
@@ -443,10 +448,10 @@ int main(void) {
     reformed = Multiblock_IsFormed(&w, -20, -20, 10);
   }
   assert(reformed);
-  assert(World_BlockStateSetSlot(&w, -20, -20, 10, 1,
-                                 (ItemStack){0, 0, {0, 0}}));
-  assert(World_BlockStateSetSlot(&w, -20, -20, 10, 0,
-                                 (ItemStack){0, 0, {0, 0}}));
+  assert(
+      World_BlockStateSetSlot(&w, -20, -20, 10, 1, (ItemStack){0, 0, {0, 0}}));
+  assert(
+      World_BlockStateSetSlot(&w, -20, -20, 10, 0, (ItemStack){0, 0, {0, 0}}));
   bool detached = false;
   for (int i = 0; i < 600 && !detached; i++) {
     World_Update(&w, (Vector3){200, 0, 200});
@@ -473,8 +478,8 @@ int main(void) {
                            dstate->slots[0].count == 0;
   WORLD_UNLOCK(&w);
   assert(processedDetached);
-  for (int i = 0;
-       i < 600 && World_GetBlockState(&w, -20, -20, 10) == NULL; i++) {
+  for (int i = 0; i < 600 && World_GetBlockState(&w, -20, -20, 10) == NULL;
+       i++) {
     World_Update(&w, (Vector3){0, 0, 0});
     WaitTime(0.002);
   }
@@ -490,8 +495,8 @@ int main(void) {
       for (int dz = -2; dz <= 2; dz++)
         World_SetBlock(&w, -20 + dx, -20 + dy, 20 + dz, BLOCK_AIR);
   World_SetBlock(&w, -20, -20, 20, fakeBusCtrl);
-  for (int i = 0;
-       i < 600 && World_GetBlockState(&w, -20, -20, 20) == NULL; i++) {
+  for (int i = 0; i < 600 && World_GetBlockState(&w, -20, -20, 20) == NULL;
+       i++) {
     World_Update(&w, (Vector3){0, 0, 0});
     WaitTime(0.002);
   }
@@ -517,7 +522,8 @@ int main(void) {
   assert(tmpCap.slotCount == 1 && tmpCap.x == -19 && tmpCap.y == -20 &&
          tmpCap.z == 20);
   assert(!Block_Interact(&w, -20, -20, 20, game));
-  assert(ItemCap_Set(&tmpCap, 0, (ItemStack){Item_FromName("Stick"), 3, {0, 0}}));
+  assert(
+      ItemCap_Set(&tmpCap, 0, (ItemStack){Item_FromName("Stick"), 3, {0, 0}}));
   bool busProcessed = false;
   for (int i = 0; i < 120 && !busProcessed; i++) {
     World_Tick(&w);
@@ -547,8 +553,8 @@ int main(void) {
   Multiblock limitPattern = {limitCells, 3, false, false, 1};
   MultiblockSet limitSet = {&limitPattern, 1};
   World_SetBlock(&w, 30, -20, 20, furnace);
-  for (int i = 0;
-       i < 600 && World_GetBlockState(&w, 30, -20, 20) == NULL; i++) {
+  for (int i = 0; i < 600 && World_GetBlockState(&w, 30, -20, 20) == NULL;
+       i++) {
     World_Update(&w, (Vector3){0, 0, 0});
     WaitTime(0.002);
   }
@@ -557,13 +563,13 @@ int main(void) {
   World_SetBlock(&w, 29, -20, 20, itemOutBus);
   assert(Multiblock_Check(&w, 30, -20, 20, &limitPattern) == MB_INCOMPLETE);
   char limitReason[128];
-  assert(Multiblock_ExplainIncomplete(&w, 30, -20, 20, &limitSet,
-                                      limitReason, sizeof(limitReason)));
+  assert(Multiblock_ExplainIncomplete(&w, 30, -20, 20, &limitSet, limitReason,
+                                      sizeof(limitReason)));
   assert(strstr(limitReason, "Too many buses") != NULL);
   World_SetBlock(&w, 29, -20, 20, stone);
   assert(Multiblock_Check(&w, 30, -20, 20, &limitPattern) == MB_INCOMPLETE);
-  assert(Multiblock_ExplainIncomplete(&w, 30, -20, 20, &limitSet,
-                                      limitReason, sizeof(limitReason)));
+  assert(Multiblock_ExplainIncomplete(&w, 30, -20, 20, &limitSet, limitReason,
+                                      sizeof(limitReason)));
   assert(strstr(limitReason, "Item Output Bus") != NULL);
 
   BlockState tierTest = {0};
@@ -571,11 +577,13 @@ int main(void) {
   tierCtx.def = Machine_Find("fake_bus_mb");
   tierCtx.state = &tierTest;
   assert(tierCtx.def != NULL);
-  assert(Machine_EffectiveTier(&tierCtx) == (VoltageTier)tierCtx.def->voltageTier);
+  assert(Machine_EffectiveTier(&tierCtx) ==
+         (VoltageTier)tierCtx.def->voltageTier);
   assert(BlockState_SetInt(&tierTest, BLOCK_MB_TIER_KEY, VOLT_EV));
   assert(Machine_EffectiveTier(&tierCtx) == VOLT_EV);
   assert(BlockState_SetInt(&tierTest, BLOCK_MB_TIER_KEY, VOLT_COUNT + 3));
-  assert(Machine_EffectiveTier(&tierCtx) == (VoltageTier)tierCtx.def->voltageTier);
+  assert(Machine_EffectiveTier(&tierCtx) ==
+         (VoltageTier)tierCtx.def->voltageTier);
 
   for (int dx = -2; dx <= 2; dx++)
     for (int dy = -2; dy <= 2; dy++)
@@ -589,7 +597,8 @@ int main(void) {
   BlockId lvHatchBlock = Block_FromName("LV Energy Input Hatch");
   assert(ivHatchBlock != BLOCK_AIR && lvHatchBlock != BLOCK_AIR);
   World_SetBlock(&w, 34, -20, 20, fakeBusCtrl);
-  for (int i = 0; i < 600 && World_GetBlockState(&w, 34, -20, 20) == NULL; i++) {
+  for (int i = 0; i < 600 && World_GetBlockState(&w, 34, -20, 20) == NULL;
+       i++) {
     World_Update(&w, (Vector3){0, 0, 0});
     WaitTime(0.002);
   }

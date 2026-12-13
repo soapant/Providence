@@ -66,7 +66,8 @@ int main(int argc, char **argv) {
       dumpPath = "build/game_dump.json";
       if (i + 1 < argc && argv[i + 1][0] != '-')
         dumpPath = argv[++i];
-    } else if (strncmp(argv[i], "-W", 2) == 0 || strncmp(argv[i], "-w", 2) == 0 ||
+    } else if (strncmp(argv[i], "-W", 2) == 0 ||
+               strncmp(argv[i], "-w", 2) == 0 ||
                (argv[i][0] == '-' && argv[i][1] != '-' &&
                 strchr(argv[i] + 1, '-') != NULL) ||
                strcmp(argv[i], "-error") == 0 ||

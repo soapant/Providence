@@ -28,32 +28,33 @@ typedef struct Multiblock {
   int maxBuses;
 } Multiblock;
 
-#define MB_CELL(dx_, dy_, dz_, id_) \
-  {(dx_), (dy_), (dz_), (id_), NULL, 0, false}
-#define MB_CELL_OPTIONAL(dx_, dy_, dz_, id_) \
+#define MB_CELL(dx_, dy_, dz_, id_) {(dx_), (dy_), (dz_), (id_), NULL, 0, false}
+#define MB_CELL_OPTIONAL(dx_, dy_, dz_, id_)                                   \
   {(dx_), (dy_), (dz_), (id_), NULL, 0, true}
-#define MB_CELL_ANY(dx_, dy_, dz_) \
+#define MB_CELL_ANY(dx_, dy_, dz_)                                             \
   {(dx_), (dy_), (dz_), MB_ANY_BLOCK, NULL, 0, false}
-#define MB_CELL_ANYOF(dx_, dy_, dz_, arr_)                                  \
-  {(dx_), (dy_), (dz_), BLOCK_AIR, (arr_),                                  \
-   (int)(sizeof(arr_) / sizeof((arr_)[0])), false}
-#define MB_CELL_ANYOF_OPTIONAL(dx_, dy_, dz_, arr_)                         \
-  {(dx_), (dy_), (dz_), BLOCK_AIR, (arr_),                                  \
-   (int)(sizeof(arr_) / sizeof((arr_)[0])), true}
+#define MB_CELL_ANYOF(dx_, dy_, dz_, arr_)                                     \
+  {(dx_),     (dy_),  (dz_),                                                   \
+   BLOCK_AIR, (arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])),                 \
+   false}
+#define MB_CELL_ANYOF_OPTIONAL(dx_, dy_, dz_, arr_)                            \
+  {(dx_),     (dy_),  (dz_),                                                   \
+   BLOCK_AIR, (arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])),                 \
+   true}
 #define MB_CELL_NAME(dx_, dy_, dz_, name_)                                     \
   {(dx_), (dy_), (dz_), BLOCK_AIR, NULL, 0, false, (name_), BLOCK_AIR, false}
 #define MB_CELL_NAME_OPTIONAL(dx_, dy_, dz_, name_)                            \
   {(dx_), (dy_), (dz_), BLOCK_AIR, NULL, 0, true, (name_), BLOCK_AIR, false}
 #define MB_CELL_BUS(dx_, dy_, dz_, kind_)                                      \
-  {(dx_), (dy_), (dz_), BLOCK_AIR, NULL, 0, false, NULL, BLOCK_AIR, false,    \
-   (kind_)}
+  {(dx_), (dy_), (dz_),     BLOCK_AIR, NULL,   0,                              \
+   false, NULL,  BLOCK_AIR, false,     (kind_)}
 #define MB_PATTERN_AO(arr_)                                                    \
   {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false, true}
 #define MB_PATTERN_AO_MAX(arr_, max_)                                          \
   {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false, true, (max_)}
-#define MB_PATTERN(arr_) \
+#define MB_PATTERN(arr_)                                                       \
   {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), false}
-#define MB_PATTERN_NF(arr_) \
+#define MB_PATTERN_NF(arr_)                                                    \
   {(arr_), (int)(sizeof(arr_) / sizeof((arr_)[0])), true}
 
 typedef enum MultiblockStatus {
@@ -70,10 +71,12 @@ bool Multiblock_Invalidate(struct World *world, int x, int y, int z,
                            const Multiblock *pattern);
 bool Multiblock_TickValidate(struct World *world, int x, int y, int z,
                              const Multiblock *pattern);
+
 typedef struct MultiblockSet {
   const Multiblock *patterns;
   int patternCount;
 } MultiblockSet;
+
 bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
                                 const MultiblockSet *set,
                                 struct BlockState *state);

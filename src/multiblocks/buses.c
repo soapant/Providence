@@ -27,12 +27,12 @@ enum {
 };
 
 static const char *const kBusVariantLabel[BUS_VARIANT_COUNT] = {
-    "Input Bus", "Output Bus", "Input Hatch", "Output Hatch",
-    "Energy Input Hatch", "Energy Output Hatch"};
+    "Input Bus",    "Output Bus",         "Input Hatch",
+    "Output Hatch", "Energy Input Hatch", "Energy Output Hatch"};
 
 static const char *const kBusVariantSuffix[BUS_VARIANT_COUNT] = {
-    "input_bus", "output_bus", "input_hatch", "output_hatch",
-    "energy_input_hatch", "energy_output_hatch"};
+    "input_bus",    "output_bus",         "input_hatch",
+    "output_hatch", "energy_input_hatch", "energy_output_hatch"};
 
 static const char *const kBusVariantOverlay[BUS_VARIANT_COUNT] = {
     "assets/block/buses/bus_item_input.png",
@@ -43,7 +43,7 @@ static const char *const kBusVariantOverlay[BUS_VARIANT_COUNT] = {
     "assets/block/buses/bus_energy_output.png"};
 
 static const BusKind kBusVariantKind[BUS_VARIANT_COUNT] = {
-    BUS_ITEM_INPUT, BUS_ITEM_OUTPUT, BUS_FLUID_INPUT,
+    BUS_ITEM_INPUT,   BUS_ITEM_OUTPUT,  BUS_FLUID_INPUT,
     BUS_FLUID_OUTPUT, BUS_ENERGY_INPUT, BUS_ENERGY_OUTPUT};
 
 static void BusBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
@@ -103,8 +103,7 @@ static int BusItemSlots(VoltageTier tier) {
   if (t >= 31)
     return BUS_MAX_ITEM_SLOTS;
   uint64_t slots = 1ull << t;
-  return slots > (uint64_t)BUS_MAX_ITEM_SLOTS ? BUS_MAX_ITEM_SLOTS
-                                              : (int)slots;
+  return slots > (uint64_t)BUS_MAX_ITEM_SLOTS ? BUS_MAX_ITEM_SLOTS : (int)slots;
 }
 
 static uint32_t BusFluidCapacity(VoltageTier tier) {
@@ -149,8 +148,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   snprintf(m.name, sizeof(m.name), "%s", name);
   m.voltageTier = (uint8_t)tier;
 
-  if (variant == BUS_VARIANT_ITEM_INPUT ||
-      variant == BUS_VARIANT_ITEM_OUTPUT) {
+  if (variant == BUS_VARIANT_ITEM_INPUT || variant == BUS_VARIANT_ITEM_OUTPUT) {
     int slots = BusItemSlots(tier);
     ownedSlots = calloc((size_t)slots, sizeof(MachineSlot));
     if (ownedSlots == NULL)

@@ -112,4 +112,5 @@ static void ItemHistoryModule(void) {
   World_RegisterSaveSection(SAVE_SECTION_ITEM_HISTORY, SaveWriteItemHistory,
                             SaveReadItemHistory, NULL);
 }
+
 REGISTER_MODULE(MODULE_PRIO_ITEM_HISTORY, ItemHistoryModule);

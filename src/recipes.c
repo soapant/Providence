@@ -18,7 +18,12 @@ static int recipeCount;
 
 static MachineDef *machines;
 static int machineCount;
-static struct { char *key; int value; } *machineIdMap;
+
+static struct {
+  char *key;
+  int value;
+} *machineIdMap;
+
 static bool machineIdMapReady;
 
 typedef struct {
@@ -128,8 +133,7 @@ static RecipeKeyList *RecipeBucket_KeyList(RecipeBucket *b, int key,
 static void RecipeBucket_IndexRecipe(RecipeBucket *b, const Recipe *r,
                                      int index) {
   if (r->shaped) {
-    RecipeIntListPush(&b->wildcard, &b->wildcardCount, &b->wildcardCap,
-                      index);
+    RecipeIntListPush(&b->wildcard, &b->wildcardCount, &b->wildcardCap, index);
     return;
   }
   int idsLen = r->inputCount > 0 ? r->inputCount : 1;
@@ -148,8 +152,7 @@ static void RecipeBucket_IndexRecipe(RecipeBucket *b, const Recipe *r,
       ids[nIds++] = (int)ing->item;
   }
   if (nIds == 0) {
-    RecipeIntListPush(&b->wildcard, &b->wildcardCount, &b->wildcardCap,
-                      index);
+    RecipeIntListPush(&b->wildcard, &b->wildcardCount, &b->wildcardCap, index);
     return;
   }
   for (int k = 0; k < nIds; k++) {
@@ -158,7 +161,6 @@ static void RecipeBucket_IndexRecipe(RecipeBucket *b, const Recipe *r,
       RecipeIntListPush(&list->items, &list->count, &list->cap, index);
   }
 }
-
 
 void Recipes_Register(Recipe recipe) {
   int index = recipeCount;
@@ -341,9 +343,11 @@ static bool RecipeEnergyFromJson(const Json *j, Recipe *r, const char *path,
   r->euPerTick = 0;
   r->voltageFloor = 0;
   const Json *e = Json_Get(j, "energy");
-  if (e == NULL || Json_IsNull(e)) return true;
+  if (e == NULL || Json_IsNull(e))
+    return true;
   if (Json_Type(e) != JSON_OBJECT) {
-    TraceLog(LOG_WARNING, "[recipes] %s[%d].energy must be object", path, recipeIndex);
+    TraceLog(LOG_WARNING, "[recipes] %s[%d].energy must be object", path,
+             recipeIndex);
     return false;
   }
   const char *type = Json_Str(Json_Get(e, "type"));
@@ -352,13 +356,15 @@ static bool RecipeEnergyFromJson(const Json *j, Recipe *r, const char *path,
   } else if (strcasecmp(type, "none") == 0) {
     r->energyType = RECIPE_ENERGY_NONE;
   } else {
-    TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.type unknown '%s'", path, recipeIndex, type);
+    TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.type unknown '%s'", path,
+             recipeIndex, type);
     return false;
   }
   double eu = Json_Num(Json_Get(e, "euPerTick"), 0);
   if (r->energyType == RECIPE_ENERGY_EU) {
     if (eu <= 0 || eu > 4294967295.0) {
-      TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.euPerTick invalid", path, recipeIndex);
+      TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.euPerTick invalid", path,
+               recipeIndex);
       return false;
     }
     r->euPerTick = (uint32_t)eu;
@@ -370,19 +376,22 @@ static bool RecipeEnergyFromJson(const Json *j, Recipe *r, const char *path,
     if (Json_Type(mt) == JSON_STRING) {
       const VoltageTierDef *def = VoltageTier_Find(Json_Str(mt));
       if (!def) {
-        TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier unknown '%s'", path, recipeIndex, Json_Str(mt));
+        TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier unknown '%s'",
+                 path, recipeIndex, Json_Str(mt));
         return false;
       }
       r->voltageFloor = (uint8_t)def->tier;
     } else if (Json_Type(mt) == JSON_NUM) {
       int t = (int)Json_Num(mt, -1);
       if (t < 0 || t >= VOLT_COUNT) {
-        TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier invalid", path, recipeIndex);
+        TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier invalid", path,
+                 recipeIndex);
         return false;
       }
       r->voltageFloor = (uint8_t)t;
     } else {
-      TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier invalid", path, recipeIndex);
+      TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.minTier invalid", path,
+               recipeIndex);
       return false;
     }
   } else {
@@ -501,8 +510,10 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
           }
           continue;
         }
-        if (chance < 0) chance = 0;
-        if (chance > 100) chance = 100;
+        if (chance < 0)
+          chance = 0;
+        if (chance > 100)
+          chance = 100;
         r.outputs[kept] = ing;
         r.outputChance[kept] = (uint8_t)chance;
         kept++;
@@ -777,8 +788,7 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
     if (vid == ITEM_NONE) {
       TraceLog(LOG_WARNING,
                "[recipes] %s:%d: %s unknown voltage form '%s' for tier '%s'",
-               file, line, field, io->voltageForm,
-               VoltageTier_Name(def->tier));
+               file, line, field, io->voltageForm, VoltageTier_Name(def->tier));
       return false;
     }
     out->kind = INGREDIENT_ITEM;
@@ -791,8 +801,7 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
     if (vid == ITEM_NONE) {
       TraceLog(LOG_WARNING,
                "[recipes] %s:%d: %s unknown voltage part '%s' for tier '%s'",
-               file, line, field, io->voltagePart,
-               VoltageTier_Name(def->tier));
+               file, line, field, io->voltagePart, VoltageTier_Name(def->tier));
       return false;
     }
     out->kind = INGREDIENT_ITEM;
@@ -908,16 +917,15 @@ static void Recipes_FlushQueuedDefs(void) {
         bool found = false;
         for (int k = 0; k < def->shapeKeyCount; k++) {
           if (def->shapeKeys[k].keyChar == ch) {
-            ok = RecipeDef_ResolveIO(def, &def->shapeKeys[k],
-                                     &r.inputs[cell], "inputs");
+            ok = RecipeDef_ResolveIO(def, &def->shapeKeys[k], &r.inputs[cell],
+                                     "inputs");
             found = true;
             break;
           }
         }
         if (!found) {
-          TraceLog(LOG_WARNING,
-                   "[recipes] %s:%d: unknown shape key '%c'", file, def->line,
-                   ch);
+          TraceLog(LOG_WARNING, "[recipes] %s:%d: unknown shape key '%c'", file,
+                   def->line, ch);
           ok = false;
         }
       }
@@ -937,9 +945,8 @@ static void Recipes_FlushQueuedDefs(void) {
         ok = false;
       int kept = 0;
       for (int c = 0; ok && c < outN; c++) {
-        unsigned chance = def->outputs[c].chance != 0
-                              ? def->outputs[c].chance
-                              : 100;
+        unsigned chance =
+            def->outputs[c].chance != 0 ? def->outputs[c].chance : 100;
         if (chance > 100)
           chance = 100;
         Ingredient ing = {0};
@@ -952,8 +959,8 @@ static void Recipes_FlushQueuedDefs(void) {
           continue;
         }
         if (ing.kind == INGREDIENT_TAG) {
-          TraceLog(LOG_WARNING, "[recipes] %s:%d: output cannot be a tag",
-                   file, def->line);
+          TraceLog(LOG_WARNING, "[recipes] %s:%d: output cannot be a tag", file,
+                   def->line);
           Ingredient_Free(&ing);
           ok = false;
           break;
@@ -1021,8 +1028,7 @@ static void RecipeStringParser_SkipWs(RecipeStringParser *P) {
     P->p++;
 }
 
-static char *RecipeStringParser_NameRange(const char *start,
-                                          const char *end) {
+static char *RecipeStringParser_NameRange(const char *start, const char *end) {
   while (end > start && isspace((unsigned char)end[-1]))
     end--;
   size_t len = (size_t)(end - start);
@@ -1167,8 +1173,8 @@ static bool RecipeStringParser_Options(RecipeStringParser *P, RecipeDef *def,
     RecipeStringParser_SkipWs(P);
     char token[48];
     size_t n = 0;
-    while (*P->p != '\0' && *P->p != '|' &&
-           !isspace((unsigned char)*P->p) && n + 1 < sizeof(token))
+    while (*P->p != '\0' && *P->p != '|' && !isspace((unsigned char)*P->p) &&
+           n + 1 < sizeof(token))
       token[n++] = *P->p++;
     token[n] = '\0';
     if (n == 0) {
@@ -1208,8 +1214,8 @@ static bool RecipeStringParser_Options(RecipeStringParser *P, RecipeDef *def,
 static bool Recipe_ParseCommon(const char *file, int line, VoltageTier tier,
                                const char *str) {
   if (recipeContextMachine == NULL) {
-    TraceLog(LOG_WARNING, "[recipes] %s:%d: recipe outside RECIPE_MODULE",
-             file, line);
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: recipe outside RECIPE_MODULE", file,
+             line);
     recipeDefErrorCount++;
     return false;
   }
@@ -1231,8 +1237,8 @@ static bool Recipe_ParseCommon(const char *file, int line, VoltageTier tier,
     end = RecipeStringParser_Terms(&P, &outputs, &outN, &outCap, NULL, NULL,
                                    NULL);
     if (end == RECIPE_TERM_ARROW) {
-      TraceLog(LOG_WARNING, "[recipes] %s:%d: unexpected '->' in outputs",
-               file, line);
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: unexpected '->' in outputs", file,
+               line);
       ok = false;
     } else if (end == RECIPE_TERM_FAIL) {
       ok = false;
@@ -1272,8 +1278,8 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
                         const char *r1, const char *r2, const char *r3,
                         const char *const *keys, int keyCount) {
   if (recipeContextMachine == NULL) {
-    TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped outside RECIPE_MODULE",
-             file, line);
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped outside RECIPE_MODULE", file,
+             line);
     recipeDefErrorCount++;
     return false;
   }
@@ -1292,8 +1298,8 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
     recipeDefErrorCount++;
     return false;
   }
-  RecipeIODef *shapeKeys = calloc((size_t)(keyCount > 0 ? keyCount : 1),
-                                  sizeof(*shapeKeys));
+  RecipeIODef *shapeKeys =
+      calloc((size_t)(keyCount > 0 ? keyCount : 1), sizeof(*shapeKeys));
   RecipeDef *def = calloc(1, sizeof(*def));
   RecipeIODef *outputs = malloc(sizeof(*outputs));
   if (shapeKeys == NULL || def == NULL || outputs == NULL) {
@@ -1312,8 +1318,7 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
     const char *nameStart = kv + 2;
     while (isspace((unsigned char)*nameStart))
       nameStart++;
-    char *name =
-        RecipeStringParser_NameRange(nameStart, kv + strlen(kv));
+    char *name = RecipeStringParser_NameRange(nameStart, kv + strlen(kv));
     if (name == NULL || name[0] == '\0') {
       TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped key '%s' has no item",
                file, line, kv);
@@ -1395,12 +1400,11 @@ bool Machine_Register(MachineDef def) {
     TraceLog(LOG_WARNING, "[machines] missing slots for '%s'", def.id);
     return false;
   }
-  bool addProvidence =
-      def.providenceSlot != MACHINE_PROVIDENCE_SLOT_NEVER &&
-      (def.providenceSlot == MACHINE_PROVIDENCE_SLOT_ALWAYS ||
-       ((def.kind == MACHINE_KIND_EU_CONSUMER ||
-         def.kind == MACHINE_KIND_EU_PRODUCER) &&
-        def.slotCount > 0));
+  bool addProvidence = def.providenceSlot != MACHINE_PROVIDENCE_SLOT_NEVER &&
+                       (def.providenceSlot == MACHINE_PROVIDENCE_SLOT_ALWAYS ||
+                        ((def.kind == MACHINE_KIND_EU_CONSUMER ||
+                          def.kind == MACHINE_KIND_EU_PRODUCER) &&
+                         def.slotCount > 0));
   int totalSlots = def.slotCount + (addProvidence ? 1 : 0);
   MachineDef copy = def;
   copy.slots = NULL;
@@ -1409,7 +1413,8 @@ bool Machine_Register(MachineDef def) {
     if (copy.slots == NULL)
       return false;
     if (def.slotCount > 0)
-      memcpy(copy.slots, def.slots, (size_t)def.slotCount * sizeof(MachineSlot));
+      memcpy(copy.slots, def.slots,
+             (size_t)def.slotCount * sizeof(MachineSlot));
   }
   if (addProvidence) {
     MachineSlot *ps = &copy.slots[def.slotCount];
@@ -1419,7 +1424,7 @@ bool Machine_Register(MachineDef def) {
     copy.slotCount = totalSlots;
   }
   copy.providenceSlot = addProvidence ? MACHINE_PROVIDENCE_SLOT_ALWAYS
-                                     : MACHINE_PROVIDENCE_SLOT_NEVER;
+                                      : MACHINE_PROVIDENCE_SLOT_NEVER;
   for (int i = 0; i < copy.slotCount; i++) {
     if (copy.slots[i].acceptTag == NULL)
       continue;
@@ -1513,10 +1518,14 @@ static bool ShapedGridMatches(const Recipe *r, const ItemStack *inputs,
       int c = y * gridW + x;
       if (c < r->inputCount && r->inputs[c].amount > 0 &&
           r->inputs[c].kind != INGREDIENT_FLUID) {
-        if (x < rminx) rminx = x;
-        if (x > rmaxx) rmaxx = x;
-        if (y < rminy) rminy = y;
-        if (y > rmaxy) rmaxy = y;
+        if (x < rminx)
+          rminx = x;
+        if (x > rmaxx)
+          rmaxx = x;
+        if (y < rminy)
+          rminy = y;
+        if (y > rmaxy)
+          rmaxy = y;
       }
     }
   if (rmaxx < 0)
@@ -1527,10 +1536,14 @@ static bool ShapedGridMatches(const Recipe *r, const ItemStack *inputs,
     for (int x = 0; x < gridW; x++) {
       ItemStack in = InputAt(inputs, inputCount, y * gridW + x);
       if (in.count > 0) {
-        if (x < imin) imin = x;
-        if (x > imax) imax = x;
-        if (y < jmin) jmin = y;
-        if (y > jmax) jmax = y;
+        if (x < imin)
+          imin = x;
+        if (x > imax)
+          imax = x;
+        if (y < jmin)
+          jmin = y;
+        if (y > jmax)
+          jmax = y;
       }
     }
   if (imax < 0)
@@ -1549,7 +1562,8 @@ static bool ShapedGridMatches(const Recipe *r, const ItemStack *inputs,
       bool inE = in.count == 0;
       if (reqE != inE)
         return false;
-      if (!reqE && (!Ingredient_MatchesItem(req, in.id) || in.count < req->amount))
+      if (!reqE &&
+          (!Ingredient_MatchesItem(req, in.id) || in.count < req->amount))
         return false;
     }
   return true;
@@ -1622,8 +1636,9 @@ static bool FluidIngredientsMatch(const Recipe *r, const FluidStack *fluids,
   return true;
 }
 
-static const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *inputs,
-                                  int inputCount) {
+static const Recipe *Recipes_MatchShaped(const char *machine,
+                                         const ItemStack *inputs,
+                                         int inputCount) {
   int mi = Machine_FindIndex(machine);
   if (mi < 0)
     return NULL;
@@ -1640,7 +1655,8 @@ static const Recipe *Recipes_MatchShaped(const char *machine, const ItemStack *i
 }
 
 static const Recipe *Recipes_MatchShapeless(const char *machine,
-                                     const ItemStack *inputs, int inputCount) {
+                                            const ItemStack *inputs,
+                                            int inputCount) {
   int mi = Machine_FindIndex(machine);
   if (mi < 0)
     return NULL;
@@ -1740,8 +1756,8 @@ const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
 
 const Recipe *Recipes_MatchExtendedMode(const char *machine,
                                         const ItemStack *items, int itemCount,
-                                        const FluidStack *fluids, int fluidCount,
-                                        uint8_t mode) {
+                                        const FluidStack *fluids,
+                                        int fluidCount, uint8_t mode) {
   return RecipesMatchExtendedMode(machine, items, itemCount, fluids, fluidCount,
                                   mode);
 }
@@ -1781,10 +1797,14 @@ static void RecipesConsumeScaled(const Recipe *recipe, ItemStack *inputs,
         int c = y * gridW + x;
         if (c < recipe->inputCount && recipe->inputs[c].amount > 0 &&
             recipe->inputs[c].kind != INGREDIENT_FLUID) {
-          if (x < rminx) rminx = x;
-          if (x > rmaxx) rmaxx = x;
-          if (y < rminy) rminy = y;
-          if (y > rmaxy) rmaxy = y;
+          if (x < rminx)
+            rminx = x;
+          if (x > rmaxx)
+            rmaxx = x;
+          if (y < rminy)
+            rminy = y;
+          if (y > rmaxy)
+            rmaxy = y;
         }
       }
     int imin = gridW, jmin = gridH, imax = -1, jmax = -1;
@@ -1792,10 +1812,14 @@ static void RecipesConsumeScaled(const Recipe *recipe, ItemStack *inputs,
       for (int x = 0; x < gridW; x++) {
         ItemStack in = InputAt(inputs, inputCount, y * gridW + x);
         if (in.count > 0) {
-          if (x < imin) imin = x;
-          if (x > imax) imax = x;
-          if (y < jmin) jmin = y;
-          if (y > jmax) jmax = y;
+          if (x < imin)
+            imin = x;
+          if (x > imax)
+            imax = x;
+          if (y < jmin)
+            jmin = y;
+          if (y > jmax)
+            jmax = y;
         }
       }
     int rw = (rmaxx >= 0 && imax >= 0) ? rmaxx - rminx + 1 : 0;

@@ -53,8 +53,8 @@ static void PlaceMachines(World *w, const char *blockName, int *xs, int *ys,
   }
 }
 
-static void BenchVariant(const char *label, const char *blockName, int expectSlots,
-                         int withItems) {
+static void BenchVariant(const char *label, const char *blockName,
+                         int expectSlots, int withItems) {
   World w;
   World_Init(&w, 0);
   w.render_distance = 6;
@@ -118,9 +118,9 @@ static void BenchVariant(const char *label, const char *blockName, int expectSlo
       machineTicks += (long)st->progress;
   }
 
-  printf("%-28s %4d machines x %3d ticks: %llu us total (%.2f us/machine-tick), progress sum=%ld\n",
-         label, BENCH_MACHINES, BENCH_TICKS,
-         (unsigned long long)total,
+  printf("%-28s %4d machines x %3d ticks: %llu us total (%.2f "
+         "us/machine-tick), progress sum=%ld\n",
+         label, BENCH_MACHINES, BENCH_TICKS, (unsigned long long)total,
          (double)total / ((double)BENCH_MACHINES * (double)BENCH_TICKS),
          machineTicks);
   World_Unload(&w);

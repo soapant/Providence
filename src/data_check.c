@@ -16,13 +16,12 @@ typedef struct {
 } CheckCtx;
 
 static const char *checkCategories[] = {
-    "recipe-machine",    "recipe-empty-slot", "recipe-empty",
-    "recipe-shaped",     "tag-unknown",       "machine-capacity",
-    "duplicate-recipe",  "item-tier",         "fluid-tier",
-    "input-tier",
-    "item-no-producer",  "item-no-consumer",  "item-orphan",
-    "fluid-no-producer", "fluid-no-consumer", "fluid-orphan",
-    "machine-no-recipes",
+    "recipe-machine",   "recipe-empty-slot",  "recipe-empty",
+    "recipe-shaped",    "tag-unknown",        "machine-capacity",
+    "duplicate-recipe", "item-tier",          "fluid-tier",
+    "input-tier",       "item-no-producer",   "item-no-consumer",
+    "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
+    "fluid-orphan",     "machine-no-recipes",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -72,8 +71,8 @@ void Game_CheckFilterArg(const char *arg) {
   }
   const char *spec = arg;
   bool suppress = false;
-  if (spec[0] == '-' && (spec[1] == 'W' || spec[1] == 'w') &&
-      spec[2] == 'n' && spec[3] == 'o' && spec[4] == '-') {
+  if (spec[0] == '-' && (spec[1] == 'W' || spec[1] == 'w') && spec[2] == 'n' &&
+      spec[3] == 'o' && spec[4] == '-') {
     suppress = true;
     spec += 5;
   } else if (spec[0] == '-' && (spec[1] == 'W' || spec[1] == 'w')) {
@@ -96,8 +95,8 @@ void Game_CheckFilterArg(const char *arg) {
   }
   if (!CheckCategoryKnown(spec)) {
     fprintf(stderr, "unknown check category '%s' (known:", spec);
-    for (size_t i = 0;
-         i < sizeof(checkCategories) / sizeof(checkCategories[0]); i++)
+    for (size_t i = 0; i < sizeof(checkCategories) / sizeof(checkCategories[0]);
+         i++)
       fprintf(stderr, " %s", checkCategories[i]);
     fprintf(stderr, ")\n");
     return;
@@ -164,8 +163,7 @@ static void IngredientText(const Ingredient *ing, char *buf, size_t cap) {
              (unsigned long long)ing->amount);
     break;
   case INGREDIENT_TAG:
-    snprintf(buf, cap, "tag:%s x%llu",
-             ing->tagCount > 0 ? ing->tags[0] : "?",
+    snprintf(buf, cap, "tag:%s x%llu", ing->tagCount > 0 ? ing->tags[0] : "?",
              (unsigned long long)ing->amount);
     break;
   default:
@@ -313,8 +311,8 @@ static void CheckTags(CheckCtx *c) {
             found = true;
         if (!found)
           Err(c, "tag-unknown",
-              "recipe #%d (%s) uses tag '%s' but no item has it", i,
-              r->machine, ing->tags[t]);
+              "recipe #%d (%s) uses tag '%s' but no item has it", i, r->machine,
+              ing->tags[t]);
       }
     }
   }
@@ -328,7 +326,10 @@ static void CheckOrphans(CheckCtx *c) {
   unsigned char *fprod = calloc((size_t)fcount, 1);
   unsigned char *fcons = calloc((size_t)fcount, 1);
   if (iprod == NULL || icons == NULL || fprod == NULL || fcons == NULL) {
-    free(iprod); free(icons); free(fprod); free(fcons);
+    free(iprod);
+    free(icons);
+    free(fprod);
+    free(fcons);
     return;
   }
 
@@ -386,7 +387,10 @@ static void CheckOrphans(CheckCtx *c) {
            FluidName((FluidId)i));
   }
 
-  free(iprod); free(icons); free(fprod); free(fcons);
+  free(iprod);
+  free(icons);
+  free(fprod);
+  free(fcons);
 }
 
 static void CheckTiers(CheckCtx *c) {
@@ -469,7 +473,8 @@ static void CheckInputTiers(CheckCtx *c) {
               "recipe #%d (%s) input '%s' is %s but recipe gate is %s+", i,
               r->machine, it->name, TierName((uint8_t)declared),
               TierName((uint8_t)gate));
-      } else if (ing->kind == INGREDIENT_FLUID && ing->fluid < (int)Fluid_Count()) {
+      } else if (ing->kind == INGREDIENT_FLUID &&
+                 ing->fluid < (int)Fluid_Count()) {
         const Fluid *fl = Fluid_Get(ing->fluid);
         int declared = fl != NULL ? fl->scienceTier : 0;
         if (declared > gate)
@@ -547,7 +552,8 @@ static void CheckCapacity(CheckCtx *c) {
           i, m->id, fluidIn, tankIn);
     if (fluidOut > tankOut)
       Err(c, "machine-capacity",
-          "recipe #%d (%s) has %d fluid outputs but machine has %d output tanks",
+          "recipe #%d (%s) has %d fluid outputs but machine has %d output "
+          "tanks",
           i, m->id, fluidOut, tankOut);
     if (r->shaped && m->inputSlots < 9)
       Err(c, "machine-capacity",
