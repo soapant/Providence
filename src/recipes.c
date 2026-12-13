@@ -1038,7 +1038,9 @@ static void RecipeStringParser_Classify(char *name, bool fluid,
   else if (name[0] == '#')
     io->tag = name + 1;
   else if (strncmp(name, "voltage_", 8) == 0)
-    io->voltageForm = name + 8;
+    io->voltagePart = name + 8;
+  else if (strncmp(name, "material_", 9) == 0)
+    io->voltageForm = name + 9;
   else
     io->item = name;
 }
