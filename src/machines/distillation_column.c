@@ -46,7 +46,7 @@ static void DistillationColumnInit(void) {
           [5] = {.capacity = COLUMN_TANK_CAPACITY, .output = true},
           [6] = {.capacity = COLUMN_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 100,
+      .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }

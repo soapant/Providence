@@ -32,7 +32,7 @@ static void PurifierInit(void) {
           [0] = {.capacity = PURIFY_TANK_CAPACITY, .input = true},
           [1] = {.capacity = PURIFY_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = TICK_HZ,
+      .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }

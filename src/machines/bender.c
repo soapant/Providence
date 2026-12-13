@@ -25,7 +25,7 @@ static void BenderInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 0,
-      .defaultTime = 20,
+      .defaultTime = 60,
   };
   Machine_RegisterSimple(&def);
 }

@@ -36,7 +36,7 @@ static void QuenchingTowerInit(void) {
           [3] = {.capacity = QUENCH_TANK_CAPACITY, .output = true},
           [4] = {.capacity = QUENCH_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 60,
+      .defaultTime = 150,
   };
   Machine_RegisterSimple(&def);
 }

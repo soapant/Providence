@@ -27,7 +27,7 @@ static void ExtruderInit(void) {
       .inputSlots = 1,
       .outputSlots = 1,
       .fluidTankCount = 0,
-      .defaultTime = 20,
+      .defaultTime = 80,
   };
   Machine_RegisterSimple(&def);
 }

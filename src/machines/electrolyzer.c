@@ -38,7 +38,7 @@ static void ElectrolyzerInit(void) {
           [2] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
           [3] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }

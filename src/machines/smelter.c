@@ -36,7 +36,7 @@ static void SmelterInit(void) {
           [0] = {.capacity = SMELT_TANK_CAPACITY, .output = true},
           [1] = {.capacity = SMELT_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 240,
   };
   Machine_RegisterSimple(&def);
 }

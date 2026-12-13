@@ -37,7 +37,7 @@ static void MixerInit(void) {
           [2] = {.capacity = MIXER_TANK_CAPACITY, .input = true},
           [3] = {.capacity = MIXER_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 100,
   };
   Machine_RegisterSimple(&def);
 }

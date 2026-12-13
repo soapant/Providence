@@ -28,7 +28,7 @@ static void CrystalPullerInit(void) {
       .fluidTanks = {
           [0] = {.capacity = CRYSTAL_PULLER_TANK_CAPACITY, .input = true},
       },
-      .defaultTime = TICK_HZ,
+      .defaultTime = 1200,
   };
   Machine_RegisterSimple(&def);
 }

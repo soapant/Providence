@@ -32,7 +32,7 @@ static void NeutralizerInit(void) {
           [0] = {.capacity = NEUTRAL_TANK_CAPACITY, .input = true},
           [1] = {.capacity = NEUTRAL_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 150,
   };
   Machine_RegisterSimple(&def);
 }

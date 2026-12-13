@@ -30,7 +30,7 @@ static void CastingMachineInit(void) {
       .fluidTanks = {
           [0] = {.capacity = CAST_TANK_CAPACITY, .input = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }

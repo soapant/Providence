@@ -34,7 +34,7 @@ static void ReductionFurnaceInit(void) {
       .fluidTanks = {
           [0] = {.capacity = REDUCTION_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 60,
+      .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }

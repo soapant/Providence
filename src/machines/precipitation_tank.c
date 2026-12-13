@@ -33,7 +33,7 @@ static void PrecipitationTankInit(void) {
           [1] = {.capacity = PRECIP_TANK_CAPACITY, .input = true},
           [2] = {.capacity = PRECIP_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = TICK_HZ,
+      .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }

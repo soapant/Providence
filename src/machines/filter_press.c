@@ -32,7 +32,7 @@ static void FilterPressInit(void) {
           [1] = {.capacity = FILTER_TANK_CAPACITY, .output = true},
           [2] = {.capacity = FILTER_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }

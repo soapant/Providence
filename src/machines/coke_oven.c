@@ -32,7 +32,7 @@ static void CokeOvenInit(void) {
           [0] = {.capacity = COKE_TANK_CAPACITY, .output = true},
           [1] = {.capacity = COKE_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 200,
+      .defaultTime = 1200,
   };
   Machine_RegisterSimple(&def);
 }

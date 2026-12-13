@@ -29,7 +29,7 @@ static void FluidExtractorInit(void) {
       .fluidTanks = {
           [0] = {.capacity = FLUID_EXTRACTOR_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 100,
   };
   Machine_RegisterSimple(&def);
 }

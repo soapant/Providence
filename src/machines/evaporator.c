@@ -32,7 +32,7 @@ static void EvaporatorInit(void) {
           [1] = {.capacity = EVAP_TANK_CAPACITY, .output = true},
           [2] = {.capacity = EVAP_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = TICK_HZ,
+      .defaultTime = 220,
   };
   Machine_RegisterSimple(&def);
 }

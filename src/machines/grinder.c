@@ -27,7 +27,7 @@ static void GrinderInit(void) {
       .fluidTanks = {
           [0] = {.capacity = GRINDER_TANK_CAPACITY, .input = true},
       },
-      .defaultTime = TICK_HZ,
+      .defaultTime = 120,
   };
   Machine_RegisterSimple(&def);
 }

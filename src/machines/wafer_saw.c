@@ -24,7 +24,7 @@ static void WaferSawInit(void) {
       .inputSlots = 2,
       .outputSlots = 1,
       .fluidTankCount = 0,
-      .defaultTime = TICK_HZ,
+      .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }

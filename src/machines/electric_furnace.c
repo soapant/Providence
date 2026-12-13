@@ -12,7 +12,7 @@
 #define EF_SLOT_COUNT 2
 
 static void ElectricFurnaceTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 20);
+  Machine_ProcessRecipe(ctx, -1, NULL, 220);
 }
 
 static void ElectricFurnaceInit(void) {

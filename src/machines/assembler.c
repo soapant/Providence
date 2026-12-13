@@ -37,7 +37,7 @@ static void AssemblerInit(void) {
           [1] = {.capacity = ASSEMBLER_TANK_CAPACITY, .input = true},
           [2] = {.capacity = ASSEMBLER_TANK_CAPACITY, .input = true},
       },
-      .defaultTime = TICK_HZ,
+      .defaultTime = 140,
   };
   Machine_RegisterSimple(&def);
 }

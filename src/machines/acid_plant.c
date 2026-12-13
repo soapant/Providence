@@ -34,7 +34,7 @@ static void AcidPlantInit(void) {
           [2] = {.capacity = ACID_TANK_CAPACITY, .input = true},
           [3] = {.capacity = ACID_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }

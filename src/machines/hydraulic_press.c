@@ -26,7 +26,7 @@ static void HydraulicPressInit(void) {
       .inputSlots = 4,
       .outputSlots = 1,
       .fluidTankCount = 0,
-      .defaultTime = TICK_HZ,
+      .defaultTime = 120,
   };
   Machine_RegisterSimple(&def);
 }

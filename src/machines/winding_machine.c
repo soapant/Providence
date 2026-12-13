@@ -27,7 +27,7 @@ static void WindingMachineInit(void) {
       .fluidTanks = {
           [0] = {.capacity = WINDING_MACHINE_TANK_CAPACITY, .input = true},
       },
-      .defaultTime = TICK_HZ,
+      .defaultTime = 100,
   };
   Machine_RegisterSimple(&def);
 }

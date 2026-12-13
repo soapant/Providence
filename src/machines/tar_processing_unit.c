@@ -40,7 +40,7 @@ static void TarProcessingUnitInit(void) {
           [4] = {.capacity = TAR_TANK_CAPACITY, .output = true},
           [5] = {.capacity = TAR_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 100,
+      .defaultTime = 300,
   };
   Machine_RegisterSimple(&def);
 }
