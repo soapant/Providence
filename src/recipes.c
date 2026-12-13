@@ -588,9 +588,190 @@ void Recipes_LoadFileAppend(const char *path) {
   Recipes_LoadFileInternal(path, false);
 }
 
+static const RecipeDef **queuedRecipeDefs;
+static int queuedRecipeDefCount;
+static int queuedRecipeDefCap;
+
+void Recipes_QueueDefs(const RecipeDef *defs, int count) {
+  if (defs == NULL || count <= 0)
+    return;
+  if (queuedRecipeDefCount + count > queuedRecipeDefCap) {
+    int cap = queuedRecipeDefCap > 0 ? queuedRecipeDefCap : 64;
+    while (cap < queuedRecipeDefCount + count)
+      cap *= 2;
+    const RecipeDef **grown =
+        realloc(queuedRecipeDefs, (size_t)cap * sizeof(*grown));
+    if (grown == NULL)
+      return;
+    queuedRecipeDefs = grown;
+    queuedRecipeDefCap = cap;
+  }
+  for (int i = 0; i < count; i++)
+    queuedRecipeDefs[queuedRecipeDefCount++] = &defs[i];
+}
+
+static bool RecipeDef_ResolveIO(const RecipeIODef *io, Ingredient *out,
+                                const char *machine, const char *field) {
+  memset(out, 0, sizeof(*out));
+  if (io == NULL || (io->item == NULL && io->fluid == NULL && io->tag == NULL))
+    return true;
+  if (io->amount < 1) {
+    TraceLog(LOG_WARNING, "[recipes] C recipe (%s).%s invalid amount", machine,
+             field);
+    return false;
+  }
+  if (io->item != NULL) {
+    ItemId id = Item_FromName(io->item);
+    if (id == ITEM_NONE) {
+      TraceLog(LOG_WARNING, "[recipes] C recipe (%s).%s unknown item '%s'",
+               machine, field, io->item);
+      return false;
+    }
+    out->kind = INGREDIENT_ITEM;
+    out->item = id;
+    out->amount = io->amount;
+    return true;
+  }
+  if (io->fluid != NULL) {
+    FluidId id = Fluid_FromName(io->fluid);
+    if (id == FLUID_NONE) {
+      TraceLog(LOG_WARNING, "[recipes] C recipe (%s).%s unknown fluid '%s'",
+               machine, field, io->fluid);
+      return false;
+    }
+    out->kind = INGREDIENT_FLUID;
+    out->fluid = id;
+    out->amount = io->amount;
+    return true;
+  }
+  out->kind = INGREDIENT_TAG;
+  out->amount = io->amount;
+  out->tags = calloc(1, RECIPE_TAG_LEN);
+  if (out->tags == NULL)
+    return false;
+  CopyTag(out->tags[0], io->tag);
+  out->tagCount = 1;
+  return true;
+}
+
+static void Recipes_FlushQueuedDefs(void) {
+  for (int q = 0; q < queuedRecipeDefCount; q++) {
+    const RecipeDef *def = queuedRecipeDefs[q];
+    if (def == NULL || def->machine == NULL)
+      continue;
+    Recipe r;
+    memset(&r, 0, sizeof(r));
+    CopyMachineName(r.machine, sizeof(r.machine), def->machine);
+    bool ok = true;
+    if (Machine_Find(r.machine) == NULL) {
+      TraceLog(LOG_WARNING, "[recipes] C recipe unknown machine '%s'",
+               r.machine);
+      ok = false;
+    }
+    r.shaped = def->shaped;
+    r.time = def->time;
+    r.mode = def->mode;
+    if (def->euPerTick > 0) {
+      r.energyType = RECIPE_ENERGY_EU;
+      r.euPerTick = def->euPerTick;
+      if (def->minTier != NULL) {
+        const VoltageTierDef *td = VoltageTier_Find(def->minTier);
+        if (td == NULL) {
+          TraceLog(LOG_WARNING, "[recipes] C recipe (%s) unknown minTier '%s'",
+                   r.machine, def->minTier);
+          ok = false;
+        } else {
+          r.voltageFloor = (uint8_t)td->tier;
+        }
+      }
+    }
+    if (def->tier != NULL) {
+      const VoltageTierDef *td = VoltageTier_Find(def->tier);
+      if (td != NULL)
+        r.scienceTier = (uint8_t)td->tier;
+    }
+    int inN = (def->inputs != NULL ? def->inputCount : 0) +
+              (def->nonconsumable != NULL ? def->nonconsumableCount : 0);
+    if (inN > 0) {
+      r.inputs = calloc((size_t)inN, sizeof(Ingredient));
+      if (r.inputs == NULL)
+        ok = false;
+    }
+    r.inputCount = ok ? inN : 0;
+    for (int c = 0; ok && c < def->inputCount; c++)
+      ok = RecipeDef_ResolveIO(&def->inputs[c], &r.inputs[c], r.machine,
+                               "inputs");
+    for (int c = 0; ok && c < def->nonconsumableCount; c++)
+      ok = RecipeDef_ResolveIO(&def->nonconsumable[c],
+                               &r.inputs[def->inputCount + c], r.machine,
+                               "inputs");
+
+    int outN = def->outputs != NULL ? def->outputCount : 0;
+    if (outN > 0) {
+      r.outputs = calloc((size_t)outN, sizeof(Ingredient));
+      r.outputChance = calloc((size_t)outN, sizeof(uint8_t));
+      if (r.outputs == NULL || r.outputChance == NULL)
+        ok = false;
+      int kept = 0;
+      for (int c = 0; ok && c < outN; c++) {
+        unsigned chance = def->outputs[c].chance != 0
+                              ? def->outputs[c].chance
+                              : 100;
+        if (chance > 100)
+          chance = 100;
+        Ingredient ing = {0};
+        if (!RecipeDef_ResolveIO(&def->outputs[c], &ing, r.machine,
+                                 "outputs")) {
+          Ingredient_Free(&ing);
+          if (chance >= 100) {
+            ok = false;
+            break;
+          }
+          continue;
+        }
+        if (ing.kind == INGREDIENT_TAG) {
+          TraceLog(LOG_WARNING, "[recipes] C recipe (%s) output cannot be a tag",
+                   r.machine);
+          Ingredient_Free(&ing);
+          ok = false;
+          break;
+        }
+        r.outputs[kept] = ing;
+        r.outputChance[kept] = (uint8_t)chance;
+        kept++;
+      }
+      outN = kept;
+    }
+    r.outputCount = outN;
+
+    if (ok && r.shaped && RecipeHasFluid(&r)) {
+      TraceLog(LOG_WARNING, "[recipes] C recipe (%s) shaped cannot use fluids",
+               r.machine);
+      ok = false;
+    }
+    bool hasIn = false, hasOut = false;
+    for (int c = 0; c < r.inputCount; c++)
+      if (r.inputs[c].amount > 0)
+        hasIn = true;
+    for (int c = 0; c < r.outputCount; c++)
+      if (r.outputs[c].amount > 0)
+        hasOut = true;
+    if (!hasIn || !hasOut) {
+      TraceLog(LOG_WARNING, "[recipes] C recipe (%s) skipped: empty inputs/outputs",
+               r.machine);
+      ok = false;
+    }
+    if (ok)
+      Recipes_Register(r);
+    else
+      Recipe_Free(&r);
+  }
+  queuedRecipeDefCount = 0;
+}
+
 void Recipes_Init(void) {
   Machines_Init();
-  Recipes_LoadFile("assets/recipes.json");
+  Recipes_FlushQueuedDefs();
   Recipes_LoadFileAppend("assets/gen_recipes.json");
   Recipes_LoadFileAppend("assets/gen_ore_processing.json");
   Recipes_LoadFileAppend("assets/gen_washer_recipes.json");

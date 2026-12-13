@@ -46,6 +46,41 @@ typedef struct {
   uint8_t mode;
 } Recipe;
 
+typedef struct {
+  const char *item;
+  const char *fluid;
+  const char *tag;
+  uint64_t amount;
+  uint8_t chance; /* outputs only; 0 = 100% */
+} RecipeIODef;
+
+typedef struct {
+  const char *machine;
+  bool shaped;
+  uint32_t time;
+  uint8_t mode;
+  uint32_t euPerTick;   /* 0 = no EU energy */
+  const char *minTier;  /* voltage floor name, NULL = ULV */
+  const char *tier;     /* science tier name, NULL = unset */
+  const RecipeIODef *inputs;
+  int inputCount;
+  const RecipeIODef *outputs;
+  int outputCount;
+  const RecipeIODef *nonconsumable;
+  int nonconsumableCount;
+} RecipeDef;
+
+#define RI(item_, count_) { .item = (item_), .amount = (count_) }
+#define RF(fluid_, amount_) { .fluid = (fluid_), .amount = (amount_) }
+#define RT(tag_, count_) { .tag = (tag_), .amount = (count_) }
+#define RIO(item_, count_, chance_) \
+  { .item = (item_), .amount = (count_), .chance = (chance_) }
+#define RFO(fluid_, amount_, chance_) \
+  { .fluid = (fluid_), .amount = (amount_), .chance = (chance_) }
+#define REMPTY { 0 }
+
+void Recipes_QueueDefs(const RecipeDef *defs, int count);
+
 static inline bool Ingredient_IsEmpty(const Ingredient *ing) {
   return ing == NULL || ing->amount == 0;
 }
