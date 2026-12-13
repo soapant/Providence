@@ -183,6 +183,7 @@
 #include <direct.h>
 #include <io.h>
 #include <shellapi.h>
+#include <sys/stat.h>
 #else
 #ifdef __APPLE__
 #include <mach-o/dyld.h>

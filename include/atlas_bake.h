@@ -1,4 +1,5 @@
 #pragma once
+#include "platform.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -21,7 +22,7 @@ static inline uint64_t AtlasBakeSigAdd(uint64_t h, const char *s) {
 }
 
 static inline void AtlasBakeEnsureDir(void) {
-  mkdir("build/atlas", 0755);
+  Platform_MakeDirectory("build/atlas");
 }
 
 extern const unsigned char *providence_items_atlas_png;
