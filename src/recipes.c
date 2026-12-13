@@ -654,6 +654,18 @@ static ItemId RecipeDef_FindByTagAndPrefix(const char *tag,
   return ITEM_NONE;
 }
 
+static ItemId RecipeDef_FindByTagAndContains(const char *tag,
+                                             const char *needle) {
+  for (ItemId id = 1; id < Item_Count(); id++) {
+    const Item *it = Item_Get(id);
+    if (it == NULL || it->name == NULL || strstr(it->name, needle) == NULL)
+      continue;
+    if (Item_HasTag(id, tag))
+      return id;
+  }
+  return ITEM_NONE;
+}
+
 static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
   const VoltageTierDef *td = VoltageTier_Get(tier);
   if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
@@ -667,7 +679,12 @@ static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
   char tag[96];
   snprintf(prefix, sizeof(prefix), "%s ", color);
   snprintf(tag, sizeof(tag), "voltage_form:%s", form);
-  return RecipeDef_FindByTagAndPrefix(tag, prefix);
+  ItemId vid = RecipeDef_FindByTagAndPrefix(tag, prefix);
+  if (vid != ITEM_NONE)
+    return vid;
+  char needle[96];
+  snprintf(needle, sizeof(needle), " %s ", color);
+  return RecipeDef_FindByTagAndContains(tag, needle);
 }
 
 static ItemId RecipeDef_FindVoltagePart(VoltageTier tier, const char *part) {
