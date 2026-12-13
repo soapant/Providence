@@ -682,6 +682,13 @@ static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
   ItemId vid = RecipeDef_FindByTagAndPrefix(tag, prefix);
   if (vid != ITEM_NONE)
     return vid;
+  static const char *const adjectives[] = {"Long ", "Small ", "Pure "};
+  for (size_t a = 0; a < sizeof(adjectives) / sizeof(adjectives[0]); a++) {
+    snprintf(prefix, sizeof(prefix), "%s%s ", adjectives[a], color);
+    vid = RecipeDef_FindByTagAndPrefix(tag, prefix);
+    if (vid != ITEM_NONE)
+      return vid;
+  }
   char needle[96];
   snprintf(needle, sizeof(needle), " %s ", color);
   return RecipeDef_FindByTagAndContains(tag, needle);
