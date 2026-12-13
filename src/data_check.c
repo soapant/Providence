@@ -72,10 +72,11 @@ void Game_CheckFilterArg(const char *arg) {
   }
   const char *spec = arg;
   bool suppress = false;
-  if (strncmp(spec, "-Wno-", 5) == 0) {
+  if (spec[0] == '-' && (spec[1] == 'W' || spec[1] == 'w') &&
+      spec[2] == 'n' && spec[3] == 'o' && spec[4] == '-') {
     suppress = true;
     spec += 5;
-  } else if (strncmp(spec, "-W", 2) == 0) {
+  } else if (spec[0] == '-' && (spec[1] == 'W' || spec[1] == 'w')) {
     spec += 2;
   } else if (spec[0] == '-') {
     spec += 1;

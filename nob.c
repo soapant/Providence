@@ -408,7 +408,7 @@ int main(int argc, char **argv) {
     else if (strcmp("-h", arg) == 0 || strcmp("--help", arg) == 0) {
       print_usage(argv[0]);
       return 0;
-    } else if (strncmp(arg, "-W", 2) == 0 ||
+    } else if (strncmp(arg, "-W", 2) == 0 || strncmp(arg, "-w", 2) == 0 ||
                (arg[0] == '-' && arg[1] != '-' &&
                 strchr(arg + 1, '-') != NULL) ||
                strcmp(arg, "-error") == 0 || strcmp(arg, "-errors") == 0 ||
