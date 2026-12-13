@@ -220,10 +220,6 @@
         {
           "item": "Aluminium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -642,10 +638,6 @@
       "inputs": [
         {
           "item": "Aluminium Bronze Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -1066,10 +1058,6 @@
         {
           "item": "Americium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -1488,10 +1476,6 @@
       "inputs": [
         {
           "item": "Annealed Copper Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -1997,10 +1981,6 @@
         {
           "item": "Antimony Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -2419,10 +2399,6 @@
       "inputs": [
         {
           "item": "Astatine Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -2843,10 +2819,6 @@
         {
           "item": "Awakened Draconium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -3265,10 +3237,6 @@
       "inputs": [
         {
           "item": "Barium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -3757,10 +3725,6 @@
         {
           "item": "Beryllium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -4179,10 +4143,6 @@
       "inputs": [
         {
           "item": "Beryllium Copper Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -4688,10 +4648,6 @@
         {
           "item": "Bismuth Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -5110,10 +5066,6 @@
       "inputs": [
         {
           "item": "Blaze Alloy Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -5534,10 +5486,6 @@
         {
           "item": "Bohrium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -5956,10 +5904,6 @@
       "inputs": [
         {
           "item": "Boron Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -6380,10 +6324,6 @@
         {
           "item": "Brass Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -6803,10 +6743,6 @@
         {
           "item": "Bronze Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -7225,10 +7161,6 @@
       "inputs": [
         {
           "item": "Calcium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -7734,10 +7666,6 @@
         {
           "item": "Carbon Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -8156,10 +8084,6 @@
       "inputs": [
         {
           "item": "Cast Iron Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -8580,10 +8504,6 @@
         {
           "item": "Cerium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -9002,10 +8922,6 @@
       "inputs": [
         {
           "item": "Cesium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -9511,10 +9427,6 @@
         {
           "item": "Chromium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -10019,10 +9931,6 @@
         {
           "item": "Cobalt Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -10442,10 +10350,6 @@
         {
           "item": "Constantan Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -10864,10 +10768,6 @@
       "inputs": [
         {
           "item": "Copernicium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -11373,10 +11273,6 @@
         {
           "item": "Copper Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -11795,10 +11691,6 @@
       "inputs": [
         {
           "item": "Cupronickel Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -12219,10 +12111,6 @@
         {
           "item": "Dark Steel Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -12641,10 +12529,6 @@
       "inputs": [
         {
           "item": "Darmstadtium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -13065,10 +12949,6 @@
         {
           "item": "Draconium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -13487,10 +13367,6 @@
       "inputs": [
         {
           "item": "Dubnium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -13911,10 +13787,6 @@
         {
           "item": "Duralumin Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -14333,10 +14205,6 @@
       "inputs": [
         {
           "item": "Electrum Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -14757,10 +14625,6 @@
         {
           "item": "Electrum Flux Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -15179,10 +15043,6 @@
       "inputs": [
         {
           "item": "Enderium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -15603,10 +15463,6 @@
         {
           "item": "Gadolinium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -16026,10 +15882,6 @@
         {
           "item": "Galinstan Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -16448,10 +16300,6 @@
       "inputs": [
         {
           "item": "Gallium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -16957,10 +16805,6 @@
         {
           "item": "Gold Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -17379,10 +17223,6 @@
       "inputs": [
         {
           "item": "Hafnium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -17803,10 +17643,6 @@
         {
           "item": "Hassium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -18226,10 +18062,6 @@
         {
           "item": "Indium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -18648,10 +18480,6 @@
       "inputs": [
         {
           "item": "Invar Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -19157,10 +18985,6 @@
         {
           "item": "Iridium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -19579,10 +19403,6 @@
       "inputs": [
         {
           "item": "Kanthal Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -20003,10 +19823,6 @@
         {
           "item": "Lanthanum Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -20425,10 +20241,6 @@
       "inputs": [
         {
           "item": "Lawrencium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -20934,10 +20746,6 @@
         {
           "item": "Lead Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -21425,10 +21233,6 @@
         {
           "item": "Lithium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -21847,10 +21651,6 @@
       "inputs": [
         {
           "item": "Livermorium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -22271,10 +22071,6 @@
         {
           "item": "Lumium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -22693,10 +22489,6 @@
       "inputs": [
         {
           "item": "Magnalium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -23117,10 +22909,6 @@
         {
           "item": "Magnesium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -23539,10 +23327,6 @@
       "inputs": [
         {
           "item": "Manganese Bronze Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -23963,10 +23747,6 @@
         {
           "item": "Meitnerium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -24385,10 +24165,6 @@
       "inputs": [
         {
           "item": "Mithril Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -24894,10 +24670,6 @@
         {
           "item": "Molybdenum Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -25316,10 +25088,6 @@
       "inputs": [
         {
           "item": "Moscovium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -25740,10 +25508,6 @@
         {
           "item": "Naquadah Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -26162,10 +25926,6 @@
       "inputs": [
         {
           "item": "Neodymium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -26586,10 +26346,6 @@
         {
           "item": "Neptunium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -27008,10 +26764,6 @@
       "inputs": [
         {
           "item": "Nichrome Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -27517,10 +27269,6 @@
         {
           "item": "Nickel Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -27939,10 +27687,6 @@
       "inputs": [
         {
           "item": "Nihonium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -28431,10 +28175,6 @@
         {
           "item": "Niobium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -28853,10 +28593,6 @@
       "inputs": [
         {
           "item": "Nobelium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -29277,10 +29013,6 @@
         {
           "item": "Neutronium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -29699,10 +29431,6 @@
       "inputs": [
         {
           "item": "Nordic Gold Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -30208,10 +29936,6 @@
         {
           "item": "Osmium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -30716,10 +30440,6 @@
         {
           "item": "Palladium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -31138,10 +30858,6 @@
       "inputs": [
         {
           "item": "Pewter Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -31562,10 +31278,6 @@
         {
           "item": "Phosphorus Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -31984,10 +31696,6 @@
       "inputs": [
         {
           "item": "Pig Iron Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -32493,10 +32201,6 @@
         {
           "item": "Platinum Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -32915,10 +32619,6 @@
       "inputs": [
         {
           "item": "Plutonium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -33339,10 +33039,6 @@
         {
           "item": "Potassium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -33761,10 +33457,6 @@
       "inputs": [
         {
           "item": "Red Hot Iron Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -34185,10 +33877,6 @@
         {
           "item": "Rhodium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -34607,10 +34295,6 @@
       "inputs": [
         {
           "item": "Roentgenium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -35031,10 +34715,6 @@
         {
           "item": "Rose Gold Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -35453,10 +35133,6 @@
       "inputs": [
         {
           "item": "Rubidium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -35877,10 +35553,6 @@
         {
           "item": "Ruthenium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -36299,10 +35971,6 @@
       "inputs": [
         {
           "item": "Rutherfordium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -36723,10 +36391,6 @@
         {
           "item": "Samarium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -37145,10 +36809,6 @@
       "inputs": [
         {
           "item": "Signalum Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -37569,10 +37229,6 @@
         {
           "item": "Silicon Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -37991,10 +37647,6 @@
       "inputs": [
         {
           "item": "Silicon Bronze Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -38500,10 +38152,6 @@
         {
           "item": "Silver Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -38922,10 +38570,6 @@
       "inputs": [
         {
           "item": "Sodium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -39346,10 +38990,6 @@
         {
           "item": "Solder Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -39768,10 +39408,6 @@
       "inputs": [
         {
           "item": "Stainless Steel Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -40192,10 +39828,6 @@
         {
           "item": "Steel Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -40614,10 +40246,6 @@
       "inputs": [
         {
           "item": "Strontium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -41038,10 +40666,6 @@
         {
           "item": "Sulfur Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -41460,10 +41084,6 @@
       "inputs": [
         {
           "item": "Superheated Steel Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -41952,10 +41572,6 @@
         {
           "item": "Tantalum Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -42374,10 +41990,6 @@
       "inputs": [
         {
           "item": "Tellurium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -42798,10 +42410,6 @@
         {
           "item": "Tennessine Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -43220,10 +42828,6 @@
       "inputs": [
         {
           "item": "Thallium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -43711,10 +43315,6 @@
       "inputs": [
         {
           "item": "Thorium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -44220,10 +43820,6 @@
         {
           "item": "Tin Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -44728,10 +44324,6 @@
         {
           "item": "Titanium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -45150,10 +44742,6 @@
       "inputs": [
         {
           "item": "Titanium Nitride Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -45659,10 +45247,6 @@
         {
           "item": "Tungsten Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -46081,10 +45665,6 @@
       "inputs": [
         {
           "item": "Tungsten Carbide Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -46573,10 +46153,6 @@
         {
           "item": "Uranium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -47064,10 +46640,6 @@
         {
           "item": "Vanadium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -47486,10 +47058,6 @@
       "inputs": [
         {
           "item": "Vibranium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -47910,10 +47478,6 @@
         {
           "item": "White Gold Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -48333,10 +47897,6 @@
         {
           "item": "Woods Metal Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -48755,10 +48315,6 @@
       "inputs": [
         {
           "item": "Ytterbium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -49264,10 +48820,6 @@
         {
           "item": "Zinc Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -49771,10 +49323,6 @@
       "inputs": [
         {
           "item": "Zirconium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -50280,10 +49828,6 @@
         {
           "item": "Iron Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -50788,10 +50332,6 @@
         {
           "item": "Coal Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -51210,10 +50750,6 @@
       "inputs": [
         {
           "item": "Wrought Iron Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -51634,10 +51170,6 @@
         {
           "item": "Damascus Steel Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -52056,10 +51588,6 @@
       "inputs": [
         {
           "item": "Orichalcum Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -52480,10 +52008,6 @@
         {
           "item": "Praseodymium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -52902,10 +52426,6 @@
       "inputs": [
         {
           "item": "Promethium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -53326,10 +52846,6 @@
         {
           "item": "Europium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -53748,10 +53264,6 @@
       "inputs": [
         {
           "item": "Terbium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -54172,10 +53684,6 @@
         {
           "item": "Dysprosium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -54594,10 +54102,6 @@
       "inputs": [
         {
           "item": "Holmium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -55018,10 +54522,6 @@
         {
           "item": "Erbium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -55441,10 +54941,6 @@
         {
           "item": "Thulium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -55863,10 +55359,6 @@
       "inputs": [
         {
           "item": "Protactinium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -56372,10 +55864,6 @@
         {
           "item": "Diamond Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -56879,10 +56367,6 @@
       "inputs": [
         {
           "item": "Lapis Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -57388,10 +56872,6 @@
         {
           "item": "Emerald Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -57810,10 +57290,6 @@
       "inputs": [
         {
           "item": "Obsidian Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -58319,10 +57795,6 @@
         {
           "item": "Amethyst Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -58826,10 +58298,6 @@
       "inputs": [
         {
           "item": "Quartz Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -59335,10 +58803,6 @@
         {
           "item": "Redstone Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -59843,10 +59307,6 @@
         {
           "item": "Manganese Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -60265,10 +59725,6 @@
       "inputs": [
         {
           "item": "Cadmium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -60689,10 +60145,6 @@
         {
           "item": "Germanium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -61112,10 +60564,6 @@
         {
           "item": "Selenium Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -61534,10 +60982,6 @@
       "inputs": [
         {
           "item": "Rhenium Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -62043,10 +61487,6 @@
         {
           "item": "Mercury Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -62465,10 +61905,6 @@
       "inputs": [
         {
           "item": "Calcite Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -62889,10 +62325,6 @@
         {
           "item": "Pyrite Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -63312,10 +62744,6 @@
         {
           "item": "Kaolin Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -63734,10 +63162,6 @@
       "inputs": [
         {
           "item": "Graphite Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -64243,10 +63667,6 @@
         {
           "item": "Rock Salt Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -64665,10 +64085,6 @@
       "inputs": [
         {
           "item": "Arsenic Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -65089,10 +64505,6 @@
         {
           "item": "Silicon Carbide Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -65511,10 +64923,6 @@
       "inputs": [
         {
           "item": "Chromel Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],
@@ -65935,10 +65343,6 @@
         {
           "item": "Alumel Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -66358,10 +65762,6 @@
         {
           "item": "Bearing Steel Ingot",
           "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
-          "count": 1
         }
       ],
       "outputs": [
@@ -66780,10 +66180,6 @@
       "inputs": [
         {
           "item": "NbTi Ingot",
-          "count": 1
-        },
-        {
-          "item": "Ingot Casting Mold",
           "count": 1
         }
       ],

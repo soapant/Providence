@@ -22,7 +22,7 @@ RELATIONS = [
     {"machine": "wiremill", "mode": 16, "in": "ingot", "in_count": 8, "out_wire": 16, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 32, "in": "ingot", "in_count": 16, "out_wire": 32, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 64, "in": "ingot", "in_count": 32, "out_wire": 64, "out_count": 1, "any_material": True},
-    {"machine": "fluid_extractor", "in": "ingot", "in_count": 1, "out_fluid": "molten_{color}", "out_amount": 144, "nonconsumable": [{"item": "Ingot Casting Mold", "count": 1}], "any_material": True},
+    {"machine": "fluid_extractor", "in": "ingot", "in_count": 1, "out_fluid": "molten_{color}", "out_amount": 144, "any_material": True},
     {"machine": "bender", "mode": 1, "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "time_mult": 1.0, "any_material": True},
     {"machine": "bender", "mode": 10, "in": "ingot", "in_count": 1, "out": "foil", "out_count": 8, "time_mult": 0.5, "any_material": True},
     {"machine": "extruder", "in": "ingot", "in_count": 1, "out": "plate", "out_count": 1, "time_mult": 1.0, "nonconsumable": [{"item": "Extruder Mold Plate", "count": 1}], "any_material": True},

@@ -721,13 +721,6 @@
       "displayName": "PZT Powder"
     },
     {
-      "name": "Magnesium Oxide",
-      "icon": "assets/item/magnesium_oxide.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Magnesium Oxide"
-    },
-    {
       "name": "Agitator",
       "icon": "assets/item/agitator.png",
       "maxStack": 64,
