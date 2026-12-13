@@ -635,6 +635,10 @@ static bool ReadStr(const unsigned char **pp, const unsigned char *end,
   return true;
 }
 
+static uint32_t gSaveWriteVersion = SAVE_VERSION;
+
+void World_DebugSetSaveVersion(uint32_t v) { gSaveWriteVersion = v; }
+
 static bool WriteStack(FILE *f, const ItemStack *s) {
   const char *name =
       (s != NULL && s->id != ITEM_NONE) ? Item_Get(s->id)->name : "";
@@ -643,9 +647,11 @@ static bool WriteStack(FILE *f, const ItemStack *s) {
       (s && s->fluid.id != 0) ? Fluid_Get(s->fluid.id)->name : "";
   uint64_t famt = s ? s->fluid.amount : 0;
   uint16_t dur = s ? s->durability : 0;
-  return WriteStr(f, name) && fwrite(&count, sizeof(count), 1, f) == 1 &&
-         WriteStr(f, fname) && fwrite(&famt, sizeof(famt), 1, f) == 1 &&
-         fwrite(&dur, sizeof(dur), 1, f) == 1;
+  bool ok = WriteStr(f, name) && fwrite(&count, sizeof(count), 1, f) == 1 &&
+            WriteStr(f, fname) && fwrite(&famt, sizeof(famt), 1, f) == 1;
+  if (ok && gSaveWriteVersion >= 15)
+    ok = fwrite(&dur, sizeof(dur), 1, f) == 1;
+  return ok;
 }
 
 static bool ReadStackV4(const unsigned char **pp, const unsigned char *end,
@@ -785,12 +791,13 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   }
 
   bool ok = true;
-  uint32_t version = SAVE_VERSION;
+  uint32_t version = gSaveWriteVersion;
   uint32_t editCount = (uint32_t)world->editCount;
 
   ok = ok && fwrite(SAVE_MAGIC, 1, 8, f) == 8;
   ok = ok && fwrite(&version, 4, 1, f) == 1;
-  ok = ok && fwrite(&world->seed, 8, 1, f) == 1;
+  if (gSaveWriteVersion >= 12)
+    ok = ok && fwrite(&world->seed, 8, 1, f) == 1;
   ok = ok && fwrite(&editCount, 4, 1, f) == 1;
 
   for (int i = 0; ok && i < world->editCount; i++) {
@@ -839,24 +846,26 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   unsigned char *sectionData[MAX_SAVE_SECTIONS] = {0};
   uint32_t sectionTypes[MAX_SAVE_SECTIONS] = {0};
   uint32_t sectionLens[MAX_SAVE_SECTIONS] = {0};
-  for (int i = 0; i < gSaveSectionCount && sectionCount < MAX_SAVE_SECTIONS;
-       i++) {
-    SaveSectionDef *sd = &gSaveSections[i];
-    if (!sd->write)
-      continue;
-    uint32_t stype = sd->type, slen = 0;
-    unsigned char *sdata = NULL;
-    if (!sd->write(world, &stype, &slen, &sdata, sd->ud)) {
-      ok = false;
-      break;
-    }
-    if (sdata && slen > 0) {
-      sectionTypes[sectionCount] = stype;
-      sectionLens[sectionCount] = slen;
-      sectionData[sectionCount] = sdata;
-      sectionCount++;
-    } else {
-      free(sdata);
+  if (gSaveWriteVersion >= 12) {
+    for (int i = 0; i < gSaveSectionCount && sectionCount < MAX_SAVE_SECTIONS;
+         i++) {
+      SaveSectionDef *sd = &gSaveSections[i];
+      if (!sd->write)
+        continue;
+      uint32_t stype = sd->type, slen = 0;
+      unsigned char *sdata = NULL;
+      if (!sd->write(world, &stype, &slen, &sdata, sd->ud)) {
+        ok = false;
+        break;
+      }
+      if (sdata && slen > 0) {
+        sectionTypes[sectionCount] = stype;
+        sectionLens[sectionCount] = slen;
+        sectionData[sectionCount] = sdata;
+        sectionCount++;
+      } else {
+        free(sdata);
+      }
     }
   }
   ok = ok && fwrite(&sectionCount, 4, 1, f) == 1;

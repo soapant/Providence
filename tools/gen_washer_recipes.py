@@ -19,7 +19,7 @@ CONFIG = {
 }
 
 DRY_METHODS = ("sorting",)
-SOLUTION_METHODS = ("leach",)
+SOLUTION_METHODS = ("leach", "dissolve")
 
 
 def build(args, tier_names, tier_indices, tier_eus, offsets):

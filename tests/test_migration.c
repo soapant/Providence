@@ -75,8 +75,11 @@ int main(void) {
     WaitTime(0.002);
   }
   World_SetBlock(&w2, 5, -30, 7, Block_FromName("Stone"));
+  extern void World_DebugSetSaveVersion(uint32_t v);
+  World_DebugSetSaveVersion(11);
   assert(World_Save(&w2, (Vector3){1, 2, 3}, 0.25f, 0.5f, "/tmp/pv12.save",
                     NULL, 0, NULL, 0, NULL, 0));
+  World_DebugSetSaveVersion(15);
   World_Unload(&w2);
 
   FILE *in = fopen("/tmp/pv12.save", "rb");
@@ -92,15 +95,7 @@ int main(void) {
   assert(memcmp(bytes, "RVGWSAVE", 8) == 0);
   uint32_t ver12;
   memcpy(&ver12, bytes + 8, 4);
-  assert(ver12 == 14);
-  FILE *out = fopen("/tmp/pv11.save", "wb");
-  assert(out != NULL);
-  assert(fwrite(bytes, 1, 8, out) == 8);
-  uint32_t ver11 = 11;
-  assert(fwrite(&ver11, 4, 1, out) == 1);
-  assert(fwrite(bytes + 20, 1, (size_t)size - 20, out) == (size_t)size - 20);
-  fclose(out);
-  free(bytes);
+  assert(ver12 == 11);
 
   World wProbe;
   World_Init(&wProbe, 1);
@@ -114,7 +109,7 @@ int main(void) {
   Vector3 pos3;
   float yaw3, pitch3;
   int hs3 = 0;
-  assert(World_Load(&w3, &pos3, &yaw3, &pitch3, "/tmp/pv11.save", NULL, 0, NULL,
+  assert(World_Load(&w3, &pos3, &yaw3, &pitch3, "/tmp/pv12.save", NULL, 0, NULL,
                     0, NULL, &hs3));
   assert(w3.seed == 777);
   assert(pos3.x == 1 && pos3.y == 2 && pos3.z == 3);
@@ -127,7 +122,6 @@ int main(void) {
   }
   assert(World_GetBlock(&w3, 5, -30, 7) == (int)stoneId);
   unlink("/tmp/pv12.save");
-  unlink("/tmp/pv11.save");
   World_Unload(&w3);
 
   unlink("/tmp/pv4.save");

@@ -38,6 +38,11 @@ bool Item_HasTag(ItemId id, const char *tag) {
 
 ItemId Item_Count(void) { return (ItemId)testItemCount; }
 
+bool ItemStack_Wear(ItemStack *stack) {
+  (void)stack;
+  return false;
+}
+
 FluidId Fluid_FromName(const char *name) {
   (void)name;
   return FLUID_NONE;

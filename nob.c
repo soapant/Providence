@@ -701,7 +701,7 @@ int main(int argc, char **argv) {
       nob_da_append(&test_deps, headers.items[h]);
     for (size_t j = 0; j < objs.count; j++)
       nob_da_append(&test_deps, objs.items[j]);
-    const char *subset_deps[] = {"src/recipes.c", "src/json.c",
+    const char *subset_deps[] = {"src/recipes.c", "src/items.c", "src/json.c",
                                  "src/energy_tier.c", "src/stb_ds_impl.c",
                                  "tests/stubs/world_blockstate_edit_stub.c"};
     for (size_t s = 0; s < sizeof(subset_deps) / sizeof(subset_deps[0]); s++) {

@@ -1116,10 +1116,6 @@
       ],
       "outputs": [
         {
-          "item": "Concentrated Rock Salt",
-          "count": 1
-        },
-        {
           "fluid": "brine",
           "amount": 500
         }
