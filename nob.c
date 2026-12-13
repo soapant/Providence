@@ -371,6 +371,7 @@ static void print_usage(const char *prog) {
   printf("  -d, --dump [path]   Build and dump all registered game data to JSON \n");
   printf("  -c, --check         Build and validate all registered game data \n");
   printf("  -W<cat>, -Wno-<cat>  Filter check categories (e.g. -Wno-fluid-no-consumer, -Witem-tier) \n");
+  printf("  -error, --errors-only  Only show check errors (hide warnings); -warnings/--warnings-only does the reverse \n");
   printf("  -t, --test          Build and run tests \n");
   printf("  -g, --gen-textures  Generate textures \n");
   printf("  -f, --force         Force regenerate (with -g: delete generated textures/json) \n");
@@ -409,7 +410,11 @@ int main(int argc, char **argv) {
       return 0;
     } else if (strncmp(arg, "-W", 2) == 0 ||
                (arg[0] == '-' && arg[1] != '-' &&
-                strchr(arg + 1, '-') != NULL)) {
+                strchr(arg + 1, '-') != NULL) ||
+               strcmp(arg, "-error") == 0 || strcmp(arg, "-errors") == 0 ||
+               strcmp(arg, "-warning") == 0 || strcmp(arg, "-warnings") == 0 ||
+               strcmp(arg, "--errors-only") == 0 ||
+               strcmp(arg, "--warnings-only") == 0) {
       nob_da_append(&check_filters, strdup(arg));
     } else {
       nob_log(NOB_ERROR, "Unknown argument: %s", arg);

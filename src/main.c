@@ -54,7 +54,13 @@ int main(int argc, char **argv) {
         dumpPath = argv[++i];
     } else if (strncmp(argv[i], "-W", 2) == 0 ||
                (argv[i][0] == '-' && argv[i][1] != '-' &&
-                strchr(argv[i] + 1, '-') != NULL)) {
+                strchr(argv[i] + 1, '-') != NULL) ||
+               strcmp(argv[i], "-error") == 0 ||
+               strcmp(argv[i], "-errors") == 0 ||
+               strcmp(argv[i], "-warning") == 0 ||
+               strcmp(argv[i], "-warnings") == 0 ||
+               strcmp(argv[i], "--errors-only") == 0 ||
+               strcmp(argv[i], "--warnings-only") == 0) {
       Game_CheckFilterArg(argv[i]);
     }
   }

@@ -29,6 +29,8 @@ static int checkOnlyCount;
 static const char *checkSuppress[32];
 static int checkSuppressCount;
 static bool checkSuppressAll;
+static bool checkErrorsOnly;
+static bool checkWarningsOnly;
 
 static bool CheckCategoryKnown(const char *cat) {
   for (size_t i = 0; i < sizeof(checkCategories) / sizeof(checkCategories[0]);
@@ -55,6 +57,19 @@ static bool CheckCategoryVisible(const char *cat) {
 void Game_CheckFilterArg(const char *arg) {
   if (arg == NULL)
     return;
+  if (strcmp(arg, "-error") == 0 || strcmp(arg, "-errors") == 0 ||
+      strcmp(arg, "-errors-only") == 0 || strcmp(arg, "--errors-only") == 0) {
+    checkErrorsOnly = true;
+    checkWarningsOnly = false;
+    return;
+  }
+  if (strcmp(arg, "-warning") == 0 || strcmp(arg, "-warnings") == 0 ||
+      strcmp(arg, "-warnings-only") == 0 ||
+      strcmp(arg, "--warnings-only") == 0) {
+    checkWarningsOnly = true;
+    checkErrorsOnly = false;
+    return;
+  }
   const char *spec = arg;
   bool suppress = false;
   if (strncmp(spec, "-Wno-", 5) == 0) {
@@ -96,7 +111,7 @@ void Game_CheckFilterArg(const char *arg) {
 }
 
 static void Err(CheckCtx *c, const char *cat, const char *fmt, ...) {
-  if (!CheckCategoryVisible(cat))
+  if (checkWarningsOnly || !CheckCategoryVisible(cat))
     return;
   va_list ap;
   va_start(ap, fmt);
@@ -108,7 +123,7 @@ static void Err(CheckCtx *c, const char *cat, const char *fmt, ...) {
 }
 
 static void Warn(CheckCtx *c, const char *cat, const char *fmt, ...) {
-  if (!CheckCategoryVisible(cat))
+  if (checkErrorsOnly || !CheckCategoryVisible(cat))
     return;
   va_list ap;
   va_start(ap, fmt);
