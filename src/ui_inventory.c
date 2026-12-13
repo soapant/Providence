@@ -773,7 +773,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     RecipeView_OpenFluid(game, hoverRecipeFluid, hoverRecipeMode);
   else if (hoverRecipeItem != ITEM_NONE)
     RecipeView_Activate(game, hoverRecipeItem, hoverRecipeMode, true);
-  {
+  if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0) {
     VoltageTier machineTier = m != NULL ? (VoltageTier)m->voltageTier
                                         : (VoltageTier)r->voltageFloor;
     int steps = VoltageTier_OverclockSteps(machineTier, (VoltageTier)r->voltageFloor);
