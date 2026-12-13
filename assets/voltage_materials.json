@@ -55,6 +55,15 @@
       "tier": "EV"
     },
     {
+      "name": "Aluminium Frame",
+      "displayName": "Aluminium Frame",
+      "icon": "assets/item/voltage_materials/aluminium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
+      "tier": "EV"
+    },
+    {
       "name": "Aluminium Gland",
       "displayName": "Aluminium Gland",
       "icon": "assets/item/voltage_materials/aluminium_gland.png",
@@ -196,6 +205,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "MV"
+    },
+    {
+      "name": "Chromium Frame",
+      "displayName": "Chromium Frame",
+      "icon": "assets/item/voltage_materials/chromium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
       "tier": "MV"
     },
     {
@@ -343,6 +361,15 @@
       "tier": "LV"
     },
     {
+      "name": "Copper Frame",
+      "displayName": "Copper Frame",
+      "icon": "assets/item/voltage_materials/copper_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
+      "tier": "LV"
+    },
+    {
       "name": "Copper Gland",
       "displayName": "Copper Gland",
       "icon": "assets/item/voltage_materials/copper_gland.png",
@@ -484,6 +511,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "UMV"
+    },
+    {
+      "name": "Draconium Frame",
+      "displayName": "Draconium Frame",
+      "icon": "assets/item/voltage_materials/draconium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
       "tier": "UMV"
     },
     {
@@ -631,6 +667,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Iridium Frame",
+      "displayName": "Iridium Frame",
+      "icon": "assets/item/voltage_materials/iridium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
+      "tier": "ZPM"
+    },
+    {
       "name": "Iridium Gland",
       "displayName": "Iridium Gland",
       "icon": "assets/item/voltage_materials/iridium_gland.png",
@@ -772,6 +817,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "UXV"
+    },
+    {
+      "name": "Mithril Frame",
+      "displayName": "Mithril Frame",
+      "icon": "assets/item/voltage_materials/mithril_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
       "tier": "UXV"
     },
     {
@@ -919,6 +973,15 @@
       "tier": "UIV"
     },
     {
+      "name": "Naquadah Frame",
+      "displayName": "Naquadah Frame",
+      "icon": "assets/item/voltage_materials/naquadah_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
+      "tier": "UIV"
+    },
+    {
       "name": "Naquadah Gland",
       "displayName": "Naquadah Gland",
       "icon": "assets/item/voltage_materials/naquadah_gland.png",
@@ -1060,6 +1123,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Frame",
+      "displayName": "Neutronium Frame",
+      "icon": "assets/item/voltage_materials/neutronium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
       "tier": "OpV"
     },
     {
@@ -1207,6 +1279,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Osmium Frame",
+      "displayName": "Osmium Frame",
+      "icon": "assets/item/voltage_materials/osmium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
+      "tier": "ZPM"
+    },
+    {
       "name": "Osmium Gland",
       "displayName": "Osmium Gland",
       "icon": "assets/item/voltage_materials/osmium_gland.png",
@@ -1348,6 +1429,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "UEV"
+    },
+    {
+      "name": "Rutherfordium Frame",
+      "displayName": "Rutherfordium Frame",
+      "icon": "assets/item/voltage_materials/rutherfordium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
       "tier": "UEV"
     },
     {
@@ -1495,6 +1585,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Signalum Frame",
+      "displayName": "Signalum Frame",
+      "icon": "assets/item/voltage_materials/signalum_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
+      "tier": "UHV"
+    },
+    {
       "name": "Signalum Gland",
       "displayName": "Signalum Gland",
       "icon": "assets/item/voltage_materials/signalum_gland.png",
@@ -1636,6 +1735,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Frame",
+      "displayName": "Stainless Steel Frame",
+      "icon": "assets/item/voltage_materials/stainless_steel_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
       "tier": "HV"
     },
     {
@@ -1783,6 +1891,15 @@
       "tier": "MV"
     },
     {
+      "name": "Tin Frame",
+      "displayName": "Tin Frame",
+      "icon": "assets/item/voltage_materials/tin_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
+      "tier": "MV"
+    },
+    {
       "name": "Tin Gland",
       "displayName": "Tin Gland",
       "icon": "assets/item/voltage_materials/tin_gland.png",
@@ -1924,6 +2041,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Frame",
+      "displayName": "Titanium Frame",
+      "icon": "assets/item/voltage_materials/titanium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
       "tier": "EV"
     },
     {
@@ -2071,6 +2197,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Tungsten Frame",
+      "displayName": "Tungsten Frame",
+      "icon": "assets/item/voltage_materials/tungsten_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
+      "tier": "ZPM"
+    },
+    {
       "name": "Tungsten Gland",
       "displayName": "Tungsten Gland",
       "icon": "assets/item/voltage_materials/tungsten_gland.png",
@@ -2212,6 +2347,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "MAX"
+    },
+    {
+      "name": "Vibranium Frame",
+      "displayName": "Vibranium Frame",
+      "icon": "assets/item/voltage_materials/vibranium_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "frame",
       "tier": "MAX"
     },
     {
