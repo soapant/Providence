@@ -54,6 +54,7 @@ VOLTAGE_MATERIAL_FORMS = {
 VOLTAGE_PART_FORMS = {
     "motor": "Electric Motor",
     "piston": "Electric Piston",
+    "pump": "Electric Pump",
     "conveyor": "Conveyor Module",
     "emitter": "Emitter",
     "field_generator": "Field Generator",
@@ -95,7 +96,7 @@ VOLTAGE_RELATIONS = [
      "inputs": [{"voltage_form": "casing", "count": 1}, {"voltage_form": "impeller", "count": 1}, {"item": "Steel Shaft", "count": 1},
                 {"item": "Mechanical Seal", "count": 1}, {"item": "Ball Bearing", "count": 2},
                 {"voltage_part": "motor", "count": 1}],
-     "out": {"voltage_part": "piston", "count": 1}},
+     "out": {"voltage_part": "pump", "count": 1}},
     {"machine": "assembler", "mode": 0,
      "inputs": [{"voltage_form": "channel", "count": 2}, {"voltage_form": "rollers", "count": 2},
                 {"item": "Steel Shaft", "count": 2}, {"item": "Ball Bearing", "count": 4},
