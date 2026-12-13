@@ -1,0 +1,126 @@
+{
+  "tools": [
+    {
+      "name": "Hammer",
+      "file": "hammer",
+      "layers": [
+        [
+          "handle_hammer",
+          false
+        ],
+        [
+          "hammer",
+          true
+        ],
+        [
+          "hammer_overlay",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "Wire Cutter",
+      "file": "wire_cutter",
+      "layers": [
+        [
+          "wire_cutter_base",
+          true
+        ],
+        [
+          "wire_cutter",
+          true
+        ],
+        [
+          "wire_cutter_overlay",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "Saw",
+      "file": "saw",
+      "layers": [
+        [
+          "handle_saw",
+          false
+        ],
+        [
+          "saw",
+          true
+        ],
+        [
+          "saw_overlay",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "Wrench",
+      "file": "wrench",
+      "layers": [
+        [
+          "wrench",
+          true
+        ],
+        [
+          "wrench_overlay",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "File",
+      "file": "file",
+      "layers": [
+        [
+          "handle_file",
+          false
+        ],
+        [
+          "file",
+          true
+        ],
+        [
+          "file_overlay",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "Mortar",
+      "file": "mortar",
+      "layers": [
+        [
+          "mortar_base",
+          true
+        ],
+        [
+          "mortar",
+          true
+        ],
+        [
+          "mortar_overlay",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "Knife",
+      "file": "knife",
+      "layers": [
+        [
+          "knife_base",
+          true
+        ],
+        [
+          "knife",
+          true
+        ],
+        [
+          "knife_overlay",
+          false
+        ]
+      ]
+    }
+  ]
+}
