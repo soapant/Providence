@@ -37,6 +37,15 @@
       "tier": "EV"
     },
     {
+      "name": "Aluminium Case",
+      "displayName": "Aluminium Case",
+      "icon": "assets/item/voltage_materials/aluminium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "EV"
+    },
+    {
       "name": "Aluminium Casing",
       "displayName": "Aluminium Casing",
       "icon": "assets/item/voltage_materials/aluminium_casing.png",
@@ -52,6 +61,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "EV"
+    },
+    {
+      "name": "Aluminium Flow Tube",
+      "displayName": "Aluminium Flow Tube",
+      "icon": "assets/item/voltage_materials/aluminium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "EV"
     },
     {
@@ -127,6 +145,15 @@
       "tier": "EV"
     },
     {
+      "name": "Aluminium Probe",
+      "displayName": "Aluminium Probe",
+      "icon": "assets/item/voltage_materials/aluminium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "EV"
+    },
+    {
       "name": "Aluminium Pulley",
       "displayName": "Aluminium Pulley",
       "icon": "assets/item/voltage_materials/aluminium_pulley.png",
@@ -142,6 +169,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "EV"
+    },
+    {
+      "name": "Aluminium Sheath",
+      "displayName": "Aluminium Sheath",
+      "icon": "assets/item/voltage_materials/aluminium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "EV"
     },
     {
@@ -190,6 +226,15 @@
       "tier": "MV"
     },
     {
+      "name": "Chromium Case",
+      "displayName": "Chromium Case",
+      "icon": "assets/item/voltage_materials/chromium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "MV"
+    },
+    {
       "name": "Chromium Casing",
       "displayName": "Chromium Casing",
       "icon": "assets/item/voltage_materials/chromium_casing.png",
@@ -205,6 +250,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "MV"
+    },
+    {
+      "name": "Chromium Flow Tube",
+      "displayName": "Chromium Flow Tube",
+      "icon": "assets/item/voltage_materials/chromium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "MV"
     },
     {
@@ -280,6 +334,15 @@
       "tier": "MV"
     },
     {
+      "name": "Chromium Probe",
+      "displayName": "Chromium Probe",
+      "icon": "assets/item/voltage_materials/chromium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "MV"
+    },
+    {
       "name": "Chromium Pulley",
       "displayName": "Chromium Pulley",
       "icon": "assets/item/voltage_materials/chromium_pulley.png",
@@ -295,6 +358,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "MV"
+    },
+    {
+      "name": "Chromium Sheath",
+      "displayName": "Chromium Sheath",
+      "icon": "assets/item/voltage_materials/chromium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "MV"
     },
     {
@@ -343,6 +415,15 @@
       "tier": "LV"
     },
     {
+      "name": "Copper Case",
+      "displayName": "Copper Case",
+      "icon": "assets/item/voltage_materials/copper_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "LV"
+    },
+    {
       "name": "Copper Casing",
       "displayName": "Copper Casing",
       "icon": "assets/item/voltage_materials/copper_casing.png",
@@ -358,6 +439,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "LV"
+    },
+    {
+      "name": "Copper Flow Tube",
+      "displayName": "Copper Flow Tube",
+      "icon": "assets/item/voltage_materials/copper_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "LV"
     },
     {
@@ -433,6 +523,15 @@
       "tier": "LV"
     },
     {
+      "name": "Copper Probe",
+      "displayName": "Copper Probe",
+      "icon": "assets/item/voltage_materials/copper_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "LV"
+    },
+    {
       "name": "Copper Pulley",
       "displayName": "Copper Pulley",
       "icon": "assets/item/voltage_materials/copper_pulley.png",
@@ -448,6 +547,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "LV"
+    },
+    {
+      "name": "Copper Sheath",
+      "displayName": "Copper Sheath",
+      "icon": "assets/item/voltage_materials/copper_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "LV"
     },
     {
@@ -496,6 +604,15 @@
       "tier": "UMV"
     },
     {
+      "name": "Draconium Case",
+      "displayName": "Draconium Case",
+      "icon": "assets/item/voltage_materials/draconium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "UMV"
+    },
+    {
       "name": "Draconium Casing",
       "displayName": "Draconium Casing",
       "icon": "assets/item/voltage_materials/draconium_casing.png",
@@ -511,6 +628,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "UMV"
+    },
+    {
+      "name": "Draconium Flow Tube",
+      "displayName": "Draconium Flow Tube",
+      "icon": "assets/item/voltage_materials/draconium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "UMV"
     },
     {
@@ -586,6 +712,15 @@
       "tier": "UMV"
     },
     {
+      "name": "Draconium Probe",
+      "displayName": "Draconium Probe",
+      "icon": "assets/item/voltage_materials/draconium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "UMV"
+    },
+    {
       "name": "Draconium Pulley",
       "displayName": "Draconium Pulley",
       "icon": "assets/item/voltage_materials/draconium_pulley.png",
@@ -601,6 +736,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "UMV"
+    },
+    {
+      "name": "Draconium Sheath",
+      "displayName": "Draconium Sheath",
+      "icon": "assets/item/voltage_materials/draconium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "UMV"
     },
     {
@@ -649,6 +793,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Iridium Case",
+      "displayName": "Iridium Case",
+      "icon": "assets/item/voltage_materials/iridium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "ZPM"
+    },
+    {
       "name": "Iridium Casing",
       "displayName": "Iridium Casing",
       "icon": "assets/item/voltage_materials/iridium_casing.png",
@@ -664,6 +817,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Iridium Flow Tube",
+      "displayName": "Iridium Flow Tube",
+      "icon": "assets/item/voltage_materials/iridium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "ZPM"
     },
     {
@@ -739,6 +901,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Iridium Probe",
+      "displayName": "Iridium Probe",
+      "icon": "assets/item/voltage_materials/iridium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Iridium Pulley",
       "displayName": "Iridium Pulley",
       "icon": "assets/item/voltage_materials/iridium_pulley.png",
@@ -754,6 +925,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Iridium Sheath",
+      "displayName": "Iridium Sheath",
+      "icon": "assets/item/voltage_materials/iridium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "ZPM"
     },
     {
@@ -802,6 +982,15 @@
       "tier": "UXV"
     },
     {
+      "name": "Mithril Case",
+      "displayName": "Mithril Case",
+      "icon": "assets/item/voltage_materials/mithril_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "UXV"
+    },
+    {
       "name": "Mithril Casing",
       "displayName": "Mithril Casing",
       "icon": "assets/item/voltage_materials/mithril_casing.png",
@@ -817,6 +1006,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "UXV"
+    },
+    {
+      "name": "Mithril Flow Tube",
+      "displayName": "Mithril Flow Tube",
+      "icon": "assets/item/voltage_materials/mithril_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "UXV"
     },
     {
@@ -892,6 +1090,15 @@
       "tier": "UXV"
     },
     {
+      "name": "Mithril Probe",
+      "displayName": "Mithril Probe",
+      "icon": "assets/item/voltage_materials/mithril_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "UXV"
+    },
+    {
       "name": "Mithril Pulley",
       "displayName": "Mithril Pulley",
       "icon": "assets/item/voltage_materials/mithril_pulley.png",
@@ -907,6 +1114,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "UXV"
+    },
+    {
+      "name": "Mithril Sheath",
+      "displayName": "Mithril Sheath",
+      "icon": "assets/item/voltage_materials/mithril_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "UXV"
     },
     {
@@ -955,6 +1171,15 @@
       "tier": "UIV"
     },
     {
+      "name": "Naquadah Case",
+      "displayName": "Naquadah Case",
+      "icon": "assets/item/voltage_materials/naquadah_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "UIV"
+    },
+    {
       "name": "Naquadah Casing",
       "displayName": "Naquadah Casing",
       "icon": "assets/item/voltage_materials/naquadah_casing.png",
@@ -970,6 +1195,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "UIV"
+    },
+    {
+      "name": "Naquadah Flow Tube",
+      "displayName": "Naquadah Flow Tube",
+      "icon": "assets/item/voltage_materials/naquadah_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "UIV"
     },
     {
@@ -1045,6 +1279,15 @@
       "tier": "UIV"
     },
     {
+      "name": "Naquadah Probe",
+      "displayName": "Naquadah Probe",
+      "icon": "assets/item/voltage_materials/naquadah_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "UIV"
+    },
+    {
       "name": "Naquadah Pulley",
       "displayName": "Naquadah Pulley",
       "icon": "assets/item/voltage_materials/naquadah_pulley.png",
@@ -1060,6 +1303,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "UIV"
+    },
+    {
+      "name": "Naquadah Sheath",
+      "displayName": "Naquadah Sheath",
+      "icon": "assets/item/voltage_materials/naquadah_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "UIV"
     },
     {
@@ -1108,6 +1360,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Neutronium Case",
+      "displayName": "Neutronium Case",
+      "icon": "assets/item/voltage_materials/neutronium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "OpV"
+    },
+    {
       "name": "Neutronium Casing",
       "displayName": "Neutronium Casing",
       "icon": "assets/item/voltage_materials/neutronium_casing.png",
@@ -1123,6 +1384,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Flow Tube",
+      "displayName": "Neutronium Flow Tube",
+      "icon": "assets/item/voltage_materials/neutronium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "OpV"
     },
     {
@@ -1198,6 +1468,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Neutronium Probe",
+      "displayName": "Neutronium Probe",
+      "icon": "assets/item/voltage_materials/neutronium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "OpV"
+    },
+    {
       "name": "Neutronium Pulley",
       "displayName": "Neutronium Pulley",
       "icon": "assets/item/voltage_materials/neutronium_pulley.png",
@@ -1213,6 +1492,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Sheath",
+      "displayName": "Neutronium Sheath",
+      "icon": "assets/item/voltage_materials/neutronium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "OpV"
     },
     {
@@ -1261,6 +1549,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Osmium Case",
+      "displayName": "Osmium Case",
+      "icon": "assets/item/voltage_materials/osmium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "ZPM"
+    },
+    {
       "name": "Osmium Casing",
       "displayName": "Osmium Casing",
       "icon": "assets/item/voltage_materials/osmium_casing.png",
@@ -1276,6 +1573,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Osmium Flow Tube",
+      "displayName": "Osmium Flow Tube",
+      "icon": "assets/item/voltage_materials/osmium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "ZPM"
     },
     {
@@ -1351,6 +1657,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Osmium Probe",
+      "displayName": "Osmium Probe",
+      "icon": "assets/item/voltage_materials/osmium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Osmium Pulley",
       "displayName": "Osmium Pulley",
       "icon": "assets/item/voltage_materials/osmium_pulley.png",
@@ -1366,6 +1681,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Osmium Sheath",
+      "displayName": "Osmium Sheath",
+      "icon": "assets/item/voltage_materials/osmium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "ZPM"
     },
     {
@@ -1414,6 +1738,15 @@
       "tier": "UEV"
     },
     {
+      "name": "Rutherfordium Case",
+      "displayName": "Rutherfordium Case",
+      "icon": "assets/item/voltage_materials/rutherfordium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "UEV"
+    },
+    {
       "name": "Rutherfordium Casing",
       "displayName": "Rutherfordium Casing",
       "icon": "assets/item/voltage_materials/rutherfordium_casing.png",
@@ -1429,6 +1762,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "UEV"
+    },
+    {
+      "name": "Rutherfordium Flow Tube",
+      "displayName": "Rutherfordium Flow Tube",
+      "icon": "assets/item/voltage_materials/rutherfordium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "UEV"
     },
     {
@@ -1504,6 +1846,15 @@
       "tier": "UEV"
     },
     {
+      "name": "Rutherfordium Probe",
+      "displayName": "Rutherfordium Probe",
+      "icon": "assets/item/voltage_materials/rutherfordium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "UEV"
+    },
+    {
       "name": "Rutherfordium Pulley",
       "displayName": "Rutherfordium Pulley",
       "icon": "assets/item/voltage_materials/rutherfordium_pulley.png",
@@ -1519,6 +1870,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "UEV"
+    },
+    {
+      "name": "Rutherfordium Sheath",
+      "displayName": "Rutherfordium Sheath",
+      "icon": "assets/item/voltage_materials/rutherfordium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "UEV"
     },
     {
@@ -1567,6 +1927,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Signalum Case",
+      "displayName": "Signalum Case",
+      "icon": "assets/item/voltage_materials/signalum_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "UHV"
+    },
+    {
       "name": "Signalum Casing",
       "displayName": "Signalum Casing",
       "icon": "assets/item/voltage_materials/signalum_casing.png",
@@ -1582,6 +1951,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "UHV"
+    },
+    {
+      "name": "Signalum Flow Tube",
+      "displayName": "Signalum Flow Tube",
+      "icon": "assets/item/voltage_materials/signalum_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "UHV"
     },
     {
@@ -1657,6 +2035,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Signalum Probe",
+      "displayName": "Signalum Probe",
+      "icon": "assets/item/voltage_materials/signalum_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "UHV"
+    },
+    {
       "name": "Signalum Pulley",
       "displayName": "Signalum Pulley",
       "icon": "assets/item/voltage_materials/signalum_pulley.png",
@@ -1672,6 +2059,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "UHV"
+    },
+    {
+      "name": "Signalum Sheath",
+      "displayName": "Signalum Sheath",
+      "icon": "assets/item/voltage_materials/signalum_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "UHV"
     },
     {
@@ -1720,6 +2116,15 @@
       "tier": "HV"
     },
     {
+      "name": "Stainless Steel Case",
+      "displayName": "Stainless Steel Case",
+      "icon": "assets/item/voltage_materials/stainless_steel_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "HV"
+    },
+    {
       "name": "Stainless Steel Casing",
       "displayName": "Stainless Steel Casing",
       "icon": "assets/item/voltage_materials/stainless_steel_casing.png",
@@ -1735,6 +2140,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Flow Tube",
+      "displayName": "Stainless Steel Flow Tube",
+      "icon": "assets/item/voltage_materials/stainless_steel_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "HV"
     },
     {
@@ -1810,6 +2224,15 @@
       "tier": "HV"
     },
     {
+      "name": "Stainless Steel Probe",
+      "displayName": "Stainless Steel Probe",
+      "icon": "assets/item/voltage_materials/stainless_steel_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "HV"
+    },
+    {
       "name": "Stainless Steel Pulley",
       "displayName": "Stainless Steel Pulley",
       "icon": "assets/item/voltage_materials/stainless_steel_pulley.png",
@@ -1825,6 +2248,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Sheath",
+      "displayName": "Stainless Steel Sheath",
+      "icon": "assets/item/voltage_materials/stainless_steel_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "HV"
     },
     {
@@ -1873,6 +2305,15 @@
       "tier": "MV"
     },
     {
+      "name": "Tin Case",
+      "displayName": "Tin Case",
+      "icon": "assets/item/voltage_materials/tin_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "MV"
+    },
+    {
       "name": "Tin Casing",
       "displayName": "Tin Casing",
       "icon": "assets/item/voltage_materials/tin_casing.png",
@@ -1888,6 +2329,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "MV"
+    },
+    {
+      "name": "Tin Flow Tube",
+      "displayName": "Tin Flow Tube",
+      "icon": "assets/item/voltage_materials/tin_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "MV"
     },
     {
@@ -1963,6 +2413,15 @@
       "tier": "MV"
     },
     {
+      "name": "Tin Probe",
+      "displayName": "Tin Probe",
+      "icon": "assets/item/voltage_materials/tin_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "MV"
+    },
+    {
       "name": "Tin Pulley",
       "displayName": "Tin Pulley",
       "icon": "assets/item/voltage_materials/tin_pulley.png",
@@ -1978,6 +2437,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "MV"
+    },
+    {
+      "name": "Tin Sheath",
+      "displayName": "Tin Sheath",
+      "icon": "assets/item/voltage_materials/tin_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "MV"
     },
     {
@@ -2026,6 +2494,15 @@
       "tier": "EV"
     },
     {
+      "name": "Titanium Case",
+      "displayName": "Titanium Case",
+      "icon": "assets/item/voltage_materials/titanium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "EV"
+    },
+    {
       "name": "Titanium Casing",
       "displayName": "Titanium Casing",
       "icon": "assets/item/voltage_materials/titanium_casing.png",
@@ -2041,6 +2518,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Flow Tube",
+      "displayName": "Titanium Flow Tube",
+      "icon": "assets/item/voltage_materials/titanium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "EV"
     },
     {
@@ -2116,6 +2602,15 @@
       "tier": "EV"
     },
     {
+      "name": "Titanium Probe",
+      "displayName": "Titanium Probe",
+      "icon": "assets/item/voltage_materials/titanium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "EV"
+    },
+    {
       "name": "Titanium Pulley",
       "displayName": "Titanium Pulley",
       "icon": "assets/item/voltage_materials/titanium_pulley.png",
@@ -2131,6 +2626,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Sheath",
+      "displayName": "Titanium Sheath",
+      "icon": "assets/item/voltage_materials/titanium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "EV"
     },
     {
@@ -2179,6 +2683,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Tungsten Case",
+      "displayName": "Tungsten Case",
+      "icon": "assets/item/voltage_materials/tungsten_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "ZPM"
+    },
+    {
       "name": "Tungsten Casing",
       "displayName": "Tungsten Casing",
       "icon": "assets/item/voltage_materials/tungsten_casing.png",
@@ -2194,6 +2707,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Tungsten Flow Tube",
+      "displayName": "Tungsten Flow Tube",
+      "icon": "assets/item/voltage_materials/tungsten_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "ZPM"
     },
     {
@@ -2269,6 +2791,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Tungsten Probe",
+      "displayName": "Tungsten Probe",
+      "icon": "assets/item/voltage_materials/tungsten_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Tungsten Pulley",
       "displayName": "Tungsten Pulley",
       "icon": "assets/item/voltage_materials/tungsten_pulley.png",
@@ -2284,6 +2815,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Tungsten Sheath",
+      "displayName": "Tungsten Sheath",
+      "icon": "assets/item/voltage_materials/tungsten_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "ZPM"
     },
     {
@@ -2332,6 +2872,15 @@
       "tier": "MAX"
     },
     {
+      "name": "Vibranium Case",
+      "displayName": "Vibranium Case",
+      "icon": "assets/item/voltage_materials/vibranium_case.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "case",
+      "tier": "MAX"
+    },
+    {
       "name": "Vibranium Casing",
       "displayName": "Vibranium Casing",
       "icon": "assets/item/voltage_materials/vibranium_casing.png",
@@ -2347,6 +2896,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "channel",
+      "tier": "MAX"
+    },
+    {
+      "name": "Vibranium Flow Tube",
+      "displayName": "Vibranium Flow Tube",
+      "icon": "assets/item/voltage_materials/vibranium_flow_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flow_tube",
       "tier": "MAX"
     },
     {
@@ -2422,6 +2980,15 @@
       "tier": "MAX"
     },
     {
+      "name": "Vibranium Probe",
+      "displayName": "Vibranium Probe",
+      "icon": "assets/item/voltage_materials/vibranium_probe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "probe",
+      "tier": "MAX"
+    },
+    {
       "name": "Vibranium Pulley",
       "displayName": "Vibranium Pulley",
       "icon": "assets/item/voltage_materials/vibranium_pulley.png",
@@ -2437,6 +3004,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rollers",
+      "tier": "MAX"
+    },
+    {
+      "name": "Vibranium Sheath",
+      "displayName": "Vibranium Sheath",
+      "icon": "assets/item/voltage_materials/vibranium_sheath.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sheath",
       "tier": "MAX"
     },
     {
