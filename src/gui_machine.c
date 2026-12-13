@@ -228,6 +228,39 @@ void Gui_DrawMachineMode(GuiScreen *screen, int mode) {
              (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20), 0, WHITE);
 }
 
+static float GuiMachineStripSize(const GuiLayout *l) {
+  float s = (float)((l->slotSize * 3) / 4);
+  return s < 16.0f ? 16.0f : s;
+}
+
+Rectangle Gui_MachineStripLeftRect(const GuiLayout *l, float y) {
+  float s = GuiMachineStripSize(l);
+  return (Rectangle){(float)l->panelX, y, s, s};
+}
+
+Rectangle Gui_MachineStripRightRect(const GuiLayout *l, float y) {
+  float s = GuiMachineStripSize(l);
+  return (Rectangle){(float)(l->panelX + l->panelW) - s, y, s, s};
+}
+
+Rectangle Gui_MachineStripBlockRect(const GuiLayout *l, float y, int index) {
+  float s = GuiMachineStripSize(l);
+  float x = (float)l->panelX + s + 2.0f + (float)index * (s + 4.0f);
+  return (Rectangle){x, y, s, s};
+}
+
+int Gui_MachineStripVisibleCount(const GuiLayout *l, int count) {
+  float clipRight = Gui_MachineStripRightRect(l, 0.0f).x - 8.0f;
+  int visible = 0;
+  while (visible < count) {
+    Rectangle r = Gui_MachineStripBlockRect(l, 0.0f, visible);
+    if (r.x + r.width > clipRight)
+      break;
+    visible++;
+  }
+  return visible;
+}
+
 static void GuiDrawMachineMode(GuiScreen *screen) {
   if (!screen->bound)
     return;

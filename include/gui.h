@@ -137,6 +137,10 @@ void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m, int screenH)
 void Gui_DrawRecipeArrow(GuiScreen *screen, void *user);
 Rectangle Gui_RecipeArrowRect(const GuiScreen *screen);
 Rectangle Gui_MachineModeRect(const GuiScreen *screen, int mode);
+Rectangle Gui_MachineStripLeftRect(const GuiLayout *l, float y);
+Rectangle Gui_MachineStripRightRect(const GuiLayout *l, float y);
+Rectangle Gui_MachineStripBlockRect(const GuiLayout *l, float y, int index);
+int Gui_MachineStripVisibleCount(const GuiLayout *l, int count);
 void Gui_DrawMachineMode(GuiScreen *screen, int mode);
 int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
                           const struct MachineDef *m, ItemStack *previewSlots,

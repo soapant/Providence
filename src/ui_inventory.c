@@ -562,6 +562,31 @@ static void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
   }
 }
 
+static ItemId RecipeView_MachineBlockItem(const char *machineId) {
+  if (machineId == NULL || machineId[0] == '\0')
+    return ITEM_NONE;
+  for (BlockId b = 1; b < Block_Count(); b++) {
+    const MachineDef *md = Block_GetMachineDef(b);
+    if (md == NULL)
+      continue;
+    if (strcmp(md->id, machineId) != 0 &&
+        !(md->recipeId != NULL && strcmp(md->recipeId, machineId) == 0))
+      continue;
+    ItemId item = Item_ForBlock(b);
+    if (item == ITEM_NONE) {
+      BlockType *bt = Block_GetType(b);
+      if (bt != NULL && bt->drop != BLOCK_AIR)
+        item = Item_ForBlock(bt->drop);
+    }
+    if (item != ITEM_NONE)
+      return item;
+  }
+  const MachineDef *m = Machine_Find(machineId);
+  if (m != NULL && m->name[0] != '\0')
+    return Item_FromName(m->name);
+  return Item_FromName(machineId);
+}
+
 static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!game->recipeView.open) return;
   bool machineMode = game->recipeView.machine[0] != '\0';
@@ -607,6 +632,9 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     if (pageIndices[i] == currentGlobal) { page = i; break; }
 
   GuiLayout l = Gui_MakeLayout(w,h);
+  const MachineDef *curM = Machine_Find(curMachine);
+  if (curM != NULL)
+    GuiLayout_FitMachine(&l, curM, h);
   int headerH = 130;
   float cx = (float)l.panelX + (float)l.panelW * 0.5f;
   float machineY = (float)l.panelY - 88.0f;
@@ -617,14 +645,31 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   Rectangle mRight = {cx + 138.0f, machineY, 32.0f, 32.0f};
   Rectangle pLeft = {cx - 96.0f, pageY, 32.0f, 32.0f};
   Rectangle pRight = {cx + 64.0f, pageY, 32.0f, 32.0f};
+  float stripSize = Gui_MachineStripBlockRect(&l, 0.0f, 0).height;
+  float stripY = (float)drawPanelY - 4.0f - stripSize;
+  Rectangle sLeft = Gui_MachineStripLeftRect(&l, stripY);
+  Rectangle sRight = Gui_MachineStripRightRect(&l, stripY);
   {
     Vector2 mouse = GetMousePosition();
     if (machineCount > 1 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       int newMachine = machineIndex;
-      if (CheckCollisionPointRec(mouse, mLeft))
+      if (CheckCollisionPointRec(mouse, mLeft) ||
+          CheckCollisionPointRec(mouse, sLeft))
         newMachine = (machineIndex - 1 + machineCount) % machineCount;
-      else if (CheckCollisionPointRec(mouse, mRight))
+      else if (CheckCollisionPointRec(mouse, mRight) ||
+               CheckCollisionPointRec(mouse, sRight))
         newMachine = (machineIndex + 1) % machineCount;
+      if (newMachine == machineIndex) {
+        int vis = Gui_MachineStripVisibleCount(&l, machineCount);
+        for (int k = 0; k < vis; k++) {
+          if (k != machineIndex &&
+              CheckCollisionPointRec(
+                  mouse, Gui_MachineStripBlockRect(&l, stripY, k))) {
+            newMachine = k;
+            break;
+          }
+        }
+      }
       if (newMachine != machineIndex) {
         for (int i = 0; i < count; i++) {
           const Recipe *rr = Recipes_Get(indices[i]);
@@ -659,11 +704,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   const Recipe *r = Recipes_Get(pageIndices[page]);
   if (!r) { free(indices); return; }
 
+  /* Fit above used the pre-input machine; a machine switch refits next frame. */
   const MachineDef *m = Machine_Find(r->machine);
-  if (m != NULL)
-    GuiLayout_FitMachine(&l, m, h);
-  drawPanelY = l.panelY - headerH;
-  drawPanelH = l.panelH + headerH;
   DrawRectangle(0,0,w,h,(Color){0,0,0,120});
   Ui_DrawPanelTex(Ui_TexMainPanel(), (Rectangle){(float)l.panelX,(float)drawPanelY,(float)l.panelW,(float)drawPanelH}, WHITE);
   GuiScreen preview={0};
@@ -723,6 +765,25 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     Color mrc = canMachine && CheckCollisionPointRec(mouse, mRight) ? YELLOW : (canMachine ? WHITE : GRAY);
     Color plc = canPage && CheckCollisionPointRec(mouse, pLeft) ? YELLOW : (canPage ? WHITE : GRAY);
     Color prc = canPage && CheckCollisionPointRec(mouse, pRight) ? YELLOW : (canPage ? WHITE : GRAY);
+    Color slc = canMachine && CheckCollisionPointRec(mouse, sLeft) ? YELLOW : (canMachine ? WHITE : GRAY);
+    Color src2 = canMachine && CheckCollisionPointRec(mouse, sRight) ? YELLOW : (canMachine ? WHITE : GRAY);
+    DrawTextEx(Ui_Font(), "<", (Vector2){sLeft.x + 6, sLeft.y + (sLeft.height - 34.0f) * 0.5f}, Ui_Scale(34), 0, slc);
+    DrawTextEx(Ui_Font(), ">", (Vector2){sRight.x + 4, sRight.y + (sRight.height - 34.0f) * 0.5f}, Ui_Scale(34), 0, src2);
+    int vis = Gui_MachineStripVisibleCount(&l, machineCount);
+    for (int k = 0; k < vis; k++) {
+      Rectangle br = Gui_MachineStripBlockRect(&l, stripY, k);
+      ItemId iconId = RecipeView_MachineBlockItem(machines[k]);
+      if (iconId != ITEM_NONE) {
+        ItemStack st = {0};
+        st.id = iconId;
+        st.count = 1;
+        DrawStackIcon(&st, br.x, br.y, br.width);
+      }
+      if (k == machineIndex)
+        DrawRectangleLinesEx(br, 3, YELLOW);
+      else if (CheckCollisionPointRec(mouse, br))
+        DrawRectangleLinesEx(br, 2, WHITE);
+    }
     DrawRectangleRec((Rectangle){mLeft.x - 4, machineY - 6, (mRight.x + mRight.width) - (mLeft.x - 4) + 4, 30}, (Color){39, 40, 59, 255});
     DrawRectangleRec((Rectangle){pLeft.x - 4, pageY - 6, (pRight.x + pRight.width) - (pLeft.x - 4) + 4, 30}, (Color){39, 40, 59, 255});
     DrawTextEx(Ui_Font(), "<", (Vector2){mLeft.x + 6, mLeft.y - 8}, Ui_Scale(34), 0, mlc);

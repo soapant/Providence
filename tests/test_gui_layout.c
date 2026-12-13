@@ -107,6 +107,35 @@ int main(void) {
   assert(cs.slotCount == 27);
   AssertNoOverlaps(&cs);
 
+  /* Floating machine strip above the recipe-view panel: arrows at the
+     panel edges, blocks laid out left-to-right between them, clipped to
+     the panel width. */
+  {
+    GuiLayout sl = Gui_MakeLayout(1920, 1080);
+    float sy = (float)(sl.panelY - 130) - 4.0f -
+               (float)(sl.slotSize * 3 / 4);
+    Rectangle sL = Gui_MachineStripLeftRect(&sl, sy);
+    Rectangle sR = Gui_MachineStripRightRect(&sl, sy);
+    assert(sL.x == (float)sl.panelX);
+    assert(sR.x + sR.width == (float)(sl.panelX + sl.panelW));
+    assert(sL.y == sy && sR.y == sy);
+    Rectangle b0 = Gui_MachineStripBlockRect(&sl, sy, 0);
+    Rectangle b1 = Gui_MachineStripBlockRect(&sl, sy, 1);
+    assert(b0.x > sL.x + sL.width);
+    assert(b1.x > b0.x + b0.width);
+    assert(b0.width == (float)(sl.slotSize * 3 / 4) &&
+           b0.height == (float)(sl.slotSize * 3 / 4));
+    int vis = Gui_MachineStripVisibleCount(&sl, 1000);
+    assert(vis >= 5);
+    assert(Gui_MachineStripVisibleCount(&sl, 3) == 3);
+    Rectangle last = Gui_MachineStripBlockRect(&sl, sy, vis - 1);
+    assert(last.x + last.width <= sR.x - 8.0f);
+    Rectangle beyond = Gui_MachineStripBlockRect(&sl, sy, vis);
+    assert(beyond.x + beyond.width > sR.x - 8.0f);
+    assert(!RectsOverlap(b0, sL));
+    assert(!RectsOverlap(last, sR));
+  }
+
   CloseWindow();
   printf("ok\n");
   return 0;
