@@ -247,8 +247,8 @@ static void RelationShapedMaterial(const MaterialData *mat) {
   }
 }
 
-RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
-  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
+static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu) {
+  for (VoltageTier t = firstTier; t <= VOLT_MAX; t++) {
     const VoltageTierDef *td = VoltageTier_Get(t);
     if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
       continue;
@@ -261,19 +261,25 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
       if (rel->timeMult > 0)
         n += snprintf(buf + n, sizeof(buf) - (size_t)n, " | %ldt",
                       RelationTicks(rel->timeMult, mat));
-      n += snprintf(buf + n, sizeof(buf) - (size_t)n, " | %llueu",
-                    (unsigned long long)VoltageTier_EuPerTick(t));
+      if (withEu)
+        n += snprintf(buf + n, sizeof(buf) - (size_t)n, " | %llueu",
+                      (unsigned long long)VoltageTier_EuPerTick(t));
       if (rel->mode != 0)
         snprintf(buf + n, sizeof(buf) - (size_t)n, " | mode:%d", rel->mode);
       recipe_tier(t, buf);
     }
   }
+}
+
+RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
+  RelationVoltageTierRecipes(VOLT_ULV, true);
   for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
        i++)
     recipe_tier(VOLT_ULV, genericRelations[i]);
 }
 
 RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
+  RelationVoltageTierRecipes(VOLT_LV, false);
   recipe("1 SMC Core + 6 Tin Winding + 1 Tin Cage + 1 Steel Shaft + 1 Cast "
          "Iron Housing + 2 Ball Bearing + 1 Resin -> 1 ULV Electric Motor");
   recipe(
