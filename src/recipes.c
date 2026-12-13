@@ -886,6 +886,10 @@ static void Recipes_FlushQueuedDefs(void) {
       r.euPerTick = (uint32_t)VoltageTier_EuPerTick(def->tier);
       r.voltageFloor = (uint8_t)def->tier;
     }
+    if (strcasecmp(r.machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
+      r.energyType = RECIPE_ENERGY_NONE;
+      r.euPerTick = 0;
+    }
     bool shapedPattern = def->shapeRows[0] != NULL;
     int shapeN = shapedPattern ? 9 : 0;
     int plainInN = shapedPattern || def->inputs == NULL ? 0 : def->inputCount;

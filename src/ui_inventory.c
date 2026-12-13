@@ -345,6 +345,15 @@ static int RecipeView_Indices(GameState *game, int *out, int max) {
   return n;
 }
 
+static int RecipeView_PickInitialIndex(const int *indices, int count) {
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(indices[i]);
+    if (r != NULL && strcmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0)
+      return i;
+  }
+  return 0;
+}
+
 static bool RecipeView_Open(GameState *game, ItemId id, int mode) {
   RecipeViewState prev = game->recipeView;
   game->recipeView.machine[0] = '\0';
@@ -354,13 +363,14 @@ static bool RecipeView_Open(GameState *game, ItemId id, int mode) {
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
+  int pick = count > 0 ? RecipeView_PickInitialIndex(indices, count) : 0;
   free(indices);
   if (count <= 0) {
     game->recipeView = prev;
     return false;
   }
   game->recipeView.open = true;
-  game->recipeView.index = 0;
+  game->recipeView.index = pick;
   return true;
 }
 
@@ -373,13 +383,14 @@ static bool RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
+  int pick = count > 0 ? RecipeView_PickInitialIndex(indices, count) : 0;
   free(indices);
   if (count <= 0) {
     game->recipeView = prev;
     return false;
   }
   game->recipeView.open = true;
-  game->recipeView.index = 0;
+  game->recipeView.index = pick;
   return true;
 }
 
@@ -661,6 +672,14 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     if (!dup) machines[machineCount++] = rr->machine;
   }
   if (machineCount <= 0) { free(indices); game->recipeView.open = false; return; }
+  for (int k = 1; k < machineCount; k++) {
+    if (strcmp(machines[k], RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
+      const char *ct = machines[k];
+      memmove(&machines[1], &machines[0], (size_t)k * sizeof(machines[0]));
+      machines[0] = ct;
+      break;
+    }
+  }
 
   if (game->recipeView.index < 0) game->recipeView.index = 0;
   if (game->recipeView.index >= count) game->recipeView.index = count - 1;
@@ -835,7 +854,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     int craftInputs = r->inputCount < 9 ? r->inputCount : 9;
     for(int i=0;i<craftInputs;i++) Ingredient_ToStack(&r->inputs[i], &slots[i]);
     Ingredient_ToStack(Recipe_Output(r), &slots[9]);
-    for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; if (!r->shaped && i >= craftInputs) continue; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(l.slotSize+l.pad)),(float)(craftY+yy*(l.slotSize+l.pad)),(float)l.slotSize,(float)l.slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
+    for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(l.slotSize+l.pad)),(float)(craftY+yy*(l.slotSize+l.pad)),(float)l.slotSize,(float)l.slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
     int outX=craftX+3*(l.slotSize+l.pad)+30, outY=craftY+(3*l.slotSize+2*l.pad)/2-l.slotSize/2;
     Gui_AddSlotEx(&preview,(Rectangle){(float)outX,(float)outY,(float)l.slotSize,(float)l.slotSize}, &slots[9], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 9, NULL);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
