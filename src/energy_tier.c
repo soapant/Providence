@@ -13,6 +13,7 @@
 
 static char kTierNames[VOLT_COUNT][TIER_NAME_MAX];
 static char kTierColors[VOLT_COUNT][TIER_COLOR_MAX];
+static char kTierMaterials[VOLT_COUNT][32];
 static VoltageTierDef kTiers[VOLT_COUNT];
 static bool kTiersLoaded;
 
@@ -31,6 +32,7 @@ bool VoltageTier_LoadData(const char *jsonPath) {
   VoltageTierDef defs[VOLT_COUNT] = {0};
   char names[VOLT_COUNT][TIER_NAME_MAX] = {{0}};
   char colors[VOLT_COUNT][TIER_COLOR_MAX] = {{0}};
+  char mats[VOLT_COUNT][32] = {{0}};
   int row = 0;
   int count = Json_Len(rows);
   for (int i = 0; i < count && row < VOLT_COUNT; i++) {
@@ -53,6 +55,9 @@ bool VoltageTier_LoadData(const char *jsonPath) {
                               strcasecmp(oc, "yes") == 0 ||
                               strcmp(oc, "1") == 0);
     defs[row].color = colors[row];
+    const char *mat = Json_Str(Json_Get(el, "ingotMaterial"));
+    snprintf(mats[row], sizeof(mats[row]), "%s", mat != NULL ? mat : "");
+    defs[row].ingotMaterial = mats[row];
     row++;
   }
   Json_Free(root);
@@ -64,9 +69,11 @@ bool VoltageTier_LoadData(const char *jsonPath) {
   memcpy(kTierNames, names, sizeof(kTierNames));
   memcpy(kTierColors, colors, sizeof(kTierColors));
   memcpy(kTiers, defs, sizeof(kTiers));
+  memcpy(kTierMaterials, mats, sizeof(kTierMaterials));
   for (int i = 0; i < VOLT_COUNT; i++) {
     kTiers[i].name = kTierNames[i];
     kTiers[i].color = kTierColors[i];
+    kTiers[i].ingotMaterial = kTierMaterials[i];
   }
   kTiersLoaded = true;
   return true;

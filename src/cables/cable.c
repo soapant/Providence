@@ -285,7 +285,10 @@ bool Cable_Register(CableDef def) {
   _b.tickOnPlace = true;
   {
     char tags[32];
-    snprintf(tags, sizeof(tags), "wire_%ux", stored.amps);
+    if (stored.amps == 1)
+      snprintf(tags, sizeof(tags), "wire_%ux,voltage_form:wire", stored.amps);
+    else
+      snprintf(tags, sizeof(tags), "wire_%ux", stored.amps);
     char euText[32];
     uint64_t maxEu = (uint64_t)stored.amps * VoltageTier_EuPerTick(stored.maxTier);
     CableFormatNumber(maxEu, euText, sizeof(euText));

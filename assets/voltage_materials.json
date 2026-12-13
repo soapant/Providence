@@ -6,7 +6,7 @@
       "icon": "assets/item/voltage_materials/aluminium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "EV"
     },
     {
@@ -15,7 +15,7 @@
       "icon": "assets/item/voltage_materials/aluminium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "EV"
     },
     {
@@ -24,7 +24,7 @@
       "icon": "assets/item/voltage_materials/aluminium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "EV"
     },
     {
@@ -33,7 +33,7 @@
       "icon": "assets/item/voltage_materials/aluminium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "EV"
     },
     {
@@ -42,7 +42,7 @@
       "icon": "assets/item/voltage_materials/aluminium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "EV"
     },
     {
@@ -51,7 +51,7 @@
       "icon": "assets/item/voltage_materials/aluminium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "EV"
     },
     {
@@ -60,7 +60,7 @@
       "icon": "assets/item/voltage_materials/aluminium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "EV"
     },
     {
@@ -69,7 +69,7 @@
       "icon": "assets/item/voltage_materials/aluminium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "EV"
     },
     {
@@ -78,7 +78,7 @@
       "icon": "assets/item/voltage_materials/aluminium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "EV"
     },
     {
@@ -87,7 +87,7 @@
       "icon": "assets/item/voltage_materials/aluminium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "EV"
     },
     {
@@ -96,7 +96,7 @@
       "icon": "assets/item/voltage_materials/aluminium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "EV"
     },
     {
@@ -105,7 +105,7 @@
       "icon": "assets/item/voltage_materials/aluminium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "EV"
     },
     {
@@ -114,7 +114,7 @@
       "icon": "assets/item/voltage_materials/aluminium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "EV"
     },
     {
@@ -123,7 +123,7 @@
       "icon": "assets/item/voltage_materials/aluminium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "EV"
     },
     {
@@ -132,7 +132,7 @@
       "icon": "assets/item/voltage_materials/aluminium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "EV"
     },
     {
@@ -141,7 +141,7 @@
       "icon": "assets/item/voltage_materials/aluminium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "EV"
     },
     {
@@ -150,7 +150,7 @@
       "icon": "assets/item/voltage_materials/aluminium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "EV"
     },
     {
@@ -159,7 +159,7 @@
       "icon": "assets/item/voltage_materials/aluminium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "EV"
     },
     {
@@ -168,7 +168,7 @@
       "icon": "assets/item/voltage_materials/aluminium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "EV"
     },
     {
@@ -177,7 +177,7 @@
       "icon": "assets/item/voltage_materials/aluminium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "EV"
     },
     {
@@ -186,7 +186,7 @@
       "icon": "assets/item/voltage_materials/aluminium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "EV"
     },
     {
@@ -195,7 +195,7 @@
       "icon": "assets/item/voltage_materials/chromium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "MV"
     },
     {
@@ -204,7 +204,7 @@
       "icon": "assets/item/voltage_materials/chromium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "MV"
     },
     {
@@ -213,7 +213,7 @@
       "icon": "assets/item/voltage_materials/chromium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "MV"
     },
     {
@@ -222,7 +222,7 @@
       "icon": "assets/item/voltage_materials/chromium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "MV"
     },
     {
@@ -231,7 +231,7 @@
       "icon": "assets/item/voltage_materials/chromium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "MV"
     },
     {
@@ -240,7 +240,7 @@
       "icon": "assets/item/voltage_materials/chromium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "MV"
     },
     {
@@ -249,7 +249,7 @@
       "icon": "assets/item/voltage_materials/chromium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "MV"
     },
     {
@@ -258,7 +258,7 @@
       "icon": "assets/item/voltage_materials/chromium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "MV"
     },
     {
@@ -267,7 +267,7 @@
       "icon": "assets/item/voltage_materials/chromium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "MV"
     },
     {
@@ -276,7 +276,7 @@
       "icon": "assets/item/voltage_materials/chromium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "MV"
     },
     {
@@ -285,7 +285,7 @@
       "icon": "assets/item/voltage_materials/chromium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "MV"
     },
     {
@@ -294,7 +294,7 @@
       "icon": "assets/item/voltage_materials/chromium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "MV"
     },
     {
@@ -303,7 +303,7 @@
       "icon": "assets/item/voltage_materials/chromium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "MV"
     },
     {
@@ -312,7 +312,7 @@
       "icon": "assets/item/voltage_materials/chromium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "MV"
     },
     {
@@ -321,7 +321,7 @@
       "icon": "assets/item/voltage_materials/chromium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "MV"
     },
     {
@@ -330,7 +330,7 @@
       "icon": "assets/item/voltage_materials/chromium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "MV"
     },
     {
@@ -339,7 +339,7 @@
       "icon": "assets/item/voltage_materials/chromium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "MV"
     },
     {
@@ -348,7 +348,7 @@
       "icon": "assets/item/voltage_materials/chromium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "MV"
     },
     {
@@ -357,7 +357,7 @@
       "icon": "assets/item/voltage_materials/chromium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "MV"
     },
     {
@@ -366,7 +366,7 @@
       "icon": "assets/item/voltage_materials/chromium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "MV"
     },
     {
@@ -375,7 +375,7 @@
       "icon": "assets/item/voltage_materials/chromium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "MV"
     },
     {
@@ -384,7 +384,7 @@
       "icon": "assets/item/voltage_materials/copper_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "LV"
     },
     {
@@ -393,7 +393,7 @@
       "icon": "assets/item/voltage_materials/copper_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "LV"
     },
     {
@@ -402,7 +402,7 @@
       "icon": "assets/item/voltage_materials/copper_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "LV"
     },
     {
@@ -411,7 +411,7 @@
       "icon": "assets/item/voltage_materials/copper_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "LV"
     },
     {
@@ -420,7 +420,7 @@
       "icon": "assets/item/voltage_materials/copper_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "LV"
     },
     {
@@ -429,7 +429,7 @@
       "icon": "assets/item/voltage_materials/copper_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "LV"
     },
     {
@@ -438,7 +438,7 @@
       "icon": "assets/item/voltage_materials/copper_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "LV"
     },
     {
@@ -447,7 +447,7 @@
       "icon": "assets/item/voltage_materials/copper_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "LV"
     },
     {
@@ -456,7 +456,7 @@
       "icon": "assets/item/voltage_materials/copper_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "LV"
     },
     {
@@ -465,7 +465,7 @@
       "icon": "assets/item/voltage_materials/copper_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "LV"
     },
     {
@@ -474,7 +474,7 @@
       "icon": "assets/item/voltage_materials/copper_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "LV"
     },
     {
@@ -483,7 +483,7 @@
       "icon": "assets/item/voltage_materials/copper_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "LV"
     },
     {
@@ -492,7 +492,7 @@
       "icon": "assets/item/voltage_materials/copper_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "LV"
     },
     {
@@ -501,7 +501,7 @@
       "icon": "assets/item/voltage_materials/copper_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "LV"
     },
     {
@@ -510,7 +510,7 @@
       "icon": "assets/item/voltage_materials/copper_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "LV"
     },
     {
@@ -519,7 +519,7 @@
       "icon": "assets/item/voltage_materials/copper_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "LV"
     },
     {
@@ -528,7 +528,7 @@
       "icon": "assets/item/voltage_materials/copper_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "LV"
     },
     {
@@ -537,7 +537,7 @@
       "icon": "assets/item/voltage_materials/copper_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "LV"
     },
     {
@@ -546,7 +546,7 @@
       "icon": "assets/item/voltage_materials/copper_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "LV"
     },
     {
@@ -555,7 +555,7 @@
       "icon": "assets/item/voltage_materials/copper_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "LV"
     },
     {
@@ -564,7 +564,7 @@
       "icon": "assets/item/voltage_materials/copper_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "LV"
     },
     {
@@ -573,7 +573,7 @@
       "icon": "assets/item/voltage_materials/draconium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "UMV"
     },
     {
@@ -582,7 +582,7 @@
       "icon": "assets/item/voltage_materials/draconium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "UMV"
     },
     {
@@ -591,7 +591,7 @@
       "icon": "assets/item/voltage_materials/draconium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "UMV"
     },
     {
@@ -600,7 +600,7 @@
       "icon": "assets/item/voltage_materials/draconium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "UMV"
     },
     {
@@ -609,7 +609,7 @@
       "icon": "assets/item/voltage_materials/draconium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "UMV"
     },
     {
@@ -618,7 +618,7 @@
       "icon": "assets/item/voltage_materials/draconium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "UMV"
     },
     {
@@ -627,7 +627,7 @@
       "icon": "assets/item/voltage_materials/draconium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "UMV"
     },
     {
@@ -636,7 +636,7 @@
       "icon": "assets/item/voltage_materials/draconium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "UMV"
     },
     {
@@ -645,7 +645,7 @@
       "icon": "assets/item/voltage_materials/draconium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "UMV"
     },
     {
@@ -654,7 +654,7 @@
       "icon": "assets/item/voltage_materials/draconium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "UMV"
     },
     {
@@ -663,7 +663,7 @@
       "icon": "assets/item/voltage_materials/draconium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "UMV"
     },
     {
@@ -672,7 +672,7 @@
       "icon": "assets/item/voltage_materials/draconium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "UMV"
     },
     {
@@ -681,7 +681,7 @@
       "icon": "assets/item/voltage_materials/draconium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "UMV"
     },
     {
@@ -690,7 +690,7 @@
       "icon": "assets/item/voltage_materials/draconium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "UMV"
     },
     {
@@ -699,7 +699,7 @@
       "icon": "assets/item/voltage_materials/draconium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "UMV"
     },
     {
@@ -708,7 +708,7 @@
       "icon": "assets/item/voltage_materials/draconium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "UMV"
     },
     {
@@ -717,7 +717,7 @@
       "icon": "assets/item/voltage_materials/draconium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "UMV"
     },
     {
@@ -726,7 +726,7 @@
       "icon": "assets/item/voltage_materials/draconium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "UMV"
     },
     {
@@ -735,7 +735,7 @@
       "icon": "assets/item/voltage_materials/draconium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "UMV"
     },
     {
@@ -744,7 +744,7 @@
       "icon": "assets/item/voltage_materials/draconium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "UMV"
     },
     {
@@ -753,7 +753,7 @@
       "icon": "assets/item/voltage_materials/draconium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "UMV"
     },
     {
@@ -762,7 +762,7 @@
       "icon": "assets/item/voltage_materials/iridium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "ZPM"
     },
     {
@@ -771,7 +771,7 @@
       "icon": "assets/item/voltage_materials/iridium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "ZPM"
     },
     {
@@ -780,7 +780,7 @@
       "icon": "assets/item/voltage_materials/iridium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "ZPM"
     },
     {
@@ -789,7 +789,7 @@
       "icon": "assets/item/voltage_materials/iridium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "ZPM"
     },
     {
@@ -798,7 +798,7 @@
       "icon": "assets/item/voltage_materials/iridium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "ZPM"
     },
     {
@@ -807,7 +807,7 @@
       "icon": "assets/item/voltage_materials/iridium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "ZPM"
     },
     {
@@ -816,7 +816,7 @@
       "icon": "assets/item/voltage_materials/iridium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "ZPM"
     },
     {
@@ -825,7 +825,7 @@
       "icon": "assets/item/voltage_materials/iridium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "ZPM"
     },
     {
@@ -834,7 +834,7 @@
       "icon": "assets/item/voltage_materials/iridium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "ZPM"
     },
     {
@@ -843,7 +843,7 @@
       "icon": "assets/item/voltage_materials/iridium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "ZPM"
     },
     {
@@ -852,7 +852,7 @@
       "icon": "assets/item/voltage_materials/iridium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "ZPM"
     },
     {
@@ -861,7 +861,7 @@
       "icon": "assets/item/voltage_materials/iridium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "ZPM"
     },
     {
@@ -870,7 +870,7 @@
       "icon": "assets/item/voltage_materials/iridium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "ZPM"
     },
     {
@@ -879,7 +879,7 @@
       "icon": "assets/item/voltage_materials/iridium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "ZPM"
     },
     {
@@ -888,7 +888,7 @@
       "icon": "assets/item/voltage_materials/iridium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "ZPM"
     },
     {
@@ -897,7 +897,7 @@
       "icon": "assets/item/voltage_materials/iridium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "ZPM"
     },
     {
@@ -906,7 +906,7 @@
       "icon": "assets/item/voltage_materials/iridium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "ZPM"
     },
     {
@@ -915,7 +915,7 @@
       "icon": "assets/item/voltage_materials/iridium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "ZPM"
     },
     {
@@ -924,7 +924,7 @@
       "icon": "assets/item/voltage_materials/iridium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "ZPM"
     },
     {
@@ -933,7 +933,7 @@
       "icon": "assets/item/voltage_materials/iridium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "ZPM"
     },
     {
@@ -942,7 +942,7 @@
       "icon": "assets/item/voltage_materials/iridium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "ZPM"
     },
     {
@@ -951,7 +951,7 @@
       "icon": "assets/item/voltage_materials/mithril_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "UXV"
     },
     {
@@ -960,7 +960,7 @@
       "icon": "assets/item/voltage_materials/mithril_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "UXV"
     },
     {
@@ -969,7 +969,7 @@
       "icon": "assets/item/voltage_materials/mithril_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "UXV"
     },
     {
@@ -978,7 +978,7 @@
       "icon": "assets/item/voltage_materials/mithril_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "UXV"
     },
     {
@@ -987,7 +987,7 @@
       "icon": "assets/item/voltage_materials/mithril_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "UXV"
     },
     {
@@ -996,7 +996,7 @@
       "icon": "assets/item/voltage_materials/mithril_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "UXV"
     },
     {
@@ -1005,7 +1005,7 @@
       "icon": "assets/item/voltage_materials/mithril_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "UXV"
     },
     {
@@ -1014,7 +1014,7 @@
       "icon": "assets/item/voltage_materials/mithril_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "UXV"
     },
     {
@@ -1023,7 +1023,7 @@
       "icon": "assets/item/voltage_materials/mithril_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "UXV"
     },
     {
@@ -1032,7 +1032,7 @@
       "icon": "assets/item/voltage_materials/mithril_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "UXV"
     },
     {
@@ -1041,7 +1041,7 @@
       "icon": "assets/item/voltage_materials/mithril_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "UXV"
     },
     {
@@ -1050,7 +1050,7 @@
       "icon": "assets/item/voltage_materials/mithril_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "UXV"
     },
     {
@@ -1059,7 +1059,7 @@
       "icon": "assets/item/voltage_materials/mithril_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "UXV"
     },
     {
@@ -1068,7 +1068,7 @@
       "icon": "assets/item/voltage_materials/mithril_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "UXV"
     },
     {
@@ -1077,7 +1077,7 @@
       "icon": "assets/item/voltage_materials/mithril_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "UXV"
     },
     {
@@ -1086,7 +1086,7 @@
       "icon": "assets/item/voltage_materials/mithril_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "UXV"
     },
     {
@@ -1095,7 +1095,7 @@
       "icon": "assets/item/voltage_materials/mithril_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "UXV"
     },
     {
@@ -1104,7 +1104,7 @@
       "icon": "assets/item/voltage_materials/mithril_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "UXV"
     },
     {
@@ -1113,7 +1113,7 @@
       "icon": "assets/item/voltage_materials/mithril_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "UXV"
     },
     {
@@ -1122,7 +1122,7 @@
       "icon": "assets/item/voltage_materials/mithril_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "UXV"
     },
     {
@@ -1131,7 +1131,7 @@
       "icon": "assets/item/voltage_materials/mithril_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "UXV"
     },
     {
@@ -1140,7 +1140,7 @@
       "icon": "assets/item/voltage_materials/naquadah_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "UIV"
     },
     {
@@ -1149,7 +1149,7 @@
       "icon": "assets/item/voltage_materials/naquadah_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "UIV"
     },
     {
@@ -1158,7 +1158,7 @@
       "icon": "assets/item/voltage_materials/naquadah_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "UIV"
     },
     {
@@ -1167,7 +1167,7 @@
       "icon": "assets/item/voltage_materials/naquadah_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "UIV"
     },
     {
@@ -1176,7 +1176,7 @@
       "icon": "assets/item/voltage_materials/naquadah_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "UIV"
     },
     {
@@ -1185,7 +1185,7 @@
       "icon": "assets/item/voltage_materials/naquadah_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "UIV"
     },
     {
@@ -1194,7 +1194,7 @@
       "icon": "assets/item/voltage_materials/naquadah_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "UIV"
     },
     {
@@ -1203,7 +1203,7 @@
       "icon": "assets/item/voltage_materials/naquadah_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "UIV"
     },
     {
@@ -1212,7 +1212,7 @@
       "icon": "assets/item/voltage_materials/naquadah_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "UIV"
     },
     {
@@ -1221,7 +1221,7 @@
       "icon": "assets/item/voltage_materials/naquadah_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "UIV"
     },
     {
@@ -1230,7 +1230,7 @@
       "icon": "assets/item/voltage_materials/naquadah_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "UIV"
     },
     {
@@ -1239,7 +1239,7 @@
       "icon": "assets/item/voltage_materials/naquadah_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "UIV"
     },
     {
@@ -1248,7 +1248,7 @@
       "icon": "assets/item/voltage_materials/naquadah_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "UIV"
     },
     {
@@ -1257,7 +1257,7 @@
       "icon": "assets/item/voltage_materials/naquadah_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "UIV"
     },
     {
@@ -1266,7 +1266,7 @@
       "icon": "assets/item/voltage_materials/naquadah_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "UIV"
     },
     {
@@ -1275,7 +1275,7 @@
       "icon": "assets/item/voltage_materials/naquadah_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "UIV"
     },
     {
@@ -1284,7 +1284,7 @@
       "icon": "assets/item/voltage_materials/naquadah_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "UIV"
     },
     {
@@ -1293,7 +1293,7 @@
       "icon": "assets/item/voltage_materials/naquadah_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "UIV"
     },
     {
@@ -1302,7 +1302,7 @@
       "icon": "assets/item/voltage_materials/naquadah_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "UIV"
     },
     {
@@ -1311,7 +1311,7 @@
       "icon": "assets/item/voltage_materials/naquadah_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "UIV"
     },
     {
@@ -1320,7 +1320,7 @@
       "icon": "assets/item/voltage_materials/naquadah_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "UIV"
     },
     {
@@ -1329,7 +1329,7 @@
       "icon": "assets/item/voltage_materials/neutronium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "OpV"
     },
     {
@@ -1338,7 +1338,7 @@
       "icon": "assets/item/voltage_materials/neutronium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "OpV"
     },
     {
@@ -1347,7 +1347,7 @@
       "icon": "assets/item/voltage_materials/neutronium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "OpV"
     },
     {
@@ -1356,7 +1356,7 @@
       "icon": "assets/item/voltage_materials/neutronium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "OpV"
     },
     {
@@ -1365,7 +1365,7 @@
       "icon": "assets/item/voltage_materials/neutronium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "OpV"
     },
     {
@@ -1374,7 +1374,7 @@
       "icon": "assets/item/voltage_materials/neutronium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "OpV"
     },
     {
@@ -1383,7 +1383,7 @@
       "icon": "assets/item/voltage_materials/neutronium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "OpV"
     },
     {
@@ -1392,7 +1392,7 @@
       "icon": "assets/item/voltage_materials/neutronium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "OpV"
     },
     {
@@ -1401,7 +1401,7 @@
       "icon": "assets/item/voltage_materials/neutronium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "OpV"
     },
     {
@@ -1410,7 +1410,7 @@
       "icon": "assets/item/voltage_materials/neutronium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "OpV"
     },
     {
@@ -1419,7 +1419,7 @@
       "icon": "assets/item/voltage_materials/neutronium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "OpV"
     },
     {
@@ -1428,7 +1428,7 @@
       "icon": "assets/item/voltage_materials/neutronium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "OpV"
     },
     {
@@ -1437,7 +1437,7 @@
       "icon": "assets/item/voltage_materials/neutronium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "OpV"
     },
     {
@@ -1446,7 +1446,7 @@
       "icon": "assets/item/voltage_materials/neutronium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "OpV"
     },
     {
@@ -1455,7 +1455,7 @@
       "icon": "assets/item/voltage_materials/neutronium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "OpV"
     },
     {
@@ -1464,7 +1464,7 @@
       "icon": "assets/item/voltage_materials/neutronium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "OpV"
     },
     {
@@ -1473,7 +1473,7 @@
       "icon": "assets/item/voltage_materials/neutronium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "OpV"
     },
     {
@@ -1482,7 +1482,7 @@
       "icon": "assets/item/voltage_materials/neutronium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "OpV"
     },
     {
@@ -1491,7 +1491,7 @@
       "icon": "assets/item/voltage_materials/neutronium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "OpV"
     },
     {
@@ -1500,7 +1500,7 @@
       "icon": "assets/item/voltage_materials/neutronium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "OpV"
     },
     {
@@ -1509,7 +1509,7 @@
       "icon": "assets/item/voltage_materials/neutronium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "OpV"
     },
     {
@@ -1518,7 +1518,7 @@
       "icon": "assets/item/voltage_materials/osmium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "ZPM"
     },
     {
@@ -1527,7 +1527,7 @@
       "icon": "assets/item/voltage_materials/osmium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "ZPM"
     },
     {
@@ -1536,7 +1536,7 @@
       "icon": "assets/item/voltage_materials/osmium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "ZPM"
     },
     {
@@ -1545,7 +1545,7 @@
       "icon": "assets/item/voltage_materials/osmium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "ZPM"
     },
     {
@@ -1554,7 +1554,7 @@
       "icon": "assets/item/voltage_materials/osmium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "ZPM"
     },
     {
@@ -1563,7 +1563,7 @@
       "icon": "assets/item/voltage_materials/osmium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "ZPM"
     },
     {
@@ -1572,7 +1572,7 @@
       "icon": "assets/item/voltage_materials/osmium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "ZPM"
     },
     {
@@ -1581,7 +1581,7 @@
       "icon": "assets/item/voltage_materials/osmium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "ZPM"
     },
     {
@@ -1590,7 +1590,7 @@
       "icon": "assets/item/voltage_materials/osmium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "ZPM"
     },
     {
@@ -1599,7 +1599,7 @@
       "icon": "assets/item/voltage_materials/osmium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "ZPM"
     },
     {
@@ -1608,7 +1608,7 @@
       "icon": "assets/item/voltage_materials/osmium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "ZPM"
     },
     {
@@ -1617,7 +1617,7 @@
       "icon": "assets/item/voltage_materials/osmium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "ZPM"
     },
     {
@@ -1626,7 +1626,7 @@
       "icon": "assets/item/voltage_materials/osmium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "ZPM"
     },
     {
@@ -1635,7 +1635,7 @@
       "icon": "assets/item/voltage_materials/osmium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "ZPM"
     },
     {
@@ -1644,7 +1644,7 @@
       "icon": "assets/item/voltage_materials/osmium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "ZPM"
     },
     {
@@ -1653,7 +1653,7 @@
       "icon": "assets/item/voltage_materials/osmium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "ZPM"
     },
     {
@@ -1662,7 +1662,7 @@
       "icon": "assets/item/voltage_materials/osmium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "ZPM"
     },
     {
@@ -1671,7 +1671,7 @@
       "icon": "assets/item/voltage_materials/osmium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "ZPM"
     },
     {
@@ -1680,7 +1680,7 @@
       "icon": "assets/item/voltage_materials/osmium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "ZPM"
     },
     {
@@ -1689,7 +1689,7 @@
       "icon": "assets/item/voltage_materials/osmium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "ZPM"
     },
     {
@@ -1698,7 +1698,7 @@
       "icon": "assets/item/voltage_materials/osmium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "ZPM"
     },
     {
@@ -1707,7 +1707,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "UEV"
     },
     {
@@ -1716,7 +1716,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "UEV"
     },
     {
@@ -1725,7 +1725,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "UEV"
     },
     {
@@ -1734,7 +1734,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "UEV"
     },
     {
@@ -1743,7 +1743,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "UEV"
     },
     {
@@ -1752,7 +1752,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "UEV"
     },
     {
@@ -1761,7 +1761,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "UEV"
     },
     {
@@ -1770,7 +1770,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "UEV"
     },
     {
@@ -1779,7 +1779,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "UEV"
     },
     {
@@ -1788,7 +1788,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "UEV"
     },
     {
@@ -1797,7 +1797,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "UEV"
     },
     {
@@ -1806,7 +1806,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "UEV"
     },
     {
@@ -1815,7 +1815,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "UEV"
     },
     {
@@ -1824,7 +1824,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "UEV"
     },
     {
@@ -1833,7 +1833,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "UEV"
     },
     {
@@ -1842,7 +1842,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "UEV"
     },
     {
@@ -1851,7 +1851,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "UEV"
     },
     {
@@ -1860,7 +1860,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "UEV"
     },
     {
@@ -1869,7 +1869,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "UEV"
     },
     {
@@ -1878,7 +1878,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "UEV"
     },
     {
@@ -1887,7 +1887,7 @@
       "icon": "assets/item/voltage_materials/rutherfordium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "UEV"
     },
     {
@@ -1896,7 +1896,7 @@
       "icon": "assets/item/voltage_materials/signalum_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "UHV"
     },
     {
@@ -1905,7 +1905,7 @@
       "icon": "assets/item/voltage_materials/signalum_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "UHV"
     },
     {
@@ -1914,7 +1914,7 @@
       "icon": "assets/item/voltage_materials/signalum_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "UHV"
     },
     {
@@ -1923,7 +1923,7 @@
       "icon": "assets/item/voltage_materials/signalum_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "UHV"
     },
     {
@@ -1932,7 +1932,7 @@
       "icon": "assets/item/voltage_materials/signalum_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "UHV"
     },
     {
@@ -1941,7 +1941,7 @@
       "icon": "assets/item/voltage_materials/signalum_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "UHV"
     },
     {
@@ -1950,7 +1950,7 @@
       "icon": "assets/item/voltage_materials/signalum_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "UHV"
     },
     {
@@ -1959,7 +1959,7 @@
       "icon": "assets/item/voltage_materials/signalum_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "UHV"
     },
     {
@@ -1968,7 +1968,7 @@
       "icon": "assets/item/voltage_materials/signalum_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "UHV"
     },
     {
@@ -1977,7 +1977,7 @@
       "icon": "assets/item/voltage_materials/signalum_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "UHV"
     },
     {
@@ -1986,7 +1986,7 @@
       "icon": "assets/item/voltage_materials/signalum_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "UHV"
     },
     {
@@ -1995,7 +1995,7 @@
       "icon": "assets/item/voltage_materials/signalum_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "UHV"
     },
     {
@@ -2004,7 +2004,7 @@
       "icon": "assets/item/voltage_materials/signalum_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "UHV"
     },
     {
@@ -2013,7 +2013,7 @@
       "icon": "assets/item/voltage_materials/signalum_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "UHV"
     },
     {
@@ -2022,7 +2022,7 @@
       "icon": "assets/item/voltage_materials/signalum_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "UHV"
     },
     {
@@ -2031,7 +2031,7 @@
       "icon": "assets/item/voltage_materials/signalum_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "UHV"
     },
     {
@@ -2040,7 +2040,7 @@
       "icon": "assets/item/voltage_materials/signalum_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "UHV"
     },
     {
@@ -2049,7 +2049,7 @@
       "icon": "assets/item/voltage_materials/signalum_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "UHV"
     },
     {
@@ -2058,7 +2058,7 @@
       "icon": "assets/item/voltage_materials/signalum_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "UHV"
     },
     {
@@ -2067,7 +2067,7 @@
       "icon": "assets/item/voltage_materials/signalum_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "UHV"
     },
     {
@@ -2076,7 +2076,7 @@
       "icon": "assets/item/voltage_materials/signalum_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "UHV"
     },
     {
@@ -2085,7 +2085,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "HV"
     },
     {
@@ -2094,7 +2094,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "HV"
     },
     {
@@ -2103,7 +2103,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "HV"
     },
     {
@@ -2112,7 +2112,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "HV"
     },
     {
@@ -2121,7 +2121,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "HV"
     },
     {
@@ -2130,7 +2130,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "HV"
     },
     {
@@ -2139,7 +2139,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "HV"
     },
     {
@@ -2148,7 +2148,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "HV"
     },
     {
@@ -2157,7 +2157,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "HV"
     },
     {
@@ -2166,7 +2166,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "HV"
     },
     {
@@ -2175,7 +2175,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "HV"
     },
     {
@@ -2184,7 +2184,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "HV"
     },
     {
@@ -2193,7 +2193,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "HV"
     },
     {
@@ -2202,7 +2202,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "HV"
     },
     {
@@ -2211,7 +2211,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "HV"
     },
     {
@@ -2220,7 +2220,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "HV"
     },
     {
@@ -2229,7 +2229,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "HV"
     },
     {
@@ -2238,7 +2238,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "HV"
     },
     {
@@ -2247,7 +2247,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "HV"
     },
     {
@@ -2256,7 +2256,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "HV"
     },
     {
@@ -2265,7 +2265,7 @@
       "icon": "assets/item/voltage_materials/stainless_steel_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "HV"
     },
     {
@@ -2274,7 +2274,7 @@
       "icon": "assets/item/voltage_materials/tin_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "MV"
     },
     {
@@ -2283,7 +2283,7 @@
       "icon": "assets/item/voltage_materials/tin_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "MV"
     },
     {
@@ -2292,7 +2292,7 @@
       "icon": "assets/item/voltage_materials/tin_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "MV"
     },
     {
@@ -2301,7 +2301,7 @@
       "icon": "assets/item/voltage_materials/tin_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "MV"
     },
     {
@@ -2310,7 +2310,7 @@
       "icon": "assets/item/voltage_materials/tin_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "MV"
     },
     {
@@ -2319,7 +2319,7 @@
       "icon": "assets/item/voltage_materials/tin_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "MV"
     },
     {
@@ -2328,7 +2328,7 @@
       "icon": "assets/item/voltage_materials/tin_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "MV"
     },
     {
@@ -2337,7 +2337,7 @@
       "icon": "assets/item/voltage_materials/tin_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "MV"
     },
     {
@@ -2346,7 +2346,7 @@
       "icon": "assets/item/voltage_materials/tin_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "MV"
     },
     {
@@ -2355,7 +2355,7 @@
       "icon": "assets/item/voltage_materials/tin_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "MV"
     },
     {
@@ -2364,7 +2364,7 @@
       "icon": "assets/item/voltage_materials/tin_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "MV"
     },
     {
@@ -2373,7 +2373,7 @@
       "icon": "assets/item/voltage_materials/tin_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "MV"
     },
     {
@@ -2382,7 +2382,7 @@
       "icon": "assets/item/voltage_materials/tin_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "MV"
     },
     {
@@ -2391,7 +2391,7 @@
       "icon": "assets/item/voltage_materials/tin_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "MV"
     },
     {
@@ -2400,7 +2400,7 @@
       "icon": "assets/item/voltage_materials/tin_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "MV"
     },
     {
@@ -2409,7 +2409,7 @@
       "icon": "assets/item/voltage_materials/tin_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "MV"
     },
     {
@@ -2418,7 +2418,7 @@
       "icon": "assets/item/voltage_materials/tin_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "MV"
     },
     {
@@ -2427,7 +2427,7 @@
       "icon": "assets/item/voltage_materials/tin_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "MV"
     },
     {
@@ -2436,7 +2436,7 @@
       "icon": "assets/item/voltage_materials/tin_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "MV"
     },
     {
@@ -2445,7 +2445,7 @@
       "icon": "assets/item/voltage_materials/tin_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "MV"
     },
     {
@@ -2454,7 +2454,7 @@
       "icon": "assets/item/voltage_materials/tin_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "MV"
     },
     {
@@ -2463,7 +2463,7 @@
       "icon": "assets/item/voltage_materials/titanium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "EV"
     },
     {
@@ -2472,7 +2472,7 @@
       "icon": "assets/item/voltage_materials/titanium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "EV"
     },
     {
@@ -2481,7 +2481,7 @@
       "icon": "assets/item/voltage_materials/titanium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "EV"
     },
     {
@@ -2490,7 +2490,7 @@
       "icon": "assets/item/voltage_materials/titanium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "EV"
     },
     {
@@ -2499,7 +2499,7 @@
       "icon": "assets/item/voltage_materials/titanium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "EV"
     },
     {
@@ -2508,7 +2508,7 @@
       "icon": "assets/item/voltage_materials/titanium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "EV"
     },
     {
@@ -2517,7 +2517,7 @@
       "icon": "assets/item/voltage_materials/titanium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "EV"
     },
     {
@@ -2526,7 +2526,7 @@
       "icon": "assets/item/voltage_materials/titanium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "EV"
     },
     {
@@ -2535,7 +2535,7 @@
       "icon": "assets/item/voltage_materials/titanium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "EV"
     },
     {
@@ -2544,7 +2544,7 @@
       "icon": "assets/item/voltage_materials/titanium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "EV"
     },
     {
@@ -2553,7 +2553,7 @@
       "icon": "assets/item/voltage_materials/titanium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "EV"
     },
     {
@@ -2562,7 +2562,7 @@
       "icon": "assets/item/voltage_materials/titanium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "EV"
     },
     {
@@ -2571,7 +2571,7 @@
       "icon": "assets/item/voltage_materials/titanium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "EV"
     },
     {
@@ -2580,7 +2580,7 @@
       "icon": "assets/item/voltage_materials/titanium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "EV"
     },
     {
@@ -2589,7 +2589,7 @@
       "icon": "assets/item/voltage_materials/titanium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "EV"
     },
     {
@@ -2598,7 +2598,7 @@
       "icon": "assets/item/voltage_materials/titanium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "EV"
     },
     {
@@ -2607,7 +2607,7 @@
       "icon": "assets/item/voltage_materials/titanium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "EV"
     },
     {
@@ -2616,7 +2616,7 @@
       "icon": "assets/item/voltage_materials/titanium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "EV"
     },
     {
@@ -2625,7 +2625,7 @@
       "icon": "assets/item/voltage_materials/titanium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "EV"
     },
     {
@@ -2634,7 +2634,7 @@
       "icon": "assets/item/voltage_materials/titanium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "EV"
     },
     {
@@ -2643,7 +2643,7 @@
       "icon": "assets/item/voltage_materials/titanium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "EV"
     },
     {
@@ -2652,7 +2652,7 @@
       "icon": "assets/item/voltage_materials/tungsten_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "ZPM"
     },
     {
@@ -2661,7 +2661,7 @@
       "icon": "assets/item/voltage_materials/tungsten_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "ZPM"
     },
     {
@@ -2670,7 +2670,7 @@
       "icon": "assets/item/voltage_materials/tungsten_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "ZPM"
     },
     {
@@ -2679,7 +2679,7 @@
       "icon": "assets/item/voltage_materials/tungsten_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "ZPM"
     },
     {
@@ -2688,7 +2688,7 @@
       "icon": "assets/item/voltage_materials/tungsten_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "ZPM"
     },
     {
@@ -2697,7 +2697,7 @@
       "icon": "assets/item/voltage_materials/tungsten_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "ZPM"
     },
     {
@@ -2706,7 +2706,7 @@
       "icon": "assets/item/voltage_materials/tungsten_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "ZPM"
     },
     {
@@ -2715,7 +2715,7 @@
       "icon": "assets/item/voltage_materials/tungsten_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "ZPM"
     },
     {
@@ -2724,7 +2724,7 @@
       "icon": "assets/item/voltage_materials/tungsten_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "ZPM"
     },
     {
@@ -2733,7 +2733,7 @@
       "icon": "assets/item/voltage_materials/tungsten_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "ZPM"
     },
     {
@@ -2742,7 +2742,7 @@
       "icon": "assets/item/voltage_materials/tungsten_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "ZPM"
     },
     {
@@ -2751,7 +2751,7 @@
       "icon": "assets/item/voltage_materials/tungsten_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "ZPM"
     },
     {
@@ -2760,7 +2760,7 @@
       "icon": "assets/item/voltage_materials/tungsten_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "ZPM"
     },
     {
@@ -2769,7 +2769,7 @@
       "icon": "assets/item/voltage_materials/tungsten_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "ZPM"
     },
     {
@@ -2778,7 +2778,7 @@
       "icon": "assets/item/voltage_materials/tungsten_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "ZPM"
     },
     {
@@ -2787,7 +2787,7 @@
       "icon": "assets/item/voltage_materials/tungsten_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "ZPM"
     },
     {
@@ -2796,7 +2796,7 @@
       "icon": "assets/item/voltage_materials/tungsten_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "ZPM"
     },
     {
@@ -2805,7 +2805,7 @@
       "icon": "assets/item/voltage_materials/tungsten_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "ZPM"
     },
     {
@@ -2814,7 +2814,7 @@
       "icon": "assets/item/voltage_materials/tungsten_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "ZPM"
     },
     {
@@ -2823,7 +2823,7 @@
       "icon": "assets/item/voltage_materials/tungsten_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "ZPM"
     },
     {
@@ -2832,7 +2832,7 @@
       "icon": "assets/item/voltage_materials/tungsten_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "ZPM"
     },
     {
@@ -2841,7 +2841,7 @@
       "icon": "assets/item/voltage_materials/vibranium_barrel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "barrel",
+      "tags": "barrel,voltage_form:barrel",
       "tier": "MAX"
     },
     {
@@ -2850,7 +2850,7 @@
       "icon": "assets/item/voltage_materials/vibranium_base_cap.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "base_cap",
+      "tags": "base_cap,voltage_form:base_cap",
       "tier": "MAX"
     },
     {
@@ -2859,7 +2859,7 @@
       "icon": "assets/item/voltage_materials/vibranium_busbar.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "busbar",
+      "tags": "busbar,voltage_form:busbar",
       "tier": "MAX"
     },
     {
@@ -2868,7 +2868,7 @@
       "icon": "assets/item/voltage_materials/vibranium_cage.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "cage",
+      "tags": "cage,voltage_form:cage",
       "tier": "MAX"
     },
     {
@@ -2877,7 +2877,7 @@
       "icon": "assets/item/voltage_materials/vibranium_case.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "case",
+      "tags": "case,voltage_form:case",
       "tier": "MAX"
     },
     {
@@ -2886,7 +2886,7 @@
       "icon": "assets/item/voltage_materials/vibranium_casing.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "casing",
+      "tags": "casing,voltage_form:casing",
       "tier": "MAX"
     },
     {
@@ -2895,7 +2895,7 @@
       "icon": "assets/item/voltage_materials/vibranium_channel.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "channel",
+      "tags": "channel,voltage_form:channel",
       "tier": "MAX"
     },
     {
@@ -2904,7 +2904,7 @@
       "icon": "assets/item/voltage_materials/vibranium_flow_tube.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "flow_tube",
+      "tags": "flow_tube,voltage_form:flow_tube",
       "tier": "MAX"
     },
     {
@@ -2913,7 +2913,7 @@
       "icon": "assets/item/voltage_materials/vibranium_frame.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "frame",
+      "tags": "frame,voltage_form:frame",
       "tier": "MAX"
     },
     {
@@ -2922,7 +2922,7 @@
       "icon": "assets/item/voltage_materials/vibranium_gland.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "gland",
+      "tags": "gland,voltage_form:gland",
       "tier": "MAX"
     },
     {
@@ -2931,7 +2931,7 @@
       "icon": "assets/item/voltage_materials/vibranium_impeller.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "impeller",
+      "tags": "impeller,voltage_form:impeller",
       "tier": "MAX"
     },
     {
@@ -2940,7 +2940,7 @@
       "icon": "assets/item/voltage_materials/vibranium_pin.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pin",
+      "tags": "pin,voltage_form:pin",
       "tier": "MAX"
     },
     {
@@ -2949,7 +2949,7 @@
       "icon": "assets/item/voltage_materials/vibranium_piston_body.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_body",
+      "tags": "piston_body,voltage_form:piston_body",
       "tier": "MAX"
     },
     {
@@ -2958,7 +2958,7 @@
       "icon": "assets/item/voltage_materials/vibranium_piston_head.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_head",
+      "tags": "piston_head,voltage_form:piston_head",
       "tier": "MAX"
     },
     {
@@ -2967,7 +2967,7 @@
       "icon": "assets/item/voltage_materials/vibranium_piston_ring.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_ring",
+      "tags": "piston_ring,voltage_form:piston_ring",
       "tier": "MAX"
     },
     {
@@ -2976,7 +2976,7 @@
       "icon": "assets/item/voltage_materials/vibranium_piston_rod.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "piston_rod",
+      "tags": "piston_rod,voltage_form:piston_rod",
       "tier": "MAX"
     },
     {
@@ -2985,7 +2985,7 @@
       "icon": "assets/item/voltage_materials/vibranium_probe.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "probe",
+      "tags": "probe,voltage_form:probe",
       "tier": "MAX"
     },
     {
@@ -2994,7 +2994,7 @@
       "icon": "assets/item/voltage_materials/vibranium_pulley.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "pulley",
+      "tags": "pulley,voltage_form:pulley",
       "tier": "MAX"
     },
     {
@@ -3003,7 +3003,7 @@
       "icon": "assets/item/voltage_materials/vibranium_rollers.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "rollers",
+      "tags": "rollers,voltage_form:rollers",
       "tier": "MAX"
     },
     {
@@ -3012,7 +3012,7 @@
       "icon": "assets/item/voltage_materials/vibranium_sheath.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "sheath",
+      "tags": "sheath,voltage_form:sheath",
       "tier": "MAX"
     },
     {
@@ -3021,7 +3021,7 @@
       "icon": "assets/item/voltage_materials/vibranium_winding.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "winding",
+      "tags": "winding,voltage_form:winding",
       "tier": "MAX"
     }
   ]

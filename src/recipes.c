@@ -6,6 +6,7 @@
 #include "capability.h"
 #include "deps/raylib.h"
 #include "deps/stb_ds.h"
+#include <ctype.h>
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
@@ -588,43 +589,136 @@ void Recipes_LoadFileAppend(const char *path) {
   Recipes_LoadFileInternal(path, false);
 }
 
-static const RecipeDef **queuedRecipeDefs;
+typedef struct {
+  const char *machine;
+  const RecipeDef *def;
+} QueuedRecipeDef;
+
+static QueuedRecipeDef *queuedRecipeDefs;
 static int queuedRecipeDefCount;
 static int queuedRecipeDefCap;
 
-void Recipes_QueueDefs(const RecipeDef *defs, int count) {
-  if (defs == NULL || count <= 0)
+static void Recipes_QueueOne(const char *machine, const RecipeDef *def) {
+  if (def == NULL)
     return;
-  if (queuedRecipeDefCount + count > queuedRecipeDefCap) {
+  if (queuedRecipeDefCount + 1 > queuedRecipeDefCap) {
     int cap = queuedRecipeDefCap > 0 ? queuedRecipeDefCap : 64;
-    while (cap < queuedRecipeDefCount + count)
+    while (cap < queuedRecipeDefCount + 1)
       cap *= 2;
-    const RecipeDef **grown =
+    QueuedRecipeDef *grown =
         realloc(queuedRecipeDefs, (size_t)cap * sizeof(*grown));
     if (grown == NULL)
       return;
     queuedRecipeDefs = grown;
     queuedRecipeDefCap = cap;
   }
-  for (int i = 0; i < count; i++)
-    queuedRecipeDefs[queuedRecipeDefCount++] = &defs[i];
+  queuedRecipeDefs[queuedRecipeDefCount++] = (QueuedRecipeDef){machine, def};
 }
 
-static bool RecipeDef_ResolveIO(const RecipeIODef *io, Ingredient *out,
-                                const char *machine, const char *field) {
+void Recipes_QueueDefsFor(const char *machine, const RecipeDef *defs,
+                          int count) {
+  if (defs == NULL || count <= 0)
+    return;
+  for (int i = 0; i < count; i++)
+    Recipes_QueueOne(machine, &defs[i]);
+}
+
+static void RecipeDef_TitleWords(char *dst, size_t cap, const char *src) {
+  size_t o = 0;
+  bool wordStart = true;
+  for (const char *p = src; *p != '\0' && o + 1 < cap; p++) {
+    if (*p == '_') {
+      dst[o++] = ' ';
+      wordStart = true;
+    } else if (wordStart) {
+      dst[o++] = (char)toupper((unsigned char)*p);
+      wordStart = false;
+    } else {
+      dst[o++] = *p;
+    }
+  }
+  dst[o] = '\0';
+}
+
+static ItemId RecipeDef_FindByTagAndPrefix(const char *tag,
+                                           const char *prefix) {
+  size_t plen = strlen(prefix);
+  for (ItemId id = 1; id < Item_Count(); id++) {
+    const Item *it = Item_Get(id);
+    if (it == NULL || strncmp(it->name, prefix, plen) != 0)
+      continue;
+    if (Item_HasTag(id, tag))
+      return id;
+  }
+  return ITEM_NONE;
+}
+
+static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
+                                Ingredient *out, const char *field) {
+  const char *file = def != NULL && def->file != NULL ? def->file : "?";
+  int line = def != NULL ? def->line : 0;
   memset(out, 0, sizeof(*out));
-  if (io == NULL || (io->item == NULL && io->fluid == NULL && io->tag == NULL))
+  if (io == NULL || (io->item == NULL && io->fluid == NULL && io->tag == NULL &&
+                     io->voltageForm == NULL && io->voltagePart == NULL))
     return true;
   if (io->amount < 1) {
-    TraceLog(LOG_WARNING, "[recipes] C recipe (%s).%s invalid amount", machine,
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: %s invalid amount", file, line,
              field);
     return false;
+  }
+  if (io->item == NULL && io->voltageForm != NULL) {
+    const VoltageTierDef *td = VoltageTier_Get(def->tier);
+    if (td == NULL || td->ingotMaterial == NULL ||
+        td->ingotMaterial[0] == '\0') {
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: %s tier has no material", file,
+               line, field);
+      return false;
+    }
+    char color[64];
+    if (strcmp(td->ingotMaterial, "nbti") == 0)
+      snprintf(color, sizeof(color), "NbTi");
+    else
+      RecipeDef_TitleWords(color, sizeof(color), td->ingotMaterial);
+    char prefix[96];
+    char tag[96];
+    snprintf(prefix, sizeof(prefix), "%s ", color);
+    snprintf(tag, sizeof(tag), "voltage_form:%s", io->voltageForm);
+    ItemId vid = RecipeDef_FindByTagAndPrefix(tag, prefix);
+    if (vid == ITEM_NONE) {
+      TraceLog(LOG_WARNING,
+               "[recipes] %s:%d: %s unknown voltage form '%s' for tier '%s'",
+               file, line, field, io->voltageForm,
+               VoltageTier_Name(def->tier));
+      return false;
+    }
+    out->kind = INGREDIENT_ITEM;
+    out->item = vid;
+    out->amount = io->amount;
+    return true;
+  }
+  if (io->item == NULL && io->voltagePart != NULL) {
+    char prefix[96];
+    char tag[96];
+    snprintf(prefix, sizeof(prefix), "%s ", VoltageTier_Name(def->tier));
+    snprintf(tag, sizeof(tag), "voltage_part:%s", io->voltagePart);
+    ItemId vid = RecipeDef_FindByTagAndPrefix(tag, prefix);
+    if (vid == ITEM_NONE) {
+      TraceLog(LOG_WARNING,
+               "[recipes] %s:%d: %s unknown voltage part '%s' for tier '%s'",
+               file, line, field, io->voltagePart,
+               VoltageTier_Name(def->tier));
+      return false;
+    }
+    out->kind = INGREDIENT_ITEM;
+    out->item = vid;
+    out->amount = io->amount;
+    return true;
   }
   if (io->item != NULL) {
     ItemId id = Item_FromName(io->item);
     if (id == ITEM_NONE) {
-      TraceLog(LOG_WARNING, "[recipes] C recipe (%s).%s unknown item '%s'",
-               machine, field, io->item);
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: %s unknown item '%s'", file,
+               line, field, io->item);
       return false;
     }
     out->kind = INGREDIENT_ITEM;
@@ -635,8 +729,8 @@ static bool RecipeDef_ResolveIO(const RecipeIODef *io, Ingredient *out,
   if (io->fluid != NULL) {
     FluidId id = Fluid_FromName(io->fluid);
     if (id == FLUID_NONE) {
-      TraceLog(LOG_WARNING, "[recipes] C recipe (%s).%s unknown fluid '%s'",
-               machine, field, io->fluid);
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: %s unknown fluid '%s'", file,
+               line, field, io->fluid);
       return false;
     }
     out->kind = INGREDIENT_FLUID;
@@ -656,16 +750,20 @@ static bool RecipeDef_ResolveIO(const RecipeIODef *io, Ingredient *out,
 
 static void Recipes_FlushQueuedDefs(void) {
   for (int q = 0; q < queuedRecipeDefCount; q++) {
-    const RecipeDef *def = queuedRecipeDefs[q];
-    if (def == NULL || def->machine == NULL)
+    const RecipeDef *def = queuedRecipeDefs[q].def;
+    const char *machineId = def != NULL && def->machine != NULL
+                                ? def->machine
+                                : queuedRecipeDefs[q].machine;
+    if (def == NULL || machineId == NULL)
       continue;
+    const char *file = def->file != NULL ? def->file : "?";
     Recipe r;
     memset(&r, 0, sizeof(r));
-    CopyMachineName(r.machine, sizeof(r.machine), def->machine);
+    CopyMachineName(r.machine, sizeof(r.machine), machineId);
     bool ok = true;
     if (Machine_Find(r.machine) == NULL) {
-      TraceLog(LOG_WARNING, "[recipes] C recipe unknown machine '%s'",
-               r.machine);
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: unknown machine '%s'", file,
+               def->line, r.machine);
       ok = false;
     }
     r.shaped = def->shaped;
@@ -674,23 +772,16 @@ static void Recipes_FlushQueuedDefs(void) {
     if (def->euPerTick > 0) {
       r.energyType = RECIPE_ENERGY_EU;
       r.euPerTick = def->euPerTick;
-      if (def->minTier != NULL) {
-        const VoltageTierDef *td = VoltageTier_Find(def->minTier);
-        if (td == NULL) {
-          TraceLog(LOG_WARNING, "[recipes] C recipe (%s) unknown minTier '%s'",
-                   r.machine, def->minTier);
-          ok = false;
-        } else {
-          r.voltageFloor = (uint8_t)td->tier;
-        }
-      }
+      r.voltageFloor = (uint8_t)def->tier;
+    } else if (def->tier > VOLT_ULV) {
+      r.energyType = RECIPE_ENERGY_EU;
+      r.euPerTick = (uint32_t)VoltageTier_EuPerTick(def->tier);
+      r.voltageFloor = (uint8_t)def->tier;
     }
-    if (def->tier != NULL) {
-      const VoltageTierDef *td = VoltageTier_Find(def->tier);
-      if (td != NULL)
-        r.scienceTier = (uint8_t)td->tier;
-    }
-    int inN = (def->inputs != NULL ? def->inputCount : 0) +
+    bool shapedPattern = def->shapeRows[0] != NULL;
+    int shapeN = shapedPattern ? 9 : 0;
+    int plainInN = shapedPattern || def->inputs == NULL ? 0 : def->inputCount;
+    int inN = shapeN + plainInN +
               (def->nonconsumable != NULL ? def->nonconsumableCount : 0);
     if (inN > 0) {
       r.inputs = calloc((size_t)inN, sizeof(Ingredient));
@@ -698,13 +789,34 @@ static void Recipes_FlushQueuedDefs(void) {
         ok = false;
     }
     r.inputCount = ok ? inN : 0;
-    for (int c = 0; ok && c < def->inputCount; c++)
-      ok = RecipeDef_ResolveIO(&def->inputs[c], &r.inputs[c], r.machine,
+    if (ok && shapedPattern) {
+      for (int cell = 0; ok && cell < 9; cell++) {
+        char ch = def->shapeRows[cell / 3][cell % 3];
+        if (ch == '.' || ch == '\0')
+          continue;
+        bool found = false;
+        for (int k = 0; k < def->shapeKeyCount; k++) {
+          if (def->shapeKeys[k].keyChar == ch) {
+            ok = RecipeDef_ResolveIO(def, &def->shapeKeys[k],
+                                     &r.inputs[cell], "inputs");
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          TraceLog(LOG_WARNING,
+                   "[recipes] %s:%d: unknown shape key '%c'", file, def->line,
+                   ch);
+          ok = false;
+        }
+      }
+    }
+    for (int c = 0; ok && c < plainInN; c++)
+      ok = RecipeDef_ResolveIO(def, &def->inputs[c], &r.inputs[shapeN + c],
                                "inputs");
     for (int c = 0; ok && c < def->nonconsumableCount; c++)
-      ok = RecipeDef_ResolveIO(&def->nonconsumable[c],
-                               &r.inputs[def->inputCount + c], r.machine,
-                               "inputs");
+      ok = RecipeDef_ResolveIO(def, &def->nonconsumable[c],
+                               &r.inputs[shapeN + plainInN + c], "inputs");
 
     int outN = def->outputs != NULL ? def->outputCount : 0;
     if (outN > 0) {
@@ -720,8 +832,7 @@ static void Recipes_FlushQueuedDefs(void) {
         if (chance > 100)
           chance = 100;
         Ingredient ing = {0};
-        if (!RecipeDef_ResolveIO(&def->outputs[c], &ing, r.machine,
-                                 "outputs")) {
+        if (!RecipeDef_ResolveIO(def, &def->outputs[c], &ing, "outputs")) {
           Ingredient_Free(&ing);
           if (chance >= 100) {
             ok = false;
@@ -730,8 +841,8 @@ static void Recipes_FlushQueuedDefs(void) {
           continue;
         }
         if (ing.kind == INGREDIENT_TAG) {
-          TraceLog(LOG_WARNING, "[recipes] C recipe (%s) output cannot be a tag",
-                   r.machine);
+          TraceLog(LOG_WARNING, "[recipes] %s:%d: output cannot be a tag",
+                   file, def->line);
           Ingredient_Free(&ing);
           ok = false;
           break;
@@ -745,8 +856,8 @@ static void Recipes_FlushQueuedDefs(void) {
     r.outputCount = outN;
 
     if (ok && r.shaped && RecipeHasFluid(&r)) {
-      TraceLog(LOG_WARNING, "[recipes] C recipe (%s) shaped cannot use fluids",
-               r.machine);
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped cannot use fluids", file,
+               def->line);
       ok = false;
     }
     bool hasIn = false, hasOut = false;
@@ -757,8 +868,8 @@ static void Recipes_FlushQueuedDefs(void) {
       if (r.outputs[c].amount > 0)
         hasOut = true;
     if (!hasIn || !hasOut) {
-      TraceLog(LOG_WARNING, "[recipes] C recipe (%s) skipped: empty inputs/outputs",
-               r.machine);
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: skipped: empty inputs/outputs",
+               file, def->line);
       ok = false;
     }
     if (ok)
@@ -767,6 +878,121 @@ static void Recipes_FlushQueuedDefs(void) {
       Recipe_Free(&r);
   }
   queuedRecipeDefCount = 0;
+}
+
+struct RecipeBuilder {
+  char machine[RECIPE_MACHINE_NAME_MAX];
+  VoltageTier tier;
+  uint32_t euPerTick;
+  uint32_t time;
+  const char *file;
+  int line;
+  RecipeIODef *inputs;
+  int inputCount;
+  int inputCap;
+  RecipeIODef *outputs;
+  int outputCount;
+  int outputCap;
+};
+
+RecipeBuilder *Recipe_BeginAt(const char *machine, VoltageTier tier,
+                              const char *file, int line) {
+  RecipeBuilder *b = calloc(1, sizeof(*b));
+  if (b == NULL)
+    return NULL;
+  snprintf(b->machine, sizeof(b->machine), "%s",
+           machine != NULL ? machine : "");
+  b->tier = tier;
+  b->file = file;
+  b->line = line;
+  return b;
+}
+
+static void RecipeBuilder_Push(RecipeIODef **arr, int *count, int *cap,
+                               RecipeIODef io) {
+  if (*count + 1 > *cap) {
+    int nc = *cap == 0 ? 8 : *cap * 2;
+    RecipeIODef *grown = realloc(*arr, (size_t)nc * sizeof(*grown));
+    if (grown == NULL)
+      return;
+    *arr = grown;
+    *cap = nc;
+  }
+  (*arr)[(*count)++] = io;
+}
+
+void Recipe_In(RecipeBuilder *b, const char *item, uint64_t count) {
+  if (b != NULL)
+    RecipeBuilder_Push(&b->inputs, &b->inputCount, &b->inputCap,
+                       (RecipeIODef){.item = item, .amount = count});
+}
+
+void Recipe_InFluid(RecipeBuilder *b, const char *fluid, uint64_t amount) {
+  if (b != NULL)
+    RecipeBuilder_Push(&b->inputs, &b->inputCount, &b->inputCap,
+                       (RecipeIODef){.fluid = fluid, .amount = amount});
+}
+
+void Recipe_InTag(RecipeBuilder *b, const char *tag, uint64_t count) {
+  if (b != NULL)
+    RecipeBuilder_Push(&b->inputs, &b->inputCount, &b->inputCap,
+                       (RecipeIODef){.tag = tag, .amount = count});
+}
+
+void Recipe_Out(RecipeBuilder *b, const char *item, uint64_t count) {
+  if (b != NULL)
+    RecipeBuilder_Push(&b->outputs, &b->outputCount, &b->outputCap,
+                       (RecipeIODef){.item = item, .amount = count});
+}
+
+void Recipe_OutFluid(RecipeBuilder *b, const char *fluid, uint64_t amount) {
+  if (b != NULL)
+    RecipeBuilder_Push(&b->outputs, &b->outputCount, &b->outputCap,
+                       (RecipeIODef){.fluid = fluid, .amount = amount});
+}
+
+void Recipe_OutChance(RecipeBuilder *b, const char *item, uint64_t count,
+                      unsigned chance) {
+  if (b != NULL)
+    RecipeBuilder_Push(&b->outputs, &b->outputCount, &b->outputCap,
+                       (RecipeIODef){.item = item,
+                                     .amount = count,
+                                     .chance = chance > 100 ? 100
+                                                            : (uint8_t)chance});
+}
+
+void Recipe_Time(RecipeBuilder *b, uint32_t ticks) {
+  if (b != NULL)
+    b->time = ticks;
+}
+
+void Recipe_EuPerTick(RecipeBuilder *b, uint32_t euPerTick) {
+  if (b != NULL)
+    b->euPerTick = euPerTick;
+}
+
+void Recipe_Commit(RecipeBuilder *b) {
+  if (b == NULL)
+    return;
+  RecipeDef *def = calloc(1, sizeof(*def));
+  if (def != NULL) {
+    def->file = b->file;
+    def->line = b->line;
+    def->machine = strdup(b->machine);
+    def->tier = b->tier;
+    def->euPerTick = b->euPerTick;
+    def->time = b->time;
+    def->inputs = b->inputs;
+    def->inputCount = b->inputCount;
+    def->outputs = b->outputs;
+    def->outputCount = b->outputCount;
+    Recipes_QueueOne(NULL, def);
+    b->inputs = NULL;
+    b->outputs = NULL;
+  }
+  free(b->inputs);
+  free(b->outputs);
+  free(b);
 }
 
 void Recipes_Init(void) {

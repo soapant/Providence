@@ -28,6 +28,7 @@ typedef struct VoltageTierDef {
   uint32_t euPerTick;
   bool canOverclock;
   const char *color;
+  const char *ingotMaterial;
 } VoltageTierDef;
 
 bool VoltageTier_LoadData(const char *jsonPath);

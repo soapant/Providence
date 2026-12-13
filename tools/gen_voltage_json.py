@@ -64,6 +64,13 @@ def form_title(stem):
     return " ".join(w.capitalize() for w in stem.split("_") if w)
 
 
+PART_KEYS = {
+    "electric_motor": "motor",
+    "electric_piston": "piston",
+    "conveyor_module": "conveyor",
+}
+
+
 def build_items(tiers, item_dir, root):
     items = []
     if not os.path.isdir(item_dir):
@@ -85,7 +92,7 @@ def build_items(tiers, item_dir, root):
                 "icon": rel(tex_abs, root),
                 "maxStack": 64,
                 "type": "material",
-                "tags": "voltage",
+                "tags": f"voltage,voltage_part:{PART_KEYS.get(form, form)}",
                 "tier": tier,
             })
     return items

@@ -1,0 +1,28 @@
+#include "recipes.h"
+#include "module_init.h"
+
+RECIPES("chemical_reactor",
+    R(.tier = VOLT_LV, IN(RF("water", 1000), RI("Salt Dust", 1)), OUT(RF("brine", 1000))),
+    R(.tier = VOLT_EV, IN(RF("sulfur_dioxide", 1000), RF("hydrogen", 3000)), OUT(RF("hydrogen_sulfide", 1000), RF("water", 2000))),
+    R(.tier = VOLT_MV, IN(RF("carbolic_oil", 50)), OUT(RF("creosote", 50))),
+    R(.tier = VOLT_MV, IN(RF("naphthalene_oil", 50)), OUT(RF("creosote", 30))),
+    R(.tier = VOLT_MV, IN(RF("anthracene_oil", 50)), OUT(RF("creosote", 20))),
+    R(.tier = VOLT_MV, IN(RF("naphthalene_oil", 100), RF("carbolic_oil", 20)), OUT(RF("organic_solvent", 30))),
+    R(.tier = VOLT_MV, IN(RF("anthracene_oil", 50)), OUT(RF("gasoline", 20), RI("Coke Dust", 5))),
+    R(.tier = VOLT_MV, IN(RF("light_oil", 50)), OUT(RF("aromatics", 50), RF("gasoline", 25))),
+    R(.tier = VOLT_MV, IN(RF("chlorine", 250), RF("hydrogen", 250), RF("water", 500)), OUT(RF("hydrochloric_acid", 1000))),
+    R(.tier = VOLT_MV, IN(RF("nitrogen", 500), RF("hydrogen", 1500)), OUT(RF("ammonia", 1000))),
+    R(.tier = VOLT_MV, IN(RF("ammonia", 500), RF("hydrochloric_acid", 500)), OUT(RF("ammonium_chloride", 1000))),
+    R(.tier = VOLT_HV, IN(RF("methane", 500), RF("ammonia", 500), RF("oxygen", 750)), OUT(RF("hydrogen_cyanide", 500), RF("water", 1000))),
+    R(.tier = VOLT_HV, IN(RF("hydrogen_cyanide", 1000), RF("alkali_solution", 1000)), OUT(RF("cyanide_solution", 1000), RF("water", 1000))),
+    R(.tier = VOLT_MV, IN(RF("alkali_solution", 1000), RF("carbon_dioxide", 500)), OUT(RF("sodium_carbonate", 1000), RF("water", 500))),
+    R(.tier = VOLT_MV, IN(RF("brine", 1000)), OUT(RF("sodium_hydroxide_solution", 500), RF("chlorine", 250), RF("hydrogen", 250))),
+    R(.tier = VOLT_LV, .euPerTick = 16, IN(RF("sodium_hydroxide_solution", 500), RF("carbon_dioxide", 250)), OUT(RF("sodium_carbonate", 500), RF("water", 250))),
+    R(.tier = VOLT_HV, .euPerTick = 32, IN(RF("fluorine", 600), RF("sodium_hydroxide_solution", 300), RI("Pure Aluminium Dust", 1)), OUT(RF("cryolite", 500), RF("water", 500))),
+    R(.tier = VOLT_HV, .euPerTick = 32, IN(RF("barren_cyanide_solution", 1000), RF("sodium_hydroxide_solution", 250)), OUT(RF("cyanide_solution", 1000), RF("water", 250))),
+    R(.tier = VOLT_MV, IN(RF("sulfur_dioxide", 500), RF("water", 500), RF("oxygen", 250)), OUT(RF("sulfuric_acid", 500))),
+    R(.tier = VOLT_LV, IN(RF("carbon_monoxide", 500), RF("oxygen", 250)), OUT(RF("carbon_dioxide", 500))),
+    R(.tier = VOLT_MV, .euPerTick = 16, IN(RF("hydrogen_cyanide", 500), RF("sodium_hydroxide_solution", 500)), OUT(RF("cyanide_solution", 1000))),
+    R(.tier = VOLT_LV, .euPerTick = 16, IN(RF("spent_lye", 1000), RF("sulfuric_acid", 250)), OUT(RF("water", 1000), RF("tailings", 250))),
+    R(.tier = VOLT_LV, .euPerTick = 16, IN(RF("acid_tailings", 1000), RF("sodium_hydroxide_solution", 250)), OUT(RF("water", 1000), RF("tailings", 250))),
+);

@@ -6,7 +6,7 @@
       "icon": "assets/item/voltages/ulv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "ULV"
     },
     {
@@ -15,7 +15,7 @@
       "icon": "assets/item/voltages/ulv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "ULV"
     },
     {
@@ -24,7 +24,7 @@
       "icon": "assets/item/voltages/ulv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "ULV"
     },
     {
@@ -33,7 +33,7 @@
       "icon": "assets/item/voltages/ulv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "ULV"
     },
     {
@@ -42,7 +42,7 @@
       "icon": "assets/item/voltages/ulv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "ULV"
     },
     {
@@ -51,7 +51,7 @@
       "icon": "assets/item/voltages/ulv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "ULV"
     },
     {
@@ -60,7 +60,7 @@
       "icon": "assets/item/voltages/ulv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "ULV"
     },
     {
@@ -69,7 +69,7 @@
       "icon": "assets/item/voltages/ulv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "ULV"
     },
     {
@@ -78,7 +78,7 @@
       "icon": "assets/item/voltages/ulv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "ULV"
     },
     {
@@ -87,7 +87,7 @@
       "icon": "assets/item/voltages/ulv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "ULV"
     },
     {
@@ -96,7 +96,7 @@
       "icon": "assets/item/voltages/ulv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "ULV"
     },
     {
@@ -105,7 +105,7 @@
       "icon": "assets/item/voltages/ulv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "ULV"
     },
     {
@@ -114,7 +114,7 @@
       "icon": "assets/item/voltages/ulv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "ULV"
     },
     {
@@ -123,7 +123,7 @@
       "icon": "assets/item/voltages/ulv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "ULV"
     },
     {
@@ -132,7 +132,7 @@
       "icon": "assets/item/voltages/ulv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "ULV"
     },
     {
@@ -141,7 +141,7 @@
       "icon": "assets/item/voltages/lv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "LV"
     },
     {
@@ -150,7 +150,7 @@
       "icon": "assets/item/voltages/lv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "LV"
     },
     {
@@ -159,7 +159,7 @@
       "icon": "assets/item/voltages/lv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "LV"
     },
     {
@@ -168,7 +168,7 @@
       "icon": "assets/item/voltages/lv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "LV"
     },
     {
@@ -177,7 +177,7 @@
       "icon": "assets/item/voltages/lv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "LV"
     },
     {
@@ -186,7 +186,7 @@
       "icon": "assets/item/voltages/lv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "LV"
     },
     {
@@ -195,7 +195,7 @@
       "icon": "assets/item/voltages/lv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "LV"
     },
     {
@@ -204,7 +204,7 @@
       "icon": "assets/item/voltages/lv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "LV"
     },
     {
@@ -213,7 +213,7 @@
       "icon": "assets/item/voltages/lv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "LV"
     },
     {
@@ -222,7 +222,7 @@
       "icon": "assets/item/voltages/lv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "LV"
     },
     {
@@ -231,7 +231,7 @@
       "icon": "assets/item/voltages/lv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "LV"
     },
     {
@@ -240,7 +240,7 @@
       "icon": "assets/item/voltages/lv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "LV"
     },
     {
@@ -249,7 +249,7 @@
       "icon": "assets/item/voltages/lv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "LV"
     },
     {
@@ -258,7 +258,7 @@
       "icon": "assets/item/voltages/lv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "LV"
     },
     {
@@ -267,7 +267,7 @@
       "icon": "assets/item/voltages/lv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "LV"
     },
     {
@@ -276,7 +276,7 @@
       "icon": "assets/item/voltages/mv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "MV"
     },
     {
@@ -285,7 +285,7 @@
       "icon": "assets/item/voltages/mv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "MV"
     },
     {
@@ -294,7 +294,7 @@
       "icon": "assets/item/voltages/mv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "MV"
     },
     {
@@ -303,7 +303,7 @@
       "icon": "assets/item/voltages/mv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "MV"
     },
     {
@@ -312,7 +312,7 @@
       "icon": "assets/item/voltages/mv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "MV"
     },
     {
@@ -321,7 +321,7 @@
       "icon": "assets/item/voltages/mv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "MV"
     },
     {
@@ -330,7 +330,7 @@
       "icon": "assets/item/voltages/mv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "MV"
     },
     {
@@ -339,7 +339,7 @@
       "icon": "assets/item/voltages/mv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "MV"
     },
     {
@@ -348,7 +348,7 @@
       "icon": "assets/item/voltages/mv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "MV"
     },
     {
@@ -357,7 +357,7 @@
       "icon": "assets/item/voltages/mv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "MV"
     },
     {
@@ -366,7 +366,7 @@
       "icon": "assets/item/voltages/mv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "MV"
     },
     {
@@ -375,7 +375,7 @@
       "icon": "assets/item/voltages/mv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "MV"
     },
     {
@@ -384,7 +384,7 @@
       "icon": "assets/item/voltages/mv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "MV"
     },
     {
@@ -393,7 +393,7 @@
       "icon": "assets/item/voltages/mv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "MV"
     },
     {
@@ -402,7 +402,7 @@
       "icon": "assets/item/voltages/mv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "MV"
     },
     {
@@ -411,7 +411,7 @@
       "icon": "assets/item/voltages/hv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "HV"
     },
     {
@@ -420,7 +420,7 @@
       "icon": "assets/item/voltages/hv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "HV"
     },
     {
@@ -429,7 +429,7 @@
       "icon": "assets/item/voltages/hv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "HV"
     },
     {
@@ -438,7 +438,7 @@
       "icon": "assets/item/voltages/hv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "HV"
     },
     {
@@ -447,7 +447,7 @@
       "icon": "assets/item/voltages/hv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "HV"
     },
     {
@@ -456,7 +456,7 @@
       "icon": "assets/item/voltages/hv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "HV"
     },
     {
@@ -465,7 +465,7 @@
       "icon": "assets/item/voltages/hv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "HV"
     },
     {
@@ -474,7 +474,7 @@
       "icon": "assets/item/voltages/hv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "HV"
     },
     {
@@ -483,7 +483,7 @@
       "icon": "assets/item/voltages/hv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "HV"
     },
     {
@@ -492,7 +492,7 @@
       "icon": "assets/item/voltages/hv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "HV"
     },
     {
@@ -501,7 +501,7 @@
       "icon": "assets/item/voltages/hv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "HV"
     },
     {
@@ -510,7 +510,7 @@
       "icon": "assets/item/voltages/hv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "HV"
     },
     {
@@ -519,7 +519,7 @@
       "icon": "assets/item/voltages/hv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "HV"
     },
     {
@@ -528,7 +528,7 @@
       "icon": "assets/item/voltages/hv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "HV"
     },
     {
@@ -537,7 +537,7 @@
       "icon": "assets/item/voltages/hv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "HV"
     },
     {
@@ -546,7 +546,7 @@
       "icon": "assets/item/voltages/ev_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "EV"
     },
     {
@@ -555,7 +555,7 @@
       "icon": "assets/item/voltages/ev_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "EV"
     },
     {
@@ -564,7 +564,7 @@
       "icon": "assets/item/voltages/ev_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "EV"
     },
     {
@@ -573,7 +573,7 @@
       "icon": "assets/item/voltages/ev_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "EV"
     },
     {
@@ -582,7 +582,7 @@
       "icon": "assets/item/voltages/ev_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "EV"
     },
     {
@@ -591,7 +591,7 @@
       "icon": "assets/item/voltages/ev_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "EV"
     },
     {
@@ -600,7 +600,7 @@
       "icon": "assets/item/voltages/ev_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "EV"
     },
     {
@@ -609,7 +609,7 @@
       "icon": "assets/item/voltages/ev_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "EV"
     },
     {
@@ -618,7 +618,7 @@
       "icon": "assets/item/voltages/ev_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "EV"
     },
     {
@@ -627,7 +627,7 @@
       "icon": "assets/item/voltages/ev_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "EV"
     },
     {
@@ -636,7 +636,7 @@
       "icon": "assets/item/voltages/ev_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "EV"
     },
     {
@@ -645,7 +645,7 @@
       "icon": "assets/item/voltages/ev_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "EV"
     },
     {
@@ -654,7 +654,7 @@
       "icon": "assets/item/voltages/ev_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "EV"
     },
     {
@@ -663,7 +663,7 @@
       "icon": "assets/item/voltages/ev_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "EV"
     },
     {
@@ -672,7 +672,7 @@
       "icon": "assets/item/voltages/ev_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "EV"
     },
     {
@@ -681,7 +681,7 @@
       "icon": "assets/item/voltages/iv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "IV"
     },
     {
@@ -690,7 +690,7 @@
       "icon": "assets/item/voltages/iv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "IV"
     },
     {
@@ -699,7 +699,7 @@
       "icon": "assets/item/voltages/iv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "IV"
     },
     {
@@ -708,7 +708,7 @@
       "icon": "assets/item/voltages/iv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "IV"
     },
     {
@@ -717,7 +717,7 @@
       "icon": "assets/item/voltages/iv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "IV"
     },
     {
@@ -726,7 +726,7 @@
       "icon": "assets/item/voltages/iv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "IV"
     },
     {
@@ -735,7 +735,7 @@
       "icon": "assets/item/voltages/iv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "IV"
     },
     {
@@ -744,7 +744,7 @@
       "icon": "assets/item/voltages/iv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "IV"
     },
     {
@@ -753,7 +753,7 @@
       "icon": "assets/item/voltages/iv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "IV"
     },
     {
@@ -762,7 +762,7 @@
       "icon": "assets/item/voltages/iv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "IV"
     },
     {
@@ -771,7 +771,7 @@
       "icon": "assets/item/voltages/iv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "IV"
     },
     {
@@ -780,7 +780,7 @@
       "icon": "assets/item/voltages/iv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "IV"
     },
     {
@@ -789,7 +789,7 @@
       "icon": "assets/item/voltages/iv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "IV"
     },
     {
@@ -798,7 +798,7 @@
       "icon": "assets/item/voltages/iv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "IV"
     },
     {
@@ -807,7 +807,7 @@
       "icon": "assets/item/voltages/iv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "IV"
     },
     {
@@ -816,7 +816,7 @@
       "icon": "assets/item/voltages/luv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "LuV"
     },
     {
@@ -825,7 +825,7 @@
       "icon": "assets/item/voltages/luv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "LuV"
     },
     {
@@ -834,7 +834,7 @@
       "icon": "assets/item/voltages/luv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "LuV"
     },
     {
@@ -843,7 +843,7 @@
       "icon": "assets/item/voltages/luv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "LuV"
     },
     {
@@ -852,7 +852,7 @@
       "icon": "assets/item/voltages/luv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "LuV"
     },
     {
@@ -861,7 +861,7 @@
       "icon": "assets/item/voltages/luv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "LuV"
     },
     {
@@ -870,7 +870,7 @@
       "icon": "assets/item/voltages/luv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "LuV"
     },
     {
@@ -879,7 +879,7 @@
       "icon": "assets/item/voltages/luv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "LuV"
     },
     {
@@ -888,7 +888,7 @@
       "icon": "assets/item/voltages/luv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "LuV"
     },
     {
@@ -897,7 +897,7 @@
       "icon": "assets/item/voltages/luv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "LuV"
     },
     {
@@ -906,7 +906,7 @@
       "icon": "assets/item/voltages/luv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "LuV"
     },
     {
@@ -915,7 +915,7 @@
       "icon": "assets/item/voltages/luv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "LuV"
     },
     {
@@ -924,7 +924,7 @@
       "icon": "assets/item/voltages/luv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "LuV"
     },
     {
@@ -933,7 +933,7 @@
       "icon": "assets/item/voltages/luv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "LuV"
     },
     {
@@ -942,7 +942,7 @@
       "icon": "assets/item/voltages/luv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "LuV"
     },
     {
@@ -951,7 +951,7 @@
       "icon": "assets/item/voltages/zpm_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "ZPM"
     },
     {
@@ -960,7 +960,7 @@
       "icon": "assets/item/voltages/zpm_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "ZPM"
     },
     {
@@ -969,7 +969,7 @@
       "icon": "assets/item/voltages/zpm_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "ZPM"
     },
     {
@@ -978,7 +978,7 @@
       "icon": "assets/item/voltages/zpm_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "ZPM"
     },
     {
@@ -987,7 +987,7 @@
       "icon": "assets/item/voltages/zpm_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "ZPM"
     },
     {
@@ -996,7 +996,7 @@
       "icon": "assets/item/voltages/zpm_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "ZPM"
     },
     {
@@ -1005,7 +1005,7 @@
       "icon": "assets/item/voltages/zpm_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "ZPM"
     },
     {
@@ -1014,7 +1014,7 @@
       "icon": "assets/item/voltages/zpm_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "ZPM"
     },
     {
@@ -1023,7 +1023,7 @@
       "icon": "assets/item/voltages/zpm_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "ZPM"
     },
     {
@@ -1032,7 +1032,7 @@
       "icon": "assets/item/voltages/zpm_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "ZPM"
     },
     {
@@ -1041,7 +1041,7 @@
       "icon": "assets/item/voltages/zpm_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "ZPM"
     },
     {
@@ -1050,7 +1050,7 @@
       "icon": "assets/item/voltages/zpm_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "ZPM"
     },
     {
@@ -1059,7 +1059,7 @@
       "icon": "assets/item/voltages/zpm_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "ZPM"
     },
     {
@@ -1068,7 +1068,7 @@
       "icon": "assets/item/voltages/zpm_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "ZPM"
     },
     {
@@ -1077,7 +1077,7 @@
       "icon": "assets/item/voltages/zpm_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "ZPM"
     },
     {
@@ -1086,7 +1086,7 @@
       "icon": "assets/item/voltages/uv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "UV"
     },
     {
@@ -1095,7 +1095,7 @@
       "icon": "assets/item/voltages/uv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "UV"
     },
     {
@@ -1104,7 +1104,7 @@
       "icon": "assets/item/voltages/uv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "UV"
     },
     {
@@ -1113,7 +1113,7 @@
       "icon": "assets/item/voltages/uv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "UV"
     },
     {
@@ -1122,7 +1122,7 @@
       "icon": "assets/item/voltages/uv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "UV"
     },
     {
@@ -1131,7 +1131,7 @@
       "icon": "assets/item/voltages/uv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "UV"
     },
     {
@@ -1140,7 +1140,7 @@
       "icon": "assets/item/voltages/uv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "UV"
     },
     {
@@ -1149,7 +1149,7 @@
       "icon": "assets/item/voltages/uv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "UV"
     },
     {
@@ -1158,7 +1158,7 @@
       "icon": "assets/item/voltages/uv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "UV"
     },
     {
@@ -1167,7 +1167,7 @@
       "icon": "assets/item/voltages/uv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "UV"
     },
     {
@@ -1176,7 +1176,7 @@
       "icon": "assets/item/voltages/uv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "UV"
     },
     {
@@ -1185,7 +1185,7 @@
       "icon": "assets/item/voltages/uv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "UV"
     },
     {
@@ -1194,7 +1194,7 @@
       "icon": "assets/item/voltages/uv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "UV"
     },
     {
@@ -1203,7 +1203,7 @@
       "icon": "assets/item/voltages/uv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "UV"
     },
     {
@@ -1212,7 +1212,7 @@
       "icon": "assets/item/voltages/uv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "UV"
     },
     {
@@ -1221,7 +1221,7 @@
       "icon": "assets/item/voltages/uhv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "UHV"
     },
     {
@@ -1230,7 +1230,7 @@
       "icon": "assets/item/voltages/uhv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "UHV"
     },
     {
@@ -1239,7 +1239,7 @@
       "icon": "assets/item/voltages/uhv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "UHV"
     },
     {
@@ -1248,7 +1248,7 @@
       "icon": "assets/item/voltages/uhv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "UHV"
     },
     {
@@ -1257,7 +1257,7 @@
       "icon": "assets/item/voltages/uhv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "UHV"
     },
     {
@@ -1266,7 +1266,7 @@
       "icon": "assets/item/voltages/uhv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "UHV"
     },
     {
@@ -1275,7 +1275,7 @@
       "icon": "assets/item/voltages/uhv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "UHV"
     },
     {
@@ -1284,7 +1284,7 @@
       "icon": "assets/item/voltages/uhv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "UHV"
     },
     {
@@ -1293,7 +1293,7 @@
       "icon": "assets/item/voltages/uhv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "UHV"
     },
     {
@@ -1302,7 +1302,7 @@
       "icon": "assets/item/voltages/uhv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "UHV"
     },
     {
@@ -1311,7 +1311,7 @@
       "icon": "assets/item/voltages/uhv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "UHV"
     },
     {
@@ -1320,7 +1320,7 @@
       "icon": "assets/item/voltages/uhv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "UHV"
     },
     {
@@ -1329,7 +1329,7 @@
       "icon": "assets/item/voltages/uhv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "UHV"
     },
     {
@@ -1338,7 +1338,7 @@
       "icon": "assets/item/voltages/uhv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "UHV"
     },
     {
@@ -1347,7 +1347,7 @@
       "icon": "assets/item/voltages/uhv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "UHV"
     },
     {
@@ -1356,7 +1356,7 @@
       "icon": "assets/item/voltages/uev_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "UEV"
     },
     {
@@ -1365,7 +1365,7 @@
       "icon": "assets/item/voltages/uev_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "UEV"
     },
     {
@@ -1374,7 +1374,7 @@
       "icon": "assets/item/voltages/uev_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "UEV"
     },
     {
@@ -1383,7 +1383,7 @@
       "icon": "assets/item/voltages/uev_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "UEV"
     },
     {
@@ -1392,7 +1392,7 @@
       "icon": "assets/item/voltages/uev_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "UEV"
     },
     {
@@ -1401,7 +1401,7 @@
       "icon": "assets/item/voltages/uev_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "UEV"
     },
     {
@@ -1410,7 +1410,7 @@
       "icon": "assets/item/voltages/uev_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "UEV"
     },
     {
@@ -1419,7 +1419,7 @@
       "icon": "assets/item/voltages/uev_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "UEV"
     },
     {
@@ -1428,7 +1428,7 @@
       "icon": "assets/item/voltages/uev_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "UEV"
     },
     {
@@ -1437,7 +1437,7 @@
       "icon": "assets/item/voltages/uev_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "UEV"
     },
     {
@@ -1446,7 +1446,7 @@
       "icon": "assets/item/voltages/uev_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "UEV"
     },
     {
@@ -1455,7 +1455,7 @@
       "icon": "assets/item/voltages/uev_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "UEV"
     },
     {
@@ -1464,7 +1464,7 @@
       "icon": "assets/item/voltages/uev_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "UEV"
     },
     {
@@ -1473,7 +1473,7 @@
       "icon": "assets/item/voltages/uev_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "UEV"
     },
     {
@@ -1482,7 +1482,7 @@
       "icon": "assets/item/voltages/uev_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "UEV"
     },
     {
@@ -1491,7 +1491,7 @@
       "icon": "assets/item/voltages/uiv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "UIV"
     },
     {
@@ -1500,7 +1500,7 @@
       "icon": "assets/item/voltages/uiv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "UIV"
     },
     {
@@ -1509,7 +1509,7 @@
       "icon": "assets/item/voltages/uiv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "UIV"
     },
     {
@@ -1518,7 +1518,7 @@
       "icon": "assets/item/voltages/uiv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "UIV"
     },
     {
@@ -1527,7 +1527,7 @@
       "icon": "assets/item/voltages/uiv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "UIV"
     },
     {
@@ -1536,7 +1536,7 @@
       "icon": "assets/item/voltages/uiv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "UIV"
     },
     {
@@ -1545,7 +1545,7 @@
       "icon": "assets/item/voltages/uiv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "UIV"
     },
     {
@@ -1554,7 +1554,7 @@
       "icon": "assets/item/voltages/uiv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "UIV"
     },
     {
@@ -1563,7 +1563,7 @@
       "icon": "assets/item/voltages/uiv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "UIV"
     },
     {
@@ -1572,7 +1572,7 @@
       "icon": "assets/item/voltages/uiv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "UIV"
     },
     {
@@ -1581,7 +1581,7 @@
       "icon": "assets/item/voltages/uiv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "UIV"
     },
     {
@@ -1590,7 +1590,7 @@
       "icon": "assets/item/voltages/uiv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "UIV"
     },
     {
@@ -1599,7 +1599,7 @@
       "icon": "assets/item/voltages/uiv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "UIV"
     },
     {
@@ -1608,7 +1608,7 @@
       "icon": "assets/item/voltages/uiv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "UIV"
     },
     {
@@ -1617,7 +1617,7 @@
       "icon": "assets/item/voltages/uiv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "UIV"
     },
     {
@@ -1626,7 +1626,7 @@
       "icon": "assets/item/voltages/umv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "UMV"
     },
     {
@@ -1635,7 +1635,7 @@
       "icon": "assets/item/voltages/umv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "UMV"
     },
     {
@@ -1644,7 +1644,7 @@
       "icon": "assets/item/voltages/umv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "UMV"
     },
     {
@@ -1653,7 +1653,7 @@
       "icon": "assets/item/voltages/umv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "UMV"
     },
     {
@@ -1662,7 +1662,7 @@
       "icon": "assets/item/voltages/umv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "UMV"
     },
     {
@@ -1671,7 +1671,7 @@
       "icon": "assets/item/voltages/umv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "UMV"
     },
     {
@@ -1680,7 +1680,7 @@
       "icon": "assets/item/voltages/umv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "UMV"
     },
     {
@@ -1689,7 +1689,7 @@
       "icon": "assets/item/voltages/umv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "UMV"
     },
     {
@@ -1698,7 +1698,7 @@
       "icon": "assets/item/voltages/umv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "UMV"
     },
     {
@@ -1707,7 +1707,7 @@
       "icon": "assets/item/voltages/umv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "UMV"
     },
     {
@@ -1716,7 +1716,7 @@
       "icon": "assets/item/voltages/umv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "UMV"
     },
     {
@@ -1725,7 +1725,7 @@
       "icon": "assets/item/voltages/umv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "UMV"
     },
     {
@@ -1734,7 +1734,7 @@
       "icon": "assets/item/voltages/umv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "UMV"
     },
     {
@@ -1743,7 +1743,7 @@
       "icon": "assets/item/voltages/umv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "UMV"
     },
     {
@@ -1752,7 +1752,7 @@
       "icon": "assets/item/voltages/umv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "UMV"
     },
     {
@@ -1761,7 +1761,7 @@
       "icon": "assets/item/voltages/uxv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "UXV"
     },
     {
@@ -1770,7 +1770,7 @@
       "icon": "assets/item/voltages/uxv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "UXV"
     },
     {
@@ -1779,7 +1779,7 @@
       "icon": "assets/item/voltages/uxv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "UXV"
     },
     {
@@ -1788,7 +1788,7 @@
       "icon": "assets/item/voltages/uxv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "UXV"
     },
     {
@@ -1797,7 +1797,7 @@
       "icon": "assets/item/voltages/uxv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "UXV"
     },
     {
@@ -1806,7 +1806,7 @@
       "icon": "assets/item/voltages/uxv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "UXV"
     },
     {
@@ -1815,7 +1815,7 @@
       "icon": "assets/item/voltages/uxv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "UXV"
     },
     {
@@ -1824,7 +1824,7 @@
       "icon": "assets/item/voltages/uxv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "UXV"
     },
     {
@@ -1833,7 +1833,7 @@
       "icon": "assets/item/voltages/uxv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "UXV"
     },
     {
@@ -1842,7 +1842,7 @@
       "icon": "assets/item/voltages/uxv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "UXV"
     },
     {
@@ -1851,7 +1851,7 @@
       "icon": "assets/item/voltages/uxv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "UXV"
     },
     {
@@ -1860,7 +1860,7 @@
       "icon": "assets/item/voltages/uxv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "UXV"
     },
     {
@@ -1869,7 +1869,7 @@
       "icon": "assets/item/voltages/uxv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "UXV"
     },
     {
@@ -1878,7 +1878,7 @@
       "icon": "assets/item/voltages/uxv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "UXV"
     },
     {
@@ -1887,7 +1887,7 @@
       "icon": "assets/item/voltages/uxv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "UXV"
     },
     {
@@ -1896,7 +1896,7 @@
       "icon": "assets/item/voltages/opv_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "OpV"
     },
     {
@@ -1905,7 +1905,7 @@
       "icon": "assets/item/voltages/opv_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "OpV"
     },
     {
@@ -1914,7 +1914,7 @@
       "icon": "assets/item/voltages/opv_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "OpV"
     },
     {
@@ -1923,7 +1923,7 @@
       "icon": "assets/item/voltages/opv_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "OpV"
     },
     {
@@ -1932,7 +1932,7 @@
       "icon": "assets/item/voltages/opv_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "OpV"
     },
     {
@@ -1941,7 +1941,7 @@
       "icon": "assets/item/voltages/opv_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "OpV"
     },
     {
@@ -1950,7 +1950,7 @@
       "icon": "assets/item/voltages/opv_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "OpV"
     },
     {
@@ -1959,7 +1959,7 @@
       "icon": "assets/item/voltages/opv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "OpV"
     },
     {
@@ -1968,7 +1968,7 @@
       "icon": "assets/item/voltages/opv_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "OpV"
     },
     {
@@ -1977,7 +1977,7 @@
       "icon": "assets/item/voltages/opv_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "OpV"
     },
     {
@@ -1986,7 +1986,7 @@
       "icon": "assets/item/voltages/opv_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "OpV"
     },
     {
@@ -1995,7 +1995,7 @@
       "icon": "assets/item/voltages/opv_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "OpV"
     },
     {
@@ -2004,7 +2004,7 @@
       "icon": "assets/item/voltages/opv_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "OpV"
     },
     {
@@ -2013,7 +2013,7 @@
       "icon": "assets/item/voltages/opv_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "OpV"
     },
     {
@@ -2022,7 +2022,7 @@
       "icon": "assets/item/voltages/opv_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "OpV"
     },
     {
@@ -2031,7 +2031,7 @@
       "icon": "assets/item/voltages/max_breaker.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:breaker",
       "tier": "MAX"
     },
     {
@@ -2040,7 +2040,7 @@
       "icon": "assets/item/voltages/max_chip.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:chip",
       "tier": "MAX"
     },
     {
@@ -2049,7 +2049,7 @@
       "icon": "assets/item/voltages/max_connector.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:connector",
       "tier": "MAX"
     },
     {
@@ -2058,7 +2058,7 @@
       "icon": "assets/item/voltages/max_contactor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:contactor",
       "tier": "MAX"
     },
     {
@@ -2067,7 +2067,7 @@
       "icon": "assets/item/voltages/max_conveyor_module.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:conveyor",
       "tier": "MAX"
     },
     {
@@ -2076,7 +2076,7 @@
       "icon": "assets/item/voltages/max_electric_motor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:motor",
       "tier": "MAX"
     },
     {
@@ -2085,7 +2085,7 @@
       "icon": "assets/item/voltages/max_electric_piston.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:piston",
       "tier": "MAX"
     },
     {
@@ -2094,7 +2094,7 @@
       "icon": "assets/item/voltages/max_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:electric_pump",
       "tier": "MAX"
     },
     {
@@ -2103,7 +2103,7 @@
       "icon": "assets/item/voltages/max_emitter.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:emitter",
       "tier": "MAX"
     },
     {
@@ -2112,7 +2112,7 @@
       "icon": "assets/item/voltages/max_field_generator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:field_generator",
       "tier": "MAX"
     },
     {
@@ -2121,7 +2121,7 @@
       "icon": "assets/item/voltages/max_fluid_regulator.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fluid_regulator",
       "tier": "MAX"
     },
     {
@@ -2130,7 +2130,7 @@
       "icon": "assets/item/voltages/max_fuse.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:fuse",
       "tier": "MAX"
     },
     {
@@ -2139,7 +2139,7 @@
       "icon": "assets/item/voltages/max_robot_arm.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:robot_arm",
       "tier": "MAX"
     },
     {
@@ -2148,7 +2148,7 @@
       "icon": "assets/item/voltages/max_sensor.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:sensor",
       "tier": "MAX"
     },
     {
@@ -2157,7 +2157,7 @@
       "icon": "assets/item/voltages/max_voltage_coil.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage",
+      "tags": "voltage,voltage_part:voltage_coil",
       "tier": "MAX"
     }
   ]
