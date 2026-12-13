@@ -51,7 +51,7 @@ VOLTAGE_MATERIAL_FORMS = {
     "gear_small", "rotor", "wire", "pipe", "block", "dust", "dust_pure",
     "lamination", "winding", "cage", "barrel", "piston_rod", "piston_head",
     "base_cap", "gland", "piston_body", "piston_ring", "pin", "casing",
-    "impeller", "rollers", "pulley", "channel", "busbar",
+    "impeller", "rollers", "pulley", "channel", "busbar", "frame",
 }
 
 VOLTAGE_PART_FORMS = {
@@ -67,7 +67,193 @@ VOLTAGE_PART_FORMS = {
     "fuse": "Fuse",
 }
 
-VOLTAGE_RELATIONS = []
+def _vf(form, count=1):
+    return {"voltage_form": form, "count": count}
+
+
+def _vp(part, count=1):
+    return {"voltage_part": part, "count": count}
+
+
+def _it(name, count=1):
+    return {"item": name, "count": count}
+
+
+def _fl(name, amount):
+    return {"fluid": name, "amount": amount}
+
+
+GENERIC_RELATIONS = [
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Copper Clad Laminate"), _vf("wire"),
+                _it("Solder 1x Wire", 2), _fl("ferric_chloride", 50)],
+     "out": _it("Circuit Board")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Steel Ball", 6), _it("Steel Retainer"),
+                _it("Grease")],
+     "out": _it("Ball Bearing")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Rubber"), _it("Steel Case"), _it("Steel Spring")],
+     "out": _it("Lip Seal")},
+]
+
+VOLTAGE_RELATIONS = [
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("SMC Core"), _vf("winding", 6), _vf("cage"),
+                _it("Steel Shaft"), _it("Cast Iron Housing"),
+                _it("Ball Bearing", 2), _it("Resin")],
+     "out": _vp("motor")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_vf("barrel"), _vf("piston_rod"), _vf("piston_head"),
+                _vf("base_cap"), _vf("gland"), _it("Lip Seal", 2)],
+     "out": _vp("piston")},
+    {"machine": "assembler", "mode": 1,
+     "inputs": [_vf("piston_body"), _vf("piston_ring", 3), _vf("pin")],
+     "out": _vp("piston")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_vf("casing"), _vf("impeller"), _it("Steel Shaft"),
+                _it("Mechanical Seal"), _it("Ball Bearing", 2),
+                _vp("motor")],
+     "out": _vp("piston")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_vf("channel", 2), _vf("rollers", 2),
+                _it("Steel Shaft", 2), _it("Ball Bearing", 4),
+                _vf("pulley", 2), _vf("gear"), _vp("motor")],
+     "out": _vp("conveyor")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Molded Housing"), _it("Contact Tip", 2),
+                _vf("busbar", 2), _vf("winding", 4), _it("Solid Core"),
+                _vf("plate", 2), _it("Steel Spring")],
+     "out": _vp("contactor")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_vf("wire"), _it("Ceramic Tube"), _it("Quartz Dust"),
+                _it("Brass Ring", 2)],
+     "out": _vp("fuse")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Contact Pin", 2), _vf("casing"),
+                _it("Molded Housing")],
+     "out": _vp("connector")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Silicon Die"), _vf("frame"), _vf("wire"),
+                _it("Molding Compound"), _vf("casing")],
+     "out": _vp("chip")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Stainless Steel Probe"), _vp("chip"),
+                _vp("connector"), _it("Resin")],
+     "out": _it("Level Sensor")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Stainless Steel Flow Tube"), _vf("winding", 4),
+                _it("Platinum Foil", 2), _vp("chip"), _vp("connector")],
+     "out": _it("Flow Meter")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("Chromel 1x Wire"), _it("Alumel 1x Wire"),
+                _it("Stainless Steel Sheath"), _it("Magnesium Oxide Dust"),
+                _vp("connector")],
+     "out": _it("Thermocouple")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_it("LED Die"), _it("Aluminium Frame"), _it("Gold 1x Wire"),
+                _it("Aluminium Lens"), _it("Molding Compound"),
+                _vp("chip")],
+     "out": _vp("emitter")},
+    {"machine": "assembler", "mode": 1,
+     "inputs": [_it("Piezo Disc"), _it("Molded Housing")],
+     "out": _vp("emitter")},
+    {"machine": "assembler", "mode": 0,
+     "inputs": [_vf("winding", 16), _it("Solid Core"), _it("Resin", 2),
+                _vp("chip"), _vf("busbar")],
+     "out": _vp("field_generator")},
+    {"machine": "assembler", "mode": 1,
+     "inputs": [_it("NbTi 1x Wire", 8), _it("Solid Core"),
+                _it("Resin", 2), _vp("chip"), _vf("busbar"),
+                _it("Cryostat"), _it("Ceramic Fibre Insulation", 2),
+                _fl("helium", 200)],
+     "out": _vp("field_generator")},
+]
+
+CRAFTING_RELATIONS = [
+    {"machine": "crafting_table",
+     "inputs": [_it("SMC Core"), _it("Tin Winding", 6), _it("Tin Cage"),
+                _it("Steel Shaft"), _it("Cast Iron Housing"),
+                _it("Ball Bearing", 2), _it("Resin")],
+     "out": _it("ULV Electric Motor")},
+    {"machine": "crafting_table",
+     "inputs": [_it("SMC Core"), _it("Tin Winding", 6),
+                _it("Neodymium Magnet", 2), _it("Steel Shaft"),
+                _it("Cast Iron Housing"), _it("Ball Bearing", 2),
+                _it("Resin")],
+     "out": _it("ULV Electric Motor")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Tin Barrel"), _it("Tin Piston Rod"),
+                _it("Tin Piston Head"), _it("Tin Base Cap"),
+                _it("Tin Gland"), _it("Lip Seal", 2)],
+     "out": _it("ULV Electric Piston")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Tin Piston Body"), _it("Tin Piston Ring", 3),
+                _it("Tin Pin")],
+     "out": _it("ULV Electric Piston")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Tin Casing"), _it("Tin Impeller"),
+                _it("Steel Shaft"), _it("Mechanical Seal"),
+                _it("Ball Bearing", 2), _it("ULV Electric Motor")],
+     "out": _it("ULV Electric Pump")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Tin Channel", 2), _it("Tin Rollers", 2),
+                _it("Steel Shaft", 2), _it("Ball Bearing", 4),
+                _it("Tin Pulley", 2), _it("Tin Gear"),
+                _it("ULV Electric Motor")],
+     "out": _it("ULV Conveyor Module")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Molded Housing"), _it("Contact Tip", 2),
+                _it("Tin Busbar", 2), _it("Tin Winding", 4),
+                _it("Solid Core"), _it("Tin Plate", 2),
+                _it("Steel Spring")],
+     "out": _it("ULV Contactor")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Tin 1x Wire"), _it("Ceramic Tube"),
+                _it("Quartz Dust"), _it("Brass Ring", 2)],
+     "out": _it("ULV Fuse")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Contact Pin", 2), _it("Tin Casing"),
+                _it("Molded Housing")],
+     "out": _it("ULV Connector")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Silicon Die"), _it("Tin Frame"),
+                _it("Tin 1x Wire"), _it("Molding Compound"),
+                _it("Tin Casing")],
+     "out": _it("ULV Chip")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Stainless Steel Probe"), _it("ULV Chip"),
+                _it("ULV Connector"), _it("Resin")],
+     "out": _it("Level Sensor")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Stainless Steel Flow Tube"), _it("Tin Winding", 4),
+                _it("Platinum Foil", 2), _it("ULV Chip"),
+                _it("ULV Connector")],
+     "out": _it("Flow Meter")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Chromel 1x Wire"), _it("Alumel 1x Wire"),
+                _it("Stainless Steel Sheath"),
+                _it("Magnesium Oxide Dust"), _it("ULV Connector")],
+     "out": _it("Thermocouple")},
+    {"machine": "crafting_table",
+     "inputs": [_it("LED Die"), _it("Aluminium Frame"),
+                _it("Gold 1x Wire"), _it("Aluminium Lens"),
+                _it("Molding Compound"), _it("ULV Chip")],
+     "out": _it("ULV Emitter")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Piezo Disc"), _it("Molded Housing")],
+     "out": _it("ULV Emitter")},
+    {"machine": "crafting_table",
+     "inputs": [_it("Tin Winding", 16), _it("Solid Core"),
+                _it("Resin", 2), _it("ULV Chip"), _it("Tin Busbar")],
+     "out": _it("ULV Field Generator")},
+    {"machine": "crafting_table",
+     "inputs": [_it("NbTi 1x Wire", 8), _it("Solid Core"),
+                _it("Resin", 2), _it("ULV Chip"), _it("Tin Busbar"),
+                _it("Cryostat"), _it("Ceramic Fibre Insulation", 2),
+                _fl("helium", 200)],
+     "out": _it("ULV Field Generator")},
+]
 
 
 def voltage_material_item(form, material):
@@ -194,6 +380,36 @@ def main():
     if skipped_tiers:
         print("gen_recipes: tiers without ingotMaterial skipped: "
               + ", ".join(skipped_tiers), file=sys.stderr)
+    for ci, rel in enumerate(CRAFTING_RELATIONS):
+        recipes.append({
+            "id": f"genc:crafting_table:{ci}",
+            "machine": rel["machine"],
+            "shaped": False,
+            "inputs": [{**t} for t in rel["inputs"]],
+            "outputs": [{**rel["out"]}],
+        })
+    ulv_name = voltage_rows[0]["name"] if voltage_rows else "ULV"
+    ulv_material = tier_materials.get(ulv_name)
+    for gi, rel in enumerate(GENERIC_RELATIONS):
+        recipes.append({
+            "id": f"geng:{rel['machine']}:{gi}",
+            "machine": rel["machine"],
+            "shaped": False,
+            "inputs": [voltage_resolve_token(
+                t, ulv_name, ulv_material) for t in rel["inputs"]],
+            "outputs": [voltage_resolve_token(
+                rel["out"], ulv_name, ulv_material)],
+        })
+        if rel["machine"] != "crafting_table":
+            recipes.append({
+                "id": f"geng:crafting_table:{gi}",
+                "machine": "crafting_table",
+                "shaped": False,
+                "inputs": [voltage_resolve_token(
+                    t, ulv_name, ulv_material) for t in rel["inputs"]],
+                "outputs": [voltage_resolve_token(
+                    rel["out"], ulv_name, ulv_material)],
+            })
     for color in colors:
         for rel in SHAPED_RELATIONS:
             inputs = []
