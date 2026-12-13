@@ -89,6 +89,26 @@ BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b,
   return bid;
 }
 
+static void MachineTierScaleTankCapacities(MachineDef *m, VoltageTier tier) {
+  if (m->fluidTankCount <= 0)
+    return;
+  uint64_t mult = 1ull;
+  for (int step = 0; step < (int)tier; step++) {
+    mult *= 4ull;
+    if (mult > (uint64_t)UINT32_MAX) {
+      mult = (uint64_t)UINT32_MAX;
+      break;
+    }
+  }
+  for (int i = 0; i < m->fluidTankCount; i++) {
+    uint32_t base = m->fluidTanks[i].capacity != 0
+                        ? m->fluidTanks[i].capacity
+                        : MACHINE_DEFAULT_TANK_CAPACITY;
+    uint64_t cap = (uint64_t)base * mult;
+    m->fluidTanks[i].capacity = cap > UINT32_MAX ? UINT32_MAX : (uint32_t)cap;
+  }
+}
+
 static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
   const char *tierName = VoltageTier_Name(tier);
   if (tierName == NULL)
@@ -122,20 +142,7 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
   memcpy(m.id, id, strlen(id) + 1);
   memcpy(m.name, name, strlen(name) + 1);
   m.voltageTier = (uint8_t)tier;
-  if (m.fluidTankCount > 0) {
-    uint64_t mult = 1ull;
-    for (int step = 0; step < (int)tier; step++) {
-      mult *= 4ull;
-      if (mult > (uint64_t)UINT32_MAX) { mult = (uint64_t)UINT32_MAX; break; }
-    }
-    for (int i = 0; i < m.fluidTankCount; i++) {
-      uint32_t base = m.fluidTanks[i].capacity != 0
-                          ? m.fluidTanks[i].capacity
-                          : MACHINE_DEFAULT_TANK_CAPACITY;
-      uint64_t cap = (uint64_t)base * mult;
-      m.fluidTanks[i].capacity = cap > UINT32_MAX ? UINT32_MAX : (uint32_t)cap;
-    }
-  }
+  MachineTierScaleTankCapacities(&m, tier);
   if (td->setup != NULL)
     td->setup(&m, tier, td->ud);
   if (m.slotCount > 0 && m.slots == NULL)
@@ -171,6 +178,8 @@ bool MachineTiers_Register(const MachineTierDef *def) {
     snprintf(logical.name, sizeof(logical.name), "%s", def->baseName);
     logical.voltageTier = minTier < VOLT_COUNT ? (uint8_t)minTier : 0;
     logical.providenceSlot = MACHINE_PROVIDENCE_SLOT_NEVER;
+    MachineTierScaleTankCapacities(
+        &logical, minTier < VOLT_COUNT ? minTier : VOLT_ULV);
     Machine_Register(logical);
   }
   bool ok = false;
