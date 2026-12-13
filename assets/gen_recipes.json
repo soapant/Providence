@@ -66501,53 +66501,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Tin Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "ULV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2,
-        "minTier": "ULV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:ULV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Tin Barrel",
           "count": 1
         },
@@ -66586,7 +66539,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:3",
+      "id": "genv:assembler:ULV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66617,7 +66570,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:ULV:4",
+      "id": "genv:assembler:ULV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66660,7 +66613,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:5",
+      "id": "genv:assembler:ULV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66707,7 +66660,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:6",
+      "id": "genv:assembler:ULV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66754,7 +66707,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:7",
+      "id": "genv:assembler:ULV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66789,7 +66742,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:8",
+      "id": "genv:assembler:ULV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66820,7 +66773,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:9",
+      "id": "genv:assembler:ULV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66859,7 +66812,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:10",
+      "id": "genv:assembler:ULV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66894,7 +66847,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:11",
+      "id": "genv:assembler:ULV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66933,7 +66886,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:12",
+      "id": "genv:assembler:ULV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66972,7 +66925,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:13",
+      "id": "genv:assembler:ULV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -66981,7 +66934,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -67015,7 +66968,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:14",
+      "id": "genv:assembler:ULV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67042,7 +66995,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:ULV:15",
+      "id": "genv:assembler:ULV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67081,7 +67034,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ULV:16",
+      "id": "genv:assembler:ULV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67184,53 +67137,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Copper Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "LV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8,
-        "minTier": "LV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:LV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Copper Barrel",
           "count": 1
         },
@@ -67269,7 +67175,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:3",
+      "id": "genv:assembler:LV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67300,7 +67206,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:LV:4",
+      "id": "genv:assembler:LV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67343,7 +67249,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:5",
+      "id": "genv:assembler:LV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67390,7 +67296,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:6",
+      "id": "genv:assembler:LV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67437,7 +67343,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:7",
+      "id": "genv:assembler:LV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67472,7 +67378,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:8",
+      "id": "genv:assembler:LV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67503,7 +67409,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:9",
+      "id": "genv:assembler:LV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67542,7 +67448,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:10",
+      "id": "genv:assembler:LV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67577,7 +67483,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:11",
+      "id": "genv:assembler:LV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67616,7 +67522,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:12",
+      "id": "genv:assembler:LV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67655,7 +67561,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:13",
+      "id": "genv:assembler:LV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67664,7 +67570,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -67698,7 +67604,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:14",
+      "id": "genv:assembler:LV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67725,7 +67631,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:LV:15",
+      "id": "genv:assembler:LV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67764,7 +67670,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LV:16",
+      "id": "genv:assembler:LV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67867,53 +67773,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Chromium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "MV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32,
-        "minTier": "MV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:MV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Chromium Barrel",
           "count": 1
         },
@@ -67952,7 +67811,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:3",
+      "id": "genv:assembler:MV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -67983,7 +67842,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:MV:4",
+      "id": "genv:assembler:MV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68026,7 +67885,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:5",
+      "id": "genv:assembler:MV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68073,7 +67932,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:6",
+      "id": "genv:assembler:MV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68120,7 +67979,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:7",
+      "id": "genv:assembler:MV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68155,7 +68014,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:8",
+      "id": "genv:assembler:MV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68186,7 +68045,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:9",
+      "id": "genv:assembler:MV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68225,7 +68084,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:10",
+      "id": "genv:assembler:MV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68260,7 +68119,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:11",
+      "id": "genv:assembler:MV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68299,7 +68158,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:12",
+      "id": "genv:assembler:MV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68338,7 +68197,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:13",
+      "id": "genv:assembler:MV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68347,7 +68206,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -68381,7 +68240,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:14",
+      "id": "genv:assembler:MV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68408,7 +68267,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:MV:15",
+      "id": "genv:assembler:MV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68447,7 +68306,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MV:16",
+      "id": "genv:assembler:MV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68550,53 +68409,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Stainless Steel Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "HV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 128,
-        "minTier": "HV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:HV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Stainless Steel Barrel",
           "count": 1
         },
@@ -68635,7 +68447,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:3",
+      "id": "genv:assembler:HV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68666,7 +68478,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:HV:4",
+      "id": "genv:assembler:HV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68709,7 +68521,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:5",
+      "id": "genv:assembler:HV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68756,7 +68568,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:6",
+      "id": "genv:assembler:HV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68803,7 +68615,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:7",
+      "id": "genv:assembler:HV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68838,7 +68650,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:8",
+      "id": "genv:assembler:HV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68869,7 +68681,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:9",
+      "id": "genv:assembler:HV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68908,7 +68720,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:10",
+      "id": "genv:assembler:HV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68943,7 +68755,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:11",
+      "id": "genv:assembler:HV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -68982,7 +68794,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:12",
+      "id": "genv:assembler:HV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69021,7 +68833,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:13",
+      "id": "genv:assembler:HV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69030,7 +68842,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -69064,7 +68876,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:14",
+      "id": "genv:assembler:HV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69091,7 +68903,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:HV:15",
+      "id": "genv:assembler:HV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69130,7 +68942,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:HV:16",
+      "id": "genv:assembler:HV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69233,53 +69045,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Aluminium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "EV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 512,
-        "minTier": "EV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:EV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Aluminium Barrel",
           "count": 1
         },
@@ -69318,7 +69083,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:3",
+      "id": "genv:assembler:EV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69349,7 +69114,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:EV:4",
+      "id": "genv:assembler:EV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69392,7 +69157,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:5",
+      "id": "genv:assembler:EV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69439,7 +69204,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:6",
+      "id": "genv:assembler:EV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69486,7 +69251,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:7",
+      "id": "genv:assembler:EV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69521,7 +69286,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:8",
+      "id": "genv:assembler:EV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69552,7 +69317,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:9",
+      "id": "genv:assembler:EV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69591,7 +69356,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:10",
+      "id": "genv:assembler:EV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69626,7 +69391,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:11",
+      "id": "genv:assembler:EV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69665,7 +69430,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:12",
+      "id": "genv:assembler:EV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69704,7 +69469,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:13",
+      "id": "genv:assembler:EV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69713,7 +69478,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -69747,7 +69512,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:14",
+      "id": "genv:assembler:EV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69774,7 +69539,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:EV:15",
+      "id": "genv:assembler:EV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69813,7 +69578,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:EV:16",
+      "id": "genv:assembler:EV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -69916,53 +69681,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Iridium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "IV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2048,
-        "minTier": "IV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:IV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Iridium Barrel",
           "count": 1
         },
@@ -70001,7 +69719,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:3",
+      "id": "genv:assembler:IV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70032,7 +69750,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:IV:4",
+      "id": "genv:assembler:IV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70075,7 +69793,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:5",
+      "id": "genv:assembler:IV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70122,7 +69840,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:6",
+      "id": "genv:assembler:IV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70169,7 +69887,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:7",
+      "id": "genv:assembler:IV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70204,7 +69922,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:8",
+      "id": "genv:assembler:IV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70235,7 +69953,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:9",
+      "id": "genv:assembler:IV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70274,7 +69992,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:10",
+      "id": "genv:assembler:IV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70309,7 +70027,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:11",
+      "id": "genv:assembler:IV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70348,7 +70066,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:12",
+      "id": "genv:assembler:IV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70387,7 +70105,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:13",
+      "id": "genv:assembler:IV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70396,7 +70114,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -70430,7 +70148,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:14",
+      "id": "genv:assembler:IV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70457,7 +70175,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:IV:15",
+      "id": "genv:assembler:IV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70496,7 +70214,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:IV:16",
+      "id": "genv:assembler:IV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70599,53 +70317,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Osmium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "LuV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8192,
-        "minTier": "LuV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:LuV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Osmium Barrel",
           "count": 1
         },
@@ -70684,7 +70355,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:3",
+      "id": "genv:assembler:LuV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70715,7 +70386,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:LuV:4",
+      "id": "genv:assembler:LuV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70758,7 +70429,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:5",
+      "id": "genv:assembler:LuV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70805,7 +70476,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:6",
+      "id": "genv:assembler:LuV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70852,7 +70523,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:7",
+      "id": "genv:assembler:LuV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70887,7 +70558,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:8",
+      "id": "genv:assembler:LuV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70918,7 +70589,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:9",
+      "id": "genv:assembler:LuV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70957,7 +70628,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:10",
+      "id": "genv:assembler:LuV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -70992,7 +70663,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:11",
+      "id": "genv:assembler:LuV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71031,7 +70702,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:12",
+      "id": "genv:assembler:LuV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71070,7 +70741,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:13",
+      "id": "genv:assembler:LuV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71079,7 +70750,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -71113,7 +70784,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:14",
+      "id": "genv:assembler:LuV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71140,7 +70811,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:LuV:15",
+      "id": "genv:assembler:LuV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71179,7 +70850,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:LuV:16",
+      "id": "genv:assembler:LuV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71282,53 +70953,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Tungsten Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "ZPM Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 32768,
-        "minTier": "ZPM"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:ZPM:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Tungsten Barrel",
           "count": 1
         },
@@ -71367,7 +70991,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:3",
+      "id": "genv:assembler:ZPM:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71398,7 +71022,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:ZPM:4",
+      "id": "genv:assembler:ZPM:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71441,7 +71065,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:5",
+      "id": "genv:assembler:ZPM:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71488,7 +71112,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:6",
+      "id": "genv:assembler:ZPM:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71535,7 +71159,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:7",
+      "id": "genv:assembler:ZPM:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71570,7 +71194,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:8",
+      "id": "genv:assembler:ZPM:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71601,7 +71225,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:9",
+      "id": "genv:assembler:ZPM:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71640,7 +71264,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:10",
+      "id": "genv:assembler:ZPM:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71675,7 +71299,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:11",
+      "id": "genv:assembler:ZPM:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71714,7 +71338,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:12",
+      "id": "genv:assembler:ZPM:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71753,7 +71377,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:13",
+      "id": "genv:assembler:ZPM:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71762,7 +71386,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -71796,7 +71420,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:14",
+      "id": "genv:assembler:ZPM:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71823,7 +71447,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:ZPM:15",
+      "id": "genv:assembler:ZPM:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71862,7 +71486,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:ZPM:16",
+      "id": "genv:assembler:ZPM:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -71965,53 +71589,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Titanium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "UV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 131072,
-        "minTier": "UV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:UV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Titanium Barrel",
           "count": 1
         },
@@ -72050,7 +71627,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:3",
+      "id": "genv:assembler:UV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72081,7 +71658,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UV:4",
+      "id": "genv:assembler:UV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72124,7 +71701,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:5",
+      "id": "genv:assembler:UV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72171,7 +71748,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:6",
+      "id": "genv:assembler:UV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72218,7 +71795,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:7",
+      "id": "genv:assembler:UV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72253,7 +71830,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:8",
+      "id": "genv:assembler:UV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72284,7 +71861,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:9",
+      "id": "genv:assembler:UV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72323,7 +71900,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:10",
+      "id": "genv:assembler:UV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72358,7 +71935,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:11",
+      "id": "genv:assembler:UV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72397,7 +71974,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:12",
+      "id": "genv:assembler:UV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72436,7 +72013,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:13",
+      "id": "genv:assembler:UV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72445,7 +72022,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -72479,7 +72056,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:14",
+      "id": "genv:assembler:UV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72506,7 +72083,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UV:15",
+      "id": "genv:assembler:UV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72545,7 +72122,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UV:16",
+      "id": "genv:assembler:UV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72648,53 +72225,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Signalum Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "UHV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 524288,
-        "minTier": "UHV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:UHV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Signalum Barrel",
           "count": 1
         },
@@ -72733,7 +72263,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:3",
+      "id": "genv:assembler:UHV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72764,7 +72294,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UHV:4",
+      "id": "genv:assembler:UHV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72807,7 +72337,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:5",
+      "id": "genv:assembler:UHV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72854,7 +72384,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:6",
+      "id": "genv:assembler:UHV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72901,7 +72431,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:7",
+      "id": "genv:assembler:UHV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72936,7 +72466,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:8",
+      "id": "genv:assembler:UHV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -72967,7 +72497,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:9",
+      "id": "genv:assembler:UHV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73006,7 +72536,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:10",
+      "id": "genv:assembler:UHV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73041,7 +72571,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:11",
+      "id": "genv:assembler:UHV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73080,7 +72610,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:12",
+      "id": "genv:assembler:UHV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73119,7 +72649,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:13",
+      "id": "genv:assembler:UHV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73128,7 +72658,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -73162,7 +72692,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:14",
+      "id": "genv:assembler:UHV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73189,7 +72719,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UHV:15",
+      "id": "genv:assembler:UHV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73228,7 +72758,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UHV:16",
+      "id": "genv:assembler:UHV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73331,53 +72861,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Rutherfordium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "UEV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2097152,
-        "minTier": "UEV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:UEV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Rutherfordium Barrel",
           "count": 1
         },
@@ -73416,7 +72899,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:3",
+      "id": "genv:assembler:UEV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73447,7 +72930,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UEV:4",
+      "id": "genv:assembler:UEV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73490,7 +72973,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:5",
+      "id": "genv:assembler:UEV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73537,7 +73020,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:6",
+      "id": "genv:assembler:UEV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73584,7 +73067,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:7",
+      "id": "genv:assembler:UEV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73619,7 +73102,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:8",
+      "id": "genv:assembler:UEV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73650,7 +73133,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:9",
+      "id": "genv:assembler:UEV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73689,7 +73172,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:10",
+      "id": "genv:assembler:UEV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73724,7 +73207,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:11",
+      "id": "genv:assembler:UEV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73763,7 +73246,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:12",
+      "id": "genv:assembler:UEV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73802,7 +73285,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:13",
+      "id": "genv:assembler:UEV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73811,7 +73294,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -73845,7 +73328,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:14",
+      "id": "genv:assembler:UEV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73872,7 +73355,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UEV:15",
+      "id": "genv:assembler:UEV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -73911,7 +73394,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UEV:16",
+      "id": "genv:assembler:UEV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74014,53 +73497,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Naquadah Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "UIV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 8388608,
-        "minTier": "UIV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:UIV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Naquadah Barrel",
           "count": 1
         },
@@ -74099,7 +73535,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:3",
+      "id": "genv:assembler:UIV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74130,7 +73566,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UIV:4",
+      "id": "genv:assembler:UIV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74173,7 +73609,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:5",
+      "id": "genv:assembler:UIV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74220,7 +73656,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:6",
+      "id": "genv:assembler:UIV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74267,7 +73703,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:7",
+      "id": "genv:assembler:UIV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74302,7 +73738,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:8",
+      "id": "genv:assembler:UIV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74333,7 +73769,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:9",
+      "id": "genv:assembler:UIV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74372,7 +73808,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:10",
+      "id": "genv:assembler:UIV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74407,7 +73843,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:11",
+      "id": "genv:assembler:UIV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74446,7 +73882,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:12",
+      "id": "genv:assembler:UIV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74485,7 +73921,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:13",
+      "id": "genv:assembler:UIV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74494,7 +73930,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -74528,7 +73964,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:14",
+      "id": "genv:assembler:UIV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74555,7 +73991,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UIV:15",
+      "id": "genv:assembler:UIV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74594,7 +74030,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UIV:16",
+      "id": "genv:assembler:UIV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74697,53 +74133,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Draconium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "UMV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 33554432,
-        "minTier": "UMV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:UMV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Draconium Barrel",
           "count": 1
         },
@@ -74782,7 +74171,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:3",
+      "id": "genv:assembler:UMV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74813,7 +74202,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UMV:4",
+      "id": "genv:assembler:UMV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74856,7 +74245,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:5",
+      "id": "genv:assembler:UMV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74903,7 +74292,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:6",
+      "id": "genv:assembler:UMV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74950,7 +74339,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:7",
+      "id": "genv:assembler:UMV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -74985,7 +74374,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:8",
+      "id": "genv:assembler:UMV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75016,7 +74405,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:9",
+      "id": "genv:assembler:UMV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75055,7 +74444,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:10",
+      "id": "genv:assembler:UMV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75090,7 +74479,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:11",
+      "id": "genv:assembler:UMV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75129,7 +74518,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:12",
+      "id": "genv:assembler:UMV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75168,7 +74557,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:13",
+      "id": "genv:assembler:UMV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75177,7 +74566,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -75211,7 +74600,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:14",
+      "id": "genv:assembler:UMV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75238,7 +74627,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UMV:15",
+      "id": "genv:assembler:UMV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75277,7 +74666,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UMV:16",
+      "id": "genv:assembler:UMV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75380,53 +74769,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Mithril Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "UXV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 134217728,
-        "minTier": "UXV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:UXV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Mithril Barrel",
           "count": 1
         },
@@ -75465,7 +74807,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:3",
+      "id": "genv:assembler:UXV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75496,7 +74838,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UXV:4",
+      "id": "genv:assembler:UXV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75539,7 +74881,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:5",
+      "id": "genv:assembler:UXV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75586,7 +74928,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:6",
+      "id": "genv:assembler:UXV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75633,7 +74975,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:7",
+      "id": "genv:assembler:UXV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75668,7 +75010,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:8",
+      "id": "genv:assembler:UXV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75699,7 +75041,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:9",
+      "id": "genv:assembler:UXV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75738,7 +75080,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:10",
+      "id": "genv:assembler:UXV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75773,7 +75115,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:11",
+      "id": "genv:assembler:UXV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75812,7 +75154,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:12",
+      "id": "genv:assembler:UXV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75851,7 +75193,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:13",
+      "id": "genv:assembler:UXV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75860,7 +75202,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -75894,7 +75236,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:14",
+      "id": "genv:assembler:UXV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75921,7 +75263,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:UXV:15",
+      "id": "genv:assembler:UXV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -75960,7 +75302,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:UXV:16",
+      "id": "genv:assembler:UXV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76063,53 +75405,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Neutronium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "OpV Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 536870912,
-        "minTier": "OpV"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:OpV:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Neutronium Barrel",
           "count": 1
         },
@@ -76148,7 +75443,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:3",
+      "id": "genv:assembler:OpV:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76179,7 +75474,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:OpV:4",
+      "id": "genv:assembler:OpV:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76222,7 +75517,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:5",
+      "id": "genv:assembler:OpV:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76269,7 +75564,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:6",
+      "id": "genv:assembler:OpV:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76316,7 +75611,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:7",
+      "id": "genv:assembler:OpV:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76351,7 +75646,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:8",
+      "id": "genv:assembler:OpV:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76382,7 +75677,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:9",
+      "id": "genv:assembler:OpV:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76421,7 +75716,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:10",
+      "id": "genv:assembler:OpV:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76456,7 +75751,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:11",
+      "id": "genv:assembler:OpV:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76495,7 +75790,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:12",
+      "id": "genv:assembler:OpV:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76534,7 +75829,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:13",
+      "id": "genv:assembler:OpV:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76543,7 +75838,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -76577,7 +75872,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:14",
+      "id": "genv:assembler:OpV:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76604,7 +75899,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:OpV:15",
+      "id": "genv:assembler:OpV:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76643,7 +75938,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:OpV:16",
+      "id": "genv:assembler:OpV:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76746,53 +76041,6 @@
       "shaped": false,
       "inputs": [
         {
-          "item": "SMC Core",
-          "count": 1
-        },
-        {
-          "item": "Vibranium Winding",
-          "count": 6
-        },
-        {
-          "item": "Neodymium Magnet",
-          "count": 2
-        },
-        {
-          "item": "Steel Shaft",
-          "count": 1
-        },
-        {
-          "item": "Cast Iron Housing",
-          "count": 1
-        },
-        {
-          "item": "Ball Bearing",
-          "count": 2
-        },
-        {
-          "item": "Resin",
-          "count": 1
-        }
-      ],
-      "outputs": [
-        {
-          "item": "MAX Electric Motor",
-          "count": 1
-        }
-      ],
-      "energy": {
-        "type": "eu",
-        "euPerTick": 2147483648,
-        "minTier": "MAX"
-      },
-      "mode": 1
-    },
-    {
-      "id": "genv:assembler:MAX:2",
-      "machine": "assembler",
-      "shaped": false,
-      "inputs": [
-        {
           "item": "Vibranium Barrel",
           "count": 1
         },
@@ -76831,7 +76079,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:3",
+      "id": "genv:assembler:MAX:2",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76862,7 +76110,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:MAX:4",
+      "id": "genv:assembler:MAX:3",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76905,7 +76153,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:5",
+      "id": "genv:assembler:MAX:4",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76952,7 +76200,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:6",
+      "id": "genv:assembler:MAX:5",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -76999,7 +76247,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:7",
+      "id": "genv:assembler:MAX:6",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77034,7 +76282,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:8",
+      "id": "genv:assembler:MAX:7",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77065,7 +76313,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:9",
+      "id": "genv:assembler:MAX:8",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77104,7 +76352,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:10",
+      "id": "genv:assembler:MAX:9",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77139,7 +76387,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:11",
+      "id": "genv:assembler:MAX:10",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77178,7 +76426,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:12",
+      "id": "genv:assembler:MAX:11",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77217,7 +76465,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:13",
+      "id": "genv:assembler:MAX:12",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77226,7 +76474,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
@@ -77260,7 +76508,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:14",
+      "id": "genv:assembler:MAX:13",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77287,7 +76535,7 @@
       "mode": 1
     },
     {
-      "id": "genv:assembler:MAX:15",
+      "id": "genv:assembler:MAX:14",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77326,7 +76574,7 @@
       "mode": 0
     },
     {
-      "id": "genv:assembler:MAX:16",
+      "id": "genv:assembler:MAX:15",
       "machine": "assembler",
       "shaped": false,
       "inputs": [
@@ -77831,7 +77079,7 @@
           "count": 1
         },
         {
-          "item": "Lead Frame",
+          "item": "Aluminium Frame",
           "count": 1
         },
         {
