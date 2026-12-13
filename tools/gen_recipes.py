@@ -46,6 +46,52 @@ SHAPED_RELATIONS = [
 
 CUSTOM_RECIPES = []
 
+VOLTAGE_MATERIAL_FORMS = {
+    "ingot", "plate", "foil", "rod", "long_rod", "bolt", "ring", "gear",
+    "gear_small", "rotor", "wire", "pipe", "block", "dust", "dust_pure",
+}
+
+VOLTAGE_PART_FORMS = {
+    "motor": "Electric Motor",
+    "piston": "Electric Piston",
+    "conveyor": "Conveyor Module",
+    "emitter": "Emitter",
+    "field_generator": "Field Generator",
+    "chip": "Chip",
+    "breaker": "Breaker",
+    "contactor": "Contactor",
+    "connector": "Connector",
+    "fuse": "Fuse",
+}
+
+VOLTAGE_RELATIONS = []
+
+
+def voltage_material_item(form, material):
+    if form == "wire":
+        return f"{color_display(material)} 1x Wire"
+    return form_display(form, material)
+
+
+def voltage_resolve_token(token, tier_name, tier_material):
+    if "voltage_form" in token:
+        form = token["voltage_form"]
+        if form not in VOLTAGE_MATERIAL_FORMS:
+            raise SystemExit(f"gen_recipes: unknown voltage_form '{form}'")
+        return {"item": voltage_material_item(form, tier_material),
+                "count": token.get("count", 1)}
+    if "voltage_part" in token:
+        part = token["voltage_part"]
+        if part not in VOLTAGE_PART_FORMS:
+            raise SystemExit(f"gen_recipes: unknown voltage_part '{part}'")
+        return {"item": f"{tier_name} {VOLTAGE_PART_FORMS[part]}",
+                "count": token.get("count", 1)}
+    if "fluid" in token:
+        return {"fluid": token["fluid"], "amount": token["amount"]}
+    if "item" in token:
+        return {"item": token["item"], "count": token.get("count", 1)}
+    raise SystemExit(f"gen_recipes: bad voltage relation token {token!r}")
+
 BASE_TIME = 20
 
 
@@ -69,6 +115,8 @@ def main():
     material_rows = {r["name"]: r for r in load_rows(args.data)}
     tier_eu = {r["name"]: int(float(r.get("eu_per_tick") or 0))
                for r in load_rows(args.voltage_data)}
+    voltage_rows = load_rows(args.voltage_data)
+    tier_materials = {r["name"]: r.get("ingotMaterial") for r in voltage_rows}
     recipes = []
     for color in colors:
         time_value = float(material_rows.get(color, {}).get("timeValue") or 1)
@@ -110,6 +158,39 @@ def main():
             elif rel.get("energy") is not None:
                 entry["energy"] = {"type": "eu", "euPerTick": rel["energy"][0], "minTier": rel["energy"][1]}
             recipes.append(entry)
+    skipped_tiers = []
+    for tier_row in voltage_rows:
+        tier_name = tier_row["name"]
+        tier_material = tier_materials.get(tier_name)
+        if VOLTAGE_RELATIONS and not tier_material:
+            skipped_tiers.append(tier_name)
+            continue
+        voltage_time_value = float(
+            material_rows.get(tier_material or "", {}).get("timeValue") or 1)
+        for vi, rel in enumerate(VOLTAGE_RELATIONS):
+            entry = {
+                "id": f"genv:{rel['machine']}:{tier_name}:{vi}",
+                "machine": rel["machine"],
+                "shaped": False,
+                "inputs": [voltage_resolve_token(t, tier_name, tier_material)
+                           for t in rel["inputs"]]
+                          + rel.get("nonconsumable", []),
+                "outputs": [voltage_resolve_token(rel["out"], tier_name,
+                                                   tier_material)],
+                "energy": {"type": "eu",
+                           "euPerTick": tier_eu.get(tier_name, 2),
+                           "minTier": tier_name},
+            }
+            if rel.get("mode") is not None:
+                entry["mode"] = rel["mode"]
+            if rel.get("time_mult") is not None:
+                entry["time"] = max(
+                    1, int(round(BASE_TIME * rel["time_mult"]
+                                 * voltage_time_value)))
+            recipes.append(entry)
+    if skipped_tiers:
+        print("gen_recipes: tiers without ingotMaterial skipped: "
+              + ", ".join(skipped_tiers), file=sys.stderr)
     for color in colors:
         for rel in SHAPED_RELATIONS:
             inputs = []

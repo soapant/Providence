@@ -35173,6 +35173,537 @@
       "tier": "OpV"
     },
     {
+      "name": "Neutronium Ball",
+      "displayName": "Neutronium Ball",
+      "icon": "assets/item/misc/neutronium_ball.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ball",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Bearing Balls",
+      "displayName": "Neutronium Bearing Balls",
+      "icon": "assets/item/misc/neutronium_bearing_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_balls",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Bearing",
+      "displayName": "Neutronium Bearing",
+      "icon": "assets/item/misc/neutronium_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Bearing Cage",
+      "displayName": "Neutronium Bearing Cage",
+      "icon": "assets/item/misc/neutronium_bearing_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_cage",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Blade",
+      "displayName": "Neutronium Blade",
+      "icon": "assets/item/misc/neutronium_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "blade",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Bolt",
+      "displayName": "Neutronium Bolt",
+      "icon": "assets/item/misc/neutronium_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Carriage",
+      "displayName": "Neutronium Carriage",
+      "icon": "assets/item/misc/neutronium_carriage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "carriage",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Coil",
+      "displayName": "Neutronium Coil",
+      "icon": "assets/item/misc/neutronium_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coil",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Coupling",
+      "displayName": "Neutronium Coupling",
+      "icon": "assets/item/misc/neutronium_coupling.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coupling",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Crankshaft",
+      "displayName": "Neutronium Crankshaft",
+      "icon": "assets/item/misc/neutronium_crankshaft.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crankshaft",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Disc Spring",
+      "displayName": "Neutronium Disc Spring",
+      "icon": "assets/item/misc/neutronium_disc_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "disc_spring",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Drill Head",
+      "displayName": "Neutronium Drill Head",
+      "icon": "assets/item/misc/neutronium_drill_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "drill_head",
+      "tier": "OpV"
+    },
+    {
+      "name": "Small Neutronium Dust",
+      "displayName": "Small Neutronium Dust",
+      "icon": "assets/item/misc/neutronium_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "OpV"
+    },
+    {
+      "name": "Tiny Neutronium Dust",
+      "displayName": "Tiny Neutronium Dust",
+      "icon": "assets/item/misc/neutronium_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Flats",
+      "displayName": "Neutronium Flats",
+      "icon": "assets/item/misc/neutronium_flats.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flats",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Foil",
+      "displayName": "Neutronium Foil",
+      "icon": "assets/item/misc/neutronium_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Gear",
+      "displayName": "Neutronium Gear",
+      "icon": "assets/item/misc/neutronium_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Gear Core",
+      "displayName": "Neutronium Gear Core",
+      "icon": "assets/item/misc/neutronium_gear_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_core",
+      "tier": "OpV"
+    },
+    {
+      "name": "Small Neutronium Gear",
+      "displayName": "Small Neutronium Gear",
+      "icon": "assets/item/misc/neutronium_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Gear Teeth",
+      "displayName": "Neutronium Gear Teeth",
+      "icon": "assets/item/misc/neutronium_gear_teeth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_teeth",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Gem",
+      "displayName": "Neutronium Gem",
+      "icon": "assets/item/misc/neutronium_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "OpV"
+    },
+    {
+      "name": "Chipped Neutronium Gem",
+      "displayName": "Chipped Neutronium Gem",
+      "icon": "assets/item/misc/neutronium_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "OpV"
+    },
+    {
+      "name": "Exquisite Neutronium Gem",
+      "displayName": "Exquisite Neutronium Gem",
+      "icon": "assets/item/misc/neutronium_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "OpV"
+    },
+    {
+      "name": "Flawed Neutronium Gem",
+      "displayName": "Flawed Neutronium Gem",
+      "icon": "assets/item/misc/neutronium_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "OpV"
+    },
+    {
+      "name": "Flawless Neutronium Gem",
+      "displayName": "Flawless Neutronium Gem",
+      "icon": "assets/item/misc/neutronium_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Girth Gear",
+      "displayName": "Neutronium Girth Gear",
+      "icon": "assets/item/misc/neutronium_girth_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "girth_gear",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Hook",
+      "displayName": "Neutronium Hook",
+      "icon": "assets/item/misc/neutronium_hook.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "hook",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Impeller",
+      "displayName": "Neutronium Impeller",
+      "icon": "assets/item/misc/neutronium_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "impeller",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Key",
+      "displayName": "Neutronium Key",
+      "icon": "assets/item/misc/neutronium_key.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "key",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Leaf Spring",
+      "displayName": "Neutronium Leaf Spring",
+      "icon": "assets/item/misc/neutronium_leaf_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leaf_spring",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Lens",
+      "displayName": "Neutronium Lens",
+      "icon": "assets/item/misc/neutronium_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Nozzle",
+      "displayName": "Neutronium Nozzle",
+      "icon": "assets/item/misc/neutronium_nozzle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nozzle",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Nugget",
+      "displayName": "Neutronium Nugget",
+      "icon": "assets/item/misc/neutronium_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Nut",
+      "displayName": "Neutronium Nut",
+      "icon": "assets/item/misc/neutronium_nut.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nut",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Pinion",
+      "displayName": "Neutronium Pinion",
+      "icon": "assets/item/misc/neutronium_pinion.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pinion",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Plate",
+      "displayName": "Neutronium Plate",
+      "icon": "assets/item/misc/neutronium_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "OpV"
+    },
+    {
+      "name": "Dense Neutronium Plate",
+      "displayName": "Dense Neutronium Plate",
+      "icon": "assets/item/misc/neutronium_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "OpV"
+    },
+    {
+      "name": "Double Neutronium Plate",
+      "displayName": "Double Neutronium Plate",
+      "icon": "assets/item/misc/neutronium_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Pulley",
+      "displayName": "Neutronium Pulley",
+      "icon": "assets/item/misc/neutronium_pulley.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pulley",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Ring",
+      "displayName": "Neutronium Ring",
+      "icon": "assets/item/misc/neutronium_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Rivet",
+      "displayName": "Neutronium Rivet",
+      "icon": "assets/item/misc/neutronium_rivet.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rivet",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Rod",
+      "displayName": "Neutronium Rod",
+      "icon": "assets/item/misc/neutronium_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "OpV"
+    },
+    {
+      "name": "Long Neutronium Rod",
+      "displayName": "Long Neutronium Rod",
+      "icon": "assets/item/misc/neutronium_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Rollers",
+      "displayName": "Neutronium Rollers",
+      "icon": "assets/item/misc/neutronium_rollers.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rollers",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Rotor",
+      "displayName": "Neutronium Rotor",
+      "icon": "assets/item/misc/neutronium_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Round",
+      "displayName": "Neutronium Round",
+      "icon": "assets/item/misc/neutronium_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Screw",
+      "displayName": "Neutronium Screw",
+      "icon": "assets/item/misc/neutronium_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Set Screw",
+      "displayName": "Neutronium Set Screw",
+      "icon": "assets/item/misc/neutronium_set_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "set_screw",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Small Parts",
+      "displayName": "Neutronium Small Parts",
+      "icon": "assets/item/misc/neutronium_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Spindle",
+      "displayName": "Neutronium Spindle",
+      "icon": "assets/item/misc/neutronium_spindle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spindle",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Spring",
+      "displayName": "Neutronium Spring",
+      "icon": "assets/item/misc/neutronium_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "OpV"
+    },
+    {
+      "name": "Small Neutronium Spring",
+      "displayName": "Small Neutronium Spring",
+      "icon": "assets/item/misc/neutronium_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Sprocket",
+      "displayName": "Neutronium Sprocket",
+      "icon": "assets/item/misc/neutronium_sprocket.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sprocket",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Stud",
+      "displayName": "Neutronium Stud",
+      "icon": "assets/item/misc/neutronium_stud.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "stud",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Thrust Bearing",
+      "displayName": "Neutronium Thrust Bearing",
+      "icon": "assets/item/misc/neutronium_thrust_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "thrust_bearing",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Turbine Blade",
+      "displayName": "Neutronium Turbine Blade",
+      "icon": "assets/item/misc/neutronium_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Washer",
+      "displayName": "Neutronium Washer",
+      "icon": "assets/item/misc/neutronium_washer.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "washer",
+      "tier": "OpV"
+    },
+    {
+      "name": "Fine Neutronium Wire",
+      "displayName": "Fine Neutronium Wire",
+      "icon": "assets/item/misc/neutronium_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Worm Gear",
+      "displayName": "Neutronium Worm Gear",
+      "icon": "assets/item/misc/neutronium_worm_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "worm_gear",
+      "tier": "OpV"
+    },
+    {
       "name": "Nordic Gold Ball",
       "displayName": "Nordic Gold Ball",
       "icon": "assets/item/misc/nordic_gold_ball.png",

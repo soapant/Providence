@@ -883,6 +883,16 @@
     "timeValue": 7.0
   },
   {
+    "name": "neutronium",
+    "hex": "#5568c8",
+    "hue_shift": "230.09",
+    "saturation": "57.50",
+    "brightness": "78.43",
+    "displayName": "Neutronium",
+    "maxTier": "OpV",
+    "timeValue": 7.0
+  },
+  {
     "name": "nordic_gold",
     "hex": "#c7b983",
     "hue_shift": "47.65",
@@ -1462,7 +1472,7 @@
     "brightness": "63.14",
     "displayName": "Vibranium",
     "maxTier": "MAX",
-    "timeValue": 8.0
+    "timeValue": 10.0
   },
   {
     "name": "white_gold",

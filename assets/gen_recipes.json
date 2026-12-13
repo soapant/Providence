@@ -29126,6 +29126,429 @@
       "time": 70
     },
     {
+      "id": "gen:wiremill:neutronium:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:neutronium:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:neutronium:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Neutronium Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:neutronium:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:neutronium:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:neutronium:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:neutronium:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:neutronium:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:neutronium:ingot>molten_neutronium",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_neutronium",
+          "amount": 144
+        }
+      ]
+    },
+    {
+      "id": "gen:bender:neutronium:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1,
+      "time": 140
+    },
+    {
+      "id": "gen:bender:neutronium:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Foil",
+          "count": 8
+        }
+      ],
+      "mode": 10,
+      "time": 70
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>plate",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Plate",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Plate",
+          "count": 1
+        }
+      ],
+      "time": 140
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>rod",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rod",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Rod",
+          "count": 2
+        }
+      ],
+      "time": 70
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>bolt",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Bolt",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Bolt",
+          "count": 4
+        }
+      ],
+      "time": 35
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>ring",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Ring",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Ring",
+          "count": 4
+        }
+      ],
+      "time": 70
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>gear",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Gear",
+          "count": 1
+        }
+      ],
+      "time": 280
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>gear_small",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Small Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Small Neutronium Gear",
+          "count": 2
+        }
+      ],
+      "time": 140
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>rotor",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rotor",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Rotor",
+          "count": 1
+        }
+      ],
+      "time": 420
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>foil",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Foil",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Foil",
+          "count": 4
+        }
+      ],
+      "time": 35
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>block",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 9
+        },
+        {
+          "item": "Extruder Mold Block",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Block",
+          "count": 1
+        }
+      ],
+      "time": 630
+    },
+    {
+      "id": "gen:extruder:neutronium:ingot>wire_1x",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Wire",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium 1x Wire",
+          "count": 2
+        }
+      ],
+      "time": 70
+    },
+    {
       "id": "gen:wiremill:nordic_gold:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
@@ -47094,7 +47517,7 @@
         }
       ],
       "mode": 1,
-      "time": 160
+      "time": 200
     },
     {
       "id": "gen:bender:vibranium:ingot>foil",
@@ -47113,7 +47536,7 @@
         }
       ],
       "mode": 10,
-      "time": 80
+      "time": 100
     },
     {
       "id": "gen:extruder:vibranium:ingot>plate",
@@ -47135,7 +47558,7 @@
           "count": 1
         }
       ],
-      "time": 160
+      "time": 200
     },
     {
       "id": "gen:extruder:vibranium:ingot>rod",
@@ -47157,7 +47580,7 @@
           "count": 2
         }
       ],
-      "time": 80
+      "time": 100
     },
     {
       "id": "gen:extruder:vibranium:ingot>bolt",
@@ -47179,7 +47602,7 @@
           "count": 4
         }
       ],
-      "time": 40
+      "time": 50
     },
     {
       "id": "gen:extruder:vibranium:ingot>ring",
@@ -47201,7 +47624,7 @@
           "count": 4
         }
       ],
-      "time": 80
+      "time": 100
     },
     {
       "id": "gen:extruder:vibranium:ingot>gear",
@@ -47223,7 +47646,7 @@
           "count": 1
         }
       ],
-      "time": 320
+      "time": 400
     },
     {
       "id": "gen:extruder:vibranium:ingot>gear_small",
@@ -47245,7 +47668,7 @@
           "count": 2
         }
       ],
-      "time": 160
+      "time": 200
     },
     {
       "id": "gen:extruder:vibranium:ingot>rotor",
@@ -47267,7 +47690,7 @@
           "count": 1
         }
       ],
-      "time": 480
+      "time": 600
     },
     {
       "id": "gen:extruder:vibranium:ingot>foil",
@@ -47289,7 +47712,7 @@
           "count": 4
         }
       ],
-      "time": 40
+      "time": 50
     },
     {
       "id": "gen:extruder:vibranium:ingot>block",
@@ -47311,7 +47734,7 @@
           "count": 1
         }
       ],
-      "time": 720
+      "time": 900
     },
     {
       "id": "gen:extruder:vibranium:ingot>wire_1x",
@@ -47333,7 +47756,7 @@
           "count": 2
         }
       ],
-      "time": 80
+      "time": 100
     },
     {
       "id": "gen:wiremill:white_gold:ingot>wire_1x",
@@ -70555,6 +70978,104 @@
       "outputs": [
         {
           "item": "Nobelium Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:neutronium:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:neutronium:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        },
+        {
+          "item": "Neutronium Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Neutronium Ingot",
           "count": 1
         }
       ]

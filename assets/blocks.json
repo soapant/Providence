@@ -1020,6 +1020,12 @@
       "hardness": 3.0
     },
     {
+      "name": "Neutronium Block",
+      "tex": "assets/block/ores/neutronium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Nordic Gold Block",
       "tex": "assets/block/ores/nordic_gold_block.png",
       "solid": true,
