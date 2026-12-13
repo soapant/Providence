@@ -2,7 +2,7 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 14
+#define SAVE_VERSION 15
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_SECTION_BLOCK_ENERGY 2
 #define SAVE_SECTION_TECH 3
@@ -642,8 +642,10 @@ static bool WriteStack(FILE *f, const ItemStack *s) {
   const char *fname =
       (s && s->fluid.id != 0) ? Fluid_Get(s->fluid.id)->name : "";
   uint64_t famt = s ? s->fluid.amount : 0;
+  uint16_t dur = s ? s->durability : 0;
   return WriteStr(f, name) && fwrite(&count, sizeof(count), 1, f) == 1 &&
-         WriteStr(f, fname) && fwrite(&famt, sizeof(famt), 1, f) == 1;
+         WriteStr(f, fname) && fwrite(&famt, sizeof(famt), 1, f) == 1 &&
+         fwrite(&dur, sizeof(dur), 1, f) == 1;
 }
 
 static bool ReadStackV4(const unsigned char **pp, const unsigned char *end,
@@ -727,6 +729,15 @@ static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
   s->count = (s->id == ITEM_NONE) ? 0 : count;
   s->fluid.id = (fname[0] && s->id != ITEM_NONE) ? Fluid_FromName(fname) : 0;
   s->fluid.amount = (s->fluid.id != 0) ? famt : 0;
+  s->durability = 0;
+  if (gSaveLoadVersion >= 15) {
+    if ((size_t)(end - *pp) < sizeof(uint16_t))
+      return false;
+    uint16_t dur = 0;
+    memcpy(&dur, *pp, sizeof(dur));
+    *pp += sizeof(dur);
+    s->durability = dur;
+  }
   return true;
 }
 

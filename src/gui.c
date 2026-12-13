@@ -856,7 +856,8 @@ static Rectangle ItemUV_ToSrcRect(ItemUV uv) {
                      (uv.v1 - uv.v0) * size};
 }
 
-void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
+void DrawStackIcon(const ItemStack *st, float x, float y, float size,
+                   bool allowFullDurabilityBar) {
   if (st == NULL || st->id == ITEM_NONE)
     return;
   Item *it = Item_Get(st->id);
@@ -889,6 +890,18 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size) {
     Rectangle src = ItemUV_ToSrcRect(ItemUV_FromTile(it->overlayTile));
     Color c = fl ? fl->color : WHITE;
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, c);
+  }
+  if (it->durability > 0 &&
+      (allowFullDurabilityBar ||
+       (st->durability != 0 && st->durability < it->durability))) {
+    uint16_t cur = st->durability == 0 ? it->durability : st->durability;
+    float frac = (float)cur / (float)it->durability;
+    float by = dst.y + dst.height + 5.0f;
+    DrawRectangle((int)dst.x, (int)by, (int)dst.width, 3,
+                  (Color){30, 30, 30, 200});
+    DrawRectangle((int)dst.x, (int)by, (int)(dst.width * frac), 3,
+                  (Color){(unsigned char)(255 * (1.0f - frac)),
+                          (unsigned char)(220 * frac), 40, 255});
   }
 }
 
@@ -1040,7 +1053,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawFluidTexture(fl, (Rectangle){(float)x + 4, (float)y + 4,
                                          (float)(w - 8), (float)(h - 8)});
       } else {
-        DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8));
+        DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8),
+                      (s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
+                          (s->worldBound ||
+                           (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
         if (ghostDraw)
           DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
         if (draw->count > 1)
@@ -1115,7 +1131,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                       Ui_Scale(20), LIGHTGRAY);
   } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
-    const char *lines[4];
+    const char *lines[5];
     int lineCount = 0;
     char extra[96];
     extra[0] = 0;
@@ -1148,6 +1164,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                    (unsigned)it->fluidCapacity);
         }
         lines[lineCount++] = extra;
+      }
+      char durBuf[48];
+      if (it && it->durability > 0) {
+        unsigned cur = hotStack.durability == 0
+                           ? it->durability
+                           : hotStack.durability;
+        snprintf(durBuf, sizeof(durBuf), "Durability: %u/%u", cur,
+                 it->durability);
+        lines[lineCount++] = durBuf;
       }
       if (showTags && it && it->tags && it->tags[0]) {
         snprintf(tagLine, sizeof(tagLine), "tags: %s", it->tags);
@@ -1210,7 +1235,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
 
   if (cursor != NULL && cursor->count > 0) {
     Vector2 m = mouse;
-    DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(GUI_SLOT_SIZE - 8));
+    DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(GUI_SLOT_SIZE - 8),
+                  false);
     if (cursor->count > 1)
       DrawTextEx(Ui_Font(),
                  TextFormat("%llu", (unsigned long long)cursor->count),

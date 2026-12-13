@@ -173,7 +173,8 @@ ItemStack Gui_GetSlotStack(GuiSlot *slot);
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
                    GuiScreen *screen);
 void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip);
-void DrawStackIcon(const ItemStack *st, float x, float y, float size);
+void DrawStackIcon(const ItemStack *st, float x, float y, float size,
+                   bool allowFullDurabilityBar);
 void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
                    float rot);
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor);

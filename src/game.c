@@ -601,6 +601,7 @@ void Game_Update(GameState *game) {
             dropItem = Item_ForBlock(dropBlock);
           }
           World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
+          ItemStack_Wear(held);
           if (dropItem != ITEM_NONE) {
             Vector3 pos =
                 (Vector3){(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
@@ -708,7 +709,8 @@ void Game_DrawHotbar(GameState *game) {
 
     ItemStack *st = &game->mainInv[27 + i];
     if (st->count > 0) {
-      DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8));
+      DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8),
+                    true);
       DrawTextEx(Ui_Font(), TextFormat("%llu", (unsigned long long)st->count),
                  (Vector2){(float)(x + slotSize - (st->count <= 10 ? 15 : 18)),
                            (float)(y + slotSize - 20)},
@@ -880,7 +882,7 @@ static void DrawTargetInfo(GameState *game) {
   ItemId iconItem = Item_ForBlock(bid);
   if (iconItem != ITEM_NONE) {
     ItemStack ist = {iconItem, 1, {0, 0}};
-    DrawStackIcon(&ist, (float)x + pad, (float)y + pad, iconSize);
+    DrawStackIcon(&ist, (float)x + pad, (float)y + pad, iconSize, false);
   }
   Color title = WHITE;
   DrawTextEx(Ui_Font(), lines[0],

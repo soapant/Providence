@@ -18,6 +18,7 @@ typedef struct {
   ItemId id;
   uint64_t count;
   FluidStack fluid;
+  uint16_t durability;
 } ItemStack;
 
 typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack,
@@ -48,6 +49,7 @@ typedef struct {
   const char *tags;
   const char *tooltip;
   uint32_t fluidCapacity;
+  uint16_t durability;
   const char *slotIcon;
   uint8_t scienceTier;
 } ItemDef;
@@ -66,6 +68,7 @@ typedef struct Item {
   const char *tags;
   const char *tooltip;
   uint32_t fluidCapacity;
+  uint16_t durability;
   uint16_t slotIconTile;
   bool hasSlotIcon;
   uint8_t scienceTier;
@@ -97,3 +100,4 @@ void ItemStack_Clear(ItemStack *s);
 int ItemStack_Max(ItemId id);
 bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count);
 bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count);
+bool ItemStack_Wear(ItemStack *stack);

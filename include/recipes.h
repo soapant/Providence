@@ -39,6 +39,7 @@ typedef struct {
   Ingredient *outputs;
   int outputCount;
   uint8_t *outputChance;
+  uint8_t *inputNonconsumable;
   unsigned int time;
   RecipeEnergyType energyType;
   uint32_t euPerTick;
@@ -159,6 +160,8 @@ static inline bool Ingredient_ToStack(const Ingredient *ing, ItemStack *out) {
   out->count = ing->amount;
   if (ing->kind == INGREDIENT_ITEM) {
     out->id = ing->item;
+    Item *it = Item_Get(ing->item);
+    out->durability = it != NULL ? it->durability : 0;
     return true;
   }
   if (ing->kind == INGREDIENT_TAG) {
@@ -166,6 +169,8 @@ static inline bool Ingredient_ToStack(const Ingredient *ing, ItemStack *out) {
       ItemId id = Recipe_FindItemForTag(ing->tags[i]);
       if (id != ITEM_NONE) {
         out->id = id;
+        Item *it = Item_Get(id);
+        out->durability = it != NULL ? it->durability : 0;
         return true;
       }
     }

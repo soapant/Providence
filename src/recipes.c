@@ -219,9 +219,11 @@ static void Recipe_Free(Recipe *r) {
   free(r->inputs);
   free(r->outputs);
   free(r->outputChance);
+  free(r->inputNonconsumable);
   r->inputs = NULL;
   r->outputs = NULL;
   r->outputChance = NULL;
+  r->inputNonconsumable = NULL;
   r->inputCount = 0;
   r->outputCount = 0;
 }
@@ -989,6 +991,11 @@ static void Recipes_FlushQueuedDefs(void) {
       TraceLog(LOG_WARNING, "[recipes] %s:%d: skipped: empty inputs/outputs",
                file, def->line);
       ok = false;
+    }
+    if (ok && def->nonconsumableCount > 0 && r.inputCount > 0) {
+      r.inputNonconsumable = calloc((size_t)r.inputCount, sizeof(uint8_t));
+      for (int c = shapeN + plainInN; c < r.inputCount; c++)
+        r.inputNonconsumable[c] = 1;
     }
     if (ok)
       Recipes_Register(r);
@@ -1842,6 +1849,17 @@ static void RecipesConsumeScaled(const Recipe *recipe, ItemStack *inputs,
     const Ingredient *ing = &recipe->inputs[j];
     if (ing->amount == 0 || ing->kind == INGREDIENT_FLUID)
       continue;
+    if (recipe->inputNonconsumable != NULL &&
+        recipe->inputNonconsumable[j]) {
+      for (int g = 0; g < inputCount; g++) {
+        if (inputs[g].count == 0 ||
+            !Ingredient_MatchesItem(ing, inputs[g].id))
+          continue;
+        ItemStack_Wear(&inputs[g]);
+        break;
+      }
+      continue;
+    }
     uint64_t need = ConsumeScaleAmount(ing->amount, multMilli, carry);
     for (int g = 0; g < inputCount && need > 0; g++) {
       if (inputs[g].count == 0 || !Ingredient_MatchesItem(ing, inputs[g].id))

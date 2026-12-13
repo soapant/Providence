@@ -185,6 +185,7 @@ void Item_InitRegistry(void) {
     if (found >= 0) {
       ItemUseFn prevUse = all[found].def.onUse;
       uint32_t prevCap = all[found].def.fluidCapacity;
+      uint16_t prevDurability = all[found].def.durability;
       const char *prevOverlay = all[found].def.overlayIcon;
       const char *prevSlotIcon = all[found].def.slotIcon;
       all[found].def = d;
@@ -192,6 +193,8 @@ void Item_InitRegistry(void) {
         all[found].def.onUse = prevUse;
       if (all[found].def.fluidCapacity == 0)
         all[found].def.fluidCapacity = prevCap;
+      if (all[found].def.durability == 0)
+        all[found].def.durability = prevDurability;
       if (all[found].def.overlayIcon == NULL)
         all[found].def.overlayIcon = prevOverlay;
       if (all[found].def.slotIcon == NULL)
@@ -327,6 +330,7 @@ void Item_InitRegistry(void) {
     registry[ri].tags = all[i].def.tags;
     registry[ri].tooltip = all[i].def.tooltip;
     registry[ri].fluidCapacity = all[i].def.fluidCapacity;
+    registry[ri].durability = all[i].def.durability;
     registry[ri].scienceTier = all[i].def.scienceTier;
   }
   for (BlockId b = 1; b < Block_Count(); b++) {
@@ -423,6 +427,7 @@ void Item_LoadManifest(const char *path) {
       def.maxStack = (uint8_t)Json_Num(Json_Get(j, "maxStack"), 64);
       def.tooltip = Json_Str(Json_Get(j, "tooltip"));
       def.fluidCapacity = (uint32_t)Json_Num(Json_Get(j, "fluidCapacity"), 0);
+      def.durability = (uint16_t)Json_Num(Json_Get(j, "durability"), 0);
       const Json *tierJson = Json_Get(j, "tier");
       if (tierJson != NULL) {
         if (Json_Type(tierJson) == JSON_STRING) {
@@ -578,6 +583,8 @@ bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count) {
   Item *it = Item_Get(id);
   if (it && it->fluidCapacity > 0)
     return false;
+  if (it && it->durability > 0)
+    return false;
   if (dst->fluid.id != 0 || dst->fluid.amount != 0)
     return false;
   if (dst->count >= max)
@@ -592,8 +599,24 @@ bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count) {
     dst->id = id;
     dst->fluid.id = 0;
     dst->fluid.amount = 0;
+    Item *it = Item_Get(id);
+    dst->durability = it != NULL ? it->durability : 0;
   }
   dst->count += count;
+  return true;
+}
+
+bool ItemStack_Wear(ItemStack *stack) {
+  if (stack == NULL || stack->id == ITEM_NONE)
+    return false;
+  Item *it = Item_Get(stack->id);
+  if (it == NULL || it->durability == 0)
+    return false;
+  uint16_t cur = stack->durability == 0 ? it->durability : stack->durability;
+  if (cur <= 1)
+    *stack = (ItemStack){0};
+  else
+    stack->durability = (uint16_t)(cur - 1);
   return true;
 }
 

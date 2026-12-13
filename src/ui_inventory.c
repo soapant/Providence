@@ -982,7 +982,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         ItemStack st = {0};
         st.id = iconId;
         st.count = 1;
-        DrawStackIcon(&st, br.x, br.y, br.width);
+        DrawStackIcon(&st, br.x, br.y, br.width, false);
       }
       if (k == machineIndex)
         DrawRectangleLinesEx(br, 3, YELLOW);
