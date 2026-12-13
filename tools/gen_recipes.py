@@ -62,6 +62,18 @@ VOLTAGE_PART_FORMS = {
     "contactor": "Contactor",
     "connector": "Connector",
     "fuse": "Fuse",
+    "winding": "Winding",
+    "cage": "Cage",
+    "barrel": "Barrel",
+    "piston_rod": "Piston Rod",
+    "piston_head": "Piston Head",
+    "base_cap": "Base Cap",
+    "gland": "Gland",
+    "piston_body": "Piston Body",
+    "piston_ring": "Piston Ring",
+    "pin": "Pin",
+    "casing": "Casing",
+    "impeller": "Impeller",
 }
 
 VOLTAGE_RELATIONS = []

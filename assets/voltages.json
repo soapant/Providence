@@ -1,9 +1,45 @@
 {
   "items": [
     {
+      "name": "ULV Barrel",
+      "displayName": "ULV Barrel",
+      "icon": "assets/item/voltages/ulv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Base Cap",
+      "displayName": "ULV Base Cap",
+      "icon": "assets/item/voltages/ulv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
       "name": "ULV Breaker",
       "displayName": "ULV Breaker",
       "icon": "assets/item/voltages/ulv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Cage",
+      "displayName": "ULV Cage",
+      "icon": "assets/item/voltages/ulv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Casing",
+      "displayName": "ULV Casing",
+      "icon": "assets/item/voltages/ulv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -109,6 +145,69 @@
       "tier": "ULV"
     },
     {
+      "name": "ULV Gland",
+      "displayName": "ULV Gland",
+      "icon": "assets/item/voltages/ulv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Impeller",
+      "displayName": "ULV Impeller",
+      "icon": "assets/item/voltages/ulv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Pin",
+      "displayName": "ULV Pin",
+      "icon": "assets/item/voltages/ulv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Piston Body",
+      "displayName": "ULV Piston Body",
+      "icon": "assets/item/voltages/ulv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Piston Head",
+      "displayName": "ULV Piston Head",
+      "icon": "assets/item/voltages/ulv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Piston Ring",
+      "displayName": "ULV Piston Ring",
+      "icon": "assets/item/voltages/ulv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Piston Rod",
+      "displayName": "ULV Piston Rod",
+      "icon": "assets/item/voltages/ulv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
       "name": "ULV Robot Arm",
       "displayName": "ULV Robot Arm",
       "icon": "assets/item/voltages/ulv_robot_arm.png",
@@ -136,9 +235,54 @@
       "tier": "ULV"
     },
     {
+      "name": "ULV Winding",
+      "displayName": "ULV Winding",
+      "icon": "assets/item/voltages/ulv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
+      "name": "LV Barrel",
+      "displayName": "LV Barrel",
+      "icon": "assets/item/voltages/lv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Base Cap",
+      "displayName": "LV Base Cap",
+      "icon": "assets/item/voltages/lv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
       "name": "LV Breaker",
       "displayName": "LV Breaker",
       "icon": "assets/item/voltages/lv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Cage",
+      "displayName": "LV Cage",
+      "icon": "assets/item/voltages/lv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Casing",
+      "displayName": "LV Casing",
+      "icon": "assets/item/voltages/lv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -244,6 +388,69 @@
       "tier": "LV"
     },
     {
+      "name": "LV Gland",
+      "displayName": "LV Gland",
+      "icon": "assets/item/voltages/lv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Impeller",
+      "displayName": "LV Impeller",
+      "icon": "assets/item/voltages/lv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Pin",
+      "displayName": "LV Pin",
+      "icon": "assets/item/voltages/lv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Piston Body",
+      "displayName": "LV Piston Body",
+      "icon": "assets/item/voltages/lv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Piston Head",
+      "displayName": "LV Piston Head",
+      "icon": "assets/item/voltages/lv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Piston Ring",
+      "displayName": "LV Piston Ring",
+      "icon": "assets/item/voltages/lv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Piston Rod",
+      "displayName": "LV Piston Rod",
+      "icon": "assets/item/voltages/lv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
       "name": "LV Robot Arm",
       "displayName": "LV Robot Arm",
       "icon": "assets/item/voltages/lv_robot_arm.png",
@@ -271,9 +478,54 @@
       "tier": "LV"
     },
     {
+      "name": "LV Winding",
+      "displayName": "LV Winding",
+      "icon": "assets/item/voltages/lv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "MV Barrel",
+      "displayName": "MV Barrel",
+      "icon": "assets/item/voltages/mv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Base Cap",
+      "displayName": "MV Base Cap",
+      "icon": "assets/item/voltages/mv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
       "name": "MV Breaker",
       "displayName": "MV Breaker",
       "icon": "assets/item/voltages/mv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Cage",
+      "displayName": "MV Cage",
+      "icon": "assets/item/voltages/mv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Casing",
+      "displayName": "MV Casing",
+      "icon": "assets/item/voltages/mv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -379,6 +631,69 @@
       "tier": "MV"
     },
     {
+      "name": "MV Gland",
+      "displayName": "MV Gland",
+      "icon": "assets/item/voltages/mv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Impeller",
+      "displayName": "MV Impeller",
+      "icon": "assets/item/voltages/mv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Pin",
+      "displayName": "MV Pin",
+      "icon": "assets/item/voltages/mv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Piston Body",
+      "displayName": "MV Piston Body",
+      "icon": "assets/item/voltages/mv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Piston Head",
+      "displayName": "MV Piston Head",
+      "icon": "assets/item/voltages/mv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Piston Ring",
+      "displayName": "MV Piston Ring",
+      "icon": "assets/item/voltages/mv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "MV Piston Rod",
+      "displayName": "MV Piston Rod",
+      "icon": "assets/item/voltages/mv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
       "name": "MV Robot Arm",
       "displayName": "MV Robot Arm",
       "icon": "assets/item/voltages/mv_robot_arm.png",
@@ -406,9 +721,54 @@
       "tier": "MV"
     },
     {
+      "name": "MV Winding",
+      "displayName": "MV Winding",
+      "icon": "assets/item/voltages/mv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
+      "name": "HV Barrel",
+      "displayName": "HV Barrel",
+      "icon": "assets/item/voltages/hv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Base Cap",
+      "displayName": "HV Base Cap",
+      "icon": "assets/item/voltages/hv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
       "name": "HV Breaker",
       "displayName": "HV Breaker",
       "icon": "assets/item/voltages/hv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Cage",
+      "displayName": "HV Cage",
+      "icon": "assets/item/voltages/hv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Casing",
+      "displayName": "HV Casing",
+      "icon": "assets/item/voltages/hv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -514,6 +874,69 @@
       "tier": "HV"
     },
     {
+      "name": "HV Gland",
+      "displayName": "HV Gland",
+      "icon": "assets/item/voltages/hv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Impeller",
+      "displayName": "HV Impeller",
+      "icon": "assets/item/voltages/hv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Pin",
+      "displayName": "HV Pin",
+      "icon": "assets/item/voltages/hv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Piston Body",
+      "displayName": "HV Piston Body",
+      "icon": "assets/item/voltages/hv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Piston Head",
+      "displayName": "HV Piston Head",
+      "icon": "assets/item/voltages/hv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Piston Ring",
+      "displayName": "HV Piston Ring",
+      "icon": "assets/item/voltages/hv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Piston Rod",
+      "displayName": "HV Piston Rod",
+      "icon": "assets/item/voltages/hv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
       "name": "HV Robot Arm",
       "displayName": "HV Robot Arm",
       "icon": "assets/item/voltages/hv_robot_arm.png",
@@ -541,9 +964,54 @@
       "tier": "HV"
     },
     {
+      "name": "HV Winding",
+      "displayName": "HV Winding",
+      "icon": "assets/item/voltages/hv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "EV Barrel",
+      "displayName": "EV Barrel",
+      "icon": "assets/item/voltages/ev_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Base Cap",
+      "displayName": "EV Base Cap",
+      "icon": "assets/item/voltages/ev_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
       "name": "EV Breaker",
       "displayName": "EV Breaker",
       "icon": "assets/item/voltages/ev_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Cage",
+      "displayName": "EV Cage",
+      "icon": "assets/item/voltages/ev_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Casing",
+      "displayName": "EV Casing",
+      "icon": "assets/item/voltages/ev_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -649,6 +1117,69 @@
       "tier": "EV"
     },
     {
+      "name": "EV Gland",
+      "displayName": "EV Gland",
+      "icon": "assets/item/voltages/ev_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Impeller",
+      "displayName": "EV Impeller",
+      "icon": "assets/item/voltages/ev_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Pin",
+      "displayName": "EV Pin",
+      "icon": "assets/item/voltages/ev_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Piston Body",
+      "displayName": "EV Piston Body",
+      "icon": "assets/item/voltages/ev_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Piston Head",
+      "displayName": "EV Piston Head",
+      "icon": "assets/item/voltages/ev_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Piston Ring",
+      "displayName": "EV Piston Ring",
+      "icon": "assets/item/voltages/ev_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "EV Piston Rod",
+      "displayName": "EV Piston Rod",
+      "icon": "assets/item/voltages/ev_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
       "name": "EV Robot Arm",
       "displayName": "EV Robot Arm",
       "icon": "assets/item/voltages/ev_robot_arm.png",
@@ -676,9 +1207,54 @@
       "tier": "EV"
     },
     {
+      "name": "EV Winding",
+      "displayName": "EV Winding",
+      "icon": "assets/item/voltages/ev_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
+      "name": "IV Barrel",
+      "displayName": "IV Barrel",
+      "icon": "assets/item/voltages/iv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Base Cap",
+      "displayName": "IV Base Cap",
+      "icon": "assets/item/voltages/iv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
       "name": "IV Breaker",
       "displayName": "IV Breaker",
       "icon": "assets/item/voltages/iv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Cage",
+      "displayName": "IV Cage",
+      "icon": "assets/item/voltages/iv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Casing",
+      "displayName": "IV Casing",
+      "icon": "assets/item/voltages/iv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -784,6 +1360,69 @@
       "tier": "IV"
     },
     {
+      "name": "IV Gland",
+      "displayName": "IV Gland",
+      "icon": "assets/item/voltages/iv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Impeller",
+      "displayName": "IV Impeller",
+      "icon": "assets/item/voltages/iv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Pin",
+      "displayName": "IV Pin",
+      "icon": "assets/item/voltages/iv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Piston Body",
+      "displayName": "IV Piston Body",
+      "icon": "assets/item/voltages/iv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Piston Head",
+      "displayName": "IV Piston Head",
+      "icon": "assets/item/voltages/iv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Piston Ring",
+      "displayName": "IV Piston Ring",
+      "icon": "assets/item/voltages/iv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Piston Rod",
+      "displayName": "IV Piston Rod",
+      "icon": "assets/item/voltages/iv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
       "name": "IV Robot Arm",
       "displayName": "IV Robot Arm",
       "icon": "assets/item/voltages/iv_robot_arm.png",
@@ -811,9 +1450,54 @@
       "tier": "IV"
     },
     {
+      "name": "IV Winding",
+      "displayName": "IV Winding",
+      "icon": "assets/item/voltages/iv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "LuV Barrel",
+      "displayName": "LuV Barrel",
+      "icon": "assets/item/voltages/luv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Base Cap",
+      "displayName": "LuV Base Cap",
+      "icon": "assets/item/voltages/luv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
       "name": "LuV Breaker",
       "displayName": "LuV Breaker",
       "icon": "assets/item/voltages/luv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Cage",
+      "displayName": "LuV Cage",
+      "icon": "assets/item/voltages/luv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Casing",
+      "displayName": "LuV Casing",
+      "icon": "assets/item/voltages/luv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -919,6 +1603,69 @@
       "tier": "LuV"
     },
     {
+      "name": "LuV Gland",
+      "displayName": "LuV Gland",
+      "icon": "assets/item/voltages/luv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Impeller",
+      "displayName": "LuV Impeller",
+      "icon": "assets/item/voltages/luv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Pin",
+      "displayName": "LuV Pin",
+      "icon": "assets/item/voltages/luv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Piston Body",
+      "displayName": "LuV Piston Body",
+      "icon": "assets/item/voltages/luv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Piston Head",
+      "displayName": "LuV Piston Head",
+      "icon": "assets/item/voltages/luv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Piston Ring",
+      "displayName": "LuV Piston Ring",
+      "icon": "assets/item/voltages/luv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "LuV Piston Rod",
+      "displayName": "LuV Piston Rod",
+      "icon": "assets/item/voltages/luv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
       "name": "LuV Robot Arm",
       "displayName": "LuV Robot Arm",
       "icon": "assets/item/voltages/luv_robot_arm.png",
@@ -946,9 +1693,54 @@
       "tier": "LuV"
     },
     {
+      "name": "LuV Winding",
+      "displayName": "LuV Winding",
+      "icon": "assets/item/voltages/luv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
+      "name": "ZPM Barrel",
+      "displayName": "ZPM Barrel",
+      "icon": "assets/item/voltages/zpm_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Base Cap",
+      "displayName": "ZPM Base Cap",
+      "icon": "assets/item/voltages/zpm_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
       "name": "ZPM Breaker",
       "displayName": "ZPM Breaker",
       "icon": "assets/item/voltages/zpm_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Cage",
+      "displayName": "ZPM Cage",
+      "icon": "assets/item/voltages/zpm_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Casing",
+      "displayName": "ZPM Casing",
+      "icon": "assets/item/voltages/zpm_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1054,6 +1846,69 @@
       "tier": "ZPM"
     },
     {
+      "name": "ZPM Gland",
+      "displayName": "ZPM Gland",
+      "icon": "assets/item/voltages/zpm_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Impeller",
+      "displayName": "ZPM Impeller",
+      "icon": "assets/item/voltages/zpm_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Pin",
+      "displayName": "ZPM Pin",
+      "icon": "assets/item/voltages/zpm_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Piston Body",
+      "displayName": "ZPM Piston Body",
+      "icon": "assets/item/voltages/zpm_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Piston Head",
+      "displayName": "ZPM Piston Head",
+      "icon": "assets/item/voltages/zpm_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Piston Ring",
+      "displayName": "ZPM Piston Ring",
+      "icon": "assets/item/voltages/zpm_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Piston Rod",
+      "displayName": "ZPM Piston Rod",
+      "icon": "assets/item/voltages/zpm_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
       "name": "ZPM Robot Arm",
       "displayName": "ZPM Robot Arm",
       "icon": "assets/item/voltages/zpm_robot_arm.png",
@@ -1081,9 +1936,54 @@
       "tier": "ZPM"
     },
     {
+      "name": "ZPM Winding",
+      "displayName": "ZPM Winding",
+      "icon": "assets/item/voltages/zpm_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "UV Barrel",
+      "displayName": "UV Barrel",
+      "icon": "assets/item/voltages/uv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Base Cap",
+      "displayName": "UV Base Cap",
+      "icon": "assets/item/voltages/uv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
       "name": "UV Breaker",
       "displayName": "UV Breaker",
       "icon": "assets/item/voltages/uv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Cage",
+      "displayName": "UV Cage",
+      "icon": "assets/item/voltages/uv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Casing",
+      "displayName": "UV Casing",
+      "icon": "assets/item/voltages/uv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1189,6 +2089,69 @@
       "tier": "UV"
     },
     {
+      "name": "UV Gland",
+      "displayName": "UV Gland",
+      "icon": "assets/item/voltages/uv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Impeller",
+      "displayName": "UV Impeller",
+      "icon": "assets/item/voltages/uv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Pin",
+      "displayName": "UV Pin",
+      "icon": "assets/item/voltages/uv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Piston Body",
+      "displayName": "UV Piston Body",
+      "icon": "assets/item/voltages/uv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Piston Head",
+      "displayName": "UV Piston Head",
+      "icon": "assets/item/voltages/uv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Piston Ring",
+      "displayName": "UV Piston Ring",
+      "icon": "assets/item/voltages/uv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Piston Rod",
+      "displayName": "UV Piston Rod",
+      "icon": "assets/item/voltages/uv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
       "name": "UV Robot Arm",
       "displayName": "UV Robot Arm",
       "icon": "assets/item/voltages/uv_robot_arm.png",
@@ -1216,9 +2179,54 @@
       "tier": "UV"
     },
     {
+      "name": "UV Winding",
+      "displayName": "UV Winding",
+      "icon": "assets/item/voltages/uv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
+      "name": "UHV Barrel",
+      "displayName": "UHV Barrel",
+      "icon": "assets/item/voltages/uhv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Base Cap",
+      "displayName": "UHV Base Cap",
+      "icon": "assets/item/voltages/uhv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
       "name": "UHV Breaker",
       "displayName": "UHV Breaker",
       "icon": "assets/item/voltages/uhv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Cage",
+      "displayName": "UHV Cage",
+      "icon": "assets/item/voltages/uhv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Casing",
+      "displayName": "UHV Casing",
+      "icon": "assets/item/voltages/uhv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1324,6 +2332,69 @@
       "tier": "UHV"
     },
     {
+      "name": "UHV Gland",
+      "displayName": "UHV Gland",
+      "icon": "assets/item/voltages/uhv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Impeller",
+      "displayName": "UHV Impeller",
+      "icon": "assets/item/voltages/uhv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Pin",
+      "displayName": "UHV Pin",
+      "icon": "assets/item/voltages/uhv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Piston Body",
+      "displayName": "UHV Piston Body",
+      "icon": "assets/item/voltages/uhv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Piston Head",
+      "displayName": "UHV Piston Head",
+      "icon": "assets/item/voltages/uhv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Piston Ring",
+      "displayName": "UHV Piston Ring",
+      "icon": "assets/item/voltages/uhv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Piston Rod",
+      "displayName": "UHV Piston Rod",
+      "icon": "assets/item/voltages/uhv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
       "name": "UHV Robot Arm",
       "displayName": "UHV Robot Arm",
       "icon": "assets/item/voltages/uhv_robot_arm.png",
@@ -1351,9 +2422,54 @@
       "tier": "UHV"
     },
     {
+      "name": "UHV Winding",
+      "displayName": "UHV Winding",
+      "icon": "assets/item/voltages/uhv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UEV Barrel",
+      "displayName": "UEV Barrel",
+      "icon": "assets/item/voltages/uev_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Base Cap",
+      "displayName": "UEV Base Cap",
+      "icon": "assets/item/voltages/uev_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
       "name": "UEV Breaker",
       "displayName": "UEV Breaker",
       "icon": "assets/item/voltages/uev_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Cage",
+      "displayName": "UEV Cage",
+      "icon": "assets/item/voltages/uev_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Casing",
+      "displayName": "UEV Casing",
+      "icon": "assets/item/voltages/uev_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1459,6 +2575,69 @@
       "tier": "UEV"
     },
     {
+      "name": "UEV Gland",
+      "displayName": "UEV Gland",
+      "icon": "assets/item/voltages/uev_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Impeller",
+      "displayName": "UEV Impeller",
+      "icon": "assets/item/voltages/uev_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Pin",
+      "displayName": "UEV Pin",
+      "icon": "assets/item/voltages/uev_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Piston Body",
+      "displayName": "UEV Piston Body",
+      "icon": "assets/item/voltages/uev_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Piston Head",
+      "displayName": "UEV Piston Head",
+      "icon": "assets/item/voltages/uev_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Piston Ring",
+      "displayName": "UEV Piston Ring",
+      "icon": "assets/item/voltages/uev_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UEV Piston Rod",
+      "displayName": "UEV Piston Rod",
+      "icon": "assets/item/voltages/uev_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
       "name": "UEV Robot Arm",
       "displayName": "UEV Robot Arm",
       "icon": "assets/item/voltages/uev_robot_arm.png",
@@ -1486,9 +2665,54 @@
       "tier": "UEV"
     },
     {
+      "name": "UEV Winding",
+      "displayName": "UEV Winding",
+      "icon": "assets/item/voltages/uev_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
+      "name": "UIV Barrel",
+      "displayName": "UIV Barrel",
+      "icon": "assets/item/voltages/uiv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Base Cap",
+      "displayName": "UIV Base Cap",
+      "icon": "assets/item/voltages/uiv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
       "name": "UIV Breaker",
       "displayName": "UIV Breaker",
       "icon": "assets/item/voltages/uiv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Cage",
+      "displayName": "UIV Cage",
+      "icon": "assets/item/voltages/uiv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Casing",
+      "displayName": "UIV Casing",
+      "icon": "assets/item/voltages/uiv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1594,6 +2818,69 @@
       "tier": "UIV"
     },
     {
+      "name": "UIV Gland",
+      "displayName": "UIV Gland",
+      "icon": "assets/item/voltages/uiv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Impeller",
+      "displayName": "UIV Impeller",
+      "icon": "assets/item/voltages/uiv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Pin",
+      "displayName": "UIV Pin",
+      "icon": "assets/item/voltages/uiv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Piston Body",
+      "displayName": "UIV Piston Body",
+      "icon": "assets/item/voltages/uiv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Piston Head",
+      "displayName": "UIV Piston Head",
+      "icon": "assets/item/voltages/uiv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Piston Ring",
+      "displayName": "UIV Piston Ring",
+      "icon": "assets/item/voltages/uiv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Piston Rod",
+      "displayName": "UIV Piston Rod",
+      "icon": "assets/item/voltages/uiv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
       "name": "UIV Robot Arm",
       "displayName": "UIV Robot Arm",
       "icon": "assets/item/voltages/uiv_robot_arm.png",
@@ -1621,9 +2908,54 @@
       "tier": "UIV"
     },
     {
+      "name": "UIV Winding",
+      "displayName": "UIV Winding",
+      "icon": "assets/item/voltages/uiv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UMV Barrel",
+      "displayName": "UMV Barrel",
+      "icon": "assets/item/voltages/umv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Base Cap",
+      "displayName": "UMV Base Cap",
+      "icon": "assets/item/voltages/umv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
       "name": "UMV Breaker",
       "displayName": "UMV Breaker",
       "icon": "assets/item/voltages/umv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Cage",
+      "displayName": "UMV Cage",
+      "icon": "assets/item/voltages/umv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Casing",
+      "displayName": "UMV Casing",
+      "icon": "assets/item/voltages/umv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1729,6 +3061,69 @@
       "tier": "UMV"
     },
     {
+      "name": "UMV Gland",
+      "displayName": "UMV Gland",
+      "icon": "assets/item/voltages/umv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Impeller",
+      "displayName": "UMV Impeller",
+      "icon": "assets/item/voltages/umv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Pin",
+      "displayName": "UMV Pin",
+      "icon": "assets/item/voltages/umv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Piston Body",
+      "displayName": "UMV Piston Body",
+      "icon": "assets/item/voltages/umv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Piston Head",
+      "displayName": "UMV Piston Head",
+      "icon": "assets/item/voltages/umv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Piston Ring",
+      "displayName": "UMV Piston Ring",
+      "icon": "assets/item/voltages/umv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UMV Piston Rod",
+      "displayName": "UMV Piston Rod",
+      "icon": "assets/item/voltages/umv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
       "name": "UMV Robot Arm",
       "displayName": "UMV Robot Arm",
       "icon": "assets/item/voltages/umv_robot_arm.png",
@@ -1756,9 +3151,54 @@
       "tier": "UMV"
     },
     {
+      "name": "UMV Winding",
+      "displayName": "UMV Winding",
+      "icon": "assets/item/voltages/umv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
+      "name": "UXV Barrel",
+      "displayName": "UXV Barrel",
+      "icon": "assets/item/voltages/uxv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Base Cap",
+      "displayName": "UXV Base Cap",
+      "icon": "assets/item/voltages/uxv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
       "name": "UXV Breaker",
       "displayName": "UXV Breaker",
       "icon": "assets/item/voltages/uxv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Cage",
+      "displayName": "UXV Cage",
+      "icon": "assets/item/voltages/uxv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Casing",
+      "displayName": "UXV Casing",
+      "icon": "assets/item/voltages/uxv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1864,6 +3304,69 @@
       "tier": "UXV"
     },
     {
+      "name": "UXV Gland",
+      "displayName": "UXV Gland",
+      "icon": "assets/item/voltages/uxv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Impeller",
+      "displayName": "UXV Impeller",
+      "icon": "assets/item/voltages/uxv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Pin",
+      "displayName": "UXV Pin",
+      "icon": "assets/item/voltages/uxv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Piston Body",
+      "displayName": "UXV Piston Body",
+      "icon": "assets/item/voltages/uxv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Piston Head",
+      "displayName": "UXV Piston Head",
+      "icon": "assets/item/voltages/uxv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Piston Ring",
+      "displayName": "UXV Piston Ring",
+      "icon": "assets/item/voltages/uxv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Piston Rod",
+      "displayName": "UXV Piston Rod",
+      "icon": "assets/item/voltages/uxv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
       "name": "UXV Robot Arm",
       "displayName": "UXV Robot Arm",
       "icon": "assets/item/voltages/uxv_robot_arm.png",
@@ -1891,9 +3394,54 @@
       "tier": "UXV"
     },
     {
+      "name": "UXV Winding",
+      "displayName": "UXV Winding",
+      "icon": "assets/item/voltages/uxv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "OpV Barrel",
+      "displayName": "OpV Barrel",
+      "icon": "assets/item/voltages/opv_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Base Cap",
+      "displayName": "OpV Base Cap",
+      "icon": "assets/item/voltages/opv_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
       "name": "OpV Breaker",
       "displayName": "OpV Breaker",
       "icon": "assets/item/voltages/opv_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Cage",
+      "displayName": "OpV Cage",
+      "icon": "assets/item/voltages/opv_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Casing",
+      "displayName": "OpV Casing",
+      "icon": "assets/item/voltages/opv_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1999,6 +3547,69 @@
       "tier": "OpV"
     },
     {
+      "name": "OpV Gland",
+      "displayName": "OpV Gland",
+      "icon": "assets/item/voltages/opv_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Impeller",
+      "displayName": "OpV Impeller",
+      "icon": "assets/item/voltages/opv_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Pin",
+      "displayName": "OpV Pin",
+      "icon": "assets/item/voltages/opv_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Piston Body",
+      "displayName": "OpV Piston Body",
+      "icon": "assets/item/voltages/opv_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Piston Head",
+      "displayName": "OpV Piston Head",
+      "icon": "assets/item/voltages/opv_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Piston Ring",
+      "displayName": "OpV Piston Ring",
+      "icon": "assets/item/voltages/opv_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Piston Rod",
+      "displayName": "OpV Piston Rod",
+      "icon": "assets/item/voltages/opv_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
       "name": "OpV Robot Arm",
       "displayName": "OpV Robot Arm",
       "icon": "assets/item/voltages/opv_robot_arm.png",
@@ -2026,9 +3637,54 @@
       "tier": "OpV"
     },
     {
+      "name": "OpV Winding",
+      "displayName": "OpV Winding",
+      "icon": "assets/item/voltages/opv_winding.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
+      "name": "MAX Barrel",
+      "displayName": "MAX Barrel",
+      "icon": "assets/item/voltages/max_barrel.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Base Cap",
+      "displayName": "MAX Base Cap",
+      "icon": "assets/item/voltages/max_base_cap.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
       "name": "MAX Breaker",
       "displayName": "MAX Breaker",
       "icon": "assets/item/voltages/max_breaker.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Cage",
+      "displayName": "MAX Cage",
+      "icon": "assets/item/voltages/max_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Casing",
+      "displayName": "MAX Casing",
+      "icon": "assets/item/voltages/max_casing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -2134,6 +3790,69 @@
       "tier": "MAX"
     },
     {
+      "name": "MAX Gland",
+      "displayName": "MAX Gland",
+      "icon": "assets/item/voltages/max_gland.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Impeller",
+      "displayName": "MAX Impeller",
+      "icon": "assets/item/voltages/max_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Pin",
+      "displayName": "MAX Pin",
+      "icon": "assets/item/voltages/max_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Piston Body",
+      "displayName": "MAX Piston Body",
+      "icon": "assets/item/voltages/max_piston_body.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Piston Head",
+      "displayName": "MAX Piston Head",
+      "icon": "assets/item/voltages/max_piston_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Piston Ring",
+      "displayName": "MAX Piston Ring",
+      "icon": "assets/item/voltages/max_piston_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Piston Rod",
+      "displayName": "MAX Piston Rod",
+      "icon": "assets/item/voltages/max_piston_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
       "name": "MAX Robot Arm",
       "displayName": "MAX Robot Arm",
       "icon": "assets/item/voltages/max_robot_arm.png",
@@ -2155,6 +3874,15 @@
       "name": "MAX Voltage Coil",
       "displayName": "MAX Voltage Coil",
       "icon": "assets/item/voltages/max_voltage_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Winding",
+      "displayName": "MAX Winding",
+      "icon": "assets/item/voltages/max_winding.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
