@@ -78,60 +78,34 @@ typedef struct {
   int nonconsumableCount;
 } RecipeDef;
 
-#define SEC(n_) ((uint32_t)(n_) * 20u)
-#define COUNT(T, ...) \
-  ((int)(sizeof((const T[]){__VA_ARGS__}) / sizeof(T)))
-#define IN(...) \
-  .inputs = (const RecipeIODef[]){__VA_ARGS__}, \
-  .inputCount = COUNT(RecipeIODef, __VA_ARGS__)
-#define OUT(...) \
-  .outputs = (const RecipeIODef[]){__VA_ARGS__}, \
-  .outputCount = COUNT(RecipeIODef, __VA_ARGS__)
-#define RI(item_, count_) { .item = (item_), .amount = (count_) }
-#define RF(fluid_, amount_) { .fluid = (fluid_), .amount = (amount_) }
-#define RT(tag_, count_) { .tag = (tag_), .amount = (count_) }
-#define RV(form_, count_) { .voltageForm = (form_), .amount = (count_) }
-#define RP(part_, count_) { .voltagePart = (part_), .amount = (count_) }
-#define RIO(item_, count_, chance_) \
-  { .item = (item_), .amount = (count_), .chance = (chance_) }
-#define RFO(fluid_, amount_, chance_) \
-  { .fluid = (fluid_), .amount = (amount_), .chance = (chance_) }
-#define REMPTY { 0 }
-#define SKEY(ch_, item_) { .keyChar = (ch_), .item = (item_), .amount = 1 }
-#define OUT1(item_) RI(item_, 1)
-#define SHAPED(OUT_, R1_, R2_, R3_, ...) \
-  .shaped = true, \
-  .shapeRows = { R1_, R2_, R3_ }, \
-  .shapeKeys = (const RecipeIODef[]){__VA_ARGS__}, \
-  .shapeKeyCount = COUNT(RecipeIODef, __VA_ARGS__), \
-  OUT(OUT_)
-#define R(...) { .file = __FILE__, .line = __LINE__, __VA_ARGS__ }
-#define RECIPES(MACHINE_, ...) \
-  static const RecipeDef defs[] = { __VA_ARGS__ }; \
-  static void RegisterRecipes(void) { \
-    Recipes_QueueDefsFor((MACHINE_), defs, \
-                         (int)(sizeof(defs) / sizeof(defs[0]))); \
-  } \
-  REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, RegisterRecipes)
-
 void Recipes_QueueDefsFor(const char *machine, const RecipeDef *defs,
                           int count);
 
-typedef struct RecipeBuilder RecipeBuilder;
-RecipeBuilder *Recipe_BeginAt(const char *machine, VoltageTier tier,
-                              const char *file, int line);
-#define Recipe_Begin(machine_, tier_) \
-  Recipe_BeginAt((machine_), (tier_), __FILE__, __LINE__)
-void Recipe_In(RecipeBuilder *b, const char *item, uint64_t count);
-void Recipe_InFluid(RecipeBuilder *b, const char *fluid, uint64_t amount);
-void Recipe_InTag(RecipeBuilder *b, const char *tag, uint64_t count);
-void Recipe_Out(RecipeBuilder *b, const char *item, uint64_t count);
-void Recipe_OutFluid(RecipeBuilder *b, const char *fluid, uint64_t amount);
-void Recipe_OutChance(RecipeBuilder *b, const char *item, uint64_t count,
-                      unsigned chance);
-void Recipe_Time(RecipeBuilder *b, uint32_t ticks);
-void Recipe_EuPerTick(RecipeBuilder *b, uint32_t euPerTick);
-void Recipe_Commit(RecipeBuilder *b);
+void Recipes_SetContext(const char *machine, VoltageTier tier);
+bool Recipe_Parse(const char *file, int line, const char *str);
+bool Recipe_ParseTier(const char *file, int line, VoltageTier tier,
+                      const char *str);
+bool Recipe_ParseShaped(const char *file, int line, const char *out,
+                        const char *r1, const char *r2, const char *r3,
+                        const char *const *keys, int keyCount);
+int Recipes_DefErrorCount(void);
+
+#define recipe(str_) Recipe_Parse(__FILE__, __LINE__, (str_))
+#define recipe_tier(tier_, str_) \
+  Recipe_ParseTier(__FILE__, __LINE__, (tier_), (str_))
+#define shaped(out_, r1_, r2_, r3_, ...)                                     \
+  Recipe_ParseShaped(__FILE__, __LINE__, (out_), (r1_), (r2_), (r3_),        \
+                     (const char *[]){__VA_ARGS__},                          \
+                     (int)(sizeof((const char *[]){__VA_ARGS__}) /           \
+                           sizeof(const char *)))
+#define RECIPE_MODULE(fn_, machine_, tier_)                                  \
+  static void fn_(void);                                                     \
+  static void fn_##_register(void) {                                         \
+    Recipes_SetContext((machine_), (tier_));                                 \
+    fn_();                                                                   \
+  }                                                                          \
+  REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, fn_##_register);              \
+  static void fn_(void)
 
 static inline bool Ingredient_IsEmpty(const Ingredient *ing) {
   return ing == NULL || ing->amount == 0;

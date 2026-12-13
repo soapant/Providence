@@ -597,6 +597,7 @@ typedef struct {
 static QueuedRecipeDef *queuedRecipeDefs;
 static int queuedRecipeDefCount;
 static int queuedRecipeDefCap;
+static int recipeDefErrorCount;
 
 static void Recipes_QueueOne(const char *machine, const RecipeDef *def) {
   if (def == NULL)
@@ -653,6 +654,78 @@ static ItemId RecipeDef_FindByTagAndPrefix(const char *tag,
   return ITEM_NONE;
 }
 
+static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
+  const VoltageTierDef *td = VoltageTier_Get(tier);
+  if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
+    return ITEM_NONE;
+  char color[64];
+  if (strcmp(td->ingotMaterial, "nbti") == 0)
+    snprintf(color, sizeof(color), "NbTi");
+  else
+    RecipeDef_TitleWords(color, sizeof(color), td->ingotMaterial);
+  char prefix[96];
+  char tag[96];
+  snprintf(prefix, sizeof(prefix), "%s ", color);
+  snprintf(tag, sizeof(tag), "voltage_form:%s", form);
+  return RecipeDef_FindByTagAndPrefix(tag, prefix);
+}
+
+static ItemId RecipeDef_FindVoltagePart(VoltageTier tier, const char *part) {
+  char prefix[96];
+  char tag[96];
+  snprintf(prefix, sizeof(prefix), "%s ", VoltageTier_Name(tier));
+  snprintf(tag, sizeof(tag), "voltage_part:%s", part);
+  return RecipeDef_FindByTagAndPrefix(tag, prefix);
+}
+
+static ItemId RecipeDef_FindItemCaseInsensitive(const char *name) {
+  for (ItemId id = 1; id < Item_Count(); id++) {
+    const Item *it = Item_Get(id);
+    if (it != NULL && it->name != NULL && strcasecmp(it->name, name) == 0)
+      return id;
+  }
+  return ITEM_NONE;
+}
+
+static int RecipeDef_EditDistance(const char *a, const char *b) {
+  size_t la = strlen(a), lb = strlen(b);
+  if (la > 96 || lb > 96)
+    return 1000;
+  int prev[97], cur[97];
+  for (size_t j = 0; j <= lb; j++)
+    prev[j] = (int)j;
+  for (size_t i = 1; i <= la; i++) {
+    cur[0] = (int)i;
+    for (size_t j = 1; j <= lb; j++) {
+      int cost = a[i - 1] == b[j - 1] ? 0 : 1;
+      int best = prev[j] + 1;
+      if (cur[j - 1] + 1 < best)
+        best = cur[j - 1] + 1;
+      if (prev[j - 1] + cost < best)
+        best = prev[j - 1] + cost;
+      cur[j] = best;
+    }
+    memcpy(prev, cur, (lb + 1) * sizeof(int));
+  }
+  return prev[lb];
+}
+
+static const char *RecipeDef_SuggestItem(const char *name) {
+  const char *best = NULL;
+  int bestDist = 1000;
+  for (ItemId id = 1; id < Item_Count(); id++) {
+    const Item *it = Item_Get(id);
+    if (it == NULL || it->name == NULL)
+      continue;
+    int d = RecipeDef_EditDistance(name, it->name);
+    if (d < bestDist) {
+      bestDist = d;
+      best = it->name;
+    }
+  }
+  return bestDist <= 3 ? best : NULL;
+}
+
 static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
                                 Ingredient *out, const char *field) {
   const char *file = def != NULL && def->file != NULL ? def->file : "?";
@@ -674,16 +747,9 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
                line, field);
       return false;
     }
-    char color[64];
-    if (strcmp(td->ingotMaterial, "nbti") == 0)
-      snprintf(color, sizeof(color), "NbTi");
-    else
-      RecipeDef_TitleWords(color, sizeof(color), td->ingotMaterial);
-    char prefix[96];
-    char tag[96];
-    snprintf(prefix, sizeof(prefix), "%s ", color);
-    snprintf(tag, sizeof(tag), "voltage_form:%s", io->voltageForm);
-    ItemId vid = RecipeDef_FindByTagAndPrefix(tag, prefix);
+    ItemId vid = RecipeDef_FindVoltageForm(def->tier, io->voltageForm);
+    if (vid == ITEM_NONE)
+      vid = RecipeDef_FindVoltagePart(def->tier, io->voltageForm);
     if (vid == ITEM_NONE) {
       TraceLog(LOG_WARNING,
                "[recipes] %s:%d: %s unknown voltage form '%s' for tier '%s'",
@@ -697,11 +763,7 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
     return true;
   }
   if (io->item == NULL && io->voltagePart != NULL) {
-    char prefix[96];
-    char tag[96];
-    snprintf(prefix, sizeof(prefix), "%s ", VoltageTier_Name(def->tier));
-    snprintf(tag, sizeof(tag), "voltage_part:%s", io->voltagePart);
-    ItemId vid = RecipeDef_FindByTagAndPrefix(tag, prefix);
+    ItemId vid = RecipeDef_FindVoltagePart(def->tier, io->voltagePart);
     if (vid == ITEM_NONE) {
       TraceLog(LOG_WARNING,
                "[recipes] %s:%d: %s unknown voltage part '%s' for tier '%s'",
@@ -716,9 +778,30 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
   }
   if (io->item != NULL) {
     ItemId id = Item_FromName(io->item);
+    if (id == ITEM_NONE && strchr(io->item, '_') != NULL) {
+      char titled[96];
+      RecipeDef_TitleWords(titled, sizeof(titled), io->item);
+      id = Item_FromName(titled);
+    }
+    if (id == ITEM_NONE)
+      id = RecipeDef_FindItemCaseInsensitive(io->item);
     if (id == ITEM_NONE) {
-      TraceLog(LOG_WARNING, "[recipes] %s:%d: %s unknown item '%s'", file,
-               line, field, io->item);
+      char key[96];
+      size_t n = 0;
+      for (const char *p = io->item; *p != '\0' && n + 1 < sizeof(key); p++)
+        key[n++] = (char)tolower((unsigned char)*p);
+      key[n] = '\0';
+      id = RecipeDef_FindVoltagePart(def->tier, key);
+    }
+    if (id == ITEM_NONE) {
+      const char *suggestion = RecipeDef_SuggestItem(io->item);
+      if (suggestion != NULL)
+        TraceLog(LOG_WARNING,
+                 "[recipes] %s:%d: %s unknown item '%s' (did you mean '%s'?)",
+                 file, line, field, io->item, suggestion);
+      else
+        TraceLog(LOG_WARNING, "[recipes] %s:%d: %s unknown item '%s'", file,
+                 line, field, io->item);
       return false;
     }
     out->kind = INGREDIENT_ITEM;
@@ -874,125 +957,334 @@ static void Recipes_FlushQueuedDefs(void) {
     }
     if (ok)
       Recipes_Register(r);
-    else
+    else {
+      recipeDefErrorCount++;
       Recipe_Free(&r);
+    }
   }
   queuedRecipeDefCount = 0;
 }
 
-struct RecipeBuilder {
-  char machine[RECIPE_MACHINE_NAME_MAX];
-  VoltageTier tier;
-  uint32_t euPerTick;
-  uint32_t time;
-  const char *file;
-  int line;
-  RecipeIODef *inputs;
-  int inputCount;
-  int inputCap;
-  RecipeIODef *outputs;
-  int outputCount;
-  int outputCap;
-};
+int Recipes_DefErrorCount(void) { return recipeDefErrorCount; }
 
-RecipeBuilder *Recipe_BeginAt(const char *machine, VoltageTier tier,
-                              const char *file, int line) {
-  RecipeBuilder *b = calloc(1, sizeof(*b));
-  if (b == NULL)
-    return NULL;
-  snprintf(b->machine, sizeof(b->machine), "%s",
-           machine != NULL ? machine : "");
-  b->tier = tier;
-  b->file = file;
-  b->line = line;
-  return b;
+static const char *recipeContextMachine;
+static VoltageTier recipeContextTier;
+
+void Recipes_SetContext(const char *machine, VoltageTier tier) {
+  recipeContextMachine = machine;
+  recipeContextTier = tier;
 }
 
-static void RecipeBuilder_Push(RecipeIODef **arr, int *count, int *cap,
-                               RecipeIODef io) {
+typedef struct {
+  const char *p;
+  const char *file;
+  int line;
+} RecipeStringParser;
+
+typedef enum {
+  RECIPE_TERM_END,
+  RECIPE_TERM_ARROW,
+  RECIPE_TERM_OPTIONS,
+  RECIPE_TERM_FAIL,
+} RecipeTermEnd;
+
+static void RecipeStringParser_SkipWs(RecipeStringParser *P) {
+  while (*P->p != '\0' && isspace((unsigned char)*P->p))
+    P->p++;
+}
+
+static char *RecipeStringParser_NameRange(const char *start,
+                                          const char *end) {
+  while (end > start && isspace((unsigned char)end[-1]))
+    end--;
+  size_t len = (size_t)(end - start);
+  char *name = malloc(len + 1);
+  if (name == NULL)
+    return NULL;
+  memcpy(name, start, len);
+  name[len] = '\0';
+  return name;
+}
+
+static void RecipeStringParser_Classify(char *name, bool fluid,
+                                        RecipeIODef *io) {
+  if (fluid)
+    io->fluid = name;
+  else if (name[0] == '#')
+    io->tag = name + 1;
+  else if (strncmp(name, "voltage_", 8) == 0)
+    io->voltageForm = name + 8;
+  else
+    io->item = name;
+}
+
+static bool RecipeStringParser_Term(RecipeStringParser *P, RecipeIODef *io) {
+  memset(io, 0, sizeof(*io));
+  RecipeStringParser_SkipWs(P);
+  uint64_t count = 1;
+  if (isdigit((unsigned char)*P->p)) {
+    count = strtoul(P->p, (char **)&P->p, 10);
+  }
+  bool fluid = false;
+  if (P->p[0] == 'm' && P->p[1] == 'B') {
+    fluid = true;
+    P->p += 2;
+  }
+  RecipeStringParser_SkipWs(P);
+  if (!fluid && P->p[0] == 'm' && P->p[1] == 'B') {
+    fluid = true;
+    P->p += 2;
+    RecipeStringParser_SkipWs(P);
+  }
+  const char *start = P->p;
+  while (*P->p != '\0' && *P->p != '@' && *P->p != '|' &&
+         strncmp(P->p, " + ", 3) != 0 && strncmp(P->p, " -> ", 4) != 0)
+    P->p++;
+  char *name = RecipeStringParser_NameRange(start, P->p);
+  if (name == NULL || name[0] == '\0') {
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: expected ingredient name", P->file,
+             P->line);
+    free(name);
+    return false;
+  }
+  if (count < 1) {
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: invalid count in '%s'", P->file,
+             P->line, name);
+    free(name);
+    return false;
+  }
+  io->amount = count;
+  RecipeStringParser_Classify(name, fluid, io);
+  if (*P->p == '@') {
+    P->p++;
+    if (!isdigit((unsigned char)*P->p)) {
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: expected chance after '@'",
+               P->file, P->line);
+      return false;
+    }
+    unsigned long chance = strtoul(P->p, (char **)&P->p, 10);
+    if (*P->p == '%')
+      P->p++;
+    io->chance = (uint8_t)(chance > 100 ? 100 : chance);
+  }
+  return true;
+}
+
+static bool RecipeStringParser_Push(RecipeIODef **arr, int *count, int *cap,
+                                    RecipeIODef io) {
   if (*count + 1 > *cap) {
     int nc = *cap == 0 ? 8 : *cap * 2;
     RecipeIODef *grown = realloc(*arr, (size_t)nc * sizeof(*grown));
     if (grown == NULL)
-      return;
+      return false;
     *arr = grown;
     *cap = nc;
   }
   (*arr)[(*count)++] = io;
+  return true;
 }
 
-void Recipe_In(RecipeBuilder *b, const char *item, uint64_t count) {
-  if (b != NULL)
-    RecipeBuilder_Push(&b->inputs, &b->inputCount, &b->inputCap,
-                       (RecipeIODef){.item = item, .amount = count});
-}
-
-void Recipe_InFluid(RecipeBuilder *b, const char *fluid, uint64_t amount) {
-  if (b != NULL)
-    RecipeBuilder_Push(&b->inputs, &b->inputCount, &b->inputCap,
-                       (RecipeIODef){.fluid = fluid, .amount = amount});
-}
-
-void Recipe_InTag(RecipeBuilder *b, const char *tag, uint64_t count) {
-  if (b != NULL)
-    RecipeBuilder_Push(&b->inputs, &b->inputCount, &b->inputCap,
-                       (RecipeIODef){.tag = tag, .amount = count});
-}
-
-void Recipe_Out(RecipeBuilder *b, const char *item, uint64_t count) {
-  if (b != NULL)
-    RecipeBuilder_Push(&b->outputs, &b->outputCount, &b->outputCap,
-                       (RecipeIODef){.item = item, .amount = count});
-}
-
-void Recipe_OutFluid(RecipeBuilder *b, const char *fluid, uint64_t amount) {
-  if (b != NULL)
-    RecipeBuilder_Push(&b->outputs, &b->outputCount, &b->outputCap,
-                       (RecipeIODef){.fluid = fluid, .amount = amount});
-}
-
-void Recipe_OutChance(RecipeBuilder *b, const char *item, uint64_t count,
-                      unsigned chance) {
-  if (b != NULL)
-    RecipeBuilder_Push(&b->outputs, &b->outputCount, &b->outputCap,
-                       (RecipeIODef){.item = item,
-                                     .amount = count,
-                                     .chance = chance > 100 ? 100
-                                                            : (uint8_t)chance});
-}
-
-void Recipe_Time(RecipeBuilder *b, uint32_t ticks) {
-  if (b != NULL)
-    b->time = ticks;
-}
-
-void Recipe_EuPerTick(RecipeBuilder *b, uint32_t euPerTick) {
-  if (b != NULL)
-    b->euPerTick = euPerTick;
-}
-
-void Recipe_Commit(RecipeBuilder *b) {
-  if (b == NULL)
-    return;
-  RecipeDef *def = calloc(1, sizeof(*def));
-  if (def != NULL) {
-    def->file = b->file;
-    def->line = b->line;
-    def->machine = strdup(b->machine);
-    def->tier = b->tier;
-    def->euPerTick = b->euPerTick;
-    def->time = b->time;
-    def->inputs = b->inputs;
-    def->inputCount = b->inputCount;
-    def->outputs = b->outputs;
-    def->outputCount = b->outputCount;
-    Recipes_QueueOne(NULL, def);
-    b->inputs = NULL;
-    b->outputs = NULL;
+static RecipeTermEnd RecipeStringParser_Terms(RecipeStringParser *P,
+                                              RecipeIODef **arr, int *count,
+                                              int *cap) {
+  for (;;) {
+    RecipeIODef io;
+    if (!RecipeStringParser_Term(P, &io))
+      return RECIPE_TERM_FAIL;
+    if (!RecipeStringParser_Push(arr, count, cap, io))
+      return RECIPE_TERM_FAIL;
+    RecipeStringParser_SkipWs(P);
+    if (*P->p == '\0')
+      return RECIPE_TERM_END;
+    if (*P->p == '|')
+      return RECIPE_TERM_OPTIONS;
+    if (strncmp(P->p, "->", 2) == 0) {
+      P->p += 2;
+      return RECIPE_TERM_ARROW;
+    }
+    if (*P->p == '+') {
+      P->p++;
+      continue;
+    }
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: expected '+', '->' or '|'", P->file,
+             P->line);
+    return RECIPE_TERM_FAIL;
   }
-  free(b->inputs);
-  free(b->outputs);
-  free(b);
+}
+
+static bool RecipeStringParser_Options(RecipeStringParser *P, RecipeDef *def,
+                                       VoltageTier *tier) {
+  while (*P->p == '|') {
+    P->p++;
+    RecipeStringParser_SkipWs(P);
+    char token[48];
+    size_t n = 0;
+    while (*P->p != '\0' && *P->p != '|' &&
+           !isspace((unsigned char)*P->p) && n + 1 < sizeof(token))
+      token[n++] = *P->p++;
+    token[n] = '\0';
+    if (n == 0) {
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: empty option", P->file, P->line);
+      return false;
+    }
+    size_t len = strlen(token);
+    const VoltageTierDef *td = VoltageTier_Find(token);
+    if (td != NULL) {
+      *tier = td->tier;
+    } else if (len > 2 && strcmp(token + len - 2, "eu") == 0 &&
+               isdigit((unsigned char)token[0])) {
+      def->euPerTick = (uint32_t)strtoul(token, NULL, 10);
+    } else if (len > 1 && token[len - 1] == 's' &&
+               isdigit((unsigned char)token[0])) {
+      def->time = (uint32_t)strtoul(token, NULL, 10) * 20u;
+    } else if (len > 1 && token[len - 1] == 't' &&
+               isdigit((unsigned char)token[0])) {
+      def->time = (uint32_t)strtoul(token, NULL, 10);
+    } else if (strncmp(token, "mode:", 5) == 0) {
+      def->mode = (uint8_t)strtoul(token + 5, NULL, 10);
+    } else {
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: unknown option '%s'", P->file,
+               P->line, token);
+      return false;
+    }
+    RecipeStringParser_SkipWs(P);
+  }
+  if (*P->p != '\0') {
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: unexpected trailing text '%s'",
+             P->file, P->line, P->p);
+    return false;
+  }
+  return true;
+}
+
+static bool Recipe_ParseCommon(const char *file, int line, VoltageTier tier,
+                               const char *str) {
+  if (recipeContextMachine == NULL) {
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: recipe outside RECIPE_MODULE",
+             file, line);
+    recipeDefErrorCount++;
+    return false;
+  }
+  RecipeDef *def = calloc(1, sizeof(*def));
+  if (def == NULL) {
+    recipeDefErrorCount++;
+    return false;
+  }
+  RecipeStringParser P = {str, file, line};
+  RecipeIODef *inputs = NULL, *outputs = NULL;
+  int inN = 0, inCap = 0, outN = 0, outCap = 0;
+  RecipeTermEnd end = RecipeStringParser_Terms(&P, &inputs, &inN, &inCap);
+  bool ok = end == RECIPE_TERM_ARROW;
+  if (!ok && end != RECIPE_TERM_FAIL)
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: expected '->' after inputs", file,
+             line);
+  if (ok) {
+    end = RecipeStringParser_Terms(&P, &outputs, &outN, &outCap);
+    if (end == RECIPE_TERM_ARROW) {
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: unexpected '->' in outputs",
+               file, line);
+      ok = false;
+    } else if (end == RECIPE_TERM_FAIL) {
+      ok = false;
+    }
+  }
+  VoltageTier useTier = tier;
+  if (ok && end == RECIPE_TERM_OPTIONS)
+    ok = RecipeStringParser_Options(&P, def, &useTier);
+  if (!ok) {
+    recipeDefErrorCount++;
+    return false;
+  }
+  def->file = file;
+  def->line = line;
+  def->machine = strdup(recipeContextMachine);
+  def->tier = useTier;
+  def->inputs = inputs;
+  def->inputCount = inN;
+  def->outputs = outputs;
+  def->outputCount = outN;
+  Recipes_QueueOne(recipeContextMachine, def);
+  return true;
+}
+
+bool Recipe_Parse(const char *file, int line, const char *str) {
+  return Recipe_ParseCommon(file, line, recipeContextTier, str);
+}
+
+bool Recipe_ParseTier(const char *file, int line, VoltageTier tier,
+                      const char *str) {
+  return Recipe_ParseCommon(file, line, tier, str);
+}
+
+bool Recipe_ParseShaped(const char *file, int line, const char *out,
+                        const char *r1, const char *r2, const char *r3,
+                        const char *const *keys, int keyCount) {
+  if (recipeContextMachine == NULL) {
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped outside RECIPE_MODULE",
+             file, line);
+    recipeDefErrorCount++;
+    return false;
+  }
+  RecipeStringParser P = {out, file, line};
+  RecipeIODef outIo;
+  if (!RecipeStringParser_Term(&P, &outIo)) {
+    recipeDefErrorCount++;
+    return false;
+  }
+  RecipeStringParser_SkipWs(&P);
+  if (*P.p != '\0') {
+    TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped output has trailing text",
+             file, line);
+    recipeDefErrorCount++;
+    return false;
+  }
+  RecipeIODef *shapeKeys = calloc((size_t)(keyCount > 0 ? keyCount : 1),
+                                  sizeof(*shapeKeys));
+  RecipeDef *def = calloc(1, sizeof(*def));
+  RecipeIODef *outputs = malloc(sizeof(*outputs));
+  if (shapeKeys == NULL || def == NULL || outputs == NULL) {
+    recipeDefErrorCount++;
+    return false;
+  }
+  for (int k = 0; k < keyCount; k++) {
+    const char *kv = keys[k];
+    if (kv == NULL || kv[0] == '\0' || kv[1] != '=') {
+      TraceLog(LOG_WARNING,
+               "[recipes] %s:%d: shaped key '%s' must look like C=Item", file,
+               line, kv != NULL ? kv : "(null)");
+      recipeDefErrorCount++;
+      return false;
+    }
+    const char *nameStart = kv + 2;
+    while (isspace((unsigned char)*nameStart))
+      nameStart++;
+    char *name =
+        RecipeStringParser_NameRange(nameStart, kv + strlen(kv));
+    if (name == NULL || name[0] == '\0') {
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped key '%s' has no item",
+               file, line, kv);
+      recipeDefErrorCount++;
+      return false;
+    }
+    shapeKeys[k].keyChar = kv[0];
+    shapeKeys[k].amount = 1;
+    RecipeStringParser_Classify(name, false, &shapeKeys[k]);
+  }
+  *outputs = outIo;
+  def->file = file;
+  def->line = line;
+  def->machine = strdup(recipeContextMachine);
+  def->tier = recipeContextTier;
+  def->shaped = true;
+  def->shapeRows[0] = strdup(r1 != NULL ? r1 : "");
+  def->shapeRows[1] = strdup(r2 != NULL ? r2 : "");
+  def->shapeRows[2] = strdup(r3 != NULL ? r3 : "");
+  def->shapeKeys = shapeKeys;
+  def->shapeKeyCount = keyCount;
+  def->outputs = outputs;
+  def->outputCount = 1;
+  Recipes_QueueOne(recipeContextMachine, def);
+  return true;
 }
 
 void Recipes_Init(void) {

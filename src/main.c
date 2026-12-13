@@ -1,6 +1,7 @@
 #include "deps/raylib.h"
 #include "game.h"
 #include "atlas_bake.h"
+#include "recipes.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -10,6 +11,16 @@ static int RunCheck(void) {
   InitWindow(1, 1, "VoxelGame Data Check");
   Game_InitData();
   int errors = Game_CheckData(stdout);
+  CloseWindow();
+  return errors > 0 || Recipes_DefErrorCount() > 0 ? 1 : 0;
+}
+
+static int RunCheckRecipes(void) {
+  SetTraceLogLevel(LOG_WARNING);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Recipe Check");
+  Game_InitData();
+  int errors = Recipes_DefErrorCount();
   CloseWindow();
   return errors > 0 ? 1 : 0;
 }
@@ -42,10 +53,13 @@ static int RunBakeAtlas(void) {
 int main(int argc, char **argv) {
   const char *dumpPath = NULL;
   bool doCheck = false;
+  bool doCheckRecipes = false;
   bool doBakeAtlas = false;
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--check") == 0) {
       doCheck = true;
+    } else if (strcmp(argv[i], "--check-recipes") == 0) {
+      doCheckRecipes = true;
     } else if (strcmp(argv[i], "--bake-atlas") == 0) {
       doBakeAtlas = true;
     } else if (strcmp(argv[i], "--dump") == 0) {
@@ -66,6 +80,8 @@ int main(int argc, char **argv) {
   }
   if (doCheck)
     return RunCheck();
+  if (doCheckRecipes)
+    return RunCheckRecipes();
   if (doBakeAtlas)
     return RunBakeAtlas();
   if (dumpPath != NULL)
