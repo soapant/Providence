@@ -345,9 +345,8 @@ static int RecipeView_Indices(GameState *game, int *out, int max) {
   return n;
 }
 
-static void RecipeView_Open(GameState *game, ItemId id, int mode) {
-  ItemId prevItem = game->recipeView.item;
-  int prevMode = game->recipeView.mode;
+static bool RecipeView_Open(GameState *game, ItemId id, int mode) {
+  RecipeViewState prev = game->recipeView;
   game->recipeView.machine[0] = '\0';
   game->recipeView.fluid = FLUID_NONE;
   game->recipeView.item = id;
@@ -357,17 +356,16 @@ static void RecipeView_Open(GameState *game, ItemId id, int mode) {
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   free(indices);
   if (count <= 0) {
-    game->recipeView.item = prevItem;
-    game->recipeView.mode = prevMode;
-    return;
+    game->recipeView = prev;
+    return false;
   }
   game->recipeView.open = true;
   game->recipeView.index = 0;
+  return true;
 }
 
-static void RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
-  FluidId prevFluid = game->recipeView.fluid;
-  int prevMode = game->recipeView.mode;
+static bool RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
+  RecipeViewState prev = game->recipeView;
   game->recipeView.fluid = id;
   game->recipeView.mode = mode;
   game->recipeView.item = ITEM_NONE;
@@ -377,16 +375,17 @@ static void RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   free(indices);
   if (count <= 0) {
-    game->recipeView.fluid = prevFluid;
-    game->recipeView.mode = prevMode;
-    return;
+    game->recipeView = prev;
+    return false;
   }
   game->recipeView.open = true;
   game->recipeView.index = 0;
+  return true;
 }
 
-static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
-  if (m == NULL) return;
+static bool RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
+  if (m == NULL) return false;
+  RecipeViewState prev = game->recipeView;
   const char *mid = (m->recipeId != NULL && m->recipeId[0] != '\0')
                         ? m->recipeId
                         : m->id;
@@ -399,11 +398,12 @@ static void RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   free(indices);
   if (count <= 0) {
-    game->recipeView.machine[0] = '\0';
-    return;
+    game->recipeView = prev;
+    return false;
   }
   game->recipeView.open = true;
   game->recipeView.index = 0;
+  return true;
 }
 
 static void RecipeView_Activate(GameState *game, ItemId id, int mode,
@@ -414,11 +414,12 @@ static void RecipeView_Activate(GameState *game, ItemId id, int mode,
     if (it != NULL && it->type == ITEM_TYPE_BLOCK && it->blockId != 0)
       machine = Block_GetMachineDef((BlockId)it->blockId);
   }
+  bool ok = false;
   if (machine != NULL)
-    RecipeView_OpenMachine(game, machine);
-  else
-    RecipeView_Open(game, id, mode);
-  if (pushHistory && game->recipeView.open)
+    ok = RecipeView_OpenMachine(game, machine);
+  if (!ok)
+    ok = RecipeView_Open(game, id, mode);
+  if (pushHistory && ok)
     ItemHistory_Push(&game->world, id);
 }
 
