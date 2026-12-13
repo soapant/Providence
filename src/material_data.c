@@ -87,11 +87,20 @@ const MaterialData *MaterialData_Get(int index) {
 const MaterialData *MaterialData_Find(const char *name) {
   if (name == NULL)
     return NULL;
+  MaterialData_Load("core/material_data.json");
   for (int i = 0; i < materialCount; i++) {
     if (strcasecmp(materials[i].name, name) == 0)
       return &materials[i];
   }
   return NULL;
+}
+
+void MaterialData_ForEachMaterial(void (*fn)(const MaterialData *mat)) {
+  if (fn == NULL)
+    return;
+  MaterialData_Load("core/material_data.json");
+  for (int i = 0; i < materialCount; i++)
+    fn(&materials[i]);
 }
 
 static void MaterialDataModule(void) {

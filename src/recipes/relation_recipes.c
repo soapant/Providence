@@ -37,25 +37,6 @@ static const char *const genericRelations[] = {
     "1 Rubber + 1 Tin Case + 1 Tin Spring -> 1 Lip Seal",
 };
 
-static void RelationMaterials(void) {
-  static bool loaded = false;
-  if (!loaded) {
-    MaterialData_Load("core/material_data.json");
-    loaded = true;
-  }
-}
-
-typedef void (*RelationMaterialFn)(const MaterialData *mat);
-
-static void RelationForEachMaterial(RelationMaterialFn fn) {
-  RelationMaterials();
-  for (int i = 0; i < MaterialData_Count(); i++) {
-    const MaterialData *mat = MaterialData_Get(i);
-    if (mat != NULL)
-      fn(mat);
-  }
-}
-
 static long RelationTicks(double timeMult, const MaterialData *mat) {
   double tv = mat != NULL && mat->timeValue > 0 ? mat->timeValue : 1.0;
   long t = (long)llrint(20.0 * timeMult * tv);
@@ -63,7 +44,6 @@ static long RelationTicks(double timeMult, const MaterialData *mat) {
 }
 
 RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
-  RelationMaterials();
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     const VoltageTierDef *td = VoltageTier_Get(t);
     if (td == NULL || td->ingotMaterial == NULL ||
@@ -162,7 +142,7 @@ static void RelationFurnaceMaterial(const MaterialData *mat) {
 }
 
 RECIPE_MODULE(FurnaceRelationRecipes, "furnace", VOLT_ULV) {
-  RelationForEachMaterial(RelationFurnaceMaterial);
+  MaterialData_ForEachMaterial(RelationFurnaceMaterial);
 }
 
 typedef struct {
@@ -197,7 +177,7 @@ static void RelationWiremillMaterial(const MaterialData *mat) {
 }
 
 RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
-  RelationForEachMaterial(RelationWiremillMaterial);
+  MaterialData_ForEachMaterial(RelationWiremillMaterial);
 }
 
 static void RelationFluidExtractorMaterial(const MaterialData *mat) {
@@ -208,7 +188,7 @@ static void RelationFluidExtractorMaterial(const MaterialData *mat) {
 }
 
 RECIPE_MODULE(FluidExtractorRelationRecipes, "fluid_extractor", VOLT_ULV) {
-  RelationForEachMaterial(RelationFluidExtractorMaterial);
+  MaterialData_ForEachMaterial(RelationFluidExtractorMaterial);
 }
 
 typedef struct {
@@ -240,7 +220,7 @@ static void RelationBenderMaterial(const MaterialData *mat) {
 }
 
 RECIPE_MODULE(BenderRelationRecipes, "bender", VOLT_ULV) {
-  RelationForEachMaterial(RelationBenderMaterial);
+  MaterialData_ForEachMaterial(RelationBenderMaterial);
 }
 
 typedef struct {
@@ -287,7 +267,7 @@ static void RelationExtruderMaterial(const MaterialData *mat) {
 }
 
 RECIPE_MODULE(ExtruderRelationRecipes, "extruder", VOLT_ULV) {
-  RelationForEachMaterial(RelationExtruderMaterial);
+  MaterialData_ForEachMaterial(RelationExtruderMaterial);
 }
 
 typedef struct {
@@ -317,5 +297,5 @@ static void RelationShapedMaterial(const MaterialData *mat) {
 }
 
 RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
-  RelationForEachMaterial(RelationShapedMaterial);
+  MaterialData_ForEachMaterial(RelationShapedMaterial);
 }

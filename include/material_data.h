@@ -23,3 +23,4 @@ bool MaterialData_Load(const char *jsonPath);
 int MaterialData_Count(void);
 const MaterialData *MaterialData_Get(int index);
 const MaterialData *MaterialData_Find(const char *name);
+void MaterialData_ForEachMaterial(void (*fn)(const MaterialData *mat));
