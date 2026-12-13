@@ -1514,7 +1514,7 @@
     {
       "machine": "centrifuge",
       "shaped": false,
-      "time": 400,
+      "time": 1200,
       "inputs": [
         {
           "item": "Soot Dust",
@@ -1562,7 +1562,7 @@
     {
       "machine": "centrifuge",
       "shaped": false,
-      "time": 200,
+      "time": 600,
       "inputs": [
         {
           "item": "Soot Dust",
@@ -1584,7 +1584,7 @@
     {
       "machine": "centrifuge",
       "shaped": false,
-      "time": 200,
+      "time": 600,
       "inputs": [
         {
           "item": "Soot Dust",
@@ -1606,7 +1606,7 @@
     {
       "machine": "centrifuge",
       "shaped": false,
-      "time": 200,
+      "time": 600,
       "inputs": [
         {
           "item": "Soot Dust",
@@ -1628,7 +1628,7 @@
     {
       "machine": "centrifuge",
       "shaped": false,
-      "time": 200,
+      "time": 600,
       "inputs": [
         {
           "item": "Soot Dust",
@@ -1650,7 +1650,7 @@
     {
       "machine": "centrifuge",
       "shaped": false,
-      "time": 200,
+      "time": 600,
       "inputs": [
         {
           "item": "Soot Dust",
@@ -1672,7 +1672,7 @@
     {
       "machine": "centrifuge",
       "shaped": false,
-      "time": 200,
+      "time": 600,
       "inputs": [
         {
           "item": "Soot Dust",
@@ -1695,7 +1695,7 @@
     {
       "machine": "centrifuge",
       "shaped": false,
-      "time": 200,
+      "time": 600,
       "inputs": [
         {
           "item": "Soot Dust",

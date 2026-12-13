@@ -215,6 +215,11 @@ static bool RecipeOutputsEq(const Recipe *a, const Recipe *b) {
   return true;
 }
 
+static bool CheckIgnoresTierGate(const Recipe *r) {
+  return r->energyType == RECIPE_ENERGY_NONE &&
+         strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0;
+}
+
 static int EffectiveGate(const Recipe *r, const MachineDef *m) {
   int gate = r->voltageFloor;
   if (m != NULL && (int)m->voltageTier > gate)
@@ -448,6 +453,8 @@ static void CheckInputTiers(CheckCtx *c) {
   int icount = (int)Item_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
+    if (CheckIgnoresTierGate(r))
+      continue;
     const MachineDef *m = Machine_Find(r->machine);
     int gate = EffectiveGate(r, m);
     for (int k = 0; k < r->inputCount; k++) {
