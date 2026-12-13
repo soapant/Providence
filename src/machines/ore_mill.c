@@ -38,7 +38,7 @@ static void OreMillInit(void) {
           [0] = {.capacity = MACERATOR_TANK_CAPACITY, .input = true},
           [1] = {.capacity = MACERATOR_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);
 }

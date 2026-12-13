@@ -264,7 +264,6 @@ def voltage_resolve_token(token, tier_name, tier_material):
 
 BASE_TIME = 20
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
