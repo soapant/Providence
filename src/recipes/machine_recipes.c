@@ -208,6 +208,11 @@ static void BuildMachineRecipes(bool assembler) {
       "Steel Leadscrew + 2 voltage_motor + 1 voltage_pump + 1 Circuit Board + "
       "2 voltage_contactor + 1 material_busbar",
       assembler);
+  MachineRecipeRange(VOLT_ULV, "Researcher",
+                     "1 voltage_sensor + 1 voltage_chip + 1 voltage_motor + "
+                     "2 material_coil + 1 Catalyst + 1 material_lens + "
+                     "1 material_pipe + 1 Glass + 1 Steel Gas Tank",
+                     assembler);
 }
 
 RECIPE_MODULE(MachineCraftingRecipes, "crafting_table", VOLT_ULV) {
