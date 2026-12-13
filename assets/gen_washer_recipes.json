@@ -1,12 +1,12 @@
 {
   "recipes": [
     {
-      "id": "gen:ore_washer:aluminum:concentration",
+      "id": "gen:ore_washer:aluminium:concentration",
       "machine": "ore_washer",
       "shaped": false,
       "inputs": [
         {
-          "item": "Refined Crushed Aluminum",
+          "item": "Refined Crushed Aluminium",
           "count": 1
         },
         {

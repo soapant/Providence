@@ -1,224 +1,224 @@
 {
   "recipes": [
     {
-      "id": "gen:furnace:aluminum:raw_ore>ingot",
+      "id": "gen:furnace:aluminium:raw_ore>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Raw Aluminum Ore",
+          "item": "Raw Aluminium Ore",
           "count": 4
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ]
     },
     {
-      "id": "gen:furnace:aluminum:crushed>ingot",
+      "id": "gen:furnace:aluminium:crushed>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Aluminum",
+          "item": "Crushed Aluminium",
           "count": 3
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ]
     },
     {
-      "id": "gen:furnace:aluminum:dust_impure>ingot",
+      "id": "gen:furnace:aluminium:dust_impure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Impure Aluminum Dust",
+          "item": "Impure Aluminium Dust",
           "count": 2
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ]
     },
     {
-      "id": "gen:furnace:aluminum:dust_pure>ingot",
+      "id": "gen:furnace:aluminium:dust_pure>ingot",
       "machine": "furnace",
       "shaped": false,
       "inputs": [
         {
-          "item": "Pure Aluminum Dust",
+          "item": "Pure Aluminium Dust",
           "count": 2
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ]
     },
     {
-      "id": "gen:wiremill:aluminum:ingot>wire_1x",
+      "id": "gen:wiremill:aluminium:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum 1x Wire",
+          "item": "Aluminium 1x Wire",
           "count": 2
         }
       ],
       "mode": 1
     },
     {
-      "id": "gen:wiremill:aluminum:ingot>wire_2x",
+      "id": "gen:wiremill:aluminium:ingot>wire_2x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum 2x Wire",
+          "item": "Aluminium 2x Wire",
           "count": 1
         }
       ],
       "mode": 2
     },
     {
-      "id": "gen:wiremill:aluminum:ingot>wire_fine",
+      "id": "gen:wiremill:aluminium:ingot>wire_fine",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Fine Aluminum Wire",
+          "item": "Fine Aluminium Wire",
           "count": 8
         }
       ],
       "mode": 3
     },
     {
-      "id": "gen:wiremill:aluminum:ingot>wire_4x",
+      "id": "gen:wiremill:aluminium:ingot>wire_4x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 2
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum 4x Wire",
+          "item": "Aluminium 4x Wire",
           "count": 1
         }
       ],
       "mode": 4
     },
     {
-      "id": "gen:wiremill:aluminum:ingot>wire_8x",
+      "id": "gen:wiremill:aluminium:ingot>wire_8x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 4
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum 8x Wire",
+          "item": "Aluminium 8x Wire",
           "count": 1
         }
       ],
       "mode": 8
     },
     {
-      "id": "gen:wiremill:aluminum:ingot>wire_16x",
+      "id": "gen:wiremill:aluminium:ingot>wire_16x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 8
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum 16x Wire",
+          "item": "Aluminium 16x Wire",
           "count": 1
         }
       ],
       "mode": 16
     },
     {
-      "id": "gen:wiremill:aluminum:ingot>wire_32x",
+      "id": "gen:wiremill:aluminium:ingot>wire_32x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 16
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum 32x Wire",
+          "item": "Aluminium 32x Wire",
           "count": 1
         }
       ],
       "mode": 32
     },
     {
-      "id": "gen:wiremill:aluminum:ingot>wire_64x",
+      "id": "gen:wiremill:aluminium:ingot>wire_64x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 32
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum 64x Wire",
+          "item": "Aluminium 64x Wire",
           "count": 1
         }
       ],
       "mode": 64
     },
     {
-      "id": "gen:fluid_extractor:aluminum:ingot>molten_aluminum",
+      "id": "gen:fluid_extractor:aluminium:ingot>molten_aluminium",
       "machine": "fluid_extractor",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -228,24 +228,24 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_aluminum",
+          "fluid": "molten_aluminium",
           "amount": 144
         }
       ]
     },
     {
-      "id": "gen:bender:aluminum:ingot>plate",
+      "id": "gen:bender:aluminium:ingot>plate",
       "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Plate",
+          "item": "Aluminium Plate",
           "count": 1
         }
       ],
@@ -253,18 +253,18 @@
       "time": 17
     },
     {
-      "id": "gen:bender:aluminum:ingot>foil",
+      "id": "gen:bender:aluminium:ingot>foil",
       "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Foil",
+          "item": "Aluminium Foil",
           "count": 8
         }
       ],
@@ -272,12 +272,12 @@
       "time": 8
     },
     {
-      "id": "gen:extruder:aluminum:ingot>plate",
+      "id": "gen:extruder:aluminium:ingot>plate",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -287,19 +287,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Plate",
+          "item": "Aluminium Plate",
           "count": 1
         }
       ],
       "time": 17
     },
     {
-      "id": "gen:extruder:aluminum:ingot>rod",
+      "id": "gen:extruder:aluminium:ingot>rod",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -309,19 +309,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Rod",
+          "item": "Aluminium Rod",
           "count": 2
         }
       ],
       "time": 8
     },
     {
-      "id": "gen:extruder:aluminum:ingot>bolt",
+      "id": "gen:extruder:aluminium:ingot>bolt",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -331,19 +331,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bolt",
+          "item": "Aluminium Bolt",
           "count": 4
         }
       ],
       "time": 4
     },
     {
-      "id": "gen:extruder:aluminum:ingot>ring",
+      "id": "gen:extruder:aluminium:ingot>ring",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -353,19 +353,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Ring",
+          "item": "Aluminium Ring",
           "count": 4
         }
       ],
       "time": 8
     },
     {
-      "id": "gen:extruder:aluminum:ingot>gear",
+      "id": "gen:extruder:aluminium:ingot>gear",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -375,19 +375,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Gear",
+          "item": "Aluminium Gear",
           "count": 1
         }
       ],
       "time": 34
     },
     {
-      "id": "gen:extruder:aluminum:ingot>gear_small",
+      "id": "gen:extruder:aluminium:ingot>gear_small",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -397,19 +397,19 @@
       ],
       "outputs": [
         {
-          "item": "Small Aluminum Gear",
+          "item": "Small Aluminium Gear",
           "count": 2
         }
       ],
       "time": 17
     },
     {
-      "id": "gen:extruder:aluminum:ingot>rotor",
+      "id": "gen:extruder:aluminium:ingot>rotor",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -419,19 +419,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Rotor",
+          "item": "Aluminium Rotor",
           "count": 1
         }
       ],
       "time": 50
     },
     {
-      "id": "gen:extruder:aluminum:ingot>foil",
+      "id": "gen:extruder:aluminium:ingot>foil",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -441,19 +441,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Foil",
+          "item": "Aluminium Foil",
           "count": 4
         }
       ],
       "time": 4
     },
     {
-      "id": "gen:extruder:aluminum:ingot>block",
+      "id": "gen:extruder:aluminium:ingot>block",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 9
         },
         {
@@ -463,19 +463,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Block",
+          "item": "Aluminium Block",
           "count": 1
         }
       ],
       "time": 76
     },
     {
-      "id": "gen:extruder:aluminum:ingot>wire_1x",
+      "id": "gen:extruder:aluminium:ingot>wire_1x",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
@@ -485,163 +485,163 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum 1x Wire",
+          "item": "Aluminium 1x Wire",
           "count": 2
         }
       ],
       "time": 8
     },
     {
-      "id": "gen:wiremill:aluminum_bronze:ingot>wire_1x",
+      "id": "gen:wiremill:aluminium_bronze:ingot>wire_1x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze 1x Wire",
+          "item": "Aluminium Bronze 1x Wire",
           "count": 2
         }
       ],
       "mode": 1
     },
     {
-      "id": "gen:wiremill:aluminum_bronze:ingot>wire_2x",
+      "id": "gen:wiremill:aluminium_bronze:ingot>wire_2x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze 2x Wire",
+          "item": "Aluminium Bronze 2x Wire",
           "count": 1
         }
       ],
       "mode": 2
     },
     {
-      "id": "gen:wiremill:aluminum_bronze:ingot>wire_fine",
+      "id": "gen:wiremill:aluminium_bronze:ingot>wire_fine",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Fine Aluminum Bronze Wire",
+          "item": "Fine Aluminium Bronze Wire",
           "count": 8
         }
       ],
       "mode": 3
     },
     {
-      "id": "gen:wiremill:aluminum_bronze:ingot>wire_4x",
+      "id": "gen:wiremill:aluminium_bronze:ingot>wire_4x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 2
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze 4x Wire",
+          "item": "Aluminium Bronze 4x Wire",
           "count": 1
         }
       ],
       "mode": 4
     },
     {
-      "id": "gen:wiremill:aluminum_bronze:ingot>wire_8x",
+      "id": "gen:wiremill:aluminium_bronze:ingot>wire_8x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 4
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze 8x Wire",
+          "item": "Aluminium Bronze 8x Wire",
           "count": 1
         }
       ],
       "mode": 8
     },
     {
-      "id": "gen:wiremill:aluminum_bronze:ingot>wire_16x",
+      "id": "gen:wiremill:aluminium_bronze:ingot>wire_16x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 8
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze 16x Wire",
+          "item": "Aluminium Bronze 16x Wire",
           "count": 1
         }
       ],
       "mode": 16
     },
     {
-      "id": "gen:wiremill:aluminum_bronze:ingot>wire_32x",
+      "id": "gen:wiremill:aluminium_bronze:ingot>wire_32x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 16
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze 32x Wire",
+          "item": "Aluminium Bronze 32x Wire",
           "count": 1
         }
       ],
       "mode": 32
     },
     {
-      "id": "gen:wiremill:aluminum_bronze:ingot>wire_64x",
+      "id": "gen:wiremill:aluminium_bronze:ingot>wire_64x",
       "machine": "wiremill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 32
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze 64x Wire",
+          "item": "Aluminium Bronze 64x Wire",
           "count": 1
         }
       ],
       "mode": 64
     },
     {
-      "id": "gen:fluid_extractor:aluminum_bronze:ingot>molten_aluminum_bronze",
+      "id": "gen:fluid_extractor:aluminium_bronze:ingot>molten_aluminium_bronze",
       "machine": "fluid_extractor",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -651,24 +651,24 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_aluminum_bronze",
+          "fluid": "molten_aluminium_bronze",
           "amount": 144
         }
       ]
     },
     {
-      "id": "gen:bender:aluminum_bronze:ingot>plate",
+      "id": "gen:bender:aluminium_bronze:ingot>plate",
       "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Plate",
+          "item": "Aluminium Bronze Plate",
           "count": 1
         }
       ],
@@ -676,18 +676,18 @@
       "time": 22
     },
     {
-      "id": "gen:bender:aluminum_bronze:ingot>foil",
+      "id": "gen:bender:aluminium_bronze:ingot>foil",
       "machine": "bender",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Foil",
+          "item": "Aluminium Bronze Foil",
           "count": 8
         }
       ],
@@ -695,12 +695,12 @@
       "time": 11
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>plate",
+      "id": "gen:extruder:aluminium_bronze:ingot>plate",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -710,19 +710,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Plate",
+          "item": "Aluminium Bronze Plate",
           "count": 1
         }
       ],
       "time": 22
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>rod",
+      "id": "gen:extruder:aluminium_bronze:ingot>rod",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -732,19 +732,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Rod",
+          "item": "Aluminium Bronze Rod",
           "count": 2
         }
       ],
       "time": 11
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>bolt",
+      "id": "gen:extruder:aluminium_bronze:ingot>bolt",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -754,19 +754,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Bolt",
+          "item": "Aluminium Bronze Bolt",
           "count": 4
         }
       ],
       "time": 5
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>ring",
+      "id": "gen:extruder:aluminium_bronze:ingot>ring",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -776,19 +776,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Ring",
+          "item": "Aluminium Bronze Ring",
           "count": 4
         }
       ],
       "time": 11
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>gear",
+      "id": "gen:extruder:aluminium_bronze:ingot>gear",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -798,19 +798,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Gear",
+          "item": "Aluminium Bronze Gear",
           "count": 1
         }
       ],
       "time": 44
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>gear_small",
+      "id": "gen:extruder:aluminium_bronze:ingot>gear_small",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -820,19 +820,19 @@
       ],
       "outputs": [
         {
-          "item": "Small Aluminum Bronze Gear",
+          "item": "Small Aluminium Bronze Gear",
           "count": 2
         }
       ],
       "time": 22
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>rotor",
+      "id": "gen:extruder:aluminium_bronze:ingot>rotor",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -842,19 +842,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Rotor",
+          "item": "Aluminium Bronze Rotor",
           "count": 1
         }
       ],
       "time": 65
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>foil",
+      "id": "gen:extruder:aluminium_bronze:ingot>foil",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -864,19 +864,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Foil",
+          "item": "Aluminium Bronze Foil",
           "count": 4
         }
       ],
       "time": 5
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>block",
+      "id": "gen:extruder:aluminium_bronze:ingot>block",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 9
         },
         {
@@ -886,19 +886,19 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Block",
+          "item": "Aluminium Bronze Block",
           "count": 1
         }
       ],
       "time": 98
     },
     {
-      "id": "gen:extruder:aluminum_bronze:ingot>wire_1x",
+      "id": "gen:extruder:aluminium_bronze:ingot>wire_1x",
       "machine": "extruder",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
@@ -908,7 +908,7 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze 1x Wire",
+          "item": "Aluminium Bronze 1x Wire",
           "count": 2
         }
       ],
@@ -67053,197 +67053,197 @@
       "time": 26
     },
     {
-      "id": "gen:crafting_table:aluminum:ingot>block",
+      "id": "gen:crafting_table:aluminium:ingot>block",
       "machine": "crafting_table",
       "shaped": true,
       "inputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Block",
+          "item": "Aluminium Block",
           "count": 1
         }
       ]
     },
     {
-      "id": "gen:crafting_table:aluminum:nugget>ingot",
+      "id": "gen:crafting_table:aluminium:nugget>ingot",
       "machine": "crafting_table",
       "shaped": true,
       "inputs": [
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Nugget",
+          "item": "Aluminium Nugget",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ]
     },
     {
-      "id": "gen:crafting_table:aluminum_bronze:ingot>block",
+      "id": "gen:crafting_table:aluminium_bronze:ingot>block",
       "machine": "crafting_table",
       "shaped": true,
       "inputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Block",
+          "item": "Aluminium Bronze Block",
           "count": 1
         }
       ]
     },
     {
-      "id": "gen:crafting_table:aluminum_bronze:nugget>ingot",
+      "id": "gen:crafting_table:aluminium_bronze:nugget>ingot",
       "machine": "crafting_table",
       "shaped": true,
       "inputs": [
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         },
         {
-          "item": "Aluminum Bronze Nugget",
+          "item": "Aluminium Bronze Nugget",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Aluminum Bronze Ingot",
+          "item": "Aluminium Bronze Ingot",
           "count": 1
         }
       ]

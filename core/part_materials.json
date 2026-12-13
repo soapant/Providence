@@ -8,20 +8,20 @@
   ],
   "cathode_blank": [
     "stainless_steel",
-    "aluminum",
+    "aluminium",
     "titanium",
     "copper"
   ],
   "i_beam": [
     "steel",
     "stainless_steel",
-    "aluminum",
+    "aluminium",
     "titanium"
   ],
   "baffles": [
     "steel",
     "stainless_steel",
-    "aluminum",
+    "aluminium",
     "titanium"
   ],
   "gas_tank": [

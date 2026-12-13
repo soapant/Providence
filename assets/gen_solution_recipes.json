@@ -1,7 +1,7 @@
 {
   "recipes": [
     {
-      "id": "gen:crystallizer:aluminum:crystal",
+      "id": "gen:crystallizer:aluminium:crystal",
       "machine": "crystallizer",
       "shaped": false,
       "inputs": [
@@ -12,7 +12,7 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Crystal",
+          "item": "Aluminium Crystal",
           "count": 2
         },
         {

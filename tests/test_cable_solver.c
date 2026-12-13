@@ -171,14 +171,14 @@ int main(void) {
     assert(drum != BLOCK_AIR && fluidConduit != BLOCK_AIR &&
            itemConduit != BLOCK_AIR);
     {
-      BlockId oreBlock = Block_FromName("Aluminum Ore");
+      BlockId oreBlock = Block_FromName("Aluminium Ore");
       assert(oreBlock != BLOCK_AIR);
       BlockType *obt = Block_GetType(oreBlock);
       assert(obt && obt->dropItemName != NULL);
       assert(Item_FromName(obt->dropItemName) != ITEM_NONE);
       assert(Item_FromName(obt->dropItemName) ==
-             Item_FromName("Raw Aluminum Ore"));
-      assert(Item_FromName("Aluminum Crystal") != ITEM_NONE);
+             Item_FromName("Raw Aluminium Ore"));
+      assert(Item_FromName("Aluminium Crystal") != ITEM_NONE);
       assert(Item_FromName("Brass Ingot") != ITEM_NONE);
       {
         ItemStack brassNuggets[9];
@@ -195,7 +195,7 @@ int main(void) {
       assert(Item_FromName("Brass Bolt") != ITEM_NONE);
       assert(Item_FromName("Raw Brass Ore") == ITEM_NONE);
       assert(Item_FromName("Brass Dust") != ITEM_NONE);
-      ItemId oreItem = Item_FromName("Aluminum Ore");
+      ItemId oreItem = Item_FromName("Aluminium Ore");
       assert(oreItem != ITEM_NONE);
       assert(Item_Get(oreItem)->type == ITEM_TYPE_BLOCK);
       assert(Item_Get(oreItem)->blockId == oreBlock);
@@ -203,13 +203,13 @@ int main(void) {
         ItemStack ingotGrid[9];
         for (int gi = 0; gi < 9; gi++)
           ingotGrid[gi] =
-              (ItemStack){Item_FromName("Aluminum Ingot"), 1, {0, 0}};
+              (ItemStack){Item_FromName("Aluminium Ingot"), 1, {0, 0}};
         const Recipe *blockRecipe =
             Recipes_Match("crafting_table", ingotGrid, 9);
         assert(blockRecipe != NULL);
         assert(blockRecipe->shaped);
         assert(Recipe_Output(blockRecipe)->item ==
-               Item_FromName("Aluminum Block"));
+               Item_FromName("Aluminium Block"));
       }
     }
     FluidId lava = Fluid_FromName("lava");

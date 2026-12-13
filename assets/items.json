@@ -740,6 +740,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Catalyst"
+    },
+    {
+      "name": "Silicon Wafer",
+      "icon": "assets/item/silicon_wafer.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Silicon Wafer"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "recipes": [
     {
-      "id": "gen:electrolyzer:aluminum:hall_heroult",
+      "id": "gen:electrolyzer:aluminium:hall_heroult",
       "machine": "electrolyzer",
       "shaped": false,
       "inputs": [
         {
-          "item": "Pure Aluminum Dust",
+          "item": "Pure Aluminium Dust",
           "count": 1
         },
         {
@@ -20,7 +20,7 @@
       ],
       "outputs": [
         {
-          "fluid": "molten_aluminum",
+          "fluid": "molten_aluminium",
           "amount": 1000
         },
         {
@@ -35,12 +35,12 @@
       }
     },
     {
-      "id": "gen:casting_machine:aluminum:ingot",
+      "id": "gen:casting_machine:aluminium:ingot",
       "machine": "casting_machine",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_aluminum",
+          "fluid": "molten_aluminium",
           "amount": 1000
         },
         {
@@ -50,7 +50,7 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Ingot",
+          "item": "Aluminium Ingot",
           "count": 1
         }
       ],
@@ -61,12 +61,12 @@
       }
     },
     {
-      "id": "gen:casting_machine:aluminum:plate",
+      "id": "gen:casting_machine:aluminium:plate",
       "machine": "casting_machine",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_aluminum",
+          "fluid": "molten_aluminium",
           "amount": 1000
         },
         {
@@ -76,7 +76,7 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Plate",
+          "item": "Aluminium Plate",
           "count": 1
         }
       ],
@@ -87,12 +87,12 @@
       }
     },
     {
-      "id": "gen:casting_machine:aluminum:rod",
+      "id": "gen:casting_machine:aluminium:rod",
       "machine": "casting_machine",
       "shaped": false,
       "inputs": [
         {
-          "fluid": "molten_aluminum",
+          "fluid": "molten_aluminium",
           "amount": 1000
         },
         {
@@ -102,7 +102,7 @@
       ],
       "outputs": [
         {
-          "item": "Aluminum Rod",
+          "item": "Aluminium Rod",
           "count": 1
         }
       ],

@@ -1,12 +1,12 @@
 {
   "recipes": [
     {
-      "id": "gen:ore_mill:aluminum:crush1",
+      "id": "gen:ore_mill:aluminium:crush1",
       "machine": "ore_mill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Raw Aluminum Ore",
+          "item": "Raw Aluminium Ore",
           "count": 1
         },
         {
@@ -16,7 +16,7 @@
       ],
       "outputs": [
         {
-          "item": "Crushed Aluminum",
+          "item": "Crushed Aluminium",
           "count": 1
         },
         {
@@ -41,12 +41,12 @@
       }
     },
     {
-      "id": "gen:ore_mill:aluminum:crush2",
+      "id": "gen:ore_mill:aluminium:crush2",
       "machine": "ore_mill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Crushed Aluminum",
+          "item": "Crushed Aluminium",
           "count": 1
         },
         {
@@ -56,7 +56,7 @@
       ],
       "outputs": [
         {
-          "item": "Purified Crushed Aluminum",
+          "item": "Purified Crushed Aluminium",
           "count": 1
         },
         {
@@ -81,12 +81,12 @@
       }
     },
     {
-      "id": "gen:ore_mill:aluminum:crush3",
+      "id": "gen:ore_mill:aluminium:crush3",
       "machine": "ore_mill",
       "shaped": false,
       "inputs": [
         {
-          "item": "Purified Crushed Aluminum",
+          "item": "Purified Crushed Aluminium",
           "count": 1
         },
         {
@@ -96,7 +96,7 @@
       ],
       "outputs": [
         {
-          "item": "Refined Crushed Aluminum",
+          "item": "Refined Crushed Aluminium",
           "count": 1
         },
         {
@@ -259,7 +259,7 @@
           "chance": 100
         },
         {
-          "item": "Aluminum Dust",
+          "item": "Aluminium Dust",
           "count": 1,
           "chance": 20
         }
@@ -1270,7 +1270,7 @@
           "chance": 100
         },
         {
-          "item": "Aluminum Dust",
+          "item": "Aluminium Dust",
           "count": 1,
           "chance": 20
         }
@@ -3755,7 +3755,7 @@
           "amount": 300
         },
         {
-          "item": "Aluminum Dust",
+          "item": "Aluminium Dust",
           "count": 1,
           "chance": 16
         }

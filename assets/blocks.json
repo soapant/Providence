@@ -351,11 +351,11 @@
       "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
     },
     {
-      "name": "Aluminum Ore",
-      "tex": "assets/block/ores/aluminum_ore.png",
+      "name": "Aluminium Ore",
+      "tex": "assets/block/ores/aluminium_ore.png",
       "solid": true,
       "hardness": 3.0,
-      "dropItem": "Raw Aluminum Ore"
+      "dropItem": "Raw Aluminium Ore"
     },
     {
       "name": "Antimony Ore",
@@ -624,14 +624,14 @@
       "dropItem": "Raw Rock Salt Ore"
     },
     {
-      "name": "Aluminum Block",
-      "tex": "assets/block/ores/aluminum_block.png",
+      "name": "Aluminium Block",
+      "tex": "assets/block/ores/aluminium_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
-      "name": "Aluminum Bronze Block",
-      "tex": "assets/block/ores/aluminum_bronze_block.png",
+      "name": "Aluminium Bronze Block",
+      "tex": "assets/block/ores/aluminium_bronze_block.png",
       "solid": true,
       "hardness": 3.0
     },

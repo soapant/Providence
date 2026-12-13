@@ -1,1035 +1,1053 @@
 {
   "items": [
     {
-      "name": "Aluminum Baffles",
-      "displayName": "Aluminum Baffles",
-      "icon": "assets/item/misc/aluminum_baffles.png",
+      "name": "Aluminium Baffles",
+      "displayName": "Aluminium Baffles",
+      "icon": "assets/item/misc/aluminium_baffles.png",
       "maxStack": 64,
       "type": "material",
       "tags": "baffles",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Ball",
-      "displayName": "Aluminum Ball",
-      "icon": "assets/item/misc/aluminum_ball.png",
+      "name": "Aluminium Ball",
+      "displayName": "Aluminium Ball",
+      "icon": "assets/item/misc/aluminium_ball.png",
       "maxStack": 64,
       "type": "material",
       "tags": "ball",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bearing Balls",
-      "displayName": "Aluminum Bearing Balls",
-      "icon": "assets/item/misc/aluminum_bearing_balls.png",
+      "name": "Aluminium Bearing Balls",
+      "displayName": "Aluminium Bearing Balls",
+      "icon": "assets/item/misc/aluminium_bearing_balls.png",
       "maxStack": 64,
       "type": "material",
       "tags": "bearing_balls",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bearing",
-      "displayName": "Aluminum Bearing",
-      "icon": "assets/item/misc/aluminum_bearing.png",
+      "name": "Aluminium Bearing",
+      "displayName": "Aluminium Bearing",
+      "icon": "assets/item/misc/aluminium_bearing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "bearing",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bearing Cage",
-      "displayName": "Aluminum Bearing Cage",
-      "icon": "assets/item/misc/aluminum_bearing_cage.png",
+      "name": "Aluminium Bearing Cage",
+      "displayName": "Aluminium Bearing Cage",
+      "icon": "assets/item/misc/aluminium_bearing_cage.png",
       "maxStack": 64,
       "type": "material",
       "tags": "bearing_cage",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Blade",
-      "displayName": "Aluminum Blade",
-      "icon": "assets/item/misc/aluminum_blade.png",
+      "name": "Aluminium Blade",
+      "displayName": "Aluminium Blade",
+      "icon": "assets/item/misc/aluminium_blade.png",
       "maxStack": 64,
       "type": "material",
       "tags": "blade",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bolt",
-      "displayName": "Aluminum Bolt",
-      "icon": "assets/item/misc/aluminum_bolt.png",
+      "name": "Aluminium Bolt",
+      "displayName": "Aluminium Bolt",
+      "icon": "assets/item/misc/aluminium_bolt.png",
       "maxStack": 64,
       "type": "material",
       "tags": "bolt",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Carriage",
-      "displayName": "Aluminum Carriage",
-      "icon": "assets/item/misc/aluminum_carriage.png",
+      "name": "Aluminium Carriage",
+      "displayName": "Aluminium Carriage",
+      "icon": "assets/item/misc/aluminium_carriage.png",
       "maxStack": 64,
       "type": "material",
       "tags": "carriage",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Cathode Blank",
-      "displayName": "Aluminum Cathode Blank",
-      "icon": "assets/item/misc/aluminum_cathode_blank.png",
+      "name": "Aluminium Cathode Blank",
+      "displayName": "Aluminium Cathode Blank",
+      "icon": "assets/item/misc/aluminium_cathode_blank.png",
       "maxStack": 64,
       "type": "material",
       "tags": "cathode_blank",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Coil",
-      "displayName": "Aluminum Coil",
-      "icon": "assets/item/misc/aluminum_coil.png",
+      "name": "Aluminium Coil",
+      "displayName": "Aluminium Coil",
+      "icon": "assets/item/misc/aluminium_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "coil",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Coupling",
-      "displayName": "Aluminum Coupling",
-      "icon": "assets/item/misc/aluminum_coupling.png",
+      "name": "Aluminium Coupling",
+      "displayName": "Aluminium Coupling",
+      "icon": "assets/item/misc/aluminium_coupling.png",
       "maxStack": 64,
       "type": "material",
       "tags": "coupling",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Crankshaft",
-      "displayName": "Aluminum Crankshaft",
-      "icon": "assets/item/misc/aluminum_crankshaft.png",
+      "name": "Aluminium Crankshaft",
+      "displayName": "Aluminium Crankshaft",
+      "icon": "assets/item/misc/aluminium_crankshaft.png",
       "maxStack": 64,
       "type": "material",
       "tags": "crankshaft",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Disc Spring",
-      "displayName": "Aluminum Disc Spring",
-      "icon": "assets/item/misc/aluminum_disc_spring.png",
+      "name": "Aluminium Disc Spring",
+      "displayName": "Aluminium Disc Spring",
+      "icon": "assets/item/misc/aluminium_disc_spring.png",
       "maxStack": 64,
       "type": "material",
       "tags": "disc_spring",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Drill Head",
-      "displayName": "Aluminum Drill Head",
-      "icon": "assets/item/misc/aluminum_drill_head.png",
+      "name": "Aluminium Drill Head",
+      "displayName": "Aluminium Drill Head",
+      "icon": "assets/item/misc/aluminium_drill_head.png",
       "maxStack": 64,
       "type": "material",
       "tags": "drill_head",
       "tier": "EV"
     },
     {
-      "name": "Small Aluminum Dust",
-      "displayName": "Small Aluminum Dust",
-      "icon": "assets/item/misc/aluminum_dust_small.png",
+      "name": "Small Aluminium Dust",
+      "displayName": "Small Aluminium Dust",
+      "icon": "assets/item/misc/aluminium_dust_small.png",
       "maxStack": 64,
       "type": "material",
       "tags": "dust_small",
       "tier": "EV"
     },
     {
-      "name": "Tiny Aluminum Dust",
-      "displayName": "Tiny Aluminum Dust",
-      "icon": "assets/item/misc/aluminum_dust_tiny.png",
+      "name": "Tiny Aluminium Dust",
+      "displayName": "Tiny Aluminium Dust",
+      "icon": "assets/item/misc/aluminium_dust_tiny.png",
       "maxStack": 64,
       "type": "material",
       "tags": "dust_tiny",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Flats",
-      "displayName": "Aluminum Flats",
-      "icon": "assets/item/misc/aluminum_flats.png",
+      "name": "Aluminium Flats",
+      "displayName": "Aluminium Flats",
+      "icon": "assets/item/misc/aluminium_flats.png",
       "maxStack": 64,
       "type": "material",
       "tags": "flats",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Foil",
-      "displayName": "Aluminum Foil",
-      "icon": "assets/item/misc/aluminum_foil.png",
+      "name": "Aluminium Foil",
+      "displayName": "Aluminium Foil",
+      "icon": "assets/item/misc/aluminium_foil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "foil",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Gear",
-      "displayName": "Aluminum Gear",
-      "icon": "assets/item/misc/aluminum_gear.png",
+      "name": "Aluminium Gear",
+      "displayName": "Aluminium Gear",
+      "icon": "assets/item/misc/aluminium_gear.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gear",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Gear Core",
-      "displayName": "Aluminum Gear Core",
-      "icon": "assets/item/misc/aluminum_gear_core.png",
+      "name": "Aluminium Gear Core",
+      "displayName": "Aluminium Gear Core",
+      "icon": "assets/item/misc/aluminium_gear_core.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gear_core",
       "tier": "EV"
     },
     {
-      "name": "Small Aluminum Gear",
-      "displayName": "Small Aluminum Gear",
-      "icon": "assets/item/misc/aluminum_gear_small.png",
+      "name": "Small Aluminium Gear",
+      "displayName": "Small Aluminium Gear",
+      "icon": "assets/item/misc/aluminium_gear_small.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gear_small",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Gear Teeth",
-      "displayName": "Aluminum Gear Teeth",
-      "icon": "assets/item/misc/aluminum_gear_teeth.png",
+      "name": "Aluminium Gear Teeth",
+      "displayName": "Aluminium Gear Teeth",
+      "icon": "assets/item/misc/aluminium_gear_teeth.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gear_teeth",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Gem",
-      "displayName": "Aluminum Gem",
-      "icon": "assets/item/misc/aluminum_gem.png",
+      "name": "Aluminium Gem",
+      "displayName": "Aluminium Gem",
+      "icon": "assets/item/misc/aluminium_gem.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem",
       "tier": "EV"
     },
     {
-      "name": "Chipped Aluminum Gem",
-      "displayName": "Chipped Aluminum Gem",
-      "icon": "assets/item/misc/aluminum_gem_chipped.png",
+      "name": "Chipped Aluminium Gem",
+      "displayName": "Chipped Aluminium Gem",
+      "icon": "assets/item/misc/aluminium_gem_chipped.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem_chipped",
       "tier": "EV"
     },
     {
-      "name": "Exquisite Aluminum Gem",
-      "displayName": "Exquisite Aluminum Gem",
-      "icon": "assets/item/misc/aluminum_gem_exquisite.png",
+      "name": "Exquisite Aluminium Gem",
+      "displayName": "Exquisite Aluminium Gem",
+      "icon": "assets/item/misc/aluminium_gem_exquisite.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem_exquisite",
       "tier": "EV"
     },
     {
-      "name": "Flawed Aluminum Gem",
-      "displayName": "Flawed Aluminum Gem",
-      "icon": "assets/item/misc/aluminum_gem_flawed.png",
+      "name": "Flawed Aluminium Gem",
+      "displayName": "Flawed Aluminium Gem",
+      "icon": "assets/item/misc/aluminium_gem_flawed.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem_flawed",
       "tier": "EV"
     },
     {
-      "name": "Flawless Aluminum Gem",
-      "displayName": "Flawless Aluminum Gem",
-      "icon": "assets/item/misc/aluminum_gem_flawless.png",
+      "name": "Flawless Aluminium Gem",
+      "displayName": "Flawless Aluminium Gem",
+      "icon": "assets/item/misc/aluminium_gem_flawless.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem_flawless",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Girth Gear",
-      "displayName": "Aluminum Girth Gear",
-      "icon": "assets/item/misc/aluminum_girth_gear.png",
+      "name": "Aluminium Girth Gear",
+      "displayName": "Aluminium Girth Gear",
+      "icon": "assets/item/misc/aluminium_girth_gear.png",
       "maxStack": 64,
       "type": "material",
       "tags": "girth_gear",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Hook",
-      "displayName": "Aluminum Hook",
-      "icon": "assets/item/misc/aluminum_hook.png",
+      "name": "Aluminium Hook",
+      "displayName": "Aluminium Hook",
+      "icon": "assets/item/misc/aluminium_hook.png",
       "maxStack": 64,
       "type": "material",
       "tags": "hook",
       "tier": "EV"
     },
     {
-      "name": "Aluminum I Beam",
-      "displayName": "Aluminum I Beam",
-      "icon": "assets/item/misc/aluminum_i_beam.png",
+      "name": "Aluminium I Beam",
+      "displayName": "Aluminium I Beam",
+      "icon": "assets/item/misc/aluminium_i_beam.png",
       "maxStack": 64,
       "type": "material",
       "tags": "i_beam",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Key",
-      "displayName": "Aluminum Key",
-      "icon": "assets/item/misc/aluminum_key.png",
+      "name": "Aluminium Key",
+      "displayName": "Aluminium Key",
+      "icon": "assets/item/misc/aluminium_key.png",
       "maxStack": 64,
       "type": "material",
       "tags": "key",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Leaf Spring",
-      "displayName": "Aluminum Leaf Spring",
-      "icon": "assets/item/misc/aluminum_leaf_spring.png",
+      "name": "Aluminium Leaf Spring",
+      "displayName": "Aluminium Leaf Spring",
+      "icon": "assets/item/misc/aluminium_leaf_spring.png",
       "maxStack": 64,
       "type": "material",
       "tags": "leaf_spring",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Lens",
-      "displayName": "Aluminum Lens",
-      "icon": "assets/item/misc/aluminum_lens.png",
+      "name": "Aluminium Lens",
+      "displayName": "Aluminium Lens",
+      "icon": "assets/item/misc/aluminium_lens.png",
       "maxStack": 64,
       "type": "material",
       "tags": "lens",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Nozzle",
-      "displayName": "Aluminum Nozzle",
-      "icon": "assets/item/misc/aluminum_nozzle.png",
+      "name": "Aluminium Nozzle",
+      "displayName": "Aluminium Nozzle",
+      "icon": "assets/item/misc/aluminium_nozzle.png",
       "maxStack": 64,
       "type": "material",
       "tags": "nozzle",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Nugget",
-      "displayName": "Aluminum Nugget",
-      "icon": "assets/item/misc/aluminum_nugget.png",
+      "name": "Aluminium Nugget",
+      "displayName": "Aluminium Nugget",
+      "icon": "assets/item/misc/aluminium_nugget.png",
       "maxStack": 64,
       "type": "material",
       "tags": "nugget",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Nut",
-      "displayName": "Aluminum Nut",
-      "icon": "assets/item/misc/aluminum_nut.png",
+      "name": "Aluminium Nut",
+      "displayName": "Aluminium Nut",
+      "icon": "assets/item/misc/aluminium_nut.png",
       "maxStack": 64,
       "type": "material",
       "tags": "nut",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Pinion",
-      "displayName": "Aluminum Pinion",
-      "icon": "assets/item/misc/aluminum_pinion.png",
+      "name": "Aluminium Pinion",
+      "displayName": "Aluminium Pinion",
+      "icon": "assets/item/misc/aluminium_pinion.png",
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Plate",
-      "displayName": "Aluminum Plate",
-      "icon": "assets/item/misc/aluminum_plate.png",
+      "name": "Aluminium Pipe",
+      "displayName": "Aluminium Pipe",
+      "icon": "assets/item/misc/aluminium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
+      "name": "Aluminium Plate",
+      "displayName": "Aluminium Plate",
+      "icon": "assets/item/misc/aluminium_plate.png",
       "maxStack": 64,
       "type": "material",
       "tags": "plate",
       "tier": "EV"
     },
     {
-      "name": "Dense Aluminum Plate",
-      "displayName": "Dense Aluminum Plate",
-      "icon": "assets/item/misc/aluminum_plate_dense.png",
+      "name": "Dense Aluminium Plate",
+      "displayName": "Dense Aluminium Plate",
+      "icon": "assets/item/misc/aluminium_plate_dense.png",
       "maxStack": 64,
       "type": "material",
       "tags": "plate_dense",
       "tier": "EV"
     },
     {
-      "name": "Double Aluminum Plate",
-      "displayName": "Double Aluminum Plate",
-      "icon": "assets/item/misc/aluminum_plate_double.png",
+      "name": "Double Aluminium Plate",
+      "displayName": "Double Aluminium Plate",
+      "icon": "assets/item/misc/aluminium_plate_double.png",
       "maxStack": 64,
       "type": "material",
       "tags": "plate_double",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Ring",
-      "displayName": "Aluminum Ring",
-      "icon": "assets/item/misc/aluminum_ring.png",
+      "name": "Aluminium Ring",
+      "displayName": "Aluminium Ring",
+      "icon": "assets/item/misc/aluminium_ring.png",
       "maxStack": 64,
       "type": "material",
       "tags": "ring",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Rivet",
-      "displayName": "Aluminum Rivet",
-      "icon": "assets/item/misc/aluminum_rivet.png",
+      "name": "Aluminium Rivet",
+      "displayName": "Aluminium Rivet",
+      "icon": "assets/item/misc/aluminium_rivet.png",
       "maxStack": 64,
       "type": "material",
       "tags": "rivet",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Rod",
-      "displayName": "Aluminum Rod",
-      "icon": "assets/item/misc/aluminum_rod.png",
+      "name": "Aluminium Rod",
+      "displayName": "Aluminium Rod",
+      "icon": "assets/item/misc/aluminium_rod.png",
       "maxStack": 64,
       "type": "material",
       "tags": "rod",
       "tier": "EV"
     },
     {
-      "name": "Long Aluminum Rod",
-      "displayName": "Long Aluminum Rod",
-      "icon": "assets/item/misc/aluminum_rod_long.png",
+      "name": "Long Aluminium Rod",
+      "displayName": "Long Aluminium Rod",
+      "icon": "assets/item/misc/aluminium_rod_long.png",
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Rotor",
-      "displayName": "Aluminum Rotor",
-      "icon": "assets/item/misc/aluminum_rotor.png",
+      "name": "Aluminium Rotor",
+      "displayName": "Aluminium Rotor",
+      "icon": "assets/item/misc/aluminium_rotor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "rotor",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Round",
-      "displayName": "Aluminum Round",
-      "icon": "assets/item/misc/aluminum_round.png",
+      "name": "Aluminium Round",
+      "displayName": "Aluminium Round",
+      "icon": "assets/item/misc/aluminium_round.png",
       "maxStack": 64,
       "type": "material",
       "tags": "round",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Screw",
-      "displayName": "Aluminum Screw",
-      "icon": "assets/item/misc/aluminum_screw.png",
+      "name": "Aluminium Screw",
+      "displayName": "Aluminium Screw",
+      "icon": "assets/item/misc/aluminium_screw.png",
       "maxStack": 64,
       "type": "material",
       "tags": "screw",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Set Screw",
-      "displayName": "Aluminum Set Screw",
-      "icon": "assets/item/misc/aluminum_set_screw.png",
+      "name": "Aluminium Set Screw",
+      "displayName": "Aluminium Set Screw",
+      "icon": "assets/item/misc/aluminium_set_screw.png",
       "maxStack": 64,
       "type": "material",
       "tags": "set_screw",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Small Parts",
-      "displayName": "Aluminum Small Parts",
-      "icon": "assets/item/misc/aluminum_small_parts.png",
+      "name": "Aluminium Small Parts",
+      "displayName": "Aluminium Small Parts",
+      "icon": "assets/item/misc/aluminium_small_parts.png",
       "maxStack": 64,
       "type": "material",
       "tags": "small_parts",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Spindle",
-      "displayName": "Aluminum Spindle",
-      "icon": "assets/item/misc/aluminum_spindle.png",
+      "name": "Aluminium Spindle",
+      "displayName": "Aluminium Spindle",
+      "icon": "assets/item/misc/aluminium_spindle.png",
       "maxStack": 64,
       "type": "material",
       "tags": "spindle",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Spring",
-      "displayName": "Aluminum Spring",
-      "icon": "assets/item/misc/aluminum_spring.png",
+      "name": "Aluminium Spring",
+      "displayName": "Aluminium Spring",
+      "icon": "assets/item/misc/aluminium_spring.png",
       "maxStack": 64,
       "type": "material",
       "tags": "spring",
       "tier": "EV"
     },
     {
-      "name": "Small Aluminum Spring",
-      "displayName": "Small Aluminum Spring",
-      "icon": "assets/item/misc/aluminum_spring_small.png",
+      "name": "Small Aluminium Spring",
+      "displayName": "Small Aluminium Spring",
+      "icon": "assets/item/misc/aluminium_spring_small.png",
       "maxStack": 64,
       "type": "material",
       "tags": "spring_small",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Sprocket",
-      "displayName": "Aluminum Sprocket",
-      "icon": "assets/item/misc/aluminum_sprocket.png",
+      "name": "Aluminium Sprocket",
+      "displayName": "Aluminium Sprocket",
+      "icon": "assets/item/misc/aluminium_sprocket.png",
       "maxStack": 64,
       "type": "material",
       "tags": "sprocket",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Stud",
-      "displayName": "Aluminum Stud",
-      "icon": "assets/item/misc/aluminum_stud.png",
+      "name": "Aluminium Stud",
+      "displayName": "Aluminium Stud",
+      "icon": "assets/item/misc/aluminium_stud.png",
       "maxStack": 64,
       "type": "material",
       "tags": "stud",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Thrust Bearing",
-      "displayName": "Aluminum Thrust Bearing",
-      "icon": "assets/item/misc/aluminum_thrust_bearing.png",
+      "name": "Aluminium Thrust Bearing",
+      "displayName": "Aluminium Thrust Bearing",
+      "icon": "assets/item/misc/aluminium_thrust_bearing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "thrust_bearing",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Turbine Blade",
-      "displayName": "Aluminum Turbine Blade",
-      "icon": "assets/item/misc/aluminum_turbine_blade.png",
+      "name": "Aluminium Turbine Blade",
+      "displayName": "Aluminium Turbine Blade",
+      "icon": "assets/item/misc/aluminium_turbine_blade.png",
       "maxStack": 64,
       "type": "material",
       "tags": "turbine_blade",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Washer",
-      "displayName": "Aluminum Washer",
-      "icon": "assets/item/misc/aluminum_washer.png",
+      "name": "Aluminium Washer",
+      "displayName": "Aluminium Washer",
+      "icon": "assets/item/misc/aluminium_washer.png",
       "maxStack": 64,
       "type": "material",
       "tags": "washer",
       "tier": "EV"
     },
     {
-      "name": "Fine Aluminum Wire",
-      "displayName": "Fine Aluminum Wire",
-      "icon": "assets/item/misc/aluminum_wire_fine.png",
+      "name": "Fine Aluminium Wire",
+      "displayName": "Fine Aluminium Wire",
+      "icon": "assets/item/misc/aluminium_wire_fine.png",
       "maxStack": 64,
       "type": "material",
       "tags": "wire_fine",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Worm Gear",
-      "displayName": "Aluminum Worm Gear",
-      "icon": "assets/item/misc/aluminum_worm_gear.png",
+      "name": "Aluminium Worm Gear",
+      "displayName": "Aluminium Worm Gear",
+      "icon": "assets/item/misc/aluminium_worm_gear.png",
       "maxStack": 64,
       "type": "material",
       "tags": "worm_gear",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Ball",
-      "displayName": "Aluminum Bronze Ball",
-      "icon": "assets/item/misc/aluminum_bronze_ball.png",
+      "name": "Aluminium Bronze Ball",
+      "displayName": "Aluminium Bronze Ball",
+      "icon": "assets/item/misc/aluminium_bronze_ball.png",
       "maxStack": 64,
       "type": "material",
       "tags": "ball",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Bearing Balls",
-      "displayName": "Aluminum Bronze Bearing Balls",
-      "icon": "assets/item/misc/aluminum_bronze_bearing_balls.png",
+      "name": "Aluminium Bronze Bearing Balls",
+      "displayName": "Aluminium Bronze Bearing Balls",
+      "icon": "assets/item/misc/aluminium_bronze_bearing_balls.png",
       "maxStack": 64,
       "type": "material",
       "tags": "bearing_balls",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Bearing",
-      "displayName": "Aluminum Bronze Bearing",
-      "icon": "assets/item/misc/aluminum_bronze_bearing.png",
+      "name": "Aluminium Bronze Bearing",
+      "displayName": "Aluminium Bronze Bearing",
+      "icon": "assets/item/misc/aluminium_bronze_bearing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "bearing",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Bearing Cage",
-      "displayName": "Aluminum Bronze Bearing Cage",
-      "icon": "assets/item/misc/aluminum_bronze_bearing_cage.png",
+      "name": "Aluminium Bronze Bearing Cage",
+      "displayName": "Aluminium Bronze Bearing Cage",
+      "icon": "assets/item/misc/aluminium_bronze_bearing_cage.png",
       "maxStack": 64,
       "type": "material",
       "tags": "bearing_cage",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Blade",
-      "displayName": "Aluminum Bronze Blade",
-      "icon": "assets/item/misc/aluminum_bronze_blade.png",
+      "name": "Aluminium Bronze Blade",
+      "displayName": "Aluminium Bronze Blade",
+      "icon": "assets/item/misc/aluminium_bronze_blade.png",
       "maxStack": 64,
       "type": "material",
       "tags": "blade",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Bolt",
-      "displayName": "Aluminum Bronze Bolt",
-      "icon": "assets/item/misc/aluminum_bronze_bolt.png",
+      "name": "Aluminium Bronze Bolt",
+      "displayName": "Aluminium Bronze Bolt",
+      "icon": "assets/item/misc/aluminium_bronze_bolt.png",
       "maxStack": 64,
       "type": "material",
       "tags": "bolt",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Carriage",
-      "displayName": "Aluminum Bronze Carriage",
-      "icon": "assets/item/misc/aluminum_bronze_carriage.png",
+      "name": "Aluminium Bronze Carriage",
+      "displayName": "Aluminium Bronze Carriage",
+      "icon": "assets/item/misc/aluminium_bronze_carriage.png",
       "maxStack": 64,
       "type": "material",
       "tags": "carriage",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Coil",
-      "displayName": "Aluminum Bronze Coil",
-      "icon": "assets/item/misc/aluminum_bronze_coil.png",
+      "name": "Aluminium Bronze Coil",
+      "displayName": "Aluminium Bronze Coil",
+      "icon": "assets/item/misc/aluminium_bronze_coil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "coil",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Coupling",
-      "displayName": "Aluminum Bronze Coupling",
-      "icon": "assets/item/misc/aluminum_bronze_coupling.png",
+      "name": "Aluminium Bronze Coupling",
+      "displayName": "Aluminium Bronze Coupling",
+      "icon": "assets/item/misc/aluminium_bronze_coupling.png",
       "maxStack": 64,
       "type": "material",
       "tags": "coupling",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Crankshaft",
-      "displayName": "Aluminum Bronze Crankshaft",
-      "icon": "assets/item/misc/aluminum_bronze_crankshaft.png",
+      "name": "Aluminium Bronze Crankshaft",
+      "displayName": "Aluminium Bronze Crankshaft",
+      "icon": "assets/item/misc/aluminium_bronze_crankshaft.png",
       "maxStack": 64,
       "type": "material",
       "tags": "crankshaft",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Disc Spring",
-      "displayName": "Aluminum Bronze Disc Spring",
-      "icon": "assets/item/misc/aluminum_bronze_disc_spring.png",
+      "name": "Aluminium Bronze Disc Spring",
+      "displayName": "Aluminium Bronze Disc Spring",
+      "icon": "assets/item/misc/aluminium_bronze_disc_spring.png",
       "maxStack": 64,
       "type": "material",
       "tags": "disc_spring",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Drill Head",
-      "displayName": "Aluminum Bronze Drill Head",
-      "icon": "assets/item/misc/aluminum_bronze_drill_head.png",
+      "name": "Aluminium Bronze Drill Head",
+      "displayName": "Aluminium Bronze Drill Head",
+      "icon": "assets/item/misc/aluminium_bronze_drill_head.png",
       "maxStack": 64,
       "type": "material",
       "tags": "drill_head",
       "tier": "EV"
     },
     {
-      "name": "Small Aluminum Bronze Dust",
-      "displayName": "Small Aluminum Bronze Dust",
-      "icon": "assets/item/misc/aluminum_bronze_dust_small.png",
+      "name": "Small Aluminium Bronze Dust",
+      "displayName": "Small Aluminium Bronze Dust",
+      "icon": "assets/item/misc/aluminium_bronze_dust_small.png",
       "maxStack": 64,
       "type": "material",
       "tags": "dust_small",
       "tier": "EV"
     },
     {
-      "name": "Tiny Aluminum Bronze Dust",
-      "displayName": "Tiny Aluminum Bronze Dust",
-      "icon": "assets/item/misc/aluminum_bronze_dust_tiny.png",
+      "name": "Tiny Aluminium Bronze Dust",
+      "displayName": "Tiny Aluminium Bronze Dust",
+      "icon": "assets/item/misc/aluminium_bronze_dust_tiny.png",
       "maxStack": 64,
       "type": "material",
       "tags": "dust_tiny",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Flats",
-      "displayName": "Aluminum Bronze Flats",
-      "icon": "assets/item/misc/aluminum_bronze_flats.png",
+      "name": "Aluminium Bronze Flats",
+      "displayName": "Aluminium Bronze Flats",
+      "icon": "assets/item/misc/aluminium_bronze_flats.png",
       "maxStack": 64,
       "type": "material",
       "tags": "flats",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Foil",
-      "displayName": "Aluminum Bronze Foil",
-      "icon": "assets/item/misc/aluminum_bronze_foil.png",
+      "name": "Aluminium Bronze Foil",
+      "displayName": "Aluminium Bronze Foil",
+      "icon": "assets/item/misc/aluminium_bronze_foil.png",
       "maxStack": 64,
       "type": "material",
       "tags": "foil",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Gear",
-      "displayName": "Aluminum Bronze Gear",
-      "icon": "assets/item/misc/aluminum_bronze_gear.png",
+      "name": "Aluminium Bronze Gear",
+      "displayName": "Aluminium Bronze Gear",
+      "icon": "assets/item/misc/aluminium_bronze_gear.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gear",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Gear Core",
-      "displayName": "Aluminum Bronze Gear Core",
-      "icon": "assets/item/misc/aluminum_bronze_gear_core.png",
+      "name": "Aluminium Bronze Gear Core",
+      "displayName": "Aluminium Bronze Gear Core",
+      "icon": "assets/item/misc/aluminium_bronze_gear_core.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gear_core",
       "tier": "EV"
     },
     {
-      "name": "Small Aluminum Bronze Gear",
-      "displayName": "Small Aluminum Bronze Gear",
-      "icon": "assets/item/misc/aluminum_bronze_gear_small.png",
+      "name": "Small Aluminium Bronze Gear",
+      "displayName": "Small Aluminium Bronze Gear",
+      "icon": "assets/item/misc/aluminium_bronze_gear_small.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gear_small",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Gear Teeth",
-      "displayName": "Aluminum Bronze Gear Teeth",
-      "icon": "assets/item/misc/aluminum_bronze_gear_teeth.png",
+      "name": "Aluminium Bronze Gear Teeth",
+      "displayName": "Aluminium Bronze Gear Teeth",
+      "icon": "assets/item/misc/aluminium_bronze_gear_teeth.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gear_teeth",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Gem",
-      "displayName": "Aluminum Bronze Gem",
-      "icon": "assets/item/misc/aluminum_bronze_gem.png",
+      "name": "Aluminium Bronze Gem",
+      "displayName": "Aluminium Bronze Gem",
+      "icon": "assets/item/misc/aluminium_bronze_gem.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem",
       "tier": "EV"
     },
     {
-      "name": "Chipped Aluminum Bronze Gem",
-      "displayName": "Chipped Aluminum Bronze Gem",
-      "icon": "assets/item/misc/aluminum_bronze_gem_chipped.png",
+      "name": "Chipped Aluminium Bronze Gem",
+      "displayName": "Chipped Aluminium Bronze Gem",
+      "icon": "assets/item/misc/aluminium_bronze_gem_chipped.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem_chipped",
       "tier": "EV"
     },
     {
-      "name": "Exquisite Aluminum Bronze Gem",
-      "displayName": "Exquisite Aluminum Bronze Gem",
-      "icon": "assets/item/misc/aluminum_bronze_gem_exquisite.png",
+      "name": "Exquisite Aluminium Bronze Gem",
+      "displayName": "Exquisite Aluminium Bronze Gem",
+      "icon": "assets/item/misc/aluminium_bronze_gem_exquisite.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem_exquisite",
       "tier": "EV"
     },
     {
-      "name": "Flawed Aluminum Bronze Gem",
-      "displayName": "Flawed Aluminum Bronze Gem",
-      "icon": "assets/item/misc/aluminum_bronze_gem_flawed.png",
+      "name": "Flawed Aluminium Bronze Gem",
+      "displayName": "Flawed Aluminium Bronze Gem",
+      "icon": "assets/item/misc/aluminium_bronze_gem_flawed.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem_flawed",
       "tier": "EV"
     },
     {
-      "name": "Flawless Aluminum Bronze Gem",
-      "displayName": "Flawless Aluminum Bronze Gem",
-      "icon": "assets/item/misc/aluminum_bronze_gem_flawless.png",
+      "name": "Flawless Aluminium Bronze Gem",
+      "displayName": "Flawless Aluminium Bronze Gem",
+      "icon": "assets/item/misc/aluminium_bronze_gem_flawless.png",
       "maxStack": 64,
       "type": "material",
       "tags": "gem_flawless",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Girth Gear",
-      "displayName": "Aluminum Bronze Girth Gear",
-      "icon": "assets/item/misc/aluminum_bronze_girth_gear.png",
+      "name": "Aluminium Bronze Girth Gear",
+      "displayName": "Aluminium Bronze Girth Gear",
+      "icon": "assets/item/misc/aluminium_bronze_girth_gear.png",
       "maxStack": 64,
       "type": "material",
       "tags": "girth_gear",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Hook",
-      "displayName": "Aluminum Bronze Hook",
-      "icon": "assets/item/misc/aluminum_bronze_hook.png",
+      "name": "Aluminium Bronze Hook",
+      "displayName": "Aluminium Bronze Hook",
+      "icon": "assets/item/misc/aluminium_bronze_hook.png",
       "maxStack": 64,
       "type": "material",
       "tags": "hook",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Key",
-      "displayName": "Aluminum Bronze Key",
-      "icon": "assets/item/misc/aluminum_bronze_key.png",
+      "name": "Aluminium Bronze Key",
+      "displayName": "Aluminium Bronze Key",
+      "icon": "assets/item/misc/aluminium_bronze_key.png",
       "maxStack": 64,
       "type": "material",
       "tags": "key",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Leaf Spring",
-      "displayName": "Aluminum Bronze Leaf Spring",
-      "icon": "assets/item/misc/aluminum_bronze_leaf_spring.png",
+      "name": "Aluminium Bronze Leaf Spring",
+      "displayName": "Aluminium Bronze Leaf Spring",
+      "icon": "assets/item/misc/aluminium_bronze_leaf_spring.png",
       "maxStack": 64,
       "type": "material",
       "tags": "leaf_spring",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Lens",
-      "displayName": "Aluminum Bronze Lens",
-      "icon": "assets/item/misc/aluminum_bronze_lens.png",
+      "name": "Aluminium Bronze Lens",
+      "displayName": "Aluminium Bronze Lens",
+      "icon": "assets/item/misc/aluminium_bronze_lens.png",
       "maxStack": 64,
       "type": "material",
       "tags": "lens",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Nozzle",
-      "displayName": "Aluminum Bronze Nozzle",
-      "icon": "assets/item/misc/aluminum_bronze_nozzle.png",
+      "name": "Aluminium Bronze Nozzle",
+      "displayName": "Aluminium Bronze Nozzle",
+      "icon": "assets/item/misc/aluminium_bronze_nozzle.png",
       "maxStack": 64,
       "type": "material",
       "tags": "nozzle",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Nugget",
-      "displayName": "Aluminum Bronze Nugget",
-      "icon": "assets/item/misc/aluminum_bronze_nugget.png",
+      "name": "Aluminium Bronze Nugget",
+      "displayName": "Aluminium Bronze Nugget",
+      "icon": "assets/item/misc/aluminium_bronze_nugget.png",
       "maxStack": 64,
       "type": "material",
       "tags": "nugget",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Nut",
-      "displayName": "Aluminum Bronze Nut",
-      "icon": "assets/item/misc/aluminum_bronze_nut.png",
+      "name": "Aluminium Bronze Nut",
+      "displayName": "Aluminium Bronze Nut",
+      "icon": "assets/item/misc/aluminium_bronze_nut.png",
       "maxStack": 64,
       "type": "material",
       "tags": "nut",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Pinion",
-      "displayName": "Aluminum Bronze Pinion",
-      "icon": "assets/item/misc/aluminum_bronze_pinion.png",
+      "name": "Aluminium Bronze Pinion",
+      "displayName": "Aluminium Bronze Pinion",
+      "icon": "assets/item/misc/aluminium_bronze_pinion.png",
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Plate",
-      "displayName": "Aluminum Bronze Plate",
-      "icon": "assets/item/misc/aluminum_bronze_plate.png",
+      "name": "Aluminium Bronze Pipe",
+      "displayName": "Aluminium Bronze Pipe",
+      "icon": "assets/item/misc/aluminium_bronze_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
+      "name": "Aluminium Bronze Plate",
+      "displayName": "Aluminium Bronze Plate",
+      "icon": "assets/item/misc/aluminium_bronze_plate.png",
       "maxStack": 64,
       "type": "material",
       "tags": "plate",
       "tier": "EV"
     },
     {
-      "name": "Dense Aluminum Bronze Plate",
-      "displayName": "Dense Aluminum Bronze Plate",
-      "icon": "assets/item/misc/aluminum_bronze_plate_dense.png",
+      "name": "Dense Aluminium Bronze Plate",
+      "displayName": "Dense Aluminium Bronze Plate",
+      "icon": "assets/item/misc/aluminium_bronze_plate_dense.png",
       "maxStack": 64,
       "type": "material",
       "tags": "plate_dense",
       "tier": "EV"
     },
     {
-      "name": "Double Aluminum Bronze Plate",
-      "displayName": "Double Aluminum Bronze Plate",
-      "icon": "assets/item/misc/aluminum_bronze_plate_double.png",
+      "name": "Double Aluminium Bronze Plate",
+      "displayName": "Double Aluminium Bronze Plate",
+      "icon": "assets/item/misc/aluminium_bronze_plate_double.png",
       "maxStack": 64,
       "type": "material",
       "tags": "plate_double",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Ring",
-      "displayName": "Aluminum Bronze Ring",
-      "icon": "assets/item/misc/aluminum_bronze_ring.png",
+      "name": "Aluminium Bronze Ring",
+      "displayName": "Aluminium Bronze Ring",
+      "icon": "assets/item/misc/aluminium_bronze_ring.png",
       "maxStack": 64,
       "type": "material",
       "tags": "ring",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Rivet",
-      "displayName": "Aluminum Bronze Rivet",
-      "icon": "assets/item/misc/aluminum_bronze_rivet.png",
+      "name": "Aluminium Bronze Rivet",
+      "displayName": "Aluminium Bronze Rivet",
+      "icon": "assets/item/misc/aluminium_bronze_rivet.png",
       "maxStack": 64,
       "type": "material",
       "tags": "rivet",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Rod",
-      "displayName": "Aluminum Bronze Rod",
-      "icon": "assets/item/misc/aluminum_bronze_rod.png",
+      "name": "Aluminium Bronze Rod",
+      "displayName": "Aluminium Bronze Rod",
+      "icon": "assets/item/misc/aluminium_bronze_rod.png",
       "maxStack": 64,
       "type": "material",
       "tags": "rod",
       "tier": "EV"
     },
     {
-      "name": "Long Aluminum Bronze Rod",
-      "displayName": "Long Aluminum Bronze Rod",
-      "icon": "assets/item/misc/aluminum_bronze_rod_long.png",
+      "name": "Long Aluminium Bronze Rod",
+      "displayName": "Long Aluminium Bronze Rod",
+      "icon": "assets/item/misc/aluminium_bronze_rod_long.png",
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Rotor",
-      "displayName": "Aluminum Bronze Rotor",
-      "icon": "assets/item/misc/aluminum_bronze_rotor.png",
+      "name": "Aluminium Bronze Rotor",
+      "displayName": "Aluminium Bronze Rotor",
+      "icon": "assets/item/misc/aluminium_bronze_rotor.png",
       "maxStack": 64,
       "type": "material",
       "tags": "rotor",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Round",
-      "displayName": "Aluminum Bronze Round",
-      "icon": "assets/item/misc/aluminum_bronze_round.png",
+      "name": "Aluminium Bronze Round",
+      "displayName": "Aluminium Bronze Round",
+      "icon": "assets/item/misc/aluminium_bronze_round.png",
       "maxStack": 64,
       "type": "material",
       "tags": "round",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Screw",
-      "displayName": "Aluminum Bronze Screw",
-      "icon": "assets/item/misc/aluminum_bronze_screw.png",
+      "name": "Aluminium Bronze Screw",
+      "displayName": "Aluminium Bronze Screw",
+      "icon": "assets/item/misc/aluminium_bronze_screw.png",
       "maxStack": 64,
       "type": "material",
       "tags": "screw",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Set Screw",
-      "displayName": "Aluminum Bronze Set Screw",
-      "icon": "assets/item/misc/aluminum_bronze_set_screw.png",
+      "name": "Aluminium Bronze Set Screw",
+      "displayName": "Aluminium Bronze Set Screw",
+      "icon": "assets/item/misc/aluminium_bronze_set_screw.png",
       "maxStack": 64,
       "type": "material",
       "tags": "set_screw",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Small Parts",
-      "displayName": "Aluminum Bronze Small Parts",
-      "icon": "assets/item/misc/aluminum_bronze_small_parts.png",
+      "name": "Aluminium Bronze Small Parts",
+      "displayName": "Aluminium Bronze Small Parts",
+      "icon": "assets/item/misc/aluminium_bronze_small_parts.png",
       "maxStack": 64,
       "type": "material",
       "tags": "small_parts",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Spindle",
-      "displayName": "Aluminum Bronze Spindle",
-      "icon": "assets/item/misc/aluminum_bronze_spindle.png",
+      "name": "Aluminium Bronze Spindle",
+      "displayName": "Aluminium Bronze Spindle",
+      "icon": "assets/item/misc/aluminium_bronze_spindle.png",
       "maxStack": 64,
       "type": "material",
       "tags": "spindle",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Spring",
-      "displayName": "Aluminum Bronze Spring",
-      "icon": "assets/item/misc/aluminum_bronze_spring.png",
+      "name": "Aluminium Bronze Spring",
+      "displayName": "Aluminium Bronze Spring",
+      "icon": "assets/item/misc/aluminium_bronze_spring.png",
       "maxStack": 64,
       "type": "material",
       "tags": "spring",
       "tier": "EV"
     },
     {
-      "name": "Small Aluminum Bronze Spring",
-      "displayName": "Small Aluminum Bronze Spring",
-      "icon": "assets/item/misc/aluminum_bronze_spring_small.png",
+      "name": "Small Aluminium Bronze Spring",
+      "displayName": "Small Aluminium Bronze Spring",
+      "icon": "assets/item/misc/aluminium_bronze_spring_small.png",
       "maxStack": 64,
       "type": "material",
       "tags": "spring_small",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Sprocket",
-      "displayName": "Aluminum Bronze Sprocket",
-      "icon": "assets/item/misc/aluminum_bronze_sprocket.png",
+      "name": "Aluminium Bronze Sprocket",
+      "displayName": "Aluminium Bronze Sprocket",
+      "icon": "assets/item/misc/aluminium_bronze_sprocket.png",
       "maxStack": 64,
       "type": "material",
       "tags": "sprocket",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Stud",
-      "displayName": "Aluminum Bronze Stud",
-      "icon": "assets/item/misc/aluminum_bronze_stud.png",
+      "name": "Aluminium Bronze Stud",
+      "displayName": "Aluminium Bronze Stud",
+      "icon": "assets/item/misc/aluminium_bronze_stud.png",
       "maxStack": 64,
       "type": "material",
       "tags": "stud",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Thrust Bearing",
-      "displayName": "Aluminum Bronze Thrust Bearing",
-      "icon": "assets/item/misc/aluminum_bronze_thrust_bearing.png",
+      "name": "Aluminium Bronze Thrust Bearing",
+      "displayName": "Aluminium Bronze Thrust Bearing",
+      "icon": "assets/item/misc/aluminium_bronze_thrust_bearing.png",
       "maxStack": 64,
       "type": "material",
       "tags": "thrust_bearing",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Turbine Blade",
-      "displayName": "Aluminum Bronze Turbine Blade",
-      "icon": "assets/item/misc/aluminum_bronze_turbine_blade.png",
+      "name": "Aluminium Bronze Turbine Blade",
+      "displayName": "Aluminium Bronze Turbine Blade",
+      "icon": "assets/item/misc/aluminium_bronze_turbine_blade.png",
       "maxStack": 64,
       "type": "material",
       "tags": "turbine_blade",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Washer",
-      "displayName": "Aluminum Bronze Washer",
-      "icon": "assets/item/misc/aluminum_bronze_washer.png",
+      "name": "Aluminium Bronze Washer",
+      "displayName": "Aluminium Bronze Washer",
+      "icon": "assets/item/misc/aluminium_bronze_washer.png",
       "maxStack": 64,
       "type": "material",
       "tags": "washer",
       "tier": "EV"
     },
     {
-      "name": "Fine Aluminum Bronze Wire",
-      "displayName": "Fine Aluminum Bronze Wire",
-      "icon": "assets/item/misc/aluminum_bronze_wire_fine.png",
+      "name": "Fine Aluminium Bronze Wire",
+      "displayName": "Fine Aluminium Bronze Wire",
+      "icon": "assets/item/misc/aluminium_bronze_wire_fine.png",
       "maxStack": 64,
       "type": "material",
       "tags": "wire_fine",
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Worm Gear",
-      "displayName": "Aluminum Bronze Worm Gear",
-      "icon": "assets/item/misc/aluminum_bronze_worm_gear.png",
+      "name": "Aluminium Bronze Worm Gear",
+      "displayName": "Aluminium Bronze Worm Gear",
+      "icon": "assets/item/misc/aluminium_bronze_worm_gear.png",
       "maxStack": 64,
       "type": "material",
       "tags": "worm_gear",
@@ -1339,6 +1357,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UV"
+    },
+    {
+      "name": "Americium Pipe",
+      "displayName": "Americium Pipe",
+      "icon": "assets/item/misc/americium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UV"
     },
     {
@@ -1846,6 +1873,15 @@
       "tier": "EV"
     },
     {
+      "name": "Annealed Copper Pipe",
+      "displayName": "Annealed Copper Pipe",
+      "icon": "assets/item/misc/annealed_copper_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
       "name": "Annealed Copper Plate",
       "displayName": "Annealed Copper Plate",
       "icon": "assets/item/misc/annealed_copper_plate.png",
@@ -2347,6 +2383,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ULV"
+    },
+    {
+      "name": "Antimony Pipe",
+      "displayName": "Antimony Pipe",
+      "icon": "assets/item/misc/antimony_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ULV"
     },
     {
@@ -2854,6 +2899,15 @@
       "tier": "MAX"
     },
     {
+      "name": "Astatine Pipe",
+      "displayName": "Astatine Pipe",
+      "icon": "assets/item/misc/astatine_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MAX"
+    },
+    {
       "name": "Astatine Plate",
       "displayName": "Astatine Plate",
       "icon": "assets/item/misc/astatine_plate.png",
@@ -3355,6 +3409,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MAX"
+    },
+    {
+      "name": "Awakened Draconium Pipe",
+      "displayName": "Awakened Draconium Pipe",
+      "icon": "assets/item/misc/awakened_draconium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MAX"
     },
     {
@@ -3862,6 +3925,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Barium Pipe",
+      "displayName": "Barium Pipe",
+      "icon": "assets/item/misc/barium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Barium Plate",
       "displayName": "Barium Plate",
       "icon": "assets/item/misc/barium_plate.png",
@@ -4363,6 +4435,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "EV"
+    },
+    {
+      "name": "Beryllium Pipe",
+      "displayName": "Beryllium Pipe",
+      "icon": "assets/item/misc/beryllium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "EV"
     },
     {
@@ -4870,6 +4951,15 @@
       "tier": "EV"
     },
     {
+      "name": "Beryllium Copper Pipe",
+      "displayName": "Beryllium Copper Pipe",
+      "icon": "assets/item/misc/beryllium_copper_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
       "name": "Beryllium Copper Plate",
       "displayName": "Beryllium Copper Plate",
       "icon": "assets/item/misc/beryllium_copper_plate.png",
@@ -5371,6 +5461,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "LV"
+    },
+    {
+      "name": "Bismuth Pipe",
+      "displayName": "Bismuth Pipe",
+      "icon": "assets/item/misc/bismuth_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "LV"
     },
     {
@@ -5878,6 +5977,15 @@
       "tier": "UEV"
     },
     {
+      "name": "Blaze Alloy Pipe",
+      "displayName": "Blaze Alloy Pipe",
+      "icon": "assets/item/misc/blaze_alloy_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UEV"
+    },
+    {
       "name": "Blaze Alloy Plate",
       "displayName": "Blaze Alloy Plate",
       "icon": "assets/item/misc/blaze_alloy_plate.png",
@@ -6379,6 +6487,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UIV"
+    },
+    {
+      "name": "Bohrium Pipe",
+      "displayName": "Bohrium Pipe",
+      "icon": "assets/item/misc/bohrium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UIV"
     },
     {
@@ -6886,6 +7003,15 @@
       "tier": "HV"
     },
     {
+      "name": "Boron Pipe",
+      "displayName": "Boron Pipe",
+      "icon": "assets/item/misc/boron_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Boron Plate",
       "displayName": "Boron Plate",
       "icon": "assets/item/misc/boron_plate.png",
@@ -7387,6 +7513,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Brass Pipe",
+      "displayName": "Brass Pipe",
+      "icon": "assets/item/misc/brass_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -7894,6 +8029,15 @@
       "tier": "MV"
     },
     {
+      "name": "Bronze Pipe",
+      "displayName": "Bronze Pipe",
+      "icon": "assets/item/misc/bronze_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Bronze Plate",
       "displayName": "Bronze Plate",
       "icon": "assets/item/misc/bronze_plate.png",
@@ -8398,6 +8542,15 @@
       "tier": "MV"
     },
     {
+      "name": "Calcium Pipe",
+      "displayName": "Calcium Pipe",
+      "icon": "assets/item/misc/calcium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Calcium Plate",
       "displayName": "Calcium Plate",
       "icon": "assets/item/misc/calcium_plate.png",
@@ -8899,6 +9052,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Carbon Pipe",
+      "displayName": "Carbon Pipe",
+      "icon": "assets/item/misc/carbon_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -9451,6 +9613,15 @@
       "tier": "LV"
     },
     {
+      "name": "Cast Iron Pipe",
+      "displayName": "Cast Iron Pipe",
+      "icon": "assets/item/misc/cast_iron_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Cast Iron Plate",
       "displayName": "Cast Iron Plate",
       "icon": "assets/item/misc/cast_iron_plate.png",
@@ -9952,6 +10123,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Cerium Pipe",
+      "displayName": "Cerium Pipe",
+      "icon": "assets/item/misc/cerium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ZPM"
     },
     {
@@ -10459,6 +10639,15 @@
       "tier": "IV"
     },
     {
+      "name": "Cesium Pipe",
+      "displayName": "Cesium Pipe",
+      "icon": "assets/item/misc/cesium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "IV"
+    },
+    {
       "name": "Cesium Plate",
       "displayName": "Cesium Plate",
       "icon": "assets/item/misc/cesium_plate.png",
@@ -10960,6 +11149,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Chromium Pipe",
+      "displayName": "Chromium Pipe",
+      "icon": "assets/item/misc/chromium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -11467,6 +11665,15 @@
       "tier": "HV"
     },
     {
+      "name": "Cobalt Pipe",
+      "displayName": "Cobalt Pipe",
+      "icon": "assets/item/misc/cobalt_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Cobalt Plate",
       "displayName": "Cobalt Plate",
       "icon": "assets/item/misc/cobalt_plate.png",
@@ -11971,6 +12178,15 @@
       "tier": "HV"
     },
     {
+      "name": "Constantan Pipe",
+      "displayName": "Constantan Pipe",
+      "icon": "assets/item/misc/constantan_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Constantan Plate",
       "displayName": "Constantan Plate",
       "icon": "assets/item/misc/constantan_plate.png",
@@ -12472,6 +12688,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UXV"
+    },
+    {
+      "name": "Copernicium Pipe",
+      "displayName": "Copernicium Pipe",
+      "icon": "assets/item/misc/copernicium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UXV"
     },
     {
@@ -12988,6 +13213,15 @@
       "tier": "LV"
     },
     {
+      "name": "Copper Pipe",
+      "displayName": "Copper Pipe",
+      "icon": "assets/item/misc/copper_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Copper Plate",
       "displayName": "Copper Plate",
       "icon": "assets/item/misc/copper_plate.png",
@@ -13489,6 +13723,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Cupronickel Pipe",
+      "displayName": "Cupronickel Pipe",
+      "icon": "assets/item/misc/cupronickel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -13996,6 +14239,15 @@
       "tier": "MV"
     },
     {
+      "name": "Dark Steel Pipe",
+      "displayName": "Dark Steel Pipe",
+      "icon": "assets/item/misc/dark_steel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Dark Steel Plate",
       "displayName": "Dark Steel Plate",
       "icon": "assets/item/misc/dark_steel_plate.png",
@@ -14497,6 +14749,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UXV"
+    },
+    {
+      "name": "Darmstadtium Pipe",
+      "displayName": "Darmstadtium Pipe",
+      "icon": "assets/item/misc/darmstadtium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UXV"
     },
     {
@@ -15004,6 +15265,15 @@
       "tier": "UMV"
     },
     {
+      "name": "Draconium Pipe",
+      "displayName": "Draconium Pipe",
+      "icon": "assets/item/misc/draconium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UMV"
+    },
+    {
       "name": "Draconium Plate",
       "displayName": "Draconium Plate",
       "icon": "assets/item/misc/draconium_plate.png",
@@ -15505,6 +15775,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UEV"
+    },
+    {
+      "name": "Dubnium Pipe",
+      "displayName": "Dubnium Pipe",
+      "icon": "assets/item/misc/dubnium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UEV"
     },
     {
@@ -16012,6 +16291,15 @@
       "tier": "EV"
     },
     {
+      "name": "Duralumin Pipe",
+      "displayName": "Duralumin Pipe",
+      "icon": "assets/item/misc/duralumin_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
       "name": "Duralumin Plate",
       "displayName": "Duralumin Plate",
       "icon": "assets/item/misc/duralumin_plate.png",
@@ -16513,6 +16801,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "IV"
+    },
+    {
+      "name": "Electrum Pipe",
+      "displayName": "Electrum Pipe",
+      "icon": "assets/item/misc/electrum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "IV"
     },
     {
@@ -17020,6 +17317,15 @@
       "tier": "IV"
     },
     {
+      "name": "Electrum Flux Pipe",
+      "displayName": "Electrum Flux Pipe",
+      "icon": "assets/item/misc/electrum_flux_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "IV"
+    },
+    {
       "name": "Electrum Flux Plate",
       "displayName": "Electrum Flux Plate",
       "icon": "assets/item/misc/electrum_flux_plate.png",
@@ -17521,6 +17827,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UEV"
+    },
+    {
+      "name": "Enderium Pipe",
+      "displayName": "Enderium Pipe",
+      "icon": "assets/item/misc/enderium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UEV"
     },
     {
@@ -18028,6 +18343,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Gadolinium Pipe",
+      "displayName": "Gadolinium Pipe",
+      "icon": "assets/item/misc/gadolinium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UHV"
+    },
+    {
       "name": "Gadolinium Plate",
       "displayName": "Gadolinium Plate",
       "icon": "assets/item/misc/gadolinium_plate.png",
@@ -18529,6 +18853,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ULV"
+    },
+    {
+      "name": "Galinstan Pipe",
+      "displayName": "Galinstan Pipe",
+      "icon": "assets/item/misc/galinstan_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ULV"
     },
     {
@@ -19036,6 +19369,15 @@
       "tier": "HV"
     },
     {
+      "name": "Gallium Pipe",
+      "displayName": "Gallium Pipe",
+      "icon": "assets/item/misc/gallium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Gallium Plate",
       "displayName": "Gallium Plate",
       "icon": "assets/item/misc/gallium_plate.png",
@@ -19537,6 +19879,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "IV"
+    },
+    {
+      "name": "Gold Pipe",
+      "displayName": "Gold Pipe",
+      "icon": "assets/item/misc/gold_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "IV"
     },
     {
@@ -20044,6 +20395,15 @@
       "tier": "LuV"
     },
     {
+      "name": "Hafnium Pipe",
+      "displayName": "Hafnium Pipe",
+      "icon": "assets/item/misc/hafnium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LuV"
+    },
+    {
       "name": "Hafnium Plate",
       "displayName": "Hafnium Plate",
       "icon": "assets/item/misc/hafnium_plate.png",
@@ -20545,6 +20905,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UIV"
+    },
+    {
+      "name": "Hassium Pipe",
+      "displayName": "Hassium Pipe",
+      "icon": "assets/item/misc/hassium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UIV"
     },
     {
@@ -21052,6 +21421,15 @@
       "tier": "HV"
     },
     {
+      "name": "Indium Pipe",
+      "displayName": "Indium Pipe",
+      "icon": "assets/item/misc/indium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Indium Plate",
       "displayName": "Indium Plate",
       "icon": "assets/item/misc/indium_plate.png",
@@ -21553,6 +21931,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Invar Pipe",
+      "displayName": "Invar Pipe",
+      "icon": "assets/item/misc/invar_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -22060,6 +22447,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Iridium Pipe",
+      "displayName": "Iridium Pipe",
+      "icon": "assets/item/misc/iridium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Iridium Plate",
       "displayName": "Iridium Plate",
       "icon": "assets/item/misc/iridium_plate.png",
@@ -22561,6 +22957,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Kanthal Pipe",
+      "displayName": "Kanthal Pipe",
+      "icon": "assets/item/misc/kanthal_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -23068,6 +23473,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Lanthanum Pipe",
+      "displayName": "Lanthanum Pipe",
+      "icon": "assets/item/misc/lanthanum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Lanthanum Plate",
       "displayName": "Lanthanum Plate",
       "icon": "assets/item/misc/lanthanum_plate.png",
@@ -23569,6 +23983,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "OpV"
+    },
+    {
+      "name": "Lawrencium Pipe",
+      "displayName": "Lawrencium Pipe",
+      "icon": "assets/item/misc/lawrencium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "OpV"
     },
     {
@@ -24085,6 +24508,15 @@
       "tier": "LV"
     },
     {
+      "name": "Lead Pipe",
+      "displayName": "Lead Pipe",
+      "icon": "assets/item/misc/lead_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Lead Plate",
       "displayName": "Lead Plate",
       "icon": "assets/item/misc/lead_plate.png",
@@ -24586,6 +25018,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "EV"
+    },
+    {
+      "name": "Lithium Pipe",
+      "displayName": "Lithium Pipe",
+      "icon": "assets/item/misc/lithium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "EV"
     },
     {
@@ -25093,6 +25534,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Livermorium Pipe",
+      "displayName": "Livermorium Pipe",
+      "icon": "assets/item/misc/livermorium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "OpV"
+    },
+    {
       "name": "Livermorium Plate",
       "displayName": "Livermorium Plate",
       "icon": "assets/item/misc/livermorium_plate.png",
@@ -25594,6 +26044,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UHV"
+    },
+    {
+      "name": "Lumium Pipe",
+      "displayName": "Lumium Pipe",
+      "icon": "assets/item/misc/lumium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UHV"
     },
     {
@@ -26101,6 +26560,15 @@
       "tier": "EV"
     },
     {
+      "name": "Magnalium Pipe",
+      "displayName": "Magnalium Pipe",
+      "icon": "assets/item/misc/magnalium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
       "name": "Magnalium Plate",
       "displayName": "Magnalium Plate",
       "icon": "assets/item/misc/magnalium_plate.png",
@@ -26602,6 +27070,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Magnesium Pipe",
+      "displayName": "Magnesium Pipe",
+      "icon": "assets/item/misc/magnesium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -27109,6 +27586,15 @@
       "tier": "MV"
     },
     {
+      "name": "Manganese Bronze Pipe",
+      "displayName": "Manganese Bronze Pipe",
+      "icon": "assets/item/misc/manganese_bronze_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Manganese Bronze Plate",
       "displayName": "Manganese Bronze Plate",
       "icon": "assets/item/misc/manganese_bronze_plate.png",
@@ -27610,6 +28096,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UMV"
+    },
+    {
+      "name": "Meitnerium Pipe",
+      "displayName": "Meitnerium Pipe",
+      "icon": "assets/item/misc/meitnerium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UMV"
     },
     {
@@ -28117,6 +28612,15 @@
       "tier": "UXV"
     },
     {
+      "name": "Mithril Pipe",
+      "displayName": "Mithril Pipe",
+      "icon": "assets/item/misc/mithril_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UXV"
+    },
+    {
       "name": "Mithril Plate",
       "displayName": "Mithril Plate",
       "icon": "assets/item/misc/mithril_plate.png",
@@ -28618,6 +29122,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "LuV"
+    },
+    {
+      "name": "Molybdenum Pipe",
+      "displayName": "Molybdenum Pipe",
+      "icon": "assets/item/misc/molybdenum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "LuV"
     },
     {
@@ -29125,6 +29638,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Moscovium Pipe",
+      "displayName": "Moscovium Pipe",
+      "icon": "assets/item/misc/moscovium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "OpV"
+    },
+    {
       "name": "Moscovium Plate",
       "displayName": "Moscovium Plate",
       "icon": "assets/item/misc/moscovium_plate.png",
@@ -29626,6 +30148,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UIV"
+    },
+    {
+      "name": "Naquadah Pipe",
+      "displayName": "Naquadah Pipe",
+      "icon": "assets/item/misc/naquadah_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UIV"
     },
     {
@@ -30133,6 +30664,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Neodymium Pipe",
+      "displayName": "Neodymium Pipe",
+      "icon": "assets/item/misc/neodymium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Neodymium Plate",
       "displayName": "Neodymium Plate",
       "icon": "assets/item/misc/neodymium_plate.png",
@@ -30634,6 +31174,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UV"
+    },
+    {
+      "name": "Neptunium Pipe",
+      "displayName": "Neptunium Pipe",
+      "icon": "assets/item/misc/neptunium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UV"
     },
     {
@@ -31150,6 +31699,15 @@
       "tier": "HV"
     },
     {
+      "name": "Nichrome Pipe",
+      "displayName": "Nichrome Pipe",
+      "icon": "assets/item/misc/nichrome_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Nichrome Plate",
       "displayName": "Nichrome Plate",
       "icon": "assets/item/misc/nichrome_plate.png",
@@ -31651,6 +32209,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Nickel Pipe",
+      "displayName": "Nickel Pipe",
+      "icon": "assets/item/misc/nickel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -32158,6 +32725,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Nihonium Pipe",
+      "displayName": "Nihonium Pipe",
+      "icon": "assets/item/misc/nihonium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "OpV"
+    },
+    {
       "name": "Nihonium Plate",
       "displayName": "Nihonium Plate",
       "icon": "assets/item/misc/nihonium_plate.png",
@@ -32659,6 +33235,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "LuV"
+    },
+    {
+      "name": "Niobium Pipe",
+      "displayName": "Niobium Pipe",
+      "icon": "assets/item/misc/niobium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "LuV"
     },
     {
@@ -33166,6 +33751,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Nobelium Pipe",
+      "displayName": "Nobelium Pipe",
+      "icon": "assets/item/misc/nobelium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "OpV"
+    },
+    {
       "name": "Nobelium Plate",
       "displayName": "Nobelium Plate",
       "icon": "assets/item/misc/nobelium_plate.png",
@@ -33667,6 +34261,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Pipe",
+      "displayName": "Neutronium Pipe",
+      "icon": "assets/item/misc/neutronium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "OpV"
     },
     {
@@ -34174,6 +34777,15 @@
       "tier": "IV"
     },
     {
+      "name": "Nordic Gold Pipe",
+      "displayName": "Nordic Gold Pipe",
+      "icon": "assets/item/misc/nordic_gold_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "IV"
+    },
+    {
       "name": "Nordic Gold Plate",
       "displayName": "Nordic Gold Plate",
       "icon": "assets/item/misc/nordic_gold_plate.png",
@@ -34675,6 +35287,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Osmium Pipe",
+      "displayName": "Osmium Pipe",
+      "icon": "assets/item/misc/osmium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ZPM"
     },
     {
@@ -35182,6 +35803,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Palladium Pipe",
+      "displayName": "Palladium Pipe",
+      "icon": "assets/item/misc/palladium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Palladium Plate",
       "displayName": "Palladium Plate",
       "icon": "assets/item/misc/palladium_plate.png",
@@ -35683,6 +36313,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "LV"
+    },
+    {
+      "name": "Pewter Pipe",
+      "displayName": "Pewter Pipe",
+      "icon": "assets/item/misc/pewter_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "LV"
     },
     {
@@ -36190,6 +36829,15 @@
       "tier": "LV"
     },
     {
+      "name": "Phosphorus Pipe",
+      "displayName": "Phosphorus Pipe",
+      "icon": "assets/item/misc/phosphorus_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Phosphorus Plate",
       "displayName": "Phosphorus Plate",
       "icon": "assets/item/misc/phosphorus_plate.png",
@@ -36691,6 +37339,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "LV"
+    },
+    {
+      "name": "Pig Iron Pipe",
+      "displayName": "Pig Iron Pipe",
+      "icon": "assets/item/misc/pig_iron_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "LV"
     },
     {
@@ -37207,6 +37864,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Platinum Pipe",
+      "displayName": "Platinum Pipe",
+      "icon": "assets/item/misc/platinum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Platinum Plate",
       "displayName": "Platinum Plate",
       "icon": "assets/item/misc/platinum_plate.png",
@@ -37708,6 +38374,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UV"
+    },
+    {
+      "name": "Plutonium Pipe",
+      "displayName": "Plutonium Pipe",
+      "icon": "assets/item/misc/plutonium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UV"
     },
     {
@@ -38215,6 +38890,15 @@
       "tier": "MV"
     },
     {
+      "name": "Potassium Pipe",
+      "displayName": "Potassium Pipe",
+      "icon": "assets/item/misc/potassium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Potassium Plate",
       "displayName": "Potassium Plate",
       "icon": "assets/item/misc/potassium_plate.png",
@@ -38716,6 +39400,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Red Hot Iron Pipe",
+      "displayName": "Red Hot Iron Pipe",
+      "icon": "assets/item/misc/red_hot_iron_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -39223,6 +39916,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Rhodium Pipe",
+      "displayName": "Rhodium Pipe",
+      "icon": "assets/item/misc/rhodium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Rhodium Plate",
       "displayName": "Rhodium Plate",
       "icon": "assets/item/misc/rhodium_plate.png",
@@ -39724,6 +40426,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UXV"
+    },
+    {
+      "name": "Roentgenium Pipe",
+      "displayName": "Roentgenium Pipe",
+      "icon": "assets/item/misc/roentgenium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UXV"
     },
     {
@@ -40231,6 +40942,15 @@
       "tier": "IV"
     },
     {
+      "name": "Rose Gold Pipe",
+      "displayName": "Rose Gold Pipe",
+      "icon": "assets/item/misc/rose_gold_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "IV"
+    },
+    {
       "name": "Rose Gold Plate",
       "displayName": "Rose Gold Plate",
       "icon": "assets/item/misc/rose_gold_plate.png",
@@ -40732,6 +41452,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "IV"
+    },
+    {
+      "name": "Rubidium Pipe",
+      "displayName": "Rubidium Pipe",
+      "icon": "assets/item/misc/rubidium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "IV"
     },
     {
@@ -41239,6 +41968,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Ruthenium Pipe",
+      "displayName": "Ruthenium Pipe",
+      "icon": "assets/item/misc/ruthenium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Ruthenium Plate",
       "displayName": "Ruthenium Plate",
       "icon": "assets/item/misc/ruthenium_plate.png",
@@ -41740,6 +42478,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UEV"
+    },
+    {
+      "name": "Rutherfordium Pipe",
+      "displayName": "Rutherfordium Pipe",
+      "icon": "assets/item/misc/rutherfordium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UEV"
     },
     {
@@ -42247,6 +42994,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Samarium Pipe",
+      "displayName": "Samarium Pipe",
+      "icon": "assets/item/misc/samarium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Samarium Plate",
       "displayName": "Samarium Plate",
       "icon": "assets/item/misc/samarium_plate.png",
@@ -42748,6 +43504,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UHV"
+    },
+    {
+      "name": "Signalum Pipe",
+      "displayName": "Signalum Pipe",
+      "icon": "assets/item/misc/signalum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UHV"
     },
     {
@@ -43255,6 +44020,15 @@
       "tier": "EV"
     },
     {
+      "name": "Silicon Pipe",
+      "displayName": "Silicon Pipe",
+      "icon": "assets/item/misc/silicon_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
       "name": "Silicon Plate",
       "displayName": "Silicon Plate",
       "icon": "assets/item/misc/silicon_plate.png",
@@ -43756,6 +44530,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "EV"
+    },
+    {
+      "name": "Silicon Bronze Pipe",
+      "displayName": "Silicon Bronze Pipe",
+      "icon": "assets/item/misc/silicon_bronze_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "EV"
     },
     {
@@ -44263,6 +45046,15 @@
       "tier": "IV"
     },
     {
+      "name": "Silver Pipe",
+      "displayName": "Silver Pipe",
+      "icon": "assets/item/misc/silver_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "IV"
+    },
+    {
       "name": "Silver Plate",
       "displayName": "Silver Plate",
       "icon": "assets/item/misc/silver_plate.png",
@@ -44767,6 +45559,15 @@
       "tier": "MV"
     },
     {
+      "name": "Sodium Pipe",
+      "displayName": "Sodium Pipe",
+      "icon": "assets/item/misc/sodium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Sodium Plate",
       "displayName": "Sodium Plate",
       "icon": "assets/item/misc/sodium_plate.png",
@@ -45268,6 +46069,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ULV"
+    },
+    {
+      "name": "Solder Pipe",
+      "displayName": "Solder Pipe",
+      "icon": "assets/item/misc/solder_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ULV"
     },
     {
@@ -45883,6 +46693,15 @@
       "tier": "HV"
     },
     {
+      "name": "Stainless Steel Pipe",
+      "displayName": "Stainless Steel Pipe",
+      "icon": "assets/item/misc/stainless_steel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Stainless Steel Plate",
       "displayName": "Stainless Steel Plate",
       "icon": "assets/item/misc/stainless_steel_plate.png",
@@ -46486,6 +47305,15 @@
       "tier": "LV"
     },
     {
+      "name": "Steel Pipe",
+      "displayName": "Steel Pipe",
+      "icon": "assets/item/misc/steel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Steel Plate",
       "displayName": "Steel Plate",
       "icon": "assets/item/misc/steel_plate.png",
@@ -46987,6 +47815,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "IV"
+    },
+    {
+      "name": "Strontium Pipe",
+      "displayName": "Strontium Pipe",
+      "icon": "assets/item/misc/strontium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "IV"
     },
     {
@@ -47494,6 +48331,15 @@
       "tier": "LV"
     },
     {
+      "name": "Sulfur Pipe",
+      "displayName": "Sulfur Pipe",
+      "icon": "assets/item/misc/sulfur_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Sulfur Plate",
       "displayName": "Sulfur Plate",
       "icon": "assets/item/misc/sulfur_plate.png",
@@ -47995,6 +48841,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Superheated Steel Pipe",
+      "displayName": "Superheated Steel Pipe",
+      "icon": "assets/item/misc/superheated_steel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -48502,6 +49357,15 @@
       "tier": "LuV"
     },
     {
+      "name": "Tantalum Pipe",
+      "displayName": "Tantalum Pipe",
+      "icon": "assets/item/misc/tantalum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LuV"
+    },
+    {
       "name": "Tantalum Plate",
       "displayName": "Tantalum Plate",
       "icon": "assets/item/misc/tantalum_plate.png",
@@ -49003,6 +49867,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Tellurium Pipe",
+      "displayName": "Tellurium Pipe",
+      "icon": "assets/item/misc/tellurium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -49510,6 +50383,15 @@
       "tier": "OpV"
     },
     {
+      "name": "Tennessine Pipe",
+      "displayName": "Tennessine Pipe",
+      "icon": "assets/item/misc/tennessine_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "OpV"
+    },
+    {
       "name": "Tennessine Plate",
       "displayName": "Tennessine Plate",
       "icon": "assets/item/misc/tennessine_plate.png",
@@ -50011,6 +50893,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Thallium Pipe",
+      "displayName": "Thallium Pipe",
+      "icon": "assets/item/misc/thallium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -50518,6 +51409,15 @@
       "tier": "UV"
     },
     {
+      "name": "Thorium Pipe",
+      "displayName": "Thorium Pipe",
+      "icon": "assets/item/misc/thorium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UV"
+    },
+    {
       "name": "Thorium Plate",
       "displayName": "Thorium Plate",
       "icon": "assets/item/misc/thorium_plate.png",
@@ -51019,6 +51919,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Tin Pipe",
+      "displayName": "Tin Pipe",
+      "icon": "assets/item/misc/tin_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -51625,6 +52534,15 @@
       "tier": "EV"
     },
     {
+      "name": "Titanium Pipe",
+      "displayName": "Titanium Pipe",
+      "icon": "assets/item/misc/titanium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
       "name": "Titanium Plate",
       "displayName": "Titanium Plate",
       "icon": "assets/item/misc/titanium_plate.png",
@@ -52129,6 +53047,15 @@
       "tier": "IV"
     },
     {
+      "name": "Titanium Nitride Pipe",
+      "displayName": "Titanium Nitride Pipe",
+      "icon": "assets/item/misc/titanium_nitride_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "IV"
+    },
+    {
       "name": "Titanium Nitride Plate",
       "displayName": "Titanium Nitride Plate",
       "icon": "assets/item/misc/titanium_nitride_plate.png",
@@ -52630,6 +53557,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Tungsten Pipe",
+      "displayName": "Tungsten Pipe",
+      "icon": "assets/item/misc/tungsten_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ZPM"
     },
     {
@@ -53182,6 +54118,15 @@
       "tier": "LuV"
     },
     {
+      "name": "Tungsten Carbide Pipe",
+      "displayName": "Tungsten Carbide Pipe",
+      "icon": "assets/item/misc/tungsten_carbide_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LuV"
+    },
+    {
       "name": "Tungsten Carbide Plate",
       "displayName": "Tungsten Carbide Plate",
       "icon": "assets/item/misc/tungsten_carbide_plate.png",
@@ -53683,6 +54628,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UV"
+    },
+    {
+      "name": "Uranium Pipe",
+      "displayName": "Uranium Pipe",
+      "icon": "assets/item/misc/uranium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UV"
     },
     {
@@ -54190,6 +55144,15 @@
       "tier": "LuV"
     },
     {
+      "name": "Vanadium Pipe",
+      "displayName": "Vanadium Pipe",
+      "icon": "assets/item/misc/vanadium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LuV"
+    },
+    {
       "name": "Vanadium Plate",
       "displayName": "Vanadium Plate",
       "icon": "assets/item/misc/vanadium_plate.png",
@@ -54691,6 +55654,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MAX"
+    },
+    {
+      "name": "Vibranium Pipe",
+      "displayName": "Vibranium Pipe",
+      "icon": "assets/item/misc/vibranium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MAX"
     },
     {
@@ -55198,6 +56170,15 @@
       "tier": "IV"
     },
     {
+      "name": "White Gold Pipe",
+      "displayName": "White Gold Pipe",
+      "icon": "assets/item/misc/white_gold_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "IV"
+    },
+    {
       "name": "White Gold Plate",
       "displayName": "White Gold Plate",
       "icon": "assets/item/misc/white_gold_plate.png",
@@ -55699,6 +56680,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ULV"
+    },
+    {
+      "name": "Woods Metal Pipe",
+      "displayName": "Woods Metal Pipe",
+      "icon": "assets/item/misc/woods_metal_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ULV"
     },
     {
@@ -56206,6 +57196,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Ytterbium Pipe",
+      "displayName": "Ytterbium Pipe",
+      "icon": "assets/item/misc/ytterbium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UHV"
+    },
+    {
       "name": "Ytterbium Plate",
       "displayName": "Ytterbium Plate",
       "icon": "assets/item/misc/ytterbium_plate.png",
@@ -56707,6 +57706,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Zinc Pipe",
+      "displayName": "Zinc Pipe",
+      "icon": "assets/item/misc/zinc_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -57214,6 +58222,15 @@
       "tier": "LuV"
     },
     {
+      "name": "Zirconium Pipe",
+      "displayName": "Zirconium Pipe",
+      "icon": "assets/item/misc/zirconium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LuV"
+    },
+    {
       "name": "Zirconium Plate",
       "displayName": "Zirconium Plate",
       "icon": "assets/item/misc/zirconium_plate.png",
@@ -57715,6 +58732,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "LV"
+    },
+    {
+      "name": "Iron Pipe",
+      "displayName": "Iron Pipe",
+      "icon": "assets/item/misc/iron_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "LV"
     },
     {
@@ -58222,6 +59248,15 @@
       "tier": "LV"
     },
     {
+      "name": "Coal Pipe",
+      "displayName": "Coal Pipe",
+      "icon": "assets/item/misc/coal_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Coal Plate",
       "displayName": "Coal Plate",
       "icon": "assets/item/misc/coal_plate.png",
@@ -58723,6 +59758,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "LV"
+    },
+    {
+      "name": "Wrought Iron Pipe",
+      "displayName": "Wrought Iron Pipe",
+      "icon": "assets/item/misc/wrought_iron_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "LV"
     },
     {
@@ -59230,6 +60274,15 @@
       "tier": "LV"
     },
     {
+      "name": "Damascus Steel Pipe",
+      "displayName": "Damascus Steel Pipe",
+      "icon": "assets/item/misc/damascus_steel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Damascus Steel Plate",
       "displayName": "Damascus Steel Plate",
       "icon": "assets/item/misc/damascus_steel_plate.png",
@@ -59731,6 +60784,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UXV"
+    },
+    {
+      "name": "Orichalcum Pipe",
+      "displayName": "Orichalcum Pipe",
+      "icon": "assets/item/misc/orichalcum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UXV"
     },
     {
@@ -60238,6 +61300,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Praseodymium Pipe",
+      "displayName": "Praseodymium Pipe",
+      "icon": "assets/item/misc/praseodymium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Praseodymium Plate",
       "displayName": "Praseodymium Plate",
       "icon": "assets/item/misc/praseodymium_plate.png",
@@ -60739,6 +61810,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Promethium Pipe",
+      "displayName": "Promethium Pipe",
+      "icon": "assets/item/misc/promethium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ZPM"
     },
     {
@@ -61246,6 +62326,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Europium Pipe",
+      "displayName": "Europium Pipe",
+      "icon": "assets/item/misc/europium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Europium Plate",
       "displayName": "Europium Plate",
       "icon": "assets/item/misc/europium_plate.png",
@@ -61747,6 +62836,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UHV"
+    },
+    {
+      "name": "Terbium Pipe",
+      "displayName": "Terbium Pipe",
+      "icon": "assets/item/misc/terbium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UHV"
     },
     {
@@ -62254,6 +63352,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Dysprosium Pipe",
+      "displayName": "Dysprosium Pipe",
+      "icon": "assets/item/misc/dysprosium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UHV"
+    },
+    {
       "name": "Dysprosium Plate",
       "displayName": "Dysprosium Plate",
       "icon": "assets/item/misc/dysprosium_plate.png",
@@ -62755,6 +63862,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UHV"
+    },
+    {
+      "name": "Holmium Pipe",
+      "displayName": "Holmium Pipe",
+      "icon": "assets/item/misc/holmium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UHV"
     },
     {
@@ -63262,6 +64378,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Erbium Pipe",
+      "displayName": "Erbium Pipe",
+      "icon": "assets/item/misc/erbium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UHV"
+    },
+    {
       "name": "Erbium Plate",
       "displayName": "Erbium Plate",
       "icon": "assets/item/misc/erbium_plate.png",
@@ -63763,6 +64888,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "UHV"
+    },
+    {
+      "name": "Thulium Pipe",
+      "displayName": "Thulium Pipe",
+      "icon": "assets/item/misc/thulium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UHV"
     },
     {
@@ -64270,6 +65404,15 @@
       "tier": "UV"
     },
     {
+      "name": "Protactinium Pipe",
+      "displayName": "Protactinium Pipe",
+      "icon": "assets/item/misc/protactinium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UV"
+    },
+    {
       "name": "Protactinium Plate",
       "displayName": "Protactinium Plate",
       "icon": "assets/item/misc/protactinium_plate.png",
@@ -64771,6 +65914,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "EV"
+    },
+    {
+      "name": "Diamond Pipe",
+      "displayName": "Diamond Pipe",
+      "icon": "assets/item/misc/diamond_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "EV"
     },
     {
@@ -65278,6 +66430,15 @@
       "tier": "MV"
     },
     {
+      "name": "Lapis Pipe",
+      "displayName": "Lapis Pipe",
+      "icon": "assets/item/misc/lapis_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Lapis Plate",
       "displayName": "Lapis Plate",
       "icon": "assets/item/misc/lapis_plate.png",
@@ -65779,6 +66940,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Emerald Pipe",
+      "displayName": "Emerald Pipe",
+      "icon": "assets/item/misc/emerald_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -66286,6 +67456,15 @@
       "tier": "EV"
     },
     {
+      "name": "Obsidian Pipe",
+      "displayName": "Obsidian Pipe",
+      "icon": "assets/item/misc/obsidian_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
       "name": "Obsidian Plate",
       "displayName": "Obsidian Plate",
       "icon": "assets/item/misc/obsidian_plate.png",
@@ -66787,6 +67966,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Amethyst Pipe",
+      "displayName": "Amethyst Pipe",
+      "icon": "assets/item/misc/amethyst_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -67294,6 +68482,15 @@
       "tier": "MV"
     },
     {
+      "name": "Quartz Pipe",
+      "displayName": "Quartz Pipe",
+      "icon": "assets/item/misc/quartz_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Quartz Plate",
       "displayName": "Quartz Plate",
       "icon": "assets/item/misc/quartz_plate.png",
@@ -67795,6 +68992,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Redstone Pipe",
+      "displayName": "Redstone Pipe",
+      "icon": "assets/item/misc/redstone_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -68302,6 +69508,15 @@
       "tier": "MV"
     },
     {
+      "name": "Manganese Pipe",
+      "displayName": "Manganese Pipe",
+      "icon": "assets/item/misc/manganese_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Manganese Plate",
       "displayName": "Manganese Plate",
       "icon": "assets/item/misc/manganese_plate.png",
@@ -68803,6 +70018,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Cadmium Pipe",
+      "displayName": "Cadmium Pipe",
+      "icon": "assets/item/misc/cadmium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -69310,6 +70534,15 @@
       "tier": "HV"
     },
     {
+      "name": "Germanium Pipe",
+      "displayName": "Germanium Pipe",
+      "icon": "assets/item/misc/germanium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Germanium Plate",
       "displayName": "Germanium Plate",
       "icon": "assets/item/misc/germanium_plate.png",
@@ -69811,6 +71044,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Selenium Pipe",
+      "displayName": "Selenium Pipe",
+      "icon": "assets/item/misc/selenium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -70318,6 +71560,15 @@
       "tier": "LuV"
     },
     {
+      "name": "Rhenium Pipe",
+      "displayName": "Rhenium Pipe",
+      "icon": "assets/item/misc/rhenium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LuV"
+    },
+    {
       "name": "Rhenium Plate",
       "displayName": "Rhenium Plate",
       "icon": "assets/item/misc/rhenium_plate.png",
@@ -70819,6 +72070,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "MV"
+    },
+    {
+      "name": "Mercury Pipe",
+      "displayName": "Mercury Pipe",
+      "icon": "assets/item/misc/mercury_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -71326,6 +72586,15 @@
       "tier": "LV"
     },
     {
+      "name": "Calcite Pipe",
+      "displayName": "Calcite Pipe",
+      "icon": "assets/item/misc/calcite_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Calcite Plate",
       "displayName": "Calcite Plate",
       "icon": "assets/item/misc/calcite_plate.png",
@@ -71830,6 +73099,15 @@
       "tier": "LV"
     },
     {
+      "name": "Pyrite Pipe",
+      "displayName": "Pyrite Pipe",
+      "icon": "assets/item/misc/pyrite_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Pyrite Plate",
       "displayName": "Pyrite Plate",
       "icon": "assets/item/misc/pyrite_plate.png",
@@ -72331,6 +73609,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ULV"
+    },
+    {
+      "name": "Kaolin Pipe",
+      "displayName": "Kaolin Pipe",
+      "icon": "assets/item/misc/kaolin_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ULV"
     },
     {
@@ -72847,6 +74134,15 @@
       "tier": "LV"
     },
     {
+      "name": "Graphite Pipe",
+      "displayName": "Graphite Pipe",
+      "icon": "assets/item/misc/graphite_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Graphite Plate",
       "displayName": "Graphite Plate",
       "icon": "assets/item/misc/graphite_plate.png",
@@ -73348,6 +74644,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "LV"
+    },
+    {
+      "name": "Rock Salt Pipe",
+      "displayName": "Rock Salt Pipe",
+      "icon": "assets/item/misc/rock_salt_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "LV"
     },
     {
@@ -73855,6 +75160,15 @@
       "tier": "IV"
     },
     {
+      "name": "Arsenic Pipe",
+      "displayName": "Arsenic Pipe",
+      "icon": "assets/item/misc/arsenic_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "IV"
+    },
+    {
       "name": "Arsenic Plate",
       "displayName": "Arsenic Plate",
       "icon": "assets/item/misc/arsenic_plate.png",
@@ -74356,6 +75670,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Pipe",
+      "displayName": "Silicon Carbide Pipe",
+      "icon": "assets/item/misc/silicon_carbide_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -74863,6 +76186,15 @@
       "tier": "HV"
     },
     {
+      "name": "Chromel Pipe",
+      "displayName": "Chromel Pipe",
+      "icon": "assets/item/misc/chromel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Chromel Plate",
       "displayName": "Chromel Plate",
       "icon": "assets/item/misc/chromel_plate.png",
@@ -75364,6 +76696,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Pipe",
+      "displayName": "Alumel Pipe",
+      "icon": "assets/item/misc/alumel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -75871,6 +77212,15 @@
       "tier": "HV"
     },
     {
+      "name": "Bearing Steel Pipe",
+      "displayName": "Bearing Steel Pipe",
+      "icon": "assets/item/misc/bearing_steel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "HV"
+    },
+    {
       "name": "Bearing Steel Plate",
       "displayName": "Bearing Steel Plate",
       "icon": "assets/item/misc/bearing_steel_plate.png",
@@ -76372,6 +77722,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pinion",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Pipe",
+      "displayName": "NbTi Pipe",
+      "icon": "assets/item/misc/nbti_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "ZPM"
     },
     {

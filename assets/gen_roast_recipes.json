@@ -1,18 +1,18 @@
 {
   "recipes": [
     {
-      "id": "gen:roaster:aluminum:calcine",
+      "id": "gen:roaster:aluminium:calcine",
       "machine": "roaster",
       "shaped": false,
       "inputs": [
         {
-          "item": "Aluminum Crystal",
+          "item": "Aluminium Crystal",
           "count": 1
         }
       ],
       "outputs": [
         {
-          "item": "Pure Aluminum Dust",
+          "item": "Pure Aluminium Dust",
           "count": 1
         },
         {

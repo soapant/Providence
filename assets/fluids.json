@@ -1469,16 +1469,16 @@
       "tier": "MV"
     },
     {
-      "name": "molten_aluminum",
-      "displayName": "Molten Aluminum",
-      "texture": "assets/fluid/molten_aluminum.png",
+      "name": "molten_aluminium",
+      "displayName": "Molten Aluminium",
+      "texture": "assets/fluid/molten_aluminium.png",
       "tooltip": "",
       "tier": "EV"
     },
     {
-      "name": "molten_aluminum_bronze",
-      "displayName": "Molten Aluminum Bronze",
-      "texture": "assets/fluid/molten_aluminum_bronze.png",
+      "name": "molten_aluminium_bronze",
+      "displayName": "Molten Aluminium Bronze",
+      "texture": "assets/fluid/molten_aluminium_bronze.png",
       "tooltip": "",
       "tier": "EV"
     },

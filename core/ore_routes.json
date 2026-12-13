@@ -854,51 +854,6 @@
     ],
     "purifier": false
   },
-  "aluminum_bayer": {
-    "steps": [
-      {
-        "id": "calcine",
-        "machine": "roaster",
-        "inputs": [
-          {
-            "item": "{crystal}",
-            "count": 1
-          }
-        ],
-        "outputs": [
-          {
-            "item": "{pure}",
-            "count": 1
-          },
-          {
-            "fluid": "steam",
-            "amount": "{gas_half}"
-          }
-        ]
-      }
-    ],
-    "solution": {
-      "id": "crystal",
-      "machine": "crystallizer",
-      "inputs": [
-        {
-          "fluid": "{solution}",
-          "amount": "{amount}"
-        }
-      ],
-      "outputs": [
-        {
-          "item": "{crystal}",
-          "count": "{ymult}"
-        },
-        {
-          "fluid": "red_mud",
-          "amount": "{amount_half}"
-        }
-      ]
-    },
-    "purifier": false
-  },
   "lithium_brine": {
     "steps": [
       {
@@ -1275,5 +1230,50 @@
     "solution": {
       "mode": "crystallize_or_precipitate"
     }
+  },
+  "aluminium_bayer": {
+    "steps": [
+      {
+        "id": "calcine",
+        "machine": "roaster",
+        "inputs": [
+          {
+            "item": "{crystal}",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "item": "{pure}",
+            "count": 1
+          },
+          {
+            "fluid": "steam",
+            "amount": "{gas_half}"
+          }
+        ]
+      }
+    ],
+    "solution": {
+      "id": "crystal",
+      "machine": "crystallizer",
+      "inputs": [
+        {
+          "fluid": "{solution}",
+          "amount": "{amount}"
+        }
+      ],
+      "outputs": [
+        {
+          "item": "{crystal}",
+          "count": "{ymult}"
+        },
+        {
+          "fluid": "red_mud",
+          "amount": "{amount_half}"
+        }
+      ]
+    },
+    "purifier": false
   }
 }
