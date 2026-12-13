@@ -1023,6 +1023,34 @@ static void DrawDebugOverlay(GameState *game) {
   }
 }
 
+void Game_DropGuiStack(GameState *game, ItemStack *stack, bool whole) {
+  if (stack == NULL || stack->count == 0 || stack->id == ITEM_NONE)
+    return;
+  Vector3 facing = Vector3Normalize(Vector3Subtract(
+      game->player.camera.target, game->player.camera.position));
+  Vector3 pos = Vector3Add(
+      game->player.camera.position,
+      (Vector3){facing.x * 1.5f + 0.3f, -0.3f, facing.z * 1.5f + 0.3f});
+  uint64_t n = whole ? stack->count : 1;
+  if (n > stack->count)
+    n = stack->count;
+  if (n == 0)
+    return;
+  DroppedItem *d = GameAllocDrop(game);
+  d->pos = pos;
+  d->vel = (Vector3){facing.x * 2.0f, 3.0f, facing.z * 2.0f};
+  d->id = stack->id;
+  d->count = n;
+  d->rot = 0.0f;
+  d->pickupDelay = 0.5f;
+  d->active = true;
+  stack->count -= n;
+  if (stack->count == 0) {
+    stack->id = ITEM_NONE;
+    stack->fluid = (FluidStack){FLUID_NONE, 0};
+  }
+}
+
 void Game_Draw2D(GameState *game) {
   DrawDebugOverlay(game);
   int currentFPS = GetFPS();

@@ -4,6 +4,7 @@
 #include "recipes.h"
 #include "machines.h"
 #include "fluids.h"
+#include "game.h"
 #include <string.h>
 #include <ctype.h>
 #include <stdlib.h>
@@ -939,6 +940,40 @@ void UiInventory_Update(GameState *game) {
       }
       break;
     }
+  }
+
+  if (sl != NULL && !game->guiSearchActive &&
+      (sl->flags & (GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_FLUID_LIST |
+                    GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_GHOST |
+                    GUI_SLOT_FLAG_INFO)) == 0 &&
+      (IsKeyDown(KEY_Q) || IsKeyPressedRepeat(KEY_Q))) {
+    bool ctrl = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+    if (sl->worldBound && sl->world != NULL) {
+      ItemCapability ic = {sl->world, sl->wx, sl->wy, sl->wz, 0};
+      ItemStack cur = {0};
+      if (World_BlockStateGetSlot(sl->world, sl->wx, sl->wy, sl->wz,
+                                   sl->wslot, &cur) &&
+          cur.count > 0 && cur.id != ITEM_NONE) {
+        ItemStack drop = cur;
+        if (ctrl)
+          drop.count = cur.count;
+        else
+          drop.count = 1;
+        Game_DropGuiStack(game, &drop, ctrl);
+        drop.count = cur.count - drop.count;
+        if (drop.count == 0)
+          drop.id = ITEM_NONE;
+        ItemCap_Set(&ic, sl->wslot, drop);
+      }
+    } else if (sl->stack != NULL && sl->stack->count > 0 &&
+               sl->stack->id != ITEM_NONE) {
+      Game_DropGuiStack(game, sl->stack, ctrl);
+    }
+    if ((IsKeyPressed(KEY_Q) || ctrl) && (leftPressed || rightPressed)) {
+      // drop consumed the keypress; suppress click-through this frame
+    }
+    if (ctrl && IsKeyPressed(KEY_Q))
+      sl = NULL;
   }
 
   bool fluidFill = sl != NULL && (sl->flags & GUI_SLOT_FLAG_FLUID_LIST) &&

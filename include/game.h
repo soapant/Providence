@@ -67,6 +67,7 @@ void Game_Init(GameState *game);
 bool Game_DumpData(const char *path);
 int Game_CheckData(FILE *out);
 void Game_CheckFilterArg(const char *arg);
+void Game_DropGuiStack(struct GameState *game, ItemStack *stack, bool whole);
 void Game_Update(GameState *game);
 void Game_Draw2D(GameState *game);
 void Game_Draw3D(GameState *game);
