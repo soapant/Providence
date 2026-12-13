@@ -82,6 +82,15 @@
       "tier": "EV"
     },
     {
+      "name": "Aluminum Pipe",
+      "displayName": "Aluminum Pipe",
+      "icon": "assets/item/voltage_materials/aluminum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "EV"
+    },
+    {
       "name": "Aluminum Piston Body",
       "displayName": "Aluminum Piston Body",
       "icon": "assets/item/voltage_materials/aluminum_piston_body.png",
@@ -223,6 +232,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pin",
+      "tier": "MV"
+    },
+    {
+      "name": "Chromium Pipe",
+      "displayName": "Chromium Pipe",
+      "icon": "assets/item/voltage_materials/chromium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MV"
     },
     {
@@ -370,6 +388,15 @@
       "tier": "LV"
     },
     {
+      "name": "Copper Pipe",
+      "displayName": "Copper Pipe",
+      "icon": "assets/item/voltage_materials/copper_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "LV"
+    },
+    {
       "name": "Copper Piston Body",
       "displayName": "Copper Piston Body",
       "icon": "assets/item/voltage_materials/copper_piston_body.png",
@@ -511,6 +538,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pin",
+      "tier": "UMV"
+    },
+    {
+      "name": "Draconium Pipe",
+      "displayName": "Draconium Pipe",
+      "icon": "assets/item/voltage_materials/draconium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UMV"
     },
     {
@@ -658,6 +694,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Iridium Pipe",
+      "displayName": "Iridium Pipe",
+      "icon": "assets/item/voltage_materials/iridium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Iridium Piston Body",
       "displayName": "Iridium Piston Body",
       "icon": "assets/item/voltage_materials/iridium_piston_body.png",
@@ -799,6 +844,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pin",
+      "tier": "UXV"
+    },
+    {
+      "name": "Mithril Pipe",
+      "displayName": "Mithril Pipe",
+      "icon": "assets/item/voltage_materials/mithril_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UXV"
     },
     {
@@ -946,6 +1000,15 @@
       "tier": "UIV"
     },
     {
+      "name": "Naquadah Pipe",
+      "displayName": "Naquadah Pipe",
+      "icon": "assets/item/voltage_materials/naquadah_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UIV"
+    },
+    {
       "name": "Naquadah Piston Body",
       "displayName": "Naquadah Piston Body",
       "icon": "assets/item/voltage_materials/naquadah_piston_body.png",
@@ -1087,6 +1150,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pin",
+      "tier": "OpV"
+    },
+    {
+      "name": "Neutronium Pipe",
+      "displayName": "Neutronium Pipe",
+      "icon": "assets/item/voltage_materials/neutronium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "OpV"
     },
     {
@@ -1234,6 +1306,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Osmium Pipe",
+      "displayName": "Osmium Pipe",
+      "icon": "assets/item/voltage_materials/osmium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Osmium Piston Body",
       "displayName": "Osmium Piston Body",
       "icon": "assets/item/voltage_materials/osmium_piston_body.png",
@@ -1375,6 +1456,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pin",
+      "tier": "UEV"
+    },
+    {
+      "name": "Rutherfordium Pipe",
+      "displayName": "Rutherfordium Pipe",
+      "icon": "assets/item/voltage_materials/rutherfordium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "UEV"
     },
     {
@@ -1522,6 +1612,15 @@
       "tier": "UHV"
     },
     {
+      "name": "Signalum Pipe",
+      "displayName": "Signalum Pipe",
+      "icon": "assets/item/voltage_materials/signalum_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "UHV"
+    },
+    {
       "name": "Signalum Piston Body",
       "displayName": "Signalum Piston Body",
       "icon": "assets/item/voltage_materials/signalum_piston_body.png",
@@ -1663,6 +1762,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pin",
+      "tier": "HV"
+    },
+    {
+      "name": "Stainless Steel Pipe",
+      "displayName": "Stainless Steel Pipe",
+      "icon": "assets/item/voltage_materials/stainless_steel_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "HV"
     },
     {
@@ -1810,6 +1918,15 @@
       "tier": "MV"
     },
     {
+      "name": "Tin Pipe",
+      "displayName": "Tin Pipe",
+      "icon": "assets/item/voltage_materials/tin_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "MV"
+    },
+    {
       "name": "Tin Piston Body",
       "displayName": "Tin Piston Body",
       "icon": "assets/item/voltage_materials/tin_piston_body.png",
@@ -1951,6 +2068,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pin",
+      "tier": "EV"
+    },
+    {
+      "name": "Titanium Pipe",
+      "displayName": "Titanium Pipe",
+      "icon": "assets/item/voltage_materials/titanium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "EV"
     },
     {
@@ -2098,6 +2224,15 @@
       "tier": "ZPM"
     },
     {
+      "name": "Tungsten Pipe",
+      "displayName": "Tungsten Pipe",
+      "icon": "assets/item/voltage_materials/tungsten_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
+      "tier": "ZPM"
+    },
+    {
       "name": "Tungsten Piston Body",
       "displayName": "Tungsten Piston Body",
       "icon": "assets/item/voltage_materials/tungsten_piston_body.png",
@@ -2239,6 +2374,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "pin",
+      "tier": "MAX"
+    },
+    {
+      "name": "Vibranium Pipe",
+      "displayName": "Vibranium Pipe",
+      "icon": "assets/item/voltage_materials/vibranium_pipe.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pipe",
       "tier": "MAX"
     },
     {

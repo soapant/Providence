@@ -565,6 +565,181 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Resin"
+    },
+    {
+      "name": "Molding Compound",
+      "icon": "assets/item/molding_compound.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Molding Compound"
+    },
+    {
+      "name": "Molded Housing",
+      "icon": "assets/item/molded_housing.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Molded Housing"
+    },
+    {
+      "name": "Fibreglass",
+      "icon": "assets/item/fibreglass.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Fibreglass"
+    },
+    {
+      "name": "Rubber",
+      "icon": "assets/item/rubber.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Rubber"
+    },
+    {
+      "name": "Steel Shaft",
+      "icon": "assets/item/steel_shaft.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Steel Shaft"
+    },
+    {
+      "name": "Cast Iron Housing",
+      "icon": "assets/item/cast_iron_housing.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Cast Iron Housing"
+    },
+    {
+      "name": "Ball Bearing",
+      "icon": "assets/item/ball_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Ball Bearing"
+    },
+    {
+      "name": "Neodymium Magnet",
+      "icon": "assets/item/neodymium_magnet.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Neodymium Magnet"
+    },
+    {
+      "name": "Steel Retainer",
+      "icon": "assets/item/steel_retainer.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Steel Retainer"
+    },
+    {
+      "name": "Contact Tip",
+      "icon": "assets/item/contact_tip.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Contact Tip"
+    },
+    {
+      "name": "Contact Pin",
+      "icon": "assets/item/contact_pin.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Contact Pin"
+    },
+    {
+      "name": "Ceramic Tube",
+      "icon": "assets/item/ceramic_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Ceramic Tube"
+    },
+    {
+      "name": "Silicon Die",
+      "icon": "assets/item/silicon_die.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Silicon Die"
+    },
+    {
+      "name": "Lead Frame",
+      "icon": "assets/item/lead_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Lead Frame"
+    },
+    {
+      "name": "Copper Clad Laminate",
+      "icon": "assets/item/copper_clad_laminate.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Copper Clad Laminate"
+    },
+    {
+      "name": "Cryostat",
+      "icon": "assets/item/cryostat.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Cryostat"
+    },
+    {
+      "name": "LED Die",
+      "icon": "assets/item/led_die.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "LED Die"
+    },
+    {
+      "name": "Piezo Disc",
+      "icon": "assets/item/piezo_disc.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Piezo Disc"
+    },
+    {
+      "name": "GaAs Wafer",
+      "icon": "assets/item/gaas_wafer.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "GaAs Wafer"
+    },
+    {
+      "name": "Epi Wafer",
+      "icon": "assets/item/epi_wafer.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Epi Wafer"
+    },
+    {
+      "name": "Gallium Arsenide Boule",
+      "icon": "assets/item/gallium_arsenide_boule.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Gallium Arsenide Boule"
+    },
+    {
+      "name": "PZT Powder",
+      "icon": "assets/item/pzt_powder.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "PZT Powder"
+    },
+    {
+      "name": "Magnesium Oxide",
+      "icon": "assets/item/magnesium_oxide.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Magnesium Oxide"
+    },
+    {
+      "name": "Agitator",
+      "icon": "assets/item/agitator.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Agitator"
+    },
+    {
+      "name": "Catalyst",
+      "icon": "assets/item/catalyst.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Catalyst"
     }
   ]
 }
