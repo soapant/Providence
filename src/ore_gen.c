@@ -343,5 +343,106 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
 
 }
 
+bool OreGen_NearestVein(uint64_t seed, int x, int z, int *outEntryIdx,
+                        int *outOriginX, int *outOriginZ, int *outRadius,
+                        int *outCount) {
+  if (!oreLoaded)
+    return false;
+  int setX = OreFloorDiv64(x);
+  int setZ = OreFloorDiv64(z);
+  int setOriginX = setX * ORE_SET_SIZE;
+  int setOriginZ = setZ * ORE_SET_SIZE;
+  PlatformMutexLock(&oreVeinCacheMutex);
+  if (!oreVeinCacheValid || oreVeinCacheSeed != seed ||
+      oreVeinCacheSetX != setX || oreVeinCacheSetZ != setZ)
+    OreRollSetVeins(seed, setX, setZ, setOriginX, setOriginZ);
+  int bestIdx = -1;
+  long bestDist = 0;
+  int bestCount = 0;
+  for (int i = 0; i < oreVeinCacheCount; i++) {
+    const OreVein *v = &oreVeinCache[i];
+    long dx = (long)v->originX - x;
+    long dz = (long)v->originZ - z;
+    long d = dx * dx + dz * dz;
+    if (bestIdx < 0 || d < bestDist) {
+      bestDist = d;
+      bestIdx = v->entryIdx;
+      if (outOriginX)
+        *outOriginX = v->originX;
+      if (outOriginZ)
+        *outOriginZ = v->originZ;
+      if (outRadius)
+        *outRadius = v->radius;
+      bestCount = 1;
+    } else if (v->entryIdx == bestIdx && d <= bestDist + 256) {
+      bestCount++;
+    }
+  }
+  int count = oreVeinCacheCount;
+  PlatformMutexUnlock(&oreVeinCacheMutex);
+  if (bestIdx < 0 || count == 0)
+    return false;
+  if (outEntryIdx)
+    *outEntryIdx = bestIdx;
+  if (outCount)
+    *outCount = bestCount;
+  return true;
+}
+
+bool OreGen_VeinAt(uint64_t seed, int x, int y, int z, char *outName,
+                   size_t nameCap, int *outOriginX, int *outOriginY,
+                   int *outOriginZ, int *outRadius, int *outCount) {
+  if (!oreLoaded)
+    return false;
+  int setX = OreFloorDiv64(x);
+  int setZ = OreFloorDiv64(z);
+  int setOriginX = setX * ORE_SET_SIZE;
+  int setOriginZ = setZ * ORE_SET_SIZE;
+  PlatformMutexLock(&oreVeinCacheMutex);
+  if (!oreVeinCacheValid || oreVeinCacheSeed != seed ||
+      oreVeinCacheSetX != setX || oreVeinCacheSetZ != setZ)
+    OreRollSetVeins(seed, setX, setZ, setOriginX, setOriginZ);
+  (void)y;
+  int bestIdx = -1;
+  int bestOx = 0, bestOy = 0, bestOz = 0, bestR = 0, bestCount = 0;
+  long bestD = 0;
+  for (int i = 0; i < oreVeinCacheCount; i++) {
+    const OreVein *v = &oreVeinCache[i];
+    long dx = (long)x - v->originX;
+    long dz = (long)z - v->originZ;
+    long d = dx * dx + dz * dz;
+    long reach = (long)v->radius + 4;
+    if (d > reach * reach)
+      continue;
+    if (bestIdx < 0 || d < bestD) {
+      bestD = d;
+      bestIdx = v->entryIdx;
+      bestOx = v->originX;
+      bestOy = v->originY;
+      bestOz = v->originZ;
+      bestR = v->radius;
+      bestCount = 1;
+    } else if (v->entryIdx == bestIdx) {
+      bestCount++;
+    }
+  }
+  PlatformMutexUnlock(&oreVeinCacheMutex);
+  if (bestIdx < 0)
+    return false;
+  if (outName && nameCap > 0)
+    snprintf(outName, nameCap, "%s", oreEntries[bestIdx].name);
+  if (outOriginX)
+    *outOriginX = bestOx;
+  if (outOriginY)
+    *outOriginY = bestOy;
+  if (outOriginZ)
+    *outOriginZ = bestOz;
+  if (outRadius)
+    *outRadius = bestR;
+  if (outCount)
+    *outCount = bestCount;
+  return true;
+}
+
 static void OreGenModule(void) { OreGen_LoadData(); }
 REGISTER_MODULE(MODULE_PRIO_ORE_GEN, OreGenModule);

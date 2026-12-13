@@ -59,6 +59,7 @@ typedef struct GameState {
   ItemStack *dragOrigin;
   RecipeViewState recipeView;
   bool skipMouseDelta;
+  bool debugOverlay;
 } GameState;
 
 void Game_InitData(void);

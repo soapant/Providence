@@ -10,6 +10,8 @@
 #include "capability.h"
 #include "multiblock.h"
 #include "tech.h"
+#include "world_internal.h"
+#include "ore_gen.h"
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "atlas_bake.h"
@@ -286,6 +288,8 @@ static void Game_PauseMenuInput(GameState *game) {
 }
 
 void Game_Update(GameState *game) {
+  if (IsKeyPressed(KEY_F3))
+    game->debugOverlay = !game->debugOverlay;
   if (game->paused) {
     if (IsKeyPressed(KEY_ESCAPE))
       Game_Resume(game);
@@ -903,7 +907,124 @@ static void Game_DrawPauseMenu(GameState *game) {
   DrawPauseButton(saveExit, "Save & Exit");
 }
 
+static void DrawDebugOverlay(GameState *game) {
+  if (!game->debugOverlay)
+    return;
+  int px = (int)game->player.camera.position.x;
+  int py = (int)game->player.camera.position.y;
+  int pz = (int)game->player.camera.position.z;
+  int ccx = ChunkCoord(px);
+  int ccz = ChunkCoord(pz);
+  int lx = px - ccx * CHUNK_SIZE;
+  int lz = pz - ccz * CHUNK_SIZE;
+  int setX = px >= 0 ? px / 64 : -((-px + 63) / 64);
+  int setZ = pz >= 0 ? pz / 64 : -((-pz + 63) / 64);
+
+  char lines[24][160];
+  int n = 0;
+  snprintf(lines[n++], sizeof(lines[0]), "Providence Debug (F3)");
+  snprintf(lines[n++], sizeof(lines[0]), "XYZ: %d / %d / %d", px, py, pz);
+  snprintf(lines[n++], sizeof(lines[0]), "Block XYZ: %d / %d / %d",
+           (int)floorf(game->player.camera.position.x),
+           (int)floorf(game->player.camera.position.y),
+           (int)floorf(game->player.camera.position.z));
+  snprintf(lines[n++], sizeof(lines[0]), "Chunk: %d %d (local %d, %d)", ccx,
+           ccz, lx, lz);
+  snprintf(lines[n++], sizeof(lines[0]), "Ore Set: %d %d", setX, setZ);
+  {
+    char veinName[64] = "";
+    int ox = 0, oy = 0, oz = 0, radius = 0, veinCount = 0;
+    if (OreGen_VeinAt(game->world.seed, px, py, pz, veinName,
+                        sizeof(veinName), &ox, &oy, &oz, &radius,
+                        &veinCount)) {
+      snprintf(lines[n++], sizeof(lines[0]), "Vein: %s",
+               veinName[0] ? veinName : "?");
+    } else {
+      snprintf(lines[n++], sizeof(lines[0]), "Vein: none");
+    }
+  }
+  snprintf(lines[n++], sizeof(lines[0]), "Chunks Loaded: %d",
+           game->world.drawCap);
+  if (game->hasTarget) {
+    int bx = (int)game->targetBlock.x;
+    int by = (int)game->targetBlock.y;
+    int bz = (int)game->targetBlock.z;
+    BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+    BlockType *bt = Block_GetType(bid);
+    snprintf(lines[n++], sizeof(lines[0]), "Target: %d / %d / %d", bx, by, bz);
+    snprintf(lines[n++], sizeof(lines[0]), "Target Block ID: %u",
+             (unsigned)bid);
+    snprintf(lines[n++], sizeof(lines[0]), "Target Block: %s",
+             bt != NULL && bt->name != NULL ? bt->name : "Unknown");
+    if (bt != NULL) {
+      snprintf(lines[n++], sizeof(lines[0]), "Target Hardness: %.1f",
+               bt->hardness);
+      snprintf(lines[n++], sizeof(lines[0]), "Target Tier: %s",
+               VoltageTier_Name((VoltageTier)bt->minTier));
+      snprintf(lines[n++], sizeof(lines[0]), "Target Solid: %s",
+               bt->solid ? "yes" : "no");
+      snprintf(lines[n++], sizeof(lines[0]), "Target Transparent: %s",
+               bt->transparent ? "yes" : "no");
+      if (bt->dropItemName != NULL)
+        snprintf(lines[n++], sizeof(lines[0]), "Target Drop: %s",
+                 bt->dropItemName);
+      else if (bt->drop != BLOCK_AIR) {
+        BlockType *dt = Block_GetType(bt->drop);
+        snprintf(lines[n++], sizeof(lines[0]), "Target Drop: %s",
+                 dt != NULL && dt->name != NULL ? dt->name : "?");
+      }
+      if (bt->machine != NULL)
+        snprintf(lines[n++], sizeof(lines[0]), "Target Machine: %s",
+                 bt->machine);
+    }
+  } else {
+    snprintf(lines[n++], sizeof(lines[0]), "Target: none");
+    snprintf(lines[n++], sizeof(lines[0]), "Target Block ID: -");
+  }
+  snprintf(lines[n++], sizeof(lines[0]), "FPS: %d", GetFPS());
+  snprintf(lines[n++], sizeof(lines[0]), "Frame Time: %.2f ms",
+           GetFrameTime() * 1000.0f);
+  snprintf(lines[n++], sizeof(lines[0]), "Seed: %llu",
+           (unsigned long long)game->world.seed);
+
+  float fontSize = Ui_Scale(24);
+  float lineH = fontSize + 4.0f;
+  float pad = 10.0f;
+  float maxW = 0.0f;
+  for (int i = 0; i < n; i++) {
+    float w = MeasureTextEx(Ui_Font(), lines[i], fontSize, 0).x;
+    if (w > maxW)
+      maxW = w;
+  }
+  Rectangle bg = {6.0f, 6.0f, maxW + pad * 2.0f, lineH * (float)n + pad * 2.0f};
+  DrawRectangleRec(bg, (Color){0, 0, 0, 170});
+  DrawRectangleLinesEx(bg, 1, (Color){120, 120, 140, 220});
+  for (int i = 0; i < n; i++) {
+    Color col = i == 0 ? YELLOW : WHITE;
+    const char *sep = strstr(lines[i], ": ");
+    if (sep != NULL) {
+      int labelLen = (int)(sep - lines[i]) + 2;
+      char label[64];
+      if (labelLen >= (int)sizeof(label))
+        labelLen = (int)sizeof(label) - 1;
+      memcpy(label, lines[i], (size_t)labelLen);
+      label[labelLen] = '\0';
+      DrawTextEx(Ui_Font(), label, (Vector2){bg.x + pad, bg.y + pad + i * lineH},
+                 fontSize, 0, (Color){170, 220, 255, 255});
+      DrawTextEx(Ui_Font(), lines[i] + labelLen,
+                 (Vector2){bg.x + pad + MeasureTextEx(Ui_Font(), label, fontSize, 0).x,
+                           bg.y + pad + i * lineH},
+                 fontSize, 0, col);
+    } else {
+      DrawTextEx(Ui_Font(), lines[i],
+                 (Vector2){bg.x + pad, bg.y + pad + i * lineH}, fontSize, 0,
+                 col);
+    }
+  }
+}
+
 void Game_Draw2D(GameState *game) {
+  DrawDebugOverlay(game);
   int currentFPS = GetFPS();
   DrawTextEx(Ui_Font(), TextFormat("FPS: %i", currentFPS),
              (Vector2){(float)(10), (float)(10)}, Ui_Scale(20), 0, GREEN);
