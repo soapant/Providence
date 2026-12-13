@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 #define CRYSTAL_PULLER_RECIPE_ID "crystal_puller"
-#define CRYSTAL_PULLER_TANK_CAPACITY 4000u
 
 static MachineSlot crystalPullerSlots[] = {
       [0] = {.role = MACHINE_SLOT_INPUT},
@@ -26,7 +25,7 @@ static void CrystalPullerInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 1,
       .fluidTanks = {
-          [0] = {.capacity = CRYSTAL_PULLER_TANK_CAPACITY, .input = true},
+          [0] = {.input = true},
       },
       .defaultTime = 1200,
   };

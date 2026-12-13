@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 #define ASSEMBLER_RECIPE_ID "assembler"
-#define ASSEMBLER_TANK_CAPACITY 4000u
 
 static MachineSlot assemblerSlots[] = {
       [0] = {.role = MACHINE_SLOT_INPUT},
@@ -33,9 +32,9 @@ static void AssemblerInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 3,
       .fluidTanks = {
-          [0] = {.capacity = ASSEMBLER_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = ASSEMBLER_TANK_CAPACITY, .input = true},
-          [2] = {.capacity = ASSEMBLER_TANK_CAPACITY, .input = true},
+          [0] = {.input = true},
+          [1] = {.input = true},
+          [2] = {.input = true},
       },
       .defaultTime = 140,
   };

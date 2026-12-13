@@ -12,7 +12,6 @@
 #define QUENCH_TANK_OUT_B 3
 #define QUENCH_TANK_OUT_C 4
 #define QUENCH_RECIPE_ID "quenching_tower"
-#define QUENCH_TANK_CAPACITY 4000u
 
 static MachineSlot slots[1] = {
       [QUENCH_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
@@ -30,11 +29,11 @@ static void QuenchingTowerInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 5,
       .fluidTanks = {
-          [0] = {.capacity = QUENCH_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = QUENCH_TANK_CAPACITY, .input = true},
-          [2] = {.capacity = QUENCH_TANK_CAPACITY, .output = true},
-          [3] = {.capacity = QUENCH_TANK_CAPACITY, .output = true},
-          [4] = {.capacity = QUENCH_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.input = true},
+          [2] = {.output = true},
+          [3] = {.output = true},
+          [4] = {.output = true},
       },
       .defaultTime = 150,
   };

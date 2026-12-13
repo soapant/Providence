@@ -11,7 +11,6 @@
 #define ACID_TANK_WATER 2
 #define ACID_TANK_OUT 3
 #define ACID_RECIPE_ID "acid_plant"
-#define ACID_TANK_CAPACITY 4000u
 
 static MachineSlot slots[1] = {
       [ACID_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
@@ -29,10 +28,10 @@ static void AcidPlantInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 4,
       .fluidTanks = {
-          [0] = {.capacity = ACID_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = ACID_TANK_CAPACITY, .input = true},
-          [2] = {.capacity = ACID_TANK_CAPACITY, .input = true},
-          [3] = {.capacity = ACID_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.input = true},
+          [2] = {.input = true},
+          [3] = {.output = true},
       },
       .defaultTime = 200,
   };

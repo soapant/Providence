@@ -9,7 +9,6 @@
 #define CRYSTAL_OUT_SLOT 1
 #define CRYSTAL_TANK_IN 0
 #define CRYSTAL_RECIPE_ID "crystallizer"
-#define CRYSTAL_TANK_CAPACITY 4000u
 
 static MachineSlot slots[2] = {
       [CRYSTAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -28,8 +27,8 @@ static void CrystallizerInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 2,
       .fluidTanks = {
-          [0] = {.capacity = CRYSTAL_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = CRYSTAL_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.output = true},
       },
       .defaultTime = 600,
   };

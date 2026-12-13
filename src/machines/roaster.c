@@ -12,7 +12,6 @@
 #define ROAST_GAS_OUT_A 1
 #define ROAST_GAS_OUT_B 2
 #define ROAST_RECIPE_ID "roaster"
-#define ROAST_TANK_CAPACITY 4000u
 
 static MachineSlot slots[3] = {
       [ROAST_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -32,9 +31,9 @@ static void RoasterInit(void) {
       .outputSlots = 2,
       .fluidTankCount = 3,
       .fluidTanks = {
-          [0] = {.capacity = ROAST_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = ROAST_TANK_CAPACITY, .output = true},
-          [2] = {.capacity = ROAST_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.output = true},
+          [2] = {.output = true},
       },
       .defaultTime = 60,
   };

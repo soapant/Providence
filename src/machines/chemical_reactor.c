@@ -16,7 +16,6 @@
 #define CHEM_TANK_OUT_B 4
 #define CHEM_TANK_OUT_C 5
 #define CHEM_RECIPE_ID "chemical_reactor"
-#define CHEM_TANK_CAPACITY 4000u
 
 static MachineSlot slots[4] = {
       [CHEM_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -37,12 +36,12 @@ static void ChemicalReactorInit(void) {
       .outputSlots = 2,
       .fluidTankCount = 6,
       .fluidTanks = {
-          [0] = {.capacity = CHEM_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = CHEM_TANK_CAPACITY, .input = true},
-          [2] = {.capacity = CHEM_TANK_CAPACITY, .input = true},
-          [3] = {.capacity = CHEM_TANK_CAPACITY, .output = true},
-          [4] = {.capacity = CHEM_TANK_CAPACITY, .output = true},
-          [5] = {.capacity = CHEM_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.input = true},
+          [2] = {.input = true},
+          [3] = {.output = true},
+          [4] = {.output = true},
+          [5] = {.output = true},
       },
       .defaultTime = 200,
   };

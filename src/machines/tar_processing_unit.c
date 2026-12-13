@@ -14,7 +14,6 @@
 #define TAR_TANK_OUT_C 4
 #define TAR_TANK_OUT_D 5
 #define TAR_RECIPE_ID "tar_processing_unit"
-#define TAR_TANK_CAPACITY 4000u
 
 static MachineSlot slots[2] = {
       [TAR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -33,12 +32,12 @@ static void TarProcessingUnitInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 6,
       .fluidTanks = {
-          [0] = {.capacity = TAR_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = TAR_TANK_CAPACITY, .input = true},
-          [2] = {.capacity = TAR_TANK_CAPACITY, .output = true},
-          [3] = {.capacity = TAR_TANK_CAPACITY, .output = true},
-          [4] = {.capacity = TAR_TANK_CAPACITY, .output = true},
-          [5] = {.capacity = TAR_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.input = true},
+          [2] = {.output = true},
+          [3] = {.output = true},
+          [4] = {.output = true},
+          [5] = {.output = true},
       },
       .defaultTime = 300,
   };

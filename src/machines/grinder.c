@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 #define GRINDER_RECIPE_ID "grinder"
-#define GRINDER_TANK_CAPACITY 4000u
 
 static MachineSlot grinderSlots[] = {
       [0] = {.role = MACHINE_SLOT_INPUT},
@@ -25,7 +24,7 @@ static void GrinderInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 1,
       .fluidTanks = {
-          [0] = {.capacity = GRINDER_TANK_CAPACITY, .input = true},
+          [0] = {.input = true},
       },
       .defaultTime = 120,
   };

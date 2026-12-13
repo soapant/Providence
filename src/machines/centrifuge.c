@@ -11,7 +11,6 @@
 #define CENT_TANK_IN 0
 #define CENT_TANK_OUT 1
 #define CENT_RECIPE_ID "centrifuge"
-#define CENT_TANK_CAPACITY 4000u
 
 static MachineSlot slots[1 + CENT_OUTPUT_COUNT] = {
       [CENT_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -35,8 +34,8 @@ static void CentrifugeInit(void) {
       .outputSlots = CENT_OUTPUT_COUNT,
       .fluidTankCount = 2,
       .fluidTanks = {
-          [0] = {.capacity = CENT_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = CENT_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.output = true},
       },
       .defaultTime = 200,
   };

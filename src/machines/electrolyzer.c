@@ -13,7 +13,6 @@
 #define ELECTRO_TANK_OUT_B 2
 #define ELECTRO_TANK_OUT_C 3
 #define ELECTRO_RECIPE_ID "electrolyzer"
-#define ELECTRO_TANK_CAPACITY 4000u
 
 static MachineSlot slots[3] = {
       [ELECTRO_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -33,10 +32,10 @@ static void ElectrolyzerInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 4,
       .fluidTanks = {
-          [0] = {.capacity = ELECTRO_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
-          [2] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
-          [3] = {.capacity = ELECTRO_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.output = true},
+          [2] = {.output = true},
+          [3] = {.output = true},
       },
       .defaultTime = 400,
   };

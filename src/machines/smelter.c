@@ -12,7 +12,6 @@
 #define SMELT_TANK_OUT_A 0
 #define SMELT_TANK_OUT_B 1
 #define SMELT_RECIPE_ID "smelter"
-#define SMELT_TANK_CAPACITY 4000u
 
 static MachineSlot slots[4] = {
       [SMELT_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -33,8 +32,8 @@ static void SmelterInit(void) {
       .outputSlots = 2,
       .fluidTankCount = 2,
       .fluidTanks = {
-          [0] = {.capacity = SMELT_TANK_CAPACITY, .output = true},
-          [1] = {.capacity = SMELT_TANK_CAPACITY, .output = true},
+          [0] = {.output = true},
+          [1] = {.output = true},
       },
       .defaultTime = 240,
   };

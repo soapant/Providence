@@ -17,7 +17,6 @@
 #define COLUMN_TANK_OUT_C 5
 #define COLUMN_TANK_OUT_D 6
 #define COLUMN_RECIPE_ID "distillation_column"
-#define COLUMN_TANK_CAPACITY 4000u
 
 static MachineSlot slots[4] = {
       [COLUMN_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -38,13 +37,13 @@ static void DistillationColumnInit(void) {
       .outputSlots = 2,
       .fluidTankCount = 7,
       .fluidTanks = {
-          [0] = {.capacity = COLUMN_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = COLUMN_TANK_CAPACITY, .input = true},
-          [2] = {.capacity = COLUMN_TANK_CAPACITY, .input = true},
-          [3] = {.capacity = COLUMN_TANK_CAPACITY, .output = true},
-          [4] = {.capacity = COLUMN_TANK_CAPACITY, .output = true},
-          [5] = {.capacity = COLUMN_TANK_CAPACITY, .output = true},
-          [6] = {.capacity = COLUMN_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.input = true},
+          [2] = {.input = true},
+          [3] = {.output = true},
+          [4] = {.output = true},
+          [5] = {.output = true},
+          [6] = {.output = true},
       },
       .defaultTime = 400,
   };

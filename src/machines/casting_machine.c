@@ -9,7 +9,6 @@
 #define CAST_OUT_SLOT 1
 #define CAST_TANK_IN 0
 #define CAST_RECIPE_ID "casting_machine"
-#define CAST_TANK_CAPACITY 4000u
 
 static MachineSlot slots[2] = {
       [CAST_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
@@ -28,7 +27,7 @@ static void CastingMachineInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 1,
       .fluidTanks = {
-          [0] = {.capacity = CAST_TANK_CAPACITY, .input = true},
+          [0] = {.input = true},
       },
       .defaultTime = 200,
   };

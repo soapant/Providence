@@ -11,7 +11,6 @@
 #define REDUCTION_SLAG_SLOT 3
 #define REDUCTION_TANK_OUT 0
 #define REDUCTION_RECIPE_ID "reduction_furnace"
-#define REDUCTION_TANK_CAPACITY 4000u
 
 static MachineSlot slots[4] = {
       [REDUCTION_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -32,7 +31,7 @@ static void ReductionFurnaceInit(void) {
       .outputSlots = 2,
       .fluidTankCount = 1,
       .fluidTanks = {
-          [0] = {.capacity = REDUCTION_TANK_CAPACITY, .output = true},
+          [0] = {.output = true},
       },
       .defaultTime = 400,
   };

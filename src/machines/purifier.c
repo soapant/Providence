@@ -9,7 +9,6 @@
 #define PURIFY_OUT_SLOT 1
 #define PURIFY_TANK_IN 0
 #define PURIFY_TANK_OUT 1
-#define PURIFY_TANK_CAPACITY 4000u
 #define PURIFY_RECIPE_ID "purifier"
 
 static MachineSlot slots[2] = {
@@ -29,8 +28,8 @@ static void PurifierInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 2,
       .fluidTanks = {
-          [0] = {.capacity = PURIFY_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = PURIFY_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.output = true},
       },
       .defaultTime = 200,
   };

@@ -10,7 +10,6 @@
 #define PRECIP_TANK_IN 0
 #define PRECIP_TANK_OUT 1
 #define PRECIP_RECIPE_ID "precipitation_tank"
-#define PRECIP_TANK_CAPACITY 4000u
 
 static MachineSlot slots[2] = {
       [PRECIP_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
@@ -29,9 +28,9 @@ static void PrecipitationTankInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 3,
       .fluidTanks = {
-          [0] = {.capacity = PRECIP_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = PRECIP_TANK_CAPACITY, .input = true},
-          [2] = {.capacity = PRECIP_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.input = true},
+          [2] = {.output = true},
       },
       .defaultTime = 400,
   };

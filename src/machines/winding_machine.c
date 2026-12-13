@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 #define WINDING_MACHINE_RECIPE_ID "winding_machine"
-#define WINDING_MACHINE_TANK_CAPACITY 4000u
 
 static MachineSlot windingMachineSlots[] = {
       [0] = {.role = MACHINE_SLOT_INPUT},
@@ -25,7 +24,7 @@ static void WindingMachineInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 1,
       .fluidTanks = {
-          [0] = {.capacity = WINDING_MACHINE_TANK_CAPACITY, .input = true},
+          [0] = {.input = true},
       },
       .defaultTime = 100,
   };

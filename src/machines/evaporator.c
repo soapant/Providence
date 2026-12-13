@@ -10,7 +10,6 @@
 #define EVAP_TANK_OUT_A 1
 #define EVAP_TANK_OUT_B 2
 #define EVAP_RECIPE_ID "evaporator"
-#define EVAP_TANK_CAPACITY 4000u
 
 static MachineSlot slots[1] = {
       [EVAP_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
@@ -28,9 +27,9 @@ static void EvaporatorInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 3,
       .fluidTanks = {
-          [0] = {.capacity = EVAP_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = EVAP_TANK_CAPACITY, .output = true},
-          [2] = {.capacity = EVAP_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.output = true},
+          [2] = {.output = true},
       },
       .defaultTime = 220,
   };

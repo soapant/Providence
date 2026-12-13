@@ -10,7 +10,6 @@
 #define MIXER_TANK_IN_C 2
 #define MIXER_TANK_OUT 3
 #define MIXER_RECIPE_ID "mixer"
-#define MIXER_TANK_CAPACITY 4000u
 
 static MachineSlot slots[5] = {
       [0] = {.role = MACHINE_SLOT_INPUT},
@@ -32,10 +31,10 @@ static void MixerInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 4,
       .fluidTanks = {
-          [0] = {.capacity = MIXER_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = MIXER_TANK_CAPACITY, .input = true},
-          [2] = {.capacity = MIXER_TANK_CAPACITY, .input = true},
-          [3] = {.capacity = MIXER_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.input = true},
+          [2] = {.input = true},
+          [3] = {.output = true},
       },
       .defaultTime = 100,
   };

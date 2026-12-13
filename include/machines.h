@@ -110,6 +110,13 @@ typedef struct MachineContext {
 bool MachineInteractDefault(struct World *w, int x, int y, int z,
                              struct GameState *game);
 
+#define MACHINE_DEFAULT_TANK_CAPACITY 4000u
+
+static inline uint32_t MachineTankCapacity(const MachineFluidTankDef *tank) {
+  return tank != NULL && tank->capacity > 0 ? tank->capacity
+                                             : MACHINE_DEFAULT_TANK_CAPACITY;
+}
+
 static inline bool Machine_HasProvidenceSlot(const MachineDef *m) {
   return m != NULL && m->providenceSlot == MACHINE_PROVIDENCE_SLOT_ALWAYS;
 }

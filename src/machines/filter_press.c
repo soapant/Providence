@@ -10,7 +10,6 @@
 #define FILTER_TANK_OUT 1
 #define FILTER_TANK_OUT2 2
 #define FILTER_RECIPE_ID "filter_press"
-#define FILTER_TANK_CAPACITY 4000u
 
 static MachineSlot slots[1] = {
       [FILTER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
@@ -28,9 +27,9 @@ static void FilterPressInit(void) {
       .outputSlots = 1,
       .fluidTankCount = 3,
       .fluidTanks = {
-          [0] = {.capacity = FILTER_TANK_CAPACITY, .input = true},
-          [1] = {.capacity = FILTER_TANK_CAPACITY, .output = true},
-          [2] = {.capacity = FILTER_TANK_CAPACITY, .output = true},
+          [0] = {.input = true},
+          [1] = {.output = true},
+          [2] = {.output = true},
       },
       .defaultTime = 200,
   };

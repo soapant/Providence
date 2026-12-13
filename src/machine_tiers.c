@@ -129,7 +129,10 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
       if (mult > (uint64_t)UINT32_MAX) { mult = (uint64_t)UINT32_MAX; break; }
     }
     for (int i = 0; i < m.fluidTankCount; i++) {
-      uint64_t cap = (uint64_t)m.fluidTanks[i].capacity * mult;
+      uint32_t base = m.fluidTanks[i].capacity != 0
+                          ? m.fluidTanks[i].capacity
+                          : MACHINE_DEFAULT_TANK_CAPACITY;
+      uint64_t cap = (uint64_t)base * mult;
       m.fluidTanks[i].capacity = cap > UINT32_MAX ? UINT32_MAX : (uint32_t)cap;
     }
   }
