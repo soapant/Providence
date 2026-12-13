@@ -67,6 +67,7 @@ def form_title(stem):
 PART_KEYS = {
     "electric_motor": "motor",
     "electric_piston": "piston",
+    "electric_pump": "pump",
     "conveyor_module": "conveyor",
 }
 

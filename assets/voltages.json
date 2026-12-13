@@ -69,7 +69,7 @@
       "icon": "assets/item/voltages/ulv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "ULV"
     },
     {
@@ -204,7 +204,7 @@
       "icon": "assets/item/voltages/lv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "LV"
     },
     {
@@ -339,7 +339,7 @@
       "icon": "assets/item/voltages/mv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "MV"
     },
     {
@@ -474,7 +474,7 @@
       "icon": "assets/item/voltages/hv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "HV"
     },
     {
@@ -609,7 +609,7 @@
       "icon": "assets/item/voltages/ev_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "EV"
     },
     {
@@ -744,7 +744,7 @@
       "icon": "assets/item/voltages/iv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "IV"
     },
     {
@@ -879,7 +879,7 @@
       "icon": "assets/item/voltages/luv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "LuV"
     },
     {
@@ -1014,7 +1014,7 @@
       "icon": "assets/item/voltages/zpm_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "ZPM"
     },
     {
@@ -1149,7 +1149,7 @@
       "icon": "assets/item/voltages/uv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "UV"
     },
     {
@@ -1284,7 +1284,7 @@
       "icon": "assets/item/voltages/uhv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "UHV"
     },
     {
@@ -1419,7 +1419,7 @@
       "icon": "assets/item/voltages/uev_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "UEV"
     },
     {
@@ -1554,7 +1554,7 @@
       "icon": "assets/item/voltages/uiv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "UIV"
     },
     {
@@ -1689,7 +1689,7 @@
       "icon": "assets/item/voltages/umv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "UMV"
     },
     {
@@ -1824,7 +1824,7 @@
       "icon": "assets/item/voltages/uxv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "UXV"
     },
     {
@@ -1959,7 +1959,7 @@
       "icon": "assets/item/voltages/opv_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "OpV"
     },
     {
@@ -2094,7 +2094,7 @@
       "icon": "assets/item/voltages/max_electric_pump.png",
       "maxStack": 64,
       "type": "material",
-      "tags": "voltage,voltage_part:electric_pump",
+      "tags": "voltage,voltage_part:pump",
       "tier": "MAX"
     },
     {

@@ -852,6 +852,7 @@ static void Recipes_FlushQueuedDefs(void) {
     r.shaped = def->shaped;
     r.time = def->time;
     r.mode = def->mode;
+    r.scienceTier = (uint8_t)def->tier;
     if (def->euPerTick > 0) {
       r.energyType = RECIPE_ENERGY_EU;
       r.euPerTick = def->euPerTick;
