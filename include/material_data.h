@@ -13,6 +13,7 @@ typedef struct MaterialData {
   char displayName[MATERIAL_NAME_MAX];
   char maxTier[MATERIAL_TIER_MAX];
   uint32_t euLossPerBlock;
+  double timeValue;
   bool hasOre;
   int veinWeight;
   char companions[MATERIAL_COMPANIONS_MAX];

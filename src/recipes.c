@@ -876,7 +876,6 @@ static void Recipes_FlushQueuedDefs(void) {
     r.shaped = def->shaped;
     r.time = def->time;
     r.mode = def->mode;
-    r.scienceTier = (uint8_t)def->tier;
     if (def->euPerTick > 0) {
       r.energyType = RECIPE_ENERGY_EU;
       r.euPerTick = def->euPerTick;
@@ -1049,9 +1048,16 @@ static void RecipeStringParser_Classify(char *name, bool fluid,
     io->item = name;
 }
 
-static bool RecipeStringParser_Term(RecipeStringParser *P, RecipeIODef *io) {
+static bool RecipeStringParser_Term(RecipeStringParser *P, RecipeIODef *io,
+                                    bool *nonconsumable) {
   memset(io, 0, sizeof(*io));
+  *nonconsumable = false;
   RecipeStringParser_SkipWs(P);
+  if (*P->p == '~') {
+    *nonconsumable = true;
+    P->p++;
+    RecipeStringParser_SkipWs(P);
+  }
   uint64_t count = 1;
   if (isdigit((unsigned char)*P->p)) {
     count = strtoul(P->p, (char **)&P->p, 10);
@@ -1117,12 +1123,23 @@ static bool RecipeStringParser_Push(RecipeIODef **arr, int *count, int *cap,
 
 static RecipeTermEnd RecipeStringParser_Terms(RecipeStringParser *P,
                                               RecipeIODef **arr, int *count,
-                                              int *cap) {
+                                              int *cap, RecipeIODef **ncArr,
+                                              int *ncCount, int *ncCap) {
   for (;;) {
     RecipeIODef io;
-    if (!RecipeStringParser_Term(P, &io))
+    bool nonconsumable = false;
+    if (!RecipeStringParser_Term(P, &io, &nonconsumable))
       return RECIPE_TERM_FAIL;
-    if (!RecipeStringParser_Push(arr, count, cap, io))
+    if (nonconsumable) {
+      if (ncArr == NULL) {
+        TraceLog(LOG_WARNING,
+                 "[recipes] %s:%d: nonconsumable term only allowed in inputs",
+                 P->file, P->line);
+        return RECIPE_TERM_FAIL;
+      }
+      if (!RecipeStringParser_Push(ncArr, ncCount, ncCap, io))
+        return RECIPE_TERM_FAIL;
+    } else if (!RecipeStringParser_Push(arr, count, cap, io))
       return RECIPE_TERM_FAIL;
     RecipeStringParser_SkipWs(P);
     if (*P->p == '\0')
@@ -1202,15 +1219,17 @@ static bool Recipe_ParseCommon(const char *file, int line, VoltageTier tier,
     return false;
   }
   RecipeStringParser P = {str, file, line};
-  RecipeIODef *inputs = NULL, *outputs = NULL;
-  int inN = 0, inCap = 0, outN = 0, outCap = 0;
-  RecipeTermEnd end = RecipeStringParser_Terms(&P, &inputs, &inN, &inCap);
+  RecipeIODef *inputs = NULL, *outputs = NULL, *noncons = NULL;
+  int inN = 0, inCap = 0, outN = 0, outCap = 0, ncN = 0, ncCap = 0;
+  RecipeTermEnd end = RecipeStringParser_Terms(&P, &inputs, &inN, &inCap,
+                                               &noncons, &ncN, &ncCap);
   bool ok = end == RECIPE_TERM_ARROW;
   if (!ok && end != RECIPE_TERM_FAIL)
     TraceLog(LOG_WARNING, "[recipes] %s:%d: expected '->' after inputs", file,
              line);
   if (ok) {
-    end = RecipeStringParser_Terms(&P, &outputs, &outN, &outCap);
+    end = RecipeStringParser_Terms(&P, &outputs, &outN, &outCap, NULL, NULL,
+                                   NULL);
     if (end == RECIPE_TERM_ARROW) {
       TraceLog(LOG_WARNING, "[recipes] %s:%d: unexpected '->' in outputs",
                file, line);
@@ -1234,6 +1253,8 @@ static bool Recipe_ParseCommon(const char *file, int line, VoltageTier tier,
   def->inputCount = inN;
   def->outputs = outputs;
   def->outputCount = outN;
+  def->nonconsumable = noncons;
+  def->nonconsumableCount = ncN;
   Recipes_QueueOne(recipeContextMachine, def);
   return true;
 }
@@ -1258,7 +1279,9 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
   }
   RecipeStringParser P = {out, file, line};
   RecipeIODef outIo;
-  if (!RecipeStringParser_Term(&P, &outIo)) {
+  bool shapedNonconsumable = false;
+  if (!RecipeStringParser_Term(&P, &outIo, &shapedNonconsumable) ||
+      shapedNonconsumable) {
     recipeDefErrorCount++;
     return false;
   }
@@ -1321,7 +1344,6 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
 void Recipes_Init(void) {
   Machines_Init();
   Recipes_FlushQueuedDefs();
-  Recipes_LoadFileAppend("assets/gen_recipes.json");
   Recipes_LoadFileAppend("assets/gen_ore_processing.json");
   Recipes_LoadFileAppend("assets/gen_washer_recipes.json");
   Recipes_LoadFileAppend("assets/gen_solution_recipes.json");

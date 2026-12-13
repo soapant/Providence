@@ -64,6 +64,7 @@ bool MaterialData_Load(const char *jsonPath) {
     MaterialCopyField(m->maxTier, sizeof(m->maxTier),
                       Json_Str(Json_Get(el, "maxTier")));
     m->euLossPerBlock = MaterialNum(Json_Get(el, "euLossPerBlock"), 0);
+    m->timeValue = Json_Num(Json_Get(el, "timeValue"), 0);
     m->hasOre = MaterialFlagTruthy(Json_Str(Json_Get(el, "hasOre")));
     m->veinWeight = (int)MaterialNum(Json_Get(el, "veinWeight"), 0);
     MaterialCopyField(m->companions, sizeof(m->companions),

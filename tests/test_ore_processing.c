@@ -669,7 +669,6 @@ int main(void) {
     Fail("no ore materials loaded");
 
   static const char *files[] = {
-      "assets/gen_recipes.json",
       "assets/gen_ore_processing.json", "assets/gen_washer_recipes.json",
       "assets/gen_solution_recipes.json", "assets/gen_roast_recipes.json",
       "assets/gen_metal_recipes.json"};
