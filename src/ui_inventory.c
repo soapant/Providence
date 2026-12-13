@@ -588,6 +588,57 @@ static ItemId RecipeView_MachineBlockItem(const char *machineId) {
   return Item_FromName(machineId);
 }
 
+static bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
+                                       const ItemStack *slots,
+                                       MachineDef *outDef,
+                                       MachineSlot *outSlots,
+                                       MachineFluidTankDef *outTanks,
+                                       ItemStack *outStacks) {
+  if (m == NULL || m->slotCount <= 0)
+    return false;
+  int fn = 0;
+  for (int i = 0; i < m->slotCount; i++) {
+    if (slots[i].id == ITEM_NONE || slots[i].count == 0)
+      continue;
+    outSlots[fn] = m->slots[i];
+    outStacks[fn] = slots[i];
+    fn++;
+  }
+  int tn = 0, inIdx = 0, outIdx = 0;
+  for (int t = 0; t < m->fluidTankCount; t++) {
+    bool filled = false;
+    if (m->fluidTanks[t].input) {
+      while (inIdx < r->inputCount &&
+             (r->inputs[inIdx].kind != INGREDIENT_FLUID ||
+              r->inputs[inIdx].amount == 0))
+        inIdx++;
+      if (inIdx < r->inputCount) {
+        filled = true;
+        inIdx++;
+      }
+    } else if (m->fluidTanks[t].output) {
+      while (outIdx < r->outputCount &&
+             (r->outputs[outIdx].kind != INGREDIENT_FLUID ||
+              r->outputs[outIdx].amount == 0))
+        outIdx++;
+      if (outIdx < r->outputCount) {
+        filled = true;
+        outIdx++;
+      }
+    }
+    if (filled)
+      outTanks[tn++] = m->fluidTanks[t];
+  }
+  *outDef = *m;
+  outDef->slots = outSlots;
+  outDef->slotCount = fn;
+  if (tn > 0)
+    memcpy(outDef->fluidTanks, outTanks, (size_t)tn * sizeof(*outTanks));
+  outDef->fluidTankCount = tn;
+  outDef->providenceSlot = MACHINE_PROVIDENCE_SLOT_NEVER;
+  return true;
+}
+
 static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!game->recipeView.open) return;
   bool machineMode = game->recipeView.machine[0] != '\0';
@@ -633,6 +684,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     if (pageIndices[i] == currentGlobal) { page = i; break; }
 
   GuiLayout l = Gui_MakeLayout(w,h);
+  GuiLayout lBase = l;
   const MachineDef *curM = Machine_Find(curMachine);
   if (curM != NULL)
     GuiLayout_FitMachine(&l, curM, h);
@@ -706,9 +758,6 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!r) { free(indices); return; }
 
   const MachineDef *m = Machine_Find(r->machine);
-  DrawRectangle(0,0,w,h,(Color){0,0,0,120});
-  Ui_DrawPanelTex(Ui_TexMainPanel(), (Rectangle){(float)l.panelX,(float)drawPanelY,(float)l.panelW,(float)drawPanelH}, WHITE);
-  GuiScreen preview={0};
   int genericCount = r->inputCount + r->outputCount;
   MachineSlot genericSlots[genericCount > 0 ? genericCount : 1];
   MachineDef generic = {0};
@@ -727,13 +776,55 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     slotTotal = 10;
   ItemStack slots[slotTotal];
   memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
+  MachineSlot filteredSlots[slotTotal];
+  MachineFluidTankDef filteredTanks[m != NULL && m->fluidTankCount > 0
+                                        ? m->fluidTankCount
+                                        : 1];
+  ItemStack filteredStacks[slotTotal];
+  MachineDef filteredM;
+  const MachineDef *drawM = layoutM;
+  const MachineDef *tankM = m;
+  ItemStack *drawSlots = slots;
+  bool preFilled = false;
+  if (m != NULL && m->slotCount > 0 && !m->buildGuiSlots) {
+    RecipeViewFillSlots(r, m, slots);
+    preFilled = true;
+    if (RecipeViewBuildFilteredDef(r, m, slots, &filteredM, filteredSlots,
+                                   filteredTanks, filteredStacks)) {
+      drawM = &filteredM;
+      drawSlots = filteredStacks;
+      tankM = &filteredM;
+      l = lBase;
+      GuiLayout_FitMachine(&l, &filteredM, h);
+      machineY = (float)l.panelY - 88.0f;
+      pageY = (float)l.panelY - 46.0f;
+      drawPanelY = l.panelY - headerH;
+      drawPanelH = l.panelH + headerH;
+      mLeft = (Rectangle){cx - 170.0f, machineY, 32.0f, 32.0f};
+      mRight = (Rectangle){cx + 138.0f, machineY, 32.0f, 32.0f};
+      pLeft = (Rectangle){cx - 96.0f, pageY, 32.0f, 32.0f};
+      pRight = (Rectangle){cx + 64.0f, pageY, 32.0f, 32.0f};
+      stripY = (float)drawPanelY - 4.0f - stripSize;
+      sLeft = Gui_MachineStripLeftRect(&l, stripY);
+      sRight = Gui_MachineStripRightRect(&l, stripY);
+    }
+  }
+  DrawRectangle(0,0,w,h,(Color){0,0,0,120});
+  Ui_DrawPanelTex(Ui_TexMainPanel(), (Rectangle){(float)l.panelX,(float)drawPanelY,(float)l.panelW,(float)drawPanelH}, WHITE);
+  GuiScreen preview={0};
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
   preview.contentY = l.contentY;
   preview.mainY = l.mainY;
   bool built=false;
   if (m && m->buildGuiSlots) {
     RecipeViewFillSlots(r, m, slots);
-    m->buildGuiSlots(&preview, &l, game, m, slots, false);
+    if (RecipeViewBuildFilteredDef(r, m, slots, &filteredM, filteredSlots,
+                                   filteredTanks, filteredStacks)) {
+      drawM = &filteredM;
+      drawSlots = filteredStacks;
+      tankM = &filteredM;
+    }
+    m->buildGuiSlots(&preview, &l, game, drawM, drawSlots, false);
     Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
     built=true;
@@ -744,15 +835,16 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     int craftInputs = r->inputCount < 9 ? r->inputCount : 9;
     for(int i=0;i<craftInputs;i++) Ingredient_ToStack(&r->inputs[i], &slots[i]);
     Ingredient_ToStack(Recipe_Output(r), &slots[9]);
-    for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(l.slotSize+l.pad)),(float)(craftY+yy*(l.slotSize+l.pad)),(float)l.slotSize,(float)l.slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
+    for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; if (!r->shaped && i >= craftInputs) continue; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(l.slotSize+l.pad)),(float)(craftY+yy*(l.slotSize+l.pad)),(float)l.slotSize,(float)l.slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
     int outX=craftX+3*(l.slotSize+l.pad)+30, outY=craftY+(3*l.slotSize+2*l.pad)/2-l.slotSize/2;
     Gui_AddSlotEx(&preview,(Rectangle){(float)outX,(float)outY,(float)l.slotSize,(float)l.slotSize}, &slots[9], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_OUTPUT|GUI_SLOT_FLAG_NO_QUICK, 9, NULL);
     Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize, l.pad);
     built=true;
   }
   if (!built) {
-    RecipeViewFillSlots(r, layoutM, slots);
-    Gui_AddMachineDefaultSlots(&preview, &l, layoutM, slots, false);
+    if (!preFilled)
+      RecipeViewFillSlots(r, layoutM, slots);
+    Gui_AddMachineDefaultSlots(&preview, &l, drawM, drawSlots, false);
     if (m != NULL) {
       if (m->buildGuiExtras)
         m->buildGuiExtras(&preview, &l, game, m, slots, false);
@@ -803,7 +895,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     DrawTextEx(Ui_Font(), pt, (Vector2){cx - ts.x * 0.5f, pageY - 5.0f}, Ui_Scale(28), 0, WHITE);
   }
 
-  RecipeViewFillTanks(r, m, &preview);
+  RecipeViewFillTanks(r, tankM, &preview);
   RecipeViewMarkChances(r, m, &preview);
   if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0)
     preview.onDraw = Gui_DrawRecipeArrow;
