@@ -572,5 +572,19 @@
     "hue_shift": "30.00",
     "saturation": "20.78",
     "brightness": "60.39"
+  },
+  {
+  "name": "magnesium_oxide",
+  "hex": "#eef0f3",
+  "hue_shift": "216.00",
+  "saturation": "2.06",
+  "brightness": "95.29"
+  },
+  {
+    "name": "pzt_powder",
+    "hex": "#e6d98f",
+    "hue_shift": "51.03",
+    "saturation": "37.83",
+    "brightness": "90.20"
   }
 ]

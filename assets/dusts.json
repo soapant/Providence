@@ -655,6 +655,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Magnesium Oxide Dust",
+      "displayName": "Magnesium Oxide Dust",
+      "icon": "assets/item/dusts/magnesium_oxide_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Pzt Powder Dust",
+      "displayName": "Pzt Powder Dust",
+      "icon": "assets/item/dusts/pzt_powder_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }

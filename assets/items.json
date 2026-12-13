@@ -714,13 +714,6 @@
       "displayName": "Gallium Arsenide Boule"
     },
     {
-      "name": "PZT Powder",
-      "icon": "assets/item/pzt_powder.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "PZT Powder"
-    },
-    {
       "name": "Agitator",
       "icon": "assets/item/agitator.png",
       "maxStack": 64,
@@ -740,6 +733,20 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Silicon Wafer"
+    },
+    {
+      "name": "Solid Core",
+      "icon": "assets/item/solid_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Solid Core"
+    },
+    {
+      "name": "SMC Core",
+      "icon": "assets/item/smc_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "SMC Core"
     }
   ]
 }
