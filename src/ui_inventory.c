@@ -704,7 +704,6 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   const Recipe *r = Recipes_Get(pageIndices[page]);
   if (!r) { free(indices); return; }
 
-  /* Fit above used the pre-input machine; a machine switch refits next frame. */
   const MachineDef *m = Machine_Find(r->machine);
   DrawRectangle(0,0,w,h,(Color){0,0,0,120});
   Ui_DrawPanelTex(Ui_TexMainPanel(), (Rectangle){(float)l.panelX,(float)drawPanelY,(float)l.panelW,(float)drawPanelH}, WHITE);
@@ -722,6 +721,9 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   }
   const MachineDef *layoutM = (m != NULL && m->slotCount > 0) ? m : &generic;
   int slotTotal = layoutM->slotCount > 0 ? layoutM->slotCount : 1;
+  if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0 &&
+      slotTotal < 10)
+    slotTotal = 10;
   ItemStack slots[slotTotal];
   memset(slots, 0, (size_t)slotTotal * sizeof(ItemStack));
   GuiScreen_Init(&preview,l.panelX,l.panelY,l.panelW,l.panelH,(m&&m->name[0])?m->name:r->machine);
@@ -738,7 +740,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     int craftGroupW = 3 * (l.slotSize + l.pad) + l.slotSize;
     int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
     int craftY = l.contentY;
-    for(int i=0;i<9;i++) Ingredient_ToStack(&r->inputs[i], &slots[i]);
+    int craftInputs = r->inputCount < 9 ? r->inputCount : 9;
+    for(int i=0;i<craftInputs;i++) Ingredient_ToStack(&r->inputs[i], &slots[i]);
     Ingredient_ToStack(Recipe_Output(r), &slots[9]);
     for(int yy=0;yy<3;yy++) for(int xx=0;xx<3;xx++){ int i=yy*3+xx; Gui_AddSlotEx(&preview,(Rectangle){(float)(craftX+xx*(l.slotSize+l.pad)),(float)(craftY+yy*(l.slotSize+l.pad)),(float)l.slotSize,(float)l.slotSize}, &slots[i], GUI_SLOT_FLAG_TAKE_ONLY|GUI_SLOT_FLAG_NO_QUICK, i, NULL); }
     int outX=craftX+3*(l.slotSize+l.pad)+30, outY=craftY+(3*l.slotSize+2*l.pad)/2-l.slotSize/2;
@@ -792,8 +795,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     const char *mn = (mnDef && mnDef->name[0]) ? mnDef->name : ((m && m->name[0]) ? m->name : r->machine);
     Vector2 mts = MeasureTextEx(Ui_Font(), mn, Ui_Scale(30), 0);
     DrawTextEx(Ui_Font(), mn, (Vector2){cx - mts.x * 0.5f, machineY - 6.0f}, Ui_Scale(30), 0, WHITE);
-    DrawTextEx(Ui_Font(), "<", (Vector2){pLeft.x + 4, pLeft.y - 8}, Ui_Scale(34), 0, plc);
-    DrawTextEx(Ui_Font(), ">", (Vector2){pRight.x + 6, pRight.y - 8}, Ui_Scale(34), 0, prc);
+    DrawTextEx(Ui_Font(), "<", (Vector2){pLeft.x + 4, pLeft.y - 9}, Ui_Scale(34), 0, plc);
+    DrawTextEx(Ui_Font(), ">", (Vector2){pRight.x + 8, pRight.y - 9}, Ui_Scale(34), 0, prc);
     const char *pt = TextFormat("Page %d of %d", page + 1, pageCount);
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(28), 0);
     DrawTextEx(Ui_Font(), pt, (Vector2){cx - ts.x * 0.5f, pageY - 5.0f}, Ui_Scale(28), 0, WHITE);

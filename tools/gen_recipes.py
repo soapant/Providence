@@ -9,11 +9,7 @@ from material_names import color_display, form_display, load_colors, load_ore_fl
 from material_data import load_rows
 
 RELATIONS = [
-    {"machine": "furnace", "in": "raw_ore", "in_count": 4, "out": "ingot", "out_count": 1},
-    {"machine": "furnace", "in": "crushed", "in_count": 3, "out": "ingot", "out_count": 1},
-    {"machine": "furnace", "in": "concentrated", "in_count": 3, "out": "ingot", "out_count": 1},
-    {"machine": "furnace", "in": "dust_impure", "in_count": 2, "out": "ingot", "out_count": 1},
-    {"machine": "furnace", "in": "dust_pure", "in_count": 2, "out": "ingot", "out_count": 1},
+    {"machine": "furnace", "in": "raw_ore", "in_count": 6, "out": "ingot", "out_count": 1},
     {"machine": "wiremill", "mode": 1, "in": "ingot", "in_count": 1, "out_wire": 1, "out_count": 2, "any_material": True},
     {"machine": "wiremill", "mode": 2, "in": "ingot", "in_count": 1, "out_wire": 2, "out_count": 1, "any_material": True},
     {"machine": "wiremill", "mode": 3, "in": "ingot", "in_count": 1, "out": "wire_fine", "out_count": 8, "any_material": True},
