@@ -732,7 +732,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     Vector2 mts = MeasureTextEx(Ui_Font(), mn, Ui_Scale(30), 0);
     DrawTextEx(Ui_Font(), mn, (Vector2){cx - mts.x * 0.5f, machineY - 6.0f}, Ui_Scale(30), 0, WHITE);
     DrawTextEx(Ui_Font(), "<", (Vector2){pLeft.x + 4, pLeft.y - 8}, Ui_Scale(34), 0, plc);
-    DrawTextEx(Ui_Font(), ">", (Vector2){pRight.x + 4, pRight.y - 8}, Ui_Scale(34), 0, prc);
+    DrawTextEx(Ui_Font(), ">", (Vector2){pRight.x + 6, pRight.y - 8}, Ui_Scale(34), 0, prc);
     const char *pt = TextFormat("Page %d of %d", page + 1, pageCount);
     Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(28), 0);
     DrawTextEx(Ui_Font(), pt, (Vector2){cx - ts.x * 0.5f, pageY - 5.0f}, Ui_Scale(28), 0, WHITE);
