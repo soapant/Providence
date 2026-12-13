@@ -377,7 +377,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     int col = idx % cols;
     int row = idx / cols;
     int x = out ? arrowRight + 12 + col * step
-                : arrowLeft - 12 - l->slotSize - col * step;
+                : arrowLeft - 12 - l->slotSize - (cols - 1 - col) * step;
     int yTop = centerY - (rowCount * step - l->pad) / 2;
     Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
                    (float)l->slotSize};
@@ -395,7 +395,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     int col = idx % cols;
     int row = itemRows + idx / cols;
     int x = out ? arrowRight + 12 + col * step
-                : arrowLeft - 12 - l->slotSize - col * step;
+                : arrowLeft - 12 - l->slotSize - (cols - 1 - col) * step;
     int yTop = centerY - (rowCount * step - l->pad) / 2;
     Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
                    (float)l->slotSize};

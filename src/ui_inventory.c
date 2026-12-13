@@ -456,7 +456,8 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
                                ItemStack *slots) {
   int sc = m->slotCount;
   for (int si = 0, ii = 0; si < sc && ii < r->inputCount; si++) {
-    if (m->slots[si].role == MACHINE_SLOT_OUTPUT)
+    if (m->slots[si].role == MACHINE_SLOT_OUTPUT ||
+        m->slots[si].role == MACHINE_SLOT_AUX)
       continue;
     while (ii < r->inputCount &&
            (r->inputs[ii].amount == 0 ||

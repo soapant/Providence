@@ -45,6 +45,24 @@ int main(void) {
   s.contentY = l.contentY;
   s.mainY = l.mainY;
   Gui_AddMachineDefaultSlots(&s, &l, assembler, NULL, false);
+  {
+    int inputOrder[32];
+    int inputN = 0;
+    for (int i = 0; i < s.slotCount && inputN < 32; i++) {
+      if (s.slots[i].rect.x < (float)(s.panelX + s.panelW / 2))
+        inputOrder[inputN++] = i;
+    }
+    assert(inputN >= 4);
+    GuiSlot *a = &s.slots[inputOrder[0]];
+    GuiSlot *b = &s.slots[inputOrder[1]];
+    GuiSlot *c = &s.slots[inputOrder[2]];
+    GuiSlot *d = &s.slots[inputOrder[3]];
+    assert(a->rect.x < b->rect.x && b->rect.x < c->rect.x);
+    assert(fabsf(a->rect.y - b->rect.y) < 1.0f);
+    assert(fabsf(b->rect.y - c->rect.y) < 1.0f);
+    assert(d->rect.y > a->rect.y);
+    assert(fabsf(d->rect.x - a->rect.x) < 1.0f);
+  }
   int pidx = Gui_AddProvidenceSlot(&s, &l, assembler, NULL, false);
   assert(pidx >= 0);
   AssertNoOverlaps(&s);
