@@ -49,6 +49,9 @@ CUSTOM_RECIPES = []
 VOLTAGE_MATERIAL_FORMS = {
     "ingot", "plate", "foil", "rod", "long_rod", "bolt", "ring", "gear",
     "gear_small", "rotor", "wire", "pipe", "block", "dust", "dust_pure",
+    "lamination", "winding", "cage", "barrel", "piston_rod", "piston_head",
+    "base_cap", "gland", "piston_body", "piston_ring", "pin", "casing",
+    "impeller", "rollers", "pulley", "channel", "busbar",
 }
 
 VOLTAGE_PART_FORMS = {
@@ -62,18 +65,6 @@ VOLTAGE_PART_FORMS = {
     "contactor": "Contactor",
     "connector": "Connector",
     "fuse": "Fuse",
-    "winding": "Winding",
-    "cage": "Cage",
-    "barrel": "Barrel",
-    "piston_rod": "Piston Rod",
-    "piston_head": "Piston Head",
-    "base_cap": "Base Cap",
-    "gland": "Gland",
-    "piston_body": "Piston Body",
-    "piston_ring": "Piston Ring",
-    "pin": "Pin",
-    "casing": "Casing",
-    "impeller": "Impeller",
 }
 
 VOLTAGE_RELATIONS = []

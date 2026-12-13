@@ -107,12 +107,21 @@ def main():
     ap.add_argument("--tag", default="ore")
     ap.add_argument("--name-style", choices=["color_form", "form_color"], default="color_form")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--only-tier-materials", action="store_true")
+    ap.add_argument("--voltage-data", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "core", "voltage_data.json")))
     ap.add_argument("--gen-blocks", action="store_true", help="Also (re)generate ore block entries in --blocks-out from --block-ores-dir textures")
     ap.add_argument("--blocks-out", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "blocks.json")))
     ap.add_argument("--block-ores-dir", default=os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "assets", "block", "ores")))
     args = ap.parse_args()
 
     colors = load_colors(args.data)
+    if args.only_tier_materials:
+        with open(args.voltage_data, encoding="utf-8") as f:
+            vrows = json.load(f)
+        if isinstance(vrows, dict):
+            vrows = vrows.get("tiers", [])
+        allowed = {r.get("ingotMaterial") for r in vrows if r.get("ingotMaterial")}
+        colors = [c for c in colors if c in allowed]
     ore_flags = load_ore_flags(args.data)
     leach_flags = load_leach_flags(args.data)
     crystal_flags = load_crystal_flags(args.data)

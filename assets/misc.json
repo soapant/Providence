@@ -64,15 +64,6 @@
       "tier": "EV"
     },
     {
-      "name": "Aluminum Busbar",
-      "displayName": "Aluminum Busbar",
-      "icon": "assets/item/misc/aluminum_busbar.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "busbar",
-      "tier": "EV"
-    },
-    {
       "name": "Aluminum Carriage",
       "displayName": "Aluminum Carriage",
       "icon": "assets/item/misc/aluminum_carriage.png",
@@ -88,15 +79,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "cathode_blank",
-      "tier": "EV"
-    },
-    {
-      "name": "Aluminum Channel",
-      "displayName": "Aluminum Channel",
-      "icon": "assets/item/misc/aluminum_channel.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "channel",
       "tier": "EV"
     },
     {
@@ -289,15 +271,6 @@
       "tier": "EV"
     },
     {
-      "name": "Aluminum Impeller",
-      "displayName": "Aluminum Impeller",
-      "icon": "assets/item/misc/aluminum_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Aluminum Key",
       "displayName": "Aluminum Key",
       "icon": "assets/item/misc/aluminum_key.png",
@@ -388,15 +361,6 @@
       "tier": "EV"
     },
     {
-      "name": "Aluminum Pulley",
-      "displayName": "Aluminum Pulley",
-      "icon": "assets/item/misc/aluminum_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Aluminum Ring",
       "displayName": "Aluminum Ring",
       "icon": "assets/item/misc/aluminum_ring.png",
@@ -430,15 +394,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Aluminum Rollers",
-      "displayName": "Aluminum Rollers",
-      "icon": "assets/item/misc/aluminum_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -820,15 +775,6 @@
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Impeller",
-      "displayName": "Aluminum Bronze Impeller",
-      "icon": "assets/item/misc/aluminum_bronze_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Aluminum Bronze Key",
       "displayName": "Aluminum Bronze Key",
       "icon": "assets/item/misc/aluminum_bronze_key.png",
@@ -919,15 +865,6 @@
       "tier": "EV"
     },
     {
-      "name": "Aluminum Bronze Pulley",
-      "displayName": "Aluminum Bronze Pulley",
-      "icon": "assets/item/misc/aluminum_bronze_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Aluminum Bronze Ring",
       "displayName": "Aluminum Bronze Ring",
       "icon": "assets/item/misc/aluminum_bronze_ring.png",
@@ -961,15 +898,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Aluminum Bronze Rollers",
-      "displayName": "Aluminum Bronze Rollers",
-      "icon": "assets/item/misc/aluminum_bronze_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -1351,15 +1279,6 @@
       "tier": "UV"
     },
     {
-      "name": "Americium Impeller",
-      "displayName": "Americium Impeller",
-      "icon": "assets/item/misc/americium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UV"
-    },
-    {
       "name": "Americium Key",
       "displayName": "Americium Key",
       "icon": "assets/item/misc/americium_key.png",
@@ -1450,15 +1369,6 @@
       "tier": "UV"
     },
     {
-      "name": "Americium Pulley",
-      "displayName": "Americium Pulley",
-      "icon": "assets/item/misc/americium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UV"
-    },
-    {
       "name": "Americium Ring",
       "displayName": "Americium Ring",
       "icon": "assets/item/misc/americium_ring.png",
@@ -1492,15 +1402,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UV"
-    },
-    {
-      "name": "Americium Rollers",
-      "displayName": "Americium Rollers",
-      "icon": "assets/item/misc/americium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UV"
     },
     {
@@ -1882,15 +1783,6 @@
       "tier": "EV"
     },
     {
-      "name": "Annealed Copper Impeller",
-      "displayName": "Annealed Copper Impeller",
-      "icon": "assets/item/misc/annealed_copper_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Annealed Copper Key",
       "displayName": "Annealed Copper Key",
       "icon": "assets/item/misc/annealed_copper_key.png",
@@ -1981,15 +1873,6 @@
       "tier": "EV"
     },
     {
-      "name": "Annealed Copper Pulley",
-      "displayName": "Annealed Copper Pulley",
-      "icon": "assets/item/misc/annealed_copper_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Annealed Copper Ring",
       "displayName": "Annealed Copper Ring",
       "icon": "assets/item/misc/annealed_copper_ring.png",
@@ -2023,15 +1906,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Annealed Copper Rollers",
-      "displayName": "Annealed Copper Rollers",
-      "icon": "assets/item/misc/annealed_copper_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -2413,15 +2287,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Antimony Impeller",
-      "displayName": "Antimony Impeller",
-      "icon": "assets/item/misc/antimony_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ULV"
-    },
-    {
       "name": "Antimony Key",
       "displayName": "Antimony Key",
       "icon": "assets/item/misc/antimony_key.png",
@@ -2512,15 +2377,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Antimony Pulley",
-      "displayName": "Antimony Pulley",
-      "icon": "assets/item/misc/antimony_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ULV"
-    },
-    {
       "name": "Antimony Ring",
       "displayName": "Antimony Ring",
       "icon": "assets/item/misc/antimony_ring.png",
@@ -2554,15 +2410,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ULV"
-    },
-    {
-      "name": "Antimony Rollers",
-      "displayName": "Antimony Rollers",
-      "icon": "assets/item/misc/antimony_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ULV"
     },
     {
@@ -2944,15 +2791,6 @@
       "tier": "MAX"
     },
     {
-      "name": "Astatine Impeller",
-      "displayName": "Astatine Impeller",
-      "icon": "assets/item/misc/astatine_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MAX"
-    },
-    {
       "name": "Astatine Key",
       "displayName": "Astatine Key",
       "icon": "assets/item/misc/astatine_key.png",
@@ -3043,15 +2881,6 @@
       "tier": "MAX"
     },
     {
-      "name": "Astatine Pulley",
-      "displayName": "Astatine Pulley",
-      "icon": "assets/item/misc/astatine_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MAX"
-    },
-    {
       "name": "Astatine Ring",
       "displayName": "Astatine Ring",
       "icon": "assets/item/misc/astatine_ring.png",
@@ -3085,15 +2914,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MAX"
-    },
-    {
-      "name": "Astatine Rollers",
-      "displayName": "Astatine Rollers",
-      "icon": "assets/item/misc/astatine_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MAX"
     },
     {
@@ -3475,15 +3295,6 @@
       "tier": "MAX"
     },
     {
-      "name": "Awakened Draconium Impeller",
-      "displayName": "Awakened Draconium Impeller",
-      "icon": "assets/item/misc/awakened_draconium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MAX"
-    },
-    {
       "name": "Awakened Draconium Key",
       "displayName": "Awakened Draconium Key",
       "icon": "assets/item/misc/awakened_draconium_key.png",
@@ -3574,15 +3385,6 @@
       "tier": "MAX"
     },
     {
-      "name": "Awakened Draconium Pulley",
-      "displayName": "Awakened Draconium Pulley",
-      "icon": "assets/item/misc/awakened_draconium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MAX"
-    },
-    {
       "name": "Awakened Draconium Ring",
       "displayName": "Awakened Draconium Ring",
       "icon": "assets/item/misc/awakened_draconium_ring.png",
@@ -3616,15 +3418,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MAX"
-    },
-    {
-      "name": "Awakened Draconium Rollers",
-      "displayName": "Awakened Draconium Rollers",
-      "icon": "assets/item/misc/awakened_draconium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MAX"
     },
     {
@@ -4006,15 +3799,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Barium Impeller",
-      "displayName": "Barium Impeller",
-      "icon": "assets/item/misc/barium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Barium Key",
       "displayName": "Barium Key",
       "icon": "assets/item/misc/barium_key.png",
@@ -4105,15 +3889,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Barium Pulley",
-      "displayName": "Barium Pulley",
-      "icon": "assets/item/misc/barium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Barium Ring",
       "displayName": "Barium Ring",
       "icon": "assets/item/misc/barium_ring.png",
@@ -4147,15 +3922,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Barium Rollers",
-      "displayName": "Barium Rollers",
-      "icon": "assets/item/misc/barium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -4537,15 +4303,6 @@
       "tier": "EV"
     },
     {
-      "name": "Beryllium Impeller",
-      "displayName": "Beryllium Impeller",
-      "icon": "assets/item/misc/beryllium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Beryllium Key",
       "displayName": "Beryllium Key",
       "icon": "assets/item/misc/beryllium_key.png",
@@ -4636,15 +4393,6 @@
       "tier": "EV"
     },
     {
-      "name": "Beryllium Pulley",
-      "displayName": "Beryllium Pulley",
-      "icon": "assets/item/misc/beryllium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Beryllium Ring",
       "displayName": "Beryllium Ring",
       "icon": "assets/item/misc/beryllium_ring.png",
@@ -4678,15 +4426,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Beryllium Rollers",
-      "displayName": "Beryllium Rollers",
-      "icon": "assets/item/misc/beryllium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -5068,15 +4807,6 @@
       "tier": "EV"
     },
     {
-      "name": "Beryllium Copper Impeller",
-      "displayName": "Beryllium Copper Impeller",
-      "icon": "assets/item/misc/beryllium_copper_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Beryllium Copper Key",
       "displayName": "Beryllium Copper Key",
       "icon": "assets/item/misc/beryllium_copper_key.png",
@@ -5167,15 +4897,6 @@
       "tier": "EV"
     },
     {
-      "name": "Beryllium Copper Pulley",
-      "displayName": "Beryllium Copper Pulley",
-      "icon": "assets/item/misc/beryllium_copper_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Beryllium Copper Ring",
       "displayName": "Beryllium Copper Ring",
       "icon": "assets/item/misc/beryllium_copper_ring.png",
@@ -5209,15 +4930,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Beryllium Copper Rollers",
-      "displayName": "Beryllium Copper Rollers",
-      "icon": "assets/item/misc/beryllium_copper_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -5599,15 +5311,6 @@
       "tier": "LV"
     },
     {
-      "name": "Bismuth Impeller",
-      "displayName": "Bismuth Impeller",
-      "icon": "assets/item/misc/bismuth_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Bismuth Key",
       "displayName": "Bismuth Key",
       "icon": "assets/item/misc/bismuth_key.png",
@@ -5698,15 +5401,6 @@
       "tier": "LV"
     },
     {
-      "name": "Bismuth Pulley",
-      "displayName": "Bismuth Pulley",
-      "icon": "assets/item/misc/bismuth_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Bismuth Ring",
       "displayName": "Bismuth Ring",
       "icon": "assets/item/misc/bismuth_ring.png",
@@ -5740,15 +5434,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Bismuth Rollers",
-      "displayName": "Bismuth Rollers",
-      "icon": "assets/item/misc/bismuth_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -6130,15 +5815,6 @@
       "tier": "UEV"
     },
     {
-      "name": "Blaze Alloy Impeller",
-      "displayName": "Blaze Alloy Impeller",
-      "icon": "assets/item/misc/blaze_alloy_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UEV"
-    },
-    {
       "name": "Blaze Alloy Key",
       "displayName": "Blaze Alloy Key",
       "icon": "assets/item/misc/blaze_alloy_key.png",
@@ -6229,15 +5905,6 @@
       "tier": "UEV"
     },
     {
-      "name": "Blaze Alloy Pulley",
-      "displayName": "Blaze Alloy Pulley",
-      "icon": "assets/item/misc/blaze_alloy_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UEV"
-    },
-    {
       "name": "Blaze Alloy Ring",
       "displayName": "Blaze Alloy Ring",
       "icon": "assets/item/misc/blaze_alloy_ring.png",
@@ -6271,15 +5938,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UEV"
-    },
-    {
-      "name": "Blaze Alloy Rollers",
-      "displayName": "Blaze Alloy Rollers",
-      "icon": "assets/item/misc/blaze_alloy_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UEV"
     },
     {
@@ -6661,15 +6319,6 @@
       "tier": "UIV"
     },
     {
-      "name": "Bohrium Impeller",
-      "displayName": "Bohrium Impeller",
-      "icon": "assets/item/misc/bohrium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UIV"
-    },
-    {
       "name": "Bohrium Key",
       "displayName": "Bohrium Key",
       "icon": "assets/item/misc/bohrium_key.png",
@@ -6760,15 +6409,6 @@
       "tier": "UIV"
     },
     {
-      "name": "Bohrium Pulley",
-      "displayName": "Bohrium Pulley",
-      "icon": "assets/item/misc/bohrium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UIV"
-    },
-    {
       "name": "Bohrium Ring",
       "displayName": "Bohrium Ring",
       "icon": "assets/item/misc/bohrium_ring.png",
@@ -6802,15 +6442,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UIV"
-    },
-    {
-      "name": "Bohrium Rollers",
-      "displayName": "Bohrium Rollers",
-      "icon": "assets/item/misc/bohrium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UIV"
     },
     {
@@ -7192,15 +6823,6 @@
       "tier": "HV"
     },
     {
-      "name": "Boron Impeller",
-      "displayName": "Boron Impeller",
-      "icon": "assets/item/misc/boron_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Boron Key",
       "displayName": "Boron Key",
       "icon": "assets/item/misc/boron_key.png",
@@ -7291,15 +6913,6 @@
       "tier": "HV"
     },
     {
-      "name": "Boron Pulley",
-      "displayName": "Boron Pulley",
-      "icon": "assets/item/misc/boron_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Boron Ring",
       "displayName": "Boron Ring",
       "icon": "assets/item/misc/boron_ring.png",
@@ -7333,15 +6946,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Boron Rollers",
-      "displayName": "Boron Rollers",
-      "icon": "assets/item/misc/boron_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -7723,15 +7327,6 @@
       "tier": "MV"
     },
     {
-      "name": "Brass Impeller",
-      "displayName": "Brass Impeller",
-      "icon": "assets/item/misc/brass_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Brass Key",
       "displayName": "Brass Key",
       "icon": "assets/item/misc/brass_key.png",
@@ -7822,15 +7417,6 @@
       "tier": "MV"
     },
     {
-      "name": "Brass Pulley",
-      "displayName": "Brass Pulley",
-      "icon": "assets/item/misc/brass_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Brass Ring",
       "displayName": "Brass Ring",
       "icon": "assets/item/misc/brass_ring.png",
@@ -7864,15 +7450,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Brass Rollers",
-      "displayName": "Brass Rollers",
-      "icon": "assets/item/misc/brass_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -8254,15 +7831,6 @@
       "tier": "MV"
     },
     {
-      "name": "Bronze Impeller",
-      "displayName": "Bronze Impeller",
-      "icon": "assets/item/misc/bronze_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Bronze Key",
       "displayName": "Bronze Key",
       "icon": "assets/item/misc/bronze_key.png",
@@ -8353,15 +7921,6 @@
       "tier": "MV"
     },
     {
-      "name": "Bronze Pulley",
-      "displayName": "Bronze Pulley",
-      "icon": "assets/item/misc/bronze_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Bronze Ring",
       "displayName": "Bronze Ring",
       "icon": "assets/item/misc/bronze_ring.png",
@@ -8395,15 +7954,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Bronze Rollers",
-      "displayName": "Bronze Rollers",
-      "icon": "assets/item/misc/bronze_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -8785,15 +8335,6 @@
       "tier": "MV"
     },
     {
-      "name": "Calcium Impeller",
-      "displayName": "Calcium Impeller",
-      "icon": "assets/item/misc/calcium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Calcium Key",
       "displayName": "Calcium Key",
       "icon": "assets/item/misc/calcium_key.png",
@@ -8884,15 +8425,6 @@
       "tier": "MV"
     },
     {
-      "name": "Calcium Pulley",
-      "displayName": "Calcium Pulley",
-      "icon": "assets/item/misc/calcium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Calcium Ring",
       "displayName": "Calcium Ring",
       "icon": "assets/item/misc/calcium_ring.png",
@@ -8926,15 +8458,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Calcium Rollers",
-      "displayName": "Calcium Rollers",
-      "icon": "assets/item/misc/calcium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -9316,15 +8839,6 @@
       "tier": "HV"
     },
     {
-      "name": "Carbon Impeller",
-      "displayName": "Carbon Impeller",
-      "icon": "assets/item/misc/carbon_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Carbon Key",
       "displayName": "Carbon Key",
       "icon": "assets/item/misc/carbon_key.png",
@@ -9415,15 +8929,6 @@
       "tier": "HV"
     },
     {
-      "name": "Carbon Pulley",
-      "displayName": "Carbon Pulley",
-      "icon": "assets/item/misc/carbon_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Carbon Ring",
       "displayName": "Carbon Ring",
       "icon": "assets/item/misc/carbon_ring.png",
@@ -9457,15 +8962,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Carbon Rollers",
-      "displayName": "Carbon Rollers",
-      "icon": "assets/item/misc/carbon_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -9865,15 +9361,6 @@
       "tier": "LV"
     },
     {
-      "name": "Cast Iron Impeller",
-      "displayName": "Cast Iron Impeller",
-      "icon": "assets/item/misc/cast_iron_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Cast Iron Key",
       "displayName": "Cast Iron Key",
       "icon": "assets/item/misc/cast_iron_key.png",
@@ -9991,15 +9478,6 @@
       "tier": "LV"
     },
     {
-      "name": "Cast Iron Pulley",
-      "displayName": "Cast Iron Pulley",
-      "icon": "assets/item/misc/cast_iron_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Cast Iron Ring",
       "displayName": "Cast Iron Ring",
       "icon": "assets/item/misc/cast_iron_ring.png",
@@ -10033,15 +9511,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Cast Iron Rollers",
-      "displayName": "Cast Iron Rollers",
-      "icon": "assets/item/misc/cast_iron_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -10423,15 +9892,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Cerium Impeller",
-      "displayName": "Cerium Impeller",
-      "icon": "assets/item/misc/cerium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Cerium Key",
       "displayName": "Cerium Key",
       "icon": "assets/item/misc/cerium_key.png",
@@ -10522,15 +9982,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Cerium Pulley",
-      "displayName": "Cerium Pulley",
-      "icon": "assets/item/misc/cerium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Cerium Ring",
       "displayName": "Cerium Ring",
       "icon": "assets/item/misc/cerium_ring.png",
@@ -10564,15 +10015,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Cerium Rollers",
-      "displayName": "Cerium Rollers",
-      "icon": "assets/item/misc/cerium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -10954,15 +10396,6 @@
       "tier": "IV"
     },
     {
-      "name": "Cesium Impeller",
-      "displayName": "Cesium Impeller",
-      "icon": "assets/item/misc/cesium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Cesium Key",
       "displayName": "Cesium Key",
       "icon": "assets/item/misc/cesium_key.png",
@@ -11053,15 +10486,6 @@
       "tier": "IV"
     },
     {
-      "name": "Cesium Pulley",
-      "displayName": "Cesium Pulley",
-      "icon": "assets/item/misc/cesium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Cesium Ring",
       "displayName": "Cesium Ring",
       "icon": "assets/item/misc/cesium_ring.png",
@@ -11095,15 +10519,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Cesium Rollers",
-      "displayName": "Cesium Rollers",
-      "icon": "assets/item/misc/cesium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -11485,15 +10900,6 @@
       "tier": "MV"
     },
     {
-      "name": "Chromium Impeller",
-      "displayName": "Chromium Impeller",
-      "icon": "assets/item/misc/chromium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Chromium Key",
       "displayName": "Chromium Key",
       "icon": "assets/item/misc/chromium_key.png",
@@ -11584,15 +10990,6 @@
       "tier": "MV"
     },
     {
-      "name": "Chromium Pulley",
-      "displayName": "Chromium Pulley",
-      "icon": "assets/item/misc/chromium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Chromium Ring",
       "displayName": "Chromium Ring",
       "icon": "assets/item/misc/chromium_ring.png",
@@ -11626,15 +11023,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Chromium Rollers",
-      "displayName": "Chromium Rollers",
-      "icon": "assets/item/misc/chromium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -12016,15 +11404,6 @@
       "tier": "HV"
     },
     {
-      "name": "Cobalt Impeller",
-      "displayName": "Cobalt Impeller",
-      "icon": "assets/item/misc/cobalt_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Cobalt Key",
       "displayName": "Cobalt Key",
       "icon": "assets/item/misc/cobalt_key.png",
@@ -12115,15 +11494,6 @@
       "tier": "HV"
     },
     {
-      "name": "Cobalt Pulley",
-      "displayName": "Cobalt Pulley",
-      "icon": "assets/item/misc/cobalt_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Cobalt Ring",
       "displayName": "Cobalt Ring",
       "icon": "assets/item/misc/cobalt_ring.png",
@@ -12157,15 +11527,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Cobalt Rollers",
-      "displayName": "Cobalt Rollers",
-      "icon": "assets/item/misc/cobalt_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -12547,15 +11908,6 @@
       "tier": "HV"
     },
     {
-      "name": "Constantan Impeller",
-      "displayName": "Constantan Impeller",
-      "icon": "assets/item/misc/constantan_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Constantan Key",
       "displayName": "Constantan Key",
       "icon": "assets/item/misc/constantan_key.png",
@@ -12646,15 +11998,6 @@
       "tier": "HV"
     },
     {
-      "name": "Constantan Pulley",
-      "displayName": "Constantan Pulley",
-      "icon": "assets/item/misc/constantan_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Constantan Ring",
       "displayName": "Constantan Ring",
       "icon": "assets/item/misc/constantan_ring.png",
@@ -12688,15 +12031,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Constantan Rollers",
-      "displayName": "Constantan Rollers",
-      "icon": "assets/item/misc/constantan_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -13078,15 +12412,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Copernicium Impeller",
-      "displayName": "Copernicium Impeller",
-      "icon": "assets/item/misc/copernicium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UXV"
-    },
-    {
       "name": "Copernicium Key",
       "displayName": "Copernicium Key",
       "icon": "assets/item/misc/copernicium_key.png",
@@ -13177,15 +12502,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Copernicium Pulley",
-      "displayName": "Copernicium Pulley",
-      "icon": "assets/item/misc/copernicium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UXV"
-    },
-    {
       "name": "Copernicium Ring",
       "displayName": "Copernicium Ring",
       "icon": "assets/item/misc/copernicium_ring.png",
@@ -13219,15 +12535,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UXV"
-    },
-    {
-      "name": "Copernicium Rollers",
-      "displayName": "Copernicium Rollers",
-      "icon": "assets/item/misc/copernicium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UXV"
     },
     {
@@ -13417,15 +12724,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "bolt",
-      "tier": "LV"
-    },
-    {
-      "name": "Copper Busbar",
-      "displayName": "Copper Busbar",
-      "icon": "assets/item/misc/copper_busbar.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "busbar",
       "tier": "LV"
     },
     {
@@ -13627,15 +12925,6 @@
       "tier": "LV"
     },
     {
-      "name": "Copper Impeller",
-      "displayName": "Copper Impeller",
-      "icon": "assets/item/misc/copper_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Copper Key",
       "displayName": "Copper Key",
       "icon": "assets/item/misc/copper_key.png",
@@ -13726,15 +13015,6 @@
       "tier": "LV"
     },
     {
-      "name": "Copper Pulley",
-      "displayName": "Copper Pulley",
-      "icon": "assets/item/misc/copper_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Copper Ring",
       "displayName": "Copper Ring",
       "icon": "assets/item/misc/copper_ring.png",
@@ -13768,15 +13048,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Copper Rollers",
-      "displayName": "Copper Rollers",
-      "icon": "assets/item/misc/copper_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -14158,15 +13429,6 @@
       "tier": "HV"
     },
     {
-      "name": "Cupronickel Impeller",
-      "displayName": "Cupronickel Impeller",
-      "icon": "assets/item/misc/cupronickel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Cupronickel Key",
       "displayName": "Cupronickel Key",
       "icon": "assets/item/misc/cupronickel_key.png",
@@ -14257,15 +13519,6 @@
       "tier": "HV"
     },
     {
-      "name": "Cupronickel Pulley",
-      "displayName": "Cupronickel Pulley",
-      "icon": "assets/item/misc/cupronickel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Cupronickel Ring",
       "displayName": "Cupronickel Ring",
       "icon": "assets/item/misc/cupronickel_ring.png",
@@ -14299,15 +13552,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Cupronickel Rollers",
-      "displayName": "Cupronickel Rollers",
-      "icon": "assets/item/misc/cupronickel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -14689,15 +13933,6 @@
       "tier": "MV"
     },
     {
-      "name": "Dark Steel Impeller",
-      "displayName": "Dark Steel Impeller",
-      "icon": "assets/item/misc/dark_steel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Dark Steel Key",
       "displayName": "Dark Steel Key",
       "icon": "assets/item/misc/dark_steel_key.png",
@@ -14788,15 +14023,6 @@
       "tier": "MV"
     },
     {
-      "name": "Dark Steel Pulley",
-      "displayName": "Dark Steel Pulley",
-      "icon": "assets/item/misc/dark_steel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Dark Steel Ring",
       "displayName": "Dark Steel Ring",
       "icon": "assets/item/misc/dark_steel_ring.png",
@@ -14830,15 +14056,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Dark Steel Rollers",
-      "displayName": "Dark Steel Rollers",
-      "icon": "assets/item/misc/dark_steel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -15220,15 +14437,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Darmstadtium Impeller",
-      "displayName": "Darmstadtium Impeller",
-      "icon": "assets/item/misc/darmstadtium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UXV"
-    },
-    {
       "name": "Darmstadtium Key",
       "displayName": "Darmstadtium Key",
       "icon": "assets/item/misc/darmstadtium_key.png",
@@ -15319,15 +14527,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Darmstadtium Pulley",
-      "displayName": "Darmstadtium Pulley",
-      "icon": "assets/item/misc/darmstadtium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UXV"
-    },
-    {
       "name": "Darmstadtium Ring",
       "displayName": "Darmstadtium Ring",
       "icon": "assets/item/misc/darmstadtium_ring.png",
@@ -15361,15 +14560,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UXV"
-    },
-    {
-      "name": "Darmstadtium Rollers",
-      "displayName": "Darmstadtium Rollers",
-      "icon": "assets/item/misc/darmstadtium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UXV"
     },
     {
@@ -15751,15 +14941,6 @@
       "tier": "UMV"
     },
     {
-      "name": "Draconium Impeller",
-      "displayName": "Draconium Impeller",
-      "icon": "assets/item/misc/draconium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UMV"
-    },
-    {
       "name": "Draconium Key",
       "displayName": "Draconium Key",
       "icon": "assets/item/misc/draconium_key.png",
@@ -15850,15 +15031,6 @@
       "tier": "UMV"
     },
     {
-      "name": "Draconium Pulley",
-      "displayName": "Draconium Pulley",
-      "icon": "assets/item/misc/draconium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UMV"
-    },
-    {
       "name": "Draconium Ring",
       "displayName": "Draconium Ring",
       "icon": "assets/item/misc/draconium_ring.png",
@@ -15892,15 +15064,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UMV"
-    },
-    {
-      "name": "Draconium Rollers",
-      "displayName": "Draconium Rollers",
-      "icon": "assets/item/misc/draconium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UMV"
     },
     {
@@ -16282,15 +15445,6 @@
       "tier": "UEV"
     },
     {
-      "name": "Dubnium Impeller",
-      "displayName": "Dubnium Impeller",
-      "icon": "assets/item/misc/dubnium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UEV"
-    },
-    {
       "name": "Dubnium Key",
       "displayName": "Dubnium Key",
       "icon": "assets/item/misc/dubnium_key.png",
@@ -16381,15 +15535,6 @@
       "tier": "UEV"
     },
     {
-      "name": "Dubnium Pulley",
-      "displayName": "Dubnium Pulley",
-      "icon": "assets/item/misc/dubnium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UEV"
-    },
-    {
       "name": "Dubnium Ring",
       "displayName": "Dubnium Ring",
       "icon": "assets/item/misc/dubnium_ring.png",
@@ -16423,15 +15568,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UEV"
-    },
-    {
-      "name": "Dubnium Rollers",
-      "displayName": "Dubnium Rollers",
-      "icon": "assets/item/misc/dubnium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UEV"
     },
     {
@@ -16813,15 +15949,6 @@
       "tier": "EV"
     },
     {
-      "name": "Duralumin Impeller",
-      "displayName": "Duralumin Impeller",
-      "icon": "assets/item/misc/duralumin_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Duralumin Key",
       "displayName": "Duralumin Key",
       "icon": "assets/item/misc/duralumin_key.png",
@@ -16912,15 +16039,6 @@
       "tier": "EV"
     },
     {
-      "name": "Duralumin Pulley",
-      "displayName": "Duralumin Pulley",
-      "icon": "assets/item/misc/duralumin_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Duralumin Ring",
       "displayName": "Duralumin Ring",
       "icon": "assets/item/misc/duralumin_ring.png",
@@ -16954,15 +16072,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Duralumin Rollers",
-      "displayName": "Duralumin Rollers",
-      "icon": "assets/item/misc/duralumin_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -17344,15 +16453,6 @@
       "tier": "IV"
     },
     {
-      "name": "Electrum Impeller",
-      "displayName": "Electrum Impeller",
-      "icon": "assets/item/misc/electrum_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Electrum Key",
       "displayName": "Electrum Key",
       "icon": "assets/item/misc/electrum_key.png",
@@ -17443,15 +16543,6 @@
       "tier": "IV"
     },
     {
-      "name": "Electrum Pulley",
-      "displayName": "Electrum Pulley",
-      "icon": "assets/item/misc/electrum_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Electrum Ring",
       "displayName": "Electrum Ring",
       "icon": "assets/item/misc/electrum_ring.png",
@@ -17485,15 +16576,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Electrum Rollers",
-      "displayName": "Electrum Rollers",
-      "icon": "assets/item/misc/electrum_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -17875,15 +16957,6 @@
       "tier": "IV"
     },
     {
-      "name": "Electrum Flux Impeller",
-      "displayName": "Electrum Flux Impeller",
-      "icon": "assets/item/misc/electrum_flux_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Electrum Flux Key",
       "displayName": "Electrum Flux Key",
       "icon": "assets/item/misc/electrum_flux_key.png",
@@ -17974,15 +17047,6 @@
       "tier": "IV"
     },
     {
-      "name": "Electrum Flux Pulley",
-      "displayName": "Electrum Flux Pulley",
-      "icon": "assets/item/misc/electrum_flux_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Electrum Flux Ring",
       "displayName": "Electrum Flux Ring",
       "icon": "assets/item/misc/electrum_flux_ring.png",
@@ -18016,15 +17080,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Electrum Flux Rollers",
-      "displayName": "Electrum Flux Rollers",
-      "icon": "assets/item/misc/electrum_flux_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -18406,15 +17461,6 @@
       "tier": "UEV"
     },
     {
-      "name": "Enderium Impeller",
-      "displayName": "Enderium Impeller",
-      "icon": "assets/item/misc/enderium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UEV"
-    },
-    {
       "name": "Enderium Key",
       "displayName": "Enderium Key",
       "icon": "assets/item/misc/enderium_key.png",
@@ -18505,15 +17551,6 @@
       "tier": "UEV"
     },
     {
-      "name": "Enderium Pulley",
-      "displayName": "Enderium Pulley",
-      "icon": "assets/item/misc/enderium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UEV"
-    },
-    {
       "name": "Enderium Ring",
       "displayName": "Enderium Ring",
       "icon": "assets/item/misc/enderium_ring.png",
@@ -18547,15 +17584,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UEV"
-    },
-    {
-      "name": "Enderium Rollers",
-      "displayName": "Enderium Rollers",
-      "icon": "assets/item/misc/enderium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UEV"
     },
     {
@@ -18937,15 +17965,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Gadolinium Impeller",
-      "displayName": "Gadolinium Impeller",
-      "icon": "assets/item/misc/gadolinium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Gadolinium Key",
       "displayName": "Gadolinium Key",
       "icon": "assets/item/misc/gadolinium_key.png",
@@ -19036,15 +18055,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Gadolinium Pulley",
-      "displayName": "Gadolinium Pulley",
-      "icon": "assets/item/misc/gadolinium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Gadolinium Ring",
       "displayName": "Gadolinium Ring",
       "icon": "assets/item/misc/gadolinium_ring.png",
@@ -19078,15 +18088,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Gadolinium Rollers",
-      "displayName": "Gadolinium Rollers",
-      "icon": "assets/item/misc/gadolinium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -19468,15 +18469,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Galinstan Impeller",
-      "displayName": "Galinstan Impeller",
-      "icon": "assets/item/misc/galinstan_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ULV"
-    },
-    {
       "name": "Galinstan Key",
       "displayName": "Galinstan Key",
       "icon": "assets/item/misc/galinstan_key.png",
@@ -19567,15 +18559,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Galinstan Pulley",
-      "displayName": "Galinstan Pulley",
-      "icon": "assets/item/misc/galinstan_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ULV"
-    },
-    {
       "name": "Galinstan Ring",
       "displayName": "Galinstan Ring",
       "icon": "assets/item/misc/galinstan_ring.png",
@@ -19609,15 +18592,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ULV"
-    },
-    {
-      "name": "Galinstan Rollers",
-      "displayName": "Galinstan Rollers",
-      "icon": "assets/item/misc/galinstan_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ULV"
     },
     {
@@ -19999,15 +18973,6 @@
       "tier": "HV"
     },
     {
-      "name": "Gallium Impeller",
-      "displayName": "Gallium Impeller",
-      "icon": "assets/item/misc/gallium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Gallium Key",
       "displayName": "Gallium Key",
       "icon": "assets/item/misc/gallium_key.png",
@@ -20098,15 +19063,6 @@
       "tier": "HV"
     },
     {
-      "name": "Gallium Pulley",
-      "displayName": "Gallium Pulley",
-      "icon": "assets/item/misc/gallium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Gallium Ring",
       "displayName": "Gallium Ring",
       "icon": "assets/item/misc/gallium_ring.png",
@@ -20140,15 +19096,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Gallium Rollers",
-      "displayName": "Gallium Rollers",
-      "icon": "assets/item/misc/gallium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -20530,15 +19477,6 @@
       "tier": "IV"
     },
     {
-      "name": "Gold Impeller",
-      "displayName": "Gold Impeller",
-      "icon": "assets/item/misc/gold_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Gold Key",
       "displayName": "Gold Key",
       "icon": "assets/item/misc/gold_key.png",
@@ -20629,15 +19567,6 @@
       "tier": "IV"
     },
     {
-      "name": "Gold Pulley",
-      "displayName": "Gold Pulley",
-      "icon": "assets/item/misc/gold_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Gold Ring",
       "displayName": "Gold Ring",
       "icon": "assets/item/misc/gold_ring.png",
@@ -20671,15 +19600,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Gold Rollers",
-      "displayName": "Gold Rollers",
-      "icon": "assets/item/misc/gold_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -21061,15 +19981,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Hafnium Impeller",
-      "displayName": "Hafnium Impeller",
-      "icon": "assets/item/misc/hafnium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LuV"
-    },
-    {
       "name": "Hafnium Key",
       "displayName": "Hafnium Key",
       "icon": "assets/item/misc/hafnium_key.png",
@@ -21160,15 +20071,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Hafnium Pulley",
-      "displayName": "Hafnium Pulley",
-      "icon": "assets/item/misc/hafnium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LuV"
-    },
-    {
       "name": "Hafnium Ring",
       "displayName": "Hafnium Ring",
       "icon": "assets/item/misc/hafnium_ring.png",
@@ -21202,15 +20104,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LuV"
-    },
-    {
-      "name": "Hafnium Rollers",
-      "displayName": "Hafnium Rollers",
-      "icon": "assets/item/misc/hafnium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LuV"
     },
     {
@@ -21592,15 +20485,6 @@
       "tier": "UIV"
     },
     {
-      "name": "Hassium Impeller",
-      "displayName": "Hassium Impeller",
-      "icon": "assets/item/misc/hassium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UIV"
-    },
-    {
       "name": "Hassium Key",
       "displayName": "Hassium Key",
       "icon": "assets/item/misc/hassium_key.png",
@@ -21691,15 +20575,6 @@
       "tier": "UIV"
     },
     {
-      "name": "Hassium Pulley",
-      "displayName": "Hassium Pulley",
-      "icon": "assets/item/misc/hassium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UIV"
-    },
-    {
       "name": "Hassium Ring",
       "displayName": "Hassium Ring",
       "icon": "assets/item/misc/hassium_ring.png",
@@ -21733,15 +20608,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UIV"
-    },
-    {
-      "name": "Hassium Rollers",
-      "displayName": "Hassium Rollers",
-      "icon": "assets/item/misc/hassium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UIV"
     },
     {
@@ -22123,15 +20989,6 @@
       "tier": "HV"
     },
     {
-      "name": "Indium Impeller",
-      "displayName": "Indium Impeller",
-      "icon": "assets/item/misc/indium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Indium Key",
       "displayName": "Indium Key",
       "icon": "assets/item/misc/indium_key.png",
@@ -22222,15 +21079,6 @@
       "tier": "HV"
     },
     {
-      "name": "Indium Pulley",
-      "displayName": "Indium Pulley",
-      "icon": "assets/item/misc/indium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Indium Ring",
       "displayName": "Indium Ring",
       "icon": "assets/item/misc/indium_ring.png",
@@ -22264,15 +21112,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Indium Rollers",
-      "displayName": "Indium Rollers",
-      "icon": "assets/item/misc/indium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -22654,15 +21493,6 @@
       "tier": "HV"
     },
     {
-      "name": "Invar Impeller",
-      "displayName": "Invar Impeller",
-      "icon": "assets/item/misc/invar_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Invar Key",
       "displayName": "Invar Key",
       "icon": "assets/item/misc/invar_key.png",
@@ -22753,15 +21583,6 @@
       "tier": "HV"
     },
     {
-      "name": "Invar Pulley",
-      "displayName": "Invar Pulley",
-      "icon": "assets/item/misc/invar_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Invar Ring",
       "displayName": "Invar Ring",
       "icon": "assets/item/misc/invar_ring.png",
@@ -22795,15 +21616,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Invar Rollers",
-      "displayName": "Invar Rollers",
-      "icon": "assets/item/misc/invar_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -23185,15 +21997,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Iridium Impeller",
-      "displayName": "Iridium Impeller",
-      "icon": "assets/item/misc/iridium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Iridium Key",
       "displayName": "Iridium Key",
       "icon": "assets/item/misc/iridium_key.png",
@@ -23284,15 +22087,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Iridium Pulley",
-      "displayName": "Iridium Pulley",
-      "icon": "assets/item/misc/iridium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Iridium Ring",
       "displayName": "Iridium Ring",
       "icon": "assets/item/misc/iridium_ring.png",
@@ -23326,15 +22120,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Iridium Rollers",
-      "displayName": "Iridium Rollers",
-      "icon": "assets/item/misc/iridium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -23716,15 +22501,6 @@
       "tier": "HV"
     },
     {
-      "name": "Kanthal Impeller",
-      "displayName": "Kanthal Impeller",
-      "icon": "assets/item/misc/kanthal_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Kanthal Key",
       "displayName": "Kanthal Key",
       "icon": "assets/item/misc/kanthal_key.png",
@@ -23815,15 +22591,6 @@
       "tier": "HV"
     },
     {
-      "name": "Kanthal Pulley",
-      "displayName": "Kanthal Pulley",
-      "icon": "assets/item/misc/kanthal_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Kanthal Ring",
       "displayName": "Kanthal Ring",
       "icon": "assets/item/misc/kanthal_ring.png",
@@ -23857,15 +22624,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Kanthal Rollers",
-      "displayName": "Kanthal Rollers",
-      "icon": "assets/item/misc/kanthal_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -24247,15 +23005,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Lanthanum Impeller",
-      "displayName": "Lanthanum Impeller",
-      "icon": "assets/item/misc/lanthanum_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Lanthanum Key",
       "displayName": "Lanthanum Key",
       "icon": "assets/item/misc/lanthanum_key.png",
@@ -24346,15 +23095,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Lanthanum Pulley",
-      "displayName": "Lanthanum Pulley",
-      "icon": "assets/item/misc/lanthanum_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Lanthanum Ring",
       "displayName": "Lanthanum Ring",
       "icon": "assets/item/misc/lanthanum_ring.png",
@@ -24388,15 +23128,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Lanthanum Rollers",
-      "displayName": "Lanthanum Rollers",
-      "icon": "assets/item/misc/lanthanum_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -24778,15 +23509,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Lawrencium Impeller",
-      "displayName": "Lawrencium Impeller",
-      "icon": "assets/item/misc/lawrencium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "OpV"
-    },
-    {
       "name": "Lawrencium Key",
       "displayName": "Lawrencium Key",
       "icon": "assets/item/misc/lawrencium_key.png",
@@ -24877,15 +23599,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Lawrencium Pulley",
-      "displayName": "Lawrencium Pulley",
-      "icon": "assets/item/misc/lawrencium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "OpV"
-    },
-    {
       "name": "Lawrencium Ring",
       "displayName": "Lawrencium Ring",
       "icon": "assets/item/misc/lawrencium_ring.png",
@@ -24919,15 +23632,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "OpV"
-    },
-    {
-      "name": "Lawrencium Rollers",
-      "displayName": "Lawrencium Rollers",
-      "icon": "assets/item/misc/lawrencium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "OpV"
     },
     {
@@ -25318,15 +24022,6 @@
       "tier": "LV"
     },
     {
-      "name": "Lead Impeller",
-      "displayName": "Lead Impeller",
-      "icon": "assets/item/misc/lead_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Lead Key",
       "displayName": "Lead Key",
       "icon": "assets/item/misc/lead_key.png",
@@ -25417,15 +24112,6 @@
       "tier": "LV"
     },
     {
-      "name": "Lead Pulley",
-      "displayName": "Lead Pulley",
-      "icon": "assets/item/misc/lead_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Lead Ring",
       "displayName": "Lead Ring",
       "icon": "assets/item/misc/lead_ring.png",
@@ -25459,15 +24145,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Lead Rollers",
-      "displayName": "Lead Rollers",
-      "icon": "assets/item/misc/lead_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -25849,15 +24526,6 @@
       "tier": "EV"
     },
     {
-      "name": "Lithium Impeller",
-      "displayName": "Lithium Impeller",
-      "icon": "assets/item/misc/lithium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Lithium Key",
       "displayName": "Lithium Key",
       "icon": "assets/item/misc/lithium_key.png",
@@ -25948,15 +24616,6 @@
       "tier": "EV"
     },
     {
-      "name": "Lithium Pulley",
-      "displayName": "Lithium Pulley",
-      "icon": "assets/item/misc/lithium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Lithium Ring",
       "displayName": "Lithium Ring",
       "icon": "assets/item/misc/lithium_ring.png",
@@ -25990,15 +24649,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Lithium Rollers",
-      "displayName": "Lithium Rollers",
-      "icon": "assets/item/misc/lithium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -26380,15 +25030,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Livermorium Impeller",
-      "displayName": "Livermorium Impeller",
-      "icon": "assets/item/misc/livermorium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "OpV"
-    },
-    {
       "name": "Livermorium Key",
       "displayName": "Livermorium Key",
       "icon": "assets/item/misc/livermorium_key.png",
@@ -26479,15 +25120,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Livermorium Pulley",
-      "displayName": "Livermorium Pulley",
-      "icon": "assets/item/misc/livermorium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "OpV"
-    },
-    {
       "name": "Livermorium Ring",
       "displayName": "Livermorium Ring",
       "icon": "assets/item/misc/livermorium_ring.png",
@@ -26521,15 +25153,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "OpV"
-    },
-    {
-      "name": "Livermorium Rollers",
-      "displayName": "Livermorium Rollers",
-      "icon": "assets/item/misc/livermorium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "OpV"
     },
     {
@@ -26911,15 +25534,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Lumium Impeller",
-      "displayName": "Lumium Impeller",
-      "icon": "assets/item/misc/lumium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Lumium Key",
       "displayName": "Lumium Key",
       "icon": "assets/item/misc/lumium_key.png",
@@ -27010,15 +25624,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Lumium Pulley",
-      "displayName": "Lumium Pulley",
-      "icon": "assets/item/misc/lumium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Lumium Ring",
       "displayName": "Lumium Ring",
       "icon": "assets/item/misc/lumium_ring.png",
@@ -27052,15 +25657,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Lumium Rollers",
-      "displayName": "Lumium Rollers",
-      "icon": "assets/item/misc/lumium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -27442,15 +26038,6 @@
       "tier": "EV"
     },
     {
-      "name": "Magnalium Impeller",
-      "displayName": "Magnalium Impeller",
-      "icon": "assets/item/misc/magnalium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Magnalium Key",
       "displayName": "Magnalium Key",
       "icon": "assets/item/misc/magnalium_key.png",
@@ -27541,15 +26128,6 @@
       "tier": "EV"
     },
     {
-      "name": "Magnalium Pulley",
-      "displayName": "Magnalium Pulley",
-      "icon": "assets/item/misc/magnalium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Magnalium Ring",
       "displayName": "Magnalium Ring",
       "icon": "assets/item/misc/magnalium_ring.png",
@@ -27583,15 +26161,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Magnalium Rollers",
-      "displayName": "Magnalium Rollers",
-      "icon": "assets/item/misc/magnalium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -27973,15 +26542,6 @@
       "tier": "MV"
     },
     {
-      "name": "Magnesium Impeller",
-      "displayName": "Magnesium Impeller",
-      "icon": "assets/item/misc/magnesium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Magnesium Key",
       "displayName": "Magnesium Key",
       "icon": "assets/item/misc/magnesium_key.png",
@@ -28072,15 +26632,6 @@
       "tier": "MV"
     },
     {
-      "name": "Magnesium Pulley",
-      "displayName": "Magnesium Pulley",
-      "icon": "assets/item/misc/magnesium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Magnesium Ring",
       "displayName": "Magnesium Ring",
       "icon": "assets/item/misc/magnesium_ring.png",
@@ -28114,15 +26665,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Magnesium Rollers",
-      "displayName": "Magnesium Rollers",
-      "icon": "assets/item/misc/magnesium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -28504,15 +27046,6 @@
       "tier": "MV"
     },
     {
-      "name": "Manganese Bronze Impeller",
-      "displayName": "Manganese Bronze Impeller",
-      "icon": "assets/item/misc/manganese_bronze_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Manganese Bronze Key",
       "displayName": "Manganese Bronze Key",
       "icon": "assets/item/misc/manganese_bronze_key.png",
@@ -28603,15 +27136,6 @@
       "tier": "MV"
     },
     {
-      "name": "Manganese Bronze Pulley",
-      "displayName": "Manganese Bronze Pulley",
-      "icon": "assets/item/misc/manganese_bronze_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Manganese Bronze Ring",
       "displayName": "Manganese Bronze Ring",
       "icon": "assets/item/misc/manganese_bronze_ring.png",
@@ -28645,15 +27169,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Manganese Bronze Rollers",
-      "displayName": "Manganese Bronze Rollers",
-      "icon": "assets/item/misc/manganese_bronze_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -29035,15 +27550,6 @@
       "tier": "UMV"
     },
     {
-      "name": "Meitnerium Impeller",
-      "displayName": "Meitnerium Impeller",
-      "icon": "assets/item/misc/meitnerium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UMV"
-    },
-    {
       "name": "Meitnerium Key",
       "displayName": "Meitnerium Key",
       "icon": "assets/item/misc/meitnerium_key.png",
@@ -29134,15 +27640,6 @@
       "tier": "UMV"
     },
     {
-      "name": "Meitnerium Pulley",
-      "displayName": "Meitnerium Pulley",
-      "icon": "assets/item/misc/meitnerium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UMV"
-    },
-    {
       "name": "Meitnerium Ring",
       "displayName": "Meitnerium Ring",
       "icon": "assets/item/misc/meitnerium_ring.png",
@@ -29176,15 +27673,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UMV"
-    },
-    {
-      "name": "Meitnerium Rollers",
-      "displayName": "Meitnerium Rollers",
-      "icon": "assets/item/misc/meitnerium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UMV"
     },
     {
@@ -29566,15 +28054,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Mithril Impeller",
-      "displayName": "Mithril Impeller",
-      "icon": "assets/item/misc/mithril_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UXV"
-    },
-    {
       "name": "Mithril Key",
       "displayName": "Mithril Key",
       "icon": "assets/item/misc/mithril_key.png",
@@ -29665,15 +28144,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Mithril Pulley",
-      "displayName": "Mithril Pulley",
-      "icon": "assets/item/misc/mithril_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UXV"
-    },
-    {
       "name": "Mithril Ring",
       "displayName": "Mithril Ring",
       "icon": "assets/item/misc/mithril_ring.png",
@@ -29707,15 +28177,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UXV"
-    },
-    {
-      "name": "Mithril Rollers",
-      "displayName": "Mithril Rollers",
-      "icon": "assets/item/misc/mithril_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UXV"
     },
     {
@@ -30097,15 +28558,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Molybdenum Impeller",
-      "displayName": "Molybdenum Impeller",
-      "icon": "assets/item/misc/molybdenum_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LuV"
-    },
-    {
       "name": "Molybdenum Key",
       "displayName": "Molybdenum Key",
       "icon": "assets/item/misc/molybdenum_key.png",
@@ -30196,15 +28648,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Molybdenum Pulley",
-      "displayName": "Molybdenum Pulley",
-      "icon": "assets/item/misc/molybdenum_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LuV"
-    },
-    {
       "name": "Molybdenum Ring",
       "displayName": "Molybdenum Ring",
       "icon": "assets/item/misc/molybdenum_ring.png",
@@ -30238,15 +28681,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LuV"
-    },
-    {
-      "name": "Molybdenum Rollers",
-      "displayName": "Molybdenum Rollers",
-      "icon": "assets/item/misc/molybdenum_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LuV"
     },
     {
@@ -30628,15 +29062,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Moscovium Impeller",
-      "displayName": "Moscovium Impeller",
-      "icon": "assets/item/misc/moscovium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "OpV"
-    },
-    {
       "name": "Moscovium Key",
       "displayName": "Moscovium Key",
       "icon": "assets/item/misc/moscovium_key.png",
@@ -30727,15 +29152,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Moscovium Pulley",
-      "displayName": "Moscovium Pulley",
-      "icon": "assets/item/misc/moscovium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "OpV"
-    },
-    {
       "name": "Moscovium Ring",
       "displayName": "Moscovium Ring",
       "icon": "assets/item/misc/moscovium_ring.png",
@@ -30769,15 +29185,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "OpV"
-    },
-    {
-      "name": "Moscovium Rollers",
-      "displayName": "Moscovium Rollers",
-      "icon": "assets/item/misc/moscovium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "OpV"
     },
     {
@@ -31159,15 +29566,6 @@
       "tier": "UIV"
     },
     {
-      "name": "Naquadah Impeller",
-      "displayName": "Naquadah Impeller",
-      "icon": "assets/item/misc/naquadah_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UIV"
-    },
-    {
       "name": "Naquadah Key",
       "displayName": "Naquadah Key",
       "icon": "assets/item/misc/naquadah_key.png",
@@ -31258,15 +29656,6 @@
       "tier": "UIV"
     },
     {
-      "name": "Naquadah Pulley",
-      "displayName": "Naquadah Pulley",
-      "icon": "assets/item/misc/naquadah_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UIV"
-    },
-    {
       "name": "Naquadah Ring",
       "displayName": "Naquadah Ring",
       "icon": "assets/item/misc/naquadah_ring.png",
@@ -31300,15 +29689,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UIV"
-    },
-    {
-      "name": "Naquadah Rollers",
-      "displayName": "Naquadah Rollers",
-      "icon": "assets/item/misc/naquadah_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UIV"
     },
     {
@@ -31690,15 +30070,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Neodymium Impeller",
-      "displayName": "Neodymium Impeller",
-      "icon": "assets/item/misc/neodymium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Neodymium Key",
       "displayName": "Neodymium Key",
       "icon": "assets/item/misc/neodymium_key.png",
@@ -31789,15 +30160,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Neodymium Pulley",
-      "displayName": "Neodymium Pulley",
-      "icon": "assets/item/misc/neodymium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Neodymium Ring",
       "displayName": "Neodymium Ring",
       "icon": "assets/item/misc/neodymium_ring.png",
@@ -31831,15 +30193,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Neodymium Rollers",
-      "displayName": "Neodymium Rollers",
-      "icon": "assets/item/misc/neodymium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -32221,15 +30574,6 @@
       "tier": "UV"
     },
     {
-      "name": "Neptunium Impeller",
-      "displayName": "Neptunium Impeller",
-      "icon": "assets/item/misc/neptunium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UV"
-    },
-    {
       "name": "Neptunium Key",
       "displayName": "Neptunium Key",
       "icon": "assets/item/misc/neptunium_key.png",
@@ -32320,15 +30664,6 @@
       "tier": "UV"
     },
     {
-      "name": "Neptunium Pulley",
-      "displayName": "Neptunium Pulley",
-      "icon": "assets/item/misc/neptunium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UV"
-    },
-    {
       "name": "Neptunium Ring",
       "displayName": "Neptunium Ring",
       "icon": "assets/item/misc/neptunium_ring.png",
@@ -32362,15 +30697,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UV"
-    },
-    {
-      "name": "Neptunium Rollers",
-      "displayName": "Neptunium Rollers",
-      "icon": "assets/item/misc/neptunium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UV"
     },
     {
@@ -32761,15 +31087,6 @@
       "tier": "HV"
     },
     {
-      "name": "Nichrome Impeller",
-      "displayName": "Nichrome Impeller",
-      "icon": "assets/item/misc/nichrome_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Nichrome Key",
       "displayName": "Nichrome Key",
       "icon": "assets/item/misc/nichrome_key.png",
@@ -32860,15 +31177,6 @@
       "tier": "HV"
     },
     {
-      "name": "Nichrome Pulley",
-      "displayName": "Nichrome Pulley",
-      "icon": "assets/item/misc/nichrome_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Nichrome Ring",
       "displayName": "Nichrome Ring",
       "icon": "assets/item/misc/nichrome_ring.png",
@@ -32902,15 +31210,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Nichrome Rollers",
-      "displayName": "Nichrome Rollers",
-      "icon": "assets/item/misc/nichrome_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -33292,15 +31591,6 @@
       "tier": "HV"
     },
     {
-      "name": "Nickel Impeller",
-      "displayName": "Nickel Impeller",
-      "icon": "assets/item/misc/nickel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Nickel Key",
       "displayName": "Nickel Key",
       "icon": "assets/item/misc/nickel_key.png",
@@ -33391,15 +31681,6 @@
       "tier": "HV"
     },
     {
-      "name": "Nickel Pulley",
-      "displayName": "Nickel Pulley",
-      "icon": "assets/item/misc/nickel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Nickel Ring",
       "displayName": "Nickel Ring",
       "icon": "assets/item/misc/nickel_ring.png",
@@ -33433,15 +31714,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Nickel Rollers",
-      "displayName": "Nickel Rollers",
-      "icon": "assets/item/misc/nickel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -33823,15 +32095,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Nihonium Impeller",
-      "displayName": "Nihonium Impeller",
-      "icon": "assets/item/misc/nihonium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "OpV"
-    },
-    {
       "name": "Nihonium Key",
       "displayName": "Nihonium Key",
       "icon": "assets/item/misc/nihonium_key.png",
@@ -33922,15 +32185,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Nihonium Pulley",
-      "displayName": "Nihonium Pulley",
-      "icon": "assets/item/misc/nihonium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "OpV"
-    },
-    {
       "name": "Nihonium Ring",
       "displayName": "Nihonium Ring",
       "icon": "assets/item/misc/nihonium_ring.png",
@@ -33964,15 +32218,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "OpV"
-    },
-    {
-      "name": "Nihonium Rollers",
-      "displayName": "Nihonium Rollers",
-      "icon": "assets/item/misc/nihonium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "OpV"
     },
     {
@@ -34354,15 +32599,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Niobium Impeller",
-      "displayName": "Niobium Impeller",
-      "icon": "assets/item/misc/niobium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LuV"
-    },
-    {
       "name": "Niobium Key",
       "displayName": "Niobium Key",
       "icon": "assets/item/misc/niobium_key.png",
@@ -34453,15 +32689,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Niobium Pulley",
-      "displayName": "Niobium Pulley",
-      "icon": "assets/item/misc/niobium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LuV"
-    },
-    {
       "name": "Niobium Ring",
       "displayName": "Niobium Ring",
       "icon": "assets/item/misc/niobium_ring.png",
@@ -34495,15 +32722,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LuV"
-    },
-    {
-      "name": "Niobium Rollers",
-      "displayName": "Niobium Rollers",
-      "icon": "assets/item/misc/niobium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LuV"
     },
     {
@@ -34885,15 +33103,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Nobelium Impeller",
-      "displayName": "Nobelium Impeller",
-      "icon": "assets/item/misc/nobelium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "OpV"
-    },
-    {
       "name": "Nobelium Key",
       "displayName": "Nobelium Key",
       "icon": "assets/item/misc/nobelium_key.png",
@@ -34984,15 +33193,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Nobelium Pulley",
-      "displayName": "Nobelium Pulley",
-      "icon": "assets/item/misc/nobelium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "OpV"
-    },
-    {
       "name": "Nobelium Ring",
       "displayName": "Nobelium Ring",
       "icon": "assets/item/misc/nobelium_ring.png",
@@ -35026,15 +33226,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "OpV"
-    },
-    {
-      "name": "Nobelium Rollers",
-      "displayName": "Nobelium Rollers",
-      "icon": "assets/item/misc/nobelium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "OpV"
     },
     {
@@ -35416,15 +33607,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Neutronium Impeller",
-      "displayName": "Neutronium Impeller",
-      "icon": "assets/item/misc/neutronium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "OpV"
-    },
-    {
       "name": "Neutronium Key",
       "displayName": "Neutronium Key",
       "icon": "assets/item/misc/neutronium_key.png",
@@ -35515,15 +33697,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Neutronium Pulley",
-      "displayName": "Neutronium Pulley",
-      "icon": "assets/item/misc/neutronium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "OpV"
-    },
-    {
       "name": "Neutronium Ring",
       "displayName": "Neutronium Ring",
       "icon": "assets/item/misc/neutronium_ring.png",
@@ -35557,15 +33730,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "OpV"
-    },
-    {
-      "name": "Neutronium Rollers",
-      "displayName": "Neutronium Rollers",
-      "icon": "assets/item/misc/neutronium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "OpV"
     },
     {
@@ -35947,15 +34111,6 @@
       "tier": "IV"
     },
     {
-      "name": "Nordic Gold Impeller",
-      "displayName": "Nordic Gold Impeller",
-      "icon": "assets/item/misc/nordic_gold_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Nordic Gold Key",
       "displayName": "Nordic Gold Key",
       "icon": "assets/item/misc/nordic_gold_key.png",
@@ -36046,15 +34201,6 @@
       "tier": "IV"
     },
     {
-      "name": "Nordic Gold Pulley",
-      "displayName": "Nordic Gold Pulley",
-      "icon": "assets/item/misc/nordic_gold_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Nordic Gold Ring",
       "displayName": "Nordic Gold Ring",
       "icon": "assets/item/misc/nordic_gold_ring.png",
@@ -36088,15 +34234,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Nordic Gold Rollers",
-      "displayName": "Nordic Gold Rollers",
-      "icon": "assets/item/misc/nordic_gold_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -36478,15 +34615,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Osmium Impeller",
-      "displayName": "Osmium Impeller",
-      "icon": "assets/item/misc/osmium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Osmium Key",
       "displayName": "Osmium Key",
       "icon": "assets/item/misc/osmium_key.png",
@@ -36577,15 +34705,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Osmium Pulley",
-      "displayName": "Osmium Pulley",
-      "icon": "assets/item/misc/osmium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Osmium Ring",
       "displayName": "Osmium Ring",
       "icon": "assets/item/misc/osmium_ring.png",
@@ -36619,15 +34738,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Osmium Rollers",
-      "displayName": "Osmium Rollers",
-      "icon": "assets/item/misc/osmium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -37009,15 +35119,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Palladium Impeller",
-      "displayName": "Palladium Impeller",
-      "icon": "assets/item/misc/palladium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Palladium Key",
       "displayName": "Palladium Key",
       "icon": "assets/item/misc/palladium_key.png",
@@ -37108,15 +35209,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Palladium Pulley",
-      "displayName": "Palladium Pulley",
-      "icon": "assets/item/misc/palladium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Palladium Ring",
       "displayName": "Palladium Ring",
       "icon": "assets/item/misc/palladium_ring.png",
@@ -37150,15 +35242,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Palladium Rollers",
-      "displayName": "Palladium Rollers",
-      "icon": "assets/item/misc/palladium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -37540,15 +35623,6 @@
       "tier": "LV"
     },
     {
-      "name": "Pewter Impeller",
-      "displayName": "Pewter Impeller",
-      "icon": "assets/item/misc/pewter_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Pewter Key",
       "displayName": "Pewter Key",
       "icon": "assets/item/misc/pewter_key.png",
@@ -37639,15 +35713,6 @@
       "tier": "LV"
     },
     {
-      "name": "Pewter Pulley",
-      "displayName": "Pewter Pulley",
-      "icon": "assets/item/misc/pewter_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Pewter Ring",
       "displayName": "Pewter Ring",
       "icon": "assets/item/misc/pewter_ring.png",
@@ -37681,15 +35746,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Pewter Rollers",
-      "displayName": "Pewter Rollers",
-      "icon": "assets/item/misc/pewter_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -38071,15 +36127,6 @@
       "tier": "LV"
     },
     {
-      "name": "Phosphorus Impeller",
-      "displayName": "Phosphorus Impeller",
-      "icon": "assets/item/misc/phosphorus_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Phosphorus Key",
       "displayName": "Phosphorus Key",
       "icon": "assets/item/misc/phosphorus_key.png",
@@ -38170,15 +36217,6 @@
       "tier": "LV"
     },
     {
-      "name": "Phosphorus Pulley",
-      "displayName": "Phosphorus Pulley",
-      "icon": "assets/item/misc/phosphorus_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Phosphorus Ring",
       "displayName": "Phosphorus Ring",
       "icon": "assets/item/misc/phosphorus_ring.png",
@@ -38212,15 +36250,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Phosphorus Rollers",
-      "displayName": "Phosphorus Rollers",
-      "icon": "assets/item/misc/phosphorus_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -38602,15 +36631,6 @@
       "tier": "LV"
     },
     {
-      "name": "Pig Iron Impeller",
-      "displayName": "Pig Iron Impeller",
-      "icon": "assets/item/misc/pig_iron_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Pig Iron Key",
       "displayName": "Pig Iron Key",
       "icon": "assets/item/misc/pig_iron_key.png",
@@ -38701,15 +36721,6 @@
       "tier": "LV"
     },
     {
-      "name": "Pig Iron Pulley",
-      "displayName": "Pig Iron Pulley",
-      "icon": "assets/item/misc/pig_iron_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Pig Iron Ring",
       "displayName": "Pig Iron Ring",
       "icon": "assets/item/misc/pig_iron_ring.png",
@@ -38743,15 +36754,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Pig Iron Rollers",
-      "displayName": "Pig Iron Rollers",
-      "icon": "assets/item/misc/pig_iron_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -39142,15 +37144,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Platinum Impeller",
-      "displayName": "Platinum Impeller",
-      "icon": "assets/item/misc/platinum_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Platinum Key",
       "displayName": "Platinum Key",
       "icon": "assets/item/misc/platinum_key.png",
@@ -39241,15 +37234,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Platinum Pulley",
-      "displayName": "Platinum Pulley",
-      "icon": "assets/item/misc/platinum_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Platinum Ring",
       "displayName": "Platinum Ring",
       "icon": "assets/item/misc/platinum_ring.png",
@@ -39283,15 +37267,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Platinum Rollers",
-      "displayName": "Platinum Rollers",
-      "icon": "assets/item/misc/platinum_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -39673,15 +37648,6 @@
       "tier": "UV"
     },
     {
-      "name": "Plutonium Impeller",
-      "displayName": "Plutonium Impeller",
-      "icon": "assets/item/misc/plutonium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UV"
-    },
-    {
       "name": "Plutonium Key",
       "displayName": "Plutonium Key",
       "icon": "assets/item/misc/plutonium_key.png",
@@ -39772,15 +37738,6 @@
       "tier": "UV"
     },
     {
-      "name": "Plutonium Pulley",
-      "displayName": "Plutonium Pulley",
-      "icon": "assets/item/misc/plutonium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UV"
-    },
-    {
       "name": "Plutonium Ring",
       "displayName": "Plutonium Ring",
       "icon": "assets/item/misc/plutonium_ring.png",
@@ -39814,15 +37771,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UV"
-    },
-    {
-      "name": "Plutonium Rollers",
-      "displayName": "Plutonium Rollers",
-      "icon": "assets/item/misc/plutonium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UV"
     },
     {
@@ -40204,15 +38152,6 @@
       "tier": "MV"
     },
     {
-      "name": "Potassium Impeller",
-      "displayName": "Potassium Impeller",
-      "icon": "assets/item/misc/potassium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Potassium Key",
       "displayName": "Potassium Key",
       "icon": "assets/item/misc/potassium_key.png",
@@ -40303,15 +38242,6 @@
       "tier": "MV"
     },
     {
-      "name": "Potassium Pulley",
-      "displayName": "Potassium Pulley",
-      "icon": "assets/item/misc/potassium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Potassium Ring",
       "displayName": "Potassium Ring",
       "icon": "assets/item/misc/potassium_ring.png",
@@ -40345,15 +38275,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Potassium Rollers",
-      "displayName": "Potassium Rollers",
-      "icon": "assets/item/misc/potassium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -40735,15 +38656,6 @@
       "tier": "MV"
     },
     {
-      "name": "Red Hot Iron Impeller",
-      "displayName": "Red Hot Iron Impeller",
-      "icon": "assets/item/misc/red_hot_iron_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Red Hot Iron Key",
       "displayName": "Red Hot Iron Key",
       "icon": "assets/item/misc/red_hot_iron_key.png",
@@ -40834,15 +38746,6 @@
       "tier": "MV"
     },
     {
-      "name": "Red Hot Iron Pulley",
-      "displayName": "Red Hot Iron Pulley",
-      "icon": "assets/item/misc/red_hot_iron_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Red Hot Iron Ring",
       "displayName": "Red Hot Iron Ring",
       "icon": "assets/item/misc/red_hot_iron_ring.png",
@@ -40876,15 +38779,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Red Hot Iron Rollers",
-      "displayName": "Red Hot Iron Rollers",
-      "icon": "assets/item/misc/red_hot_iron_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -41266,15 +39160,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Rhodium Impeller",
-      "displayName": "Rhodium Impeller",
-      "icon": "assets/item/misc/rhodium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Rhodium Key",
       "displayName": "Rhodium Key",
       "icon": "assets/item/misc/rhodium_key.png",
@@ -41365,15 +39250,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Rhodium Pulley",
-      "displayName": "Rhodium Pulley",
-      "icon": "assets/item/misc/rhodium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Rhodium Ring",
       "displayName": "Rhodium Ring",
       "icon": "assets/item/misc/rhodium_ring.png",
@@ -41407,15 +39283,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Rhodium Rollers",
-      "displayName": "Rhodium Rollers",
-      "icon": "assets/item/misc/rhodium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -41797,15 +39664,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Roentgenium Impeller",
-      "displayName": "Roentgenium Impeller",
-      "icon": "assets/item/misc/roentgenium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UXV"
-    },
-    {
       "name": "Roentgenium Key",
       "displayName": "Roentgenium Key",
       "icon": "assets/item/misc/roentgenium_key.png",
@@ -41896,15 +39754,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Roentgenium Pulley",
-      "displayName": "Roentgenium Pulley",
-      "icon": "assets/item/misc/roentgenium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UXV"
-    },
-    {
       "name": "Roentgenium Ring",
       "displayName": "Roentgenium Ring",
       "icon": "assets/item/misc/roentgenium_ring.png",
@@ -41938,15 +39787,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UXV"
-    },
-    {
-      "name": "Roentgenium Rollers",
-      "displayName": "Roentgenium Rollers",
-      "icon": "assets/item/misc/roentgenium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UXV"
     },
     {
@@ -42328,15 +40168,6 @@
       "tier": "IV"
     },
     {
-      "name": "Rose Gold Impeller",
-      "displayName": "Rose Gold Impeller",
-      "icon": "assets/item/misc/rose_gold_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Rose Gold Key",
       "displayName": "Rose Gold Key",
       "icon": "assets/item/misc/rose_gold_key.png",
@@ -42427,15 +40258,6 @@
       "tier": "IV"
     },
     {
-      "name": "Rose Gold Pulley",
-      "displayName": "Rose Gold Pulley",
-      "icon": "assets/item/misc/rose_gold_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Rose Gold Ring",
       "displayName": "Rose Gold Ring",
       "icon": "assets/item/misc/rose_gold_ring.png",
@@ -42469,15 +40291,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Rose Gold Rollers",
-      "displayName": "Rose Gold Rollers",
-      "icon": "assets/item/misc/rose_gold_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -42859,15 +40672,6 @@
       "tier": "IV"
     },
     {
-      "name": "Rubidium Impeller",
-      "displayName": "Rubidium Impeller",
-      "icon": "assets/item/misc/rubidium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Rubidium Key",
       "displayName": "Rubidium Key",
       "icon": "assets/item/misc/rubidium_key.png",
@@ -42958,15 +40762,6 @@
       "tier": "IV"
     },
     {
-      "name": "Rubidium Pulley",
-      "displayName": "Rubidium Pulley",
-      "icon": "assets/item/misc/rubidium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Rubidium Ring",
       "displayName": "Rubidium Ring",
       "icon": "assets/item/misc/rubidium_ring.png",
@@ -43000,15 +40795,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Rubidium Rollers",
-      "displayName": "Rubidium Rollers",
-      "icon": "assets/item/misc/rubidium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -43390,15 +41176,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Ruthenium Impeller",
-      "displayName": "Ruthenium Impeller",
-      "icon": "assets/item/misc/ruthenium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Ruthenium Key",
       "displayName": "Ruthenium Key",
       "icon": "assets/item/misc/ruthenium_key.png",
@@ -43489,15 +41266,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Ruthenium Pulley",
-      "displayName": "Ruthenium Pulley",
-      "icon": "assets/item/misc/ruthenium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Ruthenium Ring",
       "displayName": "Ruthenium Ring",
       "icon": "assets/item/misc/ruthenium_ring.png",
@@ -43531,15 +41299,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Ruthenium Rollers",
-      "displayName": "Ruthenium Rollers",
-      "icon": "assets/item/misc/ruthenium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -43921,15 +41680,6 @@
       "tier": "UEV"
     },
     {
-      "name": "Rutherfordium Impeller",
-      "displayName": "Rutherfordium Impeller",
-      "icon": "assets/item/misc/rutherfordium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UEV"
-    },
-    {
       "name": "Rutherfordium Key",
       "displayName": "Rutherfordium Key",
       "icon": "assets/item/misc/rutherfordium_key.png",
@@ -44020,15 +41770,6 @@
       "tier": "UEV"
     },
     {
-      "name": "Rutherfordium Pulley",
-      "displayName": "Rutherfordium Pulley",
-      "icon": "assets/item/misc/rutherfordium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UEV"
-    },
-    {
       "name": "Rutherfordium Ring",
       "displayName": "Rutherfordium Ring",
       "icon": "assets/item/misc/rutherfordium_ring.png",
@@ -44062,15 +41803,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UEV"
-    },
-    {
-      "name": "Rutherfordium Rollers",
-      "displayName": "Rutherfordium Rollers",
-      "icon": "assets/item/misc/rutherfordium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UEV"
     },
     {
@@ -44452,15 +42184,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Samarium Impeller",
-      "displayName": "Samarium Impeller",
-      "icon": "assets/item/misc/samarium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Samarium Key",
       "displayName": "Samarium Key",
       "icon": "assets/item/misc/samarium_key.png",
@@ -44551,15 +42274,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Samarium Pulley",
-      "displayName": "Samarium Pulley",
-      "icon": "assets/item/misc/samarium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Samarium Ring",
       "displayName": "Samarium Ring",
       "icon": "assets/item/misc/samarium_ring.png",
@@ -44593,15 +42307,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Samarium Rollers",
-      "displayName": "Samarium Rollers",
-      "icon": "assets/item/misc/samarium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -44983,15 +42688,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Signalum Impeller",
-      "displayName": "Signalum Impeller",
-      "icon": "assets/item/misc/signalum_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Signalum Key",
       "displayName": "Signalum Key",
       "icon": "assets/item/misc/signalum_key.png",
@@ -45082,15 +42778,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Signalum Pulley",
-      "displayName": "Signalum Pulley",
-      "icon": "assets/item/misc/signalum_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Signalum Ring",
       "displayName": "Signalum Ring",
       "icon": "assets/item/misc/signalum_ring.png",
@@ -45124,15 +42811,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Signalum Rollers",
-      "displayName": "Signalum Rollers",
-      "icon": "assets/item/misc/signalum_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -45514,15 +43192,6 @@
       "tier": "EV"
     },
     {
-      "name": "Silicon Impeller",
-      "displayName": "Silicon Impeller",
-      "icon": "assets/item/misc/silicon_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Silicon Key",
       "displayName": "Silicon Key",
       "icon": "assets/item/misc/silicon_key.png",
@@ -45613,15 +43282,6 @@
       "tier": "EV"
     },
     {
-      "name": "Silicon Pulley",
-      "displayName": "Silicon Pulley",
-      "icon": "assets/item/misc/silicon_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Silicon Ring",
       "displayName": "Silicon Ring",
       "icon": "assets/item/misc/silicon_ring.png",
@@ -45655,15 +43315,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Silicon Rollers",
-      "displayName": "Silicon Rollers",
-      "icon": "assets/item/misc/silicon_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -46045,15 +43696,6 @@
       "tier": "EV"
     },
     {
-      "name": "Silicon Bronze Impeller",
-      "displayName": "Silicon Bronze Impeller",
-      "icon": "assets/item/misc/silicon_bronze_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Silicon Bronze Key",
       "displayName": "Silicon Bronze Key",
       "icon": "assets/item/misc/silicon_bronze_key.png",
@@ -46144,15 +43786,6 @@
       "tier": "EV"
     },
     {
-      "name": "Silicon Bronze Pulley",
-      "displayName": "Silicon Bronze Pulley",
-      "icon": "assets/item/misc/silicon_bronze_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Silicon Bronze Ring",
       "displayName": "Silicon Bronze Ring",
       "icon": "assets/item/misc/silicon_bronze_ring.png",
@@ -46186,15 +43819,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Silicon Bronze Rollers",
-      "displayName": "Silicon Bronze Rollers",
-      "icon": "assets/item/misc/silicon_bronze_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -46387,15 +44011,6 @@
       "tier": "IV"
     },
     {
-      "name": "Silver Busbar",
-      "displayName": "Silver Busbar",
-      "icon": "assets/item/misc/silver_busbar.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "busbar",
-      "tier": "IV"
-    },
-    {
       "name": "Silver Carriage",
       "displayName": "Silver Carriage",
       "icon": "assets/item/misc/silver_carriage.png",
@@ -46585,15 +44200,6 @@
       "tier": "IV"
     },
     {
-      "name": "Silver Impeller",
-      "displayName": "Silver Impeller",
-      "icon": "assets/item/misc/silver_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Silver Key",
       "displayName": "Silver Key",
       "icon": "assets/item/misc/silver_key.png",
@@ -46684,15 +44290,6 @@
       "tier": "IV"
     },
     {
-      "name": "Silver Pulley",
-      "displayName": "Silver Pulley",
-      "icon": "assets/item/misc/silver_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Silver Ring",
       "displayName": "Silver Ring",
       "icon": "assets/item/misc/silver_ring.png",
@@ -46726,15 +44323,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Silver Rollers",
-      "displayName": "Silver Rollers",
-      "icon": "assets/item/misc/silver_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -47116,15 +44704,6 @@
       "tier": "MV"
     },
     {
-      "name": "Sodium Impeller",
-      "displayName": "Sodium Impeller",
-      "icon": "assets/item/misc/sodium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Sodium Key",
       "displayName": "Sodium Key",
       "icon": "assets/item/misc/sodium_key.png",
@@ -47215,15 +44794,6 @@
       "tier": "MV"
     },
     {
-      "name": "Sodium Pulley",
-      "displayName": "Sodium Pulley",
-      "icon": "assets/item/misc/sodium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Sodium Ring",
       "displayName": "Sodium Ring",
       "icon": "assets/item/misc/sodium_ring.png",
@@ -47257,15 +44827,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Sodium Rollers",
-      "displayName": "Sodium Rollers",
-      "icon": "assets/item/misc/sodium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -47647,15 +45208,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Solder Impeller",
-      "displayName": "Solder Impeller",
-      "icon": "assets/item/misc/solder_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ULV"
-    },
-    {
       "name": "Solder Key",
       "displayName": "Solder Key",
       "icon": "assets/item/misc/solder_key.png",
@@ -47746,15 +45298,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Solder Pulley",
-      "displayName": "Solder Pulley",
-      "icon": "assets/item/misc/solder_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ULV"
-    },
-    {
       "name": "Solder Ring",
       "displayName": "Solder Ring",
       "icon": "assets/item/misc/solder_ring.png",
@@ -47788,15 +45331,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ULV"
-    },
-    {
-      "name": "Solder Rollers",
-      "displayName": "Solder Rollers",
-      "icon": "assets/item/misc/solder_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ULV"
     },
     {
@@ -48022,15 +45556,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "cathode_blank",
-      "tier": "HV"
-    },
-    {
-      "name": "Stainless Steel Channel",
-      "displayName": "Stainless Steel Channel",
-      "icon": "assets/item/misc/stainless_steel_channel.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "channel",
       "tier": "HV"
     },
     {
@@ -48268,15 +45793,6 @@
       "tier": "HV"
     },
     {
-      "name": "Stainless Steel Impeller",
-      "displayName": "Stainless Steel Impeller",
-      "icon": "assets/item/misc/stainless_steel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Stainless Steel Key",
       "displayName": "Stainless Steel Key",
       "icon": "assets/item/misc/stainless_steel_key.png",
@@ -48394,15 +45910,6 @@
       "tier": "HV"
     },
     {
-      "name": "Stainless Steel Pulley",
-      "displayName": "Stainless Steel Pulley",
-      "icon": "assets/item/misc/stainless_steel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Stainless Steel Ring",
       "displayName": "Stainless Steel Ring",
       "icon": "assets/item/misc/stainless_steel_ring.png",
@@ -48436,15 +45943,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Stainless Steel Rollers",
-      "displayName": "Stainless Steel Rollers",
-      "icon": "assets/item/misc/stainless_steel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -48652,15 +46150,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "carriage",
-      "tier": "LV"
-    },
-    {
-      "name": "Steel Channel",
-      "displayName": "Steel Channel",
-      "icon": "assets/item/misc/steel_channel.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "channel",
       "tier": "LV"
     },
     {
@@ -48907,15 +46396,6 @@
       "tier": "LV"
     },
     {
-      "name": "Steel Impeller",
-      "displayName": "Steel Impeller",
-      "icon": "assets/item/misc/steel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Steel Key",
       "displayName": "Steel Key",
       "icon": "assets/item/misc/steel_key.png",
@@ -49033,15 +46513,6 @@
       "tier": "LV"
     },
     {
-      "name": "Steel Pulley",
-      "displayName": "Steel Pulley",
-      "icon": "assets/item/misc/steel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Steel Ring",
       "displayName": "Steel Ring",
       "icon": "assets/item/misc/steel_ring.png",
@@ -49075,15 +46546,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Steel Rollers",
-      "displayName": "Steel Rollers",
-      "icon": "assets/item/misc/steel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -49465,15 +46927,6 @@
       "tier": "IV"
     },
     {
-      "name": "Strontium Impeller",
-      "displayName": "Strontium Impeller",
-      "icon": "assets/item/misc/strontium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Strontium Key",
       "displayName": "Strontium Key",
       "icon": "assets/item/misc/strontium_key.png",
@@ -49564,15 +47017,6 @@
       "tier": "IV"
     },
     {
-      "name": "Strontium Pulley",
-      "displayName": "Strontium Pulley",
-      "icon": "assets/item/misc/strontium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Strontium Ring",
       "displayName": "Strontium Ring",
       "icon": "assets/item/misc/strontium_ring.png",
@@ -49606,15 +47050,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Strontium Rollers",
-      "displayName": "Strontium Rollers",
-      "icon": "assets/item/misc/strontium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -49996,15 +47431,6 @@
       "tier": "LV"
     },
     {
-      "name": "Sulfur Impeller",
-      "displayName": "Sulfur Impeller",
-      "icon": "assets/item/misc/sulfur_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Sulfur Key",
       "displayName": "Sulfur Key",
       "icon": "assets/item/misc/sulfur_key.png",
@@ -50095,15 +47521,6 @@
       "tier": "LV"
     },
     {
-      "name": "Sulfur Pulley",
-      "displayName": "Sulfur Pulley",
-      "icon": "assets/item/misc/sulfur_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Sulfur Ring",
       "displayName": "Sulfur Ring",
       "icon": "assets/item/misc/sulfur_ring.png",
@@ -50137,15 +47554,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Sulfur Rollers",
-      "displayName": "Sulfur Rollers",
-      "icon": "assets/item/misc/sulfur_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -50527,15 +47935,6 @@
       "tier": "MV"
     },
     {
-      "name": "Superheated Steel Impeller",
-      "displayName": "Superheated Steel Impeller",
-      "icon": "assets/item/misc/superheated_steel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Superheated Steel Key",
       "displayName": "Superheated Steel Key",
       "icon": "assets/item/misc/superheated_steel_key.png",
@@ -50626,15 +48025,6 @@
       "tier": "MV"
     },
     {
-      "name": "Superheated Steel Pulley",
-      "displayName": "Superheated Steel Pulley",
-      "icon": "assets/item/misc/superheated_steel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Superheated Steel Ring",
       "displayName": "Superheated Steel Ring",
       "icon": "assets/item/misc/superheated_steel_ring.png",
@@ -50668,15 +48058,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Superheated Steel Rollers",
-      "displayName": "Superheated Steel Rollers",
-      "icon": "assets/item/misc/superheated_steel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -51058,15 +48439,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Tantalum Impeller",
-      "displayName": "Tantalum Impeller",
-      "icon": "assets/item/misc/tantalum_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LuV"
-    },
-    {
       "name": "Tantalum Key",
       "displayName": "Tantalum Key",
       "icon": "assets/item/misc/tantalum_key.png",
@@ -51157,15 +48529,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Tantalum Pulley",
-      "displayName": "Tantalum Pulley",
-      "icon": "assets/item/misc/tantalum_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LuV"
-    },
-    {
       "name": "Tantalum Ring",
       "displayName": "Tantalum Ring",
       "icon": "assets/item/misc/tantalum_ring.png",
@@ -51199,15 +48562,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LuV"
-    },
-    {
-      "name": "Tantalum Rollers",
-      "displayName": "Tantalum Rollers",
-      "icon": "assets/item/misc/tantalum_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LuV"
     },
     {
@@ -51589,15 +48943,6 @@
       "tier": "HV"
     },
     {
-      "name": "Tellurium Impeller",
-      "displayName": "Tellurium Impeller",
-      "icon": "assets/item/misc/tellurium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Tellurium Key",
       "displayName": "Tellurium Key",
       "icon": "assets/item/misc/tellurium_key.png",
@@ -51688,15 +49033,6 @@
       "tier": "HV"
     },
     {
-      "name": "Tellurium Pulley",
-      "displayName": "Tellurium Pulley",
-      "icon": "assets/item/misc/tellurium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Tellurium Ring",
       "displayName": "Tellurium Ring",
       "icon": "assets/item/misc/tellurium_ring.png",
@@ -51730,15 +49066,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Tellurium Rollers",
-      "displayName": "Tellurium Rollers",
-      "icon": "assets/item/misc/tellurium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -52120,15 +49447,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Tennessine Impeller",
-      "displayName": "Tennessine Impeller",
-      "icon": "assets/item/misc/tennessine_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "OpV"
-    },
-    {
       "name": "Tennessine Key",
       "displayName": "Tennessine Key",
       "icon": "assets/item/misc/tennessine_key.png",
@@ -52219,15 +49537,6 @@
       "tier": "OpV"
     },
     {
-      "name": "Tennessine Pulley",
-      "displayName": "Tennessine Pulley",
-      "icon": "assets/item/misc/tennessine_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "OpV"
-    },
-    {
       "name": "Tennessine Ring",
       "displayName": "Tennessine Ring",
       "icon": "assets/item/misc/tennessine_ring.png",
@@ -52261,15 +49570,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "OpV"
-    },
-    {
-      "name": "Tennessine Rollers",
-      "displayName": "Tennessine Rollers",
-      "icon": "assets/item/misc/tennessine_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "OpV"
     },
     {
@@ -52651,15 +49951,6 @@
       "tier": "HV"
     },
     {
-      "name": "Thallium Impeller",
-      "displayName": "Thallium Impeller",
-      "icon": "assets/item/misc/thallium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Thallium Key",
       "displayName": "Thallium Key",
       "icon": "assets/item/misc/thallium_key.png",
@@ -52750,15 +50041,6 @@
       "tier": "HV"
     },
     {
-      "name": "Thallium Pulley",
-      "displayName": "Thallium Pulley",
-      "icon": "assets/item/misc/thallium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Thallium Ring",
       "displayName": "Thallium Ring",
       "icon": "assets/item/misc/thallium_ring.png",
@@ -52792,15 +50074,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Thallium Rollers",
-      "displayName": "Thallium Rollers",
-      "icon": "assets/item/misc/thallium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -53182,15 +50455,6 @@
       "tier": "UV"
     },
     {
-      "name": "Thorium Impeller",
-      "displayName": "Thorium Impeller",
-      "icon": "assets/item/misc/thorium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UV"
-    },
-    {
       "name": "Thorium Key",
       "displayName": "Thorium Key",
       "icon": "assets/item/misc/thorium_key.png",
@@ -53281,15 +50545,6 @@
       "tier": "UV"
     },
     {
-      "name": "Thorium Pulley",
-      "displayName": "Thorium Pulley",
-      "icon": "assets/item/misc/thorium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UV"
-    },
-    {
       "name": "Thorium Ring",
       "displayName": "Thorium Ring",
       "icon": "assets/item/misc/thorium_ring.png",
@@ -53323,15 +50578,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UV"
-    },
-    {
-      "name": "Thorium Rollers",
-      "displayName": "Thorium Rollers",
-      "icon": "assets/item/misc/thorium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UV"
     },
     {
@@ -53713,15 +50959,6 @@
       "tier": "MV"
     },
     {
-      "name": "Tin Impeller",
-      "displayName": "Tin Impeller",
-      "icon": "assets/item/misc/tin_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Tin Key",
       "displayName": "Tin Key",
       "icon": "assets/item/misc/tin_key.png",
@@ -53812,15 +51049,6 @@
       "tier": "MV"
     },
     {
-      "name": "Tin Pulley",
-      "displayName": "Tin Pulley",
-      "icon": "assets/item/misc/tin_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Tin Ring",
       "displayName": "Tin Ring",
       "icon": "assets/item/misc/tin_ring.png",
@@ -53854,15 +51082,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Tin Rollers",
-      "displayName": "Tin Rollers",
-      "icon": "assets/item/misc/tin_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -54091,15 +51310,6 @@
       "tier": "EV"
     },
     {
-      "name": "Titanium Channel",
-      "displayName": "Titanium Channel",
-      "icon": "assets/item/misc/titanium_channel.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "channel",
-      "tier": "EV"
-    },
-    {
       "name": "Titanium Coil",
       "displayName": "Titanium Coil",
       "icon": "assets/item/misc/titanium_coil.png",
@@ -54325,15 +51535,6 @@
       "tier": "EV"
     },
     {
-      "name": "Titanium Impeller",
-      "displayName": "Titanium Impeller",
-      "icon": "assets/item/misc/titanium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Titanium Key",
       "displayName": "Titanium Key",
       "icon": "assets/item/misc/titanium_key.png",
@@ -54451,15 +51652,6 @@
       "tier": "EV"
     },
     {
-      "name": "Titanium Pulley",
-      "displayName": "Titanium Pulley",
-      "icon": "assets/item/misc/titanium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Titanium Ring",
       "displayName": "Titanium Ring",
       "icon": "assets/item/misc/titanium_ring.png",
@@ -54493,15 +51685,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Titanium Rollers",
-      "displayName": "Titanium Rollers",
-      "icon": "assets/item/misc/titanium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -54883,15 +52066,6 @@
       "tier": "IV"
     },
     {
-      "name": "Titanium Nitride Impeller",
-      "displayName": "Titanium Nitride Impeller",
-      "icon": "assets/item/misc/titanium_nitride_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Titanium Nitride Key",
       "displayName": "Titanium Nitride Key",
       "icon": "assets/item/misc/titanium_nitride_key.png",
@@ -54982,15 +52156,6 @@
       "tier": "IV"
     },
     {
-      "name": "Titanium Nitride Pulley",
-      "displayName": "Titanium Nitride Pulley",
-      "icon": "assets/item/misc/titanium_nitride_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Titanium Nitride Ring",
       "displayName": "Titanium Nitride Ring",
       "icon": "assets/item/misc/titanium_nitride_ring.png",
@@ -55024,15 +52189,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Titanium Nitride Rollers",
-      "displayName": "Titanium Nitride Rollers",
-      "icon": "assets/item/misc/titanium_nitride_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -55414,15 +52570,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Tungsten Impeller",
-      "displayName": "Tungsten Impeller",
-      "icon": "assets/item/misc/tungsten_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Tungsten Key",
       "displayName": "Tungsten Key",
       "icon": "assets/item/misc/tungsten_key.png",
@@ -55513,15 +52660,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Tungsten Pulley",
-      "displayName": "Tungsten Pulley",
-      "icon": "assets/item/misc/tungsten_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Tungsten Ring",
       "displayName": "Tungsten Ring",
       "icon": "assets/item/misc/tungsten_ring.png",
@@ -55555,15 +52693,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Tungsten Rollers",
-      "displayName": "Tungsten Rollers",
-      "icon": "assets/item/misc/tungsten_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -55963,15 +53092,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Tungsten Carbide Impeller",
-      "displayName": "Tungsten Carbide Impeller",
-      "icon": "assets/item/misc/tungsten_carbide_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LuV"
-    },
-    {
       "name": "Tungsten Carbide Key",
       "displayName": "Tungsten Carbide Key",
       "icon": "assets/item/misc/tungsten_carbide_key.png",
@@ -56089,15 +53209,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Tungsten Carbide Pulley",
-      "displayName": "Tungsten Carbide Pulley",
-      "icon": "assets/item/misc/tungsten_carbide_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LuV"
-    },
-    {
       "name": "Tungsten Carbide Ring",
       "displayName": "Tungsten Carbide Ring",
       "icon": "assets/item/misc/tungsten_carbide_ring.png",
@@ -56131,15 +53242,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LuV"
-    },
-    {
-      "name": "Tungsten Carbide Rollers",
-      "displayName": "Tungsten Carbide Rollers",
-      "icon": "assets/item/misc/tungsten_carbide_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LuV"
     },
     {
@@ -56521,15 +53623,6 @@
       "tier": "UV"
     },
     {
-      "name": "Uranium Impeller",
-      "displayName": "Uranium Impeller",
-      "icon": "assets/item/misc/uranium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UV"
-    },
-    {
       "name": "Uranium Key",
       "displayName": "Uranium Key",
       "icon": "assets/item/misc/uranium_key.png",
@@ -56620,15 +53713,6 @@
       "tier": "UV"
     },
     {
-      "name": "Uranium Pulley",
-      "displayName": "Uranium Pulley",
-      "icon": "assets/item/misc/uranium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UV"
-    },
-    {
       "name": "Uranium Ring",
       "displayName": "Uranium Ring",
       "icon": "assets/item/misc/uranium_ring.png",
@@ -56662,15 +53746,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UV"
-    },
-    {
-      "name": "Uranium Rollers",
-      "displayName": "Uranium Rollers",
-      "icon": "assets/item/misc/uranium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UV"
     },
     {
@@ -57052,15 +54127,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Vanadium Impeller",
-      "displayName": "Vanadium Impeller",
-      "icon": "assets/item/misc/vanadium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LuV"
-    },
-    {
       "name": "Vanadium Key",
       "displayName": "Vanadium Key",
       "icon": "assets/item/misc/vanadium_key.png",
@@ -57151,15 +54217,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Vanadium Pulley",
-      "displayName": "Vanadium Pulley",
-      "icon": "assets/item/misc/vanadium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LuV"
-    },
-    {
       "name": "Vanadium Ring",
       "displayName": "Vanadium Ring",
       "icon": "assets/item/misc/vanadium_ring.png",
@@ -57193,15 +54250,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LuV"
-    },
-    {
-      "name": "Vanadium Rollers",
-      "displayName": "Vanadium Rollers",
-      "icon": "assets/item/misc/vanadium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LuV"
     },
     {
@@ -57583,15 +54631,6 @@
       "tier": "MAX"
     },
     {
-      "name": "Vibranium Impeller",
-      "displayName": "Vibranium Impeller",
-      "icon": "assets/item/misc/vibranium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MAX"
-    },
-    {
       "name": "Vibranium Key",
       "displayName": "Vibranium Key",
       "icon": "assets/item/misc/vibranium_key.png",
@@ -57682,15 +54721,6 @@
       "tier": "MAX"
     },
     {
-      "name": "Vibranium Pulley",
-      "displayName": "Vibranium Pulley",
-      "icon": "assets/item/misc/vibranium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MAX"
-    },
-    {
       "name": "Vibranium Ring",
       "displayName": "Vibranium Ring",
       "icon": "assets/item/misc/vibranium_ring.png",
@@ -57724,15 +54754,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MAX"
-    },
-    {
-      "name": "Vibranium Rollers",
-      "displayName": "Vibranium Rollers",
-      "icon": "assets/item/misc/vibranium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MAX"
     },
     {
@@ -58114,15 +55135,6 @@
       "tier": "IV"
     },
     {
-      "name": "White Gold Impeller",
-      "displayName": "White Gold Impeller",
-      "icon": "assets/item/misc/white_gold_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "White Gold Key",
       "displayName": "White Gold Key",
       "icon": "assets/item/misc/white_gold_key.png",
@@ -58213,15 +55225,6 @@
       "tier": "IV"
     },
     {
-      "name": "White Gold Pulley",
-      "displayName": "White Gold Pulley",
-      "icon": "assets/item/misc/white_gold_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "White Gold Ring",
       "displayName": "White Gold Ring",
       "icon": "assets/item/misc/white_gold_ring.png",
@@ -58255,15 +55258,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "White Gold Rollers",
-      "displayName": "White Gold Rollers",
-      "icon": "assets/item/misc/white_gold_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -58645,15 +55639,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Woods Metal Impeller",
-      "displayName": "Woods Metal Impeller",
-      "icon": "assets/item/misc/woods_metal_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ULV"
-    },
-    {
       "name": "Woods Metal Key",
       "displayName": "Woods Metal Key",
       "icon": "assets/item/misc/woods_metal_key.png",
@@ -58744,15 +55729,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Woods Metal Pulley",
-      "displayName": "Woods Metal Pulley",
-      "icon": "assets/item/misc/woods_metal_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ULV"
-    },
-    {
       "name": "Woods Metal Ring",
       "displayName": "Woods Metal Ring",
       "icon": "assets/item/misc/woods_metal_ring.png",
@@ -58786,15 +55762,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ULV"
-    },
-    {
-      "name": "Woods Metal Rollers",
-      "displayName": "Woods Metal Rollers",
-      "icon": "assets/item/misc/woods_metal_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ULV"
     },
     {
@@ -59176,15 +56143,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Ytterbium Impeller",
-      "displayName": "Ytterbium Impeller",
-      "icon": "assets/item/misc/ytterbium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Ytterbium Key",
       "displayName": "Ytterbium Key",
       "icon": "assets/item/misc/ytterbium_key.png",
@@ -59275,15 +56233,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Ytterbium Pulley",
-      "displayName": "Ytterbium Pulley",
-      "icon": "assets/item/misc/ytterbium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Ytterbium Ring",
       "displayName": "Ytterbium Ring",
       "icon": "assets/item/misc/ytterbium_ring.png",
@@ -59317,15 +56266,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Ytterbium Rollers",
-      "displayName": "Ytterbium Rollers",
-      "icon": "assets/item/misc/ytterbium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -59707,15 +56647,6 @@
       "tier": "MV"
     },
     {
-      "name": "Zinc Impeller",
-      "displayName": "Zinc Impeller",
-      "icon": "assets/item/misc/zinc_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Zinc Key",
       "displayName": "Zinc Key",
       "icon": "assets/item/misc/zinc_key.png",
@@ -59806,15 +56737,6 @@
       "tier": "MV"
     },
     {
-      "name": "Zinc Pulley",
-      "displayName": "Zinc Pulley",
-      "icon": "assets/item/misc/zinc_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Zinc Ring",
       "displayName": "Zinc Ring",
       "icon": "assets/item/misc/zinc_ring.png",
@@ -59848,15 +56770,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Zinc Rollers",
-      "displayName": "Zinc Rollers",
-      "icon": "assets/item/misc/zinc_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -60238,15 +57151,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Zirconium Impeller",
-      "displayName": "Zirconium Impeller",
-      "icon": "assets/item/misc/zirconium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LuV"
-    },
-    {
       "name": "Zirconium Key",
       "displayName": "Zirconium Key",
       "icon": "assets/item/misc/zirconium_key.png",
@@ -60337,15 +57241,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Zirconium Pulley",
-      "displayName": "Zirconium Pulley",
-      "icon": "assets/item/misc/zirconium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LuV"
-    },
-    {
       "name": "Zirconium Ring",
       "displayName": "Zirconium Ring",
       "icon": "assets/item/misc/zirconium_ring.png",
@@ -60379,15 +57274,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LuV"
-    },
-    {
-      "name": "Zirconium Rollers",
-      "displayName": "Zirconium Rollers",
-      "icon": "assets/item/misc/zirconium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LuV"
     },
     {
@@ -60769,15 +57655,6 @@
       "tier": "LV"
     },
     {
-      "name": "Iron Impeller",
-      "displayName": "Iron Impeller",
-      "icon": "assets/item/misc/iron_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Iron Key",
       "displayName": "Iron Key",
       "icon": "assets/item/misc/iron_key.png",
@@ -60868,15 +57745,6 @@
       "tier": "LV"
     },
     {
-      "name": "Iron Pulley",
-      "displayName": "Iron Pulley",
-      "icon": "assets/item/misc/iron_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Iron Ring",
       "displayName": "Iron Ring",
       "icon": "assets/item/misc/iron_ring.png",
@@ -60910,15 +57778,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Iron Rollers",
-      "displayName": "Iron Rollers",
-      "icon": "assets/item/misc/iron_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -61300,15 +58159,6 @@
       "tier": "LV"
     },
     {
-      "name": "Coal Impeller",
-      "displayName": "Coal Impeller",
-      "icon": "assets/item/misc/coal_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Coal Key",
       "displayName": "Coal Key",
       "icon": "assets/item/misc/coal_key.png",
@@ -61399,15 +58249,6 @@
       "tier": "LV"
     },
     {
-      "name": "Coal Pulley",
-      "displayName": "Coal Pulley",
-      "icon": "assets/item/misc/coal_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Coal Ring",
       "displayName": "Coal Ring",
       "icon": "assets/item/misc/coal_ring.png",
@@ -61441,15 +58282,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Coal Rollers",
-      "displayName": "Coal Rollers",
-      "icon": "assets/item/misc/coal_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -61831,15 +58663,6 @@
       "tier": "LV"
     },
     {
-      "name": "Wrought Iron Impeller",
-      "displayName": "Wrought Iron Impeller",
-      "icon": "assets/item/misc/wrought_iron_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Wrought Iron Key",
       "displayName": "Wrought Iron Key",
       "icon": "assets/item/misc/wrought_iron_key.png",
@@ -61930,15 +58753,6 @@
       "tier": "LV"
     },
     {
-      "name": "Wrought Iron Pulley",
-      "displayName": "Wrought Iron Pulley",
-      "icon": "assets/item/misc/wrought_iron_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Wrought Iron Ring",
       "displayName": "Wrought Iron Ring",
       "icon": "assets/item/misc/wrought_iron_ring.png",
@@ -61972,15 +58786,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Wrought Iron Rollers",
-      "displayName": "Wrought Iron Rollers",
-      "icon": "assets/item/misc/wrought_iron_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -62362,15 +59167,6 @@
       "tier": "LV"
     },
     {
-      "name": "Damascus Steel Impeller",
-      "displayName": "Damascus Steel Impeller",
-      "icon": "assets/item/misc/damascus_steel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Damascus Steel Key",
       "displayName": "Damascus Steel Key",
       "icon": "assets/item/misc/damascus_steel_key.png",
@@ -62461,15 +59257,6 @@
       "tier": "LV"
     },
     {
-      "name": "Damascus Steel Pulley",
-      "displayName": "Damascus Steel Pulley",
-      "icon": "assets/item/misc/damascus_steel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Damascus Steel Ring",
       "displayName": "Damascus Steel Ring",
       "icon": "assets/item/misc/damascus_steel_ring.png",
@@ -62503,15 +59290,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Damascus Steel Rollers",
-      "displayName": "Damascus Steel Rollers",
-      "icon": "assets/item/misc/damascus_steel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -62893,15 +59671,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Orichalcum Impeller",
-      "displayName": "Orichalcum Impeller",
-      "icon": "assets/item/misc/orichalcum_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UXV"
-    },
-    {
       "name": "Orichalcum Key",
       "displayName": "Orichalcum Key",
       "icon": "assets/item/misc/orichalcum_key.png",
@@ -62992,15 +59761,6 @@
       "tier": "UXV"
     },
     {
-      "name": "Orichalcum Pulley",
-      "displayName": "Orichalcum Pulley",
-      "icon": "assets/item/misc/orichalcum_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UXV"
-    },
-    {
       "name": "Orichalcum Ring",
       "displayName": "Orichalcum Ring",
       "icon": "assets/item/misc/orichalcum_ring.png",
@@ -63034,15 +59794,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UXV"
-    },
-    {
-      "name": "Orichalcum Rollers",
-      "displayName": "Orichalcum Rollers",
-      "icon": "assets/item/misc/orichalcum_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UXV"
     },
     {
@@ -63424,15 +60175,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Praseodymium Impeller",
-      "displayName": "Praseodymium Impeller",
-      "icon": "assets/item/misc/praseodymium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Praseodymium Key",
       "displayName": "Praseodymium Key",
       "icon": "assets/item/misc/praseodymium_key.png",
@@ -63523,15 +60265,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Praseodymium Pulley",
-      "displayName": "Praseodymium Pulley",
-      "icon": "assets/item/misc/praseodymium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Praseodymium Ring",
       "displayName": "Praseodymium Ring",
       "icon": "assets/item/misc/praseodymium_ring.png",
@@ -63565,15 +60298,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Praseodymium Rollers",
-      "displayName": "Praseodymium Rollers",
-      "icon": "assets/item/misc/praseodymium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -63955,15 +60679,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Promethium Impeller",
-      "displayName": "Promethium Impeller",
-      "icon": "assets/item/misc/promethium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Promethium Key",
       "displayName": "Promethium Key",
       "icon": "assets/item/misc/promethium_key.png",
@@ -64054,15 +60769,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Promethium Pulley",
-      "displayName": "Promethium Pulley",
-      "icon": "assets/item/misc/promethium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Promethium Ring",
       "displayName": "Promethium Ring",
       "icon": "assets/item/misc/promethium_ring.png",
@@ -64096,15 +60802,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Promethium Rollers",
-      "displayName": "Promethium Rollers",
-      "icon": "assets/item/misc/promethium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -64486,15 +61183,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Europium Impeller",
-      "displayName": "Europium Impeller",
-      "icon": "assets/item/misc/europium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "Europium Key",
       "displayName": "Europium Key",
       "icon": "assets/item/misc/europium_key.png",
@@ -64585,15 +61273,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "Europium Pulley",
-      "displayName": "Europium Pulley",
-      "icon": "assets/item/misc/europium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "Europium Ring",
       "displayName": "Europium Ring",
       "icon": "assets/item/misc/europium_ring.png",
@@ -64627,15 +61306,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "Europium Rollers",
-      "displayName": "Europium Rollers",
-      "icon": "assets/item/misc/europium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {
@@ -65017,15 +61687,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Terbium Impeller",
-      "displayName": "Terbium Impeller",
-      "icon": "assets/item/misc/terbium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Terbium Key",
       "displayName": "Terbium Key",
       "icon": "assets/item/misc/terbium_key.png",
@@ -65116,15 +61777,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Terbium Pulley",
-      "displayName": "Terbium Pulley",
-      "icon": "assets/item/misc/terbium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Terbium Ring",
       "displayName": "Terbium Ring",
       "icon": "assets/item/misc/terbium_ring.png",
@@ -65158,15 +61810,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Terbium Rollers",
-      "displayName": "Terbium Rollers",
-      "icon": "assets/item/misc/terbium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -65548,15 +62191,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Dysprosium Impeller",
-      "displayName": "Dysprosium Impeller",
-      "icon": "assets/item/misc/dysprosium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Dysprosium Key",
       "displayName": "Dysprosium Key",
       "icon": "assets/item/misc/dysprosium_key.png",
@@ -65647,15 +62281,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Dysprosium Pulley",
-      "displayName": "Dysprosium Pulley",
-      "icon": "assets/item/misc/dysprosium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Dysprosium Ring",
       "displayName": "Dysprosium Ring",
       "icon": "assets/item/misc/dysprosium_ring.png",
@@ -65689,15 +62314,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Dysprosium Rollers",
-      "displayName": "Dysprosium Rollers",
-      "icon": "assets/item/misc/dysprosium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -66079,15 +62695,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Holmium Impeller",
-      "displayName": "Holmium Impeller",
-      "icon": "assets/item/misc/holmium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Holmium Key",
       "displayName": "Holmium Key",
       "icon": "assets/item/misc/holmium_key.png",
@@ -66178,15 +62785,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Holmium Pulley",
-      "displayName": "Holmium Pulley",
-      "icon": "assets/item/misc/holmium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Holmium Ring",
       "displayName": "Holmium Ring",
       "icon": "assets/item/misc/holmium_ring.png",
@@ -66220,15 +62818,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Holmium Rollers",
-      "displayName": "Holmium Rollers",
-      "icon": "assets/item/misc/holmium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -66610,15 +63199,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Erbium Impeller",
-      "displayName": "Erbium Impeller",
-      "icon": "assets/item/misc/erbium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Erbium Key",
       "displayName": "Erbium Key",
       "icon": "assets/item/misc/erbium_key.png",
@@ -66709,15 +63289,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Erbium Pulley",
-      "displayName": "Erbium Pulley",
-      "icon": "assets/item/misc/erbium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Erbium Ring",
       "displayName": "Erbium Ring",
       "icon": "assets/item/misc/erbium_ring.png",
@@ -66751,15 +63322,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Erbium Rollers",
-      "displayName": "Erbium Rollers",
-      "icon": "assets/item/misc/erbium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -67141,15 +63703,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Thulium Impeller",
-      "displayName": "Thulium Impeller",
-      "icon": "assets/item/misc/thulium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UHV"
-    },
-    {
       "name": "Thulium Key",
       "displayName": "Thulium Key",
       "icon": "assets/item/misc/thulium_key.png",
@@ -67240,15 +63793,6 @@
       "tier": "UHV"
     },
     {
-      "name": "Thulium Pulley",
-      "displayName": "Thulium Pulley",
-      "icon": "assets/item/misc/thulium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UHV"
-    },
-    {
       "name": "Thulium Ring",
       "displayName": "Thulium Ring",
       "icon": "assets/item/misc/thulium_ring.png",
@@ -67282,15 +63826,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UHV"
-    },
-    {
-      "name": "Thulium Rollers",
-      "displayName": "Thulium Rollers",
-      "icon": "assets/item/misc/thulium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UHV"
     },
     {
@@ -67672,15 +64207,6 @@
       "tier": "UV"
     },
     {
-      "name": "Protactinium Impeller",
-      "displayName": "Protactinium Impeller",
-      "icon": "assets/item/misc/protactinium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "UV"
-    },
-    {
       "name": "Protactinium Key",
       "displayName": "Protactinium Key",
       "icon": "assets/item/misc/protactinium_key.png",
@@ -67771,15 +64297,6 @@
       "tier": "UV"
     },
     {
-      "name": "Protactinium Pulley",
-      "displayName": "Protactinium Pulley",
-      "icon": "assets/item/misc/protactinium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "UV"
-    },
-    {
       "name": "Protactinium Ring",
       "displayName": "Protactinium Ring",
       "icon": "assets/item/misc/protactinium_ring.png",
@@ -67813,15 +64330,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "UV"
-    },
-    {
-      "name": "Protactinium Rollers",
-      "displayName": "Protactinium Rollers",
-      "icon": "assets/item/misc/protactinium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "UV"
     },
     {
@@ -68203,15 +64711,6 @@
       "tier": "EV"
     },
     {
-      "name": "Diamond Impeller",
-      "displayName": "Diamond Impeller",
-      "icon": "assets/item/misc/diamond_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Diamond Key",
       "displayName": "Diamond Key",
       "icon": "assets/item/misc/diamond_key.png",
@@ -68302,15 +64801,6 @@
       "tier": "EV"
     },
     {
-      "name": "Diamond Pulley",
-      "displayName": "Diamond Pulley",
-      "icon": "assets/item/misc/diamond_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Diamond Ring",
       "displayName": "Diamond Ring",
       "icon": "assets/item/misc/diamond_ring.png",
@@ -68344,15 +64834,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Diamond Rollers",
-      "displayName": "Diamond Rollers",
-      "icon": "assets/item/misc/diamond_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -68734,15 +65215,6 @@
       "tier": "MV"
     },
     {
-      "name": "Lapis Impeller",
-      "displayName": "Lapis Impeller",
-      "icon": "assets/item/misc/lapis_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Lapis Key",
       "displayName": "Lapis Key",
       "icon": "assets/item/misc/lapis_key.png",
@@ -68833,15 +65305,6 @@
       "tier": "MV"
     },
     {
-      "name": "Lapis Pulley",
-      "displayName": "Lapis Pulley",
-      "icon": "assets/item/misc/lapis_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Lapis Ring",
       "displayName": "Lapis Ring",
       "icon": "assets/item/misc/lapis_ring.png",
@@ -68875,15 +65338,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Lapis Rollers",
-      "displayName": "Lapis Rollers",
-      "icon": "assets/item/misc/lapis_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -69265,15 +65719,6 @@
       "tier": "HV"
     },
     {
-      "name": "Emerald Impeller",
-      "displayName": "Emerald Impeller",
-      "icon": "assets/item/misc/emerald_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Emerald Key",
       "displayName": "Emerald Key",
       "icon": "assets/item/misc/emerald_key.png",
@@ -69364,15 +65809,6 @@
       "tier": "HV"
     },
     {
-      "name": "Emerald Pulley",
-      "displayName": "Emerald Pulley",
-      "icon": "assets/item/misc/emerald_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Emerald Ring",
       "displayName": "Emerald Ring",
       "icon": "assets/item/misc/emerald_ring.png",
@@ -69406,15 +65842,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Emerald Rollers",
-      "displayName": "Emerald Rollers",
-      "icon": "assets/item/misc/emerald_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -69796,15 +66223,6 @@
       "tier": "EV"
     },
     {
-      "name": "Obsidian Impeller",
-      "displayName": "Obsidian Impeller",
-      "icon": "assets/item/misc/obsidian_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "EV"
-    },
-    {
       "name": "Obsidian Key",
       "displayName": "Obsidian Key",
       "icon": "assets/item/misc/obsidian_key.png",
@@ -69895,15 +66313,6 @@
       "tier": "EV"
     },
     {
-      "name": "Obsidian Pulley",
-      "displayName": "Obsidian Pulley",
-      "icon": "assets/item/misc/obsidian_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "EV"
-    },
-    {
       "name": "Obsidian Ring",
       "displayName": "Obsidian Ring",
       "icon": "assets/item/misc/obsidian_ring.png",
@@ -69937,15 +66346,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "EV"
-    },
-    {
-      "name": "Obsidian Rollers",
-      "displayName": "Obsidian Rollers",
-      "icon": "assets/item/misc/obsidian_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "EV"
     },
     {
@@ -70327,15 +66727,6 @@
       "tier": "HV"
     },
     {
-      "name": "Amethyst Impeller",
-      "displayName": "Amethyst Impeller",
-      "icon": "assets/item/misc/amethyst_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Amethyst Key",
       "displayName": "Amethyst Key",
       "icon": "assets/item/misc/amethyst_key.png",
@@ -70426,15 +66817,6 @@
       "tier": "HV"
     },
     {
-      "name": "Amethyst Pulley",
-      "displayName": "Amethyst Pulley",
-      "icon": "assets/item/misc/amethyst_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Amethyst Ring",
       "displayName": "Amethyst Ring",
       "icon": "assets/item/misc/amethyst_ring.png",
@@ -70468,15 +66850,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Amethyst Rollers",
-      "displayName": "Amethyst Rollers",
-      "icon": "assets/item/misc/amethyst_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -70858,15 +67231,6 @@
       "tier": "MV"
     },
     {
-      "name": "Quartz Impeller",
-      "displayName": "Quartz Impeller",
-      "icon": "assets/item/misc/quartz_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Quartz Key",
       "displayName": "Quartz Key",
       "icon": "assets/item/misc/quartz_key.png",
@@ -70957,15 +67321,6 @@
       "tier": "MV"
     },
     {
-      "name": "Quartz Pulley",
-      "displayName": "Quartz Pulley",
-      "icon": "assets/item/misc/quartz_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Quartz Ring",
       "displayName": "Quartz Ring",
       "icon": "assets/item/misc/quartz_ring.png",
@@ -70999,15 +67354,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Quartz Rollers",
-      "displayName": "Quartz Rollers",
-      "icon": "assets/item/misc/quartz_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -71389,15 +67735,6 @@
       "tier": "MV"
     },
     {
-      "name": "Redstone Impeller",
-      "displayName": "Redstone Impeller",
-      "icon": "assets/item/misc/redstone_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Redstone Key",
       "displayName": "Redstone Key",
       "icon": "assets/item/misc/redstone_key.png",
@@ -71488,15 +67825,6 @@
       "tier": "MV"
     },
     {
-      "name": "Redstone Pulley",
-      "displayName": "Redstone Pulley",
-      "icon": "assets/item/misc/redstone_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Redstone Ring",
       "displayName": "Redstone Ring",
       "icon": "assets/item/misc/redstone_ring.png",
@@ -71530,15 +67858,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Redstone Rollers",
-      "displayName": "Redstone Rollers",
-      "icon": "assets/item/misc/redstone_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -71920,15 +68239,6 @@
       "tier": "MV"
     },
     {
-      "name": "Manganese Impeller",
-      "displayName": "Manganese Impeller",
-      "icon": "assets/item/misc/manganese_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Manganese Key",
       "displayName": "Manganese Key",
       "icon": "assets/item/misc/manganese_key.png",
@@ -72019,15 +68329,6 @@
       "tier": "MV"
     },
     {
-      "name": "Manganese Pulley",
-      "displayName": "Manganese Pulley",
-      "icon": "assets/item/misc/manganese_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Manganese Ring",
       "displayName": "Manganese Ring",
       "icon": "assets/item/misc/manganese_ring.png",
@@ -72061,15 +68362,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Manganese Rollers",
-      "displayName": "Manganese Rollers",
-      "icon": "assets/item/misc/manganese_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -72451,15 +68743,6 @@
       "tier": "MV"
     },
     {
-      "name": "Cadmium Impeller",
-      "displayName": "Cadmium Impeller",
-      "icon": "assets/item/misc/cadmium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Cadmium Key",
       "displayName": "Cadmium Key",
       "icon": "assets/item/misc/cadmium_key.png",
@@ -72550,15 +68833,6 @@
       "tier": "MV"
     },
     {
-      "name": "Cadmium Pulley",
-      "displayName": "Cadmium Pulley",
-      "icon": "assets/item/misc/cadmium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Cadmium Ring",
       "displayName": "Cadmium Ring",
       "icon": "assets/item/misc/cadmium_ring.png",
@@ -72592,15 +68866,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Cadmium Rollers",
-      "displayName": "Cadmium Rollers",
-      "icon": "assets/item/misc/cadmium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -72982,15 +69247,6 @@
       "tier": "HV"
     },
     {
-      "name": "Germanium Impeller",
-      "displayName": "Germanium Impeller",
-      "icon": "assets/item/misc/germanium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Germanium Key",
       "displayName": "Germanium Key",
       "icon": "assets/item/misc/germanium_key.png",
@@ -73081,15 +69337,6 @@
       "tier": "HV"
     },
     {
-      "name": "Germanium Pulley",
-      "displayName": "Germanium Pulley",
-      "icon": "assets/item/misc/germanium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Germanium Ring",
       "displayName": "Germanium Ring",
       "icon": "assets/item/misc/germanium_ring.png",
@@ -73123,15 +69370,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Germanium Rollers",
-      "displayName": "Germanium Rollers",
-      "icon": "assets/item/misc/germanium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -73513,15 +69751,6 @@
       "tier": "HV"
     },
     {
-      "name": "Selenium Impeller",
-      "displayName": "Selenium Impeller",
-      "icon": "assets/item/misc/selenium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Selenium Key",
       "displayName": "Selenium Key",
       "icon": "assets/item/misc/selenium_key.png",
@@ -73612,15 +69841,6 @@
       "tier": "HV"
     },
     {
-      "name": "Selenium Pulley",
-      "displayName": "Selenium Pulley",
-      "icon": "assets/item/misc/selenium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Selenium Ring",
       "displayName": "Selenium Ring",
       "icon": "assets/item/misc/selenium_ring.png",
@@ -73654,15 +69874,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Selenium Rollers",
-      "displayName": "Selenium Rollers",
-      "icon": "assets/item/misc/selenium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -74044,15 +70255,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Rhenium Impeller",
-      "displayName": "Rhenium Impeller",
-      "icon": "assets/item/misc/rhenium_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LuV"
-    },
-    {
       "name": "Rhenium Key",
       "displayName": "Rhenium Key",
       "icon": "assets/item/misc/rhenium_key.png",
@@ -74143,15 +70345,6 @@
       "tier": "LuV"
     },
     {
-      "name": "Rhenium Pulley",
-      "displayName": "Rhenium Pulley",
-      "icon": "assets/item/misc/rhenium_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LuV"
-    },
-    {
       "name": "Rhenium Ring",
       "displayName": "Rhenium Ring",
       "icon": "assets/item/misc/rhenium_ring.png",
@@ -74185,15 +70378,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LuV"
-    },
-    {
-      "name": "Rhenium Rollers",
-      "displayName": "Rhenium Rollers",
-      "icon": "assets/item/misc/rhenium_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LuV"
     },
     {
@@ -74575,15 +70759,6 @@
       "tier": "MV"
     },
     {
-      "name": "Mercury Impeller",
-      "displayName": "Mercury Impeller",
-      "icon": "assets/item/misc/mercury_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "MV"
-    },
-    {
       "name": "Mercury Key",
       "displayName": "Mercury Key",
       "icon": "assets/item/misc/mercury_key.png",
@@ -74674,15 +70849,6 @@
       "tier": "MV"
     },
     {
-      "name": "Mercury Pulley",
-      "displayName": "Mercury Pulley",
-      "icon": "assets/item/misc/mercury_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "MV"
-    },
-    {
       "name": "Mercury Ring",
       "displayName": "Mercury Ring",
       "icon": "assets/item/misc/mercury_ring.png",
@@ -74716,15 +70882,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "MV"
-    },
-    {
-      "name": "Mercury Rollers",
-      "displayName": "Mercury Rollers",
-      "icon": "assets/item/misc/mercury_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "MV"
     },
     {
@@ -75106,15 +71263,6 @@
       "tier": "LV"
     },
     {
-      "name": "Calcite Impeller",
-      "displayName": "Calcite Impeller",
-      "icon": "assets/item/misc/calcite_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Calcite Key",
       "displayName": "Calcite Key",
       "icon": "assets/item/misc/calcite_key.png",
@@ -75205,15 +71353,6 @@
       "tier": "LV"
     },
     {
-      "name": "Calcite Pulley",
-      "displayName": "Calcite Pulley",
-      "icon": "assets/item/misc/calcite_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Calcite Ring",
       "displayName": "Calcite Ring",
       "icon": "assets/item/misc/calcite_ring.png",
@@ -75247,15 +71386,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Calcite Rollers",
-      "displayName": "Calcite Rollers",
-      "icon": "assets/item/misc/calcite_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -75637,15 +71767,6 @@
       "tier": "LV"
     },
     {
-      "name": "Pyrite Impeller",
-      "displayName": "Pyrite Impeller",
-      "icon": "assets/item/misc/pyrite_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Pyrite Key",
       "displayName": "Pyrite Key",
       "icon": "assets/item/misc/pyrite_key.png",
@@ -75736,15 +71857,6 @@
       "tier": "LV"
     },
     {
-      "name": "Pyrite Pulley",
-      "displayName": "Pyrite Pulley",
-      "icon": "assets/item/misc/pyrite_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Pyrite Ring",
       "displayName": "Pyrite Ring",
       "icon": "assets/item/misc/pyrite_ring.png",
@@ -75778,15 +71890,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Pyrite Rollers",
-      "displayName": "Pyrite Rollers",
-      "icon": "assets/item/misc/pyrite_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -76168,15 +72271,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Kaolin Impeller",
-      "displayName": "Kaolin Impeller",
-      "icon": "assets/item/misc/kaolin_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ULV"
-    },
-    {
       "name": "Kaolin Key",
       "displayName": "Kaolin Key",
       "icon": "assets/item/misc/kaolin_key.png",
@@ -76267,15 +72361,6 @@
       "tier": "ULV"
     },
     {
-      "name": "Kaolin Pulley",
-      "displayName": "Kaolin Pulley",
-      "icon": "assets/item/misc/kaolin_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ULV"
-    },
-    {
       "name": "Kaolin Ring",
       "displayName": "Kaolin Ring",
       "icon": "assets/item/misc/kaolin_ring.png",
@@ -76309,15 +72394,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ULV"
-    },
-    {
-      "name": "Kaolin Rollers",
-      "displayName": "Kaolin Rollers",
-      "icon": "assets/item/misc/kaolin_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ULV"
     },
     {
@@ -76708,15 +72784,6 @@
       "tier": "LV"
     },
     {
-      "name": "Graphite Impeller",
-      "displayName": "Graphite Impeller",
-      "icon": "assets/item/misc/graphite_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Graphite Key",
       "displayName": "Graphite Key",
       "icon": "assets/item/misc/graphite_key.png",
@@ -76807,15 +72874,6 @@
       "tier": "LV"
     },
     {
-      "name": "Graphite Pulley",
-      "displayName": "Graphite Pulley",
-      "icon": "assets/item/misc/graphite_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Graphite Ring",
       "displayName": "Graphite Ring",
       "icon": "assets/item/misc/graphite_ring.png",
@@ -76849,15 +72907,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Graphite Rollers",
-      "displayName": "Graphite Rollers",
-      "icon": "assets/item/misc/graphite_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -77239,15 +73288,6 @@
       "tier": "LV"
     },
     {
-      "name": "Rock Salt Impeller",
-      "displayName": "Rock Salt Impeller",
-      "icon": "assets/item/misc/rock_salt_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "LV"
-    },
-    {
       "name": "Rock Salt Key",
       "displayName": "Rock Salt Key",
       "icon": "assets/item/misc/rock_salt_key.png",
@@ -77338,15 +73378,6 @@
       "tier": "LV"
     },
     {
-      "name": "Rock Salt Pulley",
-      "displayName": "Rock Salt Pulley",
-      "icon": "assets/item/misc/rock_salt_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "LV"
-    },
-    {
       "name": "Rock Salt Ring",
       "displayName": "Rock Salt Ring",
       "icon": "assets/item/misc/rock_salt_ring.png",
@@ -77380,15 +73411,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "LV"
-    },
-    {
-      "name": "Rock Salt Rollers",
-      "displayName": "Rock Salt Rollers",
-      "icon": "assets/item/misc/rock_salt_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "LV"
     },
     {
@@ -77770,15 +73792,6 @@
       "tier": "IV"
     },
     {
-      "name": "Arsenic Impeller",
-      "displayName": "Arsenic Impeller",
-      "icon": "assets/item/misc/arsenic_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "IV"
-    },
-    {
       "name": "Arsenic Key",
       "displayName": "Arsenic Key",
       "icon": "assets/item/misc/arsenic_key.png",
@@ -77869,15 +73882,6 @@
       "tier": "IV"
     },
     {
-      "name": "Arsenic Pulley",
-      "displayName": "Arsenic Pulley",
-      "icon": "assets/item/misc/arsenic_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "IV"
-    },
-    {
       "name": "Arsenic Ring",
       "displayName": "Arsenic Ring",
       "icon": "assets/item/misc/arsenic_ring.png",
@@ -77911,15 +73915,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "IV"
-    },
-    {
-      "name": "Arsenic Rollers",
-      "displayName": "Arsenic Rollers",
-      "icon": "assets/item/misc/arsenic_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "IV"
     },
     {
@@ -78301,15 +74296,6 @@
       "tier": "HV"
     },
     {
-      "name": "Silicon Carbide Impeller",
-      "displayName": "Silicon Carbide Impeller",
-      "icon": "assets/item/misc/silicon_carbide_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Silicon Carbide Key",
       "displayName": "Silicon Carbide Key",
       "icon": "assets/item/misc/silicon_carbide_key.png",
@@ -78400,15 +74386,6 @@
       "tier": "HV"
     },
     {
-      "name": "Silicon Carbide Pulley",
-      "displayName": "Silicon Carbide Pulley",
-      "icon": "assets/item/misc/silicon_carbide_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Silicon Carbide Ring",
       "displayName": "Silicon Carbide Ring",
       "icon": "assets/item/misc/silicon_carbide_ring.png",
@@ -78442,15 +74419,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Silicon Carbide Rollers",
-      "displayName": "Silicon Carbide Rollers",
-      "icon": "assets/item/misc/silicon_carbide_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -78832,15 +74800,6 @@
       "tier": "HV"
     },
     {
-      "name": "Chromel Impeller",
-      "displayName": "Chromel Impeller",
-      "icon": "assets/item/misc/chromel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Chromel Key",
       "displayName": "Chromel Key",
       "icon": "assets/item/misc/chromel_key.png",
@@ -78931,15 +74890,6 @@
       "tier": "HV"
     },
     {
-      "name": "Chromel Pulley",
-      "displayName": "Chromel Pulley",
-      "icon": "assets/item/misc/chromel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Chromel Ring",
       "displayName": "Chromel Ring",
       "icon": "assets/item/misc/chromel_ring.png",
@@ -78973,15 +74923,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Chromel Rollers",
-      "displayName": "Chromel Rollers",
-      "icon": "assets/item/misc/chromel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -79363,15 +75304,6 @@
       "tier": "HV"
     },
     {
-      "name": "Alumel Impeller",
-      "displayName": "Alumel Impeller",
-      "icon": "assets/item/misc/alumel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Alumel Key",
       "displayName": "Alumel Key",
       "icon": "assets/item/misc/alumel_key.png",
@@ -79462,15 +75394,6 @@
       "tier": "HV"
     },
     {
-      "name": "Alumel Pulley",
-      "displayName": "Alumel Pulley",
-      "icon": "assets/item/misc/alumel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Alumel Ring",
       "displayName": "Alumel Ring",
       "icon": "assets/item/misc/alumel_ring.png",
@@ -79504,15 +75427,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Alumel Rollers",
-      "displayName": "Alumel Rollers",
-      "icon": "assets/item/misc/alumel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -79894,15 +75808,6 @@
       "tier": "HV"
     },
     {
-      "name": "Bearing Steel Impeller",
-      "displayName": "Bearing Steel Impeller",
-      "icon": "assets/item/misc/bearing_steel_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "HV"
-    },
-    {
       "name": "Bearing Steel Key",
       "displayName": "Bearing Steel Key",
       "icon": "assets/item/misc/bearing_steel_key.png",
@@ -79993,15 +75898,6 @@
       "tier": "HV"
     },
     {
-      "name": "Bearing Steel Pulley",
-      "displayName": "Bearing Steel Pulley",
-      "icon": "assets/item/misc/bearing_steel_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "HV"
-    },
-    {
       "name": "Bearing Steel Ring",
       "displayName": "Bearing Steel Ring",
       "icon": "assets/item/misc/bearing_steel_ring.png",
@@ -80035,15 +75931,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "HV"
-    },
-    {
-      "name": "Bearing Steel Rollers",
-      "displayName": "Bearing Steel Rollers",
-      "icon": "assets/item/misc/bearing_steel_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "HV"
     },
     {
@@ -80425,15 +76312,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "NbTi Impeller",
-      "displayName": "NbTi Impeller",
-      "icon": "assets/item/misc/nbti_impeller.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "impeller",
-      "tier": "ZPM"
-    },
-    {
       "name": "NbTi Key",
       "displayName": "NbTi Key",
       "icon": "assets/item/misc/nbti_key.png",
@@ -80524,15 +76402,6 @@
       "tier": "ZPM"
     },
     {
-      "name": "NbTi Pulley",
-      "displayName": "NbTi Pulley",
-      "icon": "assets/item/misc/nbti_pulley.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "pulley",
-      "tier": "ZPM"
-    },
-    {
       "name": "NbTi Ring",
       "displayName": "NbTi Ring",
       "icon": "assets/item/misc/nbti_ring.png",
@@ -80566,15 +76435,6 @@
       "maxStack": 64,
       "type": "material",
       "tags": "rod_long",
-      "tier": "ZPM"
-    },
-    {
-      "name": "NbTi Rollers",
-      "displayName": "NbTi Rollers",
-      "icon": "assets/item/misc/nbti_rollers.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "rollers",
       "tier": "ZPM"
     },
     {

@@ -71,6 +71,7 @@ typedef struct {
   const char *strip_prefix;
   bool lower_names;
   const char *composite_under;
+  bool voltage_materials_only;
 } GenTextureStep;
 
 static uint64_t gen_fnv64(const char *s) {
@@ -172,6 +173,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
       nob_da_append(&inputs, step->composite_under);
     if (step->part_materials && step->part_materials[0])
       nob_da_append(&inputs, step->part_materials);
+    if (step->voltage_materials_only)
+      nob_da_append(&inputs, "core/voltage_data.json");
     int stale = gen_count_outputs(step) <= 0
                     ? 1
                     : nob_needs_rebuild(stampPath, inputs.items, inputs.count);
@@ -196,6 +199,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   if (step->keep_gray) nob_cmd_append(&cmd, "--keep-gray");
   if (step->part_materials && step->part_materials[0])
     nob_cmd_append(&cmd, "--part-materials", step->part_materials);
+  if (step->voltage_materials_only)
+    nob_cmd_append(&cmd, "--only-tier-materials");
   if (step->exclude_forms_no_ore && step->exclude_forms_no_ore[0])
     nob_cmd_append(&cmd, "--exclude-forms-no-ore",
                    step->exclude_forms_no_ore);
@@ -212,7 +217,7 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
 static bool gen_textures(bool force) {
   if (!nob_mkdir_if_not_exists("build/gen_stamps")) return false;
   if (force) {
-    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/dusts", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/casings", "assets/item/sciences", "assets/item/voltages"};
+    const char *dirs[] = {"assets/fluid", "assets/item/ores", "assets/item/dusts", "assets/item/cables", "assets/item/misc", "assets/block/ores", "assets/block/casings", "assets/item/sciences", "assets/item/voltages", "assets/item/voltage_materials"};
     for (size_t i = 0; i < NOB_ARRAY_LEN(dirs); i++) {
       if (!gen_force_clean_dir(dirs[i])) return false;
     }
@@ -234,6 +239,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/item/ores", .name = "crystal_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_crystal", .require_flag = true, .flag_column = "hasCrystal"},
       {.dir = "assets/item/dusts", .suffix = "_base.png", .data = "core/dust_data.json", .override = true, .name_template = "{color}_{form}"},
       {.dir = "assets/item/misc", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}", .part_materials = "core/part_materials.json"},
+      {.dir = "assets/item/voltage_materials", .suffix = "_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_{form}", .voltage_materials_only = true},
       {.dir = "assets/fluid", .name = "fluid_base.png", .data = "core/fluid_data.json", .override = true, .name_template = "{color}"},
       {.dir = "assets/fluid", .name = "fluid_base.png", .data = "core/material_data.json", .override = true, .name_template = "molten_{color}"},
       {.dir = "assets/fluid", .name = "pregnant_fluid_base.png", .data = "core/material_data.json", .override = true, .name_template = "{color}_pregnant_leach_solution", .require_flag = true, .flag_column = "hasPLS"},
@@ -258,6 +264,16 @@ static bool gen_textures(bool force) {
                  "--cache", "core/.gen_misc_cache.json",
                  "--tag", "misc",
                  "--name-style", "color_form");
+  if (force) nob_cmd_append(&cmd, "--force");
+  if (!nob_cmd_run(&cmd)) return false;
+  cmd.count = 0;
+  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py",
+                 "--ores-dir", "assets/item/voltage_materials",
+                 "--out", "assets/voltage_materials.json",
+                 "--cache", "core/.gen_voltage_materials_cache.json",
+                 "--tag", "voltage_material",
+                 "--name-style", "color_form",
+                 "--only-tier-materials");
   if (force) nob_cmd_append(&cmd, "--force");
   if (!nob_cmd_run(&cmd)) return false;
   cmd.count = 0;

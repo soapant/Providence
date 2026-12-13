@@ -288,6 +288,8 @@ def main():
     ap.add_argument('--keep-gray', action='store_true', help='Leave bright near-grey pixels (stone) unchanged; only tint saturated or dark pixels')
     ap.add_argument('--exclude-forms-no-ore', default=None, help='Comma list of forms to skip for colors whose hasOre column is not yes')
     ap.add_argument('--part-materials', default=None, help='JSON file mapping form -> allowed material names; forms present in the file are only generated for those materials')
+    ap.add_argument('--only-tier-materials', action='store_true', help='Only generate colors listed as ingotMaterial in voltage data')
+    ap.add_argument('--voltage-data', default=os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'core', 'voltage_data.json')), help='Voltage data JSON for --only-tier-materials')
     args = ap.parse_args()
 
     if not args.pngs:
@@ -295,6 +297,13 @@ def main():
         raise SystemExit(2)
 
     colors = load_colors(args.data)
+    if args.only_tier_materials:
+        with open(args.voltage_data, encoding='utf-8') as f:
+            vrows = json.load(f)
+        if isinstance(vrows, dict):
+            vrows = vrows.get('tiers', [])
+        allowed = {r.get('ingotMaterial') for r in vrows if r.get('ingotMaterial')}
+        colors = [c for c in colors if c[0] in allowed]
     under = None
     if args.composite_under:
         under = read_png_rgba(args.composite_under)

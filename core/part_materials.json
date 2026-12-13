@@ -12,18 +12,7 @@
     "titanium",
     "copper"
   ],
-  "busbar": [
-    "copper",
-    "aluminum",
-    "silver"
-  ],
   "i_beam": [
-    "steel",
-    "stainless_steel",
-    "aluminum",
-    "titanium"
-  ],
-  "channel": [
     "steel",
     "stainless_steel",
     "aluminum",
