@@ -29,7 +29,7 @@ int main(void) {
   w.render_distance=2;
   for(int i=0;i<300;i++) World_Update(&w,(Vector3){0,0,0});
 
-  /* auto cap derivation / configured caps */
+                                             
   int gx=0,gy=-20,gz=0;
   BlockId gen = Block_FromName("Burner Generator");
   BlockId ef = Block_FromName("Electric Furnace");
@@ -44,18 +44,18 @@ int main(void) {
   assert(c == VoltageTier_EuPerTick(VOLT_ULV) * 32ull);
   assert(mr == VoltageTier_EuPerTick(VOLT_ULV));
 
-  /* tier gate: recipe minTier above machine tier should not run */
+                                                                   
   BlockState *fs = World_EnsureBlockState(&w,gx+1,gy,gz);
   assert(fs);
   BlockState_EnsureSlots(fs,2);
   fs->slots[0] = (ItemStack){Item_FromName("Sand"), 1};
   fs->slots[1] = (ItemStack){0,0};
-  /* give energy */
+                   
   assert(World_BlockStateSetEnergyEx(&w,gx+1,gy,gz,0,1000,c,mr,me));
-  /* register temporary high-tier recipe via direct call not exposed; instead rely on existing ULV recipe running and then verify no-run when energy missing */
+                                                                                                                                                               
   uint64_t beforeA=0,beforeC=0;
   assert(World_BlockStateGetEnergy(&w,gx+1,gy,gz,0,&beforeA,&beforeC));
-  /* no energy: should not progress/complete (stall on missing power) */
+                                                                        
   World_BlockStateSetEnergyEx(&w,gx+1,gy,gz,0,0,c,mr,me);
   fs = World_GetBlockState(&w,gx+1,gy,gz);
   fs->progress = 5;
@@ -64,7 +64,7 @@ int main(void) {
   assert(fs->slots[1].count == 0);
   assert(fs->progress == 5);
 
-  /* with energy, should complete */
+                                    
   World_BlockStateSetEnergyEx(&w,gx+1,gy,gz,0,c,c,mr,me);
   fs = World_GetBlockState(&w,gx+1,gy,gz);
   fs->progress = 0;
@@ -77,7 +77,7 @@ int main(void) {
   assert(fs->slots[1].id == Item_FromName("Glass"));
   assert(fs->slots[1].count >= 1);
 
-  /* save/load round trip preserves u64 energy values */
+                                                        
   World_BlockStateSetEnergyEx(&w,gx,gy,gz,0,((uint64_t)1<<40) + 123, ((uint64_t)1<<41), 7, 9);
   const char *path="/tmp/pv_eu.save";
   assert(World_Save(&w,(Vector3){0,0,0},0,0,path,NULL,0,NULL,0,NULL,0));

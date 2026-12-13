@@ -53,7 +53,7 @@ int main(void) {
   assert(EnergyCap_Ensure(&ec, 1));
   assert(EnergyCap_SetEx(&ec, 0, 123, 2000, 0, 8));
 
-  /* also persist a fluid tank state through section */
+                                                       
   assert(World_BlockStateEnsureFluids(&w, bx, by, bz, 1));
   assert(World_BlockStateSetFluid(&w, bx, by, bz, 0, Fluid_FromName("water"), 321, 1000));
 

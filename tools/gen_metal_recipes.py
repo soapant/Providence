@@ -109,7 +109,7 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
             })
             continue
 
-        # default metal: smelt dust to molten, then cast
+
         smelt_tier = stage_tier(tier_name, CONFIG["smelter"], tier_names, offsets)
         recipes.append({
             "id": f"gen:{CONFIG['smelter']}:{color}:melt",

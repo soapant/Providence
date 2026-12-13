@@ -34,7 +34,7 @@ static void OreWasherInit(void) {
           [0] = {.capacity = ORE_WASHER_TANK_CAPACITY, .input = true},
           [1] = {.capacity = ORE_WASHER_TANK_CAPACITY, .output = true},
       },
-      .defaultTime = 20,
+      .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
 }

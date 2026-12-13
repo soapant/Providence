@@ -107,9 +107,9 @@ int main(void) {
   assert(cs.slotCount == 27);
   AssertNoOverlaps(&cs);
 
-  /* Floating machine strip above the recipe-view panel: arrows at the
-     panel edges, blocks laid out left-to-right between them, clipped to
-     the panel width. */
+                                                                      
+                                                                        
+                        
   {
     GuiLayout sl = Gui_MakeLayout(1920, 1080);
     float sy = (float)(sl.panelY - 130) - 4.0f -

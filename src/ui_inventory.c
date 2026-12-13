@@ -1040,7 +1040,7 @@ void UiInventory_Update(GameState *game) {
       Game_DropGuiStack(game, sl->stack, ctrl);
     }
     if ((IsKeyPressed(KEY_Q) || ctrl) && (leftPressed || rightPressed)) {
-      // drop consumed the keypress; suppress click-through this frame
+                                                                      
     }
     if (ctrl && IsKeyPressed(KEY_Q))
       sl = NULL;

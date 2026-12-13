@@ -1,7 +1,6 @@
 #include "recipes.h"
 #include "module_init.h"
 
-/* 12 recipes formerly in assets/recipes.json (see migration_recipes.txt). */
 static const RecipeIODef in0[] = { RI("Tailings Dust", 15) };
 static const RecipeIODef out0[] = { RI("Coal Dust", 5), RI("Raw Titanium Ore", 1), RI("Raw Tin Ore", 1) };
 static const RecipeIODef in1[] = { RI("Tailings Dust", 15) };

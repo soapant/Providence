@@ -90,10 +90,10 @@ static int Ui_HexNibble(char c) {
 static bool Ui_ParseColorMarkup(const char *p, Color *out, size_t *adv) {
   if (p[0] != '^' || p[1] == '\0') return false;
   if ((p[1] == 'r' || p[1] == 'R') && (p[2] == '\0' || p[2] == ' ' || !isxdigit((unsigned char)p[2]) || !isxdigit((unsigned char)p[3]) || !isxdigit((unsigned char)p[4]) || !isxdigit((unsigned char)p[5]) || !isxdigit((unsigned char)p[6]) || !isxdigit((unsigned char)p[7]))) {
-    /* ^r reset: handled by caller */
+                                     
   }
   if (p[1] == 'r' || p[1] == 'R') {
-    /* treat ^r as reset marker only when not followed by 5 more hex chars making a color */
+                                                                                            
     int n1=Ui_HexNibble(p[2]), n2=Ui_HexNibble(p[3]), n3=Ui_HexNibble(p[4]), n4=Ui_HexNibble(p[5]), n5=Ui_HexNibble(p[6]), n6=Ui_HexNibble(p[7]);
     if (!(n1>=0&&n2>=0&&n3>=0&&n4>=0&&n5>=0&&n6>=0)) { *adv = 2; return true; }
   }

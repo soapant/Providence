@@ -51,7 +51,7 @@ typedef struct {
   const char *fluid;
   const char *tag;
   uint64_t amount;
-  uint8_t chance; /* outputs only; 0 = 100% */
+  uint8_t chance;                             
 } RecipeIODef;
 
 typedef struct {
@@ -59,9 +59,9 @@ typedef struct {
   bool shaped;
   uint32_t time;
   uint8_t mode;
-  uint32_t euPerTick;   /* 0 = no EU energy */
-  const char *minTier;  /* voltage floor name, NULL = ULV */
-  const char *tier;     /* science tier name, NULL = unset */
+  uint32_t euPerTick;                         
+  const char *minTier;                                      
+  const char *tier;                                          
   const RecipeIODef *inputs;
   int inputCount;
   const RecipeIODef *outputs;

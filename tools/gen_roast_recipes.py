@@ -32,7 +32,7 @@ def resolve_value(v, ctx):
             out = out.replace("{" + k + "}", str(val))
         if out == v:
             return v
-        # whole-string numeric token already handled; allow numeric strings
+
         return out
     if isinstance(v, list):
         return [resolve_value(x, ctx) for x in v]
@@ -111,7 +111,7 @@ def build(args, tier_names, tier_indices, tier_eus, offsets):
                 "energy": tier_energy(tier_name, step["machine"], tier_names,
                                       tier_eus, offsets),
             }
-            # normalize amount/count strings that became numeric strings
+
             for side in ("inputs", "outputs"):
                 for ing in recipe[side]:
                     for k in ("count", "amount"):

@@ -918,7 +918,7 @@ BlockFacing BlockFacing_Opposite(BlockFacing facing) {
 }
 
 BlockFacing BlockFacing_RotateY(BlockFacing facing, int steps) {
-  static const int order[4] = {0, 3, 2, 1}; /* NEG_X, POS_Z, POS_X, NEG_Z */
+  static const int order[4] = {0, 3, 2, 1};                                 
   int f = BlockFacing_Normalize((int)facing);
   int idx = 0;
   for (int i = 0; i < 4; i++)

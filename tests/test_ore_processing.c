@@ -13,9 +13,9 @@
 
 static void Fail(const char *fmt, ...);
 
-// Stage separation comes from core/stage_tiers.json (shared with the
-// generators): each stage of the ore line sits some voltage tiers above the
-// material's own tier, e.g. crushed = +0, concentrated = +1, pure = +2.
+                                                                     
+                                                                            
+                                                                        
 typedef struct {
   char machine[48];
   int offset;
@@ -208,7 +208,7 @@ static void Subst(char *out, size_t outSz, const char *tmpl, const OreMaterial *
         }
       }
       if (!matched) {
-        /* unknown {token} - copy until } */
+                                            
         const char *e = strchr(p, '}');
         if (!e) e = p + strlen(p) - 1;
         size_t len = (size_t)(e - p + 1);
@@ -559,19 +559,19 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
   if (hasImpure && impureProduced) {
     r = FindRecipe("purifier", impure, pure);
     if (r == NULL) {
-      /* allow non-purifier conversion (e.g. electrolytic/refining path) */
+                                                                           
       bool converted = false;
       for (int i = 0; i < Recipes_Count() && !converted; i++) {
         const Recipe *rr = Recipes_Get(i);
         if (rr && RecipeHasInputItem(rr, impure))
-          converted = true; /* may go through solution/electrowin */
+          converted = true;                                         
       }
       if (!converted)
         Fail("%s: no purifying of %s", mat->display, impure);
     }
     if (r) CheckRecipeStage(mat, r, "purification");
   } else if (!pureProduced) {
-    /* may be produced directly as molten/liquid (iron blast, mercury roast) */
+                                                                               
   }
 
   if (gem) {

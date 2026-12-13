@@ -27,7 +27,7 @@ def read_png_rgba(path):
                 break
             length, ctype = struct.unpack('>I4s', hdr)
             data = f.read(length)
-            f.read(4)  # crc
+            f.read(4)
             if ctype == b'IHDR':
                 w, h, bit_depth, color_type, _, _, interlace = struct.unpack('>IIBBBBB', data)
             elif ctype == b'PLTE':
@@ -146,7 +146,7 @@ def read_png_rgba(path):
                     out[di + 2] = b
                     out[di + 3] = a
             return w, h, bytes(out)
-    # Fallback for palette/grayscale/other formats: use ffmpeg if available.
+
     import subprocess, shutil
     if shutil.which('ffmpeg'):
         p = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], capture_output=True)
@@ -337,7 +337,7 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         for name, hexcol, rgb in colors:
             if part_materials is not None:
-                # form of the variant chosen for this color (hash-determined below)
+
                 _idx = int.from_bytes(hashlib.sha256(name.encode('utf-8')).digest()[:8], 'big') % len(variants)
                 _vstem = os.path.splitext(os.path.basename(variants[_idx][0]))[0]
                 _vform = _vstem[:-5] if _vstem.endswith('_base') else _vstem
