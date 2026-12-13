@@ -94,7 +94,7 @@ GENERIC_RELATIONS = [
                 _it("Grease")],
      "out": _it("Ball Bearing")},
     {"machine": "assembler", "mode": 0,
-     "inputs": [_it("Rubber"), _it("Steel Case"), _it("Steel Spring")],
+     "inputs": [_it("Rubber"), _it("Tin Case"), _it("Tin Spring")],
      "out": _it("Lip Seal")},
 ]
 

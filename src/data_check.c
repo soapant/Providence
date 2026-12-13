@@ -19,6 +19,7 @@ static const char *checkCategories[] = {
     "recipe-machine",    "recipe-empty-slot", "recipe-empty",
     "recipe-shaped",     "tag-unknown",       "machine-capacity",
     "duplicate-recipe",  "item-tier",         "fluid-tier",
+    "input-tier",
     "item-no-producer",  "item-no-consumer",  "item-orphan",
     "fluid-no-producer", "fluid-no-consumer", "fluid-orphan",
     "machine-no-recipes",
@@ -426,6 +427,53 @@ static void CheckTiers(CheckCtx *c) {
   free(fmin);
 }
 
+static void CheckInputTiers(CheckCtx *c) {
+  int count = Recipes_Count();
+  int icount = (int)Item_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    const MachineDef *m = Machine_Find(r->machine);
+    int gate = EffectiveGate(r, m);
+    for (int k = 0; k < r->inputCount; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      if (ing->amount == 0)
+        continue;
+      if (ing->kind == INGREDIENT_ITEM && ing->item < icount) {
+        const Item *it = Item_Get(ing->item);
+        int declared = it != NULL ? it->scienceTier : 0;
+        if (declared > gate)
+          Err(c, "input-tier",
+              "recipe #%d (%s) input '%s' is %s but recipe gate is %s+", i,
+              r->machine, it->name, TierName((uint8_t)declared),
+              TierName((uint8_t)gate));
+      } else if (ing->kind == INGREDIENT_FLUID && ing->fluid < (int)Fluid_Count()) {
+        const Fluid *fl = Fluid_Get(ing->fluid);
+        int declared = fl != NULL ? fl->scienceTier : 0;
+        if (declared > gate)
+          Err(c, "input-tier",
+              "recipe #%d (%s) input fluid '%s' is %s but recipe gate is %s+",
+              i, r->machine, fl->name, TierName((uint8_t)declared),
+              TierName((uint8_t)gate));
+      } else if (ing->kind == INGREDIENT_TAG) {
+        for (int id = 1; id < icount; id++) {
+          const Item *it = Item_Get((ItemId)id);
+          if (it == NULL || (int)it->scienceTier <= gate)
+            continue;
+          bool member = false;
+          for (int t = 0; t < ing->tagCount; t++)
+            if (Item_HasTag((ItemId)id, ing->tags[t]))
+              member = true;
+          if (member)
+            Err(c, "input-tier",
+                "recipe #%d (%s) tag input includes '%s' (%s) above gate %s+",
+                i, r->machine, it->name, TierName(it->scienceTier),
+                TierName((uint8_t)gate));
+        }
+      }
+    }
+  }
+}
+
 static void CheckCapacity(CheckCtx *c) {
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
@@ -519,6 +567,7 @@ int Game_CheckData(FILE *out) {
   CheckCapacity(&c);
   CheckDuplicates(&c);
   CheckTiers(&c);
+  CheckInputTiers(&c);
   CheckOrphans(&c);
   CheckMachinesHaveRecipes(&c);
   fprintf(out, "[check] %d errors, %d warnings\n", c.errors, c.warnings);

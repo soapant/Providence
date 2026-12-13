@@ -740,6 +740,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "SMC Core"
+    },
+    {
+      "name": "Circuit Board",
+      "icon": "assets/item/circuit_board.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Circuit Board"
     }
   ]
 }
