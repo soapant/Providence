@@ -92,6 +92,8 @@ def load_material_tiers(data_path):
 
 
 def color_display(name):
+    if name == "nbti":
+        return "NbTi"
     return " ".join(part.capitalize() for part in name.split("_") if part)
 
 

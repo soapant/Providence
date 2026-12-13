@@ -2176,5 +2176,49 @@
     "tooltip": "(C2H2F2)(C3F6)",
     "voltageTier": "LuV",
     "timeValue": 2.5
+  },
+  {
+    "name": "cumene",
+    "hex": "#d9c9a8",
+    "hue_shift": "40.41",
+    "saturation": "22.58",
+    "brightness": "85.10",
+    "displayName": "Cumene",
+    "tooltip": "C9H12",
+    "voltageTier": "MV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "phenol",
+    "hex": "#e8e3d8",
+    "hue_shift": "41.25",
+    "saturation": "6.90",
+    "brightness": "90.98",
+    "displayName": "Phenol",
+    "tooltip": "C6H6O",
+    "voltageTier": "MV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "enamel",
+    "hex": "#5b7fa6",
+    "hue_shift": "211.20",
+    "saturation": "45.18",
+    "brightness": "65.10",
+    "displayName": "Enamel",
+    "tooltip": "Enamel",
+    "voltageTier": "LV",
+    "timeValue": 1.2
+  },
+  {
+    "name": "ferric_chloride",
+    "hex": "#b5651d",
+    "hue_shift": "28.42",
+    "saturation": "83.98",
+    "brightness": "70.98",
+    "displayName": "Ferric Chloride",
+    "tooltip": "FeCl3",
+    "voltageTier": "MV",
+    "timeValue": 1.3
   }
 ]

@@ -2034,5 +2034,71 @@
     "process": "dissolve",
     "smeltRoute": "nonmetal",
     "timeValue": 0.7
+  },
+  {
+    "name": "arsenic",
+    "hex": "#8a8d91",
+    "hue_shift": "214.29",
+    "saturation": "4.83",
+    "brightness": "56.86",
+    "displayName": "Arsenic",
+    "maxTier": "IV",
+    "euLossPerBlock": "2",
+    "timeValue": 1.8
+  },
+  {
+    "name": "silicon_carbide",
+    "hex": "#5a6e7f",
+    "hue_shift": "207.57",
+    "saturation": "29.13",
+    "brightness": "49.80",
+    "displayName": "Silicon Carbide",
+    "maxTier": "HV",
+    "euLossPerBlock": "4",
+    "timeValue": 2.2
+  },
+  {
+    "name": "chromel",
+    "hex": "#d8b98a",
+    "hue_shift": "36.15",
+    "saturation": "36.11",
+    "brightness": "84.71",
+    "displayName": "Chromel",
+    "maxTier": "HV",
+    "euLossPerBlock": "6",
+    "timeValue": 1.35
+  },
+  {
+    "name": "alumel",
+    "hex": "#c9c2b4",
+    "hue_shift": "40.00",
+    "saturation": "10.45",
+    "brightness": "78.82",
+    "displayName": "Alumel",
+    "maxTier": "HV",
+    "euLossPerBlock": "6",
+    "timeValue": 1.35
+  },
+  {
+    "name": "bearing_steel",
+    "hex": "#aebfd0",
+    "hue_shift": "210.00",
+    "saturation": "16.35",
+    "brightness": "81.57",
+    "displayName": "Bearing Steel",
+    "maxTier": "HV",
+    "euLossPerBlock": "2",
+    "timeValue": 1.45
+  },
+  {
+    "name": "nbti",
+    "hex": "#b08fd8",
+    "hue_shift": "267.12",
+    "saturation": "33.80",
+    "brightness": "84.71",
+    "displayName": "NbTi",
+    "maxTier": "ZPM",
+    "euLossPerBlock": "0",
+    "timeValue": 2.6
   }
 ]

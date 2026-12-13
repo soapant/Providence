@@ -77525,6 +77525,3192 @@
       "type": "material",
       "tags": "worm_gear",
       "tier": "LV"
+    },
+    {
+      "name": "Arsenic Ball",
+      "displayName": "Arsenic Ball",
+      "icon": "assets/item/misc/arsenic_ball.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ball",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Bearing Balls",
+      "displayName": "Arsenic Bearing Balls",
+      "icon": "assets/item/misc/arsenic_bearing_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_balls",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Bearing",
+      "displayName": "Arsenic Bearing",
+      "icon": "assets/item/misc/arsenic_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Bearing Cage",
+      "displayName": "Arsenic Bearing Cage",
+      "icon": "assets/item/misc/arsenic_bearing_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_cage",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Blade",
+      "displayName": "Arsenic Blade",
+      "icon": "assets/item/misc/arsenic_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "blade",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Bolt",
+      "displayName": "Arsenic Bolt",
+      "icon": "assets/item/misc/arsenic_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Carriage",
+      "displayName": "Arsenic Carriage",
+      "icon": "assets/item/misc/arsenic_carriage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "carriage",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Coil",
+      "displayName": "Arsenic Coil",
+      "icon": "assets/item/misc/arsenic_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coil",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Coupling",
+      "displayName": "Arsenic Coupling",
+      "icon": "assets/item/misc/arsenic_coupling.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coupling",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Crankshaft",
+      "displayName": "Arsenic Crankshaft",
+      "icon": "assets/item/misc/arsenic_crankshaft.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crankshaft",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Disc Spring",
+      "displayName": "Arsenic Disc Spring",
+      "icon": "assets/item/misc/arsenic_disc_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "disc_spring",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Drill Head",
+      "displayName": "Arsenic Drill Head",
+      "icon": "assets/item/misc/arsenic_drill_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "drill_head",
+      "tier": "IV"
+    },
+    {
+      "name": "Small Arsenic Dust",
+      "displayName": "Small Arsenic Dust",
+      "icon": "assets/item/misc/arsenic_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "IV"
+    },
+    {
+      "name": "Tiny Arsenic Dust",
+      "displayName": "Tiny Arsenic Dust",
+      "icon": "assets/item/misc/arsenic_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Flats",
+      "displayName": "Arsenic Flats",
+      "icon": "assets/item/misc/arsenic_flats.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flats",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Foil",
+      "displayName": "Arsenic Foil",
+      "icon": "assets/item/misc/arsenic_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Gear",
+      "displayName": "Arsenic Gear",
+      "icon": "assets/item/misc/arsenic_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Gear Core",
+      "displayName": "Arsenic Gear Core",
+      "icon": "assets/item/misc/arsenic_gear_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_core",
+      "tier": "IV"
+    },
+    {
+      "name": "Small Arsenic Gear",
+      "displayName": "Small Arsenic Gear",
+      "icon": "assets/item/misc/arsenic_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Gear Teeth",
+      "displayName": "Arsenic Gear Teeth",
+      "icon": "assets/item/misc/arsenic_gear_teeth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_teeth",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Gem",
+      "displayName": "Arsenic Gem",
+      "icon": "assets/item/misc/arsenic_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "IV"
+    },
+    {
+      "name": "Chipped Arsenic Gem",
+      "displayName": "Chipped Arsenic Gem",
+      "icon": "assets/item/misc/arsenic_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "IV"
+    },
+    {
+      "name": "Exquisite Arsenic Gem",
+      "displayName": "Exquisite Arsenic Gem",
+      "icon": "assets/item/misc/arsenic_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "IV"
+    },
+    {
+      "name": "Flawed Arsenic Gem",
+      "displayName": "Flawed Arsenic Gem",
+      "icon": "assets/item/misc/arsenic_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "IV"
+    },
+    {
+      "name": "Flawless Arsenic Gem",
+      "displayName": "Flawless Arsenic Gem",
+      "icon": "assets/item/misc/arsenic_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Girth Gear",
+      "displayName": "Arsenic Girth Gear",
+      "icon": "assets/item/misc/arsenic_girth_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "girth_gear",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Hook",
+      "displayName": "Arsenic Hook",
+      "icon": "assets/item/misc/arsenic_hook.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "hook",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Impeller",
+      "displayName": "Arsenic Impeller",
+      "icon": "assets/item/misc/arsenic_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "impeller",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Key",
+      "displayName": "Arsenic Key",
+      "icon": "assets/item/misc/arsenic_key.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "key",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Leaf Spring",
+      "displayName": "Arsenic Leaf Spring",
+      "icon": "assets/item/misc/arsenic_leaf_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leaf_spring",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Lens",
+      "displayName": "Arsenic Lens",
+      "icon": "assets/item/misc/arsenic_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Nozzle",
+      "displayName": "Arsenic Nozzle",
+      "icon": "assets/item/misc/arsenic_nozzle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nozzle",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Nugget",
+      "displayName": "Arsenic Nugget",
+      "icon": "assets/item/misc/arsenic_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Nut",
+      "displayName": "Arsenic Nut",
+      "icon": "assets/item/misc/arsenic_nut.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nut",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Pinion",
+      "displayName": "Arsenic Pinion",
+      "icon": "assets/item/misc/arsenic_pinion.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pinion",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Plate",
+      "displayName": "Arsenic Plate",
+      "icon": "assets/item/misc/arsenic_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "IV"
+    },
+    {
+      "name": "Dense Arsenic Plate",
+      "displayName": "Dense Arsenic Plate",
+      "icon": "assets/item/misc/arsenic_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "IV"
+    },
+    {
+      "name": "Double Arsenic Plate",
+      "displayName": "Double Arsenic Plate",
+      "icon": "assets/item/misc/arsenic_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Pulley",
+      "displayName": "Arsenic Pulley",
+      "icon": "assets/item/misc/arsenic_pulley.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pulley",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Ring",
+      "displayName": "Arsenic Ring",
+      "icon": "assets/item/misc/arsenic_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Rivet",
+      "displayName": "Arsenic Rivet",
+      "icon": "assets/item/misc/arsenic_rivet.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rivet",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Rod",
+      "displayName": "Arsenic Rod",
+      "icon": "assets/item/misc/arsenic_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "IV"
+    },
+    {
+      "name": "Long Arsenic Rod",
+      "displayName": "Long Arsenic Rod",
+      "icon": "assets/item/misc/arsenic_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Rollers",
+      "displayName": "Arsenic Rollers",
+      "icon": "assets/item/misc/arsenic_rollers.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rollers",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Rotor",
+      "displayName": "Arsenic Rotor",
+      "icon": "assets/item/misc/arsenic_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Round",
+      "displayName": "Arsenic Round",
+      "icon": "assets/item/misc/arsenic_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Screw",
+      "displayName": "Arsenic Screw",
+      "icon": "assets/item/misc/arsenic_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Set Screw",
+      "displayName": "Arsenic Set Screw",
+      "icon": "assets/item/misc/arsenic_set_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "set_screw",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Small Parts",
+      "displayName": "Arsenic Small Parts",
+      "icon": "assets/item/misc/arsenic_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Spindle",
+      "displayName": "Arsenic Spindle",
+      "icon": "assets/item/misc/arsenic_spindle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spindle",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Spring",
+      "displayName": "Arsenic Spring",
+      "icon": "assets/item/misc/arsenic_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "IV"
+    },
+    {
+      "name": "Small Arsenic Spring",
+      "displayName": "Small Arsenic Spring",
+      "icon": "assets/item/misc/arsenic_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Sprocket",
+      "displayName": "Arsenic Sprocket",
+      "icon": "assets/item/misc/arsenic_sprocket.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sprocket",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Stud",
+      "displayName": "Arsenic Stud",
+      "icon": "assets/item/misc/arsenic_stud.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "stud",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Thrust Bearing",
+      "displayName": "Arsenic Thrust Bearing",
+      "icon": "assets/item/misc/arsenic_thrust_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "thrust_bearing",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Turbine Blade",
+      "displayName": "Arsenic Turbine Blade",
+      "icon": "assets/item/misc/arsenic_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Washer",
+      "displayName": "Arsenic Washer",
+      "icon": "assets/item/misc/arsenic_washer.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "washer",
+      "tier": "IV"
+    },
+    {
+      "name": "Fine Arsenic Wire",
+      "displayName": "Fine Arsenic Wire",
+      "icon": "assets/item/misc/arsenic_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Worm Gear",
+      "displayName": "Arsenic Worm Gear",
+      "icon": "assets/item/misc/arsenic_worm_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "worm_gear",
+      "tier": "IV"
+    },
+    {
+      "name": "Silicon Carbide Ball",
+      "displayName": "Silicon Carbide Ball",
+      "icon": "assets/item/misc/silicon_carbide_ball.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ball",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Bearing Balls",
+      "displayName": "Silicon Carbide Bearing Balls",
+      "icon": "assets/item/misc/silicon_carbide_bearing_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_balls",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Bearing",
+      "displayName": "Silicon Carbide Bearing",
+      "icon": "assets/item/misc/silicon_carbide_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Bearing Cage",
+      "displayName": "Silicon Carbide Bearing Cage",
+      "icon": "assets/item/misc/silicon_carbide_bearing_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_cage",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Blade",
+      "displayName": "Silicon Carbide Blade",
+      "icon": "assets/item/misc/silicon_carbide_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Bolt",
+      "displayName": "Silicon Carbide Bolt",
+      "icon": "assets/item/misc/silicon_carbide_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Carriage",
+      "displayName": "Silicon Carbide Carriage",
+      "icon": "assets/item/misc/silicon_carbide_carriage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "carriage",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Coil",
+      "displayName": "Silicon Carbide Coil",
+      "icon": "assets/item/misc/silicon_carbide_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coil",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Coupling",
+      "displayName": "Silicon Carbide Coupling",
+      "icon": "assets/item/misc/silicon_carbide_coupling.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coupling",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Crankshaft",
+      "displayName": "Silicon Carbide Crankshaft",
+      "icon": "assets/item/misc/silicon_carbide_crankshaft.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crankshaft",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Disc Spring",
+      "displayName": "Silicon Carbide Disc Spring",
+      "icon": "assets/item/misc/silicon_carbide_disc_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "disc_spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Drill Head",
+      "displayName": "Silicon Carbide Drill Head",
+      "icon": "assets/item/misc/silicon_carbide_drill_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "drill_head",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Silicon Carbide Dust",
+      "displayName": "Small Silicon Carbide Dust",
+      "icon": "assets/item/misc/silicon_carbide_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Tiny Silicon Carbide Dust",
+      "displayName": "Tiny Silicon Carbide Dust",
+      "icon": "assets/item/misc/silicon_carbide_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Flats",
+      "displayName": "Silicon Carbide Flats",
+      "icon": "assets/item/misc/silicon_carbide_flats.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flats",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Foil",
+      "displayName": "Silicon Carbide Foil",
+      "icon": "assets/item/misc/silicon_carbide_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Gear",
+      "displayName": "Silicon Carbide Gear",
+      "icon": "assets/item/misc/silicon_carbide_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Gear Core",
+      "displayName": "Silicon Carbide Gear Core",
+      "icon": "assets/item/misc/silicon_carbide_gear_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_core",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Silicon Carbide Gear",
+      "displayName": "Small Silicon Carbide Gear",
+      "icon": "assets/item/misc/silicon_carbide_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Gear Teeth",
+      "displayName": "Silicon Carbide Gear Teeth",
+      "icon": "assets/item/misc/silicon_carbide_gear_teeth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_teeth",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Gem",
+      "displayName": "Silicon Carbide Gem",
+      "icon": "assets/item/misc/silicon_carbide_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "HV"
+    },
+    {
+      "name": "Chipped Silicon Carbide Gem",
+      "displayName": "Chipped Silicon Carbide Gem",
+      "icon": "assets/item/misc/silicon_carbide_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "HV"
+    },
+    {
+      "name": "Exquisite Silicon Carbide Gem",
+      "displayName": "Exquisite Silicon Carbide Gem",
+      "icon": "assets/item/misc/silicon_carbide_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawed Silicon Carbide Gem",
+      "displayName": "Flawed Silicon Carbide Gem",
+      "icon": "assets/item/misc/silicon_carbide_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawless Silicon Carbide Gem",
+      "displayName": "Flawless Silicon Carbide Gem",
+      "icon": "assets/item/misc/silicon_carbide_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Girth Gear",
+      "displayName": "Silicon Carbide Girth Gear",
+      "icon": "assets/item/misc/silicon_carbide_girth_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "girth_gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Hook",
+      "displayName": "Silicon Carbide Hook",
+      "icon": "assets/item/misc/silicon_carbide_hook.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "hook",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Impeller",
+      "displayName": "Silicon Carbide Impeller",
+      "icon": "assets/item/misc/silicon_carbide_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "impeller",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Key",
+      "displayName": "Silicon Carbide Key",
+      "icon": "assets/item/misc/silicon_carbide_key.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "key",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Leaf Spring",
+      "displayName": "Silicon Carbide Leaf Spring",
+      "icon": "assets/item/misc/silicon_carbide_leaf_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leaf_spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Lens",
+      "displayName": "Silicon Carbide Lens",
+      "icon": "assets/item/misc/silicon_carbide_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Nozzle",
+      "displayName": "Silicon Carbide Nozzle",
+      "icon": "assets/item/misc/silicon_carbide_nozzle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nozzle",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Nugget",
+      "displayName": "Silicon Carbide Nugget",
+      "icon": "assets/item/misc/silicon_carbide_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Nut",
+      "displayName": "Silicon Carbide Nut",
+      "icon": "assets/item/misc/silicon_carbide_nut.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nut",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Pinion",
+      "displayName": "Silicon Carbide Pinion",
+      "icon": "assets/item/misc/silicon_carbide_pinion.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Plate",
+      "displayName": "Silicon Carbide Plate",
+      "icon": "assets/item/misc/silicon_carbide_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "HV"
+    },
+    {
+      "name": "Dense Silicon Carbide Plate",
+      "displayName": "Dense Silicon Carbide Plate",
+      "icon": "assets/item/misc/silicon_carbide_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Silicon Carbide Plate",
+      "displayName": "Double Silicon Carbide Plate",
+      "icon": "assets/item/misc/silicon_carbide_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Pulley",
+      "displayName": "Silicon Carbide Pulley",
+      "icon": "assets/item/misc/silicon_carbide_pulley.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pulley",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Ring",
+      "displayName": "Silicon Carbide Ring",
+      "icon": "assets/item/misc/silicon_carbide_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Rivet",
+      "displayName": "Silicon Carbide Rivet",
+      "icon": "assets/item/misc/silicon_carbide_rivet.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rivet",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Rod",
+      "displayName": "Silicon Carbide Rod",
+      "icon": "assets/item/misc/silicon_carbide_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "HV"
+    },
+    {
+      "name": "Long Silicon Carbide Rod",
+      "displayName": "Long Silicon Carbide Rod",
+      "icon": "assets/item/misc/silicon_carbide_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Rollers",
+      "displayName": "Silicon Carbide Rollers",
+      "icon": "assets/item/misc/silicon_carbide_rollers.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rollers",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Rotor",
+      "displayName": "Silicon Carbide Rotor",
+      "icon": "assets/item/misc/silicon_carbide_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Round",
+      "displayName": "Silicon Carbide Round",
+      "icon": "assets/item/misc/silicon_carbide_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Screw",
+      "displayName": "Silicon Carbide Screw",
+      "icon": "assets/item/misc/silicon_carbide_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Set Screw",
+      "displayName": "Silicon Carbide Set Screw",
+      "icon": "assets/item/misc/silicon_carbide_set_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "set_screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Small Parts",
+      "displayName": "Silicon Carbide Small Parts",
+      "icon": "assets/item/misc/silicon_carbide_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Spindle",
+      "displayName": "Silicon Carbide Spindle",
+      "icon": "assets/item/misc/silicon_carbide_spindle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spindle",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Spring",
+      "displayName": "Silicon Carbide Spring",
+      "icon": "assets/item/misc/silicon_carbide_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Silicon Carbide Spring",
+      "displayName": "Small Silicon Carbide Spring",
+      "icon": "assets/item/misc/silicon_carbide_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Sprocket",
+      "displayName": "Silicon Carbide Sprocket",
+      "icon": "assets/item/misc/silicon_carbide_sprocket.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sprocket",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Stud",
+      "displayName": "Silicon Carbide Stud",
+      "icon": "assets/item/misc/silicon_carbide_stud.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "stud",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Thrust Bearing",
+      "displayName": "Silicon Carbide Thrust Bearing",
+      "icon": "assets/item/misc/silicon_carbide_thrust_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "thrust_bearing",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Turbine Blade",
+      "displayName": "Silicon Carbide Turbine Blade",
+      "icon": "assets/item/misc/silicon_carbide_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Washer",
+      "displayName": "Silicon Carbide Washer",
+      "icon": "assets/item/misc/silicon_carbide_washer.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "washer",
+      "tier": "HV"
+    },
+    {
+      "name": "Fine Silicon Carbide Wire",
+      "displayName": "Fine Silicon Carbide Wire",
+      "icon": "assets/item/misc/silicon_carbide_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Worm Gear",
+      "displayName": "Silicon Carbide Worm Gear",
+      "icon": "assets/item/misc/silicon_carbide_worm_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "worm_gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Ball",
+      "displayName": "Chromel Ball",
+      "icon": "assets/item/misc/chromel_ball.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ball",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Bearing Balls",
+      "displayName": "Chromel Bearing Balls",
+      "icon": "assets/item/misc/chromel_bearing_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_balls",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Bearing",
+      "displayName": "Chromel Bearing",
+      "icon": "assets/item/misc/chromel_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Bearing Cage",
+      "displayName": "Chromel Bearing Cage",
+      "icon": "assets/item/misc/chromel_bearing_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_cage",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Blade",
+      "displayName": "Chromel Blade",
+      "icon": "assets/item/misc/chromel_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Bolt",
+      "displayName": "Chromel Bolt",
+      "icon": "assets/item/misc/chromel_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Carriage",
+      "displayName": "Chromel Carriage",
+      "icon": "assets/item/misc/chromel_carriage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "carriage",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Coil",
+      "displayName": "Chromel Coil",
+      "icon": "assets/item/misc/chromel_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coil",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Coupling",
+      "displayName": "Chromel Coupling",
+      "icon": "assets/item/misc/chromel_coupling.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coupling",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Crankshaft",
+      "displayName": "Chromel Crankshaft",
+      "icon": "assets/item/misc/chromel_crankshaft.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crankshaft",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Disc Spring",
+      "displayName": "Chromel Disc Spring",
+      "icon": "assets/item/misc/chromel_disc_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "disc_spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Drill Head",
+      "displayName": "Chromel Drill Head",
+      "icon": "assets/item/misc/chromel_drill_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "drill_head",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Chromel Dust",
+      "displayName": "Small Chromel Dust",
+      "icon": "assets/item/misc/chromel_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Tiny Chromel Dust",
+      "displayName": "Tiny Chromel Dust",
+      "icon": "assets/item/misc/chromel_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Flats",
+      "displayName": "Chromel Flats",
+      "icon": "assets/item/misc/chromel_flats.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flats",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Foil",
+      "displayName": "Chromel Foil",
+      "icon": "assets/item/misc/chromel_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Gear",
+      "displayName": "Chromel Gear",
+      "icon": "assets/item/misc/chromel_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Gear Core",
+      "displayName": "Chromel Gear Core",
+      "icon": "assets/item/misc/chromel_gear_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_core",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Chromel Gear",
+      "displayName": "Small Chromel Gear",
+      "icon": "assets/item/misc/chromel_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Gear Teeth",
+      "displayName": "Chromel Gear Teeth",
+      "icon": "assets/item/misc/chromel_gear_teeth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_teeth",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Gem",
+      "displayName": "Chromel Gem",
+      "icon": "assets/item/misc/chromel_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "HV"
+    },
+    {
+      "name": "Chipped Chromel Gem",
+      "displayName": "Chipped Chromel Gem",
+      "icon": "assets/item/misc/chromel_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "HV"
+    },
+    {
+      "name": "Exquisite Chromel Gem",
+      "displayName": "Exquisite Chromel Gem",
+      "icon": "assets/item/misc/chromel_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawed Chromel Gem",
+      "displayName": "Flawed Chromel Gem",
+      "icon": "assets/item/misc/chromel_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawless Chromel Gem",
+      "displayName": "Flawless Chromel Gem",
+      "icon": "assets/item/misc/chromel_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Girth Gear",
+      "displayName": "Chromel Girth Gear",
+      "icon": "assets/item/misc/chromel_girth_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "girth_gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Hook",
+      "displayName": "Chromel Hook",
+      "icon": "assets/item/misc/chromel_hook.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "hook",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Impeller",
+      "displayName": "Chromel Impeller",
+      "icon": "assets/item/misc/chromel_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "impeller",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Key",
+      "displayName": "Chromel Key",
+      "icon": "assets/item/misc/chromel_key.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "key",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Leaf Spring",
+      "displayName": "Chromel Leaf Spring",
+      "icon": "assets/item/misc/chromel_leaf_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leaf_spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Lens",
+      "displayName": "Chromel Lens",
+      "icon": "assets/item/misc/chromel_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Nozzle",
+      "displayName": "Chromel Nozzle",
+      "icon": "assets/item/misc/chromel_nozzle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nozzle",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Nugget",
+      "displayName": "Chromel Nugget",
+      "icon": "assets/item/misc/chromel_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Nut",
+      "displayName": "Chromel Nut",
+      "icon": "assets/item/misc/chromel_nut.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nut",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Pinion",
+      "displayName": "Chromel Pinion",
+      "icon": "assets/item/misc/chromel_pinion.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Plate",
+      "displayName": "Chromel Plate",
+      "icon": "assets/item/misc/chromel_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "HV"
+    },
+    {
+      "name": "Dense Chromel Plate",
+      "displayName": "Dense Chromel Plate",
+      "icon": "assets/item/misc/chromel_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Chromel Plate",
+      "displayName": "Double Chromel Plate",
+      "icon": "assets/item/misc/chromel_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Pulley",
+      "displayName": "Chromel Pulley",
+      "icon": "assets/item/misc/chromel_pulley.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pulley",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Ring",
+      "displayName": "Chromel Ring",
+      "icon": "assets/item/misc/chromel_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Rivet",
+      "displayName": "Chromel Rivet",
+      "icon": "assets/item/misc/chromel_rivet.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rivet",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Rod",
+      "displayName": "Chromel Rod",
+      "icon": "assets/item/misc/chromel_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "HV"
+    },
+    {
+      "name": "Long Chromel Rod",
+      "displayName": "Long Chromel Rod",
+      "icon": "assets/item/misc/chromel_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Rollers",
+      "displayName": "Chromel Rollers",
+      "icon": "assets/item/misc/chromel_rollers.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rollers",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Rotor",
+      "displayName": "Chromel Rotor",
+      "icon": "assets/item/misc/chromel_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Round",
+      "displayName": "Chromel Round",
+      "icon": "assets/item/misc/chromel_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Screw",
+      "displayName": "Chromel Screw",
+      "icon": "assets/item/misc/chromel_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Set Screw",
+      "displayName": "Chromel Set Screw",
+      "icon": "assets/item/misc/chromel_set_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "set_screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Small Parts",
+      "displayName": "Chromel Small Parts",
+      "icon": "assets/item/misc/chromel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Spindle",
+      "displayName": "Chromel Spindle",
+      "icon": "assets/item/misc/chromel_spindle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spindle",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Spring",
+      "displayName": "Chromel Spring",
+      "icon": "assets/item/misc/chromel_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Chromel Spring",
+      "displayName": "Small Chromel Spring",
+      "icon": "assets/item/misc/chromel_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Sprocket",
+      "displayName": "Chromel Sprocket",
+      "icon": "assets/item/misc/chromel_sprocket.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sprocket",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Stud",
+      "displayName": "Chromel Stud",
+      "icon": "assets/item/misc/chromel_stud.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "stud",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Thrust Bearing",
+      "displayName": "Chromel Thrust Bearing",
+      "icon": "assets/item/misc/chromel_thrust_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "thrust_bearing",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Turbine Blade",
+      "displayName": "Chromel Turbine Blade",
+      "icon": "assets/item/misc/chromel_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Washer",
+      "displayName": "Chromel Washer",
+      "icon": "assets/item/misc/chromel_washer.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "washer",
+      "tier": "HV"
+    },
+    {
+      "name": "Fine Chromel Wire",
+      "displayName": "Fine Chromel Wire",
+      "icon": "assets/item/misc/chromel_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Worm Gear",
+      "displayName": "Chromel Worm Gear",
+      "icon": "assets/item/misc/chromel_worm_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "worm_gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Ball",
+      "displayName": "Alumel Ball",
+      "icon": "assets/item/misc/alumel_ball.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ball",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Bearing Balls",
+      "displayName": "Alumel Bearing Balls",
+      "icon": "assets/item/misc/alumel_bearing_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_balls",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Bearing",
+      "displayName": "Alumel Bearing",
+      "icon": "assets/item/misc/alumel_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Bearing Cage",
+      "displayName": "Alumel Bearing Cage",
+      "icon": "assets/item/misc/alumel_bearing_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_cage",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Blade",
+      "displayName": "Alumel Blade",
+      "icon": "assets/item/misc/alumel_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Bolt",
+      "displayName": "Alumel Bolt",
+      "icon": "assets/item/misc/alumel_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Carriage",
+      "displayName": "Alumel Carriage",
+      "icon": "assets/item/misc/alumel_carriage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "carriage",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Coil",
+      "displayName": "Alumel Coil",
+      "icon": "assets/item/misc/alumel_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coil",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Coupling",
+      "displayName": "Alumel Coupling",
+      "icon": "assets/item/misc/alumel_coupling.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coupling",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Crankshaft",
+      "displayName": "Alumel Crankshaft",
+      "icon": "assets/item/misc/alumel_crankshaft.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crankshaft",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Disc Spring",
+      "displayName": "Alumel Disc Spring",
+      "icon": "assets/item/misc/alumel_disc_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "disc_spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Drill Head",
+      "displayName": "Alumel Drill Head",
+      "icon": "assets/item/misc/alumel_drill_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "drill_head",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Alumel Dust",
+      "displayName": "Small Alumel Dust",
+      "icon": "assets/item/misc/alumel_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Tiny Alumel Dust",
+      "displayName": "Tiny Alumel Dust",
+      "icon": "assets/item/misc/alumel_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Flats",
+      "displayName": "Alumel Flats",
+      "icon": "assets/item/misc/alumel_flats.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flats",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Foil",
+      "displayName": "Alumel Foil",
+      "icon": "assets/item/misc/alumel_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Gear",
+      "displayName": "Alumel Gear",
+      "icon": "assets/item/misc/alumel_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Gear Core",
+      "displayName": "Alumel Gear Core",
+      "icon": "assets/item/misc/alumel_gear_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_core",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Alumel Gear",
+      "displayName": "Small Alumel Gear",
+      "icon": "assets/item/misc/alumel_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Gear Teeth",
+      "displayName": "Alumel Gear Teeth",
+      "icon": "assets/item/misc/alumel_gear_teeth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_teeth",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Gem",
+      "displayName": "Alumel Gem",
+      "icon": "assets/item/misc/alumel_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "HV"
+    },
+    {
+      "name": "Chipped Alumel Gem",
+      "displayName": "Chipped Alumel Gem",
+      "icon": "assets/item/misc/alumel_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "HV"
+    },
+    {
+      "name": "Exquisite Alumel Gem",
+      "displayName": "Exquisite Alumel Gem",
+      "icon": "assets/item/misc/alumel_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawed Alumel Gem",
+      "displayName": "Flawed Alumel Gem",
+      "icon": "assets/item/misc/alumel_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawless Alumel Gem",
+      "displayName": "Flawless Alumel Gem",
+      "icon": "assets/item/misc/alumel_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Girth Gear",
+      "displayName": "Alumel Girth Gear",
+      "icon": "assets/item/misc/alumel_girth_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "girth_gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Hook",
+      "displayName": "Alumel Hook",
+      "icon": "assets/item/misc/alumel_hook.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "hook",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Impeller",
+      "displayName": "Alumel Impeller",
+      "icon": "assets/item/misc/alumel_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "impeller",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Key",
+      "displayName": "Alumel Key",
+      "icon": "assets/item/misc/alumel_key.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "key",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Leaf Spring",
+      "displayName": "Alumel Leaf Spring",
+      "icon": "assets/item/misc/alumel_leaf_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leaf_spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Lens",
+      "displayName": "Alumel Lens",
+      "icon": "assets/item/misc/alumel_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Nozzle",
+      "displayName": "Alumel Nozzle",
+      "icon": "assets/item/misc/alumel_nozzle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nozzle",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Nugget",
+      "displayName": "Alumel Nugget",
+      "icon": "assets/item/misc/alumel_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Nut",
+      "displayName": "Alumel Nut",
+      "icon": "assets/item/misc/alumel_nut.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nut",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Pinion",
+      "displayName": "Alumel Pinion",
+      "icon": "assets/item/misc/alumel_pinion.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Plate",
+      "displayName": "Alumel Plate",
+      "icon": "assets/item/misc/alumel_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "HV"
+    },
+    {
+      "name": "Dense Alumel Plate",
+      "displayName": "Dense Alumel Plate",
+      "icon": "assets/item/misc/alumel_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Alumel Plate",
+      "displayName": "Double Alumel Plate",
+      "icon": "assets/item/misc/alumel_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Pulley",
+      "displayName": "Alumel Pulley",
+      "icon": "assets/item/misc/alumel_pulley.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pulley",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Ring",
+      "displayName": "Alumel Ring",
+      "icon": "assets/item/misc/alumel_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Rivet",
+      "displayName": "Alumel Rivet",
+      "icon": "assets/item/misc/alumel_rivet.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rivet",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Rod",
+      "displayName": "Alumel Rod",
+      "icon": "assets/item/misc/alumel_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "HV"
+    },
+    {
+      "name": "Long Alumel Rod",
+      "displayName": "Long Alumel Rod",
+      "icon": "assets/item/misc/alumel_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Rollers",
+      "displayName": "Alumel Rollers",
+      "icon": "assets/item/misc/alumel_rollers.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rollers",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Rotor",
+      "displayName": "Alumel Rotor",
+      "icon": "assets/item/misc/alumel_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Round",
+      "displayName": "Alumel Round",
+      "icon": "assets/item/misc/alumel_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Screw",
+      "displayName": "Alumel Screw",
+      "icon": "assets/item/misc/alumel_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Set Screw",
+      "displayName": "Alumel Set Screw",
+      "icon": "assets/item/misc/alumel_set_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "set_screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Small Parts",
+      "displayName": "Alumel Small Parts",
+      "icon": "assets/item/misc/alumel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Spindle",
+      "displayName": "Alumel Spindle",
+      "icon": "assets/item/misc/alumel_spindle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spindle",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Spring",
+      "displayName": "Alumel Spring",
+      "icon": "assets/item/misc/alumel_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Alumel Spring",
+      "displayName": "Small Alumel Spring",
+      "icon": "assets/item/misc/alumel_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Sprocket",
+      "displayName": "Alumel Sprocket",
+      "icon": "assets/item/misc/alumel_sprocket.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sprocket",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Stud",
+      "displayName": "Alumel Stud",
+      "icon": "assets/item/misc/alumel_stud.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "stud",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Thrust Bearing",
+      "displayName": "Alumel Thrust Bearing",
+      "icon": "assets/item/misc/alumel_thrust_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "thrust_bearing",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Turbine Blade",
+      "displayName": "Alumel Turbine Blade",
+      "icon": "assets/item/misc/alumel_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Washer",
+      "displayName": "Alumel Washer",
+      "icon": "assets/item/misc/alumel_washer.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "washer",
+      "tier": "HV"
+    },
+    {
+      "name": "Fine Alumel Wire",
+      "displayName": "Fine Alumel Wire",
+      "icon": "assets/item/misc/alumel_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Worm Gear",
+      "displayName": "Alumel Worm Gear",
+      "icon": "assets/item/misc/alumel_worm_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "worm_gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Ball",
+      "displayName": "Bearing Steel Ball",
+      "icon": "assets/item/misc/bearing_steel_ball.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ball",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Bearing Balls",
+      "displayName": "Bearing Steel Bearing Balls",
+      "icon": "assets/item/misc/bearing_steel_bearing_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_balls",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Bearing",
+      "displayName": "Bearing Steel Bearing",
+      "icon": "assets/item/misc/bearing_steel_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Bearing Cage",
+      "displayName": "Bearing Steel Bearing Cage",
+      "icon": "assets/item/misc/bearing_steel_bearing_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_cage",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Blade",
+      "displayName": "Bearing Steel Blade",
+      "icon": "assets/item/misc/bearing_steel_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Bolt",
+      "displayName": "Bearing Steel Bolt",
+      "icon": "assets/item/misc/bearing_steel_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Carriage",
+      "displayName": "Bearing Steel Carriage",
+      "icon": "assets/item/misc/bearing_steel_carriage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "carriage",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Coil",
+      "displayName": "Bearing Steel Coil",
+      "icon": "assets/item/misc/bearing_steel_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coil",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Coupling",
+      "displayName": "Bearing Steel Coupling",
+      "icon": "assets/item/misc/bearing_steel_coupling.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coupling",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Crankshaft",
+      "displayName": "Bearing Steel Crankshaft",
+      "icon": "assets/item/misc/bearing_steel_crankshaft.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crankshaft",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Disc Spring",
+      "displayName": "Bearing Steel Disc Spring",
+      "icon": "assets/item/misc/bearing_steel_disc_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "disc_spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Drill Head",
+      "displayName": "Bearing Steel Drill Head",
+      "icon": "assets/item/misc/bearing_steel_drill_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "drill_head",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Bearing Steel Dust",
+      "displayName": "Small Bearing Steel Dust",
+      "icon": "assets/item/misc/bearing_steel_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Tiny Bearing Steel Dust",
+      "displayName": "Tiny Bearing Steel Dust",
+      "icon": "assets/item/misc/bearing_steel_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Flats",
+      "displayName": "Bearing Steel Flats",
+      "icon": "assets/item/misc/bearing_steel_flats.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flats",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Foil",
+      "displayName": "Bearing Steel Foil",
+      "icon": "assets/item/misc/bearing_steel_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Gear",
+      "displayName": "Bearing Steel Gear",
+      "icon": "assets/item/misc/bearing_steel_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Gear Core",
+      "displayName": "Bearing Steel Gear Core",
+      "icon": "assets/item/misc/bearing_steel_gear_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_core",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Bearing Steel Gear",
+      "displayName": "Small Bearing Steel Gear",
+      "icon": "assets/item/misc/bearing_steel_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Gear Teeth",
+      "displayName": "Bearing Steel Gear Teeth",
+      "icon": "assets/item/misc/bearing_steel_gear_teeth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_teeth",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Gem",
+      "displayName": "Bearing Steel Gem",
+      "icon": "assets/item/misc/bearing_steel_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "HV"
+    },
+    {
+      "name": "Chipped Bearing Steel Gem",
+      "displayName": "Chipped Bearing Steel Gem",
+      "icon": "assets/item/misc/bearing_steel_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "HV"
+    },
+    {
+      "name": "Exquisite Bearing Steel Gem",
+      "displayName": "Exquisite Bearing Steel Gem",
+      "icon": "assets/item/misc/bearing_steel_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawed Bearing Steel Gem",
+      "displayName": "Flawed Bearing Steel Gem",
+      "icon": "assets/item/misc/bearing_steel_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "HV"
+    },
+    {
+      "name": "Flawless Bearing Steel Gem",
+      "displayName": "Flawless Bearing Steel Gem",
+      "icon": "assets/item/misc/bearing_steel_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Girth Gear",
+      "displayName": "Bearing Steel Girth Gear",
+      "icon": "assets/item/misc/bearing_steel_girth_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "girth_gear",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Hook",
+      "displayName": "Bearing Steel Hook",
+      "icon": "assets/item/misc/bearing_steel_hook.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "hook",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Impeller",
+      "displayName": "Bearing Steel Impeller",
+      "icon": "assets/item/misc/bearing_steel_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "impeller",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Key",
+      "displayName": "Bearing Steel Key",
+      "icon": "assets/item/misc/bearing_steel_key.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "key",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Leaf Spring",
+      "displayName": "Bearing Steel Leaf Spring",
+      "icon": "assets/item/misc/bearing_steel_leaf_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leaf_spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Lens",
+      "displayName": "Bearing Steel Lens",
+      "icon": "assets/item/misc/bearing_steel_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Nozzle",
+      "displayName": "Bearing Steel Nozzle",
+      "icon": "assets/item/misc/bearing_steel_nozzle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nozzle",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Nugget",
+      "displayName": "Bearing Steel Nugget",
+      "icon": "assets/item/misc/bearing_steel_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Nut",
+      "displayName": "Bearing Steel Nut",
+      "icon": "assets/item/misc/bearing_steel_nut.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nut",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Pinion",
+      "displayName": "Bearing Steel Pinion",
+      "icon": "assets/item/misc/bearing_steel_pinion.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pinion",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Plate",
+      "displayName": "Bearing Steel Plate",
+      "icon": "assets/item/misc/bearing_steel_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "HV"
+    },
+    {
+      "name": "Dense Bearing Steel Plate",
+      "displayName": "Dense Bearing Steel Plate",
+      "icon": "assets/item/misc/bearing_steel_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Bearing Steel Plate",
+      "displayName": "Double Bearing Steel Plate",
+      "icon": "assets/item/misc/bearing_steel_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Pulley",
+      "displayName": "Bearing Steel Pulley",
+      "icon": "assets/item/misc/bearing_steel_pulley.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pulley",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Ring",
+      "displayName": "Bearing Steel Ring",
+      "icon": "assets/item/misc/bearing_steel_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Rivet",
+      "displayName": "Bearing Steel Rivet",
+      "icon": "assets/item/misc/bearing_steel_rivet.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rivet",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Rod",
+      "displayName": "Bearing Steel Rod",
+      "icon": "assets/item/misc/bearing_steel_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "HV"
+    },
+    {
+      "name": "Long Bearing Steel Rod",
+      "displayName": "Long Bearing Steel Rod",
+      "icon": "assets/item/misc/bearing_steel_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Rollers",
+      "displayName": "Bearing Steel Rollers",
+      "icon": "assets/item/misc/bearing_steel_rollers.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rollers",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Rotor",
+      "displayName": "Bearing Steel Rotor",
+      "icon": "assets/item/misc/bearing_steel_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Round",
+      "displayName": "Bearing Steel Round",
+      "icon": "assets/item/misc/bearing_steel_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Screw",
+      "displayName": "Bearing Steel Screw",
+      "icon": "assets/item/misc/bearing_steel_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Set Screw",
+      "displayName": "Bearing Steel Set Screw",
+      "icon": "assets/item/misc/bearing_steel_set_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "set_screw",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Small Parts",
+      "displayName": "Bearing Steel Small Parts",
+      "icon": "assets/item/misc/bearing_steel_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Spindle",
+      "displayName": "Bearing Steel Spindle",
+      "icon": "assets/item/misc/bearing_steel_spindle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spindle",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Spring",
+      "displayName": "Bearing Steel Spring",
+      "icon": "assets/item/misc/bearing_steel_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "HV"
+    },
+    {
+      "name": "Small Bearing Steel Spring",
+      "displayName": "Small Bearing Steel Spring",
+      "icon": "assets/item/misc/bearing_steel_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Sprocket",
+      "displayName": "Bearing Steel Sprocket",
+      "icon": "assets/item/misc/bearing_steel_sprocket.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sprocket",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Stud",
+      "displayName": "Bearing Steel Stud",
+      "icon": "assets/item/misc/bearing_steel_stud.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "stud",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Thrust Bearing",
+      "displayName": "Bearing Steel Thrust Bearing",
+      "icon": "assets/item/misc/bearing_steel_thrust_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "thrust_bearing",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Turbine Blade",
+      "displayName": "Bearing Steel Turbine Blade",
+      "icon": "assets/item/misc/bearing_steel_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Washer",
+      "displayName": "Bearing Steel Washer",
+      "icon": "assets/item/misc/bearing_steel_washer.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "washer",
+      "tier": "HV"
+    },
+    {
+      "name": "Fine Bearing Steel Wire",
+      "displayName": "Fine Bearing Steel Wire",
+      "icon": "assets/item/misc/bearing_steel_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Worm Gear",
+      "displayName": "Bearing Steel Worm Gear",
+      "icon": "assets/item/misc/bearing_steel_worm_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "worm_gear",
+      "tier": "HV"
+    },
+    {
+      "name": "NbTi Ball",
+      "displayName": "NbTi Ball",
+      "icon": "assets/item/misc/nbti_ball.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ball",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Bearing Balls",
+      "displayName": "NbTi Bearing Balls",
+      "icon": "assets/item/misc/nbti_bearing_balls.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_balls",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Bearing",
+      "displayName": "NbTi Bearing",
+      "icon": "assets/item/misc/nbti_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Bearing Cage",
+      "displayName": "NbTi Bearing Cage",
+      "icon": "assets/item/misc/nbti_bearing_cage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bearing_cage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Blade",
+      "displayName": "NbTi Blade",
+      "icon": "assets/item/misc/nbti_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "blade",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Bolt",
+      "displayName": "NbTi Bolt",
+      "icon": "assets/item/misc/nbti_bolt.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "bolt",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Carriage",
+      "displayName": "NbTi Carriage",
+      "icon": "assets/item/misc/nbti_carriage.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "carriage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Coil",
+      "displayName": "NbTi Coil",
+      "icon": "assets/item/misc/nbti_coil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coil",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Coupling",
+      "displayName": "NbTi Coupling",
+      "icon": "assets/item/misc/nbti_coupling.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "coupling",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Crankshaft",
+      "displayName": "NbTi Crankshaft",
+      "icon": "assets/item/misc/nbti_crankshaft.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crankshaft",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Disc Spring",
+      "displayName": "NbTi Disc Spring",
+      "icon": "assets/item/misc/nbti_disc_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "disc_spring",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Drill Head",
+      "displayName": "NbTi Drill Head",
+      "icon": "assets/item/misc/nbti_drill_head.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "drill_head",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Small NbTi Dust",
+      "displayName": "Small NbTi Dust",
+      "icon": "assets/item/misc/nbti_dust_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_small",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Tiny NbTi Dust",
+      "displayName": "Tiny NbTi Dust",
+      "icon": "assets/item/misc/nbti_dust_tiny.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust_tiny",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Flats",
+      "displayName": "NbTi Flats",
+      "icon": "assets/item/misc/nbti_flats.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "flats",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Foil",
+      "displayName": "NbTi Foil",
+      "icon": "assets/item/misc/nbti_foil.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "foil",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Gear",
+      "displayName": "NbTi Gear",
+      "icon": "assets/item/misc/nbti_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Gear Core",
+      "displayName": "NbTi Gear Core",
+      "icon": "assets/item/misc/nbti_gear_core.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_core",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Small NbTi Gear",
+      "displayName": "Small NbTi Gear",
+      "icon": "assets/item/misc/nbti_gear_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_small",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Gear Teeth",
+      "displayName": "NbTi Gear Teeth",
+      "icon": "assets/item/misc/nbti_gear_teeth.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gear_teeth",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Gem",
+      "displayName": "NbTi Gem",
+      "icon": "assets/item/misc/nbti_gem.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Chipped NbTi Gem",
+      "displayName": "Chipped NbTi Gem",
+      "icon": "assets/item/misc/nbti_gem_chipped.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_chipped",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Exquisite NbTi Gem",
+      "displayName": "Exquisite NbTi Gem",
+      "icon": "assets/item/misc/nbti_gem_exquisite.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_exquisite",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Flawed NbTi Gem",
+      "displayName": "Flawed NbTi Gem",
+      "icon": "assets/item/misc/nbti_gem_flawed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawed",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Flawless NbTi Gem",
+      "displayName": "Flawless NbTi Gem",
+      "icon": "assets/item/misc/nbti_gem_flawless.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "gem_flawless",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Girth Gear",
+      "displayName": "NbTi Girth Gear",
+      "icon": "assets/item/misc/nbti_girth_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "girth_gear",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Hook",
+      "displayName": "NbTi Hook",
+      "icon": "assets/item/misc/nbti_hook.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "hook",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Impeller",
+      "displayName": "NbTi Impeller",
+      "icon": "assets/item/misc/nbti_impeller.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "impeller",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Key",
+      "displayName": "NbTi Key",
+      "icon": "assets/item/misc/nbti_key.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "key",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Leaf Spring",
+      "displayName": "NbTi Leaf Spring",
+      "icon": "assets/item/misc/nbti_leaf_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "leaf_spring",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Lens",
+      "displayName": "NbTi Lens",
+      "icon": "assets/item/misc/nbti_lens.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "lens",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Nozzle",
+      "displayName": "NbTi Nozzle",
+      "icon": "assets/item/misc/nbti_nozzle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nozzle",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Nugget",
+      "displayName": "NbTi Nugget",
+      "icon": "assets/item/misc/nbti_nugget.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nugget",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Nut",
+      "displayName": "NbTi Nut",
+      "icon": "assets/item/misc/nbti_nut.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "nut",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Pinion",
+      "displayName": "NbTi Pinion",
+      "icon": "assets/item/misc/nbti_pinion.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pinion",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Plate",
+      "displayName": "NbTi Plate",
+      "icon": "assets/item/misc/nbti_plate.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Dense NbTi Plate",
+      "displayName": "Dense NbTi Plate",
+      "icon": "assets/item/misc/nbti_plate_dense.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_dense",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Double NbTi Plate",
+      "displayName": "Double NbTi Plate",
+      "icon": "assets/item/misc/nbti_plate_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "plate_double",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Pulley",
+      "displayName": "NbTi Pulley",
+      "icon": "assets/item/misc/nbti_pulley.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "pulley",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Ring",
+      "displayName": "NbTi Ring",
+      "icon": "assets/item/misc/nbti_ring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ring",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Rivet",
+      "displayName": "NbTi Rivet",
+      "icon": "assets/item/misc/nbti_rivet.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rivet",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Rod",
+      "displayName": "NbTi Rod",
+      "icon": "assets/item/misc/nbti_rod.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Long NbTi Rod",
+      "displayName": "Long NbTi Rod",
+      "icon": "assets/item/misc/nbti_rod_long.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rod_long",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Rollers",
+      "displayName": "NbTi Rollers",
+      "icon": "assets/item/misc/nbti_rollers.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rollers",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Rotor",
+      "displayName": "NbTi Rotor",
+      "icon": "assets/item/misc/nbti_rotor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "rotor",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Round",
+      "displayName": "NbTi Round",
+      "icon": "assets/item/misc/nbti_round.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "round",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Screw",
+      "displayName": "NbTi Screw",
+      "icon": "assets/item/misc/nbti_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "screw",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Set Screw",
+      "displayName": "NbTi Set Screw",
+      "icon": "assets/item/misc/nbti_set_screw.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "set_screw",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Small Parts",
+      "displayName": "NbTi Small Parts",
+      "icon": "assets/item/misc/nbti_small_parts.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "small_parts",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Spindle",
+      "displayName": "NbTi Spindle",
+      "icon": "assets/item/misc/nbti_spindle.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spindle",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Spring",
+      "displayName": "NbTi Spring",
+      "icon": "assets/item/misc/nbti_spring.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Small NbTi Spring",
+      "displayName": "Small NbTi Spring",
+      "icon": "assets/item/misc/nbti_spring_small.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "spring_small",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Sprocket",
+      "displayName": "NbTi Sprocket",
+      "icon": "assets/item/misc/nbti_sprocket.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "sprocket",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Stud",
+      "displayName": "NbTi Stud",
+      "icon": "assets/item/misc/nbti_stud.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "stud",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Thrust Bearing",
+      "displayName": "NbTi Thrust Bearing",
+      "icon": "assets/item/misc/nbti_thrust_bearing.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "thrust_bearing",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Turbine Blade",
+      "displayName": "NbTi Turbine Blade",
+      "icon": "assets/item/misc/nbti_turbine_blade.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "turbine_blade",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Washer",
+      "displayName": "NbTi Washer",
+      "icon": "assets/item/misc/nbti_washer.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "washer",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Fine NbTi Wire",
+      "displayName": "Fine NbTi Wire",
+      "icon": "assets/item/misc/nbti_wire_fine.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "wire_fine",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Worm Gear",
+      "displayName": "NbTi Worm Gear",
+      "icon": "assets/item/misc/nbti_worm_gear.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "worm_gear",
+      "tier": "ZPM"
     }
   ]
 }

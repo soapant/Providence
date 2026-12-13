@@ -1441,6 +1441,34 @@
       "tier": "LuV"
     },
     {
+      "name": "cumene",
+      "displayName": "Cumene",
+      "texture": "assets/fluid/cumene.png",
+      "tooltip": "C9H12",
+      "tier": "MV"
+    },
+    {
+      "name": "phenol",
+      "displayName": "Phenol",
+      "texture": "assets/fluid/phenol.png",
+      "tooltip": "C6H6O",
+      "tier": "MV"
+    },
+    {
+      "name": "enamel",
+      "displayName": "Enamel",
+      "texture": "assets/fluid/enamel.png",
+      "tooltip": "Enamel",
+      "tier": "LV"
+    },
+    {
+      "name": "ferric_chloride",
+      "displayName": "Ferric Chloride",
+      "texture": "assets/fluid/ferric_chloride.png",
+      "tooltip": "FeCl3",
+      "tier": "MV"
+    },
+    {
       "name": "molten_aluminum",
       "displayName": "Molten Aluminum",
       "texture": "assets/fluid/molten_aluminum.png",
@@ -2503,6 +2531,48 @@
       "texture": "assets/fluid/molten_rock_salt.png",
       "tooltip": "",
       "tier": "LV"
+    },
+    {
+      "name": "molten_arsenic",
+      "displayName": "Molten Arsenic",
+      "texture": "assets/fluid/molten_arsenic.png",
+      "tooltip": "",
+      "tier": "IV"
+    },
+    {
+      "name": "molten_silicon_carbide",
+      "displayName": "Molten Silicon Carbide",
+      "texture": "assets/fluid/molten_silicon_carbide.png",
+      "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "molten_chromel",
+      "displayName": "Molten Chromel",
+      "texture": "assets/fluid/molten_chromel.png",
+      "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "molten_alumel",
+      "displayName": "Molten Alumel",
+      "texture": "assets/fluid/molten_alumel.png",
+      "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "molten_bearing_steel",
+      "displayName": "Molten Bearing Steel",
+      "texture": "assets/fluid/molten_bearing_steel.png",
+      "tooltip": "",
+      "tier": "HV"
+    },
+    {
+      "name": "molten_nbti",
+      "displayName": "Molten NbTi",
+      "texture": "assets/fluid/molten_nbti.png",
+      "tooltip": "",
+      "tier": "ZPM"
     }
   ]
 }

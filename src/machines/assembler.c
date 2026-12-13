@@ -18,7 +18,8 @@ static MachineSlot assemblerSlots[] = {
       [6] = {.role = MACHINE_SLOT_INPUT},
       [7] = {.role = MACHINE_SLOT_INPUT},
       [8] = {.role = MACHINE_SLOT_INPUT},
-      [9] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+      [9] = {.role = MACHINE_SLOT_INPUT},
+      [10] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void AssemblerInit(void) {
@@ -28,8 +29,8 @@ static void AssemblerInit(void) {
       .recipeId = ASSEMBLER_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = assemblerSlots,
-      .slotCount = 10,
-      .inputSlots = 9,
+      .slotCount = 11,
+      .inputSlots = 10,
       .outputSlots = 1,
       .fluidTankCount = 3,
       .fluidTanks = {

@@ -7462,6 +7462,168 @@
       "tier": "LV"
     },
     {
+      "name": "Arsenic Dust",
+      "displayName": "Arsenic Dust",
+      "icon": "assets/item/ores/arsenic_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "IV"
+    },
+    {
+      "name": "Arsenic Ingot",
+      "displayName": "Arsenic Ingot",
+      "icon": "assets/item/ores/arsenic_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "IV"
+    },
+    {
+      "name": "Double Arsenic Ingot",
+      "displayName": "Double Arsenic Ingot",
+      "icon": "assets/item/ores/arsenic_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "IV"
+    },
+    {
+      "name": "Silicon Carbide Dust",
+      "displayName": "Silicon Carbide Dust",
+      "icon": "assets/item/ores/silicon_carbide_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
+      "name": "Silicon Carbide Ingot",
+      "displayName": "Silicon Carbide Ingot",
+      "icon": "assets/item/ores/silicon_carbide_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Silicon Carbide Ingot",
+      "displayName": "Double Silicon Carbide Ingot",
+      "icon": "assets/item/ores/silicon_carbide_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Dust",
+      "displayName": "Chromel Dust",
+      "icon": "assets/item/ores/chromel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Ingot",
+      "displayName": "Chromel Ingot",
+      "icon": "assets/item/ores/chromel_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Chromel Ingot",
+      "displayName": "Double Chromel Ingot",
+      "icon": "assets/item/ores/chromel_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Dust",
+      "displayName": "Alumel Dust",
+      "icon": "assets/item/ores/alumel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Ingot",
+      "displayName": "Alumel Ingot",
+      "icon": "assets/item/ores/alumel_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Alumel Ingot",
+      "displayName": "Double Alumel Ingot",
+      "icon": "assets/item/ores/alumel_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Dust",
+      "displayName": "Bearing Steel Dust",
+      "icon": "assets/item/ores/bearing_steel_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Ingot",
+      "displayName": "Bearing Steel Ingot",
+      "icon": "assets/item/ores/bearing_steel_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "HV"
+    },
+    {
+      "name": "Double Bearing Steel Ingot",
+      "displayName": "Double Bearing Steel Ingot",
+      "icon": "assets/item/ores/bearing_steel_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "HV"
+    },
+    {
+      "name": "NbTi Dust",
+      "displayName": "NbTi Dust",
+      "icon": "assets/item/ores/nbti_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust",
+      "tier": "ZPM"
+    },
+    {
+      "name": "NbTi Ingot",
+      "displayName": "NbTi Ingot",
+      "icon": "assets/item/ores/nbti_ingot.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot",
+      "tier": "ZPM"
+    },
+    {
+      "name": "Double NbTi Ingot",
+      "displayName": "Double NbTi Ingot",
+      "icon": "assets/item/ores/nbti_ingot_double.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "ingot_double",
+      "tier": "ZPM"
+    },
+    {
       "name": "Aluminum Ore",
       "displayName": "Aluminum Ore",
       "icon": "assets/block/ores/aluminum_ore.png",
@@ -9116,6 +9278,60 @@
       "type": "block",
       "block": "Rock Salt Block",
       "tier": "LV"
+    },
+    {
+      "name": "Arsenic Block",
+      "displayName": "Arsenic Block",
+      "icon": "assets/block/ores/arsenic_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Arsenic Block",
+      "tier": "IV"
+    },
+    {
+      "name": "Silicon Carbide Block",
+      "displayName": "Silicon Carbide Block",
+      "icon": "assets/block/ores/silicon_carbide_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Silicon Carbide Block",
+      "tier": "HV"
+    },
+    {
+      "name": "Chromel Block",
+      "displayName": "Chromel Block",
+      "icon": "assets/block/ores/chromel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Chromel Block",
+      "tier": "HV"
+    },
+    {
+      "name": "Alumel Block",
+      "displayName": "Alumel Block",
+      "icon": "assets/block/ores/alumel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Alumel Block",
+      "tier": "HV"
+    },
+    {
+      "name": "Bearing Steel Block",
+      "displayName": "Bearing Steel Block",
+      "icon": "assets/block/ores/bearing_steel_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Bearing Steel Block",
+      "tier": "HV"
+    },
+    {
+      "name": "NbTi Block",
+      "displayName": "NbTi Block",
+      "icon": "assets/block/ores/nbti_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "NbTi Block",
+      "tier": "ZPM"
     }
   ]
 }

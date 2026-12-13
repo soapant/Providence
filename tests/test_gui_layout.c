@@ -26,7 +26,20 @@ int main(void) {
   assert(assembler != NULL);
   GuiLayout l = Gui_MakeLayout(1920, 1080);
   GuiLayout_FitMachine(&l, assembler, 1080);
-  assert(l.panelH == 652);
+  int leftItems = 0, leftFluids = 0;
+  for (int i = 0; i < assembler->slotCount; i++) {
+    if (Machine_HasProvidenceSlot(assembler) &&
+        i == assembler->slotCount - 1)
+      continue;
+    if (assembler->slots[i].role != MACHINE_SLOT_OUTPUT)
+      leftItems++;
+  }
+  for (int t = 0; t < assembler->fluidTankCount; t++)
+    if (assembler->fluidTanks[t].input)
+      leftFluids++;
+  int rows = (leftItems + 2) / 3 + (leftFluids + 2) / 3;
+  int expectH = 584 + (rows > 3 ? (rows - 3) * 68 : 0);
+  assert(l.panelH == expectH);
   GuiScreen s = {0};
   GuiScreen_Init(&s, l.panelX, l.panelY, l.panelW, l.panelH, "t");
   s.contentY = l.contentY;

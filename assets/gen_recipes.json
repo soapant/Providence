@@ -64515,6 +64515,2544 @@
       "time": 7
     },
     {
+      "id": "gen:wiremill:arsenic:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:arsenic:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:arsenic:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Arsenic Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:arsenic:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:arsenic:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:arsenic:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:arsenic:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:arsenic:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:arsenic:ingot>molten_arsenic",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_arsenic",
+          "amount": 144
+        }
+      ]
+    },
+    {
+      "id": "gen:bender:arsenic:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1,
+      "time": 36
+    },
+    {
+      "id": "gen:bender:arsenic:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Foil",
+          "count": 8
+        }
+      ],
+      "mode": 10,
+      "time": 18
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>plate",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Plate",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Plate",
+          "count": 1
+        }
+      ],
+      "time": 36
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>rod",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rod",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Rod",
+          "count": 2
+        }
+      ],
+      "time": 18
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>bolt",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Bolt",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Bolt",
+          "count": 4
+        }
+      ],
+      "time": 9
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>ring",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Ring",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Ring",
+          "count": 4
+        }
+      ],
+      "time": 18
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>gear",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Gear",
+          "count": 1
+        }
+      ],
+      "time": 72
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>gear_small",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Small Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Small Arsenic Gear",
+          "count": 2
+        }
+      ],
+      "time": 36
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>rotor",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rotor",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Rotor",
+          "count": 1
+        }
+      ],
+      "time": 108
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>foil",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Foil",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Foil",
+          "count": 4
+        }
+      ],
+      "time": 9
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>block",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 9
+        },
+        {
+          "item": "Extruder Mold Block",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Block",
+          "count": 1
+        }
+      ],
+      "time": 162
+    },
+    {
+      "id": "gen:extruder:arsenic:ingot>wire_1x",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Wire",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic 1x Wire",
+          "count": 2
+        }
+      ],
+      "time": 18
+    },
+    {
+      "id": "gen:wiremill:silicon_carbide:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:silicon_carbide:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:silicon_carbide:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Silicon Carbide Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:silicon_carbide:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:silicon_carbide:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:silicon_carbide:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:silicon_carbide:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:silicon_carbide:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:silicon_carbide:ingot>molten_silicon_carbide",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_silicon_carbide",
+          "amount": 144
+        }
+      ]
+    },
+    {
+      "id": "gen:bender:silicon_carbide:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1,
+      "time": 44
+    },
+    {
+      "id": "gen:bender:silicon_carbide:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Foil",
+          "count": 8
+        }
+      ],
+      "mode": 10,
+      "time": 22
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>plate",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Plate",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Plate",
+          "count": 1
+        }
+      ],
+      "time": 44
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>rod",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rod",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Rod",
+          "count": 2
+        }
+      ],
+      "time": 22
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>bolt",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Bolt",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Bolt",
+          "count": 4
+        }
+      ],
+      "time": 11
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>ring",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Ring",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Ring",
+          "count": 4
+        }
+      ],
+      "time": 22
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>gear",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Gear",
+          "count": 1
+        }
+      ],
+      "time": 88
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>gear_small",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Small Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Small Silicon Carbide Gear",
+          "count": 2
+        }
+      ],
+      "time": 44
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>rotor",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rotor",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Rotor",
+          "count": 1
+        }
+      ],
+      "time": 132
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>foil",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Foil",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Foil",
+          "count": 4
+        }
+      ],
+      "time": 11
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>block",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 9
+        },
+        {
+          "item": "Extruder Mold Block",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Block",
+          "count": 1
+        }
+      ],
+      "time": 198
+    },
+    {
+      "id": "gen:extruder:silicon_carbide:ingot>wire_1x",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Wire",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide 1x Wire",
+          "count": 2
+        }
+      ],
+      "time": 22
+    },
+    {
+      "id": "gen:wiremill:chromel:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:chromel:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:chromel:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Chromel Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:chromel:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:chromel:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:chromel:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:chromel:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:chromel:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:chromel:ingot>molten_chromel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_chromel",
+          "amount": 144
+        }
+      ]
+    },
+    {
+      "id": "gen:bender:chromel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1,
+      "time": 27
+    },
+    {
+      "id": "gen:bender:chromel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Foil",
+          "count": 8
+        }
+      ],
+      "mode": 10,
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>plate",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Plate",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Plate",
+          "count": 1
+        }
+      ],
+      "time": 27
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>rod",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rod",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Rod",
+          "count": 2
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>bolt",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Bolt",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Bolt",
+          "count": 4
+        }
+      ],
+      "time": 7
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>ring",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Ring",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Ring",
+          "count": 4
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>gear",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Gear",
+          "count": 1
+        }
+      ],
+      "time": 54
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>gear_small",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Small Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Small Chromel Gear",
+          "count": 2
+        }
+      ],
+      "time": 27
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>rotor",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rotor",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Rotor",
+          "count": 1
+        }
+      ],
+      "time": 81
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>foil",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Foil",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Foil",
+          "count": 4
+        }
+      ],
+      "time": 7
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>block",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 9
+        },
+        {
+          "item": "Extruder Mold Block",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Block",
+          "count": 1
+        }
+      ],
+      "time": 122
+    },
+    {
+      "id": "gen:extruder:chromel:ingot>wire_1x",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Wire",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel 1x Wire",
+          "count": 2
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:wiremill:alumel:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:alumel:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:alumel:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Alumel Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:alumel:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:alumel:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:alumel:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:alumel:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:alumel:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:alumel:ingot>molten_alumel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_alumel",
+          "amount": 144
+        }
+      ]
+    },
+    {
+      "id": "gen:bender:alumel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1,
+      "time": 27
+    },
+    {
+      "id": "gen:bender:alumel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Foil",
+          "count": 8
+        }
+      ],
+      "mode": 10,
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>plate",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Plate",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Plate",
+          "count": 1
+        }
+      ],
+      "time": 27
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>rod",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rod",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Rod",
+          "count": 2
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>bolt",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Bolt",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Bolt",
+          "count": 4
+        }
+      ],
+      "time": 7
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>ring",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Ring",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Ring",
+          "count": 4
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>gear",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Gear",
+          "count": 1
+        }
+      ],
+      "time": 54
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>gear_small",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Small Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Small Alumel Gear",
+          "count": 2
+        }
+      ],
+      "time": 27
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>rotor",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rotor",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Rotor",
+          "count": 1
+        }
+      ],
+      "time": 81
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>foil",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Foil",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Foil",
+          "count": 4
+        }
+      ],
+      "time": 7
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>block",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 9
+        },
+        {
+          "item": "Extruder Mold Block",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Block",
+          "count": 1
+        }
+      ],
+      "time": 122
+    },
+    {
+      "id": "gen:extruder:alumel:ingot>wire_1x",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Wire",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel 1x Wire",
+          "count": 2
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:wiremill:bearing_steel:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:bearing_steel:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:bearing_steel:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine Bearing Steel Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:bearing_steel:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:bearing_steel:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:bearing_steel:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:bearing_steel:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:bearing_steel:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:bearing_steel:ingot>molten_bearing_steel",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_bearing_steel",
+          "amount": 144
+        }
+      ]
+    },
+    {
+      "id": "gen:bender:bearing_steel:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1,
+      "time": 29
+    },
+    {
+      "id": "gen:bender:bearing_steel:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Foil",
+          "count": 8
+        }
+      ],
+      "mode": 10,
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>plate",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Plate",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Plate",
+          "count": 1
+        }
+      ],
+      "time": 29
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>rod",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rod",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Rod",
+          "count": 2
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>bolt",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Bolt",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Bolt",
+          "count": 4
+        }
+      ],
+      "time": 7
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>ring",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Ring",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Ring",
+          "count": 4
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>gear",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Gear",
+          "count": 1
+        }
+      ],
+      "time": 58
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>gear_small",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Small Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Small Bearing Steel Gear",
+          "count": 2
+        }
+      ],
+      "time": 29
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>rotor",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rotor",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Rotor",
+          "count": 1
+        }
+      ],
+      "time": 87
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>foil",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Foil",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Foil",
+          "count": 4
+        }
+      ],
+      "time": 7
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>block",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 9
+        },
+        {
+          "item": "Extruder Mold Block",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Block",
+          "count": 1
+        }
+      ],
+      "time": 130
+    },
+    {
+      "id": "gen:extruder:bearing_steel:ingot>wire_1x",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Wire",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel 1x Wire",
+          "count": 2
+        }
+      ],
+      "time": 14
+    },
+    {
+      "id": "gen:wiremill:nbti:ingot>wire_1x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi 1x Wire",
+          "count": 2
+        }
+      ],
+      "mode": 1
+    },
+    {
+      "id": "gen:wiremill:nbti:ingot>wire_2x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi 2x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 2
+    },
+    {
+      "id": "gen:wiremill:nbti:ingot>wire_fine",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Fine NbTi Wire",
+          "count": 8
+        }
+      ],
+      "mode": 3
+    },
+    {
+      "id": "gen:wiremill:nbti:ingot>wire_4x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi 4x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 4
+    },
+    {
+      "id": "gen:wiremill:nbti:ingot>wire_8x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi 8x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 8
+    },
+    {
+      "id": "gen:wiremill:nbti:ingot>wire_16x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 8
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi 16x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 16
+    },
+    {
+      "id": "gen:wiremill:nbti:ingot>wire_32x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 16
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi 32x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 32
+    },
+    {
+      "id": "gen:wiremill:nbti:ingot>wire_64x",
+      "machine": "wiremill",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 32
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi 64x Wire",
+          "count": 1
+        }
+      ],
+      "mode": 64
+    },
+    {
+      "id": "gen:fluid_extractor:nbti:ingot>molten_nbti",
+      "machine": "fluid_extractor",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Ingot Casting Mold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "fluid": "molten_nbti",
+          "amount": 144
+        }
+      ]
+    },
+    {
+      "id": "gen:bender:nbti:ingot>plate",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Plate",
+          "count": 1
+        }
+      ],
+      "mode": 1,
+      "time": 52
+    },
+    {
+      "id": "gen:bender:nbti:ingot>foil",
+      "machine": "bender",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Foil",
+          "count": 8
+        }
+      ],
+      "mode": 10,
+      "time": 26
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>plate",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Plate",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Plate",
+          "count": 1
+        }
+      ],
+      "time": 52
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>rod",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rod",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Rod",
+          "count": 2
+        }
+      ],
+      "time": 26
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>bolt",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Bolt",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Bolt",
+          "count": 4
+        }
+      ],
+      "time": 13
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>ring",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Ring",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Ring",
+          "count": 4
+        }
+      ],
+      "time": 26
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>gear",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Gear",
+          "count": 1
+        }
+      ],
+      "time": 104
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>gear_small",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Small Gear",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Small NbTi Gear",
+          "count": 2
+        }
+      ],
+      "time": 52
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>rotor",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Rotor",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Rotor",
+          "count": 1
+        }
+      ],
+      "time": 156
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>foil",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Foil",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Foil",
+          "count": 4
+        }
+      ],
+      "time": 13
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>block",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 9
+        },
+        {
+          "item": "Extruder Mold Block",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Block",
+          "count": 1
+        }
+      ],
+      "time": 234
+    },
+    {
+      "id": "gen:extruder:nbti:ingot>wire_1x",
+      "machine": "extruder",
+      "shaped": false,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "Extruder Mold Wire",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi 1x Wire",
+          "count": 2
+        }
+      ],
+      "time": 26
+    },
+    {
       "id": "gen:crafting_table:aluminum:ingot>block",
       "machine": "crafting_table",
       "shaped": true,
@@ -78720,6 +81258,594 @@
       "outputs": [
         {
           "item": "Rock Salt Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:arsenic:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:arsenic:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        },
+        {
+          "item": "Arsenic Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Arsenic Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:silicon_carbide:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:silicon_carbide:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        },
+        {
+          "item": "Silicon Carbide Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Silicon Carbide Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:chromel:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:chromel:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Chromel Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Chromel Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:alumel:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:alumel:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Alumel Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Alumel Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:bearing_steel:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:bearing_steel:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        },
+        {
+          "item": "Bearing Steel Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "Bearing Steel Ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:nbti:ingot>block",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        },
+        {
+          "item": "NbTi Ingot",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Block",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gen:crafting_table:nbti:nugget>ingot",
+      "machine": "crafting_table",
+      "shaped": true,
+      "inputs": [
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        },
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        },
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        },
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        },
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        },
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        },
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        },
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        },
+        {
+          "item": "NbTi Nugget",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "NbTi Ingot",
           "count": 1
         }
       ]
