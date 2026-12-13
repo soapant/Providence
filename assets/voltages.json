@@ -100,6 +100,15 @@
       "tier": "ULV"
     },
     {
+      "name": "ULV Frame",
+      "displayName": "ULV Frame",
+      "icon": "assets/item/voltages/ulv_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ULV"
+    },
+    {
       "name": "ULV Fuse",
       "displayName": "ULV Fuse",
       "icon": "assets/item/voltages/ulv_fuse.png",
@@ -229,6 +238,15 @@
       "name": "LV Fluid Regulator",
       "displayName": "LV Fluid Regulator",
       "icon": "assets/item/voltages/lv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Frame",
+      "displayName": "LV Frame",
+      "icon": "assets/item/voltages/lv_frame.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -370,6 +388,15 @@
       "tier": "MV"
     },
     {
+      "name": "MV Frame",
+      "displayName": "MV Frame",
+      "icon": "assets/item/voltages/mv_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MV"
+    },
+    {
       "name": "MV Fuse",
       "displayName": "MV Fuse",
       "icon": "assets/item/voltages/mv_fuse.png",
@@ -499,6 +526,15 @@
       "name": "HV Fluid Regulator",
       "displayName": "HV Fluid Regulator",
       "icon": "assets/item/voltages/hv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Frame",
+      "displayName": "HV Frame",
+      "icon": "assets/item/voltages/hv_frame.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -640,6 +676,15 @@
       "tier": "EV"
     },
     {
+      "name": "EV Frame",
+      "displayName": "EV Frame",
+      "icon": "assets/item/voltages/ev_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "EV"
+    },
+    {
       "name": "EV Fuse",
       "displayName": "EV Fuse",
       "icon": "assets/item/voltages/ev_fuse.png",
@@ -769,6 +814,15 @@
       "name": "IV Fluid Regulator",
       "displayName": "IV Fluid Regulator",
       "icon": "assets/item/voltages/iv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "IV"
+    },
+    {
+      "name": "IV Frame",
+      "displayName": "IV Frame",
+      "icon": "assets/item/voltages/iv_frame.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -910,6 +964,15 @@
       "tier": "LuV"
     },
     {
+      "name": "LuV Frame",
+      "displayName": "LuV Frame",
+      "icon": "assets/item/voltages/luv_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "LuV"
+    },
+    {
       "name": "LuV Fuse",
       "displayName": "LuV Fuse",
       "icon": "assets/item/voltages/luv_fuse.png",
@@ -1039,6 +1102,15 @@
       "name": "ZPM Fluid Regulator",
       "displayName": "ZPM Fluid Regulator",
       "icon": "assets/item/voltages/zpm_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Frame",
+      "displayName": "ZPM Frame",
+      "icon": "assets/item/voltages/zpm_frame.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1180,6 +1252,15 @@
       "tier": "UV"
     },
     {
+      "name": "UV Frame",
+      "displayName": "UV Frame",
+      "icon": "assets/item/voltages/uv_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UV"
+    },
+    {
       "name": "UV Fuse",
       "displayName": "UV Fuse",
       "icon": "assets/item/voltages/uv_fuse.png",
@@ -1309,6 +1390,15 @@
       "name": "UHV Fluid Regulator",
       "displayName": "UHV Fluid Regulator",
       "icon": "assets/item/voltages/uhv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Frame",
+      "displayName": "UHV Frame",
+      "icon": "assets/item/voltages/uhv_frame.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1450,6 +1540,15 @@
       "tier": "UEV"
     },
     {
+      "name": "UEV Frame",
+      "displayName": "UEV Frame",
+      "icon": "assets/item/voltages/uev_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UEV"
+    },
+    {
       "name": "UEV Fuse",
       "displayName": "UEV Fuse",
       "icon": "assets/item/voltages/uev_fuse.png",
@@ -1579,6 +1678,15 @@
       "name": "UIV Fluid Regulator",
       "displayName": "UIV Fluid Regulator",
       "icon": "assets/item/voltages/uiv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UIV"
+    },
+    {
+      "name": "UIV Frame",
+      "displayName": "UIV Frame",
+      "icon": "assets/item/voltages/uiv_frame.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1720,6 +1828,15 @@
       "tier": "UMV"
     },
     {
+      "name": "UMV Frame",
+      "displayName": "UMV Frame",
+      "icon": "assets/item/voltages/umv_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UMV"
+    },
+    {
       "name": "UMV Fuse",
       "displayName": "UMV Fuse",
       "icon": "assets/item/voltages/umv_fuse.png",
@@ -1849,6 +1966,15 @@
       "name": "UXV Fluid Regulator",
       "displayName": "UXV Fluid Regulator",
       "icon": "assets/item/voltages/uxv_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "UXV"
+    },
+    {
+      "name": "UXV Frame",
+      "displayName": "UXV Frame",
+      "icon": "assets/item/voltages/uxv_frame.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",
@@ -1990,6 +2116,15 @@
       "tier": "OpV"
     },
     {
+      "name": "OpV Frame",
+      "displayName": "OpV Frame",
+      "icon": "assets/item/voltages/opv_frame.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "OpV"
+    },
+    {
       "name": "OpV Fuse",
       "displayName": "OpV Fuse",
       "icon": "assets/item/voltages/opv_fuse.png",
@@ -2119,6 +2254,15 @@
       "name": "MAX Fluid Regulator",
       "displayName": "MAX Fluid Regulator",
       "icon": "assets/item/voltages/max_fluid_regulator.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Frame",
+      "displayName": "MAX Frame",
+      "icon": "assets/item/voltages/max_frame.png",
       "maxStack": 64,
       "type": "material",
       "tags": "voltage",

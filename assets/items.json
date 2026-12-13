@@ -658,13 +658,6 @@
       "displayName": "Silicon Die"
     },
     {
-      "name": "Lead Frame",
-      "icon": "assets/item/lead_frame.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Lead Frame"
-    },
-    {
       "name": "Copper Clad Laminate",
       "icon": "assets/item/copper_clad_laminate.png",
       "maxStack": 64,
