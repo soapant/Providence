@@ -756,24 +756,26 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
         want = 0;
       uint64_t added = 0;
       if (want > 0) {
-        ItemStack *src = NULL;
-        for (int k = 0; k < 36 && src == NULL; k++)
-          if (game->mainInv[k].count > 0 && game->mainInv[k].fluid.id == ing->fluid &&
-              game->mainInv[k].fluid.amount > 0)
-            src = &game->mainInv[k];
-        if (src == NULL && game->cursorStack.count > 0 &&
-            game->cursorStack.fluid.id == ing->fluid &&
-            game->cursorStack.fluid.amount > 0)
-          src = &game->cursorStack;
-        if (src != NULL) {
-          uint64_t take = src->fluid.amount < want ? src->fluid.amount : want;
+        uint64_t remaining = want;
+        for (int k = 0; k < 46 && remaining > 0; k++) {
+          ItemStack *src = k < 36 ? &game->mainInv[k]
+                                  : (k < 45 ? &game->craftInv[k - 36]
+                                            : &game->cursorStack);
+          if (src->count == 0 || src->fluid.id != ing->fluid ||
+              src->fluid.amount == 0)
+            continue;
+          Item *srcItem = Item_Get(src->id);
+          if (srcItem == NULL || srcItem->fluidCapacity == 0)
+            continue;
+          uint64_t take = src->fluid.amount < remaining ? src->fluid.amount
+                                                       : remaining;
           src->fluid.amount -= (uint32_t)take;
           if (src->fluid.amount == 0) {
             src->fluid.id = FLUID_NONE;
-            *src = (ItemStack){0};
           }
           FluidCap_Add(&mfc, tank, ing->fluid, (uint32_t)take);
-          added = take;
+          added += take;
+          remaining -= take;
         }
       }
       tankCursor++;
@@ -918,15 +920,31 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
     if (ing->amount == 0)
       continue;
     if (ing->kind == INGREDIENT_FLUID) {
-      const char *fname = Fluid_Get(ing->fluid) != NULL
-                              ? Fluid_Get(ing->fluid)->name
-                              : "?";
-      int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
-                       "%s%s %llumB", missLen ? ", " : "", fname,
-                       (unsigned long long)ing->amount);
-      if (n > 0 && missLen + (size_t)n < sizeof(missBuf))
-        missLen += (size_t)n;
-      anyMissing = true;
+      uint64_t have = 0;
+      for (int k = 0; k < 46; k++) {
+        ItemStack *src = k < 36 ? &game->mainInv[k]
+                                : (k < 45 ? &game->craftInv[k - 36]
+                                          : &game->cursorStack);
+        if (src->count == 0 || src->fluid.id != ing->fluid ||
+            src->fluid.amount == 0)
+          continue;
+        Item *srcItem = Item_Get(src->id);
+        if (srcItem == NULL || srcItem->fluidCapacity == 0)
+          continue;
+        have += src->fluid.amount;
+      }
+      uint64_t need = ing->amount * (all ? 1 : 1);
+      if (have < need) {
+        anyMissing = true;
+        const char *fname = Fluid_Get(ing->fluid) != NULL
+                                ? Fluid_Get(ing->fluid)->name
+                                : "?";
+        int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
+                         "%s%s %llumB", missLen ? ", " : "", fname,
+                         (unsigned long long)(need - have));
+        if (n > 0 && missLen + (size_t)n < sizeof(missBuf))
+          missLen += (size_t)n;
+      }
       continue;
     }
     ItemStack want = {0};
@@ -1407,6 +1425,20 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
                          (float)(l.mainY - btnSize - 12), btnSize, btnSize};
     Vector2 mouse = GetMousePosition();
     bool hot = CheckCollisionPointRec(mouse, fillBtn);
+    bool fillMatches = false;
+    {
+      BlockId bid = (BlockId)World_GetBlock(&game->world, game->guiBlockX,
+                                            game->guiBlockY, game->guiBlockZ);
+      const MachineDef *bm = bid != BLOCK_AIR ? Block_GetMachineDef(bid) : NULL;
+      if (bm != NULL) {
+        const char *rid = bm->recipeId != NULL && bm->recipeId[0] != '\0'
+                              ? bm->recipeId
+                              : bm->id;
+        fillMatches = strcmp(rid, r->machine) == 0 ||
+                      strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
+      }
+    }
+    if (fillMatches) {
     Texture2D slotTex = Ui_TexSlot();
     if (slotTex.id != 0)
       Ui_DrawPanelTex(slotTex, fillBtn, Ui_Tint(hot));
@@ -1435,6 +1467,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         if (RecipeView_FillBack(game, r, shift, miss2, sizeof(miss2)))
           return;
       }
+    }
     }
   }
   free(indices);
