@@ -2,6 +2,7 @@
 #include "block.h"
 #include "energy_tier.h"
 #include "json.h"
+#include "material_data.h"
 #include "atlas_bake.h"
 #include "deps/stb_ds.h"
 #include <string.h>
@@ -398,6 +399,41 @@ ItemUV Item_GetIconUV(ItemId id) {
 ItemId Item_Count(void) { return itemCount; }
 
 Texture2D Item_GetAtlasTexture(void) { return atlasTexture; }
+
+void Item_LoadDusts(const char *path) {
+  Json *root = Json_ParseFile(path);
+  if (!root) {
+    fprintf(stderr, "WARN: could not load dust data: %s\n", path);
+    return;
+  }
+  const Json *arr = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "dusts");
+  if (arr == NULL)
+    arr = Json_Get(root, "items");
+  if (arr != NULL && Json_Type(arr) == JSON_ARRAY) {
+    int n = Json_Len(arr);
+    for (int i = 0; i < n; i++) {
+      const Json *j = Json_At(arr, i);
+      if (!j || Json_Type(j) != JSON_OBJECT)
+        continue;
+      const char *name = Json_Str(Json_Get(j, "name"));
+      if (!name || !name[0])
+        continue;
+      char color[96], display[160], icon[384];
+      Material_ColorDisplay(name, color, sizeof(color));
+      snprintf(display, sizeof(display), "%s Dust", color);
+      snprintf(icon, sizeof(icon), "assets/item/dusts/%s_dust.png", name);
+      ItemDef def = {0};
+      def.name = display;
+      def.displayName = display;
+      def.icon = icon;
+      def.maxStack = 64;
+      def.type = ITEM_TYPE_MATERIAL;
+      def.tags = "dust";
+      Item_Register(def);
+    }
+  }
+  Json_Free(root);
+}
 
 void Item_LoadManifest(const char *path) {
   Json *root = Json_ParseFile(path);

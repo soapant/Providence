@@ -162,13 +162,13 @@ void Game_InitData(void) {
   Item_LoadManifest("assets/items.json");
   Item_LoadManifest("assets/voltages.json");
   Item_LoadManifest("assets/providence.json");
-  Item_LoadManifest("assets/dusts.json");
+  Item_LoadDusts("core/dust_data.json");
   Item_InitRegistry();
   uint64_t t3 = Platform_NowMicros();
   void FluidContainer_AttachHandlers(void);
   FluidContainer_AttachHandlers();
   Fluid_InitRegistry();
-  Fluid_LoadManifest("assets/fluids.json");
+  Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
   uint64_t t4 = Platform_NowMicros();
   Recipes_Init();
   uint64_t t5 = Platform_NowMicros();

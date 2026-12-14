@@ -23,7 +23,7 @@ static void InitGame(void) {
   Item_InitRegistry();
   Recipes_Init();
   Fluid_InitRegistry();
-  Fluid_LoadManifest("assets/fluids.json");
+  Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
 }
 
 static void Pump(World *w, Vector3 pos, int n) {

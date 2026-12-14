@@ -39,7 +39,7 @@ Fluid *Fluid_Get(FluidId id);
 FluidId Fluid_FromName(const char *name);
 FluidId Fluid_Count(void);
 void Fluid_FlushPendingTextures(void);
-void Fluid_LoadManifest(const char *path);
+void Fluid_LoadCoreData(const char *fluidPath, const char *materialPath);
 void Fluid_UnloadRegistry(void);
 
 static inline bool FluidStack_IsEmpty(const FluidStack *s) {

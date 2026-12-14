@@ -2,6 +2,7 @@
 #include "atlas_bake.h"
 #include "json.h"
 #include "energy_tier.h"
+#include "material_data.h"
 #include "deps/stb_ds.h"
 #include <stdlib.h>
 #include <string.h>
@@ -298,48 +299,122 @@ FluidId Fluid_FromName(const char *name) {
 
 FluidId Fluid_Count(void) { return fluidCount; }
 
-void Fluid_LoadManifest(const char *path) {
-  Json *root = Json_ParseFile(path);
+static void FluidCopyTrimmed(char *out, size_t cap, const char *s) {
+  if (out == NULL || cap == 0)
+    return;
+  out[0] = '\0';
+  if (s == NULL)
+    return;
+  while (*s != '\0' && isspace((unsigned char)*s))
+    s++;
+  size_t len = strlen(s);
+  while (len > 0 && isspace((unsigned char)s[len - 1]))
+    len--;
+  if (len >= cap)
+    len = cap - 1;
+  memcpy(out, s, len);
+  out[len] = '\0';
+}
+
+static void FluidTitleize(const char *name, char *out, size_t cap) {
+  if (out == NULL || cap == 0)
+    return;
+  out[0] = '\0';
+  if (name == NULL)
+    return;
+  size_t pos = 0;
+  bool startOfPart = true;
+  bool wrotePart = false;
+  for (const char *p = name; *p != '\0'; p++) {
+    if (*p == '_') {
+      startOfPart = true;
+      continue;
+    }
+    if (startOfPart && wrotePart && pos + 1 < cap)
+      out[pos++] = ' ';
+    if (pos + 1 >= cap)
+      break;
+    out[pos++] = (char)(startOfPart ? toupper((unsigned char)*p)
+                                    : tolower((unsigned char)*p));
+    startOfPart = false;
+    wrotePart = true;
+  }
+  out[pos] = '\0';
+}
+
+static uint8_t FluidTierFromName(const char *s) {
+  if (s == NULL || s[0] == '\0')
+    return 0;
+  const VoltageTierDef *td = VoltageTier_Find(s);
+  return td != NULL ? (uint8_t)td->tier : 0;
+}
+
+void Fluid_LoadCoreData(const char *fluidPath, const char *materialPath) {
+  Fluid_Register(
+      (FluidDef){"lava", "Lava", "assets/block/lava_still.png", "", 0});
+  Json *root = Json_ParseFile(fluidPath);
   if (root == NULL) {
-    fprintf(stderr, "WARN: could not load fluid manifest: %s\n", path);
-    return;
-  }
-  const Json *arr =
-      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "fluids");
-  if (arr == NULL || Json_Type(arr) != JSON_ARRAY) {
-    Json_Free(root);
-    return;
-  }
-  int n = Json_Len(arr);
-  for (int i = 0; i < n; i++) {
-    const Json *j = Json_At(arr, i);
-    if (j == NULL || Json_Type(j) != JSON_OBJECT)
-      continue;
-    const char *name = Json_Str(Json_Get(j, "name"));
-    if (name == NULL || name[0] == 0)
-      continue;
-    const char *display = Json_Str(Json_Get(j, "displayName"));
-    const char *tex = Json_Str(Json_Get(j, "texture"));
-    const char *tooltip = Json_Str(Json_Get(j, "tooltip"));
-    uint8_t tier = 0;
-    const Json *tierJson = Json_Get(j, "tier");
-    if (tierJson != NULL) {
-      if (Json_Type(tierJson) == JSON_STRING) {
-        const VoltageTierDef *td = VoltageTier_Find(Json_Str(tierJson));
-        if (td != NULL)
-          tier = (uint8_t)td->tier;
-      } else {
-        int t = (int)Json_Num(tierJson, 0);
-        if (t >= 0 && t < VOLT_COUNT)
-          tier = (uint8_t)t;
+    fprintf(stderr, "WARN: could not load fluid data: %s\n", fluidPath);
+  } else {
+    const Json *arr =
+        Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "fluids");
+    if (arr != NULL && Json_Type(arr) == JSON_ARRAY) {
+      int n = Json_Len(arr);
+      for (int i = 0; i < n; i++) {
+        const Json *j = Json_At(arr, i);
+        if (j == NULL || Json_Type(j) != JSON_OBJECT)
+          continue;
+        char name[256], display[256], tooltip[256], tierName[64];
+        FluidCopyTrimmed(name, sizeof(name), Json_Str(Json_Get(j, "name")));
+        if (name[0] == '\0')
+          continue;
+        FluidCopyTrimmed(display, sizeof(display),
+                         Json_Str(Json_Get(j, "displayName")));
+        if (display[0] == '\0')
+          FluidTitleize(name, display, sizeof(display));
+        FluidCopyTrimmed(tooltip, sizeof(tooltip),
+                         Json_Str(Json_Get(j, "tooltip")));
+        FluidCopyTrimmed(tierName, sizeof(tierName),
+                         Json_Str(Json_Get(j, "voltageTier")));
+        char tex[512];
+        snprintf(tex, sizeof(tex), "assets/fluid/%s.png", name);
+        Fluid_Register((FluidDef){name, display, tex, tooltip,
+                                   FluidTierFromName(tierName)});
       }
     }
-    char texBuf[256];
-    if (tex == NULL || tex[0] == 0) {
-      snprintf(texBuf, sizeof(texBuf), "assets/fluid/%s.png", name);
-      tex = texBuf;
-    }
-    Fluid_Register((FluidDef){name, display, tex, tooltip, tier});
+    Json_Free(root);
   }
-  Json_Free(root);
+
+  if (materialPath != NULL)
+    MaterialData_Load(materialPath);
+  int matCount = MaterialData_Count();
+  for (int i = 0; i < matCount; i++) {
+    const MaterialData *mat = MaterialData_Get(i);
+    if (mat == NULL || mat->name[0] == '\0')
+      continue;
+    char matDisplay[128];
+    if (mat->displayName[0] != '\0')
+      snprintf(matDisplay, sizeof(matDisplay), "%s", mat->displayName);
+    else
+      FluidTitleize(mat->name, matDisplay, sizeof(matDisplay));
+    uint8_t tier = FluidTierFromName(mat->maxTier);
+    char moltenName[192], moltenDisplay[256], tex[512];
+    snprintf(moltenName, sizeof(moltenName), "molten_%s", mat->name);
+    snprintf(moltenDisplay, sizeof(moltenDisplay), "Molten %s", matDisplay);
+    snprintf(tex, sizeof(tex), "assets/fluid/%s.png", moltenName);
+    Fluid_Register(
+        (FluidDef){moltenName, moltenDisplay, tex, mat->tooltip, tier});
+    if (mat->hasPLS) {
+      char plsName[256], plsDisplay[256], plsTex[512];
+      snprintf(plsName, sizeof(plsName), "%s_pregnant_leach_solution",
+               mat->name);
+      if (Fluid_FromName(plsName) == FLUID_NONE) {
+        snprintf(plsDisplay, sizeof(plsDisplay),
+                 "%s Pregnant Leach Solution", matDisplay);
+        snprintf(plsTex, sizeof(plsTex), "assets/fluid/%s.png", plsName);
+        Fluid_Register((FluidDef){plsName, plsDisplay, plsTex,
+                                   "Metal-bearing solution", tier});
+      }
+    }
+  }
 }

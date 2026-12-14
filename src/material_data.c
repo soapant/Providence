@@ -206,6 +206,9 @@ bool MaterialData_Load(const char *jsonPath) {
                       Json_Str(Json_Get(el, "precipitant")));
     MaterialCopyField(m->purifyFluid, sizeof(m->purifyFluid),
                       Json_Str(Json_Get(el, "purify_fluid")));
+    MaterialCopyField(m->tooltip, sizeof(m->tooltip),
+                      Json_Str(Json_Get(el, "tooltip")));
+    m->hasPLS = MaterialFlagTruthy(Json_Str(Json_Get(el, "hasPLS")));
     materialCount++;
   }
   Json_Free(root);

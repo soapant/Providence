@@ -24,10 +24,10 @@ int main(void) {
   Item_LoadManifest("assets/items.json");
   Item_LoadManifest("assets/voltages.json");
   Item_LoadManifest("assets/providence.json");
-  Item_LoadManifest("assets/dusts.json");
+  Item_LoadDusts("core/dust_data.json");
   Item_InitRegistry();
   Fluid_InitRegistry();
-  Fluid_LoadManifest("assets/fluids.json");
+  Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
   Recipes_Init();
   assert(Recipes_Count() > 0);
   MachineDef m = {0};

@@ -87,6 +87,7 @@ ItemUV Item_GetIconUV(ItemId id);
 ItemUV Item_GetSlotIconUV(ItemId id);
 ItemId Item_Count(void);
 void Item_LoadManifest(const char *path);
+void Item_LoadDusts(const char *path);
 void Item_UnloadRegistry(void);
 ItemId Item_FromName(const char *name);
 ItemId Item_ForBlock(uint16_t blockId);

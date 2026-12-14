@@ -30,6 +30,8 @@ typedef struct MaterialData {
   char smeltRoute[64];
   char precipitant[64];
   char purifyFluid[64];
+  char tooltip[128];
+  bool hasPLS;
 } MaterialData;
 
 void Material_ColorDisplay(const char *name, char *out, size_t cap);

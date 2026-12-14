@@ -293,11 +293,6 @@ static bool gen_textures(bool force) {
       if (!nob_delete_file("assets/ores.json"))
         return false;
     }
-    if (nob_file_exists("assets/fluids.json")) {
-      nob_log(NOB_INFO, "force: deleting assets/fluids.json");
-      if (!nob_delete_file("assets/fluids.json"))
-        return false;
-    }
     if (nob_file_exists("assets/misc.json")) {
       nob_log(NOB_INFO, "force: deleting assets/misc.json");
       if (!nob_delete_file("assets/misc.json"))
