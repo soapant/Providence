@@ -152,24 +152,6 @@ static bool ResolvesTo(World *w, int px, int py, int pz, int cx, int cy,
          rx == cx && ry == cy && rz == cz;
 }
 
-static void GuiScrolledExtent(const GuiScreen *s, int *cols, int *rows) {
-  int maxCol = 0, maxRow = 0;
-  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
-  for (int i = 0; i < s->slotCount; i++) {
-    const GuiSlot *gs = &s->slots[i];
-    if (!gs->scrolled)
-      continue;
-    int c = (int)((gs->rect.x - s->scrollRect.x) / step) + 1;
-    int r = (int)((gs->rect.y - s->scrollRect.y) / step) + 1;
-    if (c > maxCol)
-      maxCol = c;
-    if (r > maxRow)
-      maxRow = r;
-  }
-  *cols = maxCol;
-  *rows = maxRow;
-}
-
 int main(void) {
   InitGame();
   World w;

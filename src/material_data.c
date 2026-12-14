@@ -66,9 +66,33 @@ bool MaterialData_Load(const char *jsonPath) {
     m->euLossPerBlock = MaterialNum(Json_Get(el, "euLossPerBlock"), 0);
     m->timeValue = Json_Num(Json_Get(el, "timeValue"), 0);
     m->hasOre = MaterialFlagTruthy(Json_Str(Json_Get(el, "hasOre")));
+    m->hasCrystal = MaterialFlagTruthy(Json_Str(Json_Get(el, "hasCrystal")));
     m->veinWeight = (int)MaterialNum(Json_Get(el, "veinWeight"), 0);
     MaterialCopyField(m->companions, sizeof(m->companions),
                       Json_Str(Json_Get(el, "companions")));
+    MaterialCopyField(m->crushChancedOutputs,
+                      sizeof(m->crushChancedOutputs),
+                      Json_Str(Json_Get(el, "crush_chanced_outputs")));
+    MaterialCopyField(m->crushFluid, sizeof(m->crushFluid),
+                      Json_Str(Json_Get(el, "crush_fluid")));
+    MaterialCopyField(m->crushOutputFluid, sizeof(m->crushOutputFluid),
+                      Json_Str(Json_Get(el, "crush_output_fluid")));
+    MaterialCopyField(m->concentration, sizeof(m->concentration),
+                      Json_Str(Json_Get(el, "concentration")));
+    MaterialCopyField(m->washFluid, sizeof(m->washFluid),
+                      Json_Str(Json_Get(el, "wash_fluid")));
+    MaterialCopyField(m->washOutputFluid, sizeof(m->washOutputFluid),
+                      Json_Str(Json_Get(el, "wash_output_fluid")));
+    MaterialCopyField(m->process, sizeof(m->process),
+                      Json_Str(Json_Get(el, "process")));
+    MaterialCopyField(m->routeExtra, sizeof(m->routeExtra),
+                      Json_Str(Json_Get(el, "routeExtra")));
+    MaterialCopyField(m->smeltRoute, sizeof(m->smeltRoute),
+                      Json_Str(Json_Get(el, "smeltRoute")));
+    MaterialCopyField(m->precipitant, sizeof(m->precipitant),
+                      Json_Str(Json_Get(el, "precipitant")));
+    MaterialCopyField(m->purifyFluid, sizeof(m->purifyFluid),
+                      Json_Str(Json_Get(el, "purify_fluid")));
     materialCount++;
   }
   Json_Free(root);

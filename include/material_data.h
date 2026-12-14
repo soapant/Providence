@@ -15,8 +15,20 @@ typedef struct MaterialData {
   uint32_t euLossPerBlock;
   double timeValue;
   bool hasOre;
+  bool hasCrystal;
   int veinWeight;
   char companions[MATERIAL_COMPANIONS_MAX];
+  char crushChancedOutputs[192];
+  char crushFluid[64];
+  char crushOutputFluid[64];
+  char concentration[32];
+  char washFluid[64];
+  char washOutputFluid[64];
+  char process[64];
+  char routeExtra[160];
+  char smeltRoute[64];
+  char precipitant[64];
+  char purifyFluid[64];
 } MaterialData;
 
 bool MaterialData_Load(const char *jsonPath);
