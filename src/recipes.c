@@ -928,7 +928,8 @@ static void Recipes_FlushQueuedDefs(void) {
     memset(&r, 0, sizeof(r));
     CopyMachineName(r.machine, sizeof(r.machine), machineId);
     bool ok = true;
-    if (Machine_Find(r.machine) == NULL) {
+    const MachineDef *mdef = Machine_Find(r.machine);
+    if (mdef == NULL) {
       TraceLog(LOG_WARNING, "[recipes] %s:%d: unknown machine '%s'", file,
                def->line, r.machine);
       ok = false;
@@ -942,6 +943,10 @@ static void Recipes_FlushQueuedDefs(void) {
       r.euPerTick = def->euPerTick;
       r.voltageFloor = (uint8_t)def->tier;
     } else if (def->tier > VOLT_ULV) {
+      r.energyType = RECIPE_ENERGY_EU;
+      r.euPerTick = (uint32_t)VoltageTier_EuPerTick(def->tier);
+      r.voltageFloor = (uint8_t)def->tier;
+    } else if (mdef != NULL && mdef->kind == MACHINE_KIND_EU_CONSUMER) {
       r.energyType = RECIPE_ENERGY_EU;
       r.euPerTick = (uint32_t)VoltageTier_EuPerTick(def->tier);
       r.voltageFloor = (uint8_t)def->tier;

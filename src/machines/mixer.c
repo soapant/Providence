@@ -24,7 +24,7 @@ static void MixerInit(void) {
       .baseName = "Mixer",
       .overlayTex = "assets/block/machines/kinetic_mixer_overlay.png",
       .recipeId = MIXER_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .slotCount = 5,
       .inputSlots = 4,
