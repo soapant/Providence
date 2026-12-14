@@ -505,6 +505,8 @@ static void CheckOrphans(CheckCtx *c) {
   }
 
   for (int i = 1; i < icount; i++) {
+    if (Item_HasTag((ItemId)i, "raw_ore"))
+      continue;
     bool prod = iprod[i] != 0, cons = icons[i] != 0;
     if (!prod && cons)
       Err(c, "item-no-producer", "item '%s' is used but never produced",
