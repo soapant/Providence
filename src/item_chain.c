@@ -69,6 +69,92 @@ static bool ChainAppendRecipe(ChainGraph *g, int recipeIndex, int depth) {
 
 static int ChainRecipeEffectiveTier(const Recipe *r);
 
+static bool ChainNodeIsWorld(uint8_t kind, uint32_t id) {
+  if (kind == CHAIN_KIND_ITEM)
+    return Item_HasTag((ItemId)id, "worldgen") ||
+           Item_HasTag((ItemId)id, "raw") || Item_HasTag((ItemId)id, "raw_ore");
+  return GasGen_IsCollectedFluid((FluidId)id);
+}
+
+#define CHAIN_DEPTH_INF (1 << 28)
+
+static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
+                          int *memoFluid, unsigned char *visItem,
+                          unsigned char *visFluid, int itemCount,
+                          int fluidCount, int recipeCount, int depth) {
+  if (depth > 64 || ChainNodeIsWorld(kind, id))
+    return depth > 64 ? CHAIN_DEPTH_INF : 0;
+  int *memo = kind == CHAIN_KIND_ITEM ? memoItem : memoFluid;
+  unsigned char *vis = kind == CHAIN_KIND_ITEM ? visItem : visFluid;
+  int count = kind == CHAIN_KIND_ITEM ? itemCount : fluidCount;
+  if ((int)id >= count)
+    return CHAIN_DEPTH_INF;
+  if (memo[id] >= 0)
+    return memo[id];
+  if (vis[id])
+    return CHAIN_DEPTH_INF;
+  vis[id] = 1;
+  int *buf = malloc(sizeof(int) * (size_t)recipeCount);
+  if (buf == NULL) {
+    vis[id] = 0;
+    return CHAIN_DEPTH_INF;
+  }
+  int found = kind == CHAIN_KIND_ITEM
+                  ? Recipes_FindByOutput((ItemId)id, buf, recipeCount)
+                  : 0;
+  if (kind == CHAIN_KIND_FLUID) {
+    int total = Recipes_Count();
+    int n = 0;
+    for (int i = 0; i < total && n < recipeCount; i++) {
+      const Recipe *r = Recipes_Get(i);
+      if (r != NULL) {
+        bool has = false;
+        for (int j = 0; j < r->outputCount; j++)
+          if (r->outputs[j].kind == INGREDIENT_FLUID &&
+              r->outputs[j].fluid == (FluidId)id && r->outputs[j].amount > 0)
+            has = true;
+        if (has)
+          buf[n++] = i;
+      }
+    }
+    found = n;
+  }
+  int best = found == 0 ? 0 : CHAIN_DEPTH_INF;
+  for (int fi = 0; fi < found; fi++) {
+    const Recipe *r = Recipes_Get(buf[fi]);
+    if (r == NULL)
+      continue;
+    int worst = 0;
+    bool bad = false;
+    for (int ii = 0; ii < r->inputCount; ii++) {
+      const Ingredient *ing = &r->inputs[ii];
+      int d = 0;
+      if (ing->kind == INGREDIENT_ITEM)
+        d = ChainLeafDepth(CHAIN_KIND_ITEM, ing->item, memoItem, memoFluid,
+                           visItem, visFluid, itemCount, fluidCount,
+                           recipeCount, depth + 1);
+      else if (ing->kind == INGREDIENT_FLUID)
+        d = ChainLeafDepth(CHAIN_KIND_FLUID, ing->fluid, memoItem, memoFluid,
+                           visItem, visFluid, itemCount, fluidCount,
+                           recipeCount, depth + 1);
+      else
+        continue;
+      if (d >= CHAIN_DEPTH_INF) {
+        bad = true;
+        break;
+      }
+      if (d > worst)
+        worst = d;
+    }
+    if (!bad && worst + 1 < best)
+      best = worst + 1;
+  }
+  free(buf);
+  vis[id] = 0;
+  memo[id] = best;
+  return best;
+}
+
 static bool RecipeHasFluid(const Recipe *r, FluidId fid, bool output) {
   int n = output ? r->outputCount : r->inputCount;
   const Ingredient *ings = output ? r->outputs : r->inputs;
@@ -125,18 +211,30 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
   int *scratch = malloc(sizeof(int) * (size_t)recipeCount);
   int *itemNodeIdx = malloc(sizeof(int) * (size_t)itemCount);
   int *fluidNodeIdx = malloc(sizeof(int) * (size_t)fluidCount);
+  int *leafMemoItem = malloc(sizeof(int) * (size_t)itemCount);
+  int *leafMemoFluid = malloc(sizeof(int) * (size_t)fluidCount);
+  unsigned char *leafVisItem = calloc((size_t)itemCount, 1);
+  unsigned char *leafVisFluid = calloc((size_t)fluidCount, 1);
   if (visItem == NULL || visFluid == NULL || visRecipe == NULL ||
-      scratch == NULL || itemNodeIdx == NULL || fluidNodeIdx == NULL) {
+      scratch == NULL || itemNodeIdx == NULL || fluidNodeIdx == NULL ||
+      leafMemoItem == NULL || leafMemoFluid == NULL || leafVisItem == NULL ||
+      leafVisFluid == NULL) {
     free(visItem);
     free(visFluid);
     free(visRecipe);
     free(scratch);
     free(itemNodeIdx);
     free(fluidNodeIdx);
+    free(leafMemoItem);
+    free(leafMemoFluid);
+    free(leafVisItem);
+    free(leafVisFluid);
     return false;
   }
   memset(itemNodeIdx, -1, sizeof(int) * (size_t)itemCount);
   memset(fluidNodeIdx, -1, sizeof(int) * (size_t)fluidCount);
+  memset(leafMemoItem, -1, sizeof(int) * (size_t)itemCount);
+  memset(leafMemoFluid, -1, sizeof(int) * (size_t)fluidCount);
   int targetIdx = ChainAppendNode(
       out, targetKind,
       targetKind == CHAIN_KIND_ITEM ? targetItem : targetFluid, 0, NULL);
@@ -154,12 +252,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
     ChainNode node = out->nodes[qi];
     if (node.kind == CHAIN_KIND_TAG)
       continue;
-    bool nodeWorld =
-        node.kind == CHAIN_KIND_ITEM
-            ? (Item_HasTag((ItemId)node.id, "worldgen") ||
-               Item_HasTag((ItemId)node.id, "raw") ||
-               Item_HasTag((ItemId)node.id, "raw_ore"))
-            : GasGen_IsCollectedFluid((FluidId)node.id);
+    bool nodeWorld = ChainNodeIsWorld(node.kind, node.id);
     bool canExpand = node.depth < maxDepth;
     for (int pass = 0; pass < 2; pass++) {
       bool upstream = pass == 0;
@@ -180,7 +273,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
                                  recipeCount);
       int chosenPos = -1;
       if (upstream && found > 0) {
-        bool bestCyclic = true;
+        int bestDepth = CHAIN_DEPTH_INF;
         bool bestChanced = true;
         int bestEff = 1 << 30;
         for (int ci = 0; ci < found; ci++) {
@@ -241,15 +334,39 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
           }
           bool chanced = nodeChance < 100;
           int eff = ChainRecipeEffectiveTier(cand);
+          int candDepth = CHAIN_DEPTH_INF;
+          if (!cyclic) {
+            int worst = 0;
+            bool bad = false;
+            for (int ii2 = 0; ii2 < cand->inputCount; ii2++) {
+              const Ingredient *cing = &cand->inputs[ii2];
+              int d = 0;
+              if (cing->kind == INGREDIENT_ITEM)
+                d = ChainLeafDepth(CHAIN_KIND_ITEM, cing->item, leafMemoItem,
+                                   leafMemoFluid, leafVisItem, leafVisFluid,
+                                   itemCount, fluidCount, recipeCount, 0);
+              else if (cing->kind == INGREDIENT_FLUID)
+                d = ChainLeafDepth(CHAIN_KIND_FLUID, cing->fluid, leafMemoItem,
+                                   leafMemoFluid, leafVisItem, leafVisFluid,
+                                   itemCount, fluidCount, recipeCount, 0);
+              else
+                continue;
+              if (d >= CHAIN_DEPTH_INF) {
+                bad = true;
+                break;
+              }
+              if (d > worst)
+                worst = d;
+            }
+            candDepth = bad ? CHAIN_DEPTH_INF : worst + 1;
+          }
           bool better =
-              chosenPos < 0 ||
-              (cyclic != bestCyclic
-                   ? !cyclic
-                   : (eff != bestEff ? eff < bestEff
-                                     : (chanced != bestChanced ? !chanced
-                                                                : false)));
+              chosenPos < 0 || candDepth < bestDepth ||
+              (candDepth == bestDepth &&
+               (eff < bestEff || (eff == bestEff && chanced != bestChanced &&
+                                  !chanced)));
           if (better) {
-            bestCyclic = cyclic;
+            bestDepth = candDepth;
             bestChanced = chanced;
             bestEff = eff;
             chosenPos = ci;
@@ -356,6 +473,10 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
   free(scratch);
   free(itemNodeIdx);
   free(fluidNodeIdx);
+  free(leafMemoItem);
+  free(leafMemoFluid);
+  free(leafVisItem);
+  free(leafVisFluid);
   return out->nodeCount > 0;
 }
 
