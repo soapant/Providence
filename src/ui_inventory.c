@@ -1545,6 +1545,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   FluidId hoverRecipeFluid = FLUID_NONE;
   int hoverRecipeMode = 0;
   bool hoverRecipeAction = false;
+  bool hoverRecipeBookmark = false;
   if (!game->guiSearchActive) {
     if (IsKeyPressed(KEY_R) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       hoverRecipeAction = true;
@@ -1553,6 +1554,9 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
                IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
       hoverRecipeAction = true;
       hoverRecipeMode = 1;
+    } else if (IsKeyPressed(KEY_A)) {
+      hoverRecipeAction = true;
+      hoverRecipeBookmark = true;
     }
   }
   if (hoverRecipeAction) {
@@ -1565,9 +1569,28 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
                                 &hoverRecipeFluid))
         break;
     }
+    if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE &&
+        (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U) ||
+         IsKeyPressed(KEY_A))) {
+      int vis = Gui_MachineStripVisibleCount(&l, machineCount);
+      for (int k = 0; k < vis; k++) {
+        Rectangle br = Gui_MachineStripBlockRect(&l, stripY, k);
+        if (!CheckCollisionPointRec(mouse, br))
+          continue;
+        hoverRecipeItem = RecipeView_MachineBlockItem(machines[k]);
+        break;
+      }
+    }
   }
   GuiScreen_Free(&preview);
-  if (hoverRecipeFluid != FLUID_NONE)
+  if (hoverRecipeBookmark) {
+    if (hoverRecipeFluid != FLUID_NONE)
+      ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_FLUID,
+                          (uint16_t)hoverRecipeFluid);
+    else if (hoverRecipeItem != ITEM_NONE)
+      ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_ITEM,
+                          (uint16_t)hoverRecipeItem);
+  } else if (hoverRecipeFluid != FLUID_NONE)
     RecipeView_OpenFluid(game, hoverRecipeFluid, hoverRecipeMode);
   else if (hoverRecipeItem != ITEM_NONE)
     RecipeView_Activate(game, hoverRecipeItem, hoverRecipeMode, true);
@@ -1822,9 +1845,7 @@ void UiInventory_Update(GameState *game) {
 
   UpdateCraftingOutput(screen, game);
 
-  if (!game->guiSearchActive && !game->recipeView.open && sl != NULL &&
-      hasRight && (slScreen == &right || slScreen == &left) &&
-      (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && IsKeyPressed(KEY_A)) {
+  if (!game->guiSearchActive && !game->recipeView.open && IsKeyPressed(KEY_A)) {
     ItemId bid = ITEM_NONE;
     FluidId bfid = FLUID_NONE;
     if (RecipeView_SlotTarget(sl, slScreen, &bid, &bfid)) {

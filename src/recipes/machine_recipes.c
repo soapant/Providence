@@ -175,7 +175,7 @@ static void BuildMachineRecipes(bool assembler) {
                      "Guide + 1 material_rod + 2 Ball Bearing + 2 "
                      "material_channel + 1 Steel Spring",
                      assembler);
-  MachineRecipeRange(VOLT_LV, "Hydraulic Press",
+  MachineRecipeRange(VOLT_ULV, "Hydraulic Press",
                      "2 Steel I Beam + 2 material_plate + 2 voltage_piston + 1 "
                      "voltage_pump + 1 voltage_motor + 1 Steel Gas Tank + 1 "
                      "Lip Seal + 1 Pressure Sensor",
