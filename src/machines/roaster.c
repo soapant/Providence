@@ -33,7 +33,7 @@ static void RoasterInit(void) {
               [1] = {.output = true},
               [2] = {.output = true},
           },
-      .defaultTime = 60,
+      .defaultTime = 120,
   };
   Machine_RegisterSimple(&def);
 }
