@@ -179,6 +179,8 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
   int slen = 0;
   for (const char *p = search; *p && slen < (int)sizeof(needle) - 1; p++)
     needle[slen++] = (char)tolower((unsigned char)*p);
+  while (slen > 0 && (needle[slen - 1] == ' ' || needle[slen - 1] == '\t'))
+    needle[--slen] = 0;
   needle[slen] = 0;
   cachedItemCount = 0;
   int n = Item_Count();
@@ -212,12 +214,20 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
     if (fl->scienceTier > techTier)
       continue;
     if (needle[0]) {
-      char hay[64];
-      int hl = 0;
-      for (const char *p = fl->name; *p && hl < (int)sizeof(hay) - 1; p++)
-        hay[hl++] = (char)tolower((unsigned char)*p);
-      hay[hl] = 0;
-      if (strstr(hay, needle) == NULL)
+      const char *candidates[2] = {fl->displayName, fl->name};
+      bool matched = false;
+      for (int ci = 0; ci < 2 && !matched; ci++) {
+        const char *cand = candidates[ci];
+        if (cand == NULL || cand[0] == 0)
+          continue;
+        char hay[64];
+        int hl = 0;
+        for (const char *p = cand; *p && hl < (int)sizeof(hay) - 1; p++)
+          hay[hl++] = (char)tolower((unsigned char)*p);
+        hay[hl] = 0;
+        matched = strstr(hay, needle) != NULL;
+      }
+      if (!matched)
         continue;
     }
     cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_FLUID;
