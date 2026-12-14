@@ -9,4 +9,5 @@ RECIPE_MODULE(RoasterRecipes, "roaster", VOLT_ULV) {
          "500 mB Hydrogen Chloride");
   recipe("2 Aluminium Hydroxide Dust -> 1 Alumina Dust + "
          "500 mB Water Vapour");
+  recipe("1 Sulfur Dust + 500 mB Oxygen -> 500 mB Sulfur Dioxide");
 }

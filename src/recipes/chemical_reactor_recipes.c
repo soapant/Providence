@@ -18,6 +18,12 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1000 mB Methane -> 600 mB Ethylene + 400 mB Hydrogen");
   recipe("1 Coal Dust + 2000 mB Hydrogen -> 250 mB Benzene + "
          "500 mB Methane");
+  recipe("1000 mB Tar -> 250 mB Benzene + 250 mB Naphthalene Oil + "
+         "1 Coke Dust");
+  recipe("1000 mB Natural Gas + 500 mB Oxygen -> 1 Sulfur Dust + "
+         "1000 mB Carbon Dioxide + 1000 mB Water");
+  recipe("500 mB Sulfur Dioxide + 250 mB Oxygen + ~1 Catalyst -> "
+         "500 mB Sulfur Trioxide");
   recipe("750 mB Benzene + 250 mB Ethylene -> 1000 mB Styrene + "
          "250 mB Hydrogen");
   recipe("250 mB Styrene + 750 mB 1_3_butadiene + 1000 mB Water + "
@@ -39,9 +45,9 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("500 mB Oil + 1 Sodium Hydroxide Dust -> 1 Grease");
   recipe("1 Copper Clad Laminate + 250 mB Ferric Chloride -> "
          "1 Circuit Board + 250 mB Acid Tailings");
-  recipe("1 Copper Dust + 2 Alumina Dust -> 1 Catalyst");
+  recipe("1 Iron Dust + 2 Silica Dust -> 1 Catalyst");
   recipe("1 Magnesium Dust + 500 mB Oxygen -> 1 Magnesium Oxide Dust");
-  recipe("1 Sodium Sulfate Dust + 2 Coal Dust -> 1 Sodium Sulfide Dust + "
+  recipe("1 Sodium Sulfate Dust + 2 Carbon Dust -> 1 Sodium Sulfide Dust + "
          "500 mB Carbon Dioxide");
   recipe("1 Alumina Dust + 2 Silica Dust + 500 mB Water -> 1 Kaolin Dust");
   recipe("1 Carbon Dust + 1000 mB Steam -> 1000 mB Carbon Monoxide + "

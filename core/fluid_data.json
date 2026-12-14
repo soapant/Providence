@@ -2490,5 +2490,16 @@
     "tooltip": "Dewaxed base oil stock",
     "voltageTier": "ULV",
     "timeValue": 1.5
+  },
+  {
+    "name": "sulfur_trioxide",
+    "hex": "#d8cf8a",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "70",
+    "displayName": "Sulfur Trioxide",
+    "tooltip": "Sulfur Trioxide",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
   }
 ]
