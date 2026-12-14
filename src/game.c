@@ -155,13 +155,13 @@ void Game_InitData(void) {
   uint64_t t1 = Platform_NowMicros();
   Module_InitAll();
   uint64_t t2 = Platform_NowMicros();
-  Item_LoadManifest("assets/ores.json");
-  Item_LoadManifest("assets/misc.json");
-  Item_LoadManifest("assets/voltage_materials.json");
+  Item_LoadOres("assets/item/ores");
+  Item_LoadMisc("assets/item/misc");
+  Item_LoadVoltageMaterials("assets/item/voltage_materials");
   Item_LoadTools("core/tools.json");
   Item_LoadManifest("assets/items.json");
   Item_LoadVoltageParts("core/voltage_data.json");
-  Item_LoadManifest("assets/providence.json");
+  Item_LoadProvidence();
   Item_LoadDusts("core/dust_data.json");
   Item_InitRegistry();
   uint64_t t3 = Platform_NowMicros();

@@ -15,15 +15,15 @@ int main(void) {
   InitWindow(1, 1, "t");
 
   VoltageTier_LoadData("core/voltage_data.json");
-  Block_LoadManifest("assets/blocks.json");
+  Block_LoadCoreData("core/blocks_data.json");
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
-  Item_LoadManifest("assets/ores.json");
-  Item_LoadManifest("assets/misc.json");
-  Item_LoadManifest("assets/voltage_materials.json");
+  Item_LoadOres("assets/item/ores");
+  Item_LoadMisc("assets/item/misc");
+  Item_LoadVoltageMaterials("assets/item/voltage_materials");
   Item_LoadManifest("assets/items.json");
   Item_LoadVoltageParts("core/voltage_data.json");
-  Item_LoadManifest("assets/providence.json");
+  Item_LoadProvidence();
   Item_LoadDusts("core/dust_data.json");
   Item_InitRegistry();
   Fluid_InitRegistry();

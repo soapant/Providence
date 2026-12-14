@@ -343,6 +343,41 @@ static void DumpFluids(FILE *f) {
     JStr(f, TierName(fl->scienceTier));
     fputs("}", f);
   }
+  fputs("\n  ],\n", f);
+}
+
+static void DumpBlocks(FILE *f) {
+  fputs("  \"blocks\": [\n", f);
+  int count = (int)Block_Count();
+  bool first = true;
+  for (int i = 1; i < count; i++) {
+    const BlockType *bt = Block_GetType((BlockId)i);
+    if (bt == NULL)
+      continue;
+    if (!first)
+      fputs(",\n", f);
+    first = false;
+    Indent(f, 2);
+    fputs("{\"id\": ", f);
+    fprintf(f, "%d", i);
+    fputs(", \"name\": ", f);
+    JStr(f, bt->name);
+    fprintf(f, ", \"solid\": %s, \"transparent\": %s", bt->solid ? "true" : "false",
+            bt->transparent ? "true" : "false");
+    fprintf(f, ", \"shape\": %d, \"hardness\": %g, \"light\": %u",
+            (int)bt->shape, (double)bt->hardness, (unsigned)bt->light);
+    fprintf(f, ", \"drop\": %d, \"dropItem\": ", (int)bt->drop);
+    const char *din = bt->dropItemName;
+    if (din == NULL && bt->dropItemId != ITEM_NONE) {
+      const Item *dit = Item_Get(bt->dropItemId);
+      din = dit != NULL ? dit->name : NULL;
+    }
+    JStr(f, din);
+    fputs(", \"tiles\": [", f);
+    for (int t = 0; t < 6; t++)
+      fprintf(f, "%s%u", t > 0 ? ", " : "", (unsigned)bt->tiles[t]);
+    fputs("]}", f);
+  }
   fputs("\n  ]\n", f);
 }
 
@@ -358,6 +393,7 @@ bool Game_DumpData(const char *path) {
   DumpRecipes(f);
   DumpItems(f);
   DumpFluids(f);
+  DumpBlocks(f);
   fputs("}\n", f);
   bool ok = ferror(f) == 0;
   if (fclose(f) != 0)

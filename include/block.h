@@ -275,7 +275,7 @@ uint8_t Block_GetCableMaxTier(BlockId id);
 float Block_GetCableThickness(BlockId id);
 uint8_t Block_GetLight(BlockId id);
 BlockId Block_Count(void);
-void Block_LoadManifest(const char *path);
+void Block_LoadCoreData(const char *handPath);
 void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);
 bool Block_Interact(struct World *world, int x, int y, int z,

@@ -17,10 +17,10 @@ static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
 
-  Block_LoadManifest("assets/blocks.json");
+  Block_LoadCoreData("core/blocks_data.json");
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
-  Item_LoadManifest("assets/ores.json");
+  Item_LoadOres("assets/item/ores");
   Item_LoadManifest("assets/items.json");
   Item_InitRegistry();
   Recipes_Init();

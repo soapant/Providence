@@ -18,7 +18,7 @@ static void InitGame(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
 
-  Block_LoadManifest("assets/blocks.json");
+  Block_LoadCoreData("core/blocks_data.json");
   VoltageTier_LoadData("core/voltage_data.json");
   Science_Init();
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);

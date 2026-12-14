@@ -678,6 +678,269 @@ void Item_LoadVoltageParts(const char *voltagePath) {
   free(entries);
 }
 
+static bool ItemFormExcluded(const char *form, const MaterialData *mat,
+                             const Json *partRoot) {
+  static const char *const noOreForms[] = {
+      "concentrated", "crushed", "crushed_purified", "crushed_refined",
+      "dust_impure",  "dust_pure", "powder",           "raw_ore",
+      "shard",        "sludge",
+  };
+  if (!mat->hasOre) {
+    for (size_t i = 0; i < sizeof(noOreForms) / sizeof(noOreForms[0]); i++)
+      if (strcmp(form, noOreForms[i]) == 0)
+        return true;
+  }
+  if (strcmp(form, "concentrated") == 0 &&
+      strcasecmp(mat->concentration, "leach") == 0)
+    return true;
+  if (strcmp(form, "crystal") == 0 && !mat->hasCrystal)
+    return true;
+  if (partRoot != NULL) {
+    const Json *allowed = Json_Get(partRoot, form);
+    if (allowed != NULL && Json_Type(allowed) == JSON_ARRAY) {
+      int n = Json_Len(allowed);
+      bool found = false;
+      for (int i = 0; i < n && !found; i++) {
+        const char *c = Json_Str(Json_At(allowed, i));
+        found = c != NULL && strcmp(c, mat->name) == 0;
+      }
+      if (!found)
+        return true;
+    }
+  }
+  return false;
+}
+
+static uint8_t ItemTierOf(const MaterialData *mat) {
+  if (mat->maxTier[0] == '\0')
+    return 0;
+  const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
+  return td != NULL ? (uint8_t)td->tier : 0;
+}
+
+static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
+                             bool includeBlockItems) {
+  VoltageTier_LoadData("core/voltage_data.json");
+  MaterialData_Load("core/material_data.json");
+  Json *partRoot = Json_ParseFile("core/part_materials.json");
+
+  char (*formFiles)[128] = NULL;
+  int formCount = 0, formCap = 0;
+  DIR *dir = opendir(dirPath);
+  if (dir == NULL) {
+    if (partRoot)
+      Json_Free(partRoot);
+    return;
+  }
+  struct dirent *ent;
+  while ((ent = readdir(dir)) != NULL) {
+    size_t len = strlen(ent->d_name);
+    const char *suffix = "_base.png";
+    size_t slen = strlen(suffix);
+    if (len <= slen || strcmp(ent->d_name + len - slen, suffix) != 0)
+      continue;
+    if (formCount >= formCap) {
+      formCap = formCap > 0 ? formCap * 2 : 32;
+      formFiles = realloc(formFiles, (size_t)formCap * sizeof(*formFiles));
+      if (formFiles == NULL)
+        break;
+    }
+    snprintf(formFiles[formCount], sizeof(formFiles[formCount]), "%s",
+             ent->d_name);
+    formCount++;
+  }
+  closedir(dir);
+  for (int i = 0; i < formCount; i++)
+    for (int j = i + 1; j < formCount; j++)
+      if (strcmp(formFiles[j], formFiles[i]) < 0) {
+        char tmp[128];
+        memcpy(tmp, formFiles[i], sizeof(tmp));
+        memcpy(formFiles[i], formFiles[j], sizeof(tmp));
+        memcpy(formFiles[j], tmp, sizeof(tmp));
+      }
+
+  int matCount = MaterialData_Count();
+  for (int mi = 0; mi < matCount; mi++) {
+    const MaterialData *mat = MaterialData_Get(mi);
+    if (mat == NULL || mat->name[0] == '\0')
+      continue;
+    if (onlyTierMaterials) {
+      bool allowed = false;
+      for (int t = 0; t < VOLT_COUNT && !allowed; t++) {
+        const VoltageTierDef *td = VoltageTier_Get((VoltageTier)t);
+        allowed = td != NULL && td->ingotMaterial != NULL &&
+                  strcmp(td->ingotMaterial, mat->name) == 0;
+      }
+      if (!allowed)
+        continue;
+    }
+    uint8_t tier = ItemTierOf(mat);
+    for (int fi = 0; fi < formCount; fi++) {
+      char formBuf[96];
+      snprintf(formBuf, sizeof(formBuf), "%s", formFiles[fi]);
+      size_t fl = strlen(formBuf);
+      if (fl > 9)
+        formBuf[fl - 9] = '\0';
+      const char *form = formBuf;
+      if (ItemFormExcluded(form, mat, partRoot))
+        continue;
+      char display[192], icon[512], tags[192];
+      Material_FormName(display, sizeof(display), form, mat->name);
+      snprintf(icon, sizeof(icon), "%s/%s_%s.png", dirPath, mat->name, form);
+      snprintf(tags, sizeof(tags), "%s,voltage_form:%s", form, form);
+      ItemDef def = {0};
+      def.name = display;
+      def.displayName = display;
+      def.icon = icon;
+      def.maxStack = 64;
+      def.type = ITEM_TYPE_MATERIAL;
+      def.tags = tags;
+      def.scienceTier = tier;
+      Item_Register(def);
+    }
+  }
+
+  if (includeBlockItems) {
+    for (int pass = 0; pass < 2; pass++) {
+      for (int mi = 0; mi < matCount; mi++) {
+        const MaterialData *mat = MaterialData_Get(mi);
+        if (mat == NULL || mat->name[0] == '\0')
+          continue;
+        if (pass == 0 && !mat->hasOre)
+          continue;
+        const char *suffix = pass == 0 ? "_ore.png" : "_block.png";
+        const char *word = pass == 0 ? "Ore" : "Block";
+        char tex[512];
+        snprintf(tex, sizeof(tex), "assets/block/ores/%s%s", mat->name,
+                 suffix);
+        if (!ItemFileExists(tex))
+          continue;
+        char color[96], name[192];
+        Material_ColorDisplay(mat->name, color, sizeof(color));
+        snprintf(name, sizeof(name), "%s %s", color, word);
+        ItemDef def = {0};
+        def.name = name;
+        def.displayName = name;
+        def.icon = tex;
+        def.maxStack = 64;
+        def.type = ITEM_TYPE_BLOCK;
+        def.blockId = Block_FromName(name);
+        def.scienceTier = ItemTierOf(mat);
+        Item_Register(def);
+      }
+    }
+  }
+
+  free(formFiles);
+  if (partRoot)
+    Json_Free(partRoot);
+}
+
+void Item_LoadOres(const char *dirPath) {
+  Item_LoadFormDir(dirPath, false, true);
+}
+
+void Item_LoadMisc(const char *dirPath) { Item_LoadFormDir(dirPath, false, false); }
+
+void Item_LoadVoltageMaterials(const char *dirPath) {
+  Item_LoadFormDir(dirPath, true, false);
+}
+
+static const struct {
+  const char *form;
+  const char *disp;
+} providenceForms[] = {
+    {"ingot", "Ingot"},         {"bolt", "Bolt"},
+    {"dust_small", "Small Dust"}, {"dust_tiny", "Tiny Dust"},
+    {"foil", "Foil"},           {"gear", "Gear"},
+    {"gear_small", "Small Gear"}, {"lens", "Lens"},
+    {"nugget", "Nugget"},       {"plate", "Plate"},
+    {"plate_dense", "Dense Plate"}, {"plate_double", "Double Plate"},
+    {"ring", "Ring"},           {"rod", "Rod"},
+    {"rod_long", "Long Rod"},   {"rotor", "Rotor"},
+    {"round", "Round"},         {"screw", "Screw"},
+    {"small_parts", "Small Parts"}, {"spring", "Spring"},
+    {"spring_small", "Small Spring"}, {"wire_fine", "Fine Wire"},
+};
+
+void Item_LoadProvidence(void) {
+  const char *ingotDir = "assets/item/providence";
+  bool hasBlockBase = ItemFileExists("assets/block/ores/block_base.png");
+  bool hasCoreBase = ItemFileExists("assets/item/providence/core_base.png");
+  for (int level = 1; level <= 12; level++) {
+    char ingotPath[256];
+    snprintf(ingotPath, sizeof(ingotPath), "%s/providence_%d.png", ingotDir,
+             level);
+    if (!ItemFileExists(ingotPath))
+      continue;
+    for (size_t fi = 0;
+         fi < sizeof(providenceForms) / sizeof(providenceForms[0]); fi++) {
+      const char *form = providenceForms[fi].form;
+      char basePath[384];
+      snprintf(basePath, sizeof(basePath), "assets/item/misc/%s_base.png",
+               form);
+      if (strcmp(form, "ingot") == 0 && !ItemFileExists(basePath))
+        snprintf(basePath, sizeof(basePath), "assets/item/ores/ingot_base.png");
+      if (!ItemFileExists(basePath))
+        continue;
+      char name[192], icon[512];
+      snprintf(name, sizeof(name), "Providence %d %s", level,
+               providenceForms[fi].disp);
+      snprintf(icon, sizeof(icon), "%s/providence_%s_%d.png", ingotDir, form,
+               level);
+      ItemDef def = {0};
+      def.name = name;
+      def.displayName = name;
+      def.icon = icon;
+      def.maxStack = 64;
+      def.type = ITEM_TYPE_MATERIAL;
+      Item_Register(def);
+    }
+  }
+  if (hasCoreBase) {
+    for (int level = 1; level <= 12; level++) {
+      char ingotPath[256];
+      snprintf(ingotPath, sizeof(ingotPath), "%s/providence_%d.png", ingotDir,
+               level);
+      if (!ItemFileExists(ingotPath))
+        continue;
+      char name[192], icon[512];
+      snprintf(name, sizeof(name), "Providence %d Core", level);
+      snprintf(icon, sizeof(icon), "%s/providence_core_%d.png", ingotDir,
+               level);
+      ItemDef def = {0};
+      def.name = name;
+      def.displayName = name;
+      def.icon = icon;
+      def.maxStack = 64;
+      def.type = ITEM_TYPE_MATERIAL;
+      def.tags = "providence_core";
+      Item_Register(def);
+    }
+  }
+  if (hasBlockBase) {
+    for (int level = 1; level <= 12; level++) {
+      char ingotPath[256];
+      snprintf(ingotPath, sizeof(ingotPath), "%s/providence_%d.png", ingotDir,
+               level);
+      if (!ItemFileExists(ingotPath))
+        continue;
+      char name[192], icon[512];
+      snprintf(name, sizeof(name), "Providence %d Block", level);
+      snprintf(icon, sizeof(icon), "assets/block/providence/providence_block_%d.png",
+               level);
+      ItemDef def = {0};
+      def.name = name;
+      def.displayName = name;
+      def.icon = icon;
+      def.maxStack = 64;
+      def.type = ITEM_TYPE_BLOCK;
+      def.blockId = Block_FromName(name);
+      Item_Register(def);
+    }
+  }
+}
+
 void Item_LoadManifest(const char *path) {
   Json *root = Json_ParseFile(path);
   if (!root) {

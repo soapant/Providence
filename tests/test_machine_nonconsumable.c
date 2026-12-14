@@ -28,7 +28,7 @@ static void InitGame(void) {
   InitWindow(1, 1, "t");
 
   VoltageTier_LoadData("core/voltage_data.json");
-  Block_LoadManifest("assets/blocks.json");
+  Block_LoadCoreData("core/blocks_data.json");
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   static MachineSlot slots[] = {
       {.role = MACHINE_SLOT_INPUT},

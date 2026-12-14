@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Shared material naming helpers for the data generators."""
-
 from material_data import load_rows
 
 

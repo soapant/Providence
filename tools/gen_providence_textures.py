@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 
-from common import project_root, rel
-import json
+from common import project_root
 import os
 import sys
 
@@ -16,31 +15,6 @@ FORMS = [
     "rod_long", "rotor", "round", "screw", "small_parts", "spring",
     "spring_small", "wire_fine",
 ]
-
-FORM_NAMES = {
-    "ingot": "Ingot",
-    "bolt": "Bolt",
-    "dust_small": "Small Dust",
-    "dust_tiny": "Tiny Dust",
-    "foil": "Foil",
-    "gear": "Gear",
-    "gear_small": "Small Gear",
-    "lens": "Lens",
-    "nugget": "Nugget",
-    "plate": "Plate",
-    "plate_dense": "Dense Plate",
-    "plate_double": "Double Plate",
-    "ring": "Ring",
-    "rod": "Rod",
-    "rod_long": "Long Rod",
-    "rotor": "Rotor",
-    "round": "Round",
-    "screw": "Screw",
-    "small_parts": "Small Parts",
-    "spring": "Spring",
-    "spring_small": "Small Spring",
-    "wire_fine": "Fine Wire",
-}
 
 LEVELS = range(1, 13)
 
@@ -123,6 +97,7 @@ def damped(c):
     l = lum(c)
     return tuple(max(0, min(255, int(l + (v - l) * 0.75))) for v in c)
 
+
 def palette_map(form_px, fw, fh, ingot_px, iw, ih):
     raw = {(ingot_px[i], ingot_px[i + 1], ingot_px[i + 2])
            for i in range(0, len(ingot_px), 4) if ingot_px[i + 3] > 0}
@@ -184,14 +159,11 @@ def main():
     ap.add_argument("--block-base", default=os.path.join(root, "assets", "block", "ores", "block_base.png"))
     ap.add_argument("--items-out", default=os.path.join(root, "assets", "item", "providence"))
     ap.add_argument("--block-out", default=os.path.join(root, "assets", "block", "providence"))
-    ap.add_argument("--json-out", default=os.path.join(root, "assets", "providence.json"))
-    ap.add_argument("--blocks-out", default=os.path.join(root, "assets", "blocks.json"))
     args = ap.parse_args()
 
     os.makedirs(args.items_out, exist_ok=True)
     os.makedirs(args.block_out, exist_ok=True)
 
-    items = []
     for level in LEVELS:
         ingot_path = os.path.join(args.ingot_dir, f"providence_{level}.png")
         if not os.path.exists(ingot_path):
@@ -212,14 +184,6 @@ def main():
             if not (os.path.exists(out_path)
                     and png_matches(out_path, fw, fh, out_px)):
                 write_png_rgba(out_path, fw, fh, out_px)
-            display = f"Providence {level} {FORM_NAMES.get(form, form.replace('_', ' ').title())}"
-            items.append({
-                "name": display,
-                "displayName": display,
-                "icon": rel(out_path, root),
-                "maxStack": 64,
-                "type": "material",
-            })
 
     core_base = os.path.join(args.ingot_dir, "core_base.png")
     if os.path.exists(core_base):
@@ -234,17 +198,7 @@ def main():
             if not (os.path.exists(out_path)
                     and png_matches(out_path, cw, ch, out_px)):
                 write_png_rgba(out_path, cw, ch, out_px)
-            display = f"Providence {level} Core"
-            items.append({
-                "name": display,
-                "displayName": display,
-                "icon": rel(out_path, root),
-                "maxStack": 64,
-                "type": "material",
-                "tags": "providence_core",
-            })
 
-    block_entries = []
     if os.path.exists(args.block_base):
         bw, bh, block_px = read_png_rgba(args.block_base)
         for level in LEVELS:
@@ -257,49 +211,9 @@ def main():
             if not (os.path.exists(out_path)
                     and png_matches(out_path, bw, bh, out_px)):
                 write_png_rgba(out_path, bw, bh, out_px)
-            name = f"Providence {level} Block"
-            tex = rel(out_path, root)
-            block_entries.append({
-                "name": name,
-                "tex": tex,
-                "solid": True,
-                "hardness": 3.0,
-            })
-            items.append({
-                "name": name,
-                "displayName": name,
-                "icon": tex,
-                "maxStack": 64,
-                "type": "block",
-                "block": name,
-            })
 
-    os.makedirs(os.path.dirname(args.json_out) or ".", exist_ok=True)
-    tmp = args.json_out + ".tmp"
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"items": items}, f, indent=2)
-        f.write("\n")
-    os.replace(tmp, args.json_out)
-
-    if block_entries and os.path.exists(args.blocks_out):
-        with open(args.blocks_out, encoding="utf-8") as f:
-            data = json.load(f)
-        existing = data.get("blocks", []) if isinstance(data, dict) else data
-        gen_names = {e["name"] for e in block_entries}
-        blocks = [e for e in existing
-                  if e.get("name") not in gen_names
-                  and not (isinstance(e.get("tex", ""), str)
-                           and e.get("tex", "").startswith("assets/block/providence/"))]
-        blocks.extend(block_entries)
-        blocks.sort(key=lambda e: e.get("name", ""))
-        tmp = args.blocks_out + ".tmp"
-        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-            json.dump({"blocks": blocks}, f, indent=2)
-            f.write("\n")
-        os.replace(tmp, args.blocks_out)
-
-    print(args.json_out)
-    print(f"{len(items)} items")
+    print(args.items_out)
+    print(args.block_out)
 
 
 if __name__ == "__main__":

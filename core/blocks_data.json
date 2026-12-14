@@ -1,0 +1,82 @@
+{
+  "blocks": [
+    {
+      "name": "Cobblestone",
+      "tex": "assets/block/cobblestone.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Cobblestone"
+    },
+    {
+      "name": "Crafting Table",
+      "solid": true,
+      "opaque": true,
+      "render": "cube",
+      "texTop": "assets/block/crafting_table_top.png",
+      "texBottom": "assets/block/crafting_table_bottom.png",
+      "texSide": "assets/block/crafting_table_side.png",
+      "texFront": "assets/block/crafting_table_front.png"
+    },
+    {
+      "name": "Dirt",
+      "tex": "assets/block/dirt.png",
+      "solid": true,
+      "hardness": 0.5,
+      "drop": "Dirt"
+    },
+    {
+      "name": "Glass",
+      "tex": "assets/block/glass.png",
+      "solid": true,
+      "transparent": true,
+      "hardness": 0.3,
+      "drop": "Glass"
+    },
+    {
+      "name": "Grass",
+      "texTop": "assets/block/grass_top.png",
+      "texSide": "assets/block/grass_side.png",
+      "solid": true,
+      "transparent": false,
+      "hardness": 0.6,
+      "drop": "Dirt"
+    },
+    {
+      "name": "Oak Leaves",
+      "tex": "assets/block/leaves_oak.png",
+      "solid": true,
+      "transparent": true,
+      "hardness": 0.2,
+      "drop": "Oak Leaves"
+    },
+    {
+      "name": "Oak Log",
+      "texTop": "assets/block/log_oak_top.png",
+      "texSide": "assets/block/log_oak.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Oak Log"
+    },
+    {
+      "name": "Oak Planks",
+      "tex": "assets/block/planks_oak.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Oak Planks"
+    },
+    {
+      "name": "Sand",
+      "tex": "assets/block/sand.png",
+      "solid": true,
+      "hardness": 0.5,
+      "drop": "Sand"
+    },
+    {
+      "name": "Stone",
+      "tex": "assets/block/stone.png",
+      "solid": true,
+      "hardness": 1.5,
+      "drop": "Cobblestone"
+    }
+  ]
+}

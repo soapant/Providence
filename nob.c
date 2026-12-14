@@ -393,35 +393,9 @@ static bool gen_textures(bool force) {
       return false;
   }
   Nob_Cmd cmd = {0};
-  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py", "--gen-blocks");
-  if (force)
-    nob_cmd_append(&cmd, "--force");
-  if (!nob_cmd_run(&cmd))
-    return false;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py", "--ores-dir",
-                 "assets/item/misc", "--out", "assets/misc.json", "--cache",
-                 "core/.gen_misc_cache.json", "--tag", "misc", "--name-style",
-                 "color_form");
-  if (force)
-    nob_cmd_append(&cmd, "--force");
-  if (!nob_cmd_run(&cmd))
-    return false;
-  cmd.count = 0;
-  nob_cmd_append(&cmd, "python3", "tools/gen_ores_json.py", "--ores-dir",
-                 "assets/item/voltage_materials", "--out",
-                 "assets/voltage_materials.json", "--cache",
-                 "core/.gen_voltage_materials_cache.json", "--tag",
-                 "voltage_material", "--name-style", "color_form",
-                 "--only-tier-materials");
-  if (force)
-    nob_cmd_append(&cmd, "--force");
-  if (!nob_cmd_run(&cmd))
-    return false;
-  cmd.count = 0;
   static const char *gen_skip[] = {"apply_colors.py",  "common.py",
                                    "material_data.py", "ore_recipes.py",
-                                   "gen_ores_json.py", "gen_embedded.py"};
+                                   "gen_embedded.py"};
   Nob_File_Paths gen_tools = {0};
   if (!nob_read_entire_dir("tools", &gen_tools))
     return false;

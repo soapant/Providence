@@ -32,7 +32,7 @@ static void MakeParentDirs(char *path) {
 }
 
 bool EmbeddedAssets_EnsureExtracted(void) {
-  FILE *probe = fopen("assets/ores.json", "rb");
+  FILE *probe = fopen("core/material_data.json", "rb");
   if (probe != NULL) {
     fclose(probe);
     return true;

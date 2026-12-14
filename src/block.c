@@ -9,11 +9,14 @@
 #include "items.h"
 #include "json.h"
 #include "atlas_bake.h"
+#include "material_data.h"
 #include "deps/stb_ds.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
+#include <ctype.h>
+#include <strings.h>
 
 #define MIN_TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
@@ -712,133 +715,274 @@ BlockId Block_Count(void) { return blockCount; }
 
 Texture2D Block_GetAtlasTexture(void) { return atlasTexture; }
 
-void Block_LoadManifest(const char *path) {
-  Json *root = Json_ParseFile(path);
-  if (!root) {
-    fprintf(stderr, "WARN: could not load block manifest: %s\n", path);
-    return;
+static bool Block_ParseEntry(const Json *j, BlockDef *def) {
+  const char *name = Json_Str(Json_Get(j, "name"));
+  if (name == NULL || name[0] == '\0')
+    return false;
+  memset(def, 0, sizeof(*def));
+  def->name = name;
+  def->solid = true;
+  def->transparent = false;
+  def->hardness = 2.0f;
+  if (Json_Get(j, "solid"))
+    def->solid = Json_Bool(Json_Get(j, "solid"), def->solid);
+  if (Json_Get(j, "transparent"))
+    def->transparent = Json_Bool(Json_Get(j, "transparent"), def->transparent);
+  const char *shapeName = Json_Str(Json_Get(j, "shape"));
+  if (shapeName == NULL)
+    shapeName = Json_Str(Json_Get(j, "render"));
+  if (shapeName != NULL &&
+      (strcmp(shapeName, "connectable") == 0 ||
+       strcmp(shapeName, "cable") == 0 || strcmp(shapeName, "conduit") == 0 ||
+       strcmp(shapeName, "pipe") == 0 || strcmp(shapeName, "duct") == 0))
+    def->shape = BLOCK_SHAPE_CONNECTABLE;
+  else if (shapeName != NULL && strcmp(shapeName, "cube") == 0)
+    def->shape = BLOCK_SHAPE_CUBE;
+  const char *connectKinds = Json_Str(Json_Get(j, "connectKinds"));
+  if (connectKinds != NULL) {
+    uint32_t mask = 0;
+    if (strstr(connectKinds, "energy") != NULL)
+      mask |= CONNECT_KIND_MASK(CAP_ENERGY);
+    if (strstr(connectKinds, "fluid") != NULL)
+      mask |= CONNECT_KIND_MASK(CAP_FLUID);
+    if (strstr(connectKinds, "item") != NULL)
+      mask |= CONNECT_KIND_MASK(CAP_ITEM);
+    if (mask != 0)
+      def->connectKindMask = mask;
   }
-  const Json *arr =
-      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "blocks");
-  if (arr && Json_Type(arr) == JSON_ARRAY) {
-    int n = Json_Len(arr);
-    for (int i = 0; i < n; i++) {
-      const Json *j = Json_At(arr, i);
-      if (!j || Json_Type(j) != JSON_OBJECT)
-        continue;
-      const char *name = Json_Str(Json_Get(j, "name"));
-      if (!name || !name[0])
-        continue;
-      BlockId existing = Block_FromName(name);
-      BlockDef def = {0};
-      if (existing != BLOCK_AIR || strcmp(name, "Air") == 0) {
-        def = defs[existing];
-        def.name = name;
-      } else {
-        def.name = name;
-        def.solid = true;
-        def.transparent = false;
-        def.hardness = 2.0f;
-      }
-      if (Json_Get(j, "solid"))
-        def.solid = Json_Bool(Json_Get(j, "solid"), def.solid);
-      if (Json_Get(j, "transparent"))
-        def.transparent =
-            Json_Bool(Json_Get(j, "transparent"), def.transparent);
-      const char *shapeName = Json_Str(Json_Get(j, "shape"));
-      if (shapeName == NULL)
-        shapeName = Json_Str(Json_Get(j, "render"));
-      if (shapeName != NULL &&
-          (strcmp(shapeName, "connectable") == 0 ||
-           strcmp(shapeName, "cable") == 0 ||
-           strcmp(shapeName, "conduit") == 0 ||
-           strcmp(shapeName, "pipe") == 0 || strcmp(shapeName, "duct") == 0))
-        def.shape = BLOCK_SHAPE_CONNECTABLE;
-      else if (shapeName != NULL && strcmp(shapeName, "cube") == 0)
-        def.shape = BLOCK_SHAPE_CUBE;
-      const char *connectKinds = Json_Str(Json_Get(j, "connectKinds"));
-      if (connectKinds != NULL) {
-        uint32_t mask = 0;
-        if (strstr(connectKinds, "energy") != NULL)
-          mask |= CONNECT_KIND_MASK(CAP_ENERGY);
-        if (strstr(connectKinds, "fluid") != NULL)
-          mask |= CONNECT_KIND_MASK(CAP_FLUID);
-        if (strstr(connectKinds, "item") != NULL)
-          mask |= CONNECT_KIND_MASK(CAP_ITEM);
-        if (mask != 0)
-          def.connectKindMask = mask;
-      }
-      if (Json_Get(j, "connectKindMask"))
-        def.connectKindMask = (uint32_t)Json_Num(Json_Get(j, "connectKindMask"),
-                                                 def.connectKindMask);
-      if (Json_Get(j, "connectThickness"))
-        def.connectThickness = (float)Json_Num(Json_Get(j, "connectThickness"),
-                                               def.connectThickness);
-      if (Json_Get(j, "energyLossPerBlock"))
-        def.energyLossPerBlock = (uint32_t)Json_Num(
-            Json_Get(j, "energyLossPerBlock"), def.energyLossPerBlock);
-      const char *slotTexName = Json_Str(Json_Get(j, "slotTex"));
-      if (slotTexName == NULL)
-        slotTexName = Json_Str(Json_Get(j, "slotIcon"));
-      if (slotTexName != NULL)
-        def.slotTex = slotTexName;
-      const char *armTexName = Json_Str(Json_Get(j, "armTex"));
-      if (armTexName == NULL)
-        armTexName = Json_Str(Json_Get(j, "connectorTex"));
-      if (armTexName != NULL)
-        def.armTex = armTexName;
-      const char *overlayTexName = Json_Str(Json_Get(j, "overlayTex"));
-      if (overlayTexName != NULL)
-        def.overlayTex = overlayTexName;
-      if (Json_Get(j, "hardness"))
-        def.hardness = (float)Json_Num(Json_Get(j, "hardness"), def.hardness);
-      if (Json_Get(j, "drop"))
-        def.drop = Json_Str(Json_Get(j, "drop"));
-      if (Json_Get(j, "dropItem"))
-        def.dropItem = Json_Str(Json_Get(j, "dropItem"));
-      if (Json_Get(j, "machine"))
-        def.machine = Json_Str(Json_Get(j, "machine"));
-      if (Json_Get(j, "light"))
-        def.light = (uint8_t)Json_Num(Json_Get(j, "light"), def.light);
-      const Json *minTierJson = Json_Get(j, "minTier");
-      if (minTierJson == NULL)
-        minTierJson = Json_Get(j, "tier");
-      if (minTierJson != NULL) {
-        if (Json_Type(minTierJson) == JSON_STRING) {
-          const VoltageTierDef *td = VoltageTier_Find(Json_Str(minTierJson));
-          if (td != NULL)
-            def.minTier = (uint8_t)td->tier;
-        } else {
-          int t = (int)Json_Num(minTierJson, 0);
-          if (t >= 0 && t < VOLT_COUNT)
-            def.minTier = (uint8_t)t;
-        }
-      }
-      const char *tex = Json_Str(Json_Get(j, "tex"));
-      const char *top = Json_Str(Json_Get(j, "texTop"));
-      const char *bottom = Json_Str(Json_Get(j, "texBottom"));
-      const char *side = Json_Str(Json_Get(j, "texSide"));
-      const char *front = Json_Str(Json_Get(j, "texFront"));
-      if (tex || top || bottom || side || front) {
-        if (!top)
-          top = tex;
-        if (!bottom)
-          bottom = top ? top : tex;
-        if (!side)
-          side = tex;
-        if (!front)
-          front = side;
-        def.tex[0] = bottom;
-        def.tex[1] = top;
-        def.tex[2] = side;
-        def.tex[3] = front;
-        def.tex[4] = side;
-        def.tex[5] = side;
-      }
-      Block_Register(def);
+  if (Json_Get(j, "connectKindMask"))
+    def->connectKindMask =
+        (uint32_t)Json_Num(Json_Get(j, "connectKindMask"), def->connectKindMask);
+  if (Json_Get(j, "connectThickness"))
+    def->connectThickness =
+        (float)Json_Num(Json_Get(j, "connectThickness"), def->connectThickness);
+  if (Json_Get(j, "energyLossPerBlock"))
+    def->energyLossPerBlock = (uint32_t)Json_Num(
+        Json_Get(j, "energyLossPerBlock"), def->energyLossPerBlock);
+  const char *slotTexName = Json_Str(Json_Get(j, "slotTex"));
+  if (slotTexName == NULL)
+    slotTexName = Json_Str(Json_Get(j, "slotIcon"));
+  if (slotTexName != NULL)
+    def->slotTex = slotTexName;
+  const char *armTexName = Json_Str(Json_Get(j, "armTex"));
+  if (armTexName == NULL)
+    armTexName = Json_Str(Json_Get(j, "connectorTex"));
+  if (armTexName != NULL)
+    def->armTex = armTexName;
+  const char *overlayTexName = Json_Str(Json_Get(j, "overlayTex"));
+  if (overlayTexName != NULL)
+    def->overlayTex = overlayTexName;
+  if (Json_Get(j, "hardness"))
+    def->hardness = (float)Json_Num(Json_Get(j, "hardness"), def->hardness);
+  if (Json_Get(j, "drop"))
+    def->drop = Json_Str(Json_Get(j, "drop"));
+  if (Json_Get(j, "dropItem"))
+    def->dropItem = Json_Str(Json_Get(j, "dropItem"));
+  if (Json_Get(j, "machine"))
+    def->machine = Json_Str(Json_Get(j, "machine"));
+  if (Json_Get(j, "light"))
+    def->light = (uint8_t)Json_Num(Json_Get(j, "light"), def->light);
+  const Json *minTierJson = Json_Get(j, "minTier");
+  if (minTierJson == NULL)
+    minTierJson = Json_Get(j, "tier");
+  if (minTierJson != NULL) {
+    if (Json_Type(minTierJson) == JSON_STRING) {
+      const VoltageTierDef *td = VoltageTier_Find(Json_Str(minTierJson));
+      if (td != NULL)
+        def->minTier = (uint8_t)td->tier;
+    } else {
+      int t = (int)Json_Num(minTierJson, 0);
+      if (t >= 0 && t < VOLT_COUNT)
+        def->minTier = (uint8_t)t;
     }
   }
-  Json_Free(root);
+  const char *tex = Json_Str(Json_Get(j, "tex"));
+  const char *top = Json_Str(Json_Get(j, "texTop"));
+  const char *bottom = Json_Str(Json_Get(j, "texBottom"));
+  const char *side = Json_Str(Json_Get(j, "texSide"));
+  const char *front = Json_Str(Json_Get(j, "texFront"));
+  if (tex || top || bottom || side || front) {
+    if (!top)
+      top = tex;
+    if (!bottom)
+      bottom = top ? top : tex;
+    if (!side)
+      side = tex;
+    if (!front)
+      front = side;
+    def->tex[0] = bottom;
+    def->tex[1] = top;
+    def->tex[2] = side;
+    def->tex[3] = front;
+    def->tex[4] = side;
+    def->tex[5] = side;
+  }
+  return true;
+}
+
+static bool BlockPathExists(const char *path) {
+  FILE *f = fopen(path, "rb");
+  if (f == NULL)
+    return false;
+  fclose(f);
+  return true;
+}
+
+static int BlockDefNameCmp(const void *a, const void *b) {
+  return strcmp(((const BlockDef *)a)->name, ((const BlockDef *)b)->name);
+}
+
+void Block_LoadCoreData(const char *handPath) {
+  BlockDef *collected = NULL;
+
+  Json *root = Json_ParseFile(handPath);
+  if (root == NULL) {
+    fprintf(stderr, "WARN: could not load block data: %s\n", handPath);
+  } else {
+    const Json *arr =
+        Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "blocks");
+    if (arr != NULL && Json_Type(arr) == JSON_ARRAY) {
+      int n = Json_Len(arr);
+      for (int i = 0; i < n; i++) {
+        const Json *j = Json_At(arr, i);
+        if (j == NULL || Json_Type(j) != JSON_OBJECT)
+          continue;
+        BlockDef def;
+        if (!Block_ParseEntry(j, &def))
+          continue;
+        BlockDef copy = {0};
+        memcpy(&copy, &def, sizeof(copy));
+        CopyDefStrings(&copy, def);
+        arrpush(collected, copy);
+      }
+    }
+  }
+
+  VoltageTier_LoadData("core/voltage_data.json");
+  MaterialData_Load("core/material_data.json");
+  int matCount = MaterialData_Count();
+  for (int pass = 0; pass < 2; pass++) {
+    for (int mi = 0; mi < matCount; mi++) {
+      const MaterialData *mat = MaterialData_Get(mi);
+      if (mat == NULL || mat->name[0] == '\0')
+        continue;
+      if (pass == 0 && !mat->hasOre)
+        continue;
+      char tex[512];
+      snprintf(tex, sizeof(tex), "assets/block/ores/%s%s", mat->name,
+               pass == 0 ? "_ore.png" : "_block.png");
+      if (!BlockPathExists(tex))
+        continue;
+      char color[96], name[192], dropItem[192];
+      Material_ColorDisplay(mat->name, color, sizeof(color));
+      snprintf(name, sizeof(name), "%s %s", color,
+               pass == 0 ? "Ore" : "Block");
+      BlockDef def = {0};
+      def.name = name;
+      for (int f = 0; f < 6; f++)
+        def.tex[f] = tex;
+      def.solid = true;
+      def.hardness = 3.0f;
+      if (pass == 0) {
+        snprintf(dropItem, sizeof(dropItem), "Raw %s Ore", color);
+        def.dropItem = dropItem;
+      }
+      BlockDef copy = {0};
+      memcpy(&copy, &def, sizeof(copy));
+      CopyDefStrings(&copy, def);
+      arrpush(collected, copy);
+    }
+  }
+
+  const char *overlayPath = "assets/block/hulls/overlay_energy_1a_out.png";
+  bool hasOverlay = BlockPathExists(overlayPath);
+  for (int t = 0; t < VOLT_COUNT; t++) {
+    const VoltageTierDef *td = VoltageTier_Get((VoltageTier)t);
+    if (td == NULL || td->name == NULL || td->name[0] == '\0')
+      continue;
+    char low[32];
+    size_t tl = strlen(td->name);
+    if (tl >= sizeof(low))
+      tl = sizeof(low) - 1;
+    for (size_t k = 0; k < tl; k++)
+      low[k] = (char)tolower((unsigned char)td->name[k]);
+    low[tl] = '\0';
+    char top[384], side[384], bottom[384];
+    snprintf(top, sizeof(top), "assets/block/casings/%s_machine_casing_top.png",
+             low);
+    snprintf(side, sizeof(side),
+             "assets/block/casings/%s_machine_casing_side.png", low);
+    snprintf(bottom, sizeof(bottom),
+             "assets/block/casings/%s_machine_casing_bottom.png", low);
+    if (!BlockPathExists(top) || !BlockPathExists(side) ||
+        !BlockPathExists(bottom))
+      continue;
+    for (int variant = 0; variant < 2; variant++) {
+      char name[192];
+      snprintf(name, sizeof(name), "%s Machine %s", td->name,
+               variant == 0 ? "Casing" : "Hull");
+      BlockDef def = {0};
+      def.name = name;
+      def.tex[0] = bottom;
+      def.tex[1] = top;
+      def.tex[2] = side;
+      def.tex[3] = side;
+      def.tex[4] = side;
+      def.tex[5] = side;
+      def.solid = true;
+      def.hardness = 3.0f;
+      if (variant == 1 && hasOverlay)
+        def.overlayTex = overlayPath;
+      BlockDef copy = {0};
+      memcpy(&copy, &def, sizeof(copy));
+      CopyDefStrings(&copy, def);
+      arrpush(collected, copy);
+    }
+  }
+
+  if (BlockPathExists("assets/block/ores/block_base.png")) {
+    for (int level = 1; level <= 12; level++) {
+      char ingotPath[256];
+      snprintf(ingotPath, sizeof(ingotPath),
+               "assets/item/providence/providence_%d.png", level);
+      if (!BlockPathExists(ingotPath))
+        continue;
+      char name[192], tex[512];
+      snprintf(name, sizeof(name), "Providence %d Block", level);
+      snprintf(tex, sizeof(tex),
+               "assets/block/providence/providence_block_%d.png", level);
+      BlockDef def = {0};
+      def.name = name;
+      for (int f = 0; f < 6; f++)
+        def.tex[f] = tex;
+      def.solid = true;
+      def.hardness = 3.0f;
+      BlockDef copy = {0};
+      memcpy(&copy, &def, sizeof(copy));
+      CopyDefStrings(&copy, def);
+      arrpush(collected, copy);
+    }
+  }
+
+  int total = (int)arrlen(collected);
+  if (total > 0)
+    qsort(collected, (size_t)total, sizeof(BlockDef), BlockDefNameCmp);
+  for (int i = 0; i < total; i++)
+    Block_Register(collected[i]);
+  for (int i = 0; i < total; i++) {
+    free((void *)collected[i].name);
+    free((void *)collected[i].drop);
+    free((void *)collected[i].dropItem);
+    free((void *)collected[i].machine);
+    free((void *)collected[i].slotTex);
+    free((void *)collected[i].armTex);
+    free((void *)collected[i].overlayTex);
+    for (int f = 0; f < 6; f++)
+      free((void *)collected[i].tex[f]);
+  }
+  arrfree(collected);
+  if (root)
+    Json_Free(root);
 }
 
 void Block_FlushPendingAtlas(void) {
@@ -1061,7 +1205,7 @@ void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz) {
 }
 
 static void BlockManifestModule(void) {
-  Block_LoadManifest("assets/blocks.json");
+  Block_LoadCoreData("core/blocks_data.json");
 }
 
 REGISTER_MODULE(MODULE_PRIO_BLOCK_MANIFEST, BlockManifestModule);

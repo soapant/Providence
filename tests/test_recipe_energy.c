@@ -22,9 +22,9 @@ int main(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "t");
   VoltageTier_LoadData("core/voltage_data.json");
-  Block_LoadManifest("assets/blocks.json");
+  Block_LoadCoreData("core/blocks_data.json");
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
-  Block_LoadManifest("assets/blocks.json");
+  Block_LoadCoreData("core/blocks_data.json");
   Block_InitRegistry();
   Item_LoadManifest("assets/items.json");
   Item_InitRegistry();
