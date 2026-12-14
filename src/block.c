@@ -37,6 +37,7 @@ static void CopyDefStrings(BlockDef *dst, BlockDef src) {
   dst->drop = StrDupOrNull(src.drop);
   dst->dropItem = StrDupOrNull(src.dropItem);
   dst->machine = StrDupOrNull(src.machine);
+  dst->tags = StrDupOrNull(src.tags);
   dst->slotTex = StrDupOrNull(src.slotTex);
   dst->armTex = StrDupOrNull(src.armTex);
   dst->overlayTex = StrDupOrNull(src.overlayTex);
@@ -166,6 +167,11 @@ BlockId Block_Register(BlockDef def) {
         if (d->machine)
           free((void *)d->machine);
         d->machine = StrDupOrNull(def.machine);
+      }
+      if (def.tags && def.tags != d->tags) {
+        if (d->tags)
+          free((void *)d->tags);
+        d->tags = StrDupOrNull(def.tags);
       }
       if (def.onPlaced)
         d->onPlaced = def.onPlaced;
@@ -367,6 +373,7 @@ void Block_InitRegistry(void) {
     registry[b].onInteract = d->onInteract;
     registry[b].onCrouchInteract = d->onCrouchInteract;
     registry[b].machine = d->machine;
+    registry[b].tags = d->tags;
     registry[b].onPlaced = d->onPlaced;
     registry[b].onBroken = d->onBroken;
     registry[b].onRemoved = d->onRemoved;
@@ -931,8 +938,11 @@ void Block_LoadCoreData(const char *handPath) {
       def.tex[5] = side;
       def.solid = true;
       def.hardness = 3.0f;
-      if (variant == 1 && hasOverlay)
-        def.overlayTex = overlayPath;
+      if (variant == 1) {
+        def.tags = "voltage,voltage_part:machine_hull";
+        if (hasOverlay)
+          def.overlayTex = overlayPath;
+      }
       BlockDef copy = {0};
       memcpy(&copy, &def, sizeof(copy));
       CopyDefStrings(&copy, def);

@@ -178,6 +178,7 @@ typedef struct {
   Color connectOutputTint;
   int busKind;
   uint8_t minTier;
+  const char *tags;
 } BlockDef;
 
 typedef struct {
@@ -202,6 +203,7 @@ typedef struct {
   BlockInteractFn onInteract;
   BlockCrouchInteractFn onCrouchInteract;
   const char *machine;
+  const char *tags;
   BlockPlacedFn onPlaced;
   BlockBrokenFn onBroken;
   BlockRemovedFn onRemoved;
