@@ -77,6 +77,13 @@
       "solid": true,
       "hardness": 1.5,
       "drop": "Cobblestone"
+    },
+    {
+      "name": "Limestone",
+      "tex": "assets/block/limestone.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Limestone"
     }
   ]
 }

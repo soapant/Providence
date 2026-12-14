@@ -1,5 +1,6 @@
 #include "ore_gen.h"
 #include "block.h"
+#include "json.h"
 #include "material_data.h"
 #include "module_init.h"
 #include "platform.h"
@@ -17,6 +18,8 @@
 #define ORE_MIN_Y (-32)
 #define ORE_MAX_Y 2
 #define ORE_GANGUE_PCT 25
+#define DEPOSIT_MAX 32
+#define DEPOSIT_MISS_WEIGHT 8000
 
 typedef struct {
   char name[64];
@@ -34,6 +37,20 @@ typedef struct {
   int radius;
   uint64_t veinSalt;
 } OreVein;
+
+typedef struct {
+  BlockId block;
+  BlockId host;
+  int weight;
+  int radiusMin, radiusMax;
+  int yMin, yMax;
+  int depth;
+  bool patch;
+} DepositEntry;
+
+static DepositEntry deposits[DEPOSIT_MAX];
+static int depositCount = 0;
+static int depositTotalWeight = 0;
 
 static OreEntry oreEntries[ORE_MAX_ENTRIES];
 static int oreEntryCount = 0;
@@ -84,6 +101,8 @@ static int OreFindEntry(const char *name, int len) {
   }
   return -1;
 }
+
+static void DepositLoadData(void);
 
 void OreGen_LoadData(void) {
   if (oreLoaded)
@@ -164,7 +183,46 @@ void OreGen_LoadData(void) {
   free(companionStrs);
   oreStoneId = Block_FromName("Stone");
   PlatformMutexInit(&oreVeinCacheMutex);
+  DepositLoadData();
   oreLoaded = true;
+}
+
+static void DepositLoadData(void) {
+  Json *root = Json_ParseFile("core/worldgen.json");
+  if (root == NULL)
+    return;
+  const Json *arr = Json_Get(root, "deposits");
+  int n = Json_Len(arr);
+  for (int i = 0; i < n && depositCount < DEPOSIT_MAX; i++) {
+    const Json *j = Json_At(arr, i);
+    const char *blockName = Json_Str(Json_Get(j, "block"));
+    const char *hostName = Json_Str(Json_Get(j, "host"));
+    BlockId block = blockName != NULL ? Block_FromName(blockName) : BLOCK_AIR;
+    BlockId host = hostName != NULL ? Block_FromName(hostName) : BLOCK_AIR;
+    if (block == BLOCK_AIR || host == BLOCK_AIR) {
+      fprintf(stderr, "WARN: worldgen deposit block/host not found: %s/%s\n",
+              blockName != NULL ? blockName : "?",
+              hostName != NULL ? hostName : "?");
+      continue;
+    }
+    DepositEntry *e = &deposits[depositCount];
+    memset(e, 0, sizeof(*e));
+    e->block = block;
+    e->host = host;
+    e->weight = (int)Json_Num(Json_Get(j, "weight"), 0);
+    e->radiusMin = (int)Json_Num(Json_Get(j, "radiusMin"), 1);
+    e->radiusMax = (int)Json_Num(Json_Get(j, "radiusMax"), e->radiusMin);
+    e->yMin = (int)Json_Num(Json_Get(j, "yMin"), ORE_MIN_Y);
+    e->yMax = (int)Json_Num(Json_Get(j, "yMax"), ORE_MAX_Y);
+    e->depth = (int)Json_Num(Json_Get(j, "depth"), 1);
+    const char *shape = Json_Str(Json_Get(j, "shape"));
+    e->patch = shape != NULL && strcmp(shape, "patch") == 0;
+    if (e->weight > 0) {
+      depositTotalWeight += e->weight;
+      depositCount++;
+    }
+  }
+  Json_Free(root);
 }
 
 static int OreFloorDiv64(int v) {
@@ -289,6 +347,97 @@ static void OreRollSetVeins(uint64_t seed, int setX, int setZ, int setOriginX,
   oreVeinCacheValid = true;
 }
 
+static bool DepositRollChunk(uint64_t seed, int chunkX, int chunkZ,
+                             const DepositEntry **out, int *cx, int *cz,
+                             int *cy, int *radius) {
+  if (depositCount == 0)
+    return false;
+  uint64_t rng = OreMix(OreSetSeed(seed, chunkX, chunkZ) ^ 0xDE90511ULL);
+  uint32_t roll = OreRandBelow(
+      &rng, (uint32_t)(depositTotalWeight + DEPOSIT_MISS_WEIGHT));
+  const DepositEntry *picked = NULL;
+  for (int i = 0; i < depositCount; i++) {
+    if (roll < (uint32_t)deposits[i].weight) {
+      picked = &deposits[i];
+      break;
+    }
+    roll -= (uint32_t)deposits[i].weight;
+  }
+  if (picked == NULL)
+    return false;
+  *out = picked;
+  *cx = chunkX * CHUNK_SIZE + (int)OreRandBelow(&rng, CHUNK_SIZE);
+  *cz = chunkZ * CHUNK_SIZE + (int)OreRandBelow(&rng, CHUNK_SIZE);
+  int yRange = picked->yMax - picked->yMin + 1;
+  *cy = picked->yMin +
+        (yRange > 0 ? (int)OreRandBelow(&rng, (uint32_t)yRange) : 0);
+  int rRange = picked->radiusMax - picked->radiusMin + 1;
+  *radius = picked->radiusMin +
+            (rRange > 0 ? (int)OreRandBelow(&rng, (uint32_t)rRange) : 0);
+  return true;
+}
+
+static void DepositPlacePatch(Chunk *chunk, const DepositEntry *e, int cx,
+                              int cz, int radius) {
+  for (int lx = 0; lx < CHUNK_SIZE; lx++) {
+    for (int lz = 0; lz < CHUNK_SIZE; lz++) {
+      int gx = chunk->chunkX * CHUNK_SIZE + lx;
+      int gz = chunk->chunkZ * CHUNK_SIZE + lz;
+      int dx = gx - cx, dz = gz - cz;
+      if (dx * dx + dz * dz > radius * radius)
+        continue;
+      for (int ly = WORLD_HEIGHT - 1; ly >= 0; ly--) {
+        if (chunk->blocks[lx][ly][lz] != e->host)
+          continue;
+        for (int k = 0; k < e->depth && ly - k >= 0; k++)
+          chunk->blocks[lx][ly - k][lz] = e->block;
+        break;
+      }
+    }
+  }
+}
+
+static void DepositPlaceBlob(Chunk *chunk, const DepositEntry *e, int cx,
+                             int cy, int cz, int radius) {
+  for (int ox = -radius; ox <= radius; ox++)
+    for (int oy = -radius; oy <= radius; oy++)
+      for (int oz = -radius; oz <= radius; oz++) {
+        if (ox * ox + oy * oy + oz * oz > radius * radius)
+          continue;
+        int wx = cx + ox, wy = cy + oy, wz = cz + oz;
+        if (wy < e->yMin || wy > e->yMax)
+          continue;
+        int lx = wx - chunk->chunkX * CHUNK_SIZE;
+        int lz = wz - chunk->chunkZ * CHUNK_SIZE;
+        if (lx < 0 || lx >= CHUNK_SIZE || lz < 0 || lz >= CHUNK_SIZE)
+          continue;
+        int ly = wy - WORLD_HEIGHT_BASE;
+        if (ly < 0 || ly >= WORLD_HEIGHT)
+          continue;
+        if (chunk->blocks[lx][ly][lz] == e->host)
+          chunk->blocks[lx][ly][lz] = e->block;
+      }
+}
+
+static void DepositPlaceInChunk(World *world, Chunk *chunk) {
+  if (depositCount == 0 || chunk == NULL)
+    return;
+  uint64_t seed = world != NULL ? world->seed : 0;
+  for (int dsx = -1; dsx <= 1; dsx++) {
+    for (int dsz = -1; dsz <= 1; dsz++) {
+      const DepositEntry *e = NULL;
+      int cx = 0, cz = 0, cy = 0, radius = 0;
+      if (!DepositRollChunk(seed, chunk->chunkX + dsx, chunk->chunkZ + dsz, &e,
+                            &cx, &cz, &cy, &radius))
+        continue;
+      if (e->patch)
+        DepositPlacePatch(chunk, e, cx, cz, radius);
+      else
+        DepositPlaceBlob(chunk, e, cx, cy, cz, radius);
+    }
+  }
+}
+
 void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
   if (!oreLoaded || chunk == NULL || oreStoneId == BLOCK_AIR)
     return;
@@ -338,6 +487,8 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
       OrePlaceBlock(chunk, wx, wy, wz, e->oreBlock);
     }
   }
+
+  DepositPlaceInChunk(world, chunk);
 }
 
 bool OreGen_NearestVein(uint64_t seed, int x, int z, int *outEntryIdx,

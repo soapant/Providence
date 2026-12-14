@@ -1,0 +1,23 @@
+{
+  "deposits": [
+    {
+      "block": "Sand",
+      "weight": 1200,
+      "host": "Grass",
+      "shape": "patch",
+      "radiusMin": 4,
+      "radiusMax": 9,
+      "depth": 3
+    },
+    {
+      "block": "Limestone",
+      "weight": 800,
+      "host": "Stone",
+      "shape": "blob",
+      "radiusMin": 3,
+      "radiusMax": 6,
+      "yMin": -32,
+      "yMax": 8
+    }
+  ]
+}

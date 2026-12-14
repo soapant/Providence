@@ -852,6 +852,15 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Unfired Ceramic Tube"
+    },
+    {
+      "name": "Limestone",
+      "icon": "assets/block/limestone.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Limestone",
+      "tags": "worldgen",
+      "displayName": "Limestone"
     }
   ]
 }
