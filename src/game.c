@@ -430,24 +430,26 @@ void Game_Update(GameState *game) {
     }
   }
 
-  if (IsKeyPressed(KEY_ONE))
-    game->hotbarSlot = 0;
-  if (IsKeyPressed(KEY_TWO))
-    game->hotbarSlot = 1;
-  if (IsKeyPressed(KEY_THREE))
-    game->hotbarSlot = 2;
-  if (IsKeyPressed(KEY_FOUR))
-    game->hotbarSlot = 3;
-  if (IsKeyPressed(KEY_FIVE))
-    game->hotbarSlot = 4;
-  if (IsKeyPressed(KEY_SIX))
-    game->hotbarSlot = 5;
-  if (IsKeyPressed(KEY_SEVEN))
-    game->hotbarSlot = 6;
-  if (IsKeyPressed(KEY_EIGHT))
-    game->hotbarSlot = 7;
-  if (IsKeyPressed(KEY_NINE))
-    game->hotbarSlot = 8;
+  if (!game->invOpen) {
+    if (IsKeyPressed(KEY_ONE))
+      game->hotbarSlot = 0;
+    if (IsKeyPressed(KEY_TWO))
+      game->hotbarSlot = 1;
+    if (IsKeyPressed(KEY_THREE))
+      game->hotbarSlot = 2;
+    if (IsKeyPressed(KEY_FOUR))
+      game->hotbarSlot = 3;
+    if (IsKeyPressed(KEY_FIVE))
+      game->hotbarSlot = 4;
+    if (IsKeyPressed(KEY_SIX))
+      game->hotbarSlot = 5;
+    if (IsKeyPressed(KEY_SEVEN))
+      game->hotbarSlot = 6;
+    if (IsKeyPressed(KEY_EIGHT))
+      game->hotbarSlot = 7;
+    if (IsKeyPressed(KEY_NINE))
+      game->hotbarSlot = 8;
+  }
   if (!game->invOpen) {
     int wheel = (int)GetMouseWheelMove();
     if (wheel != 0) {
