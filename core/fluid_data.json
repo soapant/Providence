@@ -782,14 +782,14 @@
   },
   {
     "name": "hydrogen",
-    "hex": "#b9b5b7",
-    "hue_shift": "330.00",
-    "saturation": "2.16",
-    "brightness": "72.55",
+    "hex": "#DCE8F5",
+    "hue_shift": "211.20",
+    "saturation": "10.20",
+    "brightness": "96.10",
     "displayName": "Hydrogen",
-    "tooltip": "Hydrogen (H)",
-    "voltageTier": "LV",
-    "timeValue": 1.25
+    "tooltip": "H2 (g)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
   },
   {
     "name": "hydrogen_bromide",
@@ -1884,11 +1884,14 @@
   },
   {
     "name": "chlorine",
-    "hex": "#d8e46a",
+    "hex": "#D7E86A",
+    "hue_shift": "68.10",
+    "saturation": "54.70",
+    "brightness": "91.00",
     "displayName": "Chlorine",
-    "tooltip": "Cl2",
-    "voltageTier": "MV",
-    "timeValue": 1.5
+    "tooltip": "Cl2 (g)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
   },
   {
     "name": "cryolite",
@@ -2335,14 +2338,36 @@
     "timeValue": 1.0
   },
   {
+    "name": "raw_brine",
+    "hex": "#D7E4EC",
+    "hue_shift": "203.00",
+    "saturation": "8.90",
+    "brightness": "92.50",
+    "displayName": "Raw Brine",
+    "tooltip": "NaCl(aq), impure",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "purified_brine",
+    "hex": "#E2EDF3",
+    "hue_shift": "202.00",
+    "saturation": "7.00",
+    "brightness": "95.30",
+    "displayName": "Purified Brine",
+    "tooltip": "NaCl(aq), purified",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
+  },
+  {
     "name": "sodium_hydroxide_solution",
-    "hex": "#E8EDF0",
+    "hex": "#EDF2F5",
     "hue_shift": "202.50",
     "saturation": "3.30",
-    "brightness": "94.10",
+    "brightness": "96.10",
     "displayName": "Sodium Hydroxide Solution",
-    "tooltip": "NaOH(aq)",
+    "tooltip": "NaOH(aq), ~32%",
     "voltageTier": "ULV",
-    "timeValue": 1.6
+    "timeValue": 1.0
   }
 ]

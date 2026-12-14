@@ -660,7 +660,7 @@ static ItemId RecipeDef_FindByTagAndPrefix(const char *tag,
   size_t plen = strlen(prefix);
   for (ItemId id = 1; id < Item_Count(); id++) {
     const Item *it = Item_Get(id);
-    if (it == NULL || strncmp(it->name, prefix, plen) != 0)
+    if (it == NULL || it->name == NULL || strncmp(it->name, prefix, plen) != 0)
       continue;
     if (Item_HasTag(id, tag))
       return id;

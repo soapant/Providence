@@ -506,8 +506,8 @@
       "name": "hydrogen",
       "displayName": "Hydrogen",
       "texture": "assets/fluid/hydrogen.png",
-      "tooltip": "Hydrogen (H)",
-      "tier": "LV"
+      "tooltip": "H2 (g)",
+      "tier": "ULV"
     },
     {
       "name": "hydrogen_bromide",
@@ -1220,8 +1220,8 @@
       "name": "chlorine",
       "displayName": "Chlorine",
       "texture": "assets/fluid/chlorine.png",
-      "tooltip": "Cl2",
-      "tier": "MV"
+      "tooltip": "Cl2 (g)",
+      "tier": "ULV"
     },
     {
       "name": "cryolite",
@@ -1319,13 +1319,6 @@
       "displayName": "Zinc Sulfate Solution",
       "texture": "assets/fluid/zinc_sulfate_solution.png",
       "tooltip": "ZnSO4",
-      "tier": "MV"
-    },
-    {
-      "name": "sodium_hydroxide_solution",
-      "displayName": "Sodium Hydroxide Solution",
-      "texture": "assets/fluid/sodium_hydroxide_solution.png",
-      "tooltip": "NaOH",
       "tier": "MV"
     },
     {
@@ -1543,6 +1536,27 @@
       "displayName": "Water Vapour",
       "texture": "assets/fluid/water_vapour.png",
       "tooltip": "H2O (g)",
+      "tier": "ULV"
+    },
+    {
+      "name": "raw_brine",
+      "displayName": "Raw Brine",
+      "texture": "assets/fluid/raw_brine.png",
+      "tooltip": "NaCl(aq), impure",
+      "tier": "ULV"
+    },
+    {
+      "name": "purified_brine",
+      "displayName": "Purified Brine",
+      "texture": "assets/fluid/purified_brine.png",
+      "tooltip": "NaCl(aq), purified",
+      "tier": "ULV"
+    },
+    {
+      "name": "sodium_hydroxide_solution",
+      "displayName": "Sodium Hydroxide Solution",
+      "texture": "assets/fluid/sodium_hydroxide_solution.png",
+      "tooltip": "NaOH(aq), ~32%",
       "tier": "ULV"
     },
     {

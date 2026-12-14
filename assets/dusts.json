@@ -727,6 +727,30 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Soda Ash Dust",
+      "displayName": "Soda Ash Dust",
+      "icon": "assets/item/dusts/soda_ash_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Slaked Lime Dust",
+      "displayName": "Slaked Lime Dust",
+      "icon": "assets/item/dusts/slaked_lime_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Brine Sludge Dust",
+      "displayName": "Brine Sludge Dust",
+      "icon": "assets/item/dusts/brine_sludge_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }

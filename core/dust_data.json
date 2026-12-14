@@ -624,10 +624,10 @@
   },
   {
     "name": "sodium_hydroxide",
-    "hex": "#f7f3e8",
-    "hue_shift": "44.00",
-    "saturation": "6.07",
-    "brightness": "96.86"
+    "hex": "#F5F5F2",
+    "hue_shift": "60.00",
+    "saturation": "1.22",
+    "brightness": "96.08"
   },
   {
     "name": "sodium_sulfide",
@@ -635,5 +635,26 @@
     "hue_shift": "47.22",
     "saturation": "46.96",
     "brightness": "90.20"
+  },
+  {
+    "name": "soda_ash",
+    "hex": "#F2F1EC",
+    "hue_shift": "50.00",
+    "saturation": "2.48",
+    "brightness": "94.90"
+  },
+  {
+    "name": "slaked_lime",
+    "hex": "#E8E6DE",
+    "hue_shift": "48.00",
+    "saturation": "4.31",
+    "brightness": "90.98"
+  },
+  {
+    "name": "brine_sludge",
+    "hex": "#B8B2A6",
+    "hue_shift": "40.00",
+    "saturation": "9.78",
+    "brightness": "72.16"
   }
 ]
