@@ -1200,7 +1200,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     genericSlots[r->inputCount + i].role = MACHINE_SLOT_OUTPUT;
     genericSlots[r->inputCount + i].takeOnly = true;
   }
-  const MachineDef *layoutM = (m != NULL && m->slotCount > 0) ? m : &generic;
+  const MachineDef *layoutM =
+      (m != NULL && (m->slotCount > 0 || m->fluidTankCount > 0)) ? m : &generic;
   int slotTotal = layoutM->slotCount > 0 ? layoutM->slotCount : 1;
   if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0 &&
       slotTotal < 10)
