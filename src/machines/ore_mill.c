@@ -27,7 +27,7 @@ static void OreMillInit(void) {
       .baseName = "Ore Mill",
       .overlayTex = "assets/block/machines/macerator_overlay.png",
       .recipeId = ORE_MILL_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .slotCount = 1 + MACERATOR_OUTPUT_COUNT,
       .inputSlots = 1,
