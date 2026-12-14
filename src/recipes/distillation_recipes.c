@@ -6,5 +6,6 @@ RECIPE_MODULE(DistillationRecipes, "distillation_column", VOLT_ULV) {
          "400 mB Methane");
   recipe("1000 mB Oil -> 500 mB Vacuum Distillate + 300 mB Gasoline + "
          "200 mB Tar");
-  recipe("1000 mB Air -> 210 mB Oxygen + 790 mB Nitrogen");
+  recipe("10000 mB Air -> 7806 mB Nitrogen + 2095 mB Oxygen + "
+         "93 mB Argon + 4 mB Carbon Dioxide + 1 mB Neon + 1 mB Helium");
 }

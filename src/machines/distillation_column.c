@@ -42,6 +42,8 @@ static void DistillationColumnInit(void) {
               [4] = {.output = true},
               [5] = {.output = true},
               [6] = {.output = true},
+              [7] = {.output = true},
+              [8] = {.output = true},
           },
       .defaultTime = 400,
   };

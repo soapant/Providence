@@ -1901,7 +1901,7 @@
     "saturation": "1.71",
     "brightness": "91.76",
     "displayName": "Steam",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -1979,7 +1979,7 @@
     "brightness": "90.00",
     "displayName": "Air",
     "tooltip": "N2 + O2 + Ar",
-    "voltageTier": "LV",
+    "voltageTier": "ULV",
     "timeValue": 1.25
   },
   {

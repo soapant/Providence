@@ -6,7 +6,7 @@
 
 #define TEXTURE_SIZE 16
 #define ATLAS_SIZE 256
-#define BLOCK_FLUID_TANKS_MAX 8
+#define BLOCK_FLUID_TANKS_MAX 9
 #define BLOCK_ENERGY_STORAGES_MAX 8
 
 typedef uint16_t BlockId;
