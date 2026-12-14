@@ -1,10 +1,13 @@
 #pragma once
+#include <stdarg.h>
 #include <stdbool.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 #include "items.h"
 #include "fluids.h"
 #include "energy_tier.h"
+#include "material_data.h"
 
 #define RECIPE_MACHINE_NAME_MAX 64
 #define RECIPE_TAG_LEN 32
@@ -105,6 +108,28 @@ int Recipes_DefErrorCount(void);
   Recipe_ParseWithTech(__FILE__, __LINE__, (tech_), (str_))
 #define recipe_tier_scoped(tier_, tech_, str_)                                 \
   Recipe_ParseTierScoped(__FILE__, __LINE__, (tier_), (tech_), (str_))
+
+static inline int Recipe_MaterialTier(const MaterialData *mat) {
+  int tier = Material_VoltageTierIndex(mat);
+  if (tier < 0) {
+    const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
+    tier = td != NULL ? (int)td->tier : 0;
+  }
+  return tier;
+}
+
+static inline void Recipe_AddTieredImpl(const char *file, int line, int tier,
+                                        const char *fmt, ...) {
+  char buf[1024];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  Recipe_ParseTierScoped(file, line, (VoltageTier)tier, (VoltageTier)tier, buf);
+}
+
+#define Recipe_AddTieredAt(tier, fmt, ...)                                     \
+  Recipe_AddTieredImpl(__FILE__, __LINE__, (tier), (fmt), ##__VA_ARGS__)
 #define shaped(out_, r1_, r2_, r3_, ...)                                       \
   Recipe_ParseShaped(                                                          \
       __FILE__, __LINE__, (out_), (r1_), (r2_), (r3_),                         \

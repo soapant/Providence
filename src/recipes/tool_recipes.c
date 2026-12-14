@@ -1,15 +1,7 @@
 #include "recipes.h"
 #include "module_init.h"
 #include "material_data.h"
-#include "energy_tier.h"
 #include <stdio.h>
-
-static void AddToolRecipe(int tier, const char *ingredients,
-                          const char *display, const char *toolName) {
-  char buf[1024];
-  snprintf(buf, sizeof(buf), "%s -> 1 %s %s", ingredients, display, toolName);
-  recipe_tier_scoped((VoltageTier)tier, (VoltageTier)tier, buf);
-}
 
 static void ToolMaterial(const MaterialData *mat) {
   char ingot[128], plate[128], rod[128];
@@ -18,26 +10,22 @@ static void ToolMaterial(const MaterialData *mat) {
   Material_FormName(rod, sizeof(rod), "rod", mat->name);
   const char *display =
       mat->displayName[0] != '\0' ? mat->displayName : mat->name;
-  int tier = Material_VoltageTierIndex(mat);
-  if (tier < 0) {
-    const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
-    tier = td != NULL ? (int)td->tier : 0;
-  }
+  int tier = Recipe_MaterialTier(mat);
   char ing[512];
   snprintf(ing, sizeof(ing), "6 %s + 1 Stick", ingot);
-  AddToolRecipe(tier, ing, display, "Hammer");
+  Recipe_AddTieredAt(tier, "%s -> 1 %s Hammer", ing, display);
   snprintf(ing, sizeof(ing), "2 %s + 1 Stick", plate);
-  AddToolRecipe(tier, ing, display, "File");
+  Recipe_AddTieredAt(tier, "%s -> 1 %s File", ing, display);
   snprintf(ing, sizeof(ing), "2 %s + 2 %s + 2 Stick", plate, rod);
-  AddToolRecipe(tier, ing, display, "Wire Cutter");
+  Recipe_AddTieredAt(tier, "%s -> 1 %s Wire Cutter", ing, display);
   snprintf(ing, sizeof(ing), "2 %s + 1 %s + 1 Stick", plate, rod);
-  AddToolRecipe(tier, ing, display, "Saw");
+  Recipe_AddTieredAt(tier, "%s -> 1 %s Saw", ing, display);
   snprintf(ing, sizeof(ing), "6 %s + ~1 tool:hammer", plate);
-  AddToolRecipe(tier, ing, display, "Wrench");
+  Recipe_AddTieredAt(tier, "%s -> 1 %s Wrench", ing, display);
   snprintf(ing, sizeof(ing), "5 %s + ~1 tool:hammer", plate);
-  AddToolRecipe(tier, ing, display, "Mortar");
+  Recipe_AddTieredAt(tier, "%s -> 1 %s Mortar", ing, display);
   snprintf(ing, sizeof(ing), "1 %s + 1 Stick", plate);
-  AddToolRecipe(tier, ing, display, "Knife");
+  Recipe_AddTieredAt(tier, "%s -> 1 %s Knife", ing, display);
 }
 
 RECIPE_MODULE(ToolRecipes, "crafting_table", VOLT_ULV) {

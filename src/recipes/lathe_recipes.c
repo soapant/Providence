@@ -1,33 +1,19 @@
 #include "recipes.h"
 #include "module_init.h"
 #include "material_data.h"
-#include "energy_tier.h"
-#include <stdio.h>
 
 static void ScrewLatheMaterial(const MaterialData *mat) {
-  char bolt[128], screw[128], buf[512];
+  char bolt[128], screw[128];
   Material_FormName(bolt, sizeof(bolt), "bolt", mat->name);
   Material_FormName(screw, sizeof(screw), "screw", mat->name);
-  snprintf(buf, sizeof(buf), "2 %s -> 1 %s", bolt, screw);
-  int tier = Material_VoltageTierIndex(mat);
-  if (tier < 0) {
-    const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
-    tier = td != NULL ? (int)td->tier : 0;
-  }
-  recipe_tier_scoped((VoltageTier)tier, (VoltageTier)tier, buf);
+  Recipe_AddTieredAt(Recipe_MaterialTier(mat), "2 %s -> 1 %s", bolt, screw);
 }
 
 static void WasherLatheMaterial(const MaterialData *mat) {
-  char plate[128], washer[128], buf[512];
+  char plate[128], washer[128];
   Material_FormName(plate, sizeof(plate), "plate", mat->name);
   Material_FormName(washer, sizeof(washer), "washer", mat->name);
-  snprintf(buf, sizeof(buf), "1 %s -> 2 %s", plate, washer);
-  int tier = Material_VoltageTierIndex(mat);
-  if (tier < 0) {
-    const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
-    tier = td != NULL ? (int)td->tier : 0;
-  }
-  recipe_tier_scoped((VoltageTier)tier, (VoltageTier)tier, buf);
+  Recipe_AddTieredAt(Recipe_MaterialTier(mat), "1 %s -> 2 %s", plate, washer);
 }
 
 RECIPE_MODULE(LatheRelationRecipes, "lathe", VOLT_LV) {
