@@ -461,6 +461,48 @@ static int RecipeView_PickInitialIndex(const int *indices, int count) {
   return 0;
 }
 
+static void RecipeView_HistoryPush(GameState *game) {
+  RecipeViewState *v = &game->recipeView;
+  if (v->historyCount == 0)
+    v->historyPos = -1;
+  RecipeViewEntry e;
+  e.item = v->item;
+  e.fluid = v->fluid;
+  e.mode = v->mode;
+  e.index = v->index;
+  snprintf(e.machine, sizeof(e.machine), "%s", v->machine);
+  if (v->historyPos >= 0 && v->historyPos < v->historyCount) {
+    RecipeViewEntry *cur = &v->history[v->historyPos];
+    if (cur->item == e.item && cur->fluid == e.fluid && cur->mode == e.mode &&
+        cur->index == e.index && strcmp(cur->machine, e.machine) == 0)
+      return;
+  }
+  v->historyCount = v->historyPos + 1;
+  if (v->historyCount >= RECIPE_VIEW_HISTORY_MAX) {
+    memmove(&v->history[0], &v->history[1],
+            sizeof(v->history[0]) * (RECIPE_VIEW_HISTORY_MAX - 1));
+    v->historyCount = RECIPE_VIEW_HISTORY_MAX - 1;
+  }
+  v->history[v->historyCount++] = e;
+  v->historyPos = v->historyCount - 1;
+}
+
+static bool RecipeView_HistoryGo(GameState *game, int delta) {
+  RecipeViewState *v = &game->recipeView;
+  int pos = v->historyPos + delta;
+  if (pos < 0 || pos >= v->historyCount)
+    return false;
+  v->historyPos = pos;
+  RecipeViewEntry *e = &v->history[pos];
+  v->item = e->item;
+  v->fluid = e->fluid;
+  v->mode = e->mode;
+  v->index = e->index;
+  snprintf(v->machine, sizeof(v->machine), "%s", e->machine);
+  v->open = true;
+  return true;
+}
+
 static bool RecipeView_Open(GameState *game, ItemId id, int mode) {
   RecipeViewState prev = game->recipeView;
   game->recipeView.machine[0] = '\0';
@@ -478,6 +520,7 @@ static bool RecipeView_Open(GameState *game, ItemId id, int mode) {
   }
   game->recipeView.open = true;
   game->recipeView.index = pick;
+  RecipeView_HistoryPush(game);
   return true;
 }
 
@@ -498,6 +541,7 @@ static bool RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
   }
   game->recipeView.open = true;
   game->recipeView.index = pick;
+  RecipeView_HistoryPush(game);
   return true;
 }
 
@@ -522,6 +566,7 @@ static bool RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   }
   game->recipeView.open = true;
   game->recipeView.index = 0;
+  RecipeView_HistoryPush(game);
   return true;
 }
 
@@ -1546,7 +1591,16 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   int hoverRecipeMode = 0;
   bool hoverRecipeAction = false;
   bool hoverRecipeBookmark = false;
-  if (!game->guiSearchActive) {
+  bool historyNav = false;
+  if (!game->guiSearchActive && game->recipeView.open &&
+      (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) {
+    if (IsKeyPressed(KEY_R)) {
+      historyNav = RecipeView_HistoryGo(game, 1);
+    } else if (IsKeyPressed(KEY_U)) {
+      historyNav = RecipeView_HistoryGo(game, -1);
+    }
+  }
+  if (!game->guiSearchActive && !historyNav) {
     if (IsKeyPressed(KEY_R) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       hoverRecipeAction = true;
       hoverRecipeMode = 0;

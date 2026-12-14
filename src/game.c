@@ -198,7 +198,7 @@ void Game_Init(GameState *game) {
   g_deferTextureUploads = true;
   PlatformThread dataThread;
   bool threaded = PlatformThreadCreate(&dataThread, GameInitDataThread, NULL);
-  InitWindow(WIDTH, HEIGHT, "VoxelGame");
+  InitWindow(WIDTH, HEIGHT, "Providence");
   SetExitKey(KEY_NULL);
   if (threaded)
     PlatformThreadJoin(dataThread);

@@ -19,6 +19,16 @@ typedef struct {
   bool active;
 } DroppedItem;
 
+#define RECIPE_VIEW_HISTORY_MAX 64
+
+typedef struct RecipeViewEntry {
+  ItemId item;
+  FluidId fluid;
+  int mode;
+  int index;
+  char machine[64];
+} RecipeViewEntry;
+
 typedef struct RecipeViewState {
   bool open;
   ItemId item;
@@ -26,6 +36,9 @@ typedef struct RecipeViewState {
   int index;
   int mode;
   char machine[64];
+  RecipeViewEntry history[RECIPE_VIEW_HISTORY_MAX];
+  int historyCount;
+  int historyPos;
 } RecipeViewState;
 
 typedef struct GameState {
