@@ -1052,10 +1052,10 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawFluidTexture(fl, (Rectangle){(float)x + 4, (float)y + 4,
                                          (float)(w - 8), (float)(h - 8)});
       } else {
-        DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8),
-                      (s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
-                          (s->worldBound ||
-                           (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
+        DrawStackIcon(
+            draw, (float)x + 4, (float)y + 4, (float)(w - 8),
+            (s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
+                (s->worldBound || (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
         if (ghostDraw)
           DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
         if (draw->count > 1)

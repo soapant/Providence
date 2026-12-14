@@ -693,8 +693,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     return false;
   bool isCrafting = strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
   if (!isCrafting) {
-    const char *rid = m->recipeId != NULL && m->recipeId[0] != '\0' ? m->recipeId
-                                                                    : m->id;
+    const char *rid =
+        m->recipeId != NULL && m->recipeId[0] != '\0' ? m->recipeId : m->id;
     if (strcmp(rid, r->machine) != 0)
       return false;
   }
@@ -764,17 +764,17 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       if (want > 0) {
         uint64_t remaining = want;
         for (int k = 0; k < 46 && remaining > 0; k++) {
-          ItemStack *src = k < 36 ? &game->mainInv[k]
-                                  : (k < 45 ? &game->craftInv[k - 36]
-                                            : &game->cursorStack);
+          ItemStack *src =
+              k < 36 ? &game->mainInv[k]
+                     : (k < 45 ? &game->craftInv[k - 36] : &game->cursorStack);
           if (src->count == 0 || src->fluid.id != ing->fluid ||
               src->fluid.amount == 0)
             continue;
           Item *srcItem = Item_Get(src->id);
           if (srcItem == NULL || srcItem->fluidCapacity == 0)
             continue;
-          uint64_t take = src->fluid.amount < remaining ? src->fluid.amount
-                                                       : remaining;
+          uint64_t take =
+              src->fluid.amount < remaining ? src->fluid.amount : remaining;
           src->fluid.amount -= (uint32_t)take;
           if (src->fluid.amount == 0) {
             src->fluid.id = FLUID_NONE;
@@ -787,9 +787,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       tankCursor++;
       if (added < need) {
         anyMissing = true;
-        const char *fname = Fluid_Get(ing->fluid) != NULL
-                                ? Fluid_Get(ing->fluid)->name
-                                : "?";
+        const char *fname =
+            Fluid_Get(ing->fluid) != NULL ? Fluid_Get(ing->fluid)->name : "?";
         int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
                          "%s%s %llumB", missLen ? "\n" : "", fname,
                          (unsigned long long)(need - added));
@@ -842,7 +841,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
           src = &game->cursorStack;
         if (src->id != want.id || src->count == 0)
           continue;
-        uint64_t take = src->count < (move - moved) ? src->count : (move - moved);
+        uint64_t take =
+            src->count < (move - moved) ? src->count : (move - moved);
         src->count -= take;
         ItemStack ns = dst;
         if (ns.count == 0) {
@@ -881,9 +881,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     }
     if (moved < need) {
       anyMissing = true;
-      const char *iname = Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?";
-      int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen, "%s%s x%llu",
-                       missLen ? ", " : "", iname,
+      const char *iname =
+          Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?";
+      int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
+                       "%s%s x%llu", missLen ? ", " : "", iname,
                        (unsigned long long)(need - moved));
       if (n > 0 && missLen + (size_t)n < sizeof(missBuf))
         missLen += (size_t)n;
@@ -911,8 +912,8 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
     return false;
   bool isCrafting = strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
   if (!isCrafting) {
-    const char *rid = m->recipeId != NULL && m->recipeId[0] != '\0' ? m->recipeId
-                                                                    : m->id;
+    const char *rid =
+        m->recipeId != NULL && m->recipeId[0] != '\0' ? m->recipeId : m->id;
     if (strcmp(rid, r->machine) != 0)
       return false;
   }
@@ -928,9 +929,9 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
     if (ing->kind == INGREDIENT_FLUID) {
       uint64_t have = 0;
       for (int k = 0; k < 46; k++) {
-        ItemStack *src = k < 36 ? &game->mainInv[k]
-                                : (k < 45 ? &game->craftInv[k - 36]
-                                          : &game->cursorStack);
+        ItemStack *src =
+            k < 36 ? &game->mainInv[k]
+                   : (k < 45 ? &game->craftInv[k - 36] : &game->cursorStack);
         if (src->count == 0 || src->fluid.id != ing->fluid ||
             src->fluid.amount == 0)
           continue;
@@ -942,9 +943,8 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
       uint64_t need = ing->amount * (all ? 1 : 1);
       if (have < need) {
         anyMissing = true;
-        const char *fname = Fluid_Get(ing->fluid) != NULL
-                                ? Fluid_Get(ing->fluid)->name
-                                : "?";
+        const char *fname =
+            Fluid_Get(ing->fluid) != NULL ? Fluid_Get(ing->fluid)->name : "?";
         int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
                          "%s%s %llumB", missLen ? "\n" : "", fname,
                          (unsigned long long)(need - have));
@@ -961,7 +961,8 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
     Bingo_InvCountItem(game, want.id, &have);
     if (have < want.count * (all ? 1 : 1)) {
       anyMissing = true;
-      const char *iname = Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?";
+      const char *iname =
+          Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?";
       int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
                        "%s%s x%llu", missLen ? "\n" : "", iname,
                        (unsigned long long)(want.count - have));
@@ -1440,96 +1441,100 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         const char *rid = bm->recipeId != NULL && bm->recipeId[0] != '\0'
                               ? bm->recipeId
                               : bm->id;
-        fillMatches = strcmp(rid, r->machine) == 0 ||
-                      strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
+        fillMatches =
+            strcmp(rid, r->machine) == 0 ||
+            strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
       }
     }
     if (fillMatches) {
-    Texture2D slotTex = Ui_TexSlot();
-    if (slotTex.id != 0)
-      Ui_DrawPanelTex(slotTex, fillBtn, Ui_Tint(hot));
-    else {
-      DrawRectangleRec(fillBtn, hot ? YELLOW : LIGHTGRAY);
-      DrawRectangleLinesEx(fillBtn, 2, hot ? YELLOW : LIGHTGRAY);
-    }
-    DrawTextEx(Ui_Font(), "+",
-               (Vector2){fillBtn.x + 6, fillBtn.y - 6}, Ui_Scale(36), 0,
-               hot ? YELLOW : WHITE);
-    if (hot) {
-      bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
-      char missing[512];
-      bool canFill = RecipeView_CanFill(game, r, shift, missing, sizeof(missing));
-      if (missing[0] != '\0') {
-        float fontSize = Ui_Scale(20);
-        float lineH = fontSize * 1.35f;
-        int lineCount = 1;
-        for (const char *p = missing; *p; p++)
-          if (*p == '\n')
-            lineCount++;
-        float maxW = 0.0f;
-        {
-          const char *lineStart = missing;
-          for (const char *p = missing;; p++) {
-            if (*p == '\n' || *p == '\0') {
-              char tmp[256];
-              size_t len = (size_t)(p - lineStart);
-              if (len >= sizeof(tmp))
-                len = sizeof(tmp) - 1;
-              memcpy(tmp, lineStart, len);
-              tmp[len] = '\0';
-              Vector2 ts = MeasureTextEx(Ui_Font(), tmp, fontSize, 0);
-              if (ts.x > maxW)
-                maxW = ts.x;
-              if (*p == '\0')
-                break;
-              lineStart = p + 1;
+      Texture2D slotTex = Ui_TexSlot();
+      if (slotTex.id != 0)
+        Ui_DrawPanelTex(slotTex, fillBtn, Ui_Tint(hot));
+      else {
+        DrawRectangleRec(fillBtn, hot ? YELLOW : LIGHTGRAY);
+        DrawRectangleLinesEx(fillBtn, 2, hot ? YELLOW : LIGHTGRAY);
+      }
+      DrawTextEx(Ui_Font(), "+", (Vector2){fillBtn.x + 6, fillBtn.y - 6},
+                 Ui_Scale(36), 0, hot ? YELLOW : WHITE);
+      if (hot) {
+        bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+        char missing[512];
+        bool canFill =
+            RecipeView_CanFill(game, r, shift, missing, sizeof(missing));
+        if (missing[0] != '\0') {
+          float fontSize = Ui_Scale(20);
+          float lineH = fontSize * 1.35f;
+          int lineCount = 1;
+          for (const char *p = missing; *p; p++)
+            if (*p == '\n')
+              lineCount++;
+          float maxW = 0.0f;
+          {
+            const char *lineStart = missing;
+            for (const char *p = missing;; p++) {
+              if (*p == '\n' || *p == '\0') {
+                char tmp[256];
+                size_t len = (size_t)(p - lineStart);
+                if (len >= sizeof(tmp))
+                  len = sizeof(tmp) - 1;
+                memcpy(tmp, lineStart, len);
+                tmp[len] = '\0';
+                Vector2 ts = MeasureTextEx(Ui_Font(), tmp, fontSize, 0);
+                if (ts.x > maxW)
+                  maxW = ts.x;
+                if (*p == '\0')
+                  break;
+                lineStart = p + 1;
+              }
+            }
+          }
+          float padX = 8.0f, padY = 6.0f;
+          float boxW = maxW + padX * 2.0f;
+          float boxH =
+              (float)lineCount * lineH + padY * 2.0f - (lineH - fontSize);
+          float tx = mouse.x + 14.0f;
+          float ty = mouse.y + 18.0f;
+          if (tx + boxW > (float)w - 4.0f)
+            tx = (float)w - 4.0f - boxW;
+          if (ty + boxH > (float)h - 4.0f)
+            ty = (float)h - 4.0f - boxH;
+          if (tx < 4.0f)
+            tx = 4.0f;
+          if (ty < 4.0f)
+            ty = 4.0f;
+          DrawRectangleRec((Rectangle){tx, ty, boxW, boxH},
+                           (Color){20, 20, 28, 235});
+          DrawRectangleLinesEx((Rectangle){tx, ty, boxW, boxH}, 1,
+                               (Color){120, 40, 40, 255});
+          for (int pass = 0; pass < 2; pass++) {
+            const char *lineStart = missing;
+            float ly = ty + padY + (float)pass;
+            for (const char *p = missing;; p++) {
+              if (*p == '\n' || *p == '\0') {
+                char tmp[256];
+                size_t len = (size_t)(p - lineStart);
+                if (len >= sizeof(tmp))
+                  len = sizeof(tmp) - 1;
+                memcpy(tmp, lineStart, len);
+                tmp[len] = '\0';
+                float lx = tx + padX + (float)pass;
+                DrawTextEx(Ui_Font(), tmp, (Vector2){lx, ly}, fontSize, 0,
+                           pass == 0 ? BLACK : RED);
+                ly += lineH;
+                if (*p == '\0')
+                  break;
+                lineStart = p + 1;
+              }
             }
           }
         }
-        float padX = 8.0f, padY = 6.0f;
-        float boxW = maxW + padX * 2.0f;
-        float boxH = (float)lineCount * lineH + padY * 2.0f - (lineH - fontSize);
-        float tx = mouse.x + 14.0f;
-        float ty = mouse.y + 18.0f;
-        if (tx + boxW > (float)w - 4.0f)
-          tx = (float)w - 4.0f - boxW;
-        if (ty + boxH > (float)h - 4.0f)
-          ty = (float)h - 4.0f - boxH;
-        if (tx < 4.0f)
-          tx = 4.0f;
-        if (ty < 4.0f)
-          ty = 4.0f;
-        DrawRectangleRec((Rectangle){tx, ty, boxW, boxH}, (Color){20, 20, 28, 235});
-        DrawRectangleLinesEx((Rectangle){tx, ty, boxW, boxH}, 1, (Color){120, 40, 40, 255});
-        for (int pass = 0; pass < 2; pass++) {
-          const char *lineStart = missing;
-          float ly = ty + padY + (float)pass;
-          for (const char *p = missing;; p++) {
-            if (*p == '\n' || *p == '\0') {
-              char tmp[256];
-              size_t len = (size_t)(p - lineStart);
-              if (len >= sizeof(tmp))
-                len = sizeof(tmp) - 1;
-              memcpy(tmp, lineStart, len);
-              tmp[len] = '\0';
-              float lx = tx + padX + (float)pass;
-              DrawTextEx(Ui_Font(), tmp, (Vector2){lx, ly}, fontSize, 0,
-                         pass == 0 ? BLACK : RED);
-              ly += lineH;
-              if (*p == '\0')
-                break;
-              lineStart = p + 1;
-            }
-          }
+        (void)canFill;
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+          char miss2[512];
+          if (RecipeView_FillBack(game, r, shift, miss2, sizeof(miss2)))
+            return;
         }
       }
-      (void)canFill;
-      if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-        char miss2[512];
-        if (RecipeView_FillBack(game, r, shift, miss2, sizeof(miss2)))
-          return;
-      }
-    }
     }
   }
   free(indices);

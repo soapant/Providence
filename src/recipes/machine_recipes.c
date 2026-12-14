@@ -61,10 +61,12 @@ static void BuildMachineRecipes(bool assembler) {
                      "voltage_pump + 1 voltage_motor + 1 material_sheath",
                      assembler);
 
-  MachineRecipeRange(VOLT_ULV, "Extractor",
-                     "1 material_frame + 1 voltage_piston + 1 voltage_motor + 1 "
-                     "Screens + 1 voltage_pump + 1 material_pipe + 1 Steel Gas Tank + 1 Gasket",
-                     assembler);
+  MachineRecipeRange(
+      VOLT_ULV, "Extractor",
+      "1 material_frame + 1 voltage_piston + 1 voltage_motor + 1 "
+      "Screens + 1 voltage_pump + 1 material_pipe + 1 Steel Gas Tank + 1 "
+      "Gasket",
+      assembler);
   MachineRecipeRange(
       VOLT_LV, "Chemical Reactor",
       "1 Steel Gas Tank + 1 Steel Baffles + 1 Agitator + 1 material_coil + 1 "

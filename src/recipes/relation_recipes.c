@@ -196,9 +196,8 @@ static void RelationBenderMaterial(const MaterialData *mat) {
     Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
     StrBuf buf;
     SB_Init(&buf);
-    SB_Printf(&buf, "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
-              rel->outCount, outName, RelationTicks(rel->timeMult, mat),
-              rel->mode);
+    SB_Printf(&buf, "%d %s -> %d %s | %ldt | mode:%d", 1, inName, rel->outCount,
+              outName, RelationTicks(rel->timeMult, mat), rel->mode);
     recipe(buf.data);
     SB_Free(&buf);
   }
@@ -212,15 +211,14 @@ static void RelationExtruderMaterial(const MaterialData *mat) {
     const ExtruderRelation *rel = &extruderRelations[r];
     char outName[192];
     if (rel->outForm != NULL)
-      Material_FormName(outName, sizeof(outName), rel->outForm,
-                        mat->name);
+      Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
     else
       snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
                rel->outWire);
     StrBuf buf;
     SB_Init(&buf);
-    SB_Printf(&buf, "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount,
-              inName, rel->mold, rel->outCount, outName,
+    SB_Printf(&buf, "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount, inName,
+              rel->mold, rel->outCount, outName,
               RelationTicks(rel->timeMult, mat));
     recipe(buf.data);
     SB_Free(&buf);
@@ -230,12 +228,12 @@ static void RelationExtruderMaterial(const MaterialData *mat) {
   Material_FormName(pipeName, sizeof(pipeName), "pipe", mat->name);
   StrBuf pipeBuf;
   SB_Init(&pipeBuf);
-  SB_Printf(&pipeBuf, "1 %s + ~1 Extruder Mold Normal Pipe -> "
-                      "1 %s",
+  SB_Printf(&pipeBuf,
+            "1 %s + ~1 Extruder Mold Normal Pipe -> "
+            "1 %s",
             plateName, pipeName);
   recipe(pipeBuf.data);
   SB_Free(&pipeBuf);
-
 }
 
 static void RelationShapedMaterial(const MaterialData *mat) {
@@ -339,7 +337,8 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
   recipe_tier(VOLT_ULV, "1 Resin + 1 Quartz Dust -> 2 Molding Compound");
   recipe_tier(VOLT_ULV, "1 Copper Plate + 1 Resin -> 1 Copper Clad Laminate");
   recipe_tier(VOLT_ULV, "2 Steel Rod + 1 Glass -> 1 Pressure Sensor");
-  recipe_tier(VOLT_ULV, "1 Circuit Board + 1 Tin Case + 1 Steel Plate -> 1 Plc");
+  recipe_tier(VOLT_ULV,
+              "1 Circuit Board + 1 Tin Case + 1 Steel Plate -> 1 Plc");
   recipe_tier(VOLT_ULV, "1 Silicon Die + 1 Resin -> 1 LED Die");
   recipe_tier(VOLT_ULV, "1 Steel Rod + 1 voltage_motor + 1 material_impeller "
                         "-> 1 Agitator");
@@ -419,9 +418,12 @@ RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationWiremillMaterial);
 }
 
-RECIPE_MODULE(FluidExtractorRelationRecipes, "extractor", VOLT_ULV) {
+RECIPE_MODULE(FluidExtractorRelationRecipes, "fluid_extractor", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationFluidExtractorMaterial);
-  recipe("1 Oak Log -> 2 Resin");
+}
+
+RECIPE_MODULE(ExtractorRelationRecipes, "extractor", VOLT_ULV) {
+  recipe("8 Oak Log -> 1 Resin");
 }
 
 RECIPE_MODULE(BenderRelationRecipes, "bender", VOLT_ULV) {

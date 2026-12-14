@@ -681,7 +681,7 @@ static ItemId RecipeDef_FindByTagAndContains(const char *tag,
 }
 
 static ItemId RecipeDef_FindVoltageFormScan(VoltageTier tier,
-                                             const char *form) {
+                                            const char *form) {
   const VoltageTierDef *td = VoltageTier_Get(tier);
   if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
     return ITEM_NONE;
@@ -710,7 +710,7 @@ static ItemId RecipeDef_FindVoltageFormScan(VoltageTier tier,
 }
 
 static ItemId RecipeDef_FindVoltagePartScan(VoltageTier tier,
-                                             const char *part) {
+                                            const char *part) {
   char prefix[96];
   char tag[96];
   snprintf(prefix, sizeof(prefix), "%s ", VoltageTier_Name(tier));
@@ -936,8 +936,7 @@ static void Recipes_FlushQueuedDefs(void) {
     r.shaped = def->shaped;
     r.time = def->time;
     r.mode = def->mode;
-    r.scienceTier =
-        def->hasScienceTier ? def->scienceTier : (uint8_t)def->tier;
+    r.scienceTier = def->hasScienceTier ? def->scienceTier : (uint8_t)def->tier;
     if (def->euPerTick > 0) {
       r.energyType = RECIPE_ENERGY_EU;
       r.euPerTick = def->euPerTick;
@@ -1438,8 +1437,9 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
     }
     RecipeStringParser_SkipWs(&KP);
     if (*KP.p != '\0') {
-      TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped key '%s' has trailing text",
-               file, line, kv);
+      TraceLog(LOG_WARNING,
+               "[recipes] %s:%d: shaped key '%s' has trailing text", file, line,
+               kv);
       recipeDefErrorCount++;
       return false;
     }
@@ -1880,13 +1880,11 @@ const Recipe *Recipes_MatchExtendedMode(const char *machine,
                                   mode, -1, -1);
 }
 
-const Recipe *Recipes_MatchExtendedModeGated(const char *machine,
-                                             const ItemStack *items,
-                                             int itemCount,
-                                             const FluidStack *fluids,
-                                             int fluidCount, uint8_t mode,
-                                             uint8_t techTier,
-                                             uint8_t hardwareTier) {
+const Recipe *
+Recipes_MatchExtendedModeGated(const char *machine, const ItemStack *items,
+                               int itemCount, const FluidStack *fluids,
+                               int fluidCount, uint8_t mode, uint8_t techTier,
+                               uint8_t hardwareTier) {
   return RecipesMatchExtendedMode(machine, items, itemCount, fluids, fluidCount,
                                   mode, (int)techTier, (int)hardwareTier);
 }
@@ -1977,11 +1975,9 @@ static void RecipesConsumeScaled(const Recipe *recipe, ItemStack *inputs,
     const Ingredient *ing = &recipe->inputs[j];
     if (ing->amount == 0 || ing->kind == INGREDIENT_FLUID)
       continue;
-    if (recipe->inputNonconsumable != NULL &&
-        recipe->inputNonconsumable[j]) {
+    if (recipe->inputNonconsumable != NULL && recipe->inputNonconsumable[j]) {
       for (int g = 0; g < inputCount; g++) {
-        if (inputs[g].count == 0 ||
-            !Ingredient_MatchesItem(ing, inputs[g].id))
+        if (inputs[g].count == 0 || !Ingredient_MatchesItem(ing, inputs[g].id))
           continue;
         ItemStack_Wear(&inputs[g]);
         break;

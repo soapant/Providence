@@ -153,16 +153,14 @@ const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
                                     int itemCount, const FluidStack *fluids,
                                     int fluidCount);
 const Recipe *Recipes_MatchExtendedMode(const char *machine,
-                                         const ItemStack *items, int itemCount,
-                                         const FluidStack *fluids,
-                                         int fluidCount, uint8_t mode);
-const Recipe *Recipes_MatchExtendedModeGated(const char *machine,
-                                              const ItemStack *items,
-                                              int itemCount,
-                                              const FluidStack *fluids,
-                                              int fluidCount, uint8_t mode,
-                                              uint8_t techTier,
-                                              uint8_t hardwareTier);
+                                        const ItemStack *items, int itemCount,
+                                        const FluidStack *fluids,
+                                        int fluidCount, uint8_t mode);
+const Recipe *
+Recipes_MatchExtendedModeGated(const char *machine, const ItemStack *items,
+                               int itemCount, const FluidStack *fluids,
+                               int fluidCount, uint8_t mode, uint8_t techTier,
+                               uint8_t hardwareTier);
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots,
                           int slotCount);
 const Ingredient *Recipe_Output(const Recipe *recipe);

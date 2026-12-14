@@ -185,9 +185,7 @@ void Game_InitData(void) {
   };
 }
 
-const GameInitDataStats *Game_GetInitDataStats(void) {
-  return &initDataStats;
-}
+const GameInitDataStats *Game_GetInitDataStats(void) { return &initDataStats; }
 
 static void GameInitDataThread(void *arg) {
   (void)arg;

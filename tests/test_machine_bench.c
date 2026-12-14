@@ -125,16 +125,15 @@ static void BenchVariant(const char *label, const char *blockName,
 }
 
 static MultiblockCell dummySmallCells[] = {
-    MB_CELL(0, 0, 0, 0), MB_CELL(1, 0, 0, 0), MB_CELL(-1, 0, 0, 0),
+    MB_CELL(0, 0, 0, 0), MB_CELL(1, 0, 0, 0),  MB_CELL(-1, 0, 0, 0),
     MB_CELL(0, 0, 1, 0), MB_CELL(0, 0, -1, 0),
 };
 static MultiblockCell dummyLargeCells[] = {
-    MB_CELL(0, 0, 0, 0),
-    MB_CELL(1, 0, 0, 0), MB_CELL(-1, 0, 0, 0), MB_CELL(0, 0, 1, 0),
-    MB_CELL(0, 0, -1, 0), MB_CELL(1, 0, 1, 0), MB_CELL(1, 0, -1, 0),
-    MB_CELL(-1, 0, 1, 0), MB_CELL(-1, 0, -1, 0), MB_CELL(1, 1, 1, 0),
-    MB_CELL(1, 1, -1, 0), MB_CELL(-1, 1, 1, 0), MB_CELL(-1, 1, -1, 0),
-    MB_CELL(0, 1, 0, 0),
+    MB_CELL(0, 0, 0, 0),   MB_CELL(1, 0, 0, 0),  MB_CELL(-1, 0, 0, 0),
+    MB_CELL(0, 0, 1, 0),   MB_CELL(0, 0, -1, 0), MB_CELL(1, 0, 1, 0),
+    MB_CELL(1, 0, -1, 0),  MB_CELL(-1, 0, 1, 0), MB_CELL(-1, 0, -1, 0),
+    MB_CELL(1, 1, 1, 0),   MB_CELL(1, 1, -1, 0), MB_CELL(-1, 1, 1, 0),
+    MB_CELL(-1, 1, -1, 0), MB_CELL(0, 1, 0, 0),
 };
 
 static void BenchMultiblock(const char *label, MultiblockCell *cells,
@@ -152,8 +151,7 @@ static void BenchMultiblock(const char *label, MultiblockCell *cells,
 
   World w;
   InitBenchWorld(&w);
-  int xs[MB_BENCH_STRUCTURES], ys[MB_BENCH_STRUCTURES],
-      zs[MB_BENCH_STRUCTURES];
+  int xs[MB_BENCH_STRUCTURES], ys[MB_BENCH_STRUCTURES], zs[MB_BENCH_STRUCTURES];
   int placed = 0;
   for (int gx = 0; gx < 10 && placed < MB_BENCH_STRUCTURES; gx++) {
     for (int gz = 0; gz < 10 && placed < MB_BENCH_STRUCTURES; gz++) {

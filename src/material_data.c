@@ -184,8 +184,7 @@ bool MaterialData_Load(const char *jsonPath) {
     m->veinWeight = (int)MaterialNum(Json_Get(el, "veinWeight"), 0);
     MaterialCopyField(m->companions, sizeof(m->companions),
                       Json_Str(Json_Get(el, "companions")));
-    MaterialCopyField(m->crushChancedOutputs,
-                      sizeof(m->crushChancedOutputs),
+    MaterialCopyField(m->crushChancedOutputs, sizeof(m->crushChancedOutputs),
                       Json_Str(Json_Get(el, "crush_chanced_outputs")));
     MaterialCopyField(m->crushFluid, sizeof(m->crushFluid),
                       Json_Str(Json_Get(el, "crush_fluid")));

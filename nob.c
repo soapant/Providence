@@ -529,8 +529,7 @@ int main(int argc, char **argv) {
     else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0) {
       do_test = true;
       test_names_open = true;
-    }
-    else if (strcmp("-g", arg) == 0 || strcmp("--gen-textures", arg) == 0)
+    } else if (strcmp("-g", arg) == 0 || strcmp("--gen-textures", arg) == 0)
       do_gen_textures = true;
     else if (strcmp("-f", arg) == 0 || strcmp("--force", arg) == 0)
       do_force = true;
@@ -725,7 +724,8 @@ int main(int argc, char **argv) {
       for (size_t f = 0; f < test_filters.count; f++) {
         bool matched = false;
         for (size_t i = 0; i < test_srcs.count && !matched; i++)
-          matched = TestFilterMatches(test_srcs.items[i], test_filters.items[f]);
+          matched =
+              TestFilterMatches(test_srcs.items[i], test_filters.items[f]);
         if (!matched) {
           nob_log(NOB_ERROR, "Unknown test: %s", test_filters.items[f]);
           return 1;
@@ -747,8 +747,11 @@ int main(int argc, char **argv) {
       nob_da_append(&test_deps, headers.items[h]);
     for (size_t j = 0; j < objs.count; j++)
       nob_da_append(&test_deps, objs.items[j]);
-    const char *subset_deps[] = {"src/recipes.c", "src/items.c", "src/json.c",
-                                 "src/energy_tier.c", "src/stb_ds_impl.c",
+    const char *subset_deps[] = {"src/recipes.c",
+                                 "src/items.c",
+                                 "src/json.c",
+                                 "src/energy_tier.c",
+                                 "src/stb_ds_impl.c",
                                  "src/strbuf.c",
                                  "tests/stubs/world_blockstate_edit_stub.c"};
     for (size_t s = 0; s < sizeof(subset_deps) / sizeof(subset_deps[0]); s++) {
