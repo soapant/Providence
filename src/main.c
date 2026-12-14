@@ -103,7 +103,7 @@ int main(int argc, char **argv) {
   const char *dumpPath = NULL;
   const char *chainName = NULL;
   const char *chainOut = NULL;
-  int chainDir = CHAIN_UPSTREAM | CHAIN_DOWNSTREAM;
+  int chainDir = CHAIN_UPSTREAM;
   int chainDepth = CHAIN_DEFAULT_DEPTH;
   bool doCheck = false;
   bool doCheckRecipes = false;

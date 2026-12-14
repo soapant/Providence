@@ -824,6 +824,9 @@ static void print_usage(const char *prog) {
          "hide them \n");
   printf("  -error, --errors-only  Only show check errors (hide warnings); "
          "-warnings/--warnings-only does the reverse \n");
+  printf("  --item-chain <name>  Build and write the production chain "
+         "JSON for an item/fluid (--chain-direction, --chain-depth, "
+         "--chain-out) \n");
   printf("  -t, --test [names]  Build and run tests (only the named "
          "ones, e.g. machine_bench) \n");
   printf("  -g, --gen-textures  Generate textures \n");
@@ -862,6 +865,11 @@ int main(int argc, char **argv) {
   Nob_File_Paths test_filters = {0};
   bool do_gen_textures = false;
   bool do_force = false;
+  bool do_chain = false;
+  const char *chain_name = NULL;
+  const char *chain_direction = NULL;
+  const char *chain_depth = NULL;
+  const char *chain_out = NULL;
   for (int i = 1; i < argc; i++) {
     const char *arg = argv[i];
     if (strcmp("-r", arg) == 0 || strcmp("--run", arg) == 0)
@@ -870,6 +878,31 @@ int main(int argc, char **argv) {
       do_dump = true;
       if (i + 1 < argc && argv[i + 1][0] != '-')
         dump_path = argv[++i];
+    } else if (strcmp("--item-chain", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "--item-chain requires an item or fluid name");
+        return 1;
+      }
+      do_chain = true;
+      chain_name = argv[++i];
+    } else if (strcmp("--chain-direction", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "--chain-direction requires a value");
+        return 1;
+      }
+      chain_direction = argv[++i];
+    } else if (strcmp("--chain-depth", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "--chain-depth requires a value");
+        return 1;
+      }
+      chain_depth = argv[++i];
+    } else if (strcmp("--chain-out", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "--chain-out requires a path");
+        return 1;
+      }
+      chain_out = argv[++i];
     } else if (strcmp("-c", arg) == 0 || strcmp("--check", arg) == 0)
       do_check = true;
     else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0) {
@@ -1214,6 +1247,21 @@ int main(int argc, char **argv) {
       return 1;
     }
     nob_log(NOB_INFO, "Dumped game data to %s", dump_path);
+  }
+
+  if (do_chain) {
+    Nob_Cmd chain_cmd = {0};
+    nob_cmd_append(&chain_cmd, BIN_OUTPUT, "--item-chain", chain_name);
+    if (chain_direction != NULL)
+      nob_cmd_append(&chain_cmd, "--chain-direction", chain_direction);
+    if (chain_depth != NULL)
+      nob_cmd_append(&chain_cmd, "--chain-depth", chain_depth);
+    if (chain_out != NULL)
+      nob_cmd_append(&chain_cmd, "--chain-out", chain_out);
+    if (!nob_cmd_run(&chain_cmd)) {
+      return 1;
+    }
+    nob_log(NOB_INFO, "Wrote item chain for %s", chain_name);
   }
 
   if (do_check) {
