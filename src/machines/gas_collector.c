@@ -51,7 +51,7 @@ static void GasCollectorTick(MachineContext *ctx) {
   MachineCtx_SetProgress(ctx, 0);
 }
 
-static void GasCollectorDrawInfo(GuiScreen *screen, const MachineDef *m) {
+static void GasCollectorDraw(GuiScreen *screen, const MachineDef *m) {
   (void)m;
   if (screen == NULL || screen->boundWorld == NULL)
     return;
@@ -100,7 +100,7 @@ static void GasCollectorInit(void) {
               [0] = {.output = true},
           },
       .tickFn = GasCollectorTick,
-      .drawInfo = GasCollectorDrawInfo,
+      .onDraw = GasCollectorDraw,
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);

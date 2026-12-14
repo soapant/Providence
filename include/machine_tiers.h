@@ -29,7 +29,7 @@ typedef struct SimpleMachineDef {
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
   int fluidTankCount;
   MachineTickFn tickFn;
-  MachineDrawInfoFn drawInfo;
+  MachineDrawFn onDraw;
   uint32_t defaultTime;
 } SimpleMachineDef;
 

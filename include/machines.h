@@ -67,7 +67,7 @@ typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr,
 
 typedef void (*MachineTickFn)(MachineContext *ctx);
 
-typedef void (*MachineDrawInfoFn)(struct GuiScreen *screen,
+typedef void (*MachineDrawFn)(struct GuiScreen *screen,
                                   const MachineDef *m);
 
 typedef enum MachineProvidenceSlot {
@@ -99,7 +99,7 @@ typedef struct MachineDef {
   MachineBuildGuiSlotsFn buildGuiSlots;
   MachineBuildGuiSlotsFn buildGuiExtras;
   MachineTickFn tickFn;
-  MachineDrawInfoFn drawInfo;
+  MachineDrawFn onDraw;
   const MultiblockSet *multiblock;
   const char *recipeId;
   uint32_t defaultTime;
