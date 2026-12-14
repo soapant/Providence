@@ -9,7 +9,8 @@
 
 static MachineSlot stampingPressSlots[] = {
     [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void StampingPressInit(void) {
@@ -19,8 +20,8 @@ static void StampingPressInit(void) {
       .recipeId = STAMPING_PRESS_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = stampingPressSlots,
-      .slotCount = 2,
-      .inputSlots = 1,
+      .slotCount = 3,
+      .inputSlots = 2,
       .outputSlots = 1,
       .fluidTankCount = 0,
       .defaultTime = 40,
