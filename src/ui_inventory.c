@@ -2,6 +2,7 @@
 #include "gui.h"
 #include "capability.h"
 #include "recipes.h"
+#include "recipe_info.h"
 #include "machines.h"
 #include "fluids.h"
 #include "game.h"
@@ -515,8 +516,11 @@ static bool RecipeView_Open(GameState *game, ItemId id, int mode) {
   int pick = count > 0 ? RecipeView_PickInitialIndex(indices, count) : 0;
   free(indices);
   if (count <= 0) {
-    game->recipeView = prev;
-    return false;
+    RecipeInfoPage info;
+    if (!RecipeInfo_Build(game, &info)) {
+      game->recipeView = prev;
+      return false;
+    }
   }
   game->recipeView.open = true;
   game->recipeView.index = pick;
@@ -536,8 +540,11 @@ static bool RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
   int pick = count > 0 ? RecipeView_PickInitialIndex(indices, count) : 0;
   free(indices);
   if (count <= 0) {
-    game->recipeView = prev;
-    return false;
+    RecipeInfoPage info;
+    if (!RecipeInfo_Build(game, &info)) {
+      game->recipeView = prev;
+      return false;
+    }
   }
   game->recipeView.open = true;
   game->recipeView.index = pick;
@@ -1238,6 +1245,63 @@ static bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
   return true;
 }
 
+static void RecipeView_DrawInfo(GameState *game, int w, int h,
+                                const RecipeInfoPage *info) {
+  GuiLayout l = Gui_MakeLayout(w, h);
+  int headerH = 130;
+  float cx = (float)l.panelX + (float)l.panelW * 0.5f;
+  float machineY = (float)l.panelY - 88.0f;
+  int drawPanelY = l.panelY - headerH;
+  int drawPanelH = l.panelH + headerH;
+  float stripSize = Gui_MachineStripBlockRect(&l, 0.0f, 0).height;
+  float stripY = (float)drawPanelY - 4.0f - stripSize;
+
+  DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
+  Ui_DrawPanelTex(Ui_TexMainPanel(),
+                  (Rectangle){(float)l.panelX, (float)drawPanelY,
+                              (float)l.panelW, (float)drawPanelH},
+                  WHITE);
+  GuiScreen preview = {0};
+  GuiScreen_Init(&preview, l.panelX, l.panelY, l.panelW, l.panelH, info->title);
+  preview.contentY = l.contentY;
+  preview.mainY = l.mainY;
+  Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize,
+                      l.pad);
+  GuiScreen_Draw(&preview, NULL);
+
+  Rectangle br = Gui_MachineStripBlockRect(&l, stripY, 0);
+  if (info->iconItem != ITEM_NONE) {
+    ItemStack st = {0};
+    st.id = info->iconItem;
+    st.count = 1;
+    DrawStackIcon(&st, br.x, br.y, br.width, false);
+  }
+  DrawRectangleLinesEx(br, 3, YELLOW);
+  Vector2 hts = MeasureTextEx(Ui_Font(), info->header, Ui_Scale(30), 0);
+  DrawRectangleRec(
+      (Rectangle){cx - hts.x * 0.5f - 8, machineY - 6, hts.x + 16, 30},
+      (Color){39, 40, 59, 255});
+  DrawTextEx(Ui_Font(), info->header,
+             (Vector2){cx - hts.x * 0.5f, machineY - 6.0f}, Ui_Scale(30), 0,
+             WHITE);
+
+  float y = (float)l.contentY + 8.0f;
+  for (int i = 0; i < info->lineCount; i++) {
+    Vector2 ts = MeasureTextEx(Ui_Font(), info->lines[i], Ui_Scale(22), 0);
+    DrawTextEx(Ui_Font(), info->lines[i],
+               (Vector2){cx - ts.x * 0.5f, y}, Ui_Scale(22), 0, WHITE);
+    y += Ui_Scale(30);
+  }
+
+  if (!game->guiSearchActive && game->recipeView.open &&
+      (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) {
+    if (IsKeyPressed(KEY_R))
+      RecipeView_HistoryGo(game, 1);
+    else if (IsKeyPressed(KEY_U))
+      RecipeView_HistoryGo(game, -1);
+  }
+}
+
 static void RecipeView_Draw(GameState *game, int w, int h) {
   if (!game->recipeView.open)
     return;
@@ -1249,6 +1313,12 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   if (count <= 0) {
+    RecipeInfoPage info;
+    if (RecipeInfo_Build(game, &info)) {
+      RecipeView_DrawInfo(game, w, h, &info);
+      free(indices);
+      return;
+    }
     free(indices);
     game->recipeView.open = false;
     return;

@@ -66,6 +66,17 @@ bool GasGen_IsCollectedFluid(FluidId id) {
   return id == Fluid_FromName("air");
 }
 
+int GasGen_ChancePercent(void) { return gasChancePercent; }
+
+int GasGen_TotalWeight(void) { return gasTotalWeight; }
+
+int GasGen_FluidWeight(FluidId id) {
+  for (int i = 0; i < gasNodeCount; i++)
+    if (gasNodes[i].fluid == id)
+      return gasNodes[i].weight;
+  return 0;
+}
+
 bool GasGen_NodeAt(uint64_t seed, int chunkX, int chunkZ, GasNodeInfo *out) {
   if (out == NULL || gasNodeCount <= 0 || gasTotalWeight <= 0)
     return false;
