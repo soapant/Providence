@@ -887,6 +887,8 @@ static void Recipes_FlushQueuedDefs(void) {
     r.shaped = def->shaped;
     r.time = def->time;
     r.mode = def->mode;
+    r.scienceTier =
+        def->hasScienceTier ? def->scienceTier : (uint8_t)def->tier;
     if (def->euPerTick > 0) {
       r.energyType = RECIPE_ENERGY_EU;
       r.euPerTick = def->euPerTick;
@@ -901,6 +903,7 @@ static void Recipes_FlushQueuedDefs(void) {
       r.euPerTick = 0;
     }
     bool shapedPattern = def->shapeRows[0] != NULL;
+    bool shapedNoncons[9] = {0};
     int shapeN = shapedPattern ? 9 : 0;
     int plainInN = shapedPattern || def->inputs == NULL ? 0 : def->inputCount;
     int inN = shapeN + plainInN +
@@ -921,6 +924,7 @@ static void Recipes_FlushQueuedDefs(void) {
           if (def->shapeKeys[k].keyChar == ch) {
             ok = RecipeDef_ResolveIO(def, &def->shapeKeys[k], &r.inputs[cell],
                                      "inputs");
+            shapedNoncons[cell] = def->shapeKeys[k].nonconsumable != 0;
             found = true;
             break;
           }
@@ -992,10 +996,21 @@ static void Recipes_FlushQueuedDefs(void) {
                file, def->line);
       ok = false;
     }
-    if (ok && def->nonconsumableCount > 0 && r.inputCount > 0) {
+    bool anyNoncons = def->nonconsumableCount > 0;
+    for (int c = 0; c < shapeN; c++)
+      if (shapedNoncons[c])
+        anyNoncons = true;
+    if (ok && anyNoncons && r.inputCount > 0) {
       r.inputNonconsumable = calloc((size_t)r.inputCount, sizeof(uint8_t));
-      for (int c = shapeN + plainInN; c < r.inputCount; c++)
-        r.inputNonconsumable[c] = 1;
+      if (r.inputNonconsumable == NULL)
+        ok = false;
+      else {
+        for (int c = shapeN + plainInN; c < r.inputCount; c++)
+          r.inputNonconsumable[c] = 1;
+        for (int c = 0; c < shapeN; c++)
+          if (shapedNoncons[c])
+            r.inputNonconsumable[c] = 1;
+      }
     }
     if (ok)
       Recipes_Register(r);
@@ -1053,6 +1068,8 @@ static void RecipeStringParser_Classify(char *name, bool fluid,
     io->fluid = name;
   else if (name[0] == '#')
     io->tag = name + 1;
+  else if (strncmp(name, "tool:", 5) == 0)
+    io->tag = name;
   else if (strncmp(name, "voltage_", 8) == 0)
     io->voltagePart = name + 8;
   else if (strncmp(name, "material_", 9) == 0)
@@ -1076,19 +1093,21 @@ static bool RecipeStringParser_Term(RecipeStringParser *P, RecipeIODef *io,
     count = strtoul(P->p, (char **)&P->p, 10);
   }
   bool fluid = false;
-  if (P->p[0] == 'm' && P->p[1] == 'B') {
+  if (tolower((unsigned char)P->p[0]) == 'm' &&
+      tolower((unsigned char)P->p[1]) == 'b') {
     fluid = true;
     P->p += 2;
   }
   RecipeStringParser_SkipWs(P);
-  if (!fluid && P->p[0] == 'm' && P->p[1] == 'B') {
+  if (!fluid && tolower((unsigned char)P->p[0]) == 'm' &&
+      tolower((unsigned char)P->p[1]) == 'b') {
     fluid = true;
     P->p += 2;
     RecipeStringParser_SkipWs(P);
   }
   const char *start = P->p;
-  while (*P->p != '\0' && *P->p != '@' && *P->p != '|' &&
-         strncmp(P->p, " + ", 3) != 0 && strncmp(P->p, " -> ", 4) != 0)
+  while (*P->p != '\0' && *P->p != '@' && *P->p != '|' && *P->p != '+' &&
+         !(P->p[0] == '-' && P->p[1] == '>'))
     P->p++;
   char *name = RecipeStringParser_NameRange(start, P->p);
   if (name == NULL || name[0] == '\0') {
@@ -1104,6 +1123,7 @@ static bool RecipeStringParser_Term(RecipeStringParser *P, RecipeIODef *io,
     return false;
   }
   io->amount = count;
+  io->nonconsumable = *nonconsumable ? 1 : 0;
   RecipeStringParser_Classify(name, fluid, io);
   if (*P->p == '@') {
     P->p++;
@@ -1201,6 +1221,17 @@ static bool RecipeStringParser_Options(RecipeStringParser *P, RecipeDef *def,
     } else if (len > 1 && token[len - 1] == 't' &&
                isdigit((unsigned char)token[0])) {
       def->time = (uint32_t)strtoul(token, NULL, 10);
+    } else if (strncmp(token, "sci:", 4) == 0 ||
+               strncmp(token, "tech:", 5) == 0) {
+      const char *tname = strchr(token, ':') + 1;
+      const VoltageTierDef *sci = VoltageTier_Find(tname);
+      if (sci == NULL) {
+        TraceLog(LOG_WARNING, "[recipes] %s:%d: unknown science tier '%s'",
+                 P->file, P->line, tname);
+        return false;
+      }
+      def->scienceTier = (uint8_t)sci->tier;
+      def->hasScienceTier = true;
     } else if (strncmp(token, "mode:", 5) == 0) {
       def->mode = (uint8_t)strtoul(token + 5, NULL, 10);
     } else {
@@ -1323,18 +1354,22 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
       return false;
     }
     const char *nameStart = kv + 2;
-    while (isspace((unsigned char)*nameStart))
-      nameStart++;
-    char *name = RecipeStringParser_NameRange(nameStart, kv + strlen(kv));
-    if (name == NULL || name[0] == '\0') {
-      TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped key '%s' has no item",
+    RecipeStringParser KP = {nameStart, file, line};
+    RecipeIODef parsed;
+    bool nc = false;
+    if (!RecipeStringParser_Term(&KP, &parsed, &nc)) {
+      recipeDefErrorCount++;
+      return false;
+    }
+    RecipeStringParser_SkipWs(&KP);
+    if (*KP.p != '\0') {
+      TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped key '%s' has trailing text",
                file, line, kv);
       recipeDefErrorCount++;
       return false;
     }
+    shapeKeys[k] = parsed;
     shapeKeys[k].keyChar = kv[0];
-    shapeKeys[k].amount = 1;
-    RecipeStringParser_Classify(name, false, &shapeKeys[k]);
   }
   *outputs = outIo;
   def->file = file;
@@ -1691,7 +1726,8 @@ static const Recipe *RecipesMatchExtendedMode(const char *machine,
                                               const ItemStack *items,
                                               int itemCount,
                                               const FluidStack *fluids,
-                                              int fluidCount, uint8_t mode) {
+                                              int fluidCount, uint8_t mode,
+                                              int techTier, int hardwareTier) {
   int mi = Machine_FindIndex(machine);
   if (mi < 0)
     return NULL;
@@ -1741,6 +1777,11 @@ static const Recipe *RecipesMatchExtendedMode(const char *machine,
         cursor[i]++;
     }
     const Recipe *r = &recipes[idx];
+    if (techTier >= 0 && r->scienceTier > (uint8_t)techTier)
+      continue;
+    if (hardwareTier >= 0 && r->energyType == RECIPE_ENERGY_EU &&
+        r->voltageFloor > (uint8_t)hardwareTier)
+      continue;
     if (mode != 0 && r->mode != mode)
       continue;
     bool itemOk = r->shaped ? ShapedGridMatches(r, items, itemCount)
@@ -1758,7 +1799,7 @@ const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
                                     int itemCount, const FluidStack *fluids,
                                     int fluidCount) {
   return RecipesMatchExtendedMode(machine, items, itemCount, fluids, fluidCount,
-                                  0);
+                                  0, -1, -1);
 }
 
 const Recipe *Recipes_MatchExtendedMode(const char *machine,
@@ -1766,7 +1807,18 @@ const Recipe *Recipes_MatchExtendedMode(const char *machine,
                                         const FluidStack *fluids,
                                         int fluidCount, uint8_t mode) {
   return RecipesMatchExtendedMode(machine, items, itemCount, fluids, fluidCount,
-                                  mode);
+                                  mode, -1, -1);
+}
+
+const Recipe *Recipes_MatchExtendedModeGated(const char *machine,
+                                             const ItemStack *items,
+                                             int itemCount,
+                                             const FluidStack *fluids,
+                                             int fluidCount, uint8_t mode,
+                                             uint8_t techTier,
+                                             uint8_t hardwareTier) {
+  return RecipesMatchExtendedMode(machine, items, itemCount, fluids, fluidCount,
+                                  mode, (int)techTier, (int)hardwareTier);
 }
 
 static void ConsumeOne(ItemStack *s, uint64_t amount) {
@@ -1838,9 +1890,15 @@ static void RecipesConsumeScaled(const Recipe *recipe, ItemStack *inputs,
         int gi = (jmin + dy) * gridW + (imin + dx);
         if (req->amount > 0 && req->kind != INGREDIENT_FLUID &&
             gi < inputCount && inputs[gi].count > 0 &&
-            Ingredient_MatchesItem(req, inputs[gi].id))
-          ConsumeOne(&inputs[gi],
-                     ConsumeScaleAmount(req->amount, multMilli, carry));
+            Ingredient_MatchesItem(req, inputs[gi].id)) {
+          int rc = (rminy + dy) * gridW + (rminx + dx);
+          if (recipe->inputNonconsumable != NULL &&
+              recipe->inputNonconsumable[rc])
+            ItemStack_Wear(&inputs[gi]);
+          else
+            ConsumeOne(&inputs[gi],
+                       ConsumeScaleAmount(req->amount, multMilli, carry));
+        }
       }
     return;
   }

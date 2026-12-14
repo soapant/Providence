@@ -293,8 +293,12 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   for (int i = 0; i < ITEM_HISTORY_SLOTS; i++) {
     itemHistoryStacks[i] = (ItemStack){0};
     if (i < game->world.itemHistoryCount &&
-        game->world.itemHistory[i] != ITEM_NONE)
+        game->world.itemHistory[i] != ITEM_NONE) {
+      Item *histItem = Item_Get(game->world.itemHistory[i]);
       itemHistoryStacks[i] = (ItemStack){game->world.itemHistory[i], 1, {0, 0}};
+      itemHistoryStacks[i].durability =
+          histItem != NULL ? histItem->durability : 0;
+    }
     int r = i / ITEM_LIST_COLS, c = i % ITEM_LIST_COLS;
     Gui_AddSlot(screen,
                 (Rectangle){(float)(x + pad + c * step),
@@ -517,6 +521,8 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
             matches[mi++] = (ItemId)ii;
         int pick = (int)(GetTime() * 1.0) % matchCount;
         slots[si] = (ItemStack){matches[pick], 1, {0, 0}};
+        Item *pickItem = Item_Get(matches[pick]);
+        slots[si].durability = pickItem != NULL ? pickItem->durability : 0;
         free(matches);
       }
     }

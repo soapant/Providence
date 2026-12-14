@@ -9,6 +9,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 static bool TierNameMatches(const char *name, const char *tierName,
@@ -90,32 +91,37 @@ void Tech_Init(void) {
       it->scienceTier = (uint8_t)t;
   }
   ApplyBlockTiers();
-  for (int pass = 0; pass < VOLT_COUNT; pass++) {
-    bool changed = false;
+  int icount = (int)Item_Count();
+  uint8_t *minProducer = calloc((size_t)(icount > 0 ? icount : 1), 1);
+  if (minProducer != NULL) {
+    for (int i = 0; i < icount; i++)
+      minProducer[i] = (uint8_t)VOLT_COUNT;
     for (int ri = 0; ri < Recipes_Count(); ri++) {
       Recipe *r = Recipes_GetMutable(ri);
       if (r == NULL)
         continue;
       uint8_t need = RecipeTier(r);
-      if (need > r->scienceTier) {
+      if (need > r->scienceTier)
         r->scienceTier = need;
-        changed = true;
-      }
       for (int o = 0; o < r->outputCount; o++) {
         const Ingredient *ing = &r->outputs[o];
-        if (ing->kind != INGREDIENT_ITEM || ing->item == ITEM_NONE)
+        if (ing->kind != INGREDIENT_ITEM || ing->item == ITEM_NONE ||
+            ing->item >= icount)
           continue;
         if (r->outputChance != NULL && r->outputChance[o] < 100)
           continue;
-        Item *out = Item_Get(ing->item);
-        if (out != NULL && out->scienceTier < need) {
-          out->scienceTier = need;
-          changed = true;
-        }
+        if (minProducer[ing->item] > need)
+          minProducer[ing->item] = need;
       }
     }
-    if (!changed)
-      break;
+    for (int i = 0; i < icount; i++) {
+      if (minProducer[i] >= VOLT_COUNT)
+        continue;
+      Item *it = Item_Get((ItemId)i);
+      if (it != NULL && minProducer[i] > it->scienceTier)
+        it->scienceTier = minProducer[i];
+    }
+    free(minProducer);
   }
   ApplyBlockTiers();
 }

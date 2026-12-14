@@ -16,7 +16,8 @@ static bool ScienceUse(Item *item, ItemStack *stack, struct GameState *game,
     return false;
   if (button != ITEM_USE_RIGHT)
     return false;
-  if (!World_RaiseTechTier(&game->world, item->scienceTier))
+  if (item->scienceTier > World_GetTechTier(&game->world) &&
+      !World_RaiseTechTier(&game->world, item->scienceTier))
     return false;
   if (stack->count > 0)
     stack->count--;

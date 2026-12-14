@@ -57,6 +57,7 @@ typedef struct {
   char keyChar;
   uint64_t amount;
   uint8_t chance;
+  uint8_t nonconsumable;
 } RecipeIODef;
 
 typedef struct {
@@ -70,6 +71,8 @@ typedef struct {
   uint32_t time;
   uint8_t mode;
   VoltageTier tier;
+  bool hasScienceTier;
+  uint8_t scienceTier;
   uint32_t euPerTick;
   const RecipeIODef *inputs;
   int inputCount;
@@ -142,9 +145,16 @@ const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
                                     int itemCount, const FluidStack *fluids,
                                     int fluidCount);
 const Recipe *Recipes_MatchExtendedMode(const char *machine,
-                                        const ItemStack *items, int itemCount,
-                                        const FluidStack *fluids,
-                                        int fluidCount, uint8_t mode);
+                                         const ItemStack *items, int itemCount,
+                                         const FluidStack *fluids,
+                                         int fluidCount, uint8_t mode);
+const Recipe *Recipes_MatchExtendedModeGated(const char *machine,
+                                              const ItemStack *items,
+                                              int itemCount,
+                                              const FluidStack *fluids,
+                                              int fluidCount, uint8_t mode,
+                                              uint8_t techTier,
+                                              uint8_t hardwareTier);
 void Recipes_ConsumeSlots(const Recipe *recipe, ItemStack *slots,
                           int slotCount);
 const Ingredient *Recipe_Output(const Recipe *recipe);

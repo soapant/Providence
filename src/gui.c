@@ -891,11 +891,10 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size,
     Color c = fl ? fl->color : WHITE;
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, c);
   }
-  if (it->durability > 0 &&
-      (allowFullDurabilityBar ||
-       (st->durability != 0 && st->durability < it->durability))) {
-    uint16_t cur = st->durability == 0 ? it->durability : st->durability;
-    float frac = (float)cur / (float)it->durability;
+  if (it->durability > 0 && st->durability > 0 &&
+      st->durability <= it->durability &&
+      (allowFullDurabilityBar || st->durability < it->durability)) {
+    float frac = (float)st->durability / (float)it->durability;
     float by = dst.y + dst.height + 5.0f;
     DrawRectangle((int)dst.x, (int)by, (int)dst.width, 3,
                   (Color){30, 30, 30, 200});
@@ -1167,11 +1166,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       }
       char durBuf[48];
       if (it && it->durability > 0) {
-        unsigned cur = hotStack.durability == 0
-                           ? it->durability
-                           : hotStack.durability;
-        snprintf(durBuf, sizeof(durBuf), "Durability: %u/%u", cur,
-                 it->durability);
+        snprintf(durBuf, sizeof(durBuf), "Durability: %u/%u",
+                 (unsigned)hotStack.durability, it->durability);
         lines[lineCount++] = durBuf;
       }
       if (showTags && it && it->tags && it->tags[0]) {

@@ -307,6 +307,7 @@ static int32_t Machine_LoadCarry(MachineContext *ctx, const char *key) {
 
 static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
                                  const int *inputSlots, int inN,
+                                 const int *nonConsumableSlots, int ncN,
                                  const int *outputSlots, int outN,
                                  const int *inTanks, int inTankN,
                                  const int *outTanks, int outTankN,
@@ -333,6 +334,11 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   Recipes_ConsumeProvidence(r, items, inN, inMult, &inCarry);
   for (int i = 0; i < inN; i++)
     *MachineCtx_Slot(ctx, inputSlots[i]) = items[i];
+  for (int i = 0; i < ncN; i++) {
+    ItemStack *tool = MachineCtx_Slot(ctx, nonConsumableSlots[i]);
+    if (tool != NULL && tool->count > 0)
+      ItemStack_Wear(tool);
+  }
 
   for (int j = 0; j < r->inputCount; j++) {
     const Ingredient *ing = &r->inputs[j];
@@ -445,20 +451,11 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
                              ctx->state->fluids[inTanks[i]].amount};
 
   uint8_t mode = (uint8_t)BlockState_GetInt(ctx->state, MACHINE_MODE_KEY, 0);
-  const Recipe *r = Recipes_MatchExtendedMode(
-      m->recipeId ? m->recipeId : m->id, inputs, matchN, fluids, inTankN, mode);
+  const char *recipeMachine = m->recipeId ? m->recipeId : m->id;
+  const Recipe *r = Recipes_MatchExtendedModeGated(
+      recipeMachine, inputs, matchN, fluids, inTankN, mode,
+      World_GetTechTier(ctx->world), (uint8_t)Machine_EffectiveTier(ctx));
   if (!r) {
-    if (ctx->state->progress != 0)
-      ctx->state->progress = 0;
-    return false;
-  }
-  if (!World_TechUnlocked(ctx->world, r->scienceTier)) {
-    if (ctx->state->progress != 0)
-      ctx->state->progress = 0;
-    return false;
-  }
-  if (r->energyType == RECIPE_ENERGY_EU &&
-      r->voltageFloor > (uint8_t)Machine_EffectiveTier(ctx)) {
     if (ctx->state->progress != 0)
       ctx->state->progress = 0;
     return false;
@@ -494,9 +491,9 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int32_t)fullTime);
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime)
-      return Machine_FinishRecipe(ctx, r, inputSlots, inN, outputSlots, outN,
-                                  inTanks, inTankN, outTanks, outTankN, fuel,
-                                  fuelTag);
+      return Machine_FinishRecipe(ctx, r, inputSlots, inN, nonConsumableSlots,
+                                  ncN, outputSlots, outN, inTanks, inTankN,
+                                  outTanks, outTankN, fuel, fuelTag);
     return true;
   }
 
@@ -525,9 +522,9 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       return false;
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime)
-      return Machine_FinishRecipe(ctx, r, inputSlots, inN, outputSlots, outN,
-                                  inTanks, inTankN, outTanks, outTankN, NULL,
-                                  NULL);
+      return Machine_FinishRecipe(ctx, r, inputSlots, inN, nonConsumableSlots,
+                                  ncN, outputSlots, outN, inTanks, inTankN,
+                                  outTanks, outTankN, NULL, NULL);
     return true;
   }
 

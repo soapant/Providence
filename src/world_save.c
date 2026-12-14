@@ -2,7 +2,7 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 15
+#define SAVE_VERSION 16
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_SECTION_BLOCK_ENERGY 2
 #define SAVE_SECTION_TECH 3
@@ -713,6 +713,14 @@ static bool ReadStack(const unsigned char **pp, const unsigned char *end,
   return true;
 }
 
+static void NormalizeDurability(ItemStack *s) {
+  if (s == NULL || s->count == 0 || s->id == ITEM_NONE)
+    return;
+  Item *it = Item_Get(s->id);
+  if (it != NULL && it->durability > 0 && s->durability == 0)
+    s->durability = it->durability;
+}
+
 static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
                          ItemStack *s) {
   char name[64];
@@ -1037,27 +1045,30 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
                             : (version >= 5 ? ReadStackV7 : ReadStackV4));
     int readMain = mic < mainInvCount ? mic : mainInvCount;
     for (int i = 0; ok && i < mic; i++) {
-      ItemStack tmp;
+      ItemStack tmp = {0};
       if (!readS(&p, end, &tmp)) {
         ok = false;
         break;
       }
+      NormalizeDurability(&tmp);
       if (i < readMain && mainInv != NULL)
         mainInv[i] = tmp;
     }
     int readCraft = cic < craftInvCount ? cic : craftInvCount;
     for (int i = 0; ok && i < cic; i++) {
-      ItemStack tmp;
+      ItemStack tmp = {0};
       if (!readS(&p, end, &tmp)) {
         ok = false;
         break;
       }
+      NormalizeDurability(&tmp);
       if (i < readCraft && craftInv != NULL)
         craftInv[i] = tmp;
     }
     if (ok) {
-      ItemStack tmp;
+      ItemStack tmp = {0};
       if (readS(&p, end, &tmp)) {
+        NormalizeDurability(&tmp);
         if (cursor != NULL)
           *cursor = tmp;
       } else

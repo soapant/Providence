@@ -612,7 +612,7 @@ bool ItemStack_Wear(ItemStack *stack) {
   Item *it = Item_Get(stack->id);
   if (it == NULL || it->durability == 0)
     return false;
-  uint16_t cur = stack->durability == 0 ? it->durability : stack->durability;
+  uint16_t cur = stack->durability;
   if (cur <= 1)
     *stack = (ItemStack){0};
   else

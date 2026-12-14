@@ -220,6 +220,8 @@ static bool CheckIgnoresTierGate(const Recipe *r) {
 
 static int EffectiveGate(const Recipe *r, const MachineDef *m) {
   int gate = r->voltageFloor;
+  if ((int)r->scienceTier > gate)
+    gate = r->scienceTier;
   if (m != NULL && (int)m->voltageTier > gate)
     gate = m->voltageTier;
   return gate;
