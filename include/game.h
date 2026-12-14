@@ -63,6 +63,18 @@ typedef struct GameState {
 } GameState;
 
 void Game_InitData(void);
+
+typedef struct {
+  uint64_t embeddedUs;
+  uint64_t modulesUs;
+  uint64_t itemsUs;
+  uint64_t fluidsUs;
+  uint64_t recipesUs;
+  uint64_t techUs;
+  uint64_t totalUs;
+} GameInitDataStats;
+
+const GameInitDataStats *Game_GetInitDataStats(void);
 void Game_Init(GameState *game);
 bool Game_DumpData(const char *path);
 int Game_CheckData(FILE *out);

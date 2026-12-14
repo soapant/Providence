@@ -147,9 +147,14 @@ static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count,
   d->active = true;
 }
 
+static GameInitDataStats initDataStats;
+
 void Game_InitData(void) {
+  uint64_t t0 = Platform_NowMicros();
   EmbeddedAssets_EnsureExtracted();
+  uint64_t t1 = Platform_NowMicros();
   Module_InitAll();
+  uint64_t t2 = Platform_NowMicros();
   Item_LoadManifest("assets/ores.json");
   Item_LoadManifest("assets/misc.json");
   Item_LoadManifest("assets/voltage_materials.json");
@@ -159,12 +164,29 @@ void Game_InitData(void) {
   Item_LoadManifest("assets/providence.json");
   Item_LoadManifest("assets/dusts.json");
   Item_InitRegistry();
+  uint64_t t3 = Platform_NowMicros();
   void FluidContainer_AttachHandlers(void);
   FluidContainer_AttachHandlers();
   Fluid_InitRegistry();
   Fluid_LoadManifest("assets/fluids.json");
+  uint64_t t4 = Platform_NowMicros();
   Recipes_Init();
+  uint64_t t5 = Platform_NowMicros();
   Tech_Init();
+  uint64_t t6 = Platform_NowMicros();
+  initDataStats = (GameInitDataStats){
+      .embeddedUs = t1 - t0,
+      .modulesUs = t2 - t1,
+      .itemsUs = t3 - t2,
+      .fluidsUs = t4 - t3,
+      .recipesUs = t5 - t4,
+      .techUs = t6 - t5,
+      .totalUs = t6 - t0,
+  };
+}
+
+const GameInitDataStats *Game_GetInitDataStats(void) {
+  return &initDataStats;
 }
 
 static void GameInitDataThread(void *arg) {

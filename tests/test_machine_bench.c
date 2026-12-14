@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "world.h"
-#include "module_init.h"
+#include "game.h"
 #include "items.h"
 #include "block.h"
 #include "recipes.h"
@@ -15,21 +15,6 @@
 
 #define BENCH_MACHINES 500
 #define BENCH_TICKS 200
-
-static void InitGame(void) {
-  SetTraceLogLevel(LOG_NONE);
-  SetConfigFlags(FLAG_WINDOW_HIDDEN);
-  InitWindow(1, 1, "t");
-  VoltageTier_LoadData("core/voltage_data.json");
-  Block_LoadManifest("assets/blocks.json");
-  Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
-  Block_InitRegistry();
-  Item_LoadManifest("assets/items.json");
-  Item_InitRegistry();
-  Recipes_Init();
-  Fluid_InitRegistry();
-  Fluid_LoadManifest("assets/fluids.json");
-}
 
 static void PlaceMachines(World *w, const char *blockName, int *xs, int *ys,
                           int *zs, int count) {
@@ -127,7 +112,22 @@ static void BenchVariant(const char *label, const char *blockName,
 }
 
 int main(void) {
-  InitGame();
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  GameState game = {0};
+  uint64_t startupT0 = Platform_NowMicros();
+  Game_Init(&game);
+  uint64_t startupUs = Platform_NowMicros() - startupT0;
+  printf("game startup (Game_Init): %.2f ms (%d recipes, %d items)\n",
+         (double)startupUs / 1000.0, Recipes_Count(), (int)Item_Count());
+  const GameInitDataStats *ds = Game_GetInitDataStats();
+  printf("  data phases: embedded %.2f ms | modules %.2f ms | items %.2f "
+         "ms | fluids %.2f ms | recipes %.2f ms | tech %.2f ms (data "
+         "total %.2f ms)\n",
+         (double)ds->embeddedUs / 1000.0, (double)ds->modulesUs / 1000.0,
+         (double)ds->itemsUs / 1000.0, (double)ds->fluidsUs / 1000.0,
+         (double)ds->recipesUs / 1000.0, (double)ds->techUs / 1000.0,
+         (double)ds->totalUs / 1000.0);
   BenchVariant("electric furnace (idle)", "Electric Furnace", 3, 0);
   BenchVariant("electric furnace (sand+fuel)", "Electric Furnace", 3, 1);
   BenchVariant("chest (27 slots)", "Chest", 27, 1);
