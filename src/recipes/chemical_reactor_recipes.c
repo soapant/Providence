@@ -37,6 +37,9 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1000 mB Methane + 1000 mB Ammonia + 1000 mB Oxygen -> "
          "1000 mB Cyanide Solution");
   recipe("500 mB Oil + 1 Sodium Hydroxide Dust -> 1 Grease");
+  recipe("1 Copper Clad Laminate + 250 mB Ferric Chloride -> "
+         "1 Circuit Board + 250 mB Acid Tailings");
+  recipe("1 Copper Dust + 2 Alumina Dust -> 1 Catalyst");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {
