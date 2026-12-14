@@ -75,7 +75,15 @@ int main(int argc, char **argv) {
                strcmp(argv[i], "-warning") == 0 ||
                strcmp(argv[i], "-warnings") == 0 ||
                strcmp(argv[i], "--errors-only") == 0 ||
-               strcmp(argv[i], "--warnings-only") == 0) {
+               strcmp(argv[i], "--warnings-only") == 0 ||
+               strcmp(argv[i], "--machines") == 0 ||
+               strcmp(argv[i], "-machines") == 0 ||
+               strcmp(argv[i], "--items") == 0 ||
+               strcmp(argv[i], "-items") == 0 ||
+               strcmp(argv[i], "--no-machines") == 0 ||
+               strcmp(argv[i], "-no-machines") == 0 ||
+               strcmp(argv[i], "--no-items") == 0 ||
+               strcmp(argv[i], "-no-items") == 0) {
       Game_CheckFilterArg(argv[i]);
     }
   }

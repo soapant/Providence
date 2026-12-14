@@ -476,6 +476,8 @@ static void print_usage(const char *prog) {
       "  -c, --check         Build and validate all registered game data \n");
   printf("  -W<cat>, -Wno-<cat>  Filter check categories (e.g. "
          "-Wno-fluid-no-consumer, -Witem-tier) \n");
+  printf("  --machines/--items   Only show machine-no-recipes / item "
+         "no-recipe checks; --no-machines/--no-items hide them \n");
   printf("  -error, --errors-only  Only show check errors (hide warnings); "
          "-warnings/--warnings-only does the reverse \n");
   printf("  -t, --test [names]  Build and run tests (only the named "
@@ -542,7 +544,13 @@ int main(int argc, char **argv) {
                strcmp(arg, "-error") == 0 || strcmp(arg, "-errors") == 0 ||
                strcmp(arg, "-warning") == 0 || strcmp(arg, "-warnings") == 0 ||
                strcmp(arg, "--errors-only") == 0 ||
-               strcmp(arg, "--warnings-only") == 0) {
+               strcmp(arg, "--warnings-only") == 0 ||
+               strcmp(arg, "--machines") == 0 || strcmp(arg, "-machines") == 0 ||
+               strcmp(arg, "--items") == 0 || strcmp(arg, "-items") == 0 ||
+               strcmp(arg, "--no-machines") == 0 ||
+               strcmp(arg, "-no-machines") == 0 ||
+               strcmp(arg, "--no-items") == 0 ||
+               strcmp(arg, "-no-items") == 0) {
       nob_da_append(&check_filters, strdup(arg));
     } else if (test_names_open && arg[0] != '-') {
       nob_da_append(&test_filters, strdup(arg));

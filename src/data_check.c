@@ -13,6 +13,7 @@ typedef struct {
   FILE *out;
   int errors;
   int warnings;
+  int catCounts[32];
 } CheckCtx;
 
 static const char *checkCategories[] = {
@@ -53,9 +54,40 @@ static bool CheckCategoryVisible(const char *cat) {
   return false;
 }
 
+static void CheckAddOnly(const char *cat) {
+  if (checkOnlyCount < 32)
+    checkOnly[checkOnlyCount++] = strdup(cat);
+}
+
+static void CheckAddSuppress(const char *cat) {
+  if (checkSuppressCount < 32)
+    checkSuppress[checkSuppressCount++] = strdup(cat);
+}
+
 void Game_CheckFilterArg(const char *arg) {
   if (arg == NULL)
     return;
+  static const char *const itemCats[] = {
+      "item-no-producer", "item-no-consumer", "item-orphan",
+  };
+  if (strcmp(arg, "--machines") == 0 || strcmp(arg, "-machines") == 0) {
+    CheckAddOnly("machine-no-recipes");
+    return;
+  }
+  if (strcmp(arg, "--items") == 0 || strcmp(arg, "-items") == 0) {
+    for (size_t i = 0; i < sizeof(itemCats) / sizeof(itemCats[0]); i++)
+      CheckAddOnly(itemCats[i]);
+    return;
+  }
+  if (strcmp(arg, "--no-machines") == 0 || strcmp(arg, "-no-machines") == 0) {
+    CheckAddSuppress("machine-no-recipes");
+    return;
+  }
+  if (strcmp(arg, "--no-items") == 0 || strcmp(arg, "-no-items") == 0) {
+    for (size_t i = 0; i < sizeof(itemCats) / sizeof(itemCats[0]); i++)
+      CheckAddSuppress(itemCats[i]);
+    return;
+  }
   if (strcmp(arg, "-error") == 0 || strcmp(arg, "-errors") == 0 ||
       strcmp(arg, "-errors-only") == 0 || strcmp(arg, "--errors-only") == 0) {
     checkErrorsOnly = true;
@@ -101,18 +133,25 @@ void Game_CheckFilterArg(const char *arg) {
     fprintf(stderr, ")\n");
     return;
   }
-  if (suppress) {
-    if (checkSuppressCount < 32)
-      checkSuppress[checkSuppressCount++] = strdup(spec);
-  } else {
-    if (checkOnlyCount < 32)
-      checkOnly[checkOnlyCount++] = strdup(spec);
-  }
+  if (suppress)
+    CheckAddSuppress(spec);
+  else
+    CheckAddOnly(spec);
+}
+
+static void CheckCountCat(CheckCtx *c, const char *cat) {
+  for (size_t i = 0;
+       i < sizeof(checkCategories) / sizeof(checkCategories[0]); i++)
+    if (strcmp(checkCategories[i], cat) == 0) {
+      c->catCounts[i]++;
+      return;
+    }
 }
 
 static void Err(CheckCtx *c, const char *cat, const char *fmt, ...) {
   if (checkWarningsOnly || !CheckCategoryVisible(cat))
     return;
+  CheckCountCat(c, cat);
   va_list ap;
   va_start(ap, fmt);
   fprintf(c->out, "[check] ERROR %s: ", cat);
@@ -125,6 +164,7 @@ static void Err(CheckCtx *c, const char *cat, const char *fmt, ...) {
 static void Warn(CheckCtx *c, const char *cat, const char *fmt, ...) {
   if (checkErrorsOnly || !CheckCategoryVisible(cat))
     return;
+  CheckCountCat(c, cat);
   va_list ap;
   va_start(ap, fmt);
   fprintf(c->out, "[check] WARN %s: ", cat);
@@ -602,5 +642,18 @@ int Game_CheckData(FILE *out) {
   CheckOrphans(&c);
   CheckMachinesHaveRecipes(&c);
   fprintf(out, "[check] %d errors, %d warnings\n", c.errors, c.warnings);
+  bool anyCat = false;
+  for (size_t i = 0; i < sizeof(checkCategories) / sizeof(checkCategories[0]);
+       i++)
+    if (c.catCounts[i] > 0)
+      anyCat = true;
+  if (anyCat) {
+    fprintf(out, "[check] by category:");
+    for (size_t i = 0;
+         i < sizeof(checkCategories) / sizeof(checkCategories[0]); i++)
+      if (c.catCounts[i] > 0)
+        fprintf(out, " %s=%d", checkCategories[i], c.catCounts[i]);
+    fprintf(out, "\n");
+  }
   return c.errors;
 }
