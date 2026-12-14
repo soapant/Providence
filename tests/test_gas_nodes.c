@@ -19,9 +19,10 @@ int main(void) {
 
   const char *expected[] = {"natural_gas",    "sour_gas", "helium_rich_gas",
                             "carbon_dioxide", "methane",  "steam",
-                            "hydrogen",         "oil"};
-  const int expectedCount = 8;
-  int seen[8] = {0};
+                            "hydrogen",         "oil",
+                            "salt_water"};
+  const int expectedCount = 9;
+  int seen[9] = {0};
   int present = 0, total = 0, rich1 = 0, rich2 = 0, rich4 = 0;
   bool seedDiffers = false;
   for (int cx = -50; cx < 50; cx++) {

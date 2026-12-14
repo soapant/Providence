@@ -2424,5 +2424,16 @@
     "tooltip": "Crude Oil",
     "voltageTier": "ULV",
     "timeValue": 1.5
+  },
+  {
+    "name": "salt_water",
+    "hex": "#5f7f8c",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "62",
+    "displayName": "Salt Water",
+    "tooltip": "Saltwater",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
   }
 ]

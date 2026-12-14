@@ -829,6 +829,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Aluminium Hydroxide Dust"
+    },
+    {
+      "name": "Wet Salt",
+      "icon": "assets/item/wet_salt.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Wet Salt"
     }
   ]
 }
