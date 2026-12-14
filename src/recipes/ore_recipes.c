@@ -408,16 +408,20 @@ static bool StepMatches(const RouteStep *step, const Vars *vars) {
   return actual != NULL && strcmp(actual, sep + 1) == 0;
 }
 
+static int ChainTierFor(const MaterialData *mat, const char *machine,
+                        const char *body);
+
 static void EmitMachineTier(const MaterialData *mat, const char *machine,
                             const char *body) {
-  int stage = StageIndex(mat, machine);
+  int stage = ChainTierFor(mat, machine, body);
   Recipes_SetContext(machine, VOLT_ULV);
   recipe_tier_scoped((VoltageTier)stage, (VoltageTier)stage, body);
 }
 
-static void EmitNoEnergyFor(const char *machine, const char *body) {
-  Recipes_SetContext(machine, VOLT_ULV);
-  recipe_tech(VOLT_ULV, body);
+static void EmitNoEnergyFor(const MaterialData *mat, const char *body) {
+  int stage = ChainTierFor(mat, "furnace", body);
+  Recipes_SetContext("furnace", VOLT_ULV);
+  recipe_tech((VoltageTier)stage, body);
 }
 
 static void OreProcessingMaterial(const MaterialData *mat) {
@@ -589,7 +593,7 @@ static void MetalMaterial(const MaterialData *mat) {
     } else if (strcmp(route, "nonmetal") == 0) {
       const char *f = GetVar(&vars, "feed");
       SB_Printf(&sb, "1 %s -> 1 %s", f != NULL ? f : pure, ingot);
-      EmitNoEnergyFor("furnace", sb.data);
+      EmitNoEnergyFor(mat, sb.data);
     } else {
       SB_Printf(&sb, "1 %s -> 1000 mB %s", pure, molten);
       EmitMachineTier(mat, "smelter", sb.data);
@@ -646,6 +650,179 @@ static void FillRouteVars(const MaterialData *mat, Vars *vars, int ymult,
     SetVarInt(vars, gasParts[i].key, v > 0 ? v : 1);
   }
   SetVarInt(vars, "amount_half", gas / 2 > 0 ? gas / 2 : 1);
+}
+
+typedef struct {
+  char machine[40];
+  char input[128];
+  int tier;
+} ChainStage;
+
+static ChainStage chainStages[96];
+static int chainStageCount = 0;
+static const MaterialData *chainMat = NULL;
+static int chainFloor = 0;
+
+static void PrimaryInputOf(const char *body, char *out, size_t cap) {
+  const char *p = body;
+  while (*p >= '0' && *p <= '9')
+    p++;
+  if (strncmp(p, " mB ", 4) == 0)
+    p += 4;
+  else if (*p == ' ')
+    p++;
+  const char *end = strstr(p, " + ");
+  const char *arrow = strstr(p, " -> ");
+  if (arrow != NULL && (end == NULL || arrow < end))
+    end = arrow;
+  size_t n = end != NULL ? (size_t)(end - p) : strlen(p);
+  if (n >= cap)
+    n = cap - 1;
+  memcpy(out, p, n);
+  out[n] = '\0';
+}
+
+static void ChainAdd(const MaterialData *mat, const char *machine,
+                     const char *input) {
+  int t = StageIndex(mat, machine);
+  if (t < chainFloor)
+    t = chainFloor;
+  if (chainStageCount < (int)(sizeof(chainStages) / sizeof(chainStages[0]))) {
+    ChainStage *s = &chainStages[chainStageCount++];
+    snprintf(s->machine, sizeof(s->machine), "%s", machine);
+    snprintf(s->input, sizeof(s->input), "%s", input);
+    s->tier = t;
+  }
+  chainFloor = t;
+}
+
+static void BuildChain(const MaterialData *mat) {
+  chainMat = mat;
+  chainStageCount = 0;
+  chainFloor = 0;
+  if (!mat->hasOre)
+    return;
+  int tier = TierIndex(mat->maxTier);
+  char form[128];
+  static const char *millIns[3] = {"raw_ore", "crushed", "crushed_purified"};
+  for (int s = 0; s < 3; s++) {
+    Material_FormName(form, sizeof(form), millIns[s], mat->name);
+    ChainAdd(mat, "ore_mill", form);
+  }
+  if (HasValue(mat->concentration)) {
+    bool dry = strcmp(mat->concentration, "sorting") == 0;
+    bool solution = strcmp(mat->concentration, "leach") == 0 ||
+                    strcmp(mat->concentration, "dissolve") == 0;
+    bool any = !solution || (HasValue(mat->washOutputFluid) && !dry);
+    if (any) {
+      Material_FormName(form, sizeof(form), "crushed_refined", mat->name);
+      ChainAdd(mat, "ore_washer", form);
+    }
+  }
+  const RouteDef *route = FindRoute(mat->process);
+  Vars vars = {0};
+  FillRouteVars(mat, &vars, StageYield(tier, 1.5), FluidAmount(500, tier));
+  ParseExtra(mat->routeExtra, &vars);
+  StrBuf sb;
+  SB_Init(&sb);
+  char input[128];
+  bool hasSolMachine = route != NULL && route->solutionMachine[0] != '\0';
+  bool precipMode = route != NULL &&
+                    strcmp(route->solutionMode, "crystallize_or_precipitate") == 0;
+  bool dissolveMode =
+      route != NULL && strcmp(route->solutionMode, "crystallize_dissolve") == 0;
+  if (hasSolMachine) {
+    SB_Clear(&sb);
+    Substitute(&sb, route->solutionInputs, &vars);
+    PrimaryInputOf(sb.data, input, sizeof(input));
+    ChainAdd(mat, route->solutionMachine, input);
+  } else if (precipMode) {
+    if (HasValue(mat->precipitant))
+      ChainAdd(mat, "precipitation_tank", mat->washOutputFluid);
+    else
+      ChainAdd(mat, "crystallizer", mat->washOutputFluid);
+    if (!mat->hasCrystal && route->purifier) {
+      Material_FormName(form, sizeof(form), "dust_impure", mat->name);
+      ChainAdd(mat, "purifier", form);
+    }
+    if (mat->hasCrystal) {
+      Material_FormName(form, sizeof(form), "crystal", mat->name);
+      ChainAdd(mat, "roaster", form);
+    }
+  } else if (dissolveMode) {
+    ChainAdd(mat, "crystallizer", mat->washOutputFluid);
+  }
+  if (!hasSolMachine && !precipMode && !dissolveMode) {
+    if (route != NULL) {
+      for (const RouteStep *step = route->steps; step->machine != NULL; step++) {
+        if (!StepMatches(step, &vars))
+          continue;
+        SB_Clear(&sb);
+        Substitute(&sb, step->inputs, &vars);
+        PrimaryInputOf(sb.data, input, sizeof(input));
+        ChainAdd(mat, step->machine, input);
+      }
+    }
+    if (!mat->hasCrystal && (route == NULL || route->purifier)) {
+      Material_FormName(form, sizeof(form), "dust_impure", mat->name);
+      ChainAdd(mat, "purifier", form);
+    }
+  } else if (route != NULL) {
+    for (const RouteStep *step = route->steps; step->machine != NULL; step++) {
+      if (!StepMatches(step, &vars))
+        continue;
+      SB_Clear(&sb);
+      Substitute(&sb, step->inputs, &vars);
+      PrimaryInputOf(sb.data, input, sizeof(input));
+      ChainAdd(mat, step->machine, input);
+    }
+  }
+  SB_Free(&sb);
+  const char *mroute = mat->smeltRoute[0] != '\0' ? mat->smeltRoute : "smelt_cast";
+  bool gem = strcmp(mroute, "gem") == 0 ||
+             (mat->process[0] != '\0' && strcmp(mat->process, "gem_cut") == 0);
+  if (!gem) {
+    char molten[128];
+    snprintf(molten, sizeof(molten), "molten_%s", mat->name);
+    if (strcmp(mroute, "direct_cast_fluid") == 0) {
+      const char *fluid = GetVar(&vars, "cast_fluid");
+      ChainAdd(mat, "casting_machine", fluid != NULL ? fluid : mat->name);
+    } else {
+      if (strcmp(mroute, "hall_heroult") == 0) {
+        Material_FormName(form, sizeof(form), "dust_pure", mat->name);
+        ChainAdd(mat, "electrolyzer", form);
+        mroute = "direct_cast_molten";
+      }
+      if (strcmp(mroute, "direct_cast_molten") == 0 ||
+          strcmp(mroute, "blast_cast") == 0) {
+        ChainAdd(mat, "casting_machine", molten);
+      } else if (strcmp(mroute, "nonmetal") == 0) {
+        const char *f = GetVar(&vars, "feed");
+        if (f != NULL)
+          snprintf(form, sizeof(form), "%s", f);
+        else
+          Material_FormName(form, sizeof(form), "dust_pure", mat->name);
+        ChainAdd(mat, "furnace", form);
+      } else {
+        Material_FormName(form, sizeof(form), "dust_pure", mat->name);
+        ChainAdd(mat, "smelter", form);
+        ChainAdd(mat, "casting_machine", molten);
+      }
+    }
+  }
+}
+
+static int ChainTierFor(const MaterialData *mat, const char *machine,
+                        const char *body) {
+  if (chainMat != mat)
+    BuildChain(mat);
+  char input[128];
+  PrimaryInputOf(body, input, sizeof(input));
+  for (int i = 0; i < chainStageCount; i++)
+    if (strcmp(chainStages[i].machine, machine) == 0 &&
+        strcmp(chainStages[i].input, input) == 0)
+      return chainStages[i].tier;
+  return StageIndex(mat, machine);
 }
 
 static void RoastMaterial(const MaterialData *mat) {
