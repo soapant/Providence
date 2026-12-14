@@ -593,5 +593,33 @@
     "hue_shift": "40.00",
     "saturation": "5.00",
     "brightness": "94.12"
+  },
+    {
+    "name": "unbleached_pulp",
+    "hex": "#b08a62",
+    "hue_shift": "30.77",
+    "saturation": "44.32",
+    "brightness": "69.02"
+  },
+  {
+    "name": "damp_cellulose",
+    "hex": "#d6d2c8",
+    "hue_shift": "42.86",
+    "saturation": "6.54",
+    "brightness": "83.92"
+  },
+  {
+    "name": "washed_pulp",
+    "hex": "#cbb89a",
+    "hue_shift": "36.73",
+    "saturation": "24.14",
+    "brightness": "79.61"
+  },
+  {
+    "name": "bleached_pulp",
+    "hex": "#e8e4d8",
+    "hue_shift": "45.00",
+    "saturation": "6.90",
+    "brightness": "90.98"
   }
 ]

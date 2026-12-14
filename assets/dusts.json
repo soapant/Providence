@@ -679,6 +679,38 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Unbleached Pulp Dust",
+      "displayName": "Unbleached Pulp Dust",
+      "icon": "assets/item/dusts/unbleached_pulp_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Damp Cellulose Dust",
+      "displayName": "Damp Cellulose Dust",
+      "icon": "assets/item/dusts/damp_cellulose_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Washed Pulp Dust",
+      "displayName": "Washed Pulp Dust",
+      "icon": "assets/item/dusts/washed_pulp_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Bleached Pulp Dust",
+      "displayName": "Bleached Pulp Dust",
+      "icon": "assets/item/dusts/bleached_pulp_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }
