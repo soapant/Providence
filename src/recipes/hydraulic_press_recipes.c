@@ -1,7 +1,7 @@
 #include "recipes.h"
 #include "module_init.h"
 
-RECIPE_MODULE(HydraulicPressRelationRecipes, "hydraulic_press", VOLT_LV) {
+RECIPE_MODULE(HydraulicPressRelationRecipes, "hydraulic_press", VOLT_ULV) {
   for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "1 material_pipe + 1 Lip Seal + 1 Mechanical Seal + 1 "
                    "Grease -> 1 material_gland");

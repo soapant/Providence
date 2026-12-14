@@ -58,4 +58,5 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
 
 RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(ComponentCraftMaterial);
+  recipe("~1 tool:hammer + 2 Rubber -> 1 O Ring");
 }
