@@ -50,13 +50,13 @@ static const VoltageRelation voltageRelations[] = {
      "1 voltage_chip", 0, 0},
     {"1 material_probe + 1 voltage_chip + 1 voltage_connector + 1 Resin",
      "1 Level Sensor", 0, 0},
-    {"1 material_flow_tube + 4 material_winding + 2 Platinum Foil + 1 "
+    {"1 material_flow_tube + 4 material_winding + 2 material_foil + 1 "
      "voltage_chip + 1 voltage_connector",
      "1 Flow Meter", 0, 0},
     {"1 Chromel 1x Wire + 1 Alumel 1x Wire + 1 material_sheath + 1 Magnesium "
      "Oxide Dust + 1 voltage_connector",
      "1 Thermocouple", 0, 0},
-    {"1 LED Die + 1 Aluminium Frame + 1 Gold 1x Wire + 1 Aluminium Lens + 1 "
+    {"1 LED Die + 1 Aluminium Frame + 1 material_wire + 1 Aluminium Lens + 1 "
      "Molding Compound + 1 voltage_chip",
      "1 voltage_emitter", 0, 0},
     {"1 Piezo Disc + 1 Molded Housing", "1 voltage_emitter", 1, 0},
@@ -84,7 +84,7 @@ static const char *const genericRelations[] = {
     "2 Carbon Dust + 2 Copper 1x Wire -> 1 Resistor",
     "2 Tin Foil + 1 Resin -> 1 Capacitor",
     "1 Silicon Die + 2 Copper 1x Wire -> 1 Transistor",
-    "1 Silicon Die + 1 Gold 1x Wire -> 1 Diode",
+    "1 Silicon Die + 1 material_wire -> 1 Diode",
     "8 Copper 1x Wire + 1 Steel Rod -> 1 Inductor",
     "4 Graphite Dust + 1 Resin -> 1 Graphite Anode",
     "2 Steel Plate + 1 Steel Rod -> 1 Steel Flotation Rotor",

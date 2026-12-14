@@ -39,7 +39,7 @@ static void BuildMachineRecipes(bool assembler) {
                       "voltage_circuit + 1 voltage_machine_hull");
   MachineRecipeSingle(
       "Electric Furnace",
-      "1 Steel Furnace Shell + 1 Kanthal Coil + 1 Ceramic Tiles + 1 Ceramic "
+      "1 Steel Furnace Shell + 1 Graphite Coil + 1 Ceramic Tiles + 1 Ceramic "
       "Fibre Insulation + 1 voltage_contactor + 1 voltage_breaker + 1 "
       "material_busbar + 1 voltage_circuit + 1 voltage_machine_hull");
 
@@ -171,7 +171,7 @@ static void BuildMachineRecipes(bool assembler) {
       "1 voltage_motor",
       assembler);
   MachineRecipeRange(VOLT_ULV, "Kiln",
-                     "2 material_plate + 1 material_frame + 1 Kanthal Coil + "
+                     "2 material_plate + 1 material_frame + 1 Graphite Coil + "
                      "1 voltage_motor",
                      assembler);
   MachineRecipeRange(VOLT_ULV, "Alloy Smelter",

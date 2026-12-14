@@ -238,7 +238,7 @@
     "saturation": "12.94",
     "brightness": "33.33",
     "displayName": "Carbon",
-    "maxTier": "HV",
+    "maxTier": "ULV",
     "euLossPerBlock": "5",
     "hasOre": "yes",
     "veinWeight": "55",
@@ -258,7 +258,7 @@
     "saturation": "15.95",
     "brightness": "63.92",
     "displayName": "Cast Iron",
-    "maxTier": "LV",
+    "maxTier": "ULV",
     "euLossPerBlock": "3",
     "timeValue": 1.2
   },
@@ -1134,7 +1134,7 @@
     "saturation": "11.86",
     "brightness": "76.08",
     "displayName": "Silicon",
-    "maxTier": "EV",
+    "maxTier": "ULV",
     "euLossPerBlock": "6",
     "timeValue": 1.45
   },
@@ -1231,7 +1231,7 @@
     "saturation": "70.21",
     "brightness": "92.16",
     "displayName": "Sulfur",
-    "maxTier": "LV",
+    "maxTier": "ULV",
     "euLossPerBlock": "14",
     "timeValue": 0.6
   },
@@ -1840,7 +1840,7 @@
     "saturation": "4.66",
     "brightness": "92.55",
     "displayName": "Quartz",
-    "maxTier": "MV",
+    "maxTier": "ULV",
     "euLossPerBlock": "14",
     "hasOre": "yes",
     "veinWeight": "70",
@@ -2009,7 +2009,7 @@
     "saturation": "18.48",
     "brightness": "36.08",
     "displayName": "Graphite",
-    "maxTier": "LV",
+    "maxTier": "ULV",
     "euLossPerBlock": "8",
     "timeValue": 1.3
   },

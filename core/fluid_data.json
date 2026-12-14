@@ -799,7 +799,7 @@
     "brightness": "80.00",
     "displayName": "Hydrochloric Acid",
     "tooltip": "HCl",
-    "voltageTier": "LV",
+    "voltageTier": "ULV",
     "timeValue": 1.25
   },
   {
@@ -887,7 +887,7 @@
     "brightness": "81.57",
     "displayName": "Hydrogen Sulfide",
     "tooltip": "H2S",
-    "voltageTier": "EV",
+    "voltageTier": "ULV",
     "timeValue": 2.0
   },
   {
@@ -1404,7 +1404,7 @@
     "brightness": "81.57",
     "displayName": "Sulfur Trioxide",
     "tooltip": "SO3",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -1711,7 +1711,7 @@
     "saturation": "50.00",
     "brightness": "12.55",
     "displayName": "Tar",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -2235,7 +2235,7 @@
     "brightness": "70.98",
     "displayName": "Ferric Chloride",
     "tooltip": "FeCl3",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.3
   },
   {
