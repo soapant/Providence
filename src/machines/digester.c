@@ -7,9 +7,6 @@
 
 #define DIGESTER_IN_SLOT 0
 #define DIGESTER_OUT_SLOT 1
-#define DIGESTER_TAILINGS_SLOT 2
-#define DIGESTER_TANK_IN 0
-#define DIGESTER_TANK_OUT 1
 #define DIGESTER_RECIPE_ID "digester"
 
 static MachineSlot slots[3] = {
@@ -17,7 +14,7 @@ static MachineSlot slots[3] = {
     [DIGESTER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
-static void WasherInit(void) {
+static void DigesterInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Digerster",
       .overlayTex = "assets/block/machines/distillery_overlay.png",
@@ -38,4 +35,4 @@ static void WasherInit(void) {
   Machine_RegisterSimple(&def);
 }
 
-REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, WasherInit);
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, DigesterInit);
