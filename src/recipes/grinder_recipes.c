@@ -12,4 +12,6 @@ RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_ULV) {
   recipe("1 Neodymium Ingot -> 2 Neodymium Magnet");
   recipe("1 Sand -> 1 Silica Dust");
   recipe("1 Charcoal Dust -> 1 Carbon Dust");
+  recipe("1 Iron Ingot -> 1 Iron Dust");
+  recipe("1 Cobblestone -> 1 Stone Dust | 10s");
 }

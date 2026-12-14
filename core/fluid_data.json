@@ -2435,5 +2435,16 @@
     "tooltip": "Saltwater",
     "voltageTier": "ULV",
     "timeValue": 1.5
+  },
+  {
+    "name": "ferrous_chloride",
+    "hex": "#8aa888",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "60",
+    "displayName": "Ferrous Chloride",
+    "tooltip": "Ferrous Chloride",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
   }
 ]

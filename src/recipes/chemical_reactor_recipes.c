@@ -46,6 +46,10 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1 Alumina Dust + 2 Silica Dust + 500 mB Water -> 1 Kaolin Dust");
   recipe("1 Carbon Dust + 1000 mB Steam -> 1000 mB Carbon Monoxide + "
          "1000 mB Hydrogen");
+  recipe("1 Iron Dust + 1000 mB Hydrochloric Acid -> "
+         "1000 mB Ferrous Chloride + 1000 mB Hydrogen");
+  recipe("1000 mB Ferrous Chloride + 500 mB Chlorine -> "
+         "1000 mB Ferric Chloride");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {

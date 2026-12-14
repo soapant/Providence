@@ -361,10 +361,11 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
             candDepth = bad ? CHAIN_DEPTH_INF : worst + 1;
           }
           bool better =
-              chosenPos < 0 || candDepth < bestDepth ||
-              (candDepth == bestDepth &&
-               (eff < bestEff || (eff == bestEff && chanced != bestChanced &&
-                                  !chanced)));
+              chosenPos < 0 ||
+              (chanced != bestChanced
+                   ? !chanced
+                   : (candDepth < bestDepth ||
+                      (candDepth == bestDepth && eff < bestEff)));
           if (better) {
             bestDepth = candDepth;
             bestChanced = chanced;
