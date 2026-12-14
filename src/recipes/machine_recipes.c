@@ -113,7 +113,7 @@ static void BuildMachineRecipes(bool assembler) {
                      "voltage_pump + 1 Flow Meter + 1 Level Sensor + 1 Gasket",
                      assembler);
   MachineRecipeRange(
-      VOLT_MV, "Evaporator",
+      VOLT_ULV, "Evaporator",
       "1 Steel Gas Tank + 1 material_coil + 1 material_pipe + 1 Level Sensor + "
       "1 Ceramic Fibre Insulation + 1 voltage_pump",
       assembler);

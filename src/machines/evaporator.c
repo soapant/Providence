@@ -20,7 +20,7 @@ static void EvaporatorInit(void) {
       .baseName = "Evaporator",
       .overlayTex = "assets/block/machines/fluid_heater_overlay.png",
       .recipeId = EVAP_RECIPE_ID,
-      .minTier = VOLT_MV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .slotCount = 1,
       .inputSlots = 0,
