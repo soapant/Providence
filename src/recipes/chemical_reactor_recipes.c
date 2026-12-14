@@ -32,7 +32,9 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1000 mB 1_3_butadiene + 1000 mB Water + 1 Salt Dust + "
          "1 Sodium Hydroxide Dust -> 2000 mB Polybutadiene Rubber");
   recipe("1000 mB Carbon Monoxide + 1 Sodium Hydroxide Dust -> "
-         "1000 mB Formic Acid");
+         "1000 mB Sodium Formate");
+  recipe("1000 mB Sodium Formate + 500 mB Sulfuric Acid -> "
+         "1000 mB Formic Acid + 1 Sodium Sulfate Dust");
   recipe("1000 mB Styrene Butadiene Rubber + 100 mB Formic Acid -> "
          "1 Rubber + 900 mB Water");
   recipe("1000 mB Polybutadiene Rubber + 100 mB Formic Acid -> "

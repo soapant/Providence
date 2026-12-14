@@ -2512,5 +2512,16 @@
     "tooltip": "Hydrogen Sulfide",
     "voltageTier": "ULV",
     "timeValue": 1.5
+  },
+  {
+    "name": "sodium_formate",
+    "hex": "#b8c4ae",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "65",
+    "displayName": "Sodium Formate",
+    "tooltip": "Sodium Formate",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
   }
 ]

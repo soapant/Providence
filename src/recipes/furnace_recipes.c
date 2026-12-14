@@ -16,6 +16,5 @@ static void RelationFurnaceMaterial(const MaterialData *mat) {
 
 RECIPE_MODULE(FurnaceRelationRecipes, "furnace", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationFurnaceMaterial);
-  recipe("1 Sand -> 1 Glass");
   recipe("2 Oak Log -> 1 Charcoal Dust");
 }
