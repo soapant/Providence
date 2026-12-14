@@ -24,7 +24,7 @@ static void RoasterInit(void) {
       .baseName = "Roaster",
       .overlayTex = "assets/block/machines/ore_washer_overlay.png",
       .recipeId = ROAST_RECIPE_ID,
-      .minTier = VOLT_HV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .slotCount = 3,
       .inputSlots = 1,

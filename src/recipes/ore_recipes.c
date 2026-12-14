@@ -410,8 +410,9 @@ static bool StepMatches(const RouteStep *step, const Vars *vars) {
 
 static void EmitMachineTier(const MaterialData *mat, const char *machine,
                             const char *body) {
+  int stage = StageIndex(mat, machine);
   Recipes_SetContext(machine, VOLT_ULV);
-  recipe_tier_scoped(StageIndex(mat, machine), VOLT_ULV, body);
+  recipe_tier_scoped((VoltageTier)stage, (VoltageTier)stage, body);
 }
 
 static void EmitNoEnergyFor(const char *machine, const char *body) {
