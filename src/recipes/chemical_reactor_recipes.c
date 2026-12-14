@@ -36,6 +36,7 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "-> 1000 mB Sodium Carbonate + 1000 mB Ammonium Chloride");
   recipe("1000 mB Methane + 1000 mB Ammonia + 1000 mB Oxygen -> "
          "1000 mB Cyanide Solution");
+  recipe("500 mB Oil + 1 Sodium Hydroxide Dust -> 1 Grease");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {

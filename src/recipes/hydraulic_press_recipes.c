@@ -14,4 +14,5 @@ RECIPE_MODULE(HydraulicPressRelationRecipes, "hydraulic_press", VOLT_ULV) {
   recipe("1 Steel Plate + 1 Steel Pipe -> 1 Steel Gas Tank");
   recipe("1 Stainless Steel Plate + 1 Stainless Steel Pipe -> "
          "1 Stainless Steel Gas Tank");
+  recipe("2 Kaolin Dust + 1 Silica Dust -> 1 Unfired Ceramic Tile");
 }

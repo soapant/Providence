@@ -838,6 +838,20 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Wet Salt"
+    },
+    {
+      "name": "Unfired Ceramic Tile",
+      "icon": "assets/item/unfired_ceramic_tile.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Unfired Ceramic Tile"
+    },
+    {
+      "name": "Unfired Ceramic Tube",
+      "icon": "assets/item/unfired_ceramic_tube.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Unfired Ceramic Tube"
     }
   ]
 }

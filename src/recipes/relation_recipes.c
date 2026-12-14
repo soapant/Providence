@@ -89,6 +89,9 @@ static const char *const genericRelations[] = {
     "4 Graphite Dust + 1 Resin -> 1 Graphite Anode",
     "2 Steel Plate + 1 Steel Rod -> 1 Steel Flotation Rotor",
     "1 Steel Pipe + 2 Steel Plate -> 1 Steel Froth Launder",
+    "1 Rubber -> 1 Gasket",
+    "1 Steel Ring + 2 Graphite Dust + 1 Rubber -> 1 Mechanical Seal",
+    "4 Diode + 2 Copper 1x Wire -> 1 Rectifier",
 };
 
 static const ShapedRelation shapedRelations[] = {

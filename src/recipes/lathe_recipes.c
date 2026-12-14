@@ -28,6 +28,7 @@ RECIPE_MODULE(LatheRelationRecipes, "lathe", VOLT_ULV) {
   MaterialData_ForEachMaterial(ScrewLatheMaterial);
   MaterialData_ForEachMaterial(WasherLatheMaterial);
   MaterialData_ForEachMaterial(LensLatheMaterial);
+  recipe("1 Steel Rod -> 2 Cotter Pin");
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++)
     recipe_tier(t, "1 material_rod -> 2 material_pin");
   recipe("1 Cast Iron Ingot -> 1 Tailstock");

@@ -64,4 +64,5 @@ static void RelationExtruderMaterial(const MaterialData *mat) {
 
 RECIPE_MODULE(ExtruderRelationRecipes, "extruder", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationExtruderMaterial);
+  recipe("3 Kaolin Dust + 1 Silica Dust -> 1 Unfired Ceramic Tube");
 }
