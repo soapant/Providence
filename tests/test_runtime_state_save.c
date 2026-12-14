@@ -64,6 +64,16 @@ int main(void) {
   ItemHistory_Push(&w, Item_FromName("Stick"));
   ItemHistory_Push(&w, Item_FromName("Glass"));
 
+  assert(ItemBookmark_Toggle(&w, ITEM_BOOKMARK_ENTRY_ITEM,
+                             (uint16_t)Item_FromName("Stick")));
+  assert(ItemBookmark_Toggle(&w, ITEM_BOOKMARK_ENTRY_FLUID,
+                             (uint16_t)Fluid_FromName("water")));
+  assert(ItemBookmark_Toggle(&w, ITEM_BOOKMARK_ENTRY_ITEM,
+                             (uint16_t)Item_FromName("Glass")));
+  assert(!ItemBookmark_Toggle(&w, ITEM_BOOKMARK_ENTRY_ITEM,
+                              (uint16_t)Item_FromName("Glass")));
+  assert(w.itemBookmarkCount == 2);
+
   bool ok =
       World_Save(&w, (Vector3){1, 2, 3}, 0.1f, 0.2f, "test_runtime_state.save",
                  mainInv, 36, craftInv, 9, &cursor, 0);
@@ -90,6 +100,14 @@ int main(void) {
   assert(w.itemHistoryCount == 2);
   assert(w.itemHistory[0] == Item_FromName("Glass"));
   assert(w.itemHistory[1] == Item_FromName("Stick"));
+
+  assert(w.itemBookmarkCount == 2);
+  assert(ItemBookmark_Contains(&w, ITEM_BOOKMARK_ENTRY_ITEM,
+                               (uint16_t)Item_FromName("Stick")));
+  assert(ItemBookmark_Contains(&w, ITEM_BOOKMARK_ENTRY_FLUID,
+                               (uint16_t)Fluid_FromName("water")));
+  assert(!ItemBookmark_Contains(&w, ITEM_BOOKMARK_ENTRY_ITEM,
+                                (uint16_t)Item_FromName("Glass")));
 
   BlockState *st2 = World_GetBlockState(&w, bx, by, bz);
   assert(st2);

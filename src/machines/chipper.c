@@ -8,7 +8,7 @@
 #define CHIPPER_IN_SLOT 0
 #define CHIPPER_OUT_SLOT 1
 #define CHIPPER_TANK_IN 0
-#define CHIPPER_RECIPE_ID "extractor"
+#define CHIPPER_RECIPE_ID "chipper"
 
 static MachineSlot slots[2] = {
     [CHIPPER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},

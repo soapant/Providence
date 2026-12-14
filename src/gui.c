@@ -976,7 +976,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   Rectangle panel = {(float)screen->panelX, (float)screen->panelY,
                      (float)screen->panelW, (float)screen->panelH};
   bool rightItemList =
-      (screen->title[0] && strcmp(screen->title, "Items") == 0);
+      (screen->title[0] && (strcmp(screen->title, "Items") == 0 ||
+                            strcmp(screen->title, "Bookmarks") == 0));
   if (!rightItemList)
     Ui_DrawPanelTex(Ui_TexMainPanel(), panel, WHITE);
   Vector2 mouse = GetMousePosition();

@@ -68,19 +68,10 @@ static void BuildMachineRecipes(bool assembler) {
       "Gasket",
       assembler);
   MachineRecipeRange(
-      VOLT_LV, "Chemical Reactor",
-      "1 Steel Gas Tank + 1 Steel Baffles + 1 Agitator + 1 material_coil + 1 "
-      "voltage_pump + 1 Level Sensor + 1 Flow Meter + 1 Gasket + 1 Lip Seal",
-      assembler);
-  MachineRecipeRange(
       VOLT_LV, "Electrolyzer",
       "1 Steel Gas Tank + 1 Graphite Anode + 1 Copper Cathode Blank + 1 "
       "material_busbar + 1 voltage_chip + 1 Gasket + 1 Level Sensor",
       assembler);
-  MachineRecipeRange(VOLT_LV, "Filter Press",
-                     "2 Steel I Beam + 1 voltage_piston + 1 voltage_pump + 10 "
-                     "material_plate + 1 Screens + 1 Gasket",
-                     assembler);
   MachineRecipeRange(
       VOLT_LV, "Mixer",
       "1 Steel Gas Tank + 1 material_rod + 1 voltage_motor + 1 "

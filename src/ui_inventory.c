@@ -321,6 +321,83 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   }
 }
 
+static void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
+  const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
+  int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
+  int x = 0, y = 0, gridY = pad + 28;
+  int step = slotSize + pad;
+  int height = gridY + ITEM_LIST_ROWS * step + pad + 16 - y;
+  GuiScreen_Init(screen, x, y, width, height, "Bookmarks");
+  uint8_t techTier = World_GetTechTier(&game->world);
+  int cap = game->world.itemBookmarkCount;
+  if (cap < 1)
+    cap = 1;
+  screen->itemList = malloc(sizeof(ItemStack) * (size_t)cap);
+  screen->itemListKind = malloc(sizeof(unsigned char) * (size_t)cap);
+  screen->itemListBorrowed = false;
+  screen->itemListCap = cap;
+  screen->itemListCount = 0;
+  if (screen->itemList != NULL && screen->itemListKind != NULL) {
+    int n = game->world.itemBookmarkCount;
+    if (n > ITEM_BOOKMARK_SLOTS)
+      n = ITEM_BOOKMARK_SLOTS;
+    for (int i = 0; i < n; i++) {
+      ItemBookmarkEntry *bm = &game->world.itemBookmarks[i];
+      if (bm->kind == ITEM_BOOKMARK_ENTRY_FLUID) {
+        Fluid *fl = Fluid_Get((FluidId)bm->id);
+        if (fl == NULL || fl->name == NULL || fl->name[0] == 0)
+          continue;
+        if (fl->scienceTier > techTier)
+          continue;
+        screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_FLUID;
+        screen->itemList[screen->itemListCount++] =
+            (ItemStack){(ItemId)bm->id, 1};
+      } else if (bm->kind == ITEM_BOOKMARK_ENTRY_ITEM) {
+        Item *it = Item_Get((ItemId)bm->id);
+        if (it == NULL || it->type == ITEM_TYPE_NONE || it->name == NULL ||
+            it->name[0] == 0)
+          continue;
+        if (it->scienceTier > techTier) {
+          bool nextScience = it->scienceTier == (uint8_t)(techTier + 1) &&
+                             Item_HasTag((ItemId)bm->id, "science");
+          if (!nextScience)
+            continue;
+        }
+        screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_ITEM;
+        screen->itemList[screen->itemListCount++] =
+            (ItemStack){(ItemId)bm->id, 1};
+      }
+    }
+  }
+  int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+  int maxPage =
+      screen->itemListCount > 0 ? (screen->itemListCount - 1) / visible : 0;
+  int page = game->guiBookmarkScroll;
+  if (page < 0)
+    page = 0;
+  if (page > maxPage)
+    page = maxPage;
+  screen->itemListScroll = page;
+  game->guiBookmarkScroll = page;
+  int start = page * visible;
+  for (int v = 0; v < visible; v++) {
+    int idx = start + v, r = v / ITEM_LIST_COLS, c = v % ITEM_LIST_COLS;
+    if (idx >= screen->itemListCount)
+      break;
+    unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+    if (screen->itemListKind[idx] == ITEM_LIST_ENTRY_FLUID)
+      flags |= GUI_SLOT_FLAG_FLUID_LIST;
+    int slotIdx =
+        Gui_AddSlot(screen,
+                    (Rectangle){(float)(x + pad + c * (slotSize + pad)),
+                                (float)(y + gridY + r * (slotSize + pad)),
+                                (float)slotSize, (float)slotSize},
+                    &screen->itemList[idx], flags, idx);
+    if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
+      screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
+  }
+}
+
 static bool RecipeHasFluidIngredient(const Recipe *r, FluidId fid, bool input) {
   int n = input ? r->inputCount : r->outputCount;
   const Ingredient *ings = input ? r->inputs : r->outputs;
@@ -1593,15 +1670,22 @@ void UiInventory_Update(GameState *game) {
 
   Gui_UpdateScroll(screen, m);
   GuiScreen right;
+  GuiScreen left;
   bool hasRight = screen->showItemList;
-  if (hasRight)
+  if (hasRight) {
     BuildItemListScreen(game, &right);
+    BuildBookmarkListScreen(game, &left);
+  }
   int hovered = -1;
   GuiScreen *slScreen = screen;
   GuiSlot *sl = Gui_HitTest(screen, m, &hovered);
   if (sl == NULL && hasRight) {
     sl = Gui_HitTest(&right, m, &hovered);
     slScreen = &right;
+  }
+  if (sl == NULL && hasRight) {
+    sl = Gui_HitTest(&left, m, &hovered);
+    slScreen = &left;
   }
   if (game->recipeView.open) {
     GuiLayout l = Gui_MakeLayout(game->w, game->h);
@@ -1633,6 +1717,21 @@ void UiInventory_Update(GameState *game) {
       if (game->gui.itemListScroll > maxPage)
         game->gui.itemListScroll = 0;
     }
+    int bmMaxPage =
+        left.itemListCount > 0 ? (left.itemListCount - 1) / visible : 0;
+    Rectangle bmLeftArrow = {(float)(left.panelX + 8), (float)(left.panelY + 4),
+                             24, 20};
+    Rectangle bmRightArrow = {(float)(left.panelX + left.panelW - 32),
+                              (float)(left.panelY + 4), 24, 20};
+    if (CheckCollisionPointRec(m, bmLeftArrow)) {
+      game->guiBookmarkScroll--;
+      if (game->guiBookmarkScroll < 0)
+        game->guiBookmarkScroll = bmMaxPage;
+    } else if (CheckCollisionPointRec(m, bmRightArrow)) {
+      game->guiBookmarkScroll++;
+      if (game->guiBookmarkScroll > bmMaxPage)
+        game->guiBookmarkScroll = 0;
+    }
   }
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     game->guiSearchActive =
@@ -1656,6 +1755,21 @@ void UiInventory_Update(GameState *game) {
   }
 
   UpdateCraftingOutput(screen, game);
+
+  if (!game->guiSearchActive && !game->recipeView.open && sl != NULL &&
+      hasRight && (slScreen == &right || slScreen == &left) &&
+      (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && IsKeyPressed(KEY_A)) {
+    ItemId bid = ITEM_NONE;
+    FluidId bfid = FLUID_NONE;
+    if (RecipeView_SlotTarget(sl, slScreen, &bid, &bfid)) {
+      if (bfid != FLUID_NONE)
+        ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_FLUID,
+                            (uint16_t)bfid);
+      else if (bid != ITEM_NONE)
+        ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_ITEM,
+                            (uint16_t)bid);
+    }
+  }
 
   if (!game->guiSearchActive && !game->recipeView.open &&
       (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U))) {
@@ -1970,8 +2084,10 @@ void UiInventory_Update(GameState *game) {
 
   if (!game->guiOpen)
     GuiScreen_Free(&tmp);
-  if (hasRight)
+  if (hasRight) {
     GuiScreen_Free(&right);
+    GuiScreen_Free(&left);
+  }
 
   if (game->guiSearchActive) {
     if ((IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL)) &&
@@ -2035,12 +2151,16 @@ void UiInventory_Draw(GameState *game) {
     screen = &tmp;
   }
   GuiScreen right;
+  GuiScreen left;
   bool hasRight = screen->showItemList;
-  if (hasRight)
+  if (hasRight) {
     BuildItemListScreen(game, &right);
+    BuildBookmarkListScreen(game, &left);
+  }
   if (!game->recipeView.open)
     GuiScreen_Draw(screen, hasRight ? NULL : &game->cursorStack);
   if (hasRight) {
+    GuiScreen_Draw(&left, NULL);
     GuiScreen_Draw(&right, &game->cursorStack);
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
     int maxPage =
@@ -2058,6 +2178,34 @@ void UiInventory_Draw(GameState *game) {
                Ui_Scale(34), 0, maxPage > 0 ? lc : GRAY);
     DrawTextEx(Ui_Font(), ">", (Vector2){rightArrow.x + 4, rightArrow.y - 8},
                Ui_Scale(34), 0, maxPage > 0 ? rc : GRAY);
+    {
+      int bmVisible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+      int bmMaxPage =
+          left.itemListCount > 0 ? (left.itemListCount - 1) / bmVisible : 0;
+      int bmPage = left.itemListScroll;
+      Rectangle bmLeftArrow = {(float)(left.panelX + 8),
+                               (float)(left.panelY + 4), 24, 20};
+      Rectangle bmRightArrow = {(float)(left.panelX + left.panelW - 32),
+                                (float)(left.panelY + 4), 24, 20};
+      Color blc = CheckCollisionPointRec(GetMousePosition(), bmLeftArrow)
+                      ? YELLOW
+                      : WHITE;
+      Color brc = CheckCollisionPointRec(GetMousePosition(), bmRightArrow)
+                      ? YELLOW
+                      : WHITE;
+      DrawTextEx(Ui_Font(), "<",
+                 (Vector2){bmLeftArrow.x + 4, bmLeftArrow.y - 8}, Ui_Scale(34),
+                 0, bmMaxPage > 0 ? blc : GRAY);
+      DrawTextEx(Ui_Font(), ">",
+                 (Vector2){bmRightArrow.x + 4, bmRightArrow.y - 8},
+                 Ui_Scale(34), 0, bmMaxPage > 0 ? brc : GRAY);
+      const char *bpt = TextFormat("%d/%d", bmPage + 1, bmMaxPage + 1);
+      Vector2 bts = MeasureTextEx(Ui_Font(), bpt, Ui_Scale(18), 0);
+      DrawTextEx(Ui_Font(), bpt,
+                 (Vector2){left.panelX + (left.panelW - bts.x) / 2 - 6,
+                           left.panelY},
+                 Ui_Scale(26), 0, WHITE);
+    }
     int sepY = ItemListHistoryY(right.panelY) - 9;
     DrawRectangle(right.panelX + 8, sepY, right.panelW - 16, 2,
                   (Color){160, 160, 160, 220});
@@ -2083,6 +2231,8 @@ void UiInventory_Draw(GameState *game) {
     RecipeView_Draw(game, game->w, game->h);
   if (!game->guiOpen)
     GuiScreen_Free(&tmp);
-  if (hasRight)
+  if (hasRight) {
     GuiScreen_Free(&right);
+    GuiScreen_Free(&left);
+  }
 }

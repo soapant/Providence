@@ -208,6 +208,9 @@ typedef struct World {
   uint8_t techTier;
   ItemId itemHistory[ITEM_HISTORY_SLOTS];
   int itemHistoryCount;
+  ItemBookmarkEntry itemBookmarks[ITEM_BOOKMARK_SLOTS];
+  int itemBookmarkCount;
+  uint32_t itemBookmarkVersion;
   void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count,
                  void *ctx);
   void *dropCtx;
