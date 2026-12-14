@@ -1,4 +1,5 @@
 #include "game.h"
+#include "commands.h"
 #include "gui.h"
 #include "ui_inventory.h"
 #include "block.h"
@@ -320,6 +321,12 @@ void Game_Update(GameState *game) {
     return;
   }
 
+  bool cmdEscaped = Commands_Update(game);
+  if (Commands_IsOpen()) {
+    World_Update(&game->world, game->player.camera.position);
+    return;
+  }
+
   if (IsKeyPressed(KEY_E) && !(game->invOpen && game->guiSearchActive)) {
     if (game->invOpen && game->recipeView.open) {
       game->recipeView.open = false;
@@ -341,7 +348,7 @@ void Game_Update(GameState *game) {
     }
   }
 
-  if (!game->invOpen && IsKeyPressed(KEY_ESCAPE)) {
+  if (!game->invOpen && !cmdEscaped && IsKeyPressed(KEY_ESCAPE)) {
     game->paused = true;
     EnableCursor();
     GetMouseDelta();
@@ -1117,6 +1124,7 @@ void Game_Draw2D(GameState *game) {
   Game_DrawHotbar(game);
   if (game->invOpen)
     Game_DrawInventory(game);
+  Commands_Draw(game);
   if (game->paused)
     Game_DrawPauseMenu(game);
 }
