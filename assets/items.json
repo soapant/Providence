@@ -67,6 +67,15 @@
       "displayName": "Cobblestone"
     },
     {
+      "name": "Crushed Stone",
+      "displayName": "Crushed Stone",
+      "icon": "assets/item/ores/stone_crushed.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "crushed",
+      "tier": "ULV"
+    },
+    {
       "name": "Glass",
       "icon": "assets/block/glass.png",
       "maxStack": 64,

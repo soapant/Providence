@@ -759,6 +759,54 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Alumina Dust",
+      "displayName": "Alumina Dust",
+      "icon": "assets/item/dusts/alumina_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Potash Dust",
+      "displayName": "Potash Dust",
+      "icon": "assets/item/dusts/potash_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Quartz Dust",
+      "displayName": "Quartz Dust",
+      "icon": "assets/item/dusts/quartz_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Lithium Dust",
+      "displayName": "Lithium Dust",
+      "icon": "assets/item/dusts/lithium_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Calcite Dust",
+      "displayName": "Calcite Dust",
+      "icon": "assets/item/dusts/calcite_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Magnesia Dust",
+      "displayName": "Magnesia Dust",
+      "icon": "assets/item/dusts/magnesia_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }

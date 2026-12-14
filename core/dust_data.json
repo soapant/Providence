@@ -663,5 +663,47 @@
     "hue_shift": "36.00",
     "saturation": "2.09",
     "brightness": "93.73"
+  },
+  {
+    "name": "alumina",
+    "hex": "#e6dfd5",
+    "hue_shift": "35.29",
+    "saturation": "7.39",
+    "brightness": "90.20"
+  },
+  {
+    "name": "potash",
+    "hex": "#d9cfc4",
+    "hue_shift": "31.43",
+    "saturation": "9.68",
+    "brightness": "85.10"
+  },
+  {
+    "name": "quartz",
+    "hex": "#ece8e1",
+    "hue_shift": "38.18",
+    "saturation": "4.66",
+    "brightness": "92.55"
+  },
+  {
+    "name": "lithium",
+    "hex": "#b8bec4",
+    "hue_shift": "210.00",
+    "saturation": "6.12",
+    "brightness": "76.86"
+  },
+  {
+    "name": "calcite",
+    "hex": "#e8e4da",
+    "hue_shift": "42.86",
+    "saturation": "6.03",
+    "brightness": "90.98"
+  },
+  {
+    "name": "magnesia",
+    "hex": "#EDEAE4",
+    "hue_shift": "45.00",
+    "saturation": "5.00",
+    "brightness": "92.00"
   }
 ]
