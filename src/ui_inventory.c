@@ -587,6 +587,24 @@ static void RecipeView_Activate(GameState *game, ItemId id, int mode,
     ItemHistory_Push(&game->world, id);
 }
 
+static void RecipeView_OpenTarget(GameState *game, ItemId item, FluidId fluid,
+                                  int mode) {
+  if (fluid != FLUID_NONE)
+    RecipeView_OpenFluid(game, fluid, mode);
+  else if (item != ITEM_NONE)
+    RecipeView_Activate(game, item, mode, true);
+}
+
+static void RecipeView_BookmarkTarget(GameState *game, ItemId item,
+                                      FluidId fluid) {
+  if (fluid != FLUID_NONE)
+    ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_FLUID,
+                        (uint16_t)fluid);
+  else if (item != ITEM_NONE)
+    ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_ITEM,
+                        (uint16_t)item);
+}
+
 static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
                                   ItemId *item, FluidId *fluid) {
   if (sl == NULL)
@@ -1637,17 +1655,11 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
   }
   GuiScreen_Free(&preview);
-  if (hoverRecipeBookmark) {
-    if (hoverRecipeFluid != FLUID_NONE)
-      ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_FLUID,
-                          (uint16_t)hoverRecipeFluid);
-    else if (hoverRecipeItem != ITEM_NONE)
-      ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_ITEM,
-                          (uint16_t)hoverRecipeItem);
-  } else if (hoverRecipeFluid != FLUID_NONE)
-    RecipeView_OpenFluid(game, hoverRecipeFluid, hoverRecipeMode);
-  else if (hoverRecipeItem != ITEM_NONE)
-    RecipeView_Activate(game, hoverRecipeItem, hoverRecipeMode, true);
+  if (hoverRecipeBookmark)
+    RecipeView_BookmarkTarget(game, hoverRecipeItem, hoverRecipeFluid);
+  else
+    RecipeView_OpenTarget(game, hoverRecipeItem, hoverRecipeFluid,
+                          hoverRecipeMode);
   if (r->energyType == RECIPE_ENERGY_EU) {
     VoltageTier machineTier =
         m != NULL ? (VoltageTier)m->voltageTier : (VoltageTier)r->voltageFloor;
@@ -1902,14 +1914,8 @@ void UiInventory_Update(GameState *game) {
   if (!game->guiSearchActive && !game->recipeView.open && IsKeyPressed(KEY_A)) {
     ItemId bid = ITEM_NONE;
     FluidId bfid = FLUID_NONE;
-    if (RecipeView_SlotTarget(sl, slScreen, &bid, &bfid)) {
-      if (bfid != FLUID_NONE)
-        ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_FLUID,
-                            (uint16_t)bfid);
-      else if (bid != ITEM_NONE)
-        ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_ITEM,
-                            (uint16_t)bid);
-    }
+    if (RecipeView_SlotTarget(sl, slScreen, &bid, &bfid))
+      RecipeView_BookmarkTarget(game, bid, bfid);
   }
 
   if (!game->guiSearchActive && !game->recipeView.open &&
@@ -1918,11 +1924,7 @@ void UiInventory_Update(GameState *game) {
     ItemId rid = ITEM_NONE;
     FluidId rfid = FLUID_NONE;
     RecipeView_SlotTarget(sl, slScreen, &rid, &rfid);
-    if (rfid != FLUID_NONE) {
-      RecipeView_OpenFluid(game, rfid, mode);
-    } else if (rid != ITEM_NONE) {
-      RecipeView_Activate(game, rid, mode, true);
-    }
+    RecipeView_OpenTarget(game, rid, rfid, mode);
   }
 
   if (leftPressed && !game->recipeView.open && game->guiOpen &&
@@ -2021,7 +2023,7 @@ void UiInventory_Update(GameState *game) {
       (leftPressed || rightPressed)) {
     FluidId fid = SlotFluid(sl);
     if (fid != FLUID_NONE) {
-      RecipeView_OpenFluid(game, fid, rightPressed ? 1 : 0);
+      RecipeView_OpenTarget(game, ITEM_NONE, fid, rightPressed ? 1 : 0);
       sl = NULL;
     }
   }
