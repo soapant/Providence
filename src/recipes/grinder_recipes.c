@@ -1,0 +1,13 @@
+#include "recipes.h"
+#include "module_init.h"
+
+RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_LV) {
+  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
+    recipe_tier(t, "1 material_ring + 1 material_foil + 1 Grease -> "
+                   "1 material_piston_ring");
+  }
+  recipe("1 Steel Ingot -> 2 Steel Ball");
+  recipe("1 Silicon Ingot -> 2 Silicon Die");
+  recipe("1 Quartz Dust -> 1 Piezo Disc");
+  recipe("1 Neodymium Ingot -> 2 Neodymium Magnet");
+}
