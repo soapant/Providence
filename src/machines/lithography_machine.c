@@ -17,7 +17,7 @@ static MachineSlot lithographyMachineSlots[] = {
 static void LithographyMachineInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Lithography Machine",
-      .overlayTex = "assets/block/machines/lithography_machine_overlay.png",
+      .overlayTex = "assets/block/machines/unpacker_overlay.png",
       .recipeId = LITHOGRAPHY_MACHINE_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = lithographyMachineSlots,
