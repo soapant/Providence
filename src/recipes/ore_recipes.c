@@ -88,12 +88,13 @@ static const RouteStep route_kroll_steps[] = {
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_coke_steps[] = {
-    {"coke_oven", "", "1 {concentrated}", "{ymult} {pure} + {gas_half} mB Tar"},
+    {"coke_oven", "", "1 {concentrated}",
+     "{ymult} {pure} + {gas_half} mB Tar + 1 Soot Dust@10%"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_coal_coke_steps[] = {
     {"coke_oven", "", "1 {concentrated}",
-     "{ymult} Coke Dust + {gas_half} mB Tar"},
+     "{ymult} Coke Dust + {gas_half} mB Tar + 1 Soot Dust@10%"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_mercury_roast_steps[] = {
