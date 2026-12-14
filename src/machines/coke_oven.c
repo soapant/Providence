@@ -5,15 +5,14 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define COKE_IN_SLOT 0
-#define COKE_OUT_SLOT 1
-#define COKE_GAS_TANK 0
-#define COKE_GAS_TANK_B 1
 #define COKE_RECIPE_ID "coke_oven"
 
 static MachineSlot slots[] = {
-    [COKE_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [COKE_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [0] = {.role = MACHINE_SLOT_INPUT},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_INPUT},
+    [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     {.role = MACHINE_SLOT_NONE},
 };
 

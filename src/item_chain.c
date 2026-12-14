@@ -180,6 +180,9 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
                                  recipeCount);
       int chosenPos = -1;
       if (upstream && found > 0) {
+        bool bestCyclic = true;
+        bool bestChanced = true;
+        int bestEff = 1 << 30;
         for (int ci = 0; ci < found; ci++) {
           const Recipe *cand = Recipes_Get(scratch[ci]);
           if (cand == NULL)
@@ -222,9 +225,34 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
               }
             }
           }
-          if (!cyclic) {
+          int nodeChance = 100;
+          for (int oj = 0; oj < cand->outputCount; oj++) {
+            const Ingredient *oing = &cand->outputs[oj];
+            if ((node.kind == CHAIN_KIND_ITEM &&
+                 oing->kind == INGREDIENT_ITEM &&
+                 oing->item == (ItemId)node.id) ||
+                (node.kind == CHAIN_KIND_FLUID &&
+                 oing->kind == INGREDIENT_FLUID &&
+                 oing->fluid == (FluidId)node.id)) {
+              nodeChance =
+                  cand->outputChance != NULL ? cand->outputChance[oj] : 100;
+              break;
+            }
+          }
+          bool chanced = nodeChance < 100;
+          int eff = ChainRecipeEffectiveTier(cand);
+          bool better =
+              chosenPos < 0 ||
+              (cyclic != bestCyclic
+                   ? !cyclic
+                   : (eff != bestEff ? eff < bestEff
+                                     : (chanced != bestChanced ? !chanced
+                                                                : false)));
+          if (better) {
+            bestCyclic = cyclic;
+            bestChanced = chanced;
+            bestEff = eff;
             chosenPos = ci;
-            break;
           }
         }
         if (chosenPos < 0)
