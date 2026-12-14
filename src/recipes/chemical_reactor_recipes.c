@@ -47,7 +47,7 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("500 mB Oil + 1 Sodium Hydroxide Dust -> 1 Grease");
   recipe("1 Copper Clad Laminate + 250 mB Ferric Chloride -> "
          "1 Circuit Board + 250 mB Acid Tailings");
-  recipe("1 Iron Dust + 2 Silica Dust -> 1 Catalyst");
+  recipe("1 Tin Dust + 2 Silica Dust -> 1 Catalyst");
   recipe("1 Magnesium Dust + 500 mB Oxygen -> 1 Magnesium Oxide Dust");
   recipe("1 Sodium Sulfate Dust + 2 Carbon Dust -> 1 Sodium Sulfide Dust + "
          "500 mB Carbon Dioxide");
