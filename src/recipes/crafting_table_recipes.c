@@ -3,6 +3,9 @@
 
 RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
     recipe("8 Oak Planks -> 1 Chest");
-    for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++)
-        recipe_tier(t, "8 material_plate -> 1 voltage_machine_casing");
+    recipe("8 Cobblestone -> 1 Furnace");
+    for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
+      recipe_tier(t, "8 material_plate -> 1 voltage_machine_casing");
+      recipe_tier(t, "1 voltage_machine_casing + 4 material_bolt + 2 material_plate + 4 material_screw -> 1 voltage_machine_hull");
+    }
 }

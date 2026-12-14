@@ -33,9 +33,6 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeSingle(
       "Drum", "6 material_plate + 2 material_ring + 1 Lip Seal + 1 Gasket");
 
-  MachineRecipeSingle("Furnace", "1 Steel Furnace Shell + 1 Ceramic Tiles + 4 "
-                                 "material_rod + 1 material_pipe + 1 "
-                                 "voltage_machine_hull");
   MachineRecipeSingle("Burner Generator",
                       "1 Steel Gas Tank + 2 voltage_piston + 1 voltage_motor + "
                       "1 material_busbar + 1 Gasket + 1 voltage_breaker + 1 "
