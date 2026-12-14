@@ -102,7 +102,7 @@ int main(void) {
     uint8_t tk = CHAIN_KIND_ITEM;
     ItemId titem = ITEM_NONE;
     FluidId tfluid = FLUID_NONE;
-    assert(ItemChain_Resolve("Tin Plate", &tk, &titem, &tfluid) >= 1);
+    assert(ItemChain_Resolve("Aluminium Wrench", &tk, &titem, &tfluid) >= 1);
     assert(tk == CHAIN_KIND_ITEM);
     ChainGraph tg;
     assert(ItemChain_Build(tk, titem, tfluid, CHAIN_UPSTREAM, 2, &tg));
@@ -113,6 +113,20 @@ int main(void) {
         hasTag = true;
     assert(hasTag);
     ItemChain_Free(&tg);
+  }
+
+  {
+    ChainGraph up;
+    assert(ItemChain_Build(CHAIN_KIND_ITEM, item, fluid, CHAIN_UPSTREAM, 128,
+                           &up));
+    assert(!GraphHasItem(&up, "Raw Tungsten Ore"));
+    assert(GraphHasItem(&up, "Raw Copper Ore"));
+    for (int i = 0; i < up.nodeCount; i++) {
+      if (up.nodes[i].kind == CHAIN_KIND_TAG)
+        continue;
+      assert(up.amount != NULL && up.amount[i] > 0);
+    }
+    ItemChain_Free(&up);
   }
 
   uint8_t k2 = CHAIN_KIND_ITEM;

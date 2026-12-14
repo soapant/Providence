@@ -67,6 +67,8 @@ static bool ChainAppendRecipe(ChainGraph *g, int recipeIndex, int depth) {
   return true;
 }
 
+static int ChainRecipeEffectiveTier(const Recipe *r);
+
 static bool RecipeHasFluid(const Recipe *r, FluidId fid, bool output) {
   int n = output ? r->outputCount : r->inputCount;
   const Ingredient *ings = output ? r->outputs : r->inputs;
@@ -152,6 +154,12 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
     ChainNode node = out->nodes[qi];
     if (node.kind == CHAIN_KIND_TAG)
       continue;
+    bool nodeWorld =
+        node.kind == CHAIN_KIND_ITEM
+            ? (Item_HasTag((ItemId)node.id, "worldgen") ||
+               Item_HasTag((ItemId)node.id, "raw") ||
+               Item_HasTag((ItemId)node.id, "raw_ore"))
+            : GasGen_IsCollectedFluid((FluidId)node.id);
     bool canExpand = node.depth < maxDepth;
     for (int pass = 0; pass < 2; pass++) {
       bool upstream = pass == 0;
@@ -160,6 +168,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
       if (!upstream && (direction & CHAIN_DOWNSTREAM) == 0)
         continue;
       int found = 0;
+      if (upstream && nodeWorld)
+        continue;
       if (node.kind == CHAIN_KIND_ITEM)
         found = upstream ? Recipes_FindByOutput((ItemId)node.id, scratch,
                                                  recipeCount)
@@ -168,9 +178,62 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
       else
         found = FindFluidRecipes((FluidId)node.id, upstream, scratch,
                                  recipeCount);
-      if (upstream && found > 0 && out->producerRecipe[qi] < 0)
-        out->producerRecipe[qi] = scratch[0];
+      int chosenPos = -1;
+      if (upstream && found > 0) {
+        for (int ci = 0; ci < found; ci++) {
+          const Recipe *cand = Recipes_Get(scratch[ci]);
+          if (cand == NULL)
+            continue;
+          bool cyclic = false;
+          for (int ii2 = 0; ii2 < cand->inputCount && !cyclic; ii2++) {
+            const Ingredient *cing = &cand->inputs[ii2];
+            if (cing->kind != INGREDIENT_ITEM &&
+                cing->kind != INGREDIENT_FLUID)
+              continue;
+            if ((node.kind == CHAIN_KIND_ITEM &&
+                 cing->kind == INGREDIENT_ITEM &&
+                 cing->item == (ItemId)node.id) ||
+                (node.kind == CHAIN_KIND_FLUID &&
+                 cing->kind == INGREDIENT_FLUID &&
+                 cing->fluid == (FluidId)node.id)) {
+              cyclic = true;
+              break;
+            }
+            int firstBuf[1];
+            int firstFound =
+                cing->kind == INGREDIENT_ITEM
+                    ? Recipes_FindByOutput(cing->item, firstBuf, 1)
+                    : FindFluidRecipes(cing->fluid, true, firstBuf, 1);
+            if (firstFound <= 0)
+              continue;
+            const Recipe *r2 = Recipes_Get(firstBuf[0]);
+            if (r2 == NULL)
+              continue;
+            for (int jj = 0; jj < r2->inputCount; jj++) {
+              const Ingredient *ring = &r2->inputs[jj];
+              if ((node.kind == CHAIN_KIND_ITEM &&
+                   ring->kind == INGREDIENT_ITEM &&
+                   ring->item == (ItemId)node.id) ||
+                  (node.kind == CHAIN_KIND_FLUID &&
+                   ring->kind == INGREDIENT_FLUID &&
+                   ring->fluid == (FluidId)node.id)) {
+                cyclic = true;
+                break;
+              }
+            }
+          }
+          if (!cyclic) {
+            chosenPos = ci;
+            break;
+          }
+        }
+        if (chosenPos < 0)
+          chosenPos = 0;
+        out->producerRecipe[qi] = scratch[chosenPos];
+      }
       for (int fi = 0; fi < found; fi++) {
+        if (upstream && fi != chosenPos)
+          continue;
         int ridx = scratch[fi];
         if (ridx < 0 || ridx >= recipeCount || visRecipe[ridx])
           continue;
@@ -510,21 +573,21 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
             i + 1 < graph->nodeCount ? "," : "");
   }
   fputs("  ],\n  \"recipes\": [\n", f);
-  unsigned long long timeByTier[VOLT_COUNT];
+  double timeByTier[VOLT_COUNT];
   memset(timeByTier, 0, sizeof(timeByTier));
   for (int i = 0; i < graph->recipeCount; i++) {
     const Recipe *r = Recipes_Get(graph->recipes[i].recipeIndex);
     if (r == NULL)
       continue;
     if (r->scienceTier < VOLT_COUNT)
-      timeByTier[r->scienceTier] += r->time;
+      timeByTier[r->scienceTier] += r->time / 20.0;
     fprintf(f, "    {\"index\": %d, \"machine\": ", graph->recipes[i].recipeIndex);
     ChainJStr(f, r->machine);
     fprintf(f,
             ", \"mode\": %d, \"scienceTier\": %d, \"effectiveTier\": %d, "
-            "\"euPerTick\": %u, \"timeTicks\": %u, \"depth\": %d, \"inputs\": [",
+            "\"euPerTick\": %u, \"timeSeconds\": %g, \"depth\": %d, \"inputs\": [",
             (int)r->mode, (int)r->scienceTier, ChainRecipeEffectiveTier(r),
-            (unsigned)r->euPerTick, (unsigned)r->time,
+            (unsigned)r->euPerTick, r->time / 20.0,
             graph->recipes[i].depth);
     for (int j = 0; j < r->inputCount; j++) {
       if (j > 0)
@@ -556,6 +619,9 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
       if (r == NULL)
         continue;
       for (int j = 0; j < r->outputCount; j++) {
+        int chance = r->outputChance != NULL ? r->outputChance[j] : 100;
+        if (chance < 100)
+          continue;
         if (r->outputs[j].kind == INGREDIENT_ITEM &&
             r->outputs[j].item < ic2)
           hasProdItem[r->outputs[j].item] = 1;
@@ -570,8 +636,12 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
         continue;
       bool fundamental =
           node->kind == CHAIN_KIND_ITEM
-              ? (node->id < (uint32_t)ic2 && !hasProdItem[node->id])
-              : (node->id < (uint32_t)fc2 && !hasProdFluid[node->id]);
+              ? ((node->id < (uint32_t)ic2 && !hasProdItem[node->id]) ||
+                 Item_HasTag((ItemId)node->id, "worldgen") ||
+                 Item_HasTag((ItemId)node->id, "raw") ||
+                 Item_HasTag((ItemId)node->id, "raw_ore"))
+              : ((node->id < (uint32_t)fc2 && !hasProdFluid[node->id]) ||
+                 GasGen_IsCollectedFluid((FluidId)node->id));
       if (!fundamental)
         continue;
       const char *name = NULL;
@@ -613,7 +683,7 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
       fputs(", ", f);
     firstTime = false;
     ChainJStr(f, VoltageTier_Name((VoltageTier)t));
-    fprintf(f, ": %llu", timeByTier[t]);
+    fprintf(f, ": %g", timeByTier[t]);
   }
   fputs("}\n}\n", f);
 }
