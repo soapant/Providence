@@ -890,7 +890,7 @@ static void DrawTargetInfo(GameState *game) {
   float textXOff = pad + iconSize + 8.0f;
   float w = 220.0f;
   for (int i = 0; i < lineCount; i++) {
-    float tw = Ui_MeasureTextMarkup(lines[i], Ui_Scale(i == 0 ? 20 : 16));
+    float tw = Ui_MeasureTextMarkup(lines[i], Ui_Scale(20));
     float need = textXOff + tw + pad;
     if (need > w)
       w = need;
