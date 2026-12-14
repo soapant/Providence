@@ -184,7 +184,7 @@ static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
   SB_Free(&buf);
 }
 
-RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
+RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {
   RelationVoltageTierRecipes(VOLT_ULV, true, false);
   for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
        i++)

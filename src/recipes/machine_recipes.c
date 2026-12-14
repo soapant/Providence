@@ -259,6 +259,6 @@ RECIPE_MODULE(MachineCraftingRecipes, "crafting_table", VOLT_ULV) {
   BuildMachineRecipes(false);
 }
 
-RECIPE_MODULE(MachineAssemblerRecipes, "assembler", VOLT_LV) {
+RECIPE_MODULE(MachineAssemblerRecipes, "assembler", VOLT_ULV) {
   BuildMachineRecipes(true);
 }
