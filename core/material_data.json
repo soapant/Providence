@@ -2100,5 +2100,23 @@
     "maxTier": "ZPM",
     "euLossPerBlock": "0",
     "timeValue": 2.6
+  },
+  {
+    "name": "fluorite",
+    "hex": "#9ec4c9",
+    "hue_shift": "187.06",
+    "saturation": "21.52",
+    "brightness": "78.82",
+    "displayName": "Fluorite",
+    "maxTier": "MV",
+    "euLossPerBlock": "8",
+    "hasOre": "yes",
+    "veinWeight": "25",
+    "companions": "calcite:15",
+    "crush_fluid": "water",
+    "crush_chanced_outputs": "stone_dust:20;calcite:8;fluorite:10",
+    "crush_output_fluid": "ore_slurry",
+    "concentration": "sorting",
+    "timeValue": 0.8
   }
 ]

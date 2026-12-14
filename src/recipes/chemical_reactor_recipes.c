@@ -37,3 +37,15 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1000 mB methane + 1000 mB ammonia + 1000 mB oxygen -> "
          "1000 mB cyanide_solution");
 }
+
+RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {
+  recipe("1000 mB sodium_aluminate_solution + 1000 mB carbon_dioxide -> "
+         "2 Aluminium Hydroxide Dust + 1000 mB sodium_carbonate");
+  recipe("1000 mB sodium_carbonate + 2 Aluminium Hydroxide Dust + "
+         "1000 mB hydrogen_fluoride -> 1000 mB cryolite + 1000 mB water");
+}
+
+RECIPE_MODULE(ChemicalReactorRecipesHV, "chemical_reactor", VOLT_HV) {
+  recipe("2 Concentrated Fluorite + 1000 mB sulfuric_acid -> "
+         "1000 mB hydrogen_fluoride + 1000 mB acid_tailings");
+}

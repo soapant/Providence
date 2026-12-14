@@ -822,6 +822,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Extruder Mold Long Rod"
+    },
+    {
+      "name": "Aluminium Hydroxide Dust",
+      "icon": "assets/item/aluminium_hydroxide_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Aluminium Hydroxide Dust"
     }
   ]
 }
