@@ -367,7 +367,7 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   return true;
 }
 
-static bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
+bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
   const MachineDef *m = ctx->def;
   bool anyInput = false;
   for (int i = 0; i < m->energyStorageCount; i++)

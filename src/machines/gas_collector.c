@@ -18,31 +18,6 @@ static uint32_t GasCollectorRate(VoltageTier tier) {
   return 100u * (uint32_t)(tier + 1);
 }
 
-static bool GasCollectorConsumeEu(MachineContext *ctx, uint64_t eu) {
-  uint64_t available = 0;
-  for (int i = 0; i < ctx->def->energyStorageCount; i++) {
-    if (!ctx->def->energyStorages[i].input)
-      continue;
-    BlockEnergyStorage *es = MachineCtx_Energy(ctx, i);
-    if (es != NULL)
-      available += es->amount;
-  }
-  if (available < eu)
-    return false;
-  uint64_t remaining = eu;
-  for (int i = 0; i < ctx->def->energyStorageCount && remaining > 0; i++) {
-    if (!ctx->def->energyStorages[i].input)
-      continue;
-    BlockEnergyStorage *es = MachineCtx_Energy(ctx, i);
-    if (es == NULL)
-      continue;
-    uint64_t take = es->amount < remaining ? es->amount : remaining;
-    es->amount -= take;
-    remaining -= take;
-  }
-  return true;
-}
-
 static void GasCollectorTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world || ctx->def->fluidTankCount < 1)
     return;
@@ -59,7 +34,7 @@ static void GasCollectorTick(MachineContext *ctx) {
   if (!tankOk)
     return;
   VoltageTier tier = Machine_EffectiveTier(ctx);
-  if (!GasCollectorConsumeEu(ctx, VoltageTier_EuPerTick(tier)))
+  if (!Machine_PayEu(ctx, VoltageTier_EuPerTick(tier)))
     return;
   uint32_t cycle = ctx->def->defaultTime > 0 ? ctx->def->defaultTime : 200;
   int progress = MachineCtx_GetProgress(ctx) + 1;

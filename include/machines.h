@@ -140,6 +140,7 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
 int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
 uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu);
+bool Machine_PayEu(MachineContext *ctx, uint64_t eu);
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 
 static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {
