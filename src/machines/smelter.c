@@ -13,11 +13,12 @@
 #define SMELT_TANK_OUT_B 1
 #define SMELT_RECIPE_ID "smelter"
 
-static MachineSlot slots[4] = {
+static MachineSlot slots[] = {
     [SMELT_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [SMELT_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [SMELT_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [SMELT_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void SmelterInit(void) {
@@ -27,10 +28,6 @@ static void SmelterInit(void) {
       .recipeId = SMELT_RECIPE_ID,
       .minTier = VOLT_UV,
       .slots = slots,
-      .slotCount = 4,
-      .inputSlots = 2,
-      .outputSlots = 2,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.output = true},

@@ -11,6 +11,7 @@ static MachineSlot crystalPullerSlots[] = {
     [0] = {.role = MACHINE_SLOT_INPUT},
     [1] = {.role = MACHINE_SLOT_INPUT},
     [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void CrystalPullerInit(void) {
@@ -20,10 +21,6 @@ static void CrystalPullerInit(void) {
       .recipeId = CRYSTAL_PULLER_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = crystalPullerSlots,
-      .slotCount = 3,
-      .inputSlots = 2,
-      .outputSlots = 1,
-      .fluidTankCount = 1,
       .fluidTanks =
           {
               [0] = {.input = true},

@@ -219,12 +219,21 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   def.tiers = tiers;
   def.tierCount = tierCount;
   def.machine.kind = MACHINE_KIND_EU_CONSUMER;
-  def.machine.inputSlots = d->inputSlots;
-  def.machine.outputSlots = d->outputSlots;
-  def.machine.slotCount = d->slotCount;
   def.machine.slots = d->slots;
-  def.machine.fluidTankCount = d->fluidTankCount;
-  for (int i = 0; i < d->fluidTankCount && i < BLOCK_FLUID_TANKS_MAX; i++)
+  def.machine.slotCount = 0;
+  if (d->slots != NULL) {
+    int n = 0;
+    while (n < 256 && d->slots[n].role != MACHINE_SLOT_NONE)
+      n++;
+    def.machine.slotCount = n;
+  }
+  def.machine.fluidTankCount = 0;
+  while (def.machine.fluidTankCount < BLOCK_FLUID_TANKS_MAX &&
+         (d->fluidTanks[def.machine.fluidTankCount].input ||
+          d->fluidTanks[def.machine.fluidTankCount].output ||
+          d->fluidTanks[def.machine.fluidTankCount].capacity != 0))
+    def.machine.fluidTankCount++;
+  for (int i = 0; i < def.machine.fluidTankCount; i++)
     def.machine.fluidTanks[i] = d->fluidTanks[i];
   def.machine.energyStorageCount = 1;
   def.machine.energyStorages[0].input = true;

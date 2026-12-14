@@ -14,10 +14,11 @@
 #define ELECTRO_TANK_OUT_C 3
 #define ELECTRO_RECIPE_ID "electrolyzer"
 
-static MachineSlot slots[3] = {
+static MachineSlot slots[] = {
     [ELECTRO_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [ELECTRO_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [ELECTRO_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void ElectrolyzerInit(void) {
@@ -27,10 +28,6 @@ static void ElectrolyzerInit(void) {
       .recipeId = ELECTRO_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 3,
-      .inputSlots = 2,
-      .outputSlots = 1,
-      .fluidTankCount = 4,
       .fluidTanks =
           {
               [0] = {.input = true},

@@ -11,8 +11,9 @@
 #define EVAP_TANK_OUT_B 2
 #define EVAP_RECIPE_ID "evaporator"
 
-static MachineSlot slots[1] = {
+static MachineSlot slots[] = {
     [EVAP_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void EvaporatorInit(void) {
@@ -22,10 +23,6 @@ static void EvaporatorInit(void) {
       .recipeId = EVAP_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 1,
-      .inputSlots = 0,
-      .outputSlots = 1,
-      .fluidTankCount = 3,
       .fluidTanks =
           {
               [0] = {.input = true},

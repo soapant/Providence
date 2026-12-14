@@ -57,6 +57,8 @@ static const char *SlotRoleName(MachineSlotRole role) {
     return "aux";
   case MACHINE_SLOT_NONCONSUMABLE:
     return "nonconsumable";
+  case MACHINE_SLOT_NONE:
+    return "none";
   }
   return "unknown";
 }

@@ -11,9 +11,10 @@
 #define PRECIP_TANK_OUT 1
 #define PRECIP_RECIPE_ID "precipitation_tank"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [PRECIP_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [PRECIP_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void PrecipitationTankInit(void) {
@@ -23,10 +24,6 @@ static void PrecipitationTankInit(void) {
       .recipeId = PRECIP_RECIPE_ID,
       .minTier = VOLT_HV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 3,
       .fluidTanks =
           {
               [0] = {.input = true},

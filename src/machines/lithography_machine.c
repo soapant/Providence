@@ -12,6 +12,7 @@ static MachineSlot lithographyMachineSlots[] = {
     [1] = {.role = MACHINE_SLOT_NONCONSUMABLE},
     [2] = {.role = MACHINE_SLOT_NONCONSUMABLE},
     [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void LithographyMachineInit(void) {
@@ -21,10 +22,6 @@ static void LithographyMachineInit(void) {
       .recipeId = LITHOGRAPHY_MACHINE_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = lithographyMachineSlots,
-      .slotCount = 4,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 1,
       .fluidTanks =
           {
               [0] = {.input = true},

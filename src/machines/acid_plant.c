@@ -12,8 +12,9 @@
 #define ACID_TANK_OUT 3
 #define ACID_RECIPE_ID "acid_plant"
 
-static MachineSlot slots[1] = {
+static MachineSlot slots[] = {
     [ACID_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void AcidPlantInit(void) {
@@ -23,10 +24,6 @@ static void AcidPlantInit(void) {
       .recipeId = ACID_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,
-      .slotCount = 1,
-      .inputSlots = 0,
-      .outputSlots = 1,
-      .fluidTankCount = 4,
       .fluidTanks =
           {
               [0] = {.input = true},

@@ -10,9 +10,10 @@
 #define CAST_TANK_IN 0
 #define CAST_RECIPE_ID "casting_machine"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [CAST_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
     [CAST_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void CastingMachineInit(void) {
@@ -22,10 +23,6 @@ static void CastingMachineInit(void) {
       .recipeId = CAST_RECIPE_ID,
       .minTier = VOLT_UV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 0,
-      .outputSlots = 1,
-      .fluidTankCount = 1,
       .fluidTanks =
           {
               [0] = {.input = true},

@@ -77,7 +77,6 @@ def main(argv):
         return f"{prefix}_{kind}_SLOT" if count == 1 else f"{prefix}_{kind}{i}_SLOT"
 
     n_in, n_out = args.item_inputs, args.item_outputs
-    slot_count = n_in + n_out
 
     defines = []
     slot_entries = []
@@ -107,8 +106,9 @@ def main(argv):
     ]
     lines += defines
     lines.append("")
-    lines.append(f"static MachineSlot slots[{slot_count + 1}] = {{")
+    lines.append("static MachineSlot slots[] = {")
     lines += slot_entries
+    lines.append("    {.role = MACHINE_SLOT_NONE},")
     lines.append("};")
     lines.append("")
     lines.append(f"static void {init_fn}(void) {{")
@@ -118,11 +118,7 @@ def main(argv):
     lines.append(f"      .recipeId = {prefix}_RECIPE_ID,")
     lines.append(f"      .minTier = VOLT_{tier.upper()},")
     lines.append("      .slots = slots,")
-    lines.append(f"      .slotCount = {slot_count},")
-    lines.append(f"      .inputSlots = {n_in},")
-    lines.append(f"      .outputSlots = {n_out},")
     fluid_total = args.fluid_inputs + args.fluid_outputs
-    lines.append(f"      .fluidTankCount = {fluid_total},")
     if fluid_total > 0:
         lines.append("      .fluidTanks =")
         lines.append("          {")

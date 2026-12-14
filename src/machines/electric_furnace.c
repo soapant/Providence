@@ -19,13 +19,11 @@ static void ElectricFurnaceInit(void) {
   static MachineSlot slots[] = {
       [EF_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
       [EF_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-  };
+    {.role = MACHINE_SLOT_NONE},
+};
   MachineDef m = {
       .id = "electric_furnace",
       .name = "Electric Furnace",
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .slotCount = 2,
       .slots = slots,
       .kind = MACHINE_KIND_EU_CONSUMER,
       .voltageTier = VOLT_ULV,

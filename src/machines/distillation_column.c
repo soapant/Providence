@@ -18,11 +18,12 @@
 #define COLUMN_TANK_OUT_D 6
 #define COLUMN_RECIPE_ID "distillation_column"
 
-static MachineSlot slots[4] = {
+static MachineSlot slots[] = {
     [COLUMN_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [COLUMN_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [COLUMN_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [COLUMN_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void DistillationColumnInit(void) {
@@ -32,10 +33,6 @@ static void DistillationColumnInit(void) {
       .recipeId = COLUMN_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 4,
-      .inputSlots = 2,
-      .outputSlots = 2,
-      .fluidTankCount = 7,
       .fluidTanks =
           {
               [0] = {.input = true},

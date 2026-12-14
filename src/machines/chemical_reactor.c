@@ -17,11 +17,12 @@
 #define CHEM_TANK_OUT_C 5
 #define CHEM_RECIPE_ID "chemical_reactor"
 
-static MachineSlot slots[4] = {
+static MachineSlot slots[] = {
     [CHEM_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [CHEM_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [CHEM_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [CHEM_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void ChemicalReactorInit(void) {
@@ -31,10 +32,6 @@ static void ChemicalReactorInit(void) {
       .recipeId = CHEM_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 4,
-      .inputSlots = 2,
-      .outputSlots = 2,
-      .fluidTankCount = 6,
       .fluidTanks =
           {
               [0] = {.input = true},

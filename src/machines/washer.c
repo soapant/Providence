@@ -12,9 +12,10 @@
 #define WASHER_TANK_OUT 1
 #define WASHER_RECIPE_ID "washer"
 
-static MachineSlot slots[3] = {
+static MachineSlot slots[] = {
     [WASHER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [WASHER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void WasherInit(void) {
@@ -24,10 +25,6 @@ static void WasherInit(void) {
       .recipeId = WASHER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.input = true},

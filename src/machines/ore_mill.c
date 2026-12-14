@@ -12,7 +12,7 @@
 #define MACERATOR_TANK_OUT 1
 #define ORE_MILL_RECIPE_ID "ore_mill"
 
-static MachineSlot slots[1 + MACERATOR_OUTPUT_COUNT] = {
+static MachineSlot slots[] = {
     [MACERATOR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [MACERATOR_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [MACERATOR_OUT_SLOT + 1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
@@ -20,6 +20,7 @@ static MachineSlot slots[1 + MACERATOR_OUTPUT_COUNT] = {
     [MACERATOR_OUT_SLOT + 3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [MACERATOR_OUT_SLOT + 4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [MACERATOR_OUT_SLOT + 5] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void OreMillInit(void) {
@@ -29,10 +30,6 @@ static void OreMillInit(void) {
       .recipeId = ORE_MILL_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 1 + MACERATOR_OUTPUT_COUNT,
-      .inputSlots = 1,
-      .outputSlots = MACERATOR_OUTPUT_COUNT,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.input = true},

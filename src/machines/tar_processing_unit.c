@@ -15,9 +15,10 @@
 #define TAR_TANK_OUT_D 5
 #define TAR_RECIPE_ID "tar_processing_unit"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [TAR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [TAR_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void TarProcessingUnitInit(void) {
@@ -27,10 +28,6 @@ static void TarProcessingUnitInit(void) {
       .recipeId = TAR_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 6,
       .fluidTanks =
           {
               [0] = {.input = true},

@@ -10,9 +10,10 @@
 #define CRYSTAL_TANK_IN 0
 #define CRYSTAL_RECIPE_ID "crystallizer"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [CRYSTAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [CRYSTAL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void CrystallizerInit(void) {
@@ -22,10 +23,6 @@ static void CrystallizerInit(void) {
       .recipeId = CRYSTAL_RECIPE_ID,
       .minTier = VOLT_EV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.input = true},

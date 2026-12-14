@@ -21,13 +21,11 @@ static void FurnaceInit(void) {
       [FURNACE_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
                              .acceptTag = FURNACE_FUEL_TAG},
       [FURNACE_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-  };
+    {.role = MACHINE_SLOT_NONE},
+};
   MachineDef m = {
       .id = "furnace",
       .name = "Furnace",
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .slotCount = 3,
       .slots = slots,
       .tickFn = FurnaceTick,
   };

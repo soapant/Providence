@@ -10,6 +10,7 @@
 static MachineSlot latheSlots[] = {
     [0] = {.role = MACHINE_SLOT_INPUT},
     [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void LatheInit(void) {
@@ -19,10 +20,6 @@ static void LatheInit(void) {
       .recipeId = LATHE_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = latheSlots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 0,
       .defaultTime = 100,
   };
   Machine_RegisterSimple(&def);

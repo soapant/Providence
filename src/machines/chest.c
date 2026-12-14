@@ -6,7 +6,9 @@
 
 #define CHEST_SLOT_COUNT 27
 
-static MachineSlot chestSlots[CHEST_SLOT_COUNT];
+static MachineSlot chestSlots[CHEST_SLOT_COUNT + 1] = {
+    [CHEST_SLOT_COUNT] = {.role = MACHINE_SLOT_NONE},
+};
 
 static void ChestBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
                                struct GameState *game, const MachineDef *m,
@@ -25,8 +27,6 @@ static void ChestInit(void) {
       .id = "chest",
       .name = "Chest",
       .slots = chestSlots,
-      .slotCount = CHEST_SLOT_COUNT,
-      .inputSlots = CHEST_SLOT_COUNT,
       .buildGuiSlots = ChestBuildGuiSlots,
       .noRecipeOverlay = true,
   };

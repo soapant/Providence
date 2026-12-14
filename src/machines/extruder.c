@@ -14,6 +14,7 @@ static MachineSlot extruderSlots[] = {
     [EXTRUDER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [EXTRUDER_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
     [EXTRUDER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void ExtruderInit(void) {
@@ -23,10 +24,6 @@ static void ExtruderInit(void) {
       .recipeId = EXTRUDER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = extruderSlots,
-      .slotCount = 3,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 0,
       .defaultTime = 80,
   };
   Machine_RegisterSimple(&def);

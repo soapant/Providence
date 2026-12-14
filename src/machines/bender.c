@@ -12,6 +12,7 @@
 static MachineSlot benderSlots[] = {
     [BENDER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [BENDER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void BenderInit(void) {
@@ -21,10 +22,6 @@ static void BenderInit(void) {
       .recipeId = BENDER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = benderSlots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 0,
       .defaultTime = 60,
   };
   Machine_RegisterSimple(&def);

@@ -12,11 +12,12 @@
 #define REDUCTION_TANK_OUT 0
 #define REDUCTION_RECIPE_ID "reduction_furnace"
 
-static MachineSlot slots[4] = {
+static MachineSlot slots[] = {
     [REDUCTION_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [REDUCTION_REDUCTANT_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [REDUCTION_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [REDUCTION_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void ReductionFurnaceInit(void) {
@@ -26,10 +27,6 @@ static void ReductionFurnaceInit(void) {
       .recipeId = REDUCTION_RECIPE_ID,
       .minTier = VOLT_EV,
       .slots = slots,
-      .slotCount = 4,
-      .inputSlots = 2,
-      .outputSlots = 2,
-      .fluidTankCount = 1,
       .fluidTanks =
           {
               [0] = {.output = true},

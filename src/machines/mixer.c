@@ -11,12 +11,13 @@
 #define MIXER_TANK_OUT 3
 #define MIXER_RECIPE_ID "mixer"
 
-static MachineSlot slots[5] = {
+static MachineSlot slots[] = {
     [0] = {.role = MACHINE_SLOT_INPUT},
     [1] = {.role = MACHINE_SLOT_INPUT},
     [2] = {.role = MACHINE_SLOT_INPUT},
     [3] = {.role = MACHINE_SLOT_INPUT},
     [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void MixerInit(void) {
@@ -26,10 +27,6 @@ static void MixerInit(void) {
       .recipeId = MIXER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 5,
-      .inputSlots = 4,
-      .outputSlots = 1,
-      .fluidTankCount = 4,
       .fluidTanks =
           {
               [0] = {.input = true},

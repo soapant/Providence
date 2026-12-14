@@ -9,7 +9,6 @@ static void DrumInit(void) {
   MachineDef m = {
       .id = "drum",
       .name = "Drum",
-      .fluidTankCount = 1,
       .fluidTanks = {{.capacity = DRUM_CAPACITY,
                       .input = true,
                       .output = true}},

@@ -13,6 +13,7 @@ static MachineSlot hydraulicPressSlots[] = {
     [2] = {.role = MACHINE_SLOT_INPUT},
     [3] = {.role = MACHINE_SLOT_INPUT},
     [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void HydraulicPressInit(void) {
@@ -22,10 +23,6 @@ static void HydraulicPressInit(void) {
       .recipeId = HYDRAULIC_PRESS_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = hydraulicPressSlots,
-      .slotCount = 5,
-      .inputSlots = 4,
-      .outputSlots = 1,
-      .fluidTankCount = 0,
       .defaultTime = 120,
   };
   Machine_RegisterSimple(&def);

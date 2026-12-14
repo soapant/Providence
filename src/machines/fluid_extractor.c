@@ -12,6 +12,7 @@
 static MachineSlot slots[] = {
     [FLUID_EXTRACTOR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [FLUID_EXTRACTOR_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void FluidExtractorInit(void) {
@@ -21,10 +22,6 @@ static void FluidExtractorInit(void) {
       .recipeId = FLUID_EXTRACTOR_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 0,
-      .fluidTankCount = 1,
       .fluidTanks =
           {
               [0] = {.output = true},

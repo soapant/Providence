@@ -13,10 +13,11 @@
 #define ROAST_GAS_OUT_B 2
 #define ROAST_RECIPE_ID "roaster"
 
-static MachineSlot slots[3] = {
+static MachineSlot slots[] = {
     [ROAST_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [ROAST_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [ROAST_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void RoasterInit(void) {
@@ -26,10 +27,6 @@ static void RoasterInit(void) {
       .recipeId = ROAST_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 3,
-      .inputSlots = 1,
-      .outputSlots = 2,
-      .fluidTankCount = 3,
       .fluidTanks =
           {
               [0] = {.input = true},

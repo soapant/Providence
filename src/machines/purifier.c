@@ -11,9 +11,10 @@
 #define PURIFY_TANK_OUT 1
 #define PURIFY_RECIPE_ID "purifier"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [PURIFY_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [PURIFY_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void PurifierInit(void) {
@@ -23,10 +24,6 @@ static void PurifierInit(void) {
       .recipeId = PURIFY_RECIPE_ID,
       .minTier = VOLT_EV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.input = true},

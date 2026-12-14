@@ -13,8 +13,9 @@
 #define QUENCH_TANK_OUT_C 4
 #define QUENCH_RECIPE_ID "quenching_tower"
 
-static MachineSlot slots[1] = {
+static MachineSlot slots[] = {
     [QUENCH_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void QuenchingTowerInit(void) {
@@ -24,10 +25,6 @@ static void QuenchingTowerInit(void) {
       .recipeId = QUENCH_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,
-      .slotCount = 1,
-      .inputSlots = 0,
-      .outputSlots = 1,
-      .fluidTankCount = 5,
       .fluidTanks =
           {
               [0] = {.input = true},

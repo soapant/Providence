@@ -19,6 +19,7 @@ typedef enum MachineSlotRole {
   MACHINE_SLOT_OUTPUT = 1,
   MACHINE_SLOT_AUX = 2,
   MACHINE_SLOT_NONCONSUMABLE = 3,
+  MACHINE_SLOT_NONE = 4,
 } MachineSlotRole;
 
 struct MachineDef;

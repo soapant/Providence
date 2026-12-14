@@ -23,11 +23,7 @@ typedef struct SimpleMachineDef {
   const char *recipeId;
   VoltageTier minTier;
   MachineSlot *slots;
-  int slotCount;
-  int inputSlots;
-  int outputSlots;
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];
-  int fluidTankCount;
   MachineTickFn tickFn;
   MachineDrawFn onDraw;
   MachineGuiDrawFn drawOverride;

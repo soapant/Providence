@@ -11,9 +11,10 @@
 #define COKE_GAS_TANK_B 1
 #define COKE_RECIPE_ID "coke_oven"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [COKE_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [COKE_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void CokeOvenInit(void) {
@@ -23,10 +24,6 @@ static void CokeOvenInit(void) {
       .recipeId = COKE_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.output = true},

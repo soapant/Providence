@@ -12,11 +12,12 @@
 #define ORE_WASHER_TANK_OUT 1
 #define ORE_WASHER_RECIPE_ID "ore_washer"
 
-static MachineSlot slots[3] = {
+static MachineSlot slots[] = {
     [ORE_WASHER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [ORE_WASHER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [ORE_WASHER_TAILINGS_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
                                   .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void OreWasherInit(void) {
@@ -26,10 +27,6 @@ static void OreWasherInit(void) {
       .recipeId = ORE_WASHER_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,
-      .slotCount = 3,
-      .inputSlots = 1,
-      .outputSlots = 2,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.input = true},

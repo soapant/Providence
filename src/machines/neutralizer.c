@@ -11,9 +11,10 @@
 #define NEUTRAL_TANK_OUT 1
 #define NEUTRAL_RECIPE_ID "neutralizer"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [NEUTRAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [NEUTRAL_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void NeutralizerInit(void) {
@@ -23,10 +24,6 @@ static void NeutralizerInit(void) {
       .recipeId = NEUTRAL_RECIPE_ID,
       .minTier = VOLT_EV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.input = true},

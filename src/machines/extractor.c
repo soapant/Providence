@@ -10,9 +10,10 @@
 #define EXTRACTOR_TANK_IN 0
 #define EXTRACTOR_RECIPE_ID "extractor"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [EXTRACTOR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [EXTRACTOR_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void CrystallizerInit(void) {
@@ -22,9 +23,6 @@ static void CrystallizerInit(void) {
       .recipeId = EXTRACTOR_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
       .defaultTime = 600,
   };
   Machine_RegisterSimple(&def);

@@ -12,6 +12,7 @@
 static MachineSlot wiremillSlots[] = {
     [WIREMILL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [WIREMILL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void WiremillInit(void) {
@@ -21,10 +22,6 @@ static void WiremillInit(void) {
       .recipeId = WIREMILL_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = wiremillSlots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
-      .fluidTankCount = 0,
       .defaultTime = 80,
   };
   Machine_RegisterSimple(&def);

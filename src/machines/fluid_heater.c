@@ -7,7 +7,7 @@
 
 #define FLUID_HEATER_RECIPE_ID "fluid_heater"
 
-static MachineSlot slots[1] = {};
+static MachineSlot slots[] = {{.role = MACHINE_SLOT_NONE}};
 
 static void FluidHeaterInit(void) {
   static SimpleMachineDef def = {
@@ -16,10 +16,6 @@ static void FluidHeaterInit(void) {
       .recipeId = FLUID_HEATER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 0,
-      .inputSlots = 0,
-      .outputSlots = 0,
-      .fluidTankCount = 2,
       .fluidTanks =
           {
               [0] = {.input = true},

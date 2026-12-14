@@ -10,9 +10,10 @@
 #define CHIPPER_TANK_IN 0
 #define CHIPPER_RECIPE_ID "chipper"
 
-static MachineSlot slots[2] = {
+static MachineSlot slots[] = {
     [CHIPPER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [CHIPPER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    {.role = MACHINE_SLOT_NONE},
 };
 
 static void ChipperInit(void) {
@@ -22,9 +23,6 @@ static void ChipperInit(void) {
       .recipeId = CHIPPER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,
-      .slotCount = 2,
-      .inputSlots = 1,
-      .outputSlots = 1,
       .defaultTime = 600,
   };
   Machine_RegisterSimple(&def);

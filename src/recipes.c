@@ -1525,6 +1525,20 @@ bool Machine_Register(MachineDef def) {
              def.slotCount, def.id);
     return false;
   }
+  if (def.slotCount == 0 && def.slots != NULL) {
+    int n = 0;
+    while (n < 256 && def.slots[n].role != MACHINE_SLOT_NONE)
+      n++;
+    def.slotCount = n;
+  }
+  if (def.fluidTankCount == 0) {
+    int n = 0;
+    while (n < BLOCK_FLUID_TANKS_MAX &&
+           (def.fluidTanks[n].input || def.fluidTanks[n].output ||
+            def.fluidTanks[n].capacity != 0))
+      n++;
+    def.fluidTankCount = n;
+  }
   if (def.slotCount > 0 && def.slots == NULL) {
     TraceLog(LOG_WARNING, "[machines] missing slots for '%s'", def.id);
     return false;
@@ -1554,6 +1568,14 @@ bool Machine_Register(MachineDef def) {
   }
   copy.providenceSlot = addProvidence ? MACHINE_PROVIDENCE_SLOT_ALWAYS
                                       : MACHINE_PROVIDENCE_SLOT_NEVER;
+  copy.inputSlots = 0;
+  copy.outputSlots = 0;
+  for (int i = 0; i < copy.slotCount; i++) {
+    if (copy.slots[i].role == MACHINE_SLOT_INPUT)
+      copy.inputSlots++;
+    else if (copy.slots[i].role == MACHINE_SLOT_OUTPUT)
+      copy.outputSlots++;
+  }
   for (int i = 0; i < copy.slotCount; i++) {
     if (copy.slots[i].acceptTag == NULL)
       continue;
