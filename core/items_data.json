@@ -780,6 +780,41 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Wood Chips"
+    },
+    {
+      "name": "Resistor",
+      "icon": "assets/item/resistor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Resistor"
+    },
+    {
+      "name": "Capacitor",
+      "icon": "assets/item/capacitor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Capacitor"
+    },
+    {
+      "name": "Transistor",
+      "icon": "assets/item/transistor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Transistor"
+    },
+    {
+      "name": "Diode",
+      "icon": "assets/item/diode.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Diode"
+    },
+    {
+      "name": "Inductor",
+      "icon": "assets/item/inductor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Inductor"
     }
   ]
 }

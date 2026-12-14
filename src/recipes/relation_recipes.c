@@ -83,6 +83,13 @@ static const char *const genericRelations[] = {
     "ferric_chloride -> 1 Circuit Board",
     "6 Steel Ball + 1 Steel Retainer + 1 Grease -> 1 Ball Bearing",
     "1 Rubber + 1 Tin Case + 1 Tin Spring -> 1 Lip Seal",
+    "2 Carbon Dust + 2 Copper 1x Wire -> 1 Resistor",
+    "2 Aluminium Foil + 1 Resin -> 1 Capacitor",
+    "1 Silicon Die + 2 Copper 1x Wire -> 1 Transistor",
+    "1 Silicon Die + 1 Gold 1x Wire -> 1 Diode",
+    "8 Copper 1x Wire + 1 Steel Rod -> 1 Inductor",
+    "1 Circuit Board + 2 Resistor + 2 Capacitor + 2 Solder 1x Wire + 100mB "
+    "molten_solder -> 1 voltage_circuit",
 };
 
 static const ShapedRelation shapedRelations[] = {

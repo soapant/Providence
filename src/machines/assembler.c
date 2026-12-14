@@ -25,7 +25,7 @@ static void AssemblerInit(void) {
       .baseName = "Assembler",
       .overlayTex = "assets/block/machines/assembler_overlay.png",
       .recipeId = ASSEMBLER_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = assemblerSlots,
       .slotCount = 10,
       .inputSlots = 9,
