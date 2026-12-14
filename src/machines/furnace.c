@@ -27,6 +27,7 @@ static void FurnaceInit(void) {
       .id = "furnace",
       .name = "Furnace",
       .slots = slots,
+      .defaultTime = TICK_HZ,
       .tickFn = FurnaceTick,
   };
   BlockDef b = {

@@ -1,4 +1,5 @@
 #include "item_chain.h"
+#include "machines.h"
 #include "recipes.h"
 #include "energy_tier.h"
 #include "gas_gen.h"
@@ -743,15 +744,21 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
     const Recipe *r = Recipes_Get(graph->recipes[i].recipeIndex);
     if (r == NULL)
       continue;
+    uint32_t ticks = r->time;
+    if (ticks == 0) {
+      const MachineDef *m = Machine_Find(r->machine);
+      ticks = m != NULL && m->defaultTime > 0 ? m->defaultTime : 20;
+    }
+    double timeSeconds = ticks / 20.0;
     if (r->scienceTier < VOLT_COUNT)
-      timeByTier[r->scienceTier] += r->time / 20.0;
+      timeByTier[r->scienceTier] += timeSeconds;
     fprintf(f, "    {\"index\": %d, \"machine\": ", graph->recipes[i].recipeIndex);
     ChainJStr(f, r->machine);
     fprintf(f,
             ", \"mode\": %d, \"scienceTier\": %d, \"effectiveTier\": %d, "
             "\"euPerTick\": %u, \"timeSeconds\": %g, \"depth\": %d, \"inputs\": [",
             (int)r->mode, (int)r->scienceTier, ChainRecipeEffectiveTier(r),
-            (unsigned)r->euPerTick, r->time / 20.0,
+            (unsigned)r->euPerTick, timeSeconds,
             graph->recipes[i].depth);
     for (int j = 0; j < r->inputCount; j++) {
       if (j > 0)

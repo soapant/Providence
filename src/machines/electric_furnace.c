@@ -27,6 +27,7 @@ static void ElectricFurnaceInit(void) {
       .slots = slots,
       .kind = MACHINE_KIND_EU_CONSUMER,
       .voltageTier = VOLT_ULV,
+      .defaultTime = 220,
       .energyStorageCount = 1,
       .energyStorages = {{.input = true}},
       .tickFn = ElectricFurnaceTick,
