@@ -20,7 +20,7 @@ static void FilterPressInit(void) {
       .baseName = "Filter Press",
       .overlayTex = "assets/block/machines/sifter_overlay.png",
       .recipeId = FILTER_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .slotCount = 1,
       .inputSlots = 0,

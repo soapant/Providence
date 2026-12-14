@@ -29,7 +29,7 @@ static void ChemicalReactorInit(void) {
       .baseName = "Chemical Reactor",
       .overlayTex = "assets/block/machines/chemical_reactor_overlay.png",
       .recipeId = CHEM_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .slotCount = 4,
       .inputSlots = 2,
