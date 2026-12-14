@@ -621,5 +621,19 @@
     "hue_shift": "45.00",
     "saturation": "6.90",
     "brightness": "90.98"
+  },
+  {
+    "name": "sodium_hydroxide",
+    "hex": "#f7f3e8",
+    "hue_shift": "44.00",
+    "saturation": "6.07",
+    "brightness": "96.86"
+  },
+  {
+    "name": "sodium_sulfide",
+    "hex": "#e6cf7a",
+    "hue_shift": "47.22",
+    "saturation": "46.96",
+    "brightness": "90.20"
   }
 ]
