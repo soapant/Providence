@@ -27,10 +27,12 @@ static void MachineRecipeSingle(const char *output, const char *inputs) {
 }
 
 static void BuildMachineRecipes(bool assembler) {
-  MachineRecipeSingle("Chest",
-                      "6 material_plate + 4 material_channel + 2 Dowel Pin");
   MachineRecipeSingle(
       "Drum", "6 material_plate + 2 material_ring + 1 Lip Seal + 1 Gasket");
+
+  MachineRecipeSingle(
+      "Chest", "8 Oak Planks");
+
   MachineRecipeSingle("Furnace", "1 Steel Furnace Shell + 1 Ceramic Tiles + 4 "
                                  "material_rod + 1 material_pipe");
   MachineRecipeSingle("Burner Generator",

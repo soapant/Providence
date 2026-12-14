@@ -20,7 +20,7 @@ static void HydraulicPressInit(void) {
       .baseName = "Hydraulic Press",
       .overlayTex = "assets/block/machines/hydraulic_press_overlay.png",
       .recipeId = HYDRAULIC_PRESS_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = hydraulicPressSlots,
       .slotCount = 5,
       .inputSlots = 4,
