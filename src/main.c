@@ -1,8 +1,10 @@
 #include "deps/raylib.h"
 #include "game.h"
 #include "atlas_bake.h"
+#include "item_chain.h"
 #include "recipes.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static int RunCheck(void) {
@@ -40,6 +42,53 @@ static int RunDump(const char *path) {
   return 0;
 }
 
+static int RunItemChain(const char *name, int direction, int maxDepth,
+                        const char *outPath) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Item Chain");
+  Game_InitData();
+  uint8_t kind = CHAIN_KIND_ITEM;
+  ItemId item = ITEM_NONE;
+  FluidId fluid = FLUID_NONE;
+  int matches = ItemChain_Resolve(name, &kind, &item, &fluid);
+  if (matches == 0) {
+    fprintf(stderr, "item-chain: no item or fluid named '%s'\n", name);
+    CloseWindow();
+    return 1;
+  }
+  if (matches > 1) {
+    fprintf(stderr, "item-chain: '%s' is ambiguous (%d matches)\n", name,
+            matches);
+    CloseWindow();
+    return 1;
+  }
+  ChainGraph graph;
+  if (!ItemChain_Build(kind, item, fluid, direction, maxDepth, &graph)) {
+    fprintf(stderr, "item-chain: failed to build chain for '%s'\n", name);
+    CloseWindow();
+    return 1;
+  }
+  FILE *out = stdout;
+  bool closeOut = false;
+  if (outPath != NULL) {
+    out = fopen(outPath, "w");
+    if (out == NULL) {
+      fprintf(stderr, "item-chain: cannot open '%s' for writing\n", outPath);
+      ItemChain_Free(&graph);
+      CloseWindow();
+      return 1;
+    }
+    closeOut = true;
+  }
+  ItemChain_WriteJson(out, &graph);
+  if (closeOut)
+    fclose(out);
+  ItemChain_Free(&graph);
+  CloseWindow();
+  return 0;
+}
+
 static int RunBakeAtlas(void) {
   SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -52,6 +101,10 @@ static int RunBakeAtlas(void) {
 
 int main(int argc, char **argv) {
   const char *dumpPath = NULL;
+  const char *chainName = NULL;
+  const char *chainOut = NULL;
+  int chainDir = CHAIN_UPSTREAM | CHAIN_DOWNSTREAM;
+  int chainDepth = CHAIN_DEFAULT_DEPTH;
   bool doCheck = false;
   bool doCheckRecipes = false;
   bool doBakeAtlas = false;
@@ -66,6 +119,40 @@ int main(int argc, char **argv) {
       dumpPath = "build/game_dump.json";
       if (i + 1 < argc && argv[i + 1][0] != '-')
         dumpPath = argv[++i];
+    } else if (strcmp(argv[i], "--item-chain") == 0) {
+      if (i + 1 >= argc) {
+        fprintf(stderr, "--item-chain requires an item or fluid name\n");
+        return 1;
+      }
+      chainName = argv[++i];
+    } else if (strcmp(argv[i], "--chain-direction") == 0) {
+      if (i + 1 >= argc) {
+        fprintf(stderr, "--chain-direction requires a value\n");
+        return 1;
+      }
+      const char *d = argv[++i];
+      if (strcmp(d, "upstream") == 0)
+        chainDir = CHAIN_UPSTREAM;
+      else if (strcmp(d, "downstream") == 0)
+        chainDir = CHAIN_DOWNSTREAM;
+      else if (strcmp(d, "both") == 0)
+        chainDir = CHAIN_UPSTREAM | CHAIN_DOWNSTREAM;
+      else {
+        fprintf(stderr, "unknown --chain-direction '%s'\n", d);
+        return 1;
+      }
+    } else if (strcmp(argv[i], "--chain-depth") == 0) {
+      if (i + 1 >= argc) {
+        fprintf(stderr, "--chain-depth requires a value\n");
+        return 1;
+      }
+      chainDepth = atoi(argv[++i]);
+    } else if (strcmp(argv[i], "--chain-out") == 0) {
+      if (i + 1 >= argc) {
+        fprintf(stderr, "--chain-out requires a path\n");
+        return 1;
+      }
+      chainOut = argv[++i];
     } else if (strncmp(argv[i], "-W", 2) == 0 ||
                strncmp(argv[i], "-w", 2) == 0 ||
                (argv[i][0] == '-' && argv[i][1] != '-' &&
@@ -95,6 +182,8 @@ int main(int argc, char **argv) {
     return RunBakeAtlas();
   if (dumpPath != NULL)
     return RunDump(dumpPath);
+  if (chainName != NULL)
+    return RunItemChain(chainName, chainDir, chainDepth, chainOut);
 
   SetTraceLogLevel(LOG_WARNING);
   GameState game = {0};
