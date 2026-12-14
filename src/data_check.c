@@ -3,6 +3,7 @@
 #include "recipes.h"
 #include "items.h"
 #include "fluids.h"
+#include "gas_gen.h"
 #include "block.h"
 #include "energy_tier.h"
 #include <stdarg.h>
@@ -523,6 +524,8 @@ static void CheckOrphans(CheckCtx *c) {
            ItemName((ItemId)i));
   }
   for (int i = 1; i < fcount; i++) {
+    if (GasGen_IsCollectedFluid((FluidId)i))
+      continue;
     bool prod = fprod[i] != 0, cons = fcons[i] != 0;
     if (!prod && cons)
       Err(c, "fluid-no-producer", "fluid '%s' is used but never produced",

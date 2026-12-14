@@ -10,3 +10,4 @@ typedef struct {
 
 void GasGen_LoadData(const char *path);
 bool GasGen_NodeAt(uint64_t seed, int chunkX, int chunkZ, GasNodeInfo *out);
+bool GasGen_IsCollectedFluid(FluidId id);

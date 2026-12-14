@@ -57,6 +57,15 @@ void GasGen_LoadData(const char *path) {
   Json_Free(root);
 }
 
+bool GasGen_IsCollectedFluid(FluidId id) {
+  if (id == FLUID_NONE)
+    return false;
+  for (int i = 0; i < gasNodeCount; i++)
+    if (gasNodes[i].fluid == id)
+      return true;
+  return id == Fluid_FromName("air");
+}
+
 bool GasGen_NodeAt(uint64_t seed, int chunkX, int chunkZ, GasNodeInfo *out) {
   if (out == NULL || gasNodeCount <= 0 || gasTotalWeight <= 0)
     return false;
