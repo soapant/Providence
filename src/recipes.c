@@ -1391,11 +1391,6 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
 void Recipes_Init(void) {
   Machines_Init();
   Recipes_FlushQueuedDefs();
-  Recipes_LoadFileAppend("assets/gen_ore_processing.json");
-  Recipes_LoadFileAppend("assets/gen_washer_recipes.json");
-  Recipes_LoadFileAppend("assets/gen_solution_recipes.json");
-  Recipes_LoadFileAppend("assets/gen_roast_recipes.json");
-  Recipes_LoadFileAppend("assets/gen_metal_recipes.json");
 }
 
 void Recipes_Shutdown(void) {
