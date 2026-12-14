@@ -1,8 +1,21 @@
 #include "item_history.h"
 #include "module_init.h"
 #include "world.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+bool ItemHistory_IsFluid(ItemId stored) { return stored >= 0x8000; }
+
+FluidId ItemHistory_FluidOf(ItemId stored) {
+  return (FluidId)(stored & 0x7FFF);
+}
+
+void ItemHistory_PushFluid(struct World *world, FluidId id) {
+  if (id == FLUID_NONE || id >= 0x8000)
+    return;
+  ItemHistory_Push(world, (ItemId)(0x8000u | (uint16_t)id));
+}
 
 void ItemHistory_Push(struct World *world, ItemId id) {
   if (world == NULL || id == ITEM_NONE)
@@ -48,12 +61,20 @@ static bool SaveWriteItemHistory(World *world, uint32_t *type, uint32_t *len,
   if (count > ITEM_HISTORY_SLOTS)
     count = ITEM_HISTORY_SLOTS;
   const char *names[ITEM_HISTORY_SLOTS];
+  char fluidNames[ITEM_HISTORY_SLOTS][64];
   size_t size = sizeof(uint32_t);
   for (int i = 0; i < count; i++) {
-    Item *it = world->itemHistory[i] != ITEM_NONE
-                   ? Item_Get(world->itemHistory[i])
-                   : NULL;
-    names[i] = (it != NULL && it->name != NULL) ? it->name : "";
+    if (ItemHistory_IsFluid(world->itemHistory[i])) {
+      Fluid *fl = Fluid_Get(ItemHistory_FluidOf(world->itemHistory[i]));
+      snprintf(fluidNames[i], sizeof(fluidNames[i]), "!%s",
+               fl != NULL && fl->name != NULL ? fl->name : "");
+      names[i] = fluidNames[i];
+    } else {
+      Item *it = world->itemHistory[i] != ITEM_NONE
+                     ? Item_Get(world->itemHistory[i])
+                     : NULL;
+      names[i] = (it != NULL && it->name != NULL) ? it->name : "";
+    }
     size += sizeof(uint16_t) + strlen(names[i]);
   }
   unsigned char *buf = malloc(size);
@@ -100,7 +121,14 @@ static bool SaveReadItemHistory(World *world, const unsigned char *data,
     memcpy(name, p, copy);
     name[copy] = '\0';
     p += n16;
-    ItemId id = name[0] != '\0' ? Item_FromName(name) : ITEM_NONE;
+    ItemId id = ITEM_NONE;
+    if (name[0] == '!') {
+      FluidId fid = Fluid_FromName(name + 1);
+      if (fid != FLUID_NONE && fid < 0x8000)
+        id = (ItemId)(0x8000u | (uint16_t)fid);
+    } else if (name[0] != '\0') {
+      id = Item_FromName(name);
+    }
     if (id == ITEM_NONE)
       continue;
     world->itemHistory[world->itemHistoryCount++] = id;

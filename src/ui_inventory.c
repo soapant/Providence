@@ -362,22 +362,33 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   }
   for (int i = 0; i < ITEM_HISTORY_SLOTS; i++) {
     itemHistoryStacks[i] = (ItemStack){0};
+    unsigned histFlags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_HISTORY |
+                         GUI_SLOT_FLAG_NO_QUICK;
+    FluidId histFluid = FLUID_NONE;
     if (i < game->world.itemHistoryCount &&
         game->world.itemHistory[i] != ITEM_NONE) {
-      Item *histItem = Item_Get(game->world.itemHistory[i]);
-      itemHistoryStacks[i] = (ItemStack){game->world.itemHistory[i], 1, {0, 0}};
-      itemHistoryStacks[i].durability =
-          histItem != NULL ? histItem->durability : 0;
+      ItemId stored = game->world.itemHistory[i];
+      if (ItemHistory_IsFluid(stored)) {
+        histFluid = ItemHistory_FluidOf(stored);
+        itemHistoryStacks[i] = (ItemStack){(ItemId)histFluid, 1, {0, 0}};
+        histFlags |= GUI_SLOT_FLAG_FLUID_LIST;
+      } else {
+        Item *histItem = Item_Get(stored);
+        itemHistoryStacks[i] = (ItemStack){stored, 1, {0, 0}};
+        itemHistoryStacks[i].durability =
+            histItem != NULL ? histItem->durability : 0;
+      }
     }
     int r = i / ITEM_LIST_COLS, c = i % ITEM_LIST_COLS;
-    Gui_AddSlot(screen,
-                (Rectangle){(float)(x + pad + c * step),
-                            (float)(historyY + r * step), (float)slotSize,
-                            (float)slotSize},
-                itemHistoryStacks[i].count > 0 ? &itemHistoryStacks[i] : NULL,
-                GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_HISTORY |
-                    GUI_SLOT_FLAG_NO_QUICK,
-                i);
+    int histSlotIdx =
+        Gui_AddSlot(screen,
+                    (Rectangle){(float)(x + pad + c * step),
+                                (float)(historyY + r * step), (float)slotSize,
+                                (float)slotSize},
+                    itemHistoryStacks[i].count > 0 ? &itemHistoryStacks[i] : NULL,
+                    histFlags, i);
+    if (histSlotIdx >= 0 && histFluid != FLUID_NONE)
+      screen->slots[histSlotIdx].fluidEntry = histFluid;
   }
 }
 
@@ -652,9 +663,10 @@ static void RecipeView_Activate(GameState *game, ItemId id, int mode,
 
 static void RecipeView_OpenTarget(GameState *game, ItemId item, FluidId fluid,
                                   int mode) {
-  if (fluid != FLUID_NONE)
+  if (fluid != FLUID_NONE) {
     RecipeView_OpenFluid(game, fluid, mode);
-  else if (item != ITEM_NONE)
+    ItemHistory_PushFluid(&game->world, fluid);
+  } else if (item != ITEM_NONE)
     RecipeView_Activate(game, item, mode, true);
 }
 
