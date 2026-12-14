@@ -33,7 +33,7 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
     const ComponentCraftRelation *rel = &componentCraftRelations[r];
     Material_FormName(inName, sizeof(inName), rel->inForm, mat->name);
     Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
-    snprintf(buf, sizeof(buf), "~1 %s + %d %s -> %d %s | form", rel->toolTag,
+    snprintf(buf, sizeof(buf), "~1 %s + %d %s -> %d %s", rel->toolTag,
              rel->inCount, inName, rel->outCount, outName);
     recipe(buf);
   }
@@ -41,7 +41,7 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
   Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   char wire1x[192];
   snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
-  snprintf(buf, sizeof(buf), "~1 tool:wire_cutter + 1 %s -> 1 %s | form",
+  snprintf(buf, sizeof(buf), "~1 tool:wire_cutter + 1 %s -> 1 %s",
            inName, wire1x);
   recipe(buf);
 
@@ -50,7 +50,7 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
     int n = wireBundleCounts[w];
     char wireNx[192];
     snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
-    snprintf(buf, sizeof(buf), "%d %s -> 1 %s | form", n, wire1x, wireNx);
+    snprintf(buf, sizeof(buf), "%d %s -> 1 %s", n, wire1x, wireNx);
     recipe(buf);
   }
 }

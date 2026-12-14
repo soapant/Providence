@@ -28,7 +28,7 @@ static void RelationWiremillMaterial(const MaterialData *mat) {
     else
       Material_FormName(outName, sizeof(outName), "wire_fine", mat->name);
     char buf[512];
-    snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d | form", rel->inCount,
+    snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount,
              inName, rel->outCount, outName, rel->mode);
     recipe(buf);
   }

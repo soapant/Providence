@@ -11,5 +11,5 @@ RECIPE_MODULE(WindingMachineRelationRecipes, "winding_machine", VOLT_LV) {
   }
   recipe("2 Steel Rod -> 1 Steel Spring");
   recipe("2 Tin 1x Wire -> 1 Tin Spring");
-  recipe("1 Kanthal 1x Wire -> 1 Kanthal Coil | form");
+  recipe("1 Kanthal 1x Wire -> 1 Kanthal Coil");
 }
