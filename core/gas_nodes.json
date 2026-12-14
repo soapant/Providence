@@ -7,6 +7,7 @@
     {"fluid": "carbon_dioxide", "weight": 15},
     {"fluid": "methane", "weight": 20},
     {"fluid": "steam", "weight": 12},
-    {"fluid": "hydrogen", "weight": 5}
+    {"fluid": "hydrogen", "weight": 5},
+    {"fluid": "oil", "weight": 8}
   ]
 }

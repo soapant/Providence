@@ -2413,5 +2413,16 @@
     "tooltip": "NaOH(aq), ~32%",
     "voltageTier": "ULV",
     "timeValue": 1.0
+  },
+  {
+    "name": "oil",
+    "hex": "#5a4632",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "55",
+    "displayName": "Oil",
+    "tooltip": "Crude Oil",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
   }
 ]

@@ -31,4 +31,9 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "1 Rubber + 900 mB water");
   recipe("1000 mB polybutadiene_rubber + 100 mB formic_acid -> "
          "1 Rubber + 900 mB water");
+  recipe("1000 mB hydrogen + 1000 mB chlorine -> 1000 mB hydrochloric_acid");
+  recipe("1000 mB purified_brine + 1000 mB ammonia + 1000 mB carbon_dioxide "
+         "-> 1000 mB sodium_carbonate + 1000 mB ammonium_chloride");
+  recipe("1000 mB methane + 1000 mB ammonia + 1000 mB oxygen -> "
+         "1000 mB cyanide_solution");
 }
