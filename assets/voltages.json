@@ -19,6 +19,15 @@
       "tier": "EV"
     },
     {
+      "name": "EV Circuit",
+      "displayName": "EV Circuit",
+      "icon": "assets/item/voltages/ev_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
+      "tier": "EV"
+    },
+    {
       "name": "EV Connector",
       "displayName": "EV Connector",
       "icon": "assets/item/voltages/ev_connector.png",
@@ -151,6 +160,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "voltage,voltage_part:chip",
+      "tier": "HV"
+    },
+    {
+      "name": "HV Circuit",
+      "displayName": "HV Circuit",
+      "icon": "assets/item/voltages/hv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
       "tier": "HV"
     },
     {
@@ -289,6 +307,15 @@
       "tier": "IV"
     },
     {
+      "name": "IV Circuit",
+      "displayName": "IV Circuit",
+      "icon": "assets/item/voltages/iv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
+      "tier": "IV"
+    },
+    {
       "name": "IV Connector",
       "displayName": "IV Connector",
       "icon": "assets/item/voltages/iv_connector.png",
@@ -421,6 +448,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "voltage,voltage_part:chip",
+      "tier": "LV"
+    },
+    {
+      "name": "LV Circuit",
+      "displayName": "LV Circuit",
+      "icon": "assets/item/voltages/lv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
       "tier": "LV"
     },
     {
@@ -559,6 +595,15 @@
       "tier": "LuV"
     },
     {
+      "name": "LuV Circuit",
+      "displayName": "LuV Circuit",
+      "icon": "assets/item/voltages/luv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
+      "tier": "LuV"
+    },
+    {
       "name": "LuV Connector",
       "displayName": "LuV Connector",
       "icon": "assets/item/voltages/luv_connector.png",
@@ -691,6 +736,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "voltage,voltage_part:chip",
+      "tier": "MAX"
+    },
+    {
+      "name": "MAX Circuit",
+      "displayName": "MAX Circuit",
+      "icon": "assets/item/voltages/max_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
       "tier": "MAX"
     },
     {
@@ -829,6 +883,15 @@
       "tier": "MV"
     },
     {
+      "name": "MV Circuit",
+      "displayName": "MV Circuit",
+      "icon": "assets/item/voltages/mv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
+      "tier": "MV"
+    },
+    {
       "name": "MV Connector",
       "displayName": "MV Connector",
       "icon": "assets/item/voltages/mv_connector.png",
@@ -961,6 +1024,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "voltage,voltage_part:chip",
+      "tier": "OpV"
+    },
+    {
+      "name": "OpV Circuit",
+      "displayName": "OpV Circuit",
+      "icon": "assets/item/voltages/opv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
       "tier": "OpV"
     },
     {
@@ -1099,6 +1171,15 @@
       "tier": "UEV"
     },
     {
+      "name": "UEV Circuit",
+      "displayName": "UEV Circuit",
+      "icon": "assets/item/voltages/uev_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
+      "tier": "UEV"
+    },
+    {
       "name": "UEV Connector",
       "displayName": "UEV Connector",
       "icon": "assets/item/voltages/uev_connector.png",
@@ -1231,6 +1312,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "voltage,voltage_part:chip",
+      "tier": "UHV"
+    },
+    {
+      "name": "UHV Circuit",
+      "displayName": "UHV Circuit",
+      "icon": "assets/item/voltages/uhv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
       "tier": "UHV"
     },
     {
@@ -1369,6 +1459,15 @@
       "tier": "UIV"
     },
     {
+      "name": "UIV Circuit",
+      "displayName": "UIV Circuit",
+      "icon": "assets/item/voltages/uiv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
+      "tier": "UIV"
+    },
+    {
       "name": "UIV Connector",
       "displayName": "UIV Connector",
       "icon": "assets/item/voltages/uiv_connector.png",
@@ -1501,6 +1600,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "voltage,voltage_part:chip",
+      "tier": "ULV"
+    },
+    {
+      "name": "ULV Circuit",
+      "displayName": "ULV Circuit",
+      "icon": "assets/item/voltages/ulv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
       "tier": "ULV"
     },
     {
@@ -1639,6 +1747,15 @@
       "tier": "UMV"
     },
     {
+      "name": "UMV Circuit",
+      "displayName": "UMV Circuit",
+      "icon": "assets/item/voltages/umv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
+      "tier": "UMV"
+    },
+    {
       "name": "UMV Connector",
       "displayName": "UMV Connector",
       "icon": "assets/item/voltages/umv_connector.png",
@@ -1771,6 +1888,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "voltage,voltage_part:chip",
+      "tier": "UV"
+    },
+    {
+      "name": "UV Circuit",
+      "displayName": "UV Circuit",
+      "icon": "assets/item/voltages/uv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
       "tier": "UV"
     },
     {
@@ -1909,6 +2035,15 @@
       "tier": "UXV"
     },
     {
+      "name": "UXV Circuit",
+      "displayName": "UXV Circuit",
+      "icon": "assets/item/voltages/uxv_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
+      "tier": "UXV"
+    },
+    {
       "name": "UXV Connector",
       "displayName": "UXV Connector",
       "icon": "assets/item/voltages/uxv_connector.png",
@@ -2041,6 +2176,15 @@
       "maxStack": 64,
       "type": "material",
       "tags": "voltage,voltage_part:chip",
+      "tier": "ZPM"
+    },
+    {
+      "name": "ZPM Circuit",
+      "displayName": "ZPM Circuit",
+      "icon": "assets/item/voltages/zpm_circuit.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "voltage,voltage_part:circuit",
       "tier": "ZPM"
     },
     {
