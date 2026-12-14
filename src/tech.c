@@ -92,10 +92,15 @@ void Tech_Init(void) {
   }
   ApplyBlockTiers();
   int icount = (int)Item_Count();
+  int fcount = (int)Fluid_Count();
   uint8_t *minProducer = calloc((size_t)(icount > 0 ? icount : 1), 1);
+  uint8_t *minFluidProducer =
+      calloc((size_t)(fcount > 0 ? fcount : 1), 1);
   if (minProducer != NULL) {
     for (int i = 0; i < icount; i++)
       minProducer[i] = (uint8_t)VOLT_COUNT;
+    for (int i = 0; i < fcount; i++)
+      minFluidProducer[i] = (uint8_t)VOLT_COUNT;
     for (int ri = 0; ri < Recipes_Count(); ri++) {
       Recipe *r = Recipes_GetMutable(ri);
       if (r == NULL)
@@ -105,13 +110,17 @@ void Tech_Init(void) {
         r->scienceTier = need;
       for (int o = 0; o < r->outputCount; o++) {
         const Ingredient *ing = &r->outputs[o];
-        if (ing->kind != INGREDIENT_ITEM || ing->item == ITEM_NONE ||
-            ing->item >= icount)
-          continue;
         if (r->outputChance != NULL && r->outputChance[o] < 100)
           continue;
-        if (minProducer[ing->item] > need)
-          minProducer[ing->item] = need;
+        if (ing->kind == INGREDIENT_ITEM && ing->item != ITEM_NONE &&
+            ing->item < icount) {
+          if (minProducer[ing->item] > need)
+            minProducer[ing->item] = need;
+        } else if (ing->kind == INGREDIENT_FLUID &&
+                   ing->fluid != FLUID_NONE && ing->fluid < fcount) {
+          if (minFluidProducer[ing->fluid] > need)
+            minFluidProducer[ing->fluid] = need;
+        }
       }
     }
     for (int i = 0; i < icount; i++) {
@@ -121,7 +130,15 @@ void Tech_Init(void) {
       if (it != NULL && minProducer[i] > it->scienceTier)
         it->scienceTier = minProducer[i];
     }
+    for (int i = 0; i < fcount; i++) {
+      if (minFluidProducer[i] >= VOLT_COUNT)
+        continue;
+      Fluid *fl = Fluid_Get((FluidId)i);
+      if (fl != NULL && minFluidProducer[i] > fl->scienceTier)
+        fl->scienceTier = minFluidProducer[i];
+    }
     free(minProducer);
   }
+  free(minFluidProducer);
   ApplyBlockTiers();
 }

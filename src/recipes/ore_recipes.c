@@ -27,6 +27,11 @@ typedef struct {
 } RouteDef;
 
 typedef struct {
+  const char *machine;
+  int offset;
+} StageOffset;
+
+typedef struct {
   char key[64];
   char value[192];
 } RecipeVar;
@@ -241,6 +246,13 @@ static const RouteDef routes[] = {
      "{ymult} {crystal} + {amount_half} mB red_mud", route_crystallize_steps},
 };
 
+static const StageOffset stageOffsets[] = {
+    {"ore_mill", 0},          {"ore_washer", 1}, {"roaster", 1},
+    {"reduction_furnace", 1}, {"purifier", 2},   {"precipitation_tank", 2},
+    {"crystallizer", 2},      {"smelter", 2},    {"casting_machine", 2},
+    {"chemical_reactor", 1},  {"coke_oven", 1},
+};
+
 static const double tierYield[VOLT_COUNT] = {
     1.0, 1.2, 1.4,  2.0,  2.5,  3.0,  4.0,  5.0,
     6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0,
@@ -249,6 +261,20 @@ static const double tierYield[VOLT_COUNT] = {
 static int TierIndex(const char *name) {
   const VoltageTierDef *def = name != NULL ? VoltageTier_Find(name) : NULL;
   return def != NULL ? (int)def->tier : 0;
+}
+
+static int StageIndex(const MaterialData *mat, const char *machine) {
+  int index = mat != NULL ? TierIndex(mat->maxTier) : 0;
+  for (size_t i = 0; i < sizeof(stageOffsets) / sizeof(stageOffsets[0]); i++)
+    if (strcmp(stageOffsets[i].machine, machine) == 0) {
+      index += stageOffsets[i].offset;
+      break;
+    }
+  if (index < 0)
+    index = 0;
+  if (index >= VOLT_COUNT)
+    index = VOLT_COUNT - 1;
+  return index;
 }
 
 static double TierYield(int index) {
@@ -384,7 +410,7 @@ static bool StepMatches(const RouteStep *step, const Vars *vars) {
 
 static void EmitMachineTier(const MaterialData *mat, const char *machine,
                             const char *body) {
-  int stage = Material_StageIndex(mat, machine);
+  int stage = StageIndex(mat, machine);
   Recipes_SetContext(machine, VOLT_ULV);
   recipe_tier_scoped((VoltageTier)stage, (VoltageTier)stage, body);
 }
