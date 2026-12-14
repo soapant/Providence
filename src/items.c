@@ -411,7 +411,8 @@ void Item_LoadDusts(const char *path) {
     fprintf(stderr, "WARN: could not load dust data: %s\n", path);
     return;
   }
-  const Json *arr = Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "dusts");
+  const Json *arr =
+      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "dusts");
   if (arr == NULL)
     arr = Json_Get(root, "items");
   if (arr != NULL && Json_Type(arr) == JSON_ARRAY) {
@@ -683,7 +684,7 @@ void Item_LoadVoltageParts(const char *voltagePath) {
 static bool ItemFormExcluded(const char *form, const MaterialData *mat,
                              const Json *partRoot) {
   static const char *const noOreForms[] = {
-      "concentrated", "crushed", "crushed_purified", "crushed_refined",
+      "concentrated", "crushed",   "crushed_purified", "crushed_refined",
       "dust_impure",  "dust_pure", "powder",           "raw_ore",
       "shard",        "sludge",
   };
@@ -813,8 +814,7 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
         const char *suffix = pass == 0 ? "_ore.png" : "_block.png";
         const char *word = pass == 0 ? "Ore" : "Block";
         char tex[512];
-        snprintf(tex, sizeof(tex), "assets/block/ores/%s%s", mat->name,
-                 suffix);
+        snprintf(tex, sizeof(tex), "assets/block/ores/%s%s", mat->name, suffix);
         if (!ItemFileExists(tex))
           continue;
         char color[96], name[192];
@@ -842,7 +842,9 @@ void Item_LoadOres(const char *dirPath) {
   Item_LoadFormDir(dirPath, false, true);
 }
 
-void Item_LoadMisc(const char *dirPath) { Item_LoadFormDir(dirPath, false, false); }
+void Item_LoadMisc(const char *dirPath) {
+  Item_LoadFormDir(dirPath, false, false);
+}
 
 void Item_LoadVoltageMaterials(const char *dirPath) {
   Item_LoadFormDir(dirPath, true, false);
@@ -852,17 +854,28 @@ static const struct {
   const char *form;
   const char *disp;
 } providenceForms[] = {
-    {"ingot", "Ingot"},         {"bolt", "Bolt"},
-    {"dust_small", "Small Dust"}, {"dust_tiny", "Tiny Dust"},
-    {"foil", "Foil"},           {"gear", "Gear"},
-    {"gear_small", "Small Gear"}, {"lens", "Lens"},
-    {"nugget", "Nugget"},       {"plate", "Plate"},
-    {"plate_dense", "Dense Plate"}, {"plate_double", "Double Plate"},
-    {"ring", "Ring"},           {"rod", "Rod"},
-    {"rod_long", "Long Rod"},   {"rotor", "Rotor"},
-    {"round", "Round"},         {"screw", "Screw"},
-    {"small_parts", "Small Parts"}, {"spring", "Spring"},
-    {"spring_small", "Small Spring"}, {"wire_fine", "Fine Wire"},
+    {"ingot", "Ingot"},
+    {"bolt", "Bolt"},
+    {"dust_small", "Small Dust"},
+    {"dust_tiny", "Tiny Dust"},
+    {"foil", "Foil"},
+    {"gear", "Gear"},
+    {"gear_small", "Small Gear"},
+    {"lens", "Lens"},
+    {"nugget", "Nugget"},
+    {"plate", "Plate"},
+    {"plate_dense", "Dense Plate"},
+    {"plate_double", "Double Plate"},
+    {"ring", "Ring"},
+    {"rod", "Rod"},
+    {"rod_long", "Long Rod"},
+    {"rotor", "Rotor"},
+    {"round", "Round"},
+    {"screw", "Screw"},
+    {"small_parts", "Small Parts"},
+    {"spring", "Spring"},
+    {"spring_small", "Small Spring"},
+    {"wire_fine", "Fine Wire"},
 };
 
 void Item_LoadProvidence(void) {
@@ -929,8 +942,8 @@ void Item_LoadProvidence(void) {
         continue;
       char name[192], icon[512];
       snprintf(name, sizeof(name), "Providence %d Block", level);
-      snprintf(icon, sizeof(icon), "assets/block/providence/providence_block_%d.png",
-               level);
+      snprintf(icon, sizeof(icon),
+               "assets/block/providence/providence_block_%d.png", level);
       ItemDef def = {0};
       def.name = name;
       def.displayName = name;

@@ -379,7 +379,7 @@ void Fluid_LoadCoreData(const char *fluidPath, const char *materialPath) {
         char tex[512];
         snprintf(tex, sizeof(tex), "assets/fluid/%s.png", name);
         Fluid_Register((FluidDef){name, display, tex, tooltip,
-                                   FluidTierFromName(tierName)});
+                                  FluidTierFromName(tierName)});
       }
     }
     Json_Free(root);
@@ -409,11 +409,11 @@ void Fluid_LoadCoreData(const char *fluidPath, const char *materialPath) {
       snprintf(plsName, sizeof(plsName), "%s_pregnant_leach_solution",
                mat->name);
       if (Fluid_FromName(plsName) == FLUID_NONE) {
-        snprintf(plsDisplay, sizeof(plsDisplay),
-                 "%s Pregnant Leach Solution", matDisplay);
+        snprintf(plsDisplay, sizeof(plsDisplay), "%s Pregnant Leach Solution",
+                 matDisplay);
         snprintf(plsTex, sizeof(plsTex), "assets/fluid/%s.png", plsName);
         Fluid_Register((FluidDef){plsName, plsDisplay, plsTex,
-                                   "Metal-bearing solution", tier});
+                                  "Metal-bearing solution", tier});
       }
     }
   }

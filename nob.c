@@ -100,8 +100,7 @@ static void gen_step_key(const GenTextureStep *step, char *out, size_t cap) {
            step->data ? step->data : "", step->override, step->variant_group,
            step->name_template ? step->name_template : "",
            step->strip_prefix ? step->strip_prefix : "", step->lower_names,
-           step->keep_gray,
-           step->composite_under ? step->composite_under : "",
+           step->keep_gray, step->composite_under ? step->composite_under : "",
            step->exclude_name ? step->exclude_name : "",
            step->flag_column ? step->flag_column : "",
            step->part_materials ? step->part_materials : "");
@@ -304,10 +303,10 @@ static void gen_sha256_transform(GenSha256 *ctx, const unsigned char data[]) {
     m[i] = ((uint32_t)data[j] << 24) | ((uint32_t)data[j + 1] << 16) |
            ((uint32_t)data[j + 2] << 8) | ((uint32_t)data[j + 3]);
   for (int i = 16; i < 64; ++i) {
-    uint32_t s0 = GEN_ROTR(m[i - 15], 7) ^ GEN_ROTR(m[i - 15], 18) ^
-                  (m[i - 15] >> 3);
-    uint32_t s1 = GEN_ROTR(m[i - 2], 17) ^ GEN_ROTR(m[i - 2], 19) ^
-                  (m[i - 2] >> 10);
+    uint32_t s0 =
+        GEN_ROTR(m[i - 15], 7) ^ GEN_ROTR(m[i - 15], 18) ^ (m[i - 15] >> 3);
+    uint32_t s1 =
+        GEN_ROTR(m[i - 2], 17) ^ GEN_ROTR(m[i - 2], 19) ^ (m[i - 2] >> 10);
     m[i] = m[i - 16] + s0 + m[i - 7] + s1;
   }
   uint32_t a = ctx->state[0], b = ctx->state[1], c = ctx->state[2],
@@ -390,7 +389,8 @@ static void gen_sha256_final(GenSha256 *ctx, unsigned char hash[]) {
   gen_sha256_transform(ctx, ctx->data);
   for (int j = 0; j < 4; ++j) {
     for (int k = 0; k < 8; ++k) {
-      hash[k + (j * 4)] = (unsigned char)((ctx->state[j] >> (24 - k * 8)) & 0xff);
+      hash[k + (j * 4)] =
+          (unsigned char)((ctx->state[j] >> (24 - k * 8)) & 0xff);
     }
   }
 }
@@ -424,10 +424,9 @@ static void gen_collect_pack_dir(const char *dir, bool topAssets,
     if (stat(path, &st) != 0)
       continue;
     if (S_ISDIR(st.st_mode)) {
-      if (topAssets &&
-          (strcmp(ent->d_name, "item") == 0 ||
-           strcmp(ent->d_name, "block") == 0 ||
-           strcmp(ent->d_name, "atlas") == 0))
+      if (topAssets && (strcmp(ent->d_name, "item") == 0 ||
+                        strcmp(ent->d_name, "block") == 0 ||
+                        strcmp(ent->d_name, "atlas") == 0))
         continue;
       gen_collect_pack_dir(path, false, out);
     } else if (S_ISREG(st.st_mode)) {
@@ -497,7 +496,8 @@ static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
   nob_sb_appendf(lines, "const unsigned int %s_png_len = %zuU;\n", prefix,
                  png.count);
   nob_sb_appendf(lines, "const unsigned long long %s_png_hash = %lluULL;\n",
-                 prefix, (unsigned long long)gen_data_hash(png.items, png.count));
+                 prefix,
+                 (unsigned long long)gen_data_hash(png.items, png.count));
   nob_sb_appendf(lines, "const unsigned long long %s_sig = %lluULL;\n", prefix,
                  sig);
   nob_sb_appendf(lines, "const int %s_npaths = %d;\n", prefix, npaths);
@@ -583,12 +583,12 @@ static bool gen_embedded_run(void) {
   nob_sb_append_cstr(&lines, "\"providence_assets_pack_data:\\n\"\n");
   nob_sb_append_cstr(&lines, "\".incbin \\\"build/assets.pack\\\"\\n\"\n");
   nob_sb_append_cstr(&lines, ");\n");
-  nob_sb_append_cstr(&lines,
-                     "extern const unsigned char providence_assets_pack_data[];\n");
-  nob_sb_append_cstr(&lines,
-                     "const unsigned char *providence_assets_pack = "
-                     "providence_assets_pack_data;\n");
-  nob_sb_appendf(&lines, "const unsigned int providence_assets_pack_len = %zuU;\n",
+  nob_sb_append_cstr(
+      &lines, "extern const unsigned char providence_assets_pack_data[];\n");
+  nob_sb_append_cstr(&lines, "const unsigned char *providence_assets_pack = "
+                             "providence_assets_pack_data;\n");
+  nob_sb_appendf(&lines,
+                 "const unsigned int providence_assets_pack_len = %zuU;\n",
                  pack.count);
   nob_sb_appendf(&lines,
                  "const unsigned long long providence_assets_pack_hash = "
@@ -603,8 +603,8 @@ static bool gen_embedded_run(void) {
       memcmp(existingC.items, lines.items, lines.count) == 0)
     textSame = true;
   nob_sb_free(existingC);
-  if (!textSame &&
-      !nob_write_entire_file("build/embedded_data.c", lines.items, lines.count)) {
+  if (!textSame && !nob_write_entire_file("build/embedded_data.c", lines.items,
+                                          lines.count)) {
     nob_sb_free(lines);
     return false;
   }
@@ -626,7 +626,6 @@ static bool gen_textures(bool force) {
       if (!gen_force_clean_dir(dirs[i]))
         return false;
     }
-
   }
   static const GenTextureStep steps[] = {
       {.dir = "assets/item/ores",
@@ -890,8 +889,9 @@ int main(int argc, char **argv) {
                strcmp(arg, "-warning") == 0 || strcmp(arg, "-warnings") == 0 ||
                strcmp(arg, "--errors-only") == 0 ||
                strcmp(arg, "--warnings-only") == 0 ||
-               strcmp(arg, "--machines") == 0 || strcmp(arg, "-machines") == 0 ||
-               strcmp(arg, "--items") == 0 || strcmp(arg, "-items") == 0 ||
+               strcmp(arg, "--machines") == 0 ||
+               strcmp(arg, "-machines") == 0 || strcmp(arg, "--items") == 0 ||
+               strcmp(arg, "-items") == 0 ||
                strcmp(arg, "--no-machines") == 0 ||
                strcmp(arg, "-no-machines") == 0 ||
                strcmp(arg, "--no-items") == 0 ||

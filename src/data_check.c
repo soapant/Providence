@@ -69,7 +69,9 @@ void Game_CheckFilterArg(const char *arg) {
   if (arg == NULL)
     return;
   static const char *const itemCats[] = {
-      "item-no-producer", "item-no-consumer", "item-orphan",
+      "item-no-producer",
+      "item-no-consumer",
+      "item-orphan",
   };
   if (strcmp(arg, "--machines") == 0 || strcmp(arg, "-machines") == 0) {
     CheckAddOnly("machine-no-recipes");
@@ -143,8 +145,8 @@ void Game_CheckFilterArg(const char *arg) {
 }
 
 static void CheckCountCat(CheckCtx *c, const char *cat) {
-  for (size_t i = 0;
-       i < sizeof(checkCategories) / sizeof(checkCategories[0]); i++)
+  for (size_t i = 0; i < sizeof(checkCategories) / sizeof(checkCategories[0]);
+       i++)
     if (strcmp(checkCategories[i], cat) == 0) {
       c->catCounts[i]++;
       return;
@@ -754,8 +756,8 @@ int Game_CheckData(FILE *out) {
       anyCat = true;
   if (anyCat) {
     fprintf(out, "[check] by category:");
-    for (size_t i = 0;
-         i < sizeof(checkCategories) / sizeof(checkCategories[0]); i++)
+    for (size_t i = 0; i < sizeof(checkCategories) / sizeof(checkCategories[0]);
+         i++)
       if (c.catCounts[i] > 0)
         fprintf(out, " %s=%d", checkCategories[i], c.catCounts[i]);
     fprintf(out, "\n");

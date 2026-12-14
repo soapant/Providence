@@ -11,8 +11,7 @@
 
 #define GAS_COLLECTOR_RECIPE_ID "gas_collector"
 
-static MachineSlot slots[1] = {
-};
+static MachineSlot slots[1] = {};
 
 static uint32_t GasCollectorRate(VoltageTier tier) {
   return 100u * (uint32_t)(tier + 1);
@@ -56,8 +55,7 @@ static void GasCollectorDraw(GuiScreen *screen, const MachineDef *m) {
   if (screen == NULL || screen->boundWorld == NULL)
     return;
   GasNodeInfo node;
-  bool has = GasGen_NodeAt(screen->boundWorld->seed,
-                           ChunkCoord(screen->boundX),
+  bool has = GasGen_NodeAt(screen->boundWorld->seed, ChunkCoord(screen->boundX),
                            ChunkCoord(screen->boundZ), &node);
   char text[96];
   if (has) {
@@ -71,9 +69,9 @@ static void GasCollectorDraw(GuiScreen *screen, const MachineDef *m) {
   float width = MeasureTextEx(Ui_Font(), text, Ui_Scale(20), 0).x + 12.0f;
   if (width < 70.0f)
     width = 70.0f;
-  Rectangle r = {(float)(screen->panelX + screen->panelW - GUI_SLOT_PAD -
-                         (int)width),
-                 (float)(screen->panelY + GUI_SLOT_PAD + 28), width, 24.0f};
+  Rectangle r = {
+      (float)(screen->panelX + screen->panelW - GUI_SLOT_PAD - (int)width),
+      (float)(screen->panelY + GUI_SLOT_PAD + 28), width, 24.0f};
   Color tint = Ui_Tint(false);
   Color bg = {(unsigned char)(39 * tint.r / 255),
               (unsigned char)(40 * tint.g / 255),

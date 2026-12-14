@@ -113,7 +113,8 @@ static void RelationShapedMaterial(const MaterialData *mat) {
     snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
     snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
     const char *keys[1] = {keyBuf};
-    Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys, 1);
+    Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys,
+                       1);
   }
 }
 
@@ -272,4 +273,3 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
 RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationShapedMaterial);
 }
-

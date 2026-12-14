@@ -67,8 +67,7 @@ typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr,
 
 typedef void (*MachineTickFn)(MachineContext *ctx);
 
-typedef void (*MachineDrawFn)(struct GuiScreen *screen,
-                              const MachineDef *m);
+typedef void (*MachineDrawFn)(struct GuiScreen *screen, const MachineDef *m);
 
 typedef void (*MachineGuiDrawFn)(struct GuiScreen *screen, void *user);
 

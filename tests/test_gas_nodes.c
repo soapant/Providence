@@ -17,9 +17,8 @@ static void InitGas(void) {
 int main(void) {
   InitGas();
 
-  const char *expected[] = {"natural_gas", "sour_gas",
-                            "helium_rich_gas", "carbon_dioxide",
-                            "methane",       "steam",
+  const char *expected[] = {"natural_gas",    "sour_gas", "helium_rich_gas",
+                            "carbon_dioxide", "methane",  "steam",
                             "hydrogen"};
   const int expectedCount = 7;
   int seen[7] = {0};

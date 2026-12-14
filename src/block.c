@@ -758,8 +758,8 @@ static bool Block_ParseEntry(const Json *j, BlockDef *def) {
       def->connectKindMask = mask;
   }
   if (Json_Get(j, "connectKindMask"))
-    def->connectKindMask =
-        (uint32_t)Json_Num(Json_Get(j, "connectKindMask"), def->connectKindMask);
+    def->connectKindMask = (uint32_t)Json_Num(Json_Get(j, "connectKindMask"),
+                                              def->connectKindMask);
   if (Json_Get(j, "connectThickness"))
     def->connectThickness =
         (float)Json_Num(Json_Get(j, "connectThickness"), def->connectThickness);
@@ -882,8 +882,7 @@ void Block_LoadCoreData(const char *handPath) {
         continue;
       char color[96], name[192], dropItem[192];
       Material_ColorDisplay(mat->name, color, sizeof(color));
-      snprintf(name, sizeof(name), "%s %s", color,
-               pass == 0 ? "Ore" : "Block");
+      snprintf(name, sizeof(name), "%s %s", color, pass == 0 ? "Ore" : "Block");
       BlockDef def = {0};
       def.name = name;
       for (int f = 0; f < 6; f++)

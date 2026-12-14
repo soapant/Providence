@@ -362,8 +362,8 @@ static void DumpBlocks(FILE *f) {
     fprintf(f, "%d", i);
     fputs(", \"name\": ", f);
     JStr(f, bt->name);
-    fprintf(f, ", \"solid\": %s, \"transparent\": %s", bt->solid ? "true" : "false",
-            bt->transparent ? "true" : "false");
+    fprintf(f, ", \"solid\": %s, \"transparent\": %s",
+            bt->solid ? "true" : "false", bt->transparent ? "true" : "false");
     fprintf(f, ", \"shape\": %d, \"hardness\": %g, \"light\": %u",
             (int)bt->shape, (double)bt->hardness, (unsigned)bt->light);
     fprintf(f, ", \"drop\": %d, \"dropItem\": ", (int)bt->drop);

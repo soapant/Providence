@@ -601,8 +601,7 @@ static void RecipeView_BookmarkTarget(GameState *game, ItemId item,
     ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_FLUID,
                         (uint16_t)fluid);
   else if (item != ITEM_NONE)
-    ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_ITEM,
-                        (uint16_t)item);
+    ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_ITEM, (uint16_t)item);
 }
 
 static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
@@ -849,7 +848,7 @@ static bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
 }
 
 static uint64_t RecipeView_InvCountIngredient(GameState *game,
-                                               const Ingredient *ing) {
+                                              const Ingredient *ing) {
   uint64_t total = 0;
   bool cursorMatches = Ingredient_MatchesItem(ing, game->cursorStack.id);
   for (int i = 0; i < 36; i++)
@@ -925,7 +924,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
 
   ItemCapability mic = {&game->world, bx, by, bz, m != NULL ? m->slotCount : 0};
   FluidCapability mfc = {&game->world, bx, by, bz,
-                        m != NULL ? m->fluidTankCount : 0};
+                         m != NULL ? m->fluidTankCount : 0};
   if (!useCraftGrid && m->slotCount > 0)
     ItemCap_Ensure(&mic, m->slotCount);
   if (!useCraftGrid && m->fluidTankCount > 0)
@@ -1039,8 +1038,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       continue;
     ItemId wantId = want.id;
     if (isTag) {
-      ItemId found = RecipeView_FirstInvMatch(
-          game, ing, useCraftGrid ? slot : -1);
+      ItemId found =
+          RecipeView_FirstInvMatch(game, ing, useCraftGrid ? slot : -1);
       if (found != ITEM_NONE)
         wantId = found;
     }
@@ -1058,8 +1057,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     uint64_t need = want.count * craftRuns;
     uint64_t move = need < room ? need : room;
     uint64_t have = RecipeView_InvCountIngredient(game, ing);
-    if (useCraftGrid && Ingredient_MatchesItem(ing, dst.id) &&
-        dst.count > 0 && have >= dst.count)
+    if (useCraftGrid && Ingredient_MatchesItem(ing, dst.id) && dst.count > 0 &&
+        have >= dst.count)
       have -= dst.count;
     if (have < move)
       move = have;
@@ -1642,8 +1641,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         break;
     }
     if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE &&
-        (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U) ||
-         IsKeyPressed(KEY_A))) {
+        (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U) || IsKeyPressed(KEY_A))) {
       int vis = Gui_MachineStripVisibleCount(&l, machineCount);
       for (int k = 0; k < vis; k++) {
         Rectangle br = Gui_MachineStripBlockRect(&l, stripY, k);
@@ -2344,10 +2342,10 @@ void UiInventory_Draw(GameState *game) {
                  Ui_Scale(34), 0, bmMaxPage > 0 ? brc : GRAY);
       const char *bpt = TextFormat("%d/%d", bmPage + 1, bmMaxPage + 1);
       Vector2 bts = MeasureTextEx(Ui_Font(), bpt, Ui_Scale(18), 0);
-      DrawTextEx(Ui_Font(), bpt,
-                 (Vector2){left.panelX + (left.panelW - bts.x) / 2 - 6,
-                           left.panelY},
-                 Ui_Scale(26), 0, WHITE);
+      DrawTextEx(
+          Ui_Font(), bpt,
+          (Vector2){left.panelX + (left.panelW - bts.x) / 2 - 6, left.panelY},
+          Ui_Scale(26), 0, WHITE);
     }
     int sepY = ItemListHistoryY(right.panelY) - 9;
     DrawRectangle(right.panelX + 8, sepY, right.panelW - 16, 2,

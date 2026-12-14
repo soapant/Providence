@@ -115,7 +115,8 @@ bool ItemBookmark_Contains(struct World *world, uint8_t kind, uint16_t id) {
   if (count > ITEM_BOOKMARK_SLOTS)
     count = ITEM_BOOKMARK_SLOTS;
   for (int i = 0; i < count; i++)
-    if (world->itemBookmarks[i].kind == kind && world->itemBookmarks[i].id == id)
+    if (world->itemBookmarks[i].kind == kind &&
+        world->itemBookmarks[i].id == id)
       return true;
   return false;
 }

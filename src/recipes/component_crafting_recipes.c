@@ -28,8 +28,7 @@ static const int wireBundleCounts[] = {2, 4, 8, 16, 32, 64};
 static void ComponentCraftMaterial(const MaterialData *mat) {
   char inName[192], outName[192], buf[512];
   for (size_t r = 0;
-       r < sizeof(componentCraftRelations) /
-               sizeof(componentCraftRelations[0]);
+       r < sizeof(componentCraftRelations) / sizeof(componentCraftRelations[0]);
        r++) {
     const ComponentCraftRelation *rel = &componentCraftRelations[r];
     Material_FormName(inName, sizeof(inName), rel->inForm, mat->name);
