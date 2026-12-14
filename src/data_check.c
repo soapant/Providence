@@ -259,12 +259,10 @@ static bool RecipeOutputsEq(const Recipe *a, const Recipe *b) {
   return true;
 }
 
-static int EffectiveGate(const Recipe *r, const MachineDef *m) {
+static int EffectiveGate(const Recipe *r) {
   int gate = r->voltageFloor;
   if ((int)r->scienceTier > gate)
     gate = r->scienceTier;
-  if (m != NULL && (int)m->voltageTier > gate)
-    gate = m->voltageTier;
   return gate;
 }
 
@@ -557,11 +555,11 @@ static void CheckTiers(CheckCtx *c) {
 
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
-    const MachineDef *m = Machine_Find(r->machine);
-    int gate = EffectiveGate(r, m);
+    int gate = EffectiveGate(r);
     for (int k = 0; k < r->outputCount; k++) {
       const Ingredient *ing = &r->outputs[k];
-      if (ing->amount == 0 || r->outputChance[k] == 0)
+      if (ing->amount == 0 ||
+          (r->outputChance != NULL && r->outputChance[k] < 100))
         continue;
       if (ing->kind == INGREDIENT_ITEM && ing->item < icount) {
         if (imin[ing->item] < 0 || gate < imin[ing->item])
