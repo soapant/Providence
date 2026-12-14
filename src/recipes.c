@@ -680,7 +680,8 @@ static ItemId RecipeDef_FindByTagAndContains(const char *tag,
   return ITEM_NONE;
 }
 
-static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
+static ItemId RecipeDef_FindVoltageFormScan(VoltageTier tier,
+                                             const char *form) {
   const VoltageTierDef *td = VoltageTier_Get(tier);
   if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
     return ITEM_NONE;
@@ -708,12 +709,57 @@ static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
   return RecipeDef_FindByTagAndContains(tag, needle);
 }
 
-static ItemId RecipeDef_FindVoltagePart(VoltageTier tier, const char *part) {
+static ItemId RecipeDef_FindVoltagePartScan(VoltageTier tier,
+                                             const char *part) {
   char prefix[96];
   char tag[96];
   snprintf(prefix, sizeof(prefix), "%s ", VoltageTier_Name(tier));
   snprintf(tag, sizeof(tag), "voltage_part:%s", part);
   return RecipeDef_FindByTagAndPrefix(tag, prefix);
+}
+
+typedef struct {
+  char key[64];
+  ItemId id;
+} VoltageLookupEntry;
+
+static VoltageLookupEntry voltageFormCache[VOLT_COUNT][128];
+static int voltageFormCacheCount[VOLT_COUNT];
+static VoltageLookupEntry voltagePartCache[VOLT_COUNT][64];
+static int voltagePartCacheCount[VOLT_COUNT];
+
+static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
+  if (form == NULL || strlen(form) >= sizeof(voltageFormCache[0][0].key))
+    return RecipeDef_FindVoltageFormScan(tier, form);
+  for (int i = 0; i < voltageFormCacheCount[tier]; i++)
+    if (strcmp(voltageFormCache[tier][i].key, form) == 0)
+      return voltageFormCache[tier][i].id;
+  ItemId id = RecipeDef_FindVoltageFormScan(tier, form);
+  int n = voltageFormCacheCount[tier];
+  if (n < (int)(sizeof(voltageFormCache[0]) / sizeof(voltageFormCache[0][0]))) {
+    snprintf(voltageFormCache[tier][n].key, sizeof(voltageFormCache[0][0].key),
+             "%s", form);
+    voltageFormCache[tier][n].id = id;
+    voltageFormCacheCount[tier] = n + 1;
+  }
+  return id;
+}
+
+static ItemId RecipeDef_FindVoltagePart(VoltageTier tier, const char *part) {
+  if (part == NULL || strlen(part) >= sizeof(voltagePartCache[0][0].key))
+    return RecipeDef_FindVoltagePartScan(tier, part);
+  for (int i = 0; i < voltagePartCacheCount[tier]; i++)
+    if (strcmp(voltagePartCache[tier][i].key, part) == 0)
+      return voltagePartCache[tier][i].id;
+  ItemId id = RecipeDef_FindVoltagePartScan(tier, part);
+  int n = voltagePartCacheCount[tier];
+  if (n < (int)(sizeof(voltagePartCache[0]) / sizeof(voltagePartCache[0][0]))) {
+    snprintf(voltagePartCache[tier][n].key, sizeof(voltagePartCache[0][0].key),
+             "%s", part);
+    voltagePartCache[tier][n].id = id;
+    voltagePartCacheCount[tier] = n + 1;
+  }
+  return id;
 }
 
 static ItemId RecipeDef_FindItemCaseInsensitive(const char *name) {
@@ -868,6 +914,8 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
 }
 
 static void Recipes_FlushQueuedDefs(void) {
+  memset(voltageFormCacheCount, 0, sizeof(voltageFormCacheCount));
+  memset(voltagePartCacheCount, 0, sizeof(voltagePartCacheCount));
   for (int q = 0; q < queuedRecipeDefCount; q++) {
     const RecipeDef *def = queuedRecipeDefs[q].def;
     const char *machineId = def != NULL && def->machine != NULL
