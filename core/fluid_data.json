@@ -2010,14 +2010,6 @@
     "timeValue": 1.5
   },
   {
-    "name": "sodium_hydroxide_solution",
-    "hex": "#dde3df",
-    "displayName": "Sodium Hydroxide Solution",
-    "tooltip": "NaOH",
-    "voltageTier": "MV",
-    "timeValue": 1.5
-  },
-  {
     "name": "copper_sulfate_solution",
     "hex": "#6aaad8",
     "displayName": "Copper Sulfate Solution",
@@ -2341,5 +2333,16 @@
     "tooltip": "H2O (g)",
     "voltageTier": "ULV",
     "timeValue": 1.0
+  },
+  {
+    "name": "sodium_hydroxide_solution",
+    "hex": "#E8EDF0",
+    "hue_shift": "202.50",
+    "saturation": "3.30",
+    "brightness": "94.10",
+    "displayName": "Sodium Hydroxide Solution",
+    "tooltip": "NaOH(aq)",
+    "voltageTier": "ULV",
+    "timeValue": 1.6
   }
 ]
