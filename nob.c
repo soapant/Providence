@@ -478,11 +478,30 @@ static void print_usage(const char *prog) {
          "-Wno-fluid-no-consumer, -Witem-tier) \n");
   printf("  -error, --errors-only  Only show check errors (hide warnings); "
          "-warnings/--warnings-only does the reverse \n");
-  printf("  -t, --test          Build and run tests \n");
+  printf("  -t, --test [names]  Build and run tests (only the named "
+         "ones, e.g. machine_bench) \n");
   printf("  -g, --gen-textures  Generate textures \n");
   printf("  -f, --force         Force regenerate (with -g: delete generated "
          "textures/json) \n");
   printf("  -h, --help          Show this help \n");
+}
+
+static Nob_String_View TestNormalizedName(const char *path) {
+  Nob_String_View name = nob_sv_from_cstr(nob_path_name(path));
+  if (name.count > 2 && name.data[name.count - 2] == '.' &&
+      name.data[name.count - 1] == 'c')
+    name.count -= 2;
+  if (name.count > 5 && strncmp(name.data, "test_", 5) == 0) {
+    name.data += 5;
+    name.count -= 5;
+  }
+  return name;
+}
+
+static bool TestFilterMatches(const char *src, const char *filter) {
+  Nob_String_View a = TestNormalizedName(src);
+  Nob_String_View b = TestNormalizedName(filter);
+  return a.count == b.count && strncmp(a.data, b.data, a.count) == 0;
 }
 
 int main(int argc, char **argv) {
@@ -493,6 +512,8 @@ int main(int argc, char **argv) {
   Nob_File_Paths check_filters = {0};
   const char *dump_path = "build/game_dump.json";
   bool do_test = false;
+  bool test_names_open = false;
+  Nob_File_Paths test_filters = {0};
   bool do_gen_textures = false;
   bool do_force = false;
   for (int i = 1; i < argc; i++) {
@@ -505,8 +526,10 @@ int main(int argc, char **argv) {
         dump_path = argv[++i];
     } else if (strcmp("-c", arg) == 0 || strcmp("--check", arg) == 0)
       do_check = true;
-    else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0)
+    else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0) {
       do_test = true;
+      test_names_open = true;
+    }
     else if (strcmp("-g", arg) == 0 || strcmp("--gen-textures", arg) == 0)
       do_gen_textures = true;
     else if (strcmp("-f", arg) == 0 || strcmp("--force", arg) == 0)
@@ -522,6 +545,8 @@ int main(int argc, char **argv) {
                strcmp(arg, "--errors-only") == 0 ||
                strcmp(arg, "--warnings-only") == 0) {
       nob_da_append(&check_filters, strdup(arg));
+    } else if (test_names_open && arg[0] != '-') {
+      nob_da_append(&test_filters, strdup(arg));
     } else {
       nob_log(NOB_ERROR, "Unknown argument: %s", arg);
       print_usage(argv[0]);
@@ -695,6 +720,27 @@ int main(int argc, char **argv) {
         if (nob_sv_ends_with_cstr(nob_sv_from_cstr(p), ".c"))
           nob_da_append(&test_srcs, strdup(nob_temp_sprintf("tests/%s", p)));
       }
+    }
+    if (test_filters.count > 0) {
+      for (size_t f = 0; f < test_filters.count; f++) {
+        bool matched = false;
+        for (size_t i = 0; i < test_srcs.count && !matched; i++)
+          matched = TestFilterMatches(test_srcs.items[i], test_filters.items[f]);
+        if (!matched) {
+          nob_log(NOB_ERROR, "Unknown test: %s", test_filters.items[f]);
+          return 1;
+        }
+      }
+      Nob_File_Paths filtered = {0};
+      for (size_t i = 0; i < test_srcs.count; i++) {
+        for (size_t f = 0; f < test_filters.count; f++) {
+          if (TestFilterMatches(test_srcs.items[i], test_filters.items[f])) {
+            nob_da_append(&filtered, test_srcs.items[i]);
+            break;
+          }
+        }
+      }
+      test_srcs = filtered;
     }
     Nob_File_Paths test_deps = {0};
     for (size_t h = 0; h < headers.count; h++)
