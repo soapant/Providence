@@ -275,6 +275,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
       if (upstream && found > 0) {
         int bestDepth = CHAIN_DEPTH_INF;
         bool bestChanced = true;
+        bool bestCyclic = true;
+        bool bestPrimary = false;
         int bestEff = 1 << 30;
         for (int ci = 0; ci < found; ci++) {
           const Recipe *cand = Recipes_Get(scratch[ci]);
@@ -319,6 +321,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
             }
           }
           int nodeChance = 100;
+          int outPos = cand->outputCount;
           for (int oj = 0; oj < cand->outputCount; oj++) {
             const Ingredient *oing = &cand->outputs[oj];
             if ((node.kind == CHAIN_KIND_ITEM &&
@@ -329,9 +332,11 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
                  oing->fluid == (FluidId)node.id)) {
               nodeChance =
                   cand->outputChance != NULL ? cand->outputChance[oj] : 100;
+              outPos = oj;
               break;
             }
           }
+          bool primary = outPos == 0;
           bool chanced = nodeChance < 100;
           int eff = ChainRecipeEffectiveTier(cand);
           int candDepth = CHAIN_DEPTH_INF;
@@ -360,13 +365,22 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
             }
             candDepth = bad ? CHAIN_DEPTH_INF : worst + 1;
           }
-          bool better =
-              chosenPos < 0 ||
-              (chanced != bestChanced
-                   ? !chanced
-                   : (candDepth < bestDepth ||
-                      (candDepth == bestDepth && eff < bestEff)));
+          bool better;
+          if (chosenPos < 0)
+            better = true;
+          else if (cyclic != bestCyclic)
+            better = !cyclic;
+          else if (primary != bestPrimary)
+            better = primary;
+          else if (candDepth != bestDepth)
+            better = candDepth < bestDepth;
+          else if (eff != bestEff)
+            better = eff < bestEff;
+          else
+            better = chanced != bestChanced && !chanced;
           if (better) {
+            bestCyclic = cyclic;
+            bestPrimary = primary;
             bestDepth = candDepth;
             bestChanced = chanced;
             bestEff = eff;
