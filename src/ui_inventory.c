@@ -158,20 +158,47 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
 
 static ItemStack *cachedItemList;
 static unsigned char *cachedItemKind;
+static unsigned char *cachedItemRank;
 static int cachedItemCount;
 static int cachedItemCap;
 static char cachedItemSearch[64];
 static uint8_t cachedTechTier;
 static bool cachedItemValid;
 
+static int SearchMatchRank(const char *hay, const char *needle) {
+  if (strcmp(hay, needle) == 0)
+    return 0;
+  if (strncmp(hay, needle, strlen(needle)) == 0)
+    return 1;
+  return 2;
+}
+
+typedef struct {
+  ItemStack stack;
+  unsigned char kind;
+  unsigned char rank;
+  int seq;
+} ItemListSortEntry;
+
+static int ItemListSortCmp(const void *a, const void *b) {
+  const ItemListSortEntry *ea = a;
+  const ItemListSortEntry *eb = b;
+  if (ea->rank != eb->rank)
+    return (int)ea->rank - (int)eb->rank;
+  return ea->seq - eb->seq;
+}
+
 static void RebuildItemListCache(const char *search, uint8_t techTier) {
   int needed = Item_Count() + Fluid_Count();
   if (needed > cachedItemCap) {
     free(cachedItemList);
     free(cachedItemKind);
+    free(cachedItemRank);
     cachedItemList =
         malloc(sizeof(ItemStack) * (size_t)(needed > 0 ? needed : 1));
     cachedItemKind =
+        malloc(sizeof(unsigned char) * (size_t)(needed > 0 ? needed : 1));
+    cachedItemRank =
         malloc(sizeof(unsigned char) * (size_t)(needed > 0 ? needed : 1));
     cachedItemCap = needed;
     cachedItemValid = false;
@@ -198,6 +225,7 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
       if (!nextScience)
         continue;
     }
+    int rank = 2;
     if (needle[0]) {
       char hay[64];
       int hl = 0;
@@ -206,8 +234,10 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
       hay[hl] = 0;
       if (strstr(hay, needle) == NULL)
         continue;
+      rank = SearchMatchRank(hay, needle);
     }
     cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_ITEM;
+    cachedItemRank[cachedItemCount] = (unsigned char)rank;
     cachedItemList[cachedItemCount++] = (ItemStack){(ItemId)i, 1};
   }
   int fn = Fluid_Count();
@@ -217,10 +247,11 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
       continue;
     if (fl->scienceTier > techTier)
       continue;
+    int rank = 2;
     if (needle[0]) {
       const char *candidates[2] = {fl->displayName, fl->name};
-      bool matched = false;
-      for (int ci = 0; ci < 2 && !matched; ci++) {
+      rank = 3;
+      for (int ci = 0; ci < 2; ci++) {
         const char *cand = candidates[ci];
         if (cand == NULL || cand[0] == 0)
           continue;
@@ -229,13 +260,38 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
         for (const char *p = cand; *p && hl < (int)sizeof(hay) - 1; p++)
           hay[hl++] = (char)tolower((unsigned char)*p);
         hay[hl] = 0;
-        matched = strstr(hay, needle) != NULL;
+        if (strstr(hay, needle) != NULL) {
+          int r = SearchMatchRank(hay, needle);
+          if (r < rank)
+            rank = r;
+        }
       }
-      if (!matched)
+      if (rank > 2)
         continue;
     }
     cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_FLUID;
+    cachedItemRank[cachedItemCount] = (unsigned char)rank;
     cachedItemList[cachedItemCount++] = (ItemStack){(ItemId)i, 1};
+  }
+  if (needle[0] && cachedItemCount > 1) {
+    ItemListSortEntry *entries =
+        malloc(sizeof(ItemListSortEntry) * (size_t)cachedItemCount);
+    if (entries != NULL) {
+      for (int i = 0; i < cachedItemCount; i++) {
+        entries[i].stack = cachedItemList[i];
+        entries[i].kind = cachedItemKind[i];
+        entries[i].rank = cachedItemRank[i];
+        entries[i].seq = i;
+      }
+      qsort(entries, (size_t)cachedItemCount, sizeof(ItemListSortEntry),
+            ItemListSortCmp);
+      for (int i = 0; i < cachedItemCount; i++) {
+        cachedItemList[i] = entries[i].stack;
+        cachedItemKind[i] = entries[i].kind;
+        cachedItemRank[i] = entries[i].rank;
+      }
+      free(entries);
+    }
   }
   strncpy(cachedItemSearch, search, sizeof(cachedItemSearch) - 1);
   cachedItemSearch[sizeof(cachedItemSearch) - 1] = 0;
