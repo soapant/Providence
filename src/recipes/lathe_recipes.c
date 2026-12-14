@@ -19,7 +19,7 @@ static void WasherLatheMaterial(const MaterialData *mat) {
 RECIPE_MODULE(LatheRelationRecipes, "lathe", VOLT_LV) {
   MaterialData_ForEachMaterial(ScrewLatheMaterial);
   MaterialData_ForEachMaterial(WasherLatheMaterial);
-  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++)
+  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++)
     recipe_tier(t, "1 material_rod -> 2 material_pin");
   recipe("1 Cast Iron Ingot -> 1 Tailstock");
   recipe("1 Steel Rod -> 1 Steel Shaft");

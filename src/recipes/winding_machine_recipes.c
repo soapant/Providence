@@ -2,7 +2,7 @@
 #include "module_init.h"
 
 RECIPE_MODULE(WindingMachineRelationRecipes, "winding_machine", VOLT_LV) {
-  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
+  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "2 material_wire_fine + 1 material_foil + 1 Resin + 1 "
                    "Ceramic Fibre Insulation -> 1 material_winding");
     recipe_tier(t, "2 material_wire_fine + 1 SMC Core + 1 Resin -> "

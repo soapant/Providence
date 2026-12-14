@@ -183,7 +183,7 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
   for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
        i++)
     recipe_tier(VOLT_ULV, genericRelations[i]);
-  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
+  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "1 material_pipe + 1 material_ring + 1 O Ring -> "
                    "1 material_flow_tube");
     recipe_tier(t, "1 material_rod + 1 material_sheath + 1 Contact Tip + 1 "
@@ -217,7 +217,7 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
 
 RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
   RelationVoltageTierRecipes(VOLT_ULV, false, true);
-  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
+  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "2 material_pipe + 1 material_ring + 2 material_plate -> "
                    "1 material_barrel");
     recipe_tier(t, "2 material_plate + 1 material_ring + 1 material_bolt -> "
