@@ -193,6 +193,18 @@ static void BuildMachineRecipes(bool assembler) {
                      "1 Steel Grinding Balls + 2 Steel Linear Guide + 1 Steel "
                      "Leadscrew + 1 voltage_pump + 1 Circuit Board",
                      assembler);
+  MachineRecipeRange(VOLT_ULV, "Filter Press",
+                    "2 Steel I Beam + 1 voltage_piston + 1 voltage_pump + 10 "
+                    "material_plate + 1 Screens + 1 Gasket",
+                    assembler);
+  MachineRecipeRange(VOLT_ULV, "Chemical Reactor",
+                    "1 Steel Gas Tank + 1 Steel Baffles + 1 Agitator + 1 material_coil + 1 "
+                    "voltage_pump + 1 Level Sensor + 1 Flow Meter + 1 Gasket + 1 Lip Seal",
+                    assembler);
+  MachineRecipeRange(VOLT_ULV, "Fluid Heater",
+                    "1 material_frame + 1 material_coil + 1 material_pipe + 1 "
+                    "voltage_pump + 1 Ceramic Fibre Insulation + 1 voltage_chip",
+                    assembler);
   MachineRecipeRange(
       VOLT_LV, "Assembler",
       "2 voltage_robot_arm + 2 voltage_conveyor + 2 material_channel + 1 Plc + "
