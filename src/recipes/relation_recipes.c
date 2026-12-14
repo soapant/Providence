@@ -1,8 +1,10 @@
 #include "recipes.h"
 #include "module_init.h"
 #include "material_data.h"
+#include "strbuf.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <math.h>
 #include <ctype.h>
 
@@ -140,162 +142,160 @@ static long RelationTicks(double timeMult, const MaterialData *mat) {
   return t < 1 ? 1 : t;
 }
 
-static void RelationFormName(char *buf, size_t cap, const char *form,
-                             const char *color) {
-  static const struct {
-    const char *form;
-    const char *tmpl;
-  } specials[] = {
-      {"raw_ore", "Raw %s Ore"},     {"gear_small", "Small %s Gear"},
-      {"wire_fine", "Fine %s Wire"}, {"rod_long", "Long %s Rod"},
-      {"dust_pure", "Pure %s Dust"}, {"crystal", "%s Crystal"},
-  };
-
-  for (size_t i = 0; i < sizeof(specials) / sizeof(specials[0]); i++) {
-    if (strcmp(specials[i].form, form) == 0) {
-      snprintf(buf, cap, specials[i].tmpl, color);
-      return;
-    }
-  }
-  char title[64];
-  size_t o = 0;
-  bool wordStart = true;
-  for (const char *p = form; *p != '\0' && o + 1 < sizeof(title); p++) {
-    if (*p == '_') {
-      title[o++] = ' ';
-      wordStart = true;
-    } else if (wordStart) {
-      title[o++] = (char)toupper((unsigned char)*p);
-      wordStart = false;
-    } else {
-      title[o++] = *p;
-    }
-  }
-  title[o] = '\0';
-  snprintf(buf, cap, "%s %s", color, title);
-}
-
 static void RelationFurnaceMaterial(const MaterialData *mat) {
   if (!mat->hasOre)
     return;
-  char inName[192], outName[192], buf[512];
-  RelationFormName(inName, sizeof(inName), "raw_ore", mat->displayName);
-  RelationFormName(outName, sizeof(outName), "ingot", mat->displayName);
-  snprintf(buf, sizeof(buf), "6 %s -> 1 %s", inName, outName);
-  recipe(buf);
+  char inName[192], outName[192];
+  Material_FormName(inName, sizeof(inName), "raw_ore", mat->name);
+  Material_FormName(outName, sizeof(outName), "ingot", mat->name);
+  StrBuf buf;
+  SB_Init(&buf);
+  SB_Printf(&buf, "6 %s -> 1 %s", inName, outName);
+  recipe(buf.data);
+  SB_Free(&buf);
 }
 
 static void RelationWiremillMaterial(const MaterialData *mat) {
   char inName[192];
-  RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
+  Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   for (size_t r = 0; r < sizeof(wireRelations) / sizeof(wireRelations[0]);
        r++) {
     const WireRelation *rel = &wireRelations[r];
-    char outName[192], buf[512];
+    char outName[192];
     if (rel->outWire > 0)
       snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
                rel->outWire);
     else
-      RelationFormName(outName, sizeof(outName), "wire_fine", mat->displayName);
-    snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount, inName,
-             rel->outCount, outName, rel->mode);
-    recipe(buf);
+      Material_FormName(outName, sizeof(outName), "wire_fine", mat->name);
+    StrBuf buf;
+    SB_Init(&buf);
+    SB_Printf(&buf, "%d %s -> %d %s | mode:%d", rel->inCount, inName,
+              rel->outCount, outName, rel->mode);
+    recipe(buf.data);
+    SB_Free(&buf);
   }
 }
 
 static void RelationFluidExtractorMaterial(const MaterialData *mat) {
-  char inName[192], buf[512];
-  RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
-  snprintf(buf, sizeof(buf), "1 %s -> 144mB molten_%s", inName, mat->name);
-  recipe(buf);
+  char inName[192];
+  Material_FormName(inName, sizeof(inName), "ingot", mat->name);
+  StrBuf buf;
+  SB_Init(&buf);
+  SB_Printf(&buf, "1 %s -> 144mB molten_%s", inName, mat->name);
+  recipe(buf.data);
+  SB_Free(&buf);
 }
 
 static void RelationBenderMaterial(const MaterialData *mat) {
   char inName[192];
-  RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
+  Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   for (size_t r = 0; r < sizeof(benderRelations) / sizeof(benderRelations[0]);
        r++) {
     const BenderRelation *rel = &benderRelations[r];
-    char outName[192], buf[512];
-    RelationFormName(outName, sizeof(outName), rel->outForm, mat->displayName);
-    snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
-             rel->outCount, outName, RelationTicks(rel->timeMult, mat),
-             rel->mode);
-    recipe(buf);
+    char outName[192];
+    Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
+    StrBuf buf;
+    SB_Init(&buf);
+    SB_Printf(&buf, "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
+              rel->outCount, outName, RelationTicks(rel->timeMult, mat),
+              rel->mode);
+    recipe(buf.data);
+    SB_Free(&buf);
   }
 }
 
 static void RelationExtruderMaterial(const MaterialData *mat) {
   char inName[192];
-  RelationFormName(inName, sizeof(inName), "ingot", mat->displayName);
+  Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   for (size_t r = 0;
        r < sizeof(extruderRelations) / sizeof(extruderRelations[0]); r++) {
     const ExtruderRelation *rel = &extruderRelations[r];
-    char outName[192], buf[512];
+    char outName[192];
     if (rel->outForm != NULL)
-      RelationFormName(outName, sizeof(outName), rel->outForm,
-                       mat->displayName);
+      Material_FormName(outName, sizeof(outName), rel->outForm,
+                        mat->name);
     else
       snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
                rel->outWire);
-    snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount,
-             inName, rel->mold, rel->outCount, outName,
-             RelationTicks(rel->timeMult, mat));
-    recipe(buf);
-  }  char plateName[192], pipeName[192], pipeBuf[512];
-  RelationFormName(plateName, sizeof(plateName), "plate", mat->displayName);
-  RelationFormName(pipeName, sizeof(pipeName), "pipe", mat->displayName);
-  snprintf(pipeBuf, sizeof(pipeBuf), "1 %s + ~1 Extruder Mold Normal Pipe -> "
-                                     "1 %s",
-           plateName, pipeName);
-  recipe(pipeBuf);
+    StrBuf buf;
+    SB_Init(&buf);
+    SB_Printf(&buf, "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount,
+              inName, rel->mold, rel->outCount, outName,
+              RelationTicks(rel->timeMult, mat));
+    recipe(buf.data);
+    SB_Free(&buf);
+  }
+  char plateName[192], pipeName[192];
+  Material_FormName(plateName, sizeof(plateName), "plate", mat->name);
+  Material_FormName(pipeName, sizeof(pipeName), "pipe", mat->name);
+  StrBuf pipeBuf;
+  SB_Init(&pipeBuf);
+  SB_Printf(&pipeBuf, "1 %s + ~1 Extruder Mold Normal Pipe -> "
+                      "1 %s",
+            plateName, pipeName);
+  recipe(pipeBuf.data);
+  SB_Free(&pipeBuf);
 
 }
 
 static void RelationShapedMaterial(const MaterialData *mat) {
   for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
        r++) {
-    char inName[192], outName[192], outBuf[256], keyBuf[256];
-    RelationFormName(inName, sizeof(inName), shapedRelations[r].inForm,
-                     mat->displayName);
-    RelationFormName(outName, sizeof(outName), shapedRelations[r].outForm,
-                     mat->displayName);
-    snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
-    snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
-    const char *keys[1] = {keyBuf};
-    Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys,
-                       1);
+    char inName[192], outName[192];
+    Material_FormName(inName, sizeof(inName), shapedRelations[r].inForm,
+                      mat->name);
+    Material_FormName(outName, sizeof(outName), shapedRelations[r].outForm,
+                      mat->name);
+    StrBuf outBuf, keyBuf;
+    SB_Init(&outBuf);
+    SB_Init(&keyBuf);
+    SB_Printf(&outBuf, "1 %s", outName);
+    SB_Printf(&keyBuf, "I=%s", inName);
+    const char *keys[1] = {keyBuf.data};
+    Recipe_ParseShaped(__FILE__, __LINE__, outBuf.data, "III", "III", "III",
+                       keys, 1);
+    SB_Free(&outBuf);
+    SB_Free(&keyBuf);
   }
 }
 
-static void RelationBumpCraftingCount(char *buf) {
-  char *m = strstr(buf, " material_");
-  char *numStart;
-  char *numEnd;
-  if (m != NULL) {
-    numEnd = m;
+static void RelationBumpCraftingCount(StrBuf *buf) {
+  if (buf == NULL || buf->data == NULL)
+    return;
+  const char *text = buf->data;
+  const char *material = strstr(text, " material_");
+  size_t numStart;
+  size_t numEnd;
+  if (material != NULL) {
+    numEnd = (size_t)(material - text);
     numStart = numEnd;
-    while (numStart > buf && isdigit((unsigned char)numStart[-1]))
+    while (numStart > 0 && isdigit((unsigned char)text[numStart - 1]))
       numStart--;
     if (numStart == numEnd)
       return;
   } else {
-    numStart = buf;
-    numEnd = buf;
-    while (isdigit((unsigned char)*numEnd))
+    numStart = 0;
+    numEnd = 0;
+    while (isdigit((unsigned char)text[numEnd]))
       numEnd++;
-    if (numEnd == buf)
+    if (numEnd == 0)
       return;
   }
-  long v = strtol(numStart, NULL, 10) + 1;
-  char tmp[1024];
-  snprintf(tmp, sizeof(tmp), "%.*s%ld%s", (int)(numStart - buf), buf, v,
-           numEnd);
-  snprintf(buf, 1024, "%s", tmp);
+  long value = strtol(text + numStart, NULL, 10) + 1;
+  StrBuf updated;
+  SB_Init(&updated);
+  SB_AppendN(&updated, text, numStart);
+  SB_Printf(&updated, "%ld", value);
+  SB_Append(&updated, text + numEnd);
+  SB_Clear(buf);
+  SB_Append(buf, updated.data);
+  SB_Free(&updated);
 }
 
 static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
-                                             bool craftingTax) {
+                                       bool craftingTax) {
+  StrBuf buf;
+  SB_Init(&buf);
   for (VoltageTier t = firstTier; t <= VOLT_MAX; t++) {
     const VoltageTierDef *td = VoltageTier_Get(t);
     if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
@@ -304,23 +304,21 @@ static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
     for (size_t i = 0;
          i < sizeof(voltageRelations) / sizeof(voltageRelations[0]); i++) {
       const VoltageRelation *rel = &voltageRelations[i];
-      char buf[1024];
-      int n = snprintf(buf, sizeof(buf), "%s -> %s", rel->inputs, rel->output);
-      if (craftingTax) {
-        RelationBumpCraftingCount(buf);
-        n = (int)strlen(buf);
-      }
+      SB_Clear(&buf);
+      SB_Printf(&buf, "%s -> %s", rel->inputs, rel->output);
+      if (craftingTax)
+        RelationBumpCraftingCount(&buf);
       if (rel->timeMult > 0)
-        n += snprintf(buf + n, sizeof(buf) - (size_t)n, " | %ldt",
-                      RelationTicks(rel->timeMult, mat));
+        SB_Printf(&buf, " | %ldt", RelationTicks(rel->timeMult, mat));
       if (withEu)
-        n += snprintf(buf + n, sizeof(buf) - (size_t)n, " | %llueu",
-                      (unsigned long long)VoltageTier_EuPerTick(t));
+        SB_Printf(&buf, " | %llueu",
+                  (unsigned long long)VoltageTier_EuPerTick(t));
       if (rel->mode != 0)
-        snprintf(buf + n, sizeof(buf) - (size_t)n, " | mode:%d", rel->mode);
-      recipe_tier(t, buf);
+        SB_Printf(&buf, " | mode:%d", rel->mode);
+      recipe_tier(t, buf.data);
     }
   }
+  SB_Free(&buf);
 }
 
 RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
@@ -398,14 +396,18 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
     recipe_tier(t, "2 material_ingot -> 1 material_rod_long");
     recipe_tier(t, "3 material_wire -> 1 material_spring");
   }
-  for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
-       i++)
-    {
-      char buf[1024];
-      snprintf(buf, sizeof(buf), "%s", genericRelations[i]);
-      RelationBumpCraftingCount(buf);
-      recipe(buf);
+  {
+    StrBuf buf;
+    SB_Init(&buf);
+    for (size_t i = 0;
+         i < sizeof(genericRelations) / sizeof(genericRelations[0]); i++) {
+      SB_Clear(&buf);
+      SB_Append(&buf, genericRelations[i]);
+      RelationBumpCraftingCount(&buf);
+      recipe(buf.data);
     }
+    SB_Free(&buf);
+  }
 }
 
 RECIPE_MODULE(FurnaceRelationRecipes, "furnace", VOLT_ULV) {

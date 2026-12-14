@@ -2,7 +2,7 @@
 #include "module_init.h"
 #include "material_data.h"
 #include "energy_tier.h"
-#include <ctype.h>
+#include "strbuf.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -232,32 +232,6 @@ static const double tierYield[VOLT_COUNT] = {
   6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0, 32.0,
 };
 
-static const struct {
-  const char *form;
-  const char *fmt;
-} formNames[] = {
-  {"concentrated", "Concentrated {c}"}, {"crushed", "Crushed {c}"},
-  {"crushed_purified", "Purified Crushed {c}"},
-  {"crushed_refined", "Refined Crushed {c}"}, {"crystal", "{c} Crystal"},
-  {"dust", "{c} Dust"}, {"dust_impure", "Impure {c} Dust"},
-  {"dust_pure", "Pure {c} Dust"}, {"powder", "{c} Powder"},
-  {"raw_ore", "Raw {c} Ore"}, {"shard", "{c} Shard"},
-  {"sludge", "{c} Sludge"}, {"gear", "{c} Gear"},
-  {"gear_small", "Small {c} Gear"}, {"plate", "{c} Plate"},
-  {"plate_double", "Double {c} Plate"}, {"plate_dense", "Dense {c} Plate"},
-  {"rod", "{c} Rod"}, {"rod_long", "Long {c} Rod"}, {"bolt", "{c} Bolt"},
-  {"screw", "{c} Screw"}, {"ring", "{c} Ring"}, {"round", "{c} Round"},
-  {"spring", "{c} Spring"}, {"spring_small", "Small {c} Spring"},
-  {"foil", "{c} Foil"}, {"nugget", "{c} Nugget"}, {"ingot", "{c} Ingot"},
-  {"ingot_double", "Double {c} Ingot"}, {"ingot_hot", "Hot {c} Ingot"},
-  {"rotor", "{c} Rotor"}, {"turbine_blade", "{c} Turbine Blade"},
-  {"wire_fine", "Fine {c} Wire"}, {"lens", "{c} Lens"}, {"gem", "{c} Gem"},
-  {"gem_chipped", "Chipped {c} Gem"}, {"gem_flawed", "Flawed {c} Gem"},
-  {"gem_flawless", "Flawless {c} Gem"},
-  {"gem_exquisite", "Exquisite {c} Gem"}, {"dust_small", "Small {c} Dust"},
-  {"dust_tiny", "Tiny {c} Dust"},
-};
-
 static int TierIndex(const char *name) {
   const VoltageTierDef *def = name != NULL ? VoltageTier_Find(name) : NULL;
   return def != NULL ? (int)def->tier : 0;
@@ -311,113 +285,13 @@ static bool HasValue(const char *s) {
          strcasecmp(s, "n/a") != 0 && strcmp(s, "-") != 0;
 }
 
-static void CopyBounded(char *dst, size_t cap, const char *src) {
-  size_t n = strlen(src);
-  if (n >= cap)
-    n = cap - 1;
-  memcpy(dst, src, n);
-  dst[n] = '\0';
-}
-
-static void Append(char *dst, size_t cap, const char *src) {
-  size_t used = strlen(dst);
-  if (used + 1 >= cap)
-    return;
-  size_t room = cap - used - 1;
-  size_t n = strlen(src);
-  if (n > room)
-    n = room;
-  memcpy(dst + used, src, n);
-  dst[used + n] = '\0';
-}
-
-static void ColorDisplay(const char *name, char *out, size_t cap) {
-  if (out == NULL || cap == 0)
-    return;
-  out[0] = '\0';
-  if (name == NULL)
-    return;
-  if (strcmp(name, "nbti") == 0) {
-    snprintf(out, cap, "NbTi");
-    return;
+static void Substitute(StrBuf *sb, const char *fmt, const Vars *vars) {
+  const char *keys[80], *vals[80];
+  for (int i = 0; i < vars->varCount; i++) {
+    keys[i] = vars->vars[i].key;
+    vals[i] = vars->vars[i].value;
   }
-  size_t pos = 0;
-  for (const char *p = name; *p != '\0' && pos + 1 < cap;) {
-    if (*p == '_') {
-      p++;
-      if (pos > 0 && pos + 1 < cap)
-        out[pos++] = ' ';
-      continue;
-    }
-    out[pos++] = (char)toupper((unsigned char)*p++);
-    while (*p != '\0' && *p != '_' && pos + 1 < cap)
-      out[pos++] = (char)tolower((unsigned char)*p++);
-  }
-  out[pos] = '\0';
-}
-
-static void Substitute(const char *fmt, const Vars *vars, char *out,
-                       size_t cap) {
-  size_t pos = 0;
-  for (const char *p = fmt; *p != '\0' && pos + 1 < cap;) {
-    if (*p == '{') {
-      const char *end = strchr(p, '}');
-      if (end != NULL) {
-        char key[64];
-        size_t n = (size_t)(end - p - 1);
-        if (n < sizeof(key)) {
-          memcpy(key, p + 1, n);
-          key[n] = '\0';
-          const char *value = NULL;
-          for (int i = 0; i < vars->varCount; i++)
-            if (strcmp(vars->vars[i].key, key) == 0) {
-              value = vars->vars[i].value;
-              break;
-            }
-          if (value != NULL) {
-            for (const char *c = value; *c != '\0' && pos + 1 < cap; c++)
-              out[pos++] = *c;
-            p = end + 1;
-            continue;
-          }
-        }
-      }
-    }
-    out[pos++] = *p++;
-  }
-  out[pos] = '\0';
-}
-
-static void FormName(const char *form, const char *color, char *out,
-                     size_t cap) {
-  char display[64];
-  ColorDisplay(color, display, sizeof(display));
-  for (size_t i = 0; i < sizeof(formNames) / sizeof(formNames[0]); i++) {
-    if (strcmp(formNames[i].form, form) == 0) {
-      Vars vars = {0};
-      RecipeVar *v = &vars.vars[vars.varCount++];
-      snprintf(v->key, sizeof(v->key), "c");
-      snprintf(v->value, sizeof(v->value), "%s", display);
-      Substitute(formNames[i].fmt, &vars, out, cap);
-      return;
-    }
-  }
-  char words[128];
-  size_t pos = 0;
-  bool upper = true;
-  for (const char *p = form; *p != '\0' && pos + 1 < sizeof(words); p++) {
-    if (*p == '_') {
-      words[pos++] = ' ';
-      upper = true;
-    } else {
-      words[pos++] = upper ? (char)toupper((unsigned char)*p) : *p;
-      upper = false;
-    }
-  }
-  words[pos] = '\0';
-  Append(out, cap, display);
-  Append(out, cap, " ");
-  Append(out, cap, words);
+  SB_Replace(sb, fmt, keys, vals, vars->varCount);
 }
 
 static void SetVar(Vars *vars, const char *key, const char *value) {
@@ -429,8 +303,8 @@ static void SetVar(Vars *vars, const char *key, const char *value) {
   if (vars->varCount >= (int)(sizeof(vars->vars) / sizeof(vars->vars[0])))
     return;
   RecipeVar *v = &vars->vars[vars->varCount++];
-  CopyBounded(v->key, sizeof(v->key), key);
-  CopyBounded(v->value, sizeof(v->value), value);
+  snprintf(v->key, sizeof(v->key), "%s", key);
+  snprintf(v->value, sizeof(v->value), "%s", value);
 }
 
 static void SetVarInt(Vars *vars, const char *key, int value) {
@@ -446,9 +320,9 @@ static const char *GetVar(const Vars *vars, const char *key) {
   return NULL;
 }
 
-static bool ParseExtra(const char *value, Vars *vars) {
+static void ParseExtra(const char *value, Vars *vars) {
   if (value == NULL)
-    return false;
+    return;
   const char *p = value;
   while (*p != '\0') {
     const char *end = strchr(p, ';');
@@ -459,10 +333,10 @@ static bool ParseExtra(const char *value, Vars *vars) {
     memcpy(part, p, n);
     part[n] = '\0';
     char *s = part;
-    while (isspace((unsigned char)*s))
+    while (*s == ' ' || *s == '\t')
       s++;
     char *e = s + strlen(s);
-    while (e > s && isspace((unsigned char)e[-1]))
+    while (e > s && (e[-1] == ' ' || e[-1] == '\t'))
       e--;
     *e = '\0';
     if (*s != '\0') {
@@ -480,7 +354,6 @@ static bool ParseExtra(const char *value, Vars *vars) {
       break;
     p = end + 1;
   }
-  return true;
 }
 
 static const RouteDef *FindRoute(const char *process) {
@@ -508,51 +381,22 @@ static bool StepMatches(const RouteStep *step, const Vars *vars) {
   return actual != NULL && strcmp(actual, sep + 1) == 0;
 }
 
-static void ComposeArrow(char *dst, size_t cap, const char *lhs,
-                         const char *rhs) {
-  dst[0] = '\0';
-  Append(dst, cap, lhs);
-  Append(dst, cap, " -> ");
-  Append(dst, cap, rhs);
-}
-
-static void Emit(int tier, const char *body) {
-  char buf[2048];
-  buf[0] = '\0';
-  Append(buf, sizeof(buf), body);
-  Append(buf, sizeof(buf), tier == VOLT_ULV ? " | 2eu | sci:ULV"
-                                            : " | sci:ULV");
-  recipe_tier((VoltageTier)tier, buf);
-}
-
-static void EmitNoEnergy(const char *body) {
-  char buf[2048];
-  buf[0] = '\0';
-  Append(buf, sizeof(buf), body);
-  Append(buf, sizeof(buf), " | sci:ULV");
-  recipe(buf);
-}
-
-static const char *moduleMachine = "ore_mill";
-
 static void EmitMachineTier(const MaterialData *mat, const char *machine,
                             const char *body) {
   Recipes_SetContext(machine, VOLT_ULV);
-  Emit(StageIndex(mat, machine), body);
-  Recipes_SetContext(moduleMachine, VOLT_ULV);
+  recipe_tier_scoped(StageIndex(mat, machine), VOLT_ULV, body);
 }
 
 static void EmitNoEnergyFor(const char *machine, const char *body) {
   Recipes_SetContext(machine, VOLT_ULV);
-  EmitNoEnergy(body);
-  Recipes_SetContext(moduleMachine, VOLT_ULV);
+  recipe_tech(VOLT_ULV, body);
 }
 
 static void OreProcessingMaterial(const MaterialData *mat) {
   if (!mat->hasOre)
     return;
   int tier = TierIndex(mat->maxTier);
-  char inForm[128], outForm[128], name[128], buf[2048], extra[512];
+  char inForm[128], outForm[128], name[128];
   static const char *stages[3][2] = {
     {"raw_ore", "crushed"},
     {"crushed", "crushed_purified"},
@@ -580,28 +424,32 @@ static void OreProcessingMaterial(const MaterialData *mat) {
     } else {
       chanced[chancedCount].weight = 0.0;
     }
-    CopyBounded(chanced[chancedCount].name, sizeof(chanced[0].name), part);
+    {
+      size_t nameLen = strlen(part);
+      if (nameLen >= sizeof(chanced[0].name))
+        nameLen = sizeof(chanced[0].name) - 1;
+      memcpy(chanced[chancedCount].name, part, nameLen);
+      chanced[chancedCount].name[nameLen] = '\0';
+    }
     chancedCount++;
     if (end == NULL)
       break;
     p = end + 1;
   }
   for (int s = 0; s < 3; s++) {
-    FormName(stages[s][0], mat->name, inForm, sizeof(inForm));
-    FormName(stages[s][1], mat->name, outForm, sizeof(outForm));
-    snprintf(buf, sizeof(buf), "1 %s", inForm);
-    if (HasValue(mat->crushFluid)) {
-      snprintf(extra, sizeof(extra), " + %d mB %s",
-               FluidAmount(100, tier, 1, 1), mat->crushFluid);
-      Append(buf, sizeof(buf), extra);
-    }
-    Append(buf, sizeof(buf), " -> 1 ");
-    Append(buf, sizeof(buf), outForm);
-    if (HasValue(mat->crushOutputFluid)) {
-      snprintf(extra, sizeof(extra), " + %d mB %s",
-               FluidAmount(100, tier, 1, 1), mat->crushOutputFluid);
-      Append(buf, sizeof(buf), extra);
-    }
+    Material_FormName(inForm, sizeof(inForm), stages[s][0], mat->name);
+    Material_FormName(outForm, sizeof(outForm), stages[s][1], mat->name);
+    StrBuf sb;
+    SB_Init(&sb);
+    SB_Printf(&sb, "1 %s", inForm);
+    if (HasValue(mat->crushFluid))
+      SB_Printf(&sb, " + %d mB %s", FluidAmount(100, tier, 1, 1),
+                mat->crushFluid);
+    SB_Append(&sb, " -> 1 ");
+    SB_Append(&sb, outForm);
+    if (HasValue(mat->crushOutputFluid))
+      SB_Printf(&sb, " + %d mB %s", FluidAmount(100, tier, 1, 1),
+                mat->crushOutputFluid);
     for (int j = 0; j < chancedCount; j++) {
       if (j % 3 != s)
         continue;
@@ -612,18 +460,17 @@ static void OreProcessingMaterial(const MaterialData *mat) {
         chance = 100;
       size_t n = strlen(chanced[j].name);
       if (n >= 5 && strcmp(chanced[j].name + n - 5, "_dust") == 0)
-        ColorDisplay(chanced[j].name, name, sizeof(name));
+        Material_ColorDisplay(chanced[j].name, name, sizeof(name));
       else
-        FormName("dust", chanced[j].name, name, sizeof(name));
-      snprintf(extra, sizeof(extra), " + 1 %s@%d%%", name, chance);
-      Append(buf, sizeof(buf), extra);
+        Material_FormName(name, sizeof(name), "dust", chanced[j].name);
+      SB_Printf(&sb, " + 1 %s@%d%%", name, chance);
     }
-    EmitMachineTier(mat, "ore_mill", buf);
+    EmitMachineTier(mat, "ore_mill", sb.data);
+    SB_Free(&sb);
   }
 }
 
 RECIPE_MODULE(OreProcessingRecipes, "ore_mill", VOLT_ULV) {
-  moduleMachine = "ore_mill";
   for (int i = 0; i < MaterialData_Count(); i++)
     OreProcessingMaterial(MaterialData_Get(i));
 }
@@ -636,38 +483,35 @@ static void WasherMaterial(const MaterialData *mat) {
   bool dry = strcmp(mat->concentration, "sorting") == 0;
   bool solution = strcmp(mat->concentration, "leach") == 0 ||
                   strcmp(mat->concentration, "dissolve") == 0;
-  char buf[1024], form[128], extra[256];
-  FormName("crushed_refined", mat->name, form, sizeof(form));
-  snprintf(buf, sizeof(buf), "1 %s", form);
-  if (HasValue(mat->washFluid) && !dry) {
-    snprintf(extra, sizeof(extra), " + %d mB %s",
-             FluidAmount(500, tier, 1, 1), mat->washFluid);
-    Append(buf, sizeof(buf), extra);
-  }
-  Append(buf, sizeof(buf), " -> ");
+  char form[128];
+  StrBuf sb;
+  SB_Init(&sb);
+  Material_FormName(form, sizeof(form), "crushed_refined", mat->name);
+  SB_Printf(&sb, "1 %s", form);
+  if (HasValue(mat->washFluid) && !dry)
+    SB_Printf(&sb, " + %d mB %s", FluidAmount(500, tier, 1, 1),
+              mat->washFluid);
+  SB_Append(&sb, " -> ");
   bool any = false;
   if (!solution) {
-    FormName("concentrated", mat->name, form, sizeof(form));
-    snprintf(extra, sizeof(extra), "%d %s", ymult, form);
-    Append(buf, sizeof(buf), extra);
+    Material_FormName(form, sizeof(form), "concentrated", mat->name);
+    SB_Printf(&sb, "%d %s", ymult, form);
     any = true;
   }
   if (HasValue(mat->washOutputFluid) && !dry) {
     int amount = FluidAmount(500, tier, 1, 1);
     if (solution)
       amount *= ymult;
-    snprintf(extra, sizeof(extra), "%s%d mB %s", any ? " + " : "", amount,
-             mat->washOutputFluid);
-    Append(buf, sizeof(buf), extra);
+    SB_Printf(&sb, "%s%d mB %s", any ? " + " : "", amount,
+              mat->washOutputFluid);
     any = true;
   }
-  if (!any)
-    return;
-  EmitMachineTier(mat, "ore_washer", buf);
+  if (any)
+    EmitMachineTier(mat, "ore_washer", sb.data);
+  SB_Free(&sb);
 }
 
 RECIPE_MODULE(WasherRecipes, "ore_washer", VOLT_ULV) {
-  moduleMachine = "ore_washer";
   for (int i = 0; i < MaterialData_Count(); i++)
     WasherMaterial(MaterialData_Get(i));
 }
@@ -677,13 +521,17 @@ static void CastRecipes(const MaterialData *mat, int tier, const char *molten) {
   static const char *molds[3] = {"Ingot Casting Mold", "Plate Casting Mold",
                                  "Rod Casting Mold"};
   int count = StageYield(tier, 2.0);
-  char form[128], buf[512];
+  char form[128];
+  StrBuf sb;
+  SB_Init(&sb);
   for (int f = 0; f < 3; f++) {
-    FormName(forms[f], mat->name, form, sizeof(form));
-    snprintf(buf, sizeof(buf), "1000 mB %s + 1 %s -> %d %s", molten, molds[f],
-             count, form);
-    EmitMachineTier(mat, "casting_machine", buf);
+    Material_FormName(form, sizeof(form), forms[f], mat->name);
+    SB_Clear(&sb);
+    SB_Printf(&sb, "1000 mB %s + 1 %s -> %d %s", molten, molds[f], count,
+              form);
+    EmitMachineTier(mat, "casting_machine", sb.data);
   }
+  SB_Free(&sb);
 }
 
 static void MetalMaterial(const MaterialData *mat) {
@@ -692,63 +540,62 @@ static void MetalMaterial(const MaterialData *mat) {
   int tier = TierIndex(mat->maxTier);
   Vars vars = {0};
   ParseExtra(mat->routeExtra, &vars);
-  char pure[128], ingot[128], molten[128], feed[128], buf[512];
-  FormName("dust_pure", mat->name, pure, sizeof(pure));
-  FormName("ingot", mat->name, ingot, sizeof(ingot));
+  char pure[128], ingot[128], molten[128], feed[128];
+  Material_FormName(pure, sizeof(pure), "dust_pure", mat->name);
+  Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
   snprintf(molten, sizeof(molten), "molten_%s", mat->name);
   const char *route = mat->smeltRoute[0] != '\0' ? mat->smeltRoute
                                                   : "smelt_cast";
   if (strcmp(route, "gem") == 0 || strcmp(mat->process, "gem_cut") == 0)
     return;
+  StrBuf sb;
+  SB_Init(&sb);
   if (strcmp(route, "direct_cast_fluid") == 0) {
     const char *fluid = GetVar(&vars, "cast_fluid");
-    snprintf(buf, sizeof(buf), "1000 mB %s + 1 Ingot Casting Mold -> %d %s",
-             fluid != NULL ? fluid : mat->name, StageYield(tier, 2.0), ingot);
-    EmitMachineTier(mat, "casting_machine", buf);
-    return;
+    SB_Printf(&sb, "1000 mB %s + 1 Ingot Casting Mold -> %d %s",
+              fluid != NULL ? fluid : mat->name, StageYield(tier, 2.0), ingot);
+    EmitMachineTier(mat, "casting_machine", sb.data);
+  } else {
+    if (strcmp(route, "hall_heroult") == 0) {
+      Material_FormName(feed, sizeof(feed), "dust", "carbon");
+      SB_Printf(&sb, "1 %s + 1 %s + 100 mB cryolite -> 1000 mB %s + 500 mB "
+                     "carbon_dioxide", pure, feed, molten);
+      EmitMachineTier(mat, "electrolyzer", sb.data);
+      route = "direct_cast_molten";
+    }
+    if (strcmp(route, "direct_cast_molten") == 0 ||
+        strcmp(route, "blast_cast") == 0) {
+      CastRecipes(mat, tier, molten);
+    } else if (strcmp(route, "nonmetal") == 0) {
+      const char *f = GetVar(&vars, "feed");
+      SB_Printf(&sb, "1 %s -> 1 %s", f != NULL ? f : pure, ingot);
+      EmitNoEnergyFor("furnace", sb.data);
+    } else {
+      SB_Clear(&sb);
+      SB_Printf(&sb, "1 %s -> 1000 mB %s", pure, molten);
+      EmitMachineTier(mat, "smelter", sb.data);
+      CastRecipes(mat, tier, molten);
+    }
   }
-  if (strcmp(route, "hall_heroult") == 0) {
-    FormName("dust", "carbon", feed, sizeof(feed));
-    snprintf(buf, sizeof(buf),
-             "1 %s + 1 %s + 100 mB cryolite -> 1000 mB %s + 500 mB "
-             "carbon_dioxide",
-             pure, feed, molten);
-    EmitMachineTier(mat, "electrolyzer", buf);
-    route = "direct_cast_molten";
-  }
-  if (strcmp(route, "direct_cast_molten") == 0 ||
-      strcmp(route, "blast_cast") == 0) {
-    CastRecipes(mat, tier, molten);
-    return;
-  }
-  if (strcmp(route, "nonmetal") == 0) {
-    const char *f = GetVar(&vars, "feed");
-    snprintf(buf, sizeof(buf), "1 %s -> 1 %s", f != NULL ? f : pure, ingot);
-    EmitNoEnergyFor("furnace", buf);
-    return;
-  }
-  snprintf(buf, sizeof(buf), "1 %s -> 1000 mB %s", pure, molten);
-  EmitMachineTier(mat, "smelter", buf);
-  CastRecipes(mat, tier, molten);
+  SB_Free(&sb);
 }
 
 RECIPE_MODULE(MetalRecipes, "smelter", VOLT_ULV) {
-  moduleMachine = "smelter";
   for (int i = 0; i < MaterialData_Count(); i++)
     MetalMaterial(MaterialData_Get(i));
 }
 
-static void FillRouteVars(const MaterialData *mat, Vars *vars, int tier,
-                          int ymult, int gas, int amount) {
+static void FillRouteVars(const MaterialData *mat, Vars *vars, int ymult,
+                          int gas, int amount) {
   char name[128], display[64];
-  ColorDisplay(mat->name, display, sizeof(display));
-  FormName("concentrated", mat->name, name, sizeof(name));
+  Material_ColorDisplay(mat->name, display, sizeof(display));
+  Material_FormName(name, sizeof(name), "concentrated", mat->name);
   SetVar(vars, "concentrated", name);
-  FormName("dust_impure", mat->name, name, sizeof(name));
+  Material_FormName(name, sizeof(name), "dust_impure", mat->name);
   SetVar(vars, "impure", name);
-  FormName("dust_pure", mat->name, name, sizeof(name));
+  Material_FormName(name, sizeof(name), "dust_pure", mat->name);
   SetVar(vars, "pure", name);
-  FormName("crystal", mat->name, name, sizeof(name));
+  Material_FormName(name, sizeof(name), "crystal", mat->name);
   SetVar(vars, "crystal", name);
   snprintf(name, sizeof(name), "molten_%s", mat->name);
   SetVar(vars, "molten", name);
@@ -773,7 +620,6 @@ static void FillRouteVars(const MaterialData *mat, Vars *vars, int tier,
   SetVarInt(vars, "gas_9_10", gas * 9 / 10 > 0 ? gas * 9 / 10 : 1);
   SetVarInt(vars, "gas_1_10", gas / 10 > 0 ? gas / 10 : 1);
   SetVarInt(vars, "amount_half", amount / 2 > 0 ? amount / 2 : 1);
-  (void)tier;
 }
 
 static void RoastMaterial(const MaterialData *mat) {
@@ -784,24 +630,25 @@ static void RoastMaterial(const MaterialData *mat) {
     return;
   int tier = TierIndex(mat->maxTier);
   Vars vars = {0};
-  FillRouteVars(mat, &vars, tier, StageYield(tier, 1.5),
+  FillRouteVars(mat, &vars, StageYield(tier, 1.5),
                 FluidAmount(500, tier, 1, 1), FluidAmount(500, tier, 1, 1));
   ParseExtra(mat->routeExtra, &vars);
-  char inputs[1024], outputs[1024];
+  StrBuf body;
+  SB_Init(&body);
   for (int i = 0; i < route->stepCount; i++) {
     const RouteStep *step = &route->steps[i];
     if (!StepMatches(step, &vars))
       continue;
-    Substitute(step->inputs, &vars, inputs, sizeof(inputs));
-    Substitute(step->outputs, &vars, outputs, sizeof(outputs));
-    char buf[2048];
-    ComposeArrow(buf, sizeof(buf), inputs, outputs);
-    EmitMachineTier(mat, step->machine, buf);
+    SB_Clear(&body);
+    Substitute(&body, step->inputs, &vars);
+    SB_Append(&body, " -> ");
+    Substitute(&body, step->outputs, &vars);
+    EmitMachineTier(mat, step->machine, body.data);
   }
+  SB_Free(&body);
 }
 
 RECIPE_MODULE(RoastRecipes, "roaster", VOLT_ULV) {
-  moduleMachine = "roaster";
   for (int i = 0; i < MaterialData_Count(); i++)
     RoastMaterial(MaterialData_Get(i));
 }
@@ -839,83 +686,80 @@ static void SolutionMaterial(const MaterialData *mat) {
   const RouteDef *route = FindRoute(mat->process);
   int ymult = StageYield(tier, 1.5);
   int amount = FluidAmount(500, tier, 1, 1);
-  char form[128], buf[1024];
+  char form[128];
+  StrBuf sb;
+  SB_Init(&sb);
   if ((route == NULL || route->purifier) && !mat->hasCrystal) {
-    FormName("dust_impure", mat->name, form, sizeof(form));
-    snprintf(buf, sizeof(buf), "1 %s", form);
-    if (HasValue(mat->purifyFluid)) {
-      snprintf(form, sizeof(form), " + 1000 mB %s", mat->purifyFluid);
-      Append(buf, sizeof(buf), form);
-    }
-    Append(buf, sizeof(buf), " -> ");
-    FormName("dust_pure", mat->name, form, sizeof(form));
-    char out[256];
-    snprintf(out, sizeof(out), "%d %s", ymult, form);
-    Append(buf, sizeof(buf), out);
-    if (HasValue(mat->purifyFluid)) {
-      snprintf(out, sizeof(out), " + 1000 mB %s",
-               PurifyWaste(mat->purifyFluid));
-      Append(buf, sizeof(buf), out);
-    }
-    EmitMachineTier(mat, "purifier", buf);
+    Material_FormName(form, sizeof(form), "dust_impure", mat->name);
+    SB_Printf(&sb, "1 %s", form);
+    if (HasValue(mat->purifyFluid))
+      SB_Printf(&sb, " + 1000 mB %s", mat->purifyFluid);
+    SB_Append(&sb, " -> ");
+    Material_FormName(form, sizeof(form), "dust_pure", mat->name);
+    SB_Printf(&sb, "%d %s", ymult, form);
+    if (HasValue(mat->purifyFluid))
+      SB_Printf(&sb, " + 1000 mB %s", PurifyWaste(mat->purifyFluid));
+    EmitMachineTier(mat, "purifier", sb.data);
   }
-  if (!HasValue(mat->washOutputFluid))
+  if (!HasValue(mat->washOutputFluid)) {
+    SB_Free(&sb);
     return;
+  }
   Vars vars = {0};
-  FillRouteVars(mat, &vars, tier, ymult, amount, amount);
+  FillRouteVars(mat, &vars, ymult, amount, amount);
   if (route != NULL && route->solutionMachine[0] != '\0') {
-    char inputs[1024], outputs[1024];
-    Substitute(route->solutionInputs, &vars, inputs, sizeof(inputs));
-    Substitute(route->solutionOutputs, &vars, outputs, sizeof(outputs));
-    ComposeArrow(buf, sizeof(buf), inputs, outputs);
-    EmitMachineTier(mat, route->solutionMachine, buf);
+    SB_Clear(&sb);
+    Substitute(&sb, route->solutionInputs, &vars);
+    SB_Append(&sb, " -> ");
+    Substitute(&sb, route->solutionOutputs, &vars);
+    EmitMachineTier(mat, route->solutionMachine, sb.data);
+    SB_Free(&sb);
     return;
   }
   const char *mode = route != NULL ? route->solutionMode : "";
   if (strcmp(mode, "crystallize_or_precipitate") == 0) {
     if (HasValue(mat->precipitant)) {
-      FormName("crystal", mat->name, form, sizeof(form));
+      Material_FormName(form, sizeof(form), "crystal", mat->name);
       const char *solid = mat->hasCrystal ? form : NULL;
       if (solid == NULL) {
-        FormName("dust_impure", mat->name, form, sizeof(form));
+        Material_FormName(form, sizeof(form), "dust_impure", mat->name);
         solid = form;
       }
-      snprintf(buf, sizeof(buf),
-               "%d mB %s + %d mB %s -> %d %s + %d mB %s", amount,
-               mat->washOutputFluid, amount / 2, mat->precipitant, ymult,
-               solid, amount, PrecipitantWaste(mat->precipitant));
-      EmitMachineTier(mat, "precipitation_tank", buf);
+      SB_Printf(&sb, "%d mB %s + %d mB %s -> %d %s + %d mB %s", amount,
+                mat->washOutputFluid, amount / 2, mat->precipitant, ymult,
+                solid, amount, PrecipitantWaste(mat->precipitant));
+      EmitMachineTier(mat, "precipitation_tank", sb.data);
     } else {
-      FormName("crystal", mat->name, form, sizeof(form));
+      Material_FormName(form, sizeof(form), "crystal", mat->name);
       const char *solid = mat->hasCrystal ? form : NULL;
       if (solid == NULL) {
-        FormName("dust_pure", mat->name, form, sizeof(form));
+        Material_FormName(form, sizeof(form), "dust_pure", mat->name);
         solid = form;
       }
-      snprintf(buf, sizeof(buf), "%d mB %s -> %d %s + %d mB spent_lye",
-               amount, mat->washOutputFluid, ymult, solid, amount);
-      EmitMachineTier(mat, "crystallizer", buf);
+      SB_Printf(&sb, "%d mB %s -> %d %s + %d mB spent_lye", amount,
+                mat->washOutputFluid, ymult, solid, amount);
+      EmitMachineTier(mat, "crystallizer", sb.data);
     }
     if (mat->hasCrystal) {
-      FormName("crystal", mat->name, form, sizeof(form));
-      char pureForm[128];
-      FormName("dust_pure", mat->name, pureForm, sizeof(pureForm));
-      char calcine[1024];
-      snprintf(calcine, sizeof(calcine),
-               "1 %s -> %d %s + %d mB steam", form, ymult, pureForm,
-               amount / 2 > 0 ? amount / 2 : 1);
-      EmitMachineTier(mat, "roaster", calcine);
+      char crystal[128], pure[128];
+      Material_FormName(crystal, sizeof(crystal), "crystal", mat->name);
+      Material_FormName(pure, sizeof(pure), "dust_pure", mat->name);
+      SB_Clear(&sb);
+      SB_Printf(&sb, "1 %s -> %d %s + %d mB steam", crystal, ymult, pure,
+                amount / 2 > 0 ? amount / 2 : 1);
+      EmitMachineTier(mat, "roaster", sb.data);
     }
   } else if (strcmp(mode, "crystallize_dissolve") == 0) {
-    FormName("dust_pure", mat->name, form, sizeof(form));
-    snprintf(buf, sizeof(buf), "%d mB %s -> %d %s + %d mB spent_brine",
-             amount, mat->washOutputFluid, ymult, form, amount);
-    EmitMachineTier(mat, "crystallizer", buf);
+    SB_Clear(&sb);
+    Material_FormName(form, sizeof(form), "dust_pure", mat->name);
+    SB_Printf(&sb, "%d mB %s -> %d %s + %d mB spent_brine", amount,
+              mat->washOutputFluid, ymult, form, amount);
+    EmitMachineTier(mat, "crystallizer", sb.data);
   }
+  SB_Free(&sb);
 }
 
 RECIPE_MODULE(SolutionRecipes, "purifier", VOLT_ULV) {
-  moduleMachine = "purifier";
   for (int i = 0; i < MaterialData_Count(); i++)
     SolutionMaterial(MaterialData_Get(i));
 }

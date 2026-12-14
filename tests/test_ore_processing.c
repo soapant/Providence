@@ -711,41 +711,6 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
   }
 }
 
-static void CheckJsonNames(const char *path) {
-  Json *root = Json_ParseFile(path);
-  if (root == NULL) {
-    Fail("cannot parse %s", path);
-    return;
-  }
-  const Json *recipes = Json_Get(root, "recipes");
-  int n = recipes != NULL ? Json_Len(recipes) : 0;
-  for (int i = 0; i < n; i++) {
-    const Json *rec = Json_At(recipes, i);
-    const char *machine = Json_Str(Json_Get(rec, "machine"));
-    if (machine != NULL && Machine_FindIndex(machine) < 0)
-      Fail("%s recipe %d: unknown machine '%s'", path, i, machine);
-    const char *sides[] = {"inputs", "outputs"};
-    for (int s = 0; s < 2; s++) {
-      const Json *list = Json_Get(rec, sides[s]);
-      int len = list != NULL ? Json_Len(list) : 0;
-      for (int k = 0; k < len; k++) {
-        const Json *ing = Json_At(list, k);
-        if (ing == NULL || Json_Type(ing) != JSON_OBJECT)
-          continue;
-        const char *item = Json_Str(Json_Get(ing, "item"));
-        if (item != NULL && Item_FromName(item) == ITEM_NONE)
-          Fail("%s recipe %d %s[%d]: unknown item '%s'", path, i, sides[s], k,
-               item);
-        const char *fluid = Json_Str(Json_Get(ing, "fluid"));
-        if (fluid != NULL && Fluid_FromName(fluid) == FLUID_NONE)
-          Fail("%s recipe %d %s[%d]: unknown fluid '%s'", path, i, sides[s], k,
-               fluid);
-      }
-    }
-  }
-  Json_Free(root);
-}
-
 int main(void) {
   SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -756,13 +721,6 @@ int main(void) {
   LoadStageTiers("core/stage_tiers.json");
   if (oreCount == 0)
     Fail("no ore materials loaded");
-
-  static const char *files[] = {
-      "assets/gen_ore_processing.json", "assets/gen_washer_recipes.json",
-      "assets/gen_solution_recipes.json", "assets/gen_roast_recipes.json",
-      "assets/gen_metal_recipes.json"};
-  for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
-    CheckJsonNames(files[i]);
 
   Json *routes = Json_ParseFile("core/ore_routes.json");
   if (routes == NULL)

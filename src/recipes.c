@@ -1,4 +1,5 @@
 #include "recipes.h"
+#include "strbuf.h"
 #include "machines.h"
 #include "items.h"
 #include "json.h"
@@ -1310,6 +1311,32 @@ bool Recipe_Parse(const char *file, int line, const char *str) {
 bool Recipe_ParseTier(const char *file, int line, VoltageTier tier,
                       const char *str) {
   return Recipe_ParseCommon(file, line, tier, str);
+}
+
+bool Recipe_ParseWithTech(const char *file, int line, VoltageTier tech,
+                          const char *str) {
+  StrBuf sb;
+  SB_Init(&sb);
+  SB_Append(&sb, str);
+  SB_Append(&sb, " | sci:");
+  SB_Append(&sb, VoltageTier_Name(tech));
+  bool ok = Recipe_ParseCommon(file, line, recipeContextTier, sb.data);
+  SB_Free(&sb);
+  return ok;
+}
+
+bool Recipe_ParseTierScoped(const char *file, int line, VoltageTier tier,
+                            VoltageTier tech, const char *str) {
+  StrBuf sb;
+  SB_Init(&sb);
+  SB_Append(&sb, str);
+  if (tier == VOLT_ULV)
+    SB_Append(&sb, " | 2eu");
+  SB_Append(&sb, " | sci:");
+  SB_Append(&sb, VoltageTier_Name(tech));
+  bool ok = Recipe_ParseCommon(file, line, tier, sb.data);
+  SB_Free(&sb);
+  return ok;
 }
 
 bool Recipe_ParseShaped(const char *file, int line, const char *out,

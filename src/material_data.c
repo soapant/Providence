@@ -1,6 +1,7 @@
 #include "material_data.h"
 #include "json.h"
 #include "module_init.h"
+#include <ctype.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -26,6 +27,119 @@ static bool MaterialFlagTruthy(const char *v) {
     return false;
   return strcasecmp(v, "yes") == 0 || strcasecmp(v, "true") == 0 ||
          strcmp(v, "1") == 0;
+}
+
+static const struct {
+  const char *form;
+  const char *fmt;
+} formNames[] = {
+    {"concentrated", "Concentrated {c}"},
+    {"crushed", "Crushed {c}"},
+    {"crushed_purified", "Purified Crushed {c}"},
+    {"crushed_refined", "Refined Crushed {c}"},
+    {"crystal", "{c} Crystal"},
+    {"dust", "{c} Dust"},
+    {"dust_impure", "Impure {c} Dust"},
+    {"dust_pure", "Pure {c} Dust"},
+    {"powder", "{c} Powder"},
+    {"raw_ore", "Raw {c} Ore"},
+    {"shard", "{c} Shard"},
+    {"sludge", "{c} Sludge"},
+    {"gear", "{c} Gear"},
+    {"gear_small", "Small {c} Gear"},
+    {"plate", "{c} Plate"},
+    {"plate_double", "Double {c} Plate"},
+    {"plate_dense", "Dense {c} Plate"},
+    {"rod", "{c} Rod"},
+    {"rod_long", "Long {c} Rod"},
+    {"bolt", "{c} Bolt"},
+    {"screw", "{c} Screw"},
+    {"ring", "{c} Ring"},
+    {"round", "{c} Round"},
+    {"spring", "{c} Spring"},
+    {"spring_small", "Small {c} Spring"},
+    {"foil", "{c} Foil"},
+    {"nugget", "{c} Nugget"},
+    {"ingot", "{c} Ingot"},
+    {"ingot_double", "Double {c} Ingot"},
+    {"ingot_hot", "Hot {c} Ingot"},
+    {"rotor", "{c} Rotor"},
+    {"turbine_blade", "{c} Turbine Blade"},
+    {"wire_fine", "Fine {c} Wire"},
+    {"lens", "{c} Lens"},
+    {"gem", "{c} Gem"},
+    {"gem_chipped", "Chipped {c} Gem"},
+    {"gem_flawed", "Flawed {c} Gem"},
+    {"gem_flawless", "Flawless {c} Gem"},
+    {"gem_exquisite", "Exquisite {c} Gem"},
+    {"dust_small", "Small {c} Dust"},
+    {"dust_tiny", "Tiny {c} Dust"},
+};
+
+void Material_ColorDisplay(const char *name, char *out, size_t cap) {
+  if (out == NULL || cap == 0)
+    return;
+  out[0] = '\0';
+  if (name == NULL)
+    return;
+  if (strcmp(name, "nbti") == 0) {
+    snprintf(out, cap, "NbTi");
+    return;
+  }
+  size_t pos = 0;
+  for (const char *p = name; *p != '\0' && pos + 1 < cap;) {
+    if (*p == '_') {
+      p++;
+      if (pos > 0 && pos + 1 < cap)
+        out[pos++] = ' ';
+      continue;
+    }
+    out[pos++] = (char)toupper((unsigned char)*p++);
+    while (*p != '\0' && *p != '_' && pos + 1 < cap)
+      out[pos++] = (char)tolower((unsigned char)*p++);
+  }
+  out[pos] = '\0';
+}
+
+void Material_FormName(char *out, size_t cap, const char *form,
+                       const char *color) {
+  if (out == NULL || cap == 0)
+    return;
+  out[0] = '\0';
+  if (form == NULL || color == NULL)
+    return;
+  char display[MATERIAL_NAME_MAX];
+  Material_ColorDisplay(color, display, sizeof(display));
+  for (size_t i = 0; i < sizeof(formNames) / sizeof(formNames[0]); i++) {
+    if (strcmp(formNames[i].form, form) != 0)
+      continue;
+    size_t pos = 0;
+    for (const char *p = formNames[i].fmt; *p != '\0' && pos + 1 < cap;) {
+      if (p[0] == '{' && p[1] == 'c' && p[2] == '}') {
+        for (const char *c = display; *c != '\0' && pos + 1 < cap; c++)
+          out[pos++] = *c;
+        p += 3;
+      } else {
+        out[pos++] = *p++;
+      }
+    }
+    out[pos] = '\0';
+    return;
+  }
+  char words[128];
+  size_t pos = 0;
+  bool upper = true;
+  for (const char *p = form; *p != '\0' && pos + 1 < sizeof(words); p++) {
+    if (*p == '_') {
+      words[pos++] = ' ';
+      upper = true;
+    } else {
+      words[pos++] = upper ? (char)toupper((unsigned char)*p) : *p;
+      upper = false;
+    }
+  }
+  words[pos] = '\0';
+  snprintf(out, cap, "%s %s", display, words);
 }
 
 static uint32_t MaterialNum(const Json *j, uint32_t def) {

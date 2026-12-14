@@ -1,5 +1,6 @@
 #pragma once
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #define MATERIAL_NAME_MAX 64
@@ -30,6 +31,10 @@ typedef struct MaterialData {
   char precipitant[64];
   char purifyFluid[64];
 } MaterialData;
+
+void Material_ColorDisplay(const char *name, char *out, size_t cap);
+void Material_FormName(char *out, size_t cap, const char *form,
+                       const char *color);
 
 bool MaterialData_Load(const char *jsonPath);
 int MaterialData_Count(void);

@@ -89,6 +89,10 @@ void Recipes_SetContext(const char *machine, VoltageTier tier);
 bool Recipe_Parse(const char *file, int line, const char *str);
 bool Recipe_ParseTier(const char *file, int line, VoltageTier tier,
                       const char *str);
+bool Recipe_ParseWithTech(const char *file, int line, VoltageTier tech,
+                          const char *str);
+bool Recipe_ParseTierScoped(const char *file, int line, VoltageTier tier,
+                            VoltageTier tech, const char *str);
 bool Recipe_ParseShaped(const char *file, int line, const char *out,
                         const char *r1, const char *r2, const char *r3,
                         const char *const *keys, int keyCount);
@@ -97,6 +101,10 @@ int Recipes_DefErrorCount(void);
 #define recipe(str_) Recipe_Parse(__FILE__, __LINE__, (str_))
 #define recipe_tier(tier_, str_)                                               \
   Recipe_ParseTier(__FILE__, __LINE__, (tier_), (str_))
+#define recipe_tech(tech_, str_)                                               \
+  Recipe_ParseWithTech(__FILE__, __LINE__, (tech_), (str_))
+#define recipe_tier_scoped(tier_, tech_, str_)                                 \
+  Recipe_ParseTierScoped(__FILE__, __LINE__, (tier_), (tech_), (str_))
 #define shaped(out_, r1_, r2_, r3_, ...)                                       \
   Recipe_ParseShaped(                                                          \
       __FILE__, __LINE__, (out_), (r1_), (r2_), (r3_),                         \

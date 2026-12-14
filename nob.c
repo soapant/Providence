@@ -703,6 +703,7 @@ int main(int argc, char **argv) {
       nob_da_append(&test_deps, objs.items[j]);
     const char *subset_deps[] = {"src/recipes.c", "src/items.c", "src/json.c",
                                  "src/energy_tier.c", "src/stb_ds_impl.c",
+                                 "src/strbuf.c",
                                  "tests/stubs/world_blockstate_edit_stub.c"};
     for (size_t s = 0; s < sizeof(subset_deps) / sizeof(subset_deps[0]); s++) {
       if (nob_file_exists(subset_deps[s]))
@@ -761,7 +762,7 @@ int main(int argc, char **argv) {
                        "-Wl,--no-whole-archive");
       } else {
         nob_cmd_append(&cmd, "src/recipes.c", "src/json.c", "src/energy_tier.c",
-                       "src/stb_ds_impl.c");
+                       "src/stb_ds_impl.c", "src/strbuf.c");
         nob_cmd_append(&cmd, "tests/stubs/world_blockstate_edit_stub.c");
         nob_cmd_append(&cmd, "tests/stubs/item_registry_stub.c");
       }
