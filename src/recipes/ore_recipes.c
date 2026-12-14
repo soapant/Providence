@@ -10,7 +10,6 @@
 #include <strings.h>
 
 typedef struct {
-  const char *id;
   const char *machine;
   const char *when;
   const char *inputs;
@@ -25,7 +24,6 @@ typedef struct {
   const char *solutionInputs;
   const char *solutionOutputs;
   const RouteStep *steps;
-  int stepCount;
 } RouteDef;
 
 typedef struct {
@@ -44,184 +42,198 @@ typedef struct {
 } Vars;
 
 static const RouteStep route_roast_steps[] = {
-  {"roast", "roaster", "",
+  {"roaster", "",
    "1 {concentrated} + {gas} mB oxygen", "{ymult} {impure} + {gas2_3} mB sulfur_dioxide"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_reduce_steps[] = {
-  {"reduce", "reduction_furnace", "",
+  {"reduction_furnace", "",
    "1 {concentrated} + 1 Carbon Dust", "{ymult} {impure} + 1 Slag Dust + {gas_half} mB carbon_dioxide"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_sinter_steps[] = {
-  {"sinter", "roaster", "",
+  {"roaster", "",
    "1 {concentrated}", "{ymult} {impure}"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_crystallize_steps[] = {
-  {"calcine", "roaster", "",
+  {"roaster", "",
    "1 {crystal}", "1 {pure} + {gas_half} mB steam"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_dissolve_steps[] = {
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_cyanide_steps[] = {
-  {"cyanide", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {concentrated} + {gas} mB cyanide_solution + {gas_half} mB oxygen", "{ymult} {impure} + {gas} mB tailings"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_chloride_steps[] = {
-  {"chloride", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {concentrated} + {gas} mB hydrochloric_acid + {gas_half} mB chlorine", "{ymult} {impure} + {gas} mB tailings"},
-};
-static const RouteStep route_clean_steps[] = {
-  {"clean", "roaster", "",
-   "1 {concentrated}", "{ymult} {impure}"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_kroll_steps[] = {
-  {"chlorinate", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {concentrated} + {gas} mB chlorine + 1 Carbon Dust", "{gas} mB {tetrachloride} + {gas} mB carbon_monoxide"},
-  {"purify_tetrachloride", "distillation_column", "",
+  {"distillation_column", "",
    "{gas} mB {tetrachloride}", "{gas_9_10} mB {tetrachloride} + {gas_1_10} mB acid_tailings"},
-  {"kroll", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "{gas} mB {tetrachloride} + {gas_half} mB molten_magnesium", "{ymult} {impure} + {gas_half} mB magnesium_chloride"},
-  {"sponge_wash", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {impure} + {gas_half} mB hydrochloric_acid", "1 {pure} + {gas_half} mB spent_lye"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_coke_steps[] = {
-  {"coke", "coke_oven", "",
+  {"coke_oven", "",
    "1 {concentrated}", "{ymult} {pure} + {gas_half} mB tar"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_coal_coke_steps[] = {
-  {"coke", "coke_oven", "",
+  {"coke_oven", "",
    "1 {concentrated}", "{ymult} Coke Dust + {gas_half} mB tar"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_mercury_roast_steps[] = {
-  {"roast", "roaster", "",
+  {"roaster", "",
    "1 {concentrated} + {gas} mB oxygen", "1000 mB mercury + {gas2_3} mB sulfur_dioxide"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_blast_steps[] = {
-  {"blast", "smelter", "",
+  {"smelter", "",
    "1 {concentrated} + 1 Carbon Dust", "1000 mB {molten} + 1 Slag Dust + {gas_half} mB carbon_dioxide"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_zinc_leach_steps[] = {
-  {"roast", "roaster", "",
+  {"roaster", "",
    "1 {concentrated} + {gas} mB oxygen", "{ymult} {impure} + {gas2_3} mB sulfur_dioxide"},
-  {"leach", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {impure} + {gas} mB sulfuric_acid", "{gas} mB zinc_sulfate_solution + 1 Slag Dust"},
-  {"electrowin", "electrolyzer", "",
+  {"electrolyzer", "",
    "{gas} mB zinc_sulfate_solution", "{ymult} {pure} + {gas_half} mB sulfuric_acid + {gas_half} mB oxygen"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_copper_smelting_steps[] = {
-  {"matte", "smelter", "",
+  {"smelter", "",
    "1 {concentrated} + 1 Sand", "{ymult} {impure} + 1 Slag Dust + {gas_half} mB sulfur_dioxide"},
-  {"convert", "roaster", "",
+  {"roaster", "",
    "1 {impure} + {gas} mB oxygen", "{ymult} {pure} + {gas_half} mB sulfur_dioxide"},
-  {"acid_leach", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {impure} + {gas} mB sulfuric_acid + {gas_quarter} mB oxygen", "{gas} mB copper_sulfate_solution + 1 Slag Dust"},
-  {"electrowin", "electrolyzer", "",
+  {"electrolyzer", "",
    "{gas} mB copper_sulfate_solution", "{ymult} {pure} + {gas_half} mB sulfuric_acid + {gas_quarter} mB oxygen"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_nickel_smelting_steps[] = {
-  {"matte", "smelter", "",
+  {"smelter", "",
    "1 {concentrated} + 1 Sand", "{ymult} {impure} + 1 Slag Dust + {gas_half} mB sulfur_dioxide"},
-  {"convert", "roaster", "",
+  {"roaster", "",
    "1 {impure} + {gas} mB oxygen", "1 {impure} + {gas_third} mB sulfur_dioxide"},
-  {"leach", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {impure} + {gas} mB sulfuric_acid", "{gas} mB nickel_sulfate_solution"},
-  {"electrowin", "electrolyzer", "",
+  {"electrolyzer", "",
    "{gas} mB nickel_sulfate_solution", "{ymult} {pure} + {gas_half} mB sulfuric_acid"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_lead_smelting_steps[] = {
-  {"bullion", "smelter", "",
+  {"smelter", "",
    "1 {concentrated} + 1 Carbon Dust", "{ymult} {impure} + 1 Slag Dust + {gas_third} mB sulfur_dioxide + {gas_third} mB carbon_dioxide"},
-  {"soften", "roaster", "",
+  {"roaster", "",
    "1 {impure} + {gas_half} mB oxygen", "1 {pure} + 1 Slag Dust"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_moly_roast_steps[] = {
-  {"roast", "roaster", "",
+  {"roaster", "",
    "1 {concentrated} + {gas} mB oxygen", "{ymult} {impure} + {gas2_3} mB sulfur_dioxide"},
-  {"ammonia_leach", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {impure} + {gas} mB ammonia", "1 {impure} + {gas_half} mB spent_lye"},
-  {"apt", "crystallizer", "",
+  {"crystallizer", "",
    "1 {impure} + {gas_half} mB ammonia", "1 {crystal}"},
-  {"calcine", "roaster", "",
+  {"roaster", "",
    "1 {crystal}", "{ymult} {pure} + {gas_quarter} mB ammonia"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_lithium_brine_steps[] = {
-  {"electrowin", "electrolyzer", "",
+  {"electrolyzer", "",
    "{gas} mB lithium_chloride_solution", "1000 mB {molten} + {gas_half} mB chlorine"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_gold_cyanide_steps[] = {
-  {"leach", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {concentrated} + {gas} mB cyanide_solution + {gas_half} mB oxygen", "{gas} mB pregnant_gold_solution + {gas_half} mB tailings"},
-  {"electrowin", "electrolyzer", "",
+  {"electrolyzer", "",
    "{gas} mB pregnant_gold_solution", "{ymult} {pure} + {gas} mB barren_cyanide_solution"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_silver_cyanide_steps[] = {
-  {"leach", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {concentrated} + {gas} mB cyanide_solution + {gas_half} mB oxygen", "{gas} mB pregnant_silver_solution + {gas_half} mB tailings"},
-  {"electrowin", "electrolyzer", "",
+  {"electrolyzer", "",
    "{gas} mB pregnant_silver_solution", "{ymult} {pure} + {gas} mB barren_cyanide_solution"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_pgm_separation_steps[] = {
-  {"leach", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {concentrated} + {gas} mB hydrochloric_acid + {gas_half} mB chlorine", "{gas} mB pgm_chloride_solution + {gas_half} mB tailings"},
-  {"precipitate", "chemical_reactor", "pgm_mode=ammonium",
+  {"chemical_reactor", "pgm_mode=ammonium",
    "{gas} mB pgm_chloride_solution + {gas_half} mB {precipitant}", "{ymult} {pure} + {gas} mB acid_tailings"},
-  {"oxidize", "chemical_reactor", "pgm_mode=oxidize",
+  {"chemical_reactor", "pgm_mode=oxidize",
    "{gas} mB pgm_chloride_solution + {gas_half} mB oxygen + {gas_half} mB {precipitant}", "{ymult} {pure} + {gas} mB spent_lye"},
-  {"precipitate", "chemical_reactor", "pgm_mode=hydroxide",
+  {"chemical_reactor", "pgm_mode=hydroxide",
    "{gas} mB pgm_chloride_solution + {gas_half} mB {precipitant}", "{ymult} {pure} + {gas} mB spent_lye"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_gem_cut_steps[] = {
-  {"cut", "ore_washer", "",
+  {"ore_washer", "",
    "1 {concentrated} + {gas} mB water", "{ymult} {pure} + {gas} mB tailings"},
-  {"gem", "wiremill", "",
+  {"wiremill", "",
    "1 {pure}", "1 {gem}"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_graphite_purify_steps[] = {
-  {"purify", "chemical_reactor", "",
+  {"chemical_reactor", "",
    "1 {concentrated} + {gas} mB {precipitant}", "{ymult} {pure} + {gas} mB acid_tailings"},
+  {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_redstone_roast_steps[] = {
-  {"roast", "roaster", "",
+  {"roaster", "",
    "1 {concentrated} + {gas} mB oxygen", "{ymult} {pure} + {gas2_3} mB sulfur_dioxide"},
-};
-static const RouteStep route_precipitate_steps[] = {
-};
-static const RouteStep route_aluminium_bayer_steps[] = {
-  {"calcine", "roaster", "",
-   "1 {crystal}", "1 {pure} + {gas_half} mB steam"},
+  {NULL, NULL, NULL, NULL},
 };
 
 static const RouteDef routes[] = {
-  {"roast", true, "", "", "", "", route_roast_steps, 1},
-  {"reduce", true, "", "", "", "", route_reduce_steps, 1},
-  {"sinter", true, "", "", "", "", route_sinter_steps, 1},
-  {"crystallize", false, "", "crystallize_or_precipitate", "", "", route_crystallize_steps, 1},
-  {"dissolve", false, "", "crystallize_dissolve", "", "", route_dissolve_steps, 0},
-  {"cyanide", true, "", "", "", "", route_cyanide_steps, 1},
-  {"chloride", true, "", "", "", "", route_chloride_steps, 1},
-  {"clean", true, "", "", "", "", route_clean_steps, 1},
-  {"kroll", false, "", "", "", "", route_kroll_steps, 4},
-  {"coke", true, "", "", "", "", route_coke_steps, 1},
-  {"coal_coke", false, "", "", "", "", route_coal_coke_steps, 1},
-  {"mercury_roast", false, "", "", "", "", route_mercury_roast_steps, 1},
-  {"blast", false, "", "", "", "", route_blast_steps, 1},
-  {"zinc_leach", false, "", "", "", "", route_zinc_leach_steps, 3},
-  {"copper_smelting", false, "", "", "", "", route_copper_smelting_steps, 4},
-  {"nickel_smelting", true, "", "", "", "", route_nickel_smelting_steps, 4},
-  {"lead_smelting", true, "", "", "", "", route_lead_smelting_steps, 2},
-  {"moly_roast", false, "", "", "", "", route_moly_roast_steps, 4},
-  {"lithium_brine", false, "chemical_reactor", "", "{amount} mB {solution} + {amount_half} mB {precipitant}", "{amount} mB lithium_chloride_solution + {amount_half} mB spent_brine", route_lithium_brine_steps, 1},
-  {"gold_cyanide", false, "", "", "", "", route_gold_cyanide_steps, 2},
-  {"silver_cyanide", false, "", "", "", "", route_silver_cyanide_steps, 2},
-  {"pgm_separation", false, "", "", "", "", route_pgm_separation_steps, 4},
-  {"gem_cut", false, "", "", "", "", route_gem_cut_steps, 2},
-  {"graphite_purify", false, "", "", "", "", route_graphite_purify_steps, 1},
-  {"redstone_roast", false, "", "", "", "", route_redstone_roast_steps, 1},
-  {"precipitate", true, "", "crystallize_or_precipitate", "", "", route_precipitate_steps, 0},
-  {"aluminium_bayer", false, "crystallizer", "", "{amount} mB {solution}", "{ymult} {crystal} + {amount_half} mB red_mud", route_aluminium_bayer_steps, 1},
+  {"roast", true, "", "", "", "", route_roast_steps},
+  {"reduce", true, "", "", "", "", route_reduce_steps},
+  {"sinter", true, "", "", "", "", route_sinter_steps},
+  {"crystallize", false, "", "crystallize_or_precipitate", "", "", route_crystallize_steps},
+  {"dissolve", false, "", "crystallize_dissolve", "", "", route_dissolve_steps},
+  {"cyanide", true, "", "", "", "", route_cyanide_steps},
+  {"chloride", true, "", "", "", "", route_chloride_steps},
+  {"clean", true, "", "", "", "", route_sinter_steps},
+  {"kroll", false, "", "", "", "", route_kroll_steps},
+  {"coke", true, "", "", "", "", route_coke_steps},
+  {"coal_coke", false, "", "", "", "", route_coal_coke_steps},
+  {"mercury_roast", false, "", "", "", "", route_mercury_roast_steps},
+  {"blast", false, "", "", "", "", route_blast_steps},
+  {"zinc_leach", false, "", "", "", "", route_zinc_leach_steps},
+  {"copper_smelting", false, "", "", "", "", route_copper_smelting_steps},
+  {"nickel_smelting", true, "", "", "", "", route_nickel_smelting_steps},
+  {"lead_smelting", true, "", "", "", "", route_lead_smelting_steps},
+  {"moly_roast", false, "", "", "", "", route_moly_roast_steps},
+  {"lithium_brine", false, "chemical_reactor", "", "{amount} mB {solution} + {amount_half} mB {precipitant}", "{amount} mB lithium_chloride_solution + {amount_half} mB spent_brine", route_lithium_brine_steps},
+  {"gold_cyanide", false, "", "", "", "", route_gold_cyanide_steps},
+  {"silver_cyanide", false, "", "", "", "", route_silver_cyanide_steps},
+  {"pgm_separation", false, "", "", "", "", route_pgm_separation_steps},
+  {"gem_cut", false, "", "", "", "", route_gem_cut_steps},
+  {"graphite_purify", false, "", "", "", "", route_graphite_purify_steps},
+  {"redstone_roast", false, "", "", "", "", route_redstone_roast_steps},
+  {"precipitate", true, "", "crystallize_or_precipitate", "", "", route_dissolve_steps},
+  {"aluminium_bayer", false, "crystallizer", "", "{amount} mB {solution}", "{ymult} {crystal} + {amount_half} mB red_mud", route_crystallize_steps},
 };
 
 static const StageOffset stageOffsets[] = {
-  {"ore_mill", 0}, {"ore_washer", 1}, {"filter_press", 1}, {"roaster", 1},
+  {"ore_mill", 0}, {"ore_washer", 1}, {"roaster", 1},
   {"reduction_furnace", 1}, {"purifier", 2}, {"precipitation_tank", 2},
   {"crystallizer", 2}, {"smelter", 2}, {"casting_machine", 2},
   {"chemical_reactor", 1}, {"coke_oven", 1},
@@ -264,10 +276,8 @@ static int StageYield(int index, double divisor) {
   return v > 0 ? v : 1;
 }
 
-static int FluidAmount(int base, int index, int minTier, int mult) {
-  if (index < minTier)
-    index = minTier;
-  return base * index * mult;
+static int FluidAmount(int base, int tier) {
+  return base * (tier < 1 ? 1 : tier);
 }
 
 static int BankersRound(double v) {
@@ -320,18 +330,24 @@ static const char *GetVar(const Vars *vars, const char *key) {
   return NULL;
 }
 
+static bool NextField(const char **cursor, char *out, size_t cap) {
+  const char *p = *cursor;
+  if (p == NULL || *p == '\0')
+    return false;
+  const char *end = strchr(p, ';');
+  size_t n = end != NULL ? (size_t)(end - p) : strlen(p);
+  if (n >= cap)
+    n = cap - 1;
+  memcpy(out, p, n);
+  out[n] = '\0';
+  *cursor = end != NULL ? end + 1 : p + strlen(p);
+  return true;
+}
+
 static void ParseExtra(const char *value, Vars *vars) {
-  if (value == NULL)
-    return;
   const char *p = value;
-  while (*p != '\0') {
-    const char *end = strchr(p, ';');
-    char part[192];
-    size_t n = end != NULL ? (size_t)(end - p) : strlen(p);
-    if (n >= sizeof(part))
-      n = sizeof(part) - 1;
-    memcpy(part, p, n);
-    part[n] = '\0';
+  char part[192];
+  while (NextField(&p, part, sizeof(part))) {
     char *s = part;
     while (*s == ' ' || *s == '\t')
       s++;
@@ -350,9 +366,6 @@ static void ParseExtra(const char *value, Vars *vars) {
         SetVar(vars, s, "1");
       }
     }
-    if (end == NULL)
-      break;
-    p = end + 1;
   }
 }
 
@@ -409,14 +422,8 @@ static void OreProcessingMaterial(const MaterialData *mat) {
   Weighted chanced[16];
   int chancedCount = 0;
   const char *p = mat->crushChancedOutputs;
-  while (p != NULL && *p != '\0' && chancedCount < 16) {
-    const char *end = strchr(p, ';');
-    char part[128];
-    size_t n = end != NULL ? (size_t)(end - p) : strlen(p);
-    if (n >= sizeof(part))
-      n = sizeof(part) - 1;
-    memcpy(part, p, n);
-    part[n] = '\0';
+  char part[128];
+  while (chancedCount < 16 && NextField(&p, part, sizeof(part))) {
     char *colon = strrchr(part, ':');
     if (colon != NULL) {
       *colon = '\0';
@@ -432,9 +439,6 @@ static void OreProcessingMaterial(const MaterialData *mat) {
       chanced[chancedCount].name[nameLen] = '\0';
     }
     chancedCount++;
-    if (end == NULL)
-      break;
-    p = end + 1;
   }
   for (int s = 0; s < 3; s++) {
     Material_FormName(inForm, sizeof(inForm), stages[s][0], mat->name);
@@ -443,12 +447,12 @@ static void OreProcessingMaterial(const MaterialData *mat) {
     SB_Init(&sb);
     SB_Printf(&sb, "1 %s", inForm);
     if (HasValue(mat->crushFluid))
-      SB_Printf(&sb, " + %d mB %s", FluidAmount(100, tier, 1, 1),
+      SB_Printf(&sb, " + %d mB %s", FluidAmount(100, tier),
                 mat->crushFluid);
     SB_Append(&sb, " -> 1 ");
     SB_Append(&sb, outForm);
     if (HasValue(mat->crushOutputFluid))
-      SB_Printf(&sb, " + %d mB %s", FluidAmount(100, tier, 1, 1),
+      SB_Printf(&sb, " + %d mB %s", FluidAmount(100, tier),
                 mat->crushOutputFluid);
     for (int j = 0; j < chancedCount; j++) {
       if (j % 3 != s)
@@ -489,7 +493,7 @@ static void WasherMaterial(const MaterialData *mat) {
   Material_FormName(form, sizeof(form), "crushed_refined", mat->name);
   SB_Printf(&sb, "1 %s", form);
   if (HasValue(mat->washFluid) && !dry)
-    SB_Printf(&sb, " + %d mB %s", FluidAmount(500, tier, 1, 1),
+    SB_Printf(&sb, " + %d mB %s", FluidAmount(500, tier),
               mat->washFluid);
   SB_Append(&sb, " -> ");
   bool any = false;
@@ -499,7 +503,7 @@ static void WasherMaterial(const MaterialData *mat) {
     any = true;
   }
   if (HasValue(mat->washOutputFluid) && !dry) {
-    int amount = FluidAmount(500, tier, 1, 1);
+    int amount = FluidAmount(500, tier);
     if (solution)
       amount *= ymult;
     SB_Printf(&sb, "%s%d mB %s", any ? " + " : "", amount,
@@ -571,7 +575,6 @@ static void MetalMaterial(const MaterialData *mat) {
       SB_Printf(&sb, "1 %s -> 1 %s", f != NULL ? f : pure, ingot);
       EmitNoEnergyFor("furnace", sb.data);
     } else {
-      SB_Clear(&sb);
       SB_Printf(&sb, "1 %s -> 1000 mB %s", pure, molten);
       EmitMachineTier(mat, "smelter", sb.data);
       CastRecipes(mat, tier, molten);
@@ -586,7 +589,7 @@ RECIPE_MODULE(MetalRecipes, "smelter", VOLT_ULV) {
 }
 
 static void FillRouteVars(const MaterialData *mat, Vars *vars, int ymult,
-                          int gas, int amount) {
+                          int gas) {
   char name[128], display[64];
   Material_ColorDisplay(mat->name, display, sizeof(display));
   Material_FormName(name, sizeof(name), "concentrated", mat->name);
@@ -612,31 +615,35 @@ static void FillRouteVars(const MaterialData *mat, Vars *vars, int ymult,
                                : "");
   SetVarInt(vars, "ymult", ymult);
   SetVarInt(vars, "gas", gas);
-  SetVarInt(vars, "amount", amount);
-  SetVarInt(vars, "gas_half", gas / 2 > 0 ? gas / 2 : 1);
-  SetVarInt(vars, "gas_quarter", gas / 4 > 0 ? gas / 4 : 1);
-  SetVarInt(vars, "gas_third", gas / 3 > 0 ? gas / 3 : 1);
-  SetVarInt(vars, "gas2_3", gas * 2 / 3 > 0 ? gas * 2 / 3 : 1);
-  SetVarInt(vars, "gas_9_10", gas * 9 / 10 > 0 ? gas * 9 / 10 : 1);
-  SetVarInt(vars, "gas_1_10", gas / 10 > 0 ? gas / 10 : 1);
-  SetVarInt(vars, "amount_half", amount / 2 > 0 ? amount / 2 : 1);
+  SetVarInt(vars, "amount", gas);
+  static const struct {
+    const char *key;
+    int num;
+    int den;
+  } gasParts[] = {
+      {"gas_half", 1, 2},    {"gas_quarter", 1, 4}, {"gas_third", 1, 3},
+      {"gas2_3", 2, 3},      {"gas_9_10", 9, 10},   {"gas_1_10", 1, 10},
+  };
+  for (size_t i = 0; i < sizeof(gasParts) / sizeof(gasParts[0]); i++) {
+    int v = gas * gasParts[i].num / gasParts[i].den;
+    SetVarInt(vars, gasParts[i].key, v > 0 ? v : 1);
+  }
+  SetVarInt(vars, "amount_half", gas / 2 > 0 ? gas / 2 : 1);
 }
 
 static void RoastMaterial(const MaterialData *mat) {
   if (!mat->hasOre)
     return;
   const RouteDef *route = FindRoute(mat->process);
-  if (route == NULL || route->stepCount == 0)
+  if (route == NULL)
     return;
   int tier = TierIndex(mat->maxTier);
   Vars vars = {0};
-  FillRouteVars(mat, &vars, StageYield(tier, 1.5),
-                FluidAmount(500, tier, 1, 1), FluidAmount(500, tier, 1, 1));
+  FillRouteVars(mat, &vars, StageYield(tier, 1.5), FluidAmount(500, tier));
   ParseExtra(mat->routeExtra, &vars);
   StrBuf body;
   SB_Init(&body);
-  for (int i = 0; i < route->stepCount; i++) {
-    const RouteStep *step = &route->steps[i];
+  for (const RouteStep *step = route->steps; step->machine != NULL; step++) {
     if (!StepMatches(step, &vars))
       continue;
     SB_Clear(&body);
@@ -653,30 +660,47 @@ RECIPE_MODULE(RoastRecipes, "roaster", VOLT_ULV) {
     RoastMaterial(MaterialData_Get(i));
 }
 
-static const char *PurifyWaste(const char *fluid) {
-  static const char *const keys[] = {
-    "sulfuric_acid", "hydrochloric_acid", "hydrogen_fluoride",
-    "hydrogen_cyanide", "cyanide_solution", "ammonium_chloride",
-    "titanium_tetrachloride", "zirconium_tetrachloride", "water",
-  };
-  static const char *const vals[] = {
-    "acid_tailings", "acid_tailings", "acid_tailings",
-    "barren_cyanide_solution", "barren_cyanide_solution", "tailings",
-    "tailings", "tailings", "spent_brine",
-  };
-  for (size_t i = 0; i < sizeof(keys) / sizeof(keys[0]); i++)
-    if (strcmp(keys[i], fluid) == 0)
-      return vals[i];
+typedef struct {
+  const char *fluid;
+  const char *waste;
+} WasteRule;
+
+static const WasteRule purifyWasteRules[] = {
+    {"sulfuric_acid", "acid_tailings"},
+    {"hydrochloric_acid", "acid_tailings"},
+    {"hydrogen_fluoride", "acid_tailings"},
+    {"hydrogen_cyanide", "barren_cyanide_solution"},
+    {"cyanide_solution", "barren_cyanide_solution"},
+    {"ammonium_chloride", "tailings"},
+    {"titanium_tetrachloride", "tailings"},
+    {"zirconium_tetrachloride", "tailings"},
+    {"water", "spent_brine"},
+};
+static const WasteRule precipitantWasteRules[] = {
+    {"sodium_carbonate", "spent_brine"},
+    {"ammonia", "spent_lye"},
+    {"sodium_hydroxide_solution", "spent_lye"},
+};
+
+static const char *WasteFor(const WasteRule *rules, int count,
+                            const char *fluid) {
+  for (int i = 0; i < count; i++)
+    if (strcmp(rules[i].fluid, fluid) == 0)
+      return rules[i].waste;
   return "acid_tailings";
 }
 
+static const char *PurifyWaste(const char *fluid) {
+  return WasteFor(purifyWasteRules,
+                  (int)(sizeof(purifyWasteRules) / sizeof(purifyWasteRules[0])),
+                  fluid);
+}
+
 static const char *PrecipitantWaste(const char *fluid) {
-  if (strcmp(fluid, "sodium_carbonate") == 0)
-    return "spent_brine";
-  if (strcmp(fluid, "ammonia") == 0 ||
-      strcmp(fluid, "sodium_hydroxide_solution") == 0)
-    return "spent_lye";
-  return "acid_tailings";
+  return WasteFor(
+      precipitantWasteRules,
+      (int)(sizeof(precipitantWasteRules) / sizeof(precipitantWasteRules[0])),
+      fluid);
 }
 
 static void SolutionMaterial(const MaterialData *mat) {
@@ -685,7 +709,7 @@ static void SolutionMaterial(const MaterialData *mat) {
   int tier = TierIndex(mat->maxTier);
   const RouteDef *route = FindRoute(mat->process);
   int ymult = StageYield(tier, 1.5);
-  int amount = FluidAmount(500, tier, 1, 1);
+  int amount = FluidAmount(500, tier);
   char form[128];
   StrBuf sb;
   SB_Init(&sb);
@@ -706,7 +730,7 @@ static void SolutionMaterial(const MaterialData *mat) {
     return;
   }
   Vars vars = {0};
-  FillRouteVars(mat, &vars, ymult, amount, amount);
+  FillRouteVars(mat, &vars, ymult, amount);
   if (route != NULL && route->solutionMachine[0] != '\0') {
     SB_Clear(&sb);
     Substitute(&sb, route->solutionInputs, &vars);
@@ -718,6 +742,7 @@ static void SolutionMaterial(const MaterialData *mat) {
   }
   const char *mode = route != NULL ? route->solutionMode : "";
   if (strcmp(mode, "crystallize_or_precipitate") == 0) {
+    SB_Clear(&sb);
     if (HasValue(mat->precipitant)) {
       Material_FormName(form, sizeof(form), "crystal", mat->name);
       const char *solid = mat->hasCrystal ? form : NULL;
