@@ -42,13 +42,13 @@ typedef struct {
 } Vars;
 
 static const RouteStep route_roast_steps[] = {
-    {"roaster", "", "1 {concentrated} + {gas} mB oxygen",
-     "{ymult} {impure} + {gas2_3} mB sulfur_dioxide"},
+    {"roaster", "", "1 {concentrated} + {gas} mB Oxygen",
+     "{ymult} {impure} + {gas2_3} mB Sulfur Dioxide"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_reduce_steps[] = {
     {"reduction_furnace", "", "1 {concentrated} + 1 Carbon Dust",
-     "{ymult} {impure} + 1 Slag Dust + {gas_half} mB carbon_dioxide"},
+     "{ymult} {impure} + 1 Slag Dust + {gas_half} mB Carbon Dioxide"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_sinter_steps[] = {
@@ -56,7 +56,7 @@ static const RouteStep route_sinter_steps[] = {
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_crystallize_steps[] = {
-    {"roaster", "", "1 {crystal}", "1 {pure} + {gas_half} mB steam"},
+    {"roaster", "", "1 {crystal}", "1 {pure} + {gas_half} mB Steam"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_dissolve_steps[] = {
@@ -64,148 +64,148 @@ static const RouteStep route_dissolve_steps[] = {
 };
 static const RouteStep route_cyanide_steps[] = {
     {"chemical_reactor", "",
-     "1 {concentrated} + {gas} mB cyanide_solution + {gas_half} mB oxygen",
-     "{ymult} {impure} + {gas} mB tailings"},
+     "1 {concentrated} + {gas} mB Cyanide Solution + {gas_half} mB Oxygen",
+     "{ymult} {impure} + {gas} mB Tailings"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_chloride_steps[] = {
     {"chemical_reactor", "",
-     "1 {concentrated} + {gas} mB hydrochloric_acid + {gas_half} mB chlorine",
-     "{ymult} {impure} + {gas} mB tailings"},
+     "1 {concentrated} + {gas} mB Hydrochloric Acid + {gas_half} mB Chlorine",
+     "{ymult} {impure} + {gas} mB Tailings"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_kroll_steps[] = {
     {"chemical_reactor", "",
-     "1 {concentrated} + {gas} mB chlorine + 1 Carbon Dust",
-     "{gas} mB {tetrachloride} + {gas} mB carbon_monoxide"},
+     "1 {concentrated} + {gas} mB Chlorine + 1 Carbon Dust",
+     "{gas} mB {tetrachloride} + {gas} mB Carbon Monoxide"},
     {"distillation_column", "", "{gas} mB {tetrachloride}",
-     "{gas_9_10} mB {tetrachloride} + {gas_1_10} mB acid_tailings"},
+     "{gas_9_10} mB {tetrachloride} + {gas_1_10} mB Acid Tailings"},
     {"chemical_reactor", "",
-     "{gas} mB {tetrachloride} + {gas_half} mB molten_magnesium",
-     "{ymult} {impure} + {gas_half} mB magnesium_chloride"},
-    {"chemical_reactor", "", "1 {impure} + {gas_half} mB hydrochloric_acid",
-     "1 {pure} + {gas_half} mB spent_lye"},
+     "{gas} mB {tetrachloride} + {gas_half} mB Molten Magnesium",
+     "{ymult} {impure} + {gas_half} mB Magnesium Chloride"},
+    {"chemical_reactor", "", "1 {impure} + {gas_half} mB Hydrochloric Acid",
+     "1 {pure} + {gas_half} mB Spent Lye"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_coke_steps[] = {
-    {"coke_oven", "", "1 {concentrated}", "{ymult} {pure} + {gas_half} mB tar"},
+    {"coke_oven", "", "1 {concentrated}", "{ymult} {pure} + {gas_half} mB Tar"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_coal_coke_steps[] = {
     {"coke_oven", "", "1 {concentrated}",
-     "{ymult} Coke Dust + {gas_half} mB tar"},
+     "{ymult} Coke Dust + {gas_half} mB Tar"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_mercury_roast_steps[] = {
-    {"roaster", "", "1 {concentrated} + {gas} mB oxygen",
-     "1000 mB mercury + {gas2_3} mB sulfur_dioxide"},
+    {"roaster", "", "1 {concentrated} + {gas} mB Oxygen",
+     "1000 mB Mercury + {gas2_3} mB Sulfur Dioxide"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_blast_steps[] = {
     {"smelter", "", "1 {concentrated} + 1 Carbon Dust",
-     "1000 mB {molten} + 1 Slag Dust + {gas_half} mB carbon_dioxide"},
+     "1000 mB {molten} + 1 Slag Dust + {gas_half} mB Carbon Dioxide"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_zinc_leach_steps[] = {
-    {"roaster", "", "1 {concentrated} + {gas} mB oxygen",
-     "{ymult} {impure} + {gas2_3} mB sulfur_dioxide"},
-    {"chemical_reactor", "", "1 {impure} + {gas} mB sulfuric_acid",
-     "{gas} mB zinc_sulfate_solution + 1 Slag Dust"},
-    {"electrolyzer", "", "{gas} mB zinc_sulfate_solution",
-     "{ymult} {pure} + {gas_half} mB sulfuric_acid + {gas_half} mB oxygen"},
+    {"roaster", "", "1 {concentrated} + {gas} mB Oxygen",
+     "{ymult} {impure} + {gas2_3} mB Sulfur Dioxide"},
+    {"chemical_reactor", "", "1 {impure} + {gas} mB Sulfuric Acid",
+     "{gas} mB Zinc Sulfate Solution + 1 Slag Dust"},
+    {"electrolyzer", "", "{gas} mB Zinc Sulfate Solution",
+     "{ymult} {pure} + {gas_half} mB Sulfuric Acid + {gas_half} mB Oxygen"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_copper_smelting_steps[] = {
     {"smelter", "", "1 {concentrated} + 1 Sand",
-     "{ymult} {impure} + 1 Slag Dust + {gas_half} mB sulfur_dioxide"},
-    {"roaster", "", "1 {impure} + {gas} mB oxygen",
-     "{ymult} {pure} + {gas_half} mB sulfur_dioxide"},
+     "{ymult} {impure} + 1 Slag Dust + {gas_half} mB Sulfur Dioxide"},
+    {"roaster", "", "1 {impure} + {gas} mB Oxygen",
+     "{ymult} {pure} + {gas_half} mB Sulfur Dioxide"},
     {"chemical_reactor", "",
-     "1 {impure} + {gas} mB sulfuric_acid + {gas_quarter} mB oxygen",
-     "{gas} mB copper_sulfate_solution + 1 Slag Dust"},
-    {"electrolyzer", "", "{gas} mB copper_sulfate_solution",
-     "{ymult} {pure} + {gas_half} mB sulfuric_acid + {gas_quarter} mB oxygen"},
+     "1 {impure} + {gas} mB Sulfuric Acid + {gas_quarter} mB Oxygen",
+     "{gas} mB Copper Sulfate Solution + 1 Slag Dust"},
+    {"electrolyzer", "", "{gas} mB Copper Sulfate Solution",
+     "{ymult} {pure} + {gas_half} mB Sulfuric Acid + {gas_quarter} mB Oxygen"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_nickel_smelting_steps[] = {
     {"smelter", "", "1 {concentrated} + 1 Sand",
-     "{ymult} {impure} + 1 Slag Dust + {gas_half} mB sulfur_dioxide"},
-    {"roaster", "", "1 {impure} + {gas} mB oxygen",
-     "1 {impure} + {gas_third} mB sulfur_dioxide"},
-    {"chemical_reactor", "", "1 {impure} + {gas} mB sulfuric_acid",
-     "{gas} mB nickel_sulfate_solution"},
-    {"electrolyzer", "", "{gas} mB nickel_sulfate_solution",
-     "{ymult} {pure} + {gas_half} mB sulfuric_acid"},
+     "{ymult} {impure} + 1 Slag Dust + {gas_half} mB Sulfur Dioxide"},
+    {"roaster", "", "1 {impure} + {gas} mB Oxygen",
+     "1 {impure} + {gas_third} mB Sulfur Dioxide"},
+    {"chemical_reactor", "", "1 {impure} + {gas} mB Sulfuric Acid",
+     "{gas} mB Nickel Sulfate Solution"},
+    {"electrolyzer", "", "{gas} mB Nickel Sulfate Solution",
+     "{ymult} {pure} + {gas_half} mB Sulfuric Acid"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_lead_smelting_steps[] = {
     {"smelter", "", "1 {concentrated} + 1 Carbon Dust",
-     "{ymult} {impure} + 1 Slag Dust + {gas_third} mB sulfur_dioxide + "
-     "{gas_third} mB carbon_dioxide"},
-    {"roaster", "", "1 {impure} + {gas_half} mB oxygen",
+     "{ymult} {impure} + 1 Slag Dust + {gas_third} mB Sulfur Dioxide + "
+     "{gas_third} mB Carbon Dioxide"},
+    {"roaster", "", "1 {impure} + {gas_half} mB Oxygen",
      "1 {pure} + 1 Slag Dust"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_moly_roast_steps[] = {
-    {"roaster", "", "1 {concentrated} + {gas} mB oxygen",
-     "{ymult} {impure} + {gas2_3} mB sulfur_dioxide"},
-    {"chemical_reactor", "", "1 {impure} + {gas} mB ammonia",
-     "1 {impure} + {gas_half} mB spent_lye"},
-    {"crystallizer", "", "1 {impure} + {gas_half} mB ammonia", "1 {crystal}"},
-    {"roaster", "", "1 {crystal}", "{ymult} {pure} + {gas_quarter} mB ammonia"},
+    {"roaster", "", "1 {concentrated} + {gas} mB Oxygen",
+     "{ymult} {impure} + {gas2_3} mB Sulfur Dioxide"},
+    {"chemical_reactor", "", "1 {impure} + {gas} mB Ammonia",
+     "1 {impure} + {gas_half} mB Spent Lye"},
+    {"crystallizer", "", "1 {impure} + {gas_half} mB Ammonia", "1 {crystal}"},
+    {"roaster", "", "1 {crystal}", "{ymult} {pure} + {gas_quarter} mB Ammonia"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_lithium_brine_steps[] = {
-    {"electrolyzer", "", "{gas} mB lithium_chloride_solution",
-     "1000 mB {molten} + {gas_half} mB chlorine"},
+    {"electrolyzer", "", "{gas} mB Lithium Chloride Solution",
+     "1000 mB {molten} + {gas_half} mB Chlorine"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_gold_cyanide_steps[] = {
     {"chemical_reactor", "",
-     "1 {concentrated} + {gas} mB cyanide_solution + {gas_half} mB oxygen",
-     "{gas} mB pregnant_gold_solution + {gas_half} mB tailings"},
-    {"electrolyzer", "", "{gas} mB pregnant_gold_solution",
-     "{ymult} {pure} + {gas} mB barren_cyanide_solution"},
+     "1 {concentrated} + {gas} mB Cyanide Solution + {gas_half} mB Oxygen",
+     "{gas} mB Pregnant Gold Solution + {gas_half} mB Tailings"},
+    {"electrolyzer", "", "{gas} mB Pregnant Gold Solution",
+     "{ymult} {pure} + {gas} mB Barren Cyanide Solution"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_silver_cyanide_steps[] = {
     {"chemical_reactor", "",
-     "1 {concentrated} + {gas} mB cyanide_solution + {gas_half} mB oxygen",
-     "{gas} mB pregnant_silver_solution + {gas_half} mB tailings"},
-    {"electrolyzer", "", "{gas} mB pregnant_silver_solution",
-     "{ymult} {pure} + {gas} mB barren_cyanide_solution"},
+     "1 {concentrated} + {gas} mB Cyanide Solution + {gas_half} mB Oxygen",
+     "{gas} mB Pregnant Silver Solution + {gas_half} mB Tailings"},
+    {"electrolyzer", "", "{gas} mB Pregnant Silver Solution",
+     "{ymult} {pure} + {gas} mB Barren Cyanide Solution"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_pgm_separation_steps[] = {
     {"chemical_reactor", "",
-     "1 {concentrated} + {gas} mB hydrochloric_acid + {gas_half} mB chlorine",
-     "{gas} mB pgm_chloride_solution + {gas_half} mB tailings"},
+     "1 {concentrated} + {gas} mB Hydrochloric Acid + {gas_half} mB Chlorine",
+     "{gas} mB PGM Chloride Solution + {gas_half} mB Tailings"},
     {"chemical_reactor", "pgm_mode=ammonium",
-     "{gas} mB pgm_chloride_solution + {gas_half} mB {precipitant}",
-     "{ymult} {pure} + {gas} mB acid_tailings"},
+     "{gas} mB PGM Chloride Solution + {gas_half} mB {precipitant}",
+     "{ymult} {pure} + {gas} mB Acid Tailings"},
     {"chemical_reactor", "pgm_mode=oxidize",
-     "{gas} mB pgm_chloride_solution + {gas_half} mB oxygen + {gas_half} mB "
+     "{gas} mB PGM Chloride Solution + {gas_half} mB Oxygen + {gas_half} mB "
      "{precipitant}",
-     "{ymult} {pure} + {gas} mB spent_lye"},
+     "{ymult} {pure} + {gas} mB Spent Lye"},
     {"chemical_reactor", "pgm_mode=hydroxide",
-     "{gas} mB pgm_chloride_solution + {gas_half} mB {precipitant}",
-     "{ymult} {pure} + {gas} mB spent_lye"},
+     "{gas} mB PGM Chloride Solution + {gas_half} mB {precipitant}",
+     "{ymult} {pure} + {gas} mB Spent Lye"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_gem_cut_steps[] = {
-    {"ore_washer", "", "1 {concentrated} + {gas} mB water",
-     "{ymult} {pure} + {gas} mB tailings"},
+    {"ore_washer", "", "1 {concentrated} + {gas} mB Water",
+     "{ymult} {pure} + {gas} mB Tailings"},
     {"wiremill", "", "1 {pure}", "1 {gem}"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_graphite_purify_steps[] = {
     {"chemical_reactor", "", "1 {concentrated} + {gas} mB {precipitant}",
-     "{ymult} {pure} + {gas} mB acid_tailings"},
+     "{ymult} {pure} + {gas} mB Acid Tailings"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_redstone_roast_steps[] = {
-    {"roaster", "", "1 {concentrated} + {gas} mB oxygen",
-     "{ymult} {pure} + {gas2_3} mB sulfur_dioxide"},
+    {"roaster", "", "1 {concentrated} + {gas} mB Oxygen",
+     "{ymult} {pure} + {gas2_3} mB Sulfur Dioxide"},
     {NULL, NULL, NULL, NULL},
 };
 
@@ -232,7 +232,7 @@ static const RouteDef routes[] = {
     {"moly_roast", false, "", "", "", "", route_moly_roast_steps},
     {"lithium_brine", false, "chemical_reactor", "",
      "{amount} mB {solution} + {amount_half} mB {precipitant}",
-     "{amount} mB lithium_chloride_solution + {amount_half} mB spent_brine",
+     "{amount} mB Lithium Chloride Solution + {amount_half} mB Spent Brine",
      route_lithium_brine_steps},
     {"gold_cyanide", false, "", "", "", "", route_gold_cyanide_steps},
     {"silver_cyanide", false, "", "", "", "", route_silver_cyanide_steps},
@@ -243,7 +243,7 @@ static const RouteDef routes[] = {
     {"precipitate", true, "", "crystallize_or_precipitate", "", "",
      route_dissolve_steps},
     {"aluminium_bayer", false, "crystallizer", "", "{amount} mB {solution}",
-     "{ymult} {crystal} + {amount_half} mB red_mud", route_crystallize_steps},
+     "{ymult} {crystal} + {amount_half} mB Red Mud", route_crystallize_steps},
 };
 
 static const StageOffset stageOffsets[] = {
@@ -581,7 +581,7 @@ static void MetalMaterial(const MaterialData *mat) {
     if (strcmp(route, "hall_heroult") == 0) {
       Material_FormName(feed, sizeof(feed), "dust", "carbon");
       SB_Printf(&sb,
-                "1 %s + 1 %s + 100 mB cryolite -> 1000 mB %s + 500 mB "
+                "1 %s + 1 %s + 100 mB Cryolite -> 1000 mB %s + 500 mB "
                 "carbon_dioxide",
                 pure, feed, molten);
       EmitMachineTier(mat, "electrolyzer", sb.data);
@@ -955,7 +955,7 @@ static void SolutionMaterial(const MaterialData *mat) {
         Material_FormName(form, sizeof(form), "dust_pure", mat->name);
         solid = form;
       }
-      SB_Printf(&sb, "%d mB %s -> %d %s + %d mB spent_lye", amount,
+      SB_Printf(&sb, "%d mB %s -> %d %s + %d mB Spent Lye", amount,
                 mat->washOutputFluid, ymult, solid, amount);
       EmitMachineTier(mat, "crystallizer", sb.data);
     }
@@ -964,14 +964,14 @@ static void SolutionMaterial(const MaterialData *mat) {
       Material_FormName(crystal, sizeof(crystal), "crystal", mat->name);
       Material_FormName(pure, sizeof(pure), "dust_pure", mat->name);
       SB_Clear(&sb);
-      SB_Printf(&sb, "1 %s -> %d %s + %d mB steam", crystal, ymult, pure,
+      SB_Printf(&sb, "1 %s -> %d %s + %d mB Steam", crystal, ymult, pure,
                 amount / 2 > 0 ? amount / 2 : 1);
       EmitMachineTier(mat, "roaster", sb.data);
     }
   } else if (strcmp(mode, "crystallize_dissolve") == 0) {
     SB_Clear(&sb);
     Material_FormName(form, sizeof(form), "dust_pure", mat->name);
-    SB_Printf(&sb, "%d mB %s -> %d %s + %d mB spent_brine", amount,
+    SB_Printf(&sb, "%d mB %s -> %d %s + %d mB Spent Brine", amount,
               mat->washOutputFluid, ymult, form, amount);
     EmitMachineTier(mat, "crystallizer", sb.data);
   }

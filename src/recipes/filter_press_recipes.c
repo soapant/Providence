@@ -2,5 +2,5 @@
 #include "module_init.h"
 
 RECIPE_MODULE(FilterPressRecipes, "filter_press", VOLT_ULV) {
-  recipe("6 Bleached Pulp Dust -> 6 Damp Cellulose Dust + 250 mB water");
+  recipe("6 Bleached Pulp Dust -> 6 Damp Cellulose Dust + 250 mB Water");
 }
