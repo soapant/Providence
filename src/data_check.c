@@ -562,7 +562,7 @@ static void CheckTiers(CheckCtx *c) {
     for (int k = 0; k < r->outputCount; k++) {
       const Ingredient *ing = &r->outputs[k];
       if (ing->amount == 0 ||
-          (r->outputChance != NULL && r->outputChance[k] < 100))
+          (r->outputChance != NULL && r->outputChance[k] == 0))
         continue;
       if (ing->kind == INGREDIENT_ITEM && ing->item < icount) {
         if (imin[ing->item] < 0 || gate < imin[ing->item])

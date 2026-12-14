@@ -110,7 +110,7 @@ void Tech_Init(void) {
         r->scienceTier = need;
       for (int o = 0; o < r->outputCount; o++) {
         const Ingredient *ing = &r->outputs[o];
-        if (r->outputChance != NULL && r->outputChance[o] < 100)
+        if (r->outputChance != NULL && r->outputChance[o] == 0)
           continue;
         if (ing->kind == INGREDIENT_ITEM && ing->item != ITEM_NONE &&
             ing->item < icount) {
