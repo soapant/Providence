@@ -571,6 +571,9 @@ static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
 static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
                                 ItemStack *slots) {
   int sc = m->slotCount;
+  int slotIng[sc > 0 ? sc : 1];
+  for (int si = 0; si < sc; si++)
+    slotIng[si] = -1;
   for (int si = 0, ii = 0; si < sc && ii < r->inputCount; si++) {
     if (m->slots[si].role == MACHINE_SLOT_OUTPUT ||
         m->slots[si].role == MACHINE_SLOT_AUX)
@@ -579,8 +582,10 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
            (r->inputs[ii].amount == 0 ||
             (r->inputs[ii].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)))
       ii++;
-    if (ii < r->inputCount)
+    if (ii < r->inputCount) {
+      slotIng[si] = ii;
       Ingredient_ToStack(&r->inputs[ii++], &slots[si]);
+    }
   }
   for (int si = 0, oi = 0; si < sc && oi < r->outputCount; si++) {
     if (m->slots[si].role != MACHINE_SLOT_OUTPUT)
@@ -613,6 +618,30 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
         free(matches);
       }
     }
+  }
+  for (int si = 0; si < sc; si++) {
+    int ii = slotIng[si];
+    if (ii < 0 || r->inputs[ii].kind != INGREDIENT_TAG)
+      continue;
+    const Ingredient *ing = &r->inputs[ii];
+    int matchCount = 0;
+    for (int id = 1; id < (int)Item_Count(); id++)
+      if (Ingredient_MatchesItem(ing, (ItemId)id))
+        matchCount++;
+    if (matchCount <= 0)
+      continue;
+    ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
+    if (matches == NULL)
+      continue;
+    int mi = 0;
+    for (int id = 1; id < (int)Item_Count(); id++)
+      if (Ingredient_MatchesItem(ing, (ItemId)id))
+        matches[mi++] = (ItemId)id;
+    int pick = (int)(GetTime() * 1.0) % matchCount;
+    slots[si] = (ItemStack){matches[pick], ing->amount, {0, 0}};
+    Item *pickItem = Item_Get(matches[pick]);
+    slots[si].durability = pickItem != NULL ? pickItem->durability : 0;
+    free(matches);
   }
 }
 
@@ -753,18 +782,37 @@ static bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
   return true;
 }
 
-static bool Bingo_InvCountItem(GameState *game, ItemId id, uint64_t *out) {
+static uint64_t RecipeView_InvCountIngredient(GameState *game,
+                                               const Ingredient *ing) {
   uint64_t total = 0;
+  bool cursorMatches = Ingredient_MatchesItem(ing, game->cursorStack.id);
   for (int i = 0; i < 36; i++)
-    if (game->mainInv[i].id == id && game->cursorStack.id != id)
+    if (!cursorMatches && game->mainInv[i].count > 0 &&
+        Ingredient_MatchesItem(ing, game->mainInv[i].id))
       total += game->mainInv[i].count;
-  if (game->cursorStack.id == id)
+  if (cursorMatches)
     total += game->cursorStack.count;
   for (int i = 0; i < 9; i++)
-    if (game->craftInv[i].id == id)
+    if (game->craftInv[i].count > 0 &&
+        Ingredient_MatchesItem(ing, game->craftInv[i].id))
       total += game->craftInv[i].count;
-  *out = total;
-  return total > 0;
+  return total;
+}
+
+static ItemId RecipeView_FirstInvMatch(GameState *game, const Ingredient *ing,
+                                       int excludeCraftSlot) {
+  for (int i = 0; i < 36; i++)
+    if (game->mainInv[i].count > 0 &&
+        Ingredient_MatchesItem(ing, game->mainInv[i].id))
+      return game->mainInv[i].id;
+  if (game->cursorStack.count > 0 &&
+      Ingredient_MatchesItem(ing, game->cursorStack.id))
+    return game->cursorStack.id;
+  for (int i = 0; i < 9; i++)
+    if (i != excludeCraftSlot && game->craftInv[i].count > 0 &&
+        Ingredient_MatchesItem(ing, game->craftInv[i].id))
+      return game->craftInv[i].id;
+  return ITEM_NONE;
 }
 
 static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
@@ -798,8 +846,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       Ingredient_ToStack(ing, &probe);
       if (probe.id == ITEM_NONE || probe.count == 0)
         continue;
-      uint64_t have = 0;
-      Bingo_InvCountItem(game, probe.id, &have);
+      uint64_t have = RecipeView_InvCountIngredient(game, ing);
       uint64_t can = have / probe.count;
       if (can < craftRuns)
         craftRuns = can;
@@ -901,6 +948,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     Ingredient_ToStack(ing, &want);
     if (want.id == ITEM_NONE || want.count == 0)
       continue;
+    bool isTag = ing->kind == INGREDIENT_TAG;
     int slot = -1;
     if (isCrafting) {
       slot = i < 9 ? i : -1;
@@ -909,7 +957,12 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
         if (m->slots[si].role == MACHINE_SLOT_OUTPUT ||
             m->slots[si].role == MACHINE_SLOT_AUX)
           continue;
-        if (Machine_SlotAccept(m, si, want.id, want.count)) {
+        bool accepts = Machine_SlotAccept(m, si, want.id, want.count);
+        if (!accepts && isTag && m->slots[si].acceptTag != NULL) {
+          for (int t = 0; t < ing->tagCount && !accepts; t++)
+            accepts = strcmp(ing->tags[t], m->slots[si].acceptTag) == 0;
+        }
+        if (accepts) {
           slot = si;
           slotCursor = si + 1;
           break;
@@ -918,22 +971,29 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     }
     if (slot < 0)
       continue;
+    ItemId wantId = want.id;
+    if (isTag) {
+      ItemId found = RecipeView_FirstInvMatch(
+          game, ing, useCraftGrid ? slot : -1);
+      if (found != ITEM_NONE)
+        wantId = found;
+    }
     ItemStack dst = {0};
     if (useCraftGrid)
       dst = game->craftInv[slot];
     else
       ItemCap_Get(&mic, slot, &dst);
-    uint64_t maxs = (uint64_t)ItemStack_Max(want.id);
+    uint64_t maxs = (uint64_t)ItemStack_Max(wantId);
     uint64_t room = 0;
     if (dst.count == 0)
       room = maxs;
-    else if (dst.id == want.id && dst.fluid.id == 0)
+    else if (Ingredient_MatchesItem(ing, dst.id) && dst.fluid.id == 0)
       room = dst.count < maxs ? maxs - dst.count : 0;
     uint64_t need = want.count * craftRuns;
     uint64_t move = need < room ? need : room;
-    uint64_t have = 0;
-    Bingo_InvCountItem(game, want.id, &have);
-    if (useCraftGrid && dst.id == want.id && dst.count > 0 && have >= dst.count)
+    uint64_t have = RecipeView_InvCountIngredient(game, ing);
+    if (useCraftGrid && Ingredient_MatchesItem(ing, dst.id) &&
+        dst.count > 0 && have >= dst.count)
       have -= dst.count;
     if (have < move)
       move = have;
@@ -946,14 +1006,14 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
           src = &game->cursorStack;
         if (useCraftGrid && src == &game->craftInv[slot])
           continue;
-        if (src->id != want.id || src->count == 0)
+        if (!Ingredient_MatchesItem(ing, src->id) || src->count == 0)
           continue;
         uint64_t take =
             src->count < (move - moved) ? src->count : (move - moved);
         src->count -= take;
         ItemStack ns = dst;
         if (ns.count == 0) {
-          ns.id = want.id;
+          ns.id = src->id;
           ns.fluid.id = 0;
           ns.fluid.amount = 0;
           ns.durability = src->durability;
@@ -967,15 +1027,15 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
         moved += take;
         progress = true;
       }
-      if (game->cursorStack.id == want.id && game->cursorStack.count > 0 &&
-          moved < move) {
+      if (Ingredient_MatchesItem(ing, game->cursorStack.id) &&
+          game->cursorStack.count > 0 && moved < move) {
         uint64_t take = game->cursorStack.count < (move - moved)
                             ? game->cursorStack.count
                             : (move - moved);
         game->cursorStack.count -= take;
         ItemStack ns = dst;
         if (ns.count == 0) {
-          ns.id = want.id;
+          ns.id = game->cursorStack.id;
           ns.fluid.id = 0;
           ns.fluid.amount = 0;
           ns.durability = game->cursorStack.durability;
@@ -995,7 +1055,9 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     if (moved < need) {
       anyMissing = true;
       const char *iname =
-          Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?";
+          isTag && ing->tagCount > 0
+              ? ing->tags[0]
+              : (Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?");
       int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
                        "%s%s x%llu", missLen ? ", " : "", iname,
                        (unsigned long long)(need - moved));
@@ -1070,12 +1132,13 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
     Ingredient_ToStack(ing, &want);
     if (want.id == ITEM_NONE || want.count == 0)
       continue;
-    uint64_t have = 0;
-    Bingo_InvCountItem(game, want.id, &have);
+    uint64_t have = RecipeView_InvCountIngredient(game, ing);
     if (have < want.count * (all ? 1 : 1)) {
       anyMissing = true;
       const char *iname =
-          Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?";
+          ing->kind == INGREDIENT_TAG && ing->tagCount > 0
+              ? ing->tags[0]
+              : (Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?");
       int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
                        "%s%s x%llu", missLen ? "\n" : "", iname,
                        (unsigned long long)(want.count - have));
