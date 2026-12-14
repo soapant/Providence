@@ -3,6 +3,7 @@
 #include "recipes.h"
 #include "items.h"
 #include "fluids.h"
+#include "block.h"
 #include "energy_tier.h"
 #include <stdarg.h>
 #include <stdio.h>
@@ -22,7 +23,7 @@ static const char *checkCategories[] = {
     "duplicate-recipe", "item-tier",          "fluid-tier",
     "input-tier",       "item-no-producer",   "item-no-consumer",
     "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
-    "fluid-orphan",     "machine-no-recipes",
+    "fluid-orphan",     "machine-no-recipes", "machine-no-producer",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -72,6 +73,7 @@ void Game_CheckFilterArg(const char *arg) {
   };
   if (strcmp(arg, "--machines") == 0 || strcmp(arg, "-machines") == 0) {
     CheckAddOnly("machine-no-recipes");
+    CheckAddOnly("machine-no-producer");
     return;
   }
   if (strcmp(arg, "--items") == 0 || strcmp(arg, "-items") == 0) {
@@ -81,6 +83,7 @@ void Game_CheckFilterArg(const char *arg) {
   }
   if (strcmp(arg, "--no-machines") == 0 || strcmp(arg, "-no-machines") == 0) {
     CheckAddSuppress("machine-no-recipes");
+    CheckAddSuppress("machine-no-producer");
     return;
   }
   if (strcmp(arg, "--no-items") == 0 || strcmp(arg, "-no-items") == 0) {
@@ -305,6 +308,107 @@ static void CheckMachinesHaveRecipes(CheckCtx *c) {
              "machine '%s' (recipeId '%s') has no recipes", m->id, m->recipeId);
     }
   }
+}
+
+static void MachineBaseName(const MachineDef *m, char *out, size_t cap) {
+  const char *name = m->name[0] != '\0' ? m->name : m->id;
+  for (VoltageTier t = VOLT_ULV; t < VOLT_COUNT; t++) {
+    const char *tn = VoltageTier_Name(t);
+    size_t tl = strlen(tn);
+    if (strncmp(name, tn, tl) == 0 && name[tl] == ' ') {
+      snprintf(out, cap, "%s", name + tl + 1);
+      return;
+    }
+  }
+  snprintf(out, cap, "%s", name);
+}
+
+static ItemId MachineBlockItem(BlockId b) {
+  ItemId item = Item_ForBlock(b);
+  if (item == ITEM_NONE) {
+    BlockType *bt = Block_GetType(b);
+    if (bt != NULL && bt->drop != BLOCK_AIR)
+      item = Item_ForBlock(bt->drop);
+  }
+  return item;
+}
+
+static void CheckMachinesHaveProducers(CheckCtx *c) {
+  int icount = (int)Item_Count();
+  unsigned char *iprod = calloc((size_t)(icount > 0 ? icount : 1), 1);
+  if (iprod == NULL)
+    return;
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      if (ing->amount == 0 || r->outputChance[k] == 0)
+        continue;
+      if (ing->kind == INGREDIENT_ITEM && ing->item < icount)
+        iprod[ing->item] = 1;
+    }
+  }
+  int bcount = (int)Block_Count();
+  char **seen = calloc((size_t)(bcount > 0 ? bcount : 1), sizeof(*seen));
+  if (seen == NULL) {
+    free(iprod);
+    return;
+  }
+  int seenCount = 0;
+  for (BlockId b = 1; b < Block_Count(); b++) {
+    const MachineDef *m = Block_GetMachineDef(b);
+    if (m == NULL)
+      continue;
+    char base[128];
+    MachineBaseName(m, base, sizeof(base));
+    bool already = false;
+    for (int s = 0; s < seenCount && !already; s++)
+      already = strcmp(seen[s], base) == 0;
+    if (already)
+      continue;
+    seen[seenCount++] = strdup(base);
+    bool anyProduced = false;
+    ItemId firstItem = ITEM_NONE;
+    const MachineDef *missingDefs[64];
+    ItemId missingItems[64];
+    int missingCount = 0;
+    for (BlockId b2 = 1; b2 < Block_Count(); b2++) {
+      const MachineDef *m2 = Block_GetMachineDef(b2);
+      if (m2 == NULL)
+        continue;
+      char base2[128];
+      MachineBaseName(m2, base2, sizeof(base2));
+      if (strcmp(base2, base) != 0)
+        continue;
+      ItemId item2 = MachineBlockItem(b2);
+      if (item2 == ITEM_NONE || item2 >= icount)
+        continue;
+      if (firstItem == ITEM_NONE)
+        firstItem = item2;
+      if (iprod[item2]) {
+        anyProduced = true;
+      } else if (missingCount < 64) {
+        missingDefs[missingCount] = m2;
+        missingItems[missingCount] = item2;
+        missingCount++;
+      }
+    }
+    if (!anyProduced && firstItem != ITEM_NONE) {
+      Warn(c, "machine-no-producer",
+           "machine '%s' block item '%s' is never produced", base,
+           ItemName(firstItem));
+    } else {
+      for (int mi = 0; mi < missingCount; mi++)
+        Warn(c, "machine-no-producer",
+             "machine '%s' block item '%s' is never produced",
+             missingDefs[mi]->name, ItemName(missingItems[mi]));
+    }
+  }
+  for (int s = 0; s < seenCount; s++)
+    free(seen[s]);
+  free(seen);
+  free(iprod);
 }
 
 static void CheckRecipeShape(CheckCtx *c) {
@@ -641,6 +745,7 @@ int Game_CheckData(FILE *out) {
   CheckInputTiers(&c);
   CheckOrphans(&c);
   CheckMachinesHaveRecipes(&c);
+  CheckMachinesHaveProducers(&c);
   fprintf(out, "[check] %d errors, %d warnings\n", c.errors, c.warnings);
   bool anyCat = false;
   for (size_t i = 0; i < sizeof(checkCategories) / sizeof(checkCategories[0]);
