@@ -395,7 +395,6 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
                    "Insulation -> 1 material_sheath");
     recipe_tier(t, "4 material_wire_fine + 2 material_foil + 1 Resin + 1 "
                    "Ceramic Fibre Insulation -> 1 material_winding");
-    recipe_tier(t, "2 Glass -> 2 material_lens");
     recipe_tier(t, "2 material_ingot -> 1 material_rod_long");
     recipe_tier(t, "3 material_wire -> 1 material_spring");
   }
@@ -499,9 +498,9 @@ RECIPE_MODULE(StampingPressRelationRecipes, "stamping_press", VOLT_LV) {
   recipe("1 Tin Plate -> 1 Tin Case");
   recipe("1 Steel Plate -> 1 Screens");
   recipe("1 Copper Plate -> 1 Copper Cathode Blank");
-  recipe("2 Steel Plate -> 1 Steel Furnace Shell");
-  recipe("1 Steel Plate -> 2 Steel Baffles");
-  recipe("1 Steel Ingot -> 1 Steel I Beam");
+  recipe("6 Steel Plate -> 1 Steel Furnace Shell");
+  recipe("2 Steel Plate -> 1 Steel Baffles");
+  recipe("4 Steel Ingot -> 1 Steel I Beam");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Plate");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Rod");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Bolt");
@@ -521,7 +520,6 @@ RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_LV) {
   for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "1 material_ring + 1 material_foil + 1 Grease -> "
                    "1 material_piston_ring");
-    recipe_tier(t, "1 Glass -> 2 material_lens");
   }
   recipe("1 Steel Ingot -> 2 Steel Ball");
   recipe("1 Silicon Ingot -> 2 Silicon Die");
@@ -542,13 +540,4 @@ RECIPE_MODULE(HydraulicPressRelationRecipes, "hydraulic_press", VOLT_LV) {
   recipe("1 Steel Plate + 1 Steel Pipe -> 1 Steel Gas Tank");
   recipe("1 Stainless Steel Plate + 1 Stainless Steel Pipe -> "
          "1 Stainless Steel Gas Tank");
-}
-
-RECIPE_MODULE(ChemicalReactorRelationRecipes, "chemical_reactor", VOLT_LV) {
-  recipe("2 Resin -> 1 Rubber");
-  recipe("1 Rubber + 1 Steel Ring -> 1 Mechanical Seal");
-  recipe("1 Glass + 1 Sand -> 1 Ceramic Tube");
-  recipe("1 Sand + 1 Resin -> 1 Ceramic Fibre Insulation");
-  recipe("2 Rubber -> 1 Gasket");
-  recipe("1 Resin + 1 Coal Dust -> 1 Grease");
 }

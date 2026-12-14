@@ -2253,5 +2253,16 @@
     "tooltip": "SiHCl3",
     "voltageTier": "HV",
     "timeValue": 2.0
+  },
+  {
+    "name": "molten_glass",
+    "hex": "#FFFFFF",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "70",
+    "displayName": "Molten Glass",
+    "tooltip": "SiO2 (Molten)",
+    "voltageTier": "ULV",
+    "timeValue": 2.0
   }
 ]

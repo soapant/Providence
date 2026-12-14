@@ -1490,6 +1490,13 @@
       "tier": "HV"
     },
     {
+      "name": "molten_glass",
+      "displayName": "Molten Glass",
+      "texture": "assets/fluid/molten_glass.png",
+      "tooltip": "SiO2 (Molten)",
+      "tier": "ULV"
+    },
+    {
       "name": "molten_aluminium",
       "displayName": "Molten Aluminium",
       "texture": "assets/fluid/molten_aluminium.png",

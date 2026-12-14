@@ -288,6 +288,11 @@ FluidId Fluid_FromName(const char *name) {
     if (registry[i].name != NULL && strcasecmp(registry[i].name, name) == 0)
       return i;
   }
+  for (FluidId i = 1; i < fluidCount; i++) {
+    if (registry[i].displayName != NULL &&
+        strcasecmp(registry[i].displayName, name) == 0)
+      return i;
+  }
   return FLUID_NONE;
 }
 
