@@ -63,6 +63,20 @@ int main(void) {
   assert(targets == 1);
   assert(GraphHasItem(&g, "Copper Clad Laminate"));
   assert(GraphHasFluid(&g, "ferric_chloride"));
+  {
+    int ferricIdx = -1;
+    for (int i = 0; i < g.nodeCount; i++) {
+      if (g.nodes[i].kind != CHAIN_KIND_FLUID)
+        continue;
+      const Fluid *fl = Fluid_Get((FluidId)g.nodes[i].id);
+      if (fl != NULL && fl->name != NULL &&
+          strcmp(fl->name, "ferric_chloride") == 0)
+        ferricIdx = i;
+    }
+    assert(ferricIdx >= 0);
+    assert(g.amount != NULL && g.amount[ferricIdx] > 249.0 &&
+           g.amount[ferricIdx] < 251.0);
+  }
   for (int i = 0; i < g.recipeCount; i++)
     assert(Recipes_Get(g.recipes[i].recipeIndex) != NULL);
 
@@ -83,6 +97,23 @@ int main(void) {
   free(buf);
   fclose(tmp);
   ItemChain_Free(&g);
+
+  {
+    uint8_t tk = CHAIN_KIND_ITEM;
+    ItemId titem = ITEM_NONE;
+    FluidId tfluid = FLUID_NONE;
+    assert(ItemChain_Resolve("Tin Plate", &tk, &titem, &tfluid) >= 1);
+    assert(tk == CHAIN_KIND_ITEM);
+    ChainGraph tg;
+    assert(ItemChain_Build(tk, titem, tfluid, CHAIN_UPSTREAM, 2, &tg));
+    bool hasTag = false;
+    for (int i = 0; i < tg.nodeCount; i++)
+      if (tg.nodes[i].kind == CHAIN_KIND_TAG &&
+          strcmp(tg.nodes[i].tag, "tool:hammer") == 0)
+        hasTag = true;
+    assert(hasTag);
+    ItemChain_Free(&tg);
+  }
 
   uint8_t k2 = CHAIN_KIND_ITEM;
   ItemId item2 = ITEM_NONE;

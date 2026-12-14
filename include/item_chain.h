@@ -7,6 +7,7 @@
 
 #define CHAIN_KIND_ITEM 0
 #define CHAIN_KIND_FLUID 1
+#define CHAIN_KIND_TAG 2
 
 #define CHAIN_UPSTREAM 1
 #define CHAIN_DOWNSTREAM 2
@@ -19,6 +20,7 @@ typedef struct {
   uint8_t kind;
   uint32_t id;
   int depth;
+  char tag[64];
 } ChainNode;
 
 typedef struct {
@@ -34,6 +36,8 @@ typedef struct {
   int maxDepth;
   bool truncated;
   ChainNode *nodes;
+  int *producerRecipe;
+  double *amount;
   int nodeCount;
   int nodeCap;
   ChainRecipeRef *recipes;

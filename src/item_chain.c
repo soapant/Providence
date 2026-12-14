@@ -6,27 +6,43 @@
 #include <string.h>
 #include <strings.h>
 
-static bool ChainAppendNode(ChainGraph *g, uint8_t kind, uint32_t id,
-                            int depth) {
+static int ChainAppendNode(ChainGraph *g, uint8_t kind, uint32_t id,
+                           int depth, const char *tag) {
   if (g->nodeCount >= CHAIN_MAX_NODES) {
     g->truncated = true;
-    return false;
+    return -1;
   }
   if (g->nodeCount >= g->nodeCap) {
     int cap = g->nodeCap > 0 ? g->nodeCap * 2 : 64;
-    ChainNode *next = realloc(g->nodes, sizeof(ChainNode) * (size_t)cap);
-    if (next == NULL) {
+    ChainNode *nn = realloc(g->nodes, sizeof(ChainNode) * (size_t)cap);
+    int *np = realloc(g->producerRecipe, sizeof(int) * (size_t)cap);
+    double *na = realloc(g->amount, sizeof(double) * (size_t)cap);
+    if (nn == NULL || np == NULL || na == NULL) {
       g->truncated = true;
-      return false;
+      return -1;
     }
-    g->nodes = next;
+    g->nodes = nn;
+    g->producerRecipe = np;
+    g->amount = na;
     g->nodeCap = cap;
   }
-  g->nodes[g->nodeCount].kind = kind;
-  g->nodes[g->nodeCount].id = id;
-  g->nodes[g->nodeCount].depth = depth;
-  g->nodeCount++;
-  return true;
+  int idx = g->nodeCount++;
+  g->nodes[idx].kind = kind;
+  g->nodes[idx].id = id;
+  g->nodes[idx].depth = depth;
+  snprintf(g->nodes[idx].tag, sizeof(g->nodes[idx].tag), "%s",
+           tag != NULL ? tag : "");
+  g->producerRecipe[idx] = -1;
+  g->amount[idx] = 0.0;
+  return idx;
+}
+
+static int ChainFindTagNode(const ChainGraph *g, const char *key) {
+  for (int i = 0; i < g->nodeCount; i++)
+    if (g->nodes[i].kind == CHAIN_KIND_TAG &&
+        strcmp(g->nodes[i].tag, key) == 0)
+      return i;
+  return -1;
 }
 
 static bool ChainAppendRecipe(ChainGraph *g, int recipeIndex, int depth) {
@@ -105,22 +121,37 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
   unsigned char *visFluid = calloc((size_t)fluidCount, 1);
   unsigned char *visRecipe = calloc((size_t)recipeCount, 1);
   int *scratch = malloc(sizeof(int) * (size_t)recipeCount);
+  int *itemNodeIdx = malloc(sizeof(int) * (size_t)itemCount);
+  int *fluidNodeIdx = malloc(sizeof(int) * (size_t)fluidCount);
   if (visItem == NULL || visFluid == NULL || visRecipe == NULL ||
-      scratch == NULL) {
+      scratch == NULL || itemNodeIdx == NULL || fluidNodeIdx == NULL) {
     free(visItem);
     free(visFluid);
     free(visRecipe);
     free(scratch);
+    free(itemNodeIdx);
+    free(fluidNodeIdx);
     return false;
   }
-  ChainAppendNode(out, targetKind,
-                  targetKind == CHAIN_KIND_ITEM ? targetItem : targetFluid, 0);
-  if (targetKind == CHAIN_KIND_ITEM && targetItem < itemCount)
+  memset(itemNodeIdx, -1, sizeof(int) * (size_t)itemCount);
+  memset(fluidNodeIdx, -1, sizeof(int) * (size_t)fluidCount);
+  int targetIdx = ChainAppendNode(
+      out, targetKind,
+      targetKind == CHAIN_KIND_ITEM ? targetItem : targetFluid, 0, NULL);
+  if (targetKind == CHAIN_KIND_ITEM && targetItem < itemCount) {
     visItem[targetItem] = 1;
-  if (targetKind == CHAIN_KIND_FLUID && targetFluid < fluidCount)
+    if (targetIdx >= 0)
+      itemNodeIdx[targetItem] = targetIdx;
+  }
+  if (targetKind == CHAIN_KIND_FLUID && targetFluid < fluidCount) {
     visFluid[targetFluid] = 1;
+    if (targetIdx >= 0)
+      fluidNodeIdx[targetFluid] = targetIdx;
+  }
   for (int qi = 0; qi < out->nodeCount; qi++) {
     ChainNode node = out->nodes[qi];
+    if (node.kind == CHAIN_KIND_TAG)
+      continue;
     bool canExpand = node.depth < maxDepth;
     for (int pass = 0; pass < 2; pass++) {
       bool upstream = pass == 0;
@@ -137,6 +168,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
       else
         found = FindFluidRecipes((FluidId)node.id, upstream, scratch,
                                  recipeCount);
+      if (upstream && found > 0 && out->producerRecipe[qi] < 0)
+        out->producerRecipe[qi] = scratch[0];
       for (int fi = 0; fi < found; fi++) {
         int ridx = scratch[fi];
         if (ridx < 0 || ridx >= recipeCount || visRecipe[ridx])
@@ -157,17 +190,72 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
           if (ing->kind == INGREDIENT_ITEM && ing->item < itemCount &&
               !visItem[ing->item]) {
             visItem[ing->item] = 1;
-            if (!ChainAppendNode(out, CHAIN_KIND_ITEM, ing->item,
-                                 node.depth + 1))
+            int nidx = ChainAppendNode(out, CHAIN_KIND_ITEM, ing->item,
+                                        node.depth + 1, NULL);
+            if (nidx < 0)
               break;
+            itemNodeIdx[ing->item] = nidx;
           } else if (ing->kind == INGREDIENT_FLUID &&
                      ing->fluid < fluidCount && !visFluid[ing->fluid]) {
             visFluid[ing->fluid] = 1;
-            if (!ChainAppendNode(out, CHAIN_KIND_FLUID, ing->fluid,
-                                 node.depth + 1))
+            int nidx = ChainAppendNode(out, CHAIN_KIND_FLUID, ing->fluid,
+                                        node.depth + 1, NULL);
+            if (nidx < 0)
+              break;
+            fluidNodeIdx[ing->fluid] = nidx;
+          } else if (ing->kind == INGREDIENT_TAG && ing->tagCount > 0) {
+            char key[64];
+            key[0] = '\0';
+            for (int t = 0; t < ing->tagCount; t++) {
+              size_t used = strlen(key);
+              if (used < sizeof(key))
+                snprintf(key + used, sizeof(key) - used, "%s%s",
+                         used > 0 ? "," : "", ing->tags[t]);
+            }
+            if (key[0] != '\0' && ChainFindTagNode(out, key) < 0 &&
+                ChainAppendNode(out, CHAIN_KIND_TAG, 0, node.depth + 1,
+                                key) < 0)
               break;
           }
         }
+      }
+    }
+  }
+  if ((direction & CHAIN_UPSTREAM) != 0 && out->nodeCount > 0 &&
+      out->amount != NULL) {
+    out->amount[0] = 1.0;
+    for (int i = 0; i < out->nodeCount; i++) {
+      if (out->amount[i] <= 0 || out->producerRecipe[i] < 0)
+        continue;
+      const Recipe *r = Recipes_Get(out->producerRecipe[i]);
+      if (r == NULL)
+        continue;
+      const ChainNode *nd = &out->nodes[i];
+      double outAmt = 0;
+      int chance = 100;
+      for (int j = 0; j < r->outputCount; j++) {
+        const Ingredient *o = &r->outputs[j];
+        if ((nd->kind == CHAIN_KIND_ITEM && o->kind == INGREDIENT_ITEM &&
+             o->item == (ItemId)nd->id) ||
+            (nd->kind == CHAIN_KIND_FLUID && o->kind == INGREDIENT_FLUID &&
+             o->fluid == (FluidId)nd->id)) {
+          outAmt = (double)o->amount;
+          chance = r->outputChance != NULL ? r->outputChance[j] : 100;
+          break;
+        }
+      }
+      if (outAmt <= 0 || chance <= 0)
+        continue;
+      double runs = out->amount[i] / (outAmt * (chance / 100.0));
+      for (int ii = 0; ii < r->inputCount; ii++) {
+        const Ingredient *ing = &r->inputs[ii];
+        int idx = -1;
+        if (ing->kind == INGREDIENT_ITEM && ing->item < itemCount)
+          idx = itemNodeIdx[ing->item];
+        else if (ing->kind == INGREDIENT_FLUID && ing->fluid < fluidCount)
+          idx = fluidNodeIdx[ing->fluid];
+        if (idx >= 0)
+          out->amount[idx] += runs * (double)ing->amount;
       }
     }
   }
@@ -175,6 +263,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
   free(visFluid);
   free(visRecipe);
   free(scratch);
+  free(itemNodeIdx);
+  free(fluidNodeIdx);
   return out->nodeCount > 0;
 }
 
@@ -182,6 +272,8 @@ void ItemChain_Free(ChainGraph *graph) {
   if (graph == NULL)
     return;
   free(graph->nodes);
+  free(graph->producerRecipe);
+  free(graph->amount);
   free(graph->recipes);
   memset(graph, 0, sizeof(*graph));
 }
@@ -280,6 +372,8 @@ static void ChainWriteIngredient(FILE *f, const Ingredient *ing, int chance,
 }
 
 static int ChainNodeTier(const ChainNode *node) {
+  if (node->kind == CHAIN_KIND_TAG)
+    return -1;
   if (node->kind == CHAIN_KIND_ITEM) {
     const Item *it = Item_Get((ItemId)node->id);
     return it != NULL ? (int)it->scienceTier : 0;
@@ -306,6 +400,47 @@ static int ChainRecipeEffectiveTier(const Recipe *r) {
       tier = it;
   }
   return tier;
+}
+
+static void ChainWriteTagMembers(FILE *f, const char *joined) {
+  char tags[8][40];
+  int tagCount = 0;
+  const char *p = joined;
+  while (p != NULL && *p != '\0' && tagCount < 8) {
+    const char *comma = strchr(p, ',');
+    size_t n = comma != NULL ? (size_t)(comma - p) : strlen(p);
+    if (n >= sizeof(tags[0]))
+      n = sizeof(tags[0]) - 1;
+    memcpy(tags[tagCount], p, n);
+    tags[tagCount][n] = '\0';
+    tagCount++;
+    if (comma == NULL)
+      break;
+    p = comma + 1;
+  }
+  int total = 0;
+  int shown = 0;
+  fputs(", \"members\": [", f);
+  int ic = Item_Count();
+  for (int i = 1; i < ic; i++) {
+    bool all = tagCount > 0;
+    for (int t = 0; t < tagCount; t++)
+      if (!Item_HasTag((ItemId)i, tags[t])) {
+        all = false;
+        break;
+      }
+    if (!all)
+      continue;
+    total++;
+    if (shown < 8) {
+      if (shown > 0)
+        fputs(", ", f);
+      const Item *it = Item_Get((ItemId)i);
+      ChainJStr(f, it != NULL ? it->name : NULL);
+      shown++;
+    }
+  }
+  fprintf(f, "], \"memberCount\": %d", total);
 }
 
 void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
@@ -344,6 +479,14 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
     const char *name = NULL;
     const char *disp = NULL;
     bool world = false;
+    if (node->kind == CHAIN_KIND_TAG) {
+      fputs("    {\"kind\": \"tag\", \"name\": ", f);
+      ChainJStr(f, node->tag);
+      fprintf(f, ", \"tier\": -1, \"depth\": %d", node->depth);
+      ChainWriteTagMembers(f, node->tag);
+      fprintf(f, "}%s\n", i + 1 < graph->nodeCount ? "," : "");
+      continue;
+    }
     if (node->kind == CHAIN_KIND_ITEM) {
       const Item *it = Item_Get((ItemId)node->id);
       name = it != NULL ? it->name : NULL;
@@ -423,6 +566,8 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
     }
     for (int i = 0; i < graph->nodeCount; i++) {
       const ChainNode *node = &graph->nodes[i];
+      if (node->kind == CHAIN_KIND_TAG)
+        continue;
       bool fundamental =
           node->kind == CHAIN_KIND_ITEM
               ? (node->id < (uint32_t)ic2 && !hasProdItem[node->id])
@@ -448,8 +593,11 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
       fprintf(f, "    {\"kind\": \"%s\", \"name\": ",
               node->kind == CHAIN_KIND_ITEM ? "item" : "fluid");
       ChainJStr(f, name);
-      fprintf(f, ", \"tier\": %d, \"world\": %s}", ChainNodeTier(node),
+      fprintf(f, ", \"tier\": %d, \"world\": %s", ChainNodeTier(node),
               world ? "true" : "false");
+      if (graph->amount != NULL && graph->amount[i] > 0)
+        fprintf(f, ", \"amount\": %g", graph->amount[i]);
+      fputc('}', f);
     }
   }
   free(hasProdItem);
