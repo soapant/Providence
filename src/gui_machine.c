@@ -440,10 +440,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     if (out) {
       x = arrowRight + 12 + col * step;
     } else {
-      int rowItems = leftItems - row * cols;
-      if (rowItems > cols)
-        rowItems = cols;
-      x = arrowLeft - 12 - l->slotSize - (rowItems - 1 - col) * step;
+      x = arrowLeft - 12 - l->slotSize - (cols - 1 - col) * step;
     }
     int yTop = centerY - (rowCount * step - l->pad) / 2;
     Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
@@ -465,10 +462,7 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     if (out) {
       x = arrowRight + 12 + col * step;
     } else {
-      int rowItems = leftFluids - (idx / cols) * cols;
-      if (rowItems > cols)
-        rowItems = cols;
-      x = arrowLeft - 12 - l->slotSize - (rowItems - 1 - col) * step;
+      x = arrowLeft - 12 - l->slotSize - (cols - 1 - col) * step;
     }
     int yTop = centerY - (rowCount * step - l->pad) / 2;
     Rectangle r = {(float)x, (float)(yTop + row * step), (float)l->slotSize,
