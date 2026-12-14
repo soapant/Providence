@@ -671,6 +671,14 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Cellulose Dust",
+      "displayName": "Cellulose Dust",
+      "icon": "assets/item/dusts/cellulose_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }

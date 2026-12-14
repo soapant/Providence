@@ -586,5 +586,12 @@
     "hue_shift": "51.03",
     "saturation": "37.83",
     "brightness": "90.20"
+  },
+  {
+    "name": "cellulose",
+    "hex": "#f0ece4",
+    "hue_shift": "40.00",
+    "saturation": "5.00",
+    "brightness": "94.12"
   }
 ]

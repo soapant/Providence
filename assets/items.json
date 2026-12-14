@@ -764,6 +764,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Flask"
+    },
+    {
+      "name": "Wood Chips",
+      "icon": "assets/item/wood_chips.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Wood Chips"
     }
   ]
 }
