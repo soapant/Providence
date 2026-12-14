@@ -64,7 +64,7 @@ static const VoltageRelation voltageRelations[] = {
      "material_busbar",
      "1 voltage_field_generator", 0, 0},
     {"8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 "
-     "material_busbar + 1 Cryostat + 2 Ceramic Fibre Insulation + 200mB helium",
+     "material_busbar + 1 Cryostat + 2 Ceramic Fibre Insulation",
      "1 voltage_field_generator", 1, 0},
     {"1 material_frame + 1 material_casing + 1 material_pin + 1 "
      "material_piston_body + 1 material_piston_head + 1 material_piston_rod + "
@@ -79,8 +79,6 @@ static const VoltageRelation voltageRelations[] = {
 };
 
 static const char *const genericRelations[] = {
-    "1 Copper Clad Laminate + 1 material_wire + 2 Solder 1x Wire + 50mB "
-    "ferric_chloride -> 1 Circuit Board",
     "6 Steel Ball + 1 Steel Retainer + 1 Grease -> 1 Ball Bearing",
     "1 Rubber + 1 Tin Case + 1 Tin Spring -> 1 Lip Seal",
     "2 Carbon Dust + 2 Copper 1x Wire -> 1 Resistor",
