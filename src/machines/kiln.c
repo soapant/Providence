@@ -9,7 +9,9 @@
 
 static MachineSlot kilnSlots[] = {
     [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_INPUT},
+    [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     {.role = MACHINE_SLOT_NONE},
 };
 
