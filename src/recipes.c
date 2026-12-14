@@ -1141,16 +1141,28 @@ static bool RecipeStringParser_Term(RecipeStringParser *P, RecipeIODef *io,
     count = strtoul(P->p, (char **)&P->p, 10);
   }
   bool fluid = false;
+  uint64_t amountMult = 1;
   if (tolower((unsigned char)P->p[0]) == 'm' &&
       tolower((unsigned char)P->p[1]) == 'b') {
     fluid = true;
     P->p += 2;
+  } else if (tolower((unsigned char)P->p[0]) == 'b' &&
+             !isalpha((unsigned char)P->p[1])) {
+    fluid = true;
+    amountMult = 1000;
+    P->p += 1;
   }
   RecipeStringParser_SkipWs(P);
   if (!fluid && tolower((unsigned char)P->p[0]) == 'm' &&
       tolower((unsigned char)P->p[1]) == 'b') {
     fluid = true;
     P->p += 2;
+    RecipeStringParser_SkipWs(P);
+  } else if (!fluid && tolower((unsigned char)P->p[0]) == 'b' &&
+             !isalpha((unsigned char)P->p[1])) {
+    fluid = true;
+    amountMult = 1000;
+    P->p += 1;
     RecipeStringParser_SkipWs(P);
   }
   const char *start = P->p;
@@ -1170,7 +1182,7 @@ static bool RecipeStringParser_Term(RecipeStringParser *P, RecipeIODef *io,
     free(name);
     return false;
   }
-  io->amount = count;
+  io->amount = count * amountMult;
   io->nonconsumable = *nonconsumable ? 1 : 0;
   RecipeStringParser_Classify(name, fluid, io);
   if (*P->p == '@') {
