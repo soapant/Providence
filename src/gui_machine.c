@@ -427,6 +427,8 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
       rightFluids > 0 ? (rightFluids + rightCols - 1) / rightCols : 0;
   int leftRows = leftItemRows + leftFluidRows;
   int rightRows = rightItemRows + rightFluidRows;
+  int totalSlots = leftItems + rightItems + leftFluids + rightFluids;
+  int centerX = screen->panelX + screen->panelW / 2 - l->slotSize / 2;
   int leftSeen = 0, rightSeen = 0;
   int added = 0;
   for (int i = 0; i < m->slotCount; i++) {
@@ -439,7 +441,9 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     int col = idx % cols;
     int row = idx / cols;
     int x;
-    if (out) {
+    if (totalSlots == 1) {
+      x = centerX;
+    } else if (out) {
       x = arrowRight + 12 + col * step;
     } else {
       int alignCols = leftItems < cols ? leftItems : cols;
@@ -462,7 +466,9 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
     int col = idx % cols;
     int row = itemRows + idx / cols;
     int x;
-    if (out) {
+    if (totalSlots == 1) {
+      x = centerX;
+    } else if (out) {
       x = arrowRight + 12 + col * step;
     } else {
       int alignCols = leftFluids < cols ? leftFluids : cols;
@@ -475,8 +481,9 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
       added++;
   }
   if (m->kind == MACHINE_KIND_EU_PRODUCER) {
-    Rectangle r = {(float)(arrowRight + 12), (float)(centerY - l->slotSize / 2),
-                   (float)l->slotSize, (float)l->slotSize};
+    Rectangle r = {(float)(totalSlots == 0 ? centerX : arrowRight + 12),
+                   (float)(centerY - l->slotSize / 2), (float)l->slotSize,
+                   (float)l->slotSize};
     int idx = Gui_AddSlotEx(screen, r, NULL,
                             GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_NO_QUICK |
                                 GUI_SLOT_FLAG_INFO,
