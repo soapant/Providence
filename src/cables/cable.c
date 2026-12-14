@@ -400,18 +400,22 @@ bool Cable_RegisterMaterials(void) {
   bool any = false;
   for (int m = 0; m < MaterialData_Count(); m++) {
     const MaterialData *mat = MaterialData_Get(m);
-    if (mat == NULL || mat->maxTier[0] == '\0')
+    if (mat == NULL || mat->name[0] == '\0')
       continue;
-    const VoltageTierDef *tier = VoltageTier_Find(mat->maxTier);
-    if (tier == NULL) {
-      fprintf(stderr, "WARN: cable material '%s' unknown tier '%s'\n",
-              mat->name, mat->maxTier);
+    int vt = Material_VoltageTierIndex(mat);
+    const VoltageTierDef *tier =
+        vt >= 0 ? NULL : VoltageTier_Find(mat->maxTier);
+    if (vt < 0 && tier == NULL) {
+      if (mat->maxTier[0] != '\0')
+        fprintf(stderr, "WARN: cable material '%s' unknown tier '%s'\n",
+                mat->name, mat->maxTier);
       continue;
     }
+    int tierIndex = vt >= 0 ? vt : (int)tier->tier;
     const char *displayName =
         mat->displayName[0] != '\0' ? mat->displayName : mat->name;
     for (int i = 0; i < Cable_RatingCount(); i++)
-      if (Cable_RegisterVariant(mat->name, displayName, tier->tier,
+      if (Cable_RegisterVariant(mat->name, displayName, (VoltageTier)tierIndex,
                                 Cable_GetRating(i), mat->euLossPerBlock))
         any = true;
   }

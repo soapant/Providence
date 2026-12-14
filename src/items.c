@@ -715,6 +715,9 @@ static bool ItemFormExcluded(const char *form, const MaterialData *mat,
 }
 
 static uint8_t ItemTierOf(const MaterialData *mat) {
+  int vt = Material_VoltageTierIndex(mat);
+  if (vt >= 0)
+    return (uint8_t)vt;
   if (mat->maxTier[0] == '\0')
     return 0;
   const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);

@@ -398,6 +398,9 @@ void Fluid_LoadCoreData(const char *fluidPath, const char *materialPath) {
     else
       FluidTitleize(mat->name, matDisplay, sizeof(matDisplay));
     uint8_t tier = FluidTierFromName(mat->maxTier);
+    int vt = Material_VoltageTierIndex(mat);
+    if (vt >= 0)
+      tier = (uint8_t)vt;
     char moltenName[192], moltenDisplay[256], tex[512];
     snprintf(moltenName, sizeof(moltenName), "molten_%s", mat->name);
     snprintf(moltenDisplay, sizeof(moltenDisplay), "Molten %s", matDisplay);

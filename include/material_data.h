@@ -40,6 +40,7 @@ void Material_FormName(char *out, size_t cap, const char *form,
 
 bool MaterialData_Load(const char *jsonPath);
 int MaterialData_Count(void);
+int Material_VoltageTierIndex(const MaterialData *mat);
 const MaterialData *MaterialData_Get(int index);
 const MaterialData *MaterialData_Find(const char *name);
 void MaterialData_ForEachMaterial(void (*fn)(const MaterialData *mat));

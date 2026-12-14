@@ -1,4 +1,5 @@
 #include "material_data.h"
+#include "energy_tier.h"
 #include "json.h"
 #include "module_init.h"
 #include <ctype.h>
@@ -222,6 +223,19 @@ const MaterialData *MaterialData_Get(int index) {
   if (index < 0 || index >= materialCount)
     return NULL;
   return &materials[index];
+}
+
+int Material_VoltageTierIndex(const MaterialData *mat) {
+  if (mat == NULL || mat->name[0] == '\0')
+    return -1;
+  VoltageTier_LoadData("core/voltage_data.json");
+  for (int t = 0; t < VOLT_COUNT; t++) {
+    const VoltageTierDef *td = VoltageTier_Get((VoltageTier)t);
+    if (td != NULL && td->ingotMaterial != NULL &&
+        strcmp(td->ingotMaterial, mat->name) == 0)
+      return t;
+  }
+  return -1;
 }
 
 const MaterialData *MaterialData_Find(const char *name) {
