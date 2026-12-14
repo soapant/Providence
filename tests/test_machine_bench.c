@@ -65,7 +65,7 @@ static void BenchVariant(const char *label, const char *blockName,
         World_EnsureBlockState(&w, 0, -20, 0) != NULL)
       break;
     World_Update(&w, (Vector3){0, 0, 0});
-    Sleep(2);
+    Platform_Sleep(2);
   }
 
   int xs[BENCH_MACHINES], ys[BENCH_MACHINES], zs[BENCH_MACHINES];
@@ -82,7 +82,7 @@ static void BenchVariant(const char *label, const char *blockName,
     if (ready)
       break;
     World_Update(&w, (Vector3){0, 0, 0});
-    Sleep(2);
+    Platform_Sleep(2);
   }
 
   ItemId sand = Item_FromName("Sand");

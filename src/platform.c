@@ -97,10 +97,19 @@ uint64_t Platform_NowNanos(void) {
                     (double)Platform_QpcFrequency());
 }
 
-#else
+void Platform_Sleep(int seconds) {
+  Sleep(seconds);
+}
 
+
+#else
+#include <unistd.h>
 void PlatformMutexInit(PlatformMutex *mutex) {
   pthread_mutex_init(mutex, NULL);
+}
+
+void Platform_Sleep(int seconds) {
+  usleep(seconds * 1000);
 }
 
 void PlatformMutexDestroy(PlatformMutex *mutex) {
