@@ -583,7 +583,7 @@ static void RecipeView_Activate(GameState *game, ItemId id, int mode,
     ok = RecipeView_OpenMachine(game, machine);
   if (!ok)
     ok = RecipeView_Open(game, id, mode);
-  if (pushHistory && ok)
+  if (pushHistory)
     ItemHistory_Push(&game->world, id);
 }
 
