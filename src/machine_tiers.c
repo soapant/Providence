@@ -229,5 +229,8 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   def.machine.defaultTime = d->defaultTime;
   def.machine.tickFn = d->tickFn != NULL ? d->tickFn : SimpleMachineTick;
   def.machine.onDraw = d->onDraw;
+  def.machine.drawOverride = d->drawOverride;
+  def.machine.buildGuiSlots = d->buildGuiSlots;
+  def.machine.buildGuiExtras = d->buildGuiExtras;
   return MachineTiers_Register(&def);
 }

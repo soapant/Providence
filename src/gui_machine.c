@@ -315,7 +315,7 @@ bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y,
   Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY,
                       l.slotSize, l.pad);
   game->gui.machineIndex = Machine_FindIndex(m->id);
-  game->gui.onDraw = GuiDrawMachineOverlay;
+  game->gui.onDraw = m->drawOverride ? m->drawOverride : GuiDrawMachineOverlay;
   game->guiOpen = true;
   game->invOpen = true;
   game->guiBlockX = x;

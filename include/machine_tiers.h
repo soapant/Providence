@@ -30,6 +30,9 @@ typedef struct SimpleMachineDef {
   int fluidTankCount;
   MachineTickFn tickFn;
   MachineDrawFn onDraw;
+  MachineGuiDrawFn drawOverride;
+  MachineBuildGuiSlotsFn buildGuiSlots;
+  MachineBuildGuiSlotsFn buildGuiExtras;
   uint32_t defaultTime;
 } SimpleMachineDef;
 
