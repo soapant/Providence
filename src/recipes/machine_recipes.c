@@ -174,6 +174,10 @@ static void BuildMachineRecipes(bool assembler) {
                      "2 material_plate + 1 material_frame + 1 Kanthal Coil + "
                      "1 voltage_motor",
                      assembler);
+  MachineRecipeRange(VOLT_ULV, "Alloy Smelter",
+                     "2 material_plate + 1 material_frame + 1 Steel Furnace "
+                     "Shell + 1 voltage_motor",
+                     assembler);
   MachineRecipeRange(VOLT_ULV, "Stamping Press",
                      "2 Steel I Beam + 1 voltage_motor + 1 material_gear + 1 material_rod_long +"
                      "2 Steel Linear Guide + 2 material_plate + 1 Ball Bearing",
