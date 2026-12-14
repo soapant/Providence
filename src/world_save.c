@@ -2,14 +2,10 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 16
-#define SAVE_SECTION_BLOCK_FLUIDS 1
-#define SAVE_SECTION_BLOCK_ENERGY 2
-#define SAVE_SECTION_TECH 3
-#define SAVE_SECTION_HOMES 7
+#define SAVE_VERSION 17
 
 typedef struct SaveSectionDef {
-  uint32_t type;
+  const char *name;
   WorldSaveSectionWriteFn write;
   WorldSaveSectionReadFn read;
   void *ud;
@@ -215,10 +211,9 @@ static bool SaveCursor_U64(SaveCursor *c, uint64_t *v) {
 
 static uint32_t gSaveLoadVersion = SAVE_VERSION;
 
-static bool SaveWriteTech(World *world, uint32_t *type, uint32_t *len,
+static bool SaveWriteTech(World *world, uint32_t *len,
                           unsigned char **data, void *ud) {
   (void)ud;
-  *type = SAVE_SECTION_TECH;
   *len = 0;
   *data = NULL;
   if (world->techTier == VOLT_ULV)
@@ -247,10 +242,9 @@ static bool SaveReadTech(World *world, const unsigned char *data, uint32_t len,
   return true;
 }
 
-static bool SaveWriteHomes(World *world, uint32_t *type, uint32_t *len,
+static bool SaveWriteHomes(World *world, uint32_t *len,
                            unsigned char **data, void *ud) {
   (void)ud;
-  *type = SAVE_SECTION_HOMES;
   *len = 0;
   *data = NULL;
   int count = world->homeCount;
@@ -322,10 +316,9 @@ static bool SaveBuf_WriteFluidState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
   return b->ok;
 }
 
-static bool SaveWriteBlockFluids(World *world, uint32_t *type, uint32_t *len,
+static bool SaveWriteBlockFluids(World *world, uint32_t *len,
                                  unsigned char **data, void *ud) {
   (void)ud;
-  *type = SAVE_SECTION_BLOCK_FLUIDS;
   *len = 0;
   *data = NULL;
   SaveBuf b;
@@ -438,10 +431,9 @@ static bool SaveBuf_WriteEnergyState(SaveBuf *b, int32_t x, int32_t y,
   return b->ok;
 }
 
-static bool SaveWriteBlockEnergy(World *world, uint32_t *type, uint32_t *len,
+static bool SaveWriteBlockEnergy(World *world, uint32_t *len,
                                  unsigned char **data, void *ud) {
   (void)ud;
-  *type = SAVE_SECTION_BLOCK_ENERGY;
   *len = 0;
   *data = NULL;
   SaveBuf b;
@@ -633,26 +625,25 @@ void World_ApplyPendingBlockStates(World *world) {
 }
 
 void World_InitSaveSections(void) {
-  World_RegisterSaveSection(SAVE_SECTION_BLOCK_FLUIDS, SaveWriteBlockFluids,
+  World_RegisterSaveSection("block_fluids", SaveWriteBlockFluids,
                             SaveReadBlockFluids, NULL);
-  World_RegisterSaveSection(SAVE_SECTION_BLOCK_ENERGY, SaveWriteBlockEnergy,
+  World_RegisterSaveSection("block_energy", SaveWriteBlockEnergy,
                             SaveReadBlockEnergy, NULL);
-  World_RegisterSaveSection(SAVE_SECTION_TECH, SaveWriteTech, SaveReadTech,
-                            NULL);
-  World_RegisterSaveSection(SAVE_SECTION_HOMES, SaveWriteHomes, SaveReadHomes,
-                            NULL);
+  World_RegisterSaveSection("tech", SaveWriteTech, SaveReadTech, NULL);
+  World_RegisterSaveSection("homes", SaveWriteHomes, SaveReadHomes, NULL);
 }
 
-bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write,
+bool World_RegisterSaveSection(const char *name,
+                               WorldSaveSectionWriteFn write,
                                WorldSaveSectionReadFn read, void *ud) {
-  if (type == 0 || gSaveSectionCount >= MAX_SAVE_SECTIONS)
+  if (name == NULL || name[0] == '\0' || gSaveSectionCount >= MAX_SAVE_SECTIONS)
     return false;
   for (int i = 0; i < gSaveSectionCount; i++)
-    if (gSaveSections[i].type == type) {
-      gSaveSections[i] = (SaveSectionDef){type, write, read, ud};
+    if (strcmp(gSaveSections[i].name, name) == 0) {
+      gSaveSections[i] = (SaveSectionDef){name, write, read, ud};
       return true;
     }
-  gSaveSections[gSaveSectionCount++] = (SaveSectionDef){type, write, read, ud};
+  gSaveSections[gSaveSectionCount++] = (SaveSectionDef){name, write, read, ud};
   return true;
 }
 
@@ -914,7 +905,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   }
   uint32_t sectionCount = 0;
   unsigned char *sectionData[MAX_SAVE_SECTIONS] = {0};
-  uint32_t sectionTypes[MAX_SAVE_SECTIONS] = {0};
+  int sectionDefs[MAX_SAVE_SECTIONS] = {0};
   uint32_t sectionLens[MAX_SAVE_SECTIONS] = {0};
   if (gSaveWriteVersion >= 12) {
     for (int i = 0; i < gSaveSectionCount && sectionCount < MAX_SAVE_SECTIONS;
@@ -922,14 +913,14 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
       SaveSectionDef *sd = &gSaveSections[i];
       if (!sd->write)
         continue;
-      uint32_t stype = sd->type, slen = 0;
+      uint32_t slen = 0;
       unsigned char *sdata = NULL;
-      if (!sd->write(world, &stype, &slen, &sdata, sd->ud)) {
+      if (!sd->write(world, &slen, &sdata, sd->ud)) {
         ok = false;
         break;
       }
       if (sdata && slen > 0) {
-        sectionTypes[sectionCount] = stype;
+        sectionDefs[sectionCount] = i;
         sectionLens[sectionCount] = slen;
         sectionData[sectionCount] = sdata;
         sectionCount++;
@@ -940,8 +931,11 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   }
   ok = ok && fwrite(&sectionCount, 4, 1, f) == 1;
   for (uint32_t si = 0; ok && si < sectionCount; si++) {
-    ok = ok && fwrite(&sectionTypes[si], 4, 1, f) == 1 &&
-         fwrite(&sectionLens[si], 4, 1, f) == 1 &&
+    SaveSectionDef *sd = &gSaveSections[sectionDefs[si]];
+    uint16_t nameLen = (uint16_t)strlen(sd->name);
+    ok = ok && fwrite(&nameLen, 2, 1, f) == 1 &&
+         fwrite(sd->name, 1, nameLen, f) == nameLen;
+    ok = ok && fwrite(&sectionLens[si], 4, 1, f) == 1 &&
          fwrite(sectionData[si], 1, sectionLens[si], f) == sectionLens[si];
   }
   for (uint32_t si = 0; si < sectionCount; si++)
@@ -1086,7 +1080,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   AuxRec *auxRecs = NULL;
   uint32_t auxCount = 0;
   uint32_t pendingSectionCount = 0;
-  uint32_t pendingTypes[16] = {0};
+  int pendingDefs[16] = {0};
   uint32_t pendingLens[16] = {0};
   const unsigned char *pendingData[16] = {0};
 
@@ -1272,13 +1266,30 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
         memcpy(&sectionCount, p, 4);
         p += 4;
         for (uint32_t si = 0; ok && si < sectionCount; si++) {
-          if ((size_t)(end - p) < 8) {
+          if ((size_t)(end - p) < 2) {
             ok = false;
             break;
           }
-          uint32_t stype = 0, slen = 0;
-          memcpy(&stype, p, 4);
-          p += 4;
+          uint16_t nameLen = 0;
+          memcpy(&nameLen, p, 2);
+          p += 2;
+          if ((size_t)(end - p) < (size_t)nameLen + 4) {
+            ok = false;
+            break;
+          }
+          char sname[64];
+          int defIdx = -1;
+          if (nameLen < sizeof(sname)) {
+            memcpy(sname, p, nameLen);
+            sname[nameLen] = '\0';
+            for (int di = 0; di < gSaveSectionCount; di++)
+              if (strcmp(gSaveSections[di].name, sname) == 0) {
+                defIdx = di;
+                break;
+              }
+          }
+          p += nameLen;
+          uint32_t slen = 0;
           memcpy(&slen, p, 4);
           p += 4;
           if ((size_t)(end - p) < slen) {
@@ -1286,7 +1297,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
             break;
           }
           if (pendingSectionCount < 16) {
-            pendingTypes[pendingSectionCount] = stype;
+            pendingDefs[pendingSectionCount] = defIdx;
             pendingLens[pendingSectionCount] = slen;
             pendingData[pendingSectionCount] = p;
             pendingSectionCount++;
@@ -1388,13 +1399,11 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
                  auxRecs[i].aux);
   free(auxRecs);
   for (uint32_t si = 0; si < pendingSectionCount; si++) {
-    SaveSectionDef *sd = NULL;
-    for (int di = 0; di < gSaveSectionCount; di++)
-      if (gSaveSections[di].type == pendingTypes[si]) {
-        sd = &gSaveSections[di];
-        break;
-      }
-    if (sd && sd->read)
+    int di = pendingDefs[si];
+    if (di < 0 || di >= gSaveSectionCount)
+      continue;
+    SaveSectionDef *sd = &gSaveSections[di];
+    if (sd->read)
       sd->read(world, pendingData[si], pendingLens[si], sd->ud);
   }
   World_ApplyPendingFluids(world);

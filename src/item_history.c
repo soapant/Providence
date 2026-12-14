@@ -47,12 +47,9 @@ void ItemHistory_Clear(struct World *world) {
   world->itemHistoryCount = 0;
 }
 
-#define SAVE_SECTION_ITEM_HISTORY 5
-
-static bool SaveWriteItemHistory(World *world, uint32_t *type, uint32_t *len,
+static bool SaveWriteItemHistory(World *world, uint32_t *len,
                                  unsigned char **data, void *ud) {
   (void)ud;
-  *type = SAVE_SECTION_ITEM_HISTORY;
   *len = 0;
   *data = NULL;
   int count = world->itemHistoryCount;
@@ -191,12 +188,9 @@ void ItemBookmark_Clear(struct World *world) {
   world->itemBookmarkVersion++;
 }
 
-#define SAVE_SECTION_ITEM_BOOKMARKS 6
-
-static bool SaveWriteItemBookmarks(World *world, uint32_t *type, uint32_t *len,
+static bool SaveWriteItemBookmarks(World *world, uint32_t *len,
                                    unsigned char **data, void *ud) {
   (void)ud;
-  *type = SAVE_SECTION_ITEM_BOOKMARKS;
   *len = 0;
   *data = NULL;
   int count = world->itemBookmarkCount;
@@ -287,9 +281,9 @@ static bool SaveReadItemBookmarks(World *world, const unsigned char *data,
 }
 
 static void ItemHistoryModule(void) {
-  World_RegisterSaveSection(SAVE_SECTION_ITEM_HISTORY, SaveWriteItemHistory,
+  World_RegisterSaveSection("item_history", SaveWriteItemHistory,
                             SaveReadItemHistory, NULL);
-  World_RegisterSaveSection(SAVE_SECTION_ITEM_BOOKMARKS, SaveWriteItemBookmarks,
+  World_RegisterSaveSection("item_bookmarks", SaveWriteItemBookmarks,
                             SaveReadItemBookmarks, NULL);
 }
 

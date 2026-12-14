@@ -30,12 +30,12 @@ typedef struct World World;
 struct BlockState;
 struct EditIndex;
 struct Multiblock;
-typedef bool (*WorldSaveSectionWriteFn)(World *world, uint32_t *type,
-                                        uint32_t *len, unsigned char **data,
-                                        void *ud);
+typedef bool (*WorldSaveSectionWriteFn)(World *world, uint32_t *len,
+                                        unsigned char **data, void *ud);
 typedef bool (*WorldSaveSectionReadFn)(World *world, const unsigned char *data,
                                        uint32_t len, void *ud);
-bool World_RegisterSaveSection(uint32_t type, WorldSaveSectionWriteFn write,
+bool World_RegisterSaveSection(const char *name,
+                               WorldSaveSectionWriteFn write,
                                WorldSaveSectionReadFn read, void *ud);
 
 typedef enum {
