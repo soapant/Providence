@@ -513,14 +513,6 @@
       "tags": "dust"
     },
     {
-      "name": "Soda Ash Dust",
-      "displayName": "Soda Ash Dust",
-      "icon": "assets/item/dusts/soda_ash_dust.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "dust"
-    },
-    {
       "name": "Activated Carbon Dust",
       "displayName": "Activated Carbon Dust",
       "icon": "assets/item/dusts/activated_carbon_dust.png",

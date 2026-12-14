@@ -448,13 +448,6 @@
     "brightness": "90.98"
   },
   {
-    "name": "soda_ash",
-    "hex": "#e3e1dc",
-    "hue_shift": "42.86",
-    "saturation": "3.04",
-    "brightness": "89.02"
-  },
-  {
     "name": "activated_carbon",
     "hex": "#2b2c2e",
     "hue_shift": "220.00",
