@@ -711,6 +711,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Sodium Hydroxide Dust",
+      "displayName": "Sodium Hydroxide Dust",
+      "icon": "assets/item/dusts/sodium_hydroxide_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Sodium Sulfide Dust",
+      "displayName": "Sodium Sulfide Dust",
+      "icon": "assets/item/dusts/sodium_sulfide_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }
