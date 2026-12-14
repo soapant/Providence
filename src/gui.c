@@ -907,19 +907,86 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size,
   }
 }
 
+static Model Drop_GetItemModel(ItemId id) {
+  static Model *models;
+  static bool *loaded;
+  if (id >= Item_Count())
+    id = ITEM_NONE;
+  if ((size_t)arrlen(models) <= (size_t)id) {
+    size_t old = arrlenu(models);
+    arrsetlen(models, (size_t)id + 1);
+    arrsetlen(loaded, (size_t)id + 1);
+    memset(&models[old], 0, sizeof(Model) * ((size_t)id + 1 - old));
+    memset(&loaded[old], 0, sizeof(bool) * ((size_t)id + 1 - old));
+  }
+  if (loaded[id])
+    return models[id];
+
+  const float h = 0.15f;
+  ItemUV uv = Item_GetIconUV(id);
+  static const Vector3 corners[8] = {
+      {-h, -h, 0}, {h, -h, 0}, {h, h, 0}, {-h, h, 0},
+      {h, -h, 0},  {-h, -h, 0}, {-h, h, 0}, {h, h, 0},
+  };
+  const float uvs[8][2] = {{uv.u0, uv.v1}, {uv.u1, uv.v1}, {uv.u1, uv.v0},
+                           {uv.u0, uv.v0}, {uv.u0, uv.v1}, {uv.u1, uv.v1},
+                           {uv.u1, uv.v0}, {uv.u0, uv.v0}};
+  static const Vector3 normals[8] = {
+      {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {0, 0, 1},
+      {0, 0, -1}, {0, 0, -1}, {0, 0, -1}, {0, 0, -1},
+  };
+
+  Mesh mesh = {0};
+  mesh.vertexCount = 8;
+  mesh.triangleCount = 4;
+  mesh.vertices = malloc(8 * 3 * sizeof(float));
+  mesh.normals = malloc(8 * 3 * sizeof(float));
+  mesh.texcoords = malloc(8 * 2 * sizeof(float));
+  mesh.indices = malloc(4 * 3 * sizeof(unsigned short));
+  for (int i = 0; i < 8; i++) {
+    mesh.vertices[i * 3 + 0] = corners[i].x;
+    mesh.vertices[i * 3 + 1] = corners[i].y;
+    mesh.vertices[i * 3 + 2] = corners[i].z;
+    mesh.normals[i * 3 + 0] = normals[i].x;
+    mesh.normals[i * 3 + 1] = normals[i].y;
+    mesh.normals[i * 3 + 2] = normals[i].z;
+    mesh.texcoords[i * 2 + 0] = uvs[i][0];
+    mesh.texcoords[i * 2 + 1] = uvs[i][1];
+  }
+  mesh.indices[0] = 0;
+  mesh.indices[1] = 1;
+  mesh.indices[2] = 2;
+  mesh.indices[3] = 0;
+  mesh.indices[4] = 2;
+  mesh.indices[5] = 3;
+  mesh.indices[6] = 4;
+  mesh.indices[7] = 5;
+  mesh.indices[8] = 6;
+  mesh.indices[9] = 4;
+  mesh.indices[10] = 6;
+  mesh.indices[11] = 7;
+
+  UploadMesh(&mesh, false);
+  Model model = LoadModelFromMesh(mesh);
+  model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture =
+      Item_GetAtlasTexture();
+  models[id] = model;
+  loaded[id] = true;
+  return model;
+}
+
 void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
                    float rot) {
+  (void)camera;
   if (st == NULL || st->id == ITEM_NONE)
     return;
   Item *it = Item_Get(st->id);
   if (it->blockId != 0) {
-    DrawModelEx(Drop_GetCubeModel(it->blockId), pos, (Vector3){1, 0, 0}, rot,
+    DrawModelEx(Drop_GetCubeModel(it->blockId), pos, (Vector3){0, 1, 0}, rot,
                 (Vector3){1, 1, 1}, WHITE);
   } else {
-    Rectangle src = ItemUV_ToSrcRect(Item_GetIconUV(st->id));
-    DrawBillboardPro(camera, Item_GetAtlasTexture(), src, pos,
-                     (Vector3){0, 1, 0}, (Vector2){0.5f, 0.5f},
-                     (Vector2){0.5f, 0.5f}, 0, WHITE);
+    DrawModelEx(Drop_GetItemModel(st->id), pos, (Vector3){0, 1, 0}, rot,
+                (Vector3){1, 1, 1}, WHITE);
   }
 }
 
