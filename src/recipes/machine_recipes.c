@@ -117,7 +117,7 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeRange(
       VOLT_MV, "Ore Washer",
       "1 Steel Gas Tank + 1 Steel Flotation Rotor + 1 Steel Froth Launder + 1 "
-      "Steel Baffles + 1 voltage_pump + 1 Level Sensor + 1 Flow Meter",
+      "Steel Baffles + 2 voltage_pump + 1 Level Sensor + 1 Flow Meter + 1 material_washer",
       assembler);
   MachineRecipeRange(VOLT_MV, "Quenching Tower",
                      "1 material_pipe + 1 material_ring + 1 voltage_pump + 1 "
@@ -219,6 +219,25 @@ static void BuildMachineRecipes(bool assembler) {
                      "1 voltage_sensor + 1 voltage_chip + 1 voltage_motor + "
                      "2 material_coil + 1 Catalyst + 1 material_lens + "
                      "1 material_pipe + 1 Glass + 1 Steel Gas Tank",
+                     assembler);
+  MachineRecipeRange(VOLT_ULV, "Chipper",
+                     "1 material_frame + 1 voltage_motor + 1 material_gear + 1 "
+                     "material_rotor + 2 Ball Bearing + 1 Screens + 1 voltage_chip",
+                     assembler);
+  MachineRecipeRange(VOLT_ULV, "Digester",
+                     "1 Steel Gas Tank + 1 Steel Baffles + 1 material_coil + 1 "
+                     "Ceramic Fibre Insulation + 1 voltage_pump + 1 material_pipe "
+                     "+ 1 Pressure Sensor + 1 Level Sensor + 1 Gasket",
+                     assembler);
+  MachineRecipeRange(VOLT_ULV, "Washer",
+                     "1 Steel Gas Tank + 1 voltage_pump + 1 material_pipe + 1 "
+                     "Screens + 1 Steel Baffles + 1 Level Sensor + 1 Flow Meter + "
+                     "1 Gasket + 1 material_washer",
+                     assembler);
+  MachineRecipeRange(VOLT_ULV, "Dryer",
+                     "1 Steel Gas Tank + 1 material_coil + 1 Ceramic Fibre "
+                     "Insulation + 1 voltage_motor + 1 material_impeller + 1 "
+                     "material_pipe + 1 Flow Meter + 1 Gasket",
                      assembler);
 }
 

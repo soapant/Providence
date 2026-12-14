@@ -2264,5 +2264,82 @@
     "tooltip": "SiO2 (Molten)",
     "voltageTier": "ULV",
     "timeValue": 2.0
+  },
+  {
+    "name": "white_liquor",
+    "hex": "#E6EDD8",
+    "hue_shift": "78.00",
+    "saturation": "9.00",
+    "brightness": "92.90",
+    "displayName": "White Liquor",
+    "tooltip": "NaOH + Na2S + H2O",
+    "voltageTier": "ULV",
+    "timeValue": 1.3
+  },
+  {
+    "name": "black_liquor",
+    "hex": "#2A1A12",
+    "hue_shift": "20.00",
+    "saturation": "57.10",
+    "brightness": "16.50",
+    "displayName": "Black Liquor",
+    "tooltip": "Spent kraft liquor (lignin + organics + Na salts)",
+    "voltageTier": "ULV",
+    "timeValue": 0.7
+  },
+  {
+    "name": "weak_black_liquor",
+    "hex": "#6B4A33",
+    "hue_shift": "24.60",
+    "saturation": "52.30",
+    "brightness": "42.00",
+    "displayName": "Weak Black Liquor",
+    "tooltip": "Diluted black liquor wash effluent",
+    "voltageTier": "ULV",
+    "timeValue": 1.4
+  },
+  {
+    "name": "bleach_solution",
+    "hex": "#DCEB96",
+    "hue_shift": "70.60",
+    "saturation": "36.20",
+    "brightness": "92.20",
+    "displayName": "Bleach Solution",
+    "tooltip": "ClO2/O2 + NaOH(aq)",
+    "voltageTier": "ULV",
+    "timeValue": 2.0
+  },
+  {
+    "name": "spent_bleach_liquor",
+    "hex": "#A89A63",
+    "hue_shift": "48.70",
+    "saturation": "41.10",
+    "brightness": "65.90",
+    "displayName": "Spent Bleach Liquor",
+    "tooltip": "Used bleaching effluent",
+    "voltageTier": "ULV",
+    "timeValue": 1.3
+  },
+  {
+    "name": "hot_air",
+    "hex": "#F2D2A6",
+    "hue_shift": "34.70",
+    "saturation": "31.40",
+    "brightness": "94.90",
+    "displayName": "Hot Air",
+    "tooltip": "N2/O2 (heated)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "water_vapour",
+    "hex": "#E6F2FF",
+    "hue_shift": "210.00",
+    "saturation": "9.80",
+    "brightness": "100.00",
+    "displayName": "Water Vapour",
+    "tooltip": "H2O (g)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
   }
 ]

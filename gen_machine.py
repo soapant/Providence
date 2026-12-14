@@ -2,7 +2,7 @@
 """Generate a simple machine registration .c file in src/machines/.
 
 Usage:
-    python3 tools/gen_machine.py <name> [item_inputs] [item_outputs]
+    python3 gen_machine.py <name> [item_inputs] [item_outputs]
         [fluid_inputs] [fluid_outputs] [default_time] [min_tier]
         [--overlay PATH] [--outdir DIR] [--force] [--dry-run]
 

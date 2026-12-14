@@ -1497,6 +1497,55 @@
       "tier": "ULV"
     },
     {
+      "name": "white_liquor",
+      "displayName": "White Liquor",
+      "texture": "assets/fluid/white_liquor.png",
+      "tooltip": "NaOH + Na2S + H2O",
+      "tier": "ULV"
+    },
+    {
+      "name": "black_liquor",
+      "displayName": "Black Liquor",
+      "texture": "assets/fluid/black_liquor.png",
+      "tooltip": "Spent kraft liquor (lignin + organics + Na salts)",
+      "tier": "ULV"
+    },
+    {
+      "name": "weak_black_liquor",
+      "displayName": "Weak Black Liquor",
+      "texture": "assets/fluid/weak_black_liquor.png",
+      "tooltip": "Diluted black liquor wash effluent",
+      "tier": "ULV"
+    },
+    {
+      "name": "bleach_solution",
+      "displayName": "Bleach Solution",
+      "texture": "assets/fluid/bleach_solution.png",
+      "tooltip": "ClO2/O2 + NaOH(aq)",
+      "tier": "ULV"
+    },
+    {
+      "name": "spent_bleach_liquor",
+      "displayName": "Spent Bleach Liquor",
+      "texture": "assets/fluid/spent_bleach_liquor.png",
+      "tooltip": "Used bleaching effluent",
+      "tier": "ULV"
+    },
+    {
+      "name": "hot_air",
+      "displayName": "Hot Air",
+      "texture": "assets/fluid/hot_air.png",
+      "tooltip": "N2/O2 (heated)",
+      "tier": "ULV"
+    },
+    {
+      "name": "water_vapour",
+      "displayName": "Water Vapour",
+      "texture": "assets/fluid/water_vapour.png",
+      "tooltip": "H2O (g)",
+      "tier": "ULV"
+    },
+    {
       "name": "molten_aluminium",
       "displayName": "Molten Aluminium",
       "texture": "assets/fluid/molten_aluminium.png",

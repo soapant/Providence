@@ -16,7 +16,7 @@ static MachineSlot slots[3] = {
 
 static void DigesterInit(void) {
   static SimpleMachineDef def = {
-      .baseName = "Digerster",
+      .baseName = "Digester",
       .overlayTex = "assets/block/machines/distillery_overlay.png",
       .recipeId = DIGESTER_RECIPE_ID,
       .minTier = VOLT_ULV,
