@@ -2250,6 +2250,28 @@
     "timeValue": 1.5
   },
   {
+    "name": "sour_gas",
+    "hex": "#a8ad4d",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "70",
+    "displayName": "Sour Gas",
+    "tooltip": "H2S + CH4",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "helium_rich_gas",
+    "hex": "#b0c8d8",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "70",
+    "displayName": "Helium-Rich Gas",
+    "tooltip": "N2 + He",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
     "name": "photoresist",
     "hex": "#b8a86a",
     "hue_shift": "0",

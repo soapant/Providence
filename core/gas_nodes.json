@@ -1,0 +1,12 @@
+{
+  "chancePercent": 35,
+  "nodes": [
+    {"fluid": "natural_gas", "weight": 30},
+    {"fluid": "sour_gas", "weight": 10},
+    {"fluid": "helium_rich_gas", "weight": 8},
+    {"fluid": "carbon_dioxide", "weight": 15},
+    {"fluid": "methane", "weight": 20},
+    {"fluid": "steam", "weight": 12},
+    {"fluid": "hydrogen", "weight": 5}
+  ]
+}

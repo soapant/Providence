@@ -280,6 +280,8 @@ static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
     Gui_DrawRecipeArrow(screen, NULL);
   if (!m->noRecipeOverlay)
     GuiDrawMachineMode(screen);
+  if (m->drawInfo)
+    m->drawInfo(screen, m);
 }
 
 bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y,

@@ -228,5 +228,6 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   def.machine.recipeId = d->recipeId;
   def.machine.defaultTime = d->defaultTime;
   def.machine.tickFn = d->tickFn != NULL ? d->tickFn : SimpleMachineTick;
+  def.machine.drawInfo = d->drawInfo;
   return MachineTiers_Register(&def);
 }

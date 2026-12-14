@@ -12,6 +12,7 @@
 #include "tech.h"
 #include "world_internal.h"
 #include "ore_gen.h"
+#include "gas_gen.h"
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "atlas_bake.h"
@@ -169,6 +170,7 @@ void Game_InitData(void) {
   FluidContainer_AttachHandlers();
   Fluid_InitRegistry();
   Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
+  GasGen_LoadData("core/gas_nodes.json");
   uint64_t t4 = Platform_NowMicros();
   Recipes_Init();
   uint64_t t5 = Platform_NowMicros();
@@ -982,6 +984,17 @@ static void DrawDebugOverlay(GameState *game) {
                veinName[0] ? veinName : "?");
     } else {
       snprintf(lines[n++], sizeof(lines[0]), "Vein: none");
+    }
+  }
+  {
+    GasNodeInfo node;
+    if (GasGen_NodeAt(game->world.seed, ccx, ccz, &node)) {
+      Fluid *gf = Fluid_Get(node.fluid);
+      snprintf(lines[n++], sizeof(lines[0]), "Gas Node: %s x%d",
+               gf != NULL && gf->displayName != NULL ? gf->displayName : "?",
+               node.richness);
+    } else {
+      snprintf(lines[n++], sizeof(lines[0]), "Gas Node: none");
     }
   }
   snprintf(lines[n++], sizeof(lines[0]), "Chunks Loaded: %d",
