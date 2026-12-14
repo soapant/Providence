@@ -315,6 +315,7 @@ static void DumpItems(FILE *f) {
     JStr(f, it->tags);
     fprintf(f, ", \"tierIndex\": %u, \"tier\": ", (unsigned)it->scienceTier);
     JStr(f, TierName(it->scienceTier));
+    fprintf(f, ", \"durability\": %u", (unsigned)it->durability);
     fputs("}", f);
   }
   fputs("\n  ],\n", f);

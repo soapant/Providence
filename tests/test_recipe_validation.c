@@ -22,7 +22,7 @@ int main(void) {
   Item_LoadManifest("assets/misc.json");
   Item_LoadManifest("assets/voltage_materials.json");
   Item_LoadManifest("assets/items.json");
-  Item_LoadManifest("assets/voltages.json");
+  Item_LoadVoltageParts("core/voltage_data.json");
   Item_LoadManifest("assets/providence.json");
   Item_LoadDusts("core/dust_data.json");
   Item_InitRegistry();

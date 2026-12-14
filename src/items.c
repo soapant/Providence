@@ -6,7 +6,10 @@
 #include "atlas_bake.h"
 #include "deps/stb_ds.h"
 #include <string.h>
+#include <strings.h>
 #include <stdio.h>
+#include <dirent.h>
+#include <ctype.h>
 
 #define MIN_TILES_PER_ROW (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE)
 
@@ -433,6 +436,246 @@ void Item_LoadDusts(const char *path) {
     }
   }
   Json_Free(root);
+}
+
+static double ToolDurabilityFactor(const char *toolFile) {
+  if (strcmp(toolFile, "hammer") == 0)
+    return 1.5;
+  if (strcmp(toolFile, "wrench") == 0)
+    return 1.3;
+  if (strcmp(toolFile, "saw") == 0)
+    return 1.25;
+  if (strcmp(toolFile, "mortar") == 0)
+    return 1.25;
+  if (strcmp(toolFile, "knife") == 0)
+    return 1.1;
+  if (strcmp(toolFile, "file") == 0)
+    return 0.8;
+  if (strcmp(toolFile, "wire_cutter") == 0)
+    return 0.65;
+  return 1.0;
+}
+
+void Item_LoadTools(const char *toolsPath) {
+  VoltageTier_LoadData("core/voltage_data.json");
+  MaterialData_Load("core/material_data.json");
+  Json *root = Json_ParseFile(toolsPath);
+  if (!root) {
+    fprintf(stderr, "WARN: could not load tool data: %s\n", toolsPath);
+    return;
+  }
+  const Json *tools = Json_Get(root, "tools");
+  if (tools == NULL || Json_Type(tools) != JSON_ARRAY) {
+    Json_Free(root);
+    return;
+  }
+  int toolCount = Json_Len(tools);
+  int matCount = MaterialData_Count();
+  for (int mi = 0; mi < matCount; mi++) {
+    const MaterialData *mat = MaterialData_Get(mi);
+    if (mat == NULL || mat->name[0] == '\0')
+      continue;
+    const char *display =
+        mat->displayName[0] != '\0' ? mat->displayName : mat->name;
+    const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
+    int tier = td != NULL ? (int)td->tier : 0;
+    for (int ti = 0; ti < toolCount; ti++) {
+      const Json *tj = Json_At(tools, ti);
+      if (tj == NULL || Json_Type(tj) != JSON_OBJECT)
+        continue;
+      const char *toolName = Json_Str(Json_Get(tj, "name"));
+      const char *toolFile = Json_Str(Json_Get(tj, "file"));
+      if (toolName == NULL || toolName[0] == '\0' || toolFile == NULL ||
+          toolFile[0] == '\0')
+        continue;
+      double base = 80.0 + 60.0 * tier + 75.0 * mat->timeValue;
+      if (!mat->hasOre)
+        base *= 1.6;
+      base *= ToolDurabilityFactor(toolFile);
+      long durability = llrint(base);
+      if (durability < 50)
+        durability = 50;
+      if (durability > 9999)
+        durability = 9999;
+      char name[192], icon[384], tags[128];
+      snprintf(name, sizeof(name), "%s %s", display, toolName);
+      snprintf(icon, sizeof(icon), "assets/item/tools/%s_%s.png", mat->name,
+               toolFile);
+      snprintf(tags, sizeof(tags), "tool:%s", toolFile);
+      ItemDef def = {0};
+      def.name = name;
+      def.displayName = name;
+      def.icon = icon;
+      def.maxStack = 1;
+      def.durability = (uint16_t)durability;
+      def.type = ITEM_TYPE_TOOL;
+      def.tags = tags;
+      Item_Register(def);
+    }
+  }
+  Json_Free(root);
+}
+
+typedef struct {
+  char name[192];
+  int tierIndex;
+  char tierName[32];
+  char form[96];
+} VoltagePartEntry;
+
+static int VoltagePartEntryCmp(const void *a, const void *b) {
+  return strcmp(((const VoltagePartEntry *)a)->name,
+                ((const VoltagePartEntry *)b)->name);
+}
+
+static const char *VoltagePartKey(const char *form) {
+  if (strcmp(form, "electric_motor") == 0)
+    return "motor";
+  if (strcmp(form, "electric_piston") == 0)
+    return "piston";
+  if (strcmp(form, "electric_pump") == 0)
+    return "pump";
+  if (strcmp(form, "conveyor_module") == 0)
+    return "conveyor";
+  return form;
+}
+
+static bool ItemFileExists(const char *path) {
+  FILE *f = fopen(path, "rb");
+  if (f == NULL)
+    return false;
+  fclose(f);
+  return true;
+}
+
+void Item_LoadVoltageParts(const char *voltagePath) {
+  VoltageTier_LoadData(voltagePath);
+  Json *root = Json_ParseFile(voltagePath);
+  if (!root) {
+    fprintf(stderr, "WARN: could not load voltage data: %s\n", voltagePath);
+    return;
+  }
+  const Json *rows =
+      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "tiers");
+  if (rows == NULL || Json_Type(rows) != JSON_ARRAY) {
+    Json_Free(root);
+    return;
+  }
+  char tiers[VOLT_COUNT][32];
+  int tierCount = 0;
+  int rowCount = Json_Len(rows);
+  for (int i = 0; i < rowCount && tierCount < VOLT_COUNT; i++) {
+    const Json *el = Json_At(rows, i);
+    if (el == NULL || Json_Type(el) != JSON_OBJECT)
+      continue;
+    const char *name = Json_Str(Json_Get(el, "name"));
+    if (name == NULL || name[0] == '\0')
+      continue;
+    snprintf(tiers[tierCount], sizeof(tiers[tierCount]), "%s", name);
+    tierCount++;
+  }
+  Json_Free(root);
+
+  const char *itemDir = "assets/item/voltages";
+  char (*forms)[96] = NULL;
+  int formCount = 0, formCap = 0;
+  DIR *dir = opendir(itemDir);
+  if (dir == NULL)
+    return;
+  struct dirent *ent;
+  while ((ent = readdir(dir)) != NULL) {
+    size_t len = strlen(ent->d_name);
+    const char *suffix = "_base.png";
+    size_t slen = strlen(suffix);
+    if (len <= slen || strcmp(ent->d_name + len - slen, suffix) != 0)
+      continue;
+    if (formCount >= formCap) {
+      formCap = formCap > 0 ? formCap * 2 : 16;
+      forms = realloc(forms, (size_t)formCap * sizeof(*forms));
+      if (forms == NULL)
+        break;
+    }
+    size_t stem = len - slen;
+    if (stem >= sizeof(forms[formCount]))
+      stem = sizeof(forms[formCount]) - 1;
+    memcpy(forms[formCount], ent->d_name, stem);
+    forms[formCount][stem] = '\0';
+    formCount++;
+  }
+  closedir(dir);
+  if (forms == NULL)
+    return;
+  for (int i = 0; i < formCount; i++)
+    for (int j = i + 1; j < formCount; j++)
+      if (strcmp(forms[j], forms[i]) < 0) {
+        char tmp[96];
+        memcpy(tmp, forms[i], sizeof(tmp));
+        memcpy(forms[i], forms[j], sizeof(tmp));
+        memcpy(forms[j], tmp, sizeof(tmp));
+      }
+
+  VoltagePartEntry *entries = NULL;
+  int entryCount = 0, entryCap = 0;
+  for (int ti = 0; ti < tierCount; ti++) {
+    const char *tier = tiers[ti];
+    char low[32];
+    size_t tl = strlen(tier);
+    if (tl >= sizeof(low))
+      tl = sizeof(low) - 1;
+    for (size_t k = 0; k < tl; k++)
+      low[k] = (char)tolower((unsigned char)tier[k]);
+    low[tl] = '\0';
+    const VoltageTierDef *td = VoltageTier_Find(tier);
+    int tierIndex = td != NULL ? (int)td->tier : ti;
+    for (int fi = 0; fi < formCount; fi++) {
+      const char *form = forms[fi];
+      char texPath[512];
+      snprintf(texPath, sizeof(texPath), "%s/%s_%s.png", itemDir, low, form);
+      if (!ItemFileExists(texPath))
+        continue;
+      if (entryCount >= entryCap) {
+        entryCap = entryCap > 0 ? entryCap * 2 : 64;
+        entries = realloc(entries, (size_t)entryCap * sizeof(*entries));
+        if (entries == NULL)
+          break;
+      }
+      VoltagePartEntry *e = &entries[entryCount++];
+      char title[96];
+      Material_ColorDisplay(form, title, sizeof(title));
+      snprintf(e->name, sizeof(e->name), "%s %s", tier, title);
+      e->tierIndex = tierIndex;
+      snprintf(e->tierName, sizeof(e->tierName), "%s", tier);
+      snprintf(e->form, sizeof(e->form), "%s", form);
+    }
+  }
+  free(forms);
+  if (entries == NULL)
+    return;
+  qsort(entries, (size_t)entryCount, sizeof(*entries), VoltagePartEntryCmp);
+  for (int i = 0; i < entryCount; i++) {
+    VoltagePartEntry *e = &entries[i];
+    char low[32];
+    size_t tl = strlen(e->tierName);
+    if (tl >= sizeof(low))
+      tl = sizeof(low) - 1;
+    for (size_t k = 0; k < tl; k++)
+      low[k] = (char)tolower((unsigned char)e->tierName[k]);
+    low[tl] = '\0';
+    char icon[512], tags[160];
+    snprintf(icon, sizeof(icon), "%s/%s_%s.png", itemDir, low, e->form);
+    snprintf(tags, sizeof(tags), "voltage,voltage_part:%s",
+             VoltagePartKey(e->form));
+    ItemDef def = {0};
+    def.name = e->name;
+    def.displayName = e->name;
+    def.icon = icon;
+    def.maxStack = 64;
+    def.type = ITEM_TYPE_MATERIAL;
+    def.tags = tags;
+    def.scienceTier = (uint8_t)e->tierIndex;
+    Item_Register(def);
+  }
+  free(entries);
 }
 
 void Item_LoadManifest(const char *path) {
