@@ -1,8 +1,8 @@
 #include "recipes.h"
 #include "module_init.h"
 
-RECIPE_MODULE(StampingPressRelationRecipes, "stamping_press", VOLT_LV) {
-  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
+RECIPE_MODULE(StampingPressRelationRecipes, "stamping_press", VOLT_ULV) {
+  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "1 material_plate + 1 material_ring + 1 material_bolt -> "
                    "1 material_base_cap");
     recipe_tier(t, "1 material_plate + 1 material_foil + 1 material_bolt + "

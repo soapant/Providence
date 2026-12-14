@@ -1,8 +1,8 @@
 #include "recipes.h"
 #include "module_init.h"
 
-RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_LV) {
-  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
+RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_ULV) {
+  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "1 material_ring + 1 material_foil + 1 Grease -> "
                    "1 material_piston_ring");
   }

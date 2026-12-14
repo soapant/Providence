@@ -17,7 +17,7 @@ static void WindingMachineInit(void) {
       .baseName = "Winding Machine",
       .overlayTex = "assets/block/machines/winding_machine_overlay.png",
       .recipeId = WINDING_MACHINE_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = windingMachineSlots,
       .slotCount = 2,
       .inputSlots = 1,

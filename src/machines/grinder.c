@@ -17,7 +17,7 @@ static void GrinderInit(void) {
       .baseName = "Grinder",
       .overlayTex = "assets/block/machines/grinder_overlay.png",
       .recipeId = GRINDER_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = grinderSlots,
       .slotCount = 2,
       .inputSlots = 1,

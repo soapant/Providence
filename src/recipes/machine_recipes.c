@@ -165,12 +165,12 @@ static void BuildMachineRecipes(bool assembler) {
       "Leadscrew + 2 Steel Linear Guide + 2 material_channel + 1 voltage_motor "
       "+ 1 material_gear + 2 Ball Bearing",
       assembler);
-  MachineRecipeRange(VOLT_LV, "Stamping Press",
+  MachineRecipeRange(VOLT_ULV, "Stamping Press",
                      "2 Steel I Beam + 1 voltage_motor + 1 material_gear + 1 "
                      "material_rod_long + 2 Steel Linear Guide + 2 "
                      "material_plate + 1 Ball Bearing + 1 Steel Spring",
                      assembler);
-  MachineRecipeRange(VOLT_LV, "Winding Machine",
+  MachineRecipeRange(VOLT_ULV, "Winding Machine",
                      "1 voltage_motor + 1 Steel Leadscrew + 1 Steel Linear "
                      "Guide + 1 material_rod + 2 Ball Bearing + 2 "
                      "material_channel + 1 Steel Spring",
@@ -180,7 +180,7 @@ static void BuildMachineRecipes(bool assembler) {
                      "voltage_pump + 1 voltage_motor + 1 Steel Gas Tank + 1 "
                      "Lip Seal + 1 Pressure Sensor",
                      assembler);
-  MachineRecipeRange(VOLT_LV, "Grinder",
+  MachineRecipeRange(VOLT_ULV, "Grinder",
                      "1 Cast Iron Housing + 1 voltage_motor + 2 Ball Bearing + "
                      "1 Steel Grinding Balls + 2 Steel Linear Guide + 1 Steel "
                      "Leadscrew + 1 voltage_pump",

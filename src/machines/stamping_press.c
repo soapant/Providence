@@ -17,7 +17,7 @@ static void StampingPressInit(void) {
       .baseName = "Stamping Press",
       .overlayTex = "assets/block/machines/stamping_press_overlay.png",
       .recipeId = STAMPING_PRESS_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = stampingPressSlots,
       .slotCount = 2,
       .inputSlots = 1,
