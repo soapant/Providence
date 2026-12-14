@@ -360,6 +360,15 @@ void Item_InitRegistry(void) {
     autoItem.maxStack = 64;
     autoItem.type = ITEM_TYPE_BLOCK;
     autoItem.blockId = b;
+    for (int t = 0; t < VOLT_COUNT; t++) {
+      char hullName[192];
+      snprintf(hullName, sizeof(hullName), "%s Machine Hull",
+               VoltageTier_Name((VoltageTier)t));
+      if (strcmp(bt->name, hullName) == 0) {
+        autoItem.tags = ItemOwnStr("voltage,voltage_part:machine_hull");
+        break;
+      }
+    }
     arrpush(registry, autoItem);
   }
   free(paths);

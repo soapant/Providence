@@ -6,7 +6,8 @@ static void MachineRecipeTier(VoltageTier tier, const char *baseName,
                               const char *inputs, bool ulvEu) {
   char buf[1024];
   char fullInputs[768];
-  snprintf(fullInputs, sizeof(fullInputs), "%s + 1 voltage_circuit", inputs);
+  snprintf(fullInputs, sizeof(fullInputs),
+           "%s + 1 voltage_circuit + 1 voltage_machine_hull", inputs);
   if (tier == VOLT_ULV && ulvEu)
     snprintf(buf, sizeof(buf), "%s -> 1 %s %s | 2eu", fullInputs,
              VoltageTier_Name(tier), baseName);
@@ -36,16 +37,17 @@ static void BuildMachineRecipes(bool assembler) {
       "Chest", "8 Oak Planks");
 
   MachineRecipeSingle("Furnace", "1 Steel Furnace Shell + 1 Ceramic Tiles + 4 "
-                                 "material_rod + 1 material_pipe");
+                                 "material_rod + 1 material_pipe + 1 "
+                                 "voltage_machine_hull");
   MachineRecipeSingle("Burner Generator",
                       "1 Steel Gas Tank + 2 voltage_piston + 1 voltage_motor + "
                       "1 material_busbar + 1 Gasket + 1 voltage_breaker + 1 "
-                      "voltage_circuit");
+                      "voltage_circuit + 1 voltage_machine_hull");
   MachineRecipeSingle(
       "Electric Furnace",
       "1 Steel Furnace Shell + 1 Kanthal Coil + 1 Ceramic Tiles + 1 Ceramic "
       "Fibre Insulation + 1 voltage_contactor + 1 voltage_breaker + 1 "
-      "material_busbar + 1 voltage_circuit");
+      "material_busbar + 1 voltage_circuit + 1 voltage_machine_hull");
 
   MachineRecipeRange(VOLT_ULV, "Bender",
                      "2 material_channel + 1 Steel I Beam + 1 voltage_piston + "
