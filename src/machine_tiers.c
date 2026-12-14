@@ -1,5 +1,6 @@
 #include "machine_tiers.h"
 #include "block.h"
+#include "block_keys.h"
 #include "game.h"
 #include "gui.h"
 #include "items.h"
@@ -30,6 +31,8 @@ static void MachineTierTickEdit(MachineContext *ctx, void *ud) {
   if (m->multiblock)
     Multiblock_PumpBuses(ctx->world, ctx->x, ctx->y, ctx->z, m->multiblock,
                          ctx->state);
+  if (ctx->state != NULL && m->defaultTime > 0)
+    BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int)m->defaultTime);
   if (m->tickFn)
     m->tickFn(ctx);
   if (m->multiblock)

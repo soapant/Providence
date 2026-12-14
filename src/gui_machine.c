@@ -6,6 +6,7 @@
 #include "energy_tier.h"
 #include "capability.h"
 #include "game.h"
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -271,6 +272,53 @@ static void GuiDrawMachineMode(GuiScreen *screen) {
   Gui_DrawMachineMode(screen, mode);
 }
 
+static void GuiDrawLoneSlotProgress(GuiScreen *screen, const MachineDef *m) {
+  int total = m->fluidTankCount;
+  for (int i = 0; i < m->slotCount; i++) {
+    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
+      continue;
+    total++;
+  }
+  if (total != 1 || !screen->bound)
+    return;
+  float panelCx = (float)screen->panelX + (float)screen->panelW * 0.5f;
+  Rectangle slotRect = {0};
+  bool found = false;
+  for (int i = 0; i < screen->slotCount; i++) {
+    GuiSlot *sl = &screen->slots[i];
+    if (sl->world == NULL || sl->wx != screen->boundX ||
+        sl->wy != screen->boundY || sl->wz != screen->boundZ)
+      continue;
+    if (fabsf(sl->rect.x + sl->rect.width * 0.5f - panelCx) < 1.5f &&
+        sl->rect.y < (float)screen->mainY) {
+      slotRect = sl->rect;
+      found = true;
+      break;
+    }
+  }
+  if (!found)
+    return;
+  BlockState *st = World_GetBlockState(screen->boundWorld, screen->boundX,
+                                       screen->boundY, screen->boundZ);
+  float ratio = 0.0f;
+  if (st != NULL && st->progress > 0) {
+    int fullTime = BlockState_GetInt(st, MACHINE_FULL_TIME_KEY, 0);
+    if (fullTime > 0) {
+      ratio = (float)st->progress / (float)fullTime;
+      if (ratio > 1.0f)
+        ratio = 1.0f;
+    }
+  }
+  Rectangle bg = {slotRect.x, slotRect.y + slotRect.height + 4.0f,
+                  slotRect.width, 6.0f};
+  DrawRectangleRec(bg, (Color){39, 40, 59, 255});
+  DrawRectangleLinesEx(bg, 1, (Color){120, 120, 140, 200});
+  if (ratio > 0.0f)
+    DrawRectangle((int)bg.x + 1, (int)bg.y + 1,
+                  (int)((bg.width - 2.0f) * ratio), (int)bg.height - 2,
+                  (Color){100, 160, 255, 255});
+}
+
 static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
   (void)user;
   const struct MachineDef *m = Machine_Get(screen->machineIndex);
@@ -280,6 +328,7 @@ static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
     Gui_DrawRecipeArrow(screen, NULL);
   if (!m->noRecipeOverlay)
     GuiDrawMachineMode(screen);
+  GuiDrawLoneSlotProgress(screen, m);
   if (m->onDraw)
     m->onDraw(screen, m);
 }
