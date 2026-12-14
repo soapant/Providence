@@ -274,7 +274,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
       int chosenPos = -1;
       if (upstream && found > 0) {
         int bestDepth = CHAIN_DEPTH_INF;
-        bool bestChanced = true;
+        int bestChance = -1;
         bool bestCyclic = true;
         bool bestPrimary = false;
         int bestEff = 1 << 30;
@@ -337,7 +337,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
             }
           }
           bool primary = outPos == 0;
-          bool chanced = nodeChance < 100;
+
           int eff = ChainRecipeEffectiveTier(cand);
           int candDepth = CHAIN_DEPTH_INF;
           if (!cyclic) {
@@ -377,12 +377,12 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
           else if (eff != bestEff)
             better = eff < bestEff;
           else
-            better = chanced != bestChanced && !chanced;
+            better = nodeChance > bestChance;
           if (better) {
             bestCyclic = cyclic;
             bestPrimary = primary;
             bestDepth = candDepth;
-            bestChanced = chanced;
+            bestChance = nodeChance;
             bestEff = eff;
             chosenPos = ci;
           }

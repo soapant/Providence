@@ -7,9 +7,6 @@ static void RelationGrinderDust(const MaterialData *mat) {
   char ingot[192], dust[192], buf[512];
   Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
   Material_FormName(dust, sizeof(dust), "dust", mat->name);
-  if (Item_FromName(ingot) == ITEM_NONE ||
-      Item_FromName(dust) == ITEM_NONE)
-    return;
   snprintf(buf, sizeof(buf), "1 %s -> 1 %s@90%%", ingot, dust);
   recipe(buf);
 }
