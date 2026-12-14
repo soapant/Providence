@@ -30,6 +30,7 @@
       "maxStack": 64,
       "type": "block",
       "block": "Sand",
+      "tags": "worldgen",
       "displayName": "Sand"
     },
     {
@@ -38,7 +39,7 @@
       "maxStack": 64,
       "type": "block",
       "block": "Oak Log",
-      "tags": "fuel",
+      "tags": "fuel,worldgen",
       "displayName": "Oak Log"
     },
     {
@@ -64,6 +65,7 @@
       "maxStack": 64,
       "type": "block",
       "block": "Cobblestone",
+      "tags": "worldgen",
       "displayName": "Cobblestone"
     },
     {
