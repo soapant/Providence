@@ -260,6 +260,8 @@ static bool RecipeOutputsEq(const Recipe *a, const Recipe *b) {
 }
 
 static bool CheckIgnoresTierGate(const Recipe *r) {
+  if (r->tierScoped || r->formRecipe)
+    return true;
   return r->energyType == RECIPE_ENERGY_NONE &&
          strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0;
 }

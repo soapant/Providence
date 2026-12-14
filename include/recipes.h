@@ -46,6 +46,8 @@ typedef struct {
   uint8_t voltageFloor;
   uint8_t scienceTier;
   uint8_t mode;
+  bool tierScoped;
+  bool formRecipe;
 } Recipe;
 
 typedef struct {
@@ -71,6 +73,8 @@ typedef struct {
   uint32_t time;
   uint8_t mode;
   VoltageTier tier;
+  bool tierScoped;
+  bool formRecipe;
   bool hasScienceTier;
   uint8_t scienceTier;
   uint32_t euPerTick;

@@ -937,6 +937,8 @@ static void Recipes_FlushQueuedDefs(void) {
     r.shaped = def->shaped;
     r.time = def->time;
     r.mode = def->mode;
+    r.tierScoped = def->tierScoped;
+    r.formRecipe = def->formRecipe;
     r.scienceTier = def->hasScienceTier ? def->scienceTier : (uint8_t)def->tier;
     if (def->euPerTick > 0) {
       r.energyType = RECIPE_ENERGY_EU;
@@ -1079,6 +1081,7 @@ int Recipes_DefErrorCount(void) { return recipeDefErrorCount; }
 
 static const char *recipeContextMachine;
 static VoltageTier recipeContextTier;
+static bool recipeNextTierScoped;
 
 void Recipes_SetContext(const char *machine, VoltageTier tier) {
   recipeContextMachine = machine;
@@ -1299,6 +1302,8 @@ static bool RecipeStringParser_Options(RecipeStringParser *P, RecipeDef *def,
       def->hasScienceTier = true;
     } else if (strncmp(token, "mode:", 5) == 0) {
       def->mode = (uint8_t)strtoul(token + 5, NULL, 10);
+    } else if (strcmp(token, "form") == 0) {
+      def->formRecipe = true;
     } else {
       TraceLog(LOG_WARNING, "[recipes] %s:%d: unknown option '%s'", P->file,
                P->line, token);
@@ -1356,6 +1361,7 @@ static bool Recipe_ParseCommon(const char *file, int line, VoltageTier tier,
   }
   def->file = file;
   def->line = line;
+  def->tierScoped = recipeNextTierScoped;
   def->machine = strdup(recipeContextMachine);
   def->tier = useTier;
   def->inputs = inputs;
@@ -1398,7 +1404,9 @@ bool Recipe_ParseTierScoped(const char *file, int line, VoltageTier tier,
     SB_Append(&sb, " | 2eu");
   SB_Append(&sb, " | sci:");
   SB_Append(&sb, VoltageTier_Name(tech));
+  recipeNextTierScoped = true;
   bool ok = Recipe_ParseCommon(file, line, tier, sb.data);
+  recipeNextTierScoped = false;
   SB_Free(&sb);
   return ok;
 }
@@ -1469,6 +1477,7 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
   def->machine = strdup(recipeContextMachine);
   def->tier = recipeContextTier;
   def->shaped = true;
+  def->formRecipe = true;
   def->shapeRows[0] = strdup(r1 != NULL ? r1 : "");
   def->shapeRows[1] = strdup(r2 != NULL ? r2 : "");
   def->shapeRows[2] = strdup(r3 != NULL ? r3 : "");

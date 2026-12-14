@@ -11,7 +11,8 @@ static void RelationFluidExtractorMaterial(const MaterialData *mat) {
   char inName[192];
   Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   char buf[512];
-  snprintf(buf, sizeof(buf), "1 %s -> 144mB molten_%s", inName, mat->name);
+  snprintf(buf, sizeof(buf), "1 %s -> 144mB molten_%s | form", inName,
+           mat->name);
   recipe(buf);
 }
 

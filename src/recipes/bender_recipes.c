@@ -31,8 +31,8 @@ static void RelationBenderMaterial(const MaterialData *mat) {
     char outName[192];
     Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
     char buf[512];
-    snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
-             rel->outCount, outName, RelationTicks(rel->timeMult, mat),
+    snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d | form", 1,
+             inName, rel->outCount, outName, RelationTicks(rel->timeMult, mat),
              rel->mode);
     recipe(buf);
   }
