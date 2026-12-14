@@ -283,3 +283,15 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
 RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationShapedMaterial);
 }
+
+static void NuggetMaterial(const MaterialData *mat) {
+  char ingot[192], nugget[192], buf[512];
+  Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
+  Material_FormName(nugget, sizeof(nugget), "nugget", mat->name);
+  snprintf(buf, sizeof(buf), "1 %s -> 9 %s", ingot, nugget);
+  recipe(buf);
+}
+
+RECIPE_MODULE(NuggetRecipes, "crafting_table", VOLT_ULV) {
+  MaterialData_ForEachMaterial(NuggetMaterial);
+}
