@@ -942,6 +942,8 @@ void Block_LoadCoreData(const char *handPath) {
         def.tags = "voltage,voltage_part:machine_hull";
         if (hasOverlay)
           def.overlayTex = overlayPath;
+      } else {
+        def.tags = "voltage,voltage_part:machine_casing";
       }
       BlockDef copy = {0};
       memcpy(&copy, &def, sizeof(copy));
