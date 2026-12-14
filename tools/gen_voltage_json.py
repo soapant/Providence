@@ -119,7 +119,20 @@ def load_entries(path, key):
 
 
 def write_entries(path, key, entries):
+    entries = sorted(entries, key=lambda e: e.get("name", ""))
     write_json(path, {key: entries})
+
+
+def _hash_file(h, path):
+    try:
+        with open(path, "rb") as f:
+            while True:
+                chunk = f.read(65536)
+                if not chunk:
+                    break
+                h.update(chunk)
+    except OSError:
+        pass
 
 
 def signature(tiers, tex_dir, item_dir=None):
@@ -130,18 +143,14 @@ def signature(tiers, tex_dir, item_dir=None):
         for fn in sorted(os.listdir(item_dir)):
             if fn.endswith(".png"):
                 p = os.path.join(item_dir, fn)
-                st = os.stat(p)
                 h.update(fn.encode("utf-8"))
-                h.update(str(int(st.st_mtime)).encode("utf-8"))
-                h.update(str(st.st_size).encode("utf-8"))
+                _hash_file(h, p)
                 h.update(b"\0")
     for tier in tiers:
         for path in casing_paths(tex_dir, tier).values():
             h.update(path.encode("utf-8"))
             if os.path.exists(path):
-                st = os.stat(path)
-                h.update(str(int(st.st_mtime)).encode("utf-8"))
-                h.update(str(st.st_size).encode("utf-8"))
+                _hash_file(h, path)
             h.update(b"\0")
     return h.hexdigest()
 

@@ -6,7 +6,8 @@ import os
 
 from apply_colors import (apply_color, composite_over, hex_to_rgb,
                           read_png_rgba, write_png_rgba)
-from common import cache_is_fresh, project_root, rel, write_cache, write_json
+from common import (cache_is_fresh, hash_file, project_root, rel,
+                    write_cache, write_json)
 
 WHITE = (255, 255, 255)
 
@@ -65,9 +66,7 @@ def signature(paths):
         h.update(path.encode("utf-8"))
         h.update(b"\0")
         if os.path.exists(path):
-            st = os.stat(path)
-            h.update(str(int(st.st_mtime)).encode("utf-8"))
-            h.update(str(st.st_size).encode("utf-8"))
+            hash_file(h, path)
         h.update(b"\0")
     return h.hexdigest()
 

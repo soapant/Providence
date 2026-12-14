@@ -21,6 +21,18 @@ def read_json(path, default=None):
         return json.load(f)
 
 
+def hash_file(h, path):
+    try:
+        with open(path, "rb") as f:
+            while True:
+                chunk = f.read(65536)
+                if not chunk:
+                    break
+                h.update(chunk)
+    except OSError:
+        pass
+
+
 def write_json(path, data):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = path + ".tmp"

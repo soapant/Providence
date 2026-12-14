@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from apply_colors import read_png_rgba, write_png_rgba
+from apply_colors import png_matches, read_png_rgba, write_png_rgba
 
 
 FORMS = [
@@ -209,7 +209,9 @@ def main():
             out_px = blend(form_px, fw, fh, ingot_px, iw, ih, args.flip)
             out_path = os.path.join(args.items_out,
                                     f"providence_{form}_{level}.png")
-            write_png_rgba(out_path, fw, fh, out_px)
+            if not (os.path.exists(out_path)
+                    and png_matches(out_path, fw, fh, out_px)):
+                write_png_rgba(out_path, fw, fh, out_px)
             display = f"Providence {level} {FORM_NAMES.get(form, form.replace('_', ' ').title())}"
             items.append({
                 "name": display,
@@ -229,7 +231,9 @@ def main():
             iw, ih, ingot_px = read_png_rgba(ingot_path)
             out_px = blend(core_px, cw, ch, ingot_px, iw, ih, args.flip)
             out_path = os.path.join(args.items_out, f"providence_core_{level}.png")
-            write_png_rgba(out_path, cw, ch, out_px)
+            if not (os.path.exists(out_path)
+                    and png_matches(out_path, cw, ch, out_px)):
+                write_png_rgba(out_path, cw, ch, out_px)
             display = f"Providence {level} Core"
             items.append({
                 "name": display,
@@ -250,7 +254,9 @@ def main():
             iw, ih, ingot_px = read_png_rgba(ingot_path)
             out_px = blend(block_px, bw, bh, ingot_px, iw, ih, args.flip)
             out_path = os.path.join(args.block_out, f"providence_block_{level}.png")
-            write_png_rgba(out_path, bw, bh, out_px)
+            if not (os.path.exists(out_path)
+                    and png_matches(out_path, bw, bh, out_px)):
+                write_png_rgba(out_path, bw, bh, out_px)
             name = f"Providence {level} Block"
             tex = rel(out_path, root)
             block_entries.append({
@@ -285,6 +291,7 @@ def main():
                   and not (isinstance(e.get("tex", ""), str)
                            and e.get("tex", "").startswith("assets/block/providence/"))]
         blocks.extend(block_entries)
+        blocks.sort(key=lambda e: e.get("name", ""))
         tmp = args.blocks_out + ".tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             json.dump({"blocks": blocks}, f, indent=2)

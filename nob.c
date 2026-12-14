@@ -83,18 +83,52 @@ static uint64_t gen_fnv64(const char *s) {
   return h;
 }
 
-static void gen_stamp_path(const GenTextureStep *step, char *out, size_t cap) {
-  char key[512];
-  snprintf(key, sizeof(key), "%s|%s|%s|%s|%d|%d|%s|%s|%d|%d|%s|%s|%s|%s",
-           step->dir, step->suffix ? step->suffix : "",
-           step->name ? step->name : "", step->data ? step->data : "",
-           step->override, step->variant_group,
+static uint64_t gen_hash_mix(uint64_t h, const void *data, size_t len) {
+  const unsigned char *p = (const unsigned char *)data;
+  for (size_t i = 0; i < len; i++) {
+    h ^= (uint64_t)p[i];
+    h *= 1099511628211ull;
+  }
+  return h;
+}
+
+static void gen_step_key(const GenTextureStep *step, char *out, size_t cap) {
+  snprintf(out, cap, "%s|%s|%s|%s|%d|%d|%s|%s|%d|%d|%s|%s|%s|%s", step->dir,
+           step->suffix ? step->suffix : "", step->name ? step->name : "",
+           step->data ? step->data : "", step->override, step->variant_group,
            step->name_template ? step->name_template : "",
            step->strip_prefix ? step->strip_prefix : "", step->lower_names,
-           step->keep_gray, step->composite_under ? step->composite_under : "",
+           step->keep_gray,
+           step->composite_under ? step->composite_under : "",
            step->exclude_name ? step->exclude_name : "",
            step->flag_column ? step->flag_column : "",
            step->part_materials ? step->part_materials : "");
+}
+
+static bool gen_stamp_hash(const GenTextureStep *step, Nob_File_Paths *inputs,
+                           char *out, size_t cap) {
+  char key[512];
+  gen_step_key(step, key, sizeof(key));
+  uint64_t h = gen_hash_mix(1469598103934665603ull, key, strlen(key));
+  for (size_t i = 0; i < inputs->count; i++) {
+    const char *path = inputs->items[i];
+    h = gen_hash_mix(h, path, strlen(path));
+    Nob_String_Builder sb = {0};
+    if (!nob_read_entire_file(path, &sb)) {
+      nob_sb_free(sb);
+      return false;
+    }
+    if (sb.count > 0)
+      h = gen_hash_mix(h, sb.items, sb.count);
+    nob_sb_free(sb);
+  }
+  snprintf(out, cap, "%016llx", (unsigned long long)h);
+  return true;
+}
+
+static void gen_stamp_path(const GenTextureStep *step, char *out, size_t cap) {
+  char key[512];
+  gen_step_key(step, key, sizeof(key));
   snprintf(out, cap, "build/gen_stamps/%016llx.stamp",
            (unsigned long long)gen_fnv64(key));
 }
@@ -170,7 +204,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   }
   char stampPath[160];
   gen_stamp_path(step, stampPath, sizeof(stampPath));
-  if (!force && nob_file_exists(stampPath)) {
+  char stampHash[32] = {0};
+  {
     Nob_File_Paths inputs = {0};
     for (size_t i = 0; i < files.count; i++)
       nob_da_append(&inputs, files.items[i]);
@@ -182,11 +217,21 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
       nob_da_append(&inputs, step->part_materials);
     if (step->voltage_materials_only)
       nob_da_append(&inputs, "core/voltage_data.json");
-    int stale = gen_count_outputs(step) <= 0
-                    ? 1
-                    : nob_needs_rebuild(stampPath, inputs.items, inputs.count);
+    gen_stamp_hash(step, &inputs, stampHash, sizeof(stampHash));
     nob_da_free(inputs);
-    if (stale == 0) {
+  }
+  if (!force && stampHash[0] != '\0' && nob_file_exists(stampPath) &&
+      gen_count_outputs(step) > 0) {
+    Nob_String_Builder stamp = {0};
+    bool fresh = false;
+    if (nob_read_entire_file(stampPath, &stamp)) {
+      while (stamp.count > 0 && stamp.items[stamp.count - 1] <= ' ')
+        stamp.count--;
+      fresh = stamp.count == strlen(stampHash) &&
+              memcmp(stamp.items, stampHash, stamp.count) == 0;
+    }
+    nob_sb_free(stamp);
+    if (fresh) {
       nob_log(NOB_INFO, "gen-textures: up to date %s", step->dir);
       return true;
     }
@@ -224,6 +269,8 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     nob_cmd_append(&cmd, "--composite-under", step->composite_under);
   if (!nob_cmd_run(&cmd))
     return false;
+  if (stampHash[0] != '\0')
+    return nob_write_entire_file(stampPath, stampHash, strlen(stampHash));
   return nob_write_entire_file(stampPath, "ok\n", 3);
 }
 

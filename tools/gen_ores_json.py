@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 
-from common import cache_is_fresh, write_cache
+from common import cache_is_fresh, hash_file, write_cache
 from material_names import (FORM_NAMES, color_display, form_display,
                             load_colors, load_crystal_flags,
                             load_leach_flags, load_material_tiers,
@@ -88,11 +88,9 @@ def inputs_signature(colors, dir_bases):
     for dirpath, bases in dir_bases:
         for form_key, fn in bases:
             p = os.path.join(dirpath, fn)
-            st = os.stat(p)
             h.update(dirpath.encode("utf-8"))
             h.update(fn.encode("utf-8"))
-            h.update(str(st.st_mtime_ns if hasattr(st, "st_mtime_ns") else int(st.st_mtime)).encode("utf-8"))
-            h.update(str(st.st_size).encode("utf-8"))
+            hash_file(h, p)
             h.update(b"\0")
     return h.hexdigest()
 
@@ -135,7 +133,7 @@ def main():
     removed = 0
     for dirpath, bases in dir_bases:
         valid_forms = {fk for fk, _ in bases}
-        for name in os.listdir(dirpath):
+        for name in sorted(os.listdir(dirpath)):
             if not name.lower().endswith(".png"):
                 continue
             if form_key_from_base(name):
@@ -217,6 +215,7 @@ def main():
                 "hardness": 3.0,
             })
         entries.extend(generated)
+        entries.sort(key=lambda e: e.get("name", ""))
         os.makedirs(os.path.dirname(args.blocks_out) or ".", exist_ok=True)
         tmp = args.blocks_out + ".tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:

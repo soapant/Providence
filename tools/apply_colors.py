@@ -269,6 +269,25 @@ def load_part_materials(path):
     return {str(k): {str(m) for m in v} for k, v in data.items()}
 
 
+def file_sig(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        while True:
+            chunk = f.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+    return [h.hexdigest()[:16]]
+
+
+def png_matches(path, w, h, rgba):
+    try:
+        ow, oh, orgba = read_png_rgba(path)
+    except Exception:
+        return False
+    return ow == w and oh == h and orgba == rgba
+
+
 def main():
     ap = argparse.ArgumentParser(
         description='Apply material colors to base PNGs, generating one file per color.',
@@ -316,6 +335,7 @@ def main():
     if args.exclude_forms_no_ore:
         exclude_forms_no_ore = {f.strip() for f in args.exclude_forms_no_ore.split(',') if f.strip()}
         ore_flags = load_flags(args.data, 'hasOre')
+    root_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     cache_path = os.path.join(os.path.dirname(os.path.abspath(args.data)), '.gen_colors_cache.json')
     cache = {}
     if os.path.exists(cache_path):
@@ -330,9 +350,8 @@ def main():
     if args.variant_group:
         variants = []
         for png in sorted(args.pngs):
-            st = os.stat(png)
             w, h, rgba = read_png_rgba(png)
-            variants.append((png, [int(st.st_mtime), int(st.st_size)], w, h, rgba))
+            variants.append((png, file_sig(png), w, h, rgba))
         out_dir = args.out_dir or (os.path.dirname(sorted(args.pngs)[0]) or '.')
         os.makedirs(out_dir, exist_ok=True)
         for name, hexcol, rgb in colors:
@@ -354,7 +373,7 @@ def main():
             cname = name.lower() if args.lower_names else name
             out_name = args.name_template.format(color=cname, form=vform) + '.png'
             out_path = os.path.join(out_dir, out_name)
-            cache_key = os.path.normcase(os.path.abspath(out_path))
+            cache_key = os.path.relpath(os.path.abspath(out_path), root_dir).replace('\\', '/')
             entry = cache.get(cache_key)
             up_to_date = (
                 entry is not None
@@ -367,7 +386,12 @@ def main():
                 continue
             if os.path.exists(out_path) and not args.override and not args.force:
                 continue
-            write_png_rgba(out_path, w, h, render_output(rgba, rgb, args.keep_gray, under[2] if under else None))
+            rendered = render_output(rgba, rgb, args.keep_gray, under[2] if under else None)
+            if os.path.exists(out_path) and png_matches(out_path, w, h, rendered):
+                cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
+                cache_dirty = True
+                continue
+            write_png_rgba(out_path, w, h, rendered)
             cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
             cache_dirty = True
             print(out_path)
@@ -382,8 +406,7 @@ def main():
         out_dir = args.out_dir or png_dir
         os.makedirs(out_dir, exist_ok=True)
 
-        base_stat = os.stat(png)
-        base_sig = [int(base_stat.st_mtime), int(base_stat.st_size)]
+        base_sig = file_sig(png)
         w = h = rgba = None
         base = os.path.basename(png)
         stem, ext = os.path.splitext(base)
@@ -404,7 +427,7 @@ def main():
             name_part = args.name_template.format(color=cname, form=form_key)
             out_name = f'{name_part}{ext}'
             out_path = os.path.join(out_dir, out_name)
-            cache_key = os.path.normcase(os.path.abspath(out_path))
+            cache_key = os.path.relpath(os.path.abspath(out_path), root_dir).replace('\\', '/')
             entry = cache.get(cache_key)
             up_to_date = (
                 entry is not None
@@ -423,7 +446,12 @@ def main():
                 continue
             if rgba is None:
                 w, h, rgba = read_png_rgba(png)
-            write_png_rgba(out_path, w, h, render_output(rgba, rgb, args.keep_gray, under[2] if under else None))
+            rendered = render_output(rgba, rgb, args.keep_gray, under[2] if under else None)
+            if os.path.exists(out_path) and png_matches(out_path, w, h, rendered):
+                cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
+                cache_dirty = True
+                continue
+            write_png_rgba(out_path, w, h, rendered)
             cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
             cache_dirty = True
             print(out_path)

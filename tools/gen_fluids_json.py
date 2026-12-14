@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 
-from common import cache_is_fresh, write_cache
+from common import cache_is_fresh, hash_file, write_cache
 from material_data import load_rows as load_data_rows
 import hashlib
 import json
@@ -43,10 +43,8 @@ def load_material_tiers(json_path):
 def sig_for(paths, extra):
     h = hashlib.sha256()
     for p in paths:
-        st = os.stat(p)
         h.update(os.path.basename(p).encode("utf-8"))
-        h.update(str(st.st_mtime_ns if hasattr(st, "st_mtime_ns") else int(st.st_mtime)).encode("utf-8"))
-        h.update(str(st.st_size).encode("utf-8"))
+        hash_file(h, p)
         h.update(b"\0")
     h.update(json.dumps(extra, sort_keys=True).encode("utf-8"))
     return h.hexdigest()

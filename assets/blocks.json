@@ -1,627 +1,10 @@
 {
   "blocks": [
     {
-      "name": "Grass",
-      "texTop": "assets/block/grass_top.png",
-      "texSide": "assets/block/grass_side.png",
-      "solid": true,
-      "transparent": false,
-      "hardness": 0.6,
-      "drop": "Dirt"
-    },
-    {
-      "name": "Dirt",
-      "tex": "assets/block/dirt.png",
-      "solid": true,
-      "hardness": 0.5,
-      "drop": "Dirt"
-    },
-    {
-      "name": "Stone",
-      "tex": "assets/block/stone.png",
-      "solid": true,
-      "hardness": 1.5,
-      "drop": "Cobblestone"
-    },
-    {
-      "name": "Cobblestone",
-      "tex": "assets/block/cobblestone.png",
-      "solid": true,
-      "hardness": 2.0,
-      "drop": "Cobblestone"
-    },
-    {
-      "name": "Sand",
-      "tex": "assets/block/sand.png",
-      "solid": true,
-      "hardness": 0.5,
-      "drop": "Sand"
-    },
-    {
-      "name": "Oak Log",
-      "texTop": "assets/block/log_oak_top.png",
-      "texSide": "assets/block/log_oak.png",
-      "solid": true,
-      "hardness": 2.0,
-      "drop": "Oak Log"
-    },
-    {
-      "name": "Oak Leaves",
-      "tex": "assets/block/leaves_oak.png",
-      "solid": true,
-      "transparent": true,
-      "hardness": 0.2,
-      "drop": "Oak Leaves"
-    },
-    {
-      "name": "Oak Planks",
-      "tex": "assets/block/planks_oak.png",
-      "solid": true,
-      "hardness": 2.0,
-      "drop": "Oak Planks"
-    },
-    {
-      "name": "Glass",
-      "tex": "assets/block/glass.png",
-      "solid": true,
-      "transparent": true,
-      "hardness": 0.3,
-      "drop": "Glass"
-    },
-    {
-      "name": "Crafting Table",
-      "solid": true,
-      "opaque": true,
-      "render": "cube",
-      "texTop": "assets/block/crafting_table_top.png",
-      "texBottom": "assets/block/crafting_table_bottom.png",
-      "texSide": "assets/block/crafting_table_side.png",
-      "texFront": "assets/block/crafting_table_front.png"
-    },
-    {
-      "name": "ULV Machine Casing",
-      "texTop": "assets/block/casings/ulv_machine_casing_top.png",
-      "texSide": "assets/block/casings/ulv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/ulv_machine_casing_bottom.png",
+      "name": "Alumel Block",
+      "tex": "assets/block/ores/alumel_block.png",
       "solid": true,
       "hardness": 3.0
-    },
-    {
-      "name": "ULV Machine Hull",
-      "texTop": "assets/block/casings/ulv_machine_casing_top.png",
-      "texSide": "assets/block/casings/ulv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/ulv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "LV Machine Casing",
-      "texTop": "assets/block/casings/lv_machine_casing_top.png",
-      "texSide": "assets/block/casings/lv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/lv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "LV Machine Hull",
-      "texTop": "assets/block/casings/lv_machine_casing_top.png",
-      "texSide": "assets/block/casings/lv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/lv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "MV Machine Casing",
-      "texTop": "assets/block/casings/mv_machine_casing_top.png",
-      "texSide": "assets/block/casings/mv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/mv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "MV Machine Hull",
-      "texTop": "assets/block/casings/mv_machine_casing_top.png",
-      "texSide": "assets/block/casings/mv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/mv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "HV Machine Casing",
-      "texTop": "assets/block/casings/hv_machine_casing_top.png",
-      "texSide": "assets/block/casings/hv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/hv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "HV Machine Hull",
-      "texTop": "assets/block/casings/hv_machine_casing_top.png",
-      "texSide": "assets/block/casings/hv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/hv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "EV Machine Casing",
-      "texTop": "assets/block/casings/ev_machine_casing_top.png",
-      "texSide": "assets/block/casings/ev_machine_casing_side.png",
-      "texBottom": "assets/block/casings/ev_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "EV Machine Hull",
-      "texTop": "assets/block/casings/ev_machine_casing_top.png",
-      "texSide": "assets/block/casings/ev_machine_casing_side.png",
-      "texBottom": "assets/block/casings/ev_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "IV Machine Casing",
-      "texTop": "assets/block/casings/iv_machine_casing_top.png",
-      "texSide": "assets/block/casings/iv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/iv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "IV Machine Hull",
-      "texTop": "assets/block/casings/iv_machine_casing_top.png",
-      "texSide": "assets/block/casings/iv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/iv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "LuV Machine Casing",
-      "texTop": "assets/block/casings/luv_machine_casing_top.png",
-      "texSide": "assets/block/casings/luv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/luv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "LuV Machine Hull",
-      "texTop": "assets/block/casings/luv_machine_casing_top.png",
-      "texSide": "assets/block/casings/luv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/luv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "ZPM Machine Casing",
-      "texTop": "assets/block/casings/zpm_machine_casing_top.png",
-      "texSide": "assets/block/casings/zpm_machine_casing_side.png",
-      "texBottom": "assets/block/casings/zpm_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "ZPM Machine Hull",
-      "texTop": "assets/block/casings/zpm_machine_casing_top.png",
-      "texSide": "assets/block/casings/zpm_machine_casing_side.png",
-      "texBottom": "assets/block/casings/zpm_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UV Machine Casing",
-      "texTop": "assets/block/casings/uv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UV Machine Hull",
-      "texTop": "assets/block/casings/uv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UHV Machine Casing",
-      "texTop": "assets/block/casings/uhv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uhv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uhv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UHV Machine Hull",
-      "texTop": "assets/block/casings/uhv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uhv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uhv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UEV Machine Casing",
-      "texTop": "assets/block/casings/uev_machine_casing_top.png",
-      "texSide": "assets/block/casings/uev_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uev_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UEV Machine Hull",
-      "texTop": "assets/block/casings/uev_machine_casing_top.png",
-      "texSide": "assets/block/casings/uev_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uev_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UIV Machine Casing",
-      "texTop": "assets/block/casings/uiv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uiv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uiv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UIV Machine Hull",
-      "texTop": "assets/block/casings/uiv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uiv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uiv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UMV Machine Casing",
-      "texTop": "assets/block/casings/umv_machine_casing_top.png",
-      "texSide": "assets/block/casings/umv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/umv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UMV Machine Hull",
-      "texTop": "assets/block/casings/umv_machine_casing_top.png",
-      "texSide": "assets/block/casings/umv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/umv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "UXV Machine Casing",
-      "texTop": "assets/block/casings/uxv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uxv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uxv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "UXV Machine Hull",
-      "texTop": "assets/block/casings/uxv_machine_casing_top.png",
-      "texSide": "assets/block/casings/uxv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/uxv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "OpV Machine Casing",
-      "texTop": "assets/block/casings/opv_machine_casing_top.png",
-      "texSide": "assets/block/casings/opv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/opv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "OpV Machine Hull",
-      "texTop": "assets/block/casings/opv_machine_casing_top.png",
-      "texSide": "assets/block/casings/opv_machine_casing_side.png",
-      "texBottom": "assets/block/casings/opv_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "MAX Machine Casing",
-      "texTop": "assets/block/casings/max_machine_casing_top.png",
-      "texSide": "assets/block/casings/max_machine_casing_side.png",
-      "texBottom": "assets/block/casings/max_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "MAX Machine Hull",
-      "texTop": "assets/block/casings/max_machine_casing_top.png",
-      "texSide": "assets/block/casings/max_machine_casing_side.png",
-      "texBottom": "assets/block/casings/max_machine_casing_bottom.png",
-      "solid": true,
-      "hardness": 3.0,
-      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
-    },
-    {
-      "name": "Aluminium Ore",
-      "tex": "assets/block/ores/aluminium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Aluminium Ore"
-    },
-    {
-      "name": "Antimony Ore",
-      "tex": "assets/block/ores/antimony_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Antimony Ore"
-    },
-    {
-      "name": "Beryllium Ore",
-      "tex": "assets/block/ores/beryllium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Beryllium Ore"
-    },
-    {
-      "name": "Bismuth Ore",
-      "tex": "assets/block/ores/bismuth_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Bismuth Ore"
-    },
-    {
-      "name": "Carbon Ore",
-      "tex": "assets/block/ores/carbon_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Carbon Ore"
-    },
-    {
-      "name": "Chromium Ore",
-      "tex": "assets/block/ores/chromium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Chromium Ore"
-    },
-    {
-      "name": "Cobalt Ore",
-      "tex": "assets/block/ores/cobalt_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Cobalt Ore"
-    },
-    {
-      "name": "Copper Ore",
-      "tex": "assets/block/ores/copper_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Copper Ore"
-    },
-    {
-      "name": "Gold Ore",
-      "tex": "assets/block/ores/gold_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Gold Ore"
-    },
-    {
-      "name": "Iridium Ore",
-      "tex": "assets/block/ores/iridium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Iridium Ore"
-    },
-    {
-      "name": "Lead Ore",
-      "tex": "assets/block/ores/lead_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Lead Ore"
-    },
-    {
-      "name": "Lithium Ore",
-      "tex": "assets/block/ores/lithium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Lithium Ore"
-    },
-    {
-      "name": "Molybdenum Ore",
-      "tex": "assets/block/ores/molybdenum_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Molybdenum Ore"
-    },
-    {
-      "name": "Nickel Ore",
-      "tex": "assets/block/ores/nickel_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Nickel Ore"
-    },
-    {
-      "name": "Niobium Ore",
-      "tex": "assets/block/ores/niobium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Niobium Ore"
-    },
-    {
-      "name": "Osmium Ore",
-      "tex": "assets/block/ores/osmium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Osmium Ore"
-    },
-    {
-      "name": "Palladium Ore",
-      "tex": "assets/block/ores/palladium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Palladium Ore"
-    },
-    {
-      "name": "Platinum Ore",
-      "tex": "assets/block/ores/platinum_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Platinum Ore"
-    },
-    {
-      "name": "Silver Ore",
-      "tex": "assets/block/ores/silver_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Silver Ore"
-    },
-    {
-      "name": "Tantalum Ore",
-      "tex": "assets/block/ores/tantalum_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Tantalum Ore"
-    },
-    {
-      "name": "Thorium Ore",
-      "tex": "assets/block/ores/thorium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Thorium Ore"
-    },
-    {
-      "name": "Tin Ore",
-      "tex": "assets/block/ores/tin_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Tin Ore"
-    },
-    {
-      "name": "Titanium Ore",
-      "tex": "assets/block/ores/titanium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Titanium Ore"
-    },
-    {
-      "name": "Tungsten Ore",
-      "tex": "assets/block/ores/tungsten_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Tungsten Ore"
-    },
-    {
-      "name": "Uranium Ore",
-      "tex": "assets/block/ores/uranium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Uranium Ore"
-    },
-    {
-      "name": "Vanadium Ore",
-      "tex": "assets/block/ores/vanadium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Vanadium Ore"
-    },
-    {
-      "name": "Zinc Ore",
-      "tex": "assets/block/ores/zinc_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Zinc Ore"
-    },
-    {
-      "name": "Zirconium Ore",
-      "tex": "assets/block/ores/zirconium_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Zirconium Ore"
-    },
-    {
-      "name": "Iron Ore",
-      "tex": "assets/block/ores/iron_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Iron Ore"
-    },
-    {
-      "name": "Coal Ore",
-      "tex": "assets/block/ores/coal_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Coal Ore"
-    },
-    {
-      "name": "Diamond Ore",
-      "tex": "assets/block/ores/diamond_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Diamond Ore"
-    },
-    {
-      "name": "Lapis Ore",
-      "tex": "assets/block/ores/lapis_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Lapis Ore"
-    },
-    {
-      "name": "Emerald Ore",
-      "tex": "assets/block/ores/emerald_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Emerald Ore"
-    },
-    {
-      "name": "Amethyst Ore",
-      "tex": "assets/block/ores/amethyst_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Amethyst Ore"
-    },
-    {
-      "name": "Quartz Ore",
-      "tex": "assets/block/ores/quartz_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Quartz Ore"
-    },
-    {
-      "name": "Redstone Ore",
-      "tex": "assets/block/ores/redstone_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Redstone Ore"
-    },
-    {
-      "name": "Manganese Ore",
-      "tex": "assets/block/ores/manganese_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Manganese Ore"
-    },
-    {
-      "name": "Mercury Ore",
-      "tex": "assets/block/ores/mercury_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Mercury Ore"
-    },
-    {
-      "name": "Rock Salt Ore",
-      "tex": "assets/block/ores/rock_salt_ore.png",
-      "solid": true,
-      "hardness": 3.0,
-      "dropItem": "Raw Rock Salt Ore"
     },
     {
       "name": "Aluminium Block",
@@ -636,10 +19,30 @@
       "hardness": 3.0
     },
     {
+      "name": "Aluminium Ore",
+      "tex": "assets/block/ores/aluminium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Aluminium Ore"
+    },
+    {
       "name": "Americium Block",
       "tex": "assets/block/ores/americium_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Amethyst Block",
+      "tex": "assets/block/ores/amethyst_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Amethyst Ore",
+      "tex": "assets/block/ores/amethyst_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Amethyst Ore"
     },
     {
       "name": "Annealed Copper Block",
@@ -650,6 +53,19 @@
     {
       "name": "Antimony Block",
       "tex": "assets/block/ores/antimony_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Antimony Ore",
+      "tex": "assets/block/ores/antimony_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Antimony Ore"
+    },
+    {
+      "name": "Arsenic Block",
+      "tex": "assets/block/ores/arsenic_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -672,6 +88,12 @@
       "hardness": 3.0
     },
     {
+      "name": "Bearing Steel Block",
+      "tex": "assets/block/ores/bearing_steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Beryllium Block",
       "tex": "assets/block/ores/beryllium_block.png",
       "solid": true,
@@ -684,10 +106,24 @@
       "hardness": 3.0
     },
     {
+      "name": "Beryllium Ore",
+      "tex": "assets/block/ores/beryllium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Beryllium Ore"
+    },
+    {
       "name": "Bismuth Block",
       "tex": "assets/block/ores/bismuth_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Bismuth Ore",
+      "tex": "assets/block/ores/bismuth_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Bismuth Ore"
     },
     {
       "name": "Blaze Alloy Block",
@@ -720,6 +156,18 @@
       "hardness": 3.0
     },
     {
+      "name": "Cadmium Block",
+      "tex": "assets/block/ores/cadmium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Calcite Block",
+      "tex": "assets/block/ores/calcite_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Calcium Block",
       "tex": "assets/block/ores/calcium_block.png",
       "solid": true,
@@ -730,6 +178,13 @@
       "tex": "assets/block/ores/carbon_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Carbon Ore",
+      "tex": "assets/block/ores/carbon_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Carbon Ore"
     },
     {
       "name": "Cast Iron Block",
@@ -750,16 +205,56 @@
       "hardness": 3.0
     },
     {
+      "name": "Chromel Block",
+      "tex": "assets/block/ores/chromel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Chromium Block",
       "tex": "assets/block/ores/chromium_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
+      "name": "Chromium Ore",
+      "tex": "assets/block/ores/chromium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Chromium Ore"
+    },
+    {
+      "name": "Coal Block",
+      "tex": "assets/block/ores/coal_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Coal Ore",
+      "tex": "assets/block/ores/coal_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Coal Ore"
+    },
+    {
       "name": "Cobalt Block",
       "tex": "assets/block/ores/cobalt_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Cobalt Ore",
+      "tex": "assets/block/ores/cobalt_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Cobalt Ore"
+    },
+    {
+      "name": "Cobblestone",
+      "tex": "assets/block/cobblestone.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Cobblestone"
     },
     {
       "name": "Constantan Block",
@@ -780,8 +275,31 @@
       "hardness": 3.0
     },
     {
+      "name": "Copper Ore",
+      "tex": "assets/block/ores/copper_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Copper Ore"
+    },
+    {
+      "name": "Crafting Table",
+      "solid": true,
+      "opaque": true,
+      "render": "cube",
+      "texTop": "assets/block/crafting_table_top.png",
+      "texBottom": "assets/block/crafting_table_bottom.png",
+      "texSide": "assets/block/crafting_table_side.png",
+      "texFront": "assets/block/crafting_table_front.png"
+    },
+    {
       "name": "Cupronickel Block",
       "tex": "assets/block/ores/cupronickel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Damascus Steel Block",
+      "tex": "assets/block/ores/damascus_steel_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -796,6 +314,26 @@
       "tex": "assets/block/ores/darmstadtium_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Diamond Block",
+      "tex": "assets/block/ores/diamond_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Diamond Ore",
+      "tex": "assets/block/ores/diamond_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Diamond Ore"
+    },
+    {
+      "name": "Dirt",
+      "tex": "assets/block/dirt.png",
+      "solid": true,
+      "hardness": 0.5,
+      "drop": "Dirt"
     },
     {
       "name": "Draconium Block",
@@ -816,6 +354,29 @@
       "hardness": 3.0
     },
     {
+      "name": "Dysprosium Block",
+      "tex": "assets/block/ores/dysprosium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "EV Machine Casing",
+      "texTop": "assets/block/casings/ev_machine_casing_top.png",
+      "texSide": "assets/block/casings/ev_machine_casing_side.png",
+      "texBottom": "assets/block/casings/ev_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "EV Machine Hull",
+      "texTop": "assets/block/casings/ev_machine_casing_top.png",
+      "texSide": "assets/block/casings/ev_machine_casing_side.png",
+      "texBottom": "assets/block/casings/ev_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
       "name": "Electrum Block",
       "tex": "assets/block/ores/electrum_block.png",
       "solid": true,
@@ -828,8 +389,33 @@
       "hardness": 3.0
     },
     {
+      "name": "Emerald Block",
+      "tex": "assets/block/ores/emerald_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Emerald Ore",
+      "tex": "assets/block/ores/emerald_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Emerald Ore"
+    },
+    {
       "name": "Enderium Block",
       "tex": "assets/block/ores/enderium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Erbium Block",
+      "tex": "assets/block/ores/erbium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Europium Block",
+      "tex": "assets/block/ores/europium_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -852,10 +438,63 @@
       "hardness": 3.0
     },
     {
+      "name": "Germanium Block",
+      "tex": "assets/block/ores/germanium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Glass",
+      "tex": "assets/block/glass.png",
+      "solid": true,
+      "transparent": true,
+      "hardness": 0.3,
+      "drop": "Glass"
+    },
+    {
       "name": "Gold Block",
       "tex": "assets/block/ores/gold_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Gold Ore",
+      "tex": "assets/block/ores/gold_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Gold Ore"
+    },
+    {
+      "name": "Graphite Block",
+      "tex": "assets/block/ores/graphite_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Grass",
+      "texTop": "assets/block/grass_top.png",
+      "texSide": "assets/block/grass_side.png",
+      "solid": true,
+      "transparent": false,
+      "hardness": 0.6,
+      "drop": "Dirt"
+    },
+    {
+      "name": "HV Machine Casing",
+      "texTop": "assets/block/casings/hv_machine_casing_top.png",
+      "texSide": "assets/block/casings/hv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/hv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "HV Machine Hull",
+      "texTop": "assets/block/casings/hv_machine_casing_top.png",
+      "texSide": "assets/block/casings/hv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/hv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
     },
     {
       "name": "Hafnium Block",
@@ -868,6 +507,29 @@
       "tex": "assets/block/ores/hassium_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Holmium Block",
+      "tex": "assets/block/ores/holmium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "IV Machine Casing",
+      "texTop": "assets/block/casings/iv_machine_casing_top.png",
+      "texSide": "assets/block/casings/iv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/iv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "IV Machine Hull",
+      "texTop": "assets/block/casings/iv_machine_casing_top.png",
+      "texSide": "assets/block/casings/iv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/iv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
     },
     {
       "name": "Indium Block",
@@ -888,16 +550,72 @@
       "hardness": 3.0
     },
     {
+      "name": "Iridium Ore",
+      "tex": "assets/block/ores/iridium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Iridium Ore"
+    },
+    {
+      "name": "Iron Block",
+      "tex": "assets/block/ores/iron_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Iron Ore",
+      "tex": "assets/block/ores/iron_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Iron Ore"
+    },
+    {
       "name": "Kanthal Block",
       "tex": "assets/block/ores/kanthal_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
+      "name": "Kaolin Block",
+      "tex": "assets/block/ores/kaolin_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "LV Machine Casing",
+      "texTop": "assets/block/casings/lv_machine_casing_top.png",
+      "texSide": "assets/block/casings/lv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/lv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "LV Machine Hull",
+      "texTop": "assets/block/casings/lv_machine_casing_top.png",
+      "texSide": "assets/block/casings/lv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/lv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
       "name": "Lanthanum Block",
       "tex": "assets/block/ores/lanthanum_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Lapis Block",
+      "tex": "assets/block/ores/lapis_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Lapis Ore",
+      "tex": "assets/block/ores/lapis_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Lapis Ore"
     },
     {
       "name": "Lawrencium Block",
@@ -912,10 +630,24 @@
       "hardness": 3.0
     },
     {
+      "name": "Lead Ore",
+      "tex": "assets/block/ores/lead_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Lead Ore"
+    },
+    {
       "name": "Lithium Block",
       "tex": "assets/block/ores/lithium_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Lithium Ore",
+      "tex": "assets/block/ores/lithium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Lithium Ore"
     },
     {
       "name": "Livermorium Block",
@@ -924,10 +656,61 @@
       "hardness": 3.0
     },
     {
+      "name": "LuV Machine Casing",
+      "texTop": "assets/block/casings/luv_machine_casing_top.png",
+      "texSide": "assets/block/casings/luv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/luv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "LuV Machine Hull",
+      "texTop": "assets/block/casings/luv_machine_casing_top.png",
+      "texSide": "assets/block/casings/luv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/luv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
       "name": "Lumium Block",
       "tex": "assets/block/ores/lumium_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "MAX Machine Casing",
+      "texTop": "assets/block/casings/max_machine_casing_top.png",
+      "texSide": "assets/block/casings/max_machine_casing_side.png",
+      "texBottom": "assets/block/casings/max_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "MAX Machine Hull",
+      "texTop": "assets/block/casings/max_machine_casing_top.png",
+      "texSide": "assets/block/casings/max_machine_casing_side.png",
+      "texBottom": "assets/block/casings/max_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "MV Machine Casing",
+      "texTop": "assets/block/casings/mv_machine_casing_top.png",
+      "texSide": "assets/block/casings/mv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/mv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "MV Machine Hull",
+      "texTop": "assets/block/casings/mv_machine_casing_top.png",
+      "texSide": "assets/block/casings/mv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/mv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
     },
     {
       "name": "Magnalium Block",
@@ -942,16 +725,42 @@
       "hardness": 3.0
     },
     {
+      "name": "Manganese Block",
+      "tex": "assets/block/ores/manganese_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Manganese Bronze Block",
       "tex": "assets/block/ores/manganese_bronze_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
+      "name": "Manganese Ore",
+      "tex": "assets/block/ores/manganese_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Manganese Ore"
+    },
+    {
       "name": "Meitnerium Block",
       "tex": "assets/block/ores/meitnerium_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Mercury Block",
+      "tex": "assets/block/ores/mercury_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Mercury Ore",
+      "tex": "assets/block/ores/mercury_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Mercury Ore"
     },
     {
       "name": "Mithril Block",
@@ -966,6 +775,13 @@
       "hardness": 3.0
     },
     {
+      "name": "Molybdenum Ore",
+      "tex": "assets/block/ores/molybdenum_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Molybdenum Ore"
+    },
+    {
       "name": "Moscovium Block",
       "tex": "assets/block/ores/moscovium_block.png",
       "solid": true,
@@ -974,6 +790,12 @@
     {
       "name": "Naquadah Block",
       "tex": "assets/block/ores/naquadah_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "NbTi Block",
+      "tex": "assets/block/ores/nbti_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -990,6 +812,12 @@
       "hardness": 3.0
     },
     {
+      "name": "Neutronium Block",
+      "tex": "assets/block/ores/neutronium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Nichrome Block",
       "tex": "assets/block/ores/nichrome_block.png",
       "solid": true,
@@ -1000,6 +828,13 @@
       "tex": "assets/block/ores/nickel_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Nickel Ore",
+      "tex": "assets/block/ores/nickel_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Nickel Ore"
     },
     {
       "name": "Nihonium Block",
@@ -1014,14 +849,15 @@
       "hardness": 3.0
     },
     {
-      "name": "Nobelium Block",
-      "tex": "assets/block/ores/nobelium_block.png",
+      "name": "Niobium Ore",
+      "tex": "assets/block/ores/niobium_ore.png",
       "solid": true,
-      "hardness": 3.0
+      "hardness": 3.0,
+      "dropItem": "Raw Niobium Ore"
     },
     {
-      "name": "Neutronium Block",
-      "tex": "assets/block/ores/neutronium_block.png",
+      "name": "Nobelium Block",
+      "tex": "assets/block/ores/nobelium_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -1032,16 +868,82 @@
       "hardness": 3.0
     },
     {
+      "name": "Oak Leaves",
+      "tex": "assets/block/leaves_oak.png",
+      "solid": true,
+      "transparent": true,
+      "hardness": 0.2,
+      "drop": "Oak Leaves"
+    },
+    {
+      "name": "Oak Log",
+      "texTop": "assets/block/log_oak_top.png",
+      "texSide": "assets/block/log_oak.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Oak Log"
+    },
+    {
+      "name": "Oak Planks",
+      "tex": "assets/block/planks_oak.png",
+      "solid": true,
+      "hardness": 2.0,
+      "drop": "Oak Planks"
+    },
+    {
+      "name": "Obsidian Block",
+      "tex": "assets/block/ores/obsidian_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "OpV Machine Casing",
+      "texTop": "assets/block/casings/opv_machine_casing_top.png",
+      "texSide": "assets/block/casings/opv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/opv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "OpV Machine Hull",
+      "texTop": "assets/block/casings/opv_machine_casing_top.png",
+      "texSide": "assets/block/casings/opv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/opv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "Orichalcum Block",
+      "tex": "assets/block/ores/orichalcum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
       "name": "Osmium Block",
       "tex": "assets/block/ores/osmium_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
+      "name": "Osmium Ore",
+      "tex": "assets/block/ores/osmium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Osmium Ore"
+    },
+    {
       "name": "Palladium Block",
       "tex": "assets/block/ores/palladium_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Palladium Ore",
+      "tex": "assets/block/ores/palladium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Palladium Ore"
     },
     {
       "name": "Pewter Block",
@@ -1068,6 +970,13 @@
       "hardness": 3.0
     },
     {
+      "name": "Platinum Ore",
+      "tex": "assets/block/ores/platinum_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Platinum Ore"
+    },
+    {
       "name": "Plutonium Block",
       "tex": "assets/block/ores/plutonium_block.png",
       "solid": true,
@@ -1076,258 +985,6 @@
     {
       "name": "Potassium Block",
       "tex": "assets/block/ores/potassium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Red Hot Iron Block",
-      "tex": "assets/block/ores/red_hot_iron_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Rhodium Block",
-      "tex": "assets/block/ores/rhodium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Roentgenium Block",
-      "tex": "assets/block/ores/roentgenium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Rose Gold Block",
-      "tex": "assets/block/ores/rose_gold_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Rubidium Block",
-      "tex": "assets/block/ores/rubidium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Ruthenium Block",
-      "tex": "assets/block/ores/ruthenium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Rutherfordium Block",
-      "tex": "assets/block/ores/rutherfordium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Samarium Block",
-      "tex": "assets/block/ores/samarium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Signalum Block",
-      "tex": "assets/block/ores/signalum_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Silicon Block",
-      "tex": "assets/block/ores/silicon_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Silicon Bronze Block",
-      "tex": "assets/block/ores/silicon_bronze_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Silver Block",
-      "tex": "assets/block/ores/silver_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Sodium Block",
-      "tex": "assets/block/ores/sodium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Solder Block",
-      "tex": "assets/block/ores/solder_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Stainless Steel Block",
-      "tex": "assets/block/ores/stainless_steel_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Steel Block",
-      "tex": "assets/block/ores/steel_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Strontium Block",
-      "tex": "assets/block/ores/strontium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Sulfur Block",
-      "tex": "assets/block/ores/sulfur_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Superheated Steel Block",
-      "tex": "assets/block/ores/superheated_steel_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Tantalum Block",
-      "tex": "assets/block/ores/tantalum_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Tellurium Block",
-      "tex": "assets/block/ores/tellurium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Tennessine Block",
-      "tex": "assets/block/ores/tennessine_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Thallium Block",
-      "tex": "assets/block/ores/thallium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Thorium Block",
-      "tex": "assets/block/ores/thorium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Tin Block",
-      "tex": "assets/block/ores/tin_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Titanium Block",
-      "tex": "assets/block/ores/titanium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Titanium Nitride Block",
-      "tex": "assets/block/ores/titanium_nitride_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Tungsten Block",
-      "tex": "assets/block/ores/tungsten_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Tungsten Carbide Block",
-      "tex": "assets/block/ores/tungsten_carbide_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Uranium Block",
-      "tex": "assets/block/ores/uranium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Vanadium Block",
-      "tex": "assets/block/ores/vanadium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Vibranium Block",
-      "tex": "assets/block/ores/vibranium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "White Gold Block",
-      "tex": "assets/block/ores/white_gold_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Woods Metal Block",
-      "tex": "assets/block/ores/woods_metal_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Ytterbium Block",
-      "tex": "assets/block/ores/ytterbium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Zinc Block",
-      "tex": "assets/block/ores/zinc_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Zirconium Block",
-      "tex": "assets/block/ores/zirconium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Iron Block",
-      "tex": "assets/block/ores/iron_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Coal Block",
-      "tex": "assets/block/ores/coal_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Wrought Iron Block",
-      "tex": "assets/block/ores/wrought_iron_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Damascus Steel Block",
-      "tex": "assets/block/ores/damascus_steel_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Orichalcum Block",
-      "tex": "assets/block/ores/orichalcum_block.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -1344,194 +1001,32 @@
       "hardness": 3.0
     },
     {
-      "name": "Europium Block",
-      "tex": "assets/block/ores/europium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Terbium Block",
-      "tex": "assets/block/ores/terbium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Dysprosium Block",
-      "tex": "assets/block/ores/dysprosium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Holmium Block",
-      "tex": "assets/block/ores/holmium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Erbium Block",
-      "tex": "assets/block/ores/erbium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Thulium Block",
-      "tex": "assets/block/ores/thulium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
       "name": "Protactinium Block",
       "tex": "assets/block/ores/protactinium_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
-      "name": "Diamond Block",
-      "tex": "assets/block/ores/diamond_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Lapis Block",
-      "tex": "assets/block/ores/lapis_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Emerald Block",
-      "tex": "assets/block/ores/emerald_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Obsidian Block",
-      "tex": "assets/block/ores/obsidian_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Amethyst Block",
-      "tex": "assets/block/ores/amethyst_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Quartz Block",
-      "tex": "assets/block/ores/quartz_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Redstone Block",
-      "tex": "assets/block/ores/redstone_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Manganese Block",
-      "tex": "assets/block/ores/manganese_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Cadmium Block",
-      "tex": "assets/block/ores/cadmium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Germanium Block",
-      "tex": "assets/block/ores/germanium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Selenium Block",
-      "tex": "assets/block/ores/selenium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Rhenium Block",
-      "tex": "assets/block/ores/rhenium_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Mercury Block",
-      "tex": "assets/block/ores/mercury_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Calcite Block",
-      "tex": "assets/block/ores/calcite_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Pyrite Block",
-      "tex": "assets/block/ores/pyrite_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Kaolin Block",
-      "tex": "assets/block/ores/kaolin_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Graphite Block",
-      "tex": "assets/block/ores/graphite_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Rock Salt Block",
-      "tex": "assets/block/ores/rock_salt_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Arsenic Block",
-      "tex": "assets/block/ores/arsenic_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Silicon Carbide Block",
-      "tex": "assets/block/ores/silicon_carbide_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Chromel Block",
-      "tex": "assets/block/ores/chromel_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Alumel Block",
-      "tex": "assets/block/ores/alumel_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "Bearing Steel Block",
-      "tex": "assets/block/ores/bearing_steel_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
-      "name": "NbTi Block",
-      "tex": "assets/block/ores/nbti_block.png",
-      "solid": true,
-      "hardness": 3.0
-    },
-    {
       "name": "Providence 1 Block",
       "tex": "assets/block/providence/providence_block_1.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 10 Block",
+      "tex": "assets/block/providence/providence_block_10.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 11 Block",
+      "tex": "assets/block/providence/providence_block_11.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Providence 12 Block",
+      "tex": "assets/block/providence/providence_block_12.png",
       "solid": true,
       "hardness": 3.0
     },
@@ -1584,22 +1079,527 @@
       "hardness": 3.0
     },
     {
-      "name": "Providence 10 Block",
-      "tex": "assets/block/providence/providence_block_10.png",
+      "name": "Pyrite Block",
+      "tex": "assets/block/ores/pyrite_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
-      "name": "Providence 11 Block",
-      "tex": "assets/block/providence/providence_block_11.png",
+      "name": "Quartz Block",
+      "tex": "assets/block/ores/quartz_block.png",
       "solid": true,
       "hardness": 3.0
     },
     {
-      "name": "Providence 12 Block",
-      "tex": "assets/block/providence/providence_block_12.png",
+      "name": "Quartz Ore",
+      "tex": "assets/block/ores/quartz_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Quartz Ore"
+    },
+    {
+      "name": "Red Hot Iron Block",
+      "tex": "assets/block/ores/red_hot_iron_block.png",
       "solid": true,
       "hardness": 3.0
+    },
+    {
+      "name": "Redstone Block",
+      "tex": "assets/block/ores/redstone_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Redstone Ore",
+      "tex": "assets/block/ores/redstone_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Redstone Ore"
+    },
+    {
+      "name": "Rhenium Block",
+      "tex": "assets/block/ores/rhenium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rhodium Block",
+      "tex": "assets/block/ores/rhodium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rock Salt Block",
+      "tex": "assets/block/ores/rock_salt_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rock Salt Ore",
+      "tex": "assets/block/ores/rock_salt_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Rock Salt Ore"
+    },
+    {
+      "name": "Roentgenium Block",
+      "tex": "assets/block/ores/roentgenium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rose Gold Block",
+      "tex": "assets/block/ores/rose_gold_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rubidium Block",
+      "tex": "assets/block/ores/rubidium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Ruthenium Block",
+      "tex": "assets/block/ores/ruthenium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Rutherfordium Block",
+      "tex": "assets/block/ores/rutherfordium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Samarium Block",
+      "tex": "assets/block/ores/samarium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Sand",
+      "tex": "assets/block/sand.png",
+      "solid": true,
+      "hardness": 0.5,
+      "drop": "Sand"
+    },
+    {
+      "name": "Selenium Block",
+      "tex": "assets/block/ores/selenium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Signalum Block",
+      "tex": "assets/block/ores/signalum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Silicon Block",
+      "tex": "assets/block/ores/silicon_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Silicon Bronze Block",
+      "tex": "assets/block/ores/silicon_bronze_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Silicon Carbide Block",
+      "tex": "assets/block/ores/silicon_carbide_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Silver Block",
+      "tex": "assets/block/ores/silver_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Silver Ore",
+      "tex": "assets/block/ores/silver_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Silver Ore"
+    },
+    {
+      "name": "Sodium Block",
+      "tex": "assets/block/ores/sodium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Solder Block",
+      "tex": "assets/block/ores/solder_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Stainless Steel Block",
+      "tex": "assets/block/ores/stainless_steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Steel Block",
+      "tex": "assets/block/ores/steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Stone",
+      "tex": "assets/block/stone.png",
+      "solid": true,
+      "hardness": 1.5,
+      "drop": "Cobblestone"
+    },
+    {
+      "name": "Strontium Block",
+      "tex": "assets/block/ores/strontium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Sulfur Block",
+      "tex": "assets/block/ores/sulfur_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Superheated Steel Block",
+      "tex": "assets/block/ores/superheated_steel_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tantalum Block",
+      "tex": "assets/block/ores/tantalum_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tantalum Ore",
+      "tex": "assets/block/ores/tantalum_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Tantalum Ore"
+    },
+    {
+      "name": "Tellurium Block",
+      "tex": "assets/block/ores/tellurium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tennessine Block",
+      "tex": "assets/block/ores/tennessine_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Terbium Block",
+      "tex": "assets/block/ores/terbium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Thallium Block",
+      "tex": "assets/block/ores/thallium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Thorium Block",
+      "tex": "assets/block/ores/thorium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Thorium Ore",
+      "tex": "assets/block/ores/thorium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Thorium Ore"
+    },
+    {
+      "name": "Thulium Block",
+      "tex": "assets/block/ores/thulium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tin Block",
+      "tex": "assets/block/ores/tin_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tin Ore",
+      "tex": "assets/block/ores/tin_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Tin Ore"
+    },
+    {
+      "name": "Titanium Block",
+      "tex": "assets/block/ores/titanium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Titanium Nitride Block",
+      "tex": "assets/block/ores/titanium_nitride_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Titanium Ore",
+      "tex": "assets/block/ores/titanium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Titanium Ore"
+    },
+    {
+      "name": "Tungsten Block",
+      "tex": "assets/block/ores/tungsten_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tungsten Carbide Block",
+      "tex": "assets/block/ores/tungsten_carbide_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Tungsten Ore",
+      "tex": "assets/block/ores/tungsten_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Tungsten Ore"
+    },
+    {
+      "name": "UEV Machine Casing",
+      "texTop": "assets/block/casings/uev_machine_casing_top.png",
+      "texSide": "assets/block/casings/uev_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uev_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UEV Machine Hull",
+      "texTop": "assets/block/casings/uev_machine_casing_top.png",
+      "texSide": "assets/block/casings/uev_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uev_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UHV Machine Casing",
+      "texTop": "assets/block/casings/uhv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uhv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uhv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UHV Machine Hull",
+      "texTop": "assets/block/casings/uhv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uhv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uhv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UIV Machine Casing",
+      "texTop": "assets/block/casings/uiv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uiv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uiv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UIV Machine Hull",
+      "texTop": "assets/block/casings/uiv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uiv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uiv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "ULV Machine Casing",
+      "texTop": "assets/block/casings/ulv_machine_casing_top.png",
+      "texSide": "assets/block/casings/ulv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/ulv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "ULV Machine Hull",
+      "texTop": "assets/block/casings/ulv_machine_casing_top.png",
+      "texSide": "assets/block/casings/ulv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/ulv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UMV Machine Casing",
+      "texTop": "assets/block/casings/umv_machine_casing_top.png",
+      "texSide": "assets/block/casings/umv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/umv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UMV Machine Hull",
+      "texTop": "assets/block/casings/umv_machine_casing_top.png",
+      "texSide": "assets/block/casings/umv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/umv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UV Machine Casing",
+      "texTop": "assets/block/casings/uv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UV Machine Hull",
+      "texTop": "assets/block/casings/uv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "UXV Machine Casing",
+      "texTop": "assets/block/casings/uxv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uxv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uxv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "UXV Machine Hull",
+      "texTop": "assets/block/casings/uxv_machine_casing_top.png",
+      "texSide": "assets/block/casings/uxv_machine_casing_side.png",
+      "texBottom": "assets/block/casings/uxv_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "Uranium Block",
+      "tex": "assets/block/ores/uranium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Uranium Ore",
+      "tex": "assets/block/ores/uranium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Uranium Ore"
+    },
+    {
+      "name": "Vanadium Block",
+      "tex": "assets/block/ores/vanadium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Vanadium Ore",
+      "tex": "assets/block/ores/vanadium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Vanadium Ore"
+    },
+    {
+      "name": "Vibranium Block",
+      "tex": "assets/block/ores/vibranium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "White Gold Block",
+      "tex": "assets/block/ores/white_gold_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Woods Metal Block",
+      "tex": "assets/block/ores/woods_metal_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Wrought Iron Block",
+      "tex": "assets/block/ores/wrought_iron_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Ytterbium Block",
+      "tex": "assets/block/ores/ytterbium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "ZPM Machine Casing",
+      "texTop": "assets/block/casings/zpm_machine_casing_top.png",
+      "texSide": "assets/block/casings/zpm_machine_casing_side.png",
+      "texBottom": "assets/block/casings/zpm_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "ZPM Machine Hull",
+      "texTop": "assets/block/casings/zpm_machine_casing_top.png",
+      "texSide": "assets/block/casings/zpm_machine_casing_side.png",
+      "texBottom": "assets/block/casings/zpm_machine_casing_bottom.png",
+      "solid": true,
+      "hardness": 3.0,
+      "overlayTex": "assets/block/hulls/overlay_energy_1a_out.png"
+    },
+    {
+      "name": "Zinc Block",
+      "tex": "assets/block/ores/zinc_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Zinc Ore",
+      "tex": "assets/block/ores/zinc_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Zinc Ore"
+    },
+    {
+      "name": "Zirconium Block",
+      "tex": "assets/block/ores/zirconium_block.png",
+      "solid": true,
+      "hardness": 3.0
+    },
+    {
+      "name": "Zirconium Ore",
+      "tex": "assets/block/ores/zirconium_ore.png",
+      "solid": true,
+      "hardness": 3.0,
+      "dropItem": "Raw Zirconium Ore"
     }
   ]
 }
