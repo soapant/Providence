@@ -16,6 +16,7 @@ typedef struct {
 static const ExtruderRelation extruderRelations[] = {
     {"plate", 1, 1, 0, 1.0, "Extruder Mold Plate"},
     {"rod", 1, 2, 0, 0.5, "Extruder Mold Rod"},
+    {"rod_long", 1, 1, 0, 1.0, "Extruder Mold Long Rod"},
     {"bolt", 1, 4, 0, 0.25, "Extruder Mold Bolt"},
     {"ring", 1, 4, 0, 0.5, "Extruder Mold Ring"},
     {"gear", 1, 1, 0, 2.0, "Extruder Mold Gear"},

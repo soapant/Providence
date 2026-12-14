@@ -815,6 +815,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Inductor"
+    },
+    {
+      "name": "Extruder Mold Long Rod",
+      "icon": "assets/item/long_rod_extruder_mold.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Extruder Mold Long Rod"
     }
   ]
 }

@@ -9,7 +9,9 @@
 
 static MachineSlot grinderSlots[] = {
     [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [1] = {.role = MACHINE_SLOT_INPUT},
+    [2] = {.role = MACHINE_SLOT_INPUT},
+    [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
 };
 
 static void GrinderInit(void) {
@@ -19,8 +21,8 @@ static void GrinderInit(void) {
       .recipeId = GRINDER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = grinderSlots,
-      .slotCount = 2,
-      .inputSlots = 1,
+      .slotCount = 4,
+      .inputSlots = 3,
       .outputSlots = 1,
       .fluidTankCount = 1,
       .fluidTanks =

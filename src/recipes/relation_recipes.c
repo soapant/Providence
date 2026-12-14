@@ -192,6 +192,18 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_LV) {
                    "Ceramic Tube -> 1 material_probe");
     recipe_tier(t, "1 material_barrel + 1 material_base_cap + 1 O Ring + 1 "
                    "Grease -> 1 material_piston_body");
+    recipe_tier(t, "1 material_pipe + 1 material_ring + 1 material_plate -> "
+                   "1 material_barrel");
+    recipe_tier(t, "1 material_plate + 1 material_ring + 1 "
+                   "material_piston_ring + 1 O Ring -> 1 material_piston_head");
+    recipe_tier(t, "1 material_rod + 1 material_pin + 1 Lip Seal + 1 Grease "
+                   "-> 1 material_piston_rod");
+    recipe_tier(t, "1 material_gear + 1 material_ring + 1 Ball Bearing + 1 "
+                   "Grease -> 1 material_pulley");
+    recipe_tier(t, "1 material_rod + 1 material_ring + 1 Ball Bearing + 1 "
+                   "Grease -> 1 material_rollers");
+    recipe_tier(t, "1 material_rotor + 1 material_plate + 1 material_ring + "
+                   "1 Ball Bearing -> 1 material_impeller");
   }
   recipe_tier(VOLT_ULV, "1 Steel Ingot + 1 Steel Rod -> 1 Solid Core");
   recipe_tier(VOLT_ULV, "1 Solid Core + 1 Circuit Board -> 1 SMC Core");

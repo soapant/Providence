@@ -23,7 +23,7 @@ static void StampingPressInit(void) {
       .minTier = VOLT_ULV,
       .slots = stampingPressSlots,
       .slotCount = 5,
-      .inputSlots = 2,
+      .inputSlots = 4,
       .outputSlots = 1,
       .fluidTankCount = 0,
       .defaultTime = 40,

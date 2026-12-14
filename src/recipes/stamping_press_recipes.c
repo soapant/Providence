@@ -29,6 +29,7 @@ RECIPE_MODULE(StampingPressRelationRecipes, "stamping_press", VOLT_ULV) {
   recipe("4 Steel Ingot -> 1 Steel I Beam");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Plate");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Rod");
+  recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Long Rod");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Bolt");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Ring");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Gear");
