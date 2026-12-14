@@ -1,5 +1,6 @@
 #include "item_history.h"
 #include "module_init.h"
+#include "save_io.h"
 #include "world.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -59,7 +60,6 @@ static bool SaveWriteItemHistory(World *world, uint32_t *len,
     count = ITEM_HISTORY_SLOTS;
   const char *names[ITEM_HISTORY_SLOTS];
   char fluidNames[ITEM_HISTORY_SLOTS][64];
-  size_t size = sizeof(uint32_t);
   for (int i = 0; i < count; i++) {
     if (ItemHistory_IsFluid(world->itemHistory[i])) {
       Fluid *fl = Fluid_Get(ItemHistory_FluidOf(world->itemHistory[i]));
@@ -72,24 +72,18 @@ static bool SaveWriteItemHistory(World *world, uint32_t *len,
                      : NULL;
       names[i] = (it != NULL && it->name != NULL) ? it->name : "";
     }
-    size += sizeof(uint16_t) + strlen(names[i]);
   }
-  unsigned char *buf = malloc(size);
-  if (buf == NULL)
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, (uint32_t)count);
+  for (int i = 0; i < count; i++)
+    SaveBuf_Str(&b, names[i]);
+  if (!b.ok) {
+    SaveBuf_Free(&b);
     return false;
-  unsigned char *p = buf;
-  uint32_t n32 = (uint32_t)count;
-  memcpy(p, &n32, sizeof(n32));
-  p += sizeof(n32);
-  for (int i = 0; i < count; i++) {
-    uint16_t n16 = (uint16_t)strlen(names[i]);
-    memcpy(p, &n16, sizeof(n16));
-    p += sizeof(n16);
-    memcpy(p, names[i], n16);
-    p += n16;
   }
-  *data = buf;
-  *len = (uint32_t)size;
+  *data = b.data;
+  *len = (uint32_t)b.len;
   return true;
 }
 
@@ -98,26 +92,17 @@ static bool SaveReadItemHistory(World *world, const unsigned char *data,
   (void)ud;
   if (len < sizeof(uint32_t))
     return false;
+  SaveCursor c = SaveCursor_Init(data, len);
   uint32_t count = 0;
-  memcpy(&count, data, sizeof(count));
+  if (!SaveCursor_U32(&c, &count))
+    return false;
   if (count > ITEM_HISTORY_SLOTS)
     count = ITEM_HISTORY_SLOTS;
-  const unsigned char *p = data + sizeof(count);
-  const unsigned char *end = data + len;
   world->itemHistoryCount = 0;
   for (uint32_t i = 0; i < count; i++) {
-    if ((size_t)(end - p) < sizeof(uint16_t))
-      return false;
-    uint16_t n16 = 0;
-    memcpy(&n16, p, sizeof(n16));
-    p += sizeof(n16);
-    if ((size_t)(end - p) < n16)
-      return false;
     char name[128];
-    size_t copy = n16 < sizeof(name) - 1 ? n16 : sizeof(name) - 1;
-    memcpy(name, p, copy);
-    name[copy] = '\0';
-    p += n16;
+    if (!SaveCursor_Str(&c, name, sizeof(name)))
+      return false;
     ItemId id = ITEM_NONE;
     if (name[0] == '!') {
       FluidId fid = Fluid_FromName(name + 1);
@@ -198,8 +183,9 @@ static bool SaveWriteItemBookmarks(World *world, uint32_t *len,
     return true;
   if (count > ITEM_BOOKMARK_SLOTS)
     count = ITEM_BOOKMARK_SLOTS;
-  const char *names[ITEM_BOOKMARK_SLOTS];
-  size_t size = sizeof(uint32_t);
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, (uint32_t)count);
   for (int i = 0; i < count; i++) {
     const char *name = "";
     if (world->itemBookmarks[i].kind == ITEM_BOOKMARK_ENTRY_FLUID) {
@@ -211,27 +197,15 @@ static bool SaveWriteItemBookmarks(World *world, uint32_t *len,
       if (it != NULL && it->name != NULL)
         name = it->name;
     }
-    names[i] = name;
-    size += sizeof(uint8_t) + sizeof(uint16_t) + strlen(name);
+    SaveBuf_U8(&b, world->itemBookmarks[i].kind);
+    SaveBuf_Str(&b, name);
   }
-  unsigned char *buf = malloc(size);
-  if (buf == NULL)
+  if (!b.ok) {
+    SaveBuf_Free(&b);
     return false;
-  unsigned char *p = buf;
-  uint32_t n32 = (uint32_t)count;
-  memcpy(p, &n32, sizeof(n32));
-  p += sizeof(n32);
-  for (int i = 0; i < count; i++) {
-    memcpy(p, &world->itemBookmarks[i].kind, sizeof(uint8_t));
-    p += sizeof(uint8_t);
-    uint16_t n16 = (uint16_t)strlen(names[i]);
-    memcpy(p, &n16, sizeof(n16));
-    p += sizeof(n16);
-    memcpy(p, names[i], n16);
-    p += n16;
   }
-  *data = buf;
-  *len = (uint32_t)size;
+  *data = b.data;
+  *len = (uint32_t)b.len;
   return true;
 }
 
@@ -240,28 +214,20 @@ static bool SaveReadItemBookmarks(World *world, const unsigned char *data,
   (void)ud;
   if (len < sizeof(uint32_t))
     return false;
+  SaveCursor c = SaveCursor_Init(data, len);
   uint32_t count = 0;
-  memcpy(&count, data, sizeof(count));
+  if (!SaveCursor_U32(&c, &count))
+    return false;
   if (count > ITEM_BOOKMARK_SLOTS)
     count = ITEM_BOOKMARK_SLOTS;
-  const unsigned char *p = data + sizeof(count);
-  const unsigned char *end = data + len;
   ItemBookmark_Clear(world);
   for (uint32_t i = 0; i < count; i++) {
-    if ((size_t)(end - p) < sizeof(uint8_t) + sizeof(uint16_t))
-      return false;
-    uint8_t kind = *p;
-    p += sizeof(uint8_t);
-    uint16_t n16 = 0;
-    memcpy(&n16, p, sizeof(n16));
-    p += sizeof(n16);
-    if ((size_t)(end - p) < n16)
+    uint8_t kind = 0;
+    if (!SaveCursor_U8(&c, &kind))
       return false;
     char name[128];
-    size_t copy = n16 < sizeof(name) - 1 ? n16 : sizeof(name) - 1;
-    memcpy(name, p, copy);
-    name[copy] = '\0';
-    p += n16;
+    if (!SaveCursor_Str(&c, name, sizeof(name)))
+      return false;
     if (name[0] == '\0' || kind > ITEM_BOOKMARK_ENTRY_FLUID)
       continue;
     uint16_t id = kind == ITEM_BOOKMARK_ENTRY_FLUID

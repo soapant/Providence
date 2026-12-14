@@ -6,7 +6,7 @@ RECIPE_MODULE(OreMillRecipes, "ore_mill", VOLT_ULV) {
   recipe("1 Crushed Stone -> 1 Stone Dust + 1 Stone Dust @50% + 1 Granite "
          "Dust @20% + 1 Basalt Dust @20% + 1 Limestone Dust @25% | 30s");
 
-  recipe("10 Stone Dust -> 6 Silica Dust + 2 Alumina Dust + 1 Iron Oxide Dust "
+  recipe("10 Stone Dust -> 2 Alumina Dust + 6 Silica Dust + 1 Iron Oxide Dust "
          "@75% + 1 Quicklime Dust @50% + 1 Magnesia Dust @35% + 1 Potash Dust "
          "@25% | 40s");
 
