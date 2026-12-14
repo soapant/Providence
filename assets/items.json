@@ -757,6 +757,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Circuit Board"
+    },
+    {
+      "name": "Flask",
+      "icon": "assets/item/sciences/science_flask.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Flask"
     }
   ]
 }
