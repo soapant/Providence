@@ -238,7 +238,9 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
     }
     cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_ITEM;
     cachedItemRank[cachedItemCount] = (unsigned char)rank;
-    cachedItemList[cachedItemCount++] = (ItemStack){(ItemId)i, 1};
+    cachedItemList[cachedItemCount] = (ItemStack){(ItemId)i, 1};
+    cachedItemList[cachedItemCount].durability = it->durability;
+    cachedItemCount++;
   }
   int fn = Fluid_Count();
   for (int i = 1; i < fn; i++) {

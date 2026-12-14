@@ -523,9 +523,11 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
           (cursor->id == slotStack->id &&
            cursor->fluid.id == slotStack->fluid.id &&
            cursor->fluid.amount == slotStack->fluid.amount)) {
-        if (cursor->id == 0)
+        if (cursor->id == 0) {
           *cursor = (ItemStack){
               slotStack->id, 0, {slotStack->fluid.id, slotStack->fluid.amount}};
+          cursor->durability = slotStack->durability;
+        }
         if (cursor->count < maxs)
           cursor->count++;
       }
@@ -538,6 +540,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       else {
         *cursor = (ItemStack){
             slotStack->id, 1, {slotStack->fluid.id, slotStack->fluid.amount}};
+        cursor->durability = slotStack->durability;
       }
     }
     return;
