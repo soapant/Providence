@@ -50,6 +50,10 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "1000 mB Ferrous Chloride + 1000 mB Hydrogen");
   recipe("1000 mB Ferrous Chloride + 500 mB Chlorine -> "
          "1000 mB Ferric Chloride");
+  recipe("1000 mB Vacuum Distillate + 250 mB Steam -> 750 mB Raffinate + "
+         "500 mB Aromatic Extract");
+  recipe("1000 mB Dewaxed Oil + 250 mB Hydrogen -> 1000 mB Lubricant + "
+         "250 mB Steam");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {

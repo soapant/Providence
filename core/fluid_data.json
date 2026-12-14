@@ -2446,5 +2446,49 @@
     "tooltip": "Ferrous Chloride",
     "voltageTier": "ULV",
     "timeValue": 1.5
+  },
+  {
+    "name": "vacuum_distillate",
+    "hex": "#6b4f2a",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "45",
+    "displayName": "Vacuum Distillate",
+    "tooltip": "Heavy neutral distillate from crude oil",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "raffinate",
+    "hex": "#b08d4f",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "55",
+    "displayName": "Raffinate",
+    "tooltip": "Extracted base oil stock",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "aromatic_extract",
+    "hex": "#4a3520",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "40",
+    "displayName": "Aromatic Extract",
+    "tooltip": "Aromatic hydrocarbon extract",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "dewaxed_oil",
+    "hex": "#c9a86a",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "60",
+    "displayName": "Dewaxed Oil",
+    "tooltip": "Dewaxed base oil stock",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
   }
 ]
