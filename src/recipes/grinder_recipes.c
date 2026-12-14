@@ -11,4 +11,5 @@ RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_ULV) {
   recipe("1 Quartz Dust -> 1 Piezo Disc");
   recipe("1 Neodymium Ingot -> 2 Neodymium Magnet");
   recipe("1 Sand -> 1 Silica Dust");
+  recipe("1 Charcoal Dust -> 1 Carbon Dust");
 }
