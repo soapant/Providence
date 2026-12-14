@@ -125,7 +125,7 @@ static void BuildMachineRecipes(bool assembler) {
                      "Steel Baffles + 1 Steel Gas Tank + 1 Level Sensor",
                      assembler);
   MachineRecipeRange(
-      VOLT_MV, "Tar Processing Unit",
+      VOLT_ULV, "Tar Processing Unit",
       "1 Steel Gas Tank + 1 material_coil + 1 Steel Baffles + 1 voltage_pump + "
       "1 material_pipe + 1 Level Sensor + 1 Gasket",
       assembler);

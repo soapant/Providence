@@ -26,7 +26,7 @@ static void TarProcessingUnitInit(void) {
       .baseName = "Tar Processing Unit",
       .overlayTex = "assets/block/machines/chemical_bath_overlay.png",
       .recipeId = TAR_RECIPE_ID,
-      .minTier = VOLT_MV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .fluidTanks =
           {
