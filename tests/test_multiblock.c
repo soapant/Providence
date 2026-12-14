@@ -137,7 +137,7 @@ static void InitGame(void) {
   Buses_Init();
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
-  Item_LoadManifest("assets/items.json");
+  Item_LoadManifest("core/items_data.json");
   Item_LoadProvidence();
   Item_InitRegistry();
   Recipes_Init();

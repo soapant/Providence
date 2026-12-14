@@ -159,7 +159,7 @@ void Game_InitData(void) {
   Item_LoadMisc("assets/item/misc");
   Item_LoadVoltageMaterials("assets/item/voltage_materials");
   Item_LoadTools("core/tools.json");
-  Item_LoadManifest("assets/items.json");
+  Item_LoadManifest("core/items_data.json");
   Item_LoadVoltageParts("core/voltage_data.json");
   Item_LoadProvidence();
   Item_LoadDusts("core/dust_data.json");

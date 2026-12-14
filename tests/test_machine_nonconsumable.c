@@ -49,7 +49,7 @@ static void InitGame(void) {
   assert(MachineTiers_Register(&td));
 
   Block_InitRegistry();
-  Item_LoadManifest("assets/items.json");
+  Item_LoadManifest("core/items_data.json");
   Item_InitRegistry();
   Recipes_Init();
 

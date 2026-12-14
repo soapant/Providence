@@ -24,7 +24,7 @@ static void InitGame(void) {
   OreGen_LoadData();
   Item_LoadOres("assets/item/ores");
   Item_LoadMisc("assets/item/misc");
-  Item_LoadManifest("assets/items.json");
+  Item_LoadManifest("core/items_data.json");
   Item_InitRegistry();
   Recipes_Init();
   Fluid_InitRegistry();

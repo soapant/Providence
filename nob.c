@@ -1,6 +1,8 @@
 #define NOB_IMPLEMENTATION
 #define NOB_EXPERIMENTAL_DELETE_OLD
 #include "nob.h"
+#include <dirent.h>
+#include <sys/stat.h>
 
 #define SRC_FOLDER "src"
 #define BUILD_FOLDER "build"
@@ -274,6 +276,342 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
   return nob_write_entire_file(stampPath, "ok\n", 3);
 }
 
+typedef struct {
+  uint32_t state[8];
+  uint64_t bitlen;
+  unsigned char data[64];
+  uint32_t datalen;
+} GenSha256;
+
+static const uint32_t genSha256K[64] = {
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
+    0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+    0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+    0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+    0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+    0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+    0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+    0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+    0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2};
+
+#define GEN_ROTR(x, n) (((x) >> (n)) | ((x) << (32 - (n))))
+
+static void gen_sha256_transform(GenSha256 *ctx, const unsigned char data[]) {
+  uint32_t m[64];
+  for (int i = 0, j = 0; i < 16; ++i, j += 4)
+    m[i] = ((uint32_t)data[j] << 24) | ((uint32_t)data[j + 1] << 16) |
+           ((uint32_t)data[j + 2] << 8) | ((uint32_t)data[j + 3]);
+  for (int i = 16; i < 64; ++i) {
+    uint32_t s0 = GEN_ROTR(m[i - 15], 7) ^ GEN_ROTR(m[i - 15], 18) ^
+                  (m[i - 15] >> 3);
+    uint32_t s1 = GEN_ROTR(m[i - 2], 17) ^ GEN_ROTR(m[i - 2], 19) ^
+                  (m[i - 2] >> 10);
+    m[i] = m[i - 16] + s0 + m[i - 7] + s1;
+  }
+  uint32_t a = ctx->state[0], b = ctx->state[1], c = ctx->state[2],
+           d = ctx->state[3], e = ctx->state[4], f = ctx->state[5],
+           g = ctx->state[6], h = ctx->state[7];
+  for (int i = 0; i < 64; ++i) {
+    uint32_t S1 = GEN_ROTR(e, 6) ^ GEN_ROTR(e, 11) ^ GEN_ROTR(e, 25);
+    uint32_t ch = (e & f) ^ (~e & g);
+    uint32_t t1 = h + S1 + ch + genSha256K[i] + m[i];
+    uint32_t S0 = GEN_ROTR(a, 2) ^ GEN_ROTR(a, 13) ^ GEN_ROTR(a, 22);
+    uint32_t maj = (a & b) ^ (a & c) ^ (b & c);
+    uint32_t t2 = S0 + maj;
+    h = g;
+    g = f;
+    f = e;
+    e = d + t1;
+    d = c;
+    c = b;
+    b = a;
+    a = t1 + t2;
+  }
+  ctx->state[0] += a;
+  ctx->state[1] += b;
+  ctx->state[2] += c;
+  ctx->state[3] += d;
+  ctx->state[4] += e;
+  ctx->state[5] += f;
+  ctx->state[6] += g;
+  ctx->state[7] += h;
+}
+
+static void gen_sha256_init(GenSha256 *ctx) {
+  ctx->datalen = 0;
+  ctx->bitlen = 0;
+  ctx->state[0] = 0x6a09e667;
+  ctx->state[1] = 0xbb67ae85;
+  ctx->state[2] = 0x3c6ef372;
+  ctx->state[3] = 0xa54ff53a;
+  ctx->state[4] = 0x510e527f;
+  ctx->state[5] = 0x9b05688c;
+  ctx->state[6] = 0x1f83d9ab;
+  ctx->state[7] = 0x5be0cd19;
+}
+
+static void gen_sha256_update(GenSha256 *ctx, const unsigned char data[],
+                              size_t len) {
+  for (size_t i = 0; i < len; ++i) {
+    ctx->data[ctx->datalen] = data[i];
+    ctx->datalen++;
+    if (ctx->datalen == 64) {
+      gen_sha256_transform(ctx, ctx->data);
+      ctx->bitlen += 512;
+      ctx->datalen = 0;
+    }
+  }
+}
+
+static void gen_sha256_final(GenSha256 *ctx, unsigned char hash[]) {
+  uint32_t i = ctx->datalen;
+  if (ctx->datalen < 56) {
+    ctx->data[i++] = 0x80;
+    while (i < 56)
+      ctx->data[i++] = 0x00;
+  } else {
+    ctx->data[i++] = 0x80;
+    while (i < 64)
+      ctx->data[i++] = 0x00;
+    gen_sha256_transform(ctx, ctx->data);
+    memset(ctx->data, 0, 56);
+  }
+  ctx->bitlen += ctx->datalen * 8;
+  ctx->data[63] = (unsigned char)ctx->bitlen;
+  ctx->data[62] = (unsigned char)(ctx->bitlen >> 8);
+  ctx->data[61] = (unsigned char)(ctx->bitlen >> 16);
+  ctx->data[60] = (unsigned char)(ctx->bitlen >> 24);
+  ctx->data[59] = (unsigned char)(ctx->bitlen >> 32);
+  ctx->data[58] = (unsigned char)(ctx->bitlen >> 40);
+  ctx->data[57] = (unsigned char)(ctx->bitlen >> 48);
+  ctx->data[56] = (unsigned char)(ctx->bitlen >> 56);
+  gen_sha256_transform(ctx, ctx->data);
+  for (int j = 0; j < 4; ++j) {
+    for (int k = 0; k < 8; ++k) {
+      hash[k + (j * 4)] = (unsigned char)((ctx->state[j] >> (24 - k * 8)) & 0xff);
+    }
+  }
+}
+
+static uint64_t gen_data_hash(const void *data, size_t len) {
+  GenSha256 ctx;
+  unsigned char hash[32];
+  gen_sha256_init(&ctx);
+  gen_sha256_update(&ctx, (const unsigned char *)data, len);
+  gen_sha256_final(&ctx, hash);
+  uint64_t v = 0;
+  for (int i = 0; i < 8; i++)
+    v |= (uint64_t)hash[i] << (8 * i);
+  return v;
+}
+
+static void gen_collect_pack_dir(const char *dir, bool topAssets,
+                                 Nob_File_Paths *out) {
+  DIR *d = opendir(dir);
+  if (d == NULL)
+    return;
+  struct dirent *ent;
+  while ((ent = readdir(d)) != NULL) {
+    if (ent->d_name[0] == '.' &&
+        (ent->d_name[1] == '\0' ||
+         (ent->d_name[1] == '.' && ent->d_name[2] == '\0')))
+      continue;
+    char path[1024];
+    snprintf(path, sizeof(path), "%s/%s", dir, ent->d_name);
+    struct stat st;
+    if (stat(path, &st) != 0)
+      continue;
+    if (S_ISDIR(st.st_mode)) {
+      if (topAssets &&
+          (strcmp(ent->d_name, "item") == 0 ||
+           strcmp(ent->d_name, "block") == 0 ||
+           strcmp(ent->d_name, "atlas") == 0))
+        continue;
+      gen_collect_pack_dir(path, false, out);
+    } else if (S_ISREG(st.st_mode)) {
+      nob_da_append(out, strdup(path));
+    }
+  }
+  closedir(d);
+}
+
+static int gen_strcmp_ptr(const void *a, const void *b) {
+  return strcmp(*(const char *const *)a, *(const char *const *)b);
+}
+
+static void gen_sb_append_u16le(Nob_String_Builder *sb, uint16_t v) {
+  unsigned char b[2] = {(unsigned char)v, (unsigned char)(v >> 8)};
+  nob_sb_append_buf(sb, b, sizeof(b));
+}
+
+static void gen_sb_append_u32le(Nob_String_Builder *sb, uint32_t v) {
+  unsigned char b[4];
+  for (int i = 0; i < 4; i++)
+    b[i] = (unsigned char)(v >> (8 * i));
+  nob_sb_append_buf(sb, b, sizeof(b));
+}
+
+static void gen_sb_append_u64le(Nob_String_Builder *sb, uint64_t v) {
+  unsigned char b[8];
+  for (int i = 0; i < 8; i++)
+    b[i] = (unsigned char)(v >> (8 * i));
+  nob_sb_append_buf(sb, b, sizeof(b));
+}
+
+static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
+  char pngPath[256], metaPath[256];
+  snprintf(pngPath, sizeof(pngPath), "build/atlas/%s.png", name);
+  snprintf(metaPath, sizeof(metaPath), "build/atlas/%s.meta", name);
+  if (!nob_file_exists(pngPath) || !nob_file_exists(metaPath))
+    return false;
+  Nob_String_Builder png = {0};
+  if (!nob_read_entire_file(pngPath, &png))
+    return false;
+  Nob_String_Builder meta = {0};
+  if (!nob_read_entire_file(metaPath, &meta)) {
+    nob_sb_free(png);
+    return false;
+  }
+  nob_sb_append_null(&meta);
+  unsigned long long sig = 0;
+  int npaths = 0, tpr = 0, px = 0;
+  if (sscanf(meta.items, "%llu %d %d %d", &sig, &npaths, &tpr, &px) != 4) {
+    nob_sb_free(png);
+    nob_sb_free(meta);
+    return false;
+  }
+  const char *prefixFmt = "providence_%s_atlas";
+  char prefix[128];
+  snprintf(prefix, sizeof(prefix), prefixFmt, name);
+  nob_sb_append_cstr(lines, "__asm__(\n");
+  nob_sb_append_cstr(lines, "\".section .rodata\\n\"\n");
+  nob_sb_appendf(lines, "\".global %s_data\\n\"\n", prefix);
+  nob_sb_appendf(lines, "\"%s_data:\\n\"\n", prefix);
+  nob_sb_appendf(lines, "\".incbin \\\"build/atlas/%s.png\\\"\\n\"\n", name);
+  nob_sb_append_cstr(lines, ");\n");
+  nob_sb_appendf(lines, "extern const unsigned char %s_data[];\n", prefix);
+  nob_sb_appendf(lines, "const unsigned char *%s_png = %s_data;\n", prefix,
+                 prefix);
+  nob_sb_appendf(lines, "const unsigned int %s_png_len = %zuU;\n", prefix,
+                 png.count);
+  nob_sb_appendf(lines, "const unsigned long long %s_png_hash = %lluULL;\n",
+                 prefix, (unsigned long long)gen_data_hash(png.items, png.count));
+  nob_sb_appendf(lines, "const unsigned long long %s_sig = %lluULL;\n", prefix,
+                 sig);
+  nob_sb_appendf(lines, "const int %s_npaths = %d;\n", prefix, npaths);
+  nob_sb_appendf(lines, "const int %s_tilesPerRow = %d;\n", prefix, tpr);
+  nob_sb_appendf(lines, "const int %s_pixelSize = %d;\n", prefix, px);
+  nob_sb_append_cstr(lines, "\n");
+  nob_sb_free(png);
+  nob_sb_free(meta);
+  return true;
+}
+
+static bool gen_embedded_run(void) {
+  Nob_String_Builder lines = {0};
+  nob_sb_append_cstr(&lines, "#include <stddef.h>\n\n");
+  if (!gen_emit_atlas(&lines, "items") || !gen_emit_atlas(&lines, "blocks")) {
+    nob_sb_free(lines);
+    return false;
+  }
+
+  Nob_File_Paths rels = {0};
+  gen_collect_pack_dir("assets", true, &rels);
+  DIR *core = opendir("core");
+  if (core != NULL) {
+    struct dirent *ent;
+    while ((ent = readdir(core)) != NULL) {
+      size_t len = strlen(ent->d_name);
+      if (ent->d_name[0] == '.' || len < 5 ||
+          strcmp(ent->d_name + len - 5, ".json") != 0)
+        continue;
+      char path[1024];
+      snprintf(path, sizeof(path), "core/%s", ent->d_name);
+      struct stat st;
+      if (stat(path, &st) == 0 && S_ISREG(st.st_mode))
+        nob_da_append(&rels, strdup(path));
+    }
+    closedir(core);
+  }
+  qsort(rels.items, rels.count, sizeof(rels.items[0]), gen_strcmp_ptr);
+
+  Nob_String_Builder *blobs =
+      calloc(rels.count > 0 ? rels.count : 1, sizeof(*blobs));
+  uint64_t headerSize = 8;
+  for (size_t i = 0; i < rels.count; i++) {
+    if (!nob_read_entire_file(rels.items[i], &blobs[i]))
+      return false;
+    headerSize += 2 + strlen(rels.items[i]) + 16;
+  }
+  Nob_String_Builder pack = {0};
+  nob_sb_append_buf(&pack, "PAK1", 4);
+  gen_sb_append_u32le(&pack, (uint32_t)rels.count);
+  uint64_t offset = headerSize;
+  for (size_t i = 0; i < rels.count; i++) {
+    gen_sb_append_u16le(&pack, (uint16_t)strlen(rels.items[i]));
+    nob_sb_append_cstr(&pack, rels.items[i]);
+    gen_sb_append_u64le(&pack, offset);
+    gen_sb_append_u64le(&pack, (uint64_t)blobs[i].count);
+    offset += blobs[i].count;
+  }
+  for (size_t i = 0; i < rels.count; i++) {
+    if (blobs[i].count > 0)
+      nob_sb_append_buf(&pack, blobs[i].items, blobs[i].count);
+    nob_sb_free(blobs[i]);
+  }
+  free(blobs);
+
+  bool packSame = false;
+  Nob_String_Builder existing = {0};
+  if (nob_read_entire_file("build/assets.pack", &existing) &&
+      existing.count == pack.count &&
+      memcmp(existing.items, pack.items, pack.count) == 0)
+    packSame = true;
+  nob_sb_free(existing);
+  if (!packSame &&
+      !nob_write_entire_file("build/assets.pack", pack.items, pack.count)) {
+    nob_sb_free(pack);
+    nob_sb_free(lines);
+    return false;
+  }
+
+  nob_sb_append_cstr(&lines, "__asm__(\n");
+  nob_sb_append_cstr(&lines, "\".section .rodata\\n\"\n");
+  nob_sb_append_cstr(&lines, "\".global providence_assets_pack_data\\n\"\n");
+  nob_sb_append_cstr(&lines, "\"providence_assets_pack_data:\\n\"\n");
+  nob_sb_append_cstr(&lines, "\".incbin \\\"build/assets.pack\\\"\\n\"\n");
+  nob_sb_append_cstr(&lines, ");\n");
+  nob_sb_append_cstr(&lines,
+                     "extern const unsigned char providence_assets_pack_data[];\n");
+  nob_sb_append_cstr(&lines,
+                     "const unsigned char *providence_assets_pack = "
+                     "providence_assets_pack_data;\n");
+  nob_sb_appendf(&lines, "const unsigned int providence_assets_pack_len = %zuU;\n",
+                 pack.count);
+  nob_sb_appendf(&lines,
+                 "const unsigned long long providence_assets_pack_hash = "
+                 "%lluULL;\n",
+                 (unsigned long long)gen_data_hash(pack.items, pack.count));
+  nob_sb_free(pack);
+
+  bool textSame = false;
+  Nob_String_Builder existingC = {0};
+  if (nob_read_entire_file("build/embedded_data.c", &existingC) &&
+      existingC.count == lines.count &&
+      memcmp(existingC.items, lines.items, lines.count) == 0)
+    textSame = true;
+  nob_sb_free(existingC);
+  if (!textSame &&
+      !nob_write_entire_file("build/embedded_data.c", lines.items, lines.count)) {
+    nob_sb_free(lines);
+    return false;
+  }
+  nob_sb_free(lines);
+  return true;
+}
+
 static bool gen_textures(bool force) {
   if (!nob_mkdir_if_not_exists("build/gen_stamps"))
     return false;
@@ -288,16 +626,7 @@ static bool gen_textures(bool force) {
       if (!gen_force_clean_dir(dirs[i]))
         return false;
     }
-    if (nob_file_exists("assets/ores.json")) {
-      nob_log(NOB_INFO, "force: deleting assets/ores.json");
-      if (!nob_delete_file("assets/ores.json"))
-        return false;
-    }
-    if (nob_file_exists("assets/misc.json")) {
-      nob_log(NOB_INFO, "force: deleting assets/misc.json");
-      if (!nob_delete_file("assets/misc.json"))
-        return false;
-    }
+
   }
   static const GenTextureStep steps[] = {
       {.dir = "assets/item/ores",
@@ -393,9 +722,8 @@ static bool gen_textures(bool force) {
       return false;
   }
   Nob_Cmd cmd = {0};
-  static const char *gen_skip[] = {"apply_colors.py",  "common.py",
-                                   "material_data.py", "ore_recipes.py",
-                                   "gen_embedded.py"};
+  static const char *gen_skip[] = {"apply_colors.py", "common.py",
+                                   "material_data.py"};
   Nob_File_Paths gen_tools = {0};
   if (!nob_read_entire_dir("tools", &gen_tools))
     return false;
@@ -683,9 +1011,7 @@ int main(int argc, char **argv) {
       nob_cmd_append(&bake, BIN_OUTPUT, "--bake-atlas");
       if (!nob_cmd_run(&bake))
         return 1;
-      Nob_Cmd gen = {0};
-      nob_cmd_append(&gen, "python3", "tools/gen_embedded.py");
-      if (!nob_cmd_run(&gen))
+      if (!gen_embedded_run())
         return 1;
       Nob_Cmd cc = {0};
       nob_cc(&cc);
