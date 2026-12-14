@@ -104,16 +104,11 @@ static void RelationShapedMaterial(const MaterialData *mat) {
                       mat->name);
     Material_FormName(outName, sizeof(outName), shapedRelations[r].outForm,
                       mat->name);
-    StrBuf outBuf, keyBuf;
-    SB_Init(&outBuf);
-    SB_Init(&keyBuf);
-    SB_Printf(&outBuf, "1 %s", outName);
-    SB_Printf(&keyBuf, "I=%s", inName);
-    const char *keys[1] = {keyBuf.data};
-    Recipe_ParseShaped(__FILE__, __LINE__, outBuf.data, "III", "III", "III",
-                       keys, 1);
-    SB_Free(&outBuf);
-    SB_Free(&keyBuf);
+    char outBuf[256], keyBuf[256];
+    snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
+    snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
+    const char *keys[1] = {keyBuf};
+    Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys, 1);
   }
 }
 

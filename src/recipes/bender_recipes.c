@@ -1,8 +1,8 @@
 #include "recipes.h"
 #include "module_init.h"
 #include "material_data.h"
-#include "strbuf.h"
 #include <math.h>
+#include <stdio.h>
 
 typedef struct {
   const char *outForm;
@@ -30,12 +30,11 @@ static void RelationBenderMaterial(const MaterialData *mat) {
     const BenderRelation *rel = &benderRelations[r];
     char outName[192];
     Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
-    StrBuf buf;
-    SB_Init(&buf);
-    SB_Printf(&buf, "%d %s -> %d %s | %ldt | mode:%d", 1, inName, rel->outCount,
-              outName, RelationTicks(rel->timeMult, mat), rel->mode);
-    recipe(buf.data);
-    SB_Free(&buf);
+    char buf[512];
+    snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
+             rel->outCount, outName, RelationTicks(rel->timeMult, mat),
+             rel->mode);
+    recipe(buf);
   }
 }
 

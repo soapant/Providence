@@ -1,7 +1,6 @@
 #include "recipes.h"
 #include "module_init.h"
 #include "material_data.h"
-#include "strbuf.h"
 #include <math.h>
 #include <stdio.h>
 
@@ -45,25 +44,21 @@ static void RelationExtruderMaterial(const MaterialData *mat) {
     else
       snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
                rel->outWire);
-    StrBuf buf;
-    SB_Init(&buf);
-    SB_Printf(&buf, "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount, inName,
-              rel->mold, rel->outCount, outName,
-              RelationTicks(rel->timeMult, mat));
-    recipe(buf.data);
-    SB_Free(&buf);
+    char buf[512];
+    snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount,
+             inName, rel->mold, rel->outCount, outName,
+             RelationTicks(rel->timeMult, mat));
+    recipe(buf);
   }
   char plateName[192], pipeName[192];
   Material_FormName(plateName, sizeof(plateName), "plate", mat->name);
   Material_FormName(pipeName, sizeof(pipeName), "pipe", mat->name);
-  StrBuf pipeBuf;
-  SB_Init(&pipeBuf);
-  SB_Printf(&pipeBuf,
-            "1 %s + ~1 Extruder Mold Normal Pipe -> "
-            "1 %s",
-            plateName, pipeName);
-  recipe(pipeBuf.data);
-  SB_Free(&pipeBuf);
+  char pipeBuf[512];
+  snprintf(pipeBuf, sizeof(pipeBuf),
+           "1 %s + ~1 Extruder Mold Normal Pipe -> "
+           "1 %s",
+           plateName, pipeName);
+  recipe(pipeBuf);
 }
 
 RECIPE_MODULE(ExtruderRelationRecipes, "extruder", VOLT_ULV) {

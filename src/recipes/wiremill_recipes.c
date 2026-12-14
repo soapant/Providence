@@ -1,7 +1,6 @@
 #include "recipes.h"
 #include "module_init.h"
 #include "material_data.h"
-#include "strbuf.h"
 #include <stdio.h>
 
 typedef struct {
@@ -28,12 +27,10 @@ static void RelationWiremillMaterial(const MaterialData *mat) {
                rel->outWire);
     else
       Material_FormName(outName, sizeof(outName), "wire_fine", mat->name);
-    StrBuf buf;
-    SB_Init(&buf);
-    SB_Printf(&buf, "%d %s -> %d %s | mode:%d", rel->inCount, inName,
-              rel->outCount, outName, rel->mode);
-    recipe(buf.data);
-    SB_Free(&buf);
+    char buf[512];
+    snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount, inName,
+             rel->outCount, outName, rel->mode);
+    recipe(buf);
   }
 }
 
