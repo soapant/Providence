@@ -2501,5 +2501,16 @@
     "tooltip": "Sulfur Trioxide",
     "voltageTier": "ULV",
     "timeValue": 1.5
+  },
+  {
+    "name": "hydrogen_sulfide",
+    "hex": "#9a9a58",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "55",
+    "displayName": "Hydrogen Sulfide",
+    "tooltip": "Hydrogen Sulfide",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
   }
 ]

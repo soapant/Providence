@@ -18,10 +18,10 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1000 mB Methane -> 600 mB Ethylene + 400 mB Hydrogen");
   recipe("1 Coal Dust + 2000 mB Hydrogen -> 250 mB Benzene + "
          "500 mB Methane");
-  recipe("1000 mB Tar -> 250 mB Benzene + 250 mB Naphthalene Oil + "
-         "1 Coke Dust");
-  recipe("1000 mB Natural Gas + 500 mB Oxygen -> 1 Sulfur Dust + "
-         "1000 mB Carbon Dioxide + 1000 mB Water");
+  recipe("1000 mB Natural Gas -> 500 mB Hydrogen Sulfide + "
+         "500 mB Methane");
+  recipe("500 mB Hydrogen Sulfide + 250 mB Oxygen -> 1 Sulfur Dust + "
+         "500 mB Water");
   recipe("500 mB Sulfur Dioxide + 250 mB Oxygen + ~1 Catalyst -> "
          "500 mB Sulfur Trioxide");
   recipe("750 mB Benzene + 250 mB Ethylene -> 1000 mB Styrene + "
