@@ -689,9 +689,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
   int bx = game->guiBlockX, by = game->guiBlockY, bz = game->guiBlockZ;
   BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
   const MachineDef *m = bid != BLOCK_AIR ? Block_GetMachineDef(bid) : NULL;
-  if (m == NULL)
-    return false;
   bool isCrafting = strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
+  bool useCraftGrid = isCrafting && !game->guiOpen;
+  if (!useCraftGrid && m == NULL)
+    return false;
   if (!isCrafting) {
     const char *rid =
         m->recipeId != NULL && m->recipeId[0] != '\0' ? m->recipeId : m->id;
@@ -722,11 +723,12 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       craftRuns = 1;
   }
 
-  ItemCapability mic = {&game->world, bx, by, bz, m->slotCount};
-  FluidCapability mfc = {&game->world, bx, by, bz, m->fluidTankCount};
-  if (m->slotCount > 0)
+  ItemCapability mic = {&game->world, bx, by, bz, m != NULL ? m->slotCount : 0};
+  FluidCapability mfc = {&game->world, bx, by, bz,
+                        m != NULL ? m->fluidTankCount : 0};
+  if (!useCraftGrid && m->slotCount > 0)
     ItemCap_Ensure(&mic, m->slotCount);
-  if (m->fluidTankCount > 0)
+  if (!useCraftGrid && m->fluidTankCount > 0)
     FluidCap_Ensure(&mfc, m->fluidTankCount);
 
   char missBuf[512];
@@ -740,6 +742,17 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     if (ing->amount == 0)
       continue;
     if (ing->kind == INGREDIENT_FLUID) {
+      if (useCraftGrid) {
+        anyMissing = true;
+        const char *fname =
+            Fluid_Get(ing->fluid) != NULL ? Fluid_Get(ing->fluid)->name : "?";
+        int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
+                         "%s%s %llumB", missLen ? "\n" : "", fname,
+                         (unsigned long long)(ing->amount * craftRuns));
+        if (n > 0 && missLen + (size_t)n < sizeof(missBuf))
+          missLen += (size_t)n;
+        continue;
+      }
       if (m->fluidTankCount <= 0)
         continue;
       int tank = -1;
@@ -819,7 +832,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     if (slot < 0)
       continue;
     ItemStack dst = {0};
-    ItemCap_Get(&mic, slot, &dst);
+    if (useCraftGrid)
+      dst = game->craftInv[slot];
+    else
+      ItemCap_Get(&mic, slot, &dst);
     uint64_t maxs = (uint64_t)ItemStack_Max(want.id);
     uint64_t room = 0;
     if (dst.count == 0)
@@ -830,6 +846,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     uint64_t move = need < room ? need : room;
     uint64_t have = 0;
     Bingo_InvCountItem(game, want.id, &have);
+    if (useCraftGrid && dst.id == want.id && dst.count > 0 && have >= dst.count)
+      have -= dst.count;
     if (have < move)
       move = have;
     uint64_t moved = 0;
@@ -839,6 +857,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
         ItemStack *src = k < 36 ? &game->mainInv[k] : &game->craftInv[k - 36];
         if (k == 36)
           src = &game->cursorStack;
+        if (useCraftGrid && src == &game->craftInv[slot])
+          continue;
         if (src->id != want.id || src->count == 0)
           continue;
         uint64_t take =
@@ -852,7 +872,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
           ns.durability = src->durability;
         }
         ns.count += take;
-        ItemCap_Set(&mic, slot, ns);
+        if (useCraftGrid)
+          game->craftInv[slot] = ns;
+        else
+          ItemCap_Set(&mic, slot, ns);
         dst = ns;
         moved += take;
         progress = true;
@@ -871,7 +894,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
           ns.durability = game->cursorStack.durability;
         }
         ns.count += take;
-        ItemCap_Set(&mic, slot, ns);
+        if (useCraftGrid)
+          game->craftInv[slot] = ns;
+        else
+          ItemCap_Set(&mic, slot, ns);
         dst = ns;
         moved += take;
         progress = true;
@@ -908,9 +934,9 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
   int bx = game->guiBlockX, by = game->guiBlockY, bz = game->guiBlockZ;
   BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
   const MachineDef *m = bid != BLOCK_AIR ? Block_GetMachineDef(bid) : NULL;
-  if (m == NULL)
-    return false;
   bool isCrafting = strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
+  if (!isCrafting && m == NULL)
+    return false;
   if (!isCrafting) {
     const char *rid =
         m->recipeId != NULL && m->recipeId[0] != '\0' ? m->recipeId : m->id;
@@ -982,9 +1008,9 @@ static bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
   int bx = game->guiBlockX, by = game->guiBlockY, bz = game->guiBlockZ;
   BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
   const MachineDef *m = bid != BLOCK_AIR ? Block_GetMachineDef(bid) : NULL;
-  if (m == NULL)
-    return false;
   bool isCrafting = strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
+  if (!isCrafting && m == NULL)
+    return false;
   if (!isCrafting && strcmp(r->machine, m->id) != 0 &&
       (m->recipeId == NULL || strcmp(m->recipeId, r->machine) != 0))
     return false;
@@ -992,7 +1018,8 @@ static bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
   if (!ok)
     return false;
   game->recipeView.open = false;
-  Gui_OpenMachine(game, &game->world, bx, by, bz, m);
+  if (m != NULL && game->guiOpen)
+    Gui_OpenMachine(game, &game->world, bx, by, bz, m);
   return true;
 }
 
@@ -1433,7 +1460,9 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     Vector2 mouse = GetMousePosition();
     bool hot = CheckCollisionPointRec(mouse, fillBtn);
     bool fillMatches = false;
-    {
+    if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
+      fillMatches = true;
+    } else {
       BlockId bid = (BlockId)World_GetBlock(&game->world, game->guiBlockX,
                                             game->guiBlockY, game->guiBlockZ);
       const MachineDef *bm = bid != BLOCK_AIR ? Block_GetMachineDef(bid) : NULL;
@@ -1441,9 +1470,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         const char *rid = bm->recipeId != NULL && bm->recipeId[0] != '\0'
                               ? bm->recipeId
                               : bm->id;
-        fillMatches =
-            strcmp(rid, r->machine) == 0 ||
-            strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
+        fillMatches = strcmp(rid, r->machine) == 0;
       }
     }
     if (fillMatches) {
