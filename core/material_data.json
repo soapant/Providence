@@ -2117,6 +2117,8 @@
     "crush_chanced_outputs": "stone_dust:20;calcite:8;fluorite:10",
     "crush_output_fluid": "ore_slurry",
     "concentration": "sorting",
+    "process": "roast",
+    "purify_fluid": "sulfuric_acid",
     "timeValue": 0.8
   }
 ]

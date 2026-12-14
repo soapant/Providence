@@ -9,4 +9,5 @@ RECIPE_MODULE(WindingMachineRelationRecipes, "winding_machine", VOLT_LV) {
                    "1 material_coil");
     recipe_tier(t, "2 material_wire -> 1 material_spring");
   }
+  recipe("2 Steel Rod -> 1 Steel Spring");
 }
