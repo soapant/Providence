@@ -1,4 +1,5 @@
 #include "block.h"
+#include "capability.h"
 #include "machines.h"
 #include "module_init.h"
 #include "energy_tier.h"
@@ -11,33 +12,16 @@
 
 #define INFINITE_SOURCE_CAPACITY ((uint64_t)1 << 60)
 
-static const int infiniteSourceDirs[6][3] = {
-    {1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1},
-};
-
 static void InfiniteSourceTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world)
     return;
   BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
   if (e == NULL)
     return;
-  if (e->amount < e->capacity)
-    e->amount = e->capacity;
-  for (int d = 0; d < 6; d++) {
-    int nx = ctx->x + infiniteSourceDirs[d][0];
-    int ny = ctx->y + infiniteSourceDirs[d][1];
-    int nz = ctx->z + infiniteSourceDirs[d][2];
-    for (int storage = 0; storage < 4; storage++) {
-      uint64_t amount = 0, cap = 0, maxReceive = 0, maxExtract = 0;
-      if (!World_BlockStateGetEnergyEx(ctx->world, nx, ny, nz, storage,
-                                       &amount, &cap, &maxReceive,
-                                       &maxExtract))
-        break;
-      World_BlockStateTransferEnergyInternal(ctx->world, ctx->x, ctx->y,
-                                             ctx->z, 0, nx, ny, nz, storage,
-                                             UINT64_MAX);
-    }
-  }
+  e->amount = e->capacity;
+  EnergyCapability cap = {ctx->world, ctx->x, ctx->y, ctx->z,
+                          ctx->def->energyStorageCount};
+  EnergyCap_PushToNeighbors(&cap, 0, UINT64_MAX);
   if (e->amount < e->capacity)
     e->amount = e->capacity;
 }

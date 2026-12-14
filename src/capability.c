@@ -637,6 +637,25 @@ uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
                                         dstStorage, amount);
 }
 
+uint64_t EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
+                                   uint64_t amount) {
+  if (!src || !src->world || amount == 0)
+    return 0;
+  uint64_t total = 0;
+  for (BlockDir dir = BLOCK_DIR_NEG_Y; dir < BLOCK_DIR_COUNT; dir++) {
+    int dx, dy, dz;
+    BlockDir_Delta(dir, &dx, &dy, &dz);
+    EnergyCapability dst;
+    if (!World_GetEnergyCapability(src->world, src->x + dx, src->y + dy,
+                                   src->z + dz, &dst))
+      continue;
+    for (int ds = 0; ds < dst.storageCount; ds++)
+      total += EnergyCap_TransferOnSide(src, srcStorage, &dst, ds, amount, dir,
+                                        BlockDir_Opposite(dir));
+  }
+  return total;
+}
+
 bool EnergyCap_StorageCanReceive(const EnergyCapability *cap, int storage) {
   CapCtx ctx;
   if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
