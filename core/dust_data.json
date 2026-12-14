@@ -29,10 +29,10 @@
   },
   {
     "name": "limestone",
-    "hex": "#d9d4c3",
-    "hue_shift": "46.36",
-    "saturation": "10.14",
-    "brightness": "85.10"
+    "hex": "#D8D3C8",
+    "hue_shift": "41.20",
+    "saturation": "7.41",
+    "brightness": "84.71"
   },
   {
     "name": "serpentine",
@@ -435,10 +435,10 @@
   },
   {
     "name": "quicklime",
-    "hex": "#dedbd2",
-    "hue_shift": "45.00",
-    "saturation": "4.89",
-    "brightness": "87.06"
+    "hex": "#E7E3D8",
+    "hue_shift": "44.00",
+    "saturation": "6.49",
+    "brightness": "90.59"
   },
   {
     "name": "hydrated_lime",
@@ -645,10 +645,10 @@
   },
   {
     "name": "slaked_lime",
-    "hex": "#E8E6DE",
-    "hue_shift": "48.00",
-    "saturation": "4.31",
-    "brightness": "90.98"
+    "hex": "#EDEAE2",
+    "hue_shift": "43.60",
+    "saturation": "4.64",
+    "brightness": "92.94"
   },
   {
     "name": "brine_sludge",
@@ -656,5 +656,19 @@
     "hue_shift": "40.00",
     "saturation": "9.78",
     "brightness": "72.16"
+  },
+  {
+    "name": "sodium_bicarbonate",
+    "hex": "#F2F1EE",
+    "hue_shift": "45.00",
+    "saturation": "1.65",
+    "brightness": "94.90"
+  },
+  {
+    "name": "sodium_sulfate",
+    "hex": "#EFEDEA",
+    "hue_shift": "36.00",
+    "saturation": "2.09",
+    "brightness": "93.73"
   }
 ]

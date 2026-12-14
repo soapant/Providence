@@ -751,6 +751,22 @@
       "maxStack": 64,
       "type": "material",
       "tags": "dust"
+    },
+    {
+      "name": "Sodium Bicarbonate Dust",
+      "displayName": "Sodium Bicarbonate Dust",
+      "icon": "assets/item/dusts/sodium_bicarbonate_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
+    },
+    {
+      "name": "Sodium Sulfate Dust",
+      "displayName": "Sodium Sulfate Dust",
+      "icon": "assets/item/dusts/sodium_sulfate_dust.png",
+      "maxStack": 64,
+      "type": "material",
+      "tags": "dust"
     }
   ]
 }

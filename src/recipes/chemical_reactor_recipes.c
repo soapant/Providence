@@ -8,4 +8,8 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "1000 mB bleach_solution");
   recipe("1 Soda Ash Dust + 1 Slaked Lime Dust + 1000 mB raw_brine -> "
          "1 Brine Sludge Dust + 1000 mB purified_brine");
+  recipe("1000 mB purified_brine + 250 mB ammonia + 250 mB carbon_dioxide -> "
+         "2 Sodium Bicarbonate Dust + 500 mB ammonium_chloride_solution");
+  recipe("1 Slaked Lime Dust + 500 mB ammonium_chloride_solution -> "
+         "250 mB ammonia + 500 mB calcium_chloride_solution");
 }

@@ -144,14 +144,36 @@
   },
   {
     "name": "ammonia",
-    "hex": "#bcccd5",
-    "hue_shift": "201.60",
-    "saturation": "11.74",
-    "brightness": "83.53",
+    "hex": "#CFE0F2",
+    "hue_shift": "210.90",
+    "saturation": "14.50",
+    "brightness": "94.90",
     "displayName": "Ammonia",
-    "tooltip": "NH3",
-    "voltageTier": "LV",
-    "timeValue": 1.25
+    "tooltip": "NH3 (g)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "ammonium_chloride_solution",
+    "hex": "#E8EEF2",
+    "hue_shift": "204.00",
+    "saturation": "4.10",
+    "brightness": "94.90",
+    "displayName": "Ammonium Chloride Solution",
+    "tooltip": "NH4Cl(aq)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "calcium_chloride_solution",
+    "hex": "#E6ECEF",
+    "hue_shift": "200.00",
+    "saturation": "3.80",
+    "brightness": "93.70",
+    "displayName": "Calcium Chloride Solution",
+    "tooltip": "CaCl2(aq)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
   },
   {
     "name": "aniline",
@@ -320,14 +342,14 @@
   },
   {
     "name": "carbon_dioxide",
-    "hex": "#c8d3d6",
-    "hue_shift": "192.86",
-    "saturation": "6.54",
-    "brightness": "83.92",
+    "hex": "#C9D3D8",
+    "hue_shift": "200.00",
+    "saturation": "6.40",
+    "brightness": "84.70",
     "displayName": "Carbon Dioxide",
-    "tooltip": "CO2",
-    "voltageTier": "LV",
-    "timeValue": 1.25
+    "tooltip": "CO2 (g)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
   },
   {
     "name": "carbon_disulfide",
@@ -804,14 +826,14 @@
   },
   {
     "name": "hydrogen_chloride",
-    "hex": "#c9d0a5",
-    "hue_shift": "69.77",
-    "saturation": "20.67",
-    "brightness": "81.57",
+    "hex": "#DCECCF",
+    "hue_shift": "93.10",
+    "saturation": "11.90",
+    "brightness": "92.50",
     "displayName": "Hydrogen Chloride",
-    "tooltip": "HCl",
-    "voltageTier": "LV",
-    "timeValue": 1.25
+    "tooltip": "HCl (g)",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
   },
   {
     "name": "hydrogen_cyanide",

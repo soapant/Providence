@@ -100,8 +100,22 @@
       "name": "ammonia",
       "displayName": "Ammonia",
       "texture": "assets/fluid/ammonia.png",
-      "tooltip": "NH3",
-      "tier": "LV"
+      "tooltip": "NH3 (g)",
+      "tier": "ULV"
+    },
+    {
+      "name": "ammonium_chloride_solution",
+      "displayName": "Ammonium Chloride Solution",
+      "texture": "assets/fluid/ammonium_chloride_solution.png",
+      "tooltip": "NH4Cl(aq)",
+      "tier": "ULV"
+    },
+    {
+      "name": "calcium_chloride_solution",
+      "displayName": "Calcium Chloride Solution",
+      "texture": "assets/fluid/calcium_chloride_solution.png",
+      "tooltip": "CaCl2(aq)",
+      "tier": "ULV"
     },
     {
       "name": "aniline",
@@ -212,8 +226,8 @@
       "name": "carbon_dioxide",
       "displayName": "Carbon Dioxide",
       "texture": "assets/fluid/carbon_dioxide.png",
-      "tooltip": "CO2",
-      "tier": "LV"
+      "tooltip": "CO2 (g)",
+      "tier": "ULV"
     },
     {
       "name": "carbon_disulfide",
@@ -520,8 +534,8 @@
       "name": "hydrogen_chloride",
       "displayName": "Hydrogen Chloride",
       "texture": "assets/fluid/hydrogen_chloride.png",
-      "tooltip": "HCl",
-      "tier": "LV"
+      "tooltip": "HCl (g)",
+      "tier": "ULV"
     },
     {
       "name": "hydrogen_cyanide",
