@@ -18,8 +18,12 @@ static void LatheInit(void) {
       .baseName = "Lathe",
       .overlayTex = "assets/block/machines/lathe_overlay.png",
       .recipeId = LATHE_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = latheSlots,
+      .fluidTanks =
+          {
+              [0] = {.input = true},
+          },
       .defaultTime = 100,
   };
   Machine_RegisterSimple(&def);

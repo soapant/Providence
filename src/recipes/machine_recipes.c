@@ -165,7 +165,7 @@ static void BuildMachineRecipes(bool assembler) {
                      "1 material_channel + 1 material_pipe + 1 material_coil + 1 Ball Bearing",
                      assembler);
   MachineRecipeRange(
-      VOLT_LV, "Lathe",
+      VOLT_ULV, "Lathe",
       "1 Cast Iron Headstock + 1 Tailstock + 1 Steel Lathe Chuck +"
       "1 Steel Leadscrew + 2 Steel Linear Guide + 2 material_channel +"
       "1 voltage_motor",
