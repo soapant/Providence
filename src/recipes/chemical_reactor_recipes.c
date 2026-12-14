@@ -14,4 +14,21 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "2 Sodium Bicarbonate Dust + 500 mB ammonium_chloride_solution");
   recipe("1 Slaked Lime Dust + 500 mB ammonium_chloride_solution -> "
          "250 mB ammonia + 500 mB calcium_chloride_solution");
+  recipe("1000 mB butane -> 800 mB 1_3_butadiene + 400 mB hydrogen");
+  recipe("1000 mB methane -> 600 mB ethylene + 400 mB hydrogen");
+  recipe("1 Coal Dust + 2000 mB hydrogen -> 250 mB benzene + "
+         "500 mB methane");
+  recipe("750 mB benzene + 250 mB ethylene -> 1000 mB styrene + "
+         "250 mB hydrogen");
+  recipe("250 mB styrene + 750 mB 1_3_butadiene + 1000 mB water + "
+         "1 Salt Dust + 1 Sodium Hydroxide Dust -> "
+         "2000 mB styrene_butadiene_rubber");
+  recipe("1000 mB 1_3_butadiene + 1000 mB water + 1 Salt Dust + "
+         "1 Sodium Hydroxide Dust -> 2000 mB polybutadiene_rubber");
+  recipe("1000 mB carbon_monoxide + 1 Sodium Hydroxide Dust -> "
+         "1000 mB formic_acid");
+  recipe("1000 mB styrene_butadiene_rubber + 100 mB formic_acid -> "
+         "1 Rubber + 900 mB water");
+  recipe("1000 mB polybutadiene_rubber + 100 mB formic_acid -> "
+         "1 Rubber + 900 mB water");
 }

@@ -30,7 +30,7 @@ static void DistillationColumnInit(void) {
       .baseName = "Distillation Column",
       .overlayTex = "assets/block/machines/distillery_overlay.png",
       .recipeId = COLUMN_RECIPE_ID,
-      .minTier = VOLT_MV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .slotCount = 4,
       .inputSlots = 2,

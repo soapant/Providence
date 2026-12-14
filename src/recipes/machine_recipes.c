@@ -96,7 +96,7 @@ static void BuildMachineRecipes(bool assembler) {
       "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic Fibre Insulation + "
       "4 Steel I Beam + 1 Steel Gas Tank + 1 Gasket + 1 material_pipe",
       assembler);
-  MachineRecipeRange(VOLT_MV, "Distillation Column",
+  MachineRecipeRange(VOLT_ULV, "Distillation Column",
                      "1 material_pipe + 1 Steel Baffles + 2 material_coil + 1 "
                      "voltage_pump + 1 Flow Meter + 1 Level Sensor + 1 Gasket",
                      assembler);
