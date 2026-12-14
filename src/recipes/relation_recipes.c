@@ -419,7 +419,7 @@ RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationWiremillMaterial);
 }
 
-RECIPE_MODULE(FluidExtractorRelationRecipes, "fluid_extractor", VOLT_ULV) {
+RECIPE_MODULE(FluidExtractorRelationRecipes, "extractor", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationFluidExtractorMaterial);
   recipe("1 Oak Log -> 2 Resin");
 }
