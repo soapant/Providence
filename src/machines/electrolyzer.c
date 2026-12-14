@@ -25,7 +25,7 @@ static void ElectrolyzerInit(void) {
       .baseName = "Electrolyzer",
       .overlayTex = "assets/block/machines/electrolyzer_overlay.png",
       .recipeId = ELECTRO_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .slotCount = 3,
       .inputSlots = 2,
