@@ -1646,12 +1646,11 @@ void UiInventory_Update(GameState *game) {
 
   UpdateCraftingOutput(screen, game);
 
-  if (!game->guiSearchActive && (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U))) {
+  if (!game->guiSearchActive && !game->recipeView.open &&
+      (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U))) {
     int mode = IsKeyPressed(KEY_U) ? 1 : 0;
     ItemId rid = ITEM_NONE;
     FluidId rfid = FLUID_NONE;
-    if (game->recipeView.open && game->recipeView.item != ITEM_NONE)
-      rid = game->recipeView.item;
     RecipeView_SlotTarget(sl, slScreen, &rid, &rfid);
     if (rfid != FLUID_NONE) {
       RecipeView_OpenFluid(game, rfid, mode);
