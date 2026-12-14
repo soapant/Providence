@@ -8,8 +8,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 #define GAS_COLLECTOR_RECIPE_ID "gas_collector"
+#define AIR_COLLECTOR_RECIPE_ID "air_collector"
 
 static MachineSlot slots[1] = {};
 
@@ -17,12 +19,20 @@ static uint32_t GasCollectorRate(VoltageTier tier) {
   return 100u * (uint32_t)(tier + 1);
 }
 
-static void GasCollectorTick(MachineContext *ctx) {
+static void CollectorTickCommon(MachineContext *ctx, bool airOnly) {
   if (!ctx->state || !ctx->world || ctx->def->fluidTankCount < 1)
     return;
   GasNodeInfo node;
-  if (!GasGen_NodeAt(ctx->world->seed, ChunkCoord(ctx->x), ChunkCoord(ctx->z),
-                     &node)) {
+  if (airOnly) {
+    static FluidId airId = FLUID_NONE;
+    if (airId == FLUID_NONE)
+      airId = Fluid_FromName("air");
+    if (airId == FLUID_NONE)
+      return;
+    node.fluid = airId;
+    node.richness = 1;
+  } else if (!GasGen_NodeAt(ctx->world->seed, ChunkCoord(ctx->x),
+                            ChunkCoord(ctx->z), &node)) {
     MachineCtx_SetProgress(ctx, 0);
     return;
   }
@@ -50,15 +60,28 @@ static void GasCollectorTick(MachineContext *ctx) {
   MachineCtx_SetProgress(ctx, 0);
 }
 
+static void GasCollectorTick(MachineContext *ctx) {
+  CollectorTickCommon(ctx, false);
+}
+
+static void AirCollectorTick(MachineContext *ctx) {
+  CollectorTickCommon(ctx, true);
+}
+
 static void GasCollectorDraw(GuiScreen *screen, const MachineDef *m) {
-  (void)m;
   if (screen == NULL || screen->boundWorld == NULL)
     return;
+  bool airOnly = m->recipeId != NULL &&
+                 strcmp(m->recipeId, AIR_COLLECTOR_RECIPE_ID) == 0;
   GasNodeInfo node;
-  bool has = GasGen_NodeAt(screen->boundWorld->seed, ChunkCoord(screen->boundX),
-                           ChunkCoord(screen->boundZ), &node);
+  bool has =
+      airOnly || GasGen_NodeAt(screen->boundWorld->seed,
+                               ChunkCoord(screen->boundX),
+                               ChunkCoord(screen->boundZ), &node);
   char text[96];
-  if (has) {
+  if (airOnly) {
+    snprintf(text, sizeof(text), "Air: infinite");
+  } else if (has) {
     Fluid *f = Fluid_Get(node.fluid);
     snprintf(text, sizeof(text), "Gas: %s x%d",
              f != NULL && f->displayName != NULL ? f->displayName : "?",
@@ -102,6 +125,25 @@ static void GasCollectorInit(void) {
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
+  static SimpleMachineDef airDef = {
+      .baseName = "Air Collector",
+      .overlayTex = "assets/block/machines/gas_collector_overlay.png",
+      .recipeId = AIR_COLLECTOR_RECIPE_ID,
+      .minTier = VOLT_ULV,
+      .slots = slots,
+      .slotCount = 0,
+      .inputSlots = 0,
+      .outputSlots = 0,
+      .fluidTankCount = 1,
+      .fluidTanks =
+          {
+              [0] = {.output = true},
+          },
+      .tickFn = AirCollectorTick,
+      .onDraw = GasCollectorDraw,
+      .defaultTime = 200,
+  };
+  Machine_RegisterSimple(&airDef);
 }
 
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, GasCollectorInit);
