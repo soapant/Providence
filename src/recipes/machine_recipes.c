@@ -49,8 +49,8 @@ static void BuildMachineRecipes(bool assembler) {
                      assembler);
   MachineRecipeRange(
       VOLT_ULV, "Gas Collector",
-      "4 voltage_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 pump + 1 motor "
-      "+ 1 Pressure Sensor + 1 Flow Meter + 2 Gasket + 1 Circuit Board",
+      "4 material_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 voltage_pump + 1 voltage_motor "
+      "+ 1 Pressure Sensor + 1 Flow Meter",
       assembler);
   MachineRecipeRange(
       VOLT_ULV, "Wiremill",
