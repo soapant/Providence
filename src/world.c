@@ -1342,6 +1342,62 @@ bool World_RaiseTechTier(World *world, uint8_t tier) {
   return true;
 }
 
+static bool HomeNameEquals(const char *a, const char *b) {
+  while (*a && *b) {
+    char ca = *a++;
+    char cb = *b++;
+    if (ca >= 'A' && ca <= 'Z')
+      ca = (char)(ca - 'A' + 'a');
+    if (cb >= 'A' && cb <= 'Z')
+      cb = (char)(cb - 'A' + 'a');
+    if (ca != cb)
+      return false;
+  }
+  return *a == '\0' && *b == '\0';
+}
+
+bool World_SetHome(World *world, const char *name, Vector3 pos) {
+  if (world == NULL || name == NULL || name[0] == '\0')
+    return false;
+  int count = world->homeCount;
+  if (count > WORLD_HOME_SLOTS)
+    count = WORLD_HOME_SLOTS;
+  for (int i = 0; i < count; i++) {
+    if (HomeNameEquals(world->homes[i].name, name)) {
+      world->homes[i].x = pos.x;
+      world->homes[i].y = pos.y;
+      world->homes[i].z = pos.z;
+      return true;
+    }
+  }
+  if (count >= WORLD_HOME_SLOTS)
+    return false;
+  WorldHome *h = &world->homes[count];
+  snprintf(h->name, sizeof(h->name), "%s", name);
+  h->x = pos.x;
+  h->y = pos.y;
+  h->z = pos.z;
+  world->homeCount = count + 1;
+  return true;
+}
+
+bool World_GetHome(World *world, const char *name, Vector3 *out) {
+  if (world == NULL || name == NULL || out == NULL)
+    return false;
+  int count = world->homeCount;
+  if (count > WORLD_HOME_SLOTS)
+    count = WORLD_HOME_SLOTS;
+  for (int i = 0; i < count; i++) {
+    if (HomeNameEquals(world->homes[i].name, name)) {
+      out->x = world->homes[i].x;
+      out->y = world->homes[i].y;
+      out->z = world->homes[i].z;
+      return true;
+    }
+  }
+  return false;
+}
+
 static void World_InitCommon(World *world, uint64_t seed, bool syncGenerate) {
   memset(world, 0, sizeof(*world));
   world->seed = seed;

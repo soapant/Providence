@@ -74,6 +74,11 @@ int main(void) {
                               (uint16_t)Item_FromName("Glass")));
   assert(w.itemBookmarkCount == 2);
 
+  assert(World_SetHome(&w, "base", (Vector3){1.5f, 64.0f, -3.25f}));
+  assert(World_SetHome(&w, "mine", (Vector3){10.0f, 20.0f, 30.0f}));
+  assert(World_SetHome(&w, "BASE", (Vector3){2.5f, 65.0f, -3.25f}));
+  assert(w.homeCount == 2);
+
   bool ok =
       World_Save(&w, (Vector3){1, 2, 3}, 0.1f, 0.2f, "test_runtime_state.save",
                  mainInv, 36, craftInv, 9, &cursor, 0);
@@ -108,6 +113,14 @@ int main(void) {
                                (uint16_t)Fluid_FromName("water")));
   assert(!ItemBookmark_Contains(&w, ITEM_BOOKMARK_ENTRY_ITEM,
                                 (uint16_t)Item_FromName("Glass")));
+
+  Vector3 homePos;
+  assert(w.homeCount == 2);
+  assert(World_GetHome(&w, "base", &homePos));
+  assert(homePos.x == 2.5f && homePos.y == 65.0f && homePos.z == -3.25f);
+  assert(World_GetHome(&w, "MINE", &homePos));
+  assert(homePos.x == 10.0f && homePos.y == 20.0f && homePos.z == 30.0f);
+  assert(!World_GetHome(&w, "nowhere", &homePos));
 
   BlockState *st2 = World_GetBlockState(&w, bx, by, bz);
   assert(st2);

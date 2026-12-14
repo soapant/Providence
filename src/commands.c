@@ -432,6 +432,58 @@ static void CmdSetblock(GameState *game, const char *rest) {
   CmdSay(false, "Set block at %d %d %d to %s", (int)x, (int)y, (int)z, name);
 }
 
+static void TrimHomeName(const char *rest, char *out, size_t cap) {
+  const char *s = SkipSpaces(rest);
+  snprintf(out, cap, "%s", s);
+  size_t n = strlen(out);
+  while (n > 0 && out[n - 1] == ' ')
+    out[--n] = '\0';
+}
+
+static int SuggestHomes(GameState *game, const char *rest, const char **out,
+                        int max, int *argOffset) {
+  *argOffset = 0;
+  int n = 0;
+  int count = game->world.homeCount;
+  if (count > WORLD_HOME_SLOTS)
+    count = WORLD_HOME_SLOTS;
+  for (int i = 0; i < count && n < max; i++)
+    if (PrefixMatchesCI(game->world.homes[i].name, rest))
+      out[n++] = game->world.homes[i].name;
+  return n;
+}
+
+static void CmdSethome(GameState *game, const char *rest) {
+  char name[WORLD_HOME_NAME_MAX];
+  TrimHomeName(rest, name, sizeof(name));
+  if (name[0] == '\0') {
+    CmdSay(true, "Usage: /sethome <name>");
+    return;
+  }
+  Vector3 pos = game->player.camera.position;
+  if (!World_SetHome(&game->world, name, pos)) {
+    CmdSay(true, "Could not set home '%s' (list full?)", name);
+    return;
+  }
+  CmdSay(false, "Home '%s' set to %.1f %.1f %.1f", name, pos.x, pos.y, pos.z);
+}
+
+static void CmdTphome(GameState *game, const char *rest) {
+  char name[WORLD_HOME_NAME_MAX];
+  TrimHomeName(rest, name, sizeof(name));
+  if (name[0] == '\0') {
+    CmdSay(true, "Usage: /tphome <name>");
+    return;
+  }
+  Vector3 pos;
+  if (!World_GetHome(&game->world, name, &pos)) {
+    CmdSay(true, "No home named '%s'", name);
+    return;
+  }
+  Player_SetPose(&game->player, pos, game->player.yaw, game->player.pitch);
+  CmdSay(false, "Teleported to home '%s'", name);
+}
+
 static void CmdTech(GameState *game, const char *rest) {
   char toks[1][64];
   if (SplitTokens(rest, toks, 1) < 1) {
@@ -483,10 +535,14 @@ static const CommandDef commands[] = {
     {"save", "/save", "Save the world now", CmdSave, NULL},
     {"setblock", "/setblock <x> <y> <z> <block>", "Place a block",
      CmdSetblock, SuggestSetblockArg},
+    {"sethome", "/sethome <name>", "Store current position as a home",
+     CmdSethome, NULL},
     {"tech", "/tech <tier>", "Set science/tech tier", CmdTech,
      SuggestTiers},
     {"time", "/time <ticks>", "Set world tick counter", CmdTime, NULL},
     {"tp", "/tp <x> <y> <z>", "Teleport (~ = relative)", CmdTp, NULL},
+    {"tphome", "/tphome <name>", "Teleport to a stored home", CmdTphome,
+     SuggestHomes},
     {"version", "/version", "Show version", CmdVersion, NULL},
 };
 

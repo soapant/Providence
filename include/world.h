@@ -18,6 +18,14 @@
 #define RANDOM_TICK_SPEED 3
 #define MAX_SCHEDULED_PER_TICK 4096
 
+#define WORLD_HOME_SLOTS 64
+#define WORLD_HOME_NAME_MAX 48
+
+typedef struct {
+  char name[WORLD_HOME_NAME_MAX];
+  float x, y, z;
+} WorldHome;
+
 typedef struct World World;
 struct BlockState;
 struct EditIndex;
@@ -211,6 +219,8 @@ typedef struct World {
   ItemBookmarkEntry itemBookmarks[ITEM_BOOKMARK_SLOTS];
   int itemBookmarkCount;
   uint32_t itemBookmarkVersion;
+  WorldHome homes[WORLD_HOME_SLOTS];
+  int homeCount;
   void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count,
                  void *ctx);
   void *dropCtx;
@@ -241,6 +251,8 @@ void World_InitDeferred(World *world, uint64_t seed);
 uint8_t World_GetTechTier(World *world);
 bool World_SetTechTier(World *world, uint8_t tier);
 bool World_RaiseTechTier(World *world, uint8_t tier);
+bool World_SetHome(World *world, const char *name, Vector3 pos);
+bool World_GetHome(World *world, const char *name, Vector3 *out);
 
 static inline bool World_TechUnlocked(const World *world, uint8_t tier) {
   return world == NULL || tier <= world->techTier;

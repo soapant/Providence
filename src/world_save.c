@@ -6,6 +6,7 @@ static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
 #define SAVE_SECTION_BLOCK_FLUIDS 1
 #define SAVE_SECTION_BLOCK_ENERGY 2
 #define SAVE_SECTION_TECH 3
+#define SAVE_SECTION_HOMES 7
 
 typedef struct SaveSectionDef {
   uint32_t type;
@@ -243,6 +244,65 @@ static bool SaveReadTech(World *world, const unsigned char *data, uint32_t len,
     return false;
   if (tier < VOLT_COUNT)
     world->techTier = (uint8_t)tier;
+  return true;
+}
+
+static bool SaveWriteHomes(World *world, uint32_t *type, uint32_t *len,
+                           unsigned char **data, void *ud) {
+  (void)ud;
+  *type = SAVE_SECTION_HOMES;
+  *len = 0;
+  *data = NULL;
+  int count = world->homeCount;
+  if (count <= 0)
+    return true;
+  if (count > WORLD_HOME_SLOTS)
+    count = WORLD_HOME_SLOTS;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, (uint32_t)count);
+  for (int i = 0; i < count; i++) {
+    SaveBuf_Str(&b, world->homes[i].name);
+    uint32_t bits[3];
+    memcpy(&bits[0], &world->homes[i].x, sizeof(float));
+    memcpy(&bits[1], &world->homes[i].y, sizeof(float));
+    memcpy(&bits[2], &world->homes[i].z, sizeof(float));
+    SaveBuf_U32(&b, bits[0]);
+    SaveBuf_U32(&b, bits[1]);
+    SaveBuf_U32(&b, bits[2]);
+  }
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+static bool SaveReadHomes(World *world, const unsigned char *data, uint32_t len,
+                          void *ud) {
+  (void)ud;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint32_t count = 0;
+  if (!SaveCursor_U32(&c, &count))
+    return false;
+  if (count > WORLD_HOME_SLOTS)
+    count = WORLD_HOME_SLOTS;
+  world->homeCount = 0;
+  for (uint32_t i = 0; i < count; i++) {
+    WorldHome *h = &world->homes[world->homeCount];
+    if (!SaveCursor_Str(&c, h->name, sizeof(h->name)))
+      return false;
+    uint32_t bits[3];
+    if (!SaveCursor_U32(&c, &bits[0]) || !SaveCursor_U32(&c, &bits[1]) ||
+        !SaveCursor_U32(&c, &bits[2]))
+      return false;
+    memcpy(&h->x, &bits[0], sizeof(float));
+    memcpy(&h->y, &bits[1], sizeof(float));
+    memcpy(&h->z, &bits[2], sizeof(float));
+    world->homeCount++;
+  }
   return true;
 }
 
@@ -578,6 +638,8 @@ void World_InitSaveSections(void) {
   World_RegisterSaveSection(SAVE_SECTION_BLOCK_ENERGY, SaveWriteBlockEnergy,
                             SaveReadBlockEnergy, NULL);
   World_RegisterSaveSection(SAVE_SECTION_TECH, SaveWriteTech, SaveReadTech,
+                            NULL);
+  World_RegisterSaveSection(SAVE_SECTION_HOMES, SaveWriteHomes, SaveReadHomes,
                             NULL);
 }
 
