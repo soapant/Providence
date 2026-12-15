@@ -1,6 +1,7 @@
 #pragma once
 #include "deps/raylib.h"
 #include "fluids.h"
+#include "save_io.h"
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -54,6 +55,23 @@ typedef struct {
   const char *slotIcon;
   uint8_t scienceTier;
 } ItemDef;
+
+typedef struct ItemInstanceKind {
+  const char *name;
+  size_t payloadSize;
+  void (*serialize)(const void *payload, SaveBuf *buf);
+  void (*deserialize)(void *payload, SaveCursor *cursor);
+} ItemInstanceKind;
+
+bool ItemInstance_RegisterKind(const ItemInstanceKind *kind);
+const ItemInstanceKind *ItemInstance_FindKind(const char *name);
+void *ItemInstance_Get(const char *kindName, ItemStack *stack);
+bool ItemInstance_Add(const char *kindName, uint32_t id, void **payloadOut);
+void ItemInstance_ClearAll(void);
+int ItemInstance_Count(void);
+const ItemInstanceKind *ItemInstance_KindAt(int index);
+uint32_t ItemInstance_IdAt(int index);
+void *ItemInstance_PayloadAt(int index);
 
 typedef struct Item {
   const char *name;

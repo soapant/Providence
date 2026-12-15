@@ -1301,3 +1301,134 @@ void Item_UnloadRegistry(void) {
   }
   UnloadTexture(atlasTexture);
 }
+
+typedef struct ItemInstanceEntry {
+  const ItemInstanceKind *kind;
+  uint32_t id;
+  void *payload;
+} ItemInstanceEntry;
+
+static const ItemInstanceKind **instanceKinds = NULL;
+static int instanceKindCount = 0, instanceKindCap = 0;
+static ItemInstanceEntry *instanceEntries = NULL;
+static int instanceEntryCount = 0, instanceEntryCap = 0;
+static uint32_t instanceNextId = 0;
+
+const ItemInstanceKind *ItemInstance_FindKind(const char *name) {
+  if (name == NULL)
+    return NULL;
+  for (int i = 0; i < instanceKindCount; i++)
+    if (strcmp(instanceKinds[i]->name, name) == 0)
+      return instanceKinds[i];
+  return NULL;
+}
+
+bool ItemInstance_RegisterKind(const ItemInstanceKind *kind) {
+  if (kind == NULL || kind->name == NULL || kind->payloadSize == 0)
+    return false;
+  if (ItemInstance_FindKind(kind->name) != NULL)
+    return false;
+  if (instanceKindCount >= instanceKindCap) {
+    int newCap = instanceKindCap > 0 ? instanceKindCap * 2 : 8;
+    const ItemInstanceKind **grown = realloc(
+        instanceKinds, sizeof(*grown) * (size_t)newCap);
+    if (grown == NULL)
+      return false;
+    instanceKinds = grown;
+    instanceKindCap = newCap;
+  }
+  instanceKinds[instanceKindCount++] = kind;
+  return true;
+}
+
+static ItemInstanceEntry *ItemInstance_FindEntry(
+    const ItemInstanceKind *kind, uint32_t id) {
+  if (kind == NULL || id == 0)
+    return NULL;
+  for (int i = 0; i < instanceEntryCount; i++)
+    if (instanceEntries[i].kind == kind && instanceEntries[i].id == id)
+      return &instanceEntries[i];
+  return NULL;
+}
+
+bool ItemInstance_Add(const char *kindName, uint32_t id, void **payloadOut) {
+  const ItemInstanceKind *kind = ItemInstance_FindKind(kindName);
+  if (kind == NULL || id == 0 || payloadOut == NULL)
+    return false;
+  ItemInstanceEntry *entry = ItemInstance_FindEntry(kind, id);
+  if (entry != NULL) {
+    *payloadOut = entry->payload;
+    return true;
+  }
+  void *payload = calloc(1, kind->payloadSize);
+  if (payload == NULL)
+    return false;
+  if (instanceEntryCount >= instanceEntryCap) {
+    int newCap = instanceEntryCap > 0 ? instanceEntryCap * 2 : 16;
+    ItemInstanceEntry *grown = realloc(
+        instanceEntries, sizeof(*grown) * (size_t)newCap);
+    if (grown == NULL) {
+      free(payload);
+      return false;
+    }
+    instanceEntries = grown;
+    instanceEntryCap = newCap;
+  }
+  entry = &instanceEntries[instanceEntryCount++];
+  entry->kind = kind;
+  entry->id = id;
+  entry->payload = payload;
+  *payloadOut = payload;
+  return true;
+}
+
+void *ItemInstance_Get(const char *kindName, ItemStack *stack) {
+  if (stack == NULL)
+    return NULL;
+  const ItemInstanceKind *kind = ItemInstance_FindKind(kindName);
+  if (kind == NULL)
+    return NULL;
+  if (stack->durability == 0) {
+    uint32_t id = instanceNextId;
+    for (int tries = 0; tries < 65535; tries++) {
+      id++;
+      if (id > 65535)
+        id = 1;
+      if (ItemInstance_FindEntry(kind, id) == NULL)
+        break;
+    }
+    instanceNextId = id;
+    stack->durability = (uint16_t)id;
+  }
+  void *payload = NULL;
+  return ItemInstance_Add(kindName, stack->durability, &payload) ? payload
+                                                                  : NULL;
+}
+
+void ItemInstance_ClearAll(void) {
+  for (int i = 0; i < instanceEntryCount; i++)
+    free(instanceEntries[i].payload);
+  free(instanceEntries);
+  instanceEntries = NULL;
+  instanceEntryCount = 0;
+  instanceEntryCap = 0;
+}
+
+int ItemInstance_Count(void) { return instanceEntryCount; }
+
+const ItemInstanceKind *ItemInstance_KindAt(int index) {
+  return (index >= 0 && index < instanceEntryCount)
+             ? instanceEntries[index].kind
+             : NULL;
+}
+
+uint32_t ItemInstance_IdAt(int index) {
+  return (index >= 0 && index < instanceEntryCount) ? instanceEntries[index].id
+                                                    : 0;
+}
+
+void *ItemInstance_PayloadAt(int index) {
+  return (index >= 0 && index < instanceEntryCount)
+             ? instanceEntries[index].payload
+             : NULL;
+}

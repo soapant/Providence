@@ -175,6 +175,76 @@ static bool SaveReadHomes(World *world, const unsigned char *data, uint32_t len,
   return true;
 }
 
+static bool SaveWriteItemInstances(World *world, uint32_t *len,
+                                   unsigned char **data, void *ud) {
+  (void)world;
+  (void)ud;
+  *len = 0;
+  *data = NULL;
+  int count = ItemInstance_Count();
+  if (count <= 0)
+    return true;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, (uint32_t)count);
+  for (int i = 0; i < count; i++) {
+    const ItemInstanceKind *kind = ItemInstance_KindAt(i);
+    SaveBuf_Str(&b, kind != NULL ? kind->name : "");
+    SaveBuf_U32(&b, ItemInstance_IdAt(i));
+    SaveBuf tmp;
+    SaveBuf_Init(&tmp);
+    if (kind != NULL && kind->serialize != NULL)
+      kind->serialize(ItemInstance_PayloadAt(i), &tmp);
+    SaveBuf_U32(&b, (uint32_t)tmp.len);
+    if (tmp.len > 0)
+      SaveBuf_Put(&b, tmp.data, tmp.len);
+    SaveBuf_Free(&tmp);
+  }
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+static bool SaveReadItemInstances(World *world, const unsigned char *data,
+                                  uint32_t len, void *ud) {
+  (void)world;
+  (void)ud;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint32_t count = 0;
+  if (!SaveCursor_U32(&c, &count))
+    return false;
+  ItemInstance_ClearAll();
+  if (count > 4096)
+    count = 4096;
+  for (uint32_t i = 0; i < count; i++) {
+    char kindName[64];
+    uint32_t id = 0, blobLen = 0;
+    if (!SaveCursor_Str(&c, kindName, sizeof(kindName)) ||
+        !SaveCursor_U32(&c, &id) || !SaveCursor_U32(&c, &blobLen))
+      return false;
+    if ((size_t)(c.end - c.p) < blobLen) {
+      c.ok = false;
+      return false;
+    }
+    const unsigned char *blob = c.p;
+    c.p += blobLen;
+    void *payload = NULL;
+    if (ItemInstance_Add(kindName, id, &payload) && payload != NULL) {
+      const ItemInstanceKind *kind = ItemInstance_FindKind(kindName);
+      if (kind != NULL && kind->deserialize != NULL) {
+        SaveCursor sub = SaveCursor_Init(blob, blobLen);
+        kind->deserialize(payload, &sub);
+      }
+    }
+  }
+  return true;
+}
+
+
 static bool SaveBuf_WriteFluidState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
                                     BlockState *st) {
   SaveBuf_I32(b, x);
@@ -506,6 +576,8 @@ void World_InitSaveSections(void) {
                             SaveReadBlockEnergy, NULL);
   World_RegisterSaveSection("tech", SaveWriteTech, SaveReadTech, NULL);
   World_RegisterSaveSection("homes", SaveWriteHomes, SaveReadHomes, NULL);
+  World_RegisterSaveSection("item_instances", SaveWriteItemInstances,
+                            SaveReadItemInstances, NULL);
 }
 
 bool World_RegisterSaveSection(const char *name,
