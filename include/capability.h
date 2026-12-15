@@ -106,3 +106,5 @@ uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
                                   BlockDir dstSide);
 uint64_t EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
                                    uint64_t amount);
+uint32_t FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,
+                                  uint32_t amount);
