@@ -1212,6 +1212,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int lineCount = 0;
     char extra[96];
     extra[0] = 0;
+    char durBuf[48];
+    durBuf[0] = 0;
     char tagLine[192];
     tagLine[0] = 0;
     bool showTags = IsKeyDown(KEY_TAB);
@@ -1242,7 +1244,6 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         }
         lines[lineCount++] = extra;
       }
-      char durBuf[48];
       if (it && it->durability > 0) {
         snprintf(durBuf, sizeof(durBuf), "Durability: %u/%u",
                  (unsigned)(hotStack.durability != 0 ? hotStack.durability
