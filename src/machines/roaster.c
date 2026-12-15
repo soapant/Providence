@@ -8,6 +8,7 @@
 #define ROAST_IN_SLOT 0
 #define ROAST_OUT_A_SLOT 1
 #define ROAST_OUT_B_SLOT 2
+#define ROAST_IN_B_SLOT 3
 #define ROAST_GAS_IN 0
 #define ROAST_GAS_OUT_A 1
 #define ROAST_GAS_OUT_B 2
@@ -17,6 +18,7 @@ static MachineSlot slots[] = {
     [ROAST_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
     [ROAST_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
     [ROAST_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+    [ROAST_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
     {.role = MACHINE_SLOT_NONE},
 };
 
