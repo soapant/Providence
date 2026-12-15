@@ -456,7 +456,7 @@
   },
   {
     "name": "charcoal",
-    "fuelValue": 500,
+    "fuelValue": 600,
     "hex": "#453f3b",
     "hue_shift": "24.00",
     "saturation": "14.49",

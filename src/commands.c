@@ -57,7 +57,7 @@ static void CmdSay(bool error, const char *fmt, ...) {
   vsnprintf(cmd.message, sizeof(cmd.message), fmt, ap);
   va_end(ap);
   cmd.msgError = error;
-  cmd.msgUntil = GetTime() + 6.0;
+  cmd.msgUntil = GetTime() + 3.0;
 }
 
 static const char *SkipSpaces(const char *p) {
