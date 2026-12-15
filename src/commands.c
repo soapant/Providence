@@ -499,6 +499,53 @@ static void CmdTech(GameState *game, const char *rest) {
   CmdSay(false, "Tech tier set to %s", VoltageTier_Name(td->tier));
 }
 
+static uint32_t *stackSizeDefaults = NULL;
+
+static void CmdStacksize(GameState *game, const char *rest) {
+  (void)game;
+  char toks[1][64];
+  if (SplitTokens(rest, toks, 1) < 1) {
+    CmdSay(true, "Usage: /stacksize <1-2147483647|default>");
+    return;
+  }
+  int n = Item_Count();
+  if (stackSizeDefaults == NULL) {
+    stackSizeDefaults = calloc((size_t)(n > 0 ? n : 1), sizeof(*stackSizeDefaults));
+    if (stackSizeDefaults == NULL) {
+      CmdSay(true, "Out of memory");
+      return;
+    }
+    for (int i = 0; i < n; i++) {
+      Item *it = Item_Get((ItemId)i);
+      stackSizeDefaults[i] = it != NULL ? it->maxStack : 0;
+    }
+  }
+  if (strcmp(toks[0], "default") == 0) {
+    for (int i = 0; i < n; i++) {
+      Item *it = Item_Get((ItemId)i);
+      if (it != NULL)
+        it->maxStack = stackSizeDefaults[i];
+    }
+    CmdSay(false, "Stack sizes reset to defaults");
+    return;
+  }
+  if (!AllDigits(toks[0])) {
+    CmdSay(true, "Usage: /stacksize <1-2147483647|default>");
+    return;
+  }
+  long v = strtol(toks[0], NULL, 10);
+  if (v < 1 || v > 2147483647L) {
+    CmdSay(true, "Stack size must be between 1 and 2147483647");
+    return;
+  }
+  for (int i = 1; i < n; i++) {
+    Item *it = Item_Get((ItemId)i);
+    if (it != NULL)
+      it->maxStack = (uint32_t)v;
+  }
+  CmdSay(false, "Stack size set to %ld for all items", v);
+}
+
 static void CmdTime(GameState *game, const char *rest) {
   char toks[1][64];
   if (SplitTokens(rest, toks, 1) < 1 || !AllDigits(toks[0])) {
@@ -537,6 +584,8 @@ static const CommandDef commands[] = {
      CmdSetblock, SuggestSetblockArg},
     {"sethome", "/sethome <name>", "Store current position as a home",
      CmdSethome, NULL},
+    {"stacksize", "/stacksize <1-2147483647|default>",
+     "Set max stack size for all items", CmdStacksize, NULL},
     {"tech", "/tech <tier>", "Set science/tech tier", CmdTech,
      SuggestTiers},
     {"time", "/time <ticks>", "Set world tick counter", CmdTime, NULL},

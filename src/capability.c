@@ -515,7 +515,7 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
                      (ss.fluid.id == 0 || ds.fluid.amount == ss.fluid.amount));
   if (!compatible)
     return 0;
-  uint16_t maxStack = Item_Get(ss.id)->maxStack;
+  uint32_t maxStack = Item_Get(ss.id)->maxStack;
   if (maxStack == 0)
     return 0;
   uint64_t space =

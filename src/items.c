@@ -123,7 +123,7 @@ ItemId Item_Register(ItemDef def) {
 typedef struct {
   const char *name;
   const char *icon;
-  uint8_t maxStack;
+  uint32_t maxStack;
   ItemType type;
   const char *blockName;
   float hardnessMulti;
@@ -987,7 +987,7 @@ void Item_LoadManifest(const char *path) {
       def.slotIcon = Json_Str(Json_Get(j, "slotIcon"));
       if (def.slotIcon == NULL)
         def.slotIcon = Json_Str(Json_Get(j, "slotTex"));
-      def.maxStack = (uint8_t)Json_Num(Json_Get(j, "maxStack"), 64);
+      def.maxStack = (uint32_t)Json_Num(Json_Get(j, "maxStack"), 64);
       def.tooltip = Json_Str(Json_Get(j, "tooltip"));
       def.fluidCapacity = (uint32_t)Json_Num(Json_Get(j, "fluidCapacity"), 0);
       def.durability = (uint16_t)Json_Num(Json_Get(j, "durability"), 0);

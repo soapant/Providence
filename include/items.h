@@ -41,7 +41,7 @@ typedef struct {
   const char *displayName;
   const char *icon;
   const char *overlayIcon;
-  uint8_t maxStack;
+  uint32_t maxStack;
   ItemType type;
   uint16_t blockId;
   float hardnessMulti;
@@ -61,7 +61,7 @@ typedef struct Item {
   uint16_t iconTile;
   uint16_t overlayTile;
   bool hasOverlay;
-  uint8_t maxStack;
+  uint32_t maxStack;
   ItemType type;
   uint16_t blockId;
   float hardnessMulti;
