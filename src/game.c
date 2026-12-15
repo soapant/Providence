@@ -537,7 +537,7 @@ void Game_Update(GameState *game) {
   }
 
   UiInventory_Update(game);
-  if (game->guiOpen) {
+  if (game->guiOpen && !game->gui.detached) {
     BlockId gb = (BlockId)World_GetBlock(&game->world, game->guiBlockX,
                                          game->guiBlockY, game->guiBlockZ);
     BlockType *gbt = Block_GetType(gb);

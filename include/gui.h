@@ -100,6 +100,7 @@ struct GuiScreen {
   struct World *boundWorld;
   int boundX, boundY, boundZ;
   bool bound;
+  bool detached;
   int machineIndex;
   bool hasScrollArea;
   bool scrollBuilding;

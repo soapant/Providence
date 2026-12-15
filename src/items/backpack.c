@@ -73,9 +73,18 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   if (payload == NULL)
     return false;
   GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  int rowStep = l.slotSize + l.pad;
+  l.panelH += 3 * rowStep;
+  l.panelY -= (3 * rowStep) / 2;
+  if (l.panelY < 4)
+    l.panelY = 4;
+  l.contentY = l.panelY + l.pad + 20;
+  l.mainY = l.contentY + 6 * rowStep + 8;
+  l.panelH = (l.mainY - l.panelY) + 4 * rowStep + l.pad;
   GuiScreen_Clear(&game->gui);
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH,
                  "Backpack");
+  game->gui.detached = true;
   game->gui.contentY = l.contentY;
   game->gui.mainY = l.mainY;
   game->gui.showItemList = true;
@@ -113,6 +122,10 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   Gui_EndScrollArea(&game->gui);
   Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY,
                       l.slotSize, l.pad);
+  game->guiOpen = true;
+  game->invOpen = true;
+  EnableCursor();
+  game->skipMouseDelta = true;
   return true;
 }
 
