@@ -1019,8 +1019,11 @@ void Game_DrawHotbar(GameState *game) {
     if (st->count > 0) {
       DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8),
                     true);
-      DrawTextEx(Ui_Font(), TextFormat("%llu", (unsigned long long)st->count),
-                 (Vector2){(float)(x + slotSize - (st->count <= 10 ? 15 : 18)),
+      const char *countText =
+          TextFormat("%llu", (unsigned long long)st->count);
+      float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
+      DrawTextEx(Ui_Font(), countText,
+                 (Vector2){(float)(x + slotSize - 4) - tw,
                            (float)(y + slotSize - 20)},
                  Ui_Scale(20), 0, WHITE);
     }
