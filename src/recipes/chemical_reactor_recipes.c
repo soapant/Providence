@@ -56,6 +56,16 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "1500 mB Carbon Monoxide + 3500 mB Hydrogen | 15s");
   recipe("500 mB Carbon Monoxide + 500 mB Steam -> "
          "500 mB Carbon Dioxide + 500 mB Hydrogen | 10s");
+  recipe("1000 mB Xylene + 3000 mB Oxygen + ~1 Catalyst -> "
+         "1000 mB Phthalic Anhydride + 3000 mB Water | 15s");
+  recipe("1000 mB Phthalic Anhydride + 750 mB Benzene + ~1 Catalyst -> "
+         "1000 mB Benzoylbenzoic Acid | 15s");
+  recipe("1000 mB Benzoylbenzoic Acid + 250 mB Sulfuric Acid -> "
+         "1000 mB Anthraquinone + 250 mB Water | 10s");
+  recipe("1000 mB Anthraquinone + 1000 mB Hydrogen + ~1 Catalyst -> "
+         "1000 mB Anthrahydroquinone | 10s");
+  recipe("1000 mB Anthrahydroquinone + 1000 mB Oxygen -> "
+         "1000 mB Anthraquinone + 500 mB Hydrogen Peroxide | 10s");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {

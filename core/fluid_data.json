@@ -1591,7 +1591,7 @@
     "brightness": "78.04",
     "displayName": "Xylene",
     "tooltip": "C8H10",
-    "voltageTier": "HV",
+    "voltageTier": "ULV",
     "timeValue": 1.75
   },
   {
@@ -2620,6 +2620,50 @@
     "brightness": "70",
     "displayName": "Reformate",
     "tooltip": "Catalytic reformate (BTX)",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "phthalic_anhydride",
+    "hex": "#d9d4c5",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "80",
+    "displayName": "Phthalic Anhydride",
+    "tooltip": "C8H4O3",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "benzoylbenzoic_acid",
+    "hex": "#d3c9a8",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "75",
+    "displayName": "Benzoylbenzoic Acid",
+    "tooltip": "C14H10O3",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "anthraquinone",
+    "hex": "#cfc06a",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "70",
+    "displayName": "Anthraquinone",
+    "tooltip": "C14H8O2",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "anthrahydroquinone",
+    "hex": "#b8a888",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "65",
+    "displayName": "Anthrahydroquinone",
+    "tooltip": "C14H10O2",
     "voltageTier": "ULV",
     "timeValue": 1.5
   }
