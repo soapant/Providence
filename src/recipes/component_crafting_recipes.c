@@ -9,17 +9,20 @@ typedef struct {
   int inCount;
   int outCount;
   const char *toolTag;
+  const char *row1;
+  const char *row2;
+  const char *row3;
 } ComponentCraftRelation;
 
 static const ComponentCraftRelation componentCraftRelations[] = {
-    {"plate", "ingot", 4, 1, "tool:hammer"},
-    {"rod", "ingot", 2, 1, "tool:file"},
-    {"ring", "ingot", 2, 1, "tool:hammer"},
-    {"bolt", "ingot", 1, 2, "tool:file"},
-    {"rotor", "ingot", 4, 1, "tool:hammer"},
-    {"gear", "ingot", 4, 1, "tool:file"},
-    {"gear_small", "ingot", 2, 1, "tool:file"},
-    {"pipe", "plate", 4, 1, "tool:hammer"},
+    {"plate", "ingot", 4, 1, "tool:hammer", "II.", "IIT", "..."},
+    {"rod", "ingot", 2, 1, "tool:file", "IIT", "...", "..."},
+    {"ring", "ingot", 2, 1, "tool:hammer", "I..", "IT.", "..."},
+    {"bolt", "ingot", 1, 2, "tool:file", "I..", ".T.", "..."},
+    {"rotor", "ingot", 4, 1, "tool:hammer", ".I.", "ITI", ".I."},
+    {"gear", "ingot", 4, 1, "tool:file", ".I.", "ITI", ".I."},
+    {"gear_small", "ingot", 2, 1, "tool:file", "I..", "I..", "T.."},
+    {"pipe", "plate", 4, 1, "tool:hammer", "II.", "IIT", "..."},
 };
 
 static const int wireBundleCounts[] = {2, 4, 8, 16, 32, 64};
@@ -32,9 +35,11 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
     const ComponentCraftRelation *rel = &componentCraftRelations[r];
     Material_FormName(inName, sizeof(inName), rel->inForm, mat->name);
     Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
-    snprintf(buf, sizeof(buf), "~1 %s + %d %s -> %d %s", rel->toolTag,
-             rel->inCount, inName, rel->outCount, outName);
-    recipe(buf);
+    char outBuf[256], inKey[256], toolKey[256];
+    snprintf(outBuf, sizeof(outBuf), "%d %s", rel->outCount, outName);
+    snprintf(inKey, sizeof(inKey), "I=%s", inName);
+    snprintf(toolKey, sizeof(toolKey), "T=~1 %s", rel->toolTag);
+    shaped(outBuf, rel->row1, rel->row2, rel->row3, inKey, toolKey);
   }
 
   Material_FormName(inName, sizeof(inName), "ingot", mat->name);
@@ -56,21 +61,29 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
 
 RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(ComponentCraftMaterial);
-  recipe("~1 tool:hammer + 2 Rubber -> 1 O Ring");
-  recipe("~1 tool:hammer + 1 Raw Coal Ore -> 1 Coal Dust");
-  recipe("~1 tool:file + 2 Steel Rod -> 1 Steel Linear Guide");
-  recipe("~1 tool:hammer + 2 Cast Iron Ingot -> 1 Cast Iron Headstock");
-  recipe("~1 tool:hammer + 2 Cast Iron Ingot -> 1 Cast Iron Housing");
-  recipe("~1 tool:hammer + 4 Molding Compound -> 1 Molded Housing");
-  recipe("~1 tool:hammer + 3 Steel Plate + 2 Steel Ingot -> "
-         "1 Extruder Mold Gear");
-  recipe("~1 tool:hammer + 3 Steel Plate + 2 Steel Ingot -> "
-         "1 Extruder Mold Small Gear");
-  recipe("~1 tool:hammer + 3 Steel Plate + 2 Steel Ingot -> "
-         "1 Extruder Mold Rotor");
-  recipe("~1 tool:hammer + 3 Steel Rod + 2 Glass -> 1 Pressure Sensor");
-  recipe("~1 tool:hammer + 2 Copper Plate + 2 Resin -> "
-         "1 Copper Clad Laminate");
-  recipe("3 Steel Rod + ~1 tool:hammer -> 1 Cotter Pin");
-  recipe("2 Tin Pipe + ~1 tool:hammer -> 1 Plain Bushing");
+  shaped("1 O Ring", "RR.", ".T.", "...", "R=Rubber", "T=~1 tool:hammer");
+  shaped("1 Coal Dust", "O..", ".T.", "...", "O=Raw Coal Ore",
+         "T=~1 tool:hammer");
+  shaped("1 Steel Linear Guide", "RRF", "...", "...", "R=Steel Rod",
+         "F=~1 tool:file");
+  shaped("1 Cast Iron Headstock", "I..", "I..", ".T.", "I=Cast Iron Ingot",
+         "T=~1 tool:hammer");
+  shaped("1 Cast Iron Housing", "II.", ".T.", "...", "I=Cast Iron Ingot",
+         "T=~1 tool:hammer");
+  shaped("1 Molded Housing", "CC.", "CCT", "...", "C=Molding Compound",
+         "T=~1 tool:hammer");
+  shaped("1 Extruder Mold Gear", "PIP", ".T.", "PI.", "P=Steel Plate",
+         "I=Steel Ingot", "T=~1 tool:hammer");
+  shaped("1 Extruder Mold Small Gear", "PPP", "ITI", "...", "P=Steel Plate",
+         "I=Steel Ingot", "T=~1 tool:hammer");
+  shaped("1 Extruder Mold Rotor", ".P.", "ITI", "PP.", "P=Steel Plate",
+         "I=Steel Ingot", "T=~1 tool:hammer");
+  shaped("1 Pressure Sensor", "GRG", "RT.", ".R.", "G=Glass", "R=Steel Rod",
+         "T=~1 tool:hammer");
+  shaped("1 Copper Clad Laminate", "CE.", "EC.", ".T.", "C=Copper Plate",
+         "E=Resin", "T=~1 tool:hammer");
+  shaped("1 Cotter Pin", "RRR", ".T.", "...", "R=Steel Rod",
+         "T=~1 tool:hammer");
+  shaped("1 Plain Bushing", "PP.", ".T.", "...", "P=Tin Pipe",
+         "T=~1 tool:hammer");
 }
