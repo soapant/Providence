@@ -859,6 +859,25 @@ void Ui_SortInventories(GameState *game) {
     UiSortStacks(game->mainInv, 27);
 }
 
+static void UiSortForSlot(GameState *game, GuiSlot *slot) {
+  if (slot != NULL && slot->stack != NULL && !slot->worldBound &&
+      slot->stack >= &game->mainInv[0] &&
+      slot->stack < &game->mainInv[36]) {
+    UiSortStacks(game->mainInv, 27);
+    return;
+  }
+  if (slot != NULL && slot->worldBound) {
+    UiSortBoundContainer(game);
+    return;
+  }
+  if (slot != NULL && !slot->worldBound && slot->stack != NULL &&
+      (slot->flags & GUI_SLOT_FLAG_CONTAINER) != 0) {
+    UiSortScreenContainer(game);
+    return;
+  }
+  Ui_SortInventories(game);
+}
+
 static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
                                   ItemId *item, FluidId *fluid) {
   if (sl == NULL)
@@ -2311,8 +2330,6 @@ void UiInventory_Update(GameState *game) {
     return;
   if (!IsKeyDown(KEY_A))
     BookmarkSweepReset();
-  if (!game->guiSearchActive && IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE))
-    Ui_SortInventories(game);
   Vector2 m = GetMousePosition();
   GuiScreen tmp;
   GuiScreen *screen;
@@ -2410,6 +2427,9 @@ void UiInventory_Update(GameState *game) {
   }
 
   UpdateCraftingOutput(screen, game);
+
+  if (!game->guiSearchActive && IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE))
+    UiSortForSlot(game, sl);
 
   if (!game->guiSearchActive && !game->recipeView.open && IsKeyDown(KEY_A)) {
     ItemId bid = ITEM_NONE;
