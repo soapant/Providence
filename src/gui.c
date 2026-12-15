@@ -642,7 +642,8 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
   uint64_t maxs = MaxStack(src.id);
   bool srcIsInv = !srcSlot->worldBound &&
                   (srcSlot->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
-                  (srcSlot->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
+                  (srcSlot->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0 &&
+                  (srcSlot->flags & GUI_SLOT_FLAG_CONTAINER) == 0;
   for (int pass = 0; pass < 2; pass++) {
     for (int rank = 0; rank < 2; rank++) {
       for (int i = 0; i < n; i++) {
@@ -652,7 +653,8 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
             (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
           continue;
         bool dIsInv =
-            !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0;
+            !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0 &&
+            (d->flags & GUI_SLOT_FLAG_CONTAINER) == 0;
         if (srcIsInv && dIsInv)
           continue;
         if (!srcIsInv && !dIsInv)

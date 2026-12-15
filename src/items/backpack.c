@@ -116,8 +116,8 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
     int y = (int)viewport.y + (i / cols) * step;
     Rectangle rect = {(float)x, (float)y, (float)l.slotSize,
                       (float)l.slotSize};
-    Gui_AddSlotEx(&game->gui, rect, &payload->slots[i], GUI_SLOT_FLAG_NONE,
-                  i, NULL);
+    Gui_AddSlotEx(&game->gui, rect, &payload->slots[i],
+                  GUI_SLOT_FLAG_CONTAINER, i, NULL);
   }
   Gui_EndScrollArea(&game->gui);
   Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY,
