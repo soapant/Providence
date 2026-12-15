@@ -836,6 +836,9 @@ static void print_usage(const char *prog) {
          "JSON \n");
   printf(
       "  -c, --check         Build and validate all registered game data \n");
+  printf("  --check-chain <tier> <targets...>  With -c: verify each "
+         "target's whole chain is <= tier (e.g. -c --check-chain ULV "
+         "Flask) \n");
   printf("  -W<cat>, -Wno-<cat>  Filter check categories (e.g. "
          "-Wno-fluid-no-consumer, -Witem-tier) \n");
   printf("  --machines/--items   Only show machine (no recipes / no "
@@ -877,7 +880,10 @@ int main(int argc, char **argv) {
   bool do_run = false;
   bool do_dump = false;
   bool do_check = false;
+  bool chain_check = false;
+  bool chain_args_open = false;
   Nob_File_Paths check_filters = {0};
+  Nob_File_Paths chain_args = {0};
   const char *dump_path = "build/game_dump.json";
   bool do_test = false;
   bool test_names_open = false;
@@ -924,7 +930,13 @@ int main(int argc, char **argv) {
       chain_out = argv[++i];
     } else if (strcmp("-c", arg) == 0 || strcmp("--check", arg) == 0)
       do_check = true;
-    else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0) {
+    else if (strcmp("--check-chain", arg) == 0) {
+      chain_check = true;
+      chain_args_open = true;
+      nob_da_append(&chain_args, strdup(arg));
+    } else if (chain_args_open) {
+      nob_da_append(&chain_args, strdup(arg));
+    } else if (strcmp("-t", arg) == 0 || strcmp("--test", arg) == 0) {
       do_test = true;
       test_names_open = true;
     } else if (strcmp("-g", arg) == 0 || strcmp("--gen-textures", arg) == 0)
@@ -1283,7 +1295,17 @@ int main(int argc, char **argv) {
     nob_log(NOB_INFO, "Wrote item chain for %s", chain_name);
   }
 
-  if (do_check) {
+  if (chain_check) {
+    Nob_Cmd check_cmd = {0};
+    nob_cmd_append(&check_cmd, BIN_OUTPUT);
+    for (size_t i = 0; i < chain_args.count; i++)
+      nob_cmd_append(&check_cmd, chain_args.items[i]);
+    if (!nob_cmd_run(&check_cmd)) {
+      nob_log(NOB_ERROR, "Chain check reported failures");
+      return 1;
+    }
+    nob_log(NOB_INFO, "Chain check passed");
+  } else if (do_check) {
     Nob_Cmd check_cmd = {0};
     nob_cmd_append(&check_cmd, BIN_OUTPUT, "--check");
     for (size_t i = 0; i < check_filters.count; i++)

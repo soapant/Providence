@@ -17,6 +17,24 @@ static int RunCheck(void) {
   return errors > 0 || Recipes_DefErrorCount() > 0 ? 1 : 0;
 }
 
+static int RunCheckChain(const char *tierName, char **targets,
+                         int targetCount) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Chain Check");
+  Game_InitData();
+  const VoltageTierDef *def = VoltageTier_Find(tierName);
+  if (def == NULL) {
+    fprintf(stderr, "unknown tier '%s'\n", tierName);
+    CloseWindow();
+    return 1;
+  }
+  int failures =
+      Game_CheckChainTier(stdout, (int)def->tier, targets, targetCount);
+  CloseWindow();
+  return failures > 0 ? 1 : 0;
+}
+
 static int RunCheckRecipes(void) {
   SetTraceLogLevel(LOG_WARNING);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -111,12 +129,33 @@ int main(int argc, char **argv) {
   int chainDepth = CHAIN_DEFAULT_DEPTH;
   bool doCheck = false;
   bool doCheckRecipes = false;
+  const char *checkChainTier = NULL;
+  char *checkChainTargets[512];
+  int checkChainTargetCount = 0;
   bool doBakeAtlas = false;
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--check") == 0) {
       doCheck = true;
     } else if (strcmp(argv[i], "--check-recipes") == 0) {
       doCheckRecipes = true;
+    } else if (strcmp(argv[i], "--check-chain") == 0) {
+      if (i + 1 >= argc) {
+        fprintf(stderr,
+                "--check-chain requires a tier and at least one target\n");
+        return 1;
+      }
+      checkChainTier = argv[++i];
+      while (i + 1 < argc) {
+        if (checkChainTargetCount >= 512) {
+          fprintf(stderr, "too many --check-chain targets\n");
+          return 1;
+        }
+        checkChainTargets[checkChainTargetCount++] = argv[++i];
+      }
+      if (checkChainTargetCount == 0) {
+        fprintf(stderr, "--check-chain requires at least one target\n");
+        return 1;
+      }
     } else if (strcmp(argv[i], "--bake-atlas") == 0) {
       doBakeAtlas = true;
     } else if (strcmp(argv[i], "--dump") == 0) {
@@ -178,6 +217,9 @@ int main(int argc, char **argv) {
       Game_CheckFilterArg(argv[i]);
     }
   }
+  if (checkChainTier != NULL)
+    return RunCheckChain(checkChainTier, checkChainTargets,
+                         checkChainTargetCount);
   if (doCheck)
     return RunCheck();
   if (doCheckRecipes)

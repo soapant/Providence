@@ -4,6 +4,7 @@
 #include "items.h"
 #include "fluids.h"
 #include "gas_gen.h"
+#include "item_chain.h"
 #include "block.h"
 #include "energy_tier.h"
 #include <stdarg.h>
@@ -711,4 +712,90 @@ int Game_CheckData(FILE *out) {
     fprintf(out, "\n");
   }
   return c.errors;
+}
+
+int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
+                        int targetCount) {
+  int failures = 0;
+  const char *tierName = TierName((uint8_t)targetTier);
+  for (int t = 0; t < targetCount; t++) {
+    uint8_t kind = CHAIN_KIND_ITEM;
+    ItemId item = ITEM_NONE;
+    FluidId fluid = FLUID_NONE;
+    int matches = ItemChain_Resolve(targets[t], &kind, &item, &fluid);
+    if (matches != 1) {
+      fprintf(out,
+              "[check-chain] %s: FAIL (cannot resolve target: %d matches)\n",
+              targets[t], matches);
+      failures++;
+      continue;
+    }
+    ChainGraph g;
+    if (!ItemChain_Build(kind, item, fluid, CHAIN_UPSTREAM,
+                         CHAIN_DEFAULT_DEPTH, &g)) {
+      fprintf(out, "[check-chain] %s: FAIL (chain build failed)\n",
+              targets[t]);
+      failures++;
+      continue;
+    }
+    int bad = 0;
+    if (g.truncated) {
+      fprintf(out, "  chain truncated (size caps hit)\n");
+      bad++;
+    }
+    for (int i = 0; i < g.recipeCount; i++) {
+      const Recipe *r = Recipes_Get(g.recipes[i].recipeIndex);
+      if (r == NULL)
+        continue;
+      int eff = EffectiveGate(r);
+      if (eff > targetTier) {
+        fprintf(out, "  recipe #%d (%s) effective tier %s > %s\n",
+                g.recipes[i].recipeIndex, r->machine,
+                TierName((uint8_t)eff), tierName);
+        bad++;
+      }
+    }
+    for (int i = 0; i < g.nodeCount; i++) {
+      ChainNode *n = &g.nodes[i];
+      if (!ItemChain_IsFundamental(n->kind, n->id))
+        continue;
+      int declared = 0;
+      const char *name = NULL;
+      bool exempt = false;
+      if (n->kind == CHAIN_KIND_ITEM) {
+        const Item *it = Item_Get((ItemId)n->id);
+        if (it == NULL)
+          continue;
+        declared = it->scienceTier;
+        name = it->name;
+        exempt = Item_HasTag((ItemId)n->id, "worldgen") ||
+                 Item_HasTag((ItemId)n->id, "raw") ||
+                 Item_HasTag((ItemId)n->id, "raw_ore");
+      } else if (n->kind == CHAIN_KIND_FLUID) {
+        const Fluid *fl = Fluid_Get((FluidId)n->id);
+        if (fl == NULL)
+          continue;
+        declared = fl->scienceTier;
+        name = fl->name;
+        exempt = GasGen_IsCollectedFluid((FluidId)n->id);
+      } else {
+        continue;
+      }
+      if (!exempt && declared > targetTier) {
+        fprintf(out, "  fundamental '%s' tier %s > %s\n", name,
+                TierName((uint8_t)declared), tierName);
+        bad++;
+      }
+    }
+    if (bad == 0) {
+      fprintf(out, "[check-chain] %s: PASS (%s, %d nodes, %d recipes)\n",
+              targets[t], tierName, g.nodeCount, g.recipeCount);
+    } else {
+      fprintf(out, "[check-chain] %s: FAIL (%s, %d offenders)\n",
+              targets[t], tierName, bad);
+      failures++;
+    }
+    ItemChain_Free(&g);
+  }
+  return failures;
 }

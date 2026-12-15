@@ -92,6 +92,8 @@ const GameInitDataStats *Game_GetInitDataStats(void);
 void Game_Init(GameState *game);
 bool Game_DumpData(const char *path);
 int Game_CheckData(FILE *out);
+int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
+                        int targetCount);
 void Game_CheckFilterArg(const char *arg);
 void Game_DropGuiStack(struct GameState *game, ItemStack *stack, bool whole);
 void Game_Update(GameState *game);
