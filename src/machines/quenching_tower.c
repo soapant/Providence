@@ -5,17 +5,11 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define QUENCH_OUT_SLOT 0
-#define QUENCH_TANK_IN_A 0
-#define QUENCH_TANK_IN_B 1
-#define QUENCH_TANK_OUT_A 2
-#define QUENCH_TANK_OUT_B 3
-#define QUENCH_TANK_OUT_C 4
 #define QUENCH_RECIPE_ID "quenching_tower"
 
 static MachineSlot slots[] = {
-    [QUENCH_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void QuenchingTowerInit(void) {
@@ -27,11 +21,11 @@ static void QuenchingTowerInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.input = true},
-              [2] = {.output = true},
-              [3] = {.output = true},
-              [4] = {.output = true},
+              {.input = true},
+              {.input = true},
+              {.output = true},
+              {.output = true},
+              {.output = true},
           },
       .defaultTime = 150,
   };

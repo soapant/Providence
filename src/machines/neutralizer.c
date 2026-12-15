@@ -5,16 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define NEUTRAL_IN_SLOT 0
-#define NEUTRAL_SLAG_SLOT 1
-#define NEUTRAL_TANK_IN 0
-#define NEUTRAL_TANK_OUT 1
 #define NEUTRAL_RECIPE_ID "neutralizer"
 
 static MachineSlot slots[] = {
-    [NEUTRAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [NEUTRAL_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void NeutralizerInit(void) {
@@ -26,8 +22,8 @@ static void NeutralizerInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 150,
   };

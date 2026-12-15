@@ -5,14 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define BENDER_IN_SLOT 0
-#define BENDER_OUT_SLOT 1
 #define BENDER_RECIPE_ID "bender"
 
 static MachineSlot benderSlots[] = {
-    [BENDER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [BENDER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void BenderInit(void) {

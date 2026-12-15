@@ -5,20 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define TAR_IN_SLOT 0
-#define TAR_OUT_SLOT 1
-#define TAR_TANK_IN_A 0
-#define TAR_TANK_IN_B 1
-#define TAR_TANK_OUT_A 2
-#define TAR_TANK_OUT_B 3
-#define TAR_TANK_OUT_C 4
-#define TAR_TANK_OUT_D 5
 #define TAR_RECIPE_ID "tar_processing_unit"
 
 static MachineSlot slots[] = {
-    [TAR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [TAR_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void TarProcessingUnitInit(void) {
@@ -30,12 +22,12 @@ static void TarProcessingUnitInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.input = true},
-              [2] = {.output = true},
-              [3] = {.output = true},
-              [4] = {.output = true},
-              [5] = {.output = true},
+              {.input = true},
+              {.input = true},
+              {.output = true},
+              {.output = true},
+              {.output = true},
+              {.output = true},
           },
       .defaultTime = 300,
   };

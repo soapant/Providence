@@ -42,8 +42,8 @@ static void BurnerGenTick(MachineContext *ctx) {
 
 static void BurnerGeneratorInit(void) {
   static MachineSlot slots[] = {
-      [BURN_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX, .acceptTag = BURN_FUEL_TAG},
-    {.role = MACHINE_SLOT_NONE},
+      {.role = MACHINE_SLOT_AUX, .acceptTag = BURN_FUEL_TAG},
+      MACHINE_SLOT_END,
 };
   MachineDef m = {
       .id = "burner_generator",

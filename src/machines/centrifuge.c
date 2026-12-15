@@ -5,22 +5,17 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define CENT_IN_SLOT 0
-#define CENT_OUT_SLOT 1
-#define CENT_OUTPUT_COUNT 6
-#define CENT_TANK_IN 0
-#define CENT_TANK_OUT 1
 #define CENT_RECIPE_ID "centrifuge"
 
 static MachineSlot slots[] = {
-    [CENT_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [CENT_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [CENT_OUT_SLOT + 1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [CENT_OUT_SLOT + 2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [CENT_OUT_SLOT + 3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [CENT_OUT_SLOT + 4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [CENT_OUT_SLOT + 5] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void CentrifugeInit(void) {
@@ -32,8 +27,8 @@ static void CentrifugeInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 200,
   };

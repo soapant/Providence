@@ -5,19 +5,14 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define REDUCTION_IN_SLOT 0
-#define REDUCTION_REDUCTANT_SLOT 1
-#define REDUCTION_OUT_SLOT 2
-#define REDUCTION_SLAG_SLOT 3
-#define REDUCTION_TANK_OUT 0
 #define REDUCTION_RECIPE_ID "reduction_furnace"
 
 static MachineSlot slots[] = {
-    [REDUCTION_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [REDUCTION_REDUCTANT_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [REDUCTION_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [REDUCTION_SLAG_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void ReductionFurnaceInit(void) {
@@ -29,7 +24,7 @@ static void ReductionFurnaceInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.output = true},
+              {.output = true},
           },
       .defaultTime = 400,
   };

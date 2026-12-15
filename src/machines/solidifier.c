@@ -5,14 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define SOLIDIFIER_IN_SLOT 0
-#define SOLIDIFIER_OUT_SLOT 1
 #define SOLIDIFIER_RECIPE_ID "solidifier"
 
 static MachineSlot slots[] = {
-    [SOLIDIFIER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [SOLIDIFIER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void SolidifierInit(void) {
@@ -24,7 +22,7 @@ static void SolidifierInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
+              {.input = true},
           },
       .defaultTime = 120,
   };

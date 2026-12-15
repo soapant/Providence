@@ -8,17 +8,9 @@
 #define RESEARCHER_RECIPE_ID "researcher"
 
 static MachineSlot researcherSlots[] = {
-    [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_INPUT},
-    [2] = {.role = MACHINE_SLOT_INPUT},
-    [3] = {.role = MACHINE_SLOT_INPUT},
-    [4] = {.role = MACHINE_SLOT_INPUT},
-    [5] = {.role = MACHINE_SLOT_INPUT},
-    [6] = {.role = MACHINE_SLOT_INPUT},
-    [7] = {.role = MACHINE_SLOT_INPUT},
-    [8] = {.role = MACHINE_SLOT_INPUT},
-    [9] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN, MACHINE_SLOT_IN, MACHINE_SLOT_IN, MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN, MACHINE_SLOT_IN, MACHINE_SLOT_IN, MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN, MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void ResearcherInit(void) {
@@ -30,9 +22,9 @@ static void ResearcherInit(void) {
       .slots = researcherSlots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.input = true},
-              [2] = {.input = true},
+              {.input = true},
+              {.input = true},
+              {.input = true},
           },
       .defaultTime = 200,
   };

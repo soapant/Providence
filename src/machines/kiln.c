@@ -8,11 +8,11 @@
 #define KILN_RECIPE_ID "kiln"
 
 static MachineSlot kilnSlots[] = {
-    [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_INPUT},
-    [2] = {.role = MACHINE_SLOT_INPUT},
-    [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void KilnInit(void) {
@@ -24,7 +24,7 @@ static void KilnInit(void) {
       .slots = kilnSlots,
       .fluidTanks =
           {
-              [0] = {.output = true},
+              {.output = true},
           },
       .defaultTime = 200,
   };

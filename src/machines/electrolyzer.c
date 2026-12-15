@@ -5,20 +5,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define ELECTRO_IN_A_SLOT 0
-#define ELECTRO_IN_B_SLOT 1
-#define ELECTRO_OUT_SLOT 2
-#define ELECTRO_TANK_IN 0
-#define ELECTRO_TANK_OUT_A 1
-#define ELECTRO_TANK_OUT_B 2
-#define ELECTRO_TANK_OUT_C 3
 #define ELECTRO_RECIPE_ID "electrolyzer"
 
 static MachineSlot slots[] = {
-    [ELECTRO_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [ELECTRO_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [ELECTRO_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void ElectrolyzerInit(void) {
@@ -30,10 +23,10 @@ static void ElectrolyzerInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
-              [2] = {.output = true},
-              [3] = {.output = true},
+              {.input = true},
+              {.output = true},
+              {.output = true},
+              {.output = true},
           },
       .defaultTime = 400,
   };

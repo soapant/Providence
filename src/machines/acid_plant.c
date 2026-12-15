@@ -5,16 +5,11 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define ACID_OUT_SLOT 0
-#define ACID_TANK_SO2 0
-#define ACID_TANK_O2 1
-#define ACID_TANK_WATER 2
-#define ACID_TANK_OUT 3
 #define ACID_RECIPE_ID "acid_plant"
 
 static MachineSlot slots[] = {
-    [ACID_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void AcidPlantInit(void) {
@@ -26,10 +21,10 @@ static void AcidPlantInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.input = true},
-              [2] = {.input = true},
-              [3] = {.output = true},
+              {.input = true},
+              {.input = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 200,
   };

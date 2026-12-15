@@ -5,16 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define PURIFY_IN_SLOT 0
-#define PURIFY_OUT_SLOT 1
-#define PURIFY_TANK_IN 0
-#define PURIFY_TANK_OUT 1
 #define PURIFY_RECIPE_ID "purifier"
 
 static MachineSlot slots[] = {
-    [PURIFY_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [PURIFY_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void PurifierInit(void) {
@@ -26,8 +22,8 @@ static void PurifierInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 200,
   };

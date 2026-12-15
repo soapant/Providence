@@ -39,6 +39,10 @@ typedef struct MachineSlot {
 
 #define MACHINE_SLOTS(...) ((MachineSlot[]){__VA_ARGS__})
 
+#define MACHINE_SLOT_IN {.role = MACHINE_SLOT_INPUT}
+#define MACHINE_SLOT_OUT {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true}
+#define MACHINE_SLOT_END {.role = MACHINE_SLOT_NONE}
+
 typedef struct MachineFluidTankDef {
   uint32_t capacity;
   bool input;

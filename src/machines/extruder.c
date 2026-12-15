@@ -5,16 +5,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define EXTRUDER_IN_SLOT 0
-#define EXTRUDER_MOLD_SLOT 1
-#define EXTRUDER_OUT_SLOT 2
 #define EXTRUDER_RECIPE_ID "extruder"
 
 static MachineSlot extruderSlots[] = {
-    [EXTRUDER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [EXTRUDER_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
-    [EXTRUDER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    {.role = MACHINE_SLOT_NONCONSUMABLE},
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void ExtruderInit(void) {

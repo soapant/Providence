@@ -8,9 +8,9 @@
 #define LATHE_RECIPE_ID "lathe"
 
 static MachineSlot latheSlots[] = {
-    [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void LatheInit(void) {
@@ -22,7 +22,7 @@ static void LatheInit(void) {
       .slots = latheSlots,
       .fluidTanks =
           {
-              [0] = {.input = true},
+              {.input = true},
           },
       .defaultTime = 100,
   };

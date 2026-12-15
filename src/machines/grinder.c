@@ -8,11 +8,11 @@
 #define GRINDER_RECIPE_ID "grinder"
 
 static MachineSlot grinderSlots[] = {
-    [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_INPUT},
-    [2] = {.role = MACHINE_SLOT_INPUT},
-    [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void GrinderInit(void) {
@@ -24,7 +24,7 @@ static void GrinderInit(void) {
       .slots = grinderSlots,
       .fluidTanks =
           {
-              [0] = {.input = true},
+              {.input = true},
           },
       .defaultTime = 120,
   };

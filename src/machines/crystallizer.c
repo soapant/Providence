@@ -5,15 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define CRYSTAL_IN_SLOT 0
-#define CRYSTAL_OUT_SLOT 1
-#define CRYSTAL_TANK_IN 0
 #define CRYSTAL_RECIPE_ID "crystallizer"
 
 static MachineSlot slots[] = {
-    [CRYSTAL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [CRYSTAL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void CrystallizerInit(void) {
@@ -25,8 +22,8 @@ static void CrystallizerInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 600,
   };

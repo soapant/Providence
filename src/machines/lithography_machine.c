@@ -8,11 +8,11 @@
 #define LITHOGRAPHY_MACHINE_RECIPE_ID "lithography_machine"
 
 static MachineSlot lithographyMachineSlots[] = {
-    [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_NONCONSUMABLE},
-    [2] = {.role = MACHINE_SLOT_NONCONSUMABLE},
-    [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    {.role = MACHINE_SLOT_NONCONSUMABLE},
+    {.role = MACHINE_SLOT_NONCONSUMABLE},
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void LithographyMachineInit(void) {
@@ -24,7 +24,7 @@ static void LithographyMachineInit(void) {
       .slots = lithographyMachineSlots,
       .fluidTanks =
           {
-              [0] = {.input = true},
+              {.input = true},
           },
       .defaultTime = 1200,
   };

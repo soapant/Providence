@@ -6,9 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define FURNACE_INPUT_SLOT 0
 #define FURNACE_FUEL_SLOT 1
-#define FURNACE_OUTPUT_SLOT 2
 #define FURNACE_FUEL_TAG "fuel"
 
 static void FurnaceTick(MachineContext *ctx) {
@@ -17,11 +15,11 @@ static void FurnaceTick(MachineContext *ctx) {
 
 static void FurnaceInit(void) {
   static MachineSlot slots[] = {
-      [FURNACE_INPUT_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [FURNACE_FUEL_SLOT] = {.role = MACHINE_SLOT_AUX,
+      MACHINE_SLOT_IN,
+      {.role = MACHINE_SLOT_AUX,
                              .acceptTag = FURNACE_FUEL_TAG},
-      [FURNACE_OUTPUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+      MACHINE_SLOT_OUT,
+      MACHINE_SLOT_END,
 };
   MachineDef m = {
       .id = "furnace",

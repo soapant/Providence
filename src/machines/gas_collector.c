@@ -13,7 +13,9 @@
 #define GAS_COLLECTOR_RECIPE_ID "gas_collector"
 #define AIR_COLLECTOR_RECIPE_ID "air_collector"
 
-static MachineSlot slots[] = {{.role = MACHINE_SLOT_NONE}};
+static MachineSlot slots[] = {
+MACHINE_SLOT_END,
+};
 
 static uint32_t GasCollectorRate(VoltageTier tier) {
   return 100u * (uint32_t)(tier + 1);
@@ -114,7 +116,7 @@ static void GasCollectorInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.output = true},
+              {.output = true},
           },
       .tickFn = GasCollectorTick,
       .onDraw = GasCollectorDraw,
@@ -129,7 +131,7 @@ static void GasCollectorInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.output = true},
+              {.output = true},
           },
       .tickFn = AirCollectorTick,
       .onDraw = GasCollectorDraw,

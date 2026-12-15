@@ -5,14 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define DRYER_IN_SLOT 0
-#define DRYER_OUT_SLOT 1
 #define DRYER_RECIPE_ID "dryer"
 
 static MachineSlot slots[] = {
-    [DRYER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [DRYER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void DryerInit(void) {
@@ -24,8 +22,8 @@ static void DryerInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 200,
   };

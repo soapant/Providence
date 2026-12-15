@@ -5,19 +5,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define ORE_WASHER_IN_SLOT 0
-#define ORE_WASHER_OUT_SLOT 1
-#define ORE_WASHER_TAILINGS_SLOT 2
-#define ORE_WASHER_TANK_IN 0
-#define ORE_WASHER_TANK_OUT 1
 #define ORE_WASHER_RECIPE_ID "ore_washer"
 
 static MachineSlot slots[] = {
-    [ORE_WASHER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [ORE_WASHER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [ORE_WASHER_TAILINGS_SLOT] = {.role = MACHINE_SLOT_OUTPUT,
-                                  .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void OreWasherInit(void) {
@@ -29,8 +23,8 @@ static void OreWasherInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 200,
   };

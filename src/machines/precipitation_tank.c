@@ -5,16 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define PRECIP_IN_SLOT 0
-#define PRECIP_OUT_SLOT 1
-#define PRECIP_TANK_IN 0
-#define PRECIP_TANK_OUT 1
 #define PRECIP_RECIPE_ID "precipitation_tank"
 
 static MachineSlot slots[] = {
-    [PRECIP_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [PRECIP_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void PrecipitationTankInit(void) {
@@ -26,9 +22,9 @@ static void PrecipitationTankInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.input = true},
-              [2] = {.output = true},
+              {.input = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 400,
   };

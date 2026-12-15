@@ -7,19 +7,15 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define EF_IN_SLOT 0
-#define EF_OUT_SLOT 1
-#define EF_SLOT_COUNT 2
-
 static void ElectricFurnaceTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 220);
 }
 
 static void ElectricFurnaceInit(void) {
   static MachineSlot slots[] = {
-      [EF_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-      [EF_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+      MACHINE_SLOT_IN,
+      MACHINE_SLOT_OUT,
+      MACHINE_SLOT_END,
 };
   MachineDef m = {
       .id = "electric_furnace",

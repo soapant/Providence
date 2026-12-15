@@ -5,19 +5,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define MIXER_TANK_IN_A 0
-#define MIXER_TANK_IN_B 1
-#define MIXER_TANK_IN_C 2
-#define MIXER_TANK_OUT 3
 #define MIXER_RECIPE_ID "mixer"
 
 static MachineSlot slots[] = {
-    [0] = {.role = MACHINE_SLOT_INPUT},
-    [1] = {.role = MACHINE_SLOT_INPUT},
-    [2] = {.role = MACHINE_SLOT_INPUT},
-    [3] = {.role = MACHINE_SLOT_INPUT},
-    [4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void MixerInit(void) {
@@ -29,10 +25,10 @@ static void MixerInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.input = true},
-              [2] = {.input = true},
-              [3] = {.output = true},
+              {.input = true},
+              {.input = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 100,
   };

@@ -5,15 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define CAST_MOLD_SLOT 0
-#define CAST_OUT_SLOT 1
-#define CAST_TANK_IN 0
 #define CAST_RECIPE_ID "casting_machine"
 
 static MachineSlot slots[] = {
-    [CAST_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
-    [CAST_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    {.role = MACHINE_SLOT_NONCONSUMABLE},
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void CastingMachineInit(void) {
@@ -25,7 +22,7 @@ static void CastingMachineInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
+              {.input = true},
           },
       .defaultTime = 200,
   };

@@ -5,14 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define WIREMILL_IN_SLOT 0
-#define WIREMILL_OUT_SLOT 1
 #define WIREMILL_RECIPE_ID "wiremill"
 
 static MachineSlot wiremillSlots[] = {
-    [WIREMILL_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [WIREMILL_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void WiremillInit(void) {

@@ -5,20 +5,14 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define SMELT_IN_A_SLOT 0
-#define SMELT_IN_B_SLOT 1
-#define SMELT_OUT_A_SLOT 2
-#define SMELT_OUT_B_SLOT 3
-#define SMELT_TANK_OUT_A 0
-#define SMELT_TANK_OUT_B 1
 #define SMELT_RECIPE_ID "smelter"
 
 static MachineSlot slots[] = {
-    [SMELT_IN_A_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [SMELT_IN_B_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [SMELT_OUT_A_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [SMELT_OUT_B_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void SmelterInit(void) {
@@ -30,8 +24,8 @@ static void SmelterInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.output = true},
-              [1] = {.output = true},
+              {.output = true},
+              {.output = true},
           },
       .defaultTime = 240,
   };

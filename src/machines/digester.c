@@ -5,14 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define DIGESTER_IN_SLOT 0
-#define DIGESTER_OUT_SLOT 1
 #define DIGESTER_RECIPE_ID "digester"
 
 static MachineSlot slots[] = {
-    [DIGESTER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [DIGESTER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void DigesterInit(void) {
@@ -24,8 +22,8 @@ static void DigesterInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 200,
   };

@@ -73,27 +73,11 @@ def main(argv):
     init_fn = "".join(w.capitalize() for w in words) + "Init"
     overlay = args.overlay or f"assets/block/machines/{snake}_overlay.png"
 
-    def slot_macro(kind, i, count):
-        return f"{prefix}_{kind}_SLOT" if count == 1 else f"{prefix}_{kind}{i}_SLOT"
-
     n_in, n_out = args.item_inputs, args.item_outputs
 
-    defines = []
-    slot_entries = []
-    idx = 0
-    for i in range(n_in):
-        macro = slot_macro("IN", i, n_in)
-        defines.append(f"#define {macro} {idx}")
-        slot_entries.append(
-            f"    [{macro}] = {{.role = MACHINE_SLOT_INPUT}},")
-        idx += 1
-    for i in range(n_out):
-        macro = slot_macro("OUT", i, n_out)
-        defines.append(f"#define {macro} {idx}")
-        slot_entries.append(
-            f"    [{macro}] = {{.role = MACHINE_SLOT_OUTPUT, .takeOnly = true}},")
-        idx += 1
-    defines.append(f'#define {prefix}_RECIPE_ID "{snake}"')
+    defines = [f'#define {prefix}_RECIPE_ID "{snake}"']
+    slot_entries = (["    MACHINE_SLOT_IN,"] * n_in
+                    + ["    MACHINE_SLOT_OUT,"] * n_out)
 
     lines = [
         '#include "machines.h"',
@@ -108,7 +92,7 @@ def main(argv):
     lines.append("")
     lines.append("static MachineSlot slots[] = {")
     lines += slot_entries
-    lines.append("    {.role = MACHINE_SLOT_NONE},")
+    lines.append("    MACHINE_SLOT_END,")
     lines.append("};")
     lines.append("")
     lines.append(f"static void {init_fn}(void) {{")
@@ -122,13 +106,10 @@ def main(argv):
     if fluid_total > 0:
         lines.append("      .fluidTanks =")
         lines.append("          {")
-        tank_idx = 0
         for _ in range(args.fluid_inputs):
-            lines.append(f"              [{tank_idx}] = {{.input = true}},")
-            tank_idx += 1
+            lines.append("              {.input = true},")
         for _ in range(args.fluid_outputs):
-            lines.append(f"              [{tank_idx}] = {{.output = true}},")
-            tank_idx += 1
+            lines.append("              {.output = true},")
         lines.append("          },")
     lines.append(f"      .defaultTime = {args.default_time},")
     lines.append("  };")

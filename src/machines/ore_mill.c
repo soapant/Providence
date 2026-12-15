@@ -5,22 +5,17 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define MACERATOR_IN_SLOT 0
-#define MACERATOR_OUT_SLOT 1
-#define MACERATOR_OUTPUT_COUNT 6
-#define MACERATOR_TANK_IN 0
-#define MACERATOR_TANK_OUT 1
 #define ORE_MILL_RECIPE_ID "ore_mill"
 
 static MachineSlot slots[] = {
-    [MACERATOR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [MACERATOR_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [MACERATOR_OUT_SLOT + 1] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [MACERATOR_OUT_SLOT + 2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [MACERATOR_OUT_SLOT + 3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [MACERATOR_OUT_SLOT + 4] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    [MACERATOR_OUT_SLOT + 5] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void OreMillInit(void) {
@@ -32,8 +27,8 @@ static void OreMillInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.input = true},
-              [1] = {.output = true},
+              {.input = true},
+              {.output = true},
           },
       .defaultTime = 100,
   };

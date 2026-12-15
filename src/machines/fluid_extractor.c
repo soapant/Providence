@@ -5,14 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define FLUID_EXTRACTOR_IN_SLOT 0
-#define FLUID_EXTRACTOR_MOLD_SLOT 1
 #define FLUID_EXTRACTOR_RECIPE_ID "fluid_extractor"
 
 static MachineSlot slots[] = {
-    [FLUID_EXTRACTOR_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [FLUID_EXTRACTOR_MOLD_SLOT] = {.role = MACHINE_SLOT_NONCONSUMABLE},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    {.role = MACHINE_SLOT_NONCONSUMABLE},
+    MACHINE_SLOT_END,
 };
 
 static void FluidExtractorInit(void) {
@@ -24,7 +22,7 @@ static void FluidExtractorInit(void) {
       .slots = slots,
       .fluidTanks =
           {
-              [0] = {.output = true},
+              {.output = true},
           },
       .defaultTime = 100,
   };

@@ -5,15 +5,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define CHIPPER_IN_SLOT 0
-#define CHIPPER_OUT_SLOT 1
-#define CHIPPER_TANK_IN 0
 #define CHIPPER_RECIPE_ID "chipper"
 
 static MachineSlot slots[] = {
-    [CHIPPER_IN_SLOT] = {.role = MACHINE_SLOT_INPUT},
-    [CHIPPER_OUT_SLOT] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-    {.role = MACHINE_SLOT_NONE},
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
 };
 
 static void ChipperInit(void) {
