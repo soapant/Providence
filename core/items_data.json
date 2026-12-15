@@ -145,26 +145,6 @@
       "displayName": "Wooden Shovel"
     },
     {
-      "name": "Wooden Sword",
-      "icon": "assets/item/wood_sword.png",
-      "maxStack": 1,
-      "durability": 60,
-      "type": "tool",
-      "hardnessMulti": 1.5,
-      "tags": "fuel",
-      "displayName": "Wooden Sword"
-    },
-    {
-      "name": "Wooden Hoe",
-      "icon": "assets/item/wood_hoe.png",
-      "maxStack": 1,
-      "durability": 60,
-      "type": "tool",
-      "hardnessMulti": 2.0,
-      "tags": "fuel",
-      "displayName": "Wooden Hoe"
-    },
-    {
       "name": "Stone Pickaxe",
       "icon": "assets/item/stone_pickaxe.png",
       "maxStack": 1,
@@ -192,24 +172,6 @@
       "displayName": "Stone Shovel"
     },
     {
-      "name": "Stone Sword",
-      "icon": "assets/item/stone_sword.png",
-      "maxStack": 1,
-      "durability": 130,
-      "type": "tool",
-      "hardnessMulti": 2.0,
-      "displayName": "Stone Sword"
-    },
-    {
-      "name": "Stone Hoe",
-      "icon": "assets/item/stone_hoe.png",
-      "maxStack": 1,
-      "durability": 130,
-      "type": "tool",
-      "hardnessMulti": 4.0,
-      "displayName": "Stone Hoe"
-    },
-    {
       "name": "Crafting Table",
       "maxStack": 64,
       "block": "Crafting Table",
@@ -223,54 +185,6 @@
       "overlayIcon": "assets/item/fluid_cell_overlay.png",
       "fluidCapacity": 1000,
       "tags": "fluid_container"
-    },
-    {
-      "name": "Ruby Gem",
-      "displayName": "Ruby Gem",
-      "type": "material",
-      "maxStack": 64,
-      "icon": "assets/item/gem/ruby_gem.png",
-      "tags": "gem"
-    },
-    {
-      "name": "Flawed Ruby Gem",
-      "displayName": "Flawed Ruby Gem",
-      "type": "material",
-      "maxStack": 64,
-      "icon": "assets/item/gem/flawed_ruby_gem.png",
-      "tags": "gem_flawed"
-    },
-    {
-      "name": "Flawless Ruby Gem",
-      "displayName": "Flawless Ruby Gem",
-      "type": "material",
-      "maxStack": 64,
-      "icon": "assets/item/gem/flawless_ruby_gem.png",
-      "tags": "gem_flawless"
-    },
-    {
-      "name": "Sapphire Gem",
-      "displayName": "Sapphire Gem",
-      "type": "material",
-      "maxStack": 64,
-      "icon": "assets/item/gem/sapphire_gem.png",
-      "tags": "gem"
-    },
-    {
-      "name": "Flawed Sapphire Gem",
-      "displayName": "Flawed Sapphire Gem",
-      "type": "material",
-      "maxStack": 64,
-      "icon": "assets/item/gem/flawed_sapphire_gem.png",
-      "tags": "gem_flawed"
-    },
-    {
-      "name": "Flawless Sapphire Gem",
-      "displayName": "Flawless Sapphire Gem",
-      "type": "material",
-      "maxStack": 64,
-      "icon": "assets/item/gem/flawless_sapphire_gem.png",
-      "tags": "gem_flawless"
     },
     {
       "name": "Extruder Mold Bottle",
