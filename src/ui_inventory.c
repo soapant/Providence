@@ -1164,6 +1164,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       const Ingredient *ing = &r->inputs[i];
       if (ing->amount == 0 || ing->kind == INGREDIENT_FLUID)
         continue;
+      if (r->inputNonconsumable != NULL && r->inputNonconsumable[i])
+        continue;
       ItemStack probe = {0};
       Ingredient_ToStack(ing, &probe);
       if (probe.id == ITEM_NONE || probe.count == 0)
@@ -1326,7 +1328,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       room = maxs;
     else if (Ingredient_MatchesItem(ing, dst.id) && dst.fluid.id == 0)
       room = dst.count < maxs ? maxs - dst.count : 0;
-    uint64_t need = want.count * craftRuns;
+    bool noncons = r->inputNonconsumable != NULL && r->inputNonconsumable[i];
+    uint64_t need = noncons ? want.count : want.count * craftRuns;
     uint64_t move = need < room ? need : room;
     uint64_t have = RecipeView_InvCountIngredient(game, ing);
     if (useCraftGrid && Ingredient_MatchesItem(ing, dst.id) && dst.count > 0 &&

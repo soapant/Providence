@@ -263,8 +263,6 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
     recipe_tier(t, "2 material_rotor + 1 material_plate + 1 material_ring + "
                    "1 Ball Bearing -> 1 material_impeller");
     recipe_tier(t, "2 material_rod + 1 Grease -> 2 material_pin");
-    recipe_tier(t, "2 material_plate + 1 Extruder Mold Normal Pipe -> "
-                   "1 material_pipe");
     recipe_tier(t, "2 material_barrel + 1 material_base_cap + 1 O Ring + 1 "
                    "Grease -> 1 material_piston_body");
     recipe_tier(t, "2 material_plate + 1 material_ring + 1 "

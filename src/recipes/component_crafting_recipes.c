@@ -16,7 +16,6 @@ static const ComponentCraftRelation componentCraftRelations[] = {
     {"rod", "ingot", 2, 1, "tool:file"},
     {"ring", "ingot", 2, 1, "tool:hammer"},
     {"bolt", "ingot", 1, 2, "tool:file"},
-    {"foil", "plate", 1, 2, "tool:hammer"},
     {"rotor", "ingot", 4, 1, "tool:hammer"},
     {"gear", "ingot", 4, 1, "tool:file"},
     {"gear_small", "ingot", 2, 1, "tool:file"},
@@ -73,4 +72,5 @@ RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   recipe("~1 tool:hammer + 2 Copper Plate + 2 Resin -> "
          "1 Copper Clad Laminate");
   recipe("3 Steel Rod + ~1 tool:hammer -> 1 Cotter Pin");
+  recipe("2 Tin Pipe + ~1 tool:hammer -> 1 Plain Bushing");
 }

@@ -36,4 +36,5 @@ static void RelationWiremillMaterial(const MaterialData *mat) {
 
 RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationWiremillMaterial);
+  recipe("1 Tin Pipe -> 2 Plain Bushing");
 }
