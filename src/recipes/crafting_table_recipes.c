@@ -7,6 +7,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");
   recipe("1 Oak Planks -> 2 Stick");
   recipe("8 Cobblestone -> 1 Furnace");
+  recipe("6 Iron Dust + 2 Coal Dust -> 1 Steel Dust");
   recipe("8 Copper 2x Wire + 1 Resin -> 1 Circuit Board");
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "8 material_plate -> 1 voltage_machine_casing");

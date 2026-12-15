@@ -58,6 +58,7 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
 RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(ComponentCraftMaterial);
   recipe("~1 tool:hammer + 2 Rubber -> 1 O Ring");
+  recipe("~1 tool:hammer + 1 Raw Coal Ore -> 1 Coal Dust");
   recipe("~1 tool:file + 2 Steel Rod -> 1 Steel Linear Guide");
   recipe("~1 tool:hammer + 2 Cast Iron Ingot -> 1 Cast Iron Headstock");
   recipe("~1 tool:hammer + 2 Cast Iron Ingot -> 1 Cast Iron Housing");
@@ -71,4 +72,5 @@ RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   recipe("~1 tool:hammer + 3 Steel Rod + 2 Glass -> 1 Pressure Sensor");
   recipe("~1 tool:hammer + 2 Copper Plate + 2 Resin -> "
          "1 Copper Clad Laminate");
+  recipe("3 Steel Rod + ~1 tool:hammer -> 1 Cotter Pin");
 }

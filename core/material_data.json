@@ -1337,7 +1337,7 @@
     "saturation": "17.86",
     "brightness": "87.84",
     "displayName": "Tin",
-    "maxTier": "LV",
+    "maxTier": "ULV",
     "hasOre": "yes",
     "veinWeight": "70",
     "companions": "tungsten:20",
