@@ -76,6 +76,15 @@ typedef struct GameState {
   bool debugOverlay;
 } GameState;
 
+typedef bool (*KeybindFn)(GameState *game, void *user);
+
+#define KEYBIND_CTX_WORLD (1u << 0)
+#define KEYBIND_CTX_INVENTORY (1u << 1)
+
+bool Input_RegisterKeybind(int key, unsigned contexts, KeybindFn fn,
+                             void *user);
+ItemStack *Game_FindInventoryStack(GameState *game, ItemId id);
+
 void Game_InitData(void);
 
 typedef struct {

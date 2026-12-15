@@ -58,6 +58,12 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   return true;
 }
 
+static bool BackpackKeybind(GameState *game, void *user) {
+  (void)user;
+  ItemStack *stack = Game_FindInventoryStack(game, Item_FromName("Backpack"));
+  return stack != NULL && Backpack_TryOpen(game, stack);
+}
+
 static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
                         int button, bool holding) {
   (void)item;
@@ -66,6 +72,7 @@ static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
 }
 
 static void BackpackInit(void) {
+  Input_RegisterKeybind(KEY_B, KEYBIND_CTX_WORLD, BackpackKeybind, NULL);
   ItemInstance_RegisterKind(&backpackKind);
   static ItemDef def = {
       .name = "Backpack",

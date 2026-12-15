@@ -349,6 +349,36 @@ static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
   return true;
 }
 
+typedef struct KeybindEntry {
+  int key;
+  unsigned contexts;
+  KeybindFn fn;
+  void *user;
+} KeybindEntry;
+
+static KeybindEntry keybinds[32];
+static int keybindCount = 0;
+
+bool Input_RegisterKeybind(int key, unsigned contexts, KeybindFn fn,
+                             void *user) {
+  if (fn == NULL || contexts == 0 || keybindCount >= 32)
+    return false;
+  keybinds[keybindCount++] = (KeybindEntry){key, contexts, fn, user};
+  return true;
+}
+
+ItemStack *Game_FindInventoryStack(GameState *game, ItemId id) {
+  if (game == NULL || id == ITEM_NONE)
+    return NULL;
+  for (int i = 27; i < 36; i++)
+    if (game->mainInv[i].id == id && game->mainInv[i].count > 0)
+      return &game->mainInv[i];
+  for (int i = 0; i < 27; i++)
+    if (game->mainInv[i].id == id && game->mainInv[i].count > 0)
+      return &game->mainInv[i];
+  return NULL;
+}
+
 void Game_Update(GameState *game) {
   if (IsKeyPressed(KEY_F3))
     game->debugOverlay = !game->debugOverlay;
@@ -364,6 +394,17 @@ void Game_Update(GameState *game) {
   if (Commands_IsOpen()) {
     World_Update(&game->world, game->player.camera.position);
     return;
+  }
+
+  if (!game->guiSearchActive) {
+    unsigned activeCtx =
+        game->invOpen ? KEYBIND_CTX_INVENTORY : KEYBIND_CTX_WORLD;
+    for (int i = 0; i < keybindCount; i++) {
+      if ((keybinds[i].contexts & activeCtx) != 0 &&
+          IsKeyPressed(keybinds[i].key) &&
+          keybinds[i].fn(game, keybinds[i].user))
+        break;
+    }
   }
 
   if (IsKeyPressed(KEY_E) && !(game->invOpen && game->guiSearchActive)) {
