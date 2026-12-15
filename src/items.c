@@ -1259,6 +1259,28 @@ int ItemStack_Max(ItemId id) {
   return m > 0 ? m : 1;
 }
 
+static uint32_t *defaultMaxStacks = NULL;
+
+void Item_ApplyStackSize(uint32_t size) {
+  int n = Item_Count();
+  if (defaultMaxStacks == NULL) {
+    defaultMaxStacks =
+        calloc((size_t)(n > 0 ? n : 1), sizeof(uint32_t));
+    if (defaultMaxStacks == NULL)
+      return;
+    for (int i = 0; i < n; i++) {
+      Item *it = Item_Get((ItemId)i);
+      defaultMaxStacks[i] = it != NULL ? it->maxStack : 0;
+    }
+  }
+  for (int i = 1; i < n; i++) {
+    Item *it = Item_Get((ItemId)i);
+    if (it == NULL || it->durability > 0)
+      continue;
+    it->maxStack = size != 0 ? size : defaultMaxStacks[i];
+  }
+}
+
 bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count) {
   if (dst == NULL || id == ITEM_NONE || count == 0)
     return false;

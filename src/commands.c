@@ -499,33 +499,15 @@ static void CmdTech(GameState *game, const char *rest) {
   CmdSay(false, "Tech tier set to %s", VoltageTier_Name(td->tier));
 }
 
-static uint32_t *stackSizeDefaults = NULL;
-
 static void CmdStacksize(GameState *game, const char *rest) {
-  (void)game;
   char toks[1][64];
   if (SplitTokens(rest, toks, 1) < 1) {
     CmdSay(true, "Usage: /stacksize <1-2147483647|default>");
     return;
   }
-  int n = Item_Count();
-  if (stackSizeDefaults == NULL) {
-    stackSizeDefaults = calloc((size_t)(n > 0 ? n : 1), sizeof(*stackSizeDefaults));
-    if (stackSizeDefaults == NULL) {
-      CmdSay(true, "Out of memory");
-      return;
-    }
-    for (int i = 0; i < n; i++) {
-      Item *it = Item_Get((ItemId)i);
-      stackSizeDefaults[i] = it != NULL ? it->maxStack : 0;
-    }
-  }
   if (strcmp(toks[0], "default") == 0) {
-    for (int i = 0; i < n; i++) {
-      Item *it = Item_Get((ItemId)i);
-      if (it != NULL && it->durability == 0)
-        it->maxStack = stackSizeDefaults[i];
-    }
+    game->world.stackSizeOverride = 0;
+    Item_ApplyStackSize(0);
     CmdSay(false, "Stack sizes reset to defaults");
     return;
   }
@@ -538,11 +520,8 @@ static void CmdStacksize(GameState *game, const char *rest) {
     CmdSay(true, "Stack size must be between 1 and 2147483647");
     return;
   }
-  for (int i = 1; i < n; i++) {
-    Item *it = Item_Get((ItemId)i);
-    if (it != NULL && it->durability == 0)
-      it->maxStack = (uint32_t)v;
-  }
+  game->world.stackSizeOverride = (uint32_t)v;
+  Item_ApplyStackSize((uint32_t)v);
   CmdSay(false, "Stack size set to %ld for all items", v);
 }
 

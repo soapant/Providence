@@ -117,6 +117,36 @@ static bool SaveReadTech(World *world, const unsigned char *data, uint32_t len,
   return true;
 }
 
+static bool SaveWriteStackSize(World *world, uint32_t *len,
+                               unsigned char **data, void *ud) {
+  (void)ud;
+  *len = 0;
+  *data = NULL;
+  if (world->stackSizeOverride == 0)
+    return true;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, world->stackSizeOverride);
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+static bool SaveReadStackSize(World *world, const unsigned char *data,
+                              uint32_t len, void *ud) {
+  (void)ud;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint32_t size = 0;
+  if (!SaveCursor_U32(&c, &size))
+    return false;
+  world->stackSizeOverride = size <= 2147483647u ? size : 0;
+  return true;
+}
+
 static bool SaveWriteHomes(World *world, uint32_t *len,
                            unsigned char **data, void *ud) {
   (void)ud;
@@ -586,6 +616,8 @@ void World_InitSaveSections(void) {
   World_RegisterSaveSection("block_energy", SaveWriteBlockEnergy,
                             SaveReadBlockEnergy, NULL);
   World_RegisterSaveSection("tech", SaveWriteTech, SaveReadTech, NULL);
+  World_RegisterSaveSection("stacksize", SaveWriteStackSize,
+                            SaveReadStackSize, NULL);
   World_RegisterSaveSection("homes", SaveWriteHomes, SaveReadHomes, NULL);
   World_RegisterSaveSection("item_instances", SaveWriteItemInstances,
                             SaveReadItemInstances, NULL);
@@ -1364,6 +1396,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
     if (sd->read)
       sd->read(world, pendingData[si], pendingLens[si], sd->ud);
   }
+  Item_ApplyStackSize(world->stackSizeOverride);
   World_ApplyPendingFluids(world);
   World_ApplyPendingEnergy(world);
   World_ApplyPendingBlockStates(world);

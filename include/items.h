@@ -128,6 +128,7 @@ void ItemStack_Clear(ItemStack *s);
 void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack);
 bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack);
 int ItemStack_Max(ItemId id);
+void Item_ApplyStackSize(uint32_t size);
 bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count);
 bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count);
 bool ItemStack_Wear(ItemStack *stack);

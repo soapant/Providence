@@ -209,6 +209,7 @@ void Game_Init(GameState *game) {
   Item_FlushPendingAtlas();
   Block_FlushPendingAtlas();
   Fluid_FlushPendingTextures();
+  Item_ApplyStackSize(0);
   game->h = HEIGHT;
   game->w = WIDTH;
   game->hotbarSlot = 0;
@@ -310,6 +311,33 @@ static void Game_PauseMenuInput(GameState *game) {
   }
 }
 
+static void Game_SpawnDrop(GameState *game, int bx, int by, int bz,
+                           ItemId id) {
+  Vector3 pos = {(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
+  Vector3 vel = {0.0f, 3.0f, 0.0f};
+  DroppedItem *d = GameAllocDrop(game);
+  d->pos = pos;
+  d->vel = vel;
+  d->id = id;
+  d->count = 1;
+  d->rot = 0.0f;
+  d->pickupDelay = 0.5f;
+  d->active = true;
+}
+
+static ItemId Game_OreDustFor(BlockType *bt) {
+  const char *name = bt != NULL ? bt->dropItemName : NULL;
+  if (name == NULL)
+    return ITEM_NONE;
+  size_t len = strlen(name);
+  if (len <= 8 || strncmp(name, "Raw ", 4) != 0 ||
+      strcmp(name + len - 4, " Ore") != 0)
+    return ITEM_NONE;
+  char dust[192];
+  snprintf(dust, sizeof(dust), "%.*s Dust", (int)(len - 8), name + 4);
+  return Item_FromName(dust);
+}
+
 static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
                               ItemStack *held, bool neighbor) {
   BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
@@ -335,16 +363,18 @@ static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
   World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
   ItemStack_Wear(held);
   if (dropItem != ITEM_NONE) {
-    Vector3 pos = {(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
-    Vector3 vel = {0.0f, 3.0f, 0.0f};
-    DroppedItem *d = GameAllocDrop(game);
-    d->pos = pos;
-    d->vel = vel;
-    d->id = dropItem;
-    d->count = 1;
-    d->rot = 0.0f;
-    d->pickupDelay = 0.5f;
-    d->active = true;
+    Game_SpawnDrop(game, bx, by, bz, dropItem);
+    ItemId dust = Game_OreDustFor(bt);
+    if (dust != ITEM_NONE) {
+      if (GetRandomValue(1, 100) <= 80)
+        Game_SpawnDrop(game, bx, by, bz, dropItem);
+      if (GetRandomValue(1, 100) <= 60)
+        Game_SpawnDrop(game, bx, by, bz, dropItem);
+      if (GetRandomValue(1, 100) <= 40)
+        Game_SpawnDrop(game, bx, by, bz, dropItem);
+      if (GetRandomValue(1, 100) <= 20)
+        Game_SpawnDrop(game, bx, by, bz, dust);
+    }
   }
   return true;
 }

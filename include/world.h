@@ -214,6 +214,7 @@ typedef struct World {
   int tickSetCap;
   bool schedulingEnabled;
   uint8_t techTier;
+  uint32_t stackSizeOverride;
   ItemId itemHistory[ITEM_HISTORY_SLOTS];
   int itemHistoryCount;
   ItemBookmarkEntry itemBookmarks[ITEM_BOOKMARK_SLOTS];
