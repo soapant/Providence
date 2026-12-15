@@ -362,6 +362,7 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
     if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
       screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
   }
+  uint8_t techTier = World_GetTechTier(&game->world);
   for (int i = 0; i < ITEM_HISTORY_SLOTS; i++) {
     itemHistoryStacks[i] = (ItemStack){0};
     unsigned histFlags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_HISTORY |
@@ -371,14 +372,25 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
         game->world.itemHistory[i] != ITEM_NONE) {
       ItemId stored = game->world.itemHistory[i];
       if (ItemHistory_IsFluid(stored)) {
-        histFluid = ItemHistory_FluidOf(stored);
-        itemHistoryStacks[i] = (ItemStack){(ItemId)histFluid, 1, {0, 0}};
-        histFlags |= GUI_SLOT_FLAG_FLUID_LIST;
+        FluidId hf = ItemHistory_FluidOf(stored);
+        const Fluid *hfl = Fluid_Get(hf);
+        if (hfl == NULL || hfl->scienceTier <= techTier) {
+          histFluid = hf;
+          itemHistoryStacks[i] = (ItemStack){(ItemId)histFluid, 1, {0, 0}};
+          histFlags |= GUI_SLOT_FLAG_FLUID_LIST;
+        }
       } else {
         Item *histItem = Item_Get(stored);
-        itemHistoryStacks[i] = (ItemStack){stored, 1, {0, 0}};
-        itemHistoryStacks[i].durability =
-            histItem != NULL ? histItem->durability : 0;
+        bool nextScience =
+            histItem != NULL &&
+            histItem->scienceTier == (uint8_t)(techTier + 1) &&
+            Item_HasTag(stored, "science");
+        if (histItem == NULL || histItem->scienceTier <= techTier ||
+            nextScience) {
+          itemHistoryStacks[i] = (ItemStack){stored, 1, {0, 0}};
+          itemHistoryStacks[i].durability =
+              histItem != NULL ? histItem->durability : 0;
+        }
       }
     }
     int r = i / ITEM_LIST_COLS, c = i % ITEM_LIST_COLS;
@@ -711,7 +723,7 @@ static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
 }
 
 static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
-                                ItemStack *slots) {
+                                ItemStack *slots, uint8_t techTier) {
   int sc = m->slotCount;
   int slotIng[sc > 0 ? sc : 1];
   for (int si = 0; si < sc; si++)
@@ -743,16 +755,22 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
     if (slots[si].count != 0 || !m->slots[si].acceptTag)
       continue;
     int matchCount = 0;
-    for (int ii = 1; ii < (int)Item_Count(); ii++)
-      if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
+    for (int ii = 1; ii < (int)Item_Count(); ii++) {
+      const Item *cand = Item_Get((ItemId)ii);
+      if (cand != NULL && cand->scienceTier <= techTier &&
+          Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
         matchCount++;
+    }
     if (matchCount > 0) {
       ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
       if (matches != NULL) {
         int mi = 0;
-        for (int ii = 1; ii < (int)Item_Count(); ii++)
-          if (Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
+        for (int ii = 1; ii < (int)Item_Count(); ii++) {
+          const Item *cand = Item_Get((ItemId)ii);
+          if (cand != NULL && cand->scienceTier <= techTier &&
+              Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
             matches[mi++] = (ItemId)ii;
+        }
         int pick = (int)(GetTime() * 1.0) % matchCount;
         slots[si] = (ItemStack){matches[pick], 1, {0, 0}};
         Item *pickItem = Item_Get(matches[pick]);
@@ -767,18 +785,26 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
       continue;
     const Ingredient *ing = &r->inputs[ii];
     int matchCount = 0;
-    for (int id = 1; id < (int)Item_Count(); id++)
-      if (Ingredient_MatchesItem(ing, (ItemId)id))
+    for (int id = 1; id < (int)Item_Count(); id++) {
+      const Item *cand = Item_Get((ItemId)id);
+      if (cand != NULL && cand->scienceTier <= techTier &&
+          Ingredient_MatchesItem(ing, (ItemId)id))
         matchCount++;
-    if (matchCount <= 0)
+    }
+    if (matchCount <= 0) {
+      slots[si] = (ItemStack){0};
       continue;
+    }
     ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
     if (matches == NULL)
       continue;
     int mi = 0;
-    for (int id = 1; id < (int)Item_Count(); id++)
-      if (Ingredient_MatchesItem(ing, (ItemId)id))
+    for (int id = 1; id < (int)Item_Count(); id++) {
+      const Item *cand = Item_Get((ItemId)id);
+      if (cand != NULL && cand->scienceTier <= techTier &&
+          Ingredient_MatchesItem(ing, (ItemId)id))
         matches[mi++] = (ItemId)id;
+    }
     int pick = (int)(GetTime() * 1.0) % matchCount;
     slots[si] = (ItemStack){matches[pick], ing->amount, {0, 0}};
     Item *pickItem = Item_Get(matches[pick]);
@@ -1555,6 +1581,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     genericSlots[r->inputCount + i].role = MACHINE_SLOT_OUTPUT;
     genericSlots[r->inputCount + i].takeOnly = true;
   }
+  uint8_t techTier = World_GetTechTier(&game->world);
   const MachineDef *layoutM =
       (m != NULL && (m->slotCount > 0 || m->fluidTankCount > 0)) ? m : &generic;
   int slotTotal = layoutM->slotCount > 0 ? layoutM->slotCount : 1;
@@ -1573,7 +1600,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   ItemStack *drawSlots = slots;
   bool preFilled = false;
   if (m != NULL && m->slotCount > 0 && !m->buildGuiSlots) {
-    RecipeViewFillSlots(r, m, slots);
+    RecipeViewFillSlots(r, m, slots, techTier);
     preFilled = true;
     if (RecipeViewBuildFilteredDef(r, m, slots, &filteredM, filteredSlots,
                                    filteredTanks, filteredStacks)) {
@@ -1607,7 +1634,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   preview.mainY = l.mainY;
   bool built = false;
   if (m && m->buildGuiSlots) {
-    RecipeViewFillSlots(r, m, slots);
+    RecipeViewFillSlots(r, m, slots, techTier);
     if (RecipeViewBuildFilteredDef(r, m, slots, &filteredM, filteredSlots,
                                    filteredTanks, filteredStacks)) {
       drawM = &filteredM;
@@ -1624,8 +1651,39 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
     int craftY = l.contentY;
     int craftInputs = r->inputCount < 9 ? r->inputCount : 9;
-    for (int i = 0; i < craftInputs; i++)
+    for (int i = 0; i < craftInputs; i++) {
       Ingredient_ToStack(&r->inputs[i], &slots[i]);
+      if (r->inputs[i].kind == INGREDIENT_TAG) {
+        const Ingredient *ing = &r->inputs[i];
+        int matchCount = 0;
+        for (int id = 1; id < (int)Item_Count(); id++) {
+          const Item *cand = Item_Get((ItemId)id);
+          if (cand != NULL && cand->scienceTier <= techTier &&
+              Ingredient_MatchesItem(ing, (ItemId)id))
+            matchCount++;
+        }
+        if (matchCount <= 0) {
+          slots[i] = (ItemStack){0};
+        } else {
+          ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
+          if (matches != NULL) {
+            int mi = 0;
+            for (int id = 1; id < (int)Item_Count(); id++) {
+              const Item *cand = Item_Get((ItemId)id);
+              if (cand != NULL && cand->scienceTier <= techTier &&
+                  Ingredient_MatchesItem(ing, (ItemId)id))
+                matches[mi++] = (ItemId)id;
+            }
+            int pick = (int)(GetTime() * 1.0) % matchCount;
+            slots[i] = (ItemStack){matches[pick], ing->amount, {0, 0}};
+            Item *pickItem = Item_Get(matches[pick]);
+            slots[i].durability =
+                pickItem != NULL ? pickItem->durability : 0;
+            free(matches);
+          }
+        }
+      }
+    }
     Ingredient_ToStack(Recipe_Output(r), &slots[9]);
     for (int yy = 0; yy < 3; yy++)
       for (int xx = 0; xx < 3; xx++) {
@@ -1653,7 +1711,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   }
   if (!built) {
     if (!preFilled)
-      RecipeViewFillSlots(r, layoutM, slots);
+      RecipeViewFillSlots(r, layoutM, slots, techTier);
     Gui_AddMachineDefaultSlots(&preview, &l, drawM, drawSlots, false);
     if (m != NULL) {
       if (m->buildGuiExtras)
