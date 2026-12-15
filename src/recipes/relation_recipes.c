@@ -158,7 +158,9 @@ static void RelationBumpCraftingCount(StrBuf *buf) {
 static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
                                        bool craftingTax) {
   StrBuf buf;
+  StrBuf sub;
   SB_Init(&buf);
+  SB_Init(&sub);
   for (VoltageTier t = firstTier; t <= VOLT_MAX; t++) {
     const VoltageTierDef *td = VoltageTier_Get(t);
     if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
@@ -167,8 +169,19 @@ static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
     for (size_t i = 0;
          i < sizeof(voltageRelations) / sizeof(voltageRelations[0]); i++) {
       const VoltageRelation *rel = &voltageRelations[i];
+      const char *inputs = rel->inputs;
+      if (t == VOLT_ULV && strstr(rel->output, "voltage_chip") != NULL) {
+        const char *die = strstr(rel->inputs, "Silicon Die");
+        if (die != NULL) {
+          SB_Clear(&sub);
+          SB_AppendN(&sub, rel->inputs, (size_t)(die - rel->inputs));
+          SB_Append(&sub, "Tin Coil");
+          SB_Append(&sub, die + strlen("Silicon Die"));
+          inputs = sub.data;
+        }
+      }
       SB_Clear(&buf);
-      SB_Printf(&buf, "%s -> %s", rel->inputs, rel->output);
+      SB_Printf(&buf, "%s -> %s", inputs, rel->output);
       if (craftingTax)
         RelationBumpCraftingCount(&buf);
       if (rel->timeMult > 0)
@@ -182,6 +195,7 @@ static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
     }
   }
   SB_Free(&buf);
+  SB_Free(&sub);
 }
 
 RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {

@@ -590,6 +590,7 @@
       "icon": "assets/item/silicon_die.png",
       "maxStack": 64,
       "type": "material",
+      "tier": "LV",
       "displayName": "Silicon Die"
     },
     {

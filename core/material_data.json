@@ -1134,7 +1134,7 @@
     "saturation": "11.86",
     "brightness": "76.08",
     "displayName": "Silicon",
-    "maxTier": "ULV",
+    "maxTier": "LV",
     "euLossPerBlock": "6",
     "timeValue": 1.45
   },
