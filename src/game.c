@@ -1,5 +1,6 @@
 #include "game.h"
 #include "commands.h"
+#include "minimap.h"
 #include "gui.h"
 #include "ui_inventory.h"
 #include "block.h"
@@ -1281,6 +1282,7 @@ void Game_Draw2D(GameState *game) {
   if (game->invOpen)
     Game_DrawInventory(game);
   Commands_Draw(game);
+  Minimap_Draw(game);
   if (game->paused)
     Game_DrawPauseMenu(game);
 }
@@ -1291,6 +1293,7 @@ void Game_Shutdown(GameState *game) {
   GuiScreen_Free(&game->gui);
   Recipes_Shutdown();
   Machines_Shutdown();
+  Minimap_Shutdown();
   Fluid_UnloadRegistry();
   Item_UnloadRegistry();
   Ui_UnloadFont();
