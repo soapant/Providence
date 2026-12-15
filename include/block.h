@@ -143,6 +143,7 @@ typedef struct {
   float hardness;
   const char *drop;
   const char *dropItem;
+  uint8_t dropChance;
   uint8_t light;
   BlockTickFn tick;
   BlockTickDefFn tickDef;
@@ -191,6 +192,7 @@ typedef struct {
   BlockId drop;
   const char *dropItemName;
   uint16_t dropItemId;
+  uint8_t dropChance;
   uint8_t light;
   BlockTickFn tick;
   BlockTickDefFn tickDef;

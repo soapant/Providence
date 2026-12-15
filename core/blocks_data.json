@@ -84,6 +84,14 @@
       "solid": true,
       "hardness": 2.0,
       "drop": "Limestone"
+    },
+    {
+      "name": "Salt",
+      "tex": "assets/block/salt_block.png",
+      "solid": true,
+      "hardness": 1.0,
+      "dropItem": "Salt Dust",
+      "dropChance": 40
     }
   ]
 }

@@ -389,6 +389,7 @@ void Block_InitRegistry(void) {
     registry[b].slotTile = slotTileIndex[b];
     registry[b].hasSlotTex = d->slotTex != NULL;
     registry[b].dropItemName = d->dropItem;
+    registry[b].dropChance = d->dropChance != 0 ? d->dropChance : 100;
     registry[b].armTile = armTileIndex[b];
     registry[b].hasArmTex = d->armTex != NULL;
     registry[b].overlayTile = overlayTileIndex[b];
@@ -785,6 +786,7 @@ static bool Block_ParseEntry(const Json *j, BlockDef *def) {
     def->drop = Json_Str(Json_Get(j, "drop"));
   if (Json_Get(j, "dropItem"))
     def->dropItem = Json_Str(Json_Get(j, "dropItem"));
+  def->dropChance = (uint8_t)Json_Num(Json_Get(j, "dropChance"), 100);
   if (Json_Get(j, "machine"))
     def->machine = Json_Str(Json_Get(j, "machine"));
   if (Json_Get(j, "light"))

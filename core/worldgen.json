@@ -10,6 +10,15 @@
       "depth": 3
     },
     {
+      "block": "Salt",
+      "weight": 600,
+      "host": "Grass",
+      "shape": "patch",
+      "radiusMin": 3,
+      "radiusMax": 7,
+      "depth": 2
+    },
+    {
       "block": "Limestone",
       "weight": 800,
       "host": "Stone",

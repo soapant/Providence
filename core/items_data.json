@@ -861,6 +861,15 @@
       "block": "Limestone",
       "tags": "worldgen",
       "displayName": "Limestone"
+    },
+    {
+      "name": "Salt",
+      "icon": "assets/block/salt_block.png",
+      "maxStack": 64,
+      "type": "block",
+      "block": "Salt",
+      "tags": "worldgen",
+      "displayName": "Salt"
     }
   ]
 }

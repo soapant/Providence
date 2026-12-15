@@ -629,6 +629,9 @@ void Game_Update(GameState *game) {
             if (bt->dropItemId == ITEM_NONE)
               bt->dropItemId = Item_FromName(bt->dropItemName);
             dropItem = bt->dropItemId;
+            if (bt->dropChance < 100 &&
+                GetRandomValue(0, 99) >= bt->dropChance)
+              dropItem = ITEM_NONE;
           } else if (dropBlock != BLOCK_AIR) {
             dropItem = Item_ForBlock(dropBlock);
           }
