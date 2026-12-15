@@ -34,6 +34,7 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1 Iron Dust + 1000 mB Hydrochloric Acid -> 1000 mB Ferrous Chloride + 1000 mB Hydrogen | 10s");
   recipe("1000 mB Ferrous Chloride + 500 mB Chlorine -> 1000 mB Ferric Chloride | 10s");
   recipe("1000 mB Vacuum Distillate + 250 mB Steam -> 750 mB Raffinate + 500 mB Aromatic Extract | 10s");
+  recipe("1000 mB Vacuum Distillate + 250 mB Naphthalene Oil -> 750 mB Raffinate + 500 mB Aromatic Extract | 10s");
   recipe("1000 mB Dewaxed Oil + 250 mB Hydrogen -> 1000 mB Lubricant + 250 mB Steam | 10s");
 }
 

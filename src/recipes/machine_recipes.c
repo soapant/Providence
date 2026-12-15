@@ -115,6 +115,10 @@ static void BuildMachineRecipes(bool assembler) {
       "1 Steel Gas Tank + 1 material_coil + 1 material_pipe + 1 Level Sensor + "
       "1 Ceramic Fibre Insulation + 1 voltage_pump",
       assembler);
+  MachineRecipeRange(VOLT_ULV, "Condenser",
+                     "1 Steel Gas Tank + 1 material_coil + 1 material_pipe + "
+                     "1 Level Sensor + 1 voltage_pump",
+                     assembler);
   MachineRecipeRange(
       VOLT_MV, "Ore Washer",
       "1 Steel Gas Tank + 1 Steel Flotation Rotor + 1 Steel Froth Launder +"
