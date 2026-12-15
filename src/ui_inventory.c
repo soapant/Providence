@@ -1282,8 +1282,12 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       uint32_t cap = 0;
       FluidCap_Get(&mfc, tank, &cur, &cap);
       uint64_t need = ing->amount * craftRuns;
+      uint64_t existing = cur.id == ing->fluid ? cur.amount : 0;
+      if (existing > need)
+        existing = need;
       uint64_t room = cap > cur.amount ? (uint64_t)(cap - cur.amount) : 0;
-      uint64_t want = need < room ? need : room;
+      uint64_t wantNeed = need - existing;
+      uint64_t want = wantNeed < room ? wantNeed : room;
       if (cur.id != 0 && cur.id != ing->fluid)
         want = 0;
       uint64_t added = 0;
@@ -1311,13 +1315,13 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
         }
       }
       tankCursor++;
-      if (added < need) {
+      if (added + existing < need) {
         anyMissing = true;
         const char *fname =
             Fluid_Get(ing->fluid) != NULL ? Fluid_Get(ing->fluid)->name : "?";
         int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
                          "%s%s %llumB", missLen ? "\n" : "", fname,
-                         (unsigned long long)(need - added));
+                         (unsigned long long)(need - existing - added));
         if (n > 0 && missLen + (size_t)n < sizeof(missBuf))
           missLen += (size_t)n;
       }
@@ -1370,17 +1374,24 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       room = dst.count < maxs ? maxs - dst.count : 0;
     bool noncons = r->inputNonconsumable != NULL && r->inputNonconsumable[i];
     uint64_t need = noncons ? want.count : want.count * craftRuns;
-    uint64_t move = need < room ? need : room;
+    uint64_t alreadyThere = 0;
+    if (dst.count > 0 && Ingredient_MatchesItem(ing, dst.id) &&
+        dst.fluid.id == 0)
+      alreadyThere = dst.count < need ? dst.count : need;
+    uint64_t move = need - alreadyThere;
+    if (move > room)
+      move = room;
     uint64_t have = RecipeView_InvCountIngredient(game, ing);
     if (useCraftGrid && Ingredient_MatchesItem(ing, dst.id) && dst.count > 0 &&
         have >= dst.count)
       have -= dst.count;
     if (have < move)
       move = have;
-    uint64_t moved = 0;
-    for (uint64_t done = 0; done < move && moved < move;) {
+    uint64_t moveTarget = alreadyThere + move;
+    uint64_t moved = alreadyThere;
+    for (uint64_t done = 0; done < move && moved < moveTarget;) {
       bool progress = false;
-      for (int k = 0; k < 45 && moved < move; k++) {
+      for (int k = 0; k < 45 && moved < moveTarget; k++) {
         ItemStack *src = k < 36 ? &game->mainInv[k] : &game->craftInv[k - 36];
         if (k == 36)
           src = &game->cursorStack;
@@ -1389,7 +1400,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
         if (!Ingredient_MatchesItem(ing, src->id) || src->count == 0)
           continue;
         uint64_t take =
-            src->count < (move - moved) ? src->count : (move - moved);
+            src->count < (moveTarget - moved) ? src->count : (moveTarget - moved);
         src->count -= take;
         ItemStack ns = dst;
         if (ns.count == 0) {
@@ -1408,10 +1419,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
         progress = true;
       }
       if (Ingredient_MatchesItem(ing, game->cursorStack.id) &&
-          game->cursorStack.count > 0 && moved < move) {
-        uint64_t take = game->cursorStack.count < (move - moved)
+          game->cursorStack.count > 0 && moved < moveTarget) {
+        uint64_t take = game->cursorStack.count < (moveTarget - moved)
                             ? game->cursorStack.count
-                            : (move - moved);
+                            : (moveTarget - moved);
         game->cursorStack.count -= take;
         ItemStack ns = dst;
         if (ns.count == 0) {
