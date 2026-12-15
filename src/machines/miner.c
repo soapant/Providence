@@ -111,3 +111,95 @@ static void MinerInit(void) {
 }
 
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, MinerInit);
+
+#define BURNER_MINER_FUEL_SLOT 0
+#define BURNER_MINER_OUT_SLOT 1
+#define BURNER_MINER_FUEL_TAG "fuel"
+#define BURNER_MINER_BURN_KEY "burner_miner_burn"
+#define BURNER_MINER_DEFAULT_BURN 200
+
+static void BurnerMinerTick(MachineContext *ctx) {
+  if (!ctx->state || !ctx->world || ctx->def->slotCount < 2)
+    return;
+  BlockId belowId =
+      (BlockId)World_GetBlock(ctx->world, ctx->x, ctx->y - 1, ctx->z);
+  BlockType *bt = Block_GetType(belowId);
+  if (bt == NULL || bt->materialIndex < 0) {
+    MachineCtx_SetProgress(ctx, 0);
+    return;
+  }
+  if (bt->dropItemId == ITEM_NONE && bt->dropItemName != NULL)
+    bt->dropItemId = Item_FromName(bt->dropItemName);
+  ItemId out = bt->dropItemId;
+  if (out == ITEM_NONE) {
+    MachineCtx_SetProgress(ctx, 0);
+    return;
+  }
+  ItemStack *outSlot = MachineCtx_Slot(ctx, BURNER_MINER_OUT_SLOT);
+  if (outSlot == NULL)
+    return;
+  if (outSlot->count > 0 &&
+      (outSlot->id != out || outSlot->fluid.id != 0 ||
+       outSlot->fluid.amount != 0))
+    return;
+  if (outSlot->count >= (uint64_t)ItemStack_Max(out))
+    return;
+  int burnLeft = BlockState_GetInt(ctx->state, BURNER_MINER_BURN_KEY, 0);
+  if (burnLeft <= 0) {
+    ItemStack *fuel = MachineCtx_Slot(ctx, BURNER_MINER_FUEL_SLOT);
+    if (fuel == NULL || ItemStack_IsEmpty(fuel) ||
+        !Item_HasTag(fuel->id, BURNER_MINER_FUEL_TAG)) {
+      MachineCtx_SetProgress(ctx, 0);
+      return;
+    }
+    uint32_t fv = Item_Get(fuel->id)->fuelValue;
+    if (--fuel->count == 0)
+      ItemStack_Clear(fuel);
+    burnLeft = (int)(fv > 0 ? fv : BURNER_MINER_DEFAULT_BURN);
+  }
+  burnLeft--;
+  BlockState_SetInt(ctx->state, BURNER_MINER_BURN_KEY, burnLeft);
+  uint32_t cycle = ctx->def->defaultTime > 0 ? ctx->def->defaultTime : 600;
+  int progress = MachineCtx_GetProgress(ctx) + 1;
+  if (progress < (int)cycle) {
+    MachineCtx_SetProgress(ctx, progress);
+    return;
+  }
+  if (outSlot->count == 0) {
+    outSlot->id = out;
+    outSlot->fluid.id = 0;
+    outSlot->fluid.amount = 0;
+    outSlot->durability = 0;
+  }
+  outSlot->count++;
+  MachineCtx_SetProgress(ctx, 0);
+}
+
+static void BurnerMinerInit(void) {
+  static MachineSlot slots[] = {
+      {.role = MACHINE_SLOT_AUX, .acceptTag = BURNER_MINER_FUEL_TAG},
+      MACHINE_SLOT_OUT,
+      MACHINE_SLOT_END,
+  };
+  static MachineDef def = {
+      .id = "burner_miner",
+      .name = "Burner Miner",
+      .slots = slots,
+      .kind = MACHINE_KIND_PRIMITIVE,
+      .voltageTier = VOLT_ULV,
+      .tickFn = BurnerMinerTick,
+      .defaultTime = 600,
+  };
+  static BlockDef block = {
+      .name = "Burner Miner",
+      .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                           "assets/block/furnace_side.png",
+                           "assets/block/furnace_front.png"),
+      .solid = true,
+      .drop = "Burner Miner",
+      .onInteract = MachineInteractDefault,
+  };
+  Machine_RegisterBlock(&def, &block, NULL);
+}
+
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, BurnerMinerInit);

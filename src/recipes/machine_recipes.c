@@ -37,6 +37,11 @@ static void BuildMachineRecipes(bool assembler) {
                       "1 Steel Gas Tank + 2 voltage_piston + 1 voltage_motor + "
                       "1 material_busbar + 1 Gasket + 1 voltage_breaker + 1 "
                       "voltage_circuit + 1 voltage_machine_hull");
+
+  MachineRecipeSingle("Burner Miner",
+                      "4 Iron Plate + 4 Cobblestone + 1 Furnace + 1 Iron Pipe + "
+                      "2 Iron Rod + 2 Iron Gear + 2 Plain Bushing + "
+                      "1 Cotter Pin");
   MachineRecipeSingle(
       "Electric Furnace",
       "1 Steel Furnace Shell + 1 Graphite Coil + 1 Ceramic Tiles + 1 Ceramic "
