@@ -3,6 +3,8 @@
 
 RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("8 Oak Planks -> 1 Chest");
+  recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
+  recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");
   recipe("1 Oak Planks -> 2 Stick");
   recipe("8 Cobblestone -> 1 Furnace");
   recipe("8 Copper 2x Wire + 1 Resin -> 1 Circuit Board");

@@ -118,58 +118,20 @@
       "name": "Wooden Pickaxe",
       "icon": "assets/item/wood_pickaxe.png",
       "maxStack": 1,
-      "durability": 60,
+      "durability": 220,
       "type": "tool",
       "hardnessMulti": 2.0,
       "tags": "fuel",
       "displayName": "Wooden Pickaxe"
     },
     {
-      "name": "Wooden Axe",
-      "icon": "assets/item/wood_axe.png",
-      "maxStack": 1,
-      "durability": 60,
-      "type": "tool",
-      "hardnessMulti": 2.0,
-      "tags": "fuel",
-      "displayName": "Wooden Axe"
-    },
-    {
-      "name": "Wooden Shovel",
-      "icon": "assets/item/wood_shovel.png",
-      "maxStack": 1,
-      "durability": 60,
-      "type": "tool",
-      "hardnessMulti": 2.0,
-      "tags": "fuel",
-      "displayName": "Wooden Shovel"
-    },
-    {
       "name": "Stone Pickaxe",
       "icon": "assets/item/stone_pickaxe.png",
       "maxStack": 1,
-      "durability": 130,
+      "durability": 430,
       "type": "tool",
       "hardnessMulti": 100.0,
       "displayName": "Stone Pickaxe"
-    },
-    {
-      "name": "Stone Axe",
-      "icon": "assets/item/stone_axe.png",
-      "maxStack": 1,
-      "durability": 130,
-      "type": "tool",
-      "hardnessMulti": 4.0,
-      "displayName": "Stone Axe"
-    },
-    {
-      "name": "Stone Shovel",
-      "icon": "assets/item/stone_shovel.png",
-      "maxStack": 1,
-      "durability": 130,
-      "type": "tool",
-      "hardnessMulti": 4.0,
-      "displayName": "Stone Shovel"
     },
     {
       "name": "Crafting Table",
