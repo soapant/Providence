@@ -104,9 +104,6 @@ static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
         return;
     }
     ItemStack *raw = sl->stack;
-    MoveRaw(raw, game->craftInv, 9);
-    if (raw->count == 0)
-      return;
     if (sl->index >= 27)
       MoveRaw(raw, game->mainInv, 27);
     else
