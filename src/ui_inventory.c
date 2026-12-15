@@ -721,20 +721,32 @@ static void RecipeView_BookmarkTarget(GameState *game, ItemId item,
 static ItemId bookmarkSweepItem = ITEM_NONE;
 static FluidId bookmarkSweepFluid = FLUID_NONE;
 static bool bookmarkSweepActive = false;
+static double bookmarkSweepStart = 0.0;
+
+#define BOOKMARK_SWEEP_BUFFER_SECS 0.20
 
 static void BookmarkSweepReset(void) {
   bookmarkSweepActive = false;
   bookmarkSweepItem = ITEM_NONE;
   bookmarkSweepFluid = FLUID_NONE;
+  bookmarkSweepStart = 0.0;
 }
 
 static bool BookmarkSweepConsume(ItemId item, FluidId fluid) {
   if (item == ITEM_NONE && fluid == FLUID_NONE)
     return false;
-  if (bookmarkSweepActive && item == bookmarkSweepItem &&
-      fluid == bookmarkSweepFluid)
+  double now = GetTime();
+  if (!bookmarkSweepActive) {
+    bookmarkSweepActive = true;
+    bookmarkSweepStart = now;
+    bookmarkSweepItem = item;
+    bookmarkSweepFluid = fluid;
+    return true;
+  }
+  if (item == bookmarkSweepItem && fluid == bookmarkSweepFluid)
     return false;
-  bookmarkSweepActive = true;
+  if (now - bookmarkSweepStart < BOOKMARK_SWEEP_BUFFER_SECS)
+    return false;
   bookmarkSweepItem = item;
   bookmarkSweepFluid = fluid;
   return true;
