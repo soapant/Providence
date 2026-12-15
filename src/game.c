@@ -312,6 +312,69 @@ static void Game_PauseMenuInput(GameState *game) {
   }
 }
 
+static void Game_SweepMergeInto(GameState *game, ItemStack *stack, int lo,
+                                int hi, bool emptySlots) {
+  uint64_t maxs = (uint64_t)ItemStack_Max(stack->id);
+  Item *it = Item_Get(stack->id);
+  bool mergeable =
+      it != NULL && it->durability == 0 && it->fluidCapacity == 0;
+  for (int i = lo; i < hi && stack->count > 0; i++) {
+    ItemStack *dst = &game->mainInv[i];
+    if (emptySlots) {
+      if (!ItemStack_IsEmpty(dst))
+        continue;
+      uint64_t move = stack->count < maxs ? stack->count : maxs;
+      *dst = *stack;
+      dst->count = move;
+      stack->count -= move;
+    } else {
+      if (!mergeable || ItemStack_IsEmpty(dst))
+        continue;
+      if (dst->id != stack->id || dst->fluid.id != stack->fluid.id ||
+          dst->fluid.amount != stack->fluid.amount || dst->count >= maxs)
+        continue;
+      uint64_t move = maxs - dst->count < stack->count
+                          ? maxs - dst->count
+                          : stack->count;
+      dst->count += move;
+      stack->count -= move;
+    }
+  }
+}
+
+static void Game_AddStackToInventory(GameState *game, ItemStack *stack) {
+  Game_SweepMergeInto(game, stack, 27, 36, false);
+  Game_SweepMergeInto(game, stack, 27, 36, true);
+  Game_SweepMergeInto(game, stack, 0, 27, false);
+  Game_SweepMergeInto(game, stack, 0, 27, true);
+}
+
+static void Game_LootMachineOutputs(GameState *game, int bx, int by, int bz) {
+  BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+  BlockType *bt = Block_GetType(bid);
+  if (bt == NULL || bt->machineIndex < 0)
+    return;
+  const MachineDef *def = Machine_Get(bt->machineIndex);
+  if (def == NULL || def->slots == NULL)
+    return;
+  for (int i = 0; i < def->slotCount; i++) {
+    if (def->slots[i].role != MACHINE_SLOT_OUTPUT)
+      continue;
+    ItemStack stack;
+    if (!World_BlockStateGetSlot(&game->world, bx, by, bz, i, &stack) ||
+        stack.count == 0)
+      continue;
+    ItemStack before = stack;
+    Game_AddStackToInventory(game, &stack);
+    if (stack.count != before.count)
+      World_BlockStateSetSlot(&game->world, bx, by, bz, i, stack);
+  }
+}
+
+static int sweepCoords[512][3];
+static int sweepCount = 0;
+static bool sweepActive = false;
+
 static void Game_SpawnDrop(GameState *game, int bx, int by, int bz,
                            ItemId id) {
   Vector3 pos = {(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
@@ -726,7 +789,8 @@ void Game_Update(GameState *game) {
   if (!game->hasTarget)
     return;
 
-  if (!game->invOpen && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+  bool ctrlHeld = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+  if (!game->invOpen && !ctrlHeld && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
     Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT, true);
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
@@ -800,6 +864,38 @@ void Game_Update(GameState *game) {
       *sel = *found;
       *found = tmp;
     }
+  }
+
+  if (!game->invOpen && !game->guiOpen && ctrlHeld &&
+      IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+    if (!sweepActive) {
+      sweepActive = true;
+      sweepCount = 0;
+    }
+    BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+    BlockType *bt = Block_GetType(target);
+    if (bt != NULL && bt->machineIndex >= 0) {
+      bool seen = false;
+      for (int i = 0; i < sweepCount; i++) {
+        if (sweepCoords[i][0] == bx && sweepCoords[i][1] == by &&
+            sweepCoords[i][2] == bz) {
+          seen = true;
+          break;
+        }
+      }
+      if (!seen) {
+        if (sweepCount < 512) {
+          sweepCoords[sweepCount][0] = bx;
+          sweepCoords[sweepCount][1] = by;
+          sweepCoords[sweepCount][2] = bz;
+          sweepCount++;
+        }
+        Game_LootMachineOutputs(game, bx, by, bz);
+      }
+    }
+  } else {
+    sweepActive = false;
+    sweepCount = 0;
   }
 }
 
