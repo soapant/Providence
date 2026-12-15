@@ -15,6 +15,7 @@
 
 #define MACHINE_FULL_TIME_KEY "__fullTime"
 #define MACHINE_MODE_KEY "__mode"
+#define MACHINE_FUEL_BURN_KEY "__fuelBurn"
 #define MACHINE_RNG_KEY "__rng"
 #define MACHINE_PROV_GEN_CARRY_KEY "__provGenCarry"
 #define MACHINE_PROV_IN_CARRY_KEY "__provInCarry"

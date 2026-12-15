@@ -239,6 +239,7 @@
     "brightness": "33.33",
     "displayName": "Carbon",
     "maxTier": "ULV",
+    "fuelValue": 800,
     "euLossPerBlock": "5",
     "hasOre": "yes",
     "veinWeight": "55",
@@ -1579,6 +1580,7 @@
     "brightness": "23.92",
     "displayName": "Coal",
     "maxTier": "LV",
+    "fuelValue": 1600,
     "euLossPerBlock": "12",
     "hasOre": "yes",
     "veinWeight": "85",
@@ -2010,6 +2012,7 @@
     "brightness": "36.08",
     "displayName": "Graphite",
     "maxTier": "ULV",
+    "fuelValue": 1600,
     "euLossPerBlock": "8",
     "timeValue": 1.3
   },

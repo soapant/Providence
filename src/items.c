@@ -365,6 +365,7 @@ void Item_InitRegistry(void) {
     registry[ri].durability = all[i].def.durability;
     registry[ri].scienceTier = all[i].def.scienceTier;
     registry[ri].instanceKind = all[i].def.instanceKind;
+    registry[ri].fuelValue = all[i].def.fuelValue;
   }
   {
     int blockCount = Block_Count();
@@ -488,7 +489,8 @@ void Item_LoadDusts(const char *path) {
       def.icon = icon;
       def.maxStack = 64;
       def.type = ITEM_TYPE_MATERIAL;
-      def.tags = "dust";
+      def.fuelValue = (uint32_t)Json_Num(Json_Get(j, "fuelValue"), 0);
+      def.tags = def.fuelValue > 0 ? "dust,fuel" : "dust";
       Item_Register(def);
     }
   }
@@ -883,8 +885,14 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
       char display[192], icon[512], tags[192];
       Material_FormName(display, sizeof(display), form, mat->name);
       snprintf(icon, sizeof(icon), "%s/%s_%s.png", dirPath, mat->name, form);
-      snprintf(tags, sizeof(tags), "%s,voltage_form:%s", form, form);
+      bool isFuelForm =
+          mat->fuelValue > 0 &&
+          (strcmp(form, "dust") == 0 || strcmp(form, "dust_pure") == 0 ||
+           strcmp(form, "powder") == 0);
+      snprintf(tags, sizeof(tags), "%s,voltage_form:%s%s", form, form,
+               isFuelForm ? ",fuel" : "");
       ItemDef def = {0};
+      def.fuelValue = isFuelForm ? mat->fuelValue : 0;
       def.name = display;
       def.displayName = display;
       def.icon = icon;
@@ -1083,6 +1091,7 @@ void Item_LoadManifest(const char *path) {
       def.tooltip = Json_Str(Json_Get(j, "tooltip"));
       def.fluidCapacity = (uint32_t)Json_Num(Json_Get(j, "fluidCapacity"), 0);
       def.durability = (uint16_t)Json_Num(Json_Get(j, "durability"), 0);
+      def.fuelValue = (uint32_t)Json_Num(Json_Get(j, "fuelValue"), 0);
       const Json *tierJson = Json_Get(j, "tier");
       if (tierJson != NULL) {
         if (Json_Type(tierJson) == JSON_STRING) {

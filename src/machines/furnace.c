@@ -10,7 +10,7 @@
 #define FURNACE_FUEL_TAG "fuel"
 
 static void FurnaceTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, FURNACE_FUEL_SLOT, FURNACE_FUEL_TAG, TICK_HZ);
+  Machine_ProcessRecipe(ctx, FURNACE_FUEL_SLOT, FURNACE_FUEL_TAG, 120);
 }
 
 static void FurnaceInit(void) {

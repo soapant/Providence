@@ -35,6 +35,7 @@
     },
     {
       "name": "Oak Log",
+      "fuelValue": 200,
       "icon": "assets/block/log_oak_top.png",
       "maxStack": 64,
       "type": "block",
@@ -52,6 +53,7 @@
     },
     {
       "name": "Oak Planks",
+      "fuelValue": 50,
       "icon": "assets/block/planks_oak.png",
       "maxStack": 64,
       "type": "block",
@@ -87,6 +89,7 @@
     },
     {
       "name": "Stick",
+      "fuelValue": 25,
       "icon": "assets/item/stick.png",
       "maxStack": 64,
       "type": "material",
@@ -116,6 +119,7 @@
     },
     {
       "name": "Wooden Pickaxe",
+      "fuelValue": 100,
       "icon": "assets/item/wood_pickaxe.png",
       "maxStack": 1,
       "durability": 220,

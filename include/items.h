@@ -56,6 +56,7 @@ typedef struct {
   const char *slotIcon;
   uint8_t scienceTier;
   const char *instanceKind;
+  uint32_t fuelValue;
 } ItemDef;
 
 typedef struct ItemInstanceKind {
@@ -96,6 +97,7 @@ typedef struct Item {
   bool hasSlotIcon;
   uint8_t scienceTier;
   const char *instanceKind;
+  uint32_t fuelValue;
   char **parsedTags;
   int parsedTagCount;
   bool tagsParsed;

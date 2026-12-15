@@ -144,6 +144,8 @@ void Material_FormName(char *out, size_t cap, const char *form,
 }
 
 static uint32_t MaterialNum(const Json *j, uint32_t def) {
+  if (j != NULL && Json_Type(j) == JSON_NUM)
+    return (uint32_t)Json_Num(j, 0);
   const char *s = Json_Str(j);
   if (s == NULL || s[0] == '\0')
     return def;
@@ -179,6 +181,7 @@ bool MaterialData_Load(const char *jsonPath) {
     MaterialCopyField(m->maxTier, sizeof(m->maxTier),
                       Json_Str(Json_Get(el, "maxTier")));
     m->euLossPerBlock = MaterialNum(Json_Get(el, "euLossPerBlock"), 0);
+    m->fuelValue = (uint32_t)MaterialNum(Json_Get(el, "fuelValue"), 0);
     m->timeValue = Json_Num(Json_Get(el, "timeValue"), 0);
     m->hasOre = MaterialFlagTruthy(Json_Str(Json_Get(el, "hasOre")));
     m->hasCrystal = MaterialFlagTruthy(Json_Str(Json_Get(el, "hasCrystal")));

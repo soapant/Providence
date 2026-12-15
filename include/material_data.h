@@ -14,6 +14,7 @@ typedef struct MaterialData {
   char displayName[MATERIAL_NAME_MAX];
   char maxTier[MATERIAL_TIER_MAX];
   uint32_t euLossPerBlock;
+  uint32_t fuelValue;
   double timeValue;
   bool hasOre;
   bool hasCrystal;

@@ -34,9 +34,10 @@ static void BurnerGenTick(MachineContext *ctx) {
   if (e->amount >= e->capacity)
     return;
   if (!ItemStack_IsEmpty(fuel) && Item_HasTag(fuel->id, BURN_FUEL_TAG)) {
+    uint32_t fv = Item_Get(fuel->id)->fuelValue;
     if (--fuel->count == 0)
       ItemStack_Clear(fuel);
-    MachineCtx_SetProgress(ctx, (int)BURN_BURN_TICKS);
+    MachineCtx_SetProgress(ctx, (int)(fv > 0 ? fv : BURN_BURN_TICKS));
   }
 }
 

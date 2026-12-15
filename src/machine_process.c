@@ -478,11 +478,19 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
 
   if (r->energyType == RECIPE_ENERGY_NONE) {
     if (fuelTag != NULL) {
-      if (!fuel || ItemStack_IsEmpty(fuel) || !Item_HasTag(fuel->id, fuelTag)) {
-        if (ctx->state->progress != 0)
-          ctx->state->progress = 0;
-        return false;
+      int32_t burn = BlockState_GetInt(ctx->state, MACHINE_FUEL_BURN_KEY, 0);
+      if (burn <= 0) {
+        if (!fuel || ItemStack_IsEmpty(fuel) || !Item_HasTag(fuel->id, fuelTag)) {
+          if (ctx->state->progress != 0)
+            ctx->state->progress = 0;
+          return false;
+        }
+        uint32_t fv = Item_Get(fuel->id)->fuelValue;
+        burn = fv > 0 ? (int32_t)fv : 1;
+        if (--fuel->count == 0)
+          ItemStack_Clear(fuel);
       }
+      BlockState_SetInt(ctx->state, MACHINE_FUEL_BURN_KEY, burn - 1);
     }
     uint32_t fullTime = r->time > 0 ? r->time : defaultTime;
     if (fullTime == 0)
@@ -493,7 +501,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     if ((uint32_t)ctx->state->progress >= fullTime)
       return Machine_FinishRecipe(ctx, r, inputSlots, inN, nonConsumableSlots,
                                   ncN, outputSlots, outN, inTanks, inTankN,
-                                  outTanks, outTankN, fuel, fuelTag);
+                                  outTanks, outTankN, NULL, NULL);
     return true;
   }
 
