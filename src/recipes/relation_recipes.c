@@ -225,7 +225,7 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {
   }
   recipe_tier(VOLT_ULV, "1 Steel Ingot + 1 Steel Rod -> 1 Solid Core");
   recipe_tier(VOLT_ULV, "1 Solid Core + 1 Circuit Board -> 1 SMC Core");
-  recipe_tier(VOLT_ULV, "1 Resin + 1 Quartz Dust -> 2 Molding Compound");
+  recipe_tier(VOLT_ULV, "1 Resin + 1 Silica Dust -> 2 Molding Compound");
   recipe_tier(VOLT_ULV, "1 Copper Plate + 1 Resin -> 1 Copper Clad Laminate");
   recipe_tier(VOLT_ULV, "2 Steel Rod + 1 Glass -> 1 Pressure Sensor");
   recipe_tier(VOLT_ULV,

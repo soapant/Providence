@@ -612,6 +612,7 @@
       "icon": "assets/item/led_die.png",
       "maxStack": 64,
       "type": "material",
+      "tier": "LV",
       "displayName": "LED Die"
     },
     {
