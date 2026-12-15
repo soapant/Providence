@@ -50,5 +50,6 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
 void ItemChain_Free(ChainGraph *graph);
 int ItemChain_Resolve(const char *name, uint8_t *kindOut, ItemId *itemOut,
                       FluidId *fluidOut);
+void ItemChain_SlugName(const char *in, char *out, size_t cap);
 void ItemChain_WriteJson(FILE *f, const ChainGraph *graph);
 bool ItemChain_IsFundamental(uint8_t kind, uint32_t id);

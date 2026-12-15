@@ -69,18 +69,22 @@ static int RunItemChain(const char *name, int direction, int maxDepth,
     CloseWindow();
     return 1;
   }
-  FILE *out = stdout;
-  bool closeOut = false;
-  if (outPath != NULL) {
-    out = fopen(outPath, "w");
-    if (out == NULL) {
-      fprintf(stderr, "item-chain: cannot open '%s' for writing\n", outPath);
-      ItemChain_Free(&graph);
-      CloseWindow();
-      return 1;
-    }
-    closeOut = true;
+  char slug[160];
+  char defaultOut[256];
+  const char *useOut = outPath;
+  if (useOut == NULL) {
+    ItemChain_SlugName(name, slug, sizeof(slug));
+    snprintf(defaultOut, sizeof(defaultOut), "build/%s.json", slug);
+    useOut = defaultOut;
   }
+  FILE *out = fopen(useOut, "w");
+  if (out == NULL) {
+    fprintf(stderr, "item-chain: cannot open '%s' for writing\n", useOut);
+    ItemChain_Free(&graph);
+    CloseWindow();
+    return 1;
+  }
+  bool closeOut = true;
   ItemChain_WriteJson(out, &graph);
   if (closeOut)
     fclose(out);

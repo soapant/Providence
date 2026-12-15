@@ -506,9 +506,49 @@ void ItemChain_Free(ChainGraph *graph) {
   memset(graph, 0, sizeof(*graph));
 }
 
+void ItemChain_SlugName(const char *in, char *out, size_t cap) {
+  if (out == NULL || cap == 0)
+    return;
+  out[0] = '\0';
+  if (in == NULL)
+    return;
+  size_t n = 0;
+  bool lastUnderscore = true;
+  for (const char *p = in; *p != '\0' && n + 1 < cap; p++) {
+    char c = *p;
+    if (c >= 'A' && c <= 'Z')
+      c = (char)(c - 'A' + 'a');
+    bool alnum = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+    if (!alnum) {
+      if (lastUnderscore)
+        continue;
+      c = '_';
+      lastUnderscore = true;
+    } else {
+      lastUnderscore = false;
+    }
+    out[n++] = c;
+  }
+  while (n > 0 && out[n - 1] == '_')
+    n--;
+  out[n] = '\0';
+}
+
+static bool ChainSlugMatches(const char *candidate, const char *querySlug) {
+  if (candidate == NULL)
+    return false;
+  char slug[160];
+  ItemChain_SlugName(candidate, slug, sizeof(slug));
+  return strcmp(slug, querySlug) == 0;
+}
+
 int ItemChain_Resolve(const char *name, uint8_t *kindOut, ItemId *itemOut,
                       FluidId *fluidOut) {
   if (name == NULL || name[0] == '\0')
+    return 0;
+  char querySlug[160];
+  ItemChain_SlugName(name, querySlug, sizeof(querySlug));
+  if (querySlug[0] == '\0')
     return 0;
   int matches = 0;
   int foundKind = -1;
@@ -519,8 +559,8 @@ int ItemChain_Resolve(const char *name, uint8_t *kindOut, ItemId *itemOut,
     const Item *it = Item_Get((ItemId)i);
     if (it == NULL)
       continue;
-    if ((it->name != NULL && strcasecmp(it->name, name) == 0) ||
-        (it->displayName != NULL && strcasecmp(it->displayName, name) == 0)) {
+    if (ChainSlugMatches(it->name, querySlug) ||
+        ChainSlugMatches(it->displayName, querySlug)) {
       matches++;
       if (foundKind < 0) {
         foundKind = CHAIN_KIND_ITEM;
@@ -533,8 +573,8 @@ int ItemChain_Resolve(const char *name, uint8_t *kindOut, ItemId *itemOut,
     const Fluid *fl = Fluid_Get((FluidId)i);
     if (fl == NULL)
       continue;
-    if ((fl->name != NULL && strcasecmp(fl->name, name) == 0) ||
-        (fl->displayName != NULL && strcasecmp(fl->displayName, name) == 0)) {
+    if (ChainSlugMatches(fl->name, querySlug) ||
+        ChainSlugMatches(fl->displayName, querySlug)) {
       matches++;
       if (foundKind < 0) {
         foundKind = CHAIN_KIND_FLUID;
