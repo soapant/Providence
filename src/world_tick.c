@@ -386,8 +386,45 @@ static void RandomTickPass(World *world, uint64_t now) {
   }
 }
 
+#define ORE_REGROW_TICKS 0
+
+void World_ScheduleOreRegrow(World *world, int x, int y, int z,
+                             BlockId block) {
+  if (world == NULL || block == BLOCK_AIR)
+    return;
+  for (int i = 0; i < world->oreRegrowCount; i++) {
+    OreRegrow *r = &world->oreRegrows[i];
+    if (r->x == x && r->y == y && r->z == z)
+      return;
+  }
+  if (world->oreRegrowCount >= world->oreRegrowCap) {
+    int nc = world->oreRegrowCap == 0 ? 64 : world->oreRegrowCap * 2;
+    OreRegrow *nr = realloc(world->oreRegrows, (size_t)nc * sizeof(OreRegrow));
+    if (nr == NULL)
+      return;
+    world->oreRegrows = nr;
+    world->oreRegrowCap = nc;
+  }
+  world->oreRegrows[world->oreRegrowCount++] =
+      (OreRegrow){x, y, z, block, world->tickTime + ORE_REGROW_TICKS};
+}
+
+static void World_ProcessOreRegrows(World *world, uint64_t now) {
+  for (int i = 0; i < world->oreRegrowCount;) {
+    OreRegrow *r = &world->oreRegrows[i];
+    if (r->due > now) {
+      i++;
+      continue;
+    }
+    if (World_GetBlock(world, r->x, r->y, r->z) == BLOCK_AIR)
+      World_SetBlock(world, r->x, r->y, r->z, r->block);
+    world->oreRegrows[i] = world->oreRegrows[--world->oreRegrowCount];
+  }
+}
+
 void World_Tick(World *world) {
   uint64_t now = world->tickTime;
+  World_ProcessOreRegrows(world, now);
 
   ScheduledTick *due = NULL;
   int dueCount = 0, dueCap = 0;

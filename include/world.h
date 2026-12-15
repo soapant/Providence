@@ -183,6 +183,12 @@ typedef struct MultiblockCacheEntry {
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
                                 void *ctx);
 
+typedef struct OreRegrow {
+  int x, y, z;
+  BlockId block;
+  uint64_t due;
+} OreRegrow;
+
 typedef struct World {
   Chunk **table;
   int capacity;
@@ -212,6 +218,9 @@ typedef struct World {
   uint64_t *tickSet;
   uint8_t *tickSetOcc;
   int tickSetCap;
+  OreRegrow *oreRegrows;
+  int oreRegrowCount;
+  int oreRegrowCap;
   bool schedulingEnabled;
   uint8_t techTier;
   uint32_t stackSizeOverride;
@@ -280,6 +289,7 @@ int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock,
 void World_Unload(World *world);
 
 void World_Tick(World *world);
+void World_ScheduleOreRegrow(World *world, int x, int y, int z, BlockId block);
 void World_AdvanceTicks(World *world, float dt);
 void World_SetPostTickHook(World *world, WorldPostTickFn fn, void *ctx);
 void World_ScheduleTick(World *world, int x, int y, int z, uint32_t delayTicks);

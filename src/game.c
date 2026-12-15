@@ -427,6 +427,8 @@ static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
     dropItem = Item_ForBlock(dropBlock);
   }
   World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
+  if (bt->materialIndex >= 0)
+    World_ScheduleOreRegrow(&game->world, bx, by, bz, target);
   ItemStack_Wear(held);
   if (dropItem != ITEM_NONE) {
     Game_SpawnDrop(game, bx, by, bz, dropItem);

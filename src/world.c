@@ -1797,6 +1797,7 @@ void World_Unload(World *world) {
   free(world->ticks);
   free(world->tickSet);
   free(world->tickSetOcc);
+  free(world->oreRegrows);
   free(world->pendingFluids);
   free(world->pendingEnergy);
   WORLD_UNLOCK(world);
