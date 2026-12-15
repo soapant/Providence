@@ -409,6 +409,8 @@ void Item_InitRegistry(void) {
       autoItem.blockId = b;
       if (bt->tags != NULL)
         autoItem.tags = ItemOwnStr(bt->tags);
+      if (bt->tooltip != NULL)
+        autoItem.tooltip = ItemOwnStr(bt->tooltip);
       arrpush(registry, autoItem);
     }
     free(blockHasItem);

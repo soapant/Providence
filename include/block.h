@@ -180,6 +180,7 @@ typedef struct {
   int busKind;
   uint8_t minTier;
   const char *tags;
+  const char *tooltip;
 } BlockDef;
 
 typedef struct {
@@ -206,6 +207,7 @@ typedef struct {
   BlockCrouchInteractFn onCrouchInteract;
   const char *machine;
   const char *tags;
+  const char *tooltip;
   BlockPlacedFn onPlaced;
   BlockBrokenFn onBroken;
   BlockRemovedFn onRemoved;

@@ -318,6 +318,8 @@ static void DumpItems(FILE *f) {
     fprintf(f, ", \"tierIndex\": %u, \"tier\": ", (unsigned)it->scienceTier);
     JStr(f, TierName(it->scienceTier));
     fprintf(f, ", \"durability\": %u", (unsigned)it->durability);
+    fputs(", \"tooltip\": ", f);
+    JStr(f, it->tooltip);
     fputs("}", f);
   }
   fputs("\n  ],\n", f);

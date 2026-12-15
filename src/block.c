@@ -400,6 +400,7 @@ void Block_InitRegistry(void) {
     registry[b].onCrouchInteract = d->onCrouchInteract;
     registry[b].machine = d->machine;
     registry[b].tags = d->tags;
+    registry[b].tooltip = d->tooltip;
     registry[b].onPlaced = d->onPlaced;
     registry[b].onBroken = d->onBroken;
     registry[b].onRemoved = d->onRemoved;

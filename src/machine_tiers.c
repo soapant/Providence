@@ -86,6 +86,7 @@ BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex) {
   item.maxStack = 64;
   item.type = ITEM_TYPE_BLOCK;
   item.blockId = bid;
+  item.tooltip = b->tooltip;
   Item_Register(item);
   return bid;
 }

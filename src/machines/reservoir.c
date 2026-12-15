@@ -43,6 +43,7 @@ static void ReservoirInit(void) {
     b.tex[f] = "assets/block/reservoir.png";
   b.solid = true;
   b.hardness = 2.0f;
+  b.tooltip = "Infinite Water Source";
   b.tick = ReservoirTick;
   b.tickInterval = 1;
   b.tickOnPlace = true;
