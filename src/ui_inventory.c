@@ -690,6 +690,28 @@ static void RecipeView_BookmarkTarget(GameState *game, ItemId item,
     ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_ITEM, (uint16_t)item);
 }
 
+static ItemId bookmarkSweepItem = ITEM_NONE;
+static FluidId bookmarkSweepFluid = FLUID_NONE;
+static bool bookmarkSweepActive = false;
+
+static void BookmarkSweepReset(void) {
+  bookmarkSweepActive = false;
+  bookmarkSweepItem = ITEM_NONE;
+  bookmarkSweepFluid = FLUID_NONE;
+}
+
+static bool BookmarkSweepConsume(ItemId item, FluidId fluid) {
+  if (item == ITEM_NONE && fluid == FLUID_NONE)
+    return false;
+  if (bookmarkSweepActive && item == bookmarkSweepItem &&
+      fluid == bookmarkSweepFluid)
+    return false;
+  bookmarkSweepActive = true;
+  bookmarkSweepItem = item;
+  bookmarkSweepFluid = fluid;
+  return true;
+}
+
 static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
                                   ItemId *item, FluidId *fluid) {
   if (sl == NULL)
@@ -1820,7 +1842,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
                IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
       hoverRecipeAction = true;
       hoverRecipeMode = 1;
-    } else if (IsKeyPressed(KEY_A)) {
+    } else if (IsKeyDown(KEY_A)) {
       hoverRecipeAction = true;
       hoverRecipeBookmark = true;
     }
@@ -1836,7 +1858,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         break;
     }
     if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE &&
-        (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U) || IsKeyPressed(KEY_A))) {
+        (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U) || IsKeyDown(KEY_A))) {
       int vis = Gui_MachineStripVisibleCount(&l, machineCount);
       for (int k = 0; k < vis; k++) {
         Rectangle br = Gui_MachineStripBlockRect(&l, stripY, k);
@@ -1848,8 +1870,10 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
   }
   GuiScreen_Free(&preview);
-  if (hoverRecipeBookmark)
-    RecipeView_BookmarkTarget(game, hoverRecipeItem, hoverRecipeFluid);
+  if (hoverRecipeBookmark) {
+    if (BookmarkSweepConsume(hoverRecipeItem, hoverRecipeFluid))
+      RecipeView_BookmarkTarget(game, hoverRecipeItem, hoverRecipeFluid);
+  }
   else
     RecipeView_OpenTarget(game, hoverRecipeItem, hoverRecipeFluid,
                           hoverRecipeMode);
@@ -2006,6 +2030,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
 void UiInventory_Update(GameState *game) {
   if (!game->invOpen)
     return;
+  if (!IsKeyDown(KEY_A))
+    BookmarkSweepReset();
   Vector2 m = GetMousePosition();
   GuiScreen tmp;
   GuiScreen *screen;
@@ -2104,10 +2130,11 @@ void UiInventory_Update(GameState *game) {
 
   UpdateCraftingOutput(screen, game);
 
-  if (!game->guiSearchActive && !game->recipeView.open && IsKeyPressed(KEY_A)) {
+  if (!game->guiSearchActive && !game->recipeView.open && IsKeyDown(KEY_A)) {
     ItemId bid = ITEM_NONE;
     FluidId bfid = FLUID_NONE;
-    if (RecipeView_SlotTarget(sl, slScreen, &bid, &bfid))
+    if (RecipeView_SlotTarget(sl, slScreen, &bid, &bfid) &&
+        BookmarkSweepConsume(bid, bfid))
       RecipeView_BookmarkTarget(game, bid, bfid);
   }
 
