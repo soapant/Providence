@@ -261,7 +261,24 @@ void Item_InitRegistry(void) {
 
   Image atlasImage = {0};
   bool bakedLoaded = false;
-  if (!g_bakeAtlasMode && providence_items_atlas_png != NULL &&
+  if (!g_bakeAtlasMode && providence_items_atlas_raw != NULL &&
+      providence_items_atlas_sig == atlasSig &&
+      providence_items_atlas_npaths == npaths &&
+      providence_items_atlas_tilesPerRow == tilesPerRow &&
+      providence_items_atlas_pixelSize == atlasPixelSize) {
+    size_t need = (size_t)atlasPixelSize * (size_t)atlasPixelSize * 4;
+    if ((size_t)providence_items_atlas_raw_len >= need &&
+        atlasImage.data == NULL) {
+      atlasImage.data = malloc(need);
+      memcpy(atlasImage.data, providence_items_atlas_raw, need);
+      atlasImage.width = atlasPixelSize;
+      atlasImage.height = atlasPixelSize;
+      atlasImage.mipmaps = 1;
+      atlasImage.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
+      bakedLoaded = true;
+    }
+  }
+  if (!bakedLoaded && !g_bakeAtlasMode && providence_items_atlas_png != NULL &&
       providence_items_atlas_sig == atlasSig &&
       providence_items_atlas_npaths == npaths &&
       providence_items_atlas_tilesPerRow == tilesPerRow &&
@@ -303,6 +320,15 @@ void Item_InitRegistry(void) {
     if (g_bakeAtlasMode) {
       AtlasBakeEnsureDir();
       ExportImage(atlasImage, "build/atlas/items.png");
+      if (atlasImage.format == PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 &&
+          atlasImage.data != NULL) {
+        FILE *rf = fopen("build/atlas/items.raw", "wb");
+        if (rf != NULL) {
+          fwrite(atlasImage.data, 1,
+                 (size_t)atlasImage.width * (size_t)atlasImage.height * 4, rf);
+          fclose(rf);
+        }
+      }
       AtlasBakeWriteMeta("build/atlas/items.meta", atlasSig, npaths,
                          tilesPerRow, atlasPixelSize);
     }
@@ -338,32 +364,55 @@ void Item_InitRegistry(void) {
     registry[ri].durability = all[i].def.durability;
     registry[ri].scienceTier = all[i].def.scienceTier;
   }
-  for (BlockId b = 1; b < Block_Count(); b++) {
-    BlockType *bt = Block_GetType(b);
-    if (bt == NULL || bt->name == NULL)
-      continue;
-    bool hasItem = false;
+  {
+    int blockCount = Block_Count();
+    unsigned char *blockHasItem =
+        calloc((size_t)(blockCount > 0 ? blockCount : 1), 1);
+    int nameCap = 16;
+    while (nameCap < (int)arrlen(registry) * 2 + 16)
+      nameCap <<= 1;
+    uint32_t *nameSlots = calloc((size_t)nameCap, sizeof(uint32_t));
+    int nameMask = nameCap - 1;
     for (ItemId i = 1; i < (ItemId)arrlen(registry); i++) {
-      if (registry[i].type == ITEM_TYPE_BLOCK && registry[i].blockId == b) {
-        hasItem = true;
-        break;
-      }
-      if (registry[i].name != NULL && strcmp(registry[i].name, bt->name) == 0) {
-        hasItem = true;
-        break;
+      if (registry[i].type == ITEM_TYPE_BLOCK && registry[i].blockId != 0 &&
+          registry[i].blockId < blockCount)
+        blockHasItem[registry[i].blockId] = 1;
+      if (registry[i].name != NULL) {
+        int idx = (int)(ItemHashStr(registry[i].name) & (uint64_t)nameMask);
+        while (nameSlots[idx] != 0)
+          idx = (idx + 1) & nameMask;
+        nameSlots[idx] = (uint32_t)i;
       }
     }
-    if (hasItem)
-      continue;
-    Item autoItem = {0};
-    autoItem.name = ItemOwnStr(bt->name);
-    autoItem.displayName = autoItem.name;
-    autoItem.maxStack = 64;
-    autoItem.type = ITEM_TYPE_BLOCK;
-    autoItem.blockId = b;
-    if (bt->tags != NULL)
-      autoItem.tags = ItemOwnStr(bt->tags);
-    arrpush(registry, autoItem);
+    for (BlockId b = 1; b < blockCount; b++) {
+      BlockType *bt = Block_GetType(b);
+      if (bt == NULL || bt->name == NULL)
+        continue;
+      bool hasItem = blockHasItem[b] != 0;
+      if (!hasItem) {
+        int idx = (int)(ItemHashStr(bt->name) & (uint64_t)nameMask);
+        while (nameSlots[idx] != 0) {
+          if (strcmp(registry[nameSlots[idx]].name, bt->name) == 0) {
+            hasItem = true;
+            break;
+          }
+          idx = (idx + 1) & nameMask;
+        }
+      }
+      if (hasItem)
+        continue;
+      Item autoItem = {0};
+      autoItem.name = ItemOwnStr(bt->name);
+      autoItem.displayName = autoItem.name;
+      autoItem.maxStack = 64;
+      autoItem.type = ITEM_TYPE_BLOCK;
+      autoItem.blockId = b;
+      if (bt->tags != NULL)
+        autoItem.tags = ItemOwnStr(bt->tags);
+      arrpush(registry, autoItem);
+    }
+    free(blockHasItem);
+    free(nameSlots);
   }
   free(paths);
   free(tileSlots);
@@ -684,39 +733,6 @@ void Item_LoadVoltageParts(const char *voltagePath) {
   free(entries);
 }
 
-static bool ItemFormExcluded(const char *form, const MaterialData *mat,
-                             const Json *partRoot) {
-  static const char *const noOreForms[] = {
-      "concentrated", "crushed",   "crushed_purified", "crushed_refined",
-      "dust_impure",  "dust_pure", "powder",           "raw_ore",
-      "shard",        "sludge",
-  };
-  if (!mat->hasOre) {
-    for (size_t i = 0; i < sizeof(noOreForms) / sizeof(noOreForms[0]); i++)
-      if (strcmp(form, noOreForms[i]) == 0)
-        return true;
-  }
-  if (strcmp(form, "concentrated") == 0 &&
-      strcasecmp(mat->concentration, "leach") == 0)
-    return true;
-  if (strcmp(form, "crystal") == 0 && !mat->hasCrystal)
-    return true;
-  if (partRoot != NULL) {
-    const Json *allowed = Json_Get(partRoot, form);
-    if (allowed != NULL && Json_Type(allowed) == JSON_ARRAY) {
-      int n = Json_Len(allowed);
-      bool found = false;
-      for (int i = 0; i < n && !found; i++) {
-        const char *c = Json_Str(Json_At(allowed, i));
-        found = c != NULL && strcmp(c, mat->name) == 0;
-      }
-      if (!found)
-        return true;
-    }
-  }
-  return false;
-}
-
 static uint8_t ItemTierOf(const MaterialData *mat) {
   int vt = Material_VoltageTierIndex(mat);
   if (vt >= 0)
@@ -769,6 +785,72 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
       }
 
   int matCount = MaterialData_Count();
+  char (*formNames)[96] = NULL;
+  unsigned char *formInNoOre = NULL, *formIsConc = NULL, *formIsCrystal = NULL;
+  unsigned char *formAllowed = NULL;
+  if (formCount > 0) {
+    static const char *const noOreForms[] = {
+        "concentrated", "crushed",   "crushed_purified", "crushed_refined",
+        "dust_impure",  "dust_pure", "powder",           "raw_ore",
+        "shard",        "sludge",
+    };
+    formNames = calloc((size_t)formCount, sizeof(*formNames));
+    formInNoOre = calloc((size_t)formCount, 1);
+    formIsConc = calloc((size_t)formCount, 1);
+    formIsCrystal = calloc((size_t)formCount, 1);
+    int matCap = 16;
+    while (matCap < matCount * 4 + 16)
+      matCap <<= 1;
+    uint32_t *matSlots = calloc((size_t)matCap, sizeof(uint32_t));
+    int matMask = matCap - 1;
+    for (int mi2 = 0; mi2 < matCount; mi2++) {
+      const MaterialData *m = MaterialData_Get(mi2);
+      if (m == NULL || m->name[0] == '\0')
+        continue;
+      int idx = (int)(ItemHashStr(m->name) & (uint64_t)matMask);
+      while (matSlots[idx] != 0)
+        idx = (idx + 1) & matMask;
+      matSlots[idx] = (uint32_t)mi2 + 1;
+    }
+    if (partRoot != NULL && matCount > 0)
+      formAllowed = calloc((size_t)formCount * (size_t)matCount, 1);
+    for (int fi = 0; fi < formCount; fi++) {
+      char *fb = formNames[fi];
+      snprintf(fb, sizeof(formNames[fi]), "%s", formFiles[fi]);
+      size_t fl = strlen(fb);
+      if (fl > 9)
+        fb[fl - 9] = '\0';
+      for (size_t k = 0; k < sizeof(noOreForms) / sizeof(noOreForms[0]); k++)
+        if (strcmp(fb, noOreForms[k]) == 0)
+          formInNoOre[fi] = 1;
+      formIsConc[fi] = strcmp(fb, "concentrated") == 0;
+      formIsCrystal[fi] = strcmp(fb, "crystal") == 0;
+      if (formAllowed != NULL) {
+        const Json *allowed = Json_Get(partRoot, fb);
+        if (allowed != NULL && Json_Type(allowed) == JSON_ARRAY) {
+          int an = Json_Len(allowed);
+          for (int ai = 0; ai < an; ai++) {
+            const char *nm = Json_Str(Json_At(allowed, ai));
+            if (nm == NULL)
+              continue;
+            int idx = (int)(ItemHashStr(nm) & (uint64_t)matMask);
+            while (matSlots[idx] != 0) {
+              const MaterialData *m =
+                  MaterialData_Get((int)matSlots[idx] - 1);
+              if (m != NULL && strcmp(m->name, nm) == 0) {
+                formAllowed[(size_t)fi * matCount + (matSlots[idx] - 1)] = 1;
+                break;
+              }
+              idx = (idx + 1) & matMask;
+            }
+          }
+        } else {
+          memset(&formAllowed[(size_t)fi * matCount], 1, (size_t)matCount);
+        }
+      }
+    }
+    free(matSlots);
+  }
   for (int mi = 0; mi < matCount; mi++) {
     const MaterialData *mat = MaterialData_Get(mi);
     if (mat == NULL || mat->name[0] == '\0')
@@ -785,13 +867,14 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
     }
     uint8_t tier = ItemTierOf(mat);
     for (int fi = 0; fi < formCount; fi++) {
-      char formBuf[96];
-      snprintf(formBuf, sizeof(formBuf), "%s", formFiles[fi]);
-      size_t fl = strlen(formBuf);
-      if (fl > 9)
-        formBuf[fl - 9] = '\0';
-      const char *form = formBuf;
-      if (ItemFormExcluded(form, mat, partRoot))
+      const char *form = formNames[fi];
+      bool excluded =
+          (!mat->hasOre && formInNoOre[fi]) ||
+          (formIsConc[fi] && strcasecmp(mat->concentration, "leach") == 0) ||
+          (formIsCrystal[fi] && !mat->hasCrystal) ||
+          (formAllowed != NULL &&
+           !formAllowed[(size_t)fi * matCount + mi]);
+      if (excluded)
         continue;
       char display[192], icon[512], tags[192];
       Material_FormName(display, sizeof(display), form, mat->name);
@@ -840,6 +923,11 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
   }
 
   free(formFiles);
+  free(formNames);
+  free(formInNoOre);
+  free(formIsConc);
+  free(formIsCrystal);
+  free(formAllowed);
   if (partRoot)
     Json_Free(partRoot);
 }

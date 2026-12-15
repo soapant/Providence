@@ -297,7 +297,24 @@ void Block_InitRegistry(void) {
 
   Image atlasImage = {0};
   bool bakedLoaded = false;
-  if (!g_bakeAtlasMode && providence_blocks_atlas_png != NULL &&
+  if (!g_bakeAtlasMode && providence_blocks_atlas_raw != NULL &&
+      providence_blocks_atlas_sig == atlasSig &&
+      providence_blocks_atlas_npaths == npaths &&
+      providence_blocks_atlas_tilesPerRow == tilesPerRow &&
+      providence_blocks_atlas_pixelSize == atlasPixelSize) {
+    size_t need = (size_t)atlasPixelSize * (size_t)atlasPixelSize * 4;
+    if ((size_t)providence_blocks_atlas_raw_len >= need &&
+        atlasImage.data == NULL) {
+      atlasImage.data = malloc(need);
+      memcpy(atlasImage.data, providence_blocks_atlas_raw, need);
+      atlasImage.width = atlasPixelSize;
+      atlasImage.height = atlasPixelSize;
+      atlasImage.mipmaps = 1;
+      atlasImage.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
+      bakedLoaded = true;
+    }
+  }
+  if (!bakedLoaded && !g_bakeAtlasMode && providence_blocks_atlas_png != NULL &&
       providence_blocks_atlas_sig == atlasSig &&
       providence_blocks_atlas_npaths == npaths &&
       providence_blocks_atlas_tilesPerRow == tilesPerRow &&
@@ -336,6 +353,15 @@ void Block_InitRegistry(void) {
     if (g_bakeAtlasMode) {
       AtlasBakeEnsureDir();
       ExportImage(atlasImage, "build/atlas/blocks.png");
+      if (atlasImage.format == PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 &&
+          atlasImage.data != NULL) {
+        FILE *rf = fopen("build/atlas/blocks.raw", "wb");
+        if (rf != NULL) {
+          fwrite(atlasImage.data, 1,
+                 (size_t)atlasImage.width * (size_t)atlasImage.height * 4, rf);
+          fclose(rf);
+        }
+      }
       AtlasBakeWriteMeta("build/atlas/blocks.meta", atlasSig, npaths,
                          tilesPerRow, atlasPixelSize);
     }

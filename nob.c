@@ -16,12 +16,16 @@
 static const char *embedded_stub_c =
     "const unsigned char *providence_items_atlas_png = 0;\n"
     "const unsigned int providence_items_atlas_png_len = 0;\n"
+    "const unsigned char *providence_items_atlas_raw = 0;\n"
+    "const unsigned int providence_items_atlas_raw_len = 0;\n"
     "const unsigned long long providence_items_atlas_sig = 0;\n"
     "const int providence_items_atlas_npaths = 0;\n"
     "const int providence_items_atlas_tilesPerRow = 0;\n"
     "const int providence_items_atlas_pixelSize = 0;\n"
     "const unsigned char *providence_blocks_atlas_png = 0;\n"
     "const unsigned int providence_blocks_atlas_png_len = 0;\n"
+    "const unsigned char *providence_blocks_atlas_raw = 0;\n"
+    "const unsigned int providence_blocks_atlas_raw_len = 0;\n"
     "const unsigned long long providence_blocks_atlas_sig = 0;\n"
     "const int providence_blocks_atlas_npaths = 0;\n"
     "const int providence_blocks_atlas_tilesPerRow = 0;\n"
@@ -460,24 +464,26 @@ static void gen_sb_append_u64le(Nob_String_Builder *sb, uint64_t v) {
 }
 
 static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
-  char pngPath[256], metaPath[256];
+  char pngPath[256], rawPath[256], metaPath[256];
   snprintf(pngPath, sizeof(pngPath), "build/atlas/%s.png", name);
+  snprintf(rawPath, sizeof(rawPath), "build/atlas/%s.raw", name);
   snprintf(metaPath, sizeof(metaPath), "build/atlas/%s.meta", name);
-  if (!nob_file_exists(pngPath) || !nob_file_exists(metaPath))
-    return false;
-  Nob_String_Builder png = {0};
-  if (!nob_read_entire_file(pngPath, &png))
+  if (!nob_file_exists(metaPath))
     return false;
   Nob_String_Builder meta = {0};
-  if (!nob_read_entire_file(metaPath, &meta)) {
-    nob_sb_free(png);
+  if (!nob_read_entire_file(metaPath, &meta))
     return false;
-  }
   nob_sb_append_null(&meta);
   unsigned long long sig = 0;
   int npaths = 0, tpr = 0, px = 0;
   if (sscanf(meta.items, "%llu %d %d %d", &sig, &npaths, &tpr, &px) != 4) {
-    nob_sb_free(png);
+    nob_sb_free(meta);
+    return false;
+  }
+  bool useRaw = nob_file_exists(rawPath);
+  const char *blobPath = useRaw ? rawPath : pngPath;
+  Nob_String_Builder blob = {0};
+  if (!nob_file_exists(blobPath) || !nob_read_entire_file(blobPath, &blob)) {
     nob_sb_free(meta);
     return false;
   }
@@ -488,23 +494,36 @@ static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
   nob_sb_append_cstr(lines, "\".section .rodata\\n\"\n");
   nob_sb_appendf(lines, "\".global %s_data\\n\"\n", prefix);
   nob_sb_appendf(lines, "\"%s_data:\\n\"\n", prefix);
-  nob_sb_appendf(lines, "\".incbin \\\"build/atlas/%s.png\\\"\\n\"\n", name);
+  nob_sb_appendf(lines, "\".incbin \\\"%s\\\"\\n\"\n", blobPath);
   nob_sb_append_cstr(lines, ");\n");
   nob_sb_appendf(lines, "extern const unsigned char %s_data[];\n", prefix);
-  nob_sb_appendf(lines, "const unsigned char *%s_png = %s_data;\n", prefix,
-                 prefix);
-  nob_sb_appendf(lines, "const unsigned int %s_png_len = %zuU;\n", prefix,
-                 png.count);
-  nob_sb_appendf(lines, "const unsigned long long %s_png_hash = %lluULL;\n",
-                 prefix,
-                 (unsigned long long)gen_data_hash(png.items, png.count));
+  if (useRaw) {
+    nob_sb_appendf(lines, "const unsigned char *%s_raw = %s_data;\n", prefix,
+                   prefix);
+    nob_sb_appendf(lines, "const unsigned int %s_raw_len = %zuU;\n", prefix,
+                   blob.count);
+    nob_sb_appendf(lines, "const unsigned char *%s_png = 0;\n", prefix);
+    nob_sb_appendf(lines, "const unsigned int %s_png_len = 0U;\n", prefix);
+    nob_sb_appendf(lines, "const unsigned long long %s_png_hash = 0ULL;\n",
+                   prefix);
+  } else {
+    nob_sb_appendf(lines, "const unsigned char *%s_raw = 0;\n", prefix);
+    nob_sb_appendf(lines, "const unsigned int %s_raw_len = 0U;\n", prefix);
+    nob_sb_appendf(lines, "const unsigned char *%s_png = %s_data;\n", prefix,
+                   prefix);
+    nob_sb_appendf(lines, "const unsigned int %s_png_len = %zuU;\n", prefix,
+                   blob.count);
+    nob_sb_appendf(lines, "const unsigned long long %s_png_hash = %lluULL;\n",
+                   prefix,
+                   (unsigned long long)gen_data_hash(blob.items, blob.count));
+  }
   nob_sb_appendf(lines, "const unsigned long long %s_sig = %lluULL;\n", prefix,
                  sig);
   nob_sb_appendf(lines, "const int %s_npaths = %d;\n", prefix, npaths);
   nob_sb_appendf(lines, "const int %s_tilesPerRow = %d;\n", prefix, tpr);
   nob_sb_appendf(lines, "const int %s_pixelSize = %d;\n", prefix, px);
   nob_sb_append_cstr(lines, "\n");
-  nob_sb_free(png);
+  nob_sb_free(blob);
   nob_sb_free(meta);
   return true;
 }

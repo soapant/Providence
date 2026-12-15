@@ -27,12 +27,16 @@ static inline void AtlasBakeEnsureDir(void) {
 
 extern const unsigned char *providence_items_atlas_png;
 extern const unsigned int providence_items_atlas_png_len;
+extern const unsigned char *providence_items_atlas_raw;
+extern const unsigned int providence_items_atlas_raw_len;
 extern const unsigned long long providence_items_atlas_sig;
 extern const int providence_items_atlas_npaths;
 extern const int providence_items_atlas_tilesPerRow;
 extern const int providence_items_atlas_pixelSize;
 extern const unsigned char *providence_blocks_atlas_png;
 extern const unsigned int providence_blocks_atlas_png_len;
+extern const unsigned char *providence_blocks_atlas_raw;
+extern const unsigned int providence_blocks_atlas_raw_len;
 extern const unsigned long long providence_blocks_atlas_sig;
 extern const int providence_blocks_atlas_npaths;
 extern const int providence_blocks_atlas_tilesPerRow;
