@@ -4,7 +4,7 @@
 RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("6 Washed Pulp Dust + 250 mB Bleach Solution -> 6 Bleached Pulp Dust + 250 mB Spent Bleach Liquor | 10s");
   recipe("1 Sodium Hydroxide Dust + 250 mB Chlorine + 750 mB Water -> 1000 mB Bleach Solution | 5s");
-  recipe("1 Soda Ash Dust + 1 Slaked Lime Dust + 1000 mB Raw Brine -> 1 Brine Sludge Dust + 1000 mB Purified Brine | 10s");
+  recipe("1 Soda Ash Dust + 1 Slaked Lime Dust + 4000 mB Raw Brine -> 4 Brine Sludge Dust + 4000 mB Purified Brine | 10s");
   recipe("1 Slaked Lime Dust + 1000 mB Raw Brine -> 2 Brine Sludge Dust + 500 mB Purified Brine | 10s");
   recipe("1000 mB Purified Brine + 250 mB Ammonia + 250 mB Carbon Dioxide -> 2 Sodium Bicarbonate Dust + 500 mB Ammonium Chloride Solution | 10s");
   recipe("1 Slaked Lime Dust + 500 mB Ammonium Chloride Solution -> 250 mB Ammonia + 500 mB Calcium Chloride Solution | 10s");
@@ -21,7 +21,7 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1000 mB Sodium Formate + 500 mB Sulfuric Acid -> 1000 mB Formic Acid + 1 Sodium Sulfate Dust | 10s");
   recipe("1000 mB Styrene Butadiene Rubber + 100 mB Formic Acid -> 1 Rubber + 900 mB Water | 10s");
   recipe("1000 mB Polybutadiene Rubber + 100 mB Formic Acid -> 1 Rubber + 900 mB Water | 10s");
-  recipe("1000 mB Hydrogen + 1000 mB Chlorine -> 1000 mB Hydrochloric Acid | 5s");
+  recipe("1000 mB Hydrogen + 1000 mB Chlorine -> 2000 mB Hydrochloric Acid | 5s");
   recipe("1000 mB Purified Brine + 1000 mB Ammonia + 1000 mB Carbon Dioxide -> 1000 mB Sodium Carbonate + 1000 mB Ammonium Chloride | 10s");
   recipe("1000 mB Methane + 1000 mB Ammonia + 1000 mB Oxygen -> 1000 mB Cyanide Solution | 15s");
   recipe("500 mB Oil + 1 Sodium Hydroxide Dust -> 1 Grease | 10s");
@@ -47,8 +47,9 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "1000 mB Water + 1 Salt Dust | 15s");
   recipe("1000 mB Aromatic Extract + 500 mB Sulfuric Acid -> "
          "1000 mB Aromatic Sulfonic Acid + 250 mB Water | 15s");
-  recipe("1000 mB Aromatic Sulfonic Acid + 1 Soda Ash Dust -> "
-         "1000 mB Sodium Aromatic Sulfonate + 250 mB Carbon Dioxide | 10s");
+  recipe("1000 mB Aromatic Sulfonic Acid + 500 mB Sodium Carbonate -> "
+         "1000 mB Sodium Aromatic Sulfonate + 250 mB Carbon Dioxide + "
+         "250 mB Water | 10s");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {

@@ -30,4 +30,5 @@ static void ToolMaterial(const MaterialData *mat) {
 
 RECIPE_MODULE(ToolRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(ToolMaterial);
+  recipe("3 Raw Tin Ore + ~1 tool:hammer -> 1 Tin Dust");
 }
