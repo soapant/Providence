@@ -159,7 +159,7 @@ static void BurnerMinerTick(MachineContext *ctx) {
   }
   burnLeft--;
   BlockState_SetInt(ctx->state, BURNER_MINER_BURN_KEY, burnLeft);
-  uint32_t cycle = ctx->def->defaultTime > 0 ? ctx->def->defaultTime : 600;
+  uint32_t cycle = ctx->def->defaultTime > 0 ? ctx->def->defaultTime : 300;
   int progress = MachineCtx_GetProgress(ctx) + 1;
   if (progress < (int)cycle) {
     MachineCtx_SetProgress(ctx, progress);
