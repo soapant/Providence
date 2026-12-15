@@ -690,7 +690,7 @@ static void MultiblockPumpItemsIn(struct World *world, int bx, int by, int bz,
     if (!World_BlockStateGetSlot(world, bx, by, bz, bs, &src) ||
         src.count == 0 || src.id == ITEM_NONE)
       continue;
-    uint32_t maxStack = Item_Get(src.id)->maxStack;
+    uint32_t maxStack = (uint32_t)ItemStack_Max(src.id);
     if (maxStack == 0)
       continue;
     for (int pass = 0; pass < 2; pass++) {
@@ -746,7 +746,7 @@ static void MultiblockPumpItemsOut(struct World *world, int bx, int by, int bz,
     ItemStack src = ctrl->slots[cs];
     if (src.count == 0 || src.id == ITEM_NONE)
       continue;
-    uint32_t maxStack = Item_Get(src.id)->maxStack;
+    uint32_t maxStack = (uint32_t)ItemStack_Max(src.id);
     if (maxStack == 0)
       continue;
     for (int bs = 0; bs < busDef->slotCount; bs++) {

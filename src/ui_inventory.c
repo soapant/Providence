@@ -12,7 +12,7 @@
 #include <stdio.h>
 
 static uint64_t ItemMaxStack(ItemId id) {
-  return (uint64_t)Item_Get(id)->maxStack;
+  return (uint64_t)ItemStack_Max(id);
 }
 
 static FluidId SlotFluid(GuiSlot *sl) {
@@ -2267,7 +2267,7 @@ void UiInventory_Update(GameState *game) {
               res.count > 0 && ((game->cursorStack.count == 0) ||
                                 (StacksMatch(game->cursorStack, res) &&
                                  game->cursorStack.count + res.count <=
-                                     (uint64_t)Item_Get(res.id)->maxStack));
+                                      (uint64_t)ItemStack_Max(res.id)));
           if (canTake) {
             Recipes_Consume(r, game->craftInv, 9);
             if (game->cursorStack.id == 0)
@@ -2297,7 +2297,7 @@ void UiInventory_Update(GameState *game) {
       if (sl->stack != NULL && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY) &&
           !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST) &&
           game->cursorStack.count > 0) {
-        uint64_t _maxs = (uint64_t)Item_Get(game->cursorStack.id)->maxStack;
+        uint64_t _maxs = (uint64_t)ItemStack_Max(game->cursorStack.id);
         if ((sl->stack->count == 0 ||
              StacksMatch(*sl->stack, game->cursorStack)) &&
             sl->stack->count < _maxs) {

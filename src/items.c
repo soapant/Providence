@@ -1253,6 +1253,8 @@ bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack) {
 int ItemStack_Max(ItemId id) {
   if (id == ITEM_NONE)
     return 0;
+  if (Item_Get(id)->durability > 0)
+    return 1;
   int m = Item_Get(id)->maxStack;
   return m > 0 ? m : 1;
 }

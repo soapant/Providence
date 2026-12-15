@@ -213,7 +213,7 @@ static uint64_t GiveItems(GameState *game, ItemId id, uint64_t count) {
   Item *it = Item_Get(id);
   if (it == NULL || count == 0)
     return count;
-  uint64_t maxs = it->maxStack > 0 ? it->maxStack : 64;
+  uint64_t maxs = (uint64_t)ItemStack_Max(id);
   uint64_t remaining = count;
   for (int i = 0; i < 36 && remaining > 0; i++) {
     ItemStack *s = &game->mainInv[i];
@@ -523,7 +523,7 @@ static void CmdStacksize(GameState *game, const char *rest) {
   if (strcmp(toks[0], "default") == 0) {
     for (int i = 0; i < n; i++) {
       Item *it = Item_Get((ItemId)i);
-      if (it != NULL)
+      if (it != NULL && it->durability == 0)
         it->maxStack = stackSizeDefaults[i];
     }
     CmdSay(false, "Stack sizes reset to defaults");
@@ -540,7 +540,7 @@ static void CmdStacksize(GameState *game, const char *rest) {
   }
   for (int i = 1; i < n; i++) {
     Item *it = Item_Get((ItemId)i);
-    if (it != NULL)
+    if (it != NULL && it->durability == 0)
       it->maxStack = (uint32_t)v;
   }
   CmdSay(false, "Stack size set to %ld for all items", v);

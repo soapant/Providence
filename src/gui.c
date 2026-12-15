@@ -480,7 +480,7 @@ GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
   return NULL;
 }
 
-static uint64_t MaxStack(ItemId id) { return (uint64_t)Item_Get(id)->maxStack; }
+static uint64_t MaxStack(ItemId id) { return (uint64_t)ItemStack_Max(id); }
 
 static bool GuiSlotAccepts(const GuiSlot *slot, ItemId id, uint64_t count) {
   if (slot->worldBound && slot->world != NULL) {
