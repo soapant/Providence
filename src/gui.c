@@ -1136,11 +1136,14 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                 (s->worldBound || (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
         if (ghostDraw)
           DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
-        if (draw->count > 1)
-          DrawTextEx(Ui_Font(),
-                     TextFormat("%llu", (unsigned long long)draw->count),
-                     (Vector2){(float)(x + w - 14), (float)(y + h - 16)},
+        if (draw->count > 1) {
+          const char *countText =
+              TextFormat("%llu", (unsigned long long)draw->count);
+          float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
+          DrawTextEx(Ui_Font(), countText,
+                     (Vector2){(float)(x + w - 4) - tw, (float)(y + h - 16)},
                      Ui_Scale(20), 0, WHITE);
+        }
       }
     }
     if (s->cornerText != NULL && s->cornerText[0] != '\0')
@@ -1314,11 +1317,14 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     Vector2 m = mouse;
     DrawStackIcon(cursor, m.x - 16, m.y - 16, (float)(GUI_SLOT_SIZE - 8),
                   false);
-    if (cursor->count > 1)
-      DrawTextEx(Ui_Font(),
-                 TextFormat("%llu", (unsigned long long)cursor->count),
-                 (Vector2){(float)((int)m.x + GUI_SLOT_SIZE - 25),
+    if (cursor->count > 1) {
+      const char *countText =
+          TextFormat("%llu", (unsigned long long)cursor->count);
+      float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
+      DrawTextEx(Ui_Font(), countText,
+                 (Vector2){(float)((int)m.x + GUI_SLOT_SIZE - 21) - tw,
                            (float)((int)m.y + GUI_SLOT_SIZE) - 25},
                  Ui_Scale(20), 0, WHITE);
+    }
   }
 }
