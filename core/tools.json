@@ -3,6 +3,7 @@
     {
       "name": "Hammer",
       "file": "hammer",
+      "breakRadius": 1,
       "layers": [
         [
           "handle_hammer",

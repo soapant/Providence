@@ -330,6 +330,7 @@ void Item_InitRegistry(void) {
     registry[ri].blockId = all[i].blockName ? Block_FromName(all[i].blockName)
                                             : all[i].def.blockId;
     registry[ri].hardnessMulti = all[i].def.hardnessMulti;
+    registry[ri].breakRadius = all[i].def.breakRadius;
     registry[ri].onUse = all[i].def.onUse;
     registry[ri].tags = all[i].def.tags;
     registry[ri].tooltip = all[i].def.tooltip;
@@ -511,6 +512,8 @@ void Item_LoadTools(const char *toolsPath) {
       def.icon = icon;
       def.maxStack = 1;
       def.durability = (uint16_t)durability;
+      def.hardnessMulti = 1.0f + 0.5f * (float)tier;
+      def.breakRadius = (uint8_t)Json_Num(Json_Get(tj, "breakRadius"), 0);
       def.type = ITEM_TYPE_TOOL;
       def.tags = tags;
       Item_Register(def);
@@ -1018,6 +1021,7 @@ void Item_LoadManifest(const char *path) {
       else
         def.blockId = (uint16_t)Json_Num(Json_Get(j, "blockId"), 0);
       def.hardnessMulti = (float)Json_Num(Json_Get(j, "hardnessMulti"), 0.0);
+      def.breakRadius = (uint8_t)Json_Num(Json_Get(j, "breakRadius"), 0);
       def.tags = Json_Str(Json_Get(j, "tags"));
       Item_Register(def);
     }

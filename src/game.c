@@ -310,6 +310,45 @@ static void Game_PauseMenuInput(GameState *game) {
   }
 }
 
+static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
+                              ItemStack *held, bool neighbor) {
+  BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+  if (target == BLOCK_AIR)
+    return false;
+  BlockType *bt = Block_GetType(target);
+  if (bt == NULL || !World_TechUnlocked(&game->world, bt->minTier))
+    return false;
+  if (neighbor &&
+      (bt->hardness <= 0.0f || bt->machine != NULL || bt->machineIndex >= 0))
+    return false;
+  BlockId dropBlock = bt->drop;
+  ItemId dropItem = ITEM_NONE;
+  if (bt->dropItemName != NULL) {
+    if (bt->dropItemId == ITEM_NONE)
+      bt->dropItemId = Item_FromName(bt->dropItemName);
+    dropItem = bt->dropItemId;
+    if (bt->dropChance < 100 && GetRandomValue(0, 99) >= bt->dropChance)
+      dropItem = ITEM_NONE;
+  } else if (dropBlock != BLOCK_AIR) {
+    dropItem = Item_ForBlock(dropBlock);
+  }
+  World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
+  ItemStack_Wear(held);
+  if (dropItem != ITEM_NONE) {
+    Vector3 pos = {(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
+    Vector3 vel = {0.0f, 3.0f, 0.0f};
+    DroppedItem *d = GameAllocDrop(game);
+    d->pos = pos;
+    d->vel = vel;
+    d->id = dropItem;
+    d->count = 1;
+    d->rot = 0.0f;
+    d->pickupDelay = 0.5f;
+    d->active = true;
+  }
+  return true;
+}
+
 void Game_Update(GameState *game) {
   if (IsKeyPressed(KEY_F3))
     game->debugOverlay = !game->debugOverlay;
@@ -623,32 +662,31 @@ void Game_Update(GameState *game) {
       } else {
         game->breakProgress += GetFrameTime() * multi;
         if (game->breakProgress >= need) {
-          BlockId dropBlock = bt->drop;
-          ItemId dropItem = ITEM_NONE;
-          if (bt->dropItemName != NULL) {
-            if (bt->dropItemId == ITEM_NONE)
-              bt->dropItemId = Item_FromName(bt->dropItemName);
-            dropItem = bt->dropItemId;
-            if (bt->dropChance < 100 &&
-                GetRandomValue(0, 99) >= bt->dropChance)
-              dropItem = ITEM_NONE;
-          } else if (dropBlock != BLOCK_AIR) {
-            dropItem = Item_ForBlock(dropBlock);
-          }
-          World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
-          ItemStack_Wear(held);
-          if (dropItem != ITEM_NONE) {
-            Vector3 pos =
-                (Vector3){(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
-            Vector3 vel = (Vector3){0.0f, 3.0f, 0.0f};
-            DroppedItem *d = GameAllocDrop(game);
-            d->pos = pos;
-            d->vel = vel;
-            d->id = dropItem;
-            d->count = 1;
-            d->rot = 0.0f;
-            d->pickupDelay = 0.5f;
-            d->active = true;
+          if (Game_BreakBlockAt(game, bx, by, bz, held, false)) {
+            int radius = heldItem->breakRadius;
+            if (radius > 0) {
+              Vector3 nrm = game->targetNormal;
+              int ux = 0, uy = 0, uz = 0, vx = 0, vy = 0, vz = 0;
+              if (fabsf(nrm.x) > 0.5f) {
+                uy = 1;
+                vz = 1;
+              } else if (fabsf(nrm.y) > 0.5f) {
+                ux = 1;
+                vz = 1;
+              } else {
+                ux = 1;
+                vy = 1;
+              }
+              for (int a = -radius; a <= radius && held->count > 0; a++) {
+                for (int b = -radius; b <= radius && held->count > 0; b++) {
+                  if (a == 0 && b == 0)
+                    continue;
+                  Game_BreakBlockAt(game, bx + a * ux + b * vx,
+                                    by + a * uy + b * vy,
+                                    bz + a * uz + b * vz, held, true);
+                }
+              }
+            }
           }
           game->breakProgress = 0.0f;
           game->breakX = game->breakY = game->breakZ = INT_MIN;
@@ -700,10 +738,44 @@ void Game_Draw3D(GameState *game) {
         if (t > 1.0f)
           t = 1.0f;
         unsigned char a = (unsigned char)(t * 140.0f);
-        DrawCube(center, 1.02f, 1.02f, 1.02f, (Color){0, 0, 0, a});
-        float s = 1.02f + t * 0.04f;
-        DrawCubeWires(center, s, s, s,
-                      (Color){255, 255, 255, (unsigned char)(80 + t * 120)});
+        ItemStack *held = &game->mainInv[27 + game->hotbarSlot];
+        Item *heldItem = Item_Get(held->id);
+        int radius = heldItem != NULL ? heldItem->breakRadius : 0;
+        Vector3 nrm = game->targetNormal;
+        int ux = 0, uy = 0, uz = 0, vx = 0, vy = 0, vz = 0;
+        if (fabsf(nrm.x) > 0.5f) {
+          uy = 1;
+          vz = 1;
+        } else if (fabsf(nrm.y) > 0.5f) {
+          ux = 1;
+          vz = 1;
+        } else {
+          ux = 1;
+          vy = 1;
+        }
+        for (int oa = -radius; oa <= radius; oa++) {
+          for (int ob = -radius; ob <= radius; ob++) {
+            int cx2 = bx + oa * ux + ob * vx;
+            int cy2 = by + oa * uy + ob * vy;
+            int cz2 = bz + oa * uz + ob * vz;
+            if (oa != 0 || ob != 0) {
+              BlockId nid = (BlockId)World_GetBlock(&game->world, cx2, cy2, cz2);
+              if (nid == BLOCK_AIR)
+                continue;
+              BlockType *nt = Block_GetType(nid);
+              if (nt == NULL || nt->hardness <= 0.0f || nt->machine != NULL ||
+                  nt->machineIndex >= 0 ||
+                  !World_TechUnlocked(&game->world, nt->minTier))
+                continue;
+            }
+            Vector3 c2 = {(float)cx2 + 0.5f, (float)cy2 + 0.5f,
+                          (float)cz2 + 0.5f};
+            DrawCube(c2, 1.02f, 1.02f, 1.02f, (Color){0, 0, 0, a});
+            float s = 1.02f + t * 0.04f;
+            DrawCubeWires(c2, s, s, s,
+                          (Color){255, 255, 255, (unsigned char)(80 + t * 120)});
+          }
+        }
       }
     }
   }

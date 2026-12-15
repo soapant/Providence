@@ -45,6 +45,7 @@ typedef struct {
   ItemType type;
   uint16_t blockId;
   float hardnessMulti;
+  uint8_t breakRadius;
   ItemUseFn onUse;
   const char *tags;
   const char *tooltip;
@@ -64,6 +65,7 @@ typedef struct Item {
   ItemType type;
   uint16_t blockId;
   float hardnessMulti;
+  uint8_t breakRadius;
   ItemUseFn onUse;
   const char *tags;
   const char *tooltip;
