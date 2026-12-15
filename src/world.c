@@ -929,42 +929,180 @@ static void TreeSet(Chunk *chunk, int lx, int iy, int lz, BlockId id,
   chunk->blocks[lx][iy][lz] = id;
 }
 
-static void PlaceTrees(uint64_t seed, Chunk *chunk) {
-  uint32_t h = NoiseHash(seed, chunk->chunkX, chunk->chunkZ, 1337);
-  if (h % 100 >= 55)
-    return;
-
-  int lx = 2 + (int)(h % (uint32_t)(CHUNK_SIZE - 4));
-  int lz = 2 + (int)((h >> 8) % (uint32_t)(CHUNK_SIZE - 4));
-  int gx = chunk->chunkX * CHUNK_SIZE + lx;
-  int gz = chunk->chunkZ * CHUNK_SIZE + lz;
-  int surface = SurfaceHeight(seed, gx, gz);
-
-  if ((BlockId)chunk->blocks[lx][surface - WORLD_HEIGHT_BASE][lz] !=
-      Block_FromName("Grass"))
-    return;
-
-  int base = surface + 1 - WORLD_HEIGHT_BASE;
-  int height = 4 + (int)((h >> 16) % 3);
+static void PlaceOakTree(Chunk *chunk, int lx, int lz, int base, int height,
+                         bool large) {
+  BlockId logId = Block_FromName("Oak Log");
+  BlockId leafId = Block_FromName("Oak Leaves");
   int top = base + height - 1;
-
   for (int k = 0; k < height; k++)
-    TreeSet(chunk, lx, base + k, lz, Block_FromName("Oak Log"), false);
-
-  for (int dy = -2; dy <= 1; dy++) {
+    TreeSet(chunk, lx, base + k, lz, logId, false);
+  int layerMin = large ? -3 : -2;
+  for (int dy = layerMin; dy <= 1; dy++) {
     int ly = top + dy;
-    int r = dy <= -1 ? 2 : 1;
+    int r;
+    if (large)
+      r = dy <= -2 ? 3 : (dy <= 0 ? 2 : 1);
+    else
+      r = dy <= -1 ? 2 : 1;
     for (int dx = -r; dx <= r; dx++)
       for (int dz = -r; dz <= r; dz++) {
         if (dx == 0 && dz == 0 && dy < 1)
           continue;
-        if (r == 2 && (dx == r || dx == -r) && (dz == r || dz == -r))
+        if ((dx == r || dx == -r) && (dz == r || dz == -r))
           continue;
-        TreeSet(chunk, lx + dx, ly, lz + dz, Block_FromName("Oak Leaves"),
-                true);
+        TreeSet(chunk, lx + dx, ly, lz + dz, leafId, true);
       }
   }
-  TreeSet(chunk, lx, top + 1, lz, Block_FromName("Oak Leaves"), true);
+  TreeSet(chunk, lx, top + 1, lz, leafId, true);
+}
+
+static void PlaceTrees(uint64_t seed, Chunk *chunk) {
+  uint32_t h0 = NoiseHash(seed, chunk->chunkX, chunk->chunkZ, 1337);
+  int attempts = 0;
+  if (h0 % 100 >= 30)
+    attempts = 1 + (int)((h0 >> 8) % 3);
+  int placedX[8], placedZ[8];
+  int placed = 0;
+  BlockId grassId = Block_FromName("Grass");
+  for (int a = 0; a < attempts; a++) {
+    uint32_t h = NoiseHash(seed, chunk->chunkX, chunk->chunkZ, 1337 + a * 7919);
+    bool large = (h >> 24) % 100 < 12;
+    int span = large ? CHUNK_SIZE - 8 : CHUNK_SIZE - 4;
+    int lo = large ? 4 : 2;
+    int lx = lo + (int)(h % (uint32_t)span);
+    int lz = lo + (int)((h >> 8) % (uint32_t)span);
+    bool tooClose = false;
+    for (int p = 0; p < placed; p++) {
+      int dx = placedX[p] - lx, dz = placedZ[p] - lz;
+      if (dx < 0)
+        dx = -dx;
+      if (dz < 0)
+        dz = -dz;
+      if (dx < 3 && dz < 3) {
+        tooClose = true;
+        break;
+      }
+    }
+    if (tooClose)
+      continue;
+    int gx = chunk->chunkX * CHUNK_SIZE + lx;
+    int gz = chunk->chunkZ * CHUNK_SIZE + lz;
+    int surface = SurfaceHeight(seed, gx, gz);
+    if ((BlockId)chunk->blocks[lx][surface - WORLD_HEIGHT_BASE][lz] != grassId)
+      continue;
+    int base = surface + 1 - WORLD_HEIGHT_BASE;
+    int height = large ? 8 + (int)((h >> 16) % 6) : 4 + (int)((h >> 16) % 3);
+    PlaceOakTree(chunk, lx, lz, base, height, large);
+    if (placed < 8) {
+      placedX[placed] = lx;
+      placedZ[placed] = lz;
+      placed++;
+    }
+  }
+}
+
+static bool LeafChunkLoaded(World *world, int x, int z) {
+  Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+  return c != NULL && c->state != CHUNK_QUEUED;
+}
+
+static bool LeafHasLogNear(World *world, int x, int y, int z) {
+  static BlockId logId = BLOCK_AIR;
+  static BlockId leafId = BLOCK_AIR;
+  if (logId == BLOCK_AIR) {
+    logId = Block_FromName("Oak Log");
+    leafId = Block_FromName("Oak Leaves");
+  }
+  const int corners[4][2] = {{-4, -4}, {4, -4}, {-4, 4}, {4, 4}};
+  for (int i = 0; i < 4; i++)
+    if (!LeafChunkLoaded(world, x + corners[i][0], z + corners[i][1]))
+      return true;
+  unsigned char seen[9][9][9];
+  memset(seen, 0, sizeof(seen));
+  int queue[729][3];
+  unsigned char dist[729];
+  int qh = 0, qt = 0;
+  queue[qt][0] = x;
+  queue[qt][1] = y;
+  queue[qt][2] = z;
+  dist[qt] = 0;
+  qt++;
+  seen[4][4][4] = 1;
+  static const int D[6][3] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0},
+                              {0, -1, 0}, {0, 0, 1},  {0, 0, -1}};
+  while (qh < qt) {
+    int cx = queue[qh][0], cy = queue[qh][1], cz = queue[qh][2];
+    int cd = dist[qh];
+    qh++;
+    if (cd >= 4)
+      continue;
+    for (int i = 0; i < 6; i++) {
+      int nx = cx + D[i][0], ny = cy + D[i][1], nz = cz + D[i][2];
+      int ox = nx - x + 4, oy = ny - y + 4, oz = nz - z + 4;
+      if (ox < 0 || ox > 8 || oy < 0 || oy > 8 || oz < 0 || oz > 8)
+        continue;
+      if (seen[ox][oy][oz])
+        continue;
+      seen[ox][oy][oz] = 1;
+      BlockId nid = (BlockId)World_GetBlock(world, nx, ny, nz);
+      if (nid == logId)
+        return true;
+      if (nid == leafId && qt < 729) {
+        queue[qt][0] = nx;
+        queue[qt][1] = ny;
+        queue[qt][2] = nz;
+        dist[qt] = (unsigned char)(cd + 1);
+        qt++;
+      }
+    }
+  }
+  return false;
+}
+
+static void LeafTick(World *world, int x, int y, int z, BlockId id,
+                     uint64_t tickTime) {
+  if ((BlockId)World_GetBlock(world, x, y, z) != id)
+    return;
+  int decay = World_BlockStateGetInt(world, x, y, z, LEAF_DECAY_KEY, 0);
+  if (LeafHasLogNear(world, x, y, z)) {
+    if (decay > 0)
+      World_BlockStateSetInt(world, x, y, z, LEAF_DECAY_KEY, 0);
+    return;
+  }
+  if (decay <= 0) {
+    uint32_t r = NoiseHash(world->seed, x, z, y) ^ (uint32_t)tickTime;
+    decay = 1 + (int)(r % 4);
+    World_BlockStateSetInt(world, x, y, z, LEAF_DECAY_KEY, decay);
+    World_ScheduleTickFor(world, x, y, z, id, 1);
+    return;
+  }
+  decay--;
+  if (decay > 0) {
+    World_BlockStateSetInt(world, x, y, z, LEAF_DECAY_KEY, decay);
+    World_ScheduleTickFor(world, x, y, z, id, 1);
+    return;
+  }
+  World_BlockStateSetInt(world, x, y, z, LEAF_DECAY_KEY, 0);
+  World_SetBlock(world, x, y, z, BLOCK_AIR);
+  uint32_t r = NoiseHash(world->seed, x, z, y + 77);
+  if (r % 8 == 0) {
+    static ItemId stickId = ITEM_NONE;
+    if (stickId == ITEM_NONE)
+      stickId = Item_FromName("Stick");
+    if (stickId != ITEM_NONE)
+      World_SpawnDrop(world, (Vector3){(float)x + 0.5f, (float)y + 0.5f,
+                                       (float)z + 0.5f},
+                      stickId, 1);
+  }
+}
+
+void World_RegisterLeafTick(void) {
+  BlockId leafId = Block_FromName("Oak Leaves");
+  if (leafId == BLOCK_AIR)
+    return;
+  BlockType *bt = Block_GetType(leafId);
+  bt->tick = LeafTick;
+  bt->tickOnNeighborChange = true;
 }
 
 static void GenerateTerrainInto(World *world, Chunk *chunk) {

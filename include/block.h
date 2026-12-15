@@ -251,6 +251,7 @@ typedef struct {
   {(top), (top), (side), (front), (side), (side)}
 
 void Block_InitRegistry(void);
+void World_RegisterLeafTick(void);
 void Block_FlushPendingAtlas(void);
 BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);

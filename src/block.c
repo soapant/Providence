@@ -449,6 +449,7 @@ void Block_InitRegistry(void) {
       registry[b].drop = (did != BLOCK_AIR || strcmp(dn, "Air") == 0) ? did : b;
     }
   }
+  World_RegisterLeafTick();
 }
 
 BlockType *Block_GetType(BlockId id) {
