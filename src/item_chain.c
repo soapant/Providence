@@ -77,14 +77,35 @@ static bool ChainNodeIsWorld(uint8_t kind, uint32_t id) {
   return GasGen_IsCollectedFluid((FluidId)id);
 }
 
+static bool ChainFluidHasProducer(FluidId fid) {
+  int total = Recipes_Count();
+  for (int i = 0; i < total; i++) {
+    const Recipe *r = Recipes_Get(i);
+    if (r == NULL)
+      continue;
+    for (int j = 0; j < r->outputCount; j++)
+      if (r->outputs[j].kind == INGREDIENT_FLUID &&
+          r->outputs[j].fluid == fid && r->outputs[j].amount > 0)
+        return true;
+  }
+  return false;
+}
+
+static bool ChainNodeIsLeaf(uint8_t kind, uint32_t id) {
+  if (kind == CHAIN_KIND_ITEM)
+    return ChainNodeIsWorld(kind, id);
+  return GasGen_IsCollectedFluid((FluidId)id) &&
+         !ChainFluidHasProducer((FluidId)id);
+}
+
 #define CHAIN_DEPTH_INF (1 << 28)
 
 static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
                           int *memoFluid, unsigned char *visItem,
                           unsigned char *visFluid, int itemCount,
                           int fluidCount, int recipeCount, int depth) {
-  if (depth > 64 || ChainNodeIsWorld(kind, id))
-    return depth > 64 ? CHAIN_DEPTH_INF : 0;
+  if (depth > 64)
+    return CHAIN_DEPTH_INF;
   int *memo = kind == CHAIN_KIND_ITEM ? memoItem : memoFluid;
   unsigned char *vis = kind == CHAIN_KIND_ITEM ? visItem : visFluid;
   int count = kind == CHAIN_KIND_ITEM ? itemCount : fluidCount;
@@ -92,6 +113,10 @@ static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
     return CHAIN_DEPTH_INF;
   if (memo[id] >= 0)
     return memo[id];
+  if (ChainNodeIsLeaf(kind, id)) {
+    memo[id] = 0;
+    return 0;
+  }
   if (vis[id])
     return CHAIN_DEPTH_INF;
   vis[id] = 1;
@@ -253,7 +278,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
     ChainNode node = out->nodes[qi];
     if (node.kind == CHAIN_KIND_TAG)
       continue;
-    bool nodeWorld = ChainNodeIsWorld(node.kind, node.id);
+    bool nodeLeaf = ChainNodeIsLeaf(node.kind, node.id);
     bool canExpand = node.depth < maxDepth;
     for (int pass = 0; pass < 2; pass++) {
       bool upstream = pass == 0;
@@ -262,7 +287,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
       if (!upstream && (direction & CHAIN_DOWNSTREAM) == 0)
         continue;
       int found = 0;
-      if (upstream && nodeWorld)
+      if (upstream && nodeLeaf)
         continue;
       if (node.kind == CHAIN_KIND_ITEM)
         found = upstream ? Recipes_FindByOutput((ItemId)node.id, scratch,
@@ -278,6 +303,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
         int bestChance = -1;
         bool bestCyclic = true;
         bool bestPrimary = false;
+        bool bestTrace = true;
+        uint64_t bestOutAmt = 0;
         int bestEff = 1 << 30;
         for (int ci = 0; ci < found; ci++) {
           const Recipe *cand = Recipes_Get(scratch[ci]);
@@ -323,6 +350,18 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
           }
           int nodeChance = 100;
           int outPos = cand->outputCount;
+          uint64_t nodeOutAmt = 0;
+          uint64_t maxOutAmt = 0;
+          for (int oj = 0; oj < cand->outputCount; oj++) {
+            const Ingredient *oing = &cand->outputs[oj];
+            if ((node.kind == CHAIN_KIND_ITEM &&
+                 oing->kind == INGREDIENT_ITEM) ||
+                (node.kind == CHAIN_KIND_FLUID &&
+                 oing->kind == INGREDIENT_FLUID)) {
+              if (oing->amount > maxOutAmt)
+                maxOutAmt = oing->amount;
+            }
+          }
           for (int oj = 0; oj < cand->outputCount; oj++) {
             const Ingredient *oing = &cand->outputs[oj];
             if ((node.kind == CHAIN_KIND_ITEM &&
@@ -333,11 +372,14 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
                  oing->fluid == (FluidId)node.id)) {
               nodeChance =
                   cand->outputChance != NULL ? cand->outputChance[oj] : 100;
+              nodeOutAmt = oing->amount;
               outPos = oj;
               break;
             }
           }
           bool primary = outPos == 0;
+          bool trace = nodeOutAmt > 0 && maxOutAmt > 0 &&
+                       nodeOutAmt * 20 < maxOutAmt;
 
           int eff = ChainRecipeEffectiveTier(cand);
           int candDepth = CHAIN_DEPTH_INF;
@@ -373,17 +415,23 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
             better = !cyclic;
           else if (primary != bestPrimary)
             better = primary;
+          else if (trace != bestTrace)
+            better = !trace;
           else if (candDepth != bestDepth)
             better = candDepth < bestDepth;
           else if (eff != bestEff)
             better = eff < bestEff;
-          else
+          else if (nodeChance != bestChance)
             better = nodeChance > bestChance;
+          else
+            better = nodeOutAmt > bestOutAmt;
           if (better) {
             bestCyclic = cyclic;
             bestPrimary = primary;
+            bestTrace = trace;
             bestDepth = candDepth;
             bestChance = nodeChance;
+            bestOutAmt = nodeOutAmt;
             bestEff = eff;
             chosenPos = ci;
           }
@@ -766,7 +814,7 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
       const Fluid *fl = Fluid_Get((FluidId)node->id);
       name = fl != NULL ? fl->name : NULL;
       disp = fl != NULL ? fl->displayName : NULL;
-      world = GasGen_IsCollectedFluid((FluidId)node->id);
+      world = ChainNodeIsLeaf(CHAIN_KIND_FLUID, node->id);
     }
     fprintf(f, "    {\"kind\": \"%s\", \"name\": ",
             node->kind == CHAIN_KIND_ITEM ? "item" : "fluid");
@@ -831,7 +879,7 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
               ? (Item_HasTag((ItemId)node->id, "worldgen") ||
                  Item_HasTag((ItemId)node->id, "raw") ||
                  Item_HasTag((ItemId)node->id, "raw_ore") || !expanded)
-              : (GasGen_IsCollectedFluid((FluidId)node->id) || !expanded);
+              : (ChainNodeIsLeaf(CHAIN_KIND_FLUID, node->id) || !expanded);
       if (!fundamental)
         continue;
       const char *name = NULL;
@@ -845,7 +893,7 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
       } else {
         const Fluid *fl = Fluid_Get((FluidId)node->id);
         name = fl != NULL ? fl->name : NULL;
-        world = GasGen_IsCollectedFluid((FluidId)node->id);
+        world = ChainNodeIsLeaf(CHAIN_KIND_FLUID, node->id);
       }
       if (!firstFund)
         fputs(",\n", f);
