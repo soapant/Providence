@@ -819,40 +819,19 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
   }
   fputs("  ],\n  \"fundamentals\": [\n", f);
   bool firstFund = true;
-  int ic2 = Item_Count();
-  unsigned char *hasProdItem = calloc((size_t)(ic2 > 0 ? ic2 : 1), 1);
-  int fc2 = Fluid_Count();
-  unsigned char *hasProdFluid = calloc((size_t)(fc2 > 0 ? fc2 : 1), 1);
-  if (hasProdItem != NULL && hasProdFluid != NULL) {
-    int total2 = Recipes_Count();
-    for (int ri = 0; ri < total2; ri++) {
-      const Recipe *r = Recipes_Get(ri);
-      if (r == NULL)
-        continue;
-      for (int j = 0; j < r->outputCount; j++) {
-        int chance = r->outputChance != NULL ? r->outputChance[j] : 100;
-        if (chance < 100)
-          continue;
-        if (r->outputs[j].kind == INGREDIENT_ITEM &&
-            r->outputs[j].item < ic2)
-          hasProdItem[r->outputs[j].item] = 1;
-        else if (r->outputs[j].kind == INGREDIENT_FLUID &&
-                 r->outputs[j].fluid < fc2)
-          hasProdFluid[r->outputs[j].fluid] = 1;
-      }
-    }
+  {
     for (int i = 0; i < graph->nodeCount; i++) {
       const ChainNode *node = &graph->nodes[i];
       if (node->kind == CHAIN_KIND_TAG)
         continue;
+      bool expanded =
+          graph->producerRecipe != NULL && graph->producerRecipe[i] >= 0;
       bool fundamental =
           node->kind == CHAIN_KIND_ITEM
-              ? ((node->id < (uint32_t)ic2 && !hasProdItem[node->id]) ||
-                 Item_HasTag((ItemId)node->id, "worldgen") ||
+              ? (Item_HasTag((ItemId)node->id, "worldgen") ||
                  Item_HasTag((ItemId)node->id, "raw") ||
-                 Item_HasTag((ItemId)node->id, "raw_ore"))
-              : ((node->id < (uint32_t)fc2 && !hasProdFluid[node->id]) ||
-                 GasGen_IsCollectedFluid((FluidId)node->id));
+                 Item_HasTag((ItemId)node->id, "raw_ore") || !expanded)
+              : (GasGen_IsCollectedFluid((FluidId)node->id) || !expanded);
       if (!fundamental)
         continue;
       const char *name = NULL;
@@ -881,8 +860,6 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
       fputc('}', f);
     }
   }
-  free(hasProdItem);
-  free(hasProdFluid);
   if (!firstFund)
     fputc('\n', f);
   fputs("  ],\n  \"timeByTier\": {", f);
