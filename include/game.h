@@ -14,6 +14,8 @@ typedef struct {
   Vector3 vel;
   ItemId id;
   uint64_t count;
+  uint16_t durability;
+  uint32_t instanceId;
   float rot;
   float pickupDelay;
   bool active;

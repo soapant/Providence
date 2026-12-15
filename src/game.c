@@ -320,6 +320,8 @@ static void Game_SpawnDrop(GameState *game, int bx, int by, int bz,
   d->vel = vel;
   d->id = id;
   d->count = 1;
+  d->durability = 0;
+  d->instanceId = 0;
   d->rot = 0.0f;
   d->pickupDelay = 0.5f;
   d->active = true;
@@ -520,6 +522,9 @@ void Game_Update(GameState *game) {
           if (game->mainInv[s2].count == 0) {
             game->mainInv[s2].id = id;
             game->mainInv[s2].count = 1;
+            game->mainInv[s2].fluid = (FluidStack){FLUID_NONE, 0};
+            game->mainInv[s2].durability = game->drops[i].durability;
+            game->mainInv[s2].instanceId = game->drops[i].instanceId;
             added = 1;
           }
         }
@@ -540,6 +545,9 @@ void Game_Update(GameState *game) {
           if (game->mainInv[s2].count == 0) {
             game->mainInv[s2].id = id;
             game->mainInv[s2].count = 1;
+            game->mainInv[s2].fluid = (FluidStack){FLUID_NONE, 0};
+            game->mainInv[s2].durability = game->drops[i].durability;
+            game->mainInv[s2].instanceId = game->drops[i].instanceId;
             added = 1;
           }
         }
@@ -598,12 +606,14 @@ void Game_Update(GameState *game) {
       d->vel = vel;
       d->id = sel->id;
       d->count = 1;
+      d->durability = sel->durability;
+      d->instanceId = sel->instanceId;
       d->rot = 0;
       d->pickupDelay = 1.5f;
       d->active = true;
       sel->count--;
       if (sel->count == 0)
-        sel->id = 0;
+        ItemStack_Clear(sel);
     }
   }
 
@@ -1250,14 +1260,14 @@ void Game_DropGuiStack(GameState *game, ItemStack *stack, bool whole) {
   d->vel = (Vector3){facing.x * 2.0f, 3.0f, facing.z * 2.0f};
   d->id = stack->id;
   d->count = n;
+  d->durability = stack->durability;
+  d->instanceId = stack->instanceId;
   d->rot = 0.0f;
   d->pickupDelay = 0.5f;
   d->active = true;
   stack->count -= n;
-  if (stack->count == 0) {
-    stack->id = ITEM_NONE;
-    stack->fluid = (FluidStack){FLUID_NONE, 0};
-  }
+  if (stack->count == 0)
+    ItemStack_Clear(stack);
 }
 
 void Game_Draw2D(GameState *game) {

@@ -22,7 +22,7 @@ static FluidId SlotFluid(GuiSlot *sl) {
 
 static bool StacksMatch(ItemStack a, ItemStack b) {
   return a.id == b.id && a.fluid.id == b.fluid.id &&
-         a.fluid.amount == b.fluid.amount;
+         a.fluid.amount == b.fluid.amount && a.instanceId == b.instanceId;
 }
 
 static bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item) {

@@ -3,7 +3,7 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 17
+#define SAVE_VERSION 18
 
 typedef struct SaveSectionDef {
   const char *name;
@@ -680,6 +680,9 @@ static bool ReadStr(const unsigned char **pp, const unsigned char *end,
 
 static uint32_t gSaveWriteVersion = SAVE_VERSION;
 
+uint32_t World_SaveWriteVersion(void) { return gSaveWriteVersion; }
+uint32_t World_SaveLoadVersion(void) { return gSaveLoadVersion; }
+
 void World_DebugSetSaveVersion(uint32_t v) { gSaveWriteVersion = v; }
 
 static bool WriteStack(FILE *f, const ItemStack *s) {
@@ -690,10 +693,13 @@ static bool WriteStack(FILE *f, const ItemStack *s) {
       (s && s->fluid.id != 0) ? Fluid_Get(s->fluid.id)->name : "";
   uint64_t famt = s ? s->fluid.amount : 0;
   uint16_t dur = s ? s->durability : 0;
+  uint32_t inst = s ? s->instanceId : 0;
   bool ok = WriteStr(f, name) && fwrite(&count, sizeof(count), 1, f) == 1 &&
             WriteStr(f, fname) && fwrite(&famt, sizeof(famt), 1, f) == 1;
   if (ok && gSaveWriteVersion >= 15)
     ok = fwrite(&dur, sizeof(dur), 1, f) == 1;
+  if (ok && gSaveWriteVersion >= 18)
+    ok = fwrite(&inst, sizeof(inst), 1, f) == 1;
   return ok;
 }
 
@@ -712,6 +718,7 @@ static bool ReadStackV4(const unsigned char **pp, const unsigned char *end,
   s->count = count;
   s->fluid.id = 0;
   s->fluid.amount = 0;
+  s->instanceId = 0;
   *pp = p;
   return true;
 }
@@ -729,6 +736,7 @@ static bool ReadStackV7(const unsigned char **pp, const unsigned char *end,
   s->count = (s->id == ITEM_NONE) ? 0 : count;
   s->fluid.id = 0;
   s->fluid.amount = 0;
+  s->instanceId = 0;
   return true;
 }
 
@@ -753,6 +761,7 @@ static bool ReadStack(const unsigned char **pp, const unsigned char *end,
   s->count = (s->id == ITEM_NONE) ? 0 : count;
   s->fluid.id = (fname[0] && s->id != ITEM_NONE) ? Fluid_FromName(fname) : 0;
   s->fluid.amount = (s->fluid.id != 0) ? famt : 0;
+  s->instanceId = 0;
   return true;
 }
 
@@ -787,6 +796,7 @@ static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
   s->fluid.id = (fname[0] && s->id != ITEM_NONE) ? Fluid_FromName(fname) : 0;
   s->fluid.amount = (s->fluid.id != 0) ? famt : 0;
   s->durability = 0;
+  s->instanceId = 0;
   if (gSaveLoadVersion >= 15) {
     if ((size_t)(end - *pp) < sizeof(uint16_t))
       return false;
@@ -794,6 +804,18 @@ static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
     memcpy(&dur, *pp, sizeof(dur));
     *pp += sizeof(dur);
     s->durability = dur;
+  }
+  if (gSaveLoadVersion >= 18) {
+    if ((size_t)(end - *pp) < sizeof(uint32_t))
+      return false;
+    memcpy(&s->instanceId, *pp, sizeof(uint32_t));
+    *pp += sizeof(uint32_t);
+  } else if (s->id != ITEM_NONE && s->durability != 0) {
+    Item *it = Item_Get(s->id);
+    if (it != NULL && it->instanceKind != NULL && it->durability == 0) {
+      s->instanceId = s->durability;
+      s->durability = 0;
+    }
   }
   return true;
 }

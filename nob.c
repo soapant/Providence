@@ -480,12 +480,19 @@ static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
     nob_sb_free(meta);
     return false;
   }
-  bool useRaw = nob_file_exists(rawPath);
-  const char *blobPath = useRaw ? rawPath : pngPath;
+  bool useRaw = false;
   Nob_String_Builder blob = {0};
-  if (!nob_file_exists(blobPath) || !nob_read_entire_file(blobPath, &blob)) {
-    nob_sb_free(meta);
-    return false;
+  size_t rawExpected = (size_t)px * (size_t)px * 4;
+  if (nob_file_exists(rawPath) && nob_read_entire_file(rawPath, &blob) &&
+      blob.count == rawExpected) {
+    useRaw = true;
+  } else {
+    nob_sb_free(blob);
+    blob = (Nob_String_Builder){0};
+    if (!nob_file_exists(pngPath) || !nob_read_entire_file(pngPath, &blob)) {
+      nob_sb_free(meta);
+      return false;
+    }
   }
   const char *prefixFmt = "providence_%s_atlas";
   char prefix[128];
@@ -494,7 +501,7 @@ static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
   nob_sb_append_cstr(lines, "\".section .rodata\\n\"\n");
   nob_sb_appendf(lines, "\".global %s_data\\n\"\n", prefix);
   nob_sb_appendf(lines, "\"%s_data:\\n\"\n", prefix);
-  nob_sb_appendf(lines, "\".incbin \\\"%s\\\"\\n\"\n", blobPath);
+  nob_sb_appendf(lines, "\".incbin \\\"%s\\\"\\n\"\n", useRaw ? rawPath : pngPath);
   nob_sb_append_cstr(lines, ");\n");
   nob_sb_appendf(lines, "extern const unsigned char %s_data[];\n", prefix);
   if (useRaw) {

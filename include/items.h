@@ -20,6 +20,7 @@ typedef struct {
   uint64_t count;
   FluidStack fluid;
   uint16_t durability;
+  uint32_t instanceId;
 } ItemStack;
 
 typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack,
@@ -54,6 +55,7 @@ typedef struct {
   uint16_t durability;
   const char *slotIcon;
   uint8_t scienceTier;
+  const char *instanceKind;
 } ItemDef;
 
 typedef struct ItemInstanceKind {
@@ -93,6 +95,7 @@ typedef struct Item {
   uint16_t slotIconTile;
   bool hasSlotIcon;
   uint8_t scienceTier;
+  const char *instanceKind;
   char **parsedTags;
   int parsedTagCount;
   bool tagsParsed;

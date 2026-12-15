@@ -1,5 +1,6 @@
 #include "items.h"
 #include "block.h"
+#include "world.h"
 #include "energy_tier.h"
 #include "json.h"
 #include "material_data.h"
@@ -363,6 +364,7 @@ void Item_InitRegistry(void) {
     registry[ri].fluidCapacity = all[i].def.fluidCapacity;
     registry[ri].durability = all[i].def.durability;
     registry[ri].scienceTier = all[i].def.scienceTier;
+    registry[ri].instanceKind = all[i].def.instanceKind;
   }
   {
     int blockCount = Block_Count();
@@ -1213,10 +1215,7 @@ bool ItemStack_IsEmpty(const ItemStack *s) {
 void ItemStack_Clear(ItemStack *s) {
   if (s == NULL)
     return;
-  s->id = ITEM_NONE;
-  s->count = 0;
-  s->fluid.id = 0;
-  s->fluid.amount = 0;
+  *s = (ItemStack){0};
 }
 
 void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack) {
@@ -1227,6 +1226,8 @@ void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack) {
   SaveBuf_U32(buf, (uint32_t)st->fluid.id);
   SaveBuf_U32(buf, st->fluid.amount);
   SaveBuf_U32(buf, (uint32_t)st->durability);
+  if (World_SaveWriteVersion() >= 18)
+    SaveBuf_U32(buf, st->instanceId);
 }
 
 bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack) {
@@ -1247,35 +1248,56 @@ bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack) {
   if (!SaveCursor_U32(cursor, &v32))
     return false;
   stack->durability = (uint16_t)v32;
+  stack->instanceId = 0;
+  if (World_SaveLoadVersion() >= 18) {
+    if (!SaveCursor_U32(cursor, &stack->instanceId))
+      return false;
+  } else if (stack->id != ITEM_NONE && stack->durability != 0) {
+    Item *it = Item_Get(stack->id);
+    if (it != NULL && it->instanceKind != NULL && it->durability == 0) {
+      stack->instanceId = stack->durability;
+      stack->durability = 0;
+    }
+  }
   return true;
 }
 
 int ItemStack_Max(ItemId id) {
   if (id == ITEM_NONE)
     return 0;
-  if (Item_Get(id)->durability > 0)
+  Item *it = Item_Get(id);
+  if (it == NULL)
     return 1;
-  int m = Item_Get(id)->maxStack;
-  return m > 0 ? m : 1;
+  if (it->durability > 0 || it->instanceKind != NULL)
+    return 1;
+  uint32_t m = it->maxStack;
+  if (m == 0)
+    return 1;
+  return m > 0x7fffffffU ? 0x7fffffff : (int)m;
 }
 
 static uint32_t *defaultMaxStacks = NULL;
+static int defaultMaxStacksCap = 0;
 
 void Item_ApplyStackSize(uint32_t size) {
   int n = Item_Count();
-  if (defaultMaxStacks == NULL) {
-    defaultMaxStacks =
-        calloc((size_t)(n > 0 ? n : 1), sizeof(uint32_t));
-    if (defaultMaxStacks == NULL)
+  if (n > defaultMaxStacksCap) {
+    uint32_t *grown =
+        realloc(defaultMaxStacks, sizeof(uint32_t) * (size_t)n);
+    if (grown == NULL)
       return;
-    for (int i = 0; i < n; i++) {
+    for (int i = defaultMaxStacksCap; i < n; i++) {
       Item *it = Item_Get((ItemId)i);
-      defaultMaxStacks[i] = it != NULL ? it->maxStack : 0;
+      grown[i] = it != NULL ? it->maxStack : 0;
     }
+    defaultMaxStacks = grown;
+    defaultMaxStacksCap = n;
   }
+  if (size > 0x7fffffffU)
+    size = 0x7fffffffU;
   for (int i = 1; i < n; i++) {
     Item *it = Item_Get((ItemId)i);
-    if (it == NULL || it->durability > 0)
+    if (it == NULL || it->durability > 0 || it->instanceKind != NULL)
       continue;
     it->maxStack = size != 0 ? size : defaultMaxStacks[i];
   }
@@ -1321,7 +1343,7 @@ bool ItemStack_Wear(ItemStack *stack) {
   Item *it = Item_Get(stack->id);
   if (it == NULL || it->durability == 0)
     return false;
-  uint16_t cur = stack->durability;
+  uint16_t cur = stack->durability != 0 ? stack->durability : it->durability;
   if (cur <= 1)
     *stack = (ItemStack){0};
   else
@@ -1355,6 +1377,9 @@ void Item_UnloadRegistry(void) {
     hasPendingAtlas = false;
   }
   UnloadTexture(atlasTexture);
+  free(defaultMaxStacks);
+  defaultMaxStacks = NULL;
+  defaultMaxStacksCap = 0;
 }
 
 typedef struct ItemInstanceEntry {
@@ -1447,20 +1472,20 @@ void *ItemInstance_Get(const char *kindName, ItemStack *stack) {
   const ItemInstanceKind *kind = ItemInstance_FindKind(kindName);
   if (kind == NULL)
     return NULL;
-  if (stack->durability == 0) {
+  if (stack->instanceId == 0) {
     uint32_t id = instanceNextId;
-    for (int tries = 0; tries < 65535; tries++) {
+    for (;;) {
       id++;
-      if (id > 65535)
+      if (id == 0)
         id = 1;
       if (ItemInstance_FindEntry(kind, id) == NULL)
         break;
     }
     instanceNextId = id;
-    stack->durability = (uint16_t)id;
+    stack->instanceId = id;
   }
   void *payload = NULL;
-  return ItemInstance_Add(kindName, stack->durability, &payload) ? payload
+  return ItemInstance_Add(kindName, stack->instanceId, &payload) ? payload
                                                                   : NULL;
 }
 

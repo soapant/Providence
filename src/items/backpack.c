@@ -4,6 +4,7 @@
 #include "module_init.h"
 #include "recipes.h"
 #include <stddef.h>
+#include <string.h>
 
 #define BACKPACK_SLOT_COUNT 54
 #define BACKPACK_COLS 9
@@ -58,9 +59,33 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   return true;
 }
 
+static bool BackpackIsOpen(GameState *game) {
+  return game->guiOpen && game->gui.detached &&
+         strcmp(game->gui.title, "Backpack") == 0;
+}
+
 static bool BackpackKeybind(GameState *game, void *user) {
   (void)user;
-  ItemStack *stack = Game_FindInventoryStack(game, Item_FromName("Backpack"));
+  if (BackpackIsOpen(game)) {
+    GuiScreen_Clear(&game->gui);
+    game->guiOpen = false;
+    game->invOpen = false;
+    DisableCursor();
+    GetMouseDelta();
+    game->skipMouseDelta = true;
+    return true;
+  }
+  ItemId bid = Item_FromName("Backpack");
+  ItemStack *stack = Game_FindInventoryStack(game, bid);
+  if (stack == NULL && game->cursorStack.id == bid)
+    stack = &game->cursorStack;
+  if (stack == NULL) {
+    for (int i = 0; i < 9; i++)
+      if (game->craftInv[i].id == bid) {
+        stack = &game->craftInv[i];
+        break;
+      }
+  }
   return stack != NULL && Backpack_TryOpen(game, stack);
 }
 
@@ -72,7 +97,8 @@ static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
 }
 
 static void BackpackInit(void) {
-  Input_RegisterKeybind(KEY_B, KEYBIND_CTX_WORLD, BackpackKeybind, NULL);
+  Input_RegisterKeybind(KEY_B, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
+                        BackpackKeybind, NULL);
   ItemInstance_RegisterKind(&backpackKind);
   static ItemDef def = {
       .name = "Backpack",
@@ -80,6 +106,7 @@ static void BackpackInit(void) {
       .icon = "assets/item/backpack.png",
       .maxStack = 1,
       .type = ITEM_TYPE_MATERIAL,
+      .instanceKind = "backpack",
       .onUse = BackpackUse,
   };
   Item_Register(def);

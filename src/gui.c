@@ -577,6 +577,11 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       cur = st;
       cur.count = half;
       st.count -= half;
+      if (st.count > 0 && cur.count > 0) {
+        Item *splitIt = Item_Get(cur.id);
+        if (splitIt != NULL && splitIt->instanceKind != NULL)
+          cur.instanceId = 0;
+      }
       if (st.count == 0)
         st = (ItemStack){0, 0, {0, 0}};
       changed = true;
@@ -1240,7 +1245,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       char durBuf[48];
       if (it && it->durability > 0) {
         snprintf(durBuf, sizeof(durBuf), "Durability: %u/%u",
-                 (unsigned)hotStack.durability, it->durability);
+                 (unsigned)(hotStack.durability != 0 ? hotStack.durability
+                                                      : it->durability),
+                 it->durability);
         lines[lineCount++] = durBuf;
       }
       if (showTags && it && it->tags && it->tags[0]) {

@@ -260,10 +260,42 @@ static bool RecipeOutputsEq(const Recipe *a, const Recipe *b) {
   return true;
 }
 
+static int TagIngredientMinTier(const Ingredient *ing) {
+  int best = VOLT_COUNT;
+  for (int i = 1; i < (int)Item_Count() && best > 0; i++) {
+    bool all = true;
+    for (int t = 0; t < ing->tagCount && all; t++)
+      all = Item_HasTag((ItemId)i, ing->tags[t]);
+    if (!all)
+      continue;
+    const Item *it = Item_Get((ItemId)i);
+    if (it != NULL && (int)it->scienceTier < best)
+      best = it->scienceTier;
+  }
+  return best >= VOLT_COUNT ? 0 : best;
+}
+
 static int EffectiveGate(const Recipe *r) {
   int gate = r->voltageFloor;
   if ((int)r->scienceTier > gate)
     gate = r->scienceTier;
+  for (int i = 0; i < r->inputCount; i++) {
+    const Ingredient *ing = &r->inputs[i];
+    int it = gate;
+    if (ing->kind == INGREDIENT_ITEM) {
+      const Item *item = Item_Get(ing->item);
+      it = item != NULL ? (int)item->scienceTier : 0;
+    } else if (ing->kind == INGREDIENT_FLUID) {
+      const Fluid *fl = Fluid_Get(ing->fluid);
+      it = fl != NULL ? (int)fl->scienceTier : 0;
+    } else if (ing->kind == INGREDIENT_TAG) {
+      it = TagIngredientMinTier(ing);
+    } else {
+      continue;
+    }
+    if (it > gate)
+      gate = it;
+  }
   return gate;
 }
 
@@ -757,7 +789,35 @@ int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
     }
     for (int i = 0; i < g.nodeCount; i++) {
       ChainNode *n = &g.nodes[i];
-      if (!ItemChain_IsFundamental(n->kind, n->id))
+      if (n->kind == CHAIN_KIND_TAG) {
+        char scratch[64];
+        snprintf(scratch, sizeof(scratch), "%s", n->tag);
+        int best = VOLT_COUNT;
+        char *savePtr = NULL;
+        char *tags[8];
+        int ntags = 0;
+        for (char *tok = strtok_r(scratch, ",", &savePtr); tok != NULL &&
+                                                            ntags < 8;
+             tok = strtok_r(NULL, ",", &savePtr))
+          tags[ntags++] = tok;
+        for (int ii = 1; ii < (int)Item_Count() && best > 0; ii++) {
+          bool all = true;
+          for (int tt = 0; tt < ntags && all; tt++)
+            all = Item_HasTag((ItemId)ii, tags[tt]);
+          if (!all)
+            continue;
+          const Item *it = Item_Get((ItemId)ii);
+          if (it != NULL && (int)it->scienceTier < best)
+            best = it->scienceTier;
+        }
+        if (best > targetTier) {
+          fprintf(out, "  tag '%s' has no member at or below %s\n", n->tag,
+                  tierName);
+          bad++;
+        }
+        continue;
+      }
+      if (g.producerRecipe[i] >= 0)
         continue;
       int declared = 0;
       const char *name = NULL;

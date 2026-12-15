@@ -515,8 +515,8 @@ static void CmdStacksize(GameState *game, const char *rest) {
     CmdSay(true, "Usage: /stacksize <1-2147483647|default>");
     return;
   }
-  long v = strtol(toks[0], NULL, 10);
-  if (v < 1 || v > 2147483647L) {
+  long long v = strtoll(toks[0], NULL, 10);
+  if (v < 1 || v > 2147483647LL) {
     CmdSay(true, "Stack size must be between 1 and 2147483647");
     return;
   }
