@@ -10,7 +10,7 @@ static void RelationFurnaceMaterial(const MaterialData *mat) {
   Material_FormName(inName, sizeof(inName), "raw_ore", mat->name);
   Material_FormName(outName, sizeof(outName), "ingot", mat->name);
   char buf[512];
-  snprintf(buf, sizeof(buf), "6 %s -> 1 %s", inName, outName);
+  snprintf(buf, sizeof(buf), "3 %s -> 1 %s", inName, outName);
   recipe(buf);
 }
 
