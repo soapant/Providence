@@ -1137,6 +1137,22 @@ static ItemId RecipeView_FirstInvMatch(GameState *game, const Ingredient *ing,
   return ITEM_NONE;
 }
 
+static bool RecipeView_SameIngredient(const Ingredient *a, const Ingredient *b) {
+  if (a->kind != b->kind)
+    return false;
+  if (a->kind == INGREDIENT_ITEM)
+    return a->item == b->item && a->item != ITEM_NONE;
+  if (a->kind == INGREDIENT_TAG) {
+    if (a->tagCount != b->tagCount)
+      return false;
+    for (int t = 0; t < a->tagCount; t++)
+      if (strcmp(a->tags[t], b->tags[t]) != 0)
+        return false;
+    return true;
+  }
+  return a->fluid == b->fluid;
+}
+
 static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
                                    char *missing, size_t missingCap) {
   if (game == NULL || r == NULL)
@@ -1166,12 +1182,24 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
         continue;
       if (r->inputNonconsumable != NULL && r->inputNonconsumable[i])
         continue;
-      ItemStack probe = {0};
-      Ingredient_ToStack(ing, &probe);
-      if (probe.id == ITEM_NONE || probe.count == 0)
+      bool duplicate = false;
+      uint64_t perRun = 0;
+      for (int j = 0; j < r->inputCount; j++) {
+        const Ingredient *other = &r->inputs[j];
+        if (other->amount == 0 || other->kind == INGREDIENT_FLUID)
+          continue;
+        if (r->inputNonconsumable != NULL && r->inputNonconsumable[j])
+          continue;
+        if (!RecipeView_SameIngredient(ing, other))
+          continue;
+        if (j < i)
+          duplicate = true;
+        perRun += other->amount;
+      }
+      if (duplicate || perRun == 0)
         continue;
       uint64_t have = RecipeView_InvCountIngredient(game, ing);
-      uint64_t can = have / probe.count;
+      uint64_t can = have / perRun;
       if (can < craftRuns)
         craftRuns = can;
     }
