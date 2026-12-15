@@ -495,7 +495,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
   }
   if ((direction & CHAIN_UPSTREAM) != 0 && out->nodeCount > 0 &&
       out->amount != NULL) {
-    out->amount[0] = 1.0;
+    out->amount[0] = out->targetKind == CHAIN_KIND_FLUID ? 1000.0 : 1.0;
     for (int i = 0; i < out->nodeCount; i++) {
       if (out->amount[i] <= 0 || out->producerRecipe[i] < 0)
         continue;
