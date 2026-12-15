@@ -58,4 +58,17 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
 RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(ComponentCraftMaterial);
   recipe("~1 tool:hammer + 2 Rubber -> 1 O Ring");
+  recipe("~1 tool:file + 2 Steel Rod -> 1 Steel Linear Guide");
+  recipe("~1 tool:hammer + 2 Cast Iron Ingot -> 1 Cast Iron Headstock");
+  recipe("~1 tool:hammer + 2 Cast Iron Ingot -> 1 Cast Iron Housing");
+  recipe("~1 tool:hammer + 4 Molding Compound -> 1 Molded Housing");
+  recipe("~1 tool:hammer + 3 Steel Plate + 2 Steel Ingot -> "
+         "1 Extruder Mold Gear");
+  recipe("~1 tool:hammer + 3 Steel Plate + 2 Steel Ingot -> "
+         "1 Extruder Mold Small Gear");
+  recipe("~1 tool:hammer + 3 Steel Plate + 2 Steel Ingot -> "
+         "1 Extruder Mold Rotor");
+  recipe("~1 tool:hammer + 3 Steel Rod + 2 Glass -> 1 Pressure Sensor");
+  recipe("~1 tool:hammer + 2 Copper Plate + 2 Resin -> "
+         "1 Copper Clad Laminate");
 }
