@@ -1523,6 +1523,20 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
     Ingredient_ToStack(ing, &want);
     if (want.id == ITEM_NONE || want.count == 0)
       continue;
+    bool duplicate = false;
+    uint64_t groupNeed = 0;
+    for (int j = 0; j < r->inputCount; j++) {
+      const Ingredient *other = &r->inputs[j];
+      if (other->amount == 0 || other->kind == INGREDIENT_FLUID)
+        continue;
+      if (!RecipeView_SameIngredient(ing, other))
+        continue;
+      if (j < i)
+        duplicate = true;
+      groupNeed += other->amount;
+    }
+    if (duplicate || groupNeed == 0)
+      continue;
     uint64_t have = RecipeView_InvCountIngredient(game, ing);
     if (!isCrafting && m != NULL) {
       for (int si = 0; si < m->slotCount; si++) {
@@ -1536,7 +1550,7 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
           have += cur.count;
       }
     }
-    if (have < want.count * (all ? 1 : 1)) {
+    if (have < groupNeed) {
       anyMissing = true;
       const char *iname =
           ing->kind == INGREDIENT_TAG && ing->tagCount > 0
@@ -1544,7 +1558,7 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
               : (Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?");
       int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
                        "%s%s x%llu", missLen ? "\n" : "", iname,
-                       (unsigned long long)(want.count - have));
+                       (unsigned long long)(groupNeed - have));
       if (n > 0 && missLen + (size_t)n < sizeof(missBuf))
         missLen += (size_t)n;
     }
