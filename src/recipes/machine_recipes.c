@@ -52,6 +52,14 @@ static void BuildMachineRecipes(bool assembler) {
                      "2 Steel Plate + 1 Steel I Beam + 2 Tin Gear + "
                      "1 Tin Flow Tube + 1 Steel Linear Guide");
 
+  MachineRecipeSingle("Item Conduit",
+                      "2 Tin Channel + 4 Steel Rod + 2 Tin Gear + "
+                      "1 Steel Plate + 2 Dowel Pin");
+
+  MachineRecipeSingle("Fluid Conduit",
+                      "2 Steel Pipe + 2 Steel Ring + 2 Gasket + "
+                      "2 Dowel Pin");
+
   MachineRecipeRange(
       VOLT_ULV, "Gas Collector",
       "4 material_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 voltage_pump + 1 voltage_motor "
