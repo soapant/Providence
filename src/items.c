@@ -1219,6 +1219,37 @@ void ItemStack_Clear(ItemStack *s) {
   s->fluid.amount = 0;
 }
 
+void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack) {
+  static const ItemStack empty = {0};
+  const ItemStack *st = stack != NULL ? stack : &empty;
+  SaveBuf_U32(buf, (uint32_t)st->id);
+  SaveBuf_U64(buf, st->count);
+  SaveBuf_U32(buf, (uint32_t)st->fluid.id);
+  SaveBuf_U32(buf, st->fluid.amount);
+  SaveBuf_U32(buf, (uint32_t)st->durability);
+}
+
+bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack) {
+  uint32_t v32 = 0;
+  uint64_t v64 = 0;
+  if (stack == NULL || !SaveCursor_U32(cursor, &v32))
+    return false;
+  stack->id = (ItemId)v32;
+  if (!SaveCursor_U64(cursor, &v64))
+    return false;
+  stack->count = v64;
+  if (!SaveCursor_U32(cursor, &v32))
+    return false;
+  stack->fluid.id = (FluidId)v32;
+  if (!SaveCursor_U32(cursor, &v32))
+    return false;
+  stack->fluid.amount = v32;
+  if (!SaveCursor_U32(cursor, &v32))
+    return false;
+  stack->durability = (uint16_t)v32;
+  return true;
+}
+
 int ItemStack_Max(ItemId id) {
   if (id == ITEM_NONE)
     return 0;
@@ -1325,6 +1356,10 @@ const ItemInstanceKind *ItemInstance_FindKind(const char *name) {
 
 bool ItemInstance_RegisterKind(const ItemInstanceKind *kind) {
   if (kind == NULL || kind->name == NULL || kind->payloadSize == 0)
+    return false;
+  if (kind->serialize == NULL && kind->deserialize == NULL &&
+      kind->stackCount > 0 &&
+      kind->payloadSize != (size_t)kind->stackCount * sizeof(ItemStack))
     return false;
   if (ItemInstance_FindKind(kind->name) != NULL)
     return false;

@@ -59,6 +59,7 @@ typedef struct {
 typedef struct ItemInstanceKind {
   const char *name;
   size_t payloadSize;
+  int stackCount;
   void (*serialize)(const void *payload, SaveBuf *buf);
   void (*deserialize)(void *payload, SaveCursor *cursor);
 } ItemInstanceKind;
@@ -124,6 +125,8 @@ Texture2D Item_GetAtlasTexture(void);
 
 bool ItemStack_IsEmpty(const ItemStack *s);
 void ItemStack_Clear(ItemStack *s);
+void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack);
+bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack);
 int ItemStack_Max(ItemId id);
 bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count);
 bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count);

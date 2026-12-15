@@ -193,8 +193,13 @@ static bool SaveWriteItemInstances(World *world, uint32_t *len,
     SaveBuf_U32(&b, ItemInstance_IdAt(i));
     SaveBuf tmp;
     SaveBuf_Init(&tmp);
-    if (kind != NULL && kind->serialize != NULL)
+    if (kind != NULL && kind->serialize != NULL) {
       kind->serialize(ItemInstance_PayloadAt(i), &tmp);
+    } else if (kind != NULL && kind->stackCount > 0) {
+      const ItemStack *slots = ItemInstance_PayloadAt(i);
+      for (int s = 0; s < kind->stackCount; s++)
+        ItemStack_SaveToBuf(&tmp, &slots[s]);
+    }
     SaveBuf_U32(&b, (uint32_t)tmp.len);
     if (tmp.len > 0)
       SaveBuf_Put(&b, tmp.data, tmp.len);
@@ -238,6 +243,12 @@ static bool SaveReadItemInstances(World *world, const unsigned char *data,
       if (kind != NULL && kind->deserialize != NULL) {
         SaveCursor sub = SaveCursor_Init(blob, blobLen);
         kind->deserialize(payload, &sub);
+      } else if (kind != NULL && kind->stackCount > 0) {
+        SaveCursor sub = SaveCursor_Init(blob, blobLen);
+        ItemStack *slots = payload;
+        for (int s = 0; s < kind->stackCount; s++)
+          if (!ItemStack_LoadFromBuf(&sub, &slots[s]))
+            break;
       }
     }
   }
