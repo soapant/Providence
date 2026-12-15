@@ -50,6 +50,14 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1000 mB Aromatic Sulfonic Acid + 500 mB Sodium Carbonate -> "
          "1000 mB Sodium Aromatic Sulfonate + 250 mB Carbon Dioxide + "
          "250 mB Water | 10s");
+  recipe("1000 mB Nitrogen + 3000 mB Hydrogen + ~1 Catalyst -> "
+         "2000 mB Ammonia | 10s");
+  recipe("1000 mB Gasoline + ~1 Catalyst -> 750 mB Reformate + "
+         "750 mB Hydrogen | 15s");
+  recipe("500 mB Propane + 1500 mB Steam + ~1 Catalyst -> "
+         "1500 mB Carbon Monoxide + 3500 mB Hydrogen | 15s");
+  recipe("500 mB Carbon Monoxide + 500 mB Steam -> "
+         "500 mB Carbon Dioxide + 500 mB Hydrogen | 10s");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {

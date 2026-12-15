@@ -12,3 +12,8 @@ RECIPE_MODULE(RoasterRecipes, "roaster", VOLT_ULV) {
   recipe("1 Sulfur Dust + 500 mB Oxygen -> 500 mB Sulfur Dioxide");
   recipe("4 Carbon Dust -> 1 Graphite Ingot");
 }
+
+RECIPE_MODULE(RoasterRecipesMV, "roaster", VOLT_MV) {
+  recipe("1000 mB Black Liquor + 500 mB Oxygen -> 1000 mB Green Liquor + "
+         "250 mB Carbon Dioxide + 250 mB Steam | 20s");
+}

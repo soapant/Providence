@@ -12,4 +12,20 @@ RECIPE_MODULE(MixerRecipes, "mixer", VOLT_ULV) {
            "2000 mB Sodium Nitrite Solution | 10s");
     recipe("750 mB Sodium Aromatic Sulfonate + 250 mB Diazonaphthoquinone + "
            "250 mB Benzene -> 1000 mB Photoresist | 10s");
+    recipe("500 mB Hydrogen Chloride + 500 mB Water -> "
+           "1000 mB Hydrochloric Acid | 5s");
+    recipe("1000 mB Spent Brine + 1 Salt Dust -> 1000 mB Raw Brine | 5s");
+    recipe("1000 mB Acid Tailings + 1 Slaked Lime Dust -> "
+           "1 Gypsum Dust + 1000 mB Water | 10s");
+    recipe("1000 mB Red Mud + 500 mB Carbon Dioxide + 500 mB Water -> "
+           "1 Stone Dust + 500 mB Sodium Carbonate | 10s");
+}
+
+RECIPE_MODULE(MixerRecipesLV, "mixer", VOLT_LV) {
+    recipe("1000 mB Green Liquor + 1 Slaked Lime Dust -> "
+           "1000 mB White Liquor + 1 Lime Mud | 15s");
+    recipe("1000 mB Spent Lye + 1000 mB Weak Black Liquor -> "
+           "2000 mB Weak Black Liquor | 10s");
+    recipe("250 mB Spent Bleach Liquor + 1000 mB Weak Black Liquor -> "
+           "1250 mB Weak Black Liquor | 10s");
 }

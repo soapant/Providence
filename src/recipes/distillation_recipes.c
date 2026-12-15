@@ -8,4 +8,6 @@ RECIPE_MODULE(DistillationRecipes, "distillation_column", VOLT_ULV) {
          "200 mB Tar");
   recipe("10000 mB Air -> 7806 mB Nitrogen + 2095 mB Oxygen + "
          "93 mB Argon + 4 mB Carbon Dioxide + 1 mB Neon + 1 mB Helium");
+  recipe("1000 mB Reformate -> 250 mB Benzene + 250 mB Toluene + "
+         "250 mB Xylene + 250 mB Tar | 10s");
 }

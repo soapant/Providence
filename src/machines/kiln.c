@@ -22,6 +22,10 @@ static void KilnInit(void) {
       .recipeId = KILN_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = kilnSlots,
+      .fluidTanks =
+          {
+              [0] = {.output = true},
+          },
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);

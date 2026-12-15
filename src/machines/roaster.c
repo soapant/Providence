@@ -32,6 +32,8 @@ static void RoasterInit(void) {
               [0] = {.input = true},
               [1] = {.output = true},
               [2] = {.output = true},
+              [3] = {.input = true},
+              [4] = {.output = true},
           },
       .defaultTime = 120,
   };

@@ -786,6 +786,13 @@
       "block": "Salt",
       "tags": "worldgen",
       "displayName": "Salt"
+    },
+    {
+      "name": "Lime Mud",
+      "icon": "assets/item/lime_mud.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Lime Mud"
     }
   ]
 }

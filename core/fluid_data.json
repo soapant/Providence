@@ -2600,5 +2600,27 @@
     "tooltip": "ArSO3Na",
     "voltageTier": "ULV",
     "timeValue": 1.5
+  },
+  {
+    "name": "green_liquor",
+    "hex": "#6f7d4f",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "55",
+    "displayName": "Green Liquor",
+    "tooltip": "Na2CO3+Na2S(aq)",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "reformate",
+    "hex": "#c9b183",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "70",
+    "displayName": "Reformate",
+    "tooltip": "Catalytic reformate (BTX)",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
   }
 ]
