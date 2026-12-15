@@ -820,7 +820,7 @@ static bool atlas_collect_file(Nob_Walk_Entry entry) {
 
 static uint64_t atlas_inputs_hash(void) {
   uint64_t h = 1469598103934665603ULL;
-  const char *files[] = {"src/items.c", "src/block.c"};
+  const char *files[] = {"src/items.c", "src/block.c", "nob.c"};
   for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
     h = atlas_hash_add(h, files[i]);
   atlasHashAcc = h;
@@ -999,6 +999,28 @@ int main(int argc, char **argv) {
   }
   nob_da_append(&sources, strdup("build/embedded_data.c"));
 
+  uint64_t atlasHash = atlas_inputs_hash();
+  bool atlasStampOk = false;
+  {
+    Nob_String_Builder stamp = {0};
+    if (nob_read_entire_file("build/atlas_stamp.txt", &stamp) &&
+        stamp.count > 0) {
+      char stampBuf[32];
+      size_t n = stamp.count < sizeof(stampBuf) - 1 ? stamp.count
+                                                    : sizeof(stampBuf) - 1;
+      memcpy(stampBuf, stamp.items, n);
+      stampBuf[n] = '\0';
+      atlasStampOk = (strtoull(stampBuf, NULL, 10) == atlasHash);
+    }
+    nob_sb_free(stamp);
+  }
+  if (!atlasStampOk) {
+    if (!gen_embedded_run() &&
+        !nob_write_entire_file("build/embedded_data.c", embedded_stub_c,
+                               strlen(embedded_stub_c)))
+      return 1;
+  }
+
   bool any_compiled = false;
   Nob_Procs procs = {0};
   size_t max_procs = nob_nprocs() ? nob_nprocs() : 4;
@@ -1054,22 +1076,7 @@ int main(int argc, char **argv) {
   }
 
   {
-    uint64_t atlasHash = atlas_inputs_hash();
-    uint64_t stampHash = 0;
-    bool stampOk = false;
-    Nob_String_Builder stamp = {0};
-    if (nob_read_entire_file("build/atlas_stamp.txt", &stamp) &&
-        stamp.count > 0) {
-      char stampBuf[32];
-      size_t n = stamp.count < sizeof(stampBuf) - 1 ? stamp.count
-                                                    : sizeof(stampBuf) - 1;
-      memcpy(stampBuf, stamp.items, n);
-      stampBuf[n] = '\0';
-      stampHash = strtoull(stampBuf, NULL, 10);
-      stampOk = (stampHash == atlasHash);
-    }
-    nob_sb_free(stamp);
-    if (!stampOk) {
+    if (!atlasStampOk) {
       nob_log(NOB_INFO, "Baking texture atlases into executable...");
       Nob_Cmd bake = {0};
       nob_cmd_append(&bake, BIN_OUTPUT, "--bake-atlas");
