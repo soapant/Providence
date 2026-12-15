@@ -2,5 +2,5 @@
 #include "module_init.h"
 
 RECIPE_MODULE(ExtractorRelationRecipes, "extractor", VOLT_ULV) {
-  recipe("8 Oak Log -> 1 Resin");
+  recipe("4 Oak Log -> 1 Resin");
 }
