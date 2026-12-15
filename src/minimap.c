@@ -1,5 +1,6 @@
 #include "minimap.h"
 #include "block.h"
+#include "commands.h"
 #include "game.h"
 #include "gui.h"
 #include "world.h"
@@ -11,6 +12,8 @@
 #define MINIMAP_BLOCKS 128
 #define MINIMAP_MIN_INTERVAL 0.15
 #define MINIMAP_REFRESH_SECS 1.0
+#define FULLMAP_BLOCKS 256
+#define FULLMAP_REFRESH_SECS 2.0
 
 static Image mapImage;
 static Texture2D mapTex;
@@ -18,6 +21,13 @@ static bool mapReady;
 static int mapCenterX;
 static int mapCenterZ;
 static double mapLastUpdate;
+
+static Image fullImage;
+static Texture2D fullTex;
+static bool fullReady;
+static bool fullDirty = true;
+static double fullLastUpdate;
+static bool mapOpen;
 
 static Color Minimap_BlockColor(BlockId id) {
   const BlockType *bt = Block_GetType(id);
@@ -68,17 +78,18 @@ static Color Minimap_BlockColor(BlockId id) {
   return (Color){110, 110, 110, 255};
 }
 
-static void Minimap_Rebuild(World *world, int pcx, int pcz) {
+static void Minimap_RebuildInto(World *world, Image *image, int blocks,
+                                int pcx, int pcz) {
   const Color unknown = {32, 32, 38, 255};
-  Color *pixels = (Color *)(mapImage.data);
-  int half = MINIMAP_BLOCKS / 2;
-  for (int mz = 0; mz < MINIMAP_BLOCKS; mz++) {
+  Color *pixels = (Color *)(image->data);
+  int half = blocks / 2;
+  for (int mz = 0; mz < blocks; mz++) {
     int z = pcz - half + mz;
     int cz = ChunkCoord(z);
     int lz = LocalCoord(z);
     Chunk *chunk = NULL;
     int chunkX = INT_MIN;
-    for (int mx = 0; mx < MINIMAP_BLOCKS; mx++) {
+    for (int mx = 0; mx < blocks; mx++) {
       int x = pcx - half + mx;
       int cx = ChunkCoord(x);
       if (cx != chunkX) {
@@ -98,18 +109,86 @@ static void Minimap_Rebuild(World *world, int pcx, int pcz) {
           }
         }
       }
-      pixels[mz * MINIMAP_BLOCKS + mx] =
+      pixels[mz * blocks + mx] =
           top != BLOCK_AIR ? Minimap_BlockColor(top) : unknown;
     }
   }
 }
 
+bool Minimap_IsOpen(void) { return mapOpen; }
+
+bool Minimap_Update(GameState *game) {
+  if (mapOpen) {
+    if (IsKeyPressed(KEY_M) || IsKeyPressed(KEY_ESCAPE)) {
+      mapOpen = false;
+      fullDirty = true;
+      return true;
+    }
+    return false;
+  }
+  if (game->invOpen || game->guiOpen || game->paused ||
+      game->guiSearchActive || Commands_IsOpen())
+    return false;
+  if (IsKeyPressed(KEY_M)) {
+    mapOpen = true;
+    fullDirty = true;
+  }
+  return false;
+}
+
+static void Minimap_DrawFullscreen(GameState *game, int pcx, int pcz,
+                                   double now) {
+  if (!fullReady) {
+    fullImage = GenImageColor(FULLMAP_BLOCKS, FULLMAP_BLOCKS,
+                              (Color){32, 32, 38, 255});
+    fullTex = LoadTextureFromImage(fullImage);
+    SetTextureFilter(fullTex, TEXTURE_FILTER_POINT);
+    fullReady = true;
+    fullLastUpdate = -1.0;
+  }
+  if (fullDirty || now - fullLastUpdate >= FULLMAP_REFRESH_SECS) {
+    Minimap_RebuildInto(&game->world, &fullImage, FULLMAP_BLOCKS, pcx, pcz);
+    UpdateTexture(fullTex, fullImage.data);
+    fullLastUpdate = now;
+    fullDirty = false;
+  }
+  DrawRectangle(0, 0, game->w, game->h, (Color){8, 8, 10, 255});
+  float dim = (float)(game->w < game->h ? game->w : game->h);
+  float size = dim - Ui_Scale(48);
+  if (size < 64.0f)
+    size = dim;
+  float x = ((float)game->w - size) * 0.5f;
+  float y = ((float)game->h - size) * 0.5f;
+  DrawTexturePro(fullTex,
+                 (Rectangle){0, 0, (float)FULLMAP_BLOCKS,
+                             (float)FULLMAP_BLOCKS},
+                 (Rectangle){x, y, size, size}, (Vector2){0, 0}, 0.0f, WHITE);
+  DrawRectangleLinesEx((Rectangle){x, y, size, size}, 1,
+                       (Color){170, 170, 170, 255});
+  float cx = x + size * 0.5f;
+  float cy = y + size * 0.5f;
+  float r = Ui_Scale(5);
+  DrawCircle((int)cx, (int)cy, r + 1.5f, (Color){0, 0, 0, 255});
+  DrawCircle((int)cx, (int)cy, r, WHITE);
+  const char *hint = "M / Esc to close";
+  float fontSize = Ui_Scale(20);
+  float hw = MeasureTextEx(Ui_Font(), hint, fontSize, 0).x;
+  float hy = y + size + 6.0f;
+  if (hy + fontSize <= (float)game->h)
+    DrawTextEx(Ui_Font(), hint, (Vector2){x + (size - hw) * 0.5f, hy},
+               fontSize, 0, (Color){200, 200, 200, 255});
+}
+
 void Minimap_Draw(GameState *game) {
-  if (game->invOpen || game->guiOpen || game->paused)
-    return;
   int pcx = (int)floorf(game->player.camera.position.x);
   int pcz = (int)floorf(game->player.camera.position.z);
   double now = GetTime();
+  if (mapOpen) {
+    Minimap_DrawFullscreen(game, pcx, pcz, now);
+    return;
+  }
+  if (game->invOpen || game->guiOpen || game->paused)
+    return;
   if (!mapReady) {
     mapImage = GenImageColor(MINIMAP_BLOCKS, MINIMAP_BLOCKS,
                              (Color){32, 32, 38, 255});
@@ -123,7 +202,7 @@ void Minimap_Draw(GameState *game) {
   bool centerChanged = pcx != mapCenterX || pcz != mapCenterZ;
   if ((centerChanged && now - mapLastUpdate >= MINIMAP_MIN_INTERVAL) ||
       now - mapLastUpdate >= MINIMAP_REFRESH_SECS) {
-    Minimap_Rebuild(&game->world, pcx, pcz);
+    Minimap_RebuildInto(&game->world, &mapImage, MINIMAP_BLOCKS, pcx, pcz);
     UpdateTexture(mapTex, mapImage.data);
     mapCenterX = pcx;
     mapCenterZ = pcz;
@@ -147,9 +226,15 @@ void Minimap_Draw(GameState *game) {
 }
 
 void Minimap_Shutdown(void) {
-  if (!mapReady)
-    return;
-  UnloadTexture(mapTex);
-  UnloadImage(mapImage);
-  mapReady = false;
+  if (mapReady) {
+    UnloadTexture(mapTex);
+    UnloadImage(mapImage);
+    mapReady = false;
+  }
+  if (fullReady) {
+    UnloadTexture(fullTex);
+    UnloadImage(fullImage);
+    fullReady = false;
+  }
+  mapOpen = false;
 }

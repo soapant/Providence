@@ -423,6 +423,14 @@ void Game_Update(GameState *game) {
     return;
   }
 
+  bool mapEscaped = Minimap_Update(game);
+  if (Minimap_IsOpen()) {
+    World_Update(&game->world, game->player.camera.position);
+    return;
+  }
+  if (mapEscaped)
+    game->skipMouseDelta = true;
+
   bool cmdEscaped = Commands_Update(game);
   if (Commands_IsOpen()) {
     World_Update(&game->world, game->player.camera.position);
@@ -461,7 +469,8 @@ void Game_Update(GameState *game) {
     }
   }
 
-  if (!game->invOpen && !cmdEscaped && IsKeyPressed(KEY_ESCAPE)) {
+  if (!game->invOpen && !cmdEscaped && !mapEscaped &&
+      IsKeyPressed(KEY_ESCAPE)) {
     game->paused = true;
     EnableCursor();
     GetMouseDelta();
