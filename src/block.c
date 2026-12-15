@@ -431,6 +431,7 @@ void Block_InitRegistry(void) {
     registry[b].connectOutputTint = d->connectOutputTint;
     registry[b].busKind = d->busKind;
     registry[b].minTier = d->minTier;
+    registry[b].materialIndex = d->isOreBlock ? d->materialIndex : -1;
     registry[b].machineIndex =
         d->machine != NULL ? (int16_t)Machine_FindIndex(d->machine) : -1;
   }
@@ -920,8 +921,14 @@ void Block_LoadCoreData(const char *handPath) {
       def.solid = true;
       def.hardness = 3.0f;
       if (pass == 0) {
+        const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
+        int tierIdx = td != NULL ? (int)td->tier : 0;
         snprintf(dropItem, sizeof(dropItem), "Raw %s Ore", color);
         def.dropItem = dropItem;
+        def.isOreBlock = true;
+        def.materialIndex = mi;
+        def.minTier = (uint8_t)tierIdx;
+        def.hardness = 12.0f + 3.0f * (float)tierIdx;
       }
       BlockDef copy = {0};
       memcpy(&copy, &def, sizeof(copy));

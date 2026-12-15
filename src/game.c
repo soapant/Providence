@@ -1247,9 +1247,6 @@ static void DrawDebugOverlay(GameState *game) {
   int ccz = ChunkCoord(pz);
   int lx = px - ccx * CHUNK_SIZE;
   int lz = pz - ccz * CHUNK_SIZE;
-  int setX = px >= 0 ? px / 64 : -((-px + 63) / 64);
-  int setZ = pz >= 0 ? pz / 64 : -((-pz + 63) / 64);
-
   char lines[24][160];
   int n = 0;
   snprintf(lines[n++], sizeof(lines[0]), "Providence Debug (F3)");
@@ -1260,18 +1257,6 @@ static void DrawDebugOverlay(GameState *game) {
            (int)floorf(game->player.camera.position.z));
   snprintf(lines[n++], sizeof(lines[0]), "Chunk: %d %d (local %d, %d)", ccx,
            ccz, lx, lz);
-  snprintf(lines[n++], sizeof(lines[0]), "Ore Set: %d %d", setX, setZ);
-  {
-    char veinName[64] = "";
-    int ox = 0, oy = 0, oz = 0, radius = 0, veinCount = 0;
-    if (OreGen_VeinAt(game->world.seed, px, py, pz, veinName, sizeof(veinName),
-                      &ox, &oy, &oz, &radius, &veinCount)) {
-      snprintf(lines[n++], sizeof(lines[0]), "Vein: %s",
-               veinName[0] ? veinName : "?");
-    } else {
-      snprintf(lines[n++], sizeof(lines[0]), "Vein: none");
-    }
-  }
   {
     GasNodeInfo node;
     if (GasGen_NodeAt(game->world.seed, ccx, ccz, &node)) {

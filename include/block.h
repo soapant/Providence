@@ -179,6 +179,8 @@ typedef struct {
   Color connectOutputTint;
   int busKind;
   uint8_t minTier;
+  bool isOreBlock;
+  int32_t materialIndex;
   const char *tags;
   const char *tooltip;
 } BlockDef;
@@ -235,6 +237,7 @@ typedef struct {
   int16_t machineIndex;
   int busKind;
   uint8_t minTier;
+  int32_t materialIndex;
 } BlockType;
 
 typedef struct {
