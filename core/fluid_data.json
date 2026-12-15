@@ -876,7 +876,7 @@
     "brightness": "83.92",
     "displayName": "Hydrogen Peroxide",
     "tooltip": "H2O2",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -1074,7 +1074,7 @@
     "brightness": "76.08",
     "displayName": "Nitrogen",
     "tooltip": "Nitrogen (N)",
-    "voltageTier": "LV",
+    "voltageTier": "ULV",
     "timeValue": 1.25
   },
   {
@@ -1503,7 +1503,7 @@
     "brightness": "78.82",
     "displayName": "Toluene",
     "tooltip": "C7H8",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -1646,7 +1646,7 @@
     "brightness": "78.04",
     "displayName": "Lubricant",
     "tooltip": "Hydrocarbon Oil",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -1851,7 +1851,7 @@
     "saturation": "35.71",
     "brightness": "87.84",
     "displayName": "Gasoline",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
