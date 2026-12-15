@@ -1455,6 +1455,17 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
           continue;
         have += src->fluid.amount;
       }
+      if (!isCrafting && m != NULL) {
+        FluidCapability fc = {&game->world, bx, by, bz, m->fluidTankCount};
+        for (int t = 0; t < m->fluidTankCount; t++) {
+          if (!m->fluidTanks[t].input)
+            continue;
+          FluidStack cur = {0};
+          uint32_t cap = 0;
+          if (FluidCap_Get(&fc, t, &cur, &cap) && cur.id == ing->fluid)
+            have += cur.amount;
+        }
+      }
       uint64_t need = ing->amount * (all ? 1 : 1);
       if (have < need) {
         anyMissing = true;
@@ -1473,6 +1484,18 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
     if (want.id == ITEM_NONE || want.count == 0)
       continue;
     uint64_t have = RecipeView_InvCountIngredient(game, ing);
+    if (!isCrafting && m != NULL) {
+      for (int si = 0; si < m->slotCount; si++) {
+        if (m->slots[si].role == MACHINE_SLOT_OUTPUT ||
+            m->slots[si].role == MACHINE_SLOT_AUX)
+          continue;
+        ItemStack cur = {0};
+        if (World_BlockStateGetSlot(&game->world, bx, by, bz, si, &cur) &&
+            cur.count > 0 && cur.fluid.id == 0 &&
+            Ingredient_MatchesItem(ing, cur.id))
+          have += cur.count;
+      }
+    }
     if (have < want.count * (all ? 1 : 1)) {
       anyMissing = true;
       const char *iname =
@@ -1504,9 +1527,44 @@ static bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
   if (!isCrafting && strcmp(r->machine, m->id) != 0 &&
       (m->recipeId == NULL || strcmp(m->recipeId, r->machine) != 0))
     return false;
+  ItemStack saveInv[36], saveCraft[9], saveCursor = game->cursorStack;
+  memcpy(saveInv, game->mainInv, sizeof(saveInv));
+  memcpy(saveCraft, game->craftInv, sizeof(saveCraft));
+  ItemStack saveSlots[128];
+  FluidStack saveTanks[BLOCK_FLUID_TANKS_MAX];
+  uint32_t saveTankCaps[BLOCK_FLUID_TANKS_MAX];
+  int saveSlotCount = 0;
+  int saveTankCount = 0;
+  memset(saveSlots, 0, sizeof(saveSlots));
+  memset(saveTanks, 0, sizeof(saveTanks));
+  memset(saveTankCaps, 0, sizeof(saveTankCaps));
+  ItemCapability mic = {&game->world, bx, by, bz, m != NULL ? m->slotCount : 0};
+  FluidCapability mfc = {&game->world, bx, by, bz,
+                         m != NULL ? m->fluidTankCount : 0};
+  if (m != NULL) {
+    saveSlotCount = m->slotCount < 128 ? m->slotCount : 128;
+    for (int si = 0; si < saveSlotCount; si++)
+      ItemCap_Get(&mic, si, &saveSlots[si]);
+    saveTankCount = m->fluidTankCount < BLOCK_FLUID_TANKS_MAX
+                        ? m->fluidTankCount
+                        : BLOCK_FLUID_TANKS_MAX;
+    for (int t = 0; t < saveTankCount; t++)
+      FluidCap_Get(&mfc, t, &saveTanks[t], &saveTankCaps[t]);
+  }
   bool ok = RecipeView_FillMachine(game, r, all, missing, missingCap);
-  if (!ok)
+  if (!ok) {
+    memcpy(game->mainInv, saveInv, sizeof(saveInv));
+    memcpy(game->craftInv, saveCraft, sizeof(saveCraft));
+    game->cursorStack = saveCursor;
+    if (m != NULL) {
+      for (int si = 0; si < saveSlotCount; si++)
+        ItemCap_Set(&mic, si, saveSlots[si]);
+      for (int t = 0; t < saveTankCount; t++)
+        FluidCap_Set(&mfc, t, saveTanks[t].id, saveTanks[t].amount,
+                     saveTankCaps[t]);
+    }
     return false;
+  }
   game->recipeView.open = false;
   if (m != NULL && game->guiOpen)
     Gui_OpenMachine(game, &game->world, bx, by, bz, m);
@@ -2087,12 +2145,15 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       }
     }
     if (fillMatches) {
+      bool canFillNow = RecipeView_CanFill(game, r, false, NULL, 0);
       Texture2D slotTex = Ui_TexSlot();
       if (slotTex.id != 0)
-        Ui_DrawPanelTex(slotTex, fillBtn, Ui_Tint(hot));
+        Ui_DrawPanelTex(slotTex, fillBtn,
+                        canFillNow ? Ui_Tint(hot) : (Color){255, 90, 90, 255});
       else {
-        DrawRectangleRec(fillBtn, hot ? YELLOW : LIGHTGRAY);
-        DrawRectangleLinesEx(fillBtn, 2, hot ? YELLOW : LIGHTGRAY);
+        DrawRectangleRec(fillBtn, canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
+        DrawRectangleLinesEx(fillBtn, 2,
+                             canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
       }
       DrawTextEx(Ui_Font(), "+", (Vector2){fillBtn.x + 6, fillBtn.y - 6},
                  Ui_Scale(36), 0, hot ? YELLOW : WHITE);
