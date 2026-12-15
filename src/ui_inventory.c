@@ -39,6 +39,33 @@ static bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item) {
   return room >= count;
 }
 
+static void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
+  if (item == NULL || item->count == 0 || item->id == ITEM_NONE)
+    return;
+  uint64_t maxs = ItemMaxStack(item->id);
+  for (int i = 0; i < n && item->count > 0; i++) {
+    ItemStack *dst = &inv[i];
+    if (ItemStack_IsEmpty(dst) || !StacksMatch(*dst, *item) ||
+        dst->count >= maxs)
+      continue;
+    uint64_t take = maxs - dst->count < item->count ? maxs - dst->count
+                                                    : item->count;
+    if (!ItemStack_CanMerge(dst, item->id, take))
+      continue;
+    dst->count += take;
+    item->count -= take;
+  }
+  for (int i = 0; i < n && item->count > 0; i++) {
+    ItemStack *dst = &inv[i];
+    if (!ItemStack_IsEmpty(dst))
+      continue;
+    uint64_t place = maxs < item->count ? maxs : item->count;
+    *dst = *item;
+    dst->count = place;
+    item->count -= place;
+  }
+}
+
 static bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
   uint64_t maxs = ItemMaxStack(item.id), count = item.count;
   for (int i = 0; i < n; i++) {
@@ -1159,6 +1186,21 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     ItemCap_Ensure(&mic, m->slotCount);
   if (!useCraftGrid && m->fluidTankCount > 0)
     FluidCap_Ensure(&mfc, m->fluidTankCount);
+
+  if (!useCraftGrid && m != NULL) {
+    for (int si = 0; si < m->slotCount; si++) {
+      if (m->slots[si].role == MACHINE_SLOT_OUTPUT ||
+          m->slots[si].role == MACHINE_SLOT_AUX)
+        continue;
+      ItemStack cur = {0};
+      ItemCap_Get(&mic, si, &cur);
+      if (cur.count == 0 || cur.id == ITEM_NONE)
+        continue;
+      ItemStack rest = cur;
+      InvTransferInto(game->mainInv, 36, &rest);
+      ItemCap_Set(&mic, si, rest);
+    }
+  }
 
   char missBuf[512];
   size_t missLen = 0;

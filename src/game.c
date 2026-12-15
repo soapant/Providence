@@ -344,8 +344,8 @@ static void Game_SweepMergeInto(GameState *game, ItemStack *stack, int lo,
 
 static void Game_AddStackToInventory(GameState *game, ItemStack *stack) {
   Game_SweepMergeInto(game, stack, 27, 36, false);
-  Game_SweepMergeInto(game, stack, 27, 36, true);
   Game_SweepMergeInto(game, stack, 0, 27, false);
+  Game_SweepMergeInto(game, stack, 27, 36, true);
   Game_SweepMergeInto(game, stack, 0, 27, true);
 }
 
@@ -593,6 +593,17 @@ void Game_Update(GameState *game) {
         }
       }
       if (!added) {
+        for (int s2 = 0; s2 < 27 && !added; s2++) {
+          if (game->mainInv[s2].id == id) {
+            uint64_t maxs = (uint64_t)ItemStack_Max(id);
+            if (game->mainInv[s2].count < maxs) {
+              game->mainInv[s2].count++;
+              added = 1;
+            }
+          }
+        }
+      }
+      if (!added) {
         for (int s2 = 27; s2 < 36 && !added; s2++) {
           if (game->mainInv[s2].count == 0) {
             game->mainInv[s2].id = id;
@@ -601,17 +612,6 @@ void Game_Update(GameState *game) {
             game->mainInv[s2].durability = game->drops[i].durability;
             game->mainInv[s2].instanceId = game->drops[i].instanceId;
             added = 1;
-          }
-        }
-      }
-      if (!added) {
-        for (int s2 = 0; s2 < 27 && !added; s2++) {
-          if (game->mainInv[s2].id == id) {
-            uint64_t maxs = (uint64_t)ItemStack_Max(id);
-            if (game->mainInv[s2].count < maxs) {
-              game->mainInv[s2].count++;
-              added = 1;
-            }
           }
         }
       }
