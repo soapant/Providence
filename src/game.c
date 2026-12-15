@@ -787,6 +787,20 @@ void Game_Update(GameState *game) {
   } else {
     game->breakProgress = 0.0f;
   }
+
+  if (!game->invOpen && IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE)) {
+    BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+    ItemId blockItem = Item_ForBlock(target);
+    ItemStack *found = blockItem != ITEM_NONE
+                           ? Game_FindInventoryStack(game, blockItem)
+                           : NULL;
+    ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+    if (found != NULL && found != sel) {
+      ItemStack tmp = *sel;
+      *sel = *found;
+      *found = tmp;
+    }
+  }
 }
 
 void Game_DrawCursor(GameState *game) {

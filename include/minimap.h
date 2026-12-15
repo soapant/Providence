@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stdbool.h>
+
 struct GameState;
 
 bool Minimap_Update(struct GameState *game);
