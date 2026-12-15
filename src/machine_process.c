@@ -399,6 +399,47 @@ bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
   return true;
 }
 
+bool Machine_TickCycle(MachineContext *ctx, uint32_t fallbackCycle,
+                       bool useEu) {
+  if (useEu && !Machine_PayEu(ctx, VoltageTier_EuPerTick(Machine_EffectiveTier(ctx))))
+    return false;
+  uint32_t cycle =
+      ctx->def->defaultTime > 0 ? ctx->def->defaultTime : fallbackCycle;
+  int progress = MachineCtx_GetProgress(ctx) + 1;
+  if (progress < (int)cycle) {
+    MachineCtx_SetProgress(ctx, progress);
+    return false;
+  }
+  MachineCtx_SetProgress(ctx, 0);
+  return true;
+}
+
+ItemStack *Machine_OutputSlot(MachineContext *ctx, int idx, ItemId out) {
+  ItemStack *slot = MachineCtx_Slot(ctx, idx);
+  if (slot == NULL)
+    return NULL;
+  if (slot->count > 0 &&
+      (slot->id != out || slot->fluid.id != 0 || slot->fluid.amount != 0))
+    return NULL;
+  if (slot->count >= (uint64_t)ItemStack_Max(out))
+    return NULL;
+  return slot;
+}
+
+void Machine_ProduceItem(ItemStack *slot, ItemId out, uint64_t yield) {
+  uint64_t maxs = (uint64_t)ItemStack_Max(out);
+  uint64_t space = maxs - slot->count;
+  if (yield > space)
+    yield = space;
+  if (slot->count == 0) {
+    slot->id = out;
+    slot->fluid.id = 0;
+    slot->fluid.amount = 0;
+    slot->durability = 0;
+  }
+  slot->count += yield;
+}
+
 bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
                            const char *fuelTag, uint32_t defaultTime) {
   if (!ctx || !ctx->def || !ctx->state)

@@ -22,61 +22,28 @@ static MachineSlot slots[] = {
 static void MinerTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world || ctx->def->slotCount < 1)
     return;
-  BlockId belowId =
-      (BlockId)World_GetBlock(ctx->world, ctx->x, ctx->y - 1, ctx->z);
-  BlockType *bt = Block_GetType(belowId);
-  if (bt == NULL || bt->materialIndex < 0) {
+  ItemId out = ITEM_NONE;
+  if (Block_OreBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) == NULL) {
     MachineCtx_SetProgress(ctx, 0);
     return;
   }
-  if (bt->dropItemId == ITEM_NONE && bt->dropItemName != NULL)
-    bt->dropItemId = Item_FromName(bt->dropItemName);
-  ItemId out = bt->dropItemId;
-  if (out == ITEM_NONE) {
-    MachineCtx_SetProgress(ctx, 0);
-    return;
-  }
-  ItemStack *slot = MachineCtx_Slot(ctx, 0);
+  ItemStack *slot = Machine_OutputSlot(ctx, 0, out);
   if (slot == NULL)
     return;
-  if (slot->count > 0 &&
-      (slot->id != out || slot->fluid.id != 0 || slot->fluid.amount != 0))
-    return;
-  uint64_t maxs = (uint64_t)ItemStack_Max(out);
-  if (slot->count >= maxs)
-    return;
   VoltageTier tier = Machine_EffectiveTier(ctx);
-  if (!Machine_PayEu(ctx, VoltageTier_EuPerTick(tier)))
+  if (!Machine_TickCycle(ctx, 200, true))
     return;
-  uint32_t cycle = ctx->def->defaultTime > 0 ? ctx->def->defaultTime : 200;
-  int progress = MachineCtx_GetProgress(ctx) + 1;
-  if (progress < (int)cycle) {
-    MachineCtx_SetProgress(ctx, progress);
-    return;
-  }
-  uint32_t yield = 1u + (uint32_t)tier / 4u;
-  uint64_t space = maxs - slot->count;
-  if (yield > space)
-    yield = (uint32_t)space;
-  if (slot->count == 0) {
-    slot->id = out;
-    slot->fluid.id = 0;
-    slot->fluid.amount = 0;
-    slot->durability = 0;
-  }
-  slot->count += yield;
-  MachineCtx_SetProgress(ctx, 0);
+  Machine_ProduceItem(slot, out, 1u + (uint32_t)tier / 4u);
 }
 
 static void MinerDraw(GuiScreen *screen, const MachineDef *m) {
   (void)m;
   if (screen == NULL || screen->boundWorld == NULL)
     return;
-  BlockId belowId = (BlockId)World_GetBlock(
-      screen->boundWorld, screen->boundX, screen->boundY - 1, screen->boundZ);
-  BlockType *bt = Block_GetType(belowId);
+  BlockType *bt = Block_OreBelow(screen->boundWorld, screen->boundX,
+                                 screen->boundY, screen->boundZ, NULL);
   char text[96];
-  if (bt != NULL && bt->materialIndex >= 0 && bt->name != NULL)
+  if (bt != NULL && bt->name != NULL)
     snprintf(text, sizeof(text), "Ore below: %s", bt->name);
   else
     snprintf(text, sizeof(text), "Ore below: none");
@@ -121,28 +88,13 @@ REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, MinerInit);
 static void BurnerMinerTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world || ctx->def->slotCount < 2)
     return;
-  BlockId belowId =
-      (BlockId)World_GetBlock(ctx->world, ctx->x, ctx->y - 1, ctx->z);
-  BlockType *bt = Block_GetType(belowId);
-  if (bt == NULL || bt->materialIndex < 0) {
+  ItemId out = ITEM_NONE;
+  if (Block_OreBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) == NULL) {
     MachineCtx_SetProgress(ctx, 0);
     return;
   }
-  if (bt->dropItemId == ITEM_NONE && bt->dropItemName != NULL)
-    bt->dropItemId = Item_FromName(bt->dropItemName);
-  ItemId out = bt->dropItemId;
-  if (out == ITEM_NONE) {
-    MachineCtx_SetProgress(ctx, 0);
-    return;
-  }
-  ItemStack *outSlot = MachineCtx_Slot(ctx, BURNER_MINER_OUT_SLOT);
+  ItemStack *outSlot = Machine_OutputSlot(ctx, BURNER_MINER_OUT_SLOT, out);
   if (outSlot == NULL)
-    return;
-  if (outSlot->count > 0 &&
-      (outSlot->id != out || outSlot->fluid.id != 0 ||
-       outSlot->fluid.amount != 0))
-    return;
-  if (outSlot->count >= (uint64_t)ItemStack_Max(out))
     return;
   int burnLeft = BlockState_GetInt(ctx->state, BURNER_MINER_BURN_KEY, 0);
   if (burnLeft <= 0) {
@@ -159,20 +111,9 @@ static void BurnerMinerTick(MachineContext *ctx) {
   }
   burnLeft--;
   BlockState_SetInt(ctx->state, BURNER_MINER_BURN_KEY, burnLeft);
-  uint32_t cycle = ctx->def->defaultTime > 0 ? ctx->def->defaultTime : 300;
-  int progress = MachineCtx_GetProgress(ctx) + 1;
-  if (progress < (int)cycle) {
-    MachineCtx_SetProgress(ctx, progress);
+  if (!Machine_TickCycle(ctx, 300, false))
     return;
-  }
-  if (outSlot->count == 0) {
-    outSlot->id = out;
-    outSlot->fluid.id = 0;
-    outSlot->fluid.amount = 0;
-    outSlot->durability = 0;
-  }
-  outSlot->count++;
-  MachineCtx_SetProgress(ctx, 0);
+  Machine_ProduceItem(outSlot, out, 1);
 }
 
 static void BurnerMinerInit(void) {

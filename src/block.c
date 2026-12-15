@@ -461,6 +461,21 @@ BlockType *Block_GetType(BlockId id) {
   return &registry[id];
 }
 
+BlockType *Block_OreBelow(struct World *world, int x, int y, int z,
+                          uint16_t *out) {
+  BlockId belowId = (BlockId)World_GetBlock(world, x, y - 1, z);
+  BlockType *bt = Block_GetType(belowId);
+  if (bt == NULL || bt->materialIndex < 0)
+    return NULL;
+  if (bt->dropItemId == 0 && bt->dropItemName != NULL)
+    bt->dropItemId = Item_FromName(bt->dropItemName);
+  if (bt->dropItemId == 0)
+    return NULL;
+  if (out != NULL)
+    *out = bt->dropItemId;
+  return bt;
+}
+
 static uint32_t *blockNameHashSlots;
 static int blockNameHashCap = 0;
 static BlockId blockHashIndexed = 0;

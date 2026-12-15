@@ -148,6 +148,9 @@ int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
 uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu);
 bool Machine_PayEu(MachineContext *ctx, uint64_t eu);
+bool Machine_TickCycle(MachineContext *ctx, uint32_t fallbackCycle, bool useEu);
+ItemStack *Machine_OutputSlot(MachineContext *ctx, int idx, ItemId out);
+void Machine_ProduceItem(ItemStack *slot, ItemId out, uint64_t yield);
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 
 static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {
