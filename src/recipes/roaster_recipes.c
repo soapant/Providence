@@ -3,8 +3,8 @@
 
 RECIPE_MODULE(RoasterRecipes, "roaster", VOLT_ULV) {
   recipe("1 Limestone Dust -> 1 Quicklime Dust + 200 mB Carbon Dioxide");
-  recipe("2 Sodium Bicarbonate Dust -> 1 Soda Ash Dust + "
-         "250 mB Water Vapour + 250 mB Carbon Dioxide");
+  recipe("4 Sodium Bicarbonate Dust -> 2 Soda Ash Dust + "
+         "500 mB Water Vapour + 500 mB Carbon Dioxide");
   recipe("2 Salt Dust + 500 mB Sulfuric Acid -> 1 Sodium Sulfate Dust + "
          "500 mB Hydrogen Chloride");
   recipe("2 Aluminium Hydroxide Dust -> 1 Alumina Dust + "

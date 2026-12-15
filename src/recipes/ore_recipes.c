@@ -866,7 +866,7 @@ static const WasteRule purifyWasteRules[] = {
     {"hydrogen_fluoride", "acid_tailings"},
     {"hydrogen_cyanide", "barren_cyanide_solution"},
     {"cyanide_solution", "barren_cyanide_solution"},
-    {"ammonium_chloride", "tailings"},
+    {"ammonium_chloride_solution", "tailings"},
     {"titanium_tetrachloride", "tailings"},
     {"zirconium_tetrachloride", "tailings"},
     {"water", "spent_brine"},

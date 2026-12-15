@@ -582,7 +582,7 @@
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
     "process": "pgm_separation",
-    "precipitant": "ammonium_chloride",
+    "precipitant": "ammonium_chloride_solution",
     "routeExtra": "pgm_mode=ammonium",
     "hasCrystal": "yes",
     "timeValue": 2.03
@@ -1002,7 +1002,7 @@
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
     "process": "pgm_separation",
-    "precipitant": "ammonium_chloride",
+    "precipitant": "ammonium_chloride_solution",
     "routeExtra": "pgm_mode=ammonium",
     "hasCrystal": "yes",
     "timeValue": 1.75
