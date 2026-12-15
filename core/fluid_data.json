@@ -2279,7 +2279,7 @@
     "brightness": "70",
     "displayName": "Photoresist",
     "tooltip": "Resin + Acetone",
-    "voltageTier": "EV",
+    "voltageTier": "ULV",
     "timeValue": 3.0
   },
   {
@@ -2521,6 +2521,83 @@
     "brightness": "65",
     "displayName": "Sodium Formate",
     "tooltip": "Sodium Formate",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "chlorosulfonic_acid",
+    "hex": "#d8d8a8",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "70",
+    "displayName": "Chlorosulfonic Acid",
+    "tooltip": "ClSO3H",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "aromatic_sulfonyl_chloride",
+    "hex": "#d3b96a",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "65",
+    "displayName": "Aromatic Sulfonyl Chloride",
+    "tooltip": "ArSO2Cl",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "nitrogen_monoxide",
+    "hex": "#cfd4d8",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "75",
+    "displayName": "Nitrogen Monoxide",
+    "tooltip": "NO",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "sodium_nitrite_solution",
+    "hex": "#dfe8e2",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "85",
+    "displayName": "Sodium Nitrite Solution",
+    "tooltip": "NaNO2(aq)",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "diazonaphthoquinone",
+    "hex": "#b85c38",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "55",
+    "displayName": "Diazonaphthoquinone",
+    "tooltip": "DNQ",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "aromatic_sulfonic_acid",
+    "hex": "#a67c4a",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "60",
+    "displayName": "Aromatic Sulfonic Acid",
+    "tooltip": "ArSO3H",
+    "voltageTier": "ULV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "sodium_aromatic_sulfonate",
+    "hex": "#c2a878",
+    "hue_shift": "0",
+    "saturation": "0",
+    "brightness": "65",
+    "displayName": "Sodium Aromatic Sulfonate",
+    "tooltip": "ArSO3Na",
     "voltageTier": "ULV",
     "timeValue": 1.5
   }

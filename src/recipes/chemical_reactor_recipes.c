@@ -36,6 +36,19 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("1000 mB Vacuum Distillate + 250 mB Steam -> 750 mB Raffinate + 500 mB Aromatic Extract | 10s");
   recipe("1000 mB Vacuum Distillate + 250 mB Naphthalene Oil -> 750 mB Raffinate + 500 mB Aromatic Extract | 10s");
   recipe("1000 mB Dewaxed Oil + 250 mB Hydrogen -> 1000 mB Lubricant + 250 mB Steam | 10s");
+  recipe("500 mB Sulfur Trioxide + 500 mB Hydrochloric Acid -> "
+         "1000 mB Chlorosulfonic Acid | 10s");
+  recipe("1000 mB Aromatic Extract + 1000 mB Chlorosulfonic Acid -> "
+         "1000 mB Aromatic Sulfonyl Chloride + 500 mB Hydrochloric Acid | 15s");
+  recipe("1000 mB Ammonia + 1250 mB Oxygen + ~1 Catalyst -> "
+         "1000 mB Nitrogen Monoxide + 1500 mB Water | 10s");
+  recipe("1000 mB Aromatic Sulfonyl Chloride + 1000 mB Sodium Nitrite Solution + "
+         "1000 mB Hydrochloric Acid -> 1000 mB Diazonaphthoquinone + "
+         "1000 mB Water + 1 Salt Dust | 15s");
+  recipe("1000 mB Aromatic Extract + 500 mB Sulfuric Acid -> "
+         "1000 mB Aromatic Sulfonic Acid + 250 mB Water | 15s");
+  recipe("1000 mB Aromatic Sulfonic Acid + 1 Soda Ash Dust -> "
+         "1000 mB Sodium Aromatic Sulfonate + 250 mB Carbon Dioxide | 10s");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {
