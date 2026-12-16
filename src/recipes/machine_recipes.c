@@ -84,13 +84,13 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange(
       VOLT_ULV, "Wiremill",
-      "2 voltage_motor + 1 Extruder Mold Wire + 1 material_rotor + 1 "
+      "2 voltage_motor + 1 material_rotor + 1 "
       "material_gear + 1 Grease + 2 Steel Linear Guide",
       assembler);
   MachineRecipeRange(
       VOLT_ULV, "Extruder",
       "1 voltage_motor + 1 material_gear + 1 Steel Leadscrew + 1 material_pipe "
-      "+ 1 material_coil + 1 Extruder Mold Plate",
+      "+ 1 material_coil",
       assembler);
   MachineRecipeRange(VOLT_ULV, "Fluid Extractor",
                      "1 voltage_piston + 1 Screens + 1 material_plate + 1 "

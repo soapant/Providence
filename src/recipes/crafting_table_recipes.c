@@ -6,7 +6,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
   recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");
   recipe("1 Oak Planks -> 2 Stick");
-  recipe("8 Cobblestone -> 1 Furnace");
+  shaped("1 Furnace", "CCC", "C.C", "CCC", "C=Cobblestone");
   recipe("6 Iron Dust + 2 Coal Dust -> 1 Steel Dust");
   recipe("4 Tin Dust + 2 Lead Dust -> 1 Solder Dust");
   recipe("2 Oak Log + ~1 tool:mortar -> 1 Wood Dust");
@@ -24,7 +24,18 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("2 Steel Ingot + 2 Steel Rod -> 1 Solid Core");
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
-    recipe_tier(t, "8 material_plate -> 1 voltage_machine_casing");
+    const VoltageTierDef *td = VoltageTier_Get(t);
+    if (td != NULL) {
+      char plateName[192], outBuf[256], keyBuf[256];
+      Material_FormName(plateName, sizeof(plateName), "plate",
+                        td->ingotMaterial);
+      snprintf(outBuf, sizeof(outBuf), "1 %s Machine Casing",
+               VoltageTier_Name(t));
+      snprintf(keyBuf, sizeof(keyBuf), "P=%s", plateName);
+      Recipes_SetContext("crafting_table", t);
+      shaped(outBuf, "PPP", "P.P", "PPP", keyBuf);
+      Recipes_SetContext("crafting_table", VOLT_ULV);
+    }
     recipe_tier(t,
                 "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
                 "+ 4 material_screw -> 1 voltage_machine_hull");
