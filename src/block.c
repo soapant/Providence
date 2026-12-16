@@ -484,7 +484,7 @@ const BlockDef *Block_GetDef(BlockId id) {
   return &defs[id];
 }
 
-BlockType *Block_OreBelow(struct World *world, int x, int y, int z,
+BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
                           uint16_t *out) {
   BlockId belowId = (BlockId)World_GetBlock(world, x, y - 1, z);
   BlockType *bt = Block_GetType(belowId);

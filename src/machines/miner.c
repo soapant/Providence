@@ -23,7 +23,7 @@ static void MinerTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world || ctx->def->slotCount < 1)
     return;
   ItemId out = ITEM_NONE;
-  if (Block_OreBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) == NULL) {
+  if (Block_MinerGatherableBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) == NULL) {
     MachineCtx_SetProgress(ctx, 0);
     return;
   }
@@ -40,13 +40,13 @@ static void MinerDraw(GuiScreen *screen, const MachineDef *m) {
   (void)m;
   if (screen == NULL || screen->boundWorld == NULL)
     return;
-  BlockType *bt = Block_OreBelow(screen->boundWorld, screen->boundX,
+  BlockType *bt = Block_MinerGatherableBelow(screen->boundWorld, screen->boundX,
                                  screen->boundY, screen->boundZ, NULL);
   char text[96];
   if (bt != NULL && bt->name != NULL)
-    snprintf(text, sizeof(text), "Ore below: %s", bt->name);
+    snprintf(text, sizeof(text), "Block below: %s", bt->name);
   else
-    snprintf(text, sizeof(text), "Ore below: none");
+    snprintf(text, sizeof(text), "Block below: none");
   float width = MeasureTextEx(Ui_Font(), text, Ui_Scale(20), 0).x + 12.0f;
   if (width < 70.0f)
     width = 70.0f;
@@ -89,7 +89,7 @@ static void BurnerMinerTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world || ctx->def->slotCount < 2)
     return;
   ItemId out = ITEM_NONE;
-  if (Block_OreBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) == NULL) {
+  if (Block_MinerGatherableBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) == NULL) {
     MachineCtx_SetProgress(ctx, 0);
     return;
   }
@@ -117,6 +117,7 @@ static void BurnerMinerInit(void) {
       .slots = slots,
       .kind = MACHINE_KIND_PRIMITIVE,
       .voltageTier = VOLT_ULV,
+      .onDraw = MinerDraw,
       .tickFn = BurnerMinerTick,
       .defaultTime = 300,
   };
