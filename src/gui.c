@@ -443,9 +443,9 @@ GuiLayout Gui_MakeLayout(int screenW, int screenH) {
   int mainW = 9 * (l.slotSize + l.pad) + l.pad;
   l.panelW = mainW + l.pad * 2;
   l.panelH = 4 * (l.slotSize + l.pad) +
-             (MAIN_INV_SLOTS / 9 + 1) * (l.slotSize + l.pad) + l.pad * 2 + 100;
+             (MAIN_INV_SLOTS / 9 + 1) * (l.slotSize + l.pad) + l.pad * 2 + 70;
   l.panelX = (screenW - l.panelW) / 2;
-  l.panelY = (screenH - l.panelH) / 2;
+  l.panelY = (screenH - l.panelH) / 2 + 15;
   if (l.panelY < 4)
     l.panelY = 4;
   l.contentX = l.panelX + l.pad;
