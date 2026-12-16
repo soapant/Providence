@@ -244,6 +244,7 @@ typedef struct World {
   PendingBlockState *pendingBlockStates;
   int pendingBlockStateCount;
   int pendingBlockStateCap;
+  int pendingApplying;
   DetachedChunk *detachedChunks;
   int detachedChunkCount;
   int detachedChunkCap;

@@ -330,6 +330,25 @@ static bool SaveWriteBlockFluids(World *world, uint32_t *len,
   return true;
 }
 
+static bool PendingApplyTryEnter(World *world) {
+  int expected = 0;
+  return __atomic_compare_exchange_n(&world->pendingApplying, &expected, 1,
+                                     false, __ATOMIC_ACQ_REL,
+                                     __ATOMIC_RELAXED);
+}
+
+static void PendingApplyEnter(World *world) {
+  while (!PendingApplyTryEnter(world)) {
+#if defined(__x86_64__) || defined(__i386__)
+    __builtin_ia32_pause();
+#endif
+  }
+}
+
+static void PendingApplyLeave(World *world) {
+  __atomic_store_n(&world->pendingApplying, 0, __ATOMIC_RELEASE);
+}
+
 static bool SaveReadBlockFluids(World *world, const unsigned char *data,
                                 uint32_t len, void *ud) {
   (void)ud;
@@ -376,6 +395,7 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data,
         fst->fluids[t] = tanks[t];
       free(tanks);
     } else {
+      PendingApplyEnter(world);
       if (world->pendingFluidCount == world->pendingFluidCap) {
         int nc = world->pendingFluidCap == 0 ? 16 : world->pendingFluidCap * 2;
         PendingFluidState *np = realloc(world->pendingFluids,
@@ -396,6 +416,7 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data,
       } else {
         free(tanks);
       }
+      PendingApplyLeave(world);
     }
   }
   return c.ok;
@@ -483,6 +504,7 @@ static bool SaveReadBlockEnergy(World *world, const unsigned char *data,
         st->energy[t] = ebuf[t];
       free(ebuf);
     } else {
+      PendingApplyEnter(world);
       if (world->pendingEnergyCount == world->pendingEnergyCap) {
         int nc =
             world->pendingEnergyCap == 0 ? 16 : world->pendingEnergyCap * 2;
@@ -504,6 +526,7 @@ static bool SaveReadBlockEnergy(World *world, const unsigned char *data,
       } else {
         free(ebuf);
       }
+      PendingApplyLeave(world);
     }
   }
   return c.ok;
@@ -511,6 +534,8 @@ static bool SaveReadBlockEnergy(World *world, const unsigned char *data,
 
 void World_ApplyPendingFluids(World *world) {
   if (!world->pendingFluids || world->pendingFluidCount <= 0)
+    return;
+  if (!PendingApplyTryEnter(world))
     return;
   int remain = 0;
   for (int i = 0; i < world->pendingFluidCount; i++) {
@@ -536,10 +561,13 @@ void World_ApplyPendingFluids(World *world) {
     world->pendingFluids = NULL;
     world->pendingFluidCap = 0;
   }
+  PendingApplyLeave(world);
 }
 
 void World_ApplyPendingEnergy(World *world) {
   if (!world->pendingEnergy || world->pendingEnergyCount <= 0)
+    return;
+  if (!PendingApplyTryEnter(world))
     return;
   int remain = 0;
   for (int i = 0; i < world->pendingEnergyCount; i++) {
@@ -565,10 +593,13 @@ void World_ApplyPendingEnergy(World *world) {
     world->pendingEnergy = NULL;
     world->pendingEnergyCap = 0;
   }
+  PendingApplyLeave(world);
 }
 
 void World_ApplyPendingBlockStates(World *world) {
   if (!world->pendingBlockStates || world->pendingBlockStateCount <= 0)
+    return;
+  if (!PendingApplyTryEnter(world))
     return;
   int remain = 0;
   for (int i = 0; i < world->pendingBlockStateCount; i++) {
@@ -607,6 +638,7 @@ void World_ApplyPendingBlockStates(World *world) {
     world->pendingBlockStates = NULL;
     world->pendingBlockStateCap = 0;
   }
+  PendingApplyLeave(world);
 }
 
 void World_InitSaveSections(void) {
@@ -1372,6 +1404,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
                                     states[i].z, loadId);
       World_MarkDirty(world, states[i].x, states[i].y, states[i].z);
     } else {
+      PendingApplyEnter(world);
       if (world->pendingBlockStateCount == world->pendingBlockStateCap) {
         int nc = world->pendingBlockStateCap == 0
                      ? 16
@@ -1398,8 +1431,10 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
         ps->schemaVersion = states[i].schemaVersion;
         states[i].slots = NULL;
         states[i].kv = NULL;
+        PendingApplyLeave(world);
         continue;
       }
+      PendingApplyLeave(world);
     }
     free(states[i].slots);
     free(states[i].kv);
