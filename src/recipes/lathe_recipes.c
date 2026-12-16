@@ -6,7 +6,7 @@ static void ScrewLatheMaterial(const MaterialData *mat) {
   char bolt[128], screw[128];
   Material_FormName(bolt, sizeof(bolt), "bolt", mat->name);
   Material_FormName(screw, sizeof(screw), "screw", mat->name);
-  Recipe_AddTieredAt(VOLT_ULV, "2 %s -> 1 %s", bolt, screw);
+  Recipe_AddTieredAt(VOLT_ULV, "1 %s -> 2 %s", bolt, screw);
 }
 
 static void WasherLatheMaterial(const MaterialData *mat) {
