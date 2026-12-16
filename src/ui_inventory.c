@@ -1190,7 +1190,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
   BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
   const MachineDef *m = bid != BLOCK_AIR ? Block_GetMachineDef(bid) : NULL;
   bool isCrafting = strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0;
-  bool useCraftGrid = isCrafting && !game->guiOpen;
+  bool useCraftGrid = isCrafting;
   if (!useCraftGrid && m == NULL)
     return false;
   if (!isCrafting) {
@@ -1256,6 +1256,17 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       ItemStack rest = cur;
       InvTransferInto(game->mainInv, 36, &rest);
       ItemCap_Set(&mic, si, rest);
+    }
+  }
+
+  if (useCraftGrid) {
+    for (int i = 0; i < 9; i++) {
+      ItemStack *cell = &game->craftInv[i];
+      if (cell->count == 0 || cell->id == ITEM_NONE)
+        continue;
+      ItemStack rest = *cell;
+      InvTransferInto(game->mainInv, 36, &rest);
+      *cell = rest;
     }
   }
 
