@@ -37,7 +37,7 @@ bool g_deferTextureUploads = false;
 static float lastSaveTime = 0.0f;
 static uint64_t lastSavedEdits = 0;
 static uint64_t lastSavedStateChanges = 0;
-static ItemStack lastMainInv[36];
+static ItemStack lastMainInv[INV_SLOTS];
 static ItemStack lastCraftInv[9];
 static ItemStack lastCursor;
 static int lastHotbar = 0;
@@ -62,7 +62,7 @@ static bool Game_SaveDirty(GameState *game) {
     return true;
   if (!SameStack(game->cursorStack, lastCursor))
     return true;
-  for (int i = 0; i < 36; i++)
+  for (int i = 0; i < INV_SLOTS; i++)
     if (!SameStack(game->mainInv[i], lastMainInv[i]))
       return true;
   for (int i = 0; i < 9; i++)
@@ -115,7 +115,7 @@ static void Game_Autosave(GameState *game) {
     return;
   }
   if (World_Save(&game->world, game->player.camera.position, game->player.yaw,
-                 game->player.pitch, SAVE_PATH, game->mainInv, 36,
+                 game->player.pitch, SAVE_PATH, game->mainInv, INV_SLOTS,
                  game->craftInv, 9, &game->cursorStack, game->hotbarSlot)) {
     Game_SaveSnapshot(game);
   } else {
@@ -271,7 +271,7 @@ void Game_Init(GameState *game) {
   Vector3 savedPos = {0};
   float yaw = 0.0f, pitch = 0.0f;
   bool hasSave = World_Load(&game->world, &savedPos, &yaw, &pitch, SAVE_PATH,
-                            game->mainInv, 36, game->craftInv, 9,
+                            game->mainInv, INV_SLOTS, game->craftInv, 9,
                             &game->cursorStack, &game->hotbarSlot);
 
   Player_Init(&game->player, &game->world);
@@ -341,10 +341,10 @@ static void Game_SweepMergeInto(GameState *game, ItemStack *stack, int lo,
 }
 
 static void Game_AddStackToInventory(GameState *game, ItemStack *stack) {
-  Game_SweepMergeInto(game, stack, 27, 36, false);
-  Game_SweepMergeInto(game, stack, 0, 27, false);
-  Game_SweepMergeInto(game, stack, 27, 36, true);
-  Game_SweepMergeInto(game, stack, 0, 27, true);
+  Game_SweepMergeInto(game, stack, MAIN_INV_SLOTS, INV_SLOTS, false);
+  Game_SweepMergeInto(game, stack, 0, MAIN_INV_SLOTS, false);
+  Game_SweepMergeInto(game, stack, MAIN_INV_SLOTS, INV_SLOTS, true);
+  Game_SweepMergeInto(game, stack, 0, MAIN_INV_SLOTS, true);
 }
 
 static void Game_LootMachineOutputs(GameState *game, int bx, int by, int bz,
@@ -374,7 +374,7 @@ static void Game_LootMachineOutputs(GameState *game, int bx, int by, int bz,
 
 static uint64_t Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
                                        uint64_t budget) {
-  ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+  ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
   if (budget == 0 || sel->count == 0 || sel->id == ITEM_NONE)
     return 0;
   BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
@@ -434,7 +434,7 @@ static bool drainSweepActive = false;
 static void Game_DistributeHotbarStack(GameState *game) {
   if (insertSweepCount <= 0)
     return;
-  ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+  ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
   if (sel->count == 0 || sel->id == ITEM_NONE)
     return;
   uint64_t total = sel->count;
@@ -546,10 +546,10 @@ bool Input_RegisterKeybind(int key, unsigned contexts, KeybindFn fn,
 ItemStack *Game_FindInventoryStack(GameState *game, ItemId id) {
   if (game == NULL || id == ITEM_NONE)
     return NULL;
-  for (int i = 27; i < 36; i++)
+  for (int i = MAIN_INV_SLOTS; i < INV_SLOTS; i++)
     if (game->mainInv[i].id == id && game->mainInv[i].count > 0)
       return &game->mainInv[i];
-  for (int i = 0; i < 27; i++)
+  for (int i = 0; i < MAIN_INV_SLOTS; i++)
     if (game->mainInv[i].id == id && game->mainInv[i].count > 0)
       return &game->mainInv[i];
   return NULL;
@@ -661,7 +661,7 @@ void Game_Update(GameState *game) {
       ItemId id = game->drops[i].id;
       int added = 0;
 
-      for (int s2 = 27; s2 < 36 && !added; s2++) {
+      for (int s2 = MAIN_INV_SLOTS; s2 < INV_SLOTS && !added; s2++) {
         if (game->mainInv[s2].id == id) {
           uint64_t maxs = (uint64_t)ItemStack_Max(id);
           if (game->mainInv[s2].count < maxs) {
@@ -671,7 +671,7 @@ void Game_Update(GameState *game) {
         }
       }
       if (!added) {
-        for (int s2 = 0; s2 < 27 && !added; s2++) {
+        for (int s2 = 0; s2 < MAIN_INV_SLOTS && !added; s2++) {
           if (game->mainInv[s2].id == id) {
             uint64_t maxs = (uint64_t)ItemStack_Max(id);
             if (game->mainInv[s2].count < maxs) {
@@ -682,7 +682,7 @@ void Game_Update(GameState *game) {
         }
       }
       if (!added) {
-        for (int s2 = 27; s2 < 36 && !added; s2++) {
+        for (int s2 = MAIN_INV_SLOTS; s2 < INV_SLOTS && !added; s2++) {
           if (game->mainInv[s2].count == 0) {
             game->mainInv[s2].id = id;
             game->mainInv[s2].count = 1;
@@ -694,7 +694,7 @@ void Game_Update(GameState *game) {
         }
       }
       if (!added) {
-        for (int s2 = 0; s2 < 27 && !added; s2++) {
+        for (int s2 = 0; s2 < MAIN_INV_SLOTS && !added; s2++) {
           if (game->mainInv[s2].count == 0) {
             game->mainInv[s2].id = id;
             game->mainInv[s2].count = 1;
@@ -742,7 +742,7 @@ void Game_Update(GameState *game) {
   }
 
   if (!game->invOpen && IsKeyPressed(KEY_Q)) {
-    ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+    ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
     if (sel->count > 0) {
 
       Vector3 fwd = Vector3Normalize(Vector3Subtract(
@@ -807,7 +807,7 @@ void Game_Update(GameState *game) {
       (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
        (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && game->placeCooldown <= 0.0f));
   if (placeWant) {
-    ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
+    ItemStack *useSel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
     bool used = Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT,
                          IsMouseButtonDown(MOUSE_BUTTON_RIGHT) &&
                              !IsMouseButtonPressed(MOUSE_BUTTON_RIGHT));
@@ -844,7 +844,7 @@ void Game_Update(GameState *game) {
         return;
       }
 
-      ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+      ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
       Item *it = Item_Get(sel->id);
       if (!used && sel->count > 0 && it->type == ITEM_TYPE_BLOCK &&
           it->blockId != 0 && World_GetBlock(&game->world, px, py, pz) == 0 &&
@@ -873,7 +873,7 @@ void Game_Update(GameState *game) {
 
   if (!game->invOpen && !ctrlHeld && !altHeld &&
       IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-    ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
+    ItemStack *useSel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
     Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT, true);
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
     BlockType *bt = Block_GetType(target);
@@ -888,7 +888,7 @@ void Game_Update(GameState *game) {
       game->breakZ = bz;
       game->breakProgress = 0.0f;
     } else {
-      ItemStack *held = &game->mainInv[27 + game->hotbarSlot];
+      ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
       Item *heldItem = Item_Get(held->id);
       float multi = heldItem->hardnessMulti;
       if (multi <= 0.0f)
@@ -940,7 +940,7 @@ void Game_Update(GameState *game) {
     ItemStack *found = blockItem != ITEM_NONE
                            ? Game_FindInventoryStack(game, blockItem)
                            : NULL;
-    ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+    ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
     if (found != NULL && found != sel) {
       ItemStack tmp = *sel;
       *sel = *found;
@@ -1086,7 +1086,7 @@ void Game_Draw3D(GameState *game) {
         if (t > 1.0f)
           t = 1.0f;
         unsigned char a = (unsigned char)(t * 140.0f);
-        ItemStack *held = &game->mainInv[27 + game->hotbarSlot];
+        ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
         Item *heldItem = Item_Get(held->id);
         int radius = heldItem != NULL ? heldItem->breakRadius : 0;
         Vector3 nrm = game->targetNormal;
@@ -1164,7 +1164,7 @@ void Game_DrawHotbar(GameState *game) {
         DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
     }
 
-    ItemStack *st = &game->mainInv[27 + i];
+    ItemStack *st = &game->mainInv[MAIN_INV_SLOTS + i];
     if (st->count > 0) {
       DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8),
                     true);
@@ -1177,7 +1177,7 @@ void Game_DrawHotbar(GameState *game) {
     }
   }
 
-  ItemStack *sel = &game->mainInv[27 + game->hotbarSlot];
+  ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
   if (sel->count > 0)
     DrawTextEx(Ui_Font(), Item_Get(sel->id)->name,
                (Vector2){(float)(startX), (float)(y - 18)}, Ui_Scale(16), 0,

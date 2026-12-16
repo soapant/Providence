@@ -216,7 +216,7 @@ static uint64_t GiveItems(GameState *game, ItemId id, uint64_t count) {
     return count;
   uint64_t maxs = (uint64_t)ItemStack_Max(id);
   uint64_t remaining = count;
-  for (int i = 0; i < 36 && remaining > 0; i++) {
+  for (int i = 0; i < INV_SLOTS && remaining > 0; i++) {
     ItemStack *s = &game->mainInv[i];
     if (s->count > 0 && s->id == id && s->fluid.id == FLUID_NONE &&
         s->count < maxs) {
@@ -225,7 +225,7 @@ static uint64_t GiveItems(GameState *game, ItemId id, uint64_t count) {
       remaining -= move;
     }
   }
-  for (int i = 0; i < 36 && remaining > 0; i++) {
+  for (int i = 0; i < INV_SLOTS && remaining > 0; i++) {
     ItemStack *s = &game->mainInv[i];
     if (s->count == 0) {
       uint64_t place = maxs < remaining ? maxs : remaining;
@@ -359,7 +359,7 @@ static void CmdClear(GameState *game, const char *rest) {
     }
   }
   uint64_t removed = 0;
-  for (int i = 0; i < 36; i++) {
+  for (int i = 0; i < INV_SLOTS; i++) {
     if (game->mainInv[i].count > 0 &&
         (id == ITEM_NONE || game->mainInv[i].id == id)) {
       removed += game->mainInv[i].count;
@@ -550,7 +550,7 @@ static void CmdSave(GameState *game, const char *rest) {
   (void)rest;
   bool ok =
       World_Save(&game->world, game->player.camera.position, game->player.yaw,
-                 game->player.pitch, CMD_SAVE_PATH, game->mainInv, 36,
+                 game->player.pitch, CMD_SAVE_PATH, game->mainInv, INV_SLOTS,
                  game->craftInv, 9, &game->cursorStack, game->hotbarSlot);
   CmdSay(!ok, ok ? "Saved world" : "Failed to save world");
 }

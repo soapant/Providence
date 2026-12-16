@@ -361,7 +361,7 @@ bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y,
       m->buildGuiExtras(&game->gui, &l, game, m, NULL, true);
   }
   Gui_AddProvidenceSlot(&game->gui, &l, m, NULL, true);
-  Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY,
+  Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                       l.slotSize, l.pad);
   game->gui.machineIndex = Machine_FindIndex(m->id);
   game->gui.onDraw = m->drawOverride ? m->drawOverride : GuiDrawMachineOverlay;

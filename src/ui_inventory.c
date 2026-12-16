@@ -118,10 +118,10 @@ static void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen) {
     return;
   if (!game->guiOpen && sl->stack >= game->craftInv &&
       sl->stack < game->craftInv + 9) {
-    MoveRaw(sl->stack, game->mainInv, 36);
+    MoveRaw(sl->stack, game->mainInv, INV_SLOTS);
     return;
   }
-  if (sl->index >= 0 && sl->index < 36 &&
+  if (sl->index >= 0 && sl->index < INV_SLOTS &&
       sl->stack == &game->mainInv[sl->index]) {
     if (game->guiOpen) {
       Gui_MoveStackInto(sl, screen->slots, screen->slotCount, sl);
@@ -174,7 +174,7 @@ static void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
                 GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT |
                     GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK,
                 0, NULL);
-  Gui_AppendInventory(screen, game->mainInv, 36, l.mainX, l.mainY, l.slotSize,
+  Gui_AppendInventory(screen, game->mainInv, INV_SLOTS, l.mainX, l.mainY, l.slotSize,
                       l.pad);
   UpdateCraftingOutput(screen, game);
 }
@@ -873,13 +873,13 @@ void Ui_SortInventories(GameState *game) {
   else if (game->guiOpen && game->gui.detached)
     UiSortScreenContainer(game);
   else
-    UiSortStacks(game->mainInv, 27);
+    UiSortStacks(game->mainInv, MAIN_INV_SLOTS);
 }
 
 static void UiSortForSlot(GameState *game, GuiSlot *slot) {
   if (slot != NULL && slot->stack != NULL && !slot->worldBound &&
-      slot->stack >= &game->mainInv[0] && slot->stack < &game->mainInv[36]) {
-    UiSortStacks(game->mainInv, 27);
+      slot->stack >= &game->mainInv[0] && slot->stack < &game->mainInv[INV_SLOTS]) {
+    UiSortStacks(game->mainInv, MAIN_INV_SLOTS);
     return;
   }
   if (slot != NULL && slot->worldBound) {
@@ -1155,7 +1155,7 @@ static uint64_t RecipeView_InvCountIngredient(GameState *game,
                                               const Ingredient *ing) {
   uint64_t total = 0;
   bool cursorMatches = Ingredient_MatchesItem(ing, game->cursorStack.id);
-  for (int i = 0; i < 36; i++)
+  for (int i = 0; i < INV_SLOTS; i++)
     if (!cursorMatches && game->mainInv[i].count > 0 &&
         Ingredient_MatchesItem(ing, game->mainInv[i].id))
       total += game->mainInv[i].count;
@@ -1170,7 +1170,7 @@ static uint64_t RecipeView_InvCountIngredient(GameState *game,
 
 static ItemId RecipeView_FirstInvMatch(GameState *game, const Ingredient *ing,
                                        int excludeCraftSlot) {
-  for (int i = 0; i < 36; i++)
+  for (int i = 0; i < INV_SLOTS; i++)
     if (game->mainInv[i].count > 0 &&
         Ingredient_MatchesItem(ing, game->mainInv[i].id))
       return game->mainInv[i].id;
@@ -1275,7 +1275,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       if (cur.count == 0 || cur.id == ITEM_NONE)
         continue;
       ItemStack rest = cur;
-      InvTransferInto(game->mainInv, 36, &rest);
+      InvTransferInto(game->mainInv, INV_SLOTS, &rest);
       ItemCap_Set(&mic, si, rest);
     }
   }
@@ -1286,7 +1286,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       if (cell->count == 0 || cell->id == ITEM_NONE)
         continue;
       ItemStack rest = *cell;
-      InvTransferInto(game->mainInv, 36, &rest);
+      InvTransferInto(game->mainInv, INV_SLOTS, &rest);
       *cell = rest;
     }
   }
@@ -1340,10 +1340,12 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       uint64_t added = 0;
       if (want > 0) {
         uint64_t remaining = want;
-        for (int k = 0; k < 46 && remaining > 0; k++) {
+        for (int k = 0; k < INV_SLOTS + 10 && remaining > 0; k++) {
           ItemStack *src =
-              k < 36 ? &game->mainInv[k]
-                     : (k < 45 ? &game->craftInv[k - 36] : &game->cursorStack);
+              k < INV_SLOTS
+                  ? &game->mainInv[k]
+                  : (k < INV_SLOTS + 9 ? &game->craftInv[k - INV_SLOTS]
+                                       : &game->cursorStack);
           if (src->count == 0 || src->fluid.id != ing->fluid ||
               src->fluid.amount == 0)
             continue;
@@ -1438,10 +1440,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     uint64_t moved = alreadyThere;
     for (uint64_t done = 0; done < move && moved < moveTarget;) {
       bool progress = false;
-      for (int k = 0; k < 45 && moved < moveTarget; k++) {
-        ItemStack *src = k < 36 ? &game->mainInv[k] : &game->craftInv[k - 36];
-        if (k == 36)
-          src = &game->cursorStack;
+      for (int k = 0; k < INV_SLOTS + 9 && moved < moveTarget; k++) {
+        ItemStack *src = k < INV_SLOTS
+                             ? &game->mainInv[k]
+                             : &game->craftInv[k - INV_SLOTS];
         if (useCraftGrid && src == &game->craftInv[slot])
           continue;
         if (!Ingredient_MatchesItem(ing, src->id) || src->count == 0)
@@ -1542,10 +1544,12 @@ static bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
       continue;
     if (ing->kind == INGREDIENT_FLUID) {
       uint64_t have = 0;
-      for (int k = 0; k < 46; k++) {
+      for (int k = 0; k < INV_SLOTS + 10; k++) {
         ItemStack *src =
-            k < 36 ? &game->mainInv[k]
-                   : (k < 45 ? &game->craftInv[k - 36] : &game->cursorStack);
+            k < INV_SLOTS
+                ? &game->mainInv[k]
+                : (k < INV_SLOTS + 9 ? &game->craftInv[k - INV_SLOTS]
+                                     : &game->cursorStack);
         if (src->count == 0 || src->fluid.id != ing->fluid ||
             src->fluid.amount == 0)
           continue;
@@ -1640,7 +1644,7 @@ static bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
   if (!isCrafting && strcmp(r->machine, m->id) != 0 &&
       (m->recipeId == NULL || strcmp(m->recipeId, r->machine) != 0))
     return false;
-  ItemStack saveInv[36], saveCraft[9], saveCursor = game->cursorStack;
+  ItemStack saveInv[INV_SLOTS], saveCraft[9], saveCursor = game->cursorStack;
   memcpy(saveInv, game->mainInv, sizeof(saveInv));
   memcpy(saveCraft, game->craftInv, sizeof(saveCraft));
   ItemStack saveSlots[128];
@@ -1704,7 +1708,7 @@ static void RecipeView_DrawInfo(GameState *game, int w, int h,
   GuiScreen_Init(&preview, l.panelX, l.panelY, l.panelW, l.panelH, info->title);
   preview.contentY = l.contentY;
   preview.mainY = l.mainY;
-  Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY, l.slotSize,
+  Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY, l.slotSize,
                       l.pad);
   GuiScreen_Draw(&preview, NULL);
 
@@ -1986,7 +1990,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
     }
     m->buildGuiSlots(&preview, &l, game, drawM, drawSlots, false);
     Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
-    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY,
+    Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                         l.slotSize, l.pad);
     built = true;
   } else if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
@@ -2047,7 +2051,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
                   GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT |
                       GUI_SLOT_FLAG_NO_QUICK,
                   9, NULL);
-    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY,
+    Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                         l.slotSize, l.pad);
     built = true;
   }
@@ -2060,7 +2064,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         m->buildGuiExtras(&preview, &l, game, m, slots, false);
       Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
     }
-    Gui_AppendInventory(&preview, game->mainInv, 36, l.mainX, l.mainY,
+    Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                         l.slotSize, l.pad);
   }
 
@@ -2510,7 +2514,7 @@ void UiInventory_Update(GameState *game) {
       if (flags & (GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_FLUID_LIST |
                    GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_GHOST))
         break;
-      ItemStack *hot = &game->mainInv[27 + n];
+      ItemStack *hot = &game->mainInv[MAIN_INV_SLOTS + n];
       if (sl->worldBound && sl->world != NULL) {
         BlockId slotBid =
             (BlockId)World_GetBlock(sl->world, sl->wx, sl->wy, sl->wz);
@@ -2610,10 +2614,10 @@ void UiInventory_Update(GameState *game) {
                                     game->craftInv, 9)) != NULL) {
             if (!Ingredient_ToStack(Recipe_Output(r), &res))
               break;
-            if (!CanAddToInventory(game->mainInv, 36, res))
+            if (!CanAddToInventory(game->mainInv, INV_SLOTS, res))
               break;
             Recipes_Consume(r, game->craftInv, 9);
-            AddToInventory(game->mainInv, 36, res);
+            AddToInventory(game->mainInv, INV_SLOTS, res);
           }
         } else {
           bool canTake =

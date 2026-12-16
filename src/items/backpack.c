@@ -25,7 +25,8 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   GuiLayout l = Gui_MakeLayout(game->w, game->h);
   int step = l.slotSize + l.pad;
   int rows = BACKPACK_SLOT_COUNT / BACKPACK_COLS;
-  l.panelH = l.pad + 20 + rows * step + 8 + 4 * step + l.pad;
+  l.panelH =
+      l.pad + 20 + rows * step + 8 + (MAIN_INV_SLOTS / 9 + 1) * step + l.pad;
   l.panelY = (game->h - l.panelH) / 2;
   if (l.panelY < 4)
     l.panelY = 4;
@@ -50,7 +51,7 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
                   NULL);
   }
   Gui_EndScrollArea(&game->gui);
-  Gui_AppendInventory(&game->gui, game->mainInv, 36, l.mainX, l.mainY,
+  Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                       l.slotSize, l.pad);
   game->guiOpen = true;
   game->invOpen = true;

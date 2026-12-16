@@ -10,6 +10,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("6 Iron Dust + 2 Coal Dust -> 1 Steel Dust");
   recipe("4 Tin Dust + 2 Lead Dust -> 1 Solder Dust");
   recipe("2 Oak Log + ~1 tool:mortar -> 1 Wood Dust");
+  recipe("5 Coal Dust + 2 Resin -> 1 Grease");
   shaped("1 Coal Dust", "O..", ".T.", "...", "O=Raw Coal Ore",
          "T=~1 tool:hammer");
   shaped("1 Iron Dust", "O..", ".T.", "...", "O=Raw Iron Ore",

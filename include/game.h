@@ -65,7 +65,7 @@ typedef struct GameState {
   int breakX, breakY, breakZ;
   float breakProgress;
   float placeCooldown;
-  ItemStack mainInv[36];
+  ItemStack mainInv[INV_SLOTS];
   ItemStack craftInv[9];
   ItemStack cursorStack;
   DroppedItem *drops;

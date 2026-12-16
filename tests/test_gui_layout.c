@@ -37,7 +37,7 @@ int main(void) {
     if (assembler->fluidTanks[t].input)
       leftFluids++;
   int rows = (leftItems + 2) / 3 + (leftFluids + 2) / 3;
-  int expectH = 584 + (rows > 3 ? (rows - 3) * 68 : 0);
+  int expectH = 788 + (rows > 3 ? (rows - 3) * 68 : 0);
   assert(l.panelH == expectH);
   GuiScreen s = {0};
   GuiScreen_Init(&s, l.panelX, l.panelY, l.panelW, l.panelH, "t");
@@ -90,13 +90,13 @@ int main(void) {
   assert(chem != NULL);
   GuiLayout l2 = Gui_MakeLayout(1920, 1080);
   GuiLayout_FitMachine(&l2, chem, 1080);
-  assert(l2.panelH == 584);
+  assert(l2.panelH == 788);
 
   const MachineDef *chest = Machine_Find("chest");
   assert(chest != NULL);
   GuiLayout l3 = Gui_MakeLayout(1920, 1080);
   GuiLayout_FitMachine(&l3, chest, 1080);
-  assert(l3.panelH == 584);
+  assert(l3.panelH == 788);
   GuiScreen cs = {0};
   GuiScreen_Init(&cs, l3.panelX, l3.panelY, l3.panelW, l3.panelH, "chest");
   cs.contentY = l3.contentY;

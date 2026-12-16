@@ -133,6 +133,9 @@ void ItemStack_Clear(ItemStack *s);
 void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack);
 bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack);
 int ItemStack_Max(ItemId id);
+#define MAIN_INV_SLOTS 45
+#define HOTBAR_SLOTS 9
+#define INV_SLOTS (MAIN_INV_SLOTS + HOTBAR_SLOTS)
 void Item_ApplyStackSize(uint32_t size);
 bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count);
 bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count);
