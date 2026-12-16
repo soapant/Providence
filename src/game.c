@@ -347,7 +347,8 @@ static void Game_AddStackToInventory(GameState *game, ItemStack *stack) {
   Game_SweepMergeInto(game, stack, 0, 27, true);
 }
 
-static void Game_LootMachineOutputs(GameState *game, int bx, int by, int bz) {
+static void Game_LootMachineOutputs(GameState *game, int bx, int by, int bz,
+                                    bool includeInputs) {
   BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
   BlockType *bt = Block_GetType(bid);
   if (bt == NULL || bt->machineIndex < 0)
@@ -356,7 +357,9 @@ static void Game_LootMachineOutputs(GameState *game, int bx, int by, int bz) {
   if (def == NULL || def->slots == NULL)
     return;
   for (int i = 0; i < def->slotCount; i++) {
-    if (def->slots[i].role != MACHINE_SLOT_OUTPUT)
+    MachineSlotRole role = def->slots[i].role;
+    if (role != MACHINE_SLOT_OUTPUT &&
+        !(includeInputs && role == MACHINE_SLOT_INPUT))
       continue;
     ItemStack stack;
     if (!World_BlockStateGetSlot(&game->world, bx, by, bz, i, &stack) ||
@@ -384,29 +387,33 @@ static uint64_t Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
   uint64_t maxs = (uint64_t)ItemStack_Max(sel->id);
   uint64_t placedTotal = 0;
   uint64_t remaining = budget;
-  for (int si = 0; si < def->slotCount && remaining > 0; si++) {
-    if (!Machine_SlotAccept(def, si, sel->id, remaining))
-      continue;
-    ItemStack cur = {0};
-    if (!World_BlockStateGetSlot(&game->world, bx, by, bz, si, &cur))
-      continue;
-    if (cur.count == 0) {
-      uint64_t take = remaining < maxs ? remaining : maxs;
-      ItemStack placed = *sel;
-      placed.count = take;
-      World_BlockStateSetSlot(&game->world, bx, by, bz, si, placed);
-      remaining -= take;
-      placedTotal += take;
-    } else if (cur.id == sel->id && cur.fluid.id == sel->fluid.id &&
-               cur.fluid.amount == sel->fluid.amount && cur.count < maxs) {
-      uint64_t take = maxs - cur.count < remaining ? maxs - cur.count
-                                                   : remaining;
-      if (!ItemStack_CanMerge(&cur, sel->id, take))
+  for (int pass = 0; pass < 2 && remaining > 0; pass++) {
+    for (int si = 0; si < def->slotCount && remaining > 0; si++) {
+      if ((pass == 0) != (def->slots[si].acceptTag != NULL))
         continue;
-      cur.count += take;
-      World_BlockStateSetSlot(&game->world, bx, by, bz, si, cur);
-      remaining -= take;
-      placedTotal += take;
+      if (!Machine_SlotAccept(def, si, sel->id, remaining))
+        continue;
+      ItemStack cur = {0};
+      if (!World_BlockStateGetSlot(&game->world, bx, by, bz, si, &cur))
+        continue;
+      if (cur.count == 0) {
+        uint64_t take = remaining < maxs ? remaining : maxs;
+        ItemStack placed = *sel;
+        placed.count = take;
+        World_BlockStateSetSlot(&game->world, bx, by, bz, si, placed);
+        remaining -= take;
+        placedTotal += take;
+      } else if (cur.id == sel->id && cur.fluid.id == sel->fluid.id &&
+                 cur.fluid.amount == sel->fluid.amount && cur.count < maxs) {
+        uint64_t take = maxs - cur.count < remaining ? maxs - cur.count
+                                                     : remaining;
+        if (!ItemStack_CanMerge(&cur, sel->id, take))
+          continue;
+        cur.count += take;
+        World_BlockStateSetSlot(&game->world, bx, by, bz, si, cur);
+        remaining -= take;
+        placedTotal += take;
+      }
     }
   }
   return placedTotal;
@@ -419,6 +426,10 @@ static bool sweepActive = false;
 static int insertSweepCoords[512][3];
 static int insertSweepCount = 0;
 static bool insertSweepActive = false;
+
+static int drainSweepCoords[512][3];
+static int drainSweepCount = 0;
+static bool drainSweepActive = false;
 
 static void Game_DistributeHotbarStack(GameState *game) {
   if (insertSweepCount <= 0)
@@ -790,8 +801,9 @@ void Game_Update(GameState *game) {
   if (game->placeCooldown > 0.0f)
     game->placeCooldown -= GetFrameTime();
   bool ctrlHeld = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+  bool altHeld = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
   bool placeWant =
-      !game->invOpen && !ctrlHeld &&
+      !game->invOpen && !ctrlHeld && !altHeld &&
       (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
        (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && game->placeCooldown <= 0.0f));
   if (placeWant) {
@@ -959,7 +971,7 @@ void Game_Update(GameState *game) {
           sweepCoords[sweepCount][2] = bz;
           sweepCount++;
         }
-        Game_LootMachineOutputs(game, bx, by, bz);
+        Game_LootMachineOutputs(game, bx, by, bz, false);
       }
     }
   } else {
@@ -998,6 +1010,38 @@ void Game_Update(GameState *game) {
       Game_DistributeHotbarStack(game);
     insertSweepActive = false;
     insertSweepCount = 0;
+  }
+
+  if (!game->invOpen && !game->guiOpen && altHeld &&
+      IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
+    if (!drainSweepActive) {
+      drainSweepActive = true;
+      drainSweepCount = 0;
+    }
+    BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+    BlockType *bt = Block_GetType(target);
+    if (bt != NULL && bt->machineIndex >= 0) {
+      bool seen = false;
+      for (int i = 0; i < drainSweepCount; i++) {
+        if (drainSweepCoords[i][0] == bx && drainSweepCoords[i][1] == by &&
+            drainSweepCoords[i][2] == bz) {
+          seen = true;
+          break;
+        }
+      }
+      if (!seen) {
+        if (drainSweepCount < 512) {
+          drainSweepCoords[drainSweepCount][0] = bx;
+          drainSweepCoords[drainSweepCount][1] = by;
+          drainSweepCoords[drainSweepCount][2] = bz;
+          drainSweepCount++;
+        }
+        Game_LootMachineOutputs(game, bx, by, bz, true);
+      }
+    }
+  } else {
+    drainSweepActive = false;
+    drainSweepCount = 0;
   }
 }
 
