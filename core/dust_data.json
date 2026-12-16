@@ -700,5 +700,12 @@
     "hue_shift": "45.00",
     "saturation": "5.00",
     "brightness": "92.00"
+  },
+  {
+    "name": "wood",
+    "hex": "#7A3E11",
+    "hue_shift": "25.71",
+    "saturation": "86.07",
+    "brightness": "47.84"
   }
 ]
