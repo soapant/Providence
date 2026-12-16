@@ -484,18 +484,49 @@ const BlockDef *Block_GetDef(BlockId id) {
   return &defs[id];
 }
 
+static const char *const MINER_EXTRA_BLOCKS[] = {"Oak Log"};
+static BlockId minerExtraIds[64];
+static int minerExtraCount = -1;
+
+static bool MinerIsExtraBlock(BlockId id) {
+  if (minerExtraCount < 0) {
+    minerExtraCount = 0;
+    for (size_t i = 0; i < sizeof(MINER_EXTRA_BLOCKS) / sizeof(MINER_EXTRA_BLOCKS[0]) &&
+                        minerExtraCount < 64;
+         i++) {
+      BlockId b = Block_FromName(MINER_EXTRA_BLOCKS[i]);
+      if (b != BLOCK_AIR)
+        minerExtraIds[minerExtraCount++] = b;
+    }
+  }
+  for (int i = 0; i < minerExtraCount; i++)
+    if (minerExtraIds[i] == id)
+      return true;
+  return false;
+}
+
 BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
                           uint16_t *out) {
   BlockId belowId = (BlockId)World_GetBlock(world, x, y - 1, z);
   BlockType *bt = Block_GetType(belowId);
-  if (bt == NULL || bt->materialIndex < 0)
+  if (bt == NULL || bt->name == NULL)
     return NULL;
-  if (bt->dropItemId == 0 && bt->dropItemName != NULL)
-    bt->dropItemId = Item_FromName(bt->dropItemName);
-  if (bt->dropItemId == 0)
+  bool isOre = strstr(bt->name, "Ore") != NULL;
+  bool isExtra = MinerIsExtraBlock(belowId);
+  if (!isOre && !isExtra)
+    return NULL;
+  uint16_t itemId;
+  if (isExtra && !isOre) {
+    itemId = Item_ForBlock(belowId);
+  } else {
+    if (bt->dropItemId == 0 && bt->dropItemName != NULL)
+      bt->dropItemId = Item_FromName(bt->dropItemName);
+    itemId = bt->dropItemId;
+  }
+  if (itemId == 0)
     return NULL;
   if (out != NULL)
-    *out = bt->dropItemId;
+    *out = itemId;
   return bt;
 }
 
