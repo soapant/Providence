@@ -23,6 +23,7 @@ static const ComponentCraftRelation componentCraftRelations[] = {
     {"gear", "ingot", 4, 1, "tool:file", ".I.", "ITI", ".I."},
     {"gear_small", "ingot", 2, 1, "tool:file", "I..", "I..", "T.."},
     {"pipe", "plate", 4, 1, "tool:hammer", "II.", "IIT", "..."},
+    {"foil", "plate", 1, 1, "tool:hammer", "I..", ".T.", "..."},
 };
 
 static const int wireBundleCounts[] = {2, 4, 8, 16, 32, 64};
@@ -88,12 +89,6 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
 RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(ComponentCraftMaterial);
   shaped("1 O Ring", "RR.", ".T.", "...", "R=Rubber", "T=~1 tool:hammer");
-  shaped("1 Coal Dust", "O..", ".T.", "...", "O=Raw Coal Ore",
-         "T=~1 tool:hammer");
-  shaped("1 Iron Dust", "O..", ".T.", "...", "O=Raw Iron Ore",
-         "T=~1 tool:hammer");
-  shaped("1 Lead Dust", "O..", ".T.", "...", "O=Raw Lead Ore",
-         "T=~1 tool:hammer");
   shaped("1 Steel Linear Guide", "RRF", "...", "...", "R=Steel Rod",
          "F=~1 tool:file");
   shaped("1 Cast Iron Headstock", "I..", "I..", ".T.", "I=Cast Iron Ingot",
