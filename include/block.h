@@ -169,6 +169,7 @@ typedef struct {
   const char *slotTex;
   const char *armTex;
   const char *overlayTex;
+  const char *casingBlock;
   uint16_t cableAmps;
   uint8_t cableMaxTier;
   float cableThickness;
@@ -258,6 +259,7 @@ void World_RegisterLeafTick(void);
 void Block_FlushPendingAtlas(void);
 BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);
+const BlockDef *Block_GetDef(BlockId id);
 BlockType *Block_OreBelow(struct World *world, int x, int y, int z,
                           uint16_t *out);
 BlockId Block_FromName(const char *name);

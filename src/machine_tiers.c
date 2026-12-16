@@ -2,6 +2,7 @@
 #include "block.h"
 #include "block_keys.h"
 #include "game.h"
+#include <ctype.h>
 #include "gui.h"
 #include "items.h"
 #include <stdint.h>
@@ -78,6 +79,12 @@ BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex) {
     icon = b->tex[3];
     if (icon == NULL || (b->tex[2] != NULL && strcmp(icon, b->tex[2]) == 0))
       icon = b->tex[1] ? b->tex[1] : b->tex[0];
+  }
+  if (icon == NULL && b->casingBlock != NULL) {
+    BlockId src = Block_FromName(b->casingBlock);
+    const BlockDef *sd = src != BLOCK_AIR ? Block_GetDef(src) : NULL;
+    if (sd != NULL)
+      icon = sd->tex[3] ? sd->tex[3] : (sd->tex[1] ? sd->tex[1] : sd->tex[0]);
   }
   ItemDef item = {0};
   item.name = b->name;
@@ -157,6 +164,11 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
   for (int f = 2; f < 6; f++)
     b.tex[f] = casingSide;
   b.overlayTex = td->overlayTex;
+  if (td->casingBlock != NULL) {
+    for (int f = 0; f < 6; f++)
+      b.tex[f] = NULL;
+    b.casingBlock = td->casingBlock;
+  }
   b.solid = true;
   b.drop = name;
   b.onInteract = MachineInteractDefault;
@@ -217,6 +229,7 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   MachineTierDef def = {0};
   def.baseName = d->baseName;
   def.overlayTex = d->overlayTex;
+  def.casingBlock = d->casingBlock;
   def.tiers = tiers;
   def.tierCount = tierCount;
   def.machine.kind = MACHINE_KIND_EU_CONSUMER;

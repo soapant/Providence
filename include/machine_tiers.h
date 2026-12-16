@@ -7,6 +7,7 @@ typedef struct MachineTierDef {
   const char *baseName;
   const char *idBase;
   const char *overlayTex;
+  const char *casingBlock;
   const char *iconTex;
   const VoltageTier *tiers;
   int tierCount;
@@ -20,6 +21,7 @@ bool MachineTiers_Register(const MachineTierDef *def);
 typedef struct SimpleMachineDef {
   const char *baseName;
   const char *overlayTex;
+  const char *casingBlock;
   const char *recipeId;
   VoltageTier minTier;
   MachineSlot *slots;

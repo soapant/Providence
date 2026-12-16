@@ -73,6 +73,13 @@ BlockId Block_Register(BlockDef def) {
   EnsureBuiltins();
   if (def.name == NULL)
     return BLOCK_AIR;
+  if (def.casingBlock != NULL) {
+    BlockId src = Block_FromName(def.casingBlock);
+    if (src != BLOCK_AIR)
+      for (int f = 0; f < 6; f++)
+        if (def.tex[f] == NULL)
+          def.tex[f] = defs[src].tex[f];
+  }
   if (def.hardness == 0.0f)
     def.hardness = 2.0f;
   if (def.shape == BLOCK_SHAPE_CONNECTABLE) {
@@ -252,6 +259,16 @@ void Block_InitRegistry(void) {
       malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
   uint16_t *overlayTileIndex =
       malloc(sizeof(uint16_t) * (size_t)(blockCount > 0 ? blockCount : 1));
+  for (BlockId b = 0; b < blockCount; b++) {
+    if (defs[b].casingBlock == NULL)
+      continue;
+    BlockId src = Block_FromName(defs[b].casingBlock);
+    if (src == BLOCK_AIR || src == b)
+      continue;
+    for (int f = 0; f < 6; f++)
+      if (defs[b].tex[f] == NULL)
+        defs[b].tex[f] = defs[src].tex[f];
+  }
   for (BlockId b = 0; b < blockCount; b++) {
     for (int f = 0; f < 6; f++) {
       const char *p = defs[b].tex[f];
@@ -459,6 +476,12 @@ BlockType *Block_GetType(BlockId id) {
   if (id >= blockCount)
     return &registry[0];
   return &registry[id];
+}
+
+const BlockDef *Block_GetDef(BlockId id) {
+  if (id >= blockCount)
+    return NULL;
+  return &defs[id];
 }
 
 BlockType *Block_OreBelow(struct World *world, int x, int y, int z,
