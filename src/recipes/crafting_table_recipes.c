@@ -1,7 +1,15 @@
 #include "recipes.h"
 #include "module_init.h"
 
+static void RelationCraftingDust(const MaterialData *mat) {
+  char ingot[192], dust[192];
+  Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
+  Material_FormName(dust, sizeof(dust), "dust", mat->name);
+  shaped(TextFormat("1 %s",dust),"..C",".T.","...",TextFormat("C=%s",ingot),"T=~1 tool:hammer");
+}
+
 RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
+  MaterialData_ForEachMaterial(RelationCraftingDust);
   recipe("8 Oak Planks -> 1 Chest");
   recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
   recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");
@@ -11,6 +19,10 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("4 Tin Dust + 2 Lead Dust -> 1 Solder Dust");
   recipe("2 Oak Log + ~1 tool:mortar -> 1 Wood Dust");
   recipe("5 Coal Dust + 2 Resin -> 1 Grease");
+  shaped("1 Steel Retainer", "O.O", ".T.", "O.O", "O=Steel Ingot",
+         "T=~1 tool:hammer");
+  shaped("1 Steel Ball", "...", "OTO", "...", "O=Steel Ingot",
+         "T=~1 tool:hammer");
   shaped("1 Coal Dust", "O..", ".T.", "...", "O=Raw Coal Ore",
          "T=~1 tool:hammer");
   shaped("1 Iron Dust", "O..", ".T.", "...", "O=Raw Iron Ore",
@@ -38,7 +50,8 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
       Recipes_SetContext("crafting_table", VOLT_ULV);
     }
     recipe_tier(t,
-                "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
-                "+ 4 material_screw -> 1 voltage_machine_hull");
+                  "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
+                  "+ 4 material_screw -> 1 voltage_machine_hull");
+
   }
 }
