@@ -118,13 +118,11 @@ static void BurnerMinerInit(void) {
       .kind = MACHINE_KIND_PRIMITIVE,
       .voltageTier = VOLT_ULV,
       .tickFn = BurnerMinerTick,
-      .defaultTime = 600,
+      .defaultTime = 300,
   };
   static BlockDef block = {
       .name = "Burner Miner",
-      .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
-                           "assets/block/furnace_side.png",
-                           "assets/block/furnace_front.png"),
+      .overlayTex = "assets/block/machines/miner_overlay.png",
       .solid = true,
       .drop = "Burner Miner",
       .onInteract = MachineInteractDefault,
