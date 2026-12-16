@@ -57,12 +57,42 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
     snprintf(buf, sizeof(buf), "%d %s -> 1 %s", n, wire1x, wireNx);
     recipe(buf);
   }
+
+  for (size_t w = 0;
+       w + 1 < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
+    int n = wireBundleCounts[w];
+    int n2 = wireBundleCounts[w + 1];
+    char wireNx[192], wireN2x[192];
+    snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
+    snprintf(wireN2x, sizeof(wireN2x), "%s %dx Wire", mat->displayName, n2);
+    snprintf(buf, sizeof(buf), "2 %s -> 1 %s", wireNx, wireN2x);
+    recipe(buf);
+  }
+
+  for (size_t w = 0; w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]);
+       w++) {
+    int n = wireBundleCounts[w];
+    int half = n / 2;
+    char wireNx[192], wireHalf[192];
+    snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
+    if (half == 1)
+      snprintf(wireHalf, sizeof(wireHalf), "%s", wire1x);
+    else
+      snprintf(wireHalf, sizeof(wireHalf), "%s %dx Wire", mat->displayName,
+               half);
+    snprintf(buf, sizeof(buf), "1 %s -> 2 %s", wireNx, wireHalf);
+    recipe(buf);
+  }
 }
 
 RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   MaterialData_ForEachMaterial(ComponentCraftMaterial);
   shaped("1 O Ring", "RR.", ".T.", "...", "R=Rubber", "T=~1 tool:hammer");
   shaped("1 Coal Dust", "O..", ".T.", "...", "O=Raw Coal Ore",
+         "T=~1 tool:hammer");
+  shaped("1 Iron Dust", "O..", ".T.", "...", "O=Raw Iron Ore",
+         "T=~1 tool:hammer");
+  shaped("1 Lead Dust", "O..", ".T.", "...", "O=Raw Lead Ore",
          "T=~1 tool:hammer");
   shaped("1 Steel Linear Guide", "RRF", "...", "...", "R=Steel Rod",
          "F=~1 tool:file");
