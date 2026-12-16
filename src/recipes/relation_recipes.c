@@ -279,8 +279,7 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
                    "Grease -> 1 material_rollers");
     recipe_tier(t, "2 material_foil + 1 material_pipe + 1 Ceramic Fibre "
                    "Insulation -> 1 material_sheath");
-    recipe_tier(t, "4 material_wire_fine + 2 material_foil + 1 Resin + 1 "
-                   "Ceramic Fibre Insulation -> 1 material_winding");
+    recipe_tier(t, "4 material_wire_fine + 2 material_foil -> 1 material_winding");
     recipe_tier(t, "2 material_ingot -> 1 material_rod_long");
     recipe_tier(t, "3 material_wire -> 1 material_spring");
   }
