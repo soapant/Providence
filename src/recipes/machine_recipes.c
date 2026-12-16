@@ -34,7 +34,7 @@ static void BuildMachineRecipes(bool assembler) {
       "Drum", "6 material_plate + 2 material_ring + 1 Lip Seal + 1 Gasket");
 
   MachineRecipeSingle("Burner Generator",
-                      "1 Steel Gas Tank + 2 voltage_piston + 1 voltage_motor + "
+                      "1 Steel Gas Tank + 1 voltage_motor + "
                       "1 material_busbar + 1 Gasket + 1 voltage_breaker + 1 "
                       "voltage_circuit + 1 voltage_machine_hull");
 

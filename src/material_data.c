@@ -66,7 +66,7 @@ static const struct {
     {"ingot_hot", "Hot {c} Ingot"},
     {"rotor", "{c} Rotor"},
     {"turbine_blade", "{c} Turbine Blade"},
-    {"wire_fine", "Fine {c} Wire"},
+    {"wire_fine", "{c} Fine Wire"},
     {"lens", "{c} Lens"},
     {"gem", "{c} Gem"},
     {"gem_chipped", "Chipped {c} Gem"},

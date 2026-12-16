@@ -18,5 +18,6 @@ RECIPE_MODULE(FurnaceRelationRecipes, "furnace", VOLT_ULV) {
   MaterialData_ForEachMaterial(RelationFurnaceMaterial);
   recipe("2 Oak Log -> 1 Charcoal Dust");
   recipe("1 Steel Dust -> 1 Steel Ingot");
+  recipe("1 Cast Iron Dust -> 1 Cast Iron Ingot");
   recipe("1 Solder Dust -> 1 Solder Ingot");
 }
