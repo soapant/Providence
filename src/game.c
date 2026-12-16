@@ -871,7 +871,8 @@ void Game_Update(GameState *game) {
   if (!game->hasTarget)
     return;
 
-  if (!game->invOpen && !ctrlHeld && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+  if (!game->invOpen && !ctrlHeld && !altHeld &&
+      IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     ItemStack *useSel = &game->mainInv[27 + game->hotbarSlot];
     Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT, true);
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
@@ -948,7 +949,7 @@ void Game_Update(GameState *game) {
   }
 
   if (!game->invOpen && !game->guiOpen && ctrlHeld &&
-      IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
+      IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     if (!sweepActive) {
       sweepActive = true;
       sweepCount = 0;
@@ -980,7 +981,7 @@ void Game_Update(GameState *game) {
   }
 
   if (!game->invOpen && !game->guiOpen && ctrlHeld &&
-      IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+      IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
     if (!insertSweepActive) {
       insertSweepActive = true;
       insertSweepCount = 0;
@@ -1013,7 +1014,7 @@ void Game_Update(GameState *game) {
   }
 
   if (!game->invOpen && !game->guiOpen && altHeld &&
-      IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
+      IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     if (!drainSweepActive) {
       drainSweepActive = true;
       drainSweepCount = 0;
