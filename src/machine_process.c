@@ -401,8 +401,42 @@ bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
 
 bool Machine_TickCycle(MachineContext *ctx, uint32_t fallbackCycle,
                        bool useEu) {
-  if (useEu && !Machine_PayEu(ctx, VoltageTier_EuPerTick(Machine_EffectiveTier(ctx))))
+  MachinePowerOpts power = {.useEu = useEu};
+  return Machine_TickPowered(ctx, fallbackCycle, &power);
+}
+
+static bool Machine_BurnFuelTick(MachineContext *ctx, int fuelSlot,
+                                 const char *fuelTag, const char *burnKey,
+                                 uint32_t fallbackBurn) {
+  if (burnKey == NULL)
     return false;
+  int burnLeft = BlockState_GetInt(ctx->state, burnKey, 0);
+  if (burnLeft <= 0) {
+    ItemStack *fuel = MachineCtx_Slot(ctx, fuelSlot);
+    if (fuel == NULL || ItemStack_IsEmpty(fuel) ||
+        !Item_HasTag(fuel->id, fuelTag))
+      return false;
+    uint32_t fv = Item_Get(fuel->id)->fuelValue;
+    if (--fuel->count == 0)
+      ItemStack_Clear(fuel);
+    burnLeft = (int)(fv > 0 ? fv : (fallbackBurn > 0 ? fallbackBurn : 200));
+  }
+  BlockState_SetInt(ctx->state, burnKey, burnLeft - 1);
+  return true;
+}
+
+bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
+                         const MachinePowerOpts *power) {
+  if (power != NULL && power->useEu) {
+    if (!Machine_PayEu(ctx, VoltageTier_EuPerTick(Machine_EffectiveTier(ctx))))
+      return false;
+  } else if (power != NULL) {
+    if (!Machine_BurnFuelTick(ctx, power->fuelSlot, power->fuelTag,
+                              power->burnKey, power->fallbackBurn)) {
+      MachineCtx_SetProgress(ctx, 0);
+      return false;
+    }
+  }
   uint32_t cycle =
       ctx->def->defaultTime > 0 ? ctx->def->defaultTime : fallbackCycle;
   int progress = MachineCtx_GetProgress(ctx) + 1;

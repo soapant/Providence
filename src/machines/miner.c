@@ -31,7 +31,7 @@ static void MinerTick(MachineContext *ctx) {
   if (slot == NULL)
     return;
   VoltageTier tier = Machine_EffectiveTier(ctx);
-  if (!Machine_TickCycle(ctx, 200, true))
+  if (!Machine_TickPowered(ctx, 200, MACHINE_POWER_EU))
     return;
   Machine_ProduceItem(slot, out, 1u + (uint32_t)tier / 4u);
 }
@@ -96,22 +96,11 @@ static void BurnerMinerTick(MachineContext *ctx) {
   ItemStack *outSlot = Machine_OutputSlot(ctx, BURNER_MINER_OUT_SLOT, out);
   if (outSlot == NULL)
     return;
-  int burnLeft = BlockState_GetInt(ctx->state, BURNER_MINER_BURN_KEY, 0);
-  if (burnLeft <= 0) {
-    ItemStack *fuel = MachineCtx_Slot(ctx, BURNER_MINER_FUEL_SLOT);
-    if (fuel == NULL || ItemStack_IsEmpty(fuel) ||
-        !Item_HasTag(fuel->id, BURNER_MINER_FUEL_TAG)) {
-      MachineCtx_SetProgress(ctx, 0);
-      return;
-    }
-    uint32_t fv = Item_Get(fuel->id)->fuelValue;
-    if (--fuel->count == 0)
-      ItemStack_Clear(fuel);
-    burnLeft = (int)(fv > 0 ? fv : BURNER_MINER_DEFAULT_BURN);
-  }
-  burnLeft--;
-  BlockState_SetInt(ctx->state, BURNER_MINER_BURN_KEY, burnLeft);
-  if (!Machine_TickCycle(ctx, 300, false))
+  if (!Machine_TickPowered(ctx, 300,
+                            MACHINE_POWER_BURNER(BURNER_MINER_FUEL_SLOT,
+                                                 BURNER_MINER_FUEL_TAG,
+                                                 BURNER_MINER_BURN_KEY,
+                                                 BURNER_MINER_DEFAULT_BURN)))
     return;
   Machine_ProduceItem(outSlot, out, 1);
 }
