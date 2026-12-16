@@ -8,12 +8,8 @@
 #define COKE_RECIPE_ID "coke_oven"
 
 static MachineSlot slots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN,  MACHINE_SLOT_IN,  MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT, MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void CokeOvenInit(void) {

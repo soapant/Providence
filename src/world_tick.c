@@ -388,8 +388,7 @@ static void RandomTickPass(World *world, uint64_t now) {
 
 #define ORE_REGROW_TICKS 0
 
-void World_ScheduleOreRegrow(World *world, int x, int y, int z,
-                             BlockId block) {
+void World_ScheduleOreRegrow(World *world, int x, int y, int z, BlockId block) {
   if (world == NULL || block == BLOCK_AIR)
     return;
   for (int i = 0; i < world->oreRegrowCount; i++) {

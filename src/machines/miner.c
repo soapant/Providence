@@ -97,10 +97,10 @@ static void BurnerMinerTick(MachineContext *ctx) {
   if (outSlot == NULL)
     return;
   if (!Machine_TickPowered(ctx, 300,
-                            MACHINE_POWER_BURNER(BURNER_MINER_FUEL_SLOT,
-                                                 BURNER_MINER_FUEL_TAG,
-                                                 BURNER_MINER_BURN_KEY,
-                                                 BURNER_MINER_DEFAULT_BURN)))
+                           MACHINE_POWER_BURNER(BURNER_MINER_FUEL_SLOT,
+                                                BURNER_MINER_FUEL_TAG,
+                                                BURNER_MINER_BURN_KEY,
+                                                BURNER_MINER_DEFAULT_BURN)))
     return;
   Machine_ProduceItem(outSlot, out, 1);
 }

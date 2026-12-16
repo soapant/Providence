@@ -7,8 +7,8 @@
 #include <string.h>
 #include <strings.h>
 
-static int ChainAppendNode(ChainGraph *g, uint8_t kind, uint32_t id,
-                           int depth, const char *tag) {
+static int ChainAppendNode(ChainGraph *g, uint8_t kind, uint32_t id, int depth,
+                           const char *tag) {
   if (g->nodeCount >= CHAIN_MAX_NODES) {
     g->truncated = true;
     return -1;
@@ -40,8 +40,7 @@ static int ChainAppendNode(ChainGraph *g, uint8_t kind, uint32_t id,
 
 static int ChainFindTagNode(const ChainGraph *g, const char *key) {
   for (int i = 0; i < g->nodeCount; i++)
-    if (g->nodes[i].kind == CHAIN_KIND_TAG &&
-        strcmp(g->nodes[i].tag, key) == 0)
+    if (g->nodes[i].kind == CHAIN_KIND_TAG && strcmp(g->nodes[i].tag, key) == 0)
       return i;
   return -1;
 }
@@ -262,8 +261,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
   memset(leafMemoItem, -1, sizeof(int) * (size_t)itemCount);
   memset(leafMemoFluid, -1, sizeof(int) * (size_t)fluidCount);
   int targetIdx = ChainAppendNode(
-      out, targetKind,
-      targetKind == CHAIN_KIND_ITEM ? targetItem : targetFluid, 0, NULL);
+      out, targetKind, targetKind == CHAIN_KIND_ITEM ? targetItem : targetFluid,
+      0, NULL);
   if (targetKind == CHAIN_KIND_ITEM && targetItem < itemCount) {
     visItem[targetItem] = 1;
     if (targetIdx >= 0)
@@ -290,13 +289,13 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
       if (upstream && nodeLeaf)
         continue;
       if (node.kind == CHAIN_KIND_ITEM)
-        found = upstream ? Recipes_FindByOutput((ItemId)node.id, scratch,
-                                                 recipeCount)
-                         : Recipes_FindByInput((ItemId)node.id, scratch,
-                                               recipeCount);
+        found =
+            upstream
+                ? Recipes_FindByOutput((ItemId)node.id, scratch, recipeCount)
+                : Recipes_FindByInput((ItemId)node.id, scratch, recipeCount);
       else
-        found = FindFluidRecipes((FluidId)node.id, upstream, scratch,
-                                 recipeCount);
+        found =
+            FindFluidRecipes((FluidId)node.id, upstream, scratch, recipeCount);
       int chosenPos = -1;
       if (upstream && found > 0) {
         int bestDepth = CHAIN_DEPTH_INF;
@@ -313,8 +312,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
           bool cyclic = false;
           for (int ii2 = 0; ii2 < cand->inputCount && !cyclic; ii2++) {
             const Ingredient *cing = &cand->inputs[ii2];
-            if (cing->kind != INGREDIENT_ITEM &&
-                cing->kind != INGREDIENT_FLUID)
+            if (cing->kind != INGREDIENT_ITEM && cing->kind != INGREDIENT_FLUID)
               continue;
             if ((node.kind == CHAIN_KIND_ITEM &&
                  cing->kind == INGREDIENT_ITEM &&
@@ -378,8 +376,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
             }
           }
           bool primary = outPos == 0;
-          bool trace = nodeOutAmt > 0 && maxOutAmt > 0 &&
-                       nodeOutAmt * 20 < maxOutAmt;
+          bool trace =
+              nodeOutAmt > 0 && maxOutAmt > 0 && nodeOutAmt * 20 < maxOutAmt;
 
           int eff = ChainRecipeEffectiveTier(cand);
           int candDepth = CHAIN_DEPTH_INF;
@@ -463,15 +461,15 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
               !visItem[ing->item]) {
             visItem[ing->item] = 1;
             int nidx = ChainAppendNode(out, CHAIN_KIND_ITEM, ing->item,
-                                        node.depth + 1, NULL);
+                                       node.depth + 1, NULL);
             if (nidx < 0)
               break;
             itemNodeIdx[ing->item] = nidx;
-          } else if (ing->kind == INGREDIENT_FLUID &&
-                     ing->fluid < fluidCount && !visFluid[ing->fluid]) {
+          } else if (ing->kind == INGREDIENT_FLUID && ing->fluid < fluidCount &&
+                     !visFluid[ing->fluid]) {
             visFluid[ing->fluid] = 1;
             int nidx = ChainAppendNode(out, CHAIN_KIND_FLUID, ing->fluid,
-                                        node.depth + 1, NULL);
+                                       node.depth + 1, NULL);
             if (nidx < 0)
               break;
             fluidNodeIdx[ing->fluid] = nidx;
@@ -485,8 +483,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
                          used > 0 ? "," : "", ing->tags[t]);
             }
             if (key[0] != '\0' && ChainFindTagNode(out, key) < 0 &&
-                ChainAppendNode(out, CHAIN_KIND_TAG, 0, node.depth + 1,
-                                key) < 0)
+                ChainAppendNode(out, CHAIN_KIND_TAG, 0, node.depth + 1, key) <
+                    0)
               break;
           }
         }
@@ -699,7 +697,8 @@ static int ChainNodeTier(const ChainNode *node) {
 }
 
 static int ChainRecipeEffectiveTier(const Recipe *r) {
-  int tier = r->scienceTier > r->voltageFloor ? r->scienceTier : r->voltageFloor;
+  int tier =
+      r->scienceTier > r->voltageFloor ? r->scienceTier : r->voltageFloor;
   for (int i = 0; i < r->inputCount; i++) {
     const Ingredient *ing = &r->inputs[i];
     int it = tier;
@@ -782,8 +781,7 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
   fputs(", \"displayName\": ", f);
   ChainJStr(f, tdisp);
   fprintf(f, ", \"tier\": %d", ttier);
-  fprintf(f,
-          "},\n  \"direction\": %s, \"maxDepth\": %d, \"truncated\": %s,\n",
+  fprintf(f, "},\n  \"direction\": %s, \"maxDepth\": %d, \"truncated\": %s,\n",
           graph->direction == (CHAIN_UPSTREAM | CHAIN_DOWNSTREAM)
               ? "\"both\""
               : (graph->direction & CHAIN_DOWNSTREAM ? "\"downstream\""
@@ -840,20 +838,21 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
     double timeSeconds = ticks / 20.0;
     if (r->scienceTier < VOLT_COUNT)
       timeByTier[r->scienceTier] += timeSeconds;
-    fprintf(f, "    {\"index\": %d, \"machine\": ", graph->recipes[i].recipeIndex);
-    ChainJStr(f, r->machine);
     fprintf(f,
-            ", \"mode\": %d, \"scienceTier\": %d, \"effectiveTier\": %d, "
-            "\"euPerTick\": %u, \"timeSeconds\": %g, \"depth\": %d, \"inputs\": [",
-            (int)r->mode, (int)r->scienceTier, ChainRecipeEffectiveTier(r),
-            (unsigned)r->euPerTick, timeSeconds,
-            graph->recipes[i].depth);
+            "    {\"index\": %d, \"machine\": ", graph->recipes[i].recipeIndex);
+    ChainJStr(f, r->machine);
+    fprintf(
+        f,
+        ", \"mode\": %d, \"scienceTier\": %d, \"effectiveTier\": %d, "
+        "\"euPerTick\": %u, \"timeSeconds\": %g, \"depth\": %d, \"inputs\": [",
+        (int)r->mode, (int)r->scienceTier, ChainRecipeEffectiveTier(r),
+        (unsigned)r->euPerTick, timeSeconds, graph->recipes[i].depth);
     for (int j = 0; j < r->inputCount; j++) {
       if (j > 0)
         fputs(", ", f);
-      ChainWriteIngredient(
-          f, &r->inputs[j], 100, false,
-          r->inputNonconsumable != NULL && r->inputNonconsumable[j] != 0);
+      ChainWriteIngredient(f, &r->inputs[j], 100, false,
+                           r->inputNonconsumable != NULL &&
+                               r->inputNonconsumable[j] != 0);
     }
     fputs("], \"outputs\": [", f);
     for (int j = 0; j < r->outputCount; j++) {

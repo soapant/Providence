@@ -657,9 +657,9 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
             (d->flags & GUI_SLOT_FLAG_NO_QUICK) ||
             (d->flags & GUI_SLOT_FLAG_ITEM_LIST))
           continue;
-        bool dIsInv =
-            !d->worldBound && (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0 &&
-            (d->flags & GUI_SLOT_FLAG_CONTAINER) == 0;
+        bool dIsInv = !d->worldBound &&
+                      (d->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0 &&
+                      (d->flags & GUI_SLOT_FLAG_CONTAINER) == 0;
         if (srcIsInv && dIsInv)
           continue;
         if (!srcIsInv && !dIsInv)
@@ -932,14 +932,14 @@ static Model Drop_GetItemModel(ItemId id) {
   const float h = 0.15f;
   ItemUV uv = Item_GetIconUV(id);
   static const Vector3 corners[8] = {
-      {-h, -h, 0}, {h, -h, 0}, {h, h, 0}, {-h, h, 0},
+      {-h, -h, 0}, {h, -h, 0},  {h, h, 0},  {-h, h, 0},
       {h, -h, 0},  {-h, -h, 0}, {-h, h, 0}, {h, h, 0},
   };
   const float uvs[8][2] = {{uv.u0, uv.v1}, {uv.u1, uv.v1}, {uv.u1, uv.v0},
                            {uv.u0, uv.v0}, {uv.u0, uv.v1}, {uv.u1, uv.v1},
                            {uv.u1, uv.v0}, {uv.u0, uv.v0}};
   static const Vector3 normals[8] = {
-      {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {0, 0, 1},
+      {0, 0, 1},  {0, 0, 1},  {0, 0, 1},  {0, 0, 1},
       {0, 0, -1}, {0, 0, -1}, {0, 0, -1}, {0, 0, -1},
   };
 
@@ -1250,7 +1250,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       if (it && it->durability > 0) {
         snprintf(durBuf, sizeof(durBuf), "Durability: %u/%u",
                  (unsigned)(hotStack.durability != 0 ? hotStack.durability
-                                                      : it->durability),
+                                                     : it->durability),
                  it->durability);
         lines[lineCount++] = durBuf;
       }

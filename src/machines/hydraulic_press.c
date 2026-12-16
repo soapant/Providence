@@ -8,12 +8,8 @@
 #define HYDRAULIC_PRESS_RECIPE_ID "hydraulic_press"
 
 static MachineSlot hydraulicPressSlots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN, MACHINE_SLOT_IN,  MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN, MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void HydraulicPressInit(void) {

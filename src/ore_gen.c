@@ -172,8 +172,8 @@ static bool DepositRollChunk(uint64_t seed, int chunkX, int chunkZ,
   if (depositCount == 0)
     return false;
   uint64_t rng = OreMix(OreSetSeed(seed, chunkX, chunkZ) ^ 0xDE90511ULL);
-  uint32_t roll = OreRandBelow(
-      &rng, (uint32_t)(depositTotalWeight + DEPOSIT_MISS_WEIGHT));
+  uint32_t roll =
+      OreRandBelow(&rng, (uint32_t)(depositTotalWeight + DEPOSIT_MISS_WEIGHT));
   const DepositEntry *picked = NULL;
   for (int i = 0; i < depositCount; i++) {
     if (roll < (uint32_t)deposits[i].weight) {

@@ -8,11 +8,8 @@
 #define SMELT_RECIPE_ID "smelter"
 
 static MachineSlot slots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN,  MACHINE_SLOT_IN,  MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void SmelterInit(void) {

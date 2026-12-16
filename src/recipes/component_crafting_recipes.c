@@ -45,8 +45,8 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
   Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   char wire1x[192];
   snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
-  snprintf(buf, sizeof(buf), "~1 tool:wire_cutter + 1 %s -> 1 %s",
-           inName, wire1x);
+  snprintf(buf, sizeof(buf), "~1 tool:wire_cutter + 1 %s -> 1 %s", inName,
+           wire1x);
   recipe(buf);
 
   for (size_t w = 0; w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]);

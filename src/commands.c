@@ -21,8 +21,8 @@
 
 typedef struct GameState GameState;
 typedef void (*CmdExecFn)(GameState *game, const char *rest);
-typedef int (*CmdSuggestFn)(GameState *game, const char *rest,
-                            const char **out, int max, int *argOffset);
+typedef int (*CmdSuggestFn)(GameState *game, const char *rest, const char **out,
+                            int max, int *argOffset);
 
 typedef struct {
   const char *name;
@@ -85,7 +85,8 @@ static int NextToken(const char **p, char *tok, size_t cap) {
 }
 
 static bool TokenEqualsCI(const char *tok, int tokLen, const char *word) {
-  return (int)strlen(word) == tokLen && strncasecmp(tok, word, (size_t)tokLen) == 0;
+  return (int)strlen(word) == tokLen &&
+         strncasecmp(tok, word, (size_t)tokLen) == 0;
 }
 
 static bool PrefixMatchesCI(const char *candidate, const char *prefix) {
@@ -359,13 +360,15 @@ static void CmdClear(GameState *game, const char *rest) {
   }
   uint64_t removed = 0;
   for (int i = 0; i < 36; i++) {
-    if (game->mainInv[i].count > 0 && (id == ITEM_NONE || game->mainInv[i].id == id)) {
+    if (game->mainInv[i].count > 0 &&
+        (id == ITEM_NONE || game->mainInv[i].id == id)) {
       removed += game->mainInv[i].count;
       game->mainInv[i] = (ItemStack){0};
     }
   }
   for (int i = 0; i < 9; i++) {
-    if (game->craftInv[i].count > 0 && (id == ITEM_NONE || game->craftInv[i].id == id)) {
+    if (game->craftInv[i].count > 0 &&
+        (id == ITEM_NONE || game->craftInv[i].id == id)) {
       removed += game->craftInv[i].count;
       game->craftInv[i] = (ItemStack){0};
     }
@@ -375,7 +378,8 @@ static void CmdClear(GameState *game, const char *rest) {
     game->cursorStack = (ItemStack){0};
   }
   if (id == ITEM_NONE)
-    CmdSay(false, "Cleared inventory (%llu items)", (unsigned long long)removed);
+    CmdSay(false, "Cleared inventory (%llu items)",
+           (unsigned long long)removed);
   else
     CmdSay(false, "Cleared %llu x %s", (unsigned long long)removed, name);
 }
@@ -544,29 +548,28 @@ static void CmdVersion(GameState *game, const char *rest) {
 
 static void CmdSave(GameState *game, const char *rest) {
   (void)rest;
-  bool ok = World_Save(&game->world, game->player.camera.position,
-                       game->player.yaw, game->player.pitch, CMD_SAVE_PATH,
-                       game->mainInv, 36, game->craftInv, 9,
-                       &game->cursorStack, game->hotbarSlot);
+  bool ok =
+      World_Save(&game->world, game->player.camera.position, game->player.yaw,
+                 game->player.pitch, CMD_SAVE_PATH, game->mainInv, 36,
+                 game->craftInv, 9, &game->cursorStack, game->hotbarSlot);
   CmdSay(!ok, ok ? "Saved world" : "Failed to save world");
 }
 
 static const CommandDef commands[] = {
-    {"clear", "/clear [item]", "Clear inventory, or one item type",
-     CmdClear, SuggestItems},
-    {"give", "/give <item> [count]", "Give yourself an item",
-     CmdGive, SuggestItems},
-    {"help", "/help [command]", "List commands or show usage",
-     CmdHelp, SuggestHelpArg},
+    {"clear", "/clear [item]", "Clear inventory, or one item type", CmdClear,
+     SuggestItems},
+    {"give", "/give <item> [count]", "Give yourself an item", CmdGive,
+     SuggestItems},
+    {"help", "/help [command]", "List commands or show usage", CmdHelp,
+     SuggestHelpArg},
     {"save", "/save", "Save the world now", CmdSave, NULL},
-    {"setblock", "/setblock <x> <y> <z> <block>", "Place a block",
-     CmdSetblock, SuggestSetblockArg},
+    {"setblock", "/setblock <x> <y> <z> <block>", "Place a block", CmdSetblock,
+     SuggestSetblockArg},
     {"sethome", "/sethome <name>", "Store current position as a home",
      CmdSethome, NULL},
     {"stacksize", "/stacksize <1-2147483647|default>",
      "Set max stack size for all items", CmdStacksize, NULL},
-    {"tech", "/tech <tier>", "Set science/tech tier", CmdTech,
-     SuggestTiers},
+    {"tech", "/tech <tier>", "Set science/tech tier", CmdTech, SuggestTiers},
     {"time", "/time <ticks>", "Set world tick counter", CmdTime, NULL},
     {"tp", "/tp <x> <y> <z>", "Teleport (~ = relative)", CmdTp, NULL},
     {"tphome", "/tphome <name>", "Teleport to a stored home", CmdTphome,
@@ -631,8 +634,8 @@ static void ComputeSuggestions(GameState *game) {
       return;
     suggestArgStart = (int)(prefix - cmd.text);
     suggestIsCommand = true;
-    for (size_t i = 0;
-         i < sizeof(commands) / sizeof(commands[0]) && suggestCount < CMD_SUGGEST_MAX;
+    for (size_t i = 0; i < sizeof(commands) / sizeof(commands[0]) &&
+                       suggestCount < CMD_SUGGEST_MAX;
          i++)
       if (PrefixMatchesCI(commands[i].name, prefix))
         suggestOut[suggestCount++] = commands[i].name;
@@ -651,8 +654,8 @@ static void ComputeSuggestions(GameState *game) {
     return;
   const char *rest = SkipSpaces(sp);
   int argOffset = 0;
-  suggestCount = def->suggest(game, rest, suggestOut, CMD_SUGGEST_MAX,
-                               &argOffset);
+  suggestCount =
+      def->suggest(game, rest, suggestOut, CMD_SUGGEST_MAX, &argOffset);
   suggestArgStart = (int)(rest - cmd.text) + argOffset;
   if (cmd.sel >= suggestCount)
     cmd.sel = suggestCount > 0 ? suggestCount - 1 : 0;
@@ -781,9 +784,8 @@ bool Commands_Update(GameState *game) {
   if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
     char toRun[CMD_TEXT_MAX];
     snprintf(toRun, sizeof(toRun), "%s", cmd.text);
-    if (cmd.len > 1 &&
-        (cmd.histCount == 0 ||
-         strcmp(cmd.history[cmd.histCount - 1], toRun) != 0)) {
+    if (cmd.len > 1 && (cmd.histCount == 0 ||
+                        strcmp(cmd.history[cmd.histCount - 1], toRun) != 0)) {
       if (cmd.histCount >= CMD_HISTORY_MAX) {
         memmove(&cmd.history[0], &cmd.history[1],
                 (CMD_HISTORY_MAX - 1) * sizeof(cmd.history[0]));
@@ -841,7 +843,8 @@ void Commands_Draw(GameState *game) {
     if (wi > boxW)
       boxW = wi;
     for (int i = 0; i < shown; i++) {
-      float w = MeasureTextEx(Ui_Font(), suggestOut[i], smallSize, 0).x + pad * 2;
+      float w =
+          MeasureTextEx(Ui_Font(), suggestOut[i], smallSize, 0).x + pad * 2;
       if (w > boxW)
         boxW = w;
     }
@@ -866,7 +869,7 @@ void Commands_Draw(GameState *game) {
     float textW = MeasureTextEx(Ui_Font(), cmd.text, fontSize, 0).x;
     DrawTextEx(Ui_Font(), cmd.text, (Vector2){x + pad, cy}, fontSize, 0, WHITE);
     if ((int)(GetTime() * 2.0) % 2 == 0)
-      DrawRectangle((int)(x + pad + textW + 2), (int)(cy + 2), 2,
-                    (int)fontSize, WHITE);
+      DrawRectangle((int)(x + pad + textW + 2), (int)(cy + 2), 2, (int)fontSize,
+                    WHITE);
   }
 }

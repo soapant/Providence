@@ -316,8 +316,7 @@ static void Game_SweepMergeInto(GameState *game, ItemStack *stack, int lo,
                                 int hi, bool emptySlots) {
   uint64_t maxs = (uint64_t)ItemStack_Max(stack->id);
   Item *it = Item_Get(stack->id);
-  bool mergeable =
-      it != NULL && it->durability == 0 && it->fluidCapacity == 0;
+  bool mergeable = it != NULL && it->durability == 0 && it->fluidCapacity == 0;
   for (int i = lo; i < hi && stack->count > 0; i++) {
     ItemStack *dst = &game->mainInv[i];
     if (emptySlots) {
@@ -333,9 +332,8 @@ static void Game_SweepMergeInto(GameState *game, ItemStack *stack, int lo,
       if (dst->id != stack->id || dst->fluid.id != stack->fluid.id ||
           dst->fluid.amount != stack->fluid.amount || dst->count >= maxs)
         continue;
-      uint64_t move = maxs - dst->count < stack->count
-                          ? maxs - dst->count
-                          : stack->count;
+      uint64_t move =
+          maxs - dst->count < stack->count ? maxs - dst->count : stack->count;
       dst->count += move;
       stack->count -= move;
     }
@@ -375,8 +373,7 @@ static int sweepCoords[512][3];
 static int sweepCount = 0;
 static bool sweepActive = false;
 
-static void Game_SpawnDrop(GameState *game, int bx, int by, int bz,
-                           ItemId id) {
+static void Game_SpawnDrop(GameState *game, int bx, int by, int bz, ItemId id) {
   Vector3 pos = {(float)bx + 0.5f, (float)by + 0.5f, (float)bz + 0.5f};
   Vector3 vel = {0.0f, 3.0f, 0.0f};
   DroppedItem *d = GameAllocDrop(game);
@@ -458,7 +455,7 @@ static KeybindEntry keybinds[32];
 static int keybindCount = 0;
 
 bool Input_RegisterKeybind(int key, unsigned contexts, KeybindFn fn,
-                             void *user) {
+                           void *user) {
   if (fn == NULL || contexts == 0 || keybindCount >= 32)
     return false;
   keybinds[keybindCount++] = (KeybindEntry){key, contexts, fn, user};
@@ -839,8 +836,8 @@ void Game_Update(GameState *game) {
                   if (a == 0 && b == 0)
                     continue;
                   Game_BreakBlockAt(game, bx + a * ux + b * vx,
-                                    by + a * uy + b * vy,
-                                    bz + a * uz + b * vz, held, true);
+                                    by + a * uy + b * vy, bz + a * uz + b * vz,
+                                    held, true);
                 }
               }
             }
@@ -962,7 +959,8 @@ void Game_Draw3D(GameState *game) {
             int cy2 = by + oa * uy + ob * vy;
             int cz2 = bz + oa * uz + ob * vz;
             if (oa != 0 || ob != 0) {
-              BlockId nid = (BlockId)World_GetBlock(&game->world, cx2, cy2, cz2);
+              BlockId nid =
+                  (BlockId)World_GetBlock(&game->world, cx2, cy2, cz2);
               if (nid == BLOCK_AIR)
                 continue;
               BlockType *nt = Block_GetType(nid);
@@ -975,8 +973,9 @@ void Game_Draw3D(GameState *game) {
                           (float)cz2 + 0.5f};
             DrawCube(c2, 1.02f, 1.02f, 1.02f, (Color){0, 0, 0, a});
             float s = 1.02f + t * 0.04f;
-            DrawCubeWires(c2, s, s, s,
-                          (Color){255, 255, 255, (unsigned char)(80 + t * 120)});
+            DrawCubeWires(
+                c2, s, s, s,
+                (Color){255, 255, 255, (unsigned char)(80 + t * 120)});
           }
         }
       }
@@ -1021,13 +1020,12 @@ void Game_DrawHotbar(GameState *game) {
     if (st->count > 0) {
       DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8),
                     true);
-      const char *countText =
-          TextFormat("%llu", (unsigned long long)st->count);
+      const char *countText = TextFormat("%llu", (unsigned long long)st->count);
       float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
-      DrawTextEx(Ui_Font(), countText,
-                 (Vector2){(float)(x + slotSize - 4) - tw,
-                           (float)(y + slotSize - 20)},
-                 Ui_Scale(20), 0, WHITE);
+      DrawTextEx(
+          Ui_Font(), countText,
+          (Vector2){(float)(x + slotSize - 4) - tw, (float)(y + slotSize - 20)},
+          Ui_Scale(20), 0, WHITE);
     }
   }
 

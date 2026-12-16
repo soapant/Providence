@@ -8,11 +8,8 @@
 #define KILN_RECIPE_ID "kiln"
 
 static MachineSlot kilnSlots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN,  MACHINE_SLOT_IN,  MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void KilnInit(void) {

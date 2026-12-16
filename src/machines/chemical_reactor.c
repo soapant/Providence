@@ -8,11 +8,8 @@
 #define CHEM_RECIPE_ID "chemical_reactor"
 
 static MachineSlot slots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN,  MACHINE_SLOT_IN,  MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void ChemicalReactorInit(void) {

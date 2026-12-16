@@ -149,6 +149,7 @@ void MachineCtx_SetProgress(MachineContext *ctx, int progress);
 uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu);
 bool Machine_PayEu(MachineContext *ctx, uint64_t eu);
 bool Machine_TickCycle(MachineContext *ctx, uint32_t fallbackCycle, bool useEu);
+
 typedef struct MachinePowerOpts {
   bool useEu;
   int fuelSlot;
@@ -156,14 +157,15 @@ typedef struct MachinePowerOpts {
   const char *burnKey;
   uint32_t fallbackBurn;
 } MachinePowerOpts;
+
 bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
                          const MachinePowerOpts *power);
 #define MACHINE_POWER_EU (&(MachinePowerOpts){.useEu = true})
-#define MACHINE_POWER_BURNER(fuelSlot_, fuelTag_, burnKey_, fallbackBurn_)   \
-  (&(MachinePowerOpts){.useEu = false,                                        \
-                       .fuelSlot = (fuelSlot_),                               \
-                       .fuelTag = (fuelTag_),                                 \
-                       .burnKey = (burnKey_),                                 \
+#define MACHINE_POWER_BURNER(fuelSlot_, fuelTag_, burnKey_, fallbackBurn_)     \
+  (&(MachinePowerOpts){.useEu = false,                                         \
+                       .fuelSlot = (fuelSlot_),                                \
+                       .fuelTag = (fuelTag_),                                  \
+                       .burnKey = (burnKey_),                                  \
                        .fallbackBurn = (fallbackBurn_)})
 ItemStack *Machine_OutputSlot(MachineContext *ctx, int idx, ItemId out);
 void Machine_ProduceItem(ItemStack *slot, ItemId out, uint64_t yield);

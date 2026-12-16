@@ -12,9 +12,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-static uint64_t ItemMaxStack(ItemId id) {
-  return (uint64_t)ItemStack_Max(id);
-}
+static uint64_t ItemMaxStack(ItemId id) { return (uint64_t)ItemStack_Max(id); }
 
 static FluidId SlotFluid(GuiSlot *sl) {
   FluidStack fs = {0, 0};
@@ -48,8 +46,8 @@ static void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
     if (ItemStack_IsEmpty(dst) || !StacksMatch(*dst, *item) ||
         dst->count >= maxs)
       continue;
-    uint64_t take = maxs - dst->count < item->count ? maxs - dst->count
-                                                    : item->count;
+    uint64_t take =
+        maxs - dst->count < item->count ? maxs - dst->count : item->count;
     if (!ItemStack_CanMerge(dst, item->id, take))
       continue;
     dst->count += take;
@@ -406,10 +404,9 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
         }
       } else {
         Item *histItem = Item_Get(stored);
-        bool nextScience =
-            histItem != NULL &&
-            histItem->scienceTier == (uint8_t)(techTier + 1) &&
-            Item_HasTag(stored, "science");
+        bool nextScience = histItem != NULL &&
+                           histItem->scienceTier == (uint8_t)(techTier + 1) &&
+                           Item_HasTag(stored, "science");
         if (histItem == NULL || histItem->scienceTier <= techTier ||
             nextScience) {
           itemHistoryStacks[i] = (ItemStack){stored, 1, {0, 0}};
@@ -419,13 +416,12 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
       }
     }
     int r = i / ITEM_LIST_COLS, c = i % ITEM_LIST_COLS;
-    int histSlotIdx =
-        Gui_AddSlot(screen,
-                    (Rectangle){(float)(x + pad + c * step),
-                                (float)(historyY + r * step), (float)slotSize,
-                                (float)slotSize},
-                    itemHistoryStacks[i].count > 0 ? &itemHistoryStacks[i] : NULL,
-                    histFlags, i);
+    int histSlotIdx = Gui_AddSlot(
+        screen,
+        (Rectangle){(float)(x + pad + c * step), (float)(historyY + r * step),
+                    (float)slotSize, (float)slotSize},
+        itemHistoryStacks[i].count > 0 ? &itemHistoryStacks[i] : NULL,
+        histFlags, i);
     if (histSlotIdx >= 0 && histFluid != FLUID_NONE)
       screen->slots[histSlotIdx].fluidEntry = histFluid;
   }
@@ -762,9 +758,9 @@ static int UiSortCompare(const ItemStack *a, const ItemStack *b) {
   const Item *ia = Item_Get(a->id);
   const Item *ib = Item_Get(b->id);
   const char *na = ia != NULL && ia->displayName != NULL ? ia->displayName
-                                                        : (ia ? ia->name : "");
+                                                         : (ia ? ia->name : "");
   const char *nb = ib != NULL && ib->displayName != NULL ? ib->displayName
-                                                        : (ib ? ib->name : "");
+                                                         : (ib ? ib->name : "");
   int c = strcasecmp(na, nb);
   if (c != 0)
     return c;
@@ -861,8 +857,7 @@ void Ui_SortInventories(GameState *game) {
 
 static void UiSortForSlot(GameState *game, GuiSlot *slot) {
   if (slot != NULL && slot->stack != NULL && !slot->worldBound &&
-      slot->stack >= &game->mainInv[0] &&
-      slot->stack < &game->mainInv[36]) {
+      slot->stack >= &game->mainInv[0] && slot->stack < &game->mainInv[36]) {
     UiSortStacks(game->mainInv, 27);
     return;
   }
@@ -1168,7 +1163,8 @@ static ItemId RecipeView_FirstInvMatch(GameState *game, const Ingredient *ing,
   return ITEM_NONE;
 }
 
-static bool RecipeView_SameIngredient(const Ingredient *a, const Ingredient *b) {
+static bool RecipeView_SameIngredient(const Ingredient *a,
+                                      const Ingredient *b) {
   if (a->kind != b->kind)
     return false;
   if (a->kind == INGREDIENT_ITEM)
@@ -1418,8 +1414,9 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
           continue;
         if (!Ingredient_MatchesItem(ing, src->id) || src->count == 0)
           continue;
-        uint64_t take =
-            src->count < (moveTarget - moved) ? src->count : (moveTarget - moved);
+        uint64_t take = src->count < (moveTarget - moved)
+                            ? src->count
+                            : (moveTarget - moved);
         src->count -= take;
         ItemStack ns = dst;
         if (ns.count == 0) {
@@ -1698,8 +1695,8 @@ static void RecipeView_DrawInfo(GameState *game, int w, int h,
   float y = (float)l.contentY + 8.0f;
   for (int i = 0; i < info->lineCount; i++) {
     Vector2 ts = MeasureTextEx(Ui_Font(), info->lines[i], Ui_Scale(22), 0);
-    DrawTextEx(Ui_Font(), info->lines[i],
-               (Vector2){cx - ts.x * 0.5f, y}, Ui_Scale(22), 0, WHITE);
+    DrawTextEx(Ui_Font(), info->lines[i], (Vector2){cx - ts.x * 0.5f, y},
+               Ui_Scale(22), 0, WHITE);
     y += Ui_Scale(30);
   }
 
@@ -1991,8 +1988,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
             int pick = (int)(GetTime() * 1.0) % matchCount;
             slots[i] = (ItemStack){matches[pick], ing->amount, {0, 0}};
             Item *pickItem = Item_Get(matches[pick]);
-            slots[i].durability =
-                pickItem != NULL ? pickItem->durability : 0;
+            slots[i].durability = pickItem != NULL ? pickItem->durability : 0;
             free(matches);
           }
         }
@@ -2168,8 +2164,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
   if (hoverRecipeBookmark) {
     if (BookmarkSweepConsume(hoverRecipeItem, hoverRecipeFluid))
       RecipeView_BookmarkTarget(game, hoverRecipeItem, hoverRecipeFluid);
-  }
-  else
+  } else
     RecipeView_OpenTarget(game, hoverRecipeItem, hoverRecipeFluid,
                           hoverRecipeMode);
   if (r->energyType == RECIPE_ENERGY_EU) {
@@ -2235,7 +2230,8 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         Ui_DrawPanelTex(slotTex, fillBtn,
                         canFillNow ? Ui_Tint(hot) : (Color){255, 90, 90, 255});
       else {
-        DrawRectangleRec(fillBtn, canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
+        DrawRectangleRec(fillBtn,
+                         canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
         DrawRectangleLinesEx(fillBtn, 2,
                              canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
       }
@@ -2592,7 +2588,7 @@ void UiInventory_Update(GameState *game) {
               res.count > 0 && ((game->cursorStack.count == 0) ||
                                 (StacksMatch(game->cursorStack, res) &&
                                  game->cursorStack.count + res.count <=
-                                      (uint64_t)ItemStack_Max(res.id)));
+                                     (uint64_t)ItemStack_Max(res.id)));
           if (canTake) {
             Recipes_Consume(r, game->craftInv, 9);
             if (game->cursorStack.id == 0)

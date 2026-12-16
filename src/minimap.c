@@ -78,8 +78,8 @@ static Color Minimap_BlockColor(BlockId id) {
   return (Color){110, 110, 110, 255};
 }
 
-static void Minimap_RebuildInto(World *world, Image *image, int blocks,
-                                int pcx, int pcz) {
+static void Minimap_RebuildInto(World *world, Image *image, int blocks, int pcx,
+                                int pcz) {
   const Color unknown = {32, 32, 38, 255};
   Color *pixels = (Color *)(image->data);
   int half = blocks / 2;
@@ -126,8 +126,8 @@ bool Minimap_Update(GameState *game) {
     }
     return false;
   }
-  if (game->invOpen || game->guiOpen || game->paused ||
-      game->guiSearchActive || Commands_IsOpen())
+  if (game->invOpen || game->guiOpen || game->paused || game->guiSearchActive ||
+      Commands_IsOpen())
     return false;
   if (IsKeyPressed(KEY_M)) {
     mapOpen = true;
@@ -139,8 +139,8 @@ bool Minimap_Update(GameState *game) {
 static void Minimap_DrawFullscreen(GameState *game, int pcx, int pcz,
                                    double now) {
   if (!fullReady) {
-    fullImage = GenImageColor(FULLMAP_BLOCKS, FULLMAP_BLOCKS,
-                              (Color){32, 32, 38, 255});
+    fullImage =
+        GenImageColor(FULLMAP_BLOCKS, FULLMAP_BLOCKS, (Color){32, 32, 38, 255});
     fullTex = LoadTextureFromImage(fullImage);
     SetTextureFilter(fullTex, TEXTURE_FILTER_POINT);
     fullReady = true;
@@ -159,10 +159,9 @@ static void Minimap_DrawFullscreen(GameState *game, int pcx, int pcz,
     size = dim;
   float x = ((float)game->w - size) * 0.5f;
   float y = ((float)game->h - size) * 0.5f;
-  DrawTexturePro(fullTex,
-                 (Rectangle){0, 0, (float)FULLMAP_BLOCKS,
-                             (float)FULLMAP_BLOCKS},
-                 (Rectangle){x, y, size, size}, (Vector2){0, 0}, 0.0f, WHITE);
+  DrawTexturePro(
+      fullTex, (Rectangle){0, 0, (float)FULLMAP_BLOCKS, (float)FULLMAP_BLOCKS},
+      (Rectangle){x, y, size, size}, (Vector2){0, 0}, 0.0f, WHITE);
   DrawRectangleLinesEx((Rectangle){x, y, size, size}, 1,
                        (Color){170, 170, 170, 255});
   float cx = x + size * 0.5f;
@@ -175,8 +174,8 @@ static void Minimap_DrawFullscreen(GameState *game, int pcx, int pcz,
   float hw = MeasureTextEx(Ui_Font(), hint, fontSize, 0).x;
   float hy = y + size + 6.0f;
   if (hy + fontSize <= (float)game->h)
-    DrawTextEx(Ui_Font(), hint, (Vector2){x + (size - hw) * 0.5f, hy},
-               fontSize, 0, (Color){200, 200, 200, 255});
+    DrawTextEx(Ui_Font(), hint, (Vector2){x + (size - hw) * 0.5f, hy}, fontSize,
+               0, (Color){200, 200, 200, 255});
 }
 
 void Minimap_Draw(GameState *game) {
@@ -190,8 +189,8 @@ void Minimap_Draw(GameState *game) {
   if (game->invOpen || game->guiOpen || game->paused)
     return;
   if (!mapReady) {
-    mapImage = GenImageColor(MINIMAP_BLOCKS, MINIMAP_BLOCKS,
-                             (Color){32, 32, 38, 255});
+    mapImage =
+        GenImageColor(MINIMAP_BLOCKS, MINIMAP_BLOCKS, (Color){32, 32, 38, 255});
     mapTex = LoadTextureFromImage(mapImage);
     SetTextureFilter(mapTex, TEXTURE_FILTER_POINT);
     mapReady = true;
@@ -212,10 +211,9 @@ void Minimap_Draw(GameState *game) {
   float x = (float)game->w - size - 12.0f;
   float y = 12.0f;
   DrawRectangle((int)x, (int)y, (int)size, (int)size, (Color){0, 0, 0, 190});
-  DrawTexturePro(mapTex,
-                 (Rectangle){0, 0, (float)MINIMAP_BLOCKS,
-                             (float)MINIMAP_BLOCKS},
-                 (Rectangle){x, y, size, size}, (Vector2){0, 0}, 0.0f, WHITE);
+  DrawTexturePro(
+      mapTex, (Rectangle){0, 0, (float)MINIMAP_BLOCKS, (float)MINIMAP_BLOCKS},
+      (Rectangle){x, y, size, size}, (Vector2){0, 0}, 0.0f, WHITE);
   DrawRectangleLinesEx((Rectangle){x, y, size, size}, 1,
                        (Color){170, 170, 170, 255});
   float cx = x + size * 0.5f;

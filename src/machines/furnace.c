@@ -16,11 +16,10 @@ static void FurnaceTick(MachineContext *ctx) {
 static void FurnaceInit(void) {
   static MachineSlot slots[] = {
       MACHINE_SLOT_IN,
-      {.role = MACHINE_SLOT_AUX,
-                             .acceptTag = FURNACE_FUEL_TAG},
+      {.role = MACHINE_SLOT_AUX, .acceptTag = FURNACE_FUEL_TAG},
       MACHINE_SLOT_OUT,
       MACHINE_SLOT_END,
-};
+  };
   MachineDef m = {
       .id = "furnace",
       .name = "Furnace",

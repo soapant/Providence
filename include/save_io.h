@@ -81,12 +81,12 @@ static inline bool SaveBuf_U64(SaveBuf *b, uint64_t v) {
   return SaveBuf_Put(b, &v, sizeof(v));
 }
 
-
 static inline bool SaveBuf_U8(SaveBuf *b, uint8_t v) {
   return SaveBuf_Put(b, &v, sizeof(v));
 }
 
-static inline SaveCursor SaveCursor_Init(const unsigned char *data, uint32_t len) {
+static inline SaveCursor SaveCursor_Init(const unsigned char *data,
+                                         uint32_t len) {
   SaveCursor c = {0};
   c.p = data;
   c.end = data ? data + len : NULL;
@@ -134,7 +134,6 @@ static inline bool SaveCursor_I32(SaveCursor *c, int32_t *v) {
 static inline bool SaveCursor_U64(SaveCursor *c, uint64_t *v) {
   return SaveCursor_Take(c, v, sizeof(*v));
 }
-
 
 static inline bool SaveCursor_U8(SaveCursor *c, uint8_t *v) {
   return SaveCursor_Take(c, v, sizeof(*v));

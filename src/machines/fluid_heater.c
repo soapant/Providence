@@ -8,7 +8,7 @@
 #define FLUID_HEATER_RECIPE_ID "fluid_heater"
 
 static MachineSlot slots[] = {
-MACHINE_SLOT_END,
+    MACHINE_SLOT_END,
 };
 
 static void FluidHeaterInit(void) {

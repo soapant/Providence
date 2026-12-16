@@ -501,7 +501,8 @@ static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
   nob_sb_append_cstr(lines, "\".section .rodata\\n\"\n");
   nob_sb_appendf(lines, "\".global %s_data\\n\"\n", prefix);
   nob_sb_appendf(lines, "\"%s_data:\\n\"\n", prefix);
-  nob_sb_appendf(lines, "\".incbin \\\"%s\\\"\\n\"\n", useRaw ? rawPath : pngPath);
+  nob_sb_appendf(lines, "\".incbin \\\"%s\\\"\\n\"\n",
+                 useRaw ? rawPath : pngPath);
   nob_sb_append_cstr(lines, ");\n");
   nob_sb_appendf(lines, "extern const unsigned char %s_data[];\n", prefix);
   if (useRaw) {

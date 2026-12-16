@@ -20,12 +20,12 @@ typedef struct {
 } CheckCtx;
 
 static const char *checkCategories[] = {
-    "recipe-machine",   "recipe-empty-slot",  "recipe-empty",
-    "recipe-shaped",    "tag-unknown",        "machine-capacity",
-    "duplicate-recipe", "item-tier",          "fluid-tier",
-    "item-no-producer",   "item-no-consumer",
-    "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
-    "fluid-orphan",     "machine-no-recipes", "machine-no-producer",
+    "recipe-machine",     "recipe-empty-slot",   "recipe-empty",
+    "recipe-shaped",      "tag-unknown",         "machine-capacity",
+    "duplicate-recipe",   "item-tier",           "fluid-tier",
+    "item-no-producer",   "item-no-consumer",    "item-orphan",
+    "fluid-no-producer",  "fluid-no-consumer",   "fluid-orphan",
+    "machine-no-recipes", "machine-no-producer",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -763,10 +763,9 @@ int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
       continue;
     }
     ChainGraph g;
-    if (!ItemChain_Build(kind, item, fluid, CHAIN_UPSTREAM,
-                         CHAIN_DEFAULT_DEPTH, &g)) {
-      fprintf(out, "[check-chain] %s: FAIL (chain build failed)\n",
-              targets[t]);
+    if (!ItemChain_Build(kind, item, fluid, CHAIN_UPSTREAM, CHAIN_DEFAULT_DEPTH,
+                         &g)) {
+      fprintf(out, "[check-chain] %s: FAIL (chain build failed)\n", targets[t]);
       failures++;
       continue;
     }
@@ -782,8 +781,8 @@ int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
       int eff = EffectiveGate(r);
       if (eff > targetTier) {
         fprintf(out, "  recipe #%d (%s) effective tier %s > %s\n",
-                g.recipes[i].recipeIndex, r->machine,
-                TierName((uint8_t)eff), tierName);
+                g.recipes[i].recipeIndex, r->machine, TierName((uint8_t)eff),
+                tierName);
         bad++;
       }
     }
@@ -796,9 +795,8 @@ int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
         char *savePtr = NULL;
         char *tags[8];
         int ntags = 0;
-        for (char *tok = strtok_r(scratch, ",", &savePtr); tok != NULL &&
-                                                            ntags < 8;
-             tok = strtok_r(NULL, ",", &savePtr))
+        for (char *tok = strtok_r(scratch, ",", &savePtr);
+             tok != NULL && ntags < 8; tok = strtok_r(NULL, ",", &savePtr))
           tags[ntags++] = tok;
         for (int ii = 1; ii < (int)Item_Count() && best > 0; ii++) {
           bool all = true;
@@ -851,8 +849,8 @@ int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
       fprintf(out, "[check-chain] %s: PASS (%s, %d nodes, %d recipes)\n",
               targets[t], tierName, g.nodeCount, g.recipeCount);
     } else {
-      fprintf(out, "[check-chain] %s: FAIL (%s, %d offenders)\n",
-              targets[t], tierName, bad);
+      fprintf(out, "[check-chain] %s: FAIL (%s, %d offenders)\n", targets[t],
+              tierName, bad);
       failures++;
     }
     ItemChain_Free(&g);

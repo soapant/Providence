@@ -841,8 +841,7 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
               continue;
             int idx = (int)(ItemHashStr(nm) & (uint64_t)matMask);
             while (matSlots[idx] != 0) {
-              const MaterialData *m =
-                  MaterialData_Get((int)matSlots[idx] - 1);
+              const MaterialData *m = MaterialData_Get((int)matSlots[idx] - 1);
               if (m != NULL && strcmp(m->name, nm) == 0) {
                 formAllowed[(size_t)fi * matCount + (matSlots[idx] - 1)] = 1;
                 break;
@@ -878,17 +877,15 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
           (!mat->hasOre && formInNoOre[fi]) ||
           (formIsConc[fi] && strcasecmp(mat->concentration, "leach") == 0) ||
           (formIsCrystal[fi] && !mat->hasCrystal) ||
-          (formAllowed != NULL &&
-           !formAllowed[(size_t)fi * matCount + mi]);
+          (formAllowed != NULL && !formAllowed[(size_t)fi * matCount + mi]);
       if (excluded)
         continue;
       char display[192], icon[512], tags[192];
       Material_FormName(display, sizeof(display), form, mat->name);
       snprintf(icon, sizeof(icon), "%s/%s_%s.png", dirPath, mat->name, form);
-      bool isFuelForm =
-          mat->fuelValue > 0 &&
-          (strcmp(form, "dust") == 0 || strcmp(form, "dust_pure") == 0 ||
-           strcmp(form, "powder") == 0);
+      bool isFuelForm = mat->fuelValue > 0 && (strcmp(form, "dust") == 0 ||
+                                               strcmp(form, "dust_pure") == 0 ||
+                                               strcmp(form, "powder") == 0);
       snprintf(tags, sizeof(tags), "%s,voltage_form:%s%s", form, form,
                isFuelForm ? ",fuel" : "");
       ItemDef def = {0};
@@ -1291,8 +1288,7 @@ static int defaultMaxStacksCap = 0;
 void Item_ApplyStackSize(uint32_t size) {
   int n = Item_Count();
   if (n > defaultMaxStacksCap) {
-    uint32_t *grown =
-        realloc(defaultMaxStacks, sizeof(uint32_t) * (size_t)n);
+    uint32_t *grown = realloc(defaultMaxStacks, sizeof(uint32_t) * (size_t)n);
     if (grown == NULL)
       return;
     for (int i = defaultMaxStacksCap; i < n; i++) {
@@ -1423,8 +1419,8 @@ bool ItemInstance_RegisterKind(const ItemInstanceKind *kind) {
     return false;
   if (instanceKindCount >= instanceKindCap) {
     int newCap = instanceKindCap > 0 ? instanceKindCap * 2 : 8;
-    const ItemInstanceKind **grown = realloc(
-        instanceKinds, sizeof(*grown) * (size_t)newCap);
+    const ItemInstanceKind **grown =
+        realloc(instanceKinds, sizeof(*grown) * (size_t)newCap);
     if (grown == NULL)
       return false;
     instanceKinds = grown;
@@ -1434,8 +1430,8 @@ bool ItemInstance_RegisterKind(const ItemInstanceKind *kind) {
   return true;
 }
 
-static ItemInstanceEntry *ItemInstance_FindEntry(
-    const ItemInstanceKind *kind, uint32_t id) {
+static ItemInstanceEntry *ItemInstance_FindEntry(const ItemInstanceKind *kind,
+                                                 uint32_t id) {
   if (kind == NULL || id == 0)
     return NULL;
   for (int i = 0; i < instanceEntryCount; i++)
@@ -1458,8 +1454,8 @@ bool ItemInstance_Add(const char *kindName, uint32_t id, void **payloadOut) {
     return false;
   if (instanceEntryCount >= instanceEntryCap) {
     int newCap = instanceEntryCap > 0 ? instanceEntryCap * 2 : 16;
-    ItemInstanceEntry *grown = realloc(
-        instanceEntries, sizeof(*grown) * (size_t)newCap);
+    ItemInstanceEntry *grown =
+        realloc(instanceEntries, sizeof(*grown) * (size_t)newCap);
     if (grown == NULL) {
       free(payload);
       return false;
@@ -1495,7 +1491,7 @@ void *ItemInstance_Get(const char *kindName, ItemStack *stack) {
   }
   void *payload = NULL;
   return ItemInstance_Add(kindName, stack->instanceId, &payload) ? payload
-                                                                  : NULL;
+                                                                 : NULL;
 }
 
 void ItemInstance_ClearAll(void) {

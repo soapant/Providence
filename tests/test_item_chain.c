@@ -125,11 +125,10 @@ int main(void) {
   FluidId synthFluid = Fluid_Register(fluidDef);
   assert(synthFluid != FLUID_NONE);
 
-  AddTestRecipe(
-      "crafting_table",
-      (Ingredient[]){ItemIng(part, 2), FluidIng(synthFluid, 250),
-                     TagIng("tool:hammer")},
-      3, (Ingredient[]){ItemIng(widget, 1)}, 1);
+  AddTestRecipe("crafting_table",
+                (Ingredient[]){ItemIng(part, 2), FluidIng(synthFluid, 250),
+                               TagIng("tool:hammer")},
+                3, (Ingredient[]){ItemIng(widget, 1)}, 1);
   AddTestRecipe("crafting_table", (Ingredient[]){ItemIng(leaf, 3)}, 1,
                 (Ingredient[]){ItemIng(part, 2)}, 1);
   AddTestRecipe("crafting_table", (Ingredient[]){ItemIng(cycNugget, 9)}, 1,
@@ -217,8 +216,8 @@ int main(void) {
   }
 
   ChainGraph shallow;
-  assert(ItemChain_Build(CHAIN_KIND_ITEM, widget, FLUID_NONE,
-                         CHAIN_UPSTREAM, 1, &shallow));
+  assert(ItemChain_Build(CHAIN_KIND_ITEM, widget, FLUID_NONE, CHAIN_UPSTREAM, 1,
+                         &shallow));
   for (int i = 0; i < shallow.nodeCount; i++)
     assert(shallow.nodes[i].depth <= 1);
   ItemChain_Free(&shallow);

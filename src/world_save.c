@@ -86,8 +86,8 @@ static void World_FreeSaveRefs(World *world) {
 
 static uint32_t gSaveLoadVersion = SAVE_VERSION;
 
-static bool SaveWriteTech(World *world, uint32_t *len,
-                          unsigned char **data, void *ud) {
+static bool SaveWriteTech(World *world, uint32_t *len, unsigned char **data,
+                          void *ud) {
   (void)ud;
   *len = 0;
   *data = NULL;
@@ -147,8 +147,8 @@ static bool SaveReadStackSize(World *world, const unsigned char *data,
   return true;
 }
 
-static bool SaveWriteHomes(World *world, uint32_t *len,
-                           unsigned char **data, void *ud) {
+static bool SaveWriteHomes(World *world, uint32_t *len, unsigned char **data,
+                           void *ud) {
   (void)ud;
   *len = 0;
   *data = NULL;
@@ -284,7 +284,6 @@ static bool SaveReadItemInstances(World *world, const unsigned char *data,
   }
   return true;
 }
-
 
 static bool SaveBuf_WriteFluidState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
                                     BlockState *st) {
@@ -616,15 +615,14 @@ void World_InitSaveSections(void) {
   World_RegisterSaveSection("block_energy", SaveWriteBlockEnergy,
                             SaveReadBlockEnergy, NULL);
   World_RegisterSaveSection("tech", SaveWriteTech, SaveReadTech, NULL);
-  World_RegisterSaveSection("stacksize", SaveWriteStackSize,
-                            SaveReadStackSize, NULL);
+  World_RegisterSaveSection("stacksize", SaveWriteStackSize, SaveReadStackSize,
+                            NULL);
   World_RegisterSaveSection("homes", SaveWriteHomes, SaveReadHomes, NULL);
   World_RegisterSaveSection("item_instances", SaveWriteItemInstances,
                             SaveReadItemInstances, NULL);
 }
 
-bool World_RegisterSaveSection(const char *name,
-                               WorldSaveSectionWriteFn write,
+bool World_RegisterSaveSection(const char *name, WorldSaveSectionWriteFn write,
                                WorldSaveSectionReadFn read, void *ud) {
   if (name == NULL || name[0] == '\0' || gSaveSectionCount >= MAX_SAVE_SECTIONS)
     return false;
@@ -681,6 +679,7 @@ static bool ReadStr(const unsigned char **pp, const unsigned char *end,
 static uint32_t gSaveWriteVersion = SAVE_VERSION;
 
 uint32_t World_SaveWriteVersion(void) { return gSaveWriteVersion; }
+
 uint32_t World_SaveLoadVersion(void) { return gSaveLoadVersion; }
 
 void World_DebugSetSaveVersion(uint32_t v) { gSaveWriteVersion = v; }

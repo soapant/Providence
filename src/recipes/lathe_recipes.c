@@ -20,8 +20,7 @@ static void LensLatheMaterial(const MaterialData *mat) {
   char plate[128], lens[128];
   Material_FormName(plate, sizeof(plate), "plate", mat->name);
   Material_FormName(lens, sizeof(lens), "lens", mat->name);
-  Recipe_AddTieredAt(VOLT_ULV,
-                     "1 %s + 100 mB Lubricant -> 1 %s", plate, lens);
+  Recipe_AddTieredAt(VOLT_ULV, "1 %s + 100 mB Lubricant -> 1 %s", plate, lens);
 }
 
 RECIPE_MODULE(LatheRelationRecipes, "lathe", VOLT_ULV) {

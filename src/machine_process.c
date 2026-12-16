@@ -555,7 +555,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     if (fuelTag != NULL) {
       int32_t burn = BlockState_GetInt(ctx->state, MACHINE_FUEL_BURN_KEY, 0);
       if (burn <= 0) {
-        if (!fuel || ItemStack_IsEmpty(fuel) || !Item_HasTag(fuel->id, fuelTag)) {
+        if (!fuel || ItemStack_IsEmpty(fuel) ||
+            !Item_HasTag(fuel->id, fuelTag)) {
           if (ctx->state->progress != 0)
             ctx->state->progress = 0;
           return false;

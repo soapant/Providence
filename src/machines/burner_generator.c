@@ -45,7 +45,7 @@ static void BurnerGeneratorInit(void) {
   static MachineSlot slots[] = {
       {.role = MACHINE_SLOT_AUX, .acceptTag = BURN_FUEL_TAG},
       MACHINE_SLOT_END,
-};
+  };
   MachineDef m = {
       .id = "burner_generator",
       .name = "Burner Generator",

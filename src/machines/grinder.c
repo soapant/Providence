@@ -8,11 +8,8 @@
 #define GRINDER_RECIPE_ID "grinder"
 
 static MachineSlot grinderSlots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN,  MACHINE_SLOT_IN,  MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void GrinderInit(void) {

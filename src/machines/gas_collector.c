@@ -14,7 +14,7 @@
 #define AIR_COLLECTOR_RECIPE_ID "air_collector"
 
 static MachineSlot slots[] = {
-MACHINE_SLOT_END,
+    MACHINE_SLOT_END,
 };
 
 static uint32_t GasCollectorRate(VoltageTier tier) {
@@ -73,13 +73,12 @@ static void AirCollectorTick(MachineContext *ctx) {
 static void GasCollectorDraw(GuiScreen *screen, const MachineDef *m) {
   if (screen == NULL || screen->boundWorld == NULL)
     return;
-  bool airOnly = m->recipeId != NULL &&
-                 strcmp(m->recipeId, AIR_COLLECTOR_RECIPE_ID) == 0;
+  bool airOnly =
+      m->recipeId != NULL && strcmp(m->recipeId, AIR_COLLECTOR_RECIPE_ID) == 0;
   GasNodeInfo node;
-  bool has =
-      airOnly || GasGen_NodeAt(screen->boundWorld->seed,
-                               ChunkCoord(screen->boundX),
-                               ChunkCoord(screen->boundZ), &node);
+  bool has = airOnly ||
+             GasGen_NodeAt(screen->boundWorld->seed, ChunkCoord(screen->boundX),
+                           ChunkCoord(screen->boundZ), &node);
   char text[96];
   if (airOnly) {
     snprintf(text, sizeof(text), "Air: infinite");

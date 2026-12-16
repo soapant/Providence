@@ -16,7 +16,7 @@ static void ElectricFurnaceInit(void) {
       MACHINE_SLOT_IN,
       MACHINE_SLOT_OUT,
       MACHINE_SLOT_END,
-};
+  };
   MachineDef m = {
       .id = "electric_furnace",
       .name = "Electric Furnace",

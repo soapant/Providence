@@ -94,8 +94,7 @@ void Tech_Init(void) {
   int icount = (int)Item_Count();
   int fcount = (int)Fluid_Count();
   uint8_t *minProducer = calloc((size_t)(icount > 0 ? icount : 1), 1);
-  uint8_t *minFluidProducer =
-      calloc((size_t)(fcount > 0 ? fcount : 1), 1);
+  uint8_t *minFluidProducer = calloc((size_t)(fcount > 0 ? fcount : 1), 1);
   if (minProducer != NULL) {
     for (int i = 0; i < icount; i++)
       minProducer[i] = (uint8_t)VOLT_COUNT;
@@ -116,8 +115,8 @@ void Tech_Init(void) {
             ing->item < icount) {
           if (minProducer[ing->item] > need)
             minProducer[ing->item] = need;
-        } else if (ing->kind == INGREDIENT_FLUID &&
-                   ing->fluid != FLUID_NONE && ing->fluid < fcount) {
+        } else if (ing->kind == INGREDIENT_FLUID && ing->fluid != FLUID_NONE &&
+                   ing->fluid < fcount) {
           if (minFluidProducer[ing->fluid] > need)
             minFluidProducer[ing->fluid] = need;
         }

@@ -1028,7 +1028,7 @@ static bool LeafHasLogNear(World *world, int x, int y, int z) {
   dist[qt] = 0;
   qt++;
   seen[4][4][4] = 1;
-  static const int D[6][3] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0},
+  static const int D[6][3] = {{1, 0, 0},  {-1, 0, 0}, {0, 1, 0},
                               {0, -1, 0}, {0, 0, 1},  {0, 0, -1}};
   while (qh < qt) {
     int cx = queue[qh][0], cy = queue[qh][1], cz = queue[qh][2];
@@ -1090,9 +1090,9 @@ static void LeafTick(World *world, int x, int y, int z, BlockId id,
     if (stickId == ITEM_NONE)
       stickId = Item_FromName("Stick");
     if (stickId != ITEM_NONE)
-      World_SpawnDrop(world, (Vector3){(float)x + 0.5f, (float)y + 0.5f,
-                                       (float)z + 0.5f},
-                      stickId, 1);
+      World_SpawnDrop(
+          world, (Vector3){(float)x + 0.5f, (float)y + 0.5f, (float)z + 0.5f},
+          stickId, 1);
   }
 }
 

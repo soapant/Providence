@@ -728,8 +728,8 @@ static void BuildChain(const MaterialData *mat) {
   SB_Init(&sb);
   char input[128];
   bool hasSolMachine = route != NULL && route->solutionMachine[0] != '\0';
-  bool precipMode = route != NULL &&
-                    strcmp(route->solutionMode, "crystallize_or_precipitate") == 0;
+  bool precipMode = route != NULL && strcmp(route->solutionMode,
+                                            "crystallize_or_precipitate") == 0;
   bool dissolveMode =
       route != NULL && strcmp(route->solutionMode, "crystallize_dissolve") == 0;
   if (hasSolMachine) {
@@ -755,7 +755,8 @@ static void BuildChain(const MaterialData *mat) {
   }
   if (!hasSolMachine && !precipMode && !dissolveMode) {
     if (route != NULL) {
-      for (const RouteStep *step = route->steps; step->machine != NULL; step++) {
+      for (const RouteStep *step = route->steps; step->machine != NULL;
+           step++) {
         if (!StepMatches(step, &vars))
           continue;
         SB_Clear(&sb);
@@ -779,7 +780,8 @@ static void BuildChain(const MaterialData *mat) {
     }
   }
   SB_Free(&sb);
-  const char *mroute = mat->smeltRoute[0] != '\0' ? mat->smeltRoute : "smelt_cast";
+  const char *mroute =
+      mat->smeltRoute[0] != '\0' ? mat->smeltRoute : "smelt_cast";
   bool gem = strcmp(mroute, "gem") == 0 ||
              (mat->process[0] != '\0' && strcmp(mat->process, "gem_cut") == 0);
   if (!gem) {

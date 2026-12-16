@@ -8,12 +8,8 @@
 #define WINDING_MACHINE_RECIPE_ID "winding_machine"
 
 static MachineSlot windingMachineSlots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN, MACHINE_SLOT_IN,  MACHINE_SLOT_IN,
+    MACHINE_SLOT_IN, MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void WindingMachineInit(void) {

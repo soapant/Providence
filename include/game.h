@@ -84,7 +84,7 @@ typedef bool (*KeybindFn)(GameState *game, void *user);
 #define KEYBIND_CTX_INVENTORY (1u << 1)
 
 bool Input_RegisterKeybind(int key, unsigned contexts, KeybindFn fn,
-                             void *user);
+                           void *user);
 ItemStack *Game_FindInventoryStack(GameState *game, ItemId id);
 
 void Game_InitData(void);

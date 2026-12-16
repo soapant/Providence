@@ -46,8 +46,8 @@ static void RelationExtruderMaterial(const MaterialData *mat) {
       snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
                rel->outWire);
     char buf[512];
-    snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt",
-             rel->inCount, inName, rel->mold, rel->outCount, outName,
+    snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount,
+             inName, rel->mold, rel->outCount, outName,
              RelationTicks(rel->timeMult, mat));
     recipe(buf);
   }
