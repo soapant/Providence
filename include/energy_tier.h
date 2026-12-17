@@ -44,3 +44,8 @@ uint64_t VoltageTier_OcEuPerTick(VoltageTier recipeTier, int steps);
 uint32_t VoltageTier_OcMinTicks(uint32_t baseTicks, int steps);
 
 VoltageTier VoltageTier_FromVoltage(uint64_t voltage);
+
+#define VOLTAGES_FOR_EACH(td)                                                 \
+  for (int _vt = 0; _vt < VOLT_COUNT; _vt++)                                  \
+    for (const VoltageTierDef *(td) = VoltageTier_Get((VoltageTier)_vt);       \
+         (td) != NULL; (td) = NULL)

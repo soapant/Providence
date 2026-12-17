@@ -3,16 +3,9 @@
 #include "material_data.h"
 #include <stdio.h>
 
-static void RelationGrinderDust(const MaterialData *mat) {
-  char ingot[192], dust[192], buf[512];
-  Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
-  Material_FormName(dust, sizeof(dust), "dust", mat->name);
-  snprintf(buf, sizeof(buf), "1 %s -> 1 %s", ingot, dust);
-  recipe(buf);
-}
 
 RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_ULV) {
-  MaterialData_ForEachMaterial(RelationGrinderDust);
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV, "1 %{ingot} -> 1 %{dust}");
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     recipe_tier(t, "1 material_ring + 1 material_foil + 1 Grease -> "
                    "1 material_piston_ring");

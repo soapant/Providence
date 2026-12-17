@@ -3,7 +3,9 @@
 #include "material_data.h"
 #include <stdio.h>
 
-static void ToolMaterial(const MaterialData *mat) {
+
+RECIPE_MODULE(ToolRecipes, "crafting_table", VOLT_ULV) {
+  MATERIALS_FOR_EACH(mat) {
   char ingot[128], plate[128], rod[128];
   Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
   Material_FormName(plate, sizeof(plate), "plate", mat->name);
@@ -26,9 +28,6 @@ static void ToolMaterial(const MaterialData *mat) {
   Recipe_AddTieredAt(tier, "%s -> 1 %s Mortar", ing, display);
   snprintf(ing, sizeof(ing), "1 %s + 1 Stick", plate);
   Recipe_AddTieredAt(tier, "%s -> 1 %s Knife", ing, display);
-}
-
-RECIPE_MODULE(ToolRecipes, "crafting_table", VOLT_ULV) {
-  MaterialData_ForEachMaterial(ToolMaterial);
+  }
   recipe("3 Raw Tin Ore + ~1 tool:hammer -> 1 Tin Dust");
 }

@@ -105,22 +105,6 @@ static long RelationTicks(double timeMult, const MaterialData *mat) {
   return t < 1 ? 1 : t;
 }
 
-static void RelationShapedMaterial(const MaterialData *mat) {
-  for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
-       r++) {
-    char inName[192], outName[192];
-    Material_FormName(inName, sizeof(inName), shapedRelations[r].inForm,
-                      mat->name);
-    Material_FormName(outName, sizeof(outName), shapedRelations[r].outForm,
-                      mat->name);
-    char outBuf[256], keyBuf[256];
-    snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
-    snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
-    const char *keys[1] = {keyBuf};
-    Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys,
-                       1);
-  }
-}
 
 static void RelationBumpCraftingCount(StrBuf *buf) {
   if (buf == NULL || buf->data == NULL)
@@ -299,17 +283,25 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
 }
 
 RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
-  MaterialData_ForEachMaterial(RelationShapedMaterial);
+  MATERIALS_FOR_EACH(mat) {
+  for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
+       r++) {
+    char inName[192], outName[192];
+    Material_FormName(inName, sizeof(inName), shapedRelations[r].inForm,
+                      mat->name);
+    Material_FormName(outName, sizeof(outName), shapedRelations[r].outForm,
+                      mat->name);
+    char outBuf[256], keyBuf[256];
+    snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
+    snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
+    const char *keys[1] = {keyBuf};
+    Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys,
+                       1);
+  }
+  }
 }
 
-static void NuggetMaterial(const MaterialData *mat) {
-  char ingot[192], nugget[192], buf[512];
-  Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
-  Material_FormName(nugget, sizeof(nugget), "nugget", mat->name);
-  snprintf(buf, sizeof(buf), "1 %s -> 9 %s", ingot, nugget);
-  recipe(buf);
-}
 
 RECIPE_MODULE(NuggetRecipes, "crafting_table", VOLT_ULV) {
-  MaterialData_ForEachMaterial(NuggetMaterial);
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV, "1 %{ingot} -> 9 %{nugget}");
 }

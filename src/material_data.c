@@ -251,14 +251,6 @@ const MaterialData *MaterialData_Find(const char *name) {
   return NULL;
 }
 
-void MaterialData_ForEachMaterial(void (*fn)(const MaterialData *mat)) {
-  if (fn == NULL)
-    return;
-  MaterialData_Load("core/material_data.json");
-  for (int i = 0; i < materialCount; i++)
-    fn(&materials[i]);
-}
-
 static void MaterialDataModule(void) {
   MaterialData_Load("core/material_data.json");
 }

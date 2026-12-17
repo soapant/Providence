@@ -1,19 +1,17 @@
 #include "recipes.h"
 #include "module_init.h"
 
-static void RelationCrafting(const MaterialData *mat) {
-  char ingot[192], dust[192], fine_wire[192];
-  Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
-  Material_FormName(dust, sizeof(dust), "dust", mat->name);
-  Material_FormName(fine_wire, sizeof(fine_wire), "fine_wire", mat->name);
-  shaped(TextFormat("1 %s", dust), "..C", ".T.", "...",
-         TextFormat("C=%s", ingot), "T=~1 tool:hammer");
-  shaped(TextFormat("2 %s", fine_wire), "...", "CTC", "...",
-         TextFormat("C=%s", ingot), "T=~1 tool:wire_cutter");
-}
-
 RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
-  MaterialData_ForEachMaterial(RelationCrafting);
+  MATERIALS_FOR_EACH(mat) {
+    char ingot[192], dust[192], fine_wire[192];
+    Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
+    Material_FormName(dust, sizeof(dust), "dust", mat->name);
+    Material_FormName(fine_wire, sizeof(fine_wire), "fine_wire", mat->name);
+    shaped(TextFormat("1 %s", dust), "..C", ".T.", "...",
+           TextFormat("C=%s", ingot), "T=~1 tool:hammer");
+    shaped(TextFormat("2 %s", fine_wire), "...", "CTC", "...",
+           TextFormat("C=%s", ingot), "T=~1 tool:wire_cutter");
+  }
   recipe("8 Oak Planks -> 1 Chest");
   recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
   recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");

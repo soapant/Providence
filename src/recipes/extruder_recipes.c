@@ -33,7 +33,9 @@ static long RelationTicks(double timeMult, const MaterialData *mat) {
   return t < 1 ? 1 : t;
 }
 
-static void RelationExtruderMaterial(const MaterialData *mat) {
+
+RECIPE_MODULE(ExtruderRelationRecipes, "extruder", VOLT_ULV) {
+  MATERIALS_FOR_EACH(mat) {
   char inName[192];
   Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   for (size_t r = 0;
@@ -60,9 +62,6 @@ static void RelationExtruderMaterial(const MaterialData *mat) {
            "1 %s",
            plateName, pipeName);
   recipe(pipeBuf);
-}
-
-RECIPE_MODULE(ExtruderRelationRecipes, "extruder", VOLT_ULV) {
-  MaterialData_ForEachMaterial(RelationExtruderMaterial);
+  }
   recipe("3 Kaolin Dust + 1 Silica Dust -> 1 Unfired Ceramic Tube");
 }

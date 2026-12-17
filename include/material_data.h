@@ -44,4 +44,12 @@ int MaterialData_Count(void);
 int Material_VoltageTierIndex(const MaterialData *mat);
 const MaterialData *MaterialData_Get(int index);
 const MaterialData *MaterialData_Find(const char *name);
-void MaterialData_ForEachMaterial(void (*fn)(const MaterialData *mat));
+#define MATERIALS_FOR_EACH(mat)                                               \
+  for (int _mi = 0, _mn = MaterialData_Count(); _mi < _mn; _mi++)             \
+    for (const MaterialData *(mat) = MaterialData_Get(_mi); (mat) != NULL;     \
+         (mat) = NULL)
+
+#define MATERIALS_FOR_EACH_VOLTAGE(mat)                                       \
+  MATERIALS_FOR_EACH(mat)                                                      \
+  if (Material_VoltageTierIndex(mat) < 0) {                                    \
+  } else

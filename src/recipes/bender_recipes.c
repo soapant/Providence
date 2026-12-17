@@ -22,7 +22,9 @@ static long RelationTicks(double timeMult, const MaterialData *mat) {
   return t < 1 ? 1 : t;
 }
 
-static void RelationBenderMaterial(const MaterialData *mat) {
+
+RECIPE_MODULE(BenderRelationRecipes, "bender", VOLT_ULV) {
+  MATERIALS_FOR_EACH(mat) {
   char inName[192];
   Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   for (size_t r = 0; r < sizeof(benderRelations) / sizeof(benderRelations[0]);
@@ -36,8 +38,5 @@ static void RelationBenderMaterial(const MaterialData *mat) {
              rel->mode);
     recipe(buf);
   }
-}
-
-RECIPE_MODULE(BenderRelationRecipes, "bender", VOLT_ULV) {
-  MaterialData_ForEachMaterial(RelationBenderMaterial);
+  }
 }

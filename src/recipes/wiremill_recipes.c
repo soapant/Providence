@@ -15,7 +15,9 @@ static const WireRelation wireRelations[] = {
     {4, 8, 1, 8}, {8, 16, 1, 16}, {16, 32, 1, 32}, {32, 64, 1, 64},
 };
 
-static void RelationWiremillMaterial(const MaterialData *mat) {
+
+RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
+  MATERIALS_FOR_EACH(mat) {
   char inName[192];
   Material_FormName(inName, sizeof(inName), "ingot", mat->name);
   for (size_t r = 0; r < sizeof(wireRelations) / sizeof(wireRelations[0]);
@@ -32,9 +34,6 @@ static void RelationWiremillMaterial(const MaterialData *mat) {
              rel->outCount, outName, rel->mode);
     recipe(buf);
   }
-}
-
-RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
-  MaterialData_ForEachMaterial(RelationWiremillMaterial);
+  }
   recipe("1 Tin Pipe -> 2 Plain Bushing");
 }

@@ -28,7 +28,9 @@ static const ComponentCraftRelation componentCraftRelations[] = {
 
 static const int wireBundleCounts[] = {2, 4, 8, 16, 32, 64};
 
-static void ComponentCraftMaterial(const MaterialData *mat) {
+
+RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
+  MATERIALS_FOR_EACH(mat) {
   char inName[192], outName[192], buf[512];
   for (size_t r = 0;
        r < sizeof(componentCraftRelations) / sizeof(componentCraftRelations[0]);
@@ -84,10 +86,7 @@ static void ComponentCraftMaterial(const MaterialData *mat) {
     snprintf(buf, sizeof(buf), "1 %s -> 2 %s", wireNx, wireHalf);
     recipe(buf);
   }
-}
-
-RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
-  MaterialData_ForEachMaterial(ComponentCraftMaterial);
+  }
   shaped("1 O Ring", "RR.", ".T.", "...", "R=Rubber", "T=~1 tool:hammer");
   shaped("1 Steel Linear Guide", "RRF", "...", "...", "R=Steel Rod",
          "F=~1 tool:file");

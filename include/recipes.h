@@ -130,6 +130,16 @@ static inline void Recipe_AddTieredImpl(const char *file, int line, int tier,
 
 #define Recipe_AddTieredAt(tier, fmt, ...)                                     \
   Recipe_AddTieredImpl(__FILE__, __LINE__, (tier), (fmt), ##__VA_ARGS__)
+
+#define MAT_FILTER_ALL 0u
+#define MAT_FILTER_VOLTAGE (1u << 0)
+#define MAT_FILTER_ORE (1u << 1)
+#define MAT_FILTER_CRYSTAL (1u << 2)
+
+void Recipes_ForEachMaterialAt(const char *file, int line, uint32_t filter,
+                               VoltageTier tier, const char *tmpl);
+#define Recipes_ForEachMaterial(filter, tier, tmpl)                           \
+  Recipes_ForEachMaterialAt(__FILE__, __LINE__, (filter), (tier), (tmpl))
 #define shaped(out_, r1_, r2_, r3_, ...)                                       \
   Recipe_ParseShaped(                                                          \
       __FILE__, __LINE__, (out_), (r1_), (r2_), (r3_),                         \

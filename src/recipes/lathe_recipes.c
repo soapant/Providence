@@ -2,31 +2,10 @@
 #include "module_init.h"
 #include "material_data.h"
 
-static void ScrewLatheMaterial(const MaterialData *mat) {
-  char bolt[128], screw[128];
-  Material_FormName(bolt, sizeof(bolt), "bolt", mat->name);
-  Material_FormName(screw, sizeof(screw), "screw", mat->name);
-  Recipe_AddTieredAt(VOLT_ULV, "1 %s -> 2 %s", bolt, screw);
-}
-
-static void WasherLatheMaterial(const MaterialData *mat) {
-  char plate[128], washer[128];
-  Material_FormName(plate, sizeof(plate), "plate", mat->name);
-  Material_FormName(washer, sizeof(washer), "washer", mat->name);
-  Recipe_AddTieredAt(VOLT_ULV, "1 %s -> 2 %s", plate, washer);
-}
-
-static void LensLatheMaterial(const MaterialData *mat) {
-  char plate[128], lens[128];
-  Material_FormName(plate, sizeof(plate), "plate", mat->name);
-  Material_FormName(lens, sizeof(lens), "lens", mat->name);
-  Recipe_AddTieredAt(VOLT_ULV, "1 %s + 100 mB Lubricant -> 1 %s", plate, lens);
-}
-
 RECIPE_MODULE(LatheRelationRecipes, "lathe", VOLT_ULV) {
-  MaterialData_ForEachMaterial(ScrewLatheMaterial);
-  MaterialData_ForEachMaterial(WasherLatheMaterial);
-  MaterialData_ForEachMaterial(LensLatheMaterial);
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV, "1 %{bolt} -> 2 %{screw}");
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV, "1 %{plate} -> 2 %{washer}");
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV, "1 %{plate} + 100 mB Lubricant -> 1 %{lens}");
   recipe("1 Steel Rod -> 2 Cotter Pin");
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++)
     recipe_tier(t, "1 material_rod -> 2 material_pin");
