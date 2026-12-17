@@ -532,6 +532,23 @@ static void CmdStacksize(GameState *game, const char *rest) {
   CmdSay(false, "Stack size set to %ld for all items", v);
 }
 
+static void CmdTickrate(GameState *game, const char *rest) {
+  char toks[1][64];
+  if (SplitTokens(rest, toks, 1) < 1) {
+    CmdSay(true, "Usage: /tickrate <ticks per second>");
+    return;
+  }
+  char *end = NULL;
+  double v = strtod(toks[0], &end);
+  if (end == toks[0] || *end != '\0' || !(v > 0.0) || v > 10000.0) {
+    CmdSay(true, "Tick rate must be a number between 0 and 10000");
+    return;
+  }
+  game->world.tickHz = (float)v;
+  game->world.tickAccum = 0.0f;
+  CmdSay(false, "Tick rate set to %.2f Hz", v);
+}
+
 static void CmdTime(GameState *game, const char *rest) {
   char toks[1][64];
   if (SplitTokens(rest, toks, 1) < 1 || !AllDigits(toks[0])) {
@@ -573,6 +590,8 @@ static const CommandDef commands[] = {
     {"stacksize", "/stacksize <1-2147483647|default>",
      "Set max stack size for all items", CmdStacksize, NULL},
     {"tech", "/tech <tier>", "Set science/tech tier", CmdTech, SuggestTiers},
+    {"tickrate", "/tickrate <ticks per second>",
+     "Set how many world ticks run per second", CmdTickrate, NULL},
     {"time", "/time <ticks>", "Set world tick counter", CmdTime, NULL},
     {"tp", "/tp <x> <y> <z>", "Teleport (~ = relative)", CmdTp, NULL},
     {"tphome", "/tphome <name>", "Teleport to a stored home", CmdTphome,

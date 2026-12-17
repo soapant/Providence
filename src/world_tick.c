@@ -554,17 +554,23 @@ void World_AdvanceTicks(World *world, float dt) {
     dt = 0.25f;
   world->tickAccum += dt;
 
-  const int maxTicksPerFrame = 4;
+  float hz = world->tickHz > 0.0f ? world->tickHz : (float)TICK_HZ;
+  float tickDt = 1.0f / hz;
+  int maxTicksPerFrame = (int)(hz / 20.0f);
+  if (maxTicksPerFrame < 4)
+    maxTicksPerFrame = 4;
+  if (maxTicksPerFrame > 64)
+    maxTicksPerFrame = 64;
   int n = 0;
-  while ((world->tickAccum >= TICK_DT || world->tickDueActive) &&
+  while ((world->tickAccum >= tickDt || world->tickDueActive) &&
          n < maxTicksPerFrame) {
     uint64_t before = world->tickTime;
     World_Tick(world);
     if (world->tickTime != before)
-      world->tickAccum -= TICK_DT;
+      world->tickAccum -= tickDt;
     n++;
   }
-  float cap = TICK_DT * (float)maxTicksPerFrame;
+  float cap = tickDt * (float)maxTicksPerFrame;
   if (world->tickAccum > cap)
     world->tickAccum = cap;
 }

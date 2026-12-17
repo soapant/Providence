@@ -1692,6 +1692,7 @@ static void World_InitCommon(World *world, uint64_t seed, bool syncGenerate) {
   world->seed = seed;
   World_InitSaveSections();
   world->render_distance = 4;
+  world->tickHz = (float)TICK_HZ;
   world->capacity = 64;
   world->table = calloc((size_t)world->capacity, sizeof(Chunk *));
   world->drawCap = 0;

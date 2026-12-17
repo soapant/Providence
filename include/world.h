@@ -213,6 +213,7 @@ typedef struct World {
   struct WorldStream *stream;
 
   float tickAccum;
+  float tickHz;
   uint64_t tickTime;
   uint64_t stateChanges;
   Chunk **randomSnap;
