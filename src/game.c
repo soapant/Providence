@@ -417,6 +417,49 @@ static int drainSweepCoords[512][3];
 static int drainSweepCount = 0;
 static bool drainSweepActive = false;
 
+#define SWEEP_FADE_MAX 1024
+#define SWEEP_FADE_HOLD 1.0
+#define SWEEP_FADE_TIME 0.4
+
+static int sweepFadeCoords[SWEEP_FADE_MAX][3];
+static double sweepFadeStart[SWEEP_FADE_MAX];
+static int sweepFadeKind[SWEEP_FADE_MAX];
+static int sweepFadeCount = 0;
+
+static void SweepFadeAdd(int x, int y, int z, int kind) {
+  double now = GetTime();
+  int w = 0;
+  for (int i = 0; i < sweepFadeCount; i++) {
+    if (now - sweepFadeStart[i] >= SWEEP_FADE_HOLD + SWEEP_FADE_TIME)
+      continue;
+    if (w != i) {
+      sweepFadeCoords[w][0] = sweepFadeCoords[i][0];
+      sweepFadeCoords[w][1] = sweepFadeCoords[i][1];
+      sweepFadeCoords[w][2] = sweepFadeCoords[i][2];
+      sweepFadeStart[w] = sweepFadeStart[i];
+      sweepFadeKind[w] = sweepFadeKind[i];
+    }
+    w++;
+  }
+  sweepFadeCount = w;
+  for (int i = 0; i < sweepFadeCount; i++) {
+    if (sweepFadeCoords[i][0] == x && sweepFadeCoords[i][1] == y &&
+        sweepFadeCoords[i][2] == z) {
+      sweepFadeStart[i] = now;
+      sweepFadeKind[i] = kind;
+      return;
+    }
+  }
+  if (sweepFadeCount >= SWEEP_FADE_MAX)
+    return;
+  int i = sweepFadeCount++;
+  sweepFadeCoords[i][0] = x;
+  sweepFadeCoords[i][1] = y;
+  sweepFadeCoords[i][2] = z;
+  sweepFadeStart[i] = now;
+  sweepFadeKind[i] = kind;
+}
+
 static void Game_DistributeHotbarStack(GameState *game) {
   if (insertSweepCount <= 0)
     return;
@@ -943,6 +986,7 @@ void Game_Update(GameState *game) {
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
     BlockType *bt = Block_GetType(target);
     if (bt != NULL && bt->machineIndex >= 0) {
+      SweepFadeAdd(bx, by, bz, 0);
       bool seen = false;
       for (int i = 0; i < sweepCount; i++) {
         if (sweepCoords[i][0] == bx && sweepCoords[i][1] == by &&
@@ -1008,6 +1052,7 @@ void Game_Update(GameState *game) {
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
     BlockType *bt = Block_GetType(target);
     if (bt != NULL && bt->machineIndex >= 0) {
+      SweepFadeAdd(bx, by, bz, 1);
       bool seen = false;
       for (int i = 0; i < drainSweepCount; i++) {
         if (drainSweepCoords[i][0] == bx && drainSweepCoords[i][1] == by &&
@@ -1045,6 +1090,33 @@ void Game_DrawCursor(GameState *game) {
                 (int)(size * 2), WHITE);
 }
 
+static void DrawSweepHighlights(void) {
+  if (insertSweepActive) {
+    for (int i = 0; i < insertSweepCount; i++) {
+      Vector3 c = {(float)insertSweepCoords[i][0] + 0.5f,
+                   (float)insertSweepCoords[i][1] + 0.5f,
+                   (float)insertSweepCoords[i][2] + 0.5f};
+      DrawCubeWires(c, 1.02f, 1.02f, 1.02f, (Color){60, 140, 255, 220});
+    }
+  }
+  double now = GetTime();
+  for (int i = 0; i < sweepFadeCount; i++) {
+    double e = now - sweepFadeStart[i];
+    if (e >= SWEEP_FADE_HOLD + SWEEP_FADE_TIME)
+      continue;
+    float a = e < SWEEP_FADE_HOLD
+                  ? 1.0f
+                  : 1.0f - (float)((e - SWEEP_FADE_HOLD) / SWEEP_FADE_TIME);
+    Color c = sweepFadeKind[i] == 1 ? (Color){170, 70, 0, 255}
+                                   : (Color){255, 140, 0, 255};
+    c.a = (unsigned char)(220.0f * a);
+    Vector3 p = {(float)sweepFadeCoords[i][0] + 0.5f,
+                 (float)sweepFadeCoords[i][1] + 0.5f,
+                 (float)sweepFadeCoords[i][2] + 0.5f};
+    DrawCubeWires(p, 1.02f, 1.02f, 1.02f, c);
+  }
+}
+
 void Game_Draw3D(GameState *game) {
   ClearBackground((Color){0, 150, 200, 255});
 
@@ -1057,6 +1129,7 @@ void Game_Draw3D(GameState *game) {
   SetShaderValue(fogShader, fogLocFogEnd, &fogEnd, SHADER_UNIFORM_FLOAT);
 
   World_Draw(&game->world, game->player.camera, fogShader);
+  DrawSweepHighlights();
 
   if (game->hasTarget) {
     Vector3 center = Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
