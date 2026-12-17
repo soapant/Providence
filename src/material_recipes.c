@@ -55,3 +55,10 @@ void Recipes_ForEachMaterialAt(const char *file, int line, uint32_t filter,
     Recipe_AddTieredImpl(file, line, (int)tier, "%s", expanded);
   }
 }
+
+void Recipes_ForEachVoltageAt(const char *file, int line, const char *tmpl) {
+  if (tmpl == NULL)
+    return;
+  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++)
+    Recipe_AddTieredImpl(file, line, (int)t, "%s", tmpl);
+}

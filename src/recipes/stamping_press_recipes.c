@@ -2,23 +2,29 @@
 #include "module_init.h"
 
 RECIPE_MODULE(StampingPressRelationRecipes, "stamping_press", VOLT_ULV) {
-  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
-    recipe_tier(t, "1 material_plate + 1 material_ring + 1 material_bolt -> "
-                   "1 material_base_cap");
-    recipe_tier(t, "1 material_plate + 1 material_foil + 1 material_bolt + "
-                   "1 Resin -> 1 material_busbar");
-    recipe_tier(t, "1 material_rod + 1 material_ring + 1 material_bolt -> "
-                   "1 material_cage");
-    recipe_tier(t, "1 material_plate + 1 material_screw + 1 Gasket -> "
-                   "1 material_case");
-    recipe_tier(t, "1 material_plate + 1 material_frame + 1 material_bolt + "
-                   "1 Gasket -> 1 material_casing");
-    recipe_tier(t, "1 material_plate + 1 material_rollers + 1 material_bolt "
-                   "-> 1 material_channel");
-    recipe_tier(t, "1 material_rod + 1 material_plate + 1 material_bolt + 1 "
-                   "Cotter Pin -> 1 material_frame");
-    recipe_tier(t, "1 material_foil + 1 material_pipe + 1 Ceramic Fibre "
-                   "Insulation -> 1 material_sheath");
+  VOLTAGES_FOR_EACH(td) {
+    recipe_tier(td->tier,
+                "1 material_plate + 1 material_ring + 1 material_bolt -> "
+                "1 material_base_cap");
+    recipe_tier(td->tier,
+                "1 material_plate + 1 material_foil + 1 material_bolt + "
+                "1 Resin -> 1 material_busbar");
+    recipe_tier(td->tier,
+                "1 material_rod + 1 material_ring + 1 material_bolt -> "
+                "1 material_cage");
+    recipe_tier(td->tier, "1 material_plate + 1 material_screw + 1 Gasket -> "
+                          "1 material_case");
+    recipe_tier(td->tier,
+                "1 material_plate + 1 material_frame + 1 material_bolt + "
+                "1 Gasket -> 1 material_casing");
+    recipe_tier(td->tier,
+                "1 material_plate + 1 material_rollers + 1 material_bolt "
+                "-> 1 material_channel");
+    recipe_tier(td->tier,
+                "1 material_rod + 1 material_plate + 1 material_bolt + 1 "
+                "Cotter Pin -> 1 material_frame");
+    recipe_tier(td->tier, "1 material_foil + 1 material_pipe + 1 Ceramic Fibre "
+                          "Insulation -> 1 material_sheath");
   }
   recipe("1 Steel Plate -> 1 Steel Retainer");
   recipe("1 Tin Plate -> 1 Tin Case");

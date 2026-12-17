@@ -227,6 +227,17 @@ const MaterialData *MaterialData_Get(int index) {
   return &materials[index];
 }
 
+const MaterialData *MaterialData_First(void) {
+  return materialCount > 0 ? &materials[0] : NULL;
+}
+
+const MaterialData *MaterialData_Next(const MaterialData *mat) {
+  if (mat == NULL)
+    return NULL;
+  const MaterialData *next = mat + 1;
+  return next < materials + materialCount ? next : NULL;
+}
+
 int Material_VoltageTierIndex(const MaterialData *mat) {
   if (mat == NULL || mat->name[0] == '\0')
     return -1;

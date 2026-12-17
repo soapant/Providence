@@ -3,13 +3,12 @@
 #include "material_data.h"
 #include <stdio.h>
 
-
 RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_ULV) {
   Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV, "1 %{ingot} -> 1 %{dust}");
-  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
-    recipe_tier(t, "1 material_ring + 1 material_foil + 1 Grease -> "
-                   "1 material_piston_ring");
-  }
+
+  Recipes_ForEachVoltage("1 material_ring + 1 material_foil + 1 Grease -> "
+                         "1 material_piston_ring");
+
   recipe("1 Steel Ingot -> 2 Steel Ball");
   recipe("1 Silicon Ingot -> 2 Silicon Die");
   recipe("1 Quartz Dust -> 1 Piezo Disc");

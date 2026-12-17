@@ -140,6 +140,10 @@ void Recipes_ForEachMaterialAt(const char *file, int line, uint32_t filter,
                                VoltageTier tier, const char *tmpl);
 #define Recipes_ForEachMaterial(filter, tier, tmpl)                           \
   Recipes_ForEachMaterialAt(__FILE__, __LINE__, (filter), (tier), (tmpl))
+
+void Recipes_ForEachVoltageAt(const char *file, int line, const char *tmpl);
+#define Recipes_ForEachVoltage(tmpl)                                         \
+  Recipes_ForEachVoltageAt(__FILE__, __LINE__, (tmpl))
 #define shaped(out_, r1_, r2_, r3_, ...)                                       \
   Recipe_ParseShaped(                                                          \
       __FILE__, __LINE__, (out_), (r1_), (r2_), (r3_),                         \

@@ -44,20 +44,16 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
          "ULV Circuit");
   recipe("2 Steel Ingot + 2 Steel Rod -> 1 Solid Core");
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");
-  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
-    const VoltageTierDef *td = VoltageTier_Get(t);
-    if (td != NULL) {
-      char plateName[192], outBuf[256], keyBuf[256];
-      Material_FormName(plateName, sizeof(plateName), "plate",
-                        td->ingotMaterial);
-      snprintf(outBuf, sizeof(outBuf), "1 %s Machine Casing",
-               VoltageTier_Name(t));
-      snprintf(keyBuf, sizeof(keyBuf), "P=%s", plateName);
-      Recipes_SetContext("crafting_table", t);
-      shaped(outBuf, "PPP", "P.P", "PPP", keyBuf);
-      Recipes_SetContext("crafting_table", VOLT_ULV);
-    }
-    recipe_tier(t,
+  VOLTAGES_FOR_EACH(td) {
+    char plateName[192], outBuf[256], keyBuf[256];
+    Material_FormName(plateName, sizeof(plateName), "plate", td->ingotMaterial);
+    snprintf(outBuf, sizeof(outBuf), "1 %s Machine Casing",
+             VoltageTier_Name(td->tier));
+    snprintf(keyBuf, sizeof(keyBuf), "P=%s", plateName);
+    Recipes_SetContext("crafting_table", td->tier);
+    shaped(outBuf, "PPP", "P.P", "PPP", keyBuf);
+    Recipes_SetContext("crafting_table", VOLT_ULV);
+    recipe_tier(td->tier,
                 "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
                 "+ 4 material_screw -> 1 voltage_machine_hull");
   }

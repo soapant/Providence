@@ -83,6 +83,17 @@ const VoltageTierDef *VoltageTier_Get(VoltageTier tier) {
   return &kTiers[tier];
 }
 
+const VoltageTierDef *VoltageTier_First(void) {
+  return kTiersLoaded ? &kTiers[0] : NULL;
+}
+
+const VoltageTierDef *VoltageTier_Next(const VoltageTierDef *td) {
+  if (td == NULL)
+    return NULL;
+  const VoltageTierDef *next = td + 1;
+  return next < kTiers + VOLT_COUNT ? next : NULL;
+}
+
 const VoltageTierDef *VoltageTier_Find(const char *name) {
   if (name == NULL)
     return NULL;

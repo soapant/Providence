@@ -2,10 +2,10 @@
 #include "module_init.h"
 
 RECIPE_MODULE(HydraulicPressRelationRecipes, "hydraulic_press", VOLT_ULV) {
-  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
-    recipe_tier(t, "1 material_pipe + 1 Lip Seal + 1 Mechanical Seal + 1 "
-                   "Grease -> 1 material_gland");
-  }
+
+  Recipes_ForEachVoltage("1 material_pipe + 1 Lip Seal + 1 Mechanical Seal + 1 "
+                         "Grease -> 1 material_gland");
+
   recipe("1 Cast Iron Ingot -> 1 Cast Iron Housing");
   recipe("2 Steel Ingot -> 4 Steel Grinding Balls");
   recipe("2 Molding Compound -> 1 Molded Housing");

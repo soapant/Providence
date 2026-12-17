@@ -105,7 +105,6 @@ static long RelationTicks(double timeMult, const MaterialData *mat) {
   return t < 1 ? 1 : t;
 }
 
-
 static void RelationBumpCraftingCount(StrBuf *buf) {
   if (buf == NULL || buf->data == NULL)
     return;
@@ -187,25 +186,33 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {
   for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
        i++)
     recipe_tier(VOLT_ULV, genericRelations[i]);
-  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
-    recipe_tier(t, "1 material_pipe + 1 material_ring + 1 O Ring -> "
-                   "1 material_flow_tube");
-    recipe_tier(t, "1 material_rod + 1 material_sheath + 1 Contact Tip + 1 "
-                   "Ceramic Tube -> 1 material_probe");
-    recipe_tier(t, "1 material_barrel + 1 material_base_cap + 1 O Ring + 1 "
-                   "Grease -> 1 material_piston_body");
-    recipe_tier(t, "1 material_pipe + 1 material_ring + 1 material_plate -> "
-                   "1 material_barrel");
-    recipe_tier(t, "1 material_plate + 1 material_ring + 1 "
-                   "material_piston_ring + 1 O Ring -> 1 material_piston_head");
-    recipe_tier(t, "1 material_rod + 1 material_pin + 1 Lip Seal + 1 Grease "
-                   "-> 1 material_piston_rod");
-    recipe_tier(t, "1 material_gear + 1 material_ring + 1 Ball Bearing + 1 "
-                   "Grease -> 1 material_pulley");
-    recipe_tier(t, "1 material_rod + 1 material_ring + 1 Ball Bearing + 1 "
-                   "Grease -> 1 material_rollers");
-    recipe_tier(t, "1 material_rotor + 1 material_plate + 1 material_ring + "
-                   "1 Ball Bearing -> 1 material_impeller");
+  VOLTAGES_FOR_EACH(td) {
+    recipe_tier(td->tier, "1 material_pipe + 1 material_ring + 1 O Ring -> "
+                          "1 material_flow_tube");
+    recipe_tier(td->tier,
+                "1 material_rod + 1 material_sheath + 1 Contact Tip + 1 "
+                "Ceramic Tube -> 1 material_probe");
+    recipe_tier(td->tier,
+                "1 material_barrel + 1 material_base_cap + 1 O Ring + 1 "
+                "Grease -> 1 material_piston_body");
+    recipe_tier(td->tier,
+                "1 material_pipe + 1 material_ring + 1 material_plate -> "
+                "1 material_barrel");
+    recipe_tier(td->tier,
+                "1 material_plate + 1 material_ring + 1 "
+                "material_piston_ring + 1 O Ring -> 1 material_piston_head");
+    recipe_tier(td->tier,
+                "1 material_rod + 1 material_pin + 1 Lip Seal + 1 Grease "
+                "-> 1 material_piston_rod");
+    recipe_tier(td->tier,
+                "1 material_gear + 1 material_ring + 1 Ball Bearing + 1 "
+                "Grease -> 1 material_pulley");
+    recipe_tier(td->tier,
+                "1 material_rod + 1 material_ring + 1 Ball Bearing + 1 "
+                "Grease -> 1 material_rollers");
+    recipe_tier(td->tier,
+                "1 material_rotor + 1 material_plate + 1 material_ring + "
+                "1 Ball Bearing -> 1 material_impeller");
   }
   recipe_tier(VOLT_ULV, "1 Steel Ingot + 1 Steel Rod -> 1 Solid Core");
   recipe_tier(VOLT_ULV, "1 Solid Core + 1 Circuit Board -> 1 SMC Core");
@@ -221,52 +228,67 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {
 
 RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
   RelationVoltageTierRecipes(VOLT_ULV, false, true);
-  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
-    recipe_tier(t, "2 material_pipe + 1 material_ring + 2 material_plate -> "
-                   "1 material_barrel");
-    recipe_tier(t, "2 material_plate + 1 material_ring + 1 material_bolt -> "
-                   "1 material_base_cap");
-    recipe_tier(t, "2 material_plate + 1 material_foil + 1 material_bolt + "
-                   "2 Resin -> 1 material_busbar");
-    recipe_tier(t, "2 material_rod + 1 material_ring + 1 material_bolt -> "
-                   "1 material_cage");
-    recipe_tier(t, "2 material_plate + 1 material_screw + 2 Gasket -> "
-                   "1 material_case");
-    recipe_tier(t, "1 material_plate + 2 material_frame + 1 material_bolt + "
-                   "1 Gasket -> 1 material_casing");
-    recipe_tier(t, "2 material_plate + 1 material_rollers + 1 material_bolt "
-                   "-> 1 material_channel");
-    recipe_tier(t, "4 material_wire_fine + 1 SMC Core + 1 Resin -> "
-                   "1 material_coil");
-    recipe_tier(t, "2 material_pipe + 1 material_ring + 1 O Ring -> "
-                   "1 material_flow_tube");
-    recipe_tier(t, "2 material_rod + 1 material_plate + 1 material_bolt + 1 "
-                   "Cotter Pin -> 1 material_frame");
-    recipe_tier(t, "2 material_pipe + 1 Lip Seal + 1 Mechanical Seal + 1 "
-                   "Grease -> 1 material_gland");
-    recipe_tier(t, "2 material_rotor + 1 material_plate + 1 material_ring + "
-                   "1 Ball Bearing -> 1 material_impeller");
-    recipe_tier(t, "2 material_rod + 1 Grease -> 2 material_pin");
-    recipe_tier(t, "2 material_barrel + 1 material_base_cap + 1 O Ring + 1 "
-                   "Grease -> 1 material_piston_body");
-    recipe_tier(t, "2 material_plate + 1 material_ring + 1 "
-                   "material_piston_ring + 1 O Ring -> 1 material_piston_head");
-    recipe_tier(t, "2 material_ring + 2 material_foil + 1 Grease -> "
-                   "1 material_piston_ring");
-    recipe_tier(t, "2 material_rod + 1 material_pin + 1 Lip Seal + 1 Grease "
-                   "-> 1 material_piston_rod");
-    recipe_tier(t, "2 material_rod + 1 material_sheath + 1 Contact Tip + 1 "
-                   "Ceramic Tube -> 1 material_probe");
-    recipe_tier(t, "2 material_gear + 1 material_ring + 1 Ball Bearing + 1 "
-                   "Grease -> 1 material_pulley");
-    recipe_tier(t, "2 material_rod + 1 material_ring + 1 Ball Bearing + 1 "
-                   "Grease -> 1 material_rollers");
-    recipe_tier(t, "2 material_foil + 1 material_pipe + 1 Ceramic Fibre "
-                   "Insulation -> 1 material_sheath");
-    recipe_tier(t,
+  VOLTAGES_FOR_EACH(td) {
+    recipe_tier(td->tier,
+                "2 material_pipe + 1 material_ring + 2 material_plate -> "
+                "1 material_barrel");
+    recipe_tier(td->tier,
+                "2 material_plate + 1 material_ring + 1 material_bolt -> "
+                "1 material_base_cap");
+    recipe_tier(td->tier,
+                "2 material_plate + 1 material_foil + 1 material_bolt + "
+                "2 Resin -> 1 material_busbar");
+    recipe_tier(td->tier,
+                "2 material_rod + 1 material_ring + 1 material_bolt -> "
+                "1 material_cage");
+    recipe_tier(td->tier, "2 material_plate + 1 material_screw + 2 Gasket -> "
+                          "1 material_case");
+    recipe_tier(td->tier,
+                "1 material_plate + 2 material_frame + 1 material_bolt + "
+                "1 Gasket -> 1 material_casing");
+    recipe_tier(td->tier,
+                "2 material_plate + 1 material_rollers + 1 material_bolt "
+                "-> 1 material_channel");
+    recipe_tier(td->tier, "4 material_wire_fine + 1 SMC Core + 1 Resin -> "
+                          "1 material_coil");
+    recipe_tier(td->tier, "2 material_pipe + 1 material_ring + 1 O Ring -> "
+                          "1 material_flow_tube");
+    recipe_tier(td->tier,
+                "2 material_rod + 1 material_plate + 1 material_bolt + 1 "
+                "Cotter Pin -> 1 material_frame");
+    recipe_tier(td->tier,
+                "2 material_pipe + 1 Lip Seal + 1 Mechanical Seal + 1 "
+                "Grease -> 1 material_gland");
+    recipe_tier(td->tier,
+                "2 material_rotor + 1 material_plate + 1 material_ring + "
+                "1 Ball Bearing -> 1 material_impeller");
+    recipe_tier(td->tier, "2 material_rod + 1 Grease -> 2 material_pin");
+    recipe_tier(td->tier,
+                "2 material_barrel + 1 material_base_cap + 1 O Ring + 1 "
+                "Grease -> 1 material_piston_body");
+    recipe_tier(td->tier,
+                "2 material_plate + 1 material_ring + 1 "
+                "material_piston_ring + 1 O Ring -> 1 material_piston_head");
+    recipe_tier(td->tier, "2 material_ring + 2 material_foil + 1 Grease -> "
+                          "1 material_piston_ring");
+    recipe_tier(td->tier,
+                "2 material_rod + 1 material_pin + 1 Lip Seal + 1 Grease "
+                "-> 1 material_piston_rod");
+    recipe_tier(td->tier,
+                "2 material_rod + 1 material_sheath + 1 Contact Tip + 1 "
+                "Ceramic Tube -> 1 material_probe");
+    recipe_tier(td->tier,
+                "2 material_gear + 1 material_ring + 1 Ball Bearing + 1 "
+                "Grease -> 1 material_pulley");
+    recipe_tier(td->tier,
+                "2 material_rod + 1 material_ring + 1 Ball Bearing + 1 "
+                "Grease -> 1 material_rollers");
+    recipe_tier(td->tier, "2 material_foil + 1 material_pipe + 1 Ceramic Fibre "
+                          "Insulation -> 1 material_sheath");
+    recipe_tier(td->tier,
                 "4 material_wire_fine + 2 material_foil -> 1 material_winding");
-    recipe_tier(t, "2 material_ingot -> 1 material_rod_long");
-    recipe_tier(t, "3 material_wire -> 1 material_spring");
+    recipe_tier(td->tier, "2 material_ingot -> 1 material_rod_long");
+    recipe_tier(td->tier, "3 material_wire -> 1 material_spring");
   }
   {
     StrBuf buf;
@@ -284,24 +306,24 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
 
 RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-  for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
-       r++) {
-    char inName[192], outName[192];
-    Material_FormName(inName, sizeof(inName), shapedRelations[r].inForm,
-                      mat->name);
-    Material_FormName(outName, sizeof(outName), shapedRelations[r].outForm,
-                      mat->name);
-    char outBuf[256], keyBuf[256];
-    snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
-    snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
-    const char *keys[1] = {keyBuf};
-    Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys,
-                       1);
-  }
+    for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
+         r++) {
+      char inName[192], outName[192];
+      Material_FormName(inName, sizeof(inName), shapedRelations[r].inForm,
+                        mat->name);
+      Material_FormName(outName, sizeof(outName), shapedRelations[r].outForm,
+                        mat->name);
+      char outBuf[256], keyBuf[256];
+      snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
+      snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
+      const char *keys[1] = {keyBuf};
+      Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys,
+                         1);
+    }
   }
 }
 
-
 RECIPE_MODULE(NuggetRecipes, "crafting_table", VOLT_ULV) {
-  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV, "1 %{ingot} -> 9 %{nugget}");
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV,
+                          "1 %{ingot} -> 9 %{nugget}");
 }
