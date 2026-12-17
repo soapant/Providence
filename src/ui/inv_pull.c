@@ -45,17 +45,6 @@ static int PullSourceCmp(const void *a, const void *b) {
   return (sa->dist2 > sb->dist2) - (sa->dist2 < sb->dist2);
 }
 
-static bool PullSlotAllowed(BlockType *bt, const MachineDef *m, int slot) {
-  if (bt != NULL && bt->busKind != BUS_NONE)
-    return bt->busKind == BUS_ITEM_OUTPUT;
-  if (m == NULL)
-    return true;
-  if (m->tickFn == NULL)
-    return true;
-  return slot >= 0 && slot < m->slotCount &&
-         m->slots[slot].role == MACHINE_SLOT_OUTPUT;
-}
-
 static int PullBlockSlots(BlockType *bt, const MachineDef *m) {
   if (m != NULL && m->slotCount > 0)
     return m->slotCount;
@@ -120,7 +109,8 @@ static void PullGroupFromSources(GameState *game, const PullSource *src,
     const MachineDef *m = Block_GetMachineDef(id);
     int slots = PullBlockSlots(bt, m);
     for (int sl = 0; sl < slots && want > 0; sl++) {
-      if (!PullSlotAllowed(bt, m, sl))
+      if (!ItemSlotExtractable(&game->world, src[s].x, src[s].y, src[s].z,
+                               sl))
         continue;
       ItemStack cur = {0};
       if (!World_BlockStateGetSlot(&game->world, src[s].x, src[s].y, src[s].z,
@@ -205,7 +195,8 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
     const MachineDef *m = Block_GetMachineDef(bid);
     int slots = PullBlockSlots(bt, m);
     for (int sl = 0; sl < slots; sl++) {
-      if (!PullSlotAllowed(bt, m, sl))
+      if (!ItemSlotExtractable(&game->world, sources[s].x, sources[s].y,
+                               sources[s].z, sl))
         continue;
       ItemStack cur = {0};
       if (!World_BlockStateGetSlot(&game->world, sources[s].x, sources[s].y,

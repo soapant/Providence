@@ -836,8 +836,14 @@ void Game_Update(GameState *game) {
   bool holdingPlaceable =
       heldStack->count > 0 && heldItem != NULL &&
       heldItem->type == ITEM_TYPE_BLOCK && heldItem->blockId != 0;
+  BlockId aimId = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+  BlockType *aimType = Block_GetType(aimId);
+  bool ctrlCycle = ctrlHeld && game->hasTarget && aimType != NULL &&
+                   aimType->onCrouchInteract != NULL &&
+                   IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
   bool placeWant =
-      !game->invOpen && (!ctrlHeld || holdingPlaceable) && !altHeld &&
+      !game->invOpen && (!ctrlHeld || holdingPlaceable || ctrlCycle) &&
+      !altHeld &&
       (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
        (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && game->placeCooldown <= 0.0f));
   if (placeWant) {

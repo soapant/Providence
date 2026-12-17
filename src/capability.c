@@ -555,6 +555,18 @@ int ItemCap_SlotCount(const ItemCapability *cap) {
   return cap ? cap->slotCount : 0;
 }
 
+bool ItemSlotExtractable(World *world, int x, int y, int z, int slot) {
+  BlockId id = (BlockId)World_GetBlock(world, x, y, z);
+  BlockType *bt = Block_GetType(id);
+  const MachineDef *m = Block_GetMachineDef(id);
+  if (bt != NULL && bt->busKind != BUS_NONE)
+    return bt->busKind == BUS_ITEM_OUTPUT;
+  if (m == NULL || m->tickFn == NULL)
+    return true;
+  return slot >= 0 && slot < m->slotCount &&
+         m->slots[slot].role == MACHINE_SLOT_OUTPUT;
+}
+
 bool ItemCap_Ensure(const ItemCapability *cap, int count) {
   return cap && cap->world &&
          World_BlockStateEnsureSlots(cap->world, cap->x, cap->y, cap->z, count);

@@ -104,7 +104,7 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
       if (isOutput)
         ItemCap_TransferOnSide(&self, 0, &nb, s, ITEM_CONDUIT_RATE, face,
                                BlockDir_Opposite(face));
-      else
+      else if (ItemSlotExtractable(world, nx, ny, nz, s))
         ItemCap_TransferOnSide(&nb, s, &self, 0, ITEM_CONDUIT_RATE,
                                BlockDir_Opposite(face), face);
     }

@@ -85,6 +85,7 @@ uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
                                  BlockDir dstSide);
 
 int ItemCap_SlotCount(const ItemCapability *cap);
+bool ItemSlotExtractable(struct World *world, int x, int y, int z, int slot);
 bool ItemCap_Ensure(const ItemCapability *cap, int count);
 bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out);
 bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack);
