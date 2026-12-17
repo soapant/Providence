@@ -28,6 +28,8 @@ static double benchConduitMs = 0.0;
 static long benchConduitTicks = 0;
 static double benchCableMs = 0.0;
 static long benchCableTicks = 0;
+static double benchMbMachineMs = 0.0;
+static long benchMbMachineTicks = 0;
 
 static void InitBenchWorld(World *w) {
   World_Init(w, 0);
@@ -410,6 +412,280 @@ static void BenchCables(const char *label, int grid) {
   World_Unload(&w);
 }
 
+/* ---- Fake multiblock machine with real buses (full tick path) ---- */
+static MultiblockCell mbBenchSmallCells[64];
+static MultiblockCell mbBenchHugeCells[400];
+static Multiblock mbBenchPattern = {0};
+static MultiblockSet mbBenchSet = {&mbBenchPattern, 1};
+
+static void MbBenchTick(MachineContext *ctx) {
+  ItemStack *in0 = MachineCtx_Slot(ctx, 0);
+  ItemStack *in1 = MachineCtx_Slot(ctx, 1);
+  ItemStack *out0 = MachineCtx_Slot(ctx, 2);
+  ItemStack *out1 = MachineCtx_Slot(ctx, 3);
+  ItemStack *pairs[2][2] = {{in0, out0}, {in1, out1}};
+  for (int i = 0; i < 2; i++) {
+    ItemStack *src = pairs[i][0], *dst = pairs[i][1];
+    if (src == NULL || dst == NULL || src->count == 0 ||
+        src->id == ITEM_NONE)
+      continue;
+    if (dst->count == 0 || dst->id == ITEM_NONE) {
+      *dst = *src;
+      dst->count = 1;
+    } else if (dst->id == src->id && dst->count < 64) {
+      dst->count++;
+    } else {
+      continue;
+    }
+    if (--src->count == 0)
+      ItemStack_Clear(src);
+  }
+  BlockState *st = ctx->state;
+  if (st != NULL) {
+    if (st->fluidCount >= 2 && st->fluids[0].amount >= 100 &&
+        st->fluids[1].capacity >= st->fluids[1].amount + 100) {
+      FluidId fid = st->fluids[0].id;
+      st->fluids[0].amount -= 100;
+      if (st->fluids[0].amount == 0)
+        st->fluids[0].id = FLUID_NONE;
+      st->fluids[1].id = fid;
+      st->fluids[1].amount += 100;
+    }
+    if (st->energyCount >= 2) {
+      if (st->energy[0].amount >= 10)
+        st->energy[0].amount -= 10;
+      if (st->energy[1].amount + 5 <= st->energy[1].capacity)
+        st->energy[1].amount += 5;
+    }
+  }
+}
+
+REGISTER_MACHINE(mb_bench_ctrl, "Fake MB Bench Controller",
+                 (.id = "fake_mb_bench",
+                  .name = "Fake MB Bench Controller",
+                  .slotCount = 4,
+                  .slots = MACHINE_SLOTS(
+                      [0] = {.role = MACHINE_SLOT_INPUT},
+                      [1] = {.role = MACHINE_SLOT_INPUT},
+                      [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+                      [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true}),
+                  .fluidTankCount = 2,
+                  .fluidTanks = {{.input = true, .capacity = 64000},
+                                 {.output = true, .capacity = 64000}},
+                  .energyStorageCount = 2,
+                  .energyStorages = {{.input = true, .capacity = 1048576},
+                                     {.output = true, .capacity = 1048576}},
+                  .tickFn = MbBenchTick,
+                  .multiblock = &mbBenchSet),
+                 (.name = "Fake MB Bench Controller",
+                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                                       "assets/block/furnace_side.png",
+                                       "assets/block/furnace_front.png"),
+                  .solid = true,
+                  .drop = "Fake MB Bench Controller"));
+
+typedef struct {
+  int dx, dy, dz, kind;
+} MbBusSpot;
+
+static int MakeMbBenchPattern(MultiblockCell *cells, int huge) {
+  static const MbBusSpot smallBuses[] = {
+      {-2, 0, 0, BUS_ITEM_INPUT},   {2, 0, 0, BUS_ITEM_OUTPUT},
+      {0, 0, -2, BUS_FLUID_INPUT},  {0, 0, 2, BUS_FLUID_OUTPUT},
+      {0, 1, 0, BUS_ENERGY_INPUT},  {2, 1, 0, BUS_ENERGY_OUTPUT},
+  };
+  static const MbBusSpot hugeBuses[] = {
+      {0, 0, 5, BUS_ITEM_INPUT},   {9, 0, 5, BUS_ITEM_OUTPUT},
+      {5, 0, 0, BUS_FLUID_INPUT},  {5, 0, 9, BUS_FLUID_OUTPUT},
+      {5, 5, 4, BUS_ENERGY_INPUT}, {4, 5, 9, BUS_ENERGY_OUTPUT},
+  };
+  const MbBusSpot *buses = huge ? hugeBuses : smallBuses;
+  int busCount = huge ? 6 : 6;
+  int n = 0;
+  cells[n++] = (MultiblockCell)MB_CELL(0, 0, 0, 0);
+  if (!huge) {
+    for (int dx = -2; dx <= 2; dx++)
+      for (int dz = -2; dz <= 2; dz++) {
+        if (dx == 0 && dz == 0)
+          continue;
+        int kind = BUS_NONE;
+        for (int i = 0; i < busCount; i++)
+          if (buses[i].dx == dx && buses[i].dy == 0 && buses[i].dz == dz)
+            kind = buses[i].kind;
+        cells[n++] = kind != BUS_NONE
+                         ? (MultiblockCell)MB_CELL_BUS(dx, 0, dz, kind)
+                         : (MultiblockCell)MB_CELL(dx, 0, dz, 0);
+      }
+  } else {
+    for (int dx = 0; dx < 10; dx++)
+      for (int dy = 0; dy < 6; dy++)
+        for (int dz = 0; dz < 10; dz++) {
+          if (dx == 0 && dy == 0 && dz == 0)
+            continue;
+          bool shell = dx == 0 || dx == 9 || dy == 0 || dy == 5 || dz == 0 ||
+                       dz == 9;
+          if (!shell)
+            continue;
+          int kind = BUS_NONE;
+          for (int i = 0; i < busCount; i++)
+            if (buses[i].dx == dx && buses[i].dy == dy && buses[i].dz == dz)
+              kind = buses[i].kind;
+          cells[n++] = kind != BUS_NONE
+                           ? (MultiblockCell)MB_CELL_BUS(dx, dy, dz, kind)
+                           : (MultiblockCell)MB_CELL(dx, dy, dz, 0);
+        }
+  }
+  for (int i = 0; i < busCount; i++) {
+    if (!huge && buses[i].dy != 0)
+      cells[n++] =
+          (MultiblockCell)MB_CELL_BUS(buses[i].dx, buses[i].dy, buses[i].dz,
+                                       buses[i].kind);
+  }
+  return n;
+}
+
+static BlockId BenchBusBlockForKind(int kind) {
+  switch (kind) {
+  case BUS_ITEM_INPUT:
+    return Block_FromName("EV Input Bus");
+  case BUS_ITEM_OUTPUT:
+    return Block_FromName("EV Output Bus");
+  case BUS_FLUID_INPUT:
+    return Block_FromName("EV Input Hatch");
+  case BUS_FLUID_OUTPUT:
+    return Block_FromName("EV Output Hatch");
+  case BUS_ENERGY_INPUT:
+    return Block_FromName("EV Energy Input Hatch");
+  case BUS_ENERGY_OUTPUT:
+    return Block_FromName("EV Energy Output Hatch");
+  default:
+    return BLOCK_AIR;
+  }
+}
+
+static void BenchMbMachine(const char *label, MultiblockCell *cells,
+                           int cellCount, int spacing, int structures,
+                           int ticks) {
+  mbBenchPattern.cells = cells;
+  mbBenchPattern.cellCount = cellCount;
+  mbBenchPattern.ignoreFacing = true;
+  mbBenchPattern.anyOrientation = false;
+  mbBenchPattern.maxBuses = 0;
+  BlockId ctrlId = Block_FromName("Fake MB Bench Controller");
+  BlockId stoneId = Block_FromName("Stone");
+  ItemId sand = Item_FromName("Sand");
+  FluidId water = Fluid_FromName("Water");
+  assert(ctrlId != BLOCK_AIR && stoneId != BLOCK_AIR && sand != ITEM_NONE &&
+         water != FLUID_NONE);
+  for (int i = 0; i < cellCount; i++)
+    if (cells[i].busKind == BUS_NONE)
+      cells[i].id = (cells[i].dx == 0 && cells[i].dy == 0 && cells[i].dz == 0)
+                        ? ctrlId
+                        : stoneId;
+  World w;
+  InitBenchWorld(&w);
+  int xs[MB_BENCH_STRUCTURES], ys[MB_BENCH_STRUCTURES],
+      zs[MB_BENCH_STRUCTURES];
+  static int busX[MB_BENCH_STRUCTURES][8], busY[MB_BENCH_STRUCTURES][8],
+      busZ[MB_BENCH_STRUCTURES][8];
+  static bool busPresent[MB_BENCH_STRUCTURES][8];
+  memset(busX, 0, sizeof(busX));
+  memset(busPresent, 0, sizeof(busPresent));
+  int placed = 0;
+  for (int gx = 0; gx < 10 && placed < structures; gx++) {
+    for (int gz = 0; gz < 10 && placed < structures; gz++) {
+      int x = -22 + gx * spacing, z = -22 + gz * spacing, y = -20;
+      for (int i = 0; i < cellCount; i++) {
+        MultiblockCell *cell = &cells[i];
+        int px = x + cell->dx, py = y + cell->dy, pz = z + cell->dz;
+        BlockId bid = cell->busKind != BUS_NONE
+                          ? BenchBusBlockForKind(cell->busKind)
+                          : cell->id;
+        assert(bid != BLOCK_AIR);
+        World_SetBlock(&w, px, py, pz, bid);
+        if (cell->busKind != BUS_NONE) {
+          busPresent[placed][cell->busKind] = true;
+          busX[placed][cell->busKind] = px;
+          busY[placed][cell->busKind] = py;
+          busZ[placed][cell->busKind] = pz;
+        }
+      }
+      xs[placed] = x;
+      ys[placed] = y;
+      zs[placed] = z;
+      placed++;
+    }
+  }
+  for (int spin = 0; spin < 5000; spin++) {
+    bool allFormed = true;
+    for (int i = 0; i < placed; i++)
+      if (!Multiblock_Form(&w, xs[i], ys[i], zs[i], &mbBenchPattern))
+        allFormed = false;
+    if (allFormed)
+      break;
+    World_Update(&w, (Vector3){0, 0, 0});
+    Platform_Sleep(2);
+  }
+  for (int i = 0; i < placed; i++) {
+    assert(Multiblock_IsFormed(&w, xs[i], ys[i], zs[i]));
+    World_EnsureBlockRuntimeState(&w, xs[i], ys[i], zs[i], ctrlId);
+    for (int k = 1; k < 8; k++)
+      if (busPresent[i][k])
+        World_EnsureBlockRuntimeState(&w, busX[i][k], busY[i][k], busZ[i][k],
+                                      BenchBusBlockForKind(k));
+    int bx = busX[i][BUS_ITEM_INPUT], by = busY[i][BUS_ITEM_INPUT],
+        bz = busZ[i][BUS_ITEM_INPUT];
+    for (int s = 0; s < 32; s++)
+      assert(World_BlockStateSetSlot(&w, bx, by, bz, s,
+                                     (ItemStack){sand, 64}));
+    bx = busX[i][BUS_FLUID_INPUT];
+    by = busY[i][BUS_FLUID_INPUT];
+    bz = busZ[i][BUS_FLUID_INPUT];
+    uint32_t fcap = 0;
+    for (int spin = 0; spin < 5000; spin++) {
+      World_EnsureBlockRuntimeState(&w, bx, by, bz,
+                                    BenchBusBlockForKind(BUS_FLUID_INPUT));
+      if (World_BlockStateGetFluid(&w, bx, by, bz, 0, NULL, &fcap) &&
+          fcap >= 10000)
+        break;
+      World_Update(&w, (Vector3){0, 0, 0});
+      Platform_Sleep(2);
+    }
+    assert(fcap >= 10000);
+    assert(World_BlockStateSetFluid(&w, bx, by, bz, 0, water,
+                                    fcap > 60000 ? 60000 : fcap, fcap));
+    bx = busX[i][BUS_ENERGY_INPUT];
+    by = busY[i][BUS_ENERGY_INPUT];
+    bz = busZ[i][BUS_ENERGY_INPUT];
+    uint64_t eamt = 0, ecap = 0, emr = 0, eme = 0;
+    for (int spin = 0; spin < 5000; spin++) {
+      World_EnsureBlockRuntimeState(&w, bx, by, bz,
+                                    BenchBusBlockForKind(BUS_ENERGY_INPUT));
+      if (World_BlockStateGetEnergyEx(&w, bx, by, bz, 0, &eamt, &ecap, &emr,
+                                      &eme) &&
+          ecap > 0)
+        break;
+      World_Update(&w, (Vector3){0, 0, 0});
+      Platform_Sleep(2);
+    }
+    assert(ecap > 0);
+    assert(World_BlockStateSetEnergyEx(&w, bx, by, bz, 0, ecap, ecap, emr,
+                                       eme));
+  }
+  uint64_t t0 = Platform_NowMicros();
+  for (int t = 0; t < ticks; t++)
+    World_Tick(&w);
+  uint64_t total = Platform_NowMicros() - t0;
+  double totalMs = (double)total / 1000.0;
+  long machineTicks = (long)placed * (long)ticks;
+  printf("%-28s %3d structures x %3d ticks: %.2f ms total (%.4g "
+         "ms/machine-tick)\n",
+         label, placed, ticks, totalMs, totalMs / (double)machineTicks);
+  benchMbMachineMs += totalMs;
+  benchMbMachineTicks += machineTicks;
+  World_Unload(&w);
+}
+
 int main(void) {
   SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -458,6 +734,11 @@ int main(void) {
   BenchConduits();
   BenchCables("cables lines (energized)", 0);
   BenchCables("cables grid 20x20", 1);
+  BenchMbMachine("mb machine small (27c)", mbBenchSmallCells,
+                 MakeMbBenchPattern(mbBenchSmallCells, 0), 6,
+                 MB_BENCH_STRUCTURES, MB_BENCH_ITERS);
+  BenchMbMachine("mb machine huge (344c)", mbBenchHugeCells,
+                 MakeMbBenchPattern(mbBenchHugeCells, 1), 12, 36, 100);
   printf("--- bench summary ---\n");
   printf("machines:    %ld machine-ticks in %.2f ms (avg %.4g "
          "ms/machine-tick)\n",
@@ -476,8 +757,13 @@ int main(void) {
          "ms/block-tick)\n",
          benchCableTicks, benchCableMs,
          benchCableMs / (double)benchCableTicks);
+  printf("mb machines: %ld machine-ticks in %.2f ms (avg %.4g "
+         "ms/machine-tick)\n",
+         benchMbMachineTicks, benchMbMachineMs,
+         benchMbMachineMs / (double)benchMbMachineTicks);
   printf("timed sections total: %.2f ms\n",
-         benchMachineMs + benchMbMs + benchConduitMs + benchCableMs);
+         benchMachineMs + benchMbMs + benchConduitMs + benchCableMs +
+             benchMbMachineMs);
   CloseWindow();
   printf("ok\n");
   return 0;
