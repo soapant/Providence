@@ -26,6 +26,8 @@ static long benchMbChecks = 0;
 static long benchMbCells = 0;
 static double benchConduitMs = 0.0;
 static long benchConduitTicks = 0;
+static double benchCableMs = 0.0;
+static long benchCableTicks = 0;
 
 static void InitBenchWorld(World *w) {
   World_Init(w, 0);
@@ -323,6 +325,91 @@ static void BenchConduits(void) {
   World_Unload(&w);
 }
 
+static BlockId BenchCableId(void) {
+  static const char *names[] = {"Copper 64x Wire", "Tin 64x Wire",
+                                "Copper 1x Wire", "Tin 1x Wire"};
+  for (int i = 0; i < (int)(sizeof(names) / sizeof(names[0])); i++) {
+    BlockId id = Block_FromName(names[i]);
+    if (id != BLOCK_AIR)
+      return id;
+  }
+  return BLOCK_AIR;
+}
+
+/* grid=0: straight energized runs source -> cables -> furnace sink.
+   grid=1: 20x20 cable sheet fed from two corners (worst case: every
+   interior cable has 4 cable neighbours doing pull/push/equalise). */
+static void BenchCables(const char *label, int grid) {
+  enum { LINES = 10, LEN = 20, GSIZE = 20, TICKS = 200, MAXBLOCKS = 1024 };
+  World w;
+  InitBenchWorld(&w);
+  BlockId cableId = BenchCableId();
+  BlockId sourceId = Block_FromName("ULV Infinite Source");
+  BlockId sinkId = Block_FromName("Electric Furnace");
+  ItemId sand = Item_FromName("Sand");
+  assert(cableId != BLOCK_AIR && sourceId != BLOCK_AIR &&
+         sinkId != BLOCK_AIR && sand != ITEM_NONE);
+  int xs[MAXBLOCKS], zs[MAXBLOCKS], placed = 0;
+  const int y = -20;
+  if (!grid) {
+    for (int line = 0; line < LINES; line++) {
+      int z = -30 + line * 3;
+      World_SetBlock(&w, -22, y, z, sourceId);
+      for (int i = 0; i < LEN; i++) {
+        int x = -21 + i;
+        World_SetBlock(&w, x, y, z, cableId);
+        xs[placed] = x;
+        zs[placed] = z;
+        placed++;
+      }
+      World_SetBlock(&w, -1, y, z, sinkId);
+    }
+  } else {
+    World_SetBlock(&w, -21, y, 20, sourceId);
+    for (int gx = 0; gx < GSIZE; gx++)
+      for (int gz = 0; gz < GSIZE; gz++) {
+        int x = -20 + gx, z = 20 + gz;
+        World_SetBlock(&w, x, y, z, cableId);
+        xs[placed] = x;
+        zs[placed] = z;
+        placed++;
+      }
+    World_SetBlock(&w, 0, y, 39, sourceId);
+  }
+  for (int spin = 0; spin < 5000; spin++) {
+    bool ready = true;
+    for (int i = 0; i < placed; i++) {
+      if (World_GetBlock(&w, xs[i], y, zs[i]) != cableId) {
+        ready = false;
+        break;
+      }
+    }
+    if (ready)
+      break;
+    World_Update(&w, (Vector3){0, 0, 0});
+    Platform_Sleep(2);
+  }
+  if (!grid) {
+    for (int line = 0; line < LINES; line++) {
+      int z = -30 + line * 3;
+      assert(World_BlockStateSetSlot(&w, -1, y, z, 0,
+                                     (ItemStack){sand, 64}));
+    }
+  }
+  uint64_t t0 = Platform_NowMicros();
+  for (int t = 0; t < TICKS; t++)
+    World_Tick(&w);
+  uint64_t total = Platform_NowMicros() - t0;
+  double totalMs = (double)total / 1000.0;
+  long blockTicks = (long)placed * (long)TICKS;
+  printf("%-28s %4d blocks x %3d ticks: %.2f ms total (%.4g "
+         "ms/block-tick)\n",
+         label, placed, TICKS, totalMs, totalMs / (double)blockTicks);
+  benchCableMs += totalMs;
+  benchCableTicks += blockTicks;
+  World_Unload(&w);
+}
+
 int main(void) {
   SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -369,6 +456,8 @@ int main(void) {
     BenchMultiblock(hugeLabel, hugeCells, hugeCount, 12, 36, 50, false, true);
   }
   BenchConduits();
+  BenchCables("cables lines (energized)", 0);
+  BenchCables("cables grid 20x20", 1);
   printf("--- bench summary ---\n");
   printf("machines:    %ld machine-ticks in %.2f ms (avg %.4g "
          "ms/machine-tick)\n",
@@ -383,8 +472,12 @@ int main(void) {
          "ms/block-tick)\n",
          benchConduitTicks, benchConduitMs,
          benchConduitMs / (double)benchConduitTicks);
+  printf("cables:      %ld block-ticks in %.2f ms (avg %.4g "
+         "ms/block-tick)\n",
+         benchCableTicks, benchCableMs,
+         benchCableMs / (double)benchCableTicks);
   printf("timed sections total: %.2f ms\n",
-         benchMachineMs + benchMbMs + benchConduitMs);
+         benchMachineMs + benchMbMs + benchConduitMs + benchCableMs);
   CloseWindow();
   printf("ok\n");
   return 0;
