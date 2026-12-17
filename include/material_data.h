@@ -36,8 +36,7 @@ typedef struct MaterialData {
 } MaterialData;
 
 void Material_ColorDisplay(const char *name, char *out, size_t cap);
-void Material_FormName(char *out, size_t cap, const char *form,
-                       const char *color);
+char *Material_FormName(const char *form, const char *color);
 
 bool MaterialData_Load(const char *jsonPath);
 int MaterialData_Count(void);

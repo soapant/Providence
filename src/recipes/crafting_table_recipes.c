@@ -3,14 +3,13 @@
 
 RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-    char ingot[192], dust[192], fine_wire[192];
-    Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
-    Material_FormName(dust, sizeof(dust), "dust", mat->name);
-    Material_FormName(fine_wire, sizeof(fine_wire), "fine_wire", mat->name);
-    shaped(TextFormat("1 %s", dust), "..C", ".T.", "...",
-           TextFormat("C=%s", ingot), "T=~1 tool:hammer");
-    shaped(TextFormat("2 %s", fine_wire), "...", "CTC", "...",
-           TextFormat("C=%s", ingot), "T=~1 tool:wire_cutter");
+    shaped(TextFormat("1 %s", Material_FormName("dust", mat->name)), "..C",
+           ".T.", "...", TextFormat("C=%s", Material_FormName("ingot", mat->name)),
+           "T=~1 tool:hammer");
+    shaped(TextFormat("2 %s", Material_FormName("fine_wire", mat->name)),
+           "...", "CTC", "...",
+           TextFormat("C=%s", Material_FormName("ingot", mat->name)),
+           "T=~1 tool:wire_cutter");
   }
   recipe("8 Oak Planks -> 1 Chest");
   recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
@@ -45,8 +44,8 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("2 Steel Ingot + 2 Steel Rod -> 1 Solid Core");
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");
   VOLTAGES_FOR_EACH(td) {
-    char plateName[192], outBuf[256], keyBuf[256];
-    Material_FormName(plateName, sizeof(plateName), "plate", td->ingotMaterial);
+    char outBuf[256], keyBuf[256];
+    char *plateName = Material_FormName("plate", td->ingotMaterial);
     snprintf(outBuf, sizeof(outBuf), "1 %s Machine Casing",
              VoltageTier_Name(td->tier));
     snprintf(keyBuf, sizeof(keyBuf), "P=%s", plateName);

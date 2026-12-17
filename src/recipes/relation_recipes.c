@@ -308,11 +308,8 @@ RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
     for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
          r++) {
-      char inName[192], outName[192];
-      Material_FormName(inName, sizeof(inName), shapedRelations[r].inForm,
-                        mat->name);
-      Material_FormName(outName, sizeof(outName), shapedRelations[r].outForm,
-                        mat->name);
+      char *inName = Material_FormName(shapedRelations[r].inForm, mat->name);
+      char *outName = Material_FormName(shapedRelations[r].outForm, mat->name);
       char outBuf[256], keyBuf[256];
       snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
       snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);

@@ -28,9 +28,8 @@ static void MaterialExpandTemplate(const MaterialData *mat, const char *tmpl,
           flen = sizeof(form) - 1;
         memcpy(form, p + 2, flen);
         form[flen] = '\0';
-        char full[MATERIAL_NAME_MAX * 2];
-        Material_FormName(full, sizeof(full), form, mat->name);
-        int n = snprintf(out + o, cap - o, "%s", full);
+        int n = snprintf(out + o, cap - o, "%s",
+                         Material_FormName(form, mat->name));
         if (n > 0)
           o += (size_t)n;
         p = close + 1;

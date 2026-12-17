@@ -102,13 +102,18 @@ void Material_ColorDisplay(const char *name, char *out, size_t cap) {
   out[pos] = '\0';
 }
 
-void Material_FormName(char *out, size_t cap, const char *form,
-                       const char *color) {
-  if (out == NULL || cap == 0)
-    return;
+#define FORM_NAME_RING 16
+#define FORM_NAME_CAP 192
+
+char *Material_FormName(const char *form, const char *color) {
+  static _Thread_local char ring[FORM_NAME_RING][FORM_NAME_CAP];
+  static _Thread_local int ringNext;
+  char *out = ring[ringNext];
+  ringNext = (ringNext + 1) % FORM_NAME_RING;
+  const size_t cap = FORM_NAME_CAP;
   out[0] = '\0';
   if (form == NULL || color == NULL)
-    return;
+    return out;
   char display[MATERIAL_NAME_MAX];
   Material_ColorDisplay(color, display, sizeof(display));
   for (size_t i = 0; i < sizeof(formNames) / sizeof(formNames[0]); i++) {
@@ -125,7 +130,7 @@ void Material_FormName(char *out, size_t cap, const char *form,
       }
     }
     out[pos] = '\0';
-    return;
+    return out;
   }
   char words[128];
   size_t pos = 0;
@@ -141,6 +146,7 @@ void Material_FormName(char *out, size_t cap, const char *form,
   }
   words[pos] = '\0';
   snprintf(out, cap, "%s %s", display, words);
+  return out;
 }
 
 static uint32_t MaterialNum(const Json *j, uint32_t def) {

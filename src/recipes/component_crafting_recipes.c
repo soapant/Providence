@@ -30,13 +30,13 @@ static const int wireBundleCounts[] = {2, 4, 8, 16, 32, 64};
 
 RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-    char inName[192], outName[192], buf[512];
+    char buf[512];
     for (size_t r = 0; r < sizeof(componentCraftRelations) /
                                sizeof(componentCraftRelations[0]);
          r++) {
       const ComponentCraftRelation *rel = &componentCraftRelations[r];
-      Material_FormName(inName, sizeof(inName), rel->inForm, mat->name);
-      Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
+      char *inName = Material_FormName(rel->inForm, mat->name);
+      char *outName = Material_FormName(rel->outForm, mat->name);
       char outBuf[256], inKey[256], toolKey[256];
       snprintf(outBuf, sizeof(outBuf), "%d %s", rel->outCount, outName);
       snprintf(inKey, sizeof(inKey), "I=%s", inName);
@@ -44,7 +44,7 @@ RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
       shaped(outBuf, rel->row1, rel->row2, rel->row3, inKey, toolKey);
     }
 
-    Material_FormName(inName, sizeof(inName), "ingot", mat->name);
+    char *inName = Material_FormName("ingot", mat->name);
     char wire1x[192];
     snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
     snprintf(buf, sizeof(buf), "~1 tool:wire_cutter + 1 %s -> 1 %s", inName,

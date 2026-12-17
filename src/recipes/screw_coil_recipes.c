@@ -9,8 +9,8 @@ RECIPE_MODULE(ScrewCraftingRecipes, "crafting_table", VOLT_ULV) {
 
 RECIPE_MODULE(CoilCraftingRecipes, "crafting_table", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-    char coil[128], wire1x[192];
-    Material_FormName(coil, sizeof(coil), "coil", mat->name);
+    Material_FormName("coil", mat->name);
+    char wire1x[192];
     snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
     // Recipe_AddTieredAt(VOLT_ULV, "8 %s -> 1 %s", wire1x, coil);
   }
@@ -18,8 +18,8 @@ RECIPE_MODULE(CoilCraftingRecipes, "crafting_table", VOLT_ULV) {
 
 RECIPE_MODULE(CoilAssemblerRecipes, "assembler", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-    char coil[128], wire1x[192];
-    Material_FormName(coil, sizeof(coil), "coil", mat->name);
+    Material_FormName("coil", mat->name);
+    char wire1x[192];
     snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
     // Recipe_AddTieredAt(VOLT_ULV, "8 %s -> 1 %s", wire1x, coil);
   }

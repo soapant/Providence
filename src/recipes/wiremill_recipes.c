@@ -17,8 +17,7 @@ static const WireRelation wireRelations[] = {
 
 RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-    char inName[192];
-    Material_FormName(inName, sizeof(inName), "ingot", mat->name);
+    char *inName = Material_FormName("ingot", mat->name);
     for (size_t r = 0; r < sizeof(wireRelations) / sizeof(wireRelations[0]);
          r++) {
       const WireRelation *rel = &wireRelations[r];
@@ -27,7 +26,8 @@ RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
         snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
                  rel->outWire);
       else
-        Material_FormName(outName, sizeof(outName), "wire_fine", mat->name);
+        snprintf(outName, sizeof(outName), "%s",
+                 Material_FormName("wire_fine", mat->name));
       char buf[512];
       snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount,
                inName, rel->outCount, outName, rel->mode);

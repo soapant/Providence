@@ -5,10 +5,9 @@
 
 RECIPE_MODULE(ToolRecipes, "crafting_table", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-    char ingot[128], plate[128], rod[128];
-    Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
-    Material_FormName(plate, sizeof(plate), "plate", mat->name);
-    Material_FormName(rod, sizeof(rod), "rod", mat->name);
+    char *ingot = Material_FormName("ingot", mat->name);
+    char *plate = Material_FormName("plate", mat->name);
+    char *rod = Material_FormName("rod", mat->name);
     const char *display =
         mat->displayName[0] != '\0' ? mat->displayName : mat->name;
     int tier = Recipe_MaterialTier(mat);

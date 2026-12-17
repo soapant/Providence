@@ -781,8 +781,8 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
           (formAllowed != NULL && !formAllowed[(size_t)fi * matCount + mi]);
       if (excluded)
         continue;
-      char display[192], icon[512], tags[192];
-      Material_FormName(display, sizeof(display), form, mat->name);
+      char icon[512], tags[192];
+      char *display = Material_FormName(form, mat->name);
       snprintf(icon, sizeof(icon), "%s/%s_%s.png", dirPath, mat->name, form);
       bool isFuelForm = mat->fuelValue > 0 && (strcmp(form, "dust") == 0 ||
                                                strcmp(form, "dust_pure") == 0 ||
