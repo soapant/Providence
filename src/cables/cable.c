@@ -155,6 +155,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
   if (!World_BlockStateGetEnergyEx(world, x, y, z, 0, &a, &c, &mr, &me))
     return;
   uint64_t limit = mr < me ? mr : me;
+  limit *= 4; /* cables tick every 4th game tick: move 4 ticks of energy */
   static const int dx[6] = {-1, 1, 0, 0, 0, 0};
   static const int dy[6] = {0, 0, -1, 1, 0, 0};
   static const int dz[6] = {0, 0, 0, 0, -1, 1};
@@ -171,6 +172,8 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
       continue;
     BlockId nid = (BlockId)World_GetBlock(world, nx, ny, nz);
     if (nid == BLOCK_AIR)
+      continue;
+    if (!World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_ENERGY))
       continue;
     EnergyCapability nb = {0};
     if (!World_GetEnergyCapabilityOnSide(world, nx, ny, nz, sideFromN[i], &nb))
@@ -249,6 +252,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
         uint64_t rate = mr < me ? mr : me;
         if (nr < rate)
           rate = nr;
+        rate *= 4;
         if (rate > limit)
           rate = limit;
         if (a > na && rate > 0) {
@@ -333,7 +337,7 @@ bool Cable_Register(CableDef def) {
   _b.energyPorts[0].tier = stored.maxTier;
   _b.energyPorts[0].hasTier = true;
   _b.tick = CableTick;
-  _b.tickInterval = 1;
+  _b.tickInterval = 4; /* rates in CableTick are scaled x4 to match */
   _b.tickOnPlace = true;
   {
     char tags[32];

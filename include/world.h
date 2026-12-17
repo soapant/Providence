@@ -220,6 +220,11 @@ typedef struct World {
   ScheduledTick *ticks;
   int tickCount;
   int tickCap;
+  ScheduledTick *tickDue;
+  int tickDueCount;
+  int tickDueCap;
+  int tickDuePos;
+  bool tickDueActive;
   uint64_t tickOrder;
   uint64_t *tickSet;
   uint8_t *tickSetOcc;

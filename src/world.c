@@ -1934,6 +1934,7 @@ void World_Unload(World *world) {
   EditIndex_Free(world->editIndex);
   free(world->randomSnap);
   free(world->ticks);
+  free(world->tickDue);
   free(world->tickSet);
   free(world->tickSetOcc);
   free(world->oreRegrows);

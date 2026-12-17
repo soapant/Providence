@@ -40,6 +40,12 @@ bool World_GetItemCapability(struct World *world, int x, int y, int z,
                              ItemCapability *out);
 bool World_GetEnergyCapability(struct World *world, int x, int y, int z,
                                EnergyCapability *out);
+/* Cheap pre-filter: can this block possibly expose the capability kind?
+   One block read (+ controller-marker fallback) instead of a full
+   CapCtx init. False positives are fine (callers still do the real
+   capability resolution); false negatives would break transfers. */
+bool World_BlockMaybeHasCapability(struct World *world, int x, int y, int z,
+                                   CapabilityKind kind);
 bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z,
                                     BlockDir side, FluidCapability *out);
 bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z,

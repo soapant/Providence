@@ -454,31 +454,44 @@ static void World_ProcessOreRegrows(World *world, uint64_t now) {
   }
 }
 
+/* Tick work is sliced by a time budget: World_Tick processes due entries
+   until ~2ms elapsed, then returns with the remainder queued in tickDue
+   for the next call (next frame via World_AdvanceTicks). tickTime only
+   advances once every due entry (plus random pass/post-tick) completes,
+   so a game tick stays atomic from the simulation's point of view. */
+#define TICK_SLICE_BUDGET_US 2000u
+
 void World_Tick(World *world) {
   uint64_t now = world->tickTime;
-  World_ProcessOreRegrows(world, now);
-
-  ScheduledTick *due = NULL;
-  int dueCount = 0, dueCap = 0;
-
-  WORLD_LOCK(world);
-  while (world->tickCount > 0 && world->ticks[0].time <= now &&
-         dueCount < MAX_SCHEDULED_PER_TICK) {
-    ScheduledTick t = TickPopMinLocked(world);
-    if (dueCount == dueCap) {
-      int nc = dueCap == 0 ? 64 : dueCap * 2;
-      ScheduledTick *nd = realloc(due, (size_t)nc * sizeof(ScheduledTick));
-      if (nd == NULL)
-        break;
-      due = nd;
-      dueCap = nc;
+  if (!world->tickDueActive) {
+    World_ProcessOreRegrows(world, now);
+    world->tickDueCount = 0;
+    WORLD_LOCK(world);
+    while (world->tickCount > 0 && world->ticks[0].time <= now &&
+           world->tickDueCount < MAX_SCHEDULED_PER_TICK) {
+      ScheduledTick t = TickPopMinLocked(world);
+      if (world->tickDueCount == world->tickDueCap) {
+        int nc = world->tickDueCap == 0 ? 64 : world->tickDueCap * 2;
+        ScheduledTick *nd =
+            realloc(world->tickDue, (size_t)nc * sizeof(ScheduledTick));
+        if (nd == NULL)
+          break;
+        world->tickDue = nd;
+        world->tickDueCap = nc;
+      }
+      world->tickDue[world->tickDueCount++] = t;
     }
-    due[dueCount++] = t;
+    WORLD_UNLOCK(world);
+    world->tickDuePos = 0;
+    world->tickDueActive = true;
   }
-  WORLD_UNLOCK(world);
 
-  for (int i = 0; i < dueCount; i++) {
-    ScheduledTick t = due[i];
+  uint64_t sliceStartUs = Platform_NowMicros();
+  while (world->tickDuePos < world->tickDueCount) {
+    if (world->tickDuePos > 0 && (world->tickDuePos & 31) == 0 &&
+        Platform_NowMicros() - sliceStartUs > TICK_SLICE_BUDGET_US)
+      return;
+    ScheduledTick t = world->tickDue[world->tickDuePos++];
     int cx = ChunkCoord(t.x), cz = ChunkCoord(t.z);
     int lx = LocalCoord(t.x), lz = LocalCoord(t.z);
     int ly = t.y - WORLD_HEIGHT_BASE;
@@ -523,7 +536,9 @@ void World_Tick(World *world) {
     }
   }
 
-  free(due);
+  world->tickDueCount = 0;
+  world->tickDuePos = 0;
+  world->tickDueActive = false;
   RandomTickPass(world, now);
   if (world->postTickFn != NULL)
     world->postTickFn(world, now, world->postTickCtx);
@@ -546,9 +561,12 @@ void World_AdvanceTicks(World *world, float dt) {
 
   const int maxTicksPerFrame = 4;
   int n = 0;
-  while (world->tickAccum >= TICK_DT && n < maxTicksPerFrame) {
+  while ((world->tickAccum >= TICK_DT || world->tickDueActive) &&
+         n < maxTicksPerFrame) {
+    uint64_t before = world->tickTime;
     World_Tick(world);
-    world->tickAccum -= TICK_DT;
+    if (world->tickTime != before)
+      world->tickAccum -= TICK_DT;
     n++;
   }
   float cap = TICK_DT * (float)maxTicksPerFrame;

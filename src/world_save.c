@@ -1213,6 +1213,9 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   if (f == NULL)
     return false;
   memset(world->mbCache, 0, sizeof(world->mbCache));
+  world->tickDueActive = false;
+  world->tickDueCount = 0;
+  world->tickDuePos = 0;
 
   if (fseek(f, 0, SEEK_END) != 0) {
     fclose(f);

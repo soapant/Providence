@@ -6,8 +6,11 @@
 #include <stdint.h>
 
 #define FLUID_CONDUIT_CAPACITY 16000u
-#define FLUID_CONDUIT_RATE 1000u
-#define ITEM_CONDUIT_RATE 64u
+/* Conduits tick every CONDUIT_TICK_INTERVAL game ticks; rates are per
+   conduit-tick, i.e. 4x the old per-game-tick rate at the same throughput. */
+#define FLUID_CONDUIT_RATE 4000u
+#define ITEM_CONDUIT_RATE 256u
+#define CONDUIT_TICK_INTERVAL 4
 
 static bool ConduitCrouchInteract(World *world, int x, int y, int z,
                                   BlockDir face, struct GameState *game) {
@@ -49,11 +52,15 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
     int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
+    bool isOutput = packed & (1 << (int)face);
+    if (isOutput && cur.amount == 0)
+      continue;
+    if (!World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_FLUID))
+      continue;
     FluidCapability nb = {0};
     if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz,
                                         BlockDir_Opposite(face), &nb))
       continue;
-    bool isOutput = packed & (1 << (int)face);
     int tanks = FluidCap_TankCount(&nb);
     for (int t = 0; t < tanks; t++) {
       if (isOutput)
@@ -73,6 +80,8 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
   ItemCapability self = {world, x, y, z, 1};
   if (!ItemCap_Ensure(&self, 1))
     return;
+  ItemStack own = {0};
+  bool ownEmpty = !ItemCap_Get(&self, 0, &own) || own.count == 0;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int packed = st ? BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0) : 0;
 
@@ -82,11 +91,15 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
     int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
       continue;
+    bool isOutput = packed & (1 << (int)face);
+    if (isOutput && ownEmpty)
+      continue;
+    if (!World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_ITEM))
+      continue;
     ItemCapability nb = {0};
     if (!World_GetItemCapabilityOnSide(world, nx, ny, nz,
                                        BlockDir_Opposite(face), &nb))
       continue;
-    bool isOutput = packed & (1 << (int)face);
     int slots = ItemCap_SlotCount(&nb);
     for (int s = 0; s < slots; s++) {
       if (isOutput)
@@ -118,7 +131,7 @@ static BlockId RegisterConduit(const char *name, const char *tex,
   b.connectOutputTint = (Color){255, 140, 40, 255};
   b.tick = tick;
   b.onCrouchInteract = ConduitCrouchInteract;
-  b.tickInterval = 1;
+  b.tickInterval = CONDUIT_TICK_INTERVAL;
   b.tickOnPlace = true;
   if (fluidBuffer) {
     b.fluidPortCount = 1;

@@ -260,6 +260,51 @@ bool World_GetEnergyCapability(struct World *world, int x, int y, int z,
   return true;
 }
 
+bool World_BlockMaybeHasCapability(struct World *world, int x, int y, int z,
+                                   CapabilityKind kind) {
+  if (!world || y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+    return false;
+  BlockId bid = (BlockId)World_GetBlock(world, x, y, z);
+  if (bid == BLOCK_AIR)
+    return false;
+  BlockType *bt = Block_GetType(bid);
+  const MachineDef *m = Block_GetMachineDef(bid);
+  uint32_t mask = Block_GetConnectKindMask(bid);
+  switch (kind) {
+  case CAP_ITEM:
+    if (m != NULL && m->slotCount > 0)
+      return true;
+    if (mask & CONNECT_KIND_MASK(CAP_ITEM))
+      return true;
+    break;
+  case CAP_FLUID:
+    if (m != NULL && m->fluidTankCount > 0)
+      return true;
+    if (bt != NULL && bt->fluidPortCount > 0)
+      return true;
+    if (mask & CONNECT_KIND_MASK(CAP_FLUID))
+      return true;
+    break;
+  case CAP_ENERGY:
+    if (m != NULL && m->energyStorageCount > 0)
+      return true;
+    if (bt != NULL && bt->energyPortCount > 0)
+      return true;
+    if (mask & CONNECT_KIND_MASK(CAP_ENERGY))
+      return true;
+    break;
+  default:
+    return false;
+  }
+  /* Multiblock parts resolve to their controller's capabilities. */
+  int cx, cy, cz;
+  if (World_GetBlockController(world, x, y, z, &cx, &cy, &cz))
+    return true;
+  if (kind == CAP_ITEM)
+    return World_BlockStateSlotCount(world, x, y, z) > 0;
+  return false;
+}
+
 bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z,
                                     BlockDir side, FluidCapability *out) {
   if (out)
