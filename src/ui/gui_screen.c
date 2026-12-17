@@ -312,14 +312,18 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
           cursor->count++;
       }
     } else {
+      bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+      uint64_t amount = shift ? maxs : 1;
       if (cursor->id == slotStack->id &&
           cursor->fluid.id == slotStack->fluid.id &&
           cursor->fluid.amount == slotStack->fluid.amount &&
-          cursor->count < maxs)
-        cursor->count += 1;
-      else {
+          cursor->count < maxs) {
+        cursor->count += amount;
+        if (cursor->count > maxs)
+          cursor->count = maxs;
+      } else {
         *cursor = (ItemStack){
-            slotStack->id, 1, {slotStack->fluid.id, slotStack->fluid.amount}};
+            slotStack->id, amount, {slotStack->fluid.id, slotStack->fluid.amount}};
         cursor->durability = slotStack->durability;
       }
     }

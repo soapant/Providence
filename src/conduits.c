@@ -144,11 +144,8 @@ static void RouteConduitItem(World *world, int x, int y, int z,
   q[qt++] = (ConduitNode){x, y, z, 0, -1};
   ConduitSink sinks[CONDUIT_BFS_MAX];
   int sinkCount = 0;
-  int bestDist = -1;
   while (qh < qt) {
     ConduitNode n = q[qh++];
-    if (bestDist >= 0 && n.dist > bestDist)
-      break;
     BlockState *nst = World_EnsureBlockState(world, n.x, n.y, n.z);
     int npacked = nst ? BlockState_GetInt(nst, BLOCK_FACE_MODE_KEY, 0) : 0;
     int noff = nst ? BlockState_GetInt(nst, BLOCK_FACE_OFF_KEY, 0) : 0;
@@ -180,13 +177,13 @@ static void RouteConduitItem(World *world, int x, int y, int z,
         q[qt++] =
             (ConduitNode){nx, ny, nz, n.dist + 1, n.hop >= 0 ? n.hop : f};
       } else if ((npacked >> f) & 1) {
+        if (sinkCount >= CONDUIT_BFS_MAX)
+          continue;
         if (!MachineAcceptsItem(world, nx, ny, nz,
                                 BlockDir_Opposite((BlockDir)f), own, NULL,
                                 NULL))
           continue;
-        if (bestDist < 0)
-          bestDist = n.dist;
-        if (n.dist == bestDist && sinkCount < CONDUIT_BFS_MAX) {
+        {
           ConduitSink *sk = &sinks[sinkCount++];
           sk->hop = n.hop >= 0 ? n.hop : f;
           sk->mx = nx;
@@ -210,11 +207,8 @@ static void RouteConduitItem(World *world, int x, int y, int z,
     if (!MachineAcceptsItem(world, sk->mx, sk->my, sk->mz,
                             (BlockDir)sk->mside, own, &mcap, &mslot))
       continue;
-    int remaining = sinkCount - pos - k;
-    if (remaining < 1)
-      remaining = 1;
     uint64_t share =
-        (own.count + (uint64_t)remaining - 1) / (uint64_t)remaining;
+        (own.count + (uint64_t)sinkCount - 1) / (uint64_t)sinkCount;
     uint64_t moved = ItemCap_TransferOnSide(
         self, 0, &mcap, mslot, share < ITEM_CONDUIT_RATE ? share : ITEM_CONDUIT_RATE,
         (BlockDir)sk->hop, (BlockDir)sk->mside);
