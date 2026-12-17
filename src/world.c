@@ -1323,8 +1323,8 @@ static void MeshJob(World *world, int cx, int cz) {
               if (st != NULL) {
                 facingSnap[idx] = (uint8_t)BlockFacing_Normalize(
                     BlockState_GetInt(st, BLOCK_FACING_KEY, 0));
-                faceModeSnap[idx] = (uint8_t)BlockState_GetInt(
-                    st, BLOCK_FACE_MODE_KEY, 0);
+                faceModeSnap[idx] =
+                    (uint8_t)BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0);
               }
             }
       }

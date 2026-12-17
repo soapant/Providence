@@ -549,8 +549,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       sig ^= (uint64_t)inputs[i].id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
              (sig >> 2);
       sig ^= inputs[i].count + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
-      sig ^= (uint64_t)inputs[i].fluid.id + 0x9e3779b97f4a7c15ULL +
-             (sig << 6) + (sig >> 2);
+      sig ^= (uint64_t)inputs[i].fluid.id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
+             (sig >> 2);
       sig ^= (uint64_t)inputs[i].fluid.amount + 0x9e3779b97f4a7c15ULL +
              (sig << 6) + (sig >> 2);
     }
@@ -560,18 +560,16 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       sig ^= (uint64_t)fluids[i].amount + 0x9e3779b97f4a7c15ULL + (sig << 6) +
              (sig >> 2);
     }
-    bool cacheHit = ctx->state->recipeCacheValid &&
-                    ctx->state->recipeSig == sig;
+    bool cacheHit =
+        ctx->state->recipeCacheValid && ctx->state->recipeSig == sig;
     if (cacheHit && ctx->state->recipeCache >= 0)
       r = Recipes_Get(ctx->state->recipeCache);
     if (!cacheHit) {
       r = Recipes_MatchExtendedModeGated(
           recipeMachine, inputs, matchN, fluids, inTankN, mode,
-          World_GetTechTier(ctx->world),
-          (uint8_t)Machine_EffectiveTier(ctx));
+          World_GetTechTier(ctx->world), (uint8_t)Machine_EffectiveTier(ctx));
       ctx->state->recipeSig = sig;
-      ctx->state->recipeCache =
-          r != NULL ? (int)(r - Recipes_Get(0)) : -1;
+      ctx->state->recipeCache = r != NULL ? (int)(r - Recipes_Get(0)) : -1;
       ctx->state->recipeCacheValid = true;
     }
   }

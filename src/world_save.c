@@ -334,8 +334,7 @@ static bool SaveWriteBlockFluids(World *world, uint32_t *len,
 static bool PendingApplyTryEnter(World *world) {
   int expected = 0;
   return __atomic_compare_exchange_n(&world->pendingApplying, &expected, 1,
-                                     false, __ATOMIC_ACQ_REL,
-                                     __ATOMIC_RELAXED);
+                                     false, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED);
 }
 
 static void PendingApplyEnter(World *world) {
@@ -603,12 +602,11 @@ static void SaveSlotKey(const MachineDef *m, int idx, char *out, size_t cap) {
     return;
   }
   const MachineSlot *s = &m->slots[idx];
-  const char *prefix =
-      s->role == MACHINE_SLOT_INPUT      ? "in"
-      : s->role == MACHINE_SLOT_OUTPUT   ? "out"
-      : s->role == MACHINE_SLOT_AUX      ? "aux"
-      : s->role == MACHINE_SLOT_NONCONSUMABLE ? "nc"
-                                              : "none";
+  const char *prefix = s->role == MACHINE_SLOT_INPUT           ? "in"
+                       : s->role == MACHINE_SLOT_OUTPUT        ? "out"
+                       : s->role == MACHINE_SLOT_AUX           ? "aux"
+                       : s->role == MACHINE_SLOT_NONCONSUMABLE ? "nc"
+                                                               : "none";
   const char *tag = s->acceptTag != NULL ? s->acceptTag : "";
   int ord = 0;
   for (int j = 0; j < idx; j++) {
@@ -622,8 +620,8 @@ static void SaveSlotKey(const MachineDef *m, int idx, char *out, size_t cap) {
 }
 
 static void ApplySavedSlots(BlockState *st, const ItemStack *saved,
-                            char (*keys)[SAVE_SLOT_KEY_MAX],
-                            int32_t savedCount, const MachineDef *def) {
+                            char (*keys)[SAVE_SLOT_KEY_MAX], int32_t savedCount,
+                            const MachineDef *def) {
   if (st == NULL || saved == NULL || savedCount <= 0)
     return;
   int defCount = def != NULL ? def->slotCount : 0;
@@ -664,12 +662,11 @@ static void ApplySavedSlots(BlockState *st, const ItemStack *saved,
         *dst = carry;
         continue;
       }
-      bool mergeable = dst->id == carry.id &&
-                       dst->fluid.id == carry.fluid.id &&
-                       (carry.fluid.id == 0 ||
-                        dst->fluid.amount == carry.fluid.amount) &&
-                       dst->durability == 0 && carry.durability == 0 &&
-                       dst->instanceId == 0 && carry.instanceId == 0;
+      bool mergeable =
+          dst->id == carry.id && dst->fluid.id == carry.fluid.id &&
+          (carry.fluid.id == 0 || dst->fluid.amount == carry.fluid.amount) &&
+          dst->durability == 0 && carry.durability == 0 &&
+          dst->instanceId == 0 && carry.instanceId == 0;
       if (mergeable) {
         uint64_t maxStack = (uint64_t)ItemStack_Max(carry.id);
         uint64_t space = maxStack > dst->count ? maxStack - dst->count : 0;
@@ -1006,10 +1003,8 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   BlockState **snapStates = NULL;
   bool snapOk = true;
   if (world->saveStateCount > 0) {
-    origStates =
-        malloc((size_t)world->saveStateCount * sizeof(BlockState *));
-    snapStates =
-        malloc((size_t)world->saveStateCount * sizeof(BlockState *));
+    origStates = malloc((size_t)world->saveStateCount * sizeof(BlockState *));
+    snapStates = malloc((size_t)world->saveStateCount * sizeof(BlockState *));
     snapOk = origStates != NULL && snapStates != NULL;
     if (snapOk) {
       memset(snapStates, 0,
@@ -1044,8 +1039,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
             break;
           }
           snap->kvCount = orig->kvCount;
-          memcpy(snap->kv, orig->kv,
-                 (size_t)orig->kvCount * sizeof(BlockKV));
+          memcpy(snap->kv, orig->kv, (size_t)orig->kvCount * sizeof(BlockKV));
         }
         if (orig->fluidCount > 0) {
           if (!BlockStateEnsureFluids(snap, orig->fluidCount)) {

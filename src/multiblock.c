@@ -251,10 +251,9 @@ static uint64_t MultiblockComputeHash(struct World *world, int x, int y, int z,
   for (int cx = cx0; cx <= cx1; cx++) {
     for (int cz = cz0; cz <= cz1; cz++) {
       Chunk *chunk = ChunkMap_Find(world, cx, cz);
-      uint64_t v =
-          chunk != NULL ? (uint64_t)chunk->blockVersion ^
-                                ((uint64_t)chunk->state << 56)
-                        : 0xFFFFFFFFFFFFFFFFULL;
+      uint64_t v = chunk != NULL ? (uint64_t)chunk->blockVersion ^
+                                       ((uint64_t)chunk->state << 56)
+                                 : 0xFFFFFFFFFFFFFFFFULL;
       v ^= (uint64_t)(uint32_t)cx * 0x9E3779B97F4A7C15ULL ^
            (uint64_t)(uint32_t)cz * 0xC2B2AE3D27D4EB4FULL;
       h = MultiblockMix(h, v);
@@ -682,8 +681,8 @@ bool Multiblock_TickValidateSetEx(struct World *world, int x, int y, int z,
         if (Multiblock_Check(world, x, y, z, &set->patterns[i]) ==
             MB_INCOMPLETE)
           Multiblock_InvalidateEx(world, x, y, z, &set->patterns[i],
-                                   state == NULL, &set->patterns[okIndex],
-                                   okRot);
+                                  state == NULL, &set->patterns[okIndex],
+                                  okRot);
       }
       formed = Multiblock_FormMatched(world, x, y, z, &set->patterns[okIndex],
                                       okRot);
@@ -693,7 +692,7 @@ bool Multiblock_TickValidateSetEx(struct World *world, int x, int y, int z,
   } else if (allIncomplete) {
     for (int i = 0; i < set->patternCount; i++)
       Multiblock_InvalidateEx(world, x, y, z, &set->patterns[i], state == NULL,
-                               NULL, -1);
+                              NULL, -1);
     formed = false;
   } else {
     determined = false;

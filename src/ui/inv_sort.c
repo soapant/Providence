@@ -130,7 +130,8 @@ void Ui_SortInventories(GameState *game) {
 
 void UiSortForSlot(GameState *game, GuiSlot *slot) {
   if (slot != NULL && slot->stack != NULL && !slot->worldBound &&
-      slot->stack >= &game->mainInv[0] && slot->stack < &game->mainInv[INV_SLOTS]) {
+      slot->stack >= &game->mainInv[0] &&
+      slot->stack < &game->mainInv[INV_SLOTS]) {
     UiSortStacks(game->mainInv, MAIN_INV_SLOTS);
     return;
   }
@@ -145,4 +146,3 @@ void UiSortForSlot(GameState *game, GuiSlot *slot) {
   }
   Ui_SortInventories(game);
 }
-

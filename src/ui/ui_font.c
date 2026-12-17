@@ -5,7 +5,6 @@
 #include <math.h>
 #include <ctype.h>
 
-
 Font uiFont;
 Texture2D uiSlotTex;
 Texture2D uiMainPanelTex;
@@ -226,4 +225,3 @@ void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
     DrawTextEx(Ui_Font(), buf, (Vector2){x, pos.y}, fontSize, 0, cur);
   }
 }
-

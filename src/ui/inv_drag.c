@@ -15,8 +15,7 @@ bool LmbDragSlotReal(GuiSlot *sl) {
 
 static bool LmbDragAccepts(GuiSlot *sl, ItemId id) {
   if (sl->worldBound && sl->world != NULL) {
-    BlockId bid =
-        (BlockId)World_GetBlock(sl->world, sl->wx, sl->wy, sl->wz);
+    BlockId bid = (BlockId)World_GetBlock(sl->world, sl->wx, sl->wy, sl->wz);
     const MachineDef *md = Block_GetMachineDef(bid);
     if (md != NULL)
       return Machine_SlotAccept(md, sl->wslot, id, 1);
@@ -84,8 +83,7 @@ static GuiSlot *LmbDragFindSlot(GuiScreen **screens, int nScreens,
       GuiSlot *sl = &sc->slots[i];
       if (ref->worldBound) {
         if (sl->worldBound && sl->world == ref->world && sl->wx == ref->wx &&
-            sl->wy == ref->wy && sl->wz == ref->wz &&
-            sl->wslot == ref->wslot) {
+            sl->wy == ref->wy && sl->wz == ref->wz && sl->wslot == ref->wslot) {
           if (outScreen)
             *outScreen = sc;
           return sl;
@@ -116,11 +114,10 @@ static ItemStack LmbDragReadRef(LmbDragRef *ref, GuiSlot *sl) {
 static void LmbDragWriteRef(LmbDragRef *ref, GuiSlot *sl, ItemStack st) {
   if (ref->worldBound) {
     if (sl != NULL && sl->world != NULL)
-      World_BlockStateSetSlot(sl->world, sl->wx, sl->wy, sl->wz, sl->wslot,
-                              st);
+      World_BlockStateSetSlot(sl->world, sl->wx, sl->wy, sl->wz, sl->wslot, st);
     else if (ref->world != NULL)
-      World_BlockStateSetSlot(ref->world, ref->wx, ref->wy, ref->wz,
-                              ref->wslot, st);
+      World_BlockStateSetSlot(ref->world, ref->wx, ref->wy, ref->wz, ref->wslot,
+                              st);
     return;
   }
   if (sl != NULL && sl->stack != NULL)
@@ -157,9 +154,9 @@ void LmbDragFinish(GameState *game, GuiScreen **screens, int nScreens) {
       continue;
     if (slot == NULL) {
       ItemStack cur = LmbDragReadRef(&refs[i], NULL);
-      bool ok = cur.count == 0 ||
-                (StacksMatch(cur, game->cursorStack) &&
-                 cur.count < ItemMaxStack(game->cursorStack.id));
+      bool ok =
+          cur.count == 0 || (StacksMatch(cur, game->cursorStack) &&
+                             cur.count < ItemMaxStack(game->cursorStack.id));
       if (!ok)
         continue;
     }
@@ -215,4 +212,3 @@ void LmbDragFinish(GameState *game, GuiScreen **screens, int nScreens) {
   else
     game->cursorStack.count = remaining;
 }
-

@@ -193,7 +193,7 @@ static void RecipeView_Activate(GameState *game, ItemId id, int mode,
 }
 
 void RecipeView_OpenTarget(GameState *game, ItemId item, FluidId fluid,
-                                  int mode) {
+                           int mode) {
   if (fluid != FLUID_NONE) {
     RecipeView_OpenFluid(game, fluid, mode);
     ItemHistory_PushFluid(&game->world, fluid);
@@ -201,8 +201,7 @@ void RecipeView_OpenTarget(GameState *game, ItemId item, FluidId fluid,
     RecipeView_Activate(game, item, mode, true);
 }
 
-void RecipeView_BookmarkTarget(GameState *game, ItemId item,
-                                      FluidId fluid) {
+void RecipeView_BookmarkTarget(GameState *game, ItemId item, FluidId fluid) {
   if (fluid != FLUID_NONE)
     ItemBookmark_Toggle(&game->world, ITEM_BOOKMARK_ENTRY_FLUID,
                         (uint16_t)fluid);
@@ -244,8 +243,8 @@ bool BookmarkSweepConsume(ItemId item, FluidId fluid) {
   return true;
 }
 
-bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
-                                  ItemId *item, FluidId *fluid) {
+bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen, ItemId *item,
+                           FluidId *fluid) {
   if (sl == NULL)
     return false;
   FluidId fid = SlotFluid(sl);
@@ -286,7 +285,6 @@ static void TagMatchCacheFree(void) {
   tagMatchCacheCount = 0;
 }
 
-
 static bool TagMatchPredAccept(ItemId id, const void *ud) {
   return Item_HasTag(id, (const char *)ud);
 }
@@ -296,7 +294,7 @@ bool TagMatchPredIngredient(ItemId id, const void *ud) {
 }
 
 TagMatchCacheEntry TagMatchGet(const char *key, uint8_t techTier,
-                                      TagMatchPred pred, const void *ud) {
+                               TagMatchPred pred, const void *ud) {
   if (!tagMatchCacheTierSet || tagMatchCacheTier != techTier) {
     TagMatchCacheFree();
     tagMatchCacheTier = techTier;
@@ -319,8 +317,7 @@ TagMatchCacheEntry TagMatchGet(const char *key, uint8_t techTier,
     int n = 0;
     for (int id = 1; id < (int)Item_Count() && n < count; id++) {
       const Item *cand = Item_Get((ItemId)id);
-      if (cand != NULL && cand->scienceTier <= techTier &&
-          pred((ItemId)id, ud))
+      if (cand != NULL && cand->scienceTier <= techTier && pred((ItemId)id, ud))
         ids[n++] = (ItemId)id;
     }
     e.ids = ids;
@@ -341,8 +338,8 @@ void IngredientMatchKey(const Ingredient *ing, char *out, size_t cap) {
   }
 }
 
-void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
-                                ItemStack *slots, uint8_t techTier) {
+void RecipeViewFillSlots(const Recipe *r, const MachineDef *m, ItemStack *slots,
+                         uint8_t techTier) {
   int sc = m->slotCount;
   int slotIng[sc > 0 ? sc : 1];
   for (int si = 0; si < sc; si++)
@@ -405,7 +402,7 @@ void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
 }
 
 void RecipeViewMarkChances(const Recipe *r, const MachineDef *m,
-                                  GuiScreen *preview) {
+                           GuiScreen *preview) {
   static char chanceText[16][8];
   int textCount = 0;
   int oi = 0;
@@ -430,7 +427,7 @@ void RecipeViewMarkChances(const Recipe *r, const MachineDef *m,
 }
 
 void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
-                                GuiScreen *preview) {
+                         GuiScreen *preview) {
   if (m == NULL || m->fluidTankCount <= 0)
     return;
   int inIdx = 0, outIdx = 0;
@@ -491,11 +488,10 @@ ItemId RecipeView_MachineBlockItem(const char *machineId) {
 }
 
 bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
-                                       const ItemStack *slots,
-                                       MachineDef *outDef,
-                                       MachineSlot *outSlots,
-                                       MachineFluidTankDef *outTanks,
-                                       ItemStack *outStacks) {
+                                const ItemStack *slots, MachineDef *outDef,
+                                MachineSlot *outSlots,
+                                MachineFluidTankDef *outTanks,
+                                ItemStack *outStacks) {
   if (m == NULL || m->slotCount <= 0)
     return false;
   int fn = 0;
@@ -541,8 +537,7 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
   return true;
 }
 
-uint64_t RecipeView_InvCountIngredient(GameState *game,
-                                              const Ingredient *ing) {
+uint64_t RecipeView_InvCountIngredient(GameState *game, const Ingredient *ing) {
   uint64_t total = 0;
   bool cursorMatches = Ingredient_MatchesItem(ing, game->cursorStack.id);
   for (int i = 0; i < INV_SLOTS; i++)
@@ -559,7 +554,7 @@ uint64_t RecipeView_InvCountIngredient(GameState *game,
 }
 
 ItemId RecipeView_FirstInvMatch(GameState *game, const Ingredient *ing,
-                                       int excludeCraftSlot) {
+                                int excludeCraftSlot) {
   for (int i = 0; i < INV_SLOTS; i++)
     if (game->mainInv[i].count > 0 &&
         Ingredient_MatchesItem(ing, game->mainInv[i].id))
@@ -574,8 +569,7 @@ ItemId RecipeView_FirstInvMatch(GameState *game, const Ingredient *ing,
   return ITEM_NONE;
 }
 
-bool RecipeView_SameIngredient(const Ingredient *a,
-                                      const Ingredient *b) {
+bool RecipeView_SameIngredient(const Ingredient *a, const Ingredient *b) {
   if (a->kind != b->kind)
     return false;
   if (a->kind == INGREDIENT_ITEM)

@@ -20,8 +20,8 @@ static void RecipeView_DrawInfo(GameState *game, int w, int h,
   GuiScreen_Init(&preview, l.panelX, l.panelY, l.panelW, l.panelH, info->title);
   preview.contentY = l.contentY;
   preview.mainY = l.mainY;
-  Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY, l.slotSize,
-                      l.pad);
+  Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
+                      l.slotSize, l.pad);
   GuiScreen_Draw(&preview, NULL);
 
   Rectangle br = Gui_MachineStripBlockRect(&l, stripY, 0);
@@ -546,10 +546,9 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     DrawPullButton(pullBtn, hot);
     if (hot) {
       bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
-      const char *tip = shift
-                            ? "Pull all matching items into inventory"
-                            : "Pull one craft from nearby storage (Shift: "
-                              "pull all)";
+      const char *tip = shift ? "Pull all matching items into inventory"
+                              : "Pull one craft from nearby storage (Shift: "
+                                "pull all)";
       float fs = Ui_Scale(20);
       float tw = MeasureTextEx(Ui_Font(), tip, fs, 0).x;
       float tx = pullBtn.x - tw - 8.0f;
@@ -679,8 +678,6 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   free(indices);
 }
 
-
 LmbDragRef lmbDragRefs[128];
 int lmbDragCount;
 bool lmbDragPendingClick;
-

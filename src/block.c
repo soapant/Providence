@@ -38,7 +38,6 @@ static void BlockHashUnlock(void) {
     PlatformMutexUnlock(&blockHashMutex);
 }
 
-
 static BlockType *registry;
 static BlockDef *defs;
 static Texture2D atlasTexture;
@@ -514,8 +513,9 @@ static int minerExtraCount = -1;
 static bool MinerIsExtraBlock(BlockId id) {
   if (minerExtraCount < 0) {
     minerExtraCount = 0;
-    for (size_t i = 0; i < sizeof(MINER_EXTRA_BLOCKS) / sizeof(MINER_EXTRA_BLOCKS[0]) &&
-                        minerExtraCount < 64;
+    for (size_t i = 0;
+         i < sizeof(MINER_EXTRA_BLOCKS) / sizeof(MINER_EXTRA_BLOCKS[0]) &&
+         minerExtraCount < 64;
          i++) {
       BlockId b = Block_FromName(MINER_EXTRA_BLOCKS[i]);
       if (b != BLOCK_AIR)
@@ -529,7 +529,7 @@ static bool MinerIsExtraBlock(BlockId id) {
 }
 
 BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
-                          uint16_t *out) {
+                                      uint16_t *out) {
   BlockId belowId = (BlockId)World_GetBlock(world, x, y - 1, z);
   BlockType *bt = Block_GetType(belowId);
   if (bt == NULL || bt->name == NULL)

@@ -18,8 +18,8 @@ void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
                 GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT |
                     GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK,
                 0, NULL);
-  Gui_AppendInventory(screen, game->mainInv, INV_SLOTS, l.mainX, l.mainY, l.slotSize,
-                      l.pad);
+  Gui_AppendInventory(screen, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
+                      l.slotSize, l.pad);
   UpdateCraftingOutput(screen, game);
 }
 
@@ -186,8 +186,8 @@ ItemId ResolveItemPullTarget(const char *query) {
     int foundCount = 0;
     for (ItemId id = 1; id < Item_Count(); id++) {
       Item *it = Item_Get(id);
-      const char *name = it != NULL ? (pass == 0 ? it->displayName : it->name)
-                                    : NULL;
+      const char *name =
+          it != NULL ? (pass == 0 ? it->displayName : it->name) : NULL;
       if (name != NULL && strcasecmp(name, query) == 0) {
         found = id;
         foundCount++;
@@ -223,8 +223,7 @@ void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   screen->itemListScroll = game->gui.itemListScroll;
   strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
   screen->search[sizeof(screen->search) - 1] = 0;
-  screen->searchActive =
-      game->guiSearchActive && !game->guiSearchTargetSlots;
+  screen->searchActive = game->guiSearchActive && !game->guiSearchTargetSlots;
   screen->searchSelectAll = game->guiSearchActive && game->guiSearchSelectAll;
   screen->showSearch = true;
   screen->searchPlaceholder = "search...";
@@ -383,4 +382,3 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
       screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
   }
 }
-

@@ -143,4 +143,3 @@ void UpdateCraftingOutput(GuiScreen *screen, GameState *game) {
     }
   }
 }
-

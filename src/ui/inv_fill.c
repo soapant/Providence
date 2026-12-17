@@ -140,11 +140,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       if (want > 0) {
         uint64_t remaining = want;
         for (int k = 0; k < INV_SLOTS + 10 && remaining > 0; k++) {
-          ItemStack *src =
-              k < INV_SLOTS
-                  ? &game->mainInv[k]
-                  : (k < INV_SLOTS + 9 ? &game->craftInv[k - INV_SLOTS]
-                                       : &game->cursorStack);
+          ItemStack *src = k < INV_SLOTS ? &game->mainInv[k]
+                                         : (k < INV_SLOTS + 9
+                                                ? &game->craftInv[k - INV_SLOTS]
+                                                : &game->cursorStack);
           if (src->count == 0 || src->fluid.id != ing->fluid ||
               src->fluid.amount == 0)
             continue;
@@ -240,9 +239,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     for (uint64_t done = 0; done < move && moved < moveTarget;) {
       bool progress = false;
       for (int k = 0; k < INV_SLOTS + 9 && moved < moveTarget; k++) {
-        ItemStack *src = k < INV_SLOTS
-                             ? &game->mainInv[k]
-                             : &game->craftInv[k - INV_SLOTS];
+        ItemStack *src =
+            k < INV_SLOTS ? &game->mainInv[k] : &game->craftInv[k - INV_SLOTS];
         if (useCraftGrid && src == &game->craftInv[slot])
           continue;
         if (!Ingredient_MatchesItem(ing, src->id) || src->count == 0)
@@ -315,7 +313,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
 }
 
 bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
-                               char *missing, size_t missingCap) {
+                        char *missing, size_t missingCap) {
   if (missing != NULL && missingCap > 0)
     missing[0] = '\0';
   if (game == NULL || r == NULL)
@@ -345,10 +343,9 @@ bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
       uint64_t have = 0;
       for (int k = 0; k < INV_SLOTS + 10; k++) {
         ItemStack *src =
-            k < INV_SLOTS
-                ? &game->mainInv[k]
-                : (k < INV_SLOTS + 9 ? &game->craftInv[k - INV_SLOTS]
-                                     : &game->cursorStack);
+            k < INV_SLOTS ? &game->mainInv[k]
+                          : (k < INV_SLOTS + 9 ? &game->craftInv[k - INV_SLOTS]
+                                               : &game->cursorStack);
         if (src->count == 0 || src->fluid.id != ing->fluid ||
             src->fluid.amount == 0)
           continue;
@@ -431,7 +428,7 @@ bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
 }
 
 bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
-                                char *missing, size_t missingCap) {
+                         char *missing, size_t missingCap) {
   if (game == NULL || r == NULL)
     return false;
   int bx = game->guiBlockX, by = game->guiBlockY, bz = game->guiBlockZ;
@@ -486,4 +483,3 @@ bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
     Gui_OpenMachine(game, &game->world, bx, by, bz, m);
   return true;
 }
-

@@ -284,8 +284,8 @@ void TickRemoveChunksLocked(World *world, const Chunk *const *chunks,
   int w = 0;
   for (int i = 0; i < world->tickCount; i++) {
     ScheduledTick t = world->ticks[i];
-    int64_t key = ((int64_t)(uint32_t)ChunkCoord(t.x) << 32) |
-                  (uint32_t)ChunkCoord(t.z);
+    int64_t key =
+        ((int64_t)(uint32_t)ChunkCoord(t.x) << 32) | (uint32_t)ChunkCoord(t.z);
     bool removed = bsearch(&key, keys, (size_t)chunkCount, sizeof(int64_t),
                            ChunkKeyCmp) != NULL;
     if (removed &&

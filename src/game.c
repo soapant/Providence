@@ -407,8 +407,8 @@ static uint64_t Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
         placedTotal += take;
       } else if (cur.id == sel->id && cur.fluid.id == sel->fluid.id &&
                  cur.fluid.amount == sel->fluid.amount && cur.count < maxs) {
-        uint64_t take = maxs - cur.count < remaining ? maxs - cur.count
-                                                     : remaining;
+        uint64_t take =
+            maxs - cur.count < remaining ? maxs - cur.count : remaining;
         if (!ItemStack_CanMerge(&cur, sel->id, take))
           continue;
         cur.count += take;

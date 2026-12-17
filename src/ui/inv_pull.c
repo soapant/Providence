@@ -1,6 +1,5 @@
 #include "inv_internal.h"
 
-
 #define PULL_RADIUS 16
 #define PULL_MAX_SOURCES 1024
 #define PULL_MAX_GROUPS 64
@@ -21,15 +20,16 @@ void DrawPullButton(Rectangle r, bool hot) {
   if (slotTex.id != 0)
     Ui_DrawPanelTex(slotTex, r, Ui_Tint(hot));
   else {
-    DrawRectangleRec(r, hot ? (Color){90, 90, 60, 230} : (Color){40, 40, 50, 230});
+    DrawRectangleRec(r,
+                     hot ? (Color){90, 90, 60, 230} : (Color){40, 40, 50, 230});
     DrawRectangleLinesEx(r, 2, hot ? YELLOW : GRAY);
   }
   float fs = Ui_Scale(28);
   Vector2 ts = MeasureTextEx(Ui_Font(), "\xEF\x81\xA3", fs, 0);
-  DrawTextEx(Ui_Font(), "\xEF\x81\xA3",
-             (Vector2){r.x + (r.width - ts.x) / 2.0f,
-                       r.y + (r.height - ts.y) / 2.0f},
-             fs, 0, hot ? YELLOW : WHITE);
+  DrawTextEx(
+      Ui_Font(), "\xEF\x81\xA3",
+      (Vector2){r.x + (r.width - ts.x) / 2.0f, r.y + (r.height - ts.y) / 2.0f},
+      fs, 0, hot ? YELLOW : WHITE);
 }
 
 static int PullSourceCmp(const void *a, const void *b) {
@@ -143,8 +143,7 @@ static void PullGroupFromSources(GameState *game, const PullSource *src,
   }
 }
 
-uint64_t PullFromNearby(GameState *game, const Recipe *r,
-                               bool uncapped) {
+uint64_t PullFromNearby(GameState *game, const Recipe *r, bool uncapped) {
   if (game == NULL || r == NULL)
     return 0;
   PullGroup groups[PULL_MAX_GROUPS];
@@ -191,9 +190,8 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
   int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
   uint64_t pulled = 0;
   for (int s = 0; s < srcCount; s++) {
-    BlockId bid =
-        (BlockId)World_GetBlock(&game->world, sources[s].x, sources[s].y,
-                                sources[s].z);
+    BlockId bid = (BlockId)World_GetBlock(&game->world, sources[s].x,
+                                          sources[s].y, sources[s].z);
     if (bid == BLOCK_AIR)
       continue;
     BlockType *bt = Block_GetType(bid);
@@ -228,4 +226,3 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
   free(sources);
   return pulled;
 }
-

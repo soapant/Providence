@@ -393,9 +393,9 @@ static bool GuiSlotMatchesSearch(GuiSlot *s, const char *needle) {
     if (fs.id == FLUID_NONE || fs.amount == 0)
       return false;
     Fluid *fl = Fluid_Get(fs.id);
-    const char *name = fl != NULL ? (fl->displayName != NULL ? fl->displayName
-                                                             : fl->name)
-                                  : NULL;
+    const char *name =
+        fl != NULL ? (fl->displayName != NULL ? fl->displayName : fl->name)
+                   : NULL;
     return SearchContainsCI(name, needle);
   }
   ItemStack st = Gui_GetSlotStack(s);
@@ -519,9 +519,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     if (screen->showSearch && screen->search[0] != '\0' && s->worldBound &&
         (s->flags & GUI_SLOT_FLAG_INFO) == 0) {
       if (GuiSlotMatchesSearch(s, screen->search))
-        DrawRectangleLinesEx((Rectangle){(float)x, (float)y, (float)w,
-                                         (float)h},
-                             2, (Color){255, 200, 60, 255});
+        DrawRectangleLinesEx(
+            (Rectangle){(float)x, (float)y, (float)w, (float)h}, 2,
+            (Color){255, 200, 60, 255});
       else
         DrawRectangle(x, y, w, h, (Color){0, 0, 0, 150});
     }

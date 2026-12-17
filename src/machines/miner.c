@@ -23,7 +23,8 @@ static void MinerTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world || ctx->def->slotCount < 1)
     return;
   ItemId out = ITEM_NONE;
-  if (Block_MinerGatherableBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) == NULL) {
+  if (Block_MinerGatherableBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) ==
+      NULL) {
     MachineCtx_SetProgress(ctx, 0);
     return;
   }
@@ -40,8 +41,8 @@ static void MinerDraw(GuiScreen *screen, const MachineDef *m) {
   (void)m;
   if (screen == NULL || screen->boundWorld == NULL)
     return;
-  BlockType *bt = Block_MinerGatherableBelow(screen->boundWorld, screen->boundX,
-                                 screen->boundY, screen->boundZ, NULL);
+  BlockType *bt = Block_MinerGatherableBelow(
+      screen->boundWorld, screen->boundX, screen->boundY, screen->boundZ, NULL);
   char text[96];
   if (bt != NULL && bt->name != NULL)
     snprintf(text, sizeof(text), "Block below: %s", bt->name);
@@ -89,7 +90,8 @@ static void BurnerMinerTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world || ctx->def->slotCount < 2)
     return;
   ItemId out = ITEM_NONE;
-  if (Block_MinerGatherableBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) == NULL) {
+  if (Block_MinerGatherableBelow(ctx->world, ctx->x, ctx->y, ctx->z, &out) ==
+      NULL) {
     MachineCtx_SetProgress(ctx, 0);
     return;
   }

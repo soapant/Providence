@@ -261,7 +261,7 @@ BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);
 const BlockDef *Block_GetDef(BlockId id);
 BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
-                          uint16_t *out);
+                                      uint16_t *out);
 BlockId Block_FromName(const char *name);
 FaceUV Block_GetFaceUV(BlockId id, int face);
 FaceUV Block_GetSlotUV(BlockId id);

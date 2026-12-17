@@ -379,8 +379,8 @@ bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z,
     return false;
   if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
     return false;
-  int count =
-      ctx.m ? ctx.m->energyStorageCount : (ctx.bt ? ctx.bt->energyPortCount : 0);
+  int count = ctx.m ? ctx.m->energyStorageCount
+                    : (ctx.bt ? ctx.bt->energyPortCount : 0);
   if (count <= 0)
     return false;
   if (ctx.m == NULL && count > BLOCK_ENERGY_STORAGES_MAX)

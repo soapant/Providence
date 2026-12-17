@@ -2,12 +2,14 @@
 #include "module_init.h"
 
 static void RelationCrafting(const MaterialData *mat) {
-  char ingot[192], dust[192],fine_wire[192];
+  char ingot[192], dust[192], fine_wire[192];
   Material_FormName(ingot, sizeof(ingot), "ingot", mat->name);
   Material_FormName(dust, sizeof(dust), "dust", mat->name);
   Material_FormName(fine_wire, sizeof(fine_wire), "fine_wire", mat->name);
-  shaped(TextFormat("1 %s",dust),"..C",".T.","...",TextFormat("C=%s",ingot),"T=~1 tool:hammer");
-  shaped(TextFormat("2 %s",fine_wire),"...","CTC","...",TextFormat("C=%s",ingot),"T=~1 tool:wire_cutter");
+  shaped(TextFormat("1 %s", dust), "..C", ".T.", "...",
+         TextFormat("C=%s", ingot), "T=~1 tool:hammer");
+  shaped(TextFormat("2 %s", fine_wire), "...", "CTC", "...",
+         TextFormat("C=%s", ingot), "T=~1 tool:wire_cutter");
 }
 
 RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
@@ -35,12 +37,13 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
          "T=~1 tool:hammer");
   shaped("1 Carbon Dust", "O..", ".T.", "...", "O=Raw Carbon Ore",
          "T=~1 tool:hammer");
-  shaped("1 Steel Shaft", "...", "NON", ".T.", "O=Steel Ingot","N=Steel Plate",
+  shaped("1 Steel Shaft", "...", "NON", ".T.", "O=Steel Ingot", "N=Steel Plate",
          "T=~1 tool:hammer");
   recipe("2 Wood Dust + ~1 tool:mortar -> 1 Resin");
   recipe("12 Resin + 6 Charcoal Dust -> 1 Rubber");
   recipe("8 Copper 2x Wire + 1 Resin -> 1 Circuit Board");
-  recipe("1 Circuit Board + 2 Resistor + 2 Capacitor + 6 Solder 1x Wire -> 1 ULV Circuit");
+  recipe("1 Circuit Board + 2 Resistor + 2 Capacitor + 6 Solder 1x Wire -> 1 "
+         "ULV Circuit");
   recipe("2 Steel Ingot + 2 Steel Rod -> 1 Solid Core");
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
@@ -57,8 +60,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
       Recipes_SetContext("crafting_table", VOLT_ULV);
     }
     recipe_tier(t,
-                  "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
-                  "+ 4 material_screw -> 1 voltage_machine_hull");
-
+                "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
+                "+ 4 material_screw -> 1 voltage_machine_hull");
   }
 }

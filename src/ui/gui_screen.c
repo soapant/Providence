@@ -241,7 +241,7 @@ Rectangle GuiSlotViewRect(const GuiScreen *screen, const GuiSlot *slot) {
 }
 
 bool GuiSlotHoverable(const GuiScreen *screen, const GuiSlot *slot,
-                             Vector2 mouse) {
+                      Vector2 mouse) {
   if (!CheckCollisionPointRec(mouse, GuiSlotViewRect(screen, slot)))
     return false;
   if (slot->scrolled && !CheckCollisionPointRec(mouse, screen->scrollRect))
@@ -477,4 +477,3 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
   }
   GuiSlotWrite(srcSlot, src);
 }
-

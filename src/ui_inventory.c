@@ -93,9 +93,8 @@ void UiInventory_Update(GameState *game) {
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     bool inPullBtn = hasRight && CheckCollisionPointRec(m, itemPullBtnRect);
     bool inItemSearch = hasRight && CheckCollisionPointRec(m, right.searchRect);
-    bool inSlotSearch =
-        game->guiOpen && game->gui.showSearch &&
-        CheckCollisionPointRec(m, game->gui.searchRect);
+    bool inSlotSearch = game->guiOpen && game->gui.showSearch &&
+                        CheckCollisionPointRec(m, game->gui.searchRect);
     if (inPullBtn) {
       ItemId target = ResolveItemPullTarget(game->guiSearch);
       if (target != ITEM_NONE)
@@ -586,7 +585,7 @@ void UiInventory_Draw(GameState *game) {
           Item *ti = Item_Get(target);
           snprintf(tip, sizeof(tip), "Pull all %s from nearby storage",
                    ti != NULL && ti->displayName != NULL ? ti->displayName
-                                                        : "item");
+                                                         : "item");
         } else {
           snprintf(tip, sizeof(tip), "Pull from nearby storage (Enter)");
         }
