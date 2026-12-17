@@ -1090,13 +1090,30 @@ void Game_DrawCursor(GameState *game) {
                 (int)(size * 2), WHITE);
 }
 
+static void DrawThickCubeWires(Vector3 c, float t, Color col) {
+  const float h = 0.51f;
+  const float e = 1.02f + t;
+  DrawCube((Vector3){c.x, c.y - h, c.z - h}, e, t, t, col);
+  DrawCube((Vector3){c.x, c.y + h, c.z - h}, e, t, t, col);
+  DrawCube((Vector3){c.x, c.y - h, c.z + h}, e, t, t, col);
+  DrawCube((Vector3){c.x, c.y + h, c.z + h}, e, t, t, col);
+  DrawCube((Vector3){c.x - h, c.y, c.z - h}, t, e, t, col);
+  DrawCube((Vector3){c.x + h, c.y, c.z - h}, t, e, t, col);
+  DrawCube((Vector3){c.x - h, c.y, c.z + h}, t, e, t, col);
+  DrawCube((Vector3){c.x + h, c.y, c.z + h}, t, e, t, col);
+  DrawCube((Vector3){c.x - h, c.y - h, c.z}, t, t, e, col);
+  DrawCube((Vector3){c.x + h, c.y - h, c.z}, t, t, e, col);
+  DrawCube((Vector3){c.x - h, c.y + h, c.z}, t, t, e, col);
+  DrawCube((Vector3){c.x + h, c.y + h, c.z}, t, t, e, col);
+}
+
 static void DrawSweepHighlights(void) {
   if (insertSweepActive) {
     for (int i = 0; i < insertSweepCount; i++) {
       Vector3 c = {(float)insertSweepCoords[i][0] + 0.5f,
                    (float)insertSweepCoords[i][1] + 0.5f,
                    (float)insertSweepCoords[i][2] + 0.5f};
-      DrawCubeWires(c, 1.02f, 1.02f, 1.02f, (Color){60, 140, 255, 220});
+      DrawThickCubeWires(c, 0.05f, (Color){60, 140, 255, 220});
     }
   }
   double now = GetTime();
@@ -1113,7 +1130,7 @@ static void DrawSweepHighlights(void) {
     Vector3 p = {(float)sweepFadeCoords[i][0] + 0.5f,
                  (float)sweepFadeCoords[i][1] + 0.5f,
                  (float)sweepFadeCoords[i][2] + 0.5f};
-    DrawCubeWires(p, 1.02f, 1.02f, 1.02f, c);
+    DrawThickCubeWires(p, 0.05f, c);
   }
 }
 
