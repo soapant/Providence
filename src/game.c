@@ -1607,6 +1607,22 @@ void Game_Draw2D(GameState *game) {
   int currentFPS = GetFPS();
   DrawTextEx(Ui_Font(), TextFormat("FPS: %i", currentFPS),
              (Vector2){(float)(10), (float)(10)}, Ui_Scale(20), 0, GREEN);
+  static double tpsWindowStart = 0.0;
+  static uint64_t tpsTicksAtStart = 0;
+  static float tpsShown = 0.0f;
+  double tpsNow = GetTime();
+  if (tpsWindowStart == 0.0) {
+    tpsWindowStart = tpsNow;
+    tpsTicksAtStart = game->world.tickTime;
+  } else if (tpsNow - tpsWindowStart >= 0.5) {
+    tpsShown = (float)((double)(game->world.tickTime - tpsTicksAtStart) /
+                       (tpsNow - tpsWindowStart));
+    tpsWindowStart = tpsNow;
+    tpsTicksAtStart = game->world.tickTime;
+  }
+  DrawTextEx(Ui_Font(), TextFormat("TPS: %.0f", tpsShown),
+             (Vector2){(float)(10), (float)(10) + Ui_Scale(20) + 4.0f},
+             Ui_Scale(20), 0, GREEN);
   DrawTargetInfo(game);
   Game_DrawCursor(game);
   Game_DrawHotbar(game);
