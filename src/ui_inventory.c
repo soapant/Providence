@@ -324,6 +324,39 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
   cachedItemValid = true;
 }
 
+static ItemId ResolveItemPullTarget(const char *query) {
+  ItemId only = ITEM_NONE;
+  int itemMatches = 0;
+  for (int i = 0; i < cachedItemCount; i++) {
+    if (cachedItemKind[i] != ITEM_LIST_ENTRY_ITEM)
+      continue;
+    itemMatches++;
+    only = cachedItemList[i].id;
+  }
+  if (itemMatches == 1)
+    return only;
+  if (query == NULL || query[0] == '\0')
+    return ITEM_NONE;
+  for (int pass = 0; pass < 2; pass++) {
+    ItemId found = ITEM_NONE;
+    int foundCount = 0;
+    for (ItemId id = 1; id < Item_Count(); id++) {
+      Item *it = Item_Get(id);
+      const char *name = it != NULL ? (pass == 0 ? it->displayName : it->name)
+                                    : NULL;
+      if (name != NULL && strcasecmp(name, query) == 0) {
+        found = id;
+        foundCount++;
+      }
+    }
+    if (foundCount == 1)
+      return found;
+  }
+  return ITEM_NONE;
+}
+
+static Rectangle itemPullBtnRect;
+
 #define ITEM_HISTORY_ROWS (ITEM_HISTORY_SLOTS / ITEM_LIST_COLS)
 
 static ItemStack itemHistoryStacks[ITEM_HISTORY_SLOTS];
@@ -351,8 +384,9 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   screen->searchSelectAll = game->guiSearchActive && game->guiSearchSelectAll;
   screen->showSearch = true;
   screen->searchPlaceholder = "search...";
-  screen->searchRect = (Rectangle){(float)(x + pad), (float)searchY,
-                                   (float)(width - 2 * pad), 52.0f};
+  itemPullBtnRect = (Rectangle){(float)(x + pad), (float)searchY, 52.0f, 52.0f};
+  screen->searchRect = (Rectangle){(float)(x + pad + 56), (float)searchY,
+                                   (float)(width - 2 * pad - 56), 52.0f};
   RebuildItemListCache(game->guiSearch, World_GetTechTier(&game->world));
   screen->itemList = cachedItemList;
   screen->itemListKind = cachedItemKind;
@@ -1264,6 +1298,22 @@ typedef struct {
   uint64_t have;
 } PullGroup;
 
+static void DrawPullButton(Rectangle r, bool hot) {
+  Texture2D slotTex = Ui_TexSlot();
+  if (slotTex.id != 0)
+    Ui_DrawPanelTex(slotTex, r, Ui_Tint(hot));
+  else {
+    DrawRectangleRec(r, hot ? (Color){90, 90, 60, 230} : (Color){40, 40, 50, 230});
+    DrawRectangleLinesEx(r, 2, hot ? YELLOW : GRAY);
+  }
+  float fs = Ui_Scale(28);
+  Vector2 ts = MeasureTextEx(Ui_Font(), "\xEF\x81\xA3", fs, 0);
+  DrawTextEx(Ui_Font(), "\xEF\x81\xA3",
+             (Vector2){r.x + (r.width - ts.x) / 2.0f,
+                       r.y + (r.height - ts.y) / 2.0f},
+             fs, 0, hot ? YELLOW : WHITE);
+}
+
 static int PullSourceCmp(const void *a, const void *b) {
   const PullSource *sa = (const PullSource *)a;
   const PullSource *sb = (const PullSource *)b;
@@ -1412,6 +1462,53 @@ static uint64_t PullFromNearby(GameState *game, const Recipe *r,
   }
   free(sources);
   return total;
+}
+
+static uint64_t PullItemFromNearby(GameState *game, ItemId id) {
+  if (game == NULL || id == ITEM_NONE)
+    return 0;
+  PullSource *sources = malloc(sizeof(*sources) * PULL_MAX_SOURCES);
+  if (sources == NULL)
+    return 0;
+  int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
+  uint64_t pulled = 0;
+  for (int s = 0; s < srcCount; s++) {
+    BlockId bid =
+        (BlockId)World_GetBlock(&game->world, sources[s].x, sources[s].y,
+                                sources[s].z);
+    if (bid == BLOCK_AIR)
+      continue;
+    BlockType *bt = Block_GetType(bid);
+    const MachineDef *m = Block_GetMachineDef(bid);
+    int slots = PullBlockSlots(bt, m);
+    for (int sl = 0; sl < slots; sl++) {
+      if (!PullSlotAllowed(bt, m, sl))
+        continue;
+      ItemStack cur = {0};
+      if (!World_BlockStateGetSlot(&game->world, sources[s].x, sources[s].y,
+                                   sources[s].z, sl, &cur))
+        continue;
+      if (cur.count == 0 || cur.id != id)
+        continue;
+      uint64_t room = InvRoomFor(game->mainInv, INV_SLOTS, id);
+      if (room == 0) {
+        free(sources);
+        return pulled;
+      }
+      uint64_t take = cur.count < room ? cur.count : room;
+      ItemStack add = cur;
+      add.count = take;
+      AddToInventory(game->mainInv, INV_SLOTS, add);
+      cur.count -= take;
+      if (cur.count == 0)
+        ItemStack_Clear(&cur);
+      World_BlockStateSetSlot(&game->world, sources[s].x, sources[s].y,
+                              sources[s].z, sl, cur);
+      pulled += take;
+    }
+  }
+  free(sources);
+  return pulled;
 }
 
 static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
@@ -2444,17 +2541,7 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
                          (float)(l.mainY - 2 * btnSize - 18), btnSize, btnSize};
     Vector2 mouse = GetMousePosition();
     bool hot = CheckCollisionPointRec(mouse, pullBtn);
-    Texture2D slotTex = Ui_TexSlot();
-    if (slotTex.id != 0)
-      Ui_DrawPanelTex(slotTex, pullBtn, Ui_Tint(hot));
-    else {
-      DrawRectangleRec(pullBtn, hot ? (Color){90, 90, 60, 230}
-                                   : (Color){40, 40, 50, 230});
-      DrawRectangleLinesEx(pullBtn, 2, hot ? YELLOW : GRAY);
-    }
-    DrawTextEx(Ui_Font(), "\xEF\x81\xA3",
-               (Vector2){pullBtn.x + 7, pullBtn.y - 1}, Ui_Scale(28), 0,
-               hot ? YELLOW : WHITE);
+    DrawPullButton(pullBtn, hot);
     if (hot) {
       bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
       const char *tip = shift
@@ -2868,6 +2955,11 @@ void UiInventory_Update(GameState *game) {
       hovered = -1;
     }
   }
+  if (sl != NULL && !game->guiSearchActive && IsKeyPressed(KEY_C)) {
+    ItemStack hov = Gui_GetSlotStack(sl);
+    if (hov.id != ITEM_NONE && hov.count > 0)
+      PullItemFromNearby(game, hov.id);
+  }
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && hasRight) {
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
@@ -2903,12 +2995,21 @@ void UiInventory_Update(GameState *game) {
     }
   }
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    bool inPullBtn = hasRight && CheckCollisionPointRec(m, itemPullBtnRect);
     bool inItemSearch = hasRight && CheckCollisionPointRec(m, right.searchRect);
     bool inSlotSearch =
         game->guiOpen && game->gui.showSearch &&
         CheckCollisionPointRec(m, game->gui.searchRect);
-    game->guiSearchActive = inItemSearch || inSlotSearch;
-    game->guiSearchTargetSlots = inSlotSearch && !inItemSearch;
+    if (inPullBtn) {
+      ItemId target = ResolveItemPullTarget(game->guiSearch);
+      if (target != ITEM_NONE)
+        PullItemFromNearby(game, target);
+      game->guiSearchActive = false;
+      game->guiSearchTargetSlots = false;
+    } else {
+      game->guiSearchActive = inItemSearch || inSlotSearch;
+      game->guiSearchTargetSlots = inSlotSearch && !inItemSearch;
+    }
     game->guiSearchSelectAll = false;
   }
   bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
@@ -3309,6 +3410,12 @@ void UiInventory_Update(GameState *game) {
           buf[len - 1] = 0;
       }
     }
+    if (!game->guiSearchTargetSlots &&
+        (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER))) {
+      ItemId target = ResolveItemPullTarget(game->guiSearch);
+      if (target != ITEM_NONE)
+        PullItemFromNearby(game, target);
+    }
   } else {
     game->guiSearchSelectAll = false;
   }
@@ -3372,6 +3479,30 @@ void UiInventory_Draw(GameState *game) {
   if (hasRight) {
     GuiScreen_Draw(&left, NULL);
     GuiScreen_Draw(&right, &game->cursorStack);
+    {
+      Vector2 mpos = GetMousePosition();
+      bool ph = CheckCollisionPointRec(mpos, itemPullBtnRect);
+      DrawPullButton(itemPullBtnRect, ph);
+      if (ph) {
+        ItemId target = ResolveItemPullTarget(game->guiSearch);
+        char tip[128];
+        if (target != ITEM_NONE) {
+          Item *ti = Item_Get(target);
+          snprintf(tip, sizeof(tip), "Pull all %s from nearby storage",
+                   ti != NULL && ti->displayName != NULL ? ti->displayName
+                                                        : "item");
+        } else {
+          snprintf(tip, sizeof(tip), "Pull from nearby storage (Enter)");
+        }
+        float fs = Ui_Scale(20);
+        float tw = MeasureTextEx(Ui_Font(), tip, fs, 0).x;
+        float tx = itemPullBtnRect.x + itemPullBtnRect.width - tw;
+        float ty = itemPullBtnRect.y - fs - 8.0f;
+        DrawRectangle((int)tx - 4, (int)ty - 2, (int)tw + 8, (int)fs + 8,
+                      (Color){0, 0, 0, 200});
+        DrawTextEx(Ui_Font(), tip, (Vector2){tx, ty}, fs, 0, WHITE);
+      }
+    }
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
     int maxPage =
         right.itemListCount > 0 ? (right.itemListCount - 1) / visible : 0;
