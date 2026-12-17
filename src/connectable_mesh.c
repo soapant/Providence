@@ -84,7 +84,7 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
                           unsigned char *colors, int *vertCount,
                           const Chunk *nb[3][3], int x, int iy, int z,
                           BlockId blockId, float fx, float fy, float fz,
-                          int tint, const uint8_t *faceModeSnap) {
+                          int tint, const uint16_t *faceModeSnap) {
   static const int ddx[6] = {0, 0, -1, 1, 0, 0};
   static const int ddy[6] = {-1, 1, 0, 0, 0, 0};
   static const int ddz[6] = {0, 0, 0, 0, -1, 1};
@@ -107,14 +107,25 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     sideUV.v1 -= inset * span;
   }
 
-  int faceMode = 0;
+  uint16_t faceMode = 0;
   if (faceModeSnap != NULL) {
     faceMode = faceModeSnap[BlockStateIndex(x, iy, z)];
   } else if (nb[1][1] != NULL && nb[1][1]->states != NULL) {
     BlockState *selfState = nb[1][1]->states[BlockStateIndex(x, iy, z)];
-    faceMode =
-        selfState ? BlockState_GetInt(selfState, BLOCK_FACE_MODE_KEY, 0) : 0;
+    if (selfState != NULL) {
+      int out = BlockState_GetInt(selfState, BLOCK_FACE_MODE_KEY, 0);
+      int off = BlockState_GetInt(selfState, BLOCK_FACE_OFF_KEY, 0);
+      for (int d = 0; d < 6; d++) {
+        if ((out >> d) & 1)
+          faceMode |= (uint16_t)(1u << (2 * d));
+        if ((off >> d) & 1)
+          faceMode |= (uint16_t)(2u << (2 * d));
+      }
+    }
   }
+  for (int d = 0; d < 6; d++)
+    if ((faceMode >> (2 * d + 1)) & 1)
+      connects[d] = false;
   BlockType *bt = Block_GetType(blockId);
   Color inTint = bt->connectInputTint.a > 0 ? bt->connectInputTint
                                             : (Color){255, 255, 255, 255};
@@ -168,7 +179,7 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     FaceUV armUV[6];
     for (int a = 0; a < 6; a++)
       armUV[a] = armFaceUV;
-    Color faceTint = ((faceMode >> d) & 1) ? outTint : inTint;
+    Color faceTint = ((faceMode >> (2 * d)) & 1) ? outTint : inTint;
     Color armTint = {(unsigned char)(faceTint.r * tint / 255),
                      (unsigned char)(faceTint.g * tint / 255),
                      (unsigned char)(faceTint.b * tint / 255), 255};

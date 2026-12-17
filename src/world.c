@@ -741,7 +741,7 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
 static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
                                     const Chunk *nb[3][3],
                                     const uint8_t *facingSnap,
-                                    const uint8_t *faceModeSnap) {
+                                    const uint16_t *faceModeSnap) {
   int connectableCount = 0;
   int overlayCount = 0;
   int exposedCount = 0;
@@ -1292,7 +1292,7 @@ static void MeshJob(World *world, int cx, int cz) {
   int pinnedCount = 0;
   uint64_t version = 0;
   uint8_t *facingSnap = NULL;
-  uint8_t *faceModeSnap = NULL;
+  uint16_t *faceModeSnap = NULL;
 
   WORLD_LOCK(world);
   Chunk *chunk = ChunkMap_Find(world, cx, cz);
@@ -1313,11 +1313,11 @@ static void MeshJob(World *world, int cx, int cz) {
     {
       size_t per = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
       facingSnap = malloc(per);
-      faceModeSnap = malloc(per);
+      faceModeSnap = malloc(per * sizeof(uint16_t));
       if (facingSnap != NULL)
         memset(facingSnap, 0, per);
       if (faceModeSnap != NULL)
-        memset(faceModeSnap, 0, per);
+        memset(faceModeSnap, 0, per * sizeof(uint16_t));
       if (facingSnap != NULL && faceModeSnap != NULL && chunk->states != NULL) {
         for (int lx = 0; lx < CHUNK_SIZE; lx++)
           for (int ly = 0; ly < WORLD_HEIGHT; ly++)
@@ -1327,8 +1327,16 @@ static void MeshJob(World *world, int cx, int cz) {
               if (st != NULL) {
                 facingSnap[idx] = (uint8_t)BlockFacing_Normalize(
                     BlockState_GetInt(st, BLOCK_FACING_KEY, 0));
-                faceModeSnap[idx] =
-                    (uint8_t)BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0);
+                int out = BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0);
+                int off = BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0);
+                uint16_t v = 0;
+                for (int d = 0; d < 6; d++) {
+                  if ((out >> d) & 1)
+                    v |= (uint16_t)(1u << (2 * d));
+                  if ((off >> d) & 1)
+                    v |= (uint16_t)(2u << (2 * d));
+                }
+                faceModeSnap[idx] = v;
               }
             }
       }

@@ -18,8 +18,19 @@ static bool ConduitCrouchInteract(World *world, int x, int y, int z,
   if (st == NULL)
     return false;
   int packed = BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0);
-  packed ^= 1 << (int)face;
+  int off = BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0);
+  int bit = 1 << (int)face;
+  if (off & bit) {
+    off &= ~bit;
+    packed &= ~bit;
+  } else if (packed & bit) {
+    off |= bit;
+    packed &= ~bit;
+  } else {
+    packed |= bit;
+  }
   bool ok = BlockState_SetInt(st, BLOCK_FACE_MODE_KEY, packed);
+  ok = BlockState_SetInt(st, BLOCK_FACE_OFF_KEY, off) && ok;
   if (ok)
     World_MarkDirty(world, x, y, z);
   return ok;
@@ -44,12 +55,15 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
   }
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int packed = st ? BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0) : 0;
+  int off = st ? BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0) : 0;
 
   for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
     int dx, dy, dz;
     BlockDir_Delta(face, &dx, &dy, &dz);
     int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+      continue;
+    if (off & (1 << (int)face))
       continue;
     bool isOutput = packed & (1 << (int)face);
     if (isOutput && cur.amount == 0)
@@ -83,12 +97,15 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
   bool ownEmpty = !ItemCap_Get(&self, 0, &own) || own.count == 0;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int packed = st ? BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0) : 0;
+  int off = st ? BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0) : 0;
 
   for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
     int dx, dy, dz;
     BlockDir_Delta(face, &dx, &dy, &dz);
     int nx = x + dx, ny = y + dy, nz = z + dz;
     if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+      continue;
+    if (off & (1 << (int)face))
       continue;
     bool isOutput = packed & (1 << (int)face);
     if (isOutput && ownEmpty)
