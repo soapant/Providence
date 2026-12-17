@@ -80,10 +80,20 @@ typedef struct MultiblockSet {
 bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
                                 const MultiblockSet *set,
                                 struct BlockState *state);
+/* As TickValidateSet, plus outputs the matched pattern/rotation so callers
+   can pump buses without re-matching. Outs stay NULL/-1 when undetermined. */
+bool Multiblock_TickValidateSetEx(struct World *world, int x, int y, int z,
+                                  const MultiblockSet *set,
+                                  struct BlockState *state,
+                                  const Multiblock **outPattern, int *outRot);
 bool Multiblock_IsFormed(struct World *world, int x, int y, int z);
 bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
                           const MultiblockSet *set,
                           struct BlockState *ctrlState);
+/* PumpBuses for an already-matched pattern/rotation (skips re-matching). */
+bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
+                            const Multiblock *pattern, int matchedRot,
+                            struct BlockState *ctrlState);
 bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
                                   const MultiblockSet *set, char *out,
                                   size_t outSize);

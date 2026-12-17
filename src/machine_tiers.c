@@ -20,23 +20,37 @@ static void MachineTierLowerName(const char *in, char *out, size_t cap) {
   out[i] = '\0';
 }
 
+typedef struct {
+  const Multiblock *pattern;
+  int rot;
+} MbTickUd;
+
 static void MachineTierTickEdit(MachineContext *ctx, void *ud) {
-  (void)ud;
   const MachineDef *m = ctx->def;
   if (m == NULL)
     return;
-  if (m->multiblock &&
-      !Multiblock_TickValidateSet(ctx->world, ctx->x, ctx->y, ctx->z,
-                                  m->multiblock, ctx->state))
-    return;
-  if (m->multiblock)
+  const MbTickUd *mbUd = ud;
+  bool pumpedOnce = false;
+  if (m->multiblock != NULL && mbUd != NULL && mbUd->pattern != NULL) {
+    /* Fast path: MachineTierTickDef already validated (live) and matched
+       this pattern this tick. Pump once from snapshot; outputs produced
+       by tickFn drain on the next tick's pre-pump. */
+    if (!Multiblock_PumpBusesEx(ctx->world, ctx->x, ctx->y, ctx->z,
+                                mbUd->pattern, mbUd->rot, ctx->state))
+      return;
+    pumpedOnce = true;
+  } else if (m->multiblock != NULL) {
+    if (!Multiblock_TickValidateSet(ctx->world, ctx->x, ctx->y, ctx->z,
+                                    m->multiblock, ctx->state))
+      return;
     Multiblock_PumpBuses(ctx->world, ctx->x, ctx->y, ctx->z, m->multiblock,
                          ctx->state);
+  }
   if (ctx->state != NULL && m->defaultTime > 0)
     BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int)m->defaultTime);
   if (m->tickFn)
     m->tickFn(ctx);
-  if (m->multiblock)
+  if (m->multiblock != NULL && !pumpedOnce)
     Multiblock_PumpBuses(ctx->world, ctx->x, ctx->y, ctx->z, m->multiblock,
                          ctx->state);
 }
@@ -51,11 +65,15 @@ static void MachineTierTickDef(struct World *w, int x, int y, int z, BlockId id,
   const MachineDef *m = Machine_Get(index);
   /* Form/invalidate on the live world before Machine_Edit snapshots the
      state: formation writes controller keys live, which would otherwise
-     (rightly) trip Machine_Edit's version check and discard the tick. */
+     (rightly) trip Machine_Edit's version check and discard the tick.
+     The matched pattern/rotation is handed to the tick edit so it can
+     pump buses without re-validating/re-matching this tick. */
+  MbTickUd ud = {NULL, -1};
   if (m != NULL && m->multiblock &&
-      !Multiblock_TickValidateSet(w, x, y, z, m->multiblock, NULL))
+      !Multiblock_TickValidateSetEx(w, x, y, z, m->multiblock, NULL,
+                                    &ud.pattern, &ud.rot))
     return;
-  Machine_Edit(w, x, y, z, m, MachineTierTickEdit, NULL);
+  Machine_Edit(w, x, y, z, m, MachineTierTickEdit, &ud);
 }
 
 BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex) {

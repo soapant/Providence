@@ -636,9 +636,14 @@ bool Multiblock_TickValidate(struct World *world, int x, int y, int z,
   return Multiblock_IsFormed(world, x, y, z);
 }
 
-bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
-                                const MultiblockSet *set,
-                                struct BlockState *state) {
+bool Multiblock_TickValidateSetEx(struct World *world, int x, int y, int z,
+                                  const MultiblockSet *set,
+                                  struct BlockState *state,
+                                  const Multiblock **outPattern, int *outRot) {
+  if (outPattern != NULL)
+    *outPattern = NULL;
+  if (outRot != NULL)
+    *outRot = -1;
   if (!world || !set || set->patternCount <= 0 || set->patterns == NULL)
     return false;
   int okIndex = -1;
@@ -664,6 +669,10 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
   bool formed;
   bool determined = true;
   if (okIndex >= 0) {
+    if (outPattern != NULL)
+      *outPattern = &set->patterns[okIndex];
+    if (outRot != NULL)
+      *outRot = okRot;
     if (okFormed) {
       formed = true;
     } else {
@@ -703,6 +712,12 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
     }
   }
   return formed;
+}
+
+bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
+                                const MultiblockSet *set,
+                                struct BlockState *state) {
+  return Multiblock_TickValidateSetEx(world, x, y, z, set, state, NULL, NULL);
 }
 
 static bool MultiblockStacksCompatible(ItemStack dst, ItemStack src) {
@@ -931,23 +946,10 @@ static void MultiblockPumpEnergyOut(struct World *world, int bx, int by, int bz,
   }
 }
 
-bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
-                          const MultiblockSet *set,
-                          struct BlockState *ctrlState) {
-  if (!world || !set || set->patterns == NULL || ctrlState == NULL)
-    return false;
-  const Multiblock *pattern = NULL;
-  int matchedRot = -1;
-  for (int i = 0; i < set->patternCount; i++) {
-    int rot = -1;
-    if (Multiblock_MatchEx(world, x, y, z, &set->patterns[i], &rot, NULL,
-                           NULL) == MB_OK) {
-      pattern = &set->patterns[i];
-      matchedRot = rot;
-      break;
-    }
-  }
-  if (pattern == NULL)
+bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
+                            const Multiblock *pattern, int matchedRot,
+                            struct BlockState *ctrlState) {
+  if (!world || !pattern || ctrlState == NULL)
     return false;
   const MachineDef *ctrlDef =
       Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
@@ -1014,6 +1016,21 @@ bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
                     energyTier >= 0 ? energyTier : (int)ctrlDef->voltageTier);
   BlockState_SetInt(ctrlState, BLOCK_MB_PROVIDENCE_KEY, providenceGrade);
   return true;
+}
+
+bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
+                          const MultiblockSet *set,
+                          struct BlockState *ctrlState) {
+  if (!world || !set || set->patterns == NULL || ctrlState == NULL)
+    return false;
+  for (int i = 0; i < set->patternCount; i++) {
+    int rot = -1;
+    if (Multiblock_MatchEx(world, x, y, z, &set->patterns[i], &rot, NULL,
+                           NULL) == MB_OK)
+      return Multiblock_PumpBusesEx(world, x, y, z, &set->patterns[i], rot,
+                                    ctrlState);
+  }
+  return false;
 }
 
 static const char *MultiblockBusKindName(int busKind) {
