@@ -87,6 +87,33 @@ static void World_FreeSaveRefs(World *world) {
 
 static uint32_t gSaveLoadVersion = SAVE_VERSION;
 
+static bool SaveWriteSettings(World *world, uint32_t *len,
+                              unsigned char **data, void *ud) {
+  (void)ud;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, (uint32_t)(world->tickHz * 1000.0f));
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+static bool SaveReadSettings(World *world, const unsigned char *data,
+                             uint32_t len, void *ud) {
+  (void)ud;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint32_t milli = 0;
+  if (!SaveCursor_U32(&c, &milli))
+    return false;
+  if (milli > 0)
+    world->tickHz = (float)milli / 1000.0f;
+  return true;
+}
+
 static bool SaveWriteTech(World *world, uint32_t *len, unsigned char **data,
                           void *ud) {
   (void)ud;
@@ -772,6 +799,8 @@ void World_InitSaveSections(void) {
                             SaveReadBlockFluids, NULL);
   World_RegisterSaveSection("block_energy", SaveWriteBlockEnergy,
                             SaveReadBlockEnergy, NULL);
+  World_RegisterSaveSection("settings", SaveWriteSettings, SaveReadSettings,
+                            NULL);
   World_RegisterSaveSection("tech", SaveWriteTech, SaveReadTech, NULL);
   World_RegisterSaveSection("stacksize", SaveWriteStackSize, SaveReadStackSize,
                             NULL);
