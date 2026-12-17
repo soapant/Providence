@@ -48,7 +48,14 @@ static void MachineTierTickDef(struct World *w, int x, int y, int z, BlockId id,
   int index = (int)(intptr_t)def - 1;
   if (index < 0)
     return;
-  Machine_Edit(w, x, y, z, Machine_Get(index), MachineTierTickEdit, NULL);
+  const MachineDef *m = Machine_Get(index);
+  /* Form/invalidate on the live world before Machine_Edit snapshots the
+     state: formation writes controller keys live, which would otherwise
+     (rightly) trip Machine_Edit's version check and discard the tick. */
+  if (m != NULL && m->multiblock &&
+      !Multiblock_TickValidateSet(w, x, y, z, m->multiblock, NULL))
+    return;
+  Machine_Edit(w, x, y, z, m, MachineTierTickEdit, NULL);
 }
 
 BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex) {

@@ -168,8 +168,10 @@ static bool MultiblockCellLinkable(struct World *world, int x, int y, int z,
   return true;
 }
 
-static void MultiblockUnlinkOwn(struct World *world, int x, int y, int z,
-                                const Multiblock *pattern) {
+static void MultiblockUnlinkOwnEx(struct World *world, int x, int y, int z,
+                                  const Multiblock *pattern,
+                                  const Multiblock *exceptPattern,
+                                  int exceptRot) {
   int storedFacing =
       World_BlockStateGetInt(world, x, y, z, BLOCK_MB_FACING_KEY, INT32_MIN);
   int storedRot = World_BlockStateGetInt(world, x, y, z, BLOCK_MB_ROT_KEY, -1);
@@ -180,11 +182,28 @@ static void MultiblockUnlinkOwn(struct World *world, int x, int y, int z,
                       &px, &py, &pz);
     if (px == x && py == y && pz == z)
       continue;
+    if (exceptPattern != NULL) {
+      bool shared = false;
+      for (int j = 0; j < exceptPattern->cellCount && !shared; j++) {
+        int ex, ey, ez;
+        MultiblockCellPos(world, x, y, z, exceptPattern,
+                          &exceptPattern->cells[j], INT32_MIN, exceptRot, &ex,
+                          &ey, &ez);
+        shared = ex == px && ey == py && ez == pz;
+      }
+      if (shared)
+        continue;
+    }
     int cx, cy, cz;
     if (World_GetBlockController(world, px, py, pz, &cx, &cy, &cz) && cx == x &&
         cy == y && cz == z)
       World_ClearBlockController(world, px, py, pz);
   }
+}
+
+static void MultiblockUnlinkOwn(struct World *world, int x, int y, int z,
+                                const Multiblock *pattern) {
+  MultiblockUnlinkOwnEx(world, x, y, z, pattern, NULL, -1);
 }
 
 static uint64_t MultiblockMix(uint64_t h, uint64_t v) {
@@ -233,7 +252,9 @@ static uint64_t MultiblockComputeHash(struct World *world, int x, int y, int z,
     for (int cz = cz0; cz <= cz1; cz++) {
       Chunk *chunk = ChunkMap_Find(world, cx, cz);
       uint64_t v =
-          chunk != NULL ? (uint64_t)chunk->blockVersion : 0xFFFFFFFFFFFFFFFFULL;
+          chunk != NULL ? (uint64_t)chunk->blockVersion ^
+                                ((uint64_t)chunk->state << 56)
+                        : 0xFFFFFFFFFFFFFFFFULL;
       v ^= (uint64_t)(uint32_t)cx * 0x9E3779B97F4A7C15ULL ^
            (uint64_t)(uint32_t)cz * 0xC2B2AE3D27D4EB4FULL;
       h = MultiblockMix(h, v);
@@ -567,14 +588,23 @@ bool Multiblock_Form(struct World *world, int x, int y, int z,
   return formed;
 }
 
-bool Multiblock_Invalidate(struct World *world, int x, int y, int z,
-                           const Multiblock *pattern) {
+static bool Multiblock_InvalidateEx(struct World *world, int x, int y, int z,
+                                    const Multiblock *pattern,
+                                    bool writeFormedFlag,
+                                    const Multiblock *exceptPattern,
+                                    int exceptRot) {
   if (!world || !pattern)
     return false;
-  MultiblockUnlinkOwn(world, x, y, z, pattern);
-  World_BlockStateSetInt(world, x, y, z, BLOCK_MB_FORMED_KEY, 0);
+  MultiblockUnlinkOwnEx(world, x, y, z, pattern, exceptPattern, exceptRot);
+  if (writeFormedFlag)
+    World_BlockStateSetInt(world, x, y, z, BLOCK_MB_FORMED_KEY, 0);
   MultiblockCacheClearFormed(world, x, y, z, pattern);
   return true;
+}
+
+bool Multiblock_Invalidate(struct World *world, int x, int y, int z,
+                           const Multiblock *pattern) {
+  return Multiblock_InvalidateEx(world, x, y, z, pattern, true, NULL, -1);
 }
 
 bool Multiblock_IsFormed(struct World *world, int x, int y, int z) {
@@ -642,7 +672,9 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
           continue;
         if (Multiblock_Check(world, x, y, z, &set->patterns[i]) ==
             MB_INCOMPLETE)
-          Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);
+          Multiblock_InvalidateEx(world, x, y, z, &set->patterns[i],
+                                   state == NULL, &set->patterns[okIndex],
+                                   okRot);
       }
       formed = Multiblock_FormMatched(world, x, y, z, &set->patterns[okIndex],
                                       okRot);
@@ -651,7 +683,8 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
     }
   } else if (allIncomplete) {
     for (int i = 0; i < set->patternCount; i++)
-      Multiblock_Invalidate(world, x, y, z, &set->patterns[i]);
+      Multiblock_InvalidateEx(world, x, y, z, &set->patterns[i], state == NULL,
+                               NULL, -1);
     formed = false;
   } else {
     determined = false;

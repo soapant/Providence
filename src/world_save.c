@@ -1,9 +1,10 @@
 #include "world_internal.h"
+#include "machines.h"
 #include "save_io.h"
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 18
+#define SAVE_VERSION 19
 
 typedef struct SaveSectionDef {
   const char *name;
@@ -596,6 +597,97 @@ void World_ApplyPendingEnergy(World *world) {
   PendingApplyLeave(world);
 }
 
+static void SaveSlotKey(const MachineDef *m, int idx, char *out, size_t cap) {
+  if (m == NULL || idx < 0 || idx >= m->slotCount) {
+    snprintf(out, cap, "raw:%d", idx);
+    return;
+  }
+  const MachineSlot *s = &m->slots[idx];
+  const char *prefix =
+      s->role == MACHINE_SLOT_INPUT      ? "in"
+      : s->role == MACHINE_SLOT_OUTPUT   ? "out"
+      : s->role == MACHINE_SLOT_AUX      ? "aux"
+      : s->role == MACHINE_SLOT_NONCONSUMABLE ? "nc"
+                                              : "none";
+  const char *tag = s->acceptTag != NULL ? s->acceptTag : "";
+  int ord = 0;
+  for (int j = 0; j < idx; j++) {
+    if (m->slots[j].role != s->role)
+      continue;
+    const char *tj = m->slots[j].acceptTag != NULL ? m->slots[j].acceptTag : "";
+    if (strcmp(tj, tag) == 0)
+      ord++;
+  }
+  snprintf(out, cap, "%s:%s:%d", prefix, tag, ord);
+}
+
+static void ApplySavedSlots(BlockState *st, const ItemStack *saved,
+                            char (*keys)[SAVE_SLOT_KEY_MAX],
+                            int32_t savedCount, const MachineDef *def) {
+  if (st == NULL || saved == NULL || savedCount <= 0)
+    return;
+  int defCount = def != NULL ? def->slotCount : 0;
+  if (keys == NULL) {
+    BlockState_EnsureSlots(st, savedCount);
+    for (int s = 0; s < savedCount && s < st->slotCount; s++)
+      st->slots[s] = saved[s];
+    st->version++;
+    return;
+  }
+  char (*defKeys)[SAVE_SLOT_KEY_MAX] = NULL;
+  if (defCount > 0) {
+    defKeys = malloc((size_t)defCount * sizeof(*defKeys));
+    if (defKeys != NULL)
+      for (int i = 0; i < defCount; i++)
+        SaveSlotKey(def, i, defKeys[i], sizeof(defKeys[i]));
+  }
+  int need = defCount > savedCount ? defCount : savedCount;
+  BlockState_EnsureSlots(st, need);
+  int overflow = st->slotCount > defCount ? st->slotCount : defCount;
+  for (int s = 0; s < savedCount; s++) {
+    const ItemStack *stack = &saved[s];
+    if (stack->count == 0 || stack->id == ITEM_NONE)
+      continue;
+    ItemStack carry = *stack;
+    int target = -1;
+    if (defKeys != NULL) {
+      for (int i = 0; i < defCount; i++) {
+        if (strcmp(defKeys[i], keys[s]) == 0) {
+          target = i;
+          break;
+        }
+      }
+    }
+    if (target >= 0 && target < st->slotCount) {
+      ItemStack *dst = &st->slots[target];
+      if (dst->count == 0 || dst->id == ITEM_NONE) {
+        *dst = carry;
+        continue;
+      }
+      bool mergeable = dst->id == carry.id &&
+                       dst->fluid.id == carry.fluid.id &&
+                       (carry.fluid.id == 0 ||
+                        dst->fluid.amount == carry.fluid.amount) &&
+                       dst->durability == 0 && carry.durability == 0 &&
+                       dst->instanceId == 0 && carry.instanceId == 0;
+      if (mergeable) {
+        uint64_t maxStack = (uint64_t)ItemStack_Max(carry.id);
+        uint64_t space = maxStack > dst->count ? maxStack - dst->count : 0;
+        uint64_t move = carry.count < space ? carry.count : space;
+        dst->count += move;
+        carry.count -= move;
+        if (carry.count == 0)
+          continue;
+      }
+    }
+    if (BlockState_EnsureSlots(st, overflow + 1) && overflow < st->slotCount)
+      st->slots[overflow] = carry;
+    overflow++;
+  }
+  st->version++;
+  free(defKeys);
+}
+
 void World_ApplyPendingBlockStates(World *world) {
   if (!world->pendingBlockStates || world->pendingBlockStateCount <= 0)
     return;
@@ -608,14 +700,13 @@ void World_ApplyPendingBlockStates(World *world) {
     if (st) {
       world->stateChanges++;
       st->progress = ps->progress;
-      BlockState_EnsureSlots(st, ps->slotCount);
-      for (int s = 0; s < ps->slotCount; s++)
-        st->slots[s] = ps->slots[s];
+      BlockId loadId = (BlockId)World_GetBlock(world, ps->x, ps->y, ps->z);
+      ApplySavedSlots(st, ps->slots, ps->slotKeys, ps->slotCount,
+                      Block_GetMachineDef(loadId));
       if (BlockStateEnsureKV(st, ps->kvCount)) {
         memcpy(st->kv, ps->kv, sizeof(BlockKV) * (size_t)ps->kvCount);
         st->kvCount = ps->kvCount;
       }
-      BlockId loadId = (BlockId)World_GetBlock(world, ps->x, ps->y, ps->z);
       BlockType *loadBt = Block_GetType(loadId);
       if (loadBt && loadBt->onLoad)
         loadBt->onLoad(world, ps->x, ps->y, ps->z, loadId, st,
@@ -624,6 +715,8 @@ void World_ApplyPendingBlockStates(World *world) {
       World_MarkDirty(world, ps->x, ps->y, ps->z);
       free(ps->slots);
       ps->slots = NULL;
+      free(ps->slotKeys);
+      ps->slotKeys = NULL;
       free(ps->kv);
       ps->kv = NULL;
     } else {
@@ -677,6 +770,7 @@ typedef struct {
   int32_t progress;
   int32_t slotCount;
   ItemStack *slots;
+  char (*slotKeys)[SAVE_SLOT_KEY_MAX];
   int32_t kvCount;
   BlockKV *kv;
   int32_t schemaVersion;
@@ -862,8 +956,17 @@ static bool SaveWriteStateRecord(FILE *f, World *world, int32_t x, int32_t y,
   bool ok = fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
             fwrite(&z, 4, 1, f) == 1 && fwrite(&progress, 4, 1, f) == 1 &&
             fwrite(&slotCount, 4, 1, f) == 1;
-  for (int s = 0; ok && s < st->slotCount; s++)
-    ok = ok && WriteStack(f, &st->slots[s]);
+  {
+    const MachineDef *saveDef = Block_GetMachineDef(saveId);
+    for (int s = 0; ok && s < st->slotCount; s++) {
+      if (gSaveWriteVersion >= 19) {
+        char key[SAVE_SLOT_KEY_MAX];
+        SaveSlotKey(saveDef, s, key, sizeof(key));
+        ok = ok && WriteStr(f, key);
+      }
+      ok = ok && WriteStack(f, &st->slots[s]);
+    }
+  }
   ok = ok && fwrite(&kvCount, 4, 1, f) == 1;
   for (int k = 0; ok && k < st->kvCount; k++) {
     BlockKV *e = &st->kv[k];
@@ -1326,8 +1429,20 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
           ok = false;
           break;
         }
-        for (int s = 0; ok && s < states[i].slotCount; s++)
-          ok = readS(&p, end, &states[i].slots[s]);
+        if (version >= 19) {
+          states[i].slotKeys =
+              calloc((size_t)states[i].slotCount, sizeof(*states[i].slotKeys));
+          if (states[i].slotKeys == NULL) {
+            ok = false;
+            break;
+          }
+        }
+        for (int s = 0; ok && s < states[i].slotCount; s++) {
+          if (version >= 19)
+            ok = ok && ReadStr(&p, end, states[i].slotKeys[s],
+                               sizeof(states[i].slotKeys[s]));
+          ok = ok && readS(&p, end, &states[i].slots[s]);
+        }
       }
       if (ok && version >= 3) {
         if ((size_t)(end - p) < 4) {
@@ -1459,6 +1574,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   if (!ok) {
     for (uint32_t i = 0; i < stateCount; i++) {
       free(states[i].slots);
+      free(states[i].slotKeys);
       free(states[i].kv);
     }
     free(states);
@@ -1490,15 +1606,15 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
         World_EnsureBlockState(world, states[i].x, states[i].y, states[i].z);
     if (st != NULL) {
       st->progress = states[i].progress;
-      BlockState_EnsureSlots(st, states[i].slotCount);
-      for (int s = 0; s < states[i].slotCount; s++)
-        st->slots[s] = states[i].slots[s];
+      BlockId loadId =
+          (BlockId)World_GetBlock(world, states[i].x, states[i].y, states[i].z);
+      ApplySavedSlots(st, states[i].slots,
+                      version >= 19 ? states[i].slotKeys : NULL,
+                      states[i].slotCount, Block_GetMachineDef(loadId));
       if (!BlockStateEnsureKV(st, states[i].kvCount))
         ok = false;
       st->kvCount = states[i].kvCount;
       memcpy(st->kv, states[i].kv, sizeof(BlockKV) * (size_t)states[i].kvCount);
-      BlockId loadId =
-          (BlockId)World_GetBlock(world, states[i].x, states[i].y, states[i].z);
       BlockType *loadBt = Block_GetType(loadId);
       if (loadBt->onLoad != NULL)
         loadBt->onLoad(world, states[i].x, states[i].y, states[i].z, loadId, st,
@@ -1529,10 +1645,12 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
         ps->progress = states[i].progress;
         ps->slotCount = states[i].slotCount;
         ps->slots = states[i].slots;
+        ps->slotKeys = states[i].slotKeys;
         ps->kvCount = states[i].kvCount;
         ps->kv = states[i].kv;
         ps->schemaVersion = states[i].schemaVersion;
         states[i].slots = NULL;
+        states[i].slotKeys = NULL;
         states[i].kv = NULL;
         PendingApplyLeave(world);
         continue;
@@ -1540,6 +1658,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
       PendingApplyLeave(world);
     }
     free(states[i].slots);
+    free(states[i].slotKeys);
     free(states[i].kv);
   }
   free(states);

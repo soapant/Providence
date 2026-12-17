@@ -122,6 +122,9 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
       blockBefore = detachedId;
   }
   bool ok = live != NULL && BlockState_CopyInto(snapshot, live);
+  uint64_t baseVersion = ok ? live->version : 0;
+  if (ok)
+    snapshot->version = baseVersion;
   WORLD_UNLOCK(w);
   if (!ok) {
     SnapshotRelease(snapshot, pooled);
@@ -142,8 +145,9 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
     int lx = LocalCoord(x), ly = y - WORLD_HEIGHT_BASE, lz = LocalCoord(z);
     if (c->blocks[lx][ly][lz] == blockBefore) {
       BlockState *st = c->states[BlockStateIndex(lx, ly, lz)];
-      if (st != NULL) {
+      if (st != NULL && st->version == baseVersion) {
         BlockState_CopyInto(st, snapshot);
+        st->version = baseVersion + 1;
         wrote = true;
       }
     }
@@ -151,8 +155,11 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
   if (!wrote) {
     BlockId detachedId = BLOCK_AIR;
     BlockState *dst = World_FindDetachedStateLocked(w, x, y, z, &detachedId);
-    if (dst != NULL && detachedId == blockBefore)
+    if (dst != NULL && detachedId == blockBefore &&
+        dst->version == baseVersion) {
       BlockState_CopyInto(dst, snapshot);
+      dst->version = baseVersion + 1;
+    }
   }
   WORLD_UNLOCK(w);
   SnapshotRelease(snapshot, pooled);

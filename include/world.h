@@ -116,6 +116,7 @@ typedef struct BlockState {
   uint64_t recipeSig;
   int32_t recipeCache;
   bool recipeCacheValid;
+  uint64_t version;
   BlockFluidTank *fluids;
   int fluidCount;
   int fluidCap;
@@ -136,11 +137,14 @@ typedef struct PendingEnergyState {
   BlockEnergyStorage *energy;
 } PendingEnergyState;
 
+#define SAVE_SLOT_KEY_MAX 128
+
 typedef struct PendingBlockState {
   int32_t x, y, z;
   int32_t progress;
   int32_t slotCount;
   ItemStack *slots;
+  char (*slotKeys)[SAVE_SLOT_KEY_MAX];
   int32_t kvCount;
   BlockKV *kv;
   int32_t schemaVersion;

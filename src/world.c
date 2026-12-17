@@ -570,8 +570,8 @@ static bool MeshStateCtrl(BlockState *st, int *outX, int *outY, int *outZ) {
   return true;
 }
 
-static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
-                           int gy, int gz, BlockState *bst, int busFacing,
+static BlockId MeshBusSkin(World *world, const Chunk *nb[3][3], int x, int iy,
+                           int z, int gx, int gy, int gz, int busFacing,
                            BlockId busId, int *outFacing) {
   static const int dirs[6][3] = {{1, 0, 0},  {-1, 0, 0}, {0, 1, 0},
                                  {0, -1, 0}, {0, 0, 1},  {0, 0, -1}};
@@ -579,8 +579,14 @@ static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
   BlockType *selfBt = Block_GetType(busId);
   if (selfBt != NULL && selfBt->busKind == BUS_PROVIDENCE)
     return BLOCK_AIR;
-  int ccx, ccy, ccz;
-  if (MeshStateCtrl(bst, &ccx, &ccy, &ccz)) {
+  int ccx = 0, ccy = 0, ccz = 0;
+  bool hasCtrl = false;
+  if (world != NULL) {
+    WORLD_LOCK(world);
+    hasCtrl = MeshStateCtrl(MeshNeighborState(nb, x, iy, z), &ccx, &ccy, &ccz);
+    WORLD_UNLOCK(world);
+  }
+  if (hasCtrl) {
     for (int pass = 0; pass < 2; pass++) {
       for (int d = 0; d < 6; d++) {
         int nx = x + dirs[d][0];
@@ -592,10 +598,21 @@ static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
         BlockType *nbt = Block_GetType(nid);
         if (nbt == NULL || nbt->busKind != BUS_NONE)
           continue;
-        BlockState *nst = MeshNeighborState(nb, nx, ny, nz);
+        int ncx = 0, ncy = 0, ncz = 0;
+        bool nHasCtrl = false, nHasState = false;
+        int nFacing = 0;
+        if (world != NULL) {
+          WORLD_LOCK(world);
+          BlockState *nst = MeshNeighborState(nb, nx, ny, nz);
+          nHasState = nst != NULL;
+          nHasCtrl = MeshStateCtrl(nst, &ncx, &ncy, &ncz);
+          if (nst != NULL)
+            nFacing = BlockFacing_Normalize(
+                BlockState_GetInt(nst, BLOCK_FACING_KEY, 0));
+          WORLD_UNLOCK(world);
+        }
         if (pass == 0) {
-          int ncx = 0, ncy = 0, ncz = 0;
-          if (!MeshStateCtrl(nst, &ncx, &ncy, &ncz))
+          if (!nHasCtrl)
             continue;
           if (ncx != ccx || ncy != ccy || ncz != ccz)
             continue;
@@ -604,9 +621,8 @@ static BlockId MeshBusSkin(const Chunk *nb[3][3], int x, int iy, int z, int gx,
               gz + dirs[d][2] != ccz)
             continue;
         }
-        if (nst != NULL)
-          *outFacing = BlockFacing_Normalize(
-              BlockState_GetInt(nst, BLOCK_FACING_KEY, 0));
+        if (nHasState)
+          *outFacing = nFacing;
         return nid;
       }
     }
@@ -724,7 +740,10 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
                  tint);
 }
 
-static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
+static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
+                                    const Chunk *nb[3][3],
+                                    const uint8_t *facingSnap,
+                                    const uint8_t *faceModeSnap) {
   int connectableCount = 0;
   int overlayCount = 0;
   int exposedCount = 0;
@@ -787,16 +806,20 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
 
         if (Block_IsConnectable(blockId)) {
           Connectable_PushMesh(vertices, normals, texcoords, colors, &vertCount,
-                               nb, x, iy, z, blockId, fx, fy, fz, tint);
+                               nb, x, iy, z, blockId, fx, fy, fz, tint,
+                               faceModeSnap);
           continue;
         }
 
         int facing = 0;
-        BlockState *bst = NULL;
-        if (chunk->states != NULL) {
-          bst = chunk->states[BlockStateIndex(x, iy, z)];
+        if (facingSnap != NULL) {
+          facing = facingSnap[BlockStateIndex(x, iy, z)];
+        } else if (meshWorld != NULL && chunk->states != NULL) {
+          WORLD_LOCK(meshWorld);
+          BlockState *bst = chunk->states[BlockStateIndex(x, iy, z)];
           if (bst != NULL)
             facing = BlockState_GetInt(bst, BLOCK_FACING_KEY, 0);
+          WORLD_UNLOCK(meshWorld);
         }
         facing = BlockFacing_Normalize(facing);
 
@@ -819,8 +842,8 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
           BlockType *bt = Block_GetType(blockId);
           if (bt != NULL && bt->busKind != BUS_NONE) {
             int skinFacing = facing;
-            BlockId skinId = MeshBusSkin(nb, x, iy, z, gx, y, gz, bst, facing,
-                                         blockId, &skinFacing);
+            BlockId skinId = MeshBusSkin(meshWorld, nb, x, iy, z, gx, y, gz,
+                                         facing, blockId, &skinFacing);
             if (skinId != BLOCK_AIR) {
               int sTfLeft = BlockFacing_TextureFace(
                   (BlockFacing)BlockFacing_Normalize(skinFacing), 2);
@@ -1231,6 +1254,9 @@ static void TerrainJob(World *world, int cx, int cz) {
   Chunk *target = ChunkMap_Find(world, cx, cz);
   if (target != NULL && target->state == CHUNK_QUEUED) {
     memcpy(target->blocks, tmp->blocks, sizeof(target->blocks));
+    /* Contents just changed wholesale: bump so version-keyed caches
+       (multiblock match cache, mesh staleness checks) can't go stale. */
+    target->blockVersion++;
     target->state = CHUNK_TERRAIN_READY;
     target->meshQueued = false;
     ChunkTickableRebuild(target);
@@ -1258,6 +1284,8 @@ static void MeshJob(World *world, int cx, int cz) {
   Chunk *pinned[9];
   int pinnedCount = 0;
   uint64_t version = 0;
+  uint8_t *facingSnap = NULL;
+  uint8_t *faceModeSnap = NULL;
 
   WORLD_LOCK(world);
   Chunk *chunk = ChunkMap_Find(world, cx, cz);
@@ -1275,6 +1303,32 @@ static void MeshJob(World *world, int cx, int cz) {
       }
     }
     version = chunk->blockVersion;
+    /* Snapshot per-cell facing/face-mode while locked: the mesh worker
+       must never dereference live BlockStates (they can be realloc'd or
+       freed by the main thread at any time). */
+    {
+      size_t per = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
+      facingSnap = malloc(per);
+      faceModeSnap = malloc(per);
+      if (facingSnap != NULL)
+        memset(facingSnap, 0, per);
+      if (faceModeSnap != NULL)
+        memset(faceModeSnap, 0, per);
+      if (facingSnap != NULL && faceModeSnap != NULL && chunk->states != NULL) {
+        for (int lx = 0; lx < CHUNK_SIZE; lx++)
+          for (int ly = 0; ly < WORLD_HEIGHT; ly++)
+            for (int lz = 0; lz < CHUNK_SIZE; lz++) {
+              size_t idx = BlockStateIndex(lx, ly, lz);
+              BlockState *st = chunk->states[idx];
+              if (st != NULL) {
+                facingSnap[idx] = (uint8_t)BlockFacing_Normalize(
+                    BlockState_GetInt(st, BLOCK_FACING_KEY, 0));
+                faceModeSnap[idx] = (uint8_t)BlockState_GetInt(
+                    st, BLOCK_FACE_MODE_KEY, 0);
+              }
+            }
+      }
+    }
   }
   WORLD_UNLOCK(world);
 
@@ -1287,7 +1341,10 @@ static void MeshJob(World *world, int cx, int cz) {
     return;
   }
 
-  CompletedNode *node = BuildMeshData(chunk, nbGrid);
+  CompletedNode *node =
+      BuildMeshData(world, chunk, nbGrid, facingSnap, faceModeSnap);
+  free(facingSnap);
+  free(faceModeSnap);
   if (node != NULL) {
     node->version = version;
   }

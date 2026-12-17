@@ -275,6 +275,7 @@ bool World_BlockStateSetSlot(World *world, int x, int y, int z, int slot,
       }
       if (slot < st->slotCount) {
         st->slots[slot] = stack;
+        st->version++;
         ok = true;
       }
     }
@@ -313,6 +314,7 @@ bool World_BlockStateSetProgress(World *world, int x, int y, int z,
     if (c->states[idx] == NULL)
       c->states[idx] = calloc(1, sizeof(BlockState));
     c->states[idx]->progress = progress;
+    c->states[idx]->version++;
     ok = true;
   }
   WORLD_UNLOCK(world);
@@ -349,6 +351,7 @@ bool BlockStateEnsureFluids(BlockState *st, int count) {
   st->fluids = grown;
   st->fluidCount = count;
   st->fluidCap = count;
+  st->version++;
   return true;
 }
 
@@ -364,6 +367,7 @@ bool BlockStateEnsureKV(BlockState *st, int count) {
     memset(&grown[i], 0, sizeof(BlockKV));
   st->kv = grown;
   st->kvCap = count;
+  st->version++;
   return true;
 }
 
@@ -381,6 +385,7 @@ bool BlockStateEnsureEnergy(BlockState *st, int count) {
   st->energy = grown;
   st->energyCount = count;
   st->energyCap = count;
+  st->version++;
   return true;
 }
 
@@ -451,6 +456,7 @@ bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank,
       t->id = FLUID_NONE;
     if (t->capacity > 0 && t->amount > t->capacity)
       t->amount = t->capacity;
+    st->version++;
     ok = true;
   }
   WORLD_UNLOCK(world);
@@ -603,6 +609,7 @@ bool World_BlockStateSetEnergyEx(World *world, int x, int y, int z, int storage,
       e->maxExtract = maxExtract;
       if (e->capacity > 0 && e->amount > e->capacity)
         e->amount = e->capacity;
+      st->version++;
       ok = true;
     }
   }
@@ -634,6 +641,8 @@ uint64_t World_BlockStateAddEnergyInternal(World *world, int x, int y, int z,
       if (e->maxReceive > 0 && moved > e->maxReceive)
         moved = e->maxReceive;
       e->amount += moved;
+      if (moved > 0)
+        st->version++;
     }
   }
   WORLD_UNLOCK(world);
@@ -657,6 +666,8 @@ uint64_t World_BlockStateRemoveEnergyInternal(World *world, int x, int y, int z,
       if (e->maxExtract > 0 && moved > e->maxExtract)
         moved = e->maxExtract;
       e->amount -= moved;
+      if (moved > 0)
+        st->version++;
     }
   }
   WORLD_UNLOCK(world);
@@ -701,6 +712,8 @@ uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
       if (moved > 0) {
         src->amount -= moved;
         dst->amount += moved;
+        ss->version++;
+        ds->version++;
       }
     }
   }
@@ -802,6 +815,8 @@ uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
           src->amount -= moved;
           if (src->amount == 0)
             src->id = FLUID_NONE;
+          ss->version++;
+          ds->version++;
         }
       }
     }
@@ -823,6 +838,7 @@ void World_BlockStateEdit(World *world, int x, int y, int z,
     if (c->states[idx] == NULL)
       c->states[idx] = calloc(1, sizeof(BlockState));
     fn(c->states[idx], ud);
+    c->states[idx]->version++;
   }
   WORLD_UNLOCK(world);
 }
@@ -841,6 +857,7 @@ ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint64_t count) {
   ItemStack *slot = &state->slots[state->slotCount++];
   slot->id = id;
   slot->count = count;
+  state->version++;
   return slot;
 }
 
@@ -917,6 +934,7 @@ bool BlockState_SetInt(BlockState *state, const char *key, int32_t value) {
     return false;
   e->type = BLOCK_KV_INT;
   e->i = value;
+  state->version++;
   return true;
 }
 
@@ -926,6 +944,7 @@ bool BlockState_SetFloat(BlockState *state, const char *key, float value) {
     return false;
   e->type = BLOCK_KV_FLOAT;
   e->f = value;
+  state->version++;
   return true;
 }
 
@@ -935,6 +954,7 @@ bool BlockState_SetBool(BlockState *state, const char *key, int value) {
     return false;
   e->type = BLOCK_KV_BOOL;
   e->b = value ? 1 : 0;
+  state->version++;
   return true;
 }
 
@@ -947,6 +967,7 @@ bool BlockState_SetString(BlockState *state, const char *key,
   memset(e->s, 0, sizeof(e->s));
   if (value != NULL)
     strncpy(e->s, value, sizeof(e->s) - 1);
+  state->version++;
   return true;
 }
 
@@ -958,6 +979,7 @@ bool BlockState_Clear(BlockState *state, const char *key) {
   if (idx >= 0 && idx + 1 < state->kvCount)
     memmove(e, e + 1, (size_t)(state->kvCount - idx - 1) * sizeof(BlockKV));
   state->kvCount--;
+  state->version++;
   return true;
 }
 

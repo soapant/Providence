@@ -4,6 +4,7 @@
 #include "energy_tier.h"
 #include "json.h"
 #include "material_data.h"
+#include "platform.h"
 #include "atlas_bake.h"
 #include "deps/stb_ds.h"
 #include <string.h>
@@ -35,6 +36,22 @@ static char *ItemOwnStr(const char *s) {
   if (d)
     arrpush(itemOwnedStrings, d);
   return d;
+}
+
+/* Guards itemNameHashSlots/ItemHashSync and the itemByBlock lazy table:
+   Initialised in Item_InitRegistry (before workers exist); lookups before
+   that run single-threaded during registration and skip locking. */
+static PlatformMutex itemHashMutex;
+static volatile bool itemHashMutexReady = false;
+
+static void ItemHashLock(void) {
+  if (itemHashMutexReady)
+    PlatformMutexLock(&itemHashMutex);
+}
+
+static void ItemHashUnlock(void) {
+  if (itemHashMutexReady)
+    PlatformMutexUnlock(&itemHashMutex);
 }
 
 static uint32_t *itemNameHashSlots;
@@ -150,6 +167,10 @@ static int FindTile(const char **paths, int *npaths, uint32_t *slots, int mask,
 }
 
 void Item_InitRegistry(void) {
+  if (!itemHashMutexReady) {
+    PlatformMutexInit(&itemHashMutex);
+    itemHashMutexReady = true;
+  }
   itemCount = 0;
   itemHashIndexed = 0;
   arrsetlen(registry, pendingItemCount + 1);
@@ -1130,6 +1151,8 @@ void Item_LoadManifest(const char *path) {
 ItemId Item_FromName(const char *name) {
   if (name == NULL)
     return ITEM_NONE;
+  ItemHashLock();
+  ItemId result = ITEM_NONE;
   ItemHashSync();
   if (itemNameHashSlots != NULL) {
     int mask = itemNameHashCap - 1;
@@ -1138,33 +1161,49 @@ ItemId Item_FromName(const char *name) {
       uint32_t slot = itemNameHashSlots[idx];
       if (slot == 0)
         break;
-      if (strcmp(registry[slot - 1].name, name) == 0)
-        return (ItemId)(slot - 1);
+      if (strcmp(registry[slot - 1].name, name) == 0) {
+        result = (ItemId)(slot - 1);
+        goto done;
+      }
       idx = (idx + 1) & mask;
     }
   }
   for (ItemId i = 0; i < itemCount; i++) {
-    if (registry[i].name != NULL && strcmp(registry[i].name, name) == 0)
-      return i;
+    if (registry[i].name != NULL && strcmp(registry[i].name, name) == 0) {
+      result = i;
+      goto done;
+    }
   }
-  return ITEM_NONE;
+done:
+  ItemHashUnlock();
+  return result;
 }
 
 ItemId Item_ForBlock(uint16_t blockId) {
+  ItemHashLock();
+  ItemId result = ITEM_NONE;
   if (itemByBlock != NULL && itemByBlockForCount == itemCount &&
       itemByBlockForBlocks == (int)Block_Count() &&
-      (int)blockId < itemByBlockCap)
-    return itemByBlock[blockId];
+      (int)blockId < itemByBlockCap) {
+    result = itemByBlock[blockId];
+    goto done;
+  }
   if (itemCount > 0) {
     ItemRebuildBlockTable();
-    if ((int)blockId < itemByBlockCap)
-      return itemByBlock[blockId];
+    if ((int)blockId < itemByBlockCap) {
+      result = itemByBlock[blockId];
+      goto done;
+    }
   }
   for (ItemId i = 0; i < itemCount; i++) {
-    if (registry[i].type == ITEM_TYPE_BLOCK && registry[i].blockId == blockId)
-      return i;
+    if (registry[i].type == ITEM_TYPE_BLOCK && registry[i].blockId == blockId) {
+      result = i;
+      goto done;
+    }
   }
-  return ITEM_NONE;
+done:
+  ItemHashUnlock();
+  return result;
 }
 
 bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button,

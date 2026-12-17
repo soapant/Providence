@@ -19,6 +19,14 @@
 #define MB_BENCH_STRUCTURES 100
 #define MB_BENCH_ITERS 200
 
+static double benchMachineMs = 0.0;
+static long benchMachineTicks = 0;
+static double benchMbMs = 0.0;
+static long benchMbChecks = 0;
+static long benchMbCells = 0;
+static double benchConduitMs = 0.0;
+static long benchConduitTicks = 0;
+
 static void InitBenchWorld(World *w) {
   World_Init(w, 0);
   w->render_distance = 6;
@@ -121,6 +129,8 @@ static void BenchVariant(const char *label, const char *blockName,
          label, BENCH_MACHINES, BENCH_TICKS, totalMs,
          totalMs / ((double)BENCH_MACHINES * (double)BENCH_TICKS),
          machineTicks);
+  benchMachineMs += totalMs;
+  benchMachineTicks += (long)BENCH_MACHINES * (long)BENCH_TICKS;
   World_Unload(&w);
 }
 
@@ -137,7 +147,9 @@ static MultiblockCell dummyLargeCells[] = {
 };
 
 static void BenchMultiblock(const char *label, MultiblockCell *cells,
-                            int cellCount) {
+                            int cellCount, int spacing, int structures,
+                            int iters, bool anyOrientation,
+                            bool ignoreFacing) {
   BlockId ctrlId = Block_FromName("Electric Furnace");
   BlockId stoneId = Block_FromName("Stone");
   assert(ctrlId != BLOCK_AIR && stoneId != BLOCK_AIR);
@@ -145,17 +157,17 @@ static void BenchMultiblock(const char *label, MultiblockCell *cells,
     cells[i].id = i == 0 ? ctrlId : stoneId;
   Multiblock pattern = {.cells = cells,
                         .cellCount = cellCount,
-                        .ignoreFacing = false,
-                        .anyOrientation = true,
+                        .ignoreFacing = ignoreFacing,
+                        .anyOrientation = anyOrientation,
                         .maxBuses = 0};
 
   World w;
   InitBenchWorld(&w);
   int xs[MB_BENCH_STRUCTURES], ys[MB_BENCH_STRUCTURES], zs[MB_BENCH_STRUCTURES];
   int placed = 0;
-  for (int gx = 0; gx < 10 && placed < MB_BENCH_STRUCTURES; gx++) {
-    for (int gz = 0; gz < 10 && placed < MB_BENCH_STRUCTURES; gz++) {
-      int x = -22 + gx * 5, z = -22 + gz * 5, y = -20;
+  for (int gx = 0; gx < 10 && placed < structures; gx++) {
+    for (int gz = 0; gz < 10 && placed < structures; gz++) {
+      int x = -22 + gx * spacing, z = -22 + gz * spacing, y = -20;
       for (int i = 0; i < cellCount; i++)
         World_SetBlock(&w, x + cells[i].dx, y + cells[i].dy, z + cells[i].dz,
                        cells[i].id);
@@ -177,9 +189,29 @@ static void BenchMultiblock(const char *label, MultiblockCell *cells,
     Platform_Sleep(2);
   }
 
+  {
+    int unformed = 0;
+    for (int i = 0; i < placed; i++) {
+      if (!Multiblock_Form(&w, xs[i], ys[i], zs[i], &pattern)) {
+        if (unformed == 0) {
+          MultiblockSet set = {&pattern, 1};
+          char reason[128];
+          bool explained = Multiblock_ExplainIncomplete(
+              &w, xs[i], ys[i], zs[i], &set, reason, sizeof(reason));
+          printf("  warning: structure at (%d,%d,%d) not formed%s%s\n",
+                 xs[i], ys[i], zs[i], explained ? ": " : "",
+                 explained ? reason : "");
+        }
+        unformed++;
+      }
+    }
+    if (unformed > 0)
+      printf("  warning: %d/%d structures not formed\n", unformed, placed);
+  }
+
   uint64_t t0 = Platform_NowMicros();
   long formedChecks = 0;
-  for (int t = 0; t < MB_BENCH_ITERS; t++)
+  for (int t = 0; t < iters; t++)
     for (int i = 0; i < placed; i++)
       if (Multiblock_TickValidate(&w, xs[i], ys[i], zs[i], &pattern))
         formedChecks++;
@@ -187,9 +219,107 @@ static void BenchMultiblock(const char *label, MultiblockCell *cells,
   double totalMs = (double)total / 1000.0;
   printf("%-28s %3d structures x %3d validations: %.2f ms total (%.4g "
          "ms/check), formed=%ld/%ld\n",
-         label, placed, MB_BENCH_ITERS, totalMs,
-         totalMs / ((double)placed * (double)MB_BENCH_ITERS), formedChecks,
-         (long)placed * (long)MB_BENCH_ITERS);
+         label, placed, iters, totalMs,
+         totalMs / ((double)placed * (double)iters), formedChecks,
+         (long)placed * (long)iters);
+  benchMbMs += totalMs;
+  benchMbChecks += (long)placed * (long)iters;
+  benchMbCells += (long)placed * (long)iters * (long)cellCount;
+  World_Unload(&w);
+}
+
+/* Hollow 10x6x10 shell: 600 - 256 interior = 344 cells. */
+static MultiblockCell *MakeHugeCells(int *outCount) {
+  static MultiblockCell cells[400];
+  int n = 0;
+  cells[n++] = (MultiblockCell)MB_CELL(0, 0, 0, 0);
+  for (int dx = 0; dx < 10; dx++)
+    for (int dy = 0; dy < 6; dy++)
+      for (int dz = 0; dz < 10; dz++) {
+        if (dx == 0 && dy == 0 && dz == 0)
+          continue;
+        bool shell = dx == 0 || dx == 9 || dy == 0 || dy == 5 || dz == 0 ||
+                     dz == 9;
+        if (!shell)
+          continue;
+        cells[n++] = (MultiblockCell)MB_CELL(dx, dy, dz, 0);
+      }
+  *outCount = n;
+  return cells;
+}
+
+static void BenchConduits(void) {
+  enum { LINES = 10, LEN = 20, TICKS = 200, MAXBLOCKS = 512 };
+  World w;
+  InitBenchWorld(&w);
+  ItemId sand = Item_FromName("Sand");
+  BlockId itemConduit = Block_FromName("Item Conduit");
+  BlockId fluidConduit = Block_FromName("Fluid Conduit");
+  BlockId chestId = Block_FromName("Chest");
+  BlockId reservoirId = Block_FromName("Water Reservoir");
+  BlockId drumId = Block_FromName("Drum");
+  assert(sand != ITEM_NONE && itemConduit != BLOCK_AIR &&
+         fluidConduit != BLOCK_AIR && chestId != BLOCK_AIR &&
+         reservoirId != BLOCK_AIR && drumId != BLOCK_AIR);
+  int xs[MAXBLOCKS], zs[MAXBLOCKS], ids[MAXBLOCKS], placed = 0;
+  int sourceXs[LINES * 2];
+  const int y = -20;
+  for (int line = 0; line < LINES; line++) {
+    int z = -30 + line * 3;
+    World_SetBlock(&w, -22, y, z, chestId);
+    sourceXs[line] = -22;
+    for (int i = 0; i < LEN; i++) {
+      int x = -21 + i;
+      World_SetBlock(&w, x, y, z, itemConduit);
+      xs[placed] = x;
+      zs[placed] = z;
+      ids[placed++] = itemConduit;
+    }
+    World_SetBlock(&w, -1, y, z, chestId);
+  }
+  for (int line = 0; line < LINES; line++) {
+    int z = 10 + line * 3;
+    World_SetBlock(&w, -22, y, z, reservoirId);
+    for (int i = 0; i < LEN; i++) {
+      int x = -21 + i;
+      World_SetBlock(&w, x, y, z, fluidConduit);
+      xs[placed] = x;
+      zs[placed] = z;
+      ids[placed++] = fluidConduit;
+    }
+    World_SetBlock(&w, -1, y, z, drumId);
+  }
+  for (int spin = 0; spin < 5000; spin++) {
+    bool ready = true;
+    for (int i = 0; i < placed; i++) {
+      if (World_GetBlock(&w, xs[i], y, zs[i]) != ids[i]) {
+        ready = false;
+        break;
+      }
+    }
+    if (ready)
+      break;
+    World_Update(&w, (Vector3){0, 0, 0});
+    Platform_Sleep(2);
+  }
+  for (int line = 0; line < LINES; line++) {
+    int z = -30 + line * 3;
+    for (int slot = 0; slot < 27; slot++)
+      assert(World_BlockStateSetSlot(&w, sourceXs[line], y, z, slot,
+                                     (ItemStack){sand, 64}));
+  }
+  uint64_t t0 = Platform_NowMicros();
+  for (int t = 0; t < TICKS; t++)
+    World_Tick(&w);
+  uint64_t total = Platform_NowMicros() - t0;
+  double totalMs = (double)total / 1000.0;
+  long blockTicks = (long)placed * (long)TICKS;
+  printf("%-28s %4d blocks x %3d ticks: %.2f ms total (%.4g "
+         "ms/block-tick)\n",
+         "conduits (item+fluid)", placed, TICKS, totalMs,
+         totalMs / (double)blockTicks);
+  benchConduitMs += totalMs;
+  benchConduitTicks += blockTicks;
   World_Unload(&w);
 }
 
@@ -225,9 +355,36 @@ int main(void) {
                "Providence 1 Core");
   BenchVariant("chest (27 slots)", "Chest", 27, 1, NULL);
   BenchMultiblock("dummy multiblock small (5c)", dummySmallCells,
-                  (int)(sizeof(dummySmallCells) / sizeof(dummySmallCells[0])));
+                  (int)(sizeof(dummySmallCells) / sizeof(dummySmallCells[0])),
+                  5, MB_BENCH_STRUCTURES, MB_BENCH_ITERS, true, false);
   BenchMultiblock("dummy multiblock large (14c)", dummyLargeCells,
-                  (int)(sizeof(dummyLargeCells) / sizeof(dummyLargeCells[0])));
+                  (int)(sizeof(dummyLargeCells) / sizeof(dummyLargeCells[0])),
+                  5, MB_BENCH_STRUCTURES, MB_BENCH_ITERS, true, false);
+  {
+    int hugeCount = 0;
+    MultiblockCell *hugeCells = MakeHugeCells(&hugeCount);
+    char hugeLabel[64];
+    snprintf(hugeLabel, sizeof(hugeLabel), "dummy multiblock huge (%dc)",
+             hugeCount);
+    BenchMultiblock(hugeLabel, hugeCells, hugeCount, 12, 36, 50, false, true);
+  }
+  BenchConduits();
+  printf("--- bench summary ---\n");
+  printf("machines:    %ld machine-ticks in %.2f ms (avg %.4g "
+         "ms/machine-tick)\n",
+         benchMachineTicks, benchMachineMs,
+         benchMachineMs / (double)benchMachineTicks);
+  printf("multiblocks: %ld validations, %ld cell checks in %.2f ms (avg %.4g "
+         "ms/check, %.4g ms/cell)\n",
+         benchMbChecks, benchMbCells, benchMbMs,
+         benchMbMs / (double)benchMbChecks,
+         benchMbMs / (double)benchMbCells);
+  printf("conduits:    %ld block-ticks in %.2f ms (avg %.4g "
+         "ms/block-tick)\n",
+         benchConduitTicks, benchConduitMs,
+         benchConduitMs / (double)benchConduitTicks);
+  printf("timed sections total: %.2f ms\n",
+         benchMachineMs + benchMbMs + benchConduitMs);
   CloseWindow();
   printf("ok\n");
   return 0;

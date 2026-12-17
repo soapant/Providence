@@ -10,6 +10,7 @@
 #include "json.h"
 #include "atlas_bake.h"
 #include "material_data.h"
+#include "platform.h"
 #include "deps/stb_ds.h"
 #include <string.h>
 #include <stdlib.h>
@@ -19,6 +20,24 @@
 #include <strings.h>
 
 #define MIN_TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
+
+/* Guards blockNameHashSlots/BlockHashSync: terrain/mesh workers call
+   Block_FromName concurrently with the main thread. The mutex is only
+   initialised in Block_InitRegistry (before any worker exists); lookups
+   before that run single-threaded during registration and skip locking. */
+static PlatformMutex blockHashMutex;
+static volatile bool blockHashMutexReady = false;
+
+static void BlockHashLock(void) {
+  if (blockHashMutexReady)
+    PlatformMutexLock(&blockHashMutex);
+}
+
+static void BlockHashUnlock(void) {
+  if (blockHashMutexReady)
+    PlatformMutexUnlock(&blockHashMutex);
+}
+
 
 static BlockType *registry;
 static BlockDef *defs;
@@ -240,6 +259,10 @@ static int FindTile(const char **paths, int *npaths, uint32_t *slots, int mask,
 }
 
 void Block_InitRegistry(void) {
+  if (!blockHashMutexReady) {
+    PlatformMutexInit(&blockHashMutex);
+    blockHashMutexReady = true;
+  }
   EnsureBuiltins();
   arrsetlen(registry, blockCount);
   memset(registry, 0, sizeof(BlockType) * (size_t)blockCount);
@@ -582,6 +605,8 @@ static void BlockHashSync(void) {
 BlockId Block_FromName(const char *name) {
   if (!name)
     return BLOCK_AIR;
+  BlockHashLock();
+  BlockId result = BLOCK_AIR;
   BlockHashSync();
   if (blockNameHashSlots != NULL) {
     int mask = blockNameHashCap - 1;
@@ -590,18 +615,26 @@ BlockId Block_FromName(const char *name) {
       uint32_t slot = blockNameHashSlots[idx];
       if (slot == 0)
         break;
-      if (strcmp(defs[slot - 1].name, name) == 0)
-        return (BlockId)(slot - 1);
+      if (strcmp(defs[slot - 1].name, name) == 0) {
+        result = (BlockId)(slot - 1);
+        goto done;
+      }
       idx = (idx + 1) & mask;
     }
   }
   for (BlockId i = 0; i < blockCount; i++)
-    if (registry[i].name && strcmp(registry[i].name, name) == 0)
-      return i;
+    if (registry[i].name && strcmp(registry[i].name, name) == 0) {
+      result = i;
+      goto done;
+    }
   for (BlockId i = 0; i < blockCount; i++)
-    if (defs[i].name && strcmp(defs[i].name, name) == 0)
-      return i;
-  return BLOCK_AIR;
+    if (defs[i].name && strcmp(defs[i].name, name) == 0) {
+      result = i;
+      goto done;
+    }
+done:
+  BlockHashUnlock();
+  return result;
 }
 
 FaceUV Block_GetFaceUV(BlockId id, int face) {

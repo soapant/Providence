@@ -84,7 +84,7 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
                           unsigned char *colors, int *vertCount,
                           const Chunk *nb[3][3], int x, int iy, int z,
                           BlockId blockId, float fx, float fy, float fz,
-                          int tint) {
+                          int tint, const uint8_t *faceModeSnap) {
   static const int ddx[6] = {0, 0, -1, 1, 0, 0};
   static const int ddy[6] = {-1, 1, 0, 0, 0, 0};
   static const int ddz[6] = {0, 0, 0, 0, -1, 1};
@@ -107,11 +107,14 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     sideUV.v1 -= inset * span;
   }
 
-  BlockState *selfState = NULL;
-  if (nb[1][1] != NULL && nb[1][1]->states != NULL)
-    selfState = nb[1][1]->states[BlockStateIndex(x, iy, z)];
-  int faceMode =
-      selfState ? BlockState_GetInt(selfState, BLOCK_FACE_MODE_KEY, 0) : 0;
+  int faceMode = 0;
+  if (faceModeSnap != NULL) {
+    faceMode = faceModeSnap[BlockStateIndex(x, iy, z)];
+  } else if (nb[1][1] != NULL && nb[1][1]->states != NULL) {
+    BlockState *selfState = nb[1][1]->states[BlockStateIndex(x, iy, z)];
+    faceMode =
+        selfState ? BlockState_GetInt(selfState, BLOCK_FACE_MODE_KEY, 0) : 0;
+  }
   BlockType *bt = Block_GetType(blockId);
   Color inTint = bt->connectInputTint.a > 0 ? bt->connectInputTint
                                             : (Color){255, 255, 255, 255};
