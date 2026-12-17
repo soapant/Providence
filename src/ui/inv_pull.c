@@ -24,12 +24,19 @@ void DrawPullButton(Rectangle r, bool hot) {
                      hot ? (Color){90, 90, 60, 230} : (Color){40, 40, 50, 230});
     DrawRectangleLinesEx(r, 2, hot ? YELLOW : GRAY);
   }
+  Font font = Ui_Font();
+  const char *icon = "\xEF\x81\xA3";
   float fs = Ui_Scale(28);
-  Vector2 ts = MeasureTextEx(Ui_Font(), "\xEF\x81\xA3", fs, 0);
-  DrawTextEx(
-      Ui_Font(), "\xEF\x81\xA3",
-      (Vector2){r.x + (r.width - ts.x) / 2.0f, r.y + (r.height - ts.y) / 2.0f},
-      fs, 0, hot ? YELLOW : WHITE);
+  float scale = fs / (float)font.baseSize;
+  int cpSize = 0;
+  int cp = GetCodepointNext(icon, &cpSize);
+  int gi = GetGlyphIndex(font, cp);
+  Rectangle ink = GetGlyphAtlasRec(font, cp);
+  Vector2 pos = {
+      r.x + (r.width - ink.width * scale) / 2.0f - font.glyphs[gi].offsetX * scale,
+      r.y + (r.height - ink.height * scale) / 2.0f -
+          font.glyphs[gi].offsetY * scale};
+  DrawTextEx(font, icon, pos, fs, 0, hot ? YELLOW : WHITE);
 }
 
 static int PullSourceCmp(const void *a, const void *b) {
