@@ -409,6 +409,23 @@ void Block_InitRegistry(void) {
   World_RegisterLeafTick();
 }
 
+bool Block_HasTag(const BlockType *bt, const char *tag) {
+  if (bt == NULL || bt->tags == NULL || tag == NULL || tag[0] == '\0')
+    return false;
+  size_t tl = strlen(tag);
+  const char *p = bt->tags;
+  while (*p != '\0') {
+    while (*p == ' ')
+      p++;
+    const char *start = p;
+    while (*p != '\0' && *p != ' ')
+      p++;
+    if ((size_t)(p - start) == tl && strncmp(start, tag, tl) == 0)
+      return true;
+  }
+  return false;
+}
+
 BlockType *Block_GetType(BlockId id) {
   if (registry == NULL)
     arrsetlen(registry, 1);
@@ -645,6 +662,8 @@ BlockId Connectable_Register(const ConnectableDef *def) {
     return BLOCK_AIR;
   BlockDef b = def->block;
   b.shape = BLOCK_SHAPE_CONNECTABLE;
+  if (b.tags == NULL)
+    b.tags = def->tags;
   BlockId id = Block_Register(b);
   if (id == BLOCK_AIR)
     return id;

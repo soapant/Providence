@@ -3,6 +3,7 @@
 #define BLOCK_FACING_KEY "facing"
 #define BLOCK_FACE_MODE_KEY "faceMode"
 #define BLOCK_FACE_OFF_KEY "faceOff"
+#define CONDUIT_RR_KEY "__rr"
 #define BLOCK_CTRL_X_KEY "ctrlX"
 #define BLOCK_CTRL_Y_KEY "ctrlY"
 #define BLOCK_CTRL_Z_KEY "ctrlZ"

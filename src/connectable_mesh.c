@@ -180,6 +180,10 @@ void Connectable_PushMesh(Vector3 *vertices, Vector3 *normals, float *texcoords,
     for (int a = 0; a < 6; a++)
       armUV[a] = armFaceUV;
     Color faceTint = ((faceMode >> (2 * d)) & 1) ? outTint : inTint;
+    if (Block_HasTag(
+            Block_GetType(BlockAtRel(nb, x + ddx[d], iy + ddy[d], z + ddz[d])),
+            "conduit"))
+      faceTint = (Color){255, 255, 255, 255};
     Color armTint = {(unsigned char)(faceTint.r * tint / 255),
                      (unsigned char)(faceTint.g * tint / 255),
                      (unsigned char)(faceTint.b * tint / 255), 255};

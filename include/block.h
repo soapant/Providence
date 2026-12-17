@@ -259,6 +259,7 @@ void World_RegisterLeafTick(void);
 void Block_FlushPendingAtlas(void);
 BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);
+bool Block_HasTag(const BlockType *bt, const char *tag);
 const BlockDef *Block_GetDef(BlockId id);
 BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
                                       uint16_t *out);

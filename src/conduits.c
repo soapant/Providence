@@ -3,6 +3,7 @@
 #include "module_init.h"
 #include "capability.h"
 #include "items.h"
+#include "machines.h"
 #include "world.h"
 #include <stdint.h>
 
@@ -74,14 +75,153 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
     if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz,
                                         BlockDir_Opposite(face), &nb))
       continue;
+    bool neighborConduit =
+        Block_HasTag(Block_GetType((BlockId)World_GetBlock(world, nx, ny, nz)),
+                     "conduit");
     int tanks = FluidCap_TankCount(&nb);
     for (int t = 0; t < tanks; t++) {
       if (isOutput)
         FluidCap_TransferOnSide(&self, 0, &nb, t, FLUID_CONDUIT_RATE, face,
                                 BlockDir_Opposite(face));
-      else
+      else if (!neighborConduit)
         FluidCap_TransferOnSide(&nb, t, &self, 0, FLUID_CONDUIT_RATE,
                                 BlockDir_Opposite(face), face);
+    }
+  }
+}
+
+#define CONDUIT_BFS_MAX 128
+
+typedef struct {
+  int x, y, z;
+  int dist;
+  int hop;
+} ConduitNode;
+
+typedef struct {
+  int hop;
+  int mx, my, mz;
+  int mside;
+  int mslot;
+} ConduitSink;
+
+static bool MachineAcceptsItem(World *world, int x, int y, int z,
+                               BlockDir side, ItemStack item,
+                               ItemCapability *outCap, int *outSlot) {
+  ItemCapability cap = {0};
+  if (!World_GetItemCapabilityOnSide(world, x, y, z, side, &cap))
+    return false;
+  const MachineDef *m =
+      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
+  int slots = ItemCap_SlotCount(&cap);
+  uint64_t maxs = (uint64_t)ItemStack_Max(item.id);
+  for (int s = 0; s < slots; s++) {
+    ItemStack cur = {0};
+    ItemCap_Get(&cap, s, &cur);
+    if (cur.count != 0 &&
+        !(cur.id == item.id && cur.fluid.id == item.fluid.id &&
+          cur.fluid.amount == item.fluid.amount &&
+          cur.instanceId == item.instanceId && cur.count < maxs))
+      continue;
+    if (m != NULL && !Machine_SlotAccept(m, s, item.id, item.count))
+      continue;
+    if (outCap != NULL)
+      *outCap = cap;
+    if (outSlot != NULL)
+      *outSlot = s;
+    return true;
+  }
+  return false;
+}
+
+static void RouteConduitItem(World *world, int x, int y, int z,
+                             ItemCapability *self) {
+  ItemStack own = {0};
+  if (!ItemCap_Get(self, 0, &own) || own.count == 0 || own.id == ITEM_NONE)
+    return;
+  ConduitNode q[CONDUIT_BFS_MAX];
+  int qh = 0, qt = 0;
+  q[qt++] = (ConduitNode){x, y, z, 0, -1};
+  ConduitSink sinks[CONDUIT_BFS_MAX];
+  int sinkCount = 0;
+  int bestDist = -1;
+  while (qh < qt) {
+    ConduitNode n = q[qh++];
+    if (bestDist >= 0 && n.dist > bestDist)
+      break;
+    BlockState *nst = World_EnsureBlockState(world, n.x, n.y, n.z);
+    int npacked = nst ? BlockState_GetInt(nst, BLOCK_FACE_MODE_KEY, 0) : 0;
+    int noff = nst ? BlockState_GetInt(nst, BLOCK_FACE_OFF_KEY, 0) : 0;
+    for (int f = 0; f < BLOCK_DIR_COUNT; f++) {
+      if (noff & (1 << f))
+        continue;
+      int dx, dy, dz;
+      BlockDir_Delta((BlockDir)f, &dx, &dy, &dz);
+      int nx = n.x + dx, ny = n.y + dy, nz = n.z + dz;
+      if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+        continue;
+      BlockId nid = (BlockId)World_GetBlock(world, nx, ny, nz);
+      BlockType *nbt = Block_GetType(nid);
+      if (Block_HasTag(nbt, "conduit")) {
+        if ((nbt->connectKindMask & CONNECT_KIND_MASK(CAP_ITEM)) == 0)
+          continue;
+        BlockState *ost = World_EnsureBlockState(world, nx, ny, nz);
+        int ooff = ost ? BlockState_GetInt(ost, BLOCK_FACE_OFF_KEY, 0) : 0;
+        if (ooff & (1 << (int)BlockDir_Opposite((BlockDir)f)))
+          continue;
+        bool visited = false;
+        for (int i = 0; i < qt; i++)
+          if (q[i].x == nx && q[i].y == ny && q[i].z == nz) {
+            visited = true;
+            break;
+          }
+        if (visited || qt >= CONDUIT_BFS_MAX)
+          continue;
+        q[qt++] =
+            (ConduitNode){nx, ny, nz, n.dist + 1, n.hop >= 0 ? n.hop : f};
+      } else if ((npacked >> f) & 1) {
+        if (!MachineAcceptsItem(world, nx, ny, nz,
+                                BlockDir_Opposite((BlockDir)f), own, NULL,
+                                NULL))
+          continue;
+        if (bestDist < 0)
+          bestDist = n.dist;
+        if (n.dist == bestDist && sinkCount < CONDUIT_BFS_MAX) {
+          ConduitSink *sk = &sinks[sinkCount++];
+          sk->hop = n.hop >= 0 ? n.hop : f;
+          sk->mx = nx;
+          sk->my = ny;
+          sk->mz = nz;
+          sk->mside = (int)BlockDir_Opposite((BlockDir)f);
+          sk->mslot = -1;
+        }
+      }
+    }
+  }
+  if (sinkCount == 0)
+    return;
+  BlockState *st = World_EnsureBlockState(world, x, y, z);
+  int rr = st ? BlockState_GetInt(st, CONDUIT_RR_KEY, 0) : 0;
+  int pos = rr % sinkCount;
+  for (int k = 0; k < sinkCount; k++) {
+    ConduitSink *sk = &sinks[(pos + k) % sinkCount];
+    ItemCapability mcap = {0};
+    int mslot = -1;
+    if (!MachineAcceptsItem(world, sk->mx, sk->my, sk->mz,
+                            (BlockDir)sk->mside, own, &mcap, &mslot))
+      continue;
+    int remaining = sinkCount - pos - k;
+    if (remaining < 1)
+      remaining = 1;
+    uint64_t share =
+        (own.count + (uint64_t)remaining - 1) / (uint64_t)remaining;
+    uint64_t moved = ItemCap_TransferOnSide(
+        self, 0, &mcap, mslot, share < ITEM_CONDUIT_RATE ? share : ITEM_CONDUIT_RATE,
+        (BlockDir)sk->hop, (BlockDir)sk->mside);
+    if (moved > 0) {
+      if (st != NULL)
+        BlockState_SetInt(st, CONDUIT_RR_KEY, rr + 1);
+      return;
     }
   }
 }
@@ -93,8 +233,6 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
   ItemCapability self = {world, x, y, z, 1};
   if (!ItemCap_Ensure(&self, 1))
     return;
-  ItemStack own = {0};
-  bool ownEmpty = !ItemCap_Get(&self, 0, &own) || own.count == 0;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int packed = st ? BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0) : 0;
   int off = st ? BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0) : 0;
@@ -107,8 +245,7 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
       continue;
     if (off & (1 << (int)face))
       continue;
-    bool isOutput = packed & (1 << (int)face);
-    if (isOutput && ownEmpty)
+    if (packed & (1 << (int)face))
       continue;
     if (!World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_ITEM))
       continue;
@@ -116,16 +253,18 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
     if (!World_GetItemCapabilityOnSide(world, nx, ny, nz,
                                        BlockDir_Opposite(face), &nb))
       continue;
+    bool neighborConduit =
+        Block_HasTag(Block_GetType((BlockId)World_GetBlock(world, nx, ny, nz)),
+                     "conduit");
+    if (neighborConduit)
+      continue;
     int slots = ItemCap_SlotCount(&nb);
-    for (int s = 0; s < slots; s++) {
-      if (isOutput)
-        ItemCap_TransferOnSide(&self, 0, &nb, s, ITEM_CONDUIT_RATE, face,
-                               BlockDir_Opposite(face));
-      else if (ItemSlotExtractable(world, nx, ny, nz, s))
+    for (int s = 0; s < slots; s++)
+      if (ItemSlotExtractable(world, nx, ny, nz, s))
         ItemCap_TransferOnSide(&nb, s, &self, 0, ITEM_CONDUIT_RATE,
                                BlockDir_Opposite(face), face);
-    }
   }
+  RouteConduitItem(world, x, y, z, &self);
 }
 
 static BlockId RegisterConduit(const char *name, const char *tex,
