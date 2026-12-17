@@ -831,8 +831,13 @@ void Game_Update(GameState *game) {
     game->placeCooldown -= GetFrameTime();
   bool ctrlHeld = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
   bool altHeld = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
+  ItemStack *heldStack = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  Item *heldItem = Item_Get(heldStack->id);
+  bool holdingPlaceable =
+      heldStack->count > 0 && heldItem != NULL &&
+      heldItem->type == ITEM_TYPE_BLOCK && heldItem->blockId != 0;
   bool placeWant =
-      !game->invOpen && !ctrlHeld && !altHeld &&
+      !game->invOpen && (!ctrlHeld || holdingPlaceable) && !altHeld &&
       (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
        (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && game->placeCooldown <= 0.0f));
   if (placeWant) {
@@ -1010,7 +1015,7 @@ void Game_Update(GameState *game) {
     sweepCount = 0;
   }
 
-  if (!game->invOpen && !game->guiOpen && ctrlHeld &&
+  if (!game->invOpen && !game->guiOpen && ctrlHeld && !holdingPlaceable &&
       IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
     if (!insertSweepActive) {
       insertSweepActive = true;
@@ -1019,6 +1024,13 @@ void Game_Update(GameState *game) {
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
     BlockType *bt = Block_GetType(target);
     if (bt != NULL && bt->machineIndex >= 0) {
+      const MachineDef *def = Machine_Get(bt->machineIndex);
+      ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+      bool accepts = false;
+      if (def != NULL && sel->count > 0 && sel->id != ITEM_NONE) {
+        for (int si = 0; si < def->slotCount && !accepts; si++)
+          accepts = Machine_SlotAccept(def, si, sel->id, sel->count);
+      }
       bool seen = false;
       for (int i = 0; i < insertSweepCount; i++) {
         if (insertSweepCoords[i][0] == bx && insertSweepCoords[i][1] == by &&
@@ -1027,7 +1039,7 @@ void Game_Update(GameState *game) {
           break;
         }
       }
-      if (!seen) {
+      if (accepts && !seen) {
         if (insertSweepCount < 512) {
           insertSweepCoords[insertSweepCount][0] = bx;
           insertSweepCoords[insertSweepCount][1] = by;
