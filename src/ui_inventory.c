@@ -925,6 +925,80 @@ static bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen,
   return true;
 }
 
+#define TAG_MATCH_CACHE_MAX 256
+typedef struct {
+  char key[192];
+  ItemId *ids;
+  int count;
+} TagMatchCacheEntry;
+
+static TagMatchCacheEntry tagMatchCache[TAG_MATCH_CACHE_MAX];
+static int tagMatchCacheCount;
+static uint8_t tagMatchCacheTier;
+static bool tagMatchCacheTierSet;
+
+static void TagMatchCacheFree(void) {
+  for (int i = 0; i < tagMatchCacheCount; i++)
+    free(tagMatchCache[i].ids);
+  tagMatchCacheCount = 0;
+}
+
+typedef bool (*TagMatchPred)(ItemId id, const void *ud);
+
+static bool TagMatchPredAccept(ItemId id, const void *ud) {
+  return Item_HasTag(id, (const char *)ud);
+}
+
+static bool TagMatchPredIngredient(ItemId id, const void *ud) {
+  return Ingredient_MatchesItem((const Ingredient *)ud, id);
+}
+
+static TagMatchCacheEntry TagMatchGet(const char *key, uint8_t techTier,
+                                      TagMatchPred pred, const void *ud) {
+  if (!tagMatchCacheTierSet || tagMatchCacheTier != techTier) {
+    TagMatchCacheFree();
+    tagMatchCacheTier = techTier;
+    tagMatchCacheTierSet = true;
+  }
+  for (int i = 0; i < tagMatchCacheCount; i++)
+    if (strcmp(tagMatchCache[i].key, key) == 0)
+      return tagMatchCache[i];
+  if (tagMatchCacheCount == TAG_MATCH_CACHE_MAX)
+    TagMatchCacheFree();
+  int count = 0;
+  for (int id = 1; id < (int)Item_Count(); id++) {
+    const Item *cand = Item_Get((ItemId)id);
+    if (cand != NULL && cand->scienceTier <= techTier && pred((ItemId)id, ud))
+      count++;
+  }
+  ItemId *ids = count > 0 ? malloc((size_t)count * sizeof(ItemId)) : NULL;
+  TagMatchCacheEntry e = {0};
+  if (ids != NULL) {
+    int n = 0;
+    for (int id = 1; id < (int)Item_Count() && n < count; id++) {
+      const Item *cand = Item_Get((ItemId)id);
+      if (cand != NULL && cand->scienceTier <= techTier &&
+          pred((ItemId)id, ud))
+        ids[n++] = (ItemId)id;
+    }
+    e.ids = ids;
+    e.count = n;
+  }
+  snprintf(e.key, sizeof(e.key), "%s", key);
+  tagMatchCache[tagMatchCacheCount++] = e;
+  return e;
+}
+
+static void IngredientMatchKey(const Ingredient *ing, char *out, size_t cap) {
+  size_t o = 0;
+  out[0] = '\0';
+  for (int i = 0; i < ing->tagCount && o + 1 < cap; i++) {
+    int n = snprintf(out + o, cap - o, "%s%s", i > 0 ? "|" : "", ing->tags[i]);
+    if (n > 0)
+      o += (size_t)n;
+  }
+}
+
 static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
                                 ItemStack *slots, uint8_t techTier) {
   int sc = m->slotCount;
@@ -957,29 +1031,15 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
   for (int si = 0; si < sc; si++) {
     if (slots[si].count != 0 || !m->slots[si].acceptTag)
       continue;
-    int matchCount = 0;
-    for (int ii = 1; ii < (int)Item_Count(); ii++) {
-      const Item *cand = Item_Get((ItemId)ii);
-      if (cand != NULL && cand->scienceTier <= techTier &&
-          Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
-        matchCount++;
-    }
-    if (matchCount > 0) {
-      ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
-      if (matches != NULL) {
-        int mi = 0;
-        for (int ii = 1; ii < (int)Item_Count(); ii++) {
-          const Item *cand = Item_Get((ItemId)ii);
-          if (cand != NULL && cand->scienceTier <= techTier &&
-              Item_HasTag((ItemId)ii, m->slots[si].acceptTag))
-            matches[mi++] = (ItemId)ii;
-        }
-        int pick = (int)(GetTime() * 1.0) % matchCount;
-        slots[si] = (ItemStack){matches[pick], 1, {0, 0}};
-        Item *pickItem = Item_Get(matches[pick]);
-        slots[si].durability = pickItem != NULL ? pickItem->durability : 0;
-        free(matches);
-      }
+    char key[192];
+    snprintf(key, sizeof(key), "slot|%s", m->slots[si].acceptTag);
+    TagMatchCacheEntry tm =
+        TagMatchGet(key, techTier, TagMatchPredAccept, m->slots[si].acceptTag);
+    if (tm.count > 0) {
+      int pick = (int)(GetTime() * 1.0) % tm.count;
+      slots[si] = (ItemStack){tm.ids[pick], 1, {0, 0}};
+      Item *pickItem = Item_Get(tm.ids[pick]);
+      slots[si].durability = pickItem != NULL ? pickItem->durability : 0;
     }
   }
   for (int si = 0; si < sc; si++) {
@@ -987,32 +1047,18 @@ static void RecipeViewFillSlots(const Recipe *r, const MachineDef *m,
     if (ii < 0 || r->inputs[ii].kind != INGREDIENT_TAG)
       continue;
     const Ingredient *ing = &r->inputs[ii];
-    int matchCount = 0;
-    for (int id = 1; id < (int)Item_Count(); id++) {
-      const Item *cand = Item_Get((ItemId)id);
-      if (cand != NULL && cand->scienceTier <= techTier &&
-          Ingredient_MatchesItem(ing, (ItemId)id))
-        matchCount++;
-    }
-    if (matchCount <= 0) {
+    char key[192];
+    IngredientMatchKey(ing, key, sizeof(key));
+    TagMatchCacheEntry tm =
+        TagMatchGet(key, techTier, TagMatchPredIngredient, ing);
+    if (tm.count <= 0) {
       slots[si] = (ItemStack){0};
       continue;
     }
-    ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
-    if (matches == NULL)
-      continue;
-    int mi = 0;
-    for (int id = 1; id < (int)Item_Count(); id++) {
-      const Item *cand = Item_Get((ItemId)id);
-      if (cand != NULL && cand->scienceTier <= techTier &&
-          Ingredient_MatchesItem(ing, (ItemId)id))
-        matches[mi++] = (ItemId)id;
-    }
-    int pick = (int)(GetTime() * 1.0) % matchCount;
-    slots[si] = (ItemStack){matches[pick], ing->amount, {0, 0}};
-    Item *pickItem = Item_Get(matches[pick]);
+    int pick = (int)(GetTime() * 1.0) % tm.count;
+    slots[si] = (ItemStack){tm.ids[pick], ing->amount, {0, 0}};
+    Item *pickItem = Item_Get(tm.ids[pick]);
     slots[si].durability = pickItem != NULL ? pickItem->durability : 0;
-    free(matches);
   }
 }
 
@@ -2004,31 +2050,17 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
       Ingredient_ToStack(&r->inputs[i], &slots[i]);
       if (r->inputs[i].kind == INGREDIENT_TAG) {
         const Ingredient *ing = &r->inputs[i];
-        int matchCount = 0;
-        for (int id = 1; id < (int)Item_Count(); id++) {
-          const Item *cand = Item_Get((ItemId)id);
-          if (cand != NULL && cand->scienceTier <= techTier &&
-              Ingredient_MatchesItem(ing, (ItemId)id))
-            matchCount++;
-        }
-        if (matchCount <= 0) {
+        char key[192];
+        IngredientMatchKey(ing, key, sizeof(key));
+        TagMatchCacheEntry tm =
+            TagMatchGet(key, techTier, TagMatchPredIngredient, ing);
+        if (tm.count <= 0) {
           slots[i] = (ItemStack){0};
         } else {
-          ItemId *matches = malloc((size_t)matchCount * sizeof(ItemId));
-          if (matches != NULL) {
-            int mi = 0;
-            for (int id = 1; id < (int)Item_Count(); id++) {
-              const Item *cand = Item_Get((ItemId)id);
-              if (cand != NULL && cand->scienceTier <= techTier &&
-                  Ingredient_MatchesItem(ing, (ItemId)id))
-                matches[mi++] = (ItemId)id;
-            }
-            int pick = (int)(GetTime() * 1.0) % matchCount;
-            slots[i] = (ItemStack){matches[pick], ing->amount, {0, 0}};
-            Item *pickItem = Item_Get(matches[pick]);
-            slots[i].durability = pickItem != NULL ? pickItem->durability : 0;
-            free(matches);
-          }
+          int pick = (int)(GetTime() * 1.0) % tm.count;
+          slots[i] = (ItemStack){tm.ids[pick], ing->amount, {0, 0}};
+          Item *pickItem = Item_Get(tm.ids[pick]);
+          slots[i].durability = pickItem != NULL ? pickItem->durability : 0;
         }
       }
     }

@@ -17,6 +17,8 @@
 static Recipe *recipes;
 static int recipeCount;
 
+static void Recipes_InvalidateLookupCaches(void);
+
 static MachineDef *machines;
 static int machineCount;
 
@@ -164,6 +166,7 @@ static void RecipeBucket_IndexRecipe(RecipeBucket *b, const Recipe *r,
 }
 
 void Recipes_Register(Recipe recipe) {
+  Recipes_InvalidateLookupCaches();
   int index = recipeCount;
   arrpush(recipes, recipe);
   recipeCount = (int)arrlen(recipes);
@@ -230,6 +233,7 @@ static void Recipe_Free(Recipe *r) {
 }
 
 static void Recipes_Clear(void) {
+  Recipes_InvalidateLookupCaches();
   for (int i = 0; i < (int)arrlen(recipes); i++)
     Recipe_Free(&recipes[i]);
   arrsetlen(recipes, 0);
@@ -2068,13 +2072,38 @@ ItemId Recipe_FindItemForTag(const char *tag) {
   return ITEM_NONE;
 }
 
-int Recipes_FindByOutput(ItemId id, int *outIndices, int max) {
+typedef struct {
+  int key;
+  int *ids;
+  int count;
+} RecipeLookupCacheEntry;
+
+static RecipeLookupCacheEntry *outputLookupCache;
+static RecipeLookupCacheEntry *inputLookupCache;
+
+static void RecipeLookupCacheFree(RecipeLookupCacheEntry **cache) {
+  if (*cache == NULL)
+    return;
+  for (ptrdiff_t i = 0; i < hmlen(*cache); i++)
+    free((*cache)[i].ids);
+  hmfree(*cache);
+  *cache = NULL;
+}
+
+static void Recipes_InvalidateLookupCaches(void) {
+  RecipeLookupCacheFree(&outputLookupCache);
+  RecipeLookupCacheFree(&inputLookupCache);
+}
+
+static int RecipeLookupScan(ItemId id, int *out, int max, bool byOutput) {
   int n = 0;
   for (int i = 0; i < recipeCount && n < max; i++) {
-    for (int o = 0; o < recipes[i].outputCount; o++) {
-      if (recipes[i].outputs[o].amount > 0 &&
-          Ingredient_MatchesItem(&recipes[i].outputs[o], id)) {
-        outIndices[n++] = i;
+    const Recipe *r = &recipes[i];
+    int count = byOutput ? r->outputCount : r->inputCount;
+    const Ingredient *ings = byOutput ? r->outputs : r->inputs;
+    for (int o = 0; o < count; o++) {
+      if (ings[o].amount > 0 && Ingredient_MatchesItem(&ings[o], id)) {
+        out[n++] = i;
         break;
       }
     }
@@ -2082,16 +2111,36 @@ int Recipes_FindByOutput(ItemId id, int *outIndices, int max) {
   return n;
 }
 
-int Recipes_FindByInput(ItemId id, int *outIndices, int max) {
-  int n = 0;
-  for (int i = 0; i < recipeCount && n < max; i++) {
-    for (int o = 0; o < recipes[i].inputCount; o++) {
-      if (recipes[i].inputs[o].amount > 0 &&
-          Ingredient_MatchesItem(&recipes[i].inputs[o], id)) {
-        outIndices[n++] = i;
-        break;
-      }
+static int RecipeLookupCached(ItemId id, int *outIndices, int max,
+                              bool byOutput) {
+  if (max <= 0)
+    return 0;
+  RecipeLookupCacheEntry **cache =
+      byOutput ? &outputLookupCache : &inputLookupCache;
+  RecipeLookupCacheEntry *e = hmgetp_null(*cache, (int)id);
+  if (e == NULL) {
+    int cap = recipeCount > 0 ? recipeCount : 1;
+    int *ids = malloc((size_t)cap * sizeof(int));
+    if (ids == NULL)
+      return RecipeLookupScan(id, outIndices, max, byOutput);
+    int n = RecipeLookupScan(id, ids, cap, byOutput);
+    hmputs(*cache, ((RecipeLookupCacheEntry){(int)id, ids, n}));
+    e = hmgetp_null(*cache, (int)id);
+    if (e == NULL) {
+      free(ids);
+      return RecipeLookupScan(id, outIndices, max, byOutput);
     }
   }
+  int n = e->count < max ? e->count : max;
+  if (outIndices != NULL)
+    memcpy(outIndices, e->ids, (size_t)n * sizeof(int));
   return n;
+}
+
+int Recipes_FindByOutput(ItemId id, int *outIndices, int max) {
+  return RecipeLookupCached(id, outIndices, max, true);
+}
+
+int Recipes_FindByInput(ItemId id, int *outIndices, int max) {
+  return RecipeLookupCached(id, outIndices, max, false);
 }
