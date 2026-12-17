@@ -604,8 +604,12 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
     return 0;
   if (!ItemPortAllowsSide(&dstCtx, dstSlot, dstSide))
     return 0;
-  if (!ItemCap_Get(dst, dstSlot, &ds))
-    return 0;
+  if (!ItemCap_Get(dst, dstSlot, &ds)) {
+    if (!ItemCap_Ensure(dst, dstSlot + 1))
+      return 0;
+    if (!ItemCap_Get(dst, dstSlot, &ds))
+      return 0;
+  }
   if (!ItemStack_CanMergeStack(&ds, &ss))
     return 0;
   uint32_t maxStack = (uint32_t)ItemStack_Max(ss.id);
