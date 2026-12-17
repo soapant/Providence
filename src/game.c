@@ -688,53 +688,35 @@ void Game_Update(GameState *game) {
     if (dist < 2.6f && fabsf(d.y) < 2.2f) {
 
       ItemId id = game->drops[i].id;
-      int added = 0;
-
-      for (int s2 = MAIN_INV_SLOTS; s2 < INV_SLOTS && !added; s2++) {
-        if (game->mainInv[s2].id == id) {
-          uint64_t maxs = (uint64_t)ItemStack_Max(id);
-          if (game->mainInv[s2].count < maxs) {
-            game->mainInv[s2].count++;
-            added = 1;
-          }
+      uint64_t remain = game->drops[i].count;
+      uint64_t maxs = (uint64_t)ItemStack_Max(id);
+      for (int pass = 0; pass < 2 && remain > 0; pass++) {
+        int from = pass == 0 ? MAIN_INV_SLOTS : 0;
+        int to = pass == 0 ? INV_SLOTS : MAIN_INV_SLOTS;
+        for (int s2 = from; s2 < to && remain > 0; s2++) {
+          if (game->mainInv[s2].id != id)
+            continue;
+          uint64_t room = maxs - game->mainInv[s2].count;
+          uint64_t take = remain < room ? remain : room;
+          game->mainInv[s2].count += take;
+          remain -= take;
         }
       }
-      if (!added) {
-        for (int s2 = 0; s2 < MAIN_INV_SLOTS && !added; s2++) {
-          if (game->mainInv[s2].id == id) {
-            uint64_t maxs = (uint64_t)ItemStack_Max(id);
-            if (game->mainInv[s2].count < maxs) {
-              game->mainInv[s2].count++;
-              added = 1;
-            }
-          }
+      for (int pass = 0; pass < 2 && remain > 0; pass++) {
+        int from = pass == 0 ? MAIN_INV_SLOTS : 0;
+        int to = pass == 0 ? INV_SLOTS : MAIN_INV_SLOTS;
+        for (int s2 = from; s2 < to && remain > 0; s2++) {
+          if (game->mainInv[s2].count != 0)
+            continue;
+          uint64_t take = remain < maxs ? remain : maxs;
+          game->mainInv[s2] = (ItemStack){id, take, {FLUID_NONE, 0}};
+          game->mainInv[s2].durability = game->drops[i].durability;
+          game->mainInv[s2].instanceId = game->drops[i].instanceId;
+          remain -= take;
         }
       }
-      if (!added) {
-        for (int s2 = MAIN_INV_SLOTS; s2 < INV_SLOTS && !added; s2++) {
-          if (game->mainInv[s2].count == 0) {
-            game->mainInv[s2].id = id;
-            game->mainInv[s2].count = 1;
-            game->mainInv[s2].fluid = (FluidStack){FLUID_NONE, 0};
-            game->mainInv[s2].durability = game->drops[i].durability;
-            game->mainInv[s2].instanceId = game->drops[i].instanceId;
-            added = 1;
-          }
-        }
-      }
-      if (!added) {
-        for (int s2 = 0; s2 < MAIN_INV_SLOTS && !added; s2++) {
-          if (game->mainInv[s2].count == 0) {
-            game->mainInv[s2].id = id;
-            game->mainInv[s2].count = 1;
-            game->mainInv[s2].fluid = (FluidStack){FLUID_NONE, 0};
-            game->mainInv[s2].durability = game->drops[i].durability;
-            game->mainInv[s2].instanceId = game->drops[i].instanceId;
-            added = 1;
-          }
-        }
-      }
-      if (added)
+      game->drops[i].count = remain;
+      if (remain == 0)
         game->drops[i].active = false;
     }
   }
