@@ -942,12 +942,11 @@ static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
   return true;
 }
 
-static bool SaveWriteStateRecord(FILE *f, World *world, int32_t x, int32_t y,
-                                 int32_t z, BlockId saveId, BlockState *st) {
+static bool SaveWriteStateRecord(FILE *f, int32_t x, int32_t y, int32_t z,
+                                 BlockId saveId, BlockState *st) {
   int32_t progress = st->progress;
   int32_t slotCount = st->slotCount;
   int32_t kvCount = st->kvCount;
-  (void)world; /* onSave runs under lock during World's snapshot phase */
   BlockType *saveBt = Block_GetType(saveId);
   int32_t schemaVersion = saveBt->schemaVersion;
   bool ok = fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
@@ -984,8 +983,6 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   char tmpPath[512];
   snprintf(tmpPath, sizeof(tmpPath), "%s.tmp", path);
 
-  /* Snapshot everything the write touches while holding the lock, then
-     release it for file I/O so workers and ticks aren't stalled on disk. */
   WORLD_LOCK(world);
   uint32_t version = gSaveWriteVersion;
   uint32_t editCount = (uint32_t)world->editCount;
@@ -1124,7 +1121,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
 
   for (int i = 0; ok && i < world->saveStateCount; i++) {
     SaveStateRef *ref = &world->saveStates[i];
-    ok = SaveWriteStateRecord(f, world, ref->x, ref->y, ref->z, ref->id,
+    ok = SaveWriteStateRecord(f, ref->x, ref->y, ref->z, ref->id,
                               ref->state);
   }
 
@@ -1311,9 +1308,8 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   } else
     ok = false;
 
-  if (ok && version == 1) {
-    ok = ok && p == end;
-  }
+  if (ok && version == 1)
+    ok = p == end;
 
   StateRec *states = NULL;
   uint32_t stateCount = 0;
@@ -1564,8 +1560,7 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
         }
       }
     }
-    if (ok)
-      ok = ok && p == end;
+    ok = ok && p == end;
   }
 
   if (!ok) {

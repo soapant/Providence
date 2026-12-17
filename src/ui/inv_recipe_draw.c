@@ -79,7 +79,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     return;
   }
 
-  const char *machines[count > 0 ? count : 1];
+  const char *machines[count];
   int machineCount = 0;
   for (int i = 0; i < count; i++) {
     const Recipe *rr = Recipes_Get(indices[i]);
@@ -134,12 +134,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     game->recipeView.open = false;
     return;
   }
-  int page = 0;
-  for (int i = 0; i < pageCount; i++)
-    if (pageIndices[i] == currentGlobal) {
-      page = i;
-      break;
-    }
+  int page;
 
   GuiLayout l = Gui_MakeLayout(w, h);
   GuiLayout lBase = l;
@@ -530,10 +525,10 @@ void RecipeView_Draw(GameState *game, int w, int h) {
              (unsigned long long)eu * (unsigned long long)time, tierColor,
              tierName);
     float fontSize = Ui_Scale(20);
-    float w = Ui_MeasureTextMarkup(line, fontSize);
+    float lineW = Ui_MeasureTextMarkup(line, fontSize);
     Ui_DrawTextMarkup(
         line,
-        (Vector2){(float)preview.panelX + ((float)preview.panelW - w) * 0.5f,
+        (Vector2){(float)preview.panelX + ((float)preview.panelW - lineW) * 0.5f,
                   (float)preview.panelY + 8.0f},
         fontSize, WHITE);
   }
@@ -581,7 +576,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       }
     }
     if (fillMatches) {
-      bool canFillNow = RecipeView_CanFill(game, r, false, NULL, 0);
+      bool canFillNow = RecipeView_CanFill(game, r, NULL, 0);
       Texture2D slotTex = Ui_TexSlot();
       if (slotTex.id != 0)
         Ui_DrawPanelTex(slotTex, fillBtn,
@@ -598,7 +593,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
         bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
         char missing[512];
         bool canFill =
-            RecipeView_CanFill(game, r, shift, missing, sizeof(missing));
+            RecipeView_CanFill(game, r, missing, sizeof(missing));
         if (missing[0] != '\0') {
           float fontSize = Ui_Scale(20);
           float lineH = fontSize * 1.35f;

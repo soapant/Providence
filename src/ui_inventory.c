@@ -191,14 +191,14 @@ void UiInventory_Update(GameState *game) {
         if (slotMachine != NULL &&
             !Machine_SlotAccept(slotMachine, sl->wslot, hot->id, hot->count))
           break;
-        ItemStack hovered = Gui_GetSlotStack(sl);
+        ItemStack hoveredStack = Gui_GetSlotStack(sl);
         ItemCapability ic = {sl->world, sl->wx, sl->wy, sl->wz, 0};
         if (ItemCap_Set(&ic, sl->wslot, *hot))
-          *hot = hovered;
+          *hot = hoveredStack;
       } else if (sl->stack != NULL) {
-        ItemStack tmp = *sl->stack;
+        ItemStack swap = *sl->stack;
         *sl->stack = *hot;
-        *hot = tmp;
+        *hot = swap;
       }
       break;
     }
@@ -385,7 +385,7 @@ void UiInventory_Update(GameState *game) {
                 if (d == sl)
                   continue;
                 ItemStack dv = Gui_GetSlotStack(d);
-                if (dv.count <= 0 || !StacksMatch(dv, game->cursorStack))
+                if (dv.count == 0 || !StacksMatch(dv, game->cursorStack))
                   continue;
                 bool full = dv.count >= maxs;
                 if ((pass == 0 && full) || (pass == 1 && !full))

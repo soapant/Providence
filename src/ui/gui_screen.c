@@ -295,7 +295,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
   if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
     if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST)
       return;
-    if (slotStack->count <= 0)
+    if (slotStack->count == 0)
       return;
     uint64_t maxs = MaxStack(slotStack->id);
     if (button == GUI_MOUSE_RIGHT) {
@@ -327,7 +327,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
   }
 
   if (slot->flags & GUI_SLOT_FLAG_TAKE_ONLY) {
-    if (slotStackVal.count <= 0)
+    if (slotStackVal.count == 0)
       return;
     bool changed = false;
     if (cursor->count == 0) {

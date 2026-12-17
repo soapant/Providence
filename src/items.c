@@ -1,4 +1,5 @@
 #include "items.h"
+#include "strbuf.h"
 #include "block.h"
 #include "world.h"
 #include "energy_tier.h"
@@ -124,7 +125,7 @@ static void ItemRebuildBlockTable(void) {
   }
 }
 
-ItemId Item_Register(ItemDef def) {
+void Item_Register(ItemDef def) {
   ItemDef copy = def;
   copy.name = ItemOwnStr(def.name);
   copy.displayName = def.displayName ? ItemOwnStr(def.displayName) : copy.name;
@@ -135,7 +136,6 @@ ItemId Item_Register(ItemDef def) {
   copy.tooltip = ItemOwnStr(def.tooltip);
   arrpush(pendingItemDefs, copy);
   pendingItemCount = (int)arrlen(pendingItemDefs);
-  return ITEM_NONE;
 }
 
 typedef struct {
@@ -487,8 +487,7 @@ void Item_LoadDusts(const char *path) {
     fprintf(stderr, "WARN: could not load dust data: %s\n", path);
     return;
   }
-  const Json *arr =
-      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "dusts");
+  const Json *arr = Json_RootArray(root, "dusts");
   if (arr == NULL)
     arr = Json_Get(root, "items");
   if (arr != NULL && Json_Type(arr) == JSON_ARRAY) {
@@ -637,8 +636,7 @@ void Item_LoadVoltageParts(const char *voltagePath) {
     fprintf(stderr, "WARN: could not load voltage data: %s\n", voltagePath);
     return;
   }
-  const Json *rows =
-      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "tiers");
+  const Json *rows = Json_RootArray(root, "tiers");
   if (rows == NULL || Json_Type(rows) != JSON_ARRAY) {
     Json_Free(root);
     return;
@@ -672,10 +670,12 @@ void Item_LoadVoltageParts(const char *voltagePath) {
     if (len <= slen || strcmp(ent->d_name + len - slen, suffix) != 0)
       continue;
     if (formCount >= formCap) {
-      formCap = formCap > 0 ? formCap * 2 : 16;
-      forms = realloc(forms, (size_t)formCap * sizeof(*forms));
-      if (forms == NULL)
+      int newCap = formCap > 0 ? formCap * 2 : 16;
+      char(*grown)[96] = realloc(forms, (size_t)newCap * sizeof(*forms));
+      if (grown == NULL)
         break;
+      forms = grown;
+      formCap = newCap;
     }
     size_t stem = len - slen;
     if (stem >= sizeof(forms[formCount]))
@@ -701,12 +701,7 @@ void Item_LoadVoltageParts(const char *voltagePath) {
   for (int ti = 0; ti < tierCount; ti++) {
     const char *tier = tiers[ti];
     char low[32];
-    size_t tl = strlen(tier);
-    if (tl >= sizeof(low))
-      tl = sizeof(low) - 1;
-    for (size_t k = 0; k < tl; k++)
-      low[k] = (char)tolower((unsigned char)tier[k]);
-    low[tl] = '\0';
+    Str_ToLower(low, sizeof(low), tier);
     const VoltageTierDef *td = VoltageTier_Find(tier);
     int tierIndex = td != NULL ? (int)td->tier : ti;
     for (int fi = 0; fi < formCount; fi++) {
@@ -716,10 +711,13 @@ void Item_LoadVoltageParts(const char *voltagePath) {
       if (!ItemFileExists(texPath))
         continue;
       if (entryCount >= entryCap) {
-        entryCap = entryCap > 0 ? entryCap * 2 : 64;
-        entries = realloc(entries, (size_t)entryCap * sizeof(*entries));
-        if (entries == NULL)
+        int newCap = entryCap > 0 ? entryCap * 2 : 64;
+        VoltagePartEntry *grown =
+            realloc(entries, (size_t)newCap * sizeof(*entries));
+        if (grown == NULL)
           break;
+        entries = grown;
+        entryCap = newCap;
       }
       VoltagePartEntry *e = &entries[entryCount++];
       char title[96];
@@ -737,12 +735,7 @@ void Item_LoadVoltageParts(const char *voltagePath) {
   for (int i = 0; i < entryCount; i++) {
     VoltagePartEntry *e = &entries[i];
     char low[32];
-    size_t tl = strlen(e->tierName);
-    if (tl >= sizeof(low))
-      tl = sizeof(low) - 1;
-    for (size_t k = 0; k < tl; k++)
-      low[k] = (char)tolower((unsigned char)e->tierName[k]);
-    low[tl] = '\0';
+    Str_ToLower(low, sizeof(low), e->tierName);
     char icon[512], tags[160];
     snprintf(icon, sizeof(icon), "%s/%s_%s.png", itemDir, low, e->form);
     snprintf(tags, sizeof(tags), "voltage,voltage_part:%s",
@@ -792,10 +785,12 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
     if (len <= slen || strcmp(ent->d_name + len - slen, suffix) != 0)
       continue;
     if (formCount >= formCap) {
-      formCap = formCap > 0 ? formCap * 2 : 32;
-      formFiles = realloc(formFiles, (size_t)formCap * sizeof(*formFiles));
-      if (formFiles == NULL)
+      int newCap = formCap > 0 ? formCap * 2 : 32;
+      char(*grown)[128] = realloc(formFiles, (size_t)newCap * sizeof(*formFiles));
+      if (grown == NULL)
         break;
+      formFiles = grown;
+      formCap = newCap;
     }
     snprintf(formFiles[formCount], sizeof(formFiles[formCount]), "%s",
              ent->d_name);
@@ -1086,8 +1081,7 @@ void Item_LoadManifest(const char *path) {
     fprintf(stderr, "WARN: could not load item manifest: %s\n", path);
     return;
   }
-  const Json *arr =
-      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "items");
+  const Json *arr = Json_RootArray(root, "items");
   if (arr && Json_Type(arr) == JSON_ARRAY) {
     int n = Json_Len(arr);
     for (int i = 0; i < n; i++) {

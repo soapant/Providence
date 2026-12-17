@@ -107,7 +107,7 @@ typedef struct Item {
 
 void Item_InitRegistry(void);
 void Item_FlushPendingAtlas(void);
-ItemId Item_Register(ItemDef def);
+void Item_Register(ItemDef def);
 Item *Item_Get(ItemId id);
 ItemUV Item_GetIconUV(ItemId id);
 ItemUV Item_GetSlotIconUV(ItemId id);

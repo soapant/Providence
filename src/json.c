@@ -452,3 +452,7 @@ const Json *Json_Get(const Json *j, const char *key) {
 }
 
 bool Json_IsNull(const Json *j) { return j == NULL || j->type == JSON_NULL; }
+
+const Json *Json_RootArray(const Json *root, const char *key) {
+  return Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, key);
+}

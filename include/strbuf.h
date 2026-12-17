@@ -16,3 +16,4 @@ void SB_AppendN(StrBuf *sb, const char *text, size_t n);
 void SB_Printf(StrBuf *sb, const char *fmt, ...);
 bool SB_Replace(StrBuf *sb, const char *fmt, const char *const *keys,
                 const char *const *vals, int count);
+void Str_ToLower(char *dst, size_t cap, const char *src);

@@ -57,8 +57,7 @@ bool Providence_LoadData(const char *jsonPath) {
     fprintf(stderr, "WARN: could not load providence data: %s\n", jsonPath);
     return false;
   }
-  const Json *rows =
-      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "tiers");
+  const Json *rows = Json_RootArray(root, "tiers");
   int count = Json_Len(rows);
   for (int i = 0; i < count; i++) {
     const Json *el = Json_At(rows, i);

@@ -1,4 +1,5 @@
 #include "block.h"
+#include "strbuf.h"
 #include "recipes.h"
 #include "machines.h"
 #include "module_init.h"
@@ -85,17 +86,6 @@ static bool EnergyHatchInteract(struct World *w, int x, int y, int z,
   return false;
 }
 
-static void BusLowerName(const char *in, char *out, size_t cap) {
-  size_t i = 0;
-  for (; in[i] != '\0' && i + 1 < cap; i++) {
-    char c = in[i];
-    if (c >= 'A' && c <= 'Z')
-      c = (char)(c - 'A' + 'a');
-    out[i] = c;
-  }
-  out[i] = '\0';
-}
-
 static int BusItemSlots(VoltageTier tier) {
   int t = (int)tier;
   if (t < 0)
@@ -122,7 +112,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
     return;
 
   char tierLower[16];
-  BusLowerName(tierName, tierLower, sizeof(tierLower));
+  Str_ToLower(tierLower, sizeof(tierLower), tierName);
 
   char casingTop[96];
   char casingSide[96];

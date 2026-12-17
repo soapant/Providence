@@ -436,8 +436,7 @@ static void Recipes_LoadFileInternal(const char *path, bool reset) {
     return;
   }
 
-  const Json *arr =
-      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "recipes");
+  const Json *arr = Json_RootArray(root, "recipes");
   int n = Json_Len(arr);
   for (int i = 0; i < n; i++) {
     const Json *j = Json_At(arr, i);
@@ -750,7 +749,9 @@ static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
 }
 
 static ItemId RecipeDef_FindVoltagePart(VoltageTier tier, const char *part) {
-  if (part == NULL || strlen(part) >= sizeof(voltagePartCache[0][0].key))
+  if (part == NULL)
+    return ITEM_NONE;
+  if (strlen(part) >= sizeof(voltagePartCache[0][0].key))
     return RecipeDef_FindVoltagePartScan(tier, part);
   for (int i = 0; i < voltagePartCacheCount[tier]; i++)
     if (strcmp(voltagePartCache[tier][i].key, part) == 0)

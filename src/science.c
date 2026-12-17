@@ -1,4 +1,5 @@
 #include "science.h"
+#include "strbuf.h"
 #include "energy_tier.h"
 #include "game.h"
 #include "items.h"
@@ -24,24 +25,13 @@ static bool ScienceUse(Item *item, ItemStack *stack, struct GameState *game,
   return true;
 }
 
-static void TierLowerName(const char *in, char *out, size_t cap) {
-  size_t i = 0;
-  for (; in[i] != '\0' && i + 1 < cap; i++) {
-    char c = in[i];
-    if (c >= 'A' && c <= 'Z')
-      c = (char)(c - 'A' + 'a');
-    out[i] = c;
-  }
-  out[i] = '\0';
-}
-
 void Science_Init(void) {
   for (int t = VOLT_LV; t < VOLT_COUNT; t++) {
     const char *tierName = VoltageTier_Name((VoltageTier)t);
     if (tierName == NULL)
       continue;
     char lower[32];
-    TierLowerName(tierName, lower, sizeof(lower));
+    Str_ToLower(lower, sizeof(lower), tierName);
     char name[32];
     char icon[96];
     snprintf(name, sizeof(name), "%s Science", tierName);

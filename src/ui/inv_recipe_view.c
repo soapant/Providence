@@ -183,11 +183,8 @@ static void RecipeView_Activate(GameState *game, ItemId id, int mode,
     if (it != NULL && it->type == ITEM_TYPE_BLOCK && it->blockId != 0)
       machine = Block_GetMachineDef((BlockId)it->blockId);
   }
-  bool ok = false;
-  if (machine != NULL)
-    ok = RecipeView_OpenMachine(game, machine);
-  if (!ok)
-    ok = RecipeView_Open(game, id, mode);
+  if (machine == NULL || !RecipeView_OpenMachine(game, machine))
+    RecipeView_Open(game, id, mode);
   if (pushHistory)
     ItemHistory_Push(&game->world, id);
 }

@@ -454,11 +454,6 @@ static void World_ProcessOreRegrows(World *world, uint64_t now) {
   }
 }
 
-/* Tick work is sliced by a time budget: World_Tick processes due entries
-   until ~2ms elapsed, then returns with the remainder queued in tickDue
-   for the next call (next frame via World_AdvanceTicks). tickTime only
-   advances once every due entry (plus random pass/post-tick) completes,
-   so a game tick stays atomic from the simulation's point of view. */
 #define TICK_SLICE_BUDGET_US 2000u
 
 void World_Tick(World *world) {

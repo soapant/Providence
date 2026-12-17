@@ -296,7 +296,6 @@ bool World_BlockMaybeHasCapability(struct World *world, int x, int y, int z,
   default:
     return false;
   }
-  /* Multiblock parts resolve to their controller's capabilities. */
   int cx, cy, cz;
   if (World_GetBlockController(world, x, y, z, &cx, &cy, &cz))
     return true;

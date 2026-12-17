@@ -1,4 +1,5 @@
 #include "block.h"
+#include "strbuf.h"
 #include "capability.h"
 #include "machines.h"
 #include "module_init.h"
@@ -33,12 +34,7 @@ static void InfiniteSourceInit(void) {
     if (td == NULL || td->name == NULL)
       continue;
     char low[32];
-    size_t tl = strlen(td->name);
-    if (tl >= sizeof(low))
-      tl = sizeof(low) - 1;
-    for (size_t k = 0; k < tl; k++)
-      low[k] = (char)tolower((unsigned char)td->name[k]);
-    low[tl] = '\0';
+    Str_ToLower(low, sizeof(low), td->name);
 
     MachineDef m = {0};
     snprintf(m.id, sizeof(m.id), "%s_infinite_source", low);

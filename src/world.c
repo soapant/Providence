@@ -248,8 +248,6 @@ static void EnqueueIfMissing(World *world, int cx, int cz) {
   chunk->chunkZ = cz;
   chunk->state = CHUNK_QUEUED;
   chunk->blockVersion = 0;
-  /* tint/aux/states stay NULL until first use: most chunks never need the
-     512KiB states array (or tint/aux), and getters already handle NULL. */
   ChunkMap_Insert(world, chunk);
   World_ReattachChunkStatesLocked(world, chunk);
   QueueJob(world->stream, JOB_TERRAIN, cx, cz);
@@ -288,8 +286,8 @@ static void PruneFarChunksLocked(World *world, int pcx, int pcz) {
     free(c->aux);
     if (c->states != NULL) {
       size_t n = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
-      for (size_t i = 0; i < n; i++)
-        BlockStateFree(c->states[i]);
+      for (size_t k = 0; k < n; k++)
+        BlockStateFree(c->states[k]);
       free(c->states);
     }
     free(c);
@@ -973,10 +971,20 @@ static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
   }
 
   if (vertCount > 0) {
-    vertices = realloc(vertices, (size_t)vertCount * sizeof(Vector3));
-    normals = realloc(normals, (size_t)vertCount * sizeof(Vector3));
-    texcoords = realloc(texcoords, (size_t)vertCount * 2 * sizeof(float));
-    colors = realloc(colors, (size_t)vertCount * 4 * sizeof(unsigned char));
+    Vector3 *nv = realloc(vertices, (size_t)vertCount * sizeof(Vector3));
+    if (nv != NULL)
+      vertices = nv;
+    Vector3 *nn = realloc(normals, (size_t)vertCount * sizeof(Vector3));
+    if (nn != NULL)
+      normals = nn;
+    float *nt =
+        realloc(texcoords, (size_t)vertCount * 2 * sizeof(float));
+    if (nt != NULL)
+      texcoords = nt;
+    unsigned char *nc =
+        realloc(colors, (size_t)vertCount * 4 * sizeof(unsigned char));
+    if (nc != NULL)
+      colors = nc;
   } else {
     free(vertices);
     free(normals);
@@ -1303,9 +1311,6 @@ static void MeshJob(World *world, int cx, int cz) {
       }
     }
     version = chunk->blockVersion;
-    /* Snapshot per-cell facing/face-mode while locked: the mesh worker
-       must never dereference live BlockStates (they can be realloc'd or
-       freed by the main thread at any time). */
     {
       size_t per = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
       facingSnap = malloc(per);
@@ -1912,8 +1917,8 @@ void World_Unload(World *world) {
     free(c->aux);
     if (c->states != NULL) {
       size_t n = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
-      for (size_t i = 0; i < n; i++)
-        BlockStateFree(c->states[i]);
+      for (size_t k = 0; k < n; k++)
+        BlockStateFree(c->states[k]);
       free(c->states);
     }
     free(c);

@@ -27,8 +27,7 @@ bool VoltageTier_LoadData(const char *jsonPath) {
     fprintf(stderr, "WARN: could not load voltage data: %s\n", jsonPath);
     return false;
   }
-  const Json *rows =
-      Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "tiers");
+  const Json *rows = Json_RootArray(root, "tiers");
   VoltageTierDef defs[VOLT_COUNT] = {0};
   char names[VOLT_COUNT][TIER_NAME_MAX] = {{0}};
   char colors[VOLT_COUNT][TIER_COLOR_MAX] = {{0}};

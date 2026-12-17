@@ -89,9 +89,9 @@ static VoltageTier CableNeighborTier(World *world, int x, int y, int z,
     uint64_t v = mr > me ? mr : me;
     if (v == 0)
       v = c;
-    for (int t = VOLT_MAX; t >= VOLT_ULV; t--)
-      if (v >= VoltageTier_EuPerTick((VoltageTier)t))
-        return (VoltageTier)t;
+    for (int tt = VOLT_MAX; tt >= VOLT_ULV; tt--)
+      if (v >= VoltageTier_EuPerTick((VoltageTier)tt))
+        return (VoltageTier)tt;
   }
   return VOLT_ULV;
 }
@@ -155,7 +155,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
   if (!World_BlockStateGetEnergyEx(world, x, y, z, 0, &a, &c, &mr, &me))
     return;
   uint64_t limit = mr < me ? mr : me;
-  limit *= 4; /* cables tick every 4th game tick: move 4 ticks of energy */
+  limit *= 4;
   static const int dx[6] = {-1, 1, 0, 0, 0, 0};
   static const int dy[6] = {0, 0, -1, 1, 0, 0};
   static const int dz[6] = {0, 0, 0, 0, -1, 1};

@@ -209,7 +209,7 @@ static inline bool Machine_CanOutputRecipe(const Recipe *r,
                                            const ItemStack *output) {
   const Ingredient *res = Recipe_Output(r);
   ItemStack st;
-  if (res == NULL || res->amount == 0 || !Ingredient_ToStack(res, &st))
+  if (res->amount == 0 || !Ingredient_ToStack(res, &st))
     return false;
   return ItemStack_CanMerge(output, st.id, st.count);
 }

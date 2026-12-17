@@ -1,4 +1,5 @@
 #include "block.h"
+#include "strbuf.h"
 #include "module_init.h"
 #include "world.h"
 #include "game.h"
@@ -979,8 +980,7 @@ void Block_LoadCoreData(const char *handPath) {
   if (root == NULL) {
     fprintf(stderr, "WARN: could not load block data: %s\n", handPath);
   } else {
-    const Json *arr =
-        Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "blocks");
+    const Json *arr = Json_RootArray(root, "blocks");
     if (arr != NULL && Json_Type(arr) == JSON_ARRAY) {
       int n = Json_Len(arr);
       for (int i = 0; i < n; i++) {
@@ -1046,12 +1046,7 @@ void Block_LoadCoreData(const char *handPath) {
     if (td == NULL || td->name == NULL || td->name[0] == '\0')
       continue;
     char low[32];
-    size_t tl = strlen(td->name);
-    if (tl >= sizeof(low))
-      tl = sizeof(low) - 1;
-    for (size_t k = 0; k < tl; k++)
-      low[k] = (char)tolower((unsigned char)td->name[k]);
-    low[tl] = '\0';
+    Str_ToLower(low, sizeof(low), td->name);
     char top[384], side[384], bottom[384];
     snprintf(top, sizeof(top), "assets/block/casings/%s_machine_casing_top.png",
              low);

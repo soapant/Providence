@@ -103,3 +103,18 @@ bool SB_Replace(StrBuf *sb, const char *fmt, const char *const *keys,
   }
   return sb->data != NULL;
 }
+
+void Str_ToLower(char *dst, size_t cap, const char *src) {
+  if (dst == NULL || cap == 0)
+    return;
+  size_t i = 0;
+  if (src != NULL) {
+    for (; src[i] != '\0' && i + 1 < cap; i++) {
+      char c = src[i];
+      if (c >= 'A' && c <= 'Z')
+        c = (char)(c - 'A' + 'a');
+      dst[i] = c;
+    }
+  }
+  dst[i] = '\0';
+}

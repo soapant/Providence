@@ -312,8 +312,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
   return true;
 }
 
-bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
-                        char *missing, size_t missingCap) {
+bool RecipeView_CanFill(GameState *game, const Recipe *r, char *missing,
+                        size_t missingCap) {
   if (missing != NULL && missingCap > 0)
     missing[0] = '\0';
   if (game == NULL || r == NULL)
@@ -365,7 +365,7 @@ bool RecipeView_CanFill(GameState *game, const Recipe *r, bool all,
             have += cur.amount;
         }
       }
-      uint64_t need = ing->amount * (all ? 1 : 1);
+      uint64_t need = ing->amount;
       if (have < need) {
         anyMissing = true;
         const char *fname =

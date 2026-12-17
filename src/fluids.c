@@ -356,8 +356,7 @@ void Fluid_LoadCoreData(const char *fluidPath, const char *materialPath) {
   if (root == NULL) {
     fprintf(stderr, "WARN: could not load fluid data: %s\n", fluidPath);
   } else {
-    const Json *arr =
-        Json_Type(root) == JSON_ARRAY ? root : Json_Get(root, "fluids");
+    const Json *arr = Json_RootArray(root, "fluids");
     if (arr != NULL && Json_Type(arr) == JSON_ARRAY) {
       int n = Json_Len(arr);
       for (int i = 0; i < n; i++) {

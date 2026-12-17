@@ -1,4 +1,5 @@
 #include "machine_tiers.h"
+#include "strbuf.h"
 #include "block.h"
 #include "block_keys.h"
 #include "game.h"
@@ -8,17 +9,6 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-
-static void MachineTierLowerName(const char *in, char *out, size_t cap) {
-  size_t i = 0;
-  for (; in[i] != '\0' && i + 1 < cap; i++) {
-    char c = in[i];
-    if (c >= 'A' && c <= 'Z')
-      c = (char)(c - 'A' + 'a');
-    out[i] = c;
-  }
-  out[i] = '\0';
-}
 
 typedef struct {
   const Multiblock *pattern;
@@ -32,9 +22,6 @@ static void MachineTierTickEdit(MachineContext *ctx, void *ud) {
   const MbTickUd *mbUd = ud;
   bool pumpedOnce = false;
   if (m->multiblock != NULL && mbUd != NULL && mbUd->pattern != NULL) {
-    /* Fast path: MachineTierTickDef already validated (live) and matched
-       this pattern this tick. Pump once from snapshot; outputs produced
-       by tickFn drain on the next tick's pre-pump. */
     if (!Multiblock_PumpBusesEx(ctx->world, ctx->x, ctx->y, ctx->z,
                                 mbUd->pattern, mbUd->rot, ctx->state))
       return;
@@ -63,11 +50,6 @@ static void MachineTierTickDef(struct World *w, int x, int y, int z, BlockId id,
   if (index < 0)
     return;
   const MachineDef *m = Machine_Get(index);
-  /* Form/invalidate on the live world before Machine_Edit snapshots the
-     state: formation writes controller keys live, which would otherwise
-     (rightly) trip Machine_Edit's version check and discard the tick.
-     The matched pattern/rotation is handed to the tick edit so it can
-     pump buses without re-validating/re-matching this tick. */
   MbTickUd ud = {NULL, -1};
   if (m != NULL && m->multiblock &&
       !Multiblock_TickValidateSetEx(w, x, y, z, m->multiblock, NULL,
@@ -148,11 +130,11 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
   if (tierName == NULL)
     return 0;
   char lower[16];
-  MachineTierLowerName(tierName, lower, sizeof(lower));
+  Str_ToLower(lower, sizeof(lower), tierName);
 
   char idBase[32];
-  MachineTierLowerName(td->idBase != NULL ? td->idBase : td->baseName, idBase,
-                       sizeof(idBase));
+  Str_ToLower(idBase, sizeof(idBase),
+                td->idBase != NULL ? td->idBase : td->baseName);
 
   char name[64];
   char id[64];

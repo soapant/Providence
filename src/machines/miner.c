@@ -108,7 +108,7 @@ static void BurnerMinerTick(MachineContext *ctx) {
 }
 
 static void BurnerMinerInit(void) {
-  static MachineSlot slots[] = {
+  static MachineSlot burnerSlots[] = {
       {.role = MACHINE_SLOT_AUX, .acceptTag = BURNER_MINER_FUEL_TAG},
       MACHINE_SLOT_OUT,
       MACHINE_SLOT_END,
@@ -116,7 +116,7 @@ static void BurnerMinerInit(void) {
   static MachineDef def = {
       .id = "burner_miner",
       .name = "Burner Miner",
-      .slots = slots,
+      .slots = burnerSlots,
       .kind = MACHINE_KIND_PRIMITIVE,
       .voltageTier = VOLT_ULV,
       .onDraw = MinerDraw,
