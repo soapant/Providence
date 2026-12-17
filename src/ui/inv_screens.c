@@ -1,0 +1,386 @@
+#include "inv_internal.h"
+
+void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
+  GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  GuiScreen_Init(screen, l.panelX, l.panelY, l.panelW, l.panelH, "Crafting");
+  screen->showItemList = true;
+  int craftGroupW = 3 * (l.slotSize + l.pad) + l.slotSize;
+  int craftX = l.panelX + (l.panelW - craftGroupW) / 2 + 30;
+  int craftY = l.contentY;
+  Gui_AddSlotGrid(screen, craftX, craftY, 3, 3, l.slotSize, l.pad,
+                  game->craftInv, GUI_SLOT_FLAG_NONE, 0);
+  int outX = craftX + 3 * (l.slotSize + l.pad) + 30;
+  int outY = craftY + (3 * l.slotSize + 2 * l.pad) / 2 - l.slotSize / 2;
+  Gui_AddSlotEx(screen,
+                (Rectangle){(float)outX, (float)outY, (float)l.slotSize,
+                            (float)l.slotSize},
+                NULL,
+                GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_OUTPUT |
+                    GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK,
+                0, NULL);
+  Gui_AppendInventory(screen, game->mainInv, INV_SLOTS, l.mainX, l.mainY, l.slotSize,
+                      l.pad);
+  UpdateCraftingOutput(screen, game);
+}
+
+static ItemStack *cachedItemList;
+static unsigned char *cachedItemKind;
+static unsigned char *cachedItemRank;
+static int cachedItemCount;
+static int cachedItemCap;
+static char cachedItemSearch[64];
+static uint8_t cachedTechTier;
+static bool cachedItemValid;
+
+static int SearchMatchRank(const char *hay, const char *needle) {
+  if (strcmp(hay, needle) == 0)
+    return 0;
+  if (strncmp(hay, needle, strlen(needle)) == 0)
+    return 1;
+  return 2;
+}
+
+typedef struct {
+  ItemStack stack;
+  unsigned char kind;
+  unsigned char rank;
+  int seq;
+} ItemListSortEntry;
+
+static int ItemListSortCmp(const void *a, const void *b) {
+  const ItemListSortEntry *ea = a;
+  const ItemListSortEntry *eb = b;
+  if (ea->rank != eb->rank)
+    return (int)ea->rank - (int)eb->rank;
+  return ea->seq - eb->seq;
+}
+
+static void RebuildItemListCache(const char *search, uint8_t techTier) {
+  int needed = Item_Count() + Fluid_Count();
+  if (needed > cachedItemCap) {
+    free(cachedItemList);
+    free(cachedItemKind);
+    free(cachedItemRank);
+    cachedItemList =
+        malloc(sizeof(ItemStack) * (size_t)(needed > 0 ? needed : 1));
+    cachedItemKind =
+        malloc(sizeof(unsigned char) * (size_t)(needed > 0 ? needed : 1));
+    cachedItemRank =
+        malloc(sizeof(unsigned char) * (size_t)(needed > 0 ? needed : 1));
+    cachedItemCap = needed;
+    cachedItemValid = false;
+  }
+  if (cachedItemValid && cachedTechTier == techTier &&
+      strcmp(cachedItemSearch, search) == 0)
+    return;
+  char needle[64];
+  int slen = 0;
+  for (const char *p = search; *p && slen < (int)sizeof(needle) - 1; p++)
+    needle[slen++] = (char)tolower((unsigned char)*p);
+  while (slen > 0 && (needle[slen - 1] == ' ' || needle[slen - 1] == '\t'))
+    needle[--slen] = 0;
+  needle[slen] = 0;
+  cachedItemCount = 0;
+  int n = Item_Count();
+  for (int i = 1; i < n; i++) {
+    Item *it = Item_Get((ItemId)i);
+    if (it->type == ITEM_TYPE_NONE || it->name == NULL || it->name[0] == 0)
+      continue;
+    if (it->scienceTier > techTier) {
+      bool nextScience = it->scienceTier == (uint8_t)(techTier + 1) &&
+                         Item_HasTag((ItemId)i, "science");
+      if (!nextScience)
+        continue;
+    }
+    int rank = 2;
+    if (needle[0]) {
+      char hay[64];
+      int hl = 0;
+      for (const char *p = it->name; *p && hl < (int)sizeof(hay) - 1; p++)
+        hay[hl++] = (char)tolower((unsigned char)*p);
+      hay[hl] = 0;
+      if (strstr(hay, needle) == NULL)
+        continue;
+      rank = SearchMatchRank(hay, needle);
+    }
+    cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_ITEM;
+    cachedItemRank[cachedItemCount] = (unsigned char)rank;
+    cachedItemList[cachedItemCount] = (ItemStack){(ItemId)i, 1};
+    cachedItemList[cachedItemCount].durability = it->durability;
+    cachedItemCount++;
+  }
+  int fn = Fluid_Count();
+  for (int i = 1; i < fn; i++) {
+    Fluid *fl = Fluid_Get((FluidId)i);
+    if (fl == NULL || fl->name == NULL || fl->name[0] == 0)
+      continue;
+    if (fl->scienceTier > techTier)
+      continue;
+    int rank = 2;
+    if (needle[0]) {
+      const char *candidates[2] = {fl->displayName, fl->name};
+      rank = 3;
+      for (int ci = 0; ci < 2; ci++) {
+        const char *cand = candidates[ci];
+        if (cand == NULL || cand[0] == 0)
+          continue;
+        char hay[64];
+        int hl = 0;
+        for (const char *p = cand; *p && hl < (int)sizeof(hay) - 1; p++)
+          hay[hl++] = (char)tolower((unsigned char)*p);
+        hay[hl] = 0;
+        if (strstr(hay, needle) != NULL) {
+          int r = SearchMatchRank(hay, needle);
+          if (r < rank)
+            rank = r;
+        }
+      }
+      if (rank > 2)
+        continue;
+    }
+    cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_FLUID;
+    cachedItemRank[cachedItemCount] = (unsigned char)rank;
+    cachedItemList[cachedItemCount++] = (ItemStack){(ItemId)i, 1};
+  }
+  if (needle[0] && cachedItemCount > 1) {
+    ItemListSortEntry *entries =
+        malloc(sizeof(ItemListSortEntry) * (size_t)cachedItemCount);
+    if (entries != NULL) {
+      for (int i = 0; i < cachedItemCount; i++) {
+        entries[i].stack = cachedItemList[i];
+        entries[i].kind = cachedItemKind[i];
+        entries[i].rank = cachedItemRank[i];
+        entries[i].seq = i;
+      }
+      qsort(entries, (size_t)cachedItemCount, sizeof(ItemListSortEntry),
+            ItemListSortCmp);
+      for (int i = 0; i < cachedItemCount; i++) {
+        cachedItemList[i] = entries[i].stack;
+        cachedItemKind[i] = entries[i].kind;
+        cachedItemRank[i] = entries[i].rank;
+      }
+      free(entries);
+    }
+  }
+  strncpy(cachedItemSearch, search, sizeof(cachedItemSearch) - 1);
+  cachedItemSearch[sizeof(cachedItemSearch) - 1] = 0;
+  cachedTechTier = techTier;
+  cachedItemValid = true;
+}
+
+ItemId ResolveItemPullTarget(const char *query) {
+  ItemId only = ITEM_NONE;
+  int itemMatches = 0;
+  for (int i = 0; i < cachedItemCount; i++) {
+    if (cachedItemKind[i] != ITEM_LIST_ENTRY_ITEM)
+      continue;
+    itemMatches++;
+    only = cachedItemList[i].id;
+  }
+  if (itemMatches == 1)
+    return only;
+  if (query == NULL || query[0] == '\0')
+    return ITEM_NONE;
+  for (int pass = 0; pass < 2; pass++) {
+    ItemId found = ITEM_NONE;
+    int foundCount = 0;
+    for (ItemId id = 1; id < Item_Count(); id++) {
+      Item *it = Item_Get(id);
+      const char *name = it != NULL ? (pass == 0 ? it->displayName : it->name)
+                                    : NULL;
+      if (name != NULL && strcasecmp(name, query) == 0) {
+        found = id;
+        foundCount++;
+      }
+    }
+    if (foundCount == 1)
+      return found;
+  }
+  return ITEM_NONE;
+}
+
+Rectangle itemPullBtnRect;
+
+#define ITEM_HISTORY_ROWS (ITEM_HISTORY_SLOTS / ITEM_LIST_COLS)
+
+static ItemStack itemHistoryStacks[ITEM_HISTORY_SLOTS];
+
+int ItemListHistoryY(int panelY) {
+  int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;
+  int gridY = GUI_SLOT_PAD + 28;
+  return panelY + gridY + ITEM_LIST_ROWS * step + GUI_SLOT_PAD + 12;
+}
+
+void BuildItemListScreen(GameState *game, GuiScreen *screen) {
+  const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
+  int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
+  int x = game->w - width, y = 0, gridY = pad + 28;
+  int step = slotSize + pad;
+  int historyY = ItemListHistoryY(y);
+  int searchY = historyY + ITEM_HISTORY_ROWS * step + pad;
+  int height = searchY + 22 + pad + 16 - y;
+  GuiScreen_Init(screen, x, y, width, height, "Items");
+  screen->itemListScroll = game->gui.itemListScroll;
+  strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
+  screen->search[sizeof(screen->search) - 1] = 0;
+  screen->searchActive =
+      game->guiSearchActive && !game->guiSearchTargetSlots;
+  screen->searchSelectAll = game->guiSearchActive && game->guiSearchSelectAll;
+  screen->showSearch = true;
+  screen->searchPlaceholder = "search...";
+  itemPullBtnRect = (Rectangle){(float)(x + pad), (float)searchY, 52.0f, 52.0f};
+  screen->searchRect = (Rectangle){(float)(x + pad + 56), (float)searchY,
+                                   (float)(width - 2 * pad - 56), 52.0f};
+  RebuildItemListCache(game->guiSearch, World_GetTechTier(&game->world));
+  screen->itemList = cachedItemList;
+  screen->itemListKind = cachedItemKind;
+  screen->itemListBorrowed = true;
+  screen->itemListCap = cachedItemCap;
+  screen->itemListCount = cachedItemList != NULL ? cachedItemCount : 0;
+  int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+  int maxPage =
+      screen->itemListCount > 0 ? (screen->itemListCount - 1) / visible : 0;
+  int page = screen->itemListScroll;
+  if (page < 0)
+    page = 0;
+  if (page > maxPage)
+    page = maxPage;
+  screen->itemListScroll = page;
+  game->gui.itemListScroll = page;
+  int start = page * visible;
+  for (int v = 0; v < visible; v++) {
+    int idx = start + v, r = v / ITEM_LIST_COLS, c = v % ITEM_LIST_COLS;
+    ItemStack *st =
+        (idx < screen->itemListCount) ? &screen->itemList[idx] : NULL;
+    unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+    if (idx < screen->itemListCount &&
+        screen->itemListKind[idx] == ITEM_LIST_ENTRY_FLUID)
+      flags |= GUI_SLOT_FLAG_FLUID_LIST;
+    int slotIdx =
+        Gui_AddSlot(screen,
+                    (Rectangle){(float)(x + pad + c * (slotSize + pad)),
+                                (float)(y + gridY + r * (slotSize + pad)),
+                                (float)slotSize, (float)slotSize},
+                    st, flags, idx);
+    if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
+      screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
+  }
+  uint8_t techTier = World_GetTechTier(&game->world);
+  for (int i = 0; i < ITEM_HISTORY_SLOTS; i++) {
+    itemHistoryStacks[i] = (ItemStack){0};
+    unsigned histFlags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_HISTORY |
+                         GUI_SLOT_FLAG_NO_QUICK;
+    FluidId histFluid = FLUID_NONE;
+    if (i < game->world.itemHistoryCount &&
+        game->world.itemHistory[i] != ITEM_NONE) {
+      ItemId stored = game->world.itemHistory[i];
+      if (ItemHistory_IsFluid(stored)) {
+        FluidId hf = ItemHistory_FluidOf(stored);
+        const Fluid *hfl = Fluid_Get(hf);
+        if (hfl == NULL || hfl->scienceTier <= techTier) {
+          histFluid = hf;
+          itemHistoryStacks[i] = (ItemStack){(ItemId)histFluid, 1, {0, 0}};
+          histFlags |= GUI_SLOT_FLAG_FLUID_LIST;
+        }
+      } else {
+        Item *histItem = Item_Get(stored);
+        bool nextScience = histItem != NULL &&
+                           histItem->scienceTier == (uint8_t)(techTier + 1) &&
+                           Item_HasTag(stored, "science");
+        if (histItem == NULL || histItem->scienceTier <= techTier ||
+            nextScience) {
+          itemHistoryStacks[i] = (ItemStack){stored, 1, {0, 0}};
+          itemHistoryStacks[i].durability =
+              histItem != NULL ? histItem->durability : 0;
+        }
+      }
+    }
+    int r = i / ITEM_LIST_COLS, c = i % ITEM_LIST_COLS;
+    int histSlotIdx = Gui_AddSlot(
+        screen,
+        (Rectangle){(float)(x + pad + c * step), (float)(historyY + r * step),
+                    (float)slotSize, (float)slotSize},
+        itemHistoryStacks[i].count > 0 ? &itemHistoryStacks[i] : NULL,
+        histFlags, i);
+    if (histSlotIdx >= 0 && histFluid != FLUID_NONE)
+      screen->slots[histSlotIdx].fluidEntry = histFluid;
+  }
+}
+
+void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
+  const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
+  int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
+  int x = 0, y = 0, gridY = pad + 28;
+  int step = slotSize + pad;
+  int height = gridY + ITEM_LIST_ROWS * step + pad + 16 - y;
+  GuiScreen_Init(screen, x, y, width, height, "Bookmarks");
+  uint8_t techTier = World_GetTechTier(&game->world);
+  int cap = game->world.itemBookmarkCount;
+  if (cap < 1)
+    cap = 1;
+  screen->itemList = malloc(sizeof(ItemStack) * (size_t)cap);
+  screen->itemListKind = malloc(sizeof(unsigned char) * (size_t)cap);
+  screen->itemListBorrowed = false;
+  screen->itemListCap = cap;
+  screen->itemListCount = 0;
+  if (screen->itemList != NULL && screen->itemListKind != NULL) {
+    int n = game->world.itemBookmarkCount;
+    if (n > ITEM_BOOKMARK_SLOTS)
+      n = ITEM_BOOKMARK_SLOTS;
+    for (int i = 0; i < n; i++) {
+      ItemBookmarkEntry *bm = &game->world.itemBookmarks[i];
+      if (bm->kind == ITEM_BOOKMARK_ENTRY_FLUID) {
+        Fluid *fl = Fluid_Get((FluidId)bm->id);
+        if (fl == NULL || fl->name == NULL || fl->name[0] == 0)
+          continue;
+        if (fl->scienceTier > techTier)
+          continue;
+        screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_FLUID;
+        screen->itemList[screen->itemListCount++] =
+            (ItemStack){(ItemId)bm->id, 1};
+      } else if (bm->kind == ITEM_BOOKMARK_ENTRY_ITEM) {
+        Item *it = Item_Get((ItemId)bm->id);
+        if (it == NULL || it->type == ITEM_TYPE_NONE || it->name == NULL ||
+            it->name[0] == 0)
+          continue;
+        if (it->scienceTier > techTier) {
+          bool nextScience = it->scienceTier == (uint8_t)(techTier + 1) &&
+                             Item_HasTag((ItemId)bm->id, "science");
+          if (!nextScience)
+            continue;
+        }
+        screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_ITEM;
+        screen->itemList[screen->itemListCount++] =
+            (ItemStack){(ItemId)bm->id, 1};
+      }
+    }
+  }
+  int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
+  int maxPage =
+      screen->itemListCount > 0 ? (screen->itemListCount - 1) / visible : 0;
+  int page = game->guiBookmarkScroll;
+  if (page < 0)
+    page = 0;
+  if (page > maxPage)
+    page = maxPage;
+  screen->itemListScroll = page;
+  game->guiBookmarkScroll = page;
+  int start = page * visible;
+  for (int v = 0; v < visible; v++) {
+    int idx = start + v, r = v / ITEM_LIST_COLS, c = v % ITEM_LIST_COLS;
+    if (idx >= screen->itemListCount)
+      break;
+    unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+    if (screen->itemListKind[idx] == ITEM_LIST_ENTRY_FLUID)
+      flags |= GUI_SLOT_FLAG_FLUID_LIST;
+    int slotIdx =
+        Gui_AddSlot(screen,
+                    (Rectangle){(float)(x + pad + c * (slotSize + pad)),
+                                (float)(y + gridY + r * (slotSize + pad)),
+                                (float)slotSize, (float)slotSize},
+                    &screen->itemList[idx], flags, idx);
+    if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
+      screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
+  }
+}
+
