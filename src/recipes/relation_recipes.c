@@ -79,7 +79,7 @@ static const VoltageRelation voltageRelations[] = {
 };
 
 static const char *const genericRelations[] = {
-    "6 Steel Ball + 1 Steel Retainer + 1 Grease -> 1 Ball Bearing",
+    "3 Steel Ball + 1 Steel Retainer + 1 Grease -> 1 Ball Bearing",
     "1 Rubber + 1 Tin Case + 1 Tin Spring -> 1 Lip Seal",
     "2 Carbon Dust + 2 Copper 1x Wire -> 1 Resistor",
     "2 Tin Foil + 1 Resin -> 1 Capacitor",
@@ -208,8 +208,7 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {
                 "1 material_gear + 1 material_ring + 1 Ball Bearing + 1 "
                 "Grease -> 1 material_pulley");
     recipe_tier(td->tier,
-                "1 material_rod + 1 material_ring + 1 Ball Bearing + 1 "
-                "Grease -> 1 material_rollers");
+                "1 material_rod + 1 Ball Bearing -> 1 material_rollers");
     recipe_tier(td->tier,
                 "1 material_rotor + 1 material_plate + 1 material_ring + "
                 "1 Ball Bearing -> 1 material_impeller");
