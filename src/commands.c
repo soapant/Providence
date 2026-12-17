@@ -425,15 +425,18 @@ static void CmdSetblock(GameState *game, const char *rest) {
     CmdSay(true, "Unknown block '%s'", name);
     return;
   }
-  Vector3 cur = game->player.camera.position;
+  Vector3 eye = game->player.camera.position;
+  Vector3 cur = {eye.x, eye.y - game->player.eyeHeight, eye.z};
   double x, y, z;
   if (!ParseCoord(toks[0], cur.x, &x) || !ParseCoord(toks[1], cur.y, &y) ||
       !ParseCoord(toks[2], cur.z, &z)) {
     CmdSay(true, "Invalid coordinates");
     return;
   }
-  World_SetBlock(&game->world, (int)x, (int)y, (int)z, bid);
-  CmdSay(false, "Set block at %d %d %d to %s", (int)x, (int)y, (int)z, name);
+  int bx = (int)floor(x), bz = (int)floor(z);
+  int by = toks[1][0] == '~' ? (int)floor(y - 0.001) : (int)floor(y);
+  World_SetBlock(&game->world, bx, by, bz, bid);
+  CmdSay(false, "Set block at %d %d %d to %s", bx, by, bz, name);
 }
 
 static void TrimHomeName(const char *rest, char *out, size_t cap) {
