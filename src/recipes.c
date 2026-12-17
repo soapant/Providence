@@ -1399,8 +1399,6 @@ bool Recipe_ParseTierScoped(const char *file, int line, VoltageTier tier,
   StrBuf sb;
   SB_Init(&sb);
   SB_Append(&sb, str);
-  if (tier == VOLT_ULV)
-    SB_Append(&sb, " | 2eu");
   SB_Append(&sb, " | sci:");
   SB_Append(&sb, VoltageTier_Name(tech));
   bool ok = Recipe_ParseCommon(file, line, tier, sb.data);
