@@ -825,12 +825,13 @@ uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
   return moved;
 }
 
-void World_BlockStateEdit(World *world, int x, int y, int z,
+bool World_BlockStateEdit(World *world, int x, int y, int z,
                           void (*fn)(BlockState *st, void *ud), void *ud) {
   if (fn == NULL || !WorldYInRange(y))
-    return;
+    return false;
   WORLD_LOCK(world);
   world->stateChanges++;
+  bool edited = false;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
@@ -839,8 +840,10 @@ void World_BlockStateEdit(World *world, int x, int y, int z,
       c->states[idx] = calloc(1, sizeof(BlockState));
     fn(c->states[idx], ud);
     c->states[idx]->version++;
+    edited = true;
   }
   WORLD_UNLOCK(world);
+  return edited;
 }
 
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint64_t count) {

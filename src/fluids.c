@@ -1,4 +1,5 @@
 #include "fluids.h"
+#include "name_map.h"
 #include "atlas_bake.h"
 #include "json.h"
 #include "energy_tier.h"
@@ -25,59 +26,23 @@ static void FluidEnsureId(FluidId id) {
   }
 }
 
-static uint32_t *fluidNameHashSlots;
-static int fluidNameHashCap = 0;
+static NameMap fluidNameMap;
 static FluidId fluidHashIndexed = 1;
 
-static uint64_t FluidHashStr(const char *s) {
-  uint64_t h = 1469598103934665603ULL;
-  for (; *s; s++) {
-    h ^= (unsigned char)tolower((unsigned char)*s);
-    h *= 1099511628211ULL;
-  }
-  return h;
-}
-
-static void FluidHashInsert(FluidId id) {
-  const char *name = registry[id].name;
-  if (name == NULL)
-    return;
-  int mask = fluidNameHashCap - 1;
-  int idx = (int)(FluidHashStr(name) & (uint64_t)mask);
-  for (;;) {
-    uint32_t slot = fluidNameHashSlots[idx];
-    if (slot == 0) {
-      fluidNameHashSlots[idx] = id;
-      return;
-    }
-    if (registry[slot].name != NULL &&
-        strcasecmp(registry[slot].name, name) == 0)
-      return;
-    idx = (idx + 1) & mask;
-  }
-}
-
 static void FluidHashSync(void) {
-  if (fluidNameHashSlots != NULL && fluidHashIndexed == fluidCount)
-    return;
-  if (fluidNameHashSlots == NULL || fluidHashIndexed > fluidCount ||
-      fluidNameHashCap < (int)fluidCount * 2 + 16) {
-    int need = 16;
-    while (need < (int)fluidCount * 2 + 16)
-      need <<= 1;
-    free(fluidNameHashSlots);
-    fluidNameHashSlots = calloc((size_t)need, sizeof(uint32_t));
-    fluidNameHashCap = need;
+  if (fluidHashIndexed > fluidCount) {
+    NameMap_Free(&fluidNameMap);
+    NameMap_Init(&fluidNameMap, true);
     fluidHashIndexed = 1;
   }
   for (FluidId i = fluidHashIndexed; i < fluidCount; i++)
-    FluidHashInsert(i);
+    NameMap_Insert(&fluidNameMap, registry[i].name, (uint32_t)i);
   fluidHashIndexed = fluidCount;
 }
 
 static void FluidHashReset(void) {
-  if (fluidNameHashSlots != NULL)
-    memset(fluidNameHashSlots, 0, sizeof(uint32_t) * (size_t)fluidNameHashCap);
+  NameMap_Free(&fluidNameMap);
+  NameMap_Init(&fluidNameMap, true);
   fluidHashIndexed = 1;
 }
 
@@ -272,19 +237,9 @@ FluidId Fluid_FromName(const char *name) {
   if (name == NULL)
     return FLUID_NONE;
   FluidHashSync();
-  if (fluidNameHashSlots != NULL) {
-    int mask = fluidNameHashCap - 1;
-    int idx = (int)(FluidHashStr(name) & (uint64_t)mask);
-    for (;;) {
-      uint32_t slot = fluidNameHashSlots[idx];
-      if (slot == 0)
-        break;
-      if (registry[slot].name != NULL &&
-          strcasecmp(registry[slot].name, name) == 0)
-        return (FluidId)slot;
-      idx = (idx + 1) & mask;
-    }
-  }
+  uint32_t found = NameMap_Find(&fluidNameMap, name);
+  if (found != NAME_MAP_NONE)
+    return (FluidId)found;
   for (FluidId i = 1; i < fluidCount; i++) {
     if (registry[i].name != NULL && strcasecmp(registry[i].name, name) == 0)
       return i;

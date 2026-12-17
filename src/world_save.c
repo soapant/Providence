@@ -532,6 +532,22 @@ static bool SaveReadBlockEnergy(World *world, const unsigned char *data,
   return c.ok;
 }
 
+typedef struct {
+  World *world;
+  PendingFluidState *ps;
+} PendingFluidApplyUd;
+
+static void ApplyPendingFluidEdit(BlockState *st, void *ud) {
+  PendingFluidApplyUd *u = ud;
+  PendingFluidState *ps = u->ps;
+  u->world->stateChanges++;
+  if (!BlockStateEnsureFluids(st, ps->fluidCount))
+    return;
+  st->fluidCount = ps->fluidCount;
+  for (int t = 0; t < ps->fluidCount; t++)
+    st->fluids[t] = ps->fluids[t];
+}
+
 void World_ApplyPendingFluids(World *world) {
   if (!world->pendingFluids || world->pendingFluidCount <= 0)
     return;
@@ -540,13 +556,9 @@ void World_ApplyPendingFluids(World *world) {
   int remain = 0;
   for (int i = 0; i < world->pendingFluidCount; i++) {
     PendingFluidState *ps = &world->pendingFluids[i];
-    BlockState *st = World_EnsureBlockState(world, ps->x, ps->y, ps->z);
-    if (st) {
-      world->stateChanges++;
-      BlockStateEnsureFluids(st, ps->fluidCount);
-      st->fluidCount = ps->fluidCount;
-      for (int t = 0; t < ps->fluidCount; t++)
-        st->fluids[t] = ps->fluids[t];
+    PendingFluidApplyUd ud = {world, ps};
+    if (World_BlockStateEdit(world, ps->x, ps->y, ps->z,
+                             ApplyPendingFluidEdit, &ud)) {
       free(ps->fluids);
       ps->fluids = NULL;
     } else {
@@ -564,6 +576,22 @@ void World_ApplyPendingFluids(World *world) {
   PendingApplyLeave(world);
 }
 
+typedef struct {
+  World *world;
+  PendingEnergyState *ps;
+} PendingEnergyApplyUd;
+
+static void ApplyPendingEnergyEdit(BlockState *st, void *ud) {
+  PendingEnergyApplyUd *u = ud;
+  PendingEnergyState *ps = u->ps;
+  u->world->stateChanges++;
+  if (!BlockStateEnsureEnergy(st, ps->energyCount))
+    return;
+  st->energyCount = ps->energyCount;
+  for (int t = 0; t < ps->energyCount; t++)
+    st->energy[t] = ps->energy[t];
+}
+
 void World_ApplyPendingEnergy(World *world) {
   if (!world->pendingEnergy || world->pendingEnergyCount <= 0)
     return;
@@ -572,13 +600,9 @@ void World_ApplyPendingEnergy(World *world) {
   int remain = 0;
   for (int i = 0; i < world->pendingEnergyCount; i++) {
     PendingEnergyState *ps = &world->pendingEnergy[i];
-    BlockState *st = World_EnsureBlockState(world, ps->x, ps->y, ps->z);
-    if (st) {
-      world->stateChanges++;
-      BlockStateEnsureEnergy(st, ps->energyCount);
-      st->energyCount = ps->energyCount;
-      for (int t = 0; t < ps->energyCount; t++)
-        st->energy[t] = ps->energy[t];
+    PendingEnergyApplyUd ud = {world, ps};
+    if (World_BlockStateEdit(world, ps->x, ps->y, ps->z,
+                             ApplyPendingEnergyEdit, &ud)) {
       free(ps->energy);
       ps->energy = NULL;
     } else {
@@ -685,6 +709,29 @@ static void ApplySavedSlots(BlockState *st, const ItemStack *saved,
   free(defKeys);
 }
 
+typedef struct {
+  World *world;
+  PendingBlockState *ps;
+  BlockId loadId;
+  const MachineDef *def;
+} PendingBlockApplyUd;
+
+static void ApplyPendingBlockStateEdit(BlockState *st, void *ud) {
+  PendingBlockApplyUd *u = ud;
+  PendingBlockState *ps = u->ps;
+  u->world->stateChanges++;
+  st->progress = ps->progress;
+  ApplySavedSlots(st, ps->slots, ps->slotKeys, ps->slotCount, u->def);
+  if (BlockStateEnsureKV(st, ps->kvCount)) {
+    memcpy(st->kv, ps->kv, sizeof(BlockKV) * (size_t)ps->kvCount);
+    st->kvCount = ps->kvCount;
+  }
+  BlockType *loadBt = Block_GetType(u->loadId);
+  if (loadBt != NULL && loadBt->onLoad != NULL)
+    loadBt->onLoad(u->world, ps->x, ps->y, ps->z, u->loadId, st,
+                   ps->schemaVersion);
+}
+
 void World_ApplyPendingBlockStates(World *world) {
   if (!world->pendingBlockStates || world->pendingBlockStateCount <= 0)
     return;
@@ -693,21 +740,10 @@ void World_ApplyPendingBlockStates(World *world) {
   int remain = 0;
   for (int i = 0; i < world->pendingBlockStateCount; i++) {
     PendingBlockState *ps = &world->pendingBlockStates[i];
-    BlockState *st = World_EnsureBlockState(world, ps->x, ps->y, ps->z);
-    if (st) {
-      world->stateChanges++;
-      st->progress = ps->progress;
-      BlockId loadId = (BlockId)World_GetBlock(world, ps->x, ps->y, ps->z);
-      ApplySavedSlots(st, ps->slots, ps->slotKeys, ps->slotCount,
-                      Block_GetMachineDef(loadId));
-      if (BlockStateEnsureKV(st, ps->kvCount)) {
-        memcpy(st->kv, ps->kv, sizeof(BlockKV) * (size_t)ps->kvCount);
-        st->kvCount = ps->kvCount;
-      }
-      BlockType *loadBt = Block_GetType(loadId);
-      if (loadBt && loadBt->onLoad)
-        loadBt->onLoad(world, ps->x, ps->y, ps->z, loadId, st,
-                       ps->schemaVersion);
+    BlockId loadId = (BlockId)World_GetBlock(world, ps->x, ps->y, ps->z);
+    PendingBlockApplyUd ud = {world, ps, loadId, Block_GetMachineDef(loadId)};
+    if (World_BlockStateEdit(world, ps->x, ps->y, ps->z,
+                             ApplyPendingBlockStateEdit, &ud)) {
       World_EnsureBlockRuntimeState(world, ps->x, ps->y, ps->z, loadId);
       World_MarkDirty(world, ps->x, ps->y, ps->z);
       free(ps->slots);

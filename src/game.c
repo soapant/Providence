@@ -316,29 +316,13 @@ static void Game_PauseMenuInput(GameState *game) {
 
 static void Game_SweepMergeInto(GameState *game, ItemStack *stack, int lo,
                                 int hi, bool emptySlots) {
-  uint64_t maxs = (uint64_t)ItemStack_Max(stack->id);
-  Item *it = Item_Get(stack->id);
-  bool mergeable = it != NULL && it->durability == 0 && it->fluidCapacity == 0;
   for (int i = lo; i < hi && stack->count > 0; i++) {
     ItemStack *dst = &game->mainInv[i];
-    if (emptySlots) {
-      if (!ItemStack_IsEmpty(dst))
-        continue;
-      uint64_t move = stack->count < maxs ? stack->count : maxs;
-      *dst = *stack;
-      dst->count = move;
-      stack->count -= move;
-    } else {
-      if (!mergeable || ItemStack_IsEmpty(dst))
-        continue;
-      if (dst->id != stack->id || dst->fluid.id != stack->fluid.id ||
-          dst->fluid.amount != stack->fluid.amount || dst->count >= maxs)
-        continue;
-      uint64_t move =
-          maxs - dst->count < stack->count ? maxs - dst->count : stack->count;
-      dst->count += move;
-      stack->count -= move;
-    }
+    if (emptySlots && !ItemStack_IsEmpty(dst))
+      continue;
+    if (!emptySlots && ItemStack_IsEmpty(dst))
+      continue;
+    ItemStack_MergeStack(dst, stack, UINT64_MAX);
   }
 }
 

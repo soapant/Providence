@@ -1,6 +1,6 @@
 #include "world.h"
 
-void World_BlockStateEdit(World *world, int x, int y, int z,
+bool World_BlockStateEdit(World *world, int x, int y, int z,
                           void (*fn)(BlockState *st, void *ud), void *ud) {
   (void)world;
   (void)x;
@@ -8,6 +8,7 @@ void World_BlockStateEdit(World *world, int x, int y, int z,
   (void)z;
   (void)fn;
   (void)ud;
+  return false;
 }
 
 World *World_EnsureBlockStateWorldDummy;

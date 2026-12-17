@@ -720,10 +720,7 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
 }
 
 static bool MultiblockStacksCompatible(ItemStack dst, ItemStack src) {
-  if (dst.count == 0 || dst.id == ITEM_NONE)
-    return true;
-  return dst.id == src.id && dst.fluid.id == src.fluid.id &&
-         (src.fluid.id == 0 || dst.fluid.amount == src.fluid.amount);
+  return ItemStack_CanMergeStack(&dst, &src);
 }
 
 static void MultiblockPumpItemsIn(struct World *world, int bx, int by, int bz,
@@ -762,15 +759,7 @@ static void MultiblockPumpItemsIn(struct World *world, int bx, int by, int bz,
           continue;
         if (!Machine_SlotAccept(ctrlDef, cs, src.id, move))
           continue;
-        if (dst.count == 0) {
-          dst = src;
-          dst.count = move;
-        } else {
-          dst.count += move;
-        }
-        src.count -= move;
-        if (src.count == 0)
-          ItemStack_Clear(&src);
+        ItemStack_MergeStack(&dst, &src, move);
         ctrl->slots[cs] = dst;
         World_BlockStateSetSlot(world, bx, by, bz, bs, src);
         if (src.count == 0)
@@ -808,15 +797,7 @@ static void MultiblockPumpItemsOut(struct World *world, int bx, int by, int bz,
       uint64_t move = src.count < space ? src.count : space;
       if (move == 0)
         continue;
-      if (dst.count == 0) {
-        dst = src;
-        dst.count = move;
-      } else {
-        dst.count += move;
-      }
-      src.count -= move;
-      if (src.count == 0)
-        ItemStack_Clear(&src);
+      ItemStack_MergeStack(&dst, &src, move);
       ctrl->slots[cs] = src;
       World_BlockStateSetSlot(world, bx, by, bz, bs, dst);
       if (src.count == 0)

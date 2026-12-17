@@ -138,5 +138,7 @@ int ItemStack_Max(ItemId id);
 #define INV_SLOTS (MAIN_INV_SLOTS + HOTBAR_SLOTS)
 void Item_ApplyStackSize(uint32_t size);
 bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count);
+bool ItemStack_CanMergeStack(const ItemStack *dst, const ItemStack *src);
+uint64_t ItemStack_MergeStack(ItemStack *dst, ItemStack *src, uint64_t limit);
 bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count);
 bool ItemStack_Wear(ItemStack *stack);

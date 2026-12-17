@@ -53,25 +53,12 @@ void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
 }
 
 bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
-  uint64_t maxs = ItemMaxStack(item.id), count = item.count;
-  for (int i = 0; i < n; i++) {
-    if (StacksMatch(inv[i], item) && inv[i].count < maxs) {
-      uint64_t move = maxs - inv[i].count < count ? maxs - inv[i].count : count;
-      inv[i].count += move;
-      count -= move;
-      if (count == 0)
-        return true;
-    }
-  }
-  for (int i = 0; i < n && count > 0; i++) {
-    if (inv[i].count == 0) {
-      uint64_t place = maxs < count ? maxs : count;
-      inv[i] = item;
-      inv[i].count = place;
-      count -= place;
-    }
-  }
-  return count == 0;
+  for (int i = 0; i < n && item.count > 0; i++)
+    ItemStack_MergeStack(&inv[i], &item, UINT64_MAX);
+  for (int i = 0; i < n && item.count > 0; i++)
+    if (inv[i].count == 0)
+      ItemStack_MergeStack(&inv[i], &item, UINT64_MAX);
+  return item.count == 0;
 }
 
 static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {

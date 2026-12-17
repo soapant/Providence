@@ -6,6 +6,8 @@
 #include "json.h"
 #include "material_data.h"
 #include "platform.h"
+#include "name_map.h"
+#include "atlas.h"
 #include "atlas_bake.h"
 #include "deps/stb_ds.h"
 #include <string.h>
@@ -55,52 +57,17 @@ static void ItemHashUnlock(void) {
     PlatformMutexUnlock(&itemHashMutex);
 }
 
-static uint32_t *itemNameHashSlots;
-static int itemNameHashCap = 0;
+static NameMap itemNameMap;
 static ItemId itemHashIndexed = 0;
 
-static uint64_t ItemHashStr(const char *s) {
-  uint64_t h = 1469598103934665603ULL;
-  for (; *s; s++) {
-    h ^= (unsigned char)*s;
-    h *= 1099511628211ULL;
-  }
-  return h;
-}
-
-static void ItemHashInsert(ItemId id) {
-  const char *name = registry[id].name;
-  if (name == NULL)
-    return;
-  int mask = itemNameHashCap - 1;
-  int idx = (int)(ItemHashStr(name) & (uint64_t)mask);
-  for (;;) {
-    uint32_t slot = itemNameHashSlots[idx];
-    if (slot == 0) {
-      itemNameHashSlots[idx] = (uint32_t)id + 1;
-      return;
-    }
-    if (strcmp(registry[slot - 1].name, name) == 0)
-      return;
-    idx = (idx + 1) & mask;
-  }
-}
-
 static void ItemHashSync(void) {
-  if (itemNameHashSlots != NULL && itemHashIndexed == itemCount)
-    return;
-  if (itemNameHashSlots == NULL || itemHashIndexed > itemCount ||
-      itemNameHashCap < (int)itemCount * 2 + 16) {
-    int need = 16;
-    while (need < (int)itemCount * 2 + 16)
-      need <<= 1;
-    free(itemNameHashSlots);
-    itemNameHashSlots = calloc((size_t)need, sizeof(uint32_t));
-    itemNameHashCap = need;
+  if (itemHashIndexed > itemCount) {
+    NameMap_Free(&itemNameMap);
+    NameMap_Init(&itemNameMap, false);
     itemHashIndexed = 0;
   }
   for (ItemId i = itemHashIndexed; i < itemCount; i++)
-    ItemHashInsert(i);
+    NameMap_Insert(&itemNameMap, registry[i].name, (uint32_t)i);
   itemHashIndexed = itemCount;
 }
 
@@ -148,24 +115,6 @@ typedef struct {
   const char *tags;
 } ItemSeed;
 
-static int FindTile(const char **paths, int *npaths, uint32_t *slots, int mask,
-                    const char *p) {
-  if (p == NULL)
-    return 0;
-  int idx = (int)(ItemHashStr(p) & (uint64_t)mask);
-  for (;;) {
-    uint32_t slot = slots[idx];
-    if (slot == 0) {
-      paths[*npaths] = p;
-      slots[idx] = (uint32_t)(*npaths) + 1;
-      return (*npaths)++;
-    }
-    if (strcmp(paths[slot - 1], p) == 0)
-      return (int)(slot - 1);
-    idx = (idx + 1) & mask;
-  }
-}
-
 void Item_InitRegistry(void) {
   if (!itemHashMutexReady) {
     PlatformMutexInit(&itemHashMutex);
@@ -195,7 +144,7 @@ void Item_InitRegistry(void) {
     ItemDef d = pendingItemDefs[i];
     int found = -1;
     if (d.name != NULL) {
-      int idx = (int)(ItemHashStr(d.name) & (uint64_t)mergeMask);
+      int idx = (int)(NameMap_Hash(d.name) & (uint64_t)mergeMask);
       for (;;) {
         uint32_t slot = mergeSlots[idx];
         if (slot == 0)
@@ -230,7 +179,7 @@ void Item_InitRegistry(void) {
       ItemBuild entry = {d, NULL};
       arrpush(all, entry);
       if (d.name != NULL) {
-        int idx = (int)(ItemHashStr(d.name) & (uint64_t)mergeMask);
+        int idx = (int)(NameMap_Hash(d.name) & (uint64_t)mergeMask);
         while (mergeSlots[idx] != 0)
           idx = (idx + 1) & mergeMask;
         mergeSlots[idx] = (uint32_t)allCount + 1;
@@ -252,105 +201,39 @@ void Item_InitRegistry(void) {
   uint16_t *slotIndex = malloc(sizeof(uint16_t) * allocCount);
   int npaths = 0;
   for (int i = 0; i < allCount; i++) {
-    tileIndex[i] = (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask,
+    tileIndex[i] = (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
                                       all[i].def.icon);
     overlayIndex[i] = all[i].def.overlayIcon
-                          ? (uint16_t)FindTile(paths, &npaths, tileSlots,
+                          ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
                                                tileMask, all[i].def.overlayIcon)
                           : 0;
     slotIndex[i] = all[i].def.slotIcon
-                       ? (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask,
+                       ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
                                             all[i].def.slotIcon)
                        : 0;
   }
 
-  int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
-  if (tilesPerRow < 16)
-    tilesPerRow = 16;
+  int tilesPerRow = Atlas_TilesPerRow(npaths, MIN_TILES_PER_ROW);
   atlasTilesPerRow = tilesPerRow;
   atlasPixelSize = tilesPerRow * ITEM_ICON_SIZE;
 
-  uint64_t atlasSig = 1469598103934665603ULL;
-  atlasSig = AtlasBakeSigAdd(atlasSig, "items");
-  {
-    char sigBuf[64];
-    snprintf(sigBuf, sizeof(sigBuf), "%d:%d:%d", npaths, tilesPerRow,
-             ITEM_ICON_SIZE);
-    atlasSig = AtlasBakeSigAdd(atlasSig, sigBuf);
-  }
-  for (int i = 0; i < npaths; i++)
-    atlasSig = AtlasBakeSigAdd(atlasSig, paths[i]);
+  uint64_t atlasSig =
+      Atlas_ComputeSig("items", (const char *const *)paths, npaths,
+                       ITEM_ICON_SIZE, tilesPerRow);
 
-  Image atlasImage = {0};
+  AtlasEmbedded emb = {
+      providence_items_atlas_raw, providence_items_atlas_raw_len,
+      providence_items_atlas_png, providence_items_atlas_png_len,
+      providence_items_atlas_sig, providence_items_atlas_npaths,
+      providence_items_atlas_tilesPerRow, providence_items_atlas_pixelSize};
   bool bakedLoaded = false;
-  if (!g_bakeAtlasMode && providence_items_atlas_raw != NULL &&
-      providence_items_atlas_sig == atlasSig &&
-      providence_items_atlas_npaths == npaths &&
-      providence_items_atlas_tilesPerRow == tilesPerRow &&
-      providence_items_atlas_pixelSize == atlasPixelSize) {
-    size_t need = (size_t)atlasPixelSize * (size_t)atlasPixelSize * 4;
-    if ((size_t)providence_items_atlas_raw_len >= need &&
-        atlasImage.data == NULL) {
-      atlasImage.data = malloc(need);
-      memcpy(atlasImage.data, providence_items_atlas_raw, need);
-      atlasImage.width = atlasPixelSize;
-      atlasImage.height = atlasPixelSize;
-      atlasImage.mipmaps = 1;
-      atlasImage.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
-      bakedLoaded = true;
-    }
-  }
-  if (!bakedLoaded && !g_bakeAtlasMode && providence_items_atlas_png != NULL &&
-      providence_items_atlas_sig == atlasSig &&
-      providence_items_atlas_npaths == npaths &&
-      providence_items_atlas_tilesPerRow == tilesPerRow &&
-      providence_items_atlas_pixelSize == atlasPixelSize) {
-    atlasImage = LoadImageFromMemory(".png", providence_items_atlas_png,
-                                     (int)providence_items_atlas_png_len);
-    if (atlasImage.width == atlasPixelSize &&
-        atlasImage.height == atlasPixelSize)
-      bakedLoaded = true;
-    else if (atlasImage.data != NULL)
-      UnloadImage(atlasImage);
-  }
+  Image atlasImage = Atlas_LoadEmbedded(&emb, atlasSig, npaths, tilesPerRow,
+                                        atlasPixelSize, &bakedLoaded);
   if (!bakedLoaded) {
-    atlasImage =
-        GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
-    for (int i = 0; i < npaths; i++) {
-      if (paths[i] == NULL)
-        continue;
-      Image tile = LoadImage(paths[i]);
-      if (tile.width > ITEM_ICON_SIZE || tile.height > ITEM_ICON_SIZE) {
-        Rectangle crop = {
-            0, 0,
-            (float)(tile.width < ITEM_ICON_SIZE ? tile.width : ITEM_ICON_SIZE),
-            (float)(tile.height < ITEM_ICON_SIZE ? tile.height
-                                                 : ITEM_ICON_SIZE)};
-        ImageCrop(&tile, crop);
-      }
-      int tileX = (i % tilesPerRow) * ITEM_ICON_SIZE;
-      int tileY = (i / tilesPerRow) * ITEM_ICON_SIZE;
-      int offX = (ITEM_ICON_SIZE - tile.width) / 2;
-      int offY = (ITEM_ICON_SIZE - tile.height) / 2;
-      if (offX < 0)
-        offX = 0;
-      if (offY < 0)
-        offY = 0;
-      ImageDrawImage(&atlasImage, tile, tileX + offX, tileY + offY, WHITE);
-      UnloadImage(tile);
-    }
+    atlasImage = Atlas_Compose((const char *const *)paths, npaths,
+                               ITEM_ICON_SIZE, tilesPerRow, atlasPixelSize);
     if (g_bakeAtlasMode) {
-      AtlasBakeEnsureDir();
-      ExportImage(atlasImage, "build/atlas/items.png");
-      if (atlasImage.format == PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 &&
-          atlasImage.data != NULL) {
-        FILE *rf = fopen("build/atlas/items.raw", "wb");
-        if (rf != NULL) {
-          fwrite(atlasImage.data, 1,
-                 (size_t)atlasImage.width * (size_t)atlasImage.height * 4, rf);
-          fclose(rf);
-        }
-      }
+      Atlas_Export(&atlasImage, "build/atlas", "items");
       AtlasBakeWriteMeta("build/atlas/items.meta", atlasSig, npaths,
                          tilesPerRow, atlasPixelSize);
     }
@@ -402,7 +285,7 @@ void Item_InitRegistry(void) {
           registry[i].blockId < blockCount)
         blockHasItem[registry[i].blockId] = 1;
       if (registry[i].name != NULL) {
-        int idx = (int)(ItemHashStr(registry[i].name) & (uint64_t)nameMask);
+        int idx = (int)(NameMap_Hash(registry[i].name) & (uint64_t)nameMask);
         while (nameSlots[idx] != 0)
           idx = (idx + 1) & nameMask;
         nameSlots[idx] = (uint32_t)i;
@@ -414,7 +297,7 @@ void Item_InitRegistry(void) {
         continue;
       bool hasItem = blockHasItem[b] != 0;
       if (!hasItem) {
-        int idx = (int)(ItemHashStr(bt->name) & (uint64_t)nameMask);
+        int idx = (int)(NameMap_Hash(bt->name) & (uint64_t)nameMask);
         while (nameSlots[idx] != 0) {
           if (strcmp(registry[nameSlots[idx]].name, bt->name) == 0) {
             hasItem = true;
@@ -829,7 +712,7 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
       const MaterialData *m = MaterialData_Get(mi2);
       if (m == NULL || m->name[0] == '\0')
         continue;
-      int idx = (int)(ItemHashStr(m->name) & (uint64_t)matMask);
+      int idx = (int)(NameMap_Hash(m->name) & (uint64_t)matMask);
       while (matSlots[idx] != 0)
         idx = (idx + 1) & matMask;
       matSlots[idx] = (uint32_t)mi2 + 1;
@@ -855,7 +738,7 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
             const char *nm = Json_Str(Json_At(allowed, ai));
             if (nm == NULL)
               continue;
-            int idx = (int)(ItemHashStr(nm) & (uint64_t)matMask);
+            int idx = (int)(NameMap_Hash(nm) & (uint64_t)matMask);
             while (matSlots[idx] != 0) {
               const MaterialData *m = MaterialData_Get((int)matSlots[idx] - 1);
               if (m != NULL && strcmp(m->name, nm) == 0) {
@@ -1148,19 +1031,10 @@ ItemId Item_FromName(const char *name) {
   ItemHashLock();
   ItemId result = ITEM_NONE;
   ItemHashSync();
-  if (itemNameHashSlots != NULL) {
-    int mask = itemNameHashCap - 1;
-    int idx = (int)(ItemHashStr(name) & (uint64_t)mask);
-    for (;;) {
-      uint32_t slot = itemNameHashSlots[idx];
-      if (slot == 0)
-        break;
-      if (strcmp(registry[slot - 1].name, name) == 0) {
-        result = (ItemId)(slot - 1);
-        goto done;
-      }
-      idx = (idx + 1) & mask;
-    }
+  uint32_t found = NameMap_Find(&itemNameMap, name);
+  if (found != NAME_MAP_NONE) {
+    result = (ItemId)found;
+    goto done;
   }
   for (ItemId i = 0; i < itemCount; i++) {
     if (registry[i].name != NULL && strcmp(registry[i].name, name) == 0) {
@@ -1373,6 +1247,42 @@ bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count) {
   }
   dst->count += count;
   return true;
+}
+
+bool ItemStack_CanMergeStack(const ItemStack *dst, const ItemStack *src) {
+  if (dst == NULL || src == NULL || src->count == 0 || src->id == ITEM_NONE)
+    return false;
+  if (dst->count == 0)
+    return true;
+  if (dst->id != src->id)
+    return false;
+  if (dst->fluid.id != src->fluid.id)
+    return false;
+  if (src->fluid.id != 0 && dst->fluid.amount != src->fluid.amount)
+    return false;
+  if (dst->instanceId != src->instanceId)
+    return false;
+  return dst->count < (uint64_t)ItemStack_Max(src->id);
+}
+
+uint64_t ItemStack_MergeStack(ItemStack *dst, ItemStack *src, uint64_t limit) {
+  if (!ItemStack_CanMergeStack(dst, src))
+    return 0;
+  uint64_t space = (uint64_t)ItemStack_Max(src->id) - dst->count;
+  uint64_t move = src->count < space ? src->count : space;
+  if (move > limit)
+    move = limit;
+  if (move == 0)
+    return 0;
+  if (dst->count == 0) {
+    *dst = *src;
+    dst->count = 0;
+  }
+  dst->count += move;
+  src->count -= move;
+  if (src->count == 0)
+    ItemStack_Clear(src);
+  return move;
 }
 
 bool ItemStack_Wear(ItemStack *stack) {

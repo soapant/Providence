@@ -31,7 +31,8 @@ static const char *embedded_stub_c =
     "const int providence_blocks_atlas_tilesPerRow = 0;\n"
     "const int providence_blocks_atlas_pixelSize = 0;\n"
     "const unsigned char *providence_assets_pack = 0;\n"
-    "const unsigned int providence_assets_pack_len = 0;\n";
+    "const unsigned int providence_assets_pack_len = 0;\n"
+    "const unsigned long long providence_assets_pack_hash = 0ULL;\n";
 
 static Nob_File_Paths sources = {0};
 static Nob_File_Paths headers = {0};

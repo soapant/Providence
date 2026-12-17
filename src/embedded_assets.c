@@ -7,6 +7,9 @@
 
 extern const unsigned char *providence_assets_pack;
 extern const unsigned int providence_assets_pack_len;
+extern const unsigned long long providence_assets_pack_hash;
+
+#define PACK_STAMP_PATH ".pack_stamp"
 
 static uint16_t ReadU16(const unsigned char *p) {
   return (uint16_t)(p[0] | (p[1] << 8));
@@ -31,17 +34,40 @@ static void MakeParentDirs(char *path) {
   }
 }
 
+static bool PackStampMatches(void) {
+  FILE *stamp = fopen(PACK_STAMP_PATH, "rb");
+  if (stamp == NULL)
+    return false;
+  char buf[32] = {0};
+  size_t n = fread(buf, 1, sizeof(buf) - 1, stamp);
+  fclose(stamp);
+  buf[n] = '\0';
+  char want[32];
+  snprintf(want, sizeof(want), "%llx",
+           (unsigned long long)providence_assets_pack_hash);
+  return strcmp(buf, want) == 0;
+}
+
+static void PackStampWrite(void) {
+  FILE *stamp = fopen(PACK_STAMP_PATH, "wb");
+  if (stamp == NULL)
+    return;
+  fprintf(stamp, "%llx", (unsigned long long)providence_assets_pack_hash);
+  fclose(stamp);
+}
+
 bool EmbeddedAssets_EnsureExtracted(void) {
   FILE *probe = fopen("core/material_data.json", "rb");
-  if (probe != NULL) {
+  bool probeExists = probe != NULL;
+  if (probe != NULL)
     fclose(probe);
-    return true;
-  }
   const unsigned char *pack = providence_assets_pack;
   if (pack == NULL || providence_assets_pack_len < 8)
-    return false;
+    return probeExists;
   if (memcmp(pack, "PAK1", 4) != 0)
-    return false;
+    return probeExists;
+  if (probeExists && PackStampMatches())
+    return true;
   uint32_t count = ReadU32(pack + 4);
   const unsigned char *entry = pack + 8;
   const unsigned char *end = pack + providence_assets_pack_len;
@@ -68,5 +94,6 @@ bool EmbeddedAssets_EnsureExtracted(void) {
       fclose(out);
     }
   }
+  PackStampWrite();
   return true;
 }

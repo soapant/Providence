@@ -327,7 +327,7 @@ int World_BlockStateSlotCount(World *world, int x, int y, int z);
 bool World_BlockStateSetProgress(World *world, int x, int y, int z,
                                  int progress);
 int World_BlockStateGetProgress(World *world, int x, int y, int z);
-void World_BlockStateEdit(World *world, int x, int y, int z,
+bool World_BlockStateEdit(World *world, int x, int y, int z,
                           void (*fn)(BlockState *st, void *ud), void *ud);
 bool World_BlockStateEnsureFluids(World *world, int x, int y, int z, int count);
 bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank,

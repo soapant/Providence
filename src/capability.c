@@ -594,10 +594,7 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
     return 0;
   if (!ItemCap_Get(dst, dstSlot, &ds))
     return 0;
-  bool compatible = ds.count == 0 ||
-                    (ds.id == ss.id && ds.fluid.id == ss.fluid.id &&
-                     (ss.fluid.id == 0 || ds.fluid.amount == ss.fluid.amount));
-  if (!compatible)
+  if (!ItemStack_CanMergeStack(&ds, &ss))
     return 0;
   uint32_t maxStack = (uint32_t)ItemStack_Max(ss.id);
   if (maxStack == 0)
@@ -611,15 +608,7 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
     return 0;
   if (dstCtx.m != NULL && !Machine_SlotAccept(dstCtx.m, dstSlot, ss.id, move))
     return 0;
-  if (ds.count == 0) {
-    ds = ss;
-    ds.count = move;
-  } else {
-    ds.count += move;
-  }
-  ss.count -= move;
-  if (ss.count == 0)
-    ItemStack_Clear(&ss);
+  ItemStack_MergeStack(&ds, &ss, move);
   ItemCap_Set(dst, dstSlot, ds);
   ItemCap_Set(src, srcSlot, ss);
   return move;

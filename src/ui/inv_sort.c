@@ -29,18 +29,10 @@ static void UiMergeStacks(ItemStack *stacks, int n) {
   for (int i = 0; i < n; i++) {
     if (stacks[i].count == 0 || stacks[i].id == ITEM_NONE)
       continue;
-    uint64_t maxs = ItemMaxStack(stacks[i].id);
-    for (int j = i + 1; j < n && stacks[i].count < maxs; j++) {
-      if (stacks[j].count == 0 || stacks[j].id != stacks[i].id)
-        continue;
-      uint64_t space = maxs - stacks[i].count;
-      uint64_t take = stacks[j].count < space ? stacks[j].count : space;
-      if (take == 0 || !ItemStack_CanMerge(&stacks[i], stacks[j].id, take))
-        continue;
-      stacks[i].count += take;
-      stacks[j].count -= take;
+    for (int j = i + 1; j < n; j++) {
       if (stacks[j].count == 0)
-        stacks[j] = (ItemStack){0};
+        continue;
+      ItemStack_MergeStack(&stacks[i], &stacks[j], UINT64_MAX);
     }
   }
 }

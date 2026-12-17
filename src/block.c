@@ -12,6 +12,8 @@
 #include "atlas_bake.h"
 #include "material_data.h"
 #include "platform.h"
+#include "name_map.h"
+#include "atlas.h"
 #include "deps/stb_ds.h"
 #include <string.h>
 #include <stdlib.h>
@@ -238,26 +240,6 @@ BlockId Block_Register(BlockDef def) {
   return (BlockId)(blockCount - 1);
 }
 
-static uint64_t BlockHashStr(const char *s);
-
-static int FindTile(const char **paths, int *npaths, uint32_t *slots, int mask,
-                    const char *p) {
-  if (p == NULL)
-    return 0;
-  int idx = (int)(BlockHashStr(p) & (uint64_t)mask);
-  for (;;) {
-    uint32_t slot = slots[idx];
-    if (slot == 0) {
-      paths[*npaths] = p;
-      slots[idx] = (uint32_t)(*npaths) + 1;
-      return (*npaths)++;
-    }
-    if (strcmp(paths[slot - 1], p) == 0)
-      return (int)(slot - 1);
-    idx = (idx + 1) & mask;
-  }
-}
-
 void Block_InitRegistry(void) {
   if (!blockHashMutexReady) {
     PlatformMutexInit(&blockHashMutex);
@@ -302,113 +284,47 @@ void Block_InitRegistry(void) {
         continue;
       }
       tileIndex[b][f] =
-          (uint16_t)FindTile(paths, &npaths, tileSlots, tileMask, p);
+          (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask, p);
     }
     slotTileIndex[b] = defs[b].slotTex
-                           ? (uint16_t)FindTile(paths, &npaths, tileSlots,
+                           ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
                                                 tileMask, defs[b].slotTex)
                            : tileIndex[b][1];
     armTileIndex[b] = defs[b].armTex
-                          ? (uint16_t)FindTile(paths, &npaths, tileSlots,
+                          ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
                                                tileMask, defs[b].armTex)
                           : tileIndex[b][2];
     overlayTileIndex[b] = defs[b].overlayTex
-                              ? (uint16_t)FindTile(paths, &npaths, tileSlots,
+                              ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
                                                    tileMask, defs[b].overlayTex)
                               : tileIndex[b][3];
   }
 
-  int tilesPerRow = (int)ceilf(sqrtf((float)npaths));
-  if (tilesPerRow < MIN_TILES_PER_ROW)
-    tilesPerRow = MIN_TILES_PER_ROW;
+  int tilesPerRow = Atlas_TilesPerRow(npaths, MIN_TILES_PER_ROW);
   atlasTilesPerRow = tilesPerRow;
   atlasPixelSize = tilesPerRow * TEXTURE_SIZE;
 
-  uint64_t atlasSig = 1469598103934665603ULL;
-  atlasSig = AtlasBakeSigAdd(atlasSig, "blocks");
-  {
-    char sigBuf[64];
-    snprintf(sigBuf, sizeof(sigBuf), "%d:%d:%d", npaths, tilesPerRow,
-             TEXTURE_SIZE);
-    atlasSig = AtlasBakeSigAdd(atlasSig, sigBuf);
-  }
-  for (int i = 0; i < npaths; i++)
-    atlasSig = AtlasBakeSigAdd(atlasSig, paths[i]);
+  uint64_t atlasSig =
+      Atlas_ComputeSig("blocks", (const char *const *)paths, npaths,
+                       TEXTURE_SIZE, tilesPerRow);
 
-  Image atlasImage = {0};
+  AtlasEmbedded emb = {
+      providence_blocks_atlas_raw, providence_blocks_atlas_raw_len,
+      providence_blocks_atlas_png, providence_blocks_atlas_png_len,
+      providence_blocks_atlas_sig, providence_blocks_atlas_npaths,
+      providence_blocks_atlas_tilesPerRow, providence_blocks_atlas_pixelSize};
   bool bakedLoaded = false;
-  if (!g_bakeAtlasMode && providence_blocks_atlas_raw != NULL &&
-      providence_blocks_atlas_sig == atlasSig &&
-      providence_blocks_atlas_npaths == npaths &&
-      providence_blocks_atlas_tilesPerRow == tilesPerRow &&
-      providence_blocks_atlas_pixelSize == atlasPixelSize) {
-    size_t need = (size_t)atlasPixelSize * (size_t)atlasPixelSize * 4;
-    if ((size_t)providence_blocks_atlas_raw_len >= need &&
-        atlasImage.data == NULL) {
-      atlasImage.data = malloc(need);
-      memcpy(atlasImage.data, providence_blocks_atlas_raw, need);
-      atlasImage.width = atlasPixelSize;
-      atlasImage.height = atlasPixelSize;
-      atlasImage.mipmaps = 1;
-      atlasImage.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
-      bakedLoaded = true;
-    }
-  }
-  if (!bakedLoaded && !g_bakeAtlasMode && providence_blocks_atlas_png != NULL &&
-      providence_blocks_atlas_sig == atlasSig &&
-      providence_blocks_atlas_npaths == npaths &&
-      providence_blocks_atlas_tilesPerRow == tilesPerRow &&
-      providence_blocks_atlas_pixelSize == atlasPixelSize) {
-    atlasImage = LoadImageFromMemory(".png", providence_blocks_atlas_png,
-                                     (int)providence_blocks_atlas_png_len);
-    if (atlasImage.width == atlasPixelSize &&
-        atlasImage.height == atlasPixelSize)
-      bakedLoaded = true;
-    else if (atlasImage.data != NULL)
-      UnloadImage(atlasImage);
-  }
+  Image atlasImage = Atlas_LoadEmbedded(&emb, atlasSig, npaths, tilesPerRow,
+                                        atlasPixelSize, &bakedLoaded);
   if (!bakedLoaded) {
-    atlasImage =
-        GenImageColor(atlasPixelSize, atlasPixelSize, (Color){0, 0, 0, 0});
-    for (int i = 0; i < npaths; i++) {
-      Image tile = LoadImage(paths[i]);
-      if (tile.width > TEXTURE_SIZE || tile.height > TEXTURE_SIZE) {
-        Rectangle crop = {
-            0, 0,
-            (float)(tile.width < TEXTURE_SIZE ? tile.width : TEXTURE_SIZE),
-            (float)(tile.height < TEXTURE_SIZE ? tile.height : TEXTURE_SIZE)};
-        ImageCrop(&tile, crop);
-      }
-      int tileX = (i % tilesPerRow) * TEXTURE_SIZE;
-      int tileY = (i / tilesPerRow) * TEXTURE_SIZE;
-      int offX = (TEXTURE_SIZE - tile.width) / 2;
-      int offY = (TEXTURE_SIZE - tile.height) / 2;
-      if (offX < 0)
-        offX = 0;
-      if (offY < 0)
-        offY = 0;
-      ImageDrawImage(&atlasImage, tile, tileX + offX, tileY + offY, WHITE);
-      UnloadImage(tile);
-    }
+    atlasImage = Atlas_Compose((const char *const *)paths, npaths,
+                               TEXTURE_SIZE, tilesPerRow, atlasPixelSize);
     if (g_bakeAtlasMode) {
-      AtlasBakeEnsureDir();
-      ExportImage(atlasImage, "build/atlas/blocks.png");
-      if (atlasImage.format == PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 &&
-          atlasImage.data != NULL) {
-        FILE *rf = fopen("build/atlas/blocks.raw", "wb");
-        if (rf != NULL) {
-          fwrite(atlasImage.data, 1,
-                 (size_t)atlasImage.width * (size_t)atlasImage.height * 4, rf);
-          fclose(rf);
-        }
-      }
+      Atlas_Export(&atlasImage, "build/atlas", "blocks");
       AtlasBakeWriteMeta("build/atlas/blocks.meta", atlasSig, npaths,
                          tilesPerRow, atlasPixelSize);
     }
   }
-  if (atlasTexture.id != 0)
-    UnloadTexture(atlasTexture);
-  atlasTexture.id = 0;
   if (g_deferTextureUploads) {
     pendingAtlasImage = atlasImage;
     hasPendingAtlas = true;
@@ -554,52 +470,17 @@ BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
   return bt;
 }
 
-static uint32_t *blockNameHashSlots;
-static int blockNameHashCap = 0;
+static NameMap blockNameMap;
 static BlockId blockHashIndexed = 0;
 
-static uint64_t BlockHashStr(const char *s) {
-  uint64_t h = 1469598103934665603ULL;
-  for (; *s; s++) {
-    h ^= (unsigned char)*s;
-    h *= 1099511628211ULL;
-  }
-  return h;
-}
-
-static void BlockHashInsert(BlockId id) {
-  const char *name = defs[id].name;
-  if (name == NULL)
-    return;
-  int mask = blockNameHashCap - 1;
-  int idx = (int)(BlockHashStr(name) & (uint64_t)mask);
-  for (;;) {
-    uint32_t slot = blockNameHashSlots[idx];
-    if (slot == 0) {
-      blockNameHashSlots[idx] = (uint32_t)id + 1;
-      return;
-    }
-    if (strcmp(defs[slot - 1].name, name) == 0)
-      return;
-    idx = (idx + 1) & mask;
-  }
-}
-
 static void BlockHashSync(void) {
-  if (blockNameHashSlots != NULL && blockHashIndexed == blockCount)
-    return;
-  if (blockNameHashSlots == NULL || blockHashIndexed > blockCount ||
-      blockNameHashCap < (int)blockCount * 2 + 16) {
-    int need = 16;
-    while (need < (int)blockCount * 2 + 16)
-      need <<= 1;
-    free(blockNameHashSlots);
-    blockNameHashSlots = calloc((size_t)need, sizeof(uint32_t));
-    blockNameHashCap = need;
+  if (blockHashIndexed > blockCount) {
+    NameMap_Free(&blockNameMap);
+    NameMap_Init(&blockNameMap, false);
     blockHashIndexed = 0;
   }
   for (BlockId i = blockHashIndexed; i < blockCount; i++)
-    BlockHashInsert(i);
+    NameMap_Insert(&blockNameMap, defs[i].name, (uint32_t)i);
   blockHashIndexed = blockCount;
 }
 
@@ -609,19 +490,10 @@ BlockId Block_FromName(const char *name) {
   BlockHashLock();
   BlockId result = BLOCK_AIR;
   BlockHashSync();
-  if (blockNameHashSlots != NULL) {
-    int mask = blockNameHashCap - 1;
-    int idx = (int)(BlockHashStr(name) & (uint64_t)mask);
-    for (;;) {
-      uint32_t slot = blockNameHashSlots[idx];
-      if (slot == 0)
-        break;
-      if (strcmp(defs[slot - 1].name, name) == 0) {
-        result = (BlockId)(slot - 1);
-        goto done;
-      }
-      idx = (idx + 1) & mask;
-    }
+  uint32_t found = NameMap_Find(&blockNameMap, name);
+  if (found != NAME_MAP_NONE) {
+    result = (BlockId)found;
+    goto done;
   }
   for (BlockId i = 0; i < blockCount; i++)
     if (registry[i].name && strcmp(registry[i].name, name) == 0) {
