@@ -977,8 +977,7 @@ static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
     Vector3 *nn = realloc(normals, (size_t)vertCount * sizeof(Vector3));
     if (nn != NULL)
       normals = nn;
-    float *nt =
-        realloc(texcoords, (size_t)vertCount * 2 * sizeof(float));
+    float *nt = realloc(texcoords, (size_t)vertCount * 2 * sizeof(float));
     if (nt != NULL)
       texcoords = nt;
     unsigned char *nc =

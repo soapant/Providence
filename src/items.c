@@ -201,30 +201,31 @@ void Item_InitRegistry(void) {
   uint16_t *slotIndex = malloc(sizeof(uint16_t) * allocCount);
   int npaths = 0;
   for (int i = 0; i < allCount; i++) {
-    tileIndex[i] = (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
-                                      all[i].def.icon);
-    overlayIndex[i] = all[i].def.overlayIcon
-                          ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
-                                               tileMask, all[i].def.overlayIcon)
-                          : 0;
-    slotIndex[i] = all[i].def.slotIcon
-                       ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
-                                            all[i].def.slotIcon)
-                       : 0;
+    tileIndex[i] = (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
+                                               tileMask, all[i].def.icon);
+    overlayIndex[i] =
+        all[i].def.overlayIcon
+            ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
+                                          all[i].def.overlayIcon)
+            : 0;
+    slotIndex[i] =
+        all[i].def.slotIcon
+            ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
+                                          all[i].def.slotIcon)
+            : 0;
   }
 
   int tilesPerRow = Atlas_TilesPerRow(npaths, MIN_TILES_PER_ROW);
   atlasTilesPerRow = tilesPerRow;
   atlasPixelSize = tilesPerRow * ITEM_ICON_SIZE;
 
-  uint64_t atlasSig =
-      Atlas_ComputeSig("items", (const char *const *)paths, npaths,
-                       ITEM_ICON_SIZE, tilesPerRow);
+  uint64_t atlasSig = Atlas_ComputeSig("items", (const char *const *)paths,
+                                       npaths, ITEM_ICON_SIZE, tilesPerRow);
 
   AtlasEmbedded emb = {
-      providence_items_atlas_raw, providence_items_atlas_raw_len,
-      providence_items_atlas_png, providence_items_atlas_png_len,
-      providence_items_atlas_sig, providence_items_atlas_npaths,
+      providence_items_atlas_raw,         providence_items_atlas_raw_len,
+      providence_items_atlas_png,         providence_items_atlas_png_len,
+      providence_items_atlas_sig,         providence_items_atlas_npaths,
       providence_items_atlas_tilesPerRow, providence_items_atlas_pixelSize};
   bool bakedLoaded = false;
   Image atlasImage = Atlas_LoadEmbedded(&emb, atlasSig, npaths, tilesPerRow,
@@ -554,7 +555,7 @@ void Item_LoadVoltageParts(const char *voltagePath) {
       continue;
     if (formCount >= formCap) {
       int newCap = formCap > 0 ? formCap * 2 : 16;
-      char(*grown)[96] = realloc(forms, (size_t)newCap * sizeof(*forms));
+      char (*grown)[96] = realloc(forms, (size_t)newCap * sizeof(*forms));
       if (grown == NULL)
         break;
       forms = grown;
@@ -669,7 +670,8 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
       continue;
     if (formCount >= formCap) {
       int newCap = formCap > 0 ? formCap * 2 : 32;
-      char(*grown)[128] = realloc(formFiles, (size_t)newCap * sizeof(*formFiles));
+      char (*grown)[128] =
+          realloc(formFiles, (size_t)newCap * sizeof(*formFiles));
       if (grown == NULL)
         break;
       formFiles = grown;

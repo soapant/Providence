@@ -47,10 +47,10 @@ const MaterialData *MaterialData_Find(const char *name);
 const MaterialData *MaterialData_First(void);
 const MaterialData *MaterialData_Next(const MaterialData *mat);
 
-#define MATERIALS_FOR_EACH(mat)                                               \
-  for (const MaterialData *(mat) = MaterialData_First(); (mat) != NULL;       \
+#define MATERIALS_FOR_EACH(mat)                                                \
+  for (const MaterialData *(mat) = MaterialData_First(); (mat) != NULL;        \
        (mat) = MaterialData_Next(mat))
 
-#define MATERIALS_FOR_EACH_VOLTAGE(mat)                                       \
+#define MATERIALS_FOR_EACH_VOLTAGE(mat)                                        \
   MATERIALS_FOR_EACH(mat)                                                      \
   if (Material_VoltageTierIndex(mat) >= 0)

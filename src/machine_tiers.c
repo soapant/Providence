@@ -134,7 +134,7 @@ static int MachineTierRegisterOne(const MachineTierDef *td, VoltageTier tier) {
 
   char idBase[32];
   Str_ToLower(idBase, sizeof(idBase),
-                td->idBase != NULL ? td->idBase : td->baseName);
+              td->idBase != NULL ? td->idBase : td->baseName);
 
   char name[64];
   char id[64];

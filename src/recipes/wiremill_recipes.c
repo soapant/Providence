@@ -15,25 +15,24 @@ static const WireRelation wireRelations[] = {
     {4, 8, 1, 8}, {8, 16, 1, 16}, {16, 32, 1, 32}, {32, 64, 1, 64},
 };
 
-
 RECIPE_MODULE(WiremillRelationRecipes, "wiremill", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-  char inName[192];
-  Material_FormName(inName, sizeof(inName), "ingot", mat->name);
-  for (size_t r = 0; r < sizeof(wireRelations) / sizeof(wireRelations[0]);
-       r++) {
-    const WireRelation *rel = &wireRelations[r];
-    char outName[192];
-    if (rel->outWire > 0)
-      snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
-               rel->outWire);
-    else
-      Material_FormName(outName, sizeof(outName), "wire_fine", mat->name);
-    char buf[512];
-    snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount, inName,
-             rel->outCount, outName, rel->mode);
-    recipe(buf);
-  }
+    char inName[192];
+    Material_FormName(inName, sizeof(inName), "ingot", mat->name);
+    for (size_t r = 0; r < sizeof(wireRelations) / sizeof(wireRelations[0]);
+         r++) {
+      const WireRelation *rel = &wireRelations[r];
+      char outName[192];
+      if (rel->outWire > 0)
+        snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
+                 rel->outWire);
+      else
+        Material_FormName(outName, sizeof(outName), "wire_fine", mat->name);
+      char buf[512];
+      snprintf(buf, sizeof(buf), "%d %s -> %d %s | mode:%d", rel->inCount,
+               inName, rel->outCount, outName, rel->mode);
+      recipe(buf);
+    }
   }
   recipe("1 Tin Pipe -> 2 Plain Bushing");
 }

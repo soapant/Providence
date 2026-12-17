@@ -460,8 +460,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     ItemStack drawStack = Gui_GetSlotStack(s);
     ItemStack *draw = &drawStack;
     bool ghostDraw = false;
-    if (draw->count == 0 &&
-        (s->flags & GUI_SLOT_FLAG_GHOST) && s->ghost.count > 0) {
+    if (draw->count == 0 && (s->flags & GUI_SLOT_FLAG_GHOST) &&
+        s->ghost.count > 0) {
       draw = &s->ghost;
       ghostDraw = true;
     }

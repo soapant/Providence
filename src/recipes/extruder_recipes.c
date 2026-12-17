@@ -33,35 +33,34 @@ static long RelationTicks(double timeMult, const MaterialData *mat) {
   return t < 1 ? 1 : t;
 }
 
-
 RECIPE_MODULE(ExtruderRelationRecipes, "extruder", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-  char inName[192];
-  Material_FormName(inName, sizeof(inName), "ingot", mat->name);
-  for (size_t r = 0;
-       r < sizeof(extruderRelations) / sizeof(extruderRelations[0]); r++) {
-    const ExtruderRelation *rel = &extruderRelations[r];
-    char outName[192];
-    if (rel->outForm != NULL)
-      Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
-    else
-      snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
-               rel->outWire);
-    char buf[512];
-    snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount,
-             inName, rel->mold, rel->outCount, outName,
-             RelationTicks(rel->timeMult, mat));
-    recipe(buf);
-  }
-  char plateName[192], pipeName[192];
-  Material_FormName(plateName, sizeof(plateName), "plate", mat->name);
-  Material_FormName(pipeName, sizeof(pipeName), "pipe", mat->name);
-  char pipeBuf[512];
-  snprintf(pipeBuf, sizeof(pipeBuf),
-           "1 %s + ~1 Extruder Mold Normal Pipe -> "
-           "1 %s",
-           plateName, pipeName);
-  recipe(pipeBuf);
+    char inName[192];
+    Material_FormName(inName, sizeof(inName), "ingot", mat->name);
+    for (size_t r = 0;
+         r < sizeof(extruderRelations) / sizeof(extruderRelations[0]); r++) {
+      const ExtruderRelation *rel = &extruderRelations[r];
+      char outName[192];
+      if (rel->outForm != NULL)
+        Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
+      else
+        snprintf(outName, sizeof(outName), "%s %dx Wire", mat->displayName,
+                 rel->outWire);
+      char buf[512];
+      snprintf(buf, sizeof(buf), "%d %s + ~1 %s -> %d %s | %ldt", rel->inCount,
+               inName, rel->mold, rel->outCount, outName,
+               RelationTicks(rel->timeMult, mat));
+      recipe(buf);
+    }
+    char plateName[192], pipeName[192];
+    Material_FormName(plateName, sizeof(plateName), "plate", mat->name);
+    Material_FormName(pipeName, sizeof(pipeName), "pipe", mat->name);
+    char pipeBuf[512];
+    snprintf(pipeBuf, sizeof(pipeBuf),
+             "1 %s + ~1 Extruder Mold Normal Pipe -> "
+             "1 %s",
+             plateName, pipeName);
+    recipe(pipeBuf);
   }
   recipe("3 Kaolin Dust + 1 Silica Dust -> 1 Unfired Ceramic Tube");
 }

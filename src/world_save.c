@@ -557,8 +557,8 @@ void World_ApplyPendingFluids(World *world) {
   for (int i = 0; i < world->pendingFluidCount; i++) {
     PendingFluidState *ps = &world->pendingFluids[i];
     PendingFluidApplyUd ud = {world, ps};
-    if (World_BlockStateEdit(world, ps->x, ps->y, ps->z,
-                             ApplyPendingFluidEdit, &ud)) {
+    if (World_BlockStateEdit(world, ps->x, ps->y, ps->z, ApplyPendingFluidEdit,
+                             &ud)) {
       free(ps->fluids);
       ps->fluids = NULL;
     } else {
@@ -601,8 +601,8 @@ void World_ApplyPendingEnergy(World *world) {
   for (int i = 0; i < world->pendingEnergyCount; i++) {
     PendingEnergyState *ps = &world->pendingEnergy[i];
     PendingEnergyApplyUd ud = {world, ps};
-    if (World_BlockStateEdit(world, ps->x, ps->y, ps->z,
-                             ApplyPendingEnergyEdit, &ud)) {
+    if (World_BlockStateEdit(world, ps->x, ps->y, ps->z, ApplyPendingEnergyEdit,
+                             &ud)) {
       free(ps->energy);
       ps->energy = NULL;
     } else {
@@ -1157,8 +1157,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
 
   for (int i = 0; ok && i < world->saveStateCount; i++) {
     SaveStateRef *ref = &world->saveStates[i];
-    ok = SaveWriteStateRecord(f, ref->x, ref->y, ref->z, ref->id,
-                              ref->state);
+    ok = SaveWriteStateRecord(f, ref->x, ref->y, ref->z, ref->id, ref->state);
   }
 
   uint32_t auxCount = (uint32_t)world->saveAuxCount;

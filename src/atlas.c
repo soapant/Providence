@@ -84,9 +84,9 @@ Image Atlas_Compose(const char *const *paths, int npaths, int tileSize,
       continue;
     Image tile = LoadImage(paths[i]);
     if (tile.width > tileSize || tile.height > tileSize) {
-      Rectangle crop = {0, 0,
-                        (float)(tile.width < tileSize ? tile.width : tileSize),
-                        (float)(tile.height < tileSize ? tile.height : tileSize)};
+      Rectangle crop = {
+          0, 0, (float)(tile.width < tileSize ? tile.width : tileSize),
+          (float)(tile.height < tileSize ? tile.height : tileSize)};
       ImageCrop(&tile, crop);
     }
     int tileX = (i % tilesPerRow) * tileSize;

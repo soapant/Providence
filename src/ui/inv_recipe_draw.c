@@ -526,11 +526,11 @@ void RecipeView_Draw(GameState *game, int w, int h) {
              tierName);
     float fontSize = Ui_Scale(20);
     float lineW = Ui_MeasureTextMarkup(line, fontSize);
-    Ui_DrawTextMarkup(
-        line,
-        (Vector2){(float)preview.panelX + ((float)preview.panelW - lineW) * 0.5f,
-                  (float)preview.panelY + 8.0f},
-        fontSize, WHITE);
+    Ui_DrawTextMarkup(line,
+                      (Vector2){(float)preview.panelX +
+                                    ((float)preview.panelW - lineW) * 0.5f,
+                                (float)preview.panelY + 8.0f},
+                      fontSize, WHITE);
   }
   {
     float btnSize = 28.0f;
@@ -592,8 +592,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       if (hot) {
         bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
         char missing[512];
-        bool canFill =
-            RecipeView_CanFill(game, r, missing, sizeof(missing));
+        bool canFill = RecipeView_CanFill(game, r, missing, sizeof(missing));
         if (missing[0] != '\0') {
           float fontSize = Ui_Scale(20);
           float lineH = fontSize * 1.35f;

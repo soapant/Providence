@@ -286,39 +286,39 @@ void Block_InitRegistry(void) {
       tileIndex[b][f] =
           (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask, p);
     }
-    slotTileIndex[b] = defs[b].slotTex
-                           ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
-                                                tileMask, defs[b].slotTex)
-                           : tileIndex[b][1];
-    armTileIndex[b] = defs[b].armTex
-                          ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
-                                               tileMask, defs[b].armTex)
-                          : tileIndex[b][2];
-    overlayTileIndex[b] = defs[b].overlayTex
-                              ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
-                                                   tileMask, defs[b].overlayTex)
-                              : tileIndex[b][3];
+    slotTileIndex[b] =
+        defs[b].slotTex ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
+                                                      tileMask, defs[b].slotTex)
+                        : tileIndex[b][1];
+    armTileIndex[b] =
+        defs[b].armTex ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
+                                                     tileMask, defs[b].armTex)
+                       : tileIndex[b][2];
+    overlayTileIndex[b] =
+        defs[b].overlayTex
+            ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
+                                          defs[b].overlayTex)
+            : tileIndex[b][3];
   }
 
   int tilesPerRow = Atlas_TilesPerRow(npaths, MIN_TILES_PER_ROW);
   atlasTilesPerRow = tilesPerRow;
   atlasPixelSize = tilesPerRow * TEXTURE_SIZE;
 
-  uint64_t atlasSig =
-      Atlas_ComputeSig("blocks", (const char *const *)paths, npaths,
-                       TEXTURE_SIZE, tilesPerRow);
+  uint64_t atlasSig = Atlas_ComputeSig("blocks", (const char *const *)paths,
+                                       npaths, TEXTURE_SIZE, tilesPerRow);
 
   AtlasEmbedded emb = {
-      providence_blocks_atlas_raw, providence_blocks_atlas_raw_len,
-      providence_blocks_atlas_png, providence_blocks_atlas_png_len,
-      providence_blocks_atlas_sig, providence_blocks_atlas_npaths,
+      providence_blocks_atlas_raw,         providence_blocks_atlas_raw_len,
+      providence_blocks_atlas_png,         providence_blocks_atlas_png_len,
+      providence_blocks_atlas_sig,         providence_blocks_atlas_npaths,
       providence_blocks_atlas_tilesPerRow, providence_blocks_atlas_pixelSize};
   bool bakedLoaded = false;
   Image atlasImage = Atlas_LoadEmbedded(&emb, atlasSig, npaths, tilesPerRow,
                                         atlasPixelSize, &bakedLoaded);
   if (!bakedLoaded) {
-    atlasImage = Atlas_Compose((const char *const *)paths, npaths,
-                               TEXTURE_SIZE, tilesPerRow, atlasPixelSize);
+    atlasImage = Atlas_Compose((const char *const *)paths, npaths, TEXTURE_SIZE,
+                               tilesPerRow, atlasPixelSize);
     if (g_bakeAtlasMode) {
       Atlas_Export(&atlasImage, "build/atlas", "blocks");
       AtlasBakeWriteMeta("build/atlas/blocks.meta", atlasSig, npaths,

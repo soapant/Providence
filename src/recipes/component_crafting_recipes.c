@@ -28,64 +28,63 @@ static const ComponentCraftRelation componentCraftRelations[] = {
 
 static const int wireBundleCounts[] = {2, 4, 8, 16, 32, 64};
 
-
 RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   MATERIALS_FOR_EACH(mat) {
-  char inName[192], outName[192], buf[512];
-  for (size_t r = 0;
-       r < sizeof(componentCraftRelations) / sizeof(componentCraftRelations[0]);
-       r++) {
-    const ComponentCraftRelation *rel = &componentCraftRelations[r];
-    Material_FormName(inName, sizeof(inName), rel->inForm, mat->name);
-    Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
-    char outBuf[256], inKey[256], toolKey[256];
-    snprintf(outBuf, sizeof(outBuf), "%d %s", rel->outCount, outName);
-    snprintf(inKey, sizeof(inKey), "I=%s", inName);
-    snprintf(toolKey, sizeof(toolKey), "T=~1 %s", rel->toolTag);
-    shaped(outBuf, rel->row1, rel->row2, rel->row3, inKey, toolKey);
-  }
+    char inName[192], outName[192], buf[512];
+    for (size_t r = 0; r < sizeof(componentCraftRelations) /
+                               sizeof(componentCraftRelations[0]);
+         r++) {
+      const ComponentCraftRelation *rel = &componentCraftRelations[r];
+      Material_FormName(inName, sizeof(inName), rel->inForm, mat->name);
+      Material_FormName(outName, sizeof(outName), rel->outForm, mat->name);
+      char outBuf[256], inKey[256], toolKey[256];
+      snprintf(outBuf, sizeof(outBuf), "%d %s", rel->outCount, outName);
+      snprintf(inKey, sizeof(inKey), "I=%s", inName);
+      snprintf(toolKey, sizeof(toolKey), "T=~1 %s", rel->toolTag);
+      shaped(outBuf, rel->row1, rel->row2, rel->row3, inKey, toolKey);
+    }
 
-  Material_FormName(inName, sizeof(inName), "ingot", mat->name);
-  char wire1x[192];
-  snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
-  snprintf(buf, sizeof(buf), "~1 tool:wire_cutter + 1 %s -> 1 %s", inName,
-           wire1x);
-  recipe(buf);
-
-  for (size_t w = 0; w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]);
-       w++) {
-    int n = wireBundleCounts[w];
-    char wireNx[192];
-    snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
-    snprintf(buf, sizeof(buf), "%d %s -> 1 %s", n, wire1x, wireNx);
+    Material_FormName(inName, sizeof(inName), "ingot", mat->name);
+    char wire1x[192];
+    snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
+    snprintf(buf, sizeof(buf), "~1 tool:wire_cutter + 1 %s -> 1 %s", inName,
+             wire1x);
     recipe(buf);
-  }
 
-  for (size_t w = 0;
-       w + 1 < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
-    int n = wireBundleCounts[w];
-    int n2 = wireBundleCounts[w + 1];
-    char wireNx[192], wireN2x[192];
-    snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
-    snprintf(wireN2x, sizeof(wireN2x), "%s %dx Wire", mat->displayName, n2);
-    snprintf(buf, sizeof(buf), "2 %s -> 1 %s", wireNx, wireN2x);
-    recipe(buf);
-  }
+    for (size_t w = 0;
+         w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
+      int n = wireBundleCounts[w];
+      char wireNx[192];
+      snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
+      snprintf(buf, sizeof(buf), "%d %s -> 1 %s", n, wire1x, wireNx);
+      recipe(buf);
+    }
 
-  for (size_t w = 0; w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]);
-       w++) {
-    int n = wireBundleCounts[w];
-    int half = n / 2;
-    char wireNx[192], wireHalf[192];
-    snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
-    if (half == 1)
-      snprintf(wireHalf, sizeof(wireHalf), "%s", wire1x);
-    else
-      snprintf(wireHalf, sizeof(wireHalf), "%s %dx Wire", mat->displayName,
-               half);
-    snprintf(buf, sizeof(buf), "1 %s -> 2 %s", wireNx, wireHalf);
-    recipe(buf);
-  }
+    for (size_t w = 0;
+         w + 1 < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
+      int n = wireBundleCounts[w];
+      int n2 = wireBundleCounts[w + 1];
+      char wireNx[192], wireN2x[192];
+      snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
+      snprintf(wireN2x, sizeof(wireN2x), "%s %dx Wire", mat->displayName, n2);
+      snprintf(buf, sizeof(buf), "2 %s -> 1 %s", wireNx, wireN2x);
+      recipe(buf);
+    }
+
+    for (size_t w = 0;
+         w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
+      int n = wireBundleCounts[w];
+      int half = n / 2;
+      char wireNx[192], wireHalf[192];
+      snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
+      if (half == 1)
+        snprintf(wireHalf, sizeof(wireHalf), "%s", wire1x);
+      else
+        snprintf(wireHalf, sizeof(wireHalf), "%s %dx Wire", mat->displayName,
+                 half);
+      snprintf(buf, sizeof(buf), "1 %s -> 2 %s", wireNx, wireHalf);
+      recipe(buf);
+    }
   }
   shaped("1 O Ring", "RR.", ".T.", "...", "R=Rubber", "T=~1 tool:hammer");
   shaped("1 Steel Linear Guide", "RRF", "...", "...", "R=Steel Rod",

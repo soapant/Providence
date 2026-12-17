@@ -48,6 +48,6 @@ VoltageTier VoltageTier_FromVoltage(uint64_t voltage);
 const VoltageTierDef *VoltageTier_First(void);
 const VoltageTierDef *VoltageTier_Next(const VoltageTierDef *td);
 
-#define VOLTAGES_FOR_EACH(td)                                                 \
-  for (const VoltageTierDef *(td) = VoltageTier_First(); (td) != NULL;        \
+#define VOLTAGES_FOR_EACH(td)                                                  \
+  for (const VoltageTierDef *(td) = VoltageTier_First(); (td) != NULL;         \
        (td) = VoltageTier_Next(td))
