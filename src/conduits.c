@@ -1,4 +1,5 @@
 #include "block.h"
+
 #include "module_init.h"
 #include "capability.h"
 #include "items.h"
@@ -6,8 +7,6 @@
 #include <stdint.h>
 
 #define FLUID_CONDUIT_CAPACITY 16000u
-/* Conduits tick every CONDUIT_TICK_INTERVAL game ticks; rates are per
-   conduit-tick, i.e. 4x the old per-game-tick rate at the same throughput. */
 #define FLUID_CONDUIT_RATE 4000u
 #define ITEM_CONDUIT_RATE 256u
 #define CONDUIT_TICK_INTERVAL 4
