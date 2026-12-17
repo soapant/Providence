@@ -539,8 +539,12 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     Vector2 mouse = GetMousePosition();
     bool hot = CheckCollisionPointRec(mouse, pullBtn);
     DrawPullButton(pullBtn, hot);
+    bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+    if (!game->guiSearchActive &&
+        (IsKeyPressed(KEY_C) ||
+         (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))))
+      PullFromNearby(game, r, shift);
     if (hot) {
-      bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
       const char *tip = shift ? "Pull all matching items into inventory"
                               : "Pull one craft from nearby storage (Shift: "
                                 "pull all)";
@@ -551,8 +555,6 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       DrawRectangle((int)tx - 4, (int)ty - 2, (int)tw + 8, (int)fs + 8,
                     (Color){0, 0, 0, 200});
       DrawTextEx(Ui_Font(), tip, (Vector2){tx, ty}, fs, 0, WHITE);
-      if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-        PullFromNearby(game, r, shift);
     }
   }
   {
