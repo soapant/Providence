@@ -100,6 +100,7 @@ typedef struct {
 
 typedef struct {
   int hop;
+  int dist;
   int mx, my, mz;
   int mside;
   int mslot;
@@ -186,6 +187,7 @@ static void RouteConduitItem(World *world, int x, int y, int z,
         {
           ConduitSink *sk = &sinks[sinkCount++];
           sk->hop = n.hop >= 0 ? n.hop : f;
+          sk->dist = n.dist;
           sk->mx = nx;
           sk->my = ny;
           sk->mz = nz;
