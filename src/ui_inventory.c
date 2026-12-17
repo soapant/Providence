@@ -90,11 +90,13 @@ void UiInventory_Update(GameState *game) {
         game->guiBookmarkScroll = 0;
     }
   }
+  bool clickedWidget = false;
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     bool inPullBtn = hasRight && CheckCollisionPointRec(m, itemPullBtnRect);
     bool inItemSearch = hasRight && CheckCollisionPointRec(m, right.searchRect);
     bool inSlotSearch = game->guiOpen && game->gui.showSearch &&
                         CheckCollisionPointRec(m, game->gui.searchRect);
+    clickedWidget = inPullBtn || inItemSearch || inSlotSearch;
     if (inPullBtn) {
       ItemId target = ResolveItemPullTarget(game->guiSearch);
       if (target != ITEM_NONE)
@@ -171,6 +173,7 @@ void UiInventory_Update(GameState *game) {
       if (mode > MACHINE_MODE_MAX)
         mode = MACHINE_MODE_MAX;
       BlockState_SetInt(modeSt, MACHINE_MODE_KEY, mode);
+      clickedWidget = true;
       sl = NULL;
     }
   }
@@ -465,6 +468,10 @@ void UiInventory_Update(GameState *game) {
       }
     }
   }
+
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !clickedWidget &&
+      game->cursorStack.count > 0 && sl == NULL && !game->recipeView.open)
+    Game_DropGuiStack(game, &game->cursorStack, true);
 
   if (!game->guiOpen)
     GuiScreen_Free(&tmp);
