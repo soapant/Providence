@@ -37,7 +37,12 @@ static Texture2D UiLoadTex(const char *path) {
 }
 
 void Ui_InitFont(void) {
-  uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 96, NULL, 0);
+  static int uiCodepoints[96];
+  for (int i = 0; i < 95; i++)
+    uiCodepoints[i] = 32 + i;
+  uiCodepoints[95] = 0xF063;
+  uiFont = LoadFontEx("assets/fonts/0xProtoNerdFont-Regular.ttf", 96,
+                      uiCodepoints, 96);
   GenTextureMipmaps(&uiFont.texture);
   SetTextureFilter(uiFont.texture, TEXTURE_FILTER_TRILINEAR);
   if (!uiTexLoaded) {

@@ -1249,6 +1249,171 @@ static bool RecipeView_SameIngredient(const Ingredient *a,
   return a->fluid == b->fluid;
 }
 
+#define PULL_RADIUS 16
+#define PULL_MAX_SOURCES 1024
+#define PULL_MAX_GROUPS 64
+
+typedef struct {
+  int x, y, z;
+  int dist2;
+} PullSource;
+
+typedef struct {
+  const Ingredient *ing;
+  uint64_t need;
+  uint64_t have;
+} PullGroup;
+
+static int PullSourceCmp(const void *a, const void *b) {
+  const PullSource *sa = (const PullSource *)a;
+  const PullSource *sb = (const PullSource *)b;
+  return (sa->dist2 > sb->dist2) - (sa->dist2 < sb->dist2);
+}
+
+static bool PullSlotAllowed(BlockType *bt, const MachineDef *m, int slot) {
+  if (bt != NULL && bt->busKind != BUS_NONE)
+    return bt->busKind == BUS_ITEM_OUTPUT;
+  if (m == NULL)
+    return true;
+  if (m->tickFn == NULL)
+    return true;
+  return slot >= 0 && slot < m->slotCount &&
+         m->slots[slot].role == MACHINE_SLOT_OUTPUT;
+}
+
+static int PullBlockSlots(BlockType *bt, const MachineDef *m) {
+  if (m != NULL && m->slotCount > 0)
+    return m->slotCount;
+  if (bt != NULL && (bt->connectKindMask & CONNECT_KIND_MASK(CAP_ITEM)) != 0)
+    return 1;
+  return 0;
+}
+
+static int CollectPullSources(GameState *game, PullSource *out, int max) {
+  Vector3 p = game->player.camera.position;
+  int px = (int)p.x, py = (int)p.y, pz = (int)p.z;
+  int n = 0;
+  for (int dx = -PULL_RADIUS; dx <= PULL_RADIUS; dx++)
+    for (int dz = -PULL_RADIUS; dz <= PULL_RADIUS; dz++)
+      for (int dy = -PULL_RADIUS; dy <= PULL_RADIUS; dy++) {
+        int x = px + dx, y = py + dy, z = pz + dz;
+        if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+          continue;
+        if (game->guiOpen && x == game->guiBlockX && y == game->guiBlockY &&
+            z == game->guiBlockZ)
+          continue;
+        BlockId id = (BlockId)World_GetBlock(&game->world, x, y, z);
+        if (id == BLOCK_AIR)
+          continue;
+        BlockType *bt = Block_GetType(id);
+        const MachineDef *m = Block_GetMachineDef(id);
+        if (PullBlockSlots(bt, m) <= 0)
+          continue;
+        if (n >= max)
+          continue;
+        out[n].x = x;
+        out[n].y = y;
+        out[n].z = z;
+        out[n].dist2 = dx * dx + dy * dy + dz * dz;
+        n++;
+      }
+  qsort(out, (size_t)n, sizeof(*out), PullSourceCmp);
+  return n;
+}
+
+static uint64_t InvRoomFor(const ItemStack *inv, int n, ItemId id) {
+  uint64_t maxs = ItemMaxStack(id), room = 0;
+  ItemStack probe = {id, 0, {0, 0}};
+  for (int i = 0; i < n; i++) {
+    if (inv[i].count == 0)
+      room += maxs;
+    else if (StacksMatch(inv[i], probe) && inv[i].count < maxs)
+      room += maxs - inv[i].count;
+  }
+  return room;
+}
+
+static void PullGroupFromSources(GameState *game, const PullSource *src,
+                                 int srcCount, PullGroup *g, bool uncapped) {
+  uint64_t want = uncapped ? UINT64_MAX : g->need - g->have;
+  for (int s = 0; s < srcCount && want > 0; s++) {
+    BlockId id =
+        (BlockId)World_GetBlock(&game->world, src[s].x, src[s].y, src[s].z);
+    if (id == BLOCK_AIR)
+      continue;
+    BlockType *bt = Block_GetType(id);
+    const MachineDef *m = Block_GetMachineDef(id);
+    int slots = PullBlockSlots(bt, m);
+    for (int sl = 0; sl < slots && want > 0; sl++) {
+      if (!PullSlotAllowed(bt, m, sl))
+        continue;
+      ItemStack cur = {0};
+      if (!World_BlockStateGetSlot(&game->world, src[s].x, src[s].y, src[s].z,
+                                   sl, &cur))
+        continue;
+      if (cur.count == 0 || cur.id == ITEM_NONE || cur.fluid.id != 0)
+        continue;
+      if (!Ingredient_MatchesItem(g->ing, cur.id))
+        continue;
+      uint64_t take = cur.count < want ? cur.count : want;
+      uint64_t room = InvRoomFor(game->mainInv, INV_SLOTS, cur.id);
+      if (take > room)
+        take = room;
+      if (take == 0)
+        continue;
+      ItemStack add = cur;
+      add.count = take;
+      AddToInventory(game->mainInv, INV_SLOTS, add);
+      cur.count -= take;
+      if (cur.count == 0)
+        ItemStack_Clear(&cur);
+      World_BlockStateSetSlot(&game->world, src[s].x, src[s].y, src[s].z, sl,
+                              cur);
+      g->have += take;
+      want -= take;
+    }
+  }
+}
+
+static uint64_t PullFromNearby(GameState *game, const Recipe *r,
+                               bool uncapped) {
+  if (game == NULL || r == NULL)
+    return 0;
+  PullGroup groups[PULL_MAX_GROUPS];
+  int groupCount = 0;
+  for (int i = 0; i < r->inputCount && groupCount < PULL_MAX_GROUPS; i++) {
+    const Ingredient *ing = &r->inputs[i];
+    if (ing->amount == 0 || ing->kind == INGREDIENT_FLUID)
+      continue;
+    bool dup = false;
+    for (int j = 0; j < groupCount; j++)
+      if (RecipeView_SameIngredient(ing, groups[j].ing)) {
+        groups[j].need += ing->amount;
+        dup = true;
+        break;
+      }
+    if (dup)
+      continue;
+    groups[groupCount].ing = ing;
+    groups[groupCount].need = ing->amount;
+    groups[groupCount].have = 0;
+    groupCount++;
+  }
+  if (groupCount == 0)
+    return 0;
+  PullSource *sources = malloc(sizeof(*sources) * PULL_MAX_SOURCES);
+  if (sources == NULL)
+    return 0;
+  int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
+  uint64_t total = 0;
+  for (int g = 0; g < groupCount; g++) {
+    PullGroupFromSources(game, sources, srcCount, &groups[g], uncapped);
+    total += groups[g].have;
+  }
+  free(sources);
+  return total;
+}
+
 static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
                                    char *missing, size_t missingCap) {
   if (game == NULL || r == NULL)
@@ -2272,6 +2437,40 @@ static void RecipeView_Draw(GameState *game, int w, int h) {
         (Vector2){(float)preview.panelX + ((float)preview.panelW - w) * 0.5f,
                   (float)preview.panelY + 8.0f},
         fontSize, WHITE);
+  }
+  {
+    float btnSize = 28.0f;
+    Rectangle pullBtn = {(float)(l.panelX + l.panelW - btnSize - 14),
+                         (float)(l.mainY - 2 * btnSize - 18), btnSize, btnSize};
+    Vector2 mouse = GetMousePosition();
+    bool hot = CheckCollisionPointRec(mouse, pullBtn);
+    Texture2D slotTex = Ui_TexSlot();
+    if (slotTex.id != 0)
+      Ui_DrawPanelTex(slotTex, pullBtn, Ui_Tint(hot));
+    else {
+      DrawRectangleRec(pullBtn, hot ? (Color){90, 90, 60, 230}
+                                   : (Color){40, 40, 50, 230});
+      DrawRectangleLinesEx(pullBtn, 2, hot ? YELLOW : GRAY);
+    }
+    DrawTextEx(Ui_Font(), "\xEF\x81\xA3",
+               (Vector2){pullBtn.x + 7, pullBtn.y - 1}, Ui_Scale(28), 0,
+               hot ? YELLOW : WHITE);
+    if (hot) {
+      bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+      const char *tip = shift
+                            ? "Pull all matching items into inventory"
+                            : "Pull one craft from nearby storage (Shift: "
+                              "pull all)";
+      float fs = Ui_Scale(20);
+      float tw = MeasureTextEx(Ui_Font(), tip, fs, 0).x;
+      float tx = pullBtn.x - tw - 8.0f;
+      float ty = pullBtn.y + 2.0f;
+      DrawRectangle((int)tx - 4, (int)ty - 2, (int)tw + 8, (int)fs + 8,
+                    (Color){0, 0, 0, 200});
+      DrawTextEx(Ui_Font(), tip, (Vector2){tx, ty}, fs, 0, WHITE);
+      if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+        PullFromNearby(game, r, shift);
+    }
   }
   {
     float btnSize = 28.0f;
