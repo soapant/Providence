@@ -856,11 +856,8 @@ static bool SaveWriteStateRecord(FILE *f, World *world, int32_t x, int32_t y,
   int32_t progress = st->progress;
   int32_t slotCount = st->slotCount;
   int32_t kvCount = st->kvCount;
+  (void)world; /* onSave runs under lock during World's snapshot phase */
   BlockType *saveBt = Block_GetType(saveId);
-  if (world->schedulingEnabled && saveBt->onSave != NULL) {
-    saveBt->onSave(world, x, y, z, saveId, st);
-    kvCount = st->kvCount;
-  }
   int32_t schemaVersion = saveBt->schemaVersion;
   bool ok = fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
             fwrite(&z, 4, 1, f) == 1 && fwrite(&progress, 4, 1, f) == 1 &&
@@ -887,28 +884,126 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   char tmpPath[512];
   snprintf(tmpPath, sizeof(tmpPath), "%s.tmp", path);
 
+  /* Snapshot everything the write touches while holding the lock, then
+     release it for file I/O so workers and ticks aren't stalled on disk. */
   WORLD_LOCK(world);
+  uint32_t version = gSaveWriteVersion;
+  uint32_t editCount = (uint32_t)world->editCount;
+  uint64_t seed = world->seed;
+  Edit *editsCopy = NULL;
+  if (editCount > 0) {
+    editsCopy = malloc((size_t)editCount * sizeof(Edit));
+    if (editsCopy != NULL)
+      memcpy(editsCopy, world->edits, (size_t)editCount * sizeof(Edit));
+    else
+      editCount = 0;
+  }
+  World_CollectSaveRefs(world);
+  BlockState **origStates = NULL;
+  BlockState **snapStates = NULL;
+  bool snapOk = true;
+  if (world->saveStateCount > 0) {
+    origStates =
+        malloc((size_t)world->saveStateCount * sizeof(BlockState *));
+    snapStates =
+        malloc((size_t)world->saveStateCount * sizeof(BlockState *));
+    snapOk = origStates != NULL && snapStates != NULL;
+    if (snapOk) {
+      memset(snapStates, 0,
+             (size_t)world->saveStateCount * sizeof(BlockState *));
+      for (int i = 0; snapOk && i < world->saveStateCount; i++) {
+        SaveStateRef *ref = &world->saveStates[i];
+        BlockState *orig = ref->state;
+        origStates[i] = orig;
+        if (world->schedulingEnabled) {
+          BlockType *bt = Block_GetType(ref->id);
+          if (bt != NULL && bt->onSave != NULL)
+            bt->onSave(world, ref->x, ref->y, ref->z, ref->id, orig);
+        }
+        BlockState *snap = calloc(1, sizeof(BlockState));
+        if (snap == NULL) {
+          snapOk = false;
+          break;
+        }
+        snapStates[i] = snap;
+        snap->progress = orig->progress;
+        if (orig->slotCount > 0) {
+          if (!BlockState_EnsureSlots(snap, orig->slotCount)) {
+            snapOk = false;
+            break;
+          }
+          memcpy(snap->slots, orig->slots,
+                 (size_t)orig->slotCount * sizeof(ItemStack));
+        }
+        if (orig->kvCount > 0) {
+          if (!BlockStateEnsureKV(snap, orig->kvCount)) {
+            snapOk = false;
+            break;
+          }
+          snap->kvCount = orig->kvCount;
+          memcpy(snap->kv, orig->kv,
+                 (size_t)orig->kvCount * sizeof(BlockKV));
+        }
+        if (orig->fluidCount > 0) {
+          if (!BlockStateEnsureFluids(snap, orig->fluidCount)) {
+            snapOk = false;
+            break;
+          }
+          memcpy(snap->fluids, orig->fluids,
+                 (size_t)orig->fluidCount * sizeof(BlockFluidTank));
+        }
+        if (orig->energyCount > 0) {
+          if (!BlockStateEnsureEnergy(snap, orig->energyCount)) {
+            snapOk = false;
+            break;
+          }
+          memcpy(snap->energy, orig->energy,
+                 (size_t)orig->energyCount * sizeof(BlockEnergyStorage));
+        }
+      }
+    }
+  }
+  if (!snapOk) {
+    if (snapStates != NULL)
+      for (int i = 0; i < world->saveStateCount; i++)
+        BlockStateFree(snapStates[i]);
+    free(snapStates);
+    free(origStates);
+    free(editsCopy);
+    WORLD_UNLOCK(world);
+    return false;
+  }
+  for (int i = 0; i < world->saveStateCount; i++)
+    world->saveStates[i].state = snapStates[i];
+  WORLD_UNLOCK(world);
+
   FILE *f = fopen(tmpPath, "wb");
   if (f == NULL) {
+    WORLD_LOCK(world);
+    for (int i = 0; i < world->saveStateCount; i++) {
+      world->saveStates[i].state = origStates[i];
+      BlockStateFree(snapStates[i]);
+    }
+    free(snapStates);
+    free(origStates);
+    World_FreeSaveRefs(world);
     WORLD_UNLOCK(world);
+    free(editsCopy);
     return false;
   }
 
   bool ok = true;
-  uint32_t version = gSaveWriteVersion;
-  uint32_t editCount = (uint32_t)world->editCount;
-
   ok = ok && fwrite(SAVE_MAGIC, 1, 8, f) == 8;
   ok = ok && fwrite(&version, 4, 1, f) == 1;
   if (gSaveWriteVersion >= 12)
-    ok = ok && fwrite(&world->seed, 8, 1, f) == 1;
+    ok = ok && fwrite(&seed, 8, 1, f) == 1;
   ok = ok && fwrite(&editCount, 4, 1, f) == 1;
 
-  for (int i = 0; ok && i < world->editCount; i++) {
-    int32_t x = world->edits[i].x;
-    int32_t y = world->edits[i].y;
-    int32_t z = world->edits[i].z;
-    BlockType *bt = Block_GetType(world->edits[i].id);
+  for (int i = 0; ok && i < (int)editCount; i++) {
+    int32_t x = editsCopy[i].x;
+    int32_t y = editsCopy[i].y;
+    int32_t z = editsCopy[i].z;
+    BlockType *bt = Block_GetType(editsCopy[i].id);
     const char *name = (bt != NULL && bt->name != NULL) ? bt->name : "Air";
     ok = ok && fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
          fwrite(&z, 4, 1, f) == 1 && WriteStr(f, name);
@@ -927,7 +1022,6 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   ok = ok && WriteStack(f, cursor != NULL ? cursor : &emptyCursor);
   ok = ok && fwrite(&hs, 4, 1, f) == 1;
 
-  World_CollectSaveRefs(world);
   uint32_t stateCount = (uint32_t)world->saveStateCount;
   ok = ok && fwrite(&stateCount, 4, 1, f) == 1;
 
@@ -983,10 +1077,19 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   }
   for (uint32_t si = 0; si < sectionCount; si++)
     free(sectionData[si]);
-  World_FreeSaveRefs(world);
 
   fclose(f);
+
+  WORLD_LOCK(world);
+  for (int i = 0; i < world->saveStateCount; i++) {
+    world->saveStates[i].state = origStates[i];
+    BlockStateFree(snapStates[i]);
+  }
+  free(snapStates);
+  free(origStates);
+  World_FreeSaveRefs(world);
   WORLD_UNLOCK(world);
+  free(editsCopy);
 
   if (!ok) {
     remove(tmpPath);

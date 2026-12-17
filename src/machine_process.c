@@ -27,6 +27,9 @@ static bool BlockState_CopyInto(BlockState *dst, const BlockState *src) {
   for (int i = 0; i < src->slotCount; i++)
     dst->slots[i] = src->slots[i];
   dst->progress = src->progress;
+  dst->recipeSig = src->recipeSig;
+  dst->recipeCache = src->recipeCache;
+  dst->recipeCacheValid = src->recipeCacheValid;
   int kvn = src->kvCount < 0 ? 0 : src->kvCount;
   if (kvn > dst->kvCap) {
     BlockKV *grown = realloc(dst->kv, (size_t)kvn * sizeof(BlockKV));
@@ -527,9 +530,44 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
 
   uint8_t mode = (uint8_t)BlockState_GetInt(ctx->state, MACHINE_MODE_KEY, 0);
   const char *recipeMachine = m->recipeId ? m->recipeId : m->id;
-  const Recipe *r = Recipes_MatchExtendedModeGated(
-      recipeMachine, inputs, matchN, fluids, inTankN, mode,
-      World_GetTechTier(ctx->world), (uint8_t)Machine_EffectiveTier(ctx));
+  const Recipe *r = NULL;
+  {
+    uint64_t sig = 1469598103934665603ULL;
+    sig ^= (uint64_t)mode + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
+    sig ^= (uint64_t)World_GetTechTier(ctx->world) + 0x9e3779b97f4a7c15ULL +
+           (sig << 6) + (sig >> 2);
+    sig ^= (uint64_t)Machine_EffectiveTier(ctx) + 0x9e3779b97f4a7c15ULL +
+           (sig << 6) + (sig >> 2);
+    for (int i = 0; i < matchN; i++) {
+      sig ^= (uint64_t)inputs[i].id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
+             (sig >> 2);
+      sig ^= inputs[i].count + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
+      sig ^= (uint64_t)inputs[i].fluid.id + 0x9e3779b97f4a7c15ULL +
+             (sig << 6) + (sig >> 2);
+      sig ^= (uint64_t)inputs[i].fluid.amount + 0x9e3779b97f4a7c15ULL +
+             (sig << 6) + (sig >> 2);
+    }
+    for (int i = 0; i < inTankN; i++) {
+      sig ^= (uint64_t)fluids[i].id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
+             (sig >> 2);
+      sig ^= (uint64_t)fluids[i].amount + 0x9e3779b97f4a7c15ULL + (sig << 6) +
+             (sig >> 2);
+    }
+    bool cacheHit = ctx->state->recipeCacheValid &&
+                    ctx->state->recipeSig == sig;
+    if (cacheHit && ctx->state->recipeCache >= 0)
+      r = Recipes_Get(ctx->state->recipeCache);
+    if (!cacheHit) {
+      r = Recipes_MatchExtendedModeGated(
+          recipeMachine, inputs, matchN, fluids, inTankN, mode,
+          World_GetTechTier(ctx->world),
+          (uint8_t)Machine_EffectiveTier(ctx));
+      ctx->state->recipeSig = sig;
+      ctx->state->recipeCache =
+          r != NULL ? (int)(r - Recipes_Get(0)) : -1;
+      ctx->state->recipeCacheValid = true;
+    }
+  }
   if (!r) {
     if (ctx->state->progress != 0)
       ctx->state->progress = 0;

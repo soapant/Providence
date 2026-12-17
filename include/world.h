@@ -16,7 +16,7 @@
 #define TICK_DT (1.0f / (float)TICK_HZ)
 
 #define RANDOM_TICK_SPEED 3
-#define MAX_SCHEDULED_PER_TICK 4096
+#define MAX_SCHEDULED_PER_TICK 65536
 
 #define WORLD_HOME_SLOTS 64
 #define WORLD_HOME_NAME_MAX 48
@@ -113,6 +113,9 @@ typedef struct BlockState {
   BlockKV *kv;
   int kvCount;
   int kvCap;
+  uint64_t recipeSig;
+  int32_t recipeCache;
+  bool recipeCacheValid;
   BlockFluidTank *fluids;
   int fluidCount;
   int fluidCap;

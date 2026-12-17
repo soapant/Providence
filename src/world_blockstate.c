@@ -19,6 +19,15 @@ static bool WorldYInRange(int y) {
   return y >= WORLD_HEIGHT_BASE && y < WORLD_HEIGHT_BASE + WORLD_HEIGHT;
 }
 
+static BlockState **ChunkStatesEnsure(Chunk *c) {
+  if (c == NULL)
+    return NULL;
+  if (c->states == NULL)
+    c->states = calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE,
+                       sizeof(BlockState *));
+  return c->states;
+}
+
 void World_ClearBlockStateLocked(Chunk *c, int lx, int ly, int lz) {
   if (c->states == NULL)
     return;
@@ -81,7 +90,7 @@ bool World_BlockStateSetInt(World *world, int x, int y, int z, const char *key,
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   bool ok = false;
-  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+  if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
     if (c->states[idx] == NULL)
@@ -132,9 +141,30 @@ bool World_BlockStateReadController(World *world, int x, int y, int z,
     return false;
   WORLD_LOCK(world);
   BlockState *st = WorldStateAtLocked(world, x, y, z);
-  int32_t cx = BlockState_GetInt(st, BLOCK_CTRL_X_KEY, INT32_MIN);
-  int32_t cy = BlockState_GetInt(st, BLOCK_CTRL_Y_KEY, INT32_MIN);
-  int32_t cz = BlockState_GetInt(st, BLOCK_CTRL_Z_KEY, INT32_MIN);
+  int32_t cx = INT32_MIN, cy = INT32_MIN, cz = INT32_MIN;
+  int32_t ctrlId = BLOCK_AIR;
+  bool hasId = false;
+  if (st != NULL) {
+    for (int i = 0; i < st->kvCount; i++) {
+      BlockKV *e = &st->kv[i];
+      if (e->type != BLOCK_KV_INT)
+        continue;
+      if (cx == INT32_MIN &&
+          strncmp(e->key, BLOCK_CTRL_X_KEY, BLOCK_KV_KEY_MAX) == 0)
+        cx = e->i;
+      else if (cy == INT32_MIN &&
+               strncmp(e->key, BLOCK_CTRL_Y_KEY, BLOCK_KV_KEY_MAX) == 0)
+        cy = e->i;
+      else if (cz == INT32_MIN &&
+               strncmp(e->key, BLOCK_CTRL_Z_KEY, BLOCK_KV_KEY_MAX) == 0)
+        cz = e->i;
+      else if (!hasId &&
+               strncmp(e->key, BLOCK_CTRL_ID_KEY, BLOCK_KV_KEY_MAX) == 0) {
+        ctrlId = e->i;
+        hasId = true;
+      }
+    }
+  }
   bool has = cx != INT32_MIN && cy != INT32_MIN && cz != INT32_MIN;
   if (has) {
     if (outX)
@@ -144,20 +174,30 @@ bool World_BlockStateReadController(World *world, int x, int y, int z,
     if (outZ)
       *outZ = (int)cz;
     if (outCtrlId)
-      *outCtrlId = BlockState_GetInt(st, BLOCK_CTRL_ID_KEY, BLOCK_AIR);
+      *outCtrlId = ctrlId;
     BlockState *cst = WorldStateAtLocked(world, (int)cx, (int)cy, (int)cz);
     if (cst != NULL) {
+      bool mcx = false, mcy = false, mcz = false;
+      int32_t formed = 0;
+      for (int i = 0; i < cst->kvCount; i++) {
+        BlockKV *e = &cst->kv[i];
+        if (e->type != BLOCK_KV_INT)
+          continue;
+        if (!mcx && strncmp(e->key, BLOCK_CTRL_X_KEY, BLOCK_KV_KEY_MAX) == 0)
+          mcx = true;
+        else if (!mcy &&
+                 strncmp(e->key, BLOCK_CTRL_Y_KEY, BLOCK_KV_KEY_MAX) == 0)
+          mcy = true;
+        else if (!mcz &&
+                 strncmp(e->key, BLOCK_CTRL_Z_KEY, BLOCK_KV_KEY_MAX) == 0)
+          mcz = true;
+        else if (strncmp(e->key, BLOCK_MB_FORMED_KEY, BLOCK_KV_KEY_MAX) == 0)
+          formed = e->i;
+      }
       if (outCtrlHasMarkers)
-        *outCtrlHasMarkers =
-            BlockState_GetInt(cst, BLOCK_CTRL_X_KEY, INT32_MIN) != INT32_MIN &&
-                    BlockState_GetInt(cst, BLOCK_CTRL_Y_KEY, INT32_MIN) !=
-                        INT32_MIN &&
-                    BlockState_GetInt(cst, BLOCK_CTRL_Z_KEY, INT32_MIN) !=
-                        INT32_MIN
-                ? 1
-                : 0;
+        *outCtrlHasMarkers = (mcx && mcy && mcz) ? 1 : 0;
       if (outFormed)
-        *outFormed = BlockState_GetInt(cst, BLOCK_MB_FORMED_KEY, 0);
+        *outFormed = formed;
     }
   }
   WORLD_UNLOCK(world);
@@ -181,7 +221,7 @@ bool World_BlockStateEnsureSlots(World *world, int x, int y, int z, int count) {
   WORLD_LOCK(world);
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   bool ok = false;
-  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+  if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
     if (c->states[idx] == NULL)
@@ -222,7 +262,7 @@ bool World_BlockStateSetSlot(World *world, int x, int y, int z, int slot,
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   bool ok = false;
-  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+  if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
     if (c->states[idx] == NULL)
@@ -267,7 +307,7 @@ bool World_BlockStateSetProgress(World *world, int x, int y, int z,
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   bool ok = false;
-  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+  if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
     if (c->states[idx] == NULL)
@@ -351,7 +391,7 @@ bool World_BlockStateEnsureFluids(World *world, int x, int y, int z,
   WORLD_LOCK(world);
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   bool ok = false;
-  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+  if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
     if (c->states[idx] == NULL)
@@ -396,7 +436,7 @@ bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank,
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   bool ok = false;
-  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+  if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
     if (c->states[idx] == NULL)
@@ -425,7 +465,7 @@ uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
   uint32_t moved = 0;
-  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+  if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
     if (c->states[idx] == NULL)
@@ -777,7 +817,7 @@ void World_BlockStateEdit(World *world, int x, int y, int z,
   WORLD_LOCK(world);
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
-  if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
+  if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
     if (c->states[idx] == NULL)
@@ -997,12 +1037,19 @@ void World_SetTint(World *world, int x, int y, int z, uint8_t tint) {
     return;
   WORLD_LOCK(world);
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
-  if (c != NULL && c->state != CHUNK_QUEUED && c->tint != NULL) {
-    c->tint[((LocalCoord(x) * WORLD_HEIGHT) + (y - WORLD_HEIGHT_BASE)) *
-                CHUNK_SIZE +
-            LocalCoord(z)] = tint;
-    c->blockVersion++;
-    QueueMesh(world, c);
+  if (c != NULL && c->state != CHUNK_QUEUED) {
+    if (c->tint == NULL) {
+      c->tint = malloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
+      if (c->tint != NULL)
+        memset(c->tint, 255, (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
+    }
+    if (c->tint != NULL) {
+      c->tint[((LocalCoord(x) * WORLD_HEIGHT) + (y - WORLD_HEIGHT_BASE)) *
+                  CHUNK_SIZE +
+              LocalCoord(z)] = tint;
+      c->blockVersion++;
+      QueueMesh(world, c);
+    }
   }
   WORLD_UNLOCK(world);
 }

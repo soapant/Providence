@@ -72,6 +72,8 @@ void ChunkTickableUpdate(Chunk *c, int lx, int ly, int lz, BlockId oldId,
                          BlockId newId);
 void SeedChunkTicksLocked(World *world, Chunk *chunk);
 void TickRemoveChunkLocked(World *world, int cx, int cz);
+void TickRemoveChunksLocked(World *world, const Chunk *const *chunks,
+                            int chunkCount);
 void ScheduleTickLocked(World *world, int x, int y, int z, BlockId type,
                         uint32_t delayTicks);
 void ScheduleTickLockedPrio(World *world, int x, int y, int z, BlockId type,

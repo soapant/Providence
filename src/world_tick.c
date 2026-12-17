@@ -16,9 +16,7 @@ static int ChunkTickableFind(const Chunk *c, uint32_t key) {
   return -1;
 }
 
-static void ChunkTickableAdd(Chunk *c, uint32_t key) {
-  if (ChunkTickableFind(c, key) >= 0)
-    return;
+static void ChunkTickableAppend(Chunk *c, uint32_t key) {
   if (c->tickableCount == c->tickableCap) {
     int nc = c->tickableCap == 0 ? 16 : c->tickableCap * 2;
     uint32_t *nt = realloc(c->tickables, (size_t)nc * sizeof(uint32_t));
@@ -28,6 +26,12 @@ static void ChunkTickableAdd(Chunk *c, uint32_t key) {
     c->tickableCap = nc;
   }
   c->tickables[c->tickableCount++] = key;
+}
+
+static void ChunkTickableAdd(Chunk *c, uint32_t key) {
+  if (ChunkTickableFind(c, key) >= 0)
+    return;
+  ChunkTickableAppend(c, key);
 }
 
 static void ChunkTickableRemove(Chunk *c, uint32_t key) {
@@ -43,7 +47,7 @@ void ChunkTickableRebuild(Chunk *c) {
     for (int iy = 0; iy < WORLD_HEIGHT; iy++)
       for (int z = 0; z < CHUNK_SIZE; z++)
         if (BlockIsTickable(c->blocks[x][iy][z]))
-          ChunkTickableAdd(c, TickKey(x, iy, z));
+          ChunkTickableAppend(c, TickKey(x, iy, z));
 }
 
 void ChunkTickableUpdate(Chunk *c, int lx, int iy, int lz, BlockId oldId,
@@ -260,19 +264,48 @@ void ScheduleTickLocked(World *world, int x, int y, int z, BlockId type,
   ScheduleTickLockedPrio(world, x, y, z, type, delay, 0);
 }
 
-void TickRemoveChunkLocked(World *world, int cx, int cz) {
+static int ChunkKeyCmp(const void *a, const void *b) {
+  int64_t ka = *(const int64_t *)a;
+  int64_t kb = *(const int64_t *)b;
+  return (ka > kb) - (ka < kb);
+}
+
+void TickRemoveChunksLocked(World *world, const Chunk *const *chunks,
+                            int chunkCount) {
+  if (world == NULL || chunks == NULL || chunkCount <= 0)
+    return;
+  int64_t *keys = malloc((size_t)chunkCount * sizeof(int64_t));
+  if (keys == NULL)
+    return;
+  for (int i = 0; i < chunkCount; i++)
+    keys[i] = ((int64_t)(uint32_t)chunks[i]->chunkX << 32) |
+              (uint32_t)chunks[i]->chunkZ;
+  qsort(keys, (size_t)chunkCount, sizeof(int64_t), ChunkKeyCmp);
   int w = 0;
   for (int i = 0; i < world->tickCount; i++) {
     ScheduledTick t = world->ticks[i];
-    if (ChunkCoord(t.x) == cx && ChunkCoord(t.z) == cz &&
+    int64_t key = ((int64_t)(uint32_t)ChunkCoord(t.x) << 32) |
+                  (uint32_t)ChunkCoord(t.z);
+    bool removed = bsearch(&key, keys, (size_t)chunkCount, sizeof(int64_t),
+                           ChunkKeyCmp) != NULL;
+    if (removed &&
         !World_DetachedStateExistsLocked(world, t.x, t.y, t.z, (BlockId)t.type))
       continue;
     world->ticks[w++] = t;
   }
+  free(keys);
   world->tickCount = w;
   for (int i = world->tickCount / 2 - 1; i >= 0; i--)
     TickSiftDown(world, i);
   TickSetRebuild(world);
+}
+
+void TickRemoveChunkLocked(World *world, int cx, int cz) {
+  Chunk tmp = {0};
+  tmp.chunkX = cx;
+  tmp.chunkZ = cz;
+  const Chunk *p = &tmp;
+  TickRemoveChunksLocked(world, &p, 1);
 }
 
 void SeedChunkTicksLocked(World *world, Chunk *chunk) {

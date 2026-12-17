@@ -183,8 +183,10 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
 
     if (limit > 0) {
       for (int ns = 0; ns < nbCount && limit > 0; ns++) {
-        if (!EnergyCap_StorageAllowsSide(&nb, ns, sideFromN[i]) ||
-            !EnergyCap_StorageCanExtract(&nb, ns))
+        bool allowsSide = false, canRecv = false, canExt = false;
+        EnergyCap_StorageSideChecks(&nb, ns, sideFromN[i], &allowsSide,
+                                    &canRecv, &canExt);
+        if (!allowsSide || !canExt)
           continue;
         uint64_t moved = EnergyCap_TransferOnSide(&nb, ns, &self, 0, limit,
                                                   sideFromN[i], sideToN[i]);
@@ -211,8 +213,10 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
         }
       }
       for (int nd = 0; nd < nbCount && limit > 0; nd++) {
-        if (!EnergyCap_StorageAllowsSide(&nb, nd, sideFromN[i]) ||
-            !EnergyCap_StorageCanReceive(&nb, nd))
+        bool allowsSide = false, canRecv = false, canExt = false;
+        EnergyCap_StorageSideChecks(&nb, nd, sideFromN[i], &allowsSide,
+                                    &canRecv, &canExt);
+        if (!allowsSide || !canRecv)
           continue;
         uint64_t want = limit < a ? limit : a;
         if (want == 0)

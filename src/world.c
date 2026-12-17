@@ -248,13 +248,8 @@ static void EnqueueIfMissing(World *world, int cx, int cz) {
   chunk->chunkZ = cz;
   chunk->state = CHUNK_QUEUED;
   chunk->blockVersion = 0;
-  chunk->tint = malloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
-  if (chunk->tint != NULL)
-    memset(chunk->tint, 255, (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE);
-  chunk->aux =
-      calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE, sizeof(uint16_t));
-  chunk->states = calloc((size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE,
-                         sizeof(BlockState *));
+  /* tint/aux/states stay NULL until first use: most chunks never need the
+     512KiB states array (or tint/aux), and getters already handle NULL. */
   ChunkMap_Insert(world, chunk);
   World_ReattachChunkStatesLocked(world, chunk);
   QueueJob(world->stream, JOB_TERRAIN, cx, cz);
@@ -269,18 +264,22 @@ static void PruneFarChunksLocked(World *world, int pcx, int pcz) {
     Chunk *c = world->table[i];
     if (c == NULL)
       continue;
-    if (ChebyshevDistance(c->chunkX, c->chunkZ, pcx, pcz) > rd + 1) {
+    if (!c->meshing &&
+        ChebyshevDistance(c->chunkX, c->chunkZ, pcx, pcz) > rd + 1) {
       farChunks[farCount++] = c;
     }
   }
   for (int i = 0; i < farCount; i++) {
     Chunk *c = farChunks[i];
-    if (c->meshing)
-      continue;
     int idx = ChunkMap_FindIndex(world, c->chunkX, c->chunkZ);
-    ChunkMap_RemoveAt(world, idx);
+    if (idx >= 0)
+      ChunkMap_RemoveAt(world, idx);
     World_DetachChunkStatesLocked(world, c);
-    TickRemoveChunkLocked(world, c->chunkX, c->chunkZ);
+  }
+  if (farCount > 0)
+    TickRemoveChunksLocked(world, (const Chunk *const *)farChunks, farCount);
+  for (int i = 0; i < farCount; i++) {
+    Chunk *c = farChunks[i];
     if (c->state == CHUNK_LOADED && c->model.meshes != NULL) {
       UnloadModel(c->model);
     }
@@ -323,6 +322,9 @@ typedef struct {
   int *items;
   int count;
   int cap;
+  int *posKeys;
+  int *posVals;
+  int posCap;
 } EditBucket;
 
 typedef struct {
@@ -336,6 +338,66 @@ struct EditIndex {
   int capacity;
   int count;
 };
+
+static uint32_t EditPosHash(int key) {
+  uint32_t h = (uint32_t)key * 2654435761u;
+  return h ^ (h >> 16);
+}
+
+static void EditBucketPosGrow(EditBucket *b) {
+  int nc = b->posCap == 0 ? 64 : b->posCap * 2;
+  int *nk = malloc((size_t)nc * sizeof(int));
+  int *nv = malloc((size_t)nc * sizeof(int));
+  if (nk == NULL || nv == NULL) {
+    free(nk);
+    free(nv);
+    return;
+  }
+  for (int i = 0; i < nc; i++)
+    nk[i] = -1;
+  uint32_t mask = (uint32_t)nc - 1;
+  for (int i = 0; i < b->posCap; i++) {
+    if (b->posKeys[i] < 0)
+      continue;
+    uint32_t idx = EditPosHash(b->posKeys[i]) & mask;
+    while (nk[idx] >= 0)
+      idx = (idx + 1) & mask;
+    nk[idx] = b->posKeys[i];
+    nv[idx] = b->posVals[i];
+  }
+  free(b->posKeys);
+  free(b->posVals);
+  b->posKeys = nk;
+  b->posVals = nv;
+  b->posCap = nc;
+}
+
+static void EditBucketPosInsert(EditBucket *b, int key, int val) {
+  if (b->posCap == 0 || (b->count + 1) * 10 >= b->posCap * 7)
+    EditBucketPosGrow(b);
+  if (b->posCap == 0)
+    return;
+  uint32_t mask = (uint32_t)b->posCap - 1;
+  uint32_t idx = EditPosHash(key) & mask;
+  while (b->posKeys[idx] >= 0 && b->posKeys[idx] != key)
+    idx = (idx + 1) & mask;
+  b->posKeys[idx] = key;
+  b->posVals[idx] = val;
+}
+
+static int EditBucketPosFind(EditBucket *b, int key) {
+  if (b->posCap == 0)
+    return -1;
+  uint32_t mask = (uint32_t)b->posCap - 1;
+  uint32_t idx = EditPosHash(key) & mask;
+  for (;;) {
+    if (b->posKeys[idx] < 0)
+      return -1;
+    if (b->posKeys[idx] == key)
+      return b->posVals[idx];
+    idx = (idx + 1) & mask;
+  }
+}
 
 static void EditBucket_Push(EditBucket *b, int index) {
   if (b->count == b->cap) {
@@ -416,8 +478,11 @@ static void EditIndex_Free(struct EditIndex *ei) {
   if (ei == NULL)
     return;
   for (int i = 0; i < ei->capacity; i++)
-    if (ei->slots[i].used)
+    if (ei->slots[i].used) {
       free(ei->slots[i].bucket.items);
+      free(ei->slots[i].bucket.posKeys);
+      free(ei->slots[i].bucket.posVals);
+    }
   free(ei->slots);
   free(ei);
 }
@@ -430,9 +495,14 @@ void RecordEdit(World *world, int x, int y, int z, BlockId id) {
       world->editIndex ? EditIndex_FindOrCreate(world->editIndex, ChunkCoord(x),
                                                 ChunkCoord(z))
                        : NULL;
-  if (bucket != NULL) {
-    for (int i = 0; i < bucket->count; i++) {
-      Edit *e = &world->edits[bucket->items[i]];
+  int posKey = -1;
+  if (y >= WORLD_HEIGHT_BASE && y < WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+    posKey = (int)BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE,
+                                  LocalCoord(z));
+  if (bucket != NULL && posKey >= 0) {
+    int found = EditBucketPosFind(bucket, posKey);
+    if (found >= 0 && found < world->editCount) {
+      Edit *e = &world->edits[found];
       if (e->x == x && e->y == y && e->z == z) {
         e->id = id;
         return;
@@ -452,8 +522,11 @@ void RecordEdit(World *world, int x, int y, int z, BlockId id) {
   e->y = y;
   e->z = z;
   e->id = id;
-  if (bucket != NULL)
+  if (bucket != NULL) {
     EditBucket_Push(bucket, world->editCount - 1);
+    if (posKey >= 0)
+      EditBucketPosInsert(bucket, posKey, world->editCount - 1);
+  }
 }
 
 int BlockAtRel(const Chunk *nb[3][3], int rx, int iy, int rz) {
@@ -654,6 +727,7 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
 static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
   int connectableCount = 0;
   int overlayCount = 0;
+  int exposedCount = 0;
   for (int cx = 0; cx < CHUNK_SIZE; cx++)
     for (int cy = 0; cy < WORLD_HEIGHT; cy++)
       for (int cz = 0; cz < CHUNK_SIZE; cz++) {
@@ -663,10 +737,18 @@ static CompletedNode *BuildMeshData(Chunk *chunk, const Chunk *nb[3][3]) {
         } else if (cellId != BLOCK_AIR) {
           if (Block_HasOverlayTex(cellId))
             overlayCount++;
+          if ((cy == WORLD_HEIGHT - 1) || FaceVisibleAt(nb, cx, cy + 1, cz) ||
+              FaceVisibleAt(nb, cx, cy - 1, cz) ||
+              FaceVisibleAt(nb, cx - 1, cy, cz) ||
+              FaceVisibleAt(nb, cx + 1, cy, cz) ||
+              FaceVisibleAt(nb, cx, cy, cz + 1) ||
+              FaceVisibleAt(nb, cx, cy, cz - 1))
+            exposedCount++;
         }
       }
-  int maxVerts = CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE * 36 +
-                 connectableCount * 144 + overlayCount * 6;
+  int maxVerts = exposedCount * 36 + connectableCount * 144 + overlayCount * 6;
+  if (maxVerts <= 0)
+    maxVerts = 36;
   Vector3 *vertices = malloc((size_t)maxVerts * sizeof(Vector3));
   Vector3 *normals = malloc((size_t)maxVerts * sizeof(Vector3));
   float *texcoords = malloc((size_t)maxVerts * 2 * sizeof(float));
