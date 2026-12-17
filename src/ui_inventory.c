@@ -346,9 +346,11 @@ static void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   screen->itemListScroll = game->gui.itemListScroll;
   strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
   screen->search[sizeof(screen->search) - 1] = 0;
-  screen->searchActive = game->guiSearchActive;
+  screen->searchActive =
+      game->guiSearchActive && !game->guiSearchTargetSlots;
   screen->searchSelectAll = game->guiSearchActive && game->guiSearchSelectAll;
   screen->showSearch = true;
+  screen->searchPlaceholder = "search...";
   screen->searchRect = (Rectangle){(float)(x + pad), (float)searchY,
                                    (float)(width - 2 * pad), 52.0f};
   RebuildItemListCache(game->guiSearch, World_GetTechTier(&game->world));
@@ -2670,8 +2672,12 @@ void UiInventory_Update(GameState *game) {
     }
   }
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-    game->guiSearchActive =
-        hasRight && CheckCollisionPointRec(m, right.searchRect);
+    bool inItemSearch = hasRight && CheckCollisionPointRec(m, right.searchRect);
+    bool inSlotSearch =
+        game->guiOpen && game->gui.showSearch &&
+        CheckCollisionPointRec(m, game->gui.searchRect);
+    game->guiSearchActive = inItemSearch || inSlotSearch;
+    game->guiSearchTargetSlots = inSlotSearch && !inItemSearch;
     game->guiSearchSelectAll = false;
   }
   bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
@@ -3041,6 +3047,10 @@ void UiInventory_Update(GameState *game) {
   }
 
   if (game->guiSearchActive) {
+    char *buf =
+        game->guiSearchTargetSlots ? game->guiSlotSearch : game->guiSearch;
+    size_t cap = game->guiSearchTargetSlots ? sizeof(game->guiSlotSearch)
+                                            : sizeof(game->guiSearch);
     if ((IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL)) &&
         IsKeyPressed(KEY_A))
       game->guiSearchSelectAll = true;
@@ -3048,31 +3058,40 @@ void UiInventory_Update(GameState *game) {
     while ((ch = GetCharPressed()) != 0) {
       if (ch >= 32 && ch < 127) {
         if (game->guiSearchSelectAll) {
-          game->guiSearch[0] = 0;
+          buf[0] = 0;
           game->guiSearchSelectAll = false;
         }
-        int len = (int)strlen(game->guiSearch);
-        if (len < (int)sizeof(game->guiSearch) - 1) {
-          game->guiSearch[len] = (char)ch;
-          game->guiSearch[len + 1] = 0;
+        int len = (int)strlen(buf);
+        if (len < (int)cap - 1) {
+          buf[len] = (char)ch;
+          buf[len + 1] = 0;
         }
       }
     }
     if (IsKeyPressed(KEY_BACKSPACE) || IsKeyPressedRepeat(KEY_BACKSPACE)) {
       if (game->guiSearchSelectAll) {
-        game->guiSearch[0] = 0;
+        buf[0] = 0;
         game->guiSearchSelectAll = false;
       } else {
-        int len = (int)strlen(game->guiSearch);
+        int len = (int)strlen(buf);
         if (len > 0)
-          game->guiSearch[len - 1] = 0;
+          buf[len - 1] = 0;
       }
     }
   } else {
     game->guiSearchSelectAll = false;
   }
   if (IsKeyPressed(KEY_TAB)) {
-    game->guiSearchActive = !game->guiSearchActive;
+    bool hasSlotBox = game->guiOpen && game->gui.showSearch;
+    if (!game->guiSearchActive) {
+      game->guiSearchActive = true;
+      game->guiSearchTargetSlots = !hasRight && hasSlotBox;
+    } else if (!game->guiSearchTargetSlots && hasSlotBox) {
+      game->guiSearchTargetSlots = true;
+    } else {
+      game->guiSearchActive = false;
+      game->guiSearchTargetSlots = false;
+    }
     game->guiSearchSelectAll = false;
   }
   if (IsKeyPressed(KEY_ESCAPE)) {
@@ -3081,11 +3100,20 @@ void UiInventory_Update(GameState *game) {
     else {
       game->invOpen = false;
       game->guiSearchActive = false;
+      game->guiSearchTargetSlots = false;
       game->guiSearchSelectAll = false;
       DisableCursor();
       GetMouseDelta();
       game->skipMouseDelta = true;
     }
+  }
+  if (game->guiOpen && game->gui.showSearch) {
+    snprintf(game->gui.search, sizeof(game->gui.search), "%s",
+             game->guiSlotSearch);
+    game->gui.searchActive =
+        game->guiSearchActive && game->guiSearchTargetSlots;
+    game->gui.searchSelectAll =
+        game->gui.searchActive && game->guiSearchSelectAll;
   }
 }
 

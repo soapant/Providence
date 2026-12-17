@@ -14,6 +14,7 @@ static void ChestBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
                                struct GameState *game, const MachineDef *m,
                                ItemStack *previewSlots, bool bound) {
   (void)game;
+  Gui_AddSearchBox(scr, l);
   Rectangle viewport = {(float)l->contentX, (float)l->contentY,
                         (float)(l->panelW - l->pad * 2),
                         (float)(l->mainY - l->contentY)};

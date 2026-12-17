@@ -59,7 +59,9 @@ typedef struct GameState {
   int guiBlockX, guiBlockY, guiBlockZ;
   GuiScreen gui;
   char guiSearch[64];
+  char guiSlotSearch[64];
   bool guiSearchActive;
+  bool guiSearchTargetSlots;
   bool guiSearchSelectAll;
   int guiBookmarkScroll;
   int breakX, breakY, breakZ;

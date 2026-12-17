@@ -1051,6 +1051,55 @@ static void DrawFluidTexture(Fluid *fl, Rectangle dst) {
   DrawTexturePro(fl->texture, src, dst, (Vector2){0, 0}, 0, WHITE);
 }
 
+static bool SearchContainsCI(const char *hay, const char *needle) {
+  if (needle == NULL || needle[0] == '\0')
+    return true;
+  if (hay == NULL)
+    return false;
+  size_t nl = strlen(needle);
+  for (const char *p = hay; *p; p++) {
+    size_t i = 0;
+    while (i < nl && p[i] != '\0' &&
+           tolower((unsigned char)p[i]) == tolower((unsigned char)needle[i]))
+      i++;
+    if (i == nl)
+      return true;
+  }
+  return false;
+}
+
+static bool GuiSlotMatchesSearch(GuiSlot *s, const char *needle) {
+  if (s == NULL)
+    return false;
+  if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
+    FluidStack fs = {0, 0};
+    uint32_t cap = 0;
+    GuiSlot_Fluid(s, &fs, &cap);
+    if (fs.id == FLUID_NONE || fs.amount == 0)
+      return false;
+    Fluid *fl = Fluid_Get(fs.id);
+    const char *name = fl != NULL ? (fl->displayName != NULL ? fl->displayName
+                                                             : fl->name)
+                                  : NULL;
+    return SearchContainsCI(name, needle);
+  }
+  ItemStack st = Gui_GetSlotStack(s);
+  if (st.count == 0 || st.id == ITEM_NONE)
+    return false;
+  Item *it = Item_Get(st.id);
+  return it != NULL && SearchContainsCI(it->name, needle);
+}
+
+void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {
+  if (screen == NULL || l == NULL)
+    return;
+  screen->showSearch = true;
+  float w = 150.0f, h = 20.0f;
+  screen->searchRect =
+      (Rectangle){(float)(l->panelX + l->panelW) - w - (float)l->pad,
+                  (float)l->panelY + (float)l->pad, w, h};
+}
+
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   Rectangle panel = {(float)screen->panelX, (float)screen->panelY,
                      (float)screen->panelW, (float)screen->panelH};
@@ -1152,6 +1201,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       DrawTextEx(Ui_Font(), s->cornerText,
                  (Vector2){(float)(x + w - 22), (float)(y + h - 15)},
                  Ui_Scale(14), 0, (Color){255, 200, 80, 255});
+    if (screen->showSearch && screen->search[0] != '\0' && s->worldBound &&
+        (s->flags & GUI_SLOT_FLAG_INFO) == 0) {
+      if (GuiSlotMatchesSearch(s, screen->search))
+        DrawRectangleLinesEx((Rectangle){(float)x, (float)y, (float)w,
+                                         (float)h},
+                             2, (Color){255, 200, 60, 255});
+      else
+        DrawRectangle(x, y, w, h, (Color){0, 0, 0, 150});
+    }
     if (clip) {
       guiClipActive = false;
       EndScissorMode();
@@ -1296,21 +1354,24 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       DrawRectangleLines(boxX, boxY, boxW, boxH,
                          screen->searchActive ? YELLOW : LIGHTGRAY);
     }
-    const char *txt = screen->search[0] ? screen->search : "search...";
+    const char *placeholder =
+        screen->searchPlaceholder != NULL ? screen->searchPlaceholder : "";
+    const char *txt = screen->search[0] ? screen->search : placeholder;
     Vector2 tpos = {(float)(boxX + 4), (float)(boxY)-1};
-    float tsize = Ui_Scale(52);
+    float tsize = Ui_Scale(boxH);
     if (screen->searchActive && screen->searchSelectAll && screen->search[0]) {
       float selW = MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x;
       DrawRectangle((int)tpos.x, (int)tpos.y + 4, (int)selW,
                     (int)(tsize * 0.8f), (Color){60, 120, 200, 180});
     }
-    DrawTextEx(Ui_Font(), txt, tpos, tsize, 0,
-               screen->search[0] ? WHITE : GRAY);
+    if (txt[0] != '\0')
+      DrawTextEx(Ui_Font(), txt, tpos, tsize, 0,
+                 screen->search[0] ? WHITE : GRAY);
     if (screen->searchActive && !screen->searchSelectAll) {
       float tw = screen->search[0]
                      ? MeasureTextEx(Ui_Font(), screen->search, tsize, 0).x
                      : 0.0f;
-      DrawRectangle((int)(tpos.x + tw + 2), (int)tpos.y + 12, 2,
+      DrawRectangle((int)(tpos.x + tw + 2), (int)(tpos.y + tsize * 0.23f), 2,
                     (int)tsize / 1.5, WHITE);
     }
   }

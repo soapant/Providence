@@ -86,6 +86,7 @@ struct GuiScreen {
   char title[GUI_TITLE_MAX];
   void *ctx;
   char search[64];
+  const char *searchPlaceholder;
   bool searchActive;
   bool searchSelectAll;
   bool showSearch;
@@ -140,6 +141,10 @@ typedef struct GuiLayout {
 } GuiLayout;
 
 GuiLayout Gui_MakeLayout(int screenW, int screenH);
+/* Opt a screen into the shared search box (top-right of the panel). When
+   the search text is non-empty, world-bound slots whose items don't match
+   are darkened and matches are highlighted in GuiScreen_Draw. */
+void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l);
 void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m,
                           int screenH);
 void Gui_DrawRecipeArrow(GuiScreen *screen, void *user);

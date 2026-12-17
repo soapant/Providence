@@ -235,7 +235,9 @@ void Game_Init(GameState *game) {
   game->skipMouseDelta = false;
   game->guiSearchSelectAll = false;
   game->guiSearch[0] = '\0';
+  game->guiSlotSearch[0] = '\0';
   game->guiSearchActive = false;
+  game->guiSearchTargetSlots = false;
   game->placeCooldown = 0.0f;
   Ui_InitFont();
   uint64_t initialSeed = 0;
