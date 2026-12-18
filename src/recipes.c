@@ -1873,6 +1873,8 @@ static const Recipe *RecipesMatchExtendedMode(const char *machine,
     cursor[listCount] = 0;
     listCount++;
   }
+  const Recipe *matches[64];
+  int matchCount = 0;
   for (;;) {
     int idx = -1;
     for (int i = 0; i < listCount; i++) {
@@ -1894,17 +1896,26 @@ static const Recipe *RecipesMatchExtendedMode(const char *machine,
     if (hardwareTier >= 0 && r->energyType == RECIPE_ENERGY_EU &&
         r->voltageFloor > (uint8_t)hardwareTier)
       continue;
-    if (mode != 0 && r->mode != mode)
-      continue;
     bool itemOk = r->shaped ? ShapedGridMatches(r, items, itemCount)
                             : ShapelessItemsMatch(r, items, itemCount);
     if (!itemOk)
       continue;
     if (!FluidIngredientsMatch(r, fluids, fluidCount))
       continue;
-    return r;
+    if (mode == 0)
+      return r;
+    if (r->mode == mode)
+      return r;
+    if (matchCount < (int)(sizeof(matches) / sizeof(matches[0])))
+      matches[matchCount] = r;
+    matchCount++;
   }
-  return NULL;
+  if (matchCount == 0)
+    return NULL;
+  int n = matchCount < (int)(sizeof(matches) / sizeof(matches[0]))
+              ? matchCount
+              : (int)(sizeof(matches) / sizeof(matches[0]));
+  return matches[(mode - 1) % n];
 }
 
 const Recipe *Recipes_MatchExtended(const char *machine, const ItemStack *items,
