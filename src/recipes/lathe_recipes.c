@@ -16,7 +16,7 @@ RECIPE_MODULE(LatheRelationRecipes, "lathe", VOLT_ULV) {
   recipe("1 Steel Rod -> 1 Steel Linear Guide");
   recipe("1 Cast Iron Ingot -> 1 Cast Iron Headstock");
   recipe("1 Steel Ingot -> 1 Steel Lathe Chuck");
-  recipe("1 Copper Rod -> 2 Contact Tip");
+  recipe("1 Copper Rod -> 2 Contact Tip | mode:1");
   recipe("1 Copper Rod -> 2 Contact Pin");
   recipe("1 Oak Planks -> 2 Dowel Pin");
 }

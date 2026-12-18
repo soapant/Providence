@@ -74,7 +74,7 @@ static const VoltageRelation voltageRelations[] = {
      "1 Rectifier + 1 Contact Pin + 1 Gasket",
      "1 voltage_sensor", 0, 0},
     {"1 material_casing + 1 material_busbar + 1 material_winding + 1 Solid "
-     "Core + 1 Contact Pin + 1 Contact Tip + 1 Steel Spring + 1 Gasket",
+     "Core + 1 Contact Pin + 1 Contact Tip + 1 Gasket",
      "1 voltage_breaker", 0, 0},
 };
 

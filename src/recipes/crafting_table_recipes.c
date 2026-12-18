@@ -11,18 +11,22 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
            TextFormat("C=%s", Material_FormName("ingot", mat->name)),
            "T=~1 tool:wire_cutter");
   }
-  recipe("8 Oak Planks -> 1 Chest");
   recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
   recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");
   recipe("1 Oak Planks -> 2 Stick");
   recipe("4 Oak Planks + ~1 tool:hammer -> 1 Dowel Pin");
   shaped("1 Furnace", "CCC", "C.C", "CCC", "C=Cobblestone");
+  shaped("1 Chest", "CCC", "C.C", "CCC", "C=Oak Planks");
   recipe("6 Iron Dust + 2 Coal Dust -> 1 Steel Dust");
   recipe("4 Iron Dust + 2 Carbon Dust -> 1 Cast Iron Dust");
   recipe("4 Tin Dust + 2 Lead Dust -> 1 Solder Dust");
   recipe("2 Oak Log + ~1 tool:mortar -> 1 Wood Dust");
   recipe("5 Coal Dust + 2 Resin -> 1 Grease");
   shaped("1 Steel Retainer", "O.O", ".T.", "O.O", "O=Steel Ingot",
+         "T=~1 tool:hammer");
+  shaped("1 Contact Pin", "...", "OTO", "...", "O=Copper Rod",
+         "T=~1 tool:hammer");
+  shaped("1 Contact Tip", "...", ".T.", "O.O", "O=Copper Rod",
          "T=~1 tool:hammer");
   shaped("1 Steel Ball", "...", "OTO", "...", "O=Steel Ingot",
          "T=~1 tool:hammer");

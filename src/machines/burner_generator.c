@@ -59,9 +59,8 @@ static void BurnerGeneratorInit(void) {
 
   BlockDef b = {
       .name = "Burner Generator",
-      .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
-                           "assets/block/furnace_side.png",
-                           "assets/block/furnace_front.png"),
+      .overlayTex = "assets/block/machines/arc_furnace_overlay.png",
+      .casingBlock = "ULV Machine Casing",
       .solid = true,
       .drop = "Burner Generator",
       .onInteract = MachineInteractDefault,
