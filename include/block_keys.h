@@ -17,6 +17,7 @@
 
 #define MACHINE_FULL_TIME_KEY "__fullTime"
 #define MACHINE_MODE_KEY "__mode"
+#define MACHINE_STATUS_KEY "__status"
 #define MACHINE_FUEL_BURN_KEY "__fuelBurn"
 #define LEAF_DECAY_KEY "__leafDecay"
 #define MACHINE_RNG_KEY "__rng"

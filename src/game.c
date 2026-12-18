@@ -8,6 +8,7 @@
 #include "items.h"
 #include "recipes.h"
 #include "machines.h"
+#include "block_keys.h"
 #include "fluids.h"
 #include "capability.h"
 #include "multiblock.h"
@@ -1334,6 +1335,12 @@ static void DrawTargetInfo(GameState *game) {
                               inBuf, inN, fluidBuf, fluidN);
     if (r != NULL)
       recipeTime = r->time != 0 ? r->time : TICK_HZ;
+  }
+  if (st != NULL && lineCount < 16) {
+    const char *statusName =
+        Machine_StatusName(BlockState_GetInt(st, MACHINE_STATUS_KEY, 0));
+    if (statusName != NULL)
+      snprintf(lines[lineCount++], sizeof(lines[0]), "Status: %s", statusName);
   }
   if (st) {
     for (int i = 0; i < st->slotCount && lineCount < 16; i++) {

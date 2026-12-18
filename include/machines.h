@@ -144,6 +144,15 @@ BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex);
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
                         uint64_t count);
 typedef enum {
+  MACHINE_STATUS_NONE = 0,
+  MACHINE_STATUS_RUNNING,
+  MACHINE_STATUS_NO_RECIPE,
+  MACHINE_STATUS_NO_POWER,
+  MACHINE_STATUS_NO_FUEL,
+  MACHINE_STATUS_OUTPUT_FULL,
+} MachineStatus;
+const char *Machine_StatusName(int status);
+typedef enum {
   MACHINE_PROV_EU = 0,
   MACHINE_PROV_INPUT,
   MACHINE_PROV_OUTPUT,

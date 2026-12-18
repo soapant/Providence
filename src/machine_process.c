@@ -166,6 +166,28 @@ bool Machine_Edit(struct World *w, int x, int y, int z, const MachineDef *m,
   return true;
 }
 
+const char *Machine_StatusName(int status) {
+  switch (status) {
+  case MACHINE_STATUS_RUNNING:
+    return "Running";
+  case MACHINE_STATUS_NO_RECIPE:
+    return "No recipe";
+  case MACHINE_STATUS_NO_POWER:
+    return "No power";
+  case MACHINE_STATUS_NO_FUEL:
+    return "No fuel";
+  case MACHINE_STATUS_OUTPUT_FULL:
+    return "Output full";
+  default:
+    return NULL;
+  }
+}
+
+static void MachineSetStatus(MachineContext *ctx, int status) {
+  if (ctx != NULL && ctx->state != NULL)
+    BlockState_SetInt(ctx->state, MACHINE_STATUS_KEY, status);
+}
+
 uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu) {
   if (ctx == NULL || ctx->state == NULL || baseEu == 0)
     return 0;
@@ -481,15 +503,19 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
     uint64_t eu = Machine_ApplyProvidence(
         ctx, VoltageTier_EuPerTick(Machine_EffectiveTier(ctx)),
         MACHINE_PROV_EU);
-    if (!Machine_PayEu(ctx, eu > 0 ? eu : 1))
+    if (!Machine_PayEu(ctx, eu > 0 ? eu : 1)) {
+      MachineSetStatus(ctx, MACHINE_STATUS_NO_POWER);
       return false;
+    }
   } else if (power != NULL) {
     if (!Machine_BurnFuelTick(ctx, power->fuelSlot, power->fuelTag,
                               power->burnKey, power->fallbackBurn)) {
+      MachineSetStatus(ctx, MACHINE_STATUS_NO_FUEL);
       MachineCtx_SetProgress(ctx, 0);
       return false;
     }
   }
+  MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
   uint32_t cycle =
       ctx->def->defaultTime > 0 ? ctx->def->defaultTime : fallbackCycle;
   uint64_t scaledCycle =
@@ -624,6 +650,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     }
   }
   if (!r) {
+    MachineSetStatus(ctx, MACHINE_STATUS_NO_RECIPE);
     if (ctx->state->progress != 0)
       ctx->state->progress = 0;
     return false;
@@ -633,8 +660,10 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     uint32_t outMult = prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
     int32_t outCarry = Machine_LoadCarry(ctx, MACHINE_PROV_OUT_CARRY_KEY);
     if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN,
-                            false, false, outMult, outCarry, NULL))
+                            false, false, outMult, outCarry, NULL)) {
+      MachineSetStatus(ctx, MACHINE_STATUS_OUTPUT_FULL);
       return false;
+    }
   }
 
   ItemStack *fuel = NULL;
@@ -650,6 +679,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       if (burn <= 0) {
         if (!fuel || ItemStack_IsEmpty(fuel) ||
             !Item_HasTag(fuel->id, fuelTag)) {
+          MachineSetStatus(ctx, MACHINE_STATUS_NO_FUEL);
           if (ctx->state->progress != 0)
             ctx->state->progress = 0;
           return false;
@@ -666,6 +696,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       fullTime = 1;
     fullTime = Machine_ProvidenceTime(ctx, fullTime);
     BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int32_t)fullTime);
+    MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime)
       return Machine_FinishRecipe(ctx, r, inputSlots, inN, nonConsumableSlots,
@@ -695,8 +726,11 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     }
     if (euPerTick64 > UINT32_MAX)
       euPerTick64 = UINT32_MAX;
-    if (!Machine_PayEu(ctx, euPerTick64))
+    if (!Machine_PayEu(ctx, euPerTick64)) {
+      MachineSetStatus(ctx, MACHINE_STATUS_NO_POWER);
       return false;
+    }
+    MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime)
       return Machine_FinishRecipe(ctx, r, inputSlots, inN, nonConsumableSlots,
