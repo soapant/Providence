@@ -1,4 +1,5 @@
 #include "ui/inv_internal.h"
+#include <math.h>
 
 void UiInventory_Update(GameState *game) {
   if (!game->invOpen) {
@@ -117,6 +118,19 @@ void UiInventory_Update(GameState *game) {
       game->guiSearchTargetSlots = inSlotSearch && !inItemSearch;
     }
     game->guiSearchSelectAll = false;
+  }
+  {
+    bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
+    float wheel = GetMouseWheelMove();
+    if (altK && wheel != 0.0f) {
+      int step = wheel > 0.0f ? 1 : -1;
+      long v = (long)game->chainCount + (long)step * (long)(fabsf(wheel) + 0.5f);
+      if (v < 1)
+        v = 1;
+      if (v > 999999999L)
+        v = 999999999L;
+      game->chainCount = (uint32_t)v;
+    }
   }
   bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
   bool leftHeld = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
@@ -670,6 +684,35 @@ void UiInventory_Draw(GameState *game) {
         Ui_Font(), pt,
         (Vector2){right.panelX + (right.panelW - ts.x) / 2 - 6, right.panelY},
         Ui_Scale(26), 0, WHITE);
+  }
+  {
+    bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
+    if ((game->chainCount > 1 || altK) && !game->recipeView.open) {
+      Vector2 mpos = GetMousePosition();
+      int hv = -1;
+      GuiSlot *hsl = Gui_HitTest(screen, mpos, &hv);
+      GuiScreen *hs = screen;
+      if (hsl == NULL && hasRight) {
+        hsl = Gui_HitTest(&right, mpos, &hv);
+        hs = &right;
+      }
+      if (hsl == NULL && hasRight) {
+        hsl = Gui_HitTest(&left, mpos, &hv);
+        hs = &left;
+      }
+      if (hsl != NULL) {
+        Rectangle r = hsl->rect;
+        if (hsl->scrolled)
+          r.y -= (float)hs->scrollY;
+        const char *txt = TextFormat("%u", game->chainCount);
+        float fs = Ui_Scale(16);
+        Vector2 ts = MeasureTextEx(Ui_Font(), txt, fs, 0);
+        DrawTextEx(Ui_Font(), txt,
+                   (Vector2){r.x + r.width - ts.x - 3.0f,
+                             r.y + r.height - ts.y - 1.0f},
+                   fs, 0, (Color){255, 200, 80, 255});
+      }
+    }
   }
   if (!game->recipeView.open && screen->slotCount > 0 && !game->guiOpen) {
     for (int i = 0; i < screen->slotCount; i++) {
