@@ -1337,10 +1337,12 @@ static void DrawTargetInfo(GameState *game) {
       recipeTime = r->time != 0 ? r->time : TICK_HZ;
   }
   if (st != NULL && lineCount < 16) {
-    const char *statusName =
-        Machine_StatusName(BlockState_GetInt(st, MACHINE_STATUS_KEY, 0));
-    if (statusName != NULL)
-      snprintf(lines[lineCount++], sizeof(lines[0]), "Status: %s", statusName);
+    int status = BlockState_GetInt(st, MACHINE_STATUS_KEY, 0);
+    const char *statusName = Machine_StatusName(status);
+    const char *statusColor = Machine_StatusColor(status);
+    if (statusName != NULL && statusColor != NULL)
+      snprintf(lines[lineCount++], sizeof(lines[0]), "Status: ^%s%s",
+               statusColor, statusName);
   }
   if (st) {
     for (int i = 0; i < st->slotCount && lineCount < 16; i++) {

@@ -152,6 +152,7 @@ typedef enum {
   MACHINE_STATUS_OUTPUT_FULL,
 } MachineStatus;
 const char *Machine_StatusName(int status);
+const char *Machine_StatusColor(int status);
 typedef enum {
   MACHINE_PROV_EU = 0,
   MACHINE_PROV_INPUT,

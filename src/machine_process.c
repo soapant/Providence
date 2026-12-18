@@ -183,6 +183,21 @@ const char *Machine_StatusName(int status) {
   }
 }
 
+const char *Machine_StatusColor(int status) {
+  switch (status) {
+  case MACHINE_STATUS_RUNNING:
+    return "55FF55";
+  case MACHINE_STATUS_OUTPUT_FULL:
+    return "FFA500";
+  case MACHINE_STATUS_NO_RECIPE:
+  case MACHINE_STATUS_NO_POWER:
+  case MACHINE_STATUS_NO_FUEL:
+    return "FF5555";
+  default:
+    return NULL;
+  }
+}
+
 static void MachineSetStatus(MachineContext *ctx, int status) {
   if (ctx != NULL && ctx->state != NULL)
     BlockState_SetInt(ctx->state, MACHINE_STATUS_KEY, status);
