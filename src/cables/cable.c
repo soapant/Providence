@@ -322,6 +322,7 @@ bool Cable_Register(CableDef def) {
   _b.cableThickness =
       stored.amps > 0 ? Cable_ThicknessForAmps(stored.amps) : 0.0f;
   _b.connectThickness = _b.cableThickness;
+  _b.boxSize = _b.cableThickness;
   _b.connectKindMask = CONNECT_KIND_MASK(CAP_ENERGY);
   _b.energyLossPerBlock = stored.euLossPerBlock;
   uint64_t cableRate =

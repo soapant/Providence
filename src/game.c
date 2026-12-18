@@ -1149,8 +1149,24 @@ void Game_Draw3D(GameState *game) {
   DrawSweepHighlights();
 
   if (game->hasTarget) {
-    Vector3 center = Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
-    DrawCubeWires(center, 1.01f, 1.01f, 1.01f, WHITE);
+    BlockBox boxes[7];
+    int boxCount =
+        World_BlockBoxes(&game->world, (int)game->targetBlock.x,
+                         (int)game->targetBlock.y, (int)game->targetBlock.z,
+                         boxes, 7);
+    if (boxCount == 0) {
+      Vector3 center =
+          Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
+      DrawCubeWires(center, 1.01f, 1.01f, 1.01f, WHITE);
+    }
+    for (int bi = 0; bi < boxCount; bi++) {
+      Vector3 center = {(boxes[bi].min.x + boxes[bi].max.x) * 0.5f,
+                        (boxes[bi].min.y + boxes[bi].max.y) * 0.5f,
+                        (boxes[bi].min.z + boxes[bi].max.z) * 0.5f};
+      DrawCubeWires(center, boxes[bi].max.x - boxes[bi].min.x + 0.01f,
+                    boxes[bi].max.y - boxes[bi].min.y + 0.01f,
+                    boxes[bi].max.z - boxes[bi].min.z + 0.01f, WHITE);
+    }
     if (game->breakProgress > 0.0f) {
       int bx = (int)game->targetBlock.x, by = (int)game->targetBlock.y,
           bz = (int)game->targetBlock.z;

@@ -278,6 +278,7 @@ static BlockId RegisterConduit(const char *name, const char *tex,
   b.armTex = armTex;
   b.connectKindMask = kindMask;
   b.connectThickness = 6.0f / 16.0f;
+  b.boxSize = b.connectThickness;
   b.connectInputTint = (Color){80, 140, 255, 255};
   b.connectOutputTint = (Color){255, 140, 40, 255};
   b.tick = tick;

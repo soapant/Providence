@@ -139,6 +139,7 @@ typedef struct {
   const char *tex[6];
   bool solid;
   bool transparent;
+  float boxSize;
   BlockShape shape;
   float hardness;
   const char *drop;
@@ -191,6 +192,7 @@ typedef struct {
   uint16_t tiles[6];
   bool solid;
   bool transparent;
+  float boxSize;
   BlockShape shape;
   float hardness;
   BlockId drop;
@@ -259,6 +261,7 @@ void World_RegisterLeafTick(void);
 void Block_FlushPendingAtlas(void);
 BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);
+float Block_TypeBoxSize(const BlockType *bt);
 bool Block_HasTag(const BlockType *bt, const char *tag);
 const BlockDef *Block_GetDef(BlockId id);
 BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,

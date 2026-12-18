@@ -15,15 +15,15 @@
 #define MAX_FALL_SPEED 50.0f
 #define COLLISION_EPS 1e-4f
 
-static bool IsSolidCell(World *world, int x, int y, int z) {
-  if (y < WORLD_HEIGHT_BASE)
-    return true;
-  BlockId b = (BlockId)World_GetBlock(world, x, y, z);
-  return b != 0;
-}
+typedef struct {
+  bool hit;
+  float minX, minY, minZ, maxX, maxY, maxZ;
+} CollisionBox;
 
-static bool Player_Collides(World *world, float minX, float minY, float minZ,
-                            float maxX, float maxY, float maxZ) {
+static CollisionBox Player_CollideBox(World *world, float minX, float minY,
+                                      float minZ, float maxX, float maxY,
+                                      float maxZ) {
+  CollisionBox out = {false, 1e30f, 1e30f, 1e30f, -1e30f, -1e30f, -1e30f};
   int x0 = (int)floorf(minX);
   int x1 = (int)floorf(maxX - COLLISION_EPS);
   int y0 = (int)floorf(minY);
@@ -34,12 +34,47 @@ static bool Player_Collides(World *world, float minX, float minY, float minZ,
   for (int x = x0; x <= x1; x++) {
     for (int y = y0; y <= y1; y++) {
       for (int z = z0; z <= z1; z++) {
-        if (IsSolidCell(world, x, y, z))
-          return true;
+        BlockBox boxes[7];
+        int boxCount = 0;
+        if (y < WORLD_HEIGHT_BASE) {
+          boxes[0].min = (Vector3){(float)x, (float)y, (float)z};
+          boxes[0].max = (Vector3){(float)x + 1.0f, (float)y + 1.0f,
+                                  (float)z + 1.0f};
+          boxCount = 1;
+        } else {
+          boxCount = World_BlockBoxes(world, x, y, z, boxes, 7);
+        }
+        for (int bi = 0; bi < boxCount; bi++) {
+          float bminX = boxes[bi].min.x, bminY = boxes[bi].min.y,
+                bminZ = boxes[bi].min.z;
+          float bmaxX = boxes[bi].max.x, bmaxY = boxes[bi].max.y,
+                bmaxZ = boxes[bi].max.z;
+          if (maxX <= bminX || minX >= bmaxX || maxY <= bminY || minY >= bmaxY ||
+              maxZ <= bminZ || minZ >= bmaxZ)
+            continue;
+          out.hit = true;
+          if (bminX < out.minX)
+            out.minX = bminX;
+          if (bminY < out.minY)
+            out.minY = bminY;
+          if (bminZ < out.minZ)
+            out.minZ = bminZ;
+          if (bmaxX > out.maxX)
+            out.maxX = bmaxX;
+          if (bmaxY > out.maxY)
+            out.maxY = bmaxY;
+          if (bmaxZ > out.maxZ)
+            out.maxZ = bmaxZ;
+        }
       }
     }
   }
-  return false;
+  return out;
+}
+
+static bool Player_Collides(World *world, float minX, float minY, float minZ,
+                            float maxX, float maxY, float maxZ) {
+  return Player_CollideBox(world, minX, minY, minZ, maxX, maxY, maxZ).hit;
 }
 
 static float Player_TargetEyeHeight(const Player *player) {
@@ -211,44 +246,55 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
 
   feet.y += vel.y * dt;
   bool onGround = false;
-  if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
-                      feet.z - PLAYER_HALF_WIDTH, feet.x + PLAYER_HALF_WIDTH,
-                      feet.y + height, feet.z + PLAYER_HALF_WIDTH)) {
-    if (vel.y <= 0.0f) {
-      feet.y = floorf(feet.y) + 1.0f + COLLISION_EPS;
-      onGround = true;
-    } else {
-      feet.y = floorf(feet.y + height) - height - COLLISION_EPS;
+  {
+    CollisionBox cb =
+        Player_CollideBox(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
+                          feet.z - PLAYER_HALF_WIDTH,
+                          feet.x + PLAYER_HALF_WIDTH, feet.y + height,
+                          feet.z + PLAYER_HALF_WIDTH);
+    if (cb.hit) {
+      if (vel.y <= 0.0f) {
+        feet.y = cb.maxY + COLLISION_EPS;
+        onGround = true;
+      } else {
+        feet.y = cb.minY - height - COLLISION_EPS;
+      }
+      vel.y = 0.0f;
     }
-    vel.y = 0.0f;
   }
 
   feet.x += vel.x * dt;
-  if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
-                      feet.z - PLAYER_HALF_WIDTH, feet.x + PLAYER_HALF_WIDTH,
-                      feet.y + height, feet.z + PLAYER_HALF_WIDTH)) {
-    if (vel.x >= 0.0f) {
-      feet.x = floorf(feet.x + PLAYER_HALF_WIDTH) - PLAYER_HALF_WIDTH -
-               COLLISION_EPS;
-    } else {
-      feet.x = floorf(feet.x - PLAYER_HALF_WIDTH) + 1.0f + PLAYER_HALF_WIDTH +
-               COLLISION_EPS;
+  {
+    CollisionBox cb =
+        Player_CollideBox(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
+                          feet.z - PLAYER_HALF_WIDTH,
+                          feet.x + PLAYER_HALF_WIDTH, feet.y + height,
+                          feet.z + PLAYER_HALF_WIDTH);
+    if (cb.hit) {
+      if (vel.x >= 0.0f) {
+        feet.x = cb.minX - PLAYER_HALF_WIDTH - COLLISION_EPS;
+      } else {
+        feet.x = cb.maxX + PLAYER_HALF_WIDTH + COLLISION_EPS;
+      }
+      vel.x = 0.0f;
     }
-    vel.x = 0.0f;
   }
 
   feet.z += vel.z * dt;
-  if (Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
-                      feet.z - PLAYER_HALF_WIDTH, feet.x + PLAYER_HALF_WIDTH,
-                      feet.y + height, feet.z + PLAYER_HALF_WIDTH)) {
-    if (vel.z >= 0.0f) {
-      feet.z = floorf(feet.z + PLAYER_HALF_WIDTH) - PLAYER_HALF_WIDTH -
-               COLLISION_EPS;
-    } else {
-      feet.z = floorf(feet.z - PLAYER_HALF_WIDTH) + 1.0f + PLAYER_HALF_WIDTH +
-               COLLISION_EPS;
+  {
+    CollisionBox cb =
+        Player_CollideBox(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
+                          feet.z - PLAYER_HALF_WIDTH,
+                          feet.x + PLAYER_HALF_WIDTH, feet.y + height,
+                          feet.z + PLAYER_HALF_WIDTH);
+    if (cb.hit) {
+      if (vel.z >= 0.0f) {
+        feet.z = cb.minZ - PLAYER_HALF_WIDTH - COLLISION_EPS;
+      } else {
+        feet.z = cb.maxZ + PLAYER_HALF_WIDTH + COLLISION_EPS;
+      }
+      vel.z = 0.0f;
     }
-    vel.z = 0.0f;
   }
 
   player->onGround = onGround;

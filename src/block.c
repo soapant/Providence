@@ -123,6 +123,7 @@ BlockId Block_Register(BlockDef def) {
           }
         }
       d->solid = def.solid;
+      d->boxSize = def.boxSize;
       d->transparent = def.transparent;
       if (def.shape != BLOCK_SHAPE_CUBE)
         d->shape = def.shape;
@@ -339,6 +340,7 @@ void Block_InitRegistry(void) {
     for (int f = 0; f < 6; f++)
       registry[b].tiles[f] = tileIndex[b][f];
     registry[b].solid = d->solid;
+    registry[b].boxSize = d->boxSize;
     registry[b].transparent = d->transparent;
     registry[b].shape = d->shape;
     registry[b].hardness = d->hardness;
@@ -407,6 +409,12 @@ void Block_InitRegistry(void) {
     }
   }
   World_RegisterLeafTick();
+}
+
+float Block_TypeBoxSize(const BlockType *bt) {
+  if (bt == NULL || bt->boxSize <= 0.0f || bt->boxSize >= 1.0f)
+    return 1.0f;
+  return bt->boxSize;
 }
 
 bool Block_HasTag(const BlockType *bt, const char *tag) {

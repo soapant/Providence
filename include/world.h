@@ -297,6 +297,13 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
                 const char *path, ItemStack *mainInv, int mainInvCount,
                 ItemStack *craftInv, int craftInvCount, ItemStack *cursor,
                 int *hotbarSlot);
+typedef struct {
+  Vector3 min;
+  Vector3 max;
+} BlockBox;
+
+int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out,
+                     int max);
 int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock,
                   Vector3 *outNormal);
 void World_Unload(World *world);

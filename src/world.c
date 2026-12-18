@@ -1,4 +1,5 @@
 #include "world_internal.h"
+#include "block_keys.h"
 #include "machines.h"
 #include "ore_gen.h"
 
@@ -1832,12 +1833,97 @@ void World_Draw(World *world, Camera3D camera, Shader shader) {
   }
 }
 
+int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out,
+                     int max) {
+  if (out == NULL || max <= 0)
+    return 0;
+  BlockId cell = (BlockId)World_GetBlock(world, x, y, z);
+  if (cell == 0)
+    return 0;
+  BlockType *bt = Block_GetType(cell);
+  float size = Block_TypeBoxSize(bt);
+  float lo = (1.0f - size) * 0.5f;
+  float bmin[3] = {(float)x + lo, (float)y + lo, (float)z + lo};
+  float bmax[3] = {bmin[0] + size, bmin[1] + size, bmin[2] + size};
+  out[0].min = (Vector3){bmin[0], bmin[1], bmin[2]};
+  out[0].max = (Vector3){bmax[0], bmax[1], bmax[2]};
+  int n = 1;
+  if (bt == NULL || bt->shape != BLOCK_SHAPE_CONNECTABLE)
+    return n;
+  BlockState *st = World_GetBlockState(world, x, y, z);
+  int off = st != NULL ? BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0) : 0;
+  for (int f = 0; f < 6 && n < max; f++) {
+    if (off & (1 << f))
+      continue;
+    int dx, dy, dz;
+    BlockDir_Delta((BlockDir)f, &dx, &dy, &dz);
+    BlockId nid = (BlockId)World_GetBlock(world, x + dx, y + dy, z + dz);
+    if (!Block_ConnectsTo(cell, nid))
+      continue;
+    float amin[3] = {bmin[0], bmin[1], bmin[2]};
+    float amax[3] = {bmax[0], bmax[1], bmax[2]};
+    int a = dx != 0 ? 0 : dy != 0 ? 1 : 2;
+    int delta = a == 0 ? dx : a == 1 ? dy : dz;
+    float cellMin = a == 0 ? (float)x : a == 1 ? (float)y : (float)z;
+    if (delta > 0) {
+      amin[a] = bmax[a];
+      amax[a] = cellMin + 1.0f;
+    } else {
+      amin[a] = cellMin;
+      amax[a] = bmin[a];
+    }
+    out[n].min = (Vector3){amin[0], amin[1], amin[2]};
+    out[n].max = (Vector3){amax[0], amax[1], amax[2]};
+    n++;
+  }
+  return n;
+}
+
+static bool RayBoxHit(const float o[3], const float d[3], const float bmin[3],
+                      const float bmax[3], int *outAxis, float *outSign) {
+  float tNear = -INFINITY, tFar = INFINITY;
+  int hitAxis = -1;
+  float hitSign = 0.0f;
+  for (int a = 0; a < 3; a++) {
+    if (fabsf(d[a]) < 1e-8f) {
+      if (o[a] < bmin[a] || o[a] > bmax[a])
+        return false;
+      continue;
+    }
+    float inv = 1.0f / d[a];
+    float t1 = (bmin[a] - o[a]) * inv;
+    float t2 = (bmax[a] - o[a]) * inv;
+    float sign = -1.0f;
+    if (t1 > t2) {
+      float t = t1;
+      t1 = t2;
+      t2 = t;
+      sign = 1.0f;
+    }
+    if (t1 > tNear) {
+      tNear = t1;
+      hitAxis = a;
+      hitSign = sign;
+    }
+    if (t2 < tFar)
+      tFar = t2;
+    if (tNear > tFar)
+      return false;
+  }
+  if (tFar < 0.0f)
+    return false;
+  if (outAxis != NULL)
+    *outAxis = hitAxis;
+  if (outSign != NULL)
+    *outSign = hitSign;
+  return true;
+}
+
 int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock,
                   Vector3 *outNormal) {
   int x = (int)floorf(origin.x);
   int y = (int)floorf(origin.y);
   int z = (int)floorf(origin.z);
-  int px = x, py = y, pz = z;
 
   float stepX = (dir.x > 0) ? 1 : -1;
   float stepY = (dir.y > 0) ? 1 : -1;
@@ -1854,16 +1940,30 @@ int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock,
   float tMaxZ = (dir.z > 0) ? ((z + 1.0f - origin.z) * tDeltaZ)
                             : ((origin.z - z) * tDeltaZ);
 
-  for (int i = 0; i < 30; i++) {
-    if (World_GetBlock(world, x, y, z) != 0) {
-      *outBlock = (Vector3){(float)x, (float)y, (float)z};
-      *outNormal = (Vector3){(float)(px - x), (float)(py - y), (float)(pz - z)};
-      return 1;
-    }
+  float o[3] = {origin.x, origin.y, origin.z};
+  float d[3] = {dir.x, dir.y, dir.z};
 
-    px = x;
-    py = y;
-    pz = z;
+  for (int i = 0; i < 30; i++) {
+    BlockId cell = (BlockId)World_GetBlock(world, x, y, z);
+    if (cell != 0) {
+      BlockBox boxes[7];
+      int boxCount = World_BlockBoxes(world, x, y, z, boxes, 7);
+      int axis = -1;
+      float sign = 0.0f;
+      bool hit = false;
+      for (int bi = 0; bi < boxCount && !hit; bi++) {
+        float bmin[3] = {boxes[bi].min.x, boxes[bi].min.y, boxes[bi].min.z};
+        float bmax[3] = {boxes[bi].max.x, boxes[bi].max.y, boxes[bi].max.z};
+        hit = RayBoxHit(o, d, bmin, bmax, &axis, &sign);
+      }
+      if (hit) {
+        *outBlock = (Vector3){(float)x, (float)y, (float)z};
+        *outNormal = axis == 0   ? (Vector3){sign, 0.0f, 0.0f}
+                     : axis == 1 ? (Vector3){0.0f, sign, 0.0f}
+                                 : (Vector3){0.0f, 0.0f, sign};
+        return 1;
+      }
+    }
 
     if (tMaxX < tMaxY) {
       if (tMaxX < tMaxZ) {
