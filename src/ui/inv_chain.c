@@ -2,9 +2,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#define CHAIN_MAX_DEPTH 16
+#define CHAIN_MAX_DEPTH 32
 #define CHAIN_MAX_POOL (INV_SLOTS + 9 + 128)
-#define CHAIN_MAX_CRAFTS 4096
+#define CHAIN_MAX_CRAFTS 4096 * 4
 #define CHAIN_MAX_CANDIDATES 16
 
 typedef struct {
