@@ -477,6 +477,8 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
   int leftRows = leftItemRows + leftFluidRows;
   int rightRows = rightItemRows + rightFluidRows;
   int totalSlots = leftItems + rightItems + leftFluids + rightFluids;
+  if (m->kind == MACHINE_KIND_EU_PRODUCER)
+    totalSlots++;
   int centerX = screen->panelX + screen->panelW / 2 - l->slotSize / 2;
   int leftSeen = 0, rightSeen = 0;
   int added = 0;
