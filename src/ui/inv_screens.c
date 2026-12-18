@@ -324,6 +324,40 @@ static char *BookmarkChainTip(GameState *game, ItemId id) {
   for (int i = 0; i < n; i++) {
     const char *nm;
     uint64_t have = 0;
+    if (raw[i].tool) {
+      nm = raw[i].tag != NULL
+               ? raw[i].tag
+               : (Item_Get(raw[i].id) != NULL ? Item_Get(raw[i].id)->name
+                                             : "?");
+      for (int s = 0; s < INV_SLOTS; s++) {
+        const ItemStack *sl = &game->mainInv[s];
+        if (sl->count == 0)
+          continue;
+        if (raw[i].tag != NULL ? !Item_HasTag(sl->id, raw[i].tag)
+                               : sl->id != raw[i].id)
+          continue;
+        Item *it = Item_Get(sl->id);
+        if (it == NULL || it->durability == 0)
+          continue;
+        have += sl->durability != 0 ? sl->durability : it->durability;
+      }
+      uint64_t est = (raw[i].need + 199) / 200;
+      if (have >= raw[i].need)
+        wrote = snprintf(buf + len, sizeof(bufs[0]) - len,
+                         "\n%s x%llu (%llu dur)", nm,
+                         (unsigned long long)est,
+                         (unsigned long long)raw[i].need);
+      else
+        wrote = snprintf(buf + len, sizeof(bufs[0]) - len,
+                         "\n^FF5555%s x%llu (%llu dur, have %llu)", nm,
+                         (unsigned long long)est,
+                         (unsigned long long)raw[i].need,
+                         (unsigned long long)have);
+      if (wrote <= 0 || (size_t)wrote >= sizeof(bufs[0]) - len)
+        break;
+      len += (size_t)wrote;
+      continue;
+    }
     if (raw[i].tag != NULL) {
       nm = raw[i].tag;
       for (int s = 0; s < INV_SLOTS; s++)

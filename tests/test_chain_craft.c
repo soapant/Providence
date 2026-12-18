@@ -18,6 +18,19 @@ static void QueueItem(const char *name, const char *tags) {
   Item_Register(def);
 }
 
+static void QueueTool(const char *name, const char *tags,
+                      uint16_t durability) {
+  ItemDef def = {0};
+  def.name = name;
+  def.displayName = name;
+  def.icon = "";
+  def.maxStack = 1;
+  def.type = ITEM_TYPE_TOOL;
+  def.tags = tags;
+  def.durability = durability;
+  Item_Register(def);
+}
+
 static Ingredient Ing(ItemId id, uint64_t n) {
   return (Ingredient){.kind = INGREDIENT_ITEM, .item = id, .amount = n};
 }
@@ -57,7 +70,7 @@ int main(void) {
   QueueItem("chain_test_b", NULL);
   QueueItem("chain_test_c", NULL);
   QueueItem("chain_test_d", NULL);
-  QueueItem("chain_test_tool", "tool:chain_test");
+  QueueTool("chain_test_tool", "tool:chain_test", 5);
   GameState game = {0};
   Game_Init(&game);
   memset(game.mainInv, 0, sizeof(game.mainInv));
@@ -108,6 +121,15 @@ int main(void) {
   assert(InvCount(&game, d) == 1);
   assert(InvCount(&game, tool) == 1);
   assert(InvCount(&game, a) == 1);
+  assert(game.mainInv[freeSlot].durability == 4);
+
+  game.mainInv[freeSlot].durability = 1;
+  assert(ChainCraft(&game, d));
+  assert(InvCount(&game, d) == 2);
+  assert(InvCount(&game, tool) == 0);
+
+  assert(!ChainCraft(&game, d));
+  assert(InvCount(&game, d) == 2);
 
   ChainRawEntry draw[8];
   int dn = ChainRawCost(d, draw, 8);

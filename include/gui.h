@@ -44,6 +44,7 @@ typedef struct {
   ItemId id;
   uint64_t need;
   const char *tag;
+  bool tool;
 } ChainRawEntry;
 
 struct GameState;

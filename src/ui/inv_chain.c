@@ -12,13 +12,55 @@ typedef struct {
   int count;
 } ChainPool;
 
+#define CHAIN_MAX_TOOLS 64
+
+typedef struct {
+  ItemId id;
+  uint32_t dur;
+  uint8_t kind;
+  int16_t slot;
+} ChainTool;
+
 typedef struct {
   GameState *game;
   ChainPool pool;
+  ChainTool tools[CHAIN_MAX_TOOLS];
+  int toolCount;
   ItemId stack[CHAIN_MAX_DEPTH];
   int stackDepth;
   int crafts;
 } ChainCtx;
+
+static uint32_t ToolRemaining(const ItemStack *st) {
+  Item *it = Item_Get(st->id);
+  if (it == NULL || it->durability == 0 || st->count == 0)
+    return 0;
+  return st->durability != 0 ? st->durability : it->durability;
+}
+
+static void ChainCollectTools(ChainCtx *cc, const ItemStack *sl, int kind,
+                              int slot) {
+  uint32_t dur = ToolRemaining(sl);
+  if (dur == 0 || cc->toolCount >= CHAIN_MAX_TOOLS)
+    return;
+  ChainTool *t = &cc->tools[cc->toolCount++];
+  t->id = sl->id;
+  t->dur = dur;
+  t->kind = (uint8_t)kind;
+  t->slot = (int16_t)slot;
+}
+
+static bool ChainUseTool(ChainCtx *cc, const Ingredient *ing) {
+  for (int i = 0; i < cc->toolCount; i++) {
+    if (cc->tools[i].dur == 0)
+      continue;
+    if (!Ingredient_MatchesItem(ing, cc->tools[i].id))
+      continue;
+    cc->tools[i].dur--;
+    return true;
+  }
+  return false;
+}
 
 static bool ChainStacksMatch(const ItemStack *a, const ItemStack *b) {
   return a->id == b->id && a->fluid.id == b->fluid.id &&
@@ -113,6 +155,9 @@ static bool ChainEnsureItem(ChainCtx *cc, ItemId id, uint64_t amount) {
     if (per == 0)
       continue;
     ChainPool save = cc->pool;
+    ChainTool saveTools[CHAIN_MAX_TOOLS];
+    int saveToolCount = cc->toolCount;
+    memcpy(saveTools, cc->tools, sizeof(saveTools));
     int saveCrafts = cc->crafts;
     bool ok = true;
     while (ChainPoolCountItem(&cc->pool, id) < amount) {
@@ -128,7 +173,7 @@ static bool ChainEnsureItem(ChainCtx *cc, ItemId id, uint64_t amount) {
           bool noncons =
               r->inputNonconsumable != NULL && r->inputNonconsumable[k];
           if (noncons) {
-            if (ChainPoolCountIngredient(&cc->pool, in) == 0)
+            if (!ChainUseTool(cc, in))
               ok = false;
             continue;
           }
@@ -157,6 +202,8 @@ static bool ChainEnsureItem(ChainCtx *cc, ItemId id, uint64_t amount) {
       done = true;
     else {
       cc->pool = save;
+      memcpy(cc->tools, saveTools, sizeof(saveTools));
+      cc->toolCount = saveToolCount;
       cc->crafts = saveCrafts;
     }
   }
@@ -267,6 +314,9 @@ static bool ChainCraftOnce(ChainCtx *cc, ItemId id) {
     if (RecipeOutputAmount(r, id) == 0)
       continue;
     ChainPool save = cc->pool;
+    ChainTool saveTools[CHAIN_MAX_TOOLS];
+    int saveToolCount = cc->toolCount;
+    memcpy(saveTools, cc->tools, sizeof(saveTools));
     int saveCrafts = cc->crafts;
     bool ok = true;
     for (int k = 0; k < r->inputCount && ok; k++) {
@@ -276,7 +326,7 @@ static bool ChainCraftOnce(ChainCtx *cc, ItemId id) {
       bool noncons =
           r->inputNonconsumable != NULL && r->inputNonconsumable[k];
       if (noncons) {
-        if (ChainPoolCountIngredient(&cc->pool, in) == 0)
+        if (!ChainUseTool(cc, in))
           ok = false;
         continue;
       }
@@ -298,6 +348,8 @@ static bool ChainCraftOnce(ChainCtx *cc, ItemId id) {
       done = true;
     } else {
       cc->pool = save;
+      memcpy(cc->tools, saveTools, sizeof(saveTools));
+      cc->toolCount = saveToolCount;
       cc->crafts = saveCrafts;
     }
   }
@@ -310,14 +362,33 @@ bool ChainCraft(GameState *game, ItemId id) {
     return false;
   ChainCtx cc = {0};
   cc.game = game;
-  for (int i = 0; i < 9; i++)
+  for (int i = 0; i < 9; i++) {
     ChainPoolAdd(&cc.pool, game->craftInv[i]);
-  for (int i = 0; i < INV_SLOTS; i++)
+    ChainCollectTools(&cc, &game->craftInv[i], 0, i);
+  }
+  for (int i = 0; i < INV_SLOTS; i++) {
     ChainPoolAdd(&cc.pool, game->mainInv[i]);
+    ChainCollectTools(&cc, &game->mainInv[i], 1, i);
+  }
   ChainPool start = cc.pool;
   if (!ChainCraftOnce(&cc, id))
     return false;
-  return ChainApply(game, &start, &cc.pool);
+  if (!ChainApply(game, &start, &cc.pool))
+    return false;
+  for (int i = 0; i < cc.toolCount; i++) {
+    ItemStack *sl = cc.tools[i].kind == 0 ? &game->craftInv[cc.tools[i].slot]
+                                         : &game->mainInv[cc.tools[i].slot];
+    if (sl->id != cc.tools[i].id)
+      continue;
+    Item *it = Item_Get(cc.tools[i].id);
+    if (cc.tools[i].dur == 0)
+      ItemStack_Clear(sl);
+    else if (it != NULL && cc.tools[i].dur < it->durability)
+      sl->durability = (uint16_t)cc.tools[i].dur;
+    else
+      sl->durability = 0;
+  }
+  return true;
 }
 
 static bool RawHasRecipe(ItemId id) {
@@ -331,6 +402,28 @@ static bool RawHasRecipe(ItemId id) {
       return true;
   }
   return false;
+}
+
+static void RawAddTool(ChainRawEntry *out, int *count, int max,
+                       const char *tag, ItemId id, uint64_t dur) {
+  for (int i = 0; i < *count; i++) {
+    ChainRawEntry *e = &out[i];
+    if (!e->tool)
+      continue;
+    if (tag != NULL ? (e->tag != NULL && strcmp(e->tag, tag) == 0)
+                    : (e->tag == NULL && e->id == id)) {
+      e->need += dur;
+      return;
+    }
+  }
+  if (*count < max) {
+    ChainRawEntry *e = &out[*count];
+    e->id = tag != NULL ? ITEM_NONE : id;
+    e->need = dur;
+    e->tag = tag;
+    e->tool = true;
+    (*count)++;
+  }
 }
 
 static void RawAddTag(ChainRawEntry *out, int *count, int max,
@@ -348,6 +441,7 @@ static void RawAddTag(ChainRawEntry *out, int *count, int max,
     out[*count].id = ITEM_NONE;
     out[*count].need = amount;
     out[*count].tag = tag;
+    out[*count].tool = false;
     (*count)++;
   }
 }
@@ -379,11 +473,17 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
             continue;
           bool noncons =
               r->inputNonconsumable != NULL && r->inputNonconsumable[k];
-          if (in->kind == INGREDIENT_TAG) {
-            if (noncons) {
-              RawAddTag(out, count, max, in->tags[0], in->amount, false);
-              continue;
+          if (noncons) {
+            if (in->kind == INGREDIENT_TAG)
+              RawAddTool(out, count, max, in->tags[0], ITEM_NONE, crafts);
+            else {
+              ItemStack tstk = {0};
+              if (Ingredient_ToStack(in, &tstk) && tstk.id != ITEM_NONE)
+                RawAddTool(out, count, max, NULL, tstk.id, crafts);
             }
+            continue;
+          }
+          if (in->kind == INGREDIENT_TAG) {
             ItemId pick = ITEM_NONE;
             int itemCount = (int)Item_Count();
             for (int it = 0; it < itemCount && pick == ITEM_NONE; it++)
@@ -401,19 +501,6 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
           ItemStack stk = {0};
           if (!Ingredient_ToStack(in, &stk) || stk.id == ITEM_NONE)
             continue;
-          if (noncons) {
-            bool present = false;
-            for (int i = 0; i < *count; i++)
-              if (out[i].tag == NULL && out[i].id == stk.id)
-                present = true;
-            if (!present && *count < max) {
-              out[*count].id = stk.id;
-              out[*count].need = in->amount;
-              out[*count].tag = NULL;
-              (*count)++;
-            }
-            continue;
-          }
           RawExpand(stk.id, in->amount * crafts, out, count, max, stack,
                     depth + 1);
         }
@@ -433,6 +520,7 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
     out[*count].id = id;
     out[*count].need = amount;
     out[*count].tag = NULL;
+    out[*count].tool = false;
     (*count)++;
   }
 }
