@@ -636,14 +636,33 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       if (it && it->tooltip && it->tooltip[0])
         lines[lineCount++] = it->tooltip;
     }
+    const char *extraLines[9];
+    int extraCount = 0;
+    char extraBuf[512];
+    if ((hotSlot->flags & GUI_SLOT_FLAG_BOOKMARK) && hotSlot->user != NULL) {
+      snprintf(extraBuf, sizeof(extraBuf), "%s", (const char *)hotSlot->user);
+      char *ep = extraBuf;
+      while (ep != NULL && *ep != '\0' && extraCount < 9) {
+        char *nl = strchr(ep, '\n');
+        if (nl != NULL)
+          *nl = '\0';
+        extraLines[extraCount++] = ep;
+        ep = nl != NULL ? nl + 1 : NULL;
+      }
+    }
     int boxW = (int)Ui_MeasureTextMarkup(name, Ui_Scale(20));
     for (int i = 0; i < lineCount; i++) {
       int lw = (int)Ui_MeasureTextMarkup(lines[i], Ui_Scale(20));
       if (lw > boxW)
         boxW = lw;
     }
+    for (int i = 0; i < extraCount; i++) {
+      int lw = (int)Ui_MeasureTextMarkup(extraLines[i], Ui_Scale(20));
+      if (lw > boxW)
+        boxW = lw;
+    }
     boxW += 8;
-    int boxH = 22 + lineCount * 18 + 4;
+    int boxH = 22 + (lineCount + extraCount) * 18 + 4;
     int bx = (int)mouse.x + 30;
     int by = (int)mouse.y - 10;
     Ui_DrawPanelTex(uiTooltipTex,
@@ -655,6 +674,11 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       Ui_DrawTextMarkup(lines[i],
                         (Vector2){(float)(bx + 4), (float)(by + 22 + i * 18)},
                         Ui_Scale(20), LIGHTGRAY);
+    for (int i = 0; i < extraCount; i++)
+      Ui_DrawTextMarkup(
+          extraLines[i],
+          (Vector2){(float)(bx + 4), (float)(by + 22 + (lineCount + i) * 18)},
+          Ui_Scale(20), LIGHTGRAY);
   }
 
   if (screen->showSearch) {

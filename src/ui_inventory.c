@@ -53,8 +53,14 @@ void UiInventory_Update(GameState *game) {
   }
   if (sl != NULL && !game->guiSearchActive && IsKeyPressed(KEY_C)) {
     ItemStack hov = Gui_GetSlotStack(sl);
-    if (hov.id != ITEM_NONE && hov.count > 0)
-      PullItemFromNearby(game, hov.id);
+    if (hov.id != ITEM_NONE && hov.count > 0) {
+      bool ctrlK = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+      bool shiftK = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+      if (ctrlK && shiftK)
+        ChainCraft(game, hov.id);
+      else
+        PullItemFromNearby(game, hov.id);
+    }
   }
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && hasRight) {

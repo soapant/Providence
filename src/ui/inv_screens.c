@@ -306,6 +306,52 @@ void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   }
 }
 
+static char *BookmarkChainTip(GameState *game, ItemId id) {
+  static char bufs[2][512];
+  static int turn = 0;
+  char *buf = bufs[turn];
+  turn = (turn + 1) % 2;
+  buf[0] = '\0';
+  ChainRawEntry raw[8];
+  int n = ChainRawCost(id, raw, 8);
+  if (n <= 0 || (n == 1 && raw[0].id == id && raw[0].need <= 1))
+    return buf;
+  size_t len = 0;
+  int wrote = snprintf(buf, sizeof(bufs[0]), "Craft cost:");
+  if (wrote <= 0)
+    return buf;
+  len += (size_t)wrote;
+  for (int i = 0; i < n; i++) {
+    const char *nm;
+    uint64_t have = 0;
+    if (raw[i].tag != NULL) {
+      nm = raw[i].tag;
+      for (int s = 0; s < INV_SLOTS; s++)
+        if (game->mainInv[s].count > 0 &&
+            Item_HasTag(game->mainInv[s].id, raw[i].tag))
+          have += game->mainInv[s].count;
+    } else {
+      Item *it = Item_Get(raw[i].id);
+      nm = it != NULL && it->name != NULL ? it->name : "?";
+      for (int s = 0; s < INV_SLOTS; s++)
+        if (game->mainInv[s].id == raw[i].id)
+          have += game->mainInv[s].count;
+    }
+    if (have >= raw[i].need)
+      wrote = snprintf(buf + len, sizeof(bufs[0]) - len, "\n%s x%llu", nm,
+                       (unsigned long long)raw[i].need);
+    else
+      wrote = snprintf(buf + len, sizeof(bufs[0]) - len,
+                       "\n^FF5555%s x%llu (have %llu)", nm,
+                       (unsigned long long)raw[i].need,
+                       (unsigned long long)have);
+    if (wrote <= 0 || (size_t)wrote >= sizeof(bufs[0]) - len)
+      break;
+    len += (size_t)wrote;
+  }
+  return buf;
+}
+
 void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
   const int slotSize = GUI_SLOT_SIZE, pad = GUI_SLOT_PAD;
   int width = ITEM_LIST_COLS * (slotSize + pad) + pad;
@@ -369,7 +415,8 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
     int idx = start + v, r = v / ITEM_LIST_COLS, c = v % ITEM_LIST_COLS;
     if (idx >= screen->itemListCount)
       break;
-    unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+    unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK |
+                     GUI_SLOT_FLAG_BOOKMARK;
     if (screen->itemListKind[idx] == ITEM_LIST_ENTRY_FLUID)
       flags |= GUI_SLOT_FLAG_FLUID_LIST;
     int slotIdx =
@@ -380,5 +427,9 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
                     &screen->itemList[idx], flags, idx);
     if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
       screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
+    if (slotIdx >= 0 && !(flags & GUI_SLOT_FLAG_FLUID_LIST) &&
+        CheckCollisionPointRec(GetMousePosition(), screen->slots[slotIdx].rect))
+      screen->slots[slotIdx].user =
+          BookmarkChainTip(game, screen->itemList[idx].id);
   }
 }

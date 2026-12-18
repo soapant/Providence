@@ -38,6 +38,17 @@ Color Ui_Tint(bool highlighted);
 #define GUI_SLOT_FLAG_HISTORY (1u << 7)
 #define GUI_SLOT_FLAG_INFO (1u << 8)
 #define GUI_SLOT_FLAG_CONTAINER (1u << 9)
+#define GUI_SLOT_FLAG_BOOKMARK (1u << 10)
+
+typedef struct {
+  ItemId id;
+  uint64_t need;
+  const char *tag;
+} ChainRawEntry;
+
+struct GameState;
+bool ChainCraft(struct GameState *game, ItemId id);
+int ChainRawCost(ItemId id, ChainRawEntry *out, int max);
 
 #define GUI_MOUSE_LEFT 0
 #define GUI_MOUSE_RIGHT 1
