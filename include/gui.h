@@ -48,9 +48,9 @@ typedef struct {
 } ChainRawEntry;
 
 struct GameState;
-bool ChainCraft(struct GameState *game, ItemId id);
-void PullChainFromNearby(struct GameState *game, ItemId id);
-int ChainRawCost(ItemId id, ChainRawEntry *out, int max);
+bool ChainCraft(struct GameState *game, ItemId id, uint32_t amount);
+void PullChainFromNearby(struct GameState *game, ItemId id, uint32_t amount);
+int ChainRawCost(ItemId id, uint64_t amount, ChainRawEntry *out, int max);
 
 #define GUI_MOUSE_LEFT 0
 #define GUI_MOUSE_RIGHT 1
@@ -77,6 +77,7 @@ struct GuiSlot {
   ItemStack worldCache;
   unsigned flags;
   int index;
+  int listEntry;
   void *user;
   GuiSlotHoverFn onHover;
   GuiSlotClickFn onClick;

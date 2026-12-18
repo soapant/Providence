@@ -160,6 +160,7 @@ bool ItemBookmark_Toggle(struct World *world, uint8_t kind, uint16_t id) {
     return false;
   world->itemBookmarks[count].kind = kind;
   world->itemBookmarks[count].id = id;
+  world->itemBookmarks[count].count = 1;
   world->itemBookmarkCount = count + 1;
   world->itemBookmarkVersion++;
   return true;

@@ -306,14 +306,14 @@ void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   }
 }
 
-static char *BookmarkChainTip(GameState *game, ItemId id) {
+static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
   static char bufs[2][512];
   static int turn = 0;
   char *buf = bufs[turn];
   turn = (turn + 1) % 2;
   buf[0] = '\0';
   ChainRawEntry raw[8];
-  int n = ChainRawCost(id, raw, 8);
+  int n = ChainRawCost(id, amount > 0 ? amount : 1, raw, 8);
   if (n <= 0 || (n == 1 && raw[0].id == id && raw[0].need <= 1))
     return buf;
   size_t len = 0;
@@ -397,6 +397,7 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
   int cap = game->world.itemBookmarkCount;
   if (cap < 1)
     cap = 1;
+  static int bmIndex[ITEM_BOOKMARK_SLOTS];
   screen->itemList = malloc(sizeof(ItemStack) * (size_t)cap);
   screen->itemListKind = malloc(sizeof(unsigned char) * (size_t)cap);
   screen->itemListBorrowed = false;
@@ -415,6 +416,7 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
         if (fl->scienceTier > techTier)
           continue;
         screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_FLUID;
+        bmIndex[screen->itemListCount] = i;
         screen->itemList[screen->itemListCount++] =
             (ItemStack){(ItemId)bm->id, 1};
       } else if (bm->kind == ITEM_BOOKMARK_ENTRY_ITEM) {
@@ -429,6 +431,7 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
             continue;
         }
         screen->itemListKind[screen->itemListCount] = ITEM_LIST_ENTRY_ITEM;
+        bmIndex[screen->itemListCount] = i;
         screen->itemList[screen->itemListCount++] =
             (ItemStack){(ItemId)bm->id, 1};
       }
@@ -461,10 +464,15 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
                     &screen->itemList[idx], flags, idx);
     if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
       screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
-    if (slotIdx >= 0 && !(flags & GUI_SLOT_FLAG_FLUID_LIST) &&
-        (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT)) &&
-        CheckCollisionPointRec(GetMousePosition(), screen->slots[slotIdx].rect))
-      screen->slots[slotIdx].user =
-          BookmarkChainTip(game, screen->itemList[idx].id);
+    if (slotIdx >= 0 && !(flags & GUI_SLOT_FLAG_FLUID_LIST)) {
+      ItemBookmarkEntry *bm = &game->world.itemBookmarks[bmIndex[idx]];
+      screen->slots[slotIdx].listEntry = bmIndex[idx];
+      bool hovered =
+          CheckCollisionPointRec(GetMousePosition(), screen->slots[slotIdx].rect);
+      if (hovered && (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT)))
+        screen->slots[slotIdx].user =
+            BookmarkChainTip(game, screen->itemList[idx].id,
+                             bm->count > 0 ? bm->count : 1);
+    }
   }
 }

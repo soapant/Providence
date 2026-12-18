@@ -12,6 +12,7 @@
 typedef struct {
   uint16_t id;
   uint8_t kind;
+  uint32_t count;
 } ItemBookmarkEntry;
 
 struct World;

@@ -357,7 +357,7 @@ static bool ChainCraftOnce(ChainCtx *cc, ItemId id) {
   return done;
 }
 
-bool ChainCraft(GameState *game, ItemId id) {
+bool ChainCraft(GameState *game, ItemId id, uint32_t amount) {
   if (game == NULL || id == ITEM_NONE)
     return false;
   ChainCtx cc = {0};
@@ -371,8 +371,10 @@ bool ChainCraft(GameState *game, ItemId id) {
     ChainCollectTools(&cc, &game->mainInv[i], 1, i);
   }
   ChainPool start = cc.pool;
-  if (!ChainCraftOnce(&cc, id))
-    return false;
+  uint32_t count = amount > 0 ? amount : 1;
+  for (uint32_t n = 0; n < count; n++)
+    if (!ChainCraftOnce(&cc, id))
+      return false;
   if (!ChainApply(game, &start, &cc.pool))
     return false;
   for (int i = 0; i < cc.toolCount; i++) {
@@ -525,11 +527,13 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
   }
 }
 
-int ChainRawCost(ItemId id, ChainRawEntry *out, int max) {
+int ChainRawCost(ItemId id, uint64_t amount, ChainRawEntry *out, int max) {
   if (id == ITEM_NONE || out == NULL || max <= 0)
     return 0;
+  if (amount == 0)
+    amount = 1;
   int count = 0;
   ItemId stack[CHAIN_MAX_DEPTH];
-  RawExpand(id, 1, out, &count, max, stack, 0);
+  RawExpand(id, amount, out, &count, max, stack, 0);
   return count;
 }

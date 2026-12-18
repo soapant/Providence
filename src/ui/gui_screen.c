@@ -72,6 +72,7 @@ int Gui_AddSlotEx(GuiScreen *screen, Rectangle rect, ItemStack *stack,
   s->stack = stack;
   s->flags = flags;
   s->index = index;
+  s->listEntry = -1;
   s->acceptTag = acceptTag;
   if (screen->scrollBuilding) {
     s->scrolled = true;
@@ -112,6 +113,8 @@ void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse) {
     return;
   }
   if (!CheckCollisionPointRec(mouse, screen->scrollRect))
+    return;
+  if (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT))
     return;
   float wheel = GetMouseWheelMove();
   if (wheel == 0.0f)

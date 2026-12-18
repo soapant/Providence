@@ -58,10 +58,16 @@ void UiInventory_Update(GameState *game) {
       bool ctrlK = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
       bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
       bool shiftK = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+      uint32_t amount = 1;
+      if ((sl->flags & GUI_SLOT_FLAG_BOOKMARK) && sl->listEntry >= 0) {
+        ItemBookmarkEntry *bm = &game->world.itemBookmarks[sl->listEntry];
+        if (bm->count > 0)
+          amount = bm->count;
+      }
       if (ctrlK && altK)
-        ChainCraft(game, hov.id);
+        ChainCraft(game, hov.id, amount);
       else if (ctrlK && shiftK)
-        PullChainFromNearby(game, hov.id);
+        PullChainFromNearby(game, hov.id, amount);
       else
         PullItemFromNearby(game, hov.id);
     }
@@ -122,14 +128,19 @@ void UiInventory_Update(GameState *game) {
   {
     bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
     float wheel = GetMouseWheelMove();
-    if (altK && wheel != 0.0f) {
-      int step = wheel > 0.0f ? 1 : -1;
-      long v = (long)game->chainCount + (long)step * (long)(fabsf(wheel) + 0.5f);
-      if (v < 1)
-        v = 1;
-      if (v > 999999999L)
-        v = 999999999L;
-      game->chainCount = (uint32_t)v;
+    if (altK && wheel != 0.0f && hasRight) {
+      int hv = -1;
+      GuiSlot *hsl = Gui_HitTest(&left, m, &hv);
+      if (hsl != NULL && hsl->listEntry >= 0) {
+        ItemBookmarkEntry *bm = &game->world.itemBookmarks[hsl->listEntry];
+        long v = (long)(bm->count > 0 ? bm->count : 1) +
+                 (long)(wheel > 0.0f ? 1 : -1) * (long)(fabsf(wheel) + 0.5f);
+        if (v < 1)
+          v = 1;
+        if (v > 999999999L)
+          v = 999999999L;
+        bm->count = (uint32_t)v;
+      }
     }
   }
   bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
@@ -606,6 +617,23 @@ void UiInventory_Draw(GameState *game) {
     GuiScreen_Draw(screen, hasRight ? NULL : &game->cursorStack);
   if (hasRight) {
     GuiScreen_Draw(&left, NULL);
+    for (int i = 0; i < left.slotCount; i++) {
+      GuiSlot *bs = &left.slots[i];
+      if (!(bs->flags & GUI_SLOT_FLAG_BOOKMARK) || bs->listEntry < 0)
+        continue;
+      ItemBookmarkEntry *bm = &game->world.itemBookmarks[bs->listEntry];
+      uint32_t bmCount = bm->count > 0 ? bm->count : 1;
+      bool hovered = CheckCollisionPointRec(GetMousePosition(), bs->rect);
+      if (!hovered && bmCount <= 1)
+        continue;
+      const char *txt = TextFormat("%u", bmCount);
+      float fs = Ui_Scale(26);
+      Vector2 ts = MeasureTextEx(Ui_Font(), txt, fs, 0);
+      DrawTextEx(Ui_Font(), txt,
+                 (Vector2){bs->rect.x + bs->rect.width - ts.x - 3.0f,
+                           bs->rect.y + bs->rect.height - ts.y - 1.0f},
+                 fs, 0, WHITE);
+    }
     GuiScreen_Draw(&right, &game->cursorStack);
     {
       Vector2 mpos = GetMousePosition();
@@ -684,35 +712,6 @@ void UiInventory_Draw(GameState *game) {
         Ui_Font(), pt,
         (Vector2){right.panelX + (right.panelW - ts.x) / 2 - 6, right.panelY},
         Ui_Scale(26), 0, WHITE);
-  }
-  {
-    bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
-    if ((game->chainCount > 1 || altK) && !game->recipeView.open) {
-      Vector2 mpos = GetMousePosition();
-      int hv = -1;
-      GuiSlot *hsl = Gui_HitTest(screen, mpos, &hv);
-      GuiScreen *hs = screen;
-      if (hsl == NULL && hasRight) {
-        hsl = Gui_HitTest(&right, mpos, &hv);
-        hs = &right;
-      }
-      if (hsl == NULL && hasRight) {
-        hsl = Gui_HitTest(&left, mpos, &hv);
-        hs = &left;
-      }
-      if (hsl != NULL) {
-        Rectangle r = hsl->rect;
-        if (hsl->scrolled)
-          r.y -= (float)hs->scrollY;
-        const char *txt = TextFormat("%u", game->chainCount);
-        float fs = Ui_Scale(16);
-        Vector2 ts = MeasureTextEx(Ui_Font(), txt, fs, 0);
-        DrawTextEx(Ui_Font(), txt,
-                   (Vector2){r.x + r.width - ts.x - 3.0f,
-                             r.y + r.height - ts.y - 1.0f},
-                   fs, 0, (Color){255, 200, 80, 255});
-      }
-    }
   }
   if (!game->recipeView.open && screen->slotCount > 0 && !game->guiOpen) {
     for (int i = 0; i < screen->slotCount; i++) {

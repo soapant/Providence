@@ -94,24 +94,24 @@ int main(void) {
   snprintf(tagTool.tags[0], RECIPE_TAG_LEN, "tool:chain_test");
   AddRecipe(d, 1, (Ingredient[]){Ing(a, 1), tagTool}, 2, true);
 
-  assert(!ChainCraft(&game, a));
+  assert(!ChainCraft(&game, a, 1));
   for (int i = 0; i < INV_SLOTS; i++)
     assert(game.mainInv[i].count == 0);
 
   game.mainInv[0] = (ItemStack){c, 3, {0, 0}};
-  assert(ChainCraft(&game, a));
+  assert(ChainCraft(&game, a, 1));
   assert(InvCount(&game, a) == 1);
   assert(InvCount(&game, c) == 0);
 
   game.craftInv[0] = (ItemStack){c, 2, {0, 0}};
   game.mainInv[3] = (ItemStack){c, 1, {0, 0}};
-  assert(ChainCraft(&game, a));
+  assert(ChainCraft(&game, a, 1));
   assert(InvCount(&game, a) == 2);
   assert(InvCount(&game, c) == 0);
   assert(game.craftInv[0].count == 0);
 
   ChainRawEntry raw[8];
-  int n = ChainRawCost(a, raw, 8);
+  int n = ChainRawCost(a, 1, raw, 8);
   assert(n == 1 && raw[0].id == c && raw[0].need == 3);
 
   int freeSlot = -1;
@@ -120,18 +120,18 @@ int main(void) {
       freeSlot = i;
   assert(freeSlot >= 0);
   game.mainInv[freeSlot] = (ItemStack){tool, 1, {0, 0}};
-  assert(ChainCraft(&game, d));
+  assert(ChainCraft(&game, d, 1));
   assert(InvCount(&game, d) == 1);
   assert(InvCount(&game, tool) == 1);
   assert(InvCount(&game, a) == 1);
   assert(game.mainInv[freeSlot].durability == 4);
 
   game.mainInv[freeSlot].durability = 1;
-  assert(ChainCraft(&game, d));
+  assert(ChainCraft(&game, d, 1));
   assert(InvCount(&game, d) == 2);
   assert(InvCount(&game, tool) == 0);
 
-  assert(!ChainCraft(&game, d));
+  assert(!ChainCraft(&game, d, 1));
   assert(InvCount(&game, d) == 2);
 
   memset(game.mainInv, 0, sizeof(game.mainInv));
@@ -149,12 +149,12 @@ int main(void) {
                                  (ItemStack){c, 5, {0, 0}}));
   assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1,
                                  (ItemStack){tool, 1, {0, 0}}));
-  PullChainFromNearby(&game, d);
+  PullChainFromNearby(&game, d, 1);
   assert(InvCount(&game, c) >= 3);
   assert(InvCount(&game, tool) == 1);
 
   ChainRawEntry draw[8];
-  int dn = ChainRawCost(d, draw, 8);
+  int dn = ChainRawCost(d, 1, draw, 8);
   bool sawTag = false;
   for (int i = 0; i < dn; i++)
     if (draw[i].tag != NULL && strcmp(draw[i].tag, "tool:chain_test") == 0)
