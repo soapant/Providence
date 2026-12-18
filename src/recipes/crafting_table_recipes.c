@@ -10,6 +10,10 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
            "...", "CTC", "...",
            TextFormat("C=%s", Material_FormName("ingot", mat->name)),
            "T=~1 tool:wire_cutter");
+    shaped(TextFormat("2 %s", Material_FormName("pipe", mat->name)),
+           "...", "CTC", "CCC",
+           TextFormat("C=%s", Material_FormName("rod", mat->name)),
+           "T=~1 tool:hammer");
   }
   recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
   recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");
