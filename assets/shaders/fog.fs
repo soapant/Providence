@@ -16,6 +16,8 @@ out vec4 finalColor;
 void main()
 {
     vec4 base = texture(texture0, fragTexCoord) * colDiffuse * fragColor;
+    if (base.a < 0.1)
+        discard;
     float dist = distance(viewPos, fragPosition);
     float fog = clamp((dist - fogStart) / (fogEnd - fogStart), 0.0, 1.0);
     finalColor = mix(base, fogColor, fog);

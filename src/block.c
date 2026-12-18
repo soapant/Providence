@@ -922,6 +922,8 @@ void Block_LoadCoreData(const char *handPath) {
         def.tex[f] = tex;
       def.solid = true;
       def.hardness = pass == 2 ? 2.5f : 3.0f;
+      if (pass == 2)
+        def.transparent = true;
       if (pass == 0) {
         const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
         int tierIdx = td != NULL ? (int)td->tier : 0;

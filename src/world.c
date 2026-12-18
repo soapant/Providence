@@ -659,7 +659,8 @@ static bool SolidAt(const Chunk *nb[3][3], int rx, int iy, int rz) {
 
 static bool FaceVisibleAt(const Chunk *nb[3][3], int rx, int iy, int rz) {
   BlockId id = (BlockId)BlockAtRel(nb, rx, iy, rz);
-  return id == BLOCK_AIR || Block_GetShape(id) != BLOCK_SHAPE_CUBE;
+  return id == BLOCK_AIR || Block_GetShape(id) != BLOCK_SHAPE_CUBE ||
+         Block_IsTransparent(id);
 }
 
 static int AO_XZ(const Chunk *nb[3][3], int x, int iy, int z, int ox, int oz) {
