@@ -13,3 +13,4 @@ core/.gen_*_cache.json
 game_dump.json
 *.txt
 .pack_stamp
+/main.py
