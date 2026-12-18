@@ -216,6 +216,7 @@ typedef struct World {
   float tickHz;
   bool trackActive;
   int trackX, trackY, trackZ;
+  uint64_t trackPredictTime;
   uint64_t tickTime;
   uint64_t stateChanges;
   Chunk **randomSnap;

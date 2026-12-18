@@ -18,7 +18,6 @@ void UiInventory_Update(GameState *game) {
                      game->guiBlockZ);
   } else {
     tracked = false;
-    World_UntrackBlock(&game->world);
   }
   if (!game->invOpen) {
     LmbDragClear();
