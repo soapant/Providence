@@ -116,21 +116,26 @@ static bool MachineAcceptsItem(World *world, int x, int y, int z,
       Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
   int slots = ItemCap_SlotCount(&cap);
   uint64_t maxs = (uint64_t)ItemStack_Max(item.id);
-  for (int s = 0; s < slots; s++) {
-    ItemStack cur = {0};
-    ItemCap_Get(&cap, s, &cur);
-    if (cur.count != 0 &&
-        !(cur.id == item.id && cur.fluid.id == item.fluid.id &&
-          cur.fluid.amount == item.fluid.amount &&
-          cur.instanceId == item.instanceId && cur.count < maxs))
-      continue;
-    if (m != NULL && !Machine_SlotAccept(m, s, item.id, item.count))
-      continue;
-    if (outCap != NULL)
-      *outCap = cap;
-    if (outSlot != NULL)
-      *outSlot = s;
-    return true;
+  for (int pass = 0; pass < 2; pass++) {
+    for (int s = 0; s < slots; s++) {
+      const MachineSlot *ms = Machine_Slot(m, s);
+      if ((pass == 0) != (ms != NULL && ms->acceptTag != NULL))
+        continue;
+      ItemStack cur = {0};
+      ItemCap_Get(&cap, s, &cur);
+      if (cur.count != 0 &&
+          !(cur.id == item.id && cur.fluid.id == item.fluid.id &&
+            cur.fluid.amount == item.fluid.amount &&
+            cur.instanceId == item.instanceId && cur.count < maxs))
+        continue;
+      if (m != NULL && !Machine_SlotAccept(m, s, item.id, item.count))
+        continue;
+      if (outCap != NULL)
+        *outCap = cap;
+      if (outSlot != NULL)
+        *outSlot = s;
+      return true;
+    }
   }
   return false;
 }
