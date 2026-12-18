@@ -403,19 +403,19 @@ void Item_LoadDusts(const char *path) {
 
 static double ToolDurabilityFactor(const char *toolFile) {
   if (strcmp(toolFile, "hammer") == 0)
-    return 1.5;
+    return 4;
   if (strcmp(toolFile, "wrench") == 0)
-    return 1.3;
+    return 3;
   if (strcmp(toolFile, "saw") == 0)
-    return 1.25;
+    return 2;
   if (strcmp(toolFile, "mortar") == 0)
-    return 1.25;
+    return 2;
   if (strcmp(toolFile, "knife") == 0)
-    return 1.1;
+    return 1.6;
   if (strcmp(toolFile, "file") == 0)
-    return 0.8;
+    return 2.1;
   if (strcmp(toolFile, "wire_cutter") == 0)
-    return 0.65;
+    return 1.7;
   return 1.0;
 }
 
