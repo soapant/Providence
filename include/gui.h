@@ -47,8 +47,8 @@ typedef struct {
   bool tool;
 } ChainRawEntry;
 
-#define CHAIN_RAW_MAX 64
-#define GUI_TOOLTIP_EXTRA_LINES 64
+#define CHAIN_RAW_MAX 512
+#define GUI_TOOLTIP_EXTRA_LINES 512
 #define GUI_TOOLTIP_EXTRA_BYTES 8192
 
 struct GameState;
