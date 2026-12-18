@@ -87,7 +87,7 @@ REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, MinerInit);
 #define BURNER_MINER_OUT_SLOT 1
 #define BURNER_MINER_FUEL_TAG "fuel"
 #define BURNER_MINER_BURN_KEY "burner_miner_burn"
-#define BURNER_MINER_DEFAULT_BURN 200
+#define BURNER_MINER_DEFAULT_BURN 150
 
 static void BurnerMinerTick(MachineContext *ctx) {
   if (!ctx->state || !ctx->world || ctx->def->slotCount < 2)
