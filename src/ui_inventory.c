@@ -56,8 +56,11 @@ void UiInventory_Update(GameState *game) {
     if (hov.id != ITEM_NONE && hov.count > 0) {
       bool ctrlK = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
       bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
+      bool shiftK = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
       if (ctrlK && altK)
         ChainCraft(game, hov.id);
+      else if (ctrlK && shiftK)
+        PullChainFromNearby(game, hov.id);
       else
         PullItemFromNearby(game, hov.id);
     }

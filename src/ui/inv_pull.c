@@ -178,6 +178,109 @@ uint64_t PullFromNearby(GameState *game, const Recipe *r, bool uncapped) {
   return total;
 }
 
+static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
+                         const Ingredient *ing, uint64_t need, bool tool) {
+  uint64_t have = 0;
+  for (int i = 0; i < INV_SLOTS; i++) {
+    ItemStack *sl = &game->mainInv[i];
+    if (sl->count == 0 || !Ingredient_MatchesItem(ing, sl->id))
+      continue;
+    if (tool) {
+      Item *it = Item_Get(sl->id);
+      if (it == NULL || it->durability == 0)
+        continue;
+      have += sl->durability != 0 ? sl->durability : it->durability;
+    } else {
+      have += sl->count;
+    }
+  }
+  if (have >= need)
+    return;
+  uint64_t want = need - have;
+  for (int s = 0; s < srcCount && want > 0; s++) {
+    BlockId id =
+        (BlockId)World_GetBlock(&game->world, src[s].x, src[s].y, src[s].z);
+    if (id == BLOCK_AIR)
+      continue;
+    BlockType *bt = Block_GetType(id);
+    const MachineDef *m = Block_GetMachineDef(id);
+    int slots = PullBlockSlots(bt, m);
+    for (int sl = 0; sl < slots && want > 0; sl++) {
+      if (!ItemSlotExtractable(&game->world, src[s].x, src[s].y, src[s].z,
+                               sl))
+        continue;
+      ItemStack cur = {0};
+      if (!World_BlockStateGetSlot(&game->world, src[s].x, src[s].y, src[s].z,
+                                   sl, &cur))
+        continue;
+      if (cur.count == 0 || cur.id == ITEM_NONE || cur.fluid.id != 0)
+        continue;
+      if (!Ingredient_MatchesItem(ing, cur.id))
+        continue;
+      uint64_t dur = 0;
+      if (tool) {
+        Item *it = Item_Get(cur.id);
+        if (it == NULL || it->durability == 0)
+          continue;
+        dur = cur.durability != 0 ? cur.durability : it->durability;
+      }
+      uint64_t room = InvRoomFor(game->mainInv, INV_SLOTS, cur.id);
+      if (room == 0)
+        continue;
+      uint64_t take = cur.count < room ? cur.count : room;
+      if (!tool && take > want)
+        take = want;
+      ItemStack add = cur;
+      add.count = take;
+      AddToInventory(game->mainInv, INV_SLOTS, add);
+      cur.count -= take;
+      if (cur.count == 0)
+        ItemStack_Clear(&cur);
+      World_BlockStateSetSlot(&game->world, src[s].x, src[s].y, src[s].z, sl,
+                              cur);
+      if (tool) {
+        have += dur * take;
+        want = have < need ? need - have : 0;
+      } else {
+        want -= take;
+      }
+    }
+  }
+}
+
+void PullChainFromNearby(GameState *game, ItemId id) {
+  if (game == NULL || id == ITEM_NONE)
+    return;
+  ChainRawEntry raw[16];
+  int n = ChainRawCost(id, raw, 16);
+  if (n <= 0)
+    return;
+  PullSource *sources = malloc(sizeof(*sources) * PULL_MAX_SOURCES);
+  if (sources == NULL)
+    return;
+  int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
+  for (int i = 0; i < n; i++) {
+    if (raw[i].need == 0)
+      continue;
+    if (raw[i].tag != NULL) {
+      Ingredient ing = {
+          .kind = INGREDIENT_TAG, .amount = raw[i].need, .tagCount = 1};
+      ing.tags = malloc(sizeof(*ing.tags));
+      if (ing.tags == NULL)
+        continue;
+      snprintf(ing.tags[0], RECIPE_TAG_LEN, "%s", raw[i].tag);
+      PullRawEntry(game, sources, srcCount, &ing, raw[i].need, raw[i].tool);
+      free(ing.tags);
+    } else {
+      Ingredient ing = {.kind = INGREDIENT_ITEM,
+                        .item = raw[i].id,
+                        .amount = raw[i].need};
+      PullRawEntry(game, sources, srcCount, &ing, raw[i].need, raw[i].tool);
+    }
+  }
+  free(sources);
+}
+
 uint64_t PullItemFromNearby(GameState *game, ItemId id) {
   if (game == NULL || id == ITEM_NONE)
     return 0;

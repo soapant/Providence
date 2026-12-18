@@ -6,6 +6,9 @@
 #include "gui.h"
 #include "items.h"
 #include "recipes.h"
+#include "world.h"
+#include "block.h"
+#include "platform.h"
 
 static void QueueItem(const char *name, const char *tags) {
   ItemDef def = {0};
@@ -130,6 +133,25 @@ int main(void) {
 
   assert(!ChainCraft(&game, d));
   assert(InvCount(&game, d) == 2);
+
+  memset(game.mainInv, 0, sizeof(game.mainInv));
+  Vector3 pp = game.player.camera.position;
+  int cx = (int)pp.x + 2, cy = (int)pp.y, cz = (int)pp.z;
+  BlockId chestId = Block_FromName("Chest");
+  World_SetBlock(&game.world, cx, cy, cz, chestId);
+  for (int spin = 0; spin < 5000; spin++) {
+    if (World_EnsureBlockState(&game.world, cx, cy, cz) != NULL)
+      break;
+    World_Update(&game.world, pp);
+    Platform_Sleep(2);
+  }
+  assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 0,
+                                 (ItemStack){c, 5, {0, 0}}));
+  assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1,
+                                 (ItemStack){tool, 1, {0, 0}}));
+  PullChainFromNearby(&game, d);
+  assert(InvCount(&game, c) >= 3);
+  assert(InvCount(&game, tool) == 1);
 
   ChainRawEntry draw[8];
   int dn = ChainRawCost(d, draw, 8);

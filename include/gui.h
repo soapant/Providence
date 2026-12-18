@@ -49,6 +49,7 @@ typedef struct {
 
 struct GameState;
 bool ChainCraft(struct GameState *game, ItemId id);
+void PullChainFromNearby(struct GameState *game, ItemId id);
 int ChainRawCost(ItemId id, ChainRawEntry *out, int max);
 
 #define GUI_MOUSE_LEFT 0
