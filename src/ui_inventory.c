@@ -288,8 +288,11 @@ void UiInventory_Update(GameState *game) {
         ItemStack res = {0};
         Ingredient_ToStack(Recipe_Output(r), &res);
         if (shift) {
+          const Recipe *batch = r;
           while ((r = Recipes_Match(RECIPE_MACHINE_CRAFTING_TABLE,
                                     game->craftInv, 9)) != NULL) {
+            if (r != batch)
+              break;
             if (!Ingredient_ToStack(Recipe_Output(r), &res))
               break;
             if (!CanAddToInventory(game->mainInv, INV_SLOTS, res))
