@@ -42,6 +42,8 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
          "T=~1 tool:hammer");
   shaped("1 Steel Shaft", "...", "NON", ".T.", "O=Steel Ingot", "N=Steel Plate",
          "T=~1 tool:hammer");
+  shaped("1 Steel I Beam", "OOO", ".T.", "OOO", "O=Steel Ingot",
+         "T=~1 tool:hammer");
   recipe("2 Wood Dust + ~1 tool:mortar -> 1 Resin");
   recipe("12 Resin + 6 Charcoal Dust -> 1 Rubber");
   recipe("8 Copper 2x Wire + 1 Resin -> 1 Circuit Board");

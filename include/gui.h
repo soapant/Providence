@@ -10,6 +10,7 @@ struct World;
 
 Font Ui_Font(void);
 Texture2D Ui_TexTooltip(void);
+void Ui_DrawTooltipPanel(Rectangle r);
 float Ui_MeasureTextMarkup(const char *text, float fontSize);
 void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
                        Color base);

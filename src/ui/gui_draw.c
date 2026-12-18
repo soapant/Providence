@@ -577,9 +577,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int boxH = 44;
     int tx = (int)mouse.x + 12;
     int ty = (int)mouse.y - 16;
-    Ui_DrawPanelTex(uiTooltipTex,
-                    (Rectangle){(float)tx, (float)ty, (float)boxW, (float)boxH},
-                    WHITE);
+    Ui_DrawTooltipPanel(
+        (Rectangle){(float)tx, (float)ty, (float)boxW, (float)boxH});
     Ui_DrawTextMarkup(name, (Vector2){(float)tx + 4, (float)ty + 2},
                       Ui_Scale(20), WHITE);
     Ui_DrawTextMarkup(amtBuf, (Vector2){(float)tx + 4, (float)ty + 22},
@@ -666,9 +665,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int boxH = 22 + (lineCount + extraCount) * 18 + 4;
     int bx = (int)mouse.x + 30;
     int by = (int)mouse.y - 10;
-    Ui_DrawPanelTex(uiTooltipTex,
-                    (Rectangle){(float)bx, (float)by, (float)boxW, (float)boxH},
-                    WHITE);
+    Ui_DrawTooltipPanel(
+        (Rectangle){(float)bx, (float)by, (float)boxW, (float)boxH});
     Ui_DrawTextMarkup(name, (Vector2){(float)(bx + 4), (float)(by + 4)},
                       Ui_Scale(20), WHITE);
     for (int i = 0; i < lineCount; i++)

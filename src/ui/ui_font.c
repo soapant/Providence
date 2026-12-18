@@ -17,6 +17,11 @@ Font Ui_Font(void) { return uiFont; }
 
 Texture2D Ui_TexTooltip(void) { return uiTooltipTex; }
 
+void Ui_DrawTooltipPanel(Rectangle r) {
+  DrawRectangleRec(r, (Color){81, 82, 104, 255});
+  DrawRectangleLinesEx(r, 2.0f, (Color){39, 40, 59, 255});
+}
+
 float Ui_Scale(int size) { return (float)size; }
 
 static Texture2D UiLoadTex(const char *path) {

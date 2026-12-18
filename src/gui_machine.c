@@ -63,7 +63,7 @@ static void GuiHoverGeneratorInfo(GuiSlot *slot, GuiScreen *screen,
   float tsize = Ui_Scale(18);
   int tw = (int)Ui_MeasureTextMarkup(buf, tsize);
   Rectangle tip = {mouse.x + 12.0f, mouse.y - 24.0f, (float)tw + 8.0f, 24.0f};
-  Ui_DrawPanelTex(Ui_TexTooltip(), tip, WHITE);
+    Ui_DrawTooltipPanel(tip);
   Ui_DrawTextMarkup(buf, (Vector2){tip.x + 4.0f, tip.y + 3.0f}, tsize, WHITE);
 }
 
@@ -169,7 +169,7 @@ void Gui_DrawRecipeArrow(GuiScreen *screen, void *user) {
     float tsize = Ui_Scale(18);
     int tw = (int)Ui_MeasureTextMarkup(text, tsize);
     Rectangle tip = {mouse.x + 12.0f, mouse.y - 24.0f, (float)tw + 8.0f, 24.0f};
-    Ui_DrawPanelTex(Ui_TexTooltip(), tip, WHITE);
+  Ui_DrawTooltipPanel(tip);
     Ui_DrawTextMarkup(text, (Vector2){tip.x + 4.0f, tip.y + 3.0f}, tsize,
                       WHITE);
   }
