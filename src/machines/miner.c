@@ -34,7 +34,10 @@ static void MinerTick(MachineContext *ctx) {
   VoltageTier tier = Machine_EffectiveTier(ctx);
   if (!Machine_TickPowered(ctx, 200, MACHINE_POWER_EU))
     return;
-  Machine_ProduceItem(slot, out, 1u + (uint32_t)tier / 4u);
+  Machine_ProduceItem(
+      slot, out,
+      Machine_ApplyProvidence(ctx, 1u + (uint32_t)tier / 4u,
+                              MACHINE_PROV_OUTPUT));
 }
 
 static void MinerDraw(GuiScreen *screen, const MachineDef *m) {
@@ -104,7 +107,8 @@ static void BurnerMinerTick(MachineContext *ctx) {
                                                 BURNER_MINER_BURN_KEY,
                                                 BURNER_MINER_DEFAULT_BURN)))
     return;
-  Machine_ProduceItem(outSlot, out, 1);
+  Machine_ProduceItem(outSlot, out,
+                      Machine_ApplyProvidence(ctx, 1, MACHINE_PROV_OUTPUT));
 }
 
 static void BurnerMinerInit(void) {

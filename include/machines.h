@@ -143,6 +143,14 @@ bool Machine_Register(MachineDef def);
 BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex);
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
                         uint64_t count);
+typedef enum {
+  MACHINE_PROV_EU = 0,
+  MACHINE_PROV_INPUT,
+  MACHINE_PROV_OUTPUT,
+  MACHINE_PROV_TIME,
+} MachineProvidenceMult;
+uint64_t Machine_ApplyProvidence(MachineContext *ctx, uint64_t amount,
+                                 MachineProvidenceMult mult);
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
 int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);

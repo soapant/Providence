@@ -232,6 +232,46 @@ static uint64_t Machine_ScaleAmount(uint64_t base, uint32_t multMilli,
   return total / PROVIDENCE_MULT_SCALE;
 }
 
+uint64_t Machine_ApplyProvidence(MachineContext *ctx, uint64_t amount,
+                                 MachineProvidenceMult mult) {
+  if (ctx == NULL)
+    return amount;
+  const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
+  if (prov == NULL)
+    return amount;
+  uint32_t m = PROVIDENCE_MULT_SCALE;
+  const char *carryKey = NULL;
+  switch (mult) {
+  case MACHINE_PROV_EU:
+    m = prov->euMult;
+    break;
+  case MACHINE_PROV_INPUT:
+    m = prov->inputMult;
+    carryKey = MACHINE_PROV_IN_CARRY_KEY;
+    break;
+  case MACHINE_PROV_OUTPUT:
+    m = prov->outputMult;
+    carryKey = MACHINE_PROV_OUT_CARRY_KEY;
+    break;
+  case MACHINE_PROV_TIME:
+    m = prov->timeMult;
+    break;
+  }
+  if (m == 0)
+    return amount;
+  int32_t carry = 0;
+  if (carryKey != NULL && ctx->state != NULL) {
+    carry = BlockState_GetInt(ctx->state, carryKey, 0);
+    if (carry < 0 || carry >= (int32_t)PROVIDENCE_MULT_SCALE)
+      carry = 0;
+  }
+  int32_t carryOut = 0;
+  uint64_t scaled = Machine_ScaleAmount(amount, m, carry, &carryOut);
+  if (carryKey != NULL && ctx->state != NULL)
+    BlockState_SetInt(ctx->state, carryKey, carryOut);
+  return scaled;
+}
+
 static uint32_t Machine_ProvidenceTime(MachineContext *ctx, uint32_t time) {
   const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
   if (prov == NULL || prov->timeMult == PROVIDENCE_MULT_SCALE)
@@ -438,7 +478,10 @@ static bool Machine_BurnFuelTick(MachineContext *ctx, int fuelSlot,
 bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
                          const MachinePowerOpts *power) {
   if (power != NULL && power->useEu) {
-    if (!Machine_PayEu(ctx, VoltageTier_EuPerTick(Machine_EffectiveTier(ctx))))
+    uint64_t eu = Machine_ApplyProvidence(
+        ctx, VoltageTier_EuPerTick(Machine_EffectiveTier(ctx)),
+        MACHINE_PROV_EU);
+    if (!Machine_PayEu(ctx, eu > 0 ? eu : 1))
       return false;
   } else if (power != NULL) {
     if (!Machine_BurnFuelTick(ctx, power->fuelSlot, power->fuelTag,
@@ -449,6 +492,13 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
   }
   uint32_t cycle =
       ctx->def->defaultTime > 0 ? ctx->def->defaultTime : fallbackCycle;
+  uint64_t scaledCycle =
+      Machine_ApplyProvidence(ctx, cycle, MACHINE_PROV_TIME);
+  if (scaledCycle == 0)
+    scaledCycle = 1;
+  if (scaledCycle > UINT32_MAX)
+    scaledCycle = UINT32_MAX;
+  cycle = (uint32_t)scaledCycle;
   int progress = MachineCtx_GetProgress(ctx) + 1;
   if (progress < (int)cycle) {
     MachineCtx_SetProgress(ctx, progress);
