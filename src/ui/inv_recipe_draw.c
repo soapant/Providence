@@ -519,7 +519,9 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     if (tierColor == NULL)
       tierColor = "FFFFFF";
     char line[256];
-    float seconds = (float)time / (float)TICK_HZ;
+    float seconds = (float)time / (game->world.tickHz > 0.0f
+                                       ? game->world.tickHz
+                                       : (float)TICK_HZ);
     snprintf(line, sizeof(line),
              "Time: %.1f s   Total EU: %llu   Voltage: ^%s%s^r", seconds,
              (unsigned long long)eu * (unsigned long long)time, tierColor,

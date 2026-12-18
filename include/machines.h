@@ -72,6 +72,13 @@ typedef void (*MachineBuildGuiSlotsFn)(struct GuiScreen *scr,
 
 typedef void (*MachineTickFn)(MachineContext *ctx);
 
+typedef struct {
+  uint8_t kind;
+  uint16_t id;
+  uint32_t perSecondMilli;
+  uint8_t chance;
+} MachineOutputRate;
+
 typedef void (*MachineDrawFn)(struct GuiScreen *screen, const MachineDef *m);
 
 typedef void (*MachineGuiDrawFn)(struct GuiScreen *screen, void *user);
@@ -153,6 +160,10 @@ typedef enum {
 } MachineStatus;
 const char *Machine_StatusName(int status);
 const char *Machine_StatusColor(int status);
+int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
+                           int max);
+void Machine_ResetTrackedProduction(struct World *world, int x, int y, int z);
+void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m);
 typedef enum {
   MACHINE_PROV_EU = 0,
   MACHINE_PROV_INPUT,

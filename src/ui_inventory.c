@@ -2,6 +2,24 @@
 #include <math.h>
 
 void UiInventory_Update(GameState *game) {
+  static int trackedX = 0, trackedY = 0, trackedZ = 0;
+  static bool tracked = false;
+  if (game->guiOpen) {
+    if (!tracked || trackedX != game->guiBlockX ||
+        trackedY != game->guiBlockY || trackedZ != game->guiBlockZ) {
+      Machine_ResetTrackedProduction(&game->world, game->guiBlockX,
+                                     game->guiBlockY, game->guiBlockZ);
+      trackedX = game->guiBlockX;
+      trackedY = game->guiBlockY;
+      trackedZ = game->guiBlockZ;
+      tracked = true;
+    }
+    World_TrackBlock(&game->world, game->guiBlockX, game->guiBlockY,
+                     game->guiBlockZ);
+  } else {
+    tracked = false;
+    World_UntrackBlock(&game->world);
+  }
   if (!game->invOpen) {
     LmbDragClear();
     game->dragBtn = 0;
@@ -722,6 +740,57 @@ void UiInventory_Draw(GameState *game) {
             Ui_Font(), ">",
             (Vector2){cs->rect.x - 24, cs->rect.y + cs->rect.height / 2 - 10},
             Ui_Scale(22), 0, WHITE);
+    }
+  }
+  if (game->guiOpen && !game->recipeView.open) {
+    const MachineDef *pm = Machine_Get(game->gui.machineIndex);
+    BlockState *mst = World_GetBlockState(&game->world, game->guiBlockX,
+                                          game->guiBlockY, game->guiBlockZ);
+    if (pm != NULL && pm->multiblock == NULL && mst != NULL) {
+      GuiLayout l = Gui_MakeLayout(game->w, game->h);
+      GuiLayout_FitMachine(&l, pm, game->h);
+      Rectangle anchor = Gui_ProvidenceSlotRect(screen, &l, pm);
+      if (anchor.width <= 0.0f)
+        anchor = (Rectangle){(float)(l.contentX + 12), (float)l.contentY,
+                             (float)l.slotSize, (float)l.slotSize};
+      MachineContext mctx = {&game->world, game->guiBlockX, game->guiBlockY,
+                             game->guiBlockZ, mst, pm};
+      MachineOutputRate rates[8];
+      int rn = Machine_GetOutputRates(&mctx, rates, 8);
+      float fs = Ui_Scale(26);
+      float lh = fs + 2.0f;
+      float yy = anchor.y - lh * (float)rn + 5.0f;
+      for (int i = 0; i < rn; i++) {
+        const char *nm;
+        if (rates[i].kind == INGREDIENT_FLUID) {
+          Fluid *fl = Fluid_Get((FluidId)rates[i].id);
+          nm = fl != NULL
+                   ? (fl->displayName != NULL ? fl->displayName : fl->name)
+                   : "?";
+        } else {
+          Item *it = Item_Get((ItemId)rates[i].id);
+          nm = it != NULL
+                   ? (it->displayName != NULL ? it->displayName : it->name)
+                   : "?";
+        }
+        char per[32];
+        double ps = (double)rates[i].perSecondMilli / 1000.0;
+        if (ps >= 10.0)
+          snprintf(per, sizeof(per), "%.0f", ps);
+        else if (ps >= 1.0)
+          snprintf(per, sizeof(per), "%.1f", ps);
+        else
+          snprintf(per, sizeof(per), "%.2f", ps);
+        const char *line =
+            rates[i].chance >= 100
+                ? TextFormat("%s (%s/s)", nm, per)
+                : TextFormat("%s (%s/s) %u%%", nm, per,
+                             (unsigned)rates[i].chance);
+        float tw = MeasureTextEx(Ui_Font(), line, fs, 0).x;
+        DrawTextEx(Ui_Font(), line,
+                   (Vector2){(float)l.panelX - 8.0f - tw, yy}, fs, 0, WHITE);
+        yy += lh;
+      }
     }
   }
   if (game->recipeView.open)

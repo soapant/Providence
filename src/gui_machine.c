@@ -601,12 +601,12 @@ void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m,
   l->mainY += (l->panelY - oldPanelY) + actualGrow;
 }
 
-int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
-                          const struct MachineDef *m, ItemStack *previewSlots,
-                          bool bound) {
+Rectangle Gui_ProvidenceSlotRect(GuiScreen *screen, GuiLayout *l,
+                                 const struct MachineDef *m) {
+  Rectangle none = {0};
   if (screen == NULL || l == NULL || m == NULL ||
       !Machine_HasProvidenceSlot(m) || m->slotCount <= 0)
-    return -1;
+    return none;
   int step = l->slotSize + l->pad;
   int centerY = (l->contentY + l->mainY) / 2;
   int cx = screen->panelX + screen->panelW / 2;
@@ -630,7 +630,16 @@ int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
   int x = arrowLeft - 12 - l->slotSize - (leftCols + 1) * step;
   int yTop = centerY - (leftRows * step - l->pad) / 2;
   int y = yTop + (leftRows - 1) * step;
-  Rectangle r = {(float)x, (float)y, (float)l->slotSize, (float)l->slotSize};
+  return (Rectangle){(float)x, (float)y, (float)l->slotSize,
+                     (float)l->slotSize};
+}
+
+int Gui_AddProvidenceSlot(GuiScreen *screen, GuiLayout *l,
+                          const struct MachineDef *m, ItemStack *previewSlots,
+                          bool bound) {
+  Rectangle r = Gui_ProvidenceSlotRect(screen, l, m);
+  if (r.width <= 0.0f)
+    return -1;
   return Gui_AddMachineSlot(screen, r, m, m->slotCount - 1, previewSlots,
                             bound);
 }

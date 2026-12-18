@@ -36,7 +36,7 @@ static void MachineTierTickEdit(MachineContext *ctx, void *ud) {
   if (ctx->state != NULL && m->defaultTime > 0)
     BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int)m->defaultTime);
   if (m->tickFn)
-    m->tickFn(ctx);
+    Machine_RunTrackedTick(ctx, m);
   if (m->multiblock != NULL && !pumpedOnce)
     Multiblock_PumpBuses(ctx->world, ctx->x, ctx->y, ctx->z, m->multiblock,
                          ctx->state);

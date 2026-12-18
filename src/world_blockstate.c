@@ -1009,6 +1009,25 @@ int World_GetTint(World *world, int x, int y, int z) {
   return out;
 }
 
+void World_TrackBlock(World *world, int x, int y, int z) {
+  if (world == NULL)
+    return;
+  WORLD_LOCK(world);
+  world->trackX = x;
+  world->trackY = y;
+  world->trackZ = z;
+  world->trackActive = true;
+  WORLD_UNLOCK(world);
+}
+
+void World_UntrackBlock(World *world) {
+  if (world == NULL)
+    return;
+  WORLD_LOCK(world);
+  world->trackActive = false;
+  WORLD_UNLOCK(world);
+}
+
 void World_Remesh(World *world, int x, int y, int z) {
   if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
     return;

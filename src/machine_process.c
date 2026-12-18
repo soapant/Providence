@@ -321,6 +321,184 @@ static uint32_t Machine_ProvidenceTime(MachineContext *ctx, uint32_t time) {
   return (uint32_t)scaled;
 }
 
+#define MACHINE_PROD_SLOTS_MAX 16
+
+static void MachineProdKey(char *buf, size_t cap, const char *base, int slot) {
+  snprintf(buf, cap, "%s%d", base, slot);
+}
+
+static int MachineOutputSlots(const MachineDef *m, int *out, int max) {
+  int n = 0;
+  for (int i = 0; i < m->slotCount && n < max; i++)
+    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
+      out[n++] = i;
+  return n;
+}
+
+void Machine_ResetTrackedProduction(World *world, int x, int y, int z) {
+  BlockState *st = World_GetBlockState(world, x, y, z);
+  if (st == NULL)
+    return;
+  char key[BLOCK_KV_KEY_MAX];
+  for (int i = 0; i < MACHINE_PROD_SLOTS_MAX; i++) {
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, i);
+    BlockState_Clear(st, key);
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, i);
+    BlockState_Clear(st, key);
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_TICKS_KEY, i);
+    BlockState_Clear(st, key);
+  }
+}
+
+void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m) {
+  if (ctx == NULL || m == NULL || m->tickFn == NULL)
+    return;
+  World *world = ctx->world;
+  bool track = world != NULL && world->trackActive &&
+               world->trackX == ctx->x && world->trackY == ctx->y &&
+               world->trackZ == ctx->z;
+  if (!track) {
+    m->tickFn(ctx);
+    return;
+  }
+  int outSlots[MACHINE_PROD_SLOTS_MAX];
+  int outN = MachineOutputSlots(m, outSlots, MACHINE_PROD_SLOTS_MAX);
+  ItemStack before[MACHINE_PROD_SLOTS_MAX];
+  memset(before, 0, sizeof(before));
+  BlockState *st = ctx->state;
+  for (int k = 0; k < outN; k++)
+    if (st != NULL && outSlots[k] < st->slotCount)
+      before[k] = st->slots[outSlots[k]];
+  m->tickFn(ctx);
+  if (st == NULL)
+    return;
+  int interval = 1;
+  {
+    BlockType *bt =
+        Block_GetType((BlockId)World_GetBlock(world, ctx->x, ctx->y, ctx->z));
+    if (bt != NULL && bt->tickInterval > 1)
+      interval = (int)bt->tickInterval;
+  }
+  char key[BLOCK_KV_KEY_MAX];
+  for (int k = 0; k < outN; k++) {
+    int idx = outSlots[k];
+    ItemStack after = {0};
+    if (idx < st->slotCount)
+      after = st->slots[idx];
+    uint64_t delta = 0;
+    if (after.id == before[k].id) {
+      if (after.count > before[k].count)
+        delta = after.count - before[k].count;
+    } else if (after.count > 0) {
+      delta = after.count;
+    }
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
+    int32_t storedId = BlockState_GetInt(st, key, 0);
+    if (after.id == ITEM_NONE && storedId == 0 && delta == 0)
+      continue;
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, k);
+    int32_t count = BlockState_GetInt(st, key, 0);
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_TICKS_KEY, k);
+    int32_t ticks = BlockState_GetInt(st, key, 0);
+    if (after.id != ITEM_NONE && (int)after.id != storedId) {
+      storedId = (int)after.id;
+      count = 0;
+      ticks = 0;
+    }
+    if (delta > 0)
+      count += (int32_t)delta;
+    ticks += interval;
+    if (ticks > 1000000) {
+      count /= 2;
+      ticks /= 2;
+    }
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
+    BlockState_SetInt(st, key, storedId);
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, k);
+    BlockState_SetInt(st, key, count);
+    MachineProdKey(key, sizeof(key), MACHINE_PROD_TICKS_KEY, k);
+    BlockState_SetInt(st, key, ticks);
+  }
+}
+
+int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
+                           int max) {
+  if (ctx == NULL || ctx->state == NULL || ctx->def == NULL || out == NULL ||
+      max <= 0)
+    return 0;
+  const Recipe *r = NULL;
+  if (ctx->state->recipeCacheValid && ctx->state->recipeCache >= 0)
+    r = Recipes_Get(ctx->state->recipeCache);
+  if (r == NULL) {
+    double tickHz = ctx->world != NULL && ctx->world->tickHz > 0.0f
+                        ? (double)ctx->world->tickHz
+                        : (double)TICK_HZ;
+    int outSlots[MACHINE_PROD_SLOTS_MAX];
+    int outN = MachineOutputSlots(ctx->def, outSlots, MACHINE_PROD_SLOTS_MAX);
+    int n = 0;
+    char key[BLOCK_KV_KEY_MAX];
+    for (int k = 0; k < outN && n < max; k++) {
+      MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
+      int prodId = BlockState_GetInt(ctx->state, key, 0);
+      MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, k);
+      int prodCount = BlockState_GetInt(ctx->state, key, 0);
+      MachineProdKey(key, sizeof(key), MACHINE_PROD_TICKS_KEY, k);
+      int prodTicks = BlockState_GetInt(ctx->state, key, 0);
+      if (prodId == 0 || prodCount <= 0 || prodTicks <= 0)
+        continue;
+      out[n].kind = 0;
+      out[n].id = (uint16_t)prodId;
+      out[n].perSecondMilli = (uint32_t)((double)prodCount * tickHz * 1000.0 /
+                                        (double)prodTicks);
+      out[n].chance = 100;
+      n++;
+    }
+    return n;
+  }
+  uint32_t baseTime = r->time > 0 ? r->time : ctx->def->defaultTime;
+  if (baseTime == 0)
+    baseTime = 1;
+  uint32_t fullTime = baseTime;
+  if (r->energyType == RECIPE_ENERGY_EU) {
+    int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
+                                          (VoltageTier)r->voltageFloor);
+    fullTime = VoltageTier_OcMinTicks(baseTime, steps);
+  }
+  fullTime = Machine_ProvidenceTime(ctx, fullTime);
+  if (fullTime == 0)
+    fullTime = 1;
+  const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
+  uint32_t outMult = prov != NULL ? prov->outputMult : PROVIDENCE_MULT_SCALE;
+  double tickHz = ctx->world != NULL && ctx->world->tickHz > 0.0f
+                      ? (double)ctx->world->tickHz
+                      : (double)TICK_HZ;
+  int n = 0;
+  for (int i = 0; i < r->outputCount && n < max; i++) {
+    const Ingredient *ing = &r->outputs[i];
+    if (ing->amount == 0)
+      continue;
+    uint64_t scaled = Machine_ScaleAmount(ing->amount, outMult, 0, NULL);
+    if (scaled == 0)
+      scaled = 1;
+    int id = 0;
+    if (ing->kind == INGREDIENT_FLUID)
+      id = (int)ing->fluid;
+    else {
+      ItemStack stk = {0};
+      if (!Ingredient_ToStack(ing, &stk) || stk.id == ITEM_NONE)
+        continue;
+      id = (int)stk.id;
+    }
+    out[n].kind = ing->kind;
+    out[n].id = (uint16_t)id;
+    out[n].perSecondMilli =
+        (uint32_t)((double)scaled * tickHz / (double)fullTime * 1000.0);
+    out[n].chance = r->outputChance != NULL ? r->outputChance[i] : 100;
+    n++;
+  }
+  return n;
+}
+
 static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
                                const int *outputSlots, int outN,
                                const int *outTanks, int outTankN, bool chanced,
@@ -575,6 +753,49 @@ void Machine_ProduceItem(ItemStack *slot, ItemId out, uint64_t yield) {
   slot->count += yield;
 }
 
+static const Recipe *MachineMatchRecipe(MachineContext *ctx,
+                                        const ItemStack *inputs, int matchN,
+                                        const FluidStack *fluids, int inTankN) {
+  const MachineDef *m = ctx->def;
+  uint8_t mode = (uint8_t)BlockState_GetInt(ctx->state, MACHINE_MODE_KEY, 0);
+  const char *recipeMachine = m->recipeId ? m->recipeId : m->id;
+  const Recipe *r = NULL;
+  uint64_t sig = 1469598103934665603ULL;
+  sig ^= (uint64_t)mode + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
+  sig ^= (uint64_t)World_GetTechTier(ctx->world) + 0x9e3779b97f4a7c15ULL +
+         (sig << 6) + (sig >> 2);
+  sig ^= (uint64_t)Machine_EffectiveTier(ctx) + 0x9e3779b97f4a7c15ULL +
+         (sig << 6) + (sig >> 2);
+  for (int i = 0; i < matchN; i++) {
+    sig ^= (uint64_t)inputs[i].id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
+           (sig >> 2);
+    sig ^= inputs[i].count + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
+    sig ^= (uint64_t)inputs[i].fluid.id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
+           (sig >> 2);
+    sig ^= (uint64_t)inputs[i].fluid.amount + 0x9e3779b97f4a7c15ULL +
+           (sig << 6) + (sig >> 2);
+  }
+  for (int i = 0; i < inTankN; i++) {
+    sig ^= (uint64_t)fluids[i].id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
+           (sig >> 2);
+    sig ^= (uint64_t)fluids[i].amount + 0x9e3779b97f4a7c15ULL + (sig << 6) +
+           (sig >> 2);
+  }
+  bool cacheHit =
+      ctx->state->recipeCacheValid && ctx->state->recipeSig == sig;
+  if (cacheHit && ctx->state->recipeCache >= 0)
+    r = Recipes_Get(ctx->state->recipeCache);
+  if (!cacheHit) {
+    r = Recipes_MatchExtendedModeGated(
+        recipeMachine, inputs, matchN, fluids, inTankN, mode,
+        World_GetTechTier(ctx->world), (uint8_t)Machine_EffectiveTier(ctx));
+    ctx->state->recipeSig = sig;
+    ctx->state->recipeCache = r != NULL ? (int)(r - Recipes_Get(0)) : -1;
+    ctx->state->recipeCacheValid = true;
+  }
+  return r;
+}
+
 bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
                            const char *fuelTag, uint32_t defaultTime) {
   if (!ctx || !ctx->def || !ctx->state)
@@ -626,44 +847,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     fluids[i] = (FluidStack){ctx->state->fluids[inTanks[i]].id,
                              ctx->state->fluids[inTanks[i]].amount};
 
-  uint8_t mode = (uint8_t)BlockState_GetInt(ctx->state, MACHINE_MODE_KEY, 0);
-  const char *recipeMachine = m->recipeId ? m->recipeId : m->id;
-  const Recipe *r = NULL;
-  {
-    uint64_t sig = 1469598103934665603ULL;
-    sig ^= (uint64_t)mode + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
-    sig ^= (uint64_t)World_GetTechTier(ctx->world) + 0x9e3779b97f4a7c15ULL +
-           (sig << 6) + (sig >> 2);
-    sig ^= (uint64_t)Machine_EffectiveTier(ctx) + 0x9e3779b97f4a7c15ULL +
-           (sig << 6) + (sig >> 2);
-    for (int i = 0; i < matchN; i++) {
-      sig ^= (uint64_t)inputs[i].id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
-             (sig >> 2);
-      sig ^= inputs[i].count + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
-      sig ^= (uint64_t)inputs[i].fluid.id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
-             (sig >> 2);
-      sig ^= (uint64_t)inputs[i].fluid.amount + 0x9e3779b97f4a7c15ULL +
-             (sig << 6) + (sig >> 2);
-    }
-    for (int i = 0; i < inTankN; i++) {
-      sig ^= (uint64_t)fluids[i].id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
-             (sig >> 2);
-      sig ^= (uint64_t)fluids[i].amount + 0x9e3779b97f4a7c15ULL + (sig << 6) +
-             (sig >> 2);
-    }
-    bool cacheHit =
-        ctx->state->recipeCacheValid && ctx->state->recipeSig == sig;
-    if (cacheHit && ctx->state->recipeCache >= 0)
-      r = Recipes_Get(ctx->state->recipeCache);
-    if (!cacheHit) {
-      r = Recipes_MatchExtendedModeGated(
-          recipeMachine, inputs, matchN, fluids, inTankN, mode,
-          World_GetTechTier(ctx->world), (uint8_t)Machine_EffectiveTier(ctx));
-      ctx->state->recipeSig = sig;
-      ctx->state->recipeCache = r != NULL ? (int)(r - Recipes_Get(0)) : -1;
-      ctx->state->recipeCacheValid = true;
-    }
-  }
+  const Recipe *r = MachineMatchRecipe(ctx, inputs, matchN, fluids, inTankN);
   if (!r) {
     MachineSetStatus(ctx, MACHINE_STATUS_NO_RECIPE);
     if (ctx->state->progress != 0)
