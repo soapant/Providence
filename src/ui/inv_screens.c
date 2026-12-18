@@ -462,6 +462,7 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
     if (slotIdx >= 0 && (flags & GUI_SLOT_FLAG_FLUID_LIST))
       screen->slots[slotIdx].fluidEntry = (FluidId)screen->itemList[idx].id;
     if (slotIdx >= 0 && !(flags & GUI_SLOT_FLAG_FLUID_LIST) &&
+        (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT)) &&
         CheckCollisionPointRec(GetMousePosition(), screen->slots[slotIdx].rect))
       screen->slots[slotIdx].user =
           BookmarkChainTip(game, screen->itemList[idx].id);
