@@ -803,15 +803,17 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
   }
 
   if (includeBlockItems) {
-    for (int pass = 0; pass < 2; pass++) {
+    for (int pass = 0; pass < 3; pass++) {
       for (int mi = 0; mi < matCount; mi++) {
         const MaterialData *mat = MaterialData_Get(mi);
         if (mat == NULL || mat->name[0] == '\0')
           continue;
         if (pass == 0 && !mat->hasOre)
           continue;
-        const char *suffix = pass == 0 ? "_ore.png" : "_block.png";
-        const char *word = pass == 0 ? "Ore" : "Block";
+        const char *suffix =
+            pass == 0 ? "_ore.png" : pass == 1 ? "_block.png" : "_frame.png";
+        const char *word =
+            pass == 0 ? "Ore" : pass == 1 ? "Block" : "Frame Block";
         char tex[512];
         snprintf(tex, sizeof(tex), "assets/block/ores/%s%s", mat->name, suffix);
         if (!ItemFileExists(tex))

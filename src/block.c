@@ -900,7 +900,7 @@ void Block_LoadCoreData(const char *handPath) {
   VoltageTier_LoadData("core/voltage_data.json");
   MaterialData_Load("core/material_data.json");
   int matCount = MaterialData_Count();
-  for (int pass = 0; pass < 2; pass++) {
+  for (int pass = 0; pass < 3; pass++) {
     for (int mi = 0; mi < matCount; mi++) {
       const MaterialData *mat = MaterialData_Get(mi);
       if (mat == NULL || mat->name[0] == '\0')
@@ -909,18 +909,19 @@ void Block_LoadCoreData(const char *handPath) {
         continue;
       char tex[512];
       snprintf(tex, sizeof(tex), "assets/block/ores/%s%s", mat->name,
-               pass == 0 ? "_ore.png" : "_block.png");
+               pass == 0 ? "_ore.png" : pass == 1 ? "_block.png" : "_frame.png");
       if (!BlockPathExists(tex))
         continue;
       char color[96], name[192], dropItem[192];
       Material_ColorDisplay(mat->name, color, sizeof(color));
-      snprintf(name, sizeof(name), "%s %s", color, pass == 0 ? "Ore" : "Block");
+      snprintf(name, sizeof(name), "%s %s", color,
+               pass == 0 ? "Ore" : pass == 1 ? "Block" : "Frame Block");
       BlockDef def = {0};
       def.name = name;
       for (int f = 0; f < 6; f++)
         def.tex[f] = tex;
       def.solid = true;
-      def.hardness = 3.0f;
+      def.hardness = pass == 2 ? 2.5f : 3.0f;
       if (pass == 0) {
         const VoltageTierDef *td = VoltageTier_Find(mat->maxTier);
         int tierIdx = td != NULL ? (int)td->tier : 0;
