@@ -251,8 +251,8 @@ static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
 void PullChainFromNearby(GameState *game, ItemId id, uint32_t amount) {
   if (game == NULL || id == ITEM_NONE)
     return;
-  ChainRawEntry raw[16];
-  int n = ChainRawCost(id, amount > 0 ? amount : 1, raw, 16);
+  ChainRawEntry raw[CHAIN_RAW_MAX];
+  int n = ChainRawCost(id, amount > 0 ? amount : 1, raw, CHAIN_RAW_MAX);
   if (n <= 0)
     return;
   PullSource *sources = malloc(sizeof(*sources) * PULL_MAX_SOURCES);

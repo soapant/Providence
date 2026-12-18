@@ -47,6 +47,10 @@ typedef struct {
   bool tool;
 } ChainRawEntry;
 
+#define CHAIN_RAW_MAX 64
+#define GUI_TOOLTIP_EXTRA_LINES 64
+#define GUI_TOOLTIP_EXTRA_BYTES 8192
+
 struct GameState;
 bool ChainCraft(struct GameState *game, ItemId id, uint32_t amount);
 void PullChainFromNearby(struct GameState *game, ItemId id, uint32_t amount);

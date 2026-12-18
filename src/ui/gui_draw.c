@@ -636,13 +636,14 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       if (it && it->tooltip && it->tooltip[0])
         lines[lineCount++] = it->tooltip;
     }
-    const char *extraLines[9];
+    const char *extraLines[GUI_TOOLTIP_EXTRA_LINES];
     int extraCount = 0;
-    char extraBuf[512];
+    char extraBuf[GUI_TOOLTIP_EXTRA_BYTES];
     if ((hotSlot->flags & GUI_SLOT_FLAG_BOOKMARK) && hotSlot->user != NULL) {
       snprintf(extraBuf, sizeof(extraBuf), "%s", (const char *)hotSlot->user);
       char *ep = extraBuf;
-      while (ep != NULL && *ep != '\0' && extraCount < 9) {
+      while (ep != NULL && *ep != '\0' &&
+             extraCount < GUI_TOOLTIP_EXTRA_LINES) {
         char *nl = strchr(ep, '\n');
         if (nl != NULL)
           *nl = '\0';

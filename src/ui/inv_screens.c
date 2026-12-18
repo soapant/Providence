@@ -306,22 +306,26 @@ void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   }
 }
 
+#define CHAIN_TIP_MAX 60
+
 static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
-  static char bufs[2][512];
+  static char bufs[2][GUI_TOOLTIP_EXTRA_BYTES];
   static int turn = 0;
   char *buf = bufs[turn];
   turn = (turn + 1) % 2;
   buf[0] = '\0';
-  ChainRawEntry raw[8];
-  int n = ChainRawCost(id, amount > 0 ? amount : 1, raw, 8);
+  ChainRawEntry raw[CHAIN_TIP_MAX + 1];
+  int n = ChainRawCost(id, amount > 0 ? amount : 1, raw, CHAIN_TIP_MAX + 1);
   if (n <= 0 || (n == 1 && raw[0].id == id && raw[0].need <= 1))
     return buf;
+  bool truncated = n > CHAIN_TIP_MAX;
+  int shown = truncated ? CHAIN_TIP_MAX : n;
   size_t len = 0;
   int wrote = snprintf(buf, sizeof(bufs[0]), "Craft cost:");
   if (wrote <= 0)
     return buf;
   len += (size_t)wrote;
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < shown; i++) {
     const char *nm;
     uint64_t have = 0;
     if (raw[i].tool) {
@@ -353,8 +357,10 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
                          (unsigned long long)est,
                          (unsigned long long)raw[i].need,
                          (unsigned long long)have);
-      if (wrote <= 0 || (size_t)wrote >= sizeof(bufs[0]) - len)
+      if (wrote <= 0 || (size_t)wrote >= sizeof(bufs[0]) - len) {
+        truncated = true;
         break;
+      }
       len += (size_t)wrote;
       continue;
     }
@@ -379,10 +385,14 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
                        "\n^FF5555%s x%llu (have %llu)", nm,
                        (unsigned long long)raw[i].need,
                        (unsigned long long)have);
-    if (wrote <= 0 || (size_t)wrote >= sizeof(bufs[0]) - len)
+    if (wrote <= 0 || (size_t)wrote >= sizeof(bufs[0]) - len) {
+      truncated = true;
       break;
+    }
     len += (size_t)wrote;
   }
+  if (truncated && len < sizeof(bufs[0]))
+    snprintf(buf + len, sizeof(bufs[0]) - len, "\n... (more not shown)");
   return buf;
 }
 
