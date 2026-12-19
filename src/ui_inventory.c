@@ -81,19 +81,28 @@ void UiInventory_Update(GameState *game) {
       hovered = -1;
     }
   }
-  if (sl != NULL && !game->guiSearchActive && IsKeyPressed(KEY_C)) {
+  if (sl != NULL && !game->guiSearchActive &&
+      (IsKeyPressed(KEY_C) || IsKeyPressed(KEY_P))) {
     ItemStack hov = Gui_GetSlotStack(sl);
     if (hov.id != ITEM_NONE && hov.count > 0) {
       bool ctrlK = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
       bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
       bool shiftK = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+      bool pKey = IsKeyPressed(KEY_P);
+      bool bookmark =
+          (sl->flags & GUI_SLOT_FLAG_BOOKMARK) && sl->listEntry >= 0;
       uint32_t amount = 1;
-      if ((sl->flags & GUI_SLOT_FLAG_BOOKMARK) && sl->listEntry >= 0) {
+      if (bookmark) {
         ItemBookmarkEntry *bm = &game->world.itemBookmarks[sl->listEntry];
         if (bm->count > 0)
           amount = bm->count;
       }
-      if (ctrlK && altK)
+      if (pKey) {
+        if (ctrlK && shiftK && bookmark) {
+          PullChainFromNearby(game, hov.id, amount);
+          ChainCraft(game, hov.id, amount);
+        }
+      } else if (ctrlK && altK)
         ChainCraft(game, hov.id, amount);
       else if (ctrlK && shiftK)
         PullChainFromNearby(game, hov.id, amount);
