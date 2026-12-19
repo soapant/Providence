@@ -450,7 +450,7 @@ const BlockDef *Block_GetDef(BlockId id) {
   return &defs[id];
 }
 
-static const char *const MINER_EXTRA_BLOCKS[] = {"Oak Log"};
+static const char *const MINER_EXTRA_BLOCKS[] = {"Oak Log","Sand","Limestone","Cobblestone"};
 static BlockId minerExtraIds[64];
 static int minerExtraCount = -1;
 
