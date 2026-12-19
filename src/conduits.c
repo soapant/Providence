@@ -127,7 +127,15 @@ static bool MachineAcceptsItem(World *world, int x, int y, int z,
       Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
   int slots = ItemCap_SlotCount(&cap);
   uint64_t maxs = (uint64_t)ItemStack_Max(item.id);
-  for (int pass = 0; pass < 2; pass++) {
+  bool hasSpecificHome = false;
+  for (int s = 0; s < slots && !hasSpecificHome; s++) {
+    const MachineSlot *ms = Machine_Slot(m, s);
+    if (ms != NULL && ms->acceptTag != NULL &&
+        Machine_SlotAccept(m, s, item.id, item.count))
+      hasSpecificHome = true;
+  }
+  int passCount = hasSpecificHome ? 1 : 2;
+  for (int pass = 0; pass < passCount; pass++) {
     for (int s = 0; s < slots; s++) {
       const MachineSlot *ms = Machine_Slot(m, s);
       if ((pass == 0) != (ms != NULL && ms->acceptTag != NULL))
