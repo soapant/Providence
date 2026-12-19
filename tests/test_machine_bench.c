@@ -458,25 +458,36 @@ static void MbBenchTick(MachineContext *ctx) {
   }
 }
 
-REGISTER_MACHINE(
-    mb_bench_ctrl, "Fake MB Bench Controller",
-    (.id = "fake_mb_bench", .name = "Fake MB Bench Controller", .slotCount = 4,
-     .slots = MACHINE_SLOTS(
-         [0] = {.role = MACHINE_SLOT_INPUT}, [1] = {.role = MACHINE_SLOT_INPUT},
-         [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
-         [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true}),
-     .fluidTankCount = 2,
-     .fluidTanks = {{.input = true, .capacity = 64000},
-                    {.output = true, .capacity = 64000}},
-     .energyStorageCount = 2,
-     .energyStorages = {{.input = true, .capacity = 1048576},
-                        {.output = true, .capacity = 1048576}},
-     .tickFn = MbBenchTick, .multiblock = &mbBenchSet),
-    (.name = "Fake MB Bench Controller",
-     .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
-                          "assets/block/furnace_side.png",
-                          "assets/block/furnace_front.png"),
-     .solid = true, .drop = "Fake MB Bench Controller"));
+#define MB_BENCH_EXTRA_PRIO 299
+
+static MachineDef mbBenchDef = {
+    .id = "fake_mb_bench",
+    .name = "Fake MB Bench Controller",
+    .slotCount = 4,
+    .slots = MACHINE_SLOTS(
+        [0] = {.role = MACHINE_SLOT_INPUT}, [1] = {.role = MACHINE_SLOT_INPUT},
+        [2] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true},
+        [3] = {.role = MACHINE_SLOT_OUTPUT, .takeOnly = true}),
+    .fluidTankCount = 2,
+    .fluidTanks = {{.input = true, .capacity = 64000},
+                   {.output = true, .capacity = 64000}},
+    .energyStorageCount = 2,
+    .energyStorages = {{.input = true, .capacity = 1048576},
+                       {.output = true, .capacity = 1048576}},
+    .tickFn = MbBenchTick,
+    .multiblock = &mbBenchSet};
+
+static void MbBenchRegister(void) {
+  BlockDef b = {
+      .name = "Fake MB Bench Controller",
+      .tex = BLOCK_TEX_ALL("assets/block/furnace_front.png"),
+      .solid = true,
+      .drop = "Fake MB Bench Controller",
+  };
+  Machine_RegisterBlock(&mbBenchDef, &b, NULL);
+}
+
+REGISTER_MODULE(MB_BENCH_EXTRA_PRIO, MbBenchRegister);
 
 typedef struct {
   int dx, dy, dz, kind;
