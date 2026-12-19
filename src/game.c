@@ -869,6 +869,13 @@ void Game_Update(GameState *game) {
       heldItem->type == ITEM_TYPE_BLOCK && heldItem->blockId != 0;
   BlockId aimId = (BlockId)World_GetBlock(&game->world, bx, by, bz);
   BlockType *aimType = Block_GetType(aimId);
+  if (!game->invOpen && !game->guiOpen && game->hasTarget && !ctrlHeld &&
+      !altHeld && !IsKeyDown(KEY_LEFT_SHIFT) && !IsKeyDown(KEY_RIGHT_SHIFT) &&
+      IsKeyPressed(KEY_C)) {
+    ItemId aimItem = Item_ForBlock(aimId);
+    if (aimItem != ITEM_NONE)
+      PullItemFromNearbyToHotbar(game, aimItem);
+  }
   bool ctrlCycle = ctrlHeld && game->hasTarget && aimType != NULL &&
                    aimType->onCrouchInteract != NULL &&
                    IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);

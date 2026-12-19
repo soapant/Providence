@@ -79,7 +79,6 @@ ItemId RecipeView_FirstInvMatch(GameState *game, const Ingredient *ing,
 bool RecipeView_SameIngredient(const Ingredient *a, const Ingredient *b);
 void DrawPullButton(Rectangle r, bool hot);
 uint64_t PullFromNearby(GameState *game, const Recipe *r, bool uncapped);
-uint64_t PullItemFromNearby(GameState *game, ItemId id);
 void PullChainFromNearby(GameState *game, ItemId id, uint32_t amount);
 int NearbyItemsGet(GameState *game, const ItemStack **out);
 bool RecipeView_CanFill(GameState *game, const Recipe *r, char *missing,

@@ -180,6 +180,15 @@ int main(void) {
   assert(InvCount(&game, c) >= 3);
   assert(InvCount(&game, tool) == 1);
 
+  memset(game.mainInv, 0, sizeof(game.mainInv));
+  game.hotbarSlot = 0;
+  game.mainInv[MAIN_INV_SLOTS + game.hotbarSlot] = (ItemStack){d, 1, {0, 0}};
+  assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 0,
+                                 (ItemStack){c, 5, {0, 0}}));
+  assert(PullItemFromNearbyToHotbar(&game, c) > 0);
+  assert(game.mainInv[MAIN_INV_SLOTS + game.hotbarSlot].id == c);
+  assert(InvCount(&game, d) == 1);
+
   ChainRawEntry draw[8];
   int dn = ChainRawCost(d, 1, draw, 8);
   bool sawTag = false;

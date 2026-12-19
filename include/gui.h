@@ -55,6 +55,8 @@ typedef struct {
 struct GameState;
 bool ChainCraft(struct GameState *game, ItemId id, uint32_t amount);
 void PullChainFromNearby(struct GameState *game, ItemId id, uint32_t amount);
+uint64_t PullItemFromNearby(struct GameState *game, ItemId id);
+uint64_t PullItemFromNearbyToHotbar(struct GameState *game, ItemId id);
 int ChainRawCost(ItemId id, uint64_t amount, ChainRawEntry *out, int max);
 int ChainRawCostEx(ItemId id, uint64_t amount, const ItemStack *have,
                    int haveCount, const ItemStack *prefer, int preferCount,

@@ -388,3 +388,28 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
   free(sources);
   return pulled;
 }
+
+uint64_t PullItemFromNearbyToHotbar(GameState *game, ItemId id) {
+  if (game == NULL || id == ITEM_NONE)
+    return 0;
+  uint64_t pulled = PullItemFromNearby(game, id);
+  if (pulled == 0)
+    return 0;
+  ItemStack *hot = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  if (hot->id == id && hot->count > 0)
+    return pulled;
+  int best = -1;
+  for (int i = 0; i < MAIN_INV_SLOTS; i++) {
+    ItemStack *sl = &game->mainInv[i];
+    if (sl->id != id || sl->count == 0)
+      continue;
+    if (best < 0 || sl->count > game->mainInv[best].count)
+      best = i;
+  }
+  if (best < 0)
+    return pulled;
+  ItemStack tmp = *hot;
+  *hot = game->mainInv[best];
+  game->mainInv[best] = tmp;
+  return pulled;
+}
