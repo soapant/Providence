@@ -11,10 +11,10 @@ RECIPE_MODULE(LatheRelationRecipes, "lathe", VOLT_ULV) {
   recipe("1 Steel Rod -> 2 Cotter Pin");
   Recipes_ForEachVoltage("1 material_rod -> 2 material_pin");
   recipe("1 Cast Iron Ingot -> 1 Tailstock");
-  recipe("1 Steel Rod -> 1 Steel Shaft");
-  recipe("1 Steel Rod -> 1 Steel Leadscrew");
-  recipe("1 Steel Rod -> 1 Steel Linear Guide");
-  recipe("1 Cast Iron Ingot -> 1 Cast Iron Headstock");
+  recipe("1 Steel Rod -> 1 Steel Shaft | mode:1");
+  recipe("1 Steel Rod -> 1 Steel Leadscrew | mode:2");
+  recipe("1 Steel Rod -> 1 Steel Linear Guide | mode:3");
+  recipe("1 Cast Iron Ingot -> 1 Cast Iron Headstock | mode:1");
   recipe("1 Steel Ingot -> 1 Steel Lathe Chuck");
   recipe("1 Copper Rod -> 2 Contact Tip | mode:1");
   recipe("1 Copper Rod -> 2 Contact Pin");

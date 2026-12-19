@@ -28,10 +28,10 @@ RECIPE_MODULE(StampingPressRelationRecipes, "stamping_press", VOLT_ULV) {
   }
   recipe("1 Steel Plate -> 1 Steel Retainer");
   recipe("1 Tin Plate -> 1 Tin Case");
-  recipe("1 Steel Plate -> 1 Screens");
+  recipe("1 Steel Plate -> 1 Screens | mode:1");
   recipe("1 Copper Plate -> 1 Copper Cathode Blank");
-  recipe("6 Steel Plate -> 1 Steel Furnace Shell");
-  recipe("2 Steel Plate -> 1 Steel Baffles");
+  recipe("6 Steel Plate -> 1 Steel Furnace Shell | mode:2");
+  recipe("2 Steel Plate -> 1 Steel Baffles | mode:3");
   recipe("4 Steel Ingot -> 1 Steel I Beam");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Plate");
   recipe("2 Steel Plate + 1 Steel Ingot -> 1 Extruder Mold Rod");
