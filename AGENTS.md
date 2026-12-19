@@ -9,6 +9,9 @@ C voxel game built on raylib. Keep these rules for every task.
 - Recipe/world dump: `./nob -d` (writes `build/game_dump.json`)
 - After code changes: build, run the tests that touch what you changed, fix warnings. Do not leave a broken build.
 
+## User Questions
+- If asked a question as in 'How should we do X' dont write any code and simply answer the question unless explicity told otherwise.
+
 ## Ask when unsure
 - If you do not fully understand what the user means, ask a short clarifying question before writing code. Do not guess at the intent.
 - Unless explicitly instructed, do not add new recipes or "fix" existing recipes. Only touch recipe content the task names.
