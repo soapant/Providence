@@ -18,6 +18,7 @@
 #include "gas_gen.h"
 #include "deps/stb_ds.h"
 #include "module_init.h"
+#include "region_select.h"
 #include "atlas_bake.h"
 #include "embedded_assets.h"
 #include "platform.h"
@@ -690,7 +691,7 @@ void Game_Update(GameState *game) {
   }
 
   if (!game->invOpen && !cmdEscaped && !mapEscaped &&
-      IsKeyPressed(KEY_ESCAPE)) {
+      !Region_SelectActive() && IsKeyPressed(KEY_ESCAPE)) {
     game->paused = true;
     EnableCursor();
     GetMouseDelta();
@@ -856,6 +857,11 @@ void Game_Update(GameState *game) {
   int bx = (int)game->targetBlock.x;
   int by = (int)game->targetBlock.y;
   int bz = (int)game->targetBlock.z;
+
+  if (Region_SelectActive()) {
+    Region_SelectUpdate(game);
+    return;
+  }
 
   if (game->placeCooldown > 0.0f)
     game->placeCooldown -= GetFrameTime();
@@ -1328,6 +1334,7 @@ void Game_Draw3D(GameState *game) {
 
   World_Draw(&game->world, game->player.camera, fogShader);
   DrawSweepHighlights(&game->world);
+  Region_SelectDraw();
 
   if (game->hasTarget) {
     bool faceSplit = false;
