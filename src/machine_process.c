@@ -7,12 +7,12 @@
 #include "providence.h"
 #include "stats.h"
 
-static void StatsNoteMachine(MachineContext *ctx, StatsKind kind,
-                             uint16_t id) {
+static void StatsNoteMachine(MachineContext *ctx, StatsKind kind, uint16_t id,
+                             bool consumed) {
   if (ctx == NULL || ctx->def == NULL)
     return;
   Stats_NoteMachine(kind, id, Machine_FindIndex(ctx->def->id), ctx->x, ctx->y,
-                    ctx->z);
+                    ctx->z, consumed);
 }
 
 int MachineCtx_GetProgress(MachineContext *ctx) {
@@ -244,7 +244,7 @@ uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu) {
   e->amount += gen;
   if (gen > 0) {
     Stats_RecordEuProduced(gen);
-    StatsNoteMachine(ctx, STATS_KIND_EU, STATS_EU_ID);
+    StatsNoteMachine(ctx, STATS_KIND_EU, STATS_EU_ID, false);
   }
   return gen;
 }
@@ -649,10 +649,10 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
     if (placed && commit) {
       if (ing->kind == INGREDIENT_FLUID) {
         Stats_RecordFluidProduced(ing->fluid, amount);
-        StatsNoteMachine(ctx, STATS_KIND_FLUID, ing->fluid);
+        StatsNoteMachine(ctx, STATS_KIND_FLUID, ing->fluid, false);
       } else {
         Stats_RecordItemProduced(ing->item, amount);
-        StatsNoteMachine(ctx, STATS_KIND_ITEM, ing->item);
+        StatsNoteMachine(ctx, STATS_KIND_ITEM, ing->item, false);
       }
     }
   }
@@ -702,8 +702,11 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
     ItemStack *slot = MachineCtx_Slot(ctx, inputSlots[i]);
     if (slot == NULL)
       continue;
-    if (slot->id != ITEM_NONE && items[i].count < slot->count)
-      Stats_RecordItemConsumed(slot->id, slot->count - items[i].count);
+    if (slot->id != ITEM_NONE && items[i].count < slot->count) {
+      uint64_t used = slot->count - items[i].count;
+      Stats_RecordItemConsumed(slot->id, used);
+      StatsNoteMachine(ctx, STATS_KIND_ITEM, slot->id, true);
+    }
     *slot = items[i];
   }
   for (int i = 0; i < ncN; i++) {
@@ -723,8 +726,10 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
         continue;
       uint32_t take = tank->amount < need ? tank->amount : (uint32_t)need;
       tank->amount -= take;
-      if (take > 0)
+      if (take > 0) {
         Stats_RecordFluidConsumed(ing->fluid, take);
+        StatsNoteMachine(ctx, STATS_KIND_FLUID, ing->fluid, true);
+      }
       if (tank->amount == 0)
         tank->id = FLUID_NONE;
       need -= take;
@@ -770,8 +775,10 @@ bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
     es->amount -= take;
     remaining -= take;
   }
-  if (eu > 0)
+  if (eu > 0) {
     Stats_RecordEuConsumed(eu);
+    StatsNoteMachine(ctx, STATS_KIND_EU, STATS_EU_ID, true);
+  }
   return true;
 }
 
@@ -869,7 +876,7 @@ void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
   slot->count += yield;
   if (yield > 0) {
     Stats_RecordItemProduced(out, yield);
-    StatsNoteMachine(ctx, STATS_KIND_ITEM, out);
+    StatsNoteMachine(ctx, STATS_KIND_ITEM, out, false);
   }
 }
 

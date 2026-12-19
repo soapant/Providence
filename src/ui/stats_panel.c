@@ -15,8 +15,8 @@
 #include <string.h>
 
 #define PANEL_MAX_ROWS 4096
-#define PANEL_ROW_H 46
-#define PANEL_HEADER_H 34
+#define PANEL_ROW_H 58
+#define PANEL_HEADER_H 40
 #define PANEL_TABS 3
 
 static const Color ColProduced = {96, 200, 104, 255};
@@ -96,18 +96,18 @@ static PanelLayout MakeLayout(GameState *game) {
   float pad = 16.0f;
   float x = l.panel.x + pad;
   float top = l.panel.y + 14.0f;
-  l.search = (Rectangle){l.panel.x + l.panel.width - pad - 300.0f, top, 300.0f,
-                         38.0f};
-  float tabsY = top + 52.0f;
+  l.search = (Rectangle){l.panel.x + l.panel.width - pad - 340.0f, top, 340.0f,
+                         44.0f};
+  float tabsY = top + 58.0f;
   for (int i = 0; i < PANEL_TABS; i++)
-    l.tabs[i] = (Rectangle){x + (float)i * 118.0f, tabsY, 110.0f, 38.0f};
-  float bw = 72.0f, gap = 8.0f;
+    l.tabs[i] = (Rectangle){x + (float)i * 134.0f, tabsY, 126.0f, 44.0f};
+  float bw = 84.0f, gap = 8.0f;
   float wx = l.panel.x + l.panel.width - pad -
              (bw * STATS_WINDOW_COUNT + gap * (STATS_WINDOW_COUNT - 1));
   for (int i = 0; i < STATS_WINDOW_COUNT; i++)
-    l.windows[i] = (Rectangle){wx + (float)i * (bw + gap), tabsY, bw, 38.0f};
-  float graphY = tabsY + 38.0f + 16.0f;
-  float graphH = ph * 0.32f;
+    l.windows[i] = (Rectangle){wx + (float)i * (bw + gap), tabsY, bw, 44.0f};
+  float graphY = tabsY + 44.0f + 18.0f;
+  float graphH = ph * 0.28f;
   l.graph = (Rectangle){x, graphY, l.panel.width - pad * 2, graphH};
   float listY = graphY + graphH + 16.0f;
   float listH = l.panel.y + l.panel.height - 14.0f - listY;
@@ -320,11 +320,11 @@ static void DrawButton(Rectangle r, const char *label, bool active) {
   DrawRectangleRec(r, bg);
   DrawRectangleLinesEx(r, 1.0f,
                        active ? (Color){120, 170, 220, 255} : ColBorder);
-  Vector2 ts = MeasureTextEx(Ui_Font(), label, 22, 0);
+  Vector2 ts = MeasureTextEx(Ui_Font(), label, 26, 0);
   DrawTextEx(Ui_Font(), label,
              (Vector2){r.x + (r.width - ts.x) * 0.5f,
                        r.y + (r.height - ts.y) * 0.5f},
-             22, 0, active ? WHITE : ColText);
+             26, 0, active ? WHITE : ColText);
 }
 
 static void DrawSearchBox(const PanelLayout *l) {
@@ -333,14 +333,14 @@ static void DrawSearchBox(const PanelLayout *l) {
   DrawRectangleLinesEx(s, 1.0f, gSearchActive ? YELLOW : ColBorder);
   BeginScissorMode((int)s.x + 4, (int)s.y, (int)s.width - 8, (int)s.height);
   float tx = s.x + 8.0f;
-  float ty = s.y + (s.height - 22.0f) * 0.5f;
+  float ty = s.y + (s.height - 26.0f) * 0.5f;
   if (gSearch[0] == '\0' && !gSearchActive) {
-    DrawTextEx(Ui_Font(), "Search...", (Vector2){tx, ty}, 22, 0, ColDim);
+    DrawTextEx(Ui_Font(), "Search...", (Vector2){tx, ty}, 26, 0, ColDim);
   } else {
-    DrawTextEx(Ui_Font(), gSearch, (Vector2){tx, ty}, 22, 0, WHITE);
+    DrawTextEx(Ui_Font(), gSearch, (Vector2){tx, ty}, 26, 0, WHITE);
     if (gSearchActive && ((int)(GetTime() * 2.0) % 2) == 0) {
-      float cw = MeasureTextEx(Ui_Font(), gSearch, 22, 0).x;
-      DrawRectangle((int)(tx + cw + 1.0f), (int)ty, 2, 22, WHITE);
+      float cw = MeasureTextEx(Ui_Font(), gSearch, 26, 0).x;
+      DrawRectangle((int)(tx + cw + 1.0f), (int)ty, 2, 26, WHITE);
     }
   }
   EndScissorMode();
@@ -442,7 +442,7 @@ static void DrawGraph(const PanelLayout *l) {
   }
   char maxLabel[32];
   FormatValue(maxLabel, sizeof(maxLabel), maxValue, false);
-  DrawTextEx(Ui_Font(), maxLabel, (Vector2){g.x + 6.0f, g.y + 3.0f}, 20, 0,
+  DrawTextEx(Ui_Font(), maxLabel, (Vector2){g.x + 6.0f, g.y + 4.0f}, 22, 0,
              ColDim);
 
   static double prodSmooth[STATS_BUCKETS];
@@ -470,7 +470,7 @@ static void DrawGraph(const PanelLayout *l) {
     FormatValue(pbuf, sizeof(pbuf), prod[t], false);
     FormatValue(cbuf, sizeof(cbuf), cons[t], false);
     snprintf(info, sizeof(info), "Produced %s   Consumed %s", pbuf, cbuf);
-    DrawTextEx(Ui_Font(), info, (Vector2){g.x + 90.0f, g.y + 3.0f}, 20, 0,
+    DrawTextEx(Ui_Font(), info, (Vector2){g.x + 110.0f, g.y + 4.0f}, 22, 0,
                ColText);
   }
 }
@@ -521,18 +521,22 @@ static void DrawSeriesIcon(uint16_t id, Rectangle icon) {
   }
 }
 
+static int gHoverMachineIndex = -1;
+static int gHoverMachineCount;
+static bool gHoverMachineValid;
+
 static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
                           const PanelEntry *entries, int count, int scroll,
                           const char *title, bool consumed) {
   DrawRectangleRec(list, (Color){22, 22, 28, 160});
   DrawRectangleLinesEx(list, 1.0f, (Color){60, 60, 70, 255});
-  DrawTextEx(Ui_Font(), title, (Vector2){list.x + 10.0f, list.y + 3.0f}, 24, 0,
+  DrawTextEx(Ui_Font(), title, (Vector2){list.x + 10.0f, list.y + 4.0f}, 28, 0,
              consumed ? ColConsumed : ColProduced);
   char countText[32];
   snprintf(countText, sizeof(countText), "%d", count);
-  Vector2 cs = MeasureTextEx(Ui_Font(), countText, 22, 0);
+  Vector2 cs = MeasureTextEx(Ui_Font(), countText, 26, 0);
   DrawTextEx(Ui_Font(), countText,
-             (Vector2){list.x + list.width - cs.x - 10.0f, list.y + 4.0f}, 22, 0,
+             (Vector2){list.x + list.width - cs.x - 10.0f, list.y + 5.0f}, 26, 0,
              ColDim);
 
   Vector2 mouse = GetMousePosition();
@@ -546,54 +550,59 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
     if (hover)
       DrawRectangleRec(row, (Color){255, 255, 255, 18});
 
-    if (!consumed) {
-      int machineIndex = -1;
-      int active = Stats_MachineActive(gKind, Stats_FindSeries(gKind, e->id),
-                                       gWindow, &machineIndex);
-      if (active > 0) {
-        Rectangle machineSlot = {row.x + 4.0f, row.y + 6.0f, 34.0f, 34.0f};
-        Ui_DrawPanelTex(Ui_TexSlot(), machineSlot, WHITE);
-        ItemId mi = MachineIcon(machineIndex);
-        if (mi != ITEM_NONE) {
-          ItemStack st = {0};
-          st.id = mi;
-          st.count = 1;
-          DrawStackIcon(&st, machineSlot.x, machineSlot.y, machineSlot.width,
-                        false);
-        }
-        char cnt[16];
-        snprintf(cnt, sizeof(cnt), "x%d", active);
-        Vector2 cs = MeasureTextEx(Ui_Font(), cnt, 15, 0);
-        Vector2 cp = {machineSlot.x + machineSlot.width - cs.x - 2.0f,
-                      machineSlot.y + machineSlot.height - cs.y - 1.0f};
-        DrawTextEx(Ui_Font(), cnt, (Vector2){cp.x + 1.0f, cp.y + 1.0f}, 15, 0,
-                   BLACK);
-        DrawTextEx(Ui_Font(), cnt, cp, 15, 0, WHITE);
+    int machineIndex = -1;
+    int active = Stats_MachineActive(gKind, Stats_FindSeries(gKind, e->id),
+                                     gWindow, consumed, &machineIndex);
+    if (active > 0) {
+      Rectangle machineSlot = {row.x + 4.0f,
+                               row.y + (PANEL_ROW_H - 46.0f) * 0.5f, 46.0f,
+                               46.0f};
+      Ui_DrawPanelTex(Ui_TexSlot(), machineSlot, WHITE);
+      ItemId mi = MachineIcon(machineIndex);
+      if (mi != ITEM_NONE) {
+        ItemStack st = {0};
+        st.id = mi;
+        st.count = 1;
+        DrawStackIcon(&st, machineSlot.x, machineSlot.y, machineSlot.width,
+                      false);
+      }
+      char cnt[16];
+      snprintf(cnt, sizeof(cnt), "x%d", active);
+      Vector2 cts = MeasureTextEx(Ui_Font(), cnt, 18, 0);
+      Vector2 cp = {machineSlot.x + machineSlot.width - cts.x - 2.0f,
+                    machineSlot.y + machineSlot.height - cts.y - 1.0f};
+      DrawTextEx(Ui_Font(), cnt, (Vector2){cp.x + 1.0f, cp.y + 1.0f}, 18, 0,
+                 BLACK);
+      DrawTextEx(Ui_Font(), cnt, cp, 18, 0, WHITE);
+      if (hover && CheckCollisionPointRec(mouse, machineSlot)) {
+        gHoverMachineValid = true;
+        gHoverMachineIndex = machineIndex;
+        gHoverMachineCount = active;
       }
     }
 
-    Rectangle icon = {row.x + 44.0f, row.y + 3.0f, PANEL_ROW_H - 6.0f,
+    Rectangle icon = {row.x + 56.0f, row.y + 3.0f, PANEL_ROW_H - 6.0f,
                       PANEL_ROW_H - 6.0f};
     DrawSeriesIcon(e->id, icon);
 
     char amount[32];
     FormatValue(amount, sizeof(amount),
                 (double)(consumed ? e->consumed : e->produced), false);
-    Vector2 as = MeasureTextEx(Ui_Font(), amount, 18, 0);
+    Vector2 as = MeasureTextEx(Ui_Font(), amount, 22, 0);
     Vector2 ap = {icon.x + icon.width - as.x - 1.0f,
                   icon.y + icon.height - as.y};
-    DrawTextEx(Ui_Font(), amount, (Vector2){ap.x + 1.0f, ap.y + 1.0f}, 18, 0,
+    DrawTextEx(Ui_Font(), amount, (Vector2){ap.x + 1.0f, ap.y + 1.0f}, 22, 0,
                BLACK);
-    DrawTextEx(Ui_Font(), amount, ap, 18, 0, WHITE);
+    DrawTextEx(Ui_Font(), amount, ap, 22, 0, WHITE);
 
     char value[32];
     FormatValue(value, sizeof(value), consumed ? e->consRate : e->prodRate,
                 gWindow != STATS_WINDOW_ALL);
-    Vector2 ts = MeasureTextEx(Ui_Font(), value, 26, 0);
+    Vector2 ts = MeasureTextEx(Ui_Font(), value, 32, 0);
     DrawTextEx(Ui_Font(), value,
                (Vector2){row.x + row.width - ts.x - 10.0f,
                          row.y + (row.height - ts.y) * 0.5f},
-               26, 0, consumed ? ColConsumed : ColProduced);
+               32, 0, consumed ? ColConsumed : ColProduced);
   }
 
   if (count > l->visibleRows && count > 0) {
@@ -619,7 +628,7 @@ static void DrawEntryTooltip(const PanelEntry *e) {
   FormatValue(cbuf, sizeof(cbuf), e->consRate, gWindow != STATS_WINDOW_ALL);
   snprintf(l2, sizeof(l2), "Produced: %s", pbuf);
   snprintf(l3, sizeof(l3), "Consumed: %s", cbuf);
-  float fontSize = 22.0f;
+  float fontSize = 26.0f;
   float w = MeasureTextEx(Ui_Font(), name, fontSize, 0).x;
   float w2 = MeasureTextEx(Ui_Font(), l2, fontSize, 0).x;
   float w3 = MeasureTextEx(Ui_Font(), l3, fontSize, 0).x;
@@ -642,6 +651,30 @@ static void DrawEntryTooltip(const PanelEntry *e) {
   DrawTextEx(Ui_Font(), l3,
              (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize * 2.0f}, fontSize, 0,
              ColConsumed);
+}
+
+static void DrawMachineTooltip(int machineIndex, int count) {
+  const MachineDef *m = Machine_Get(machineIndex);
+  const char *name = m != NULL ? m->name : "?";
+  char l2[64];
+  snprintf(l2, sizeof(l2), "Machines: %d", count);
+  float fontSize = 26.0f;
+  float w = MeasureTextEx(Ui_Font(), name, fontSize, 0).x;
+  float w2 = MeasureTextEx(Ui_Font(), l2, fontSize, 0).x;
+  if (w2 > w)
+    w = w2;
+  Vector2 mouse = GetMousePosition();
+  Rectangle r = {mouse.x + 16.0f, mouse.y + 16.0f, w + 16.0f,
+                 fontSize * 2.0f + 16.0f};
+  if (r.x + r.width > (float)GetScreenWidth())
+    r.x = (float)GetScreenWidth() - r.width - 4.0f;
+  if (r.y + r.height > (float)GetScreenHeight())
+    r.y = (float)GetScreenHeight() - r.height - 4.0f;
+  Ui_DrawTooltipPanel(r);
+  DrawTextEx(Ui_Font(), name, (Vector2){r.x + 8.0f, r.y + 6.0f}, fontSize, 0,
+             WHITE);
+  DrawTextEx(Ui_Font(), l2, (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize},
+             fontSize, 0, ColDim);
 }
 
 static void DrawMinimapButton(GameState *game) {
@@ -670,7 +703,7 @@ void StatsPanel_Draw(GameState *game) {
   DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 140});
   Ui_DrawPanelTex(Ui_TexMainPanel(), l.panel, WHITE);
   DrawTextEx(Ui_Font(), "Production statistics",
-             (Vector2){l.panel.x + 16.0f, l.panel.y + 14.0f}, 34, 0, WHITE);
+             (Vector2){l.panel.x + 16.0f, l.panel.y + 14.0f}, 40, 0, WHITE);
 
   for (int i = 0; i < PANEL_TABS; i++)
     DrawButton(l.tabs[i], TabLabel[i], gKind == TabKind[i]);
@@ -682,6 +715,7 @@ void StatsPanel_Draw(GameState *game) {
 
   int hoverProd = -1;
   int hoverCons = -1;
+  gHoverMachineValid = false;
   DrawEntryList(&l, l.prodList, l.prodRows, gProdEntries, gProdCount,
                 gProdScroll, "Production", false);
   DrawEntryList(&l, l.consList, l.consRows, gConsEntries, gConsCount,
@@ -698,7 +732,9 @@ void StatsPanel_Draw(GameState *game) {
     if (row >= 0 && row < gConsCount)
       hoverCons = row;
   }
-  if (hoverProd >= 0)
+  if (gHoverMachineValid)
+    DrawMachineTooltip(gHoverMachineIndex, gHoverMachineCount);
+  else if (hoverProd >= 0)
     DrawEntryTooltip(&gProdEntries[hoverProd]);
   else if (hoverCons >= 0)
     DrawEntryTooltip(&gConsEntries[hoverCons]);

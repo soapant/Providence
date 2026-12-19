@@ -35,7 +35,7 @@ void Stats_RecordFluidConsumed(uint16_t id, uint64_t amount);
 void Stats_RecordEuProduced(uint64_t amount);
 void Stats_RecordEuConsumed(uint64_t amount);
 void Stats_NoteMachine(StatsKind kind, uint16_t id, int machineIndex, int x,
-                       int y, int z);
+                       int y, int z, bool consumed);
 
 int Stats_SeriesCount(StatsKind kind);
 uint16_t Stats_SeriesId(StatsKind kind, int index);
@@ -46,5 +46,5 @@ uint64_t Stats_SeriesWindow(StatsKind kind, int index, StatsWindow window,
 uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back,
                             bool consumed);
 int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
-                        int *machineIndexOut);
+                        bool consumed, int *machineIndexOut);
 int Stats_WindowBuckets(StatsWindow window);

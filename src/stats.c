@@ -9,6 +9,7 @@ typedef struct {
   int32_t x, y, z;
   uint64_t lastTick;
   uint16_t machineIndex;
+  uint8_t consumed;
 } StatsMachineSlot;
 
 typedef struct {
@@ -159,7 +160,7 @@ void Stats_RecordEuConsumed(uint64_t amount) {
 }
 
 void Stats_NoteMachine(StatsKind kind, uint16_t id, int machineIndex, int x,
-                       int y, int z) {
+                       int y, int z, bool consumed) {
   if (id == 0)
     return;
   int index = SeriesFind(kind, id);
@@ -168,10 +169,11 @@ void Stats_NoteMachine(StatsKind kind, uint16_t id, int machineIndex, int x,
   if (index == STATS_INDEX_NONE)
     return;
   StatsSeries *s = &gStats.series[kind][index];
+  uint8_t flag = consumed ? 1 : 0;
   int slot = -1;
   for (int i = 0; i < s->machineCount; i++)
     if (s->machines[i].x == x && s->machines[i].y == y &&
-        s->machines[i].z == z) {
+        s->machines[i].z == z && s->machines[i].consumed == flag) {
       slot = i;
       break;
     }
@@ -189,7 +191,9 @@ void Stats_NoteMachine(StatsKind kind, uint16_t id, int machineIndex, int x,
   s->machines[slot].y = y;
   s->machines[slot].z = z;
   s->machines[slot].lastTick = gTick;
-  s->machines[slot].machineIndex = (uint16_t)(machineIndex < 0 ? 0 : machineIndex);
+  s->machines[slot].machineIndex =
+      (uint16_t)(machineIndex < 0 ? 0 : machineIndex);
+  s->machines[slot].consumed = flag;
 }
 
 static void BucketRotate(void) {
@@ -274,13 +278,14 @@ uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back,
 }
 
 int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
-                        int *machineIndexOut) {
+                        bool consumed, int *machineIndexOut) {
   if (machineIndexOut != NULL)
     *machineIndexOut = -1;
   if (kind < 0 || kind >= STATS_KIND_COUNT || index < 0 ||
       index >= gStats.count[kind])
     return 0;
   const StatsSeries *s = &gStats.series[kind][index];
+  uint8_t flag = consumed ? 1 : 0;
   bool all = window == STATS_WINDOW_ALL;
   uint64_t minTick = 0;
   if (!all) {
@@ -292,12 +297,15 @@ int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
   int bestMachine = -1;
   int bestCount = 0;
   for (int i = 0; i < s->machineCount; i++) {
+    if (s->machines[i].consumed != flag)
+      continue;
     if (!all && s->machines[i].lastTick < minTick)
       continue;
     active++;
     int c = 0;
     for (int j = 0; j < s->machineCount; j++)
-      if ((all || s->machines[j].lastTick >= minTick) &&
+      if (s->machines[j].consumed == flag &&
+          (all || s->machines[j].lastTick >= minTick) &&
           s->machines[j].machineIndex == s->machines[i].machineIndex)
         c++;
     if (c > bestCount) {

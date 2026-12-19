@@ -63,7 +63,8 @@ static void CollectorTickCommon(MachineContext *ctx, bool airOnly) {
   if (amount > 0) {
     Stats_RecordFluidProduced(node.fluid, amount);
     Stats_NoteMachine(STATS_KIND_FLUID, node.fluid,
-                      Machine_FindIndex(ctx->def->id), ctx->x, ctx->y, ctx->z);
+                      Machine_FindIndex(ctx->def->id), ctx->x, ctx->y, ctx->z,
+                      false);
   }
   MachineCtx_SetProgress(ctx, 0);
 }
