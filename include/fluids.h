@@ -36,9 +36,10 @@ enum { FLUID_NONE = 0, FLUID_COUNT };
 void Fluid_InitRegistry(void);
 FluidId Fluid_Register(FluidDef def);
 Fluid *Fluid_Get(FluidId id);
+Color Fluid_Color(FluidId id);
 FluidId Fluid_FromName(const char *name);
 FluidId Fluid_Count(void);
-void Fluid_FlushPendingTextures(void);
+Texture2D Fluid_Texture(FluidId id);
 void Fluid_LoadCoreData(const char *fluidPath, const char *materialPath);
 void Fluid_UnloadRegistry(void);
 

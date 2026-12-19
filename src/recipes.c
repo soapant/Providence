@@ -658,27 +658,83 @@ static void RecipeDef_TitleWords(char *dst, size_t cap, const char *src) {
   dst[o] = '\0';
 }
 
+typedef struct {
+  ItemId *ids;
+  int count;
+  int cap;
+  int itemCount;
+} RecipeTagItems;
+
+typedef struct {
+  char *key;
+  RecipeTagItems value;
+} RecipeTagMapEntry;
+
+static RecipeTagMapEntry *recipeTagItems;
+
+static RecipeTagItems *RecipeTagItemsFor(const char *tag) {
+  int ic = (int)Item_Count();
+  RecipeTagMapEntry *entry = shgetp_null(recipeTagItems, tag);
+  if (entry != NULL && entry->value.itemCount == ic)
+    return &entry->value;
+  if (entry == NULL) {
+    char *key = strdup(tag);
+    if (key == NULL)
+      return NULL;
+    RecipeTagItems empty = {0};
+    shput(recipeTagItems, key, empty);
+    entry = shgetp_null(recipeTagItems, tag);
+    if (entry == NULL) {
+      free(key);
+      return NULL;
+    }
+  }
+  RecipeTagItems *e = &entry->value;
+  e->count = 0;
+  e->itemCount = ic;
+  for (ItemId id = 1; id < ic; id++) {
+    if (!Item_HasTag(id, tag))
+      continue;
+    if (e->count >= e->cap) {
+      int nc = e->cap == 0 ? 16 : e->cap * 2;
+      ItemId *grown = realloc(e->ids, (size_t)nc * sizeof(ItemId));
+      if (grown == NULL)
+        break;
+      e->ids = grown;
+      e->cap = nc;
+    }
+    e->ids[e->count++] = id;
+  }
+  return e;
+}
+
 static ItemId RecipeDef_FindByTagAndPrefix(const char *tag,
                                            const char *prefix) {
   size_t plen = strlen(prefix);
-  for (ItemId id = 1; id < Item_Count(); id++) {
+  RecipeTagItems *e = RecipeTagItemsFor(tag);
+  if (e == NULL)
+    return ITEM_NONE;
+  for (int i = 0; i < e->count; i++) {
+    ItemId id = e->ids[i];
     const Item *it = Item_Get(id);
     if (it == NULL || it->name == NULL || strncmp(it->name, prefix, plen) != 0)
       continue;
-    if (Item_HasTag(id, tag))
-      return id;
+    return id;
   }
   return ITEM_NONE;
 }
 
 static ItemId RecipeDef_FindByTagAndContains(const char *tag,
                                              const char *needle) {
-  for (ItemId id = 1; id < Item_Count(); id++) {
+  RecipeTagItems *e = RecipeTagItemsFor(tag);
+  if (e == NULL)
+    return ITEM_NONE;
+  for (int i = 0; i < e->count; i++) {
+    ItemId id = e->ids[i];
     const Item *it = Item_Get(id);
     if (it == NULL || it->name == NULL || strstr(it->name, needle) == NULL)
       continue;
-    if (Item_HasTag(id, tag))
-      return id;
+    return id;
   }
   return ITEM_NONE;
 }
@@ -1492,6 +1548,12 @@ void Recipes_Shutdown(void) {
   Recipes_Clear();
   for (int i = 0; i < (int)arrlen(machineBuckets); i++)
     RecipeBucket_Reset(&machineBuckets[i]);
+  for (ptrdiff_t i = 0; i < hmlen(recipeTagItems); i++) {
+    free(recipeTagItems[i].value.ids);
+    free(recipeTagItems[i].key);
+  }
+  shfree(recipeTagItems);
+  recipeTagItems = NULL;
 }
 
 void Machines_Shutdown(void) {

@@ -210,7 +210,6 @@ void Game_Init(GameState *game) {
   g_deferTextureUploads = false;
   Item_FlushPendingAtlas();
   Block_FlushPendingAtlas();
-  Fluid_FlushPendingTextures();
   Item_ApplyStackSize(0);
   game->h = HEIGHT;
   game->w = WIDTH;

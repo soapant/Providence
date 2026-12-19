@@ -65,16 +65,16 @@ static void Fluid_UnloadTextures(void) {
   }
 }
 
-void Fluid_FlushPendingTextures(void) {
-  for (FluidId i = 1; i < fluidCount && i < (FluidId)arrlen(registry); i++) {
-    if (!registry[i].texturePending)
-      continue;
-    registry[i].texturePending = false;
-    if (registry[i].texturePath != NULL) {
-      registry[i].texture = LoadTexture(registry[i].texturePath);
-      registry[i].hasTexture = registry[i].texture.id != 0;
-    }
+Texture2D Fluid_Texture(FluidId id) {
+  Fluid *fl = Fluid_Get(id);
+  if (fl == NULL)
+    return (Texture2D){0};
+  if (!fl->hasTexture && fl->texturePending && fl->texturePath != NULL) {
+    fl->texture = LoadTexture(fl->texturePath);
+    fl->hasTexture = fl->texture.id != 0;
+    fl->texturePending = false;
   }
+  return fl->texture;
 }
 
 void Fluid_UnloadRegistry(void) {
@@ -143,7 +143,7 @@ static void ApplyDefToRegistry(FluidId id, FluidDef def) {
   registry[id].tooltip = def.tooltip;
   registry[id].color = (Color){255, 255, 255, 255};
   if (def.texture != NULL) {
-    registry[id].color = FluidColorFromTexture(def.texture);
+    registry[id].color = (Color){0};
     registry[id].texturePath = def.texture;
     if (g_deferTextureUploads) {
       registry[id].texturePending = true;
@@ -152,6 +152,19 @@ static void ApplyDefToRegistry(FluidId id, FluidDef def) {
       registry[id].hasTexture = registry[id].texture.id != 0;
     }
   }
+}
+
+Color Fluid_Color(FluidId id) {
+  Fluid *fl = Fluid_Get(id);
+  if (fl == NULL)
+    return (Color){255, 255, 255, 255};
+  if (fl->color.a != 0)
+    return fl->color;
+  Color c = fl->texturePath != NULL
+                ? FluidColorFromTexture(fl->texturePath)
+                : (Color){255, 255, 255, 255};
+  fl->color = c;
+  return c;
 }
 
 void Fluid_InitRegistry(void) {

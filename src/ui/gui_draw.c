@@ -215,7 +215,7 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size,
   if (it->hasOverlay && st->fluid.id != 0 && st->fluid.amount > 0) {
     Fluid *fl = Fluid_Get(st->fluid.id);
     Rectangle src = ItemUV_ToSrcRect(ItemUV_FromTile(it->overlayTile));
-    Color c = fl ? fl->color : WHITE;
+    Color c = fl ? Fluid_Color(st->fluid.id) : WHITE;
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, c);
   }
   if (it->durability > 0 && st->durability > 0 &&
@@ -348,11 +348,12 @@ bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity) {
   return fs.id != FLUID_NONE && fs.amount > 0;
 }
 
-static void DrawFluidTexture(Fluid *fl, Rectangle dst) {
-  if (fl == NULL || !fl->hasTexture)
+static void DrawFluidTexture(FluidId id, Rectangle dst) {
+  Texture2D tex = Fluid_Texture(id);
+  if (tex.id == 0)
     return;
   int frameH = 16;
-  int frames = fl->texture.height / frameH;
+  int frames = tex.height / frameH;
   if (frames <= 0)
     frames = 1;
   int frame = 0;
@@ -361,9 +362,8 @@ static void DrawFluidTexture(Fluid *fl, Rectangle dst) {
     int t = ((int)(GetTime() * 8.0)) % cycle;
     frame = t < frames ? t : cycle - t;
   }
-  Rectangle src = {0, (float)(frame * frameH), (float)fl->texture.width,
-                   (float)frameH};
-  DrawTexturePro(fl->texture, src, dst, (Vector2){0, 0}, 0, WHITE);
+  Rectangle src = {0, (float)(frame * frameH), (float)tex.width, (float)frameH};
+  DrawTexturePro(tex, src, dst, (Vector2){0, 0}, 0, WHITE);
 }
 
 static bool SearchContainsCI(const char *hay, const char *needle) {
@@ -473,8 +473,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         Fluid *fl = Fluid_Get(fs.id);
         Rectangle dst = {(float)x + 4, (float)y + 4, (float)(w - 8),
                          (float)(h - 8)};
-        if (fl && fl->hasTexture)
-          DrawFluidTexture(fl, dst);
+        if (fl && Fluid_Texture(fs.id).id != 0)
+          DrawFluidTexture(fs.id, dst);
         else
           DrawRectangleRec(dst, (Color){60, 120, 200, 220});
         char amt[24];
@@ -492,9 +492,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       DrawRectangleLines(x + 4, y + 4, w - 8, h - 8, (Color){80, 80, 80, 180});
     } else if (draw != NULL && draw->count > 0) {
       if (s->flags & GUI_SLOT_FLAG_FLUID_LIST) {
-        Fluid *fl = Fluid_Get(s->fluidEntry);
-        DrawFluidTexture(fl, (Rectangle){(float)x + 4, (float)y + 4,
-                                         (float)(w - 8), (float)(h - 8)});
+        DrawFluidTexture(s->fluidEntry,
+                         (Rectangle){(float)x + 4, (float)y + 4, (float)(w - 8),
+                                     (float)(h - 8)});
       } else {
         DrawStackIcon(
             draw, (float)x + 4, (float)y + 4, (float)(w - 8),
