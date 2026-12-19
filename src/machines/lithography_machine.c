@@ -9,8 +9,8 @@
 
 static MachineSlot lithographyMachineSlots[] = {
     MACHINE_SLOT_IN,
-    {.role = MACHINE_SLOT_NONCONSUMABLE},
-    {.role = MACHINE_SLOT_NONCONSUMABLE},
+    MACHINE_SLOT_NONCONSUMABLE,
+    MACHINE_SLOT_NONCONSUMABLE,
     MACHINE_SLOT_OUT,
     MACHINE_SLOT_END,
 };
