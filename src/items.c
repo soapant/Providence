@@ -915,6 +915,7 @@ void Item_LoadProvidence(void) {
       def.icon = icon;
       def.maxStack = 64;
       def.type = ITEM_TYPE_MATERIAL;
+      def.scienceTier = (uint8_t)VOLT_UV;
       Item_Register(def);
     }
   }
@@ -936,6 +937,7 @@ void Item_LoadProvidence(void) {
       def.maxStack = 64;
       def.type = ITEM_TYPE_MATERIAL;
       def.tags = "providence_core";
+      def.scienceTier = (uint8_t)VOLT_UV;
       Item_Register(def);
     }
   }
@@ -957,6 +959,7 @@ void Item_LoadProvidence(void) {
       def.maxStack = 64;
       def.type = ITEM_TYPE_BLOCK;
       def.blockId = Block_FromName(name);
+      def.scienceTier = (uint8_t)VOLT_UV;
       Item_Register(def);
     }
   }
