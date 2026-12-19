@@ -2,6 +2,9 @@
 #include "gui.h"
 #include "deps/raylib.h"
 
+#define GUI_SCREEN_KIND_ITEMS 1
+#define GUI_SCREEN_KIND_BOOKMARKS 2
+
 extern Font uiFont;
 extern Texture2D uiSlotTex;
 extern Texture2D uiMainPanelTex;

@@ -8,6 +8,7 @@
 
 #define BACKPACK_SLOT_COUNT 54
 #define BACKPACK_COLS 9
+#define BACKPACK_SCREEN_KIND 100
 
 static const ItemInstanceKind backpackKind = {
     .name = "backpack",
@@ -42,7 +43,7 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   GuiScreen_Clear(&game->gui);
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH,
                  "Backpack");
-  game->gui.screenKind = GUI_SCREEN_KIND_BACKPACK;
+  game->gui.screenKind = BACKPACK_SCREEN_KIND;
   game->gui.detached = true;
   game->gui.contentY = l.contentY;
   game->gui.mainY = l.mainY;
@@ -69,7 +70,7 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
 
 static bool BackpackIsOpen(GameState *game) {
   return game->guiOpen && game->gui.detached &&
-         game->gui.screenKind == GUI_SCREEN_KIND_BACKPACK;
+         game->gui.screenKind == BACKPACK_SCREEN_KIND;
 }
 
 static bool BackpackKeybind(GameState *game, void *user) {

@@ -1,4 +1,5 @@
 #include "inv_internal.h"
+#include "gui_internal.h"
 
 void BuildInventoryScreen(GameState *game, GuiScreen *screen) {
   GuiLayout l = Gui_MakeLayout(game->w, game->h);

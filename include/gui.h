@@ -25,13 +25,6 @@ Color Ui_Tint(bool highlighted);
 
 #define GUI_TITLE_MAX 64
 
-typedef enum GuiScreenKind {
-  GUI_SCREEN_KIND_NONE = 0,
-  GUI_SCREEN_KIND_ITEMS,
-  GUI_SCREEN_KIND_BOOKMARKS,
-  GUI_SCREEN_KIND_BACKPACK,
-} GuiScreenKind;
-
 #define GUI_SLOT_SIZE 64
 #define GUI_SLOT_PAD 4
 
