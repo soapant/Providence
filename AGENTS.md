@@ -1,0 +1,55 @@
+# Providence - agent instructions
+C voxel game built on raylib. Keep these rules for every task.
+
+## Build and verify
+
+- Build: `./nob`
+- Run one or more tests: `./nob -t <name>` (name is the file without `test_` and `.c`)
+- Data check: `./nob -c` (must stay at the same error/warning counts unless the task changes them)
+- Recipe/world dump: `./nob -d` (writes `build/game_dump.json`)
+- After code changes: build, run the tests that touch what you changed, fix warnings. Do not leave a broken build.
+
+## Ask when unsure
+- If you do not fully understand what the user means, ask a short clarifying question before writing code. Do not guess at the intent.
+- Unless explicitly instructed, do not add new recipes or "fix" existing recipes. Only touch recipe content the task names.
+
+## Never hardcode what the engine can generalize
+- Before adding a hook, callback or special case for one block/machine/item, check whether the call site can already do it generically with existing capabilities (`ItemCapability`, `FluidCapability`, `EnergyCapability`, tags, `World_BlockBoxes`, ...).
+- If every future block of that family would have to reimplement the same hook, generalize the call site instead. A per-block `onLoot` that each block reimplements is wrong; "loot any non-machine block's item capability" is right.
+- No magic names, coordinates, ids or one-off `if (strcmp(name, "..."))` branches in engine code. Content differences belong in content modules or data files.
+
+## Where code goes
+
+- Feature code stays in that feature's file: conduit logic in `src/conduits.c`, machine logic in the machine's file. Do not spread one feature across new files.
+- Only genuinely reusable infrastructure goes into shared files (`src/game.c`, `include/gui.h`, `src/ui/gui_screen.c`, `src/capability.c`, ...). If you touch a shared file, the change must be useful to more than the one feature.
+- Machine GUIs are built by the machine's own content module (`buildGuiSlots`/`buildGuiExtras` in `src/machines/*.c`), not in `src/ui/`.
+- Recipe content lives in `src/recipes/*.c` as `RECIPE_MODULE`s. Machine-specific behavior belongs in content modules, engine behavior in `src/`.
+- Console commands go through the existing command table in `src/commands.c`.
+- Do not create new files when an existing file fits. Do not create documentation files unless asked.
+
+## Recipes and content
+
+- Prefer the material template helpers over manual loops: `Recipes_ForEachMaterial(...)` for plain recipes, `Recipes_ForEachMaterialDo(...)` when a callback is needed (shaped recipes, multiple recipes per material, per-material tiers). Do not hand-roll `MATERIALS_FOR_EACH` in recipe modules.
+- Template tokens: `%{form}` expands a material form name, `%{@material}` the raw material id.
+- Fix recipe conflicts with real content fixes (different inputs, modes, shaped patterns) instead of loosening the check.
+- Data problems should be reported as errors, not warnings, once you have decided they matter.
+
+## Style
+
+- Match the surrounding code: C11, raylib types, 2-space indent, `snake_case`/`PascalCase` as used locally.
+- No comments in code unless asked.
+- No emojis unless asked.
+- Prefer small direct code over abstractions; no dead code, no unused helpers, no speculative generality.
+- Check return values of anything that can fail (world/capability/gui calls).
+
+## Testing
+
+- Tests are headless executables in `tests/`. Each test defines its own machines/items with `REGISTER_MACHINE`/`Item_Register` so it does not depend on content that may change.
+- When you change behavior, extend the existing test for that area (or add one) and run it.
+- For UI logic, test the slot/click functions directly instead of only drawing code.
+
+## Git
+
+- Never commit unless explicitly asked.
+- Leave unrelated working-tree changes alone; stage only what the task touched.
+- Commit messages: short imperative, matching the existing history.
