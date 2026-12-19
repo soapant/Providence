@@ -715,8 +715,8 @@ int main(void) {
   BenchVariant("lv assembler (idle)", "LV Assembler", 11, 0, NULL);
   BenchVariant("mv centrifuge (idle)", "MV Centrifuge", 8, 0, NULL);
   BenchVariant("ulv extruder (idle)", "ULV Extruder", 4, 0, NULL);
-  BenchVariant("lv crystal puller (idle)", "LV Crystal Puller", 4, 0, NULL);
-  BenchVariant("lv crystal puller (+core)", "LV Crystal Puller", 4, 0,
+  BenchVariant("hv crystal puller (idle)", "HV Crystal Puller", 4, 0, NULL);
+  BenchVariant("hv crystal puller (+core)", "HV Crystal Puller", 4, 0,
                "Providence 1 Core");
   BenchVariant("chest (27 slots)", "Chest", 27, 1, NULL);
   BenchMultiblock("dummy multiblock small (5c)", dummySmallCells,
