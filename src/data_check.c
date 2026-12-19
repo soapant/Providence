@@ -297,15 +297,18 @@ static bool IngredientSameIdentity(const Ingredient *a, const Ingredient *b) {
   }
 }
 
-static bool RecipeOutputTotalsEq(const Recipe *a, const Recipe *b) {
-  if (a->outputCount != b->outputCount)
-    return false;
-  uint64_t totalA = 0, totalB = 0;
-  for (int i = 0; i < a->outputCount; i++) {
-    totalA += a->outputs[i].amount;
-    totalB += b->outputs[i].amount;
+static bool RecipeSingleGuaranteedOutput(const Recipe *r) {
+  int n = 0;
+  for (int i = 0; i < r->outputCount; i++) {
+    if (r->outputs[i].amount == 0)
+      continue;
+    if (r->outputChance != NULL && r->outputChance[i] != 100)
+      return false;
+    if (r->outputs[i].amount != 1)
+      return false;
+    n++;
   }
-  return totalA == totalB;
+  return n == 1;
 }
 
 static bool RecipeInputsSameIdentities(const Recipe *a, const Recipe *b) {
@@ -784,7 +787,8 @@ static void CheckDuplicates(CheckCtx *c) {
       if (a->mode != b->mode)
         continue;
       if (strcasecmp(a->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0) {
-        if (!RecipeOutputsEq(a, b) && RecipeOutputTotalsEq(a, b) &&
+        if (!RecipeOutputsEq(a, b) && RecipeSingleGuaranteedOutput(a) &&
+            RecipeSingleGuaranteedOutput(b) &&
             a->voltageFloor == b->voltageFloor &&
             a->scienceTier == b->scienceTier &&
             RecipeInputsSameIdentities(a, b))
