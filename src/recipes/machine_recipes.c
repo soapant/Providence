@@ -113,7 +113,7 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange(
       VOLT_ULV, "Ore Mill",
-      "1 material_pipe + 1 Steel Grinding Balls + 1 Ceramic Tiles + 2 "
+      "1 material_pipe + 1 Steel Grinding Balls + 2 "
       "material_gear + 1 voltage_motor + 2 Ball Bearing",
       assembler);
   MachineRecipeRange(

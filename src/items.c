@@ -409,7 +409,7 @@ static double ToolDurabilityFactor(const char *toolFile) {
   if (strcmp(toolFile, "saw") == 0)
     return 2;
   if (strcmp(toolFile, "mortar") == 0)
-    return 2;
+    return 4;
   if (strcmp(toolFile, "knife") == 0)
     return 1.6;
   if (strcmp(toolFile, "file") == 0)
