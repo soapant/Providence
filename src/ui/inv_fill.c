@@ -45,8 +45,8 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       }
       if (duplicate || perRun == 0)
         continue;
-      uint64_t have = RecipeView_InvCountIngredient(game, ing);
-      uint64_t can = have / perRun;
+      U128 have = RecipeView_InvCountIngredient(game, ing);
+      uint64_t can = U128_ToU64(have / (U128)perRun);
       if (can < craftRuns)
         craftRuns = can;
     }
@@ -217,29 +217,29 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
     else
       ItemCap_Get(&mic, slot, &dst);
     uint64_t maxs = (uint64_t)ItemStack_Max(wantId);
-    uint64_t room = 0;
+    U128 room = 0;
     if (dst.count == 0)
       room = maxs;
     else if (Ingredient_MatchesItem(ing, dst.id) && dst.fluid.id == 0)
-      room = dst.count < maxs ? maxs - dst.count : 0;
+      room = dst.count < maxs ? (U128)maxs - dst.count : 0;
     bool noncons = r->inputNonconsumable != NULL && r->inputNonconsumable[i];
-    uint64_t need = noncons ? want.count : want.count * craftRuns;
-    uint64_t alreadyThere = 0;
+    U128 need = noncons ? want.count : want.count * (U128)craftRuns;
+    U128 alreadyThere = 0;
     if (dst.count > 0 && Ingredient_MatchesItem(ing, dst.id) &&
         dst.fluid.id == 0)
       alreadyThere = dst.count < need ? dst.count : need;
-    uint64_t move = need - alreadyThere;
+    U128 move = need - alreadyThere;
     if (move > room)
       move = room;
-    uint64_t have = RecipeView_InvCountIngredient(game, ing);
+    U128 have = RecipeView_InvCountIngredient(game, ing);
     if (useCraftGrid && Ingredient_MatchesItem(ing, dst.id) && dst.count > 0 &&
         have >= dst.count)
       have -= dst.count;
     if (have < move)
       move = have;
-    uint64_t moveTarget = alreadyThere + move;
-    uint64_t moved = alreadyThere;
-    for (uint64_t done = 0; done < move && moved < moveTarget;) {
+    U128 moveTarget = alreadyThere + move;
+    U128 moved = alreadyThere;
+    for (U128 done = 0; done < move && moved < moveTarget;) {
       bool progress = false;
       for (int k = 0; k < INV_SLOTS + 9 && moved < moveTarget; k++) {
         ItemStack *src =
@@ -248,9 +248,9 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
           continue;
         if (!Ingredient_MatchesItem(ing, src->id) || src->count == 0)
           continue;
-        uint64_t take = src->count < (moveTarget - moved)
-                            ? src->count
-                            : (moveTarget - moved);
+        U128 take = src->count < (moveTarget - moved)
+                        ? src->count
+                        : (moveTarget - moved);
         src->count -= take;
         ItemStack ns = dst;
         if (ns.count == 0) {
@@ -270,9 +270,9 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       }
       if (Ingredient_MatchesItem(ing, game->cursorStack.id) &&
           game->cursorStack.count > 0 && moved < moveTarget) {
-        uint64_t take = game->cursorStack.count < (moveTarget - moved)
-                            ? game->cursorStack.count
-                            : (moveTarget - moved);
+        U128 take = game->cursorStack.count < (moveTarget - moved)
+                        ? game->cursorStack.count
+                        : (moveTarget - moved);
         game->cursorStack.count -= take;
         ItemStack ns = dst;
         if (ns.count == 0) {
@@ -299,9 +299,10 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
           isTag && ing->tagCount > 0
               ? ing->tags[0]
               : (Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?");
+      char missing[48];
+      U128_Format(missing, sizeof(missing), need - moved);
       int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
-                       "%s%s x%llu", missLen ? ", " : "", iname,
-                       (unsigned long long)(need - moved));
+                       "%s%s x%s", missLen ? ", " : "", iname, missing);
       if (n > 0 && missLen + (size_t)n < sizeof(missBuf))
         missLen += (size_t)n;
     }
@@ -399,7 +400,7 @@ bool RecipeView_CanFill(GameState *game, const Recipe *r, char *missing,
     }
     if (duplicate || groupNeed == 0)
       continue;
-    uint64_t have = RecipeView_InvCountIngredient(game, ing);
+    U128 have = RecipeView_InvCountIngredient(game, ing);
     if (!isCrafting && m != NULL) {
       for (int si = 0; si < m->slotCount; si++) {
         if (m->slots[si].role == MACHINE_SLOT_OUTPUT ||
@@ -418,9 +419,10 @@ bool RecipeView_CanFill(GameState *game, const Recipe *r, char *missing,
           ing->kind == INGREDIENT_TAG && ing->tagCount > 0
               ? ing->tags[0]
               : (Item_Get(want.id) != NULL ? Item_Get(want.id)->name : "?");
+      char missing[48];
+      U128_Format(missing, sizeof(missing), (U128)groupNeed - have);
       int n = snprintf(missBuf + missLen, sizeof(missBuf) - missLen,
-                       "%s%s x%llu", missLen ? "\n" : "", iname,
-                       (unsigned long long)(groupNeed - have));
+                       "%s%s x%s", missLen ? "\n" : "", iname, missing);
       if (n > 0 && missLen + (size_t)n < sizeof(missBuf))
         missLen += (size_t)n;
     }

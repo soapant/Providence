@@ -534,8 +534,8 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
   return true;
 }
 
-uint64_t RecipeView_InvCountIngredient(GameState *game, const Ingredient *ing) {
-  uint64_t total = 0;
+U128 RecipeView_InvCountIngredient(GameState *game, const Ingredient *ing) {
+  U128 total = 0;
   bool cursorMatches = Ingredient_MatchesItem(ing, game->cursorStack.id);
   for (int i = 0; i < INV_SLOTS; i++)
     if (!cursorMatches && game->mainInv[i].count > 0 &&

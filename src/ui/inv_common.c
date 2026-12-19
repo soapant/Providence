@@ -13,7 +13,9 @@ bool StacksMatch(ItemStack a, ItemStack b) {
 }
 
 bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item) {
-  uint64_t room = 0, maxs = ItemMaxStack(item.id), count = item.count;
+  U128 room = 0;
+  uint64_t maxs = ItemMaxStack(item.id);
+  U128 count = item.count;
   for (int i = 0; i < n; i++) {
     if (inv[i].count == 0)
       room += maxs;
@@ -34,7 +36,7 @@ void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
     if (ItemStack_IsEmpty(dst) || !StacksMatch(*dst, *item) ||
         dst->count >= maxs)
       continue;
-    uint64_t take =
+    U128 take =
         maxs - dst->count < item->count ? maxs - dst->count : item->count;
     if (!ItemStack_CanMerge(dst, item->id, take))
       continue;
@@ -45,7 +47,7 @@ void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
     ItemStack *dst = &inv[i];
     if (!ItemStack_IsEmpty(dst))
       continue;
-    uint64_t place = maxs < item->count ? maxs : item->count;
+    U128 place = maxs < item->count ? maxs : item->count;
     *dst = *item;
     dst->count = place;
     item->count -= place;
@@ -54,10 +56,10 @@ void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
 
 bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
   for (int i = 0; i < n && item.count > 0; i++)
-    ItemStack_MergeStack(&inv[i], &item, UINT64_MAX);
+    ItemStack_MergeStack(&inv[i], &item, U128_MAX);
   for (int i = 0; i < n && item.count > 0; i++)
     if (inv[i].count == 0)
-      ItemStack_MergeStack(&inv[i], &item, UINT64_MAX);
+      ItemStack_MergeStack(&inv[i], &item, U128_MAX);
   return item.count == 0;
 }
 
@@ -69,7 +71,7 @@ static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {
     if (&dst[i] == src || dst[i].count == 0 || !StacksMatch(dst[i], *src) ||
         dst[i].count >= maxs)
       continue;
-    uint64_t move =
+    U128 move =
         maxs - dst[i].count < src->count ? maxs - dst[i].count : src->count;
     dst[i].count += move;
     src->count -= move;

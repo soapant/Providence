@@ -4,7 +4,7 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 20
+#define SAVE_VERSION 21
 
 typedef struct SaveSectionDef {
   const char *name;
@@ -720,8 +720,8 @@ static void ApplySavedSlots(BlockState *st, const ItemStack *saved,
           dst->instanceId == 0 && carry.instanceId == 0;
       if (mergeable) {
         uint64_t maxStack = (uint64_t)ItemStack_Max(carry.id);
-        uint64_t space = maxStack > dst->count ? maxStack - dst->count : 0;
-        uint64_t move = carry.count < space ? carry.count : space;
+        U128 space = maxStack > dst->count ? (U128)maxStack - dst->count : 0;
+        U128 move = carry.count < space ? carry.count : space;
         dst->count += move;
         carry.count -= move;
         if (carry.count == 0)
@@ -875,14 +875,25 @@ void World_DebugSetSaveVersion(uint32_t v) { gSaveWriteVersion = v; }
 static bool WriteStack(FILE *f, const ItemStack *s) {
   const char *name =
       (s != NULL && s->id != ITEM_NONE) ? Item_Get(s->id)->name : "";
-  uint64_t count = (s != NULL) ? s->count : 0;
+  U128 count = (s != NULL) ? s->count : 0;
   const char *fname =
       (s && s->fluid.id != 0) ? Fluid_Get(s->fluid.id)->name : "";
   uint64_t famt = s ? s->fluid.amount : 0;
   uint16_t dur = s ? s->durability : 0;
   uint32_t inst = s ? s->instanceId : 0;
-  bool ok = WriteStr(f, name) && fwrite(&count, sizeof(count), 1, f) == 1 &&
-            WriteStr(f, fname) && fwrite(&famt, sizeof(famt), 1, f) == 1;
+  bool ok = WriteStr(f, name);
+  if (ok) {
+    if (gSaveWriteVersion >= 21) {
+      uint64_t lo = (uint64_t)count;
+      uint64_t hi = (uint64_t)(count >> 64);
+      ok = fwrite(&lo, sizeof(lo), 1, f) == 1 &&
+           fwrite(&hi, sizeof(hi), 1, f) == 1;
+    } else {
+      uint64_t legacy = U128_ToU64(count);
+      ok = fwrite(&legacy, sizeof(legacy), 1, f) == 1;
+    }
+  }
+  ok = ok && WriteStr(f, fname) && fwrite(&famt, sizeof(famt), 1, f) == 1;
   if (ok && gSaveWriteVersion >= 15)
     ok = fwrite(&dur, sizeof(dur), 1, f) == 1;
   if (ok && gSaveWriteVersion >= 18)
@@ -965,11 +976,24 @@ static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
   char name[64];
   if (!ReadStr(pp, end, name, sizeof(name)))
     return false;
-  if ((size_t)(end - *pp) < sizeof(uint64_t))
-    return false;
-  uint64_t count = 0;
-  memcpy(&count, *pp, sizeof(count));
-  (*pp) += sizeof(count);
+  U128 count = 0;
+  if (gSaveLoadVersion >= 21) {
+    if ((size_t)(end - *pp) < 16)
+      return false;
+    uint64_t lo = 0, hi = 0;
+    memcpy(&lo, *pp, 8);
+    *pp += 8;
+    memcpy(&hi, *pp, 8);
+    *pp += 8;
+    count = ((U128)hi << 64) | (U128)lo;
+  } else {
+    if ((size_t)(end - *pp) < sizeof(uint64_t))
+      return false;
+    uint64_t legacy = 0;
+    memcpy(&legacy, *pp, sizeof(legacy));
+    (*pp) += sizeof(legacy);
+    count = legacy;
+  }
   char fname[64] = {0};
   if (!ReadStr(pp, end, fname, sizeof(fname)))
     return false;

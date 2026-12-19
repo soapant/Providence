@@ -583,10 +583,10 @@ bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack) {
                                  stack);
 }
 
-uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
-                                const ItemCapability *dst, int dstSlot,
-                                uint64_t maxAmount, BlockDir srcSide,
-                                BlockDir dstSide) {
+U128 ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
+                            const ItemCapability *dst, int dstSlot,
+                            U128 maxAmount, BlockDir srcSide,
+                            BlockDir dstSide) {
   if (!src || !dst || !src->world || src->world != dst->world || maxAmount == 0)
     return 0;
   if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 ||
@@ -615,9 +615,8 @@ uint64_t ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
   uint32_t maxStack = (uint32_t)ItemStack_Max(ss.id);
   if (maxStack == 0)
     return 0;
-  uint64_t space =
-      (uint64_t)maxStack > ds.count ? (uint64_t)maxStack - ds.count : 0;
-  uint64_t move = ss.count < maxAmount ? ss.count : maxAmount;
+  U128 space = (U128)maxStack > ds.count ? (U128)maxStack - ds.count : 0;
+  U128 move = ss.count < maxAmount ? ss.count : maxAmount;
   if (move > space)
     move = space;
   if (move == 0)

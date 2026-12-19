@@ -25,11 +25,12 @@ REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, UiInventoryInit);
 static void RecordCraftConsume(const ItemStack *before, const ItemStack *after,
                                int n, const ItemStack *output) {
   if (output != NULL && output->id != ITEM_NONE && output->count > 0)
-    Stats_RecordItemProduced(output->id, output->count);
+    Stats_RecordItemProduced(output->id, U128_ToU64(output->count));
   for (int i = 0; i < n; i++) {
     if (before[i].id == ITEM_NONE || after[i].count >= before[i].count)
       continue;
-    Stats_RecordItemConsumed(before[i].id, before[i].count - after[i].count);
+    Stats_RecordItemConsumed(before[i].id,
+                             U128_ToU64(before[i].count - after[i].count));
   }
 }
 
@@ -495,7 +496,7 @@ void UiInventory_Update(GameState *game) {
                 bool full = dv.count >= maxs;
                 if ((pass == 0 && full) || (pass == 1 && !full))
                   continue;
-                uint64_t move = maxs - game->cursorStack.count;
+                U128 move = (U128)maxs - game->cursorStack.count;
                 if (move > dv.count)
                   move = dv.count;
                 dv.count -= move;
@@ -513,7 +514,7 @@ void UiInventory_Update(GameState *game) {
           if (game->cursorStack.count < maxs) {
             ItemStack dv = Gui_GetSlotStack(sl);
             if (dv.count > 0 && StacksMatch(dv, game->cursorStack)) {
-              uint64_t move = maxs - game->cursorStack.count;
+              U128 move = (U128)maxs - game->cursorStack.count;
               if (move > dv.count)
                 move = dv.count;
               dv.count -= move;
@@ -553,7 +554,7 @@ void UiInventory_Update(GameState *game) {
           }
         }
       } else if (rightPressed && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY)) {
-        uint64_t cursorBefore = game->cursorStack.count;
+        U128 cursorBefore = game->cursorStack.count;
         GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
         if (game->cursorStack.count > 0) {
           game->dragBtn = 2;

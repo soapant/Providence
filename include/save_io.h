@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include "u128.h"
 
 typedef struct SaveBuf {
   unsigned char *data;
@@ -81,6 +82,12 @@ static inline bool SaveBuf_U64(SaveBuf *b, uint64_t v) {
   return SaveBuf_Put(b, &v, sizeof(v));
 }
 
+static inline bool SaveBuf_U128(SaveBuf *b, U128 v) {
+  uint64_t lo = (uint64_t)v;
+  uint64_t hi = (uint64_t)(v >> 64);
+  return SaveBuf_U64(b, lo) && SaveBuf_U64(b, hi);
+}
+
 static inline bool SaveBuf_U8(SaveBuf *b, uint8_t v) {
   return SaveBuf_Put(b, &v, sizeof(v));
 }
@@ -133,6 +140,14 @@ static inline bool SaveCursor_I32(SaveCursor *c, int32_t *v) {
 
 static inline bool SaveCursor_U64(SaveCursor *c, uint64_t *v) {
   return SaveCursor_Take(c, v, sizeof(*v));
+}
+
+static inline bool SaveCursor_U128(SaveCursor *c, U128 *v) {
+  uint64_t lo = 0, hi = 0;
+  if (!SaveCursor_U64(c, &lo) || !SaveCursor_U64(c, &hi))
+    return false;
+  *v = ((U128)hi << 64) | (U128)lo;
+  return true;
 }
 
 static inline bool SaveCursor_U8(SaveCursor *c, uint8_t *v) {

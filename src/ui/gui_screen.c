@@ -267,7 +267,7 @@ GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex) {
 
 static uint64_t MaxStack(ItemId id) { return (uint64_t)ItemStack_Max(id); }
 
-static bool GuiSlotAccepts(const GuiSlot *slot, ItemId id, uint64_t count) {
+static bool GuiSlotAccepts(const GuiSlot *slot, ItemId id, U128 count) {
   if (slot->worldBound && slot->world != NULL) {
     BlockId bid =
         (BlockId)World_GetBlock(slot->world, slot->wx, slot->wy, slot->wz);
@@ -362,7 +362,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
   bool changed = false;
   if (button == GUI_MOUSE_RIGHT) {
     if (cur.count == 0 && st.count > 0) {
-      uint64_t half = (st.count + 1) / 2;
+      U128 half = (st.count + 1) / 2;
       cur = st;
       cur.count = half;
       st.count -= half;
@@ -405,8 +405,8 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
     } else if (st.id == cur.id && st.fluid.id == cur.fluid.id &&
                st.fluid.amount == cur.fluid.amount) {
       uint64_t maxs = MaxStack(st.id);
-      uint64_t space = maxs - st.count;
-      uint64_t move = cur.count < space ? cur.count : space;
+      U128 space = maxs - st.count;
+      U128 move = cur.count < space ? cur.count : space;
       if (move > 0) {
         st.count += move;
         cur.count -= move;
@@ -463,7 +463,7 @@ void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip) {
           if (dst.count > 0 && dst.id == src.id &&
               dst.fluid.id == src.fluid.id &&
               dst.fluid.amount == src.fluid.amount && dst.count < maxs) {
-            uint64_t move =
+            U128 move =
                 maxs - dst.count < src.count ? maxs - dst.count : src.count;
             dst.count += move;
             src.count -= move;

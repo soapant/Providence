@@ -1248,12 +1248,18 @@ void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack) {
     Item *it = st->id != ITEM_NONE ? Item_Get(st->id) : NULL;
     Fluid *fl = st->fluid.id != FLUID_NONE ? Fluid_Get(st->fluid.id) : NULL;
     SaveBuf_Str(buf, it != NULL ? it->name : "");
-    SaveBuf_U64(buf, st->count);
+    if (World_SaveWriteVersion() >= 21)
+      SaveBuf_U128(buf, st->count);
+    else
+      SaveBuf_U64(buf, U128_ToU64(st->count));
     SaveBuf_Str(buf, fl != NULL ? fl->name : "");
     SaveBuf_U32(buf, st->fluid.amount);
   } else {
     SaveBuf_U32(buf, (uint32_t)st->id);
-    SaveBuf_U64(buf, st->count);
+    if (World_SaveWriteVersion() >= 21)
+      SaveBuf_U128(buf, st->count);
+    else
+      SaveBuf_U64(buf, U128_ToU64(st->count));
     SaveBuf_U32(buf, (uint32_t)st->fluid.id);
     SaveBuf_U32(buf, st->fluid.amount);
   }
@@ -1273,8 +1279,14 @@ bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack) {
     *stack = (ItemStack){0};
     if (!SaveCursor_Str(cursor, name, sizeof(name)))
       return false;
-    if (!SaveCursor_U64(cursor, &stack->count))
-      return false;
+    if (World_SaveLoadVersion() >= 21) {
+      if (!SaveCursor_U128(cursor, &stack->count))
+        return false;
+    } else {
+      if (!SaveCursor_U64(cursor, &v64))
+        return false;
+      stack->count = v64;
+    }
     if (!SaveCursor_Str(cursor, fname, sizeof(fname)))
       return false;
     if (!SaveCursor_U32(cursor, &stack->fluid.amount))
@@ -1359,10 +1371,10 @@ void Item_ApplyStackSize(uint32_t size) {
   }
 }
 
-bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count) {
+bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, U128 count) {
   if (dst == NULL || id == ITEM_NONE || count == 0)
     return false;
-  uint64_t max = (uint64_t)ItemStack_Max(id);
+  U128 max = (U128)ItemStack_Max(id);
   if (ItemStack_IsEmpty(dst))
     return count <= max;
   if (dst->id != id)
@@ -1379,7 +1391,7 @@ bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count) {
   return count <= max - dst->count;
 }
 
-bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count) {
+bool ItemStack_Merge(ItemStack *dst, ItemId id, U128 count) {
   if (!ItemStack_CanMerge(dst, id, count))
     return false;
   if (ItemStack_IsEmpty(dst)) {
@@ -1406,15 +1418,15 @@ bool ItemStack_CanMergeStack(const ItemStack *dst, const ItemStack *src) {
     return false;
   if (dst->instanceId != src->instanceId)
     return false;
-  return dst->count < (uint64_t)ItemStack_Max(src->id);
+  return dst->count < (U128)ItemStack_Max(src->id);
 }
 
-uint64_t ItemStack_MergeStack(ItemStack *dst, ItemStack *src, uint64_t limit) {
+U128 ItemStack_MergeStack(ItemStack *dst, ItemStack *src, U128 limit) {
   if (!ItemStack_CanMergeStack(dst, src))
     return 0;
-  uint64_t max = (uint64_t)ItemStack_Max(src->id);
-  uint64_t space = dst->count < max ? max - dst->count : 0;
-  uint64_t move = src->count < space ? src->count : space;
+  U128 max = (U128)ItemStack_Max(src->id);
+  U128 space = dst->count < max ? max - dst->count : 0;
+  U128 move = src->count < space ? src->count : space;
   if (move > limit)
     move = limit;
   if (move == 0)

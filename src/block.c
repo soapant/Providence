@@ -1163,10 +1163,10 @@ void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id,
   Vector3 pos = (Vector3){(float)x + 0.5f, (float)y + 0.5f, (float)z + 0.5f};
   for (int s = 0; s < st->slotCount; s++) {
     ItemId sid = st->slots[s].id;
-    int scount = st->slots[s].count;
-    if (sid == 0 || scount <= 0)
+    U128 scount = st->slots[s].count;
+    if (sid == 0 || scount == 0)
       continue;
-    World_SpawnDrop(w, pos, sid, scount);
+    World_SpawnDrop(w, pos, sid, U128_ToInt(scount));
   }
 }
 

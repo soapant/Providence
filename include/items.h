@@ -2,6 +2,7 @@
 #include "deps/raylib.h"
 #include "fluids.h"
 #include "save_io.h"
+#include "u128.h"
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -17,7 +18,7 @@ typedef uint16_t ItemId;
 
 typedef struct {
   ItemId id;
-  uint64_t count;
+  U128 count;
   FluidStack fluid;
   uint16_t durability;
   uint32_t instanceId;
@@ -140,8 +141,8 @@ int ItemStack_Max(ItemId id);
 #define HOTBAR_SLOTS 9
 #define INV_SLOTS (MAIN_INV_SLOTS + HOTBAR_SLOTS)
 void Item_ApplyStackSize(uint32_t size);
-bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, uint64_t count);
+bool ItemStack_CanMerge(const ItemStack *dst, ItemId id, U128 count);
 bool ItemStack_CanMergeStack(const ItemStack *dst, const ItemStack *src);
-uint64_t ItemStack_MergeStack(ItemStack *dst, ItemStack *src, uint64_t limit);
-bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count);
+U128 ItemStack_MergeStack(ItemStack *dst, ItemStack *src, U128 limit);
+bool ItemStack_Merge(ItemStack *dst, ItemId id, U128 count);
 bool ItemStack_Wear(ItemStack *stack);

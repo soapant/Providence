@@ -1799,7 +1799,7 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot) {
 }
 
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
-                        uint64_t count) {
+                        U128 count) {
   if (id == ITEM_NONE || count == 0)
     return true;
   const MachineSlot *s = Machine_Slot(m, slot);
@@ -1932,7 +1932,7 @@ static bool ShapelessItemsMatch(const Recipe *r, const ItemStack *inputs,
   }
 
   int n = inputCount > 0 ? inputCount : 0;
-  uint64_t remaining[n > 0 ? n : 1];
+  U128 remaining[n > 0 ? n : 1];
   for (int g = 0; g < n; g++)
     remaining[g] = inputs[g].count;
 
@@ -1946,9 +1946,9 @@ static bool ShapelessItemsMatch(const Recipe *r, const ItemStack *inputs,
         continue;
       if (!Ingredient_MatchesItem(ing, inputs[g].id))
         continue;
-      uint64_t take = remaining[g] < need ? remaining[g] : need;
+      U128 take = remaining[g] < need ? remaining[g] : (U128)need;
       remaining[g] -= take;
-      need -= take;
+      need -= U128_ToU64(take);
     }
     if (need > 0)
       return false;
@@ -2132,7 +2132,7 @@ Recipes_MatchExtendedModeGated(const char *machine, const ItemStack *items,
                                   mode, (int)techTier, (int)hardwareTier);
 }
 
-static void ConsumeOne(ItemStack *s, uint64_t amount) {
+static void ConsumeOne(ItemStack *s, U128 amount) {
   if (s->count <= amount) {
     s->count = 0;
     s->id = 0;
@@ -2231,9 +2231,9 @@ static void RecipesConsumeScaled(const Recipe *recipe, ItemStack *inputs,
     for (int g = 0; g < inputCount && need > 0; g++) {
       if (inputs[g].count == 0 || !Ingredient_MatchesItem(ing, inputs[g].id))
         continue;
-      uint64_t take = inputs[g].count < need ? inputs[g].count : need;
+      U128 take = inputs[g].count < need ? inputs[g].count : (U128)need;
       ConsumeOne(&inputs[g], take);
-      need -= take;
+      need -= U128_ToU64(take);
     }
   }
 }

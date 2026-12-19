@@ -346,10 +346,11 @@ static void RouteConduitItem(World *world, int x, int y, int z,
     if (!Machine_AcceptsItem(world, sk->mx, sk->my, sk->mz,
                             (BlockDir)sk->mside, own, &mcap, &mslot))
       continue;
-    uint64_t share =
-        (own.count + (uint64_t)sinkCount - 1) / (uint64_t)sinkCount;
-    uint64_t moved = ItemCap_TransferOnSide(
-        self, 0, &mcap, mslot, share < ITEM_CONDUIT_RATE ? share : ITEM_CONDUIT_RATE,
+    U128 share =
+        (own.count + (U128)sinkCount - 1) / (U128)sinkCount;
+    U128 moved = ItemCap_TransferOnSide(
+        self, 0, &mcap, mslot,
+        share < ITEM_CONDUIT_RATE ? share : (U128)ITEM_CONDUIT_RATE,
         (BlockDir)sk->hop, (BlockDir)sk->mside);
     if (moved > 0) {
       if (st != NULL)

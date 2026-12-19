@@ -390,8 +390,8 @@ static void Game_LootMachineOutputs(GameState *game, int bx, int by, int bz,
   }
 }
 
-static uint64_t Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
-                                       uint64_t budget) {
+static U128 Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
+                                   U128 budget) {
   ItemStack *sel = Game_HeldStack(game);
   if (budget == 0 || sel->count == 0 || sel->id == ITEM_NONE)
     return 0;
@@ -403,8 +403,8 @@ static uint64_t Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
   if (def == NULL || def->slots == NULL)
     return 0;
   uint64_t maxs = (uint64_t)ItemStack_Max(sel->id);
-  uint64_t placedTotal = 0;
-  uint64_t remaining = budget;
+  U128 placedTotal = 0;
+  U128 remaining = budget;
   for (int pass = 0; pass < 2 && remaining > 0; pass++) {
     for (int si = 0; si < def->slotCount && remaining > 0; si++) {
       if ((pass == 0) != (def->slots[si].acceptTag != NULL))
@@ -415,7 +415,7 @@ static uint64_t Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
       if (!World_BlockStateGetSlot(&game->world, bx, by, bz, si, &cur))
         continue;
       if (cur.count == 0) {
-        uint64_t take = remaining < maxs ? remaining : maxs;
+        U128 take = remaining < maxs ? remaining : maxs;
         ItemStack placed = *sel;
         placed.count = take;
         World_BlockStateSetSlot(&game->world, bx, by, bz, si, placed);
@@ -423,7 +423,7 @@ static uint64_t Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
         placedTotal += take;
       } else if (cur.id == sel->id && cur.fluid.id == sel->fluid.id &&
                  cur.fluid.amount == sel->fluid.amount && cur.count < maxs) {
-        uint64_t take =
+        U128 take =
             maxs - cur.count < remaining ? maxs - cur.count : remaining;
         if (!ItemStack_CanMerge(&cur, sel->id, take))
           continue;
@@ -498,12 +498,12 @@ static void Game_DistributeHotbarStack(GameState *game) {
   ItemStack *sel = Game_HeldStack(game);
   if (sel->count == 0 || sel->id == ITEM_NONE)
     return;
-  uint64_t total = sel->count;
-  uint64_t base = total / (uint64_t)insertSweepCount;
-  uint64_t extra = total % (uint64_t)insertSweepCount;
-  uint64_t placed = 0;
+  U128 total = sel->count;
+  U128 base = total / (U128)insertSweepCount;
+  U128 extra = total % (U128)insertSweepCount;
+  U128 placed = 0;
   for (int i = 0; i < insertSweepCount; i++) {
-    uint64_t share = base + ((uint64_t)i < extra ? 1 : 0);
+    U128 share = base + ((U128)i < extra ? 1 : 0);
     if (share == 0)
       continue;
     placed += Game_InsertIntoMachine(game, insertSweepCoords[i][0],
@@ -619,7 +619,7 @@ ItemStack *Game_FindInventoryStack(GameState *game, ItemId id) {
 ItemStack *Game_HeldStack(GameState *game) {
   if (game == NULL)
     return NULL;
-  return Game_HeldStack(game);
+  return &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
 }
 
 bool Game_HoldingTag(GameState *game, const char *tag) {
@@ -788,8 +788,8 @@ void Game_Update(GameState *game) {
         for (int s2 = from; s2 < to && remain > 0; s2++) {
           if (game->mainInv[s2].id != id)
             continue;
-          uint64_t room = maxs - game->mainInv[s2].count;
-          uint64_t take = remain < room ? remain : room;
+          U128 room = (U128)maxs - game->mainInv[s2].count;
+          uint64_t take = U128_ToU64(remain < room ? (U128)remain : room);
           game->mainInv[s2].count += take;
           remain -= take;
         }
@@ -1506,7 +1506,8 @@ void Game_DrawHotbar(GameState *game) {
     if (st->count > 0) {
       DrawStackIcon(st, (float)x + 4, (float)y + 4, (float)(slotSize - 8),
                     true);
-      const char *countText = TextFormat("%llu", (unsigned long long)st->count);
+      char countText[48];
+      U128_Format(countText, sizeof(countText), st->count);
       float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
       DrawTextEx(
           Ui_Font(), countText,
@@ -1596,9 +1597,10 @@ static void DrawTargetInfo(GameState *game) {
       if (Item_HasTag(st->slots[i].id, "providence_core"))
         continue;
       Item *it = Item_Get(st->slots[i].id);
-      snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%llu",
-               (it && it->name) ? it->name : "item",
-               (unsigned long long)st->slots[i].count);
+      char countText[48];
+      U128_Format(countText, sizeof(countText), st->slots[i].count);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%s",
+               (it && it->name) ? it->name : "item", countText);
     }
     for (int i = 0; i < st->energyCount && lineCount < 16; i++) {
       uint64_t a = st->energy[i].amount, c = st->energy[i].capacity;
@@ -1852,9 +1854,8 @@ void Game_DropGuiStack(GameState *game, ItemStack *stack, bool whole) {
   Vector3 pos = Vector3Add(
       game->player.camera.position,
       (Vector3){facing.x * 1.5f + 0.3f, -0.3f, facing.z * 1.5f + 0.3f});
-  uint64_t n = whole ? stack->count : 1;
-  if (n > stack->count)
-    n = stack->count;
+  U128 want = whole ? stack->count : 1;
+  uint64_t n = U128_ToU64(want);
   if (n == 0)
     return;
   DroppedItem *d = GameAllocDrop(game);

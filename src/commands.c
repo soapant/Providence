@@ -215,12 +215,12 @@ static uint64_t GiveItems(GameState *game, ItemId id, uint64_t count) {
   if (it == NULL || count == 0)
     return count;
   uint64_t maxs = (uint64_t)ItemStack_Max(id);
-  uint64_t remaining = count;
+  U128 remaining = count;
   for (int i = 0; i < INV_SLOTS && remaining > 0; i++) {
     ItemStack *s = &game->mainInv[i];
     if (s->count > 0 && s->id == id && s->fluid.id == FLUID_NONE &&
         s->count < maxs) {
-      uint64_t move = maxs - s->count < remaining ? maxs - s->count : remaining;
+      U128 move = maxs - s->count < remaining ? maxs - s->count : remaining;
       s->count += move;
       remaining -= move;
     }
@@ -228,20 +228,20 @@ static uint64_t GiveItems(GameState *game, ItemId id, uint64_t count) {
   for (int i = 0; i < INV_SLOTS && remaining > 0; i++) {
     ItemStack *s = &game->mainInv[i];
     if (s->count == 0) {
-      uint64_t place = maxs < remaining ? maxs : remaining;
+      U128 place = maxs < remaining ? (U128)maxs : remaining;
       *s = (ItemStack){id, place, {FLUID_NONE, 0}, it->durability};
       remaining -= place;
     }
   }
   if (remaining > 0) {
     while (remaining > 0) {
-      uint64_t place = maxs < remaining ? maxs : remaining;
+      uint64_t place = U128_ToU64(maxs < remaining ? (U128)maxs : remaining);
       SpawnOverflowDrop(game, id, place);
       remaining -= place;
     }
     return 0;
   }
-  return remaining;
+  return U128_ToU64(remaining);
 }
 
 static int SuggestItems(GameState *game, const char *rest, const char **out,
@@ -358,7 +358,7 @@ static void CmdClear(GameState *game, const char *rest) {
       return;
     }
   }
-  uint64_t removed = 0;
+  U128 removed = 0;
   for (int i = 0; i < INV_SLOTS; i++) {
     if (game->mainInv[i].count > 0 &&
         (id == ITEM_NONE || game->mainInv[i].id == id)) {
@@ -377,11 +377,12 @@ static void CmdClear(GameState *game, const char *rest) {
     removed += game->cursorStack.count;
     game->cursorStack = (ItemStack){0};
   }
+  char removedText[48];
+  U128_Format(removedText, sizeof(removedText), removed);
   if (id == ITEM_NONE)
-    CmdSay(false, "Cleared inventory (%llu items)",
-           (unsigned long long)removed);
+    CmdSay(false, "Cleared inventory (%s items)", removedText);
   else
-    CmdSay(false, "Cleared %llu x %s", (unsigned long long)removed, name);
+    CmdSay(false, "Cleared %s x %s", removedText, name);
 }
 
 static void CmdTp(GameState *game, const char *rest) {

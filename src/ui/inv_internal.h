@@ -73,7 +73,7 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
                                 MachineSlot *outSlots,
                                 MachineFluidTankDef *outTanks,
                                 ItemStack *outStacks);
-uint64_t RecipeView_InvCountIngredient(GameState *game, const Ingredient *ing);
+U128 RecipeView_InvCountIngredient(GameState *game, const Ingredient *ing);
 ItemId RecipeView_FirstInvMatch(GameState *game, const Ingredient *ing,
                                 int excludeCraftSlot);
 bool RecipeView_SameIngredient(const Ingredient *a, const Ingredient *b);

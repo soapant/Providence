@@ -12,7 +12,7 @@ typedef struct {
 typedef struct {
   const Ingredient *ing;
   uint64_t need;
-  uint64_t have;
+  U128 have;
 } PullGroup;
 
 void DrawPullButton(Rectangle r, bool hot) {
@@ -85,8 +85,9 @@ static int CollectPullSources(GameState *game, PullSource *out, int max) {
   return n;
 }
 
-static uint64_t InvRoomFor(const ItemStack *inv, int n, ItemId id) {
-  uint64_t maxs = ItemMaxStack(id), room = 0;
+static U128 InvRoomFor(const ItemStack *inv, int n, ItemId id) {
+  uint64_t maxs = ItemMaxStack(id);
+  U128 room = 0;
   ItemStack probe = {id, 0, {0, 0}};
   for (int i = 0; i < n; i++) {
     if (inv[i].count == 0)
@@ -99,7 +100,7 @@ static uint64_t InvRoomFor(const ItemStack *inv, int n, ItemId id) {
 
 static void PullGroupFromSources(GameState *game, const PullSource *src,
                                  int srcCount, PullGroup *g, bool uncapped) {
-  uint64_t want = uncapped ? UINT64_MAX : g->need - g->have;
+  U128 want = uncapped ? (U128)UINT64_MAX : (g->have < g->need ? (U128)g->need - g->have : 0);
   for (int s = 0; s < srcCount && want > 0; s++) {
     BlockId id =
         (BlockId)World_GetBlock(&game->world, src[s].x, src[s].y, src[s].z);
@@ -120,8 +121,8 @@ static void PullGroupFromSources(GameState *game, const PullSource *src,
         continue;
       if (!Ingredient_MatchesItem(g->ing, cur.id))
         continue;
-      uint64_t take = cur.count < want ? cur.count : want;
-      uint64_t room = InvRoomFor(game->mainInv, INV_SLOTS, cur.id);
+      U128 take = cur.count < want ? cur.count : (U128)want;
+      U128 room = InvRoomFor(game->mainInv, INV_SLOTS, cur.id);
       if (take > room)
         take = room;
       if (take == 0)
@@ -169,18 +170,18 @@ uint64_t PullFromNearby(GameState *game, const Recipe *r, bool uncapped) {
   if (sources == NULL)
     return 0;
   int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
-  uint64_t total = 0;
+  U128 total = 0;
   for (int g = 0; g < groupCount; g++) {
     PullGroupFromSources(game, sources, srcCount, &groups[g], uncapped);
     total += groups[g].have;
   }
   free(sources);
-  return total;
+  return U128_ToU64(total);
 }
 
 static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
                          const Ingredient *ing, uint64_t need, bool tool) {
-  uint64_t have = 0;
+  U128 have = 0;
   for (int i = 0; i < INV_SLOTS; i++) {
     ItemStack *sl = &game->mainInv[i];
     if (sl->count == 0 || !Ingredient_MatchesItem(ing, sl->id))
@@ -196,7 +197,7 @@ static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
   }
   if (have >= need)
     return;
-  uint64_t want = need - have;
+  U128 want = (U128)need - have;
   for (int s = 0; s < srcCount && want > 0; s++) {
     BlockId id =
         (BlockId)World_GetBlock(&game->world, src[s].x, src[s].y, src[s].z);
@@ -224,10 +225,10 @@ static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
           continue;
         dur = cur.durability != 0 ? cur.durability : it->durability;
       }
-      uint64_t room = InvRoomFor(game->mainInv, INV_SLOTS, cur.id);
+      U128 room = InvRoomFor(game->mainInv, INV_SLOTS, cur.id);
       if (room == 0)
         continue;
-      uint64_t take = cur.count < room ? cur.count : room;
+      U128 take = cur.count < room ? cur.count : room;
       if (!tool && take > want)
         take = want;
       ItemStack add = cur;
@@ -240,7 +241,7 @@ static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
                               cur);
       if (tool) {
         have += dur * take;
-        want = have < need ? need - have : 0;
+        want = have < need ? (U128)need - have : 0;
       } else {
         want -= take;
       }
@@ -349,7 +350,7 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
   if (sources == NULL)
     return 0;
   int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
-  uint64_t pulled = 0;
+  U128 pulled = 0;
   for (int s = 0; s < srcCount; s++) {
     BlockId bid = (BlockId)World_GetBlock(&game->world, sources[s].x,
                                           sources[s].y, sources[s].z);
@@ -368,12 +369,12 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
         continue;
       if (cur.count == 0 || cur.id != id)
         continue;
-      uint64_t room = InvRoomFor(game->mainInv, INV_SLOTS, id);
+      U128 room = InvRoomFor(game->mainInv, INV_SLOTS, id);
       if (room == 0) {
         free(sources);
-        return pulled;
+        return U128_ToU64(pulled);
       }
-      uint64_t take = cur.count < room ? cur.count : room;
+      U128 take = cur.count < room ? cur.count : room;
       ItemStack add = cur;
       add.count = take;
       AddToInventory(game->mainInv, INV_SLOTS, add);
@@ -386,7 +387,7 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
     }
   }
   free(sources);
-  return pulled;
+  return U128_ToU64(pulled);
 }
 
 uint64_t PullItemFromNearbyToHotbar(GameState *game, ItemId id) {

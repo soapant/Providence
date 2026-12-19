@@ -167,32 +167,32 @@ void LmbDragFinish(GameState *game, GuiScreen **screens, int nScreens) {
   }
   count = m;
   uint64_t maxs = ItemMaxStack(game->cursorStack.id);
-  uint64_t remaining = game->cursorStack.count;
+  U128 remaining = game->cursorStack.count;
   while (remaining > 0) {
-    uint64_t rooms[128];
+    U128 rooms[128];
     int roomCount = 0;
     for (int j = 0; j < count; j++) {
       ItemStack cur = LmbDragReadRef(&refs[j], slots[j]);
-      uint64_t room = 0;
+      U128 room = 0;
       if (cur.count == 0)
         room = maxs;
       else if (StacksMatch(cur, game->cursorStack) && cur.count < maxs)
-        room = maxs - cur.count;
+        room = (U128)maxs - cur.count;
       rooms[j] = room;
       if (room > 0)
         roomCount++;
     }
     if (roomCount == 0)
       break;
-    uint64_t base = remaining / (uint64_t)roomCount;
-    uint64_t rem = remaining % (uint64_t)roomCount;
-    uint64_t seenRoom = 0, placed = 0;
+    U128 base = remaining / (U128)roomCount;
+    U128 rem = remaining % (U128)roomCount;
+    U128 seenRoom = 0, placed = 0;
     for (int j = 0; j < count && remaining > 0; j++) {
       if (rooms[j] == 0)
         continue;
-      uint64_t want = base + (seenRoom < rem ? 1 : 0);
+      U128 want = base + (seenRoom < rem ? 1 : 0);
       seenRoom++;
-      uint64_t give = want < rooms[j] ? want : rooms[j];
+      U128 give = want < rooms[j] ? want : rooms[j];
       if (give > remaining)
         give = remaining;
       if (give == 0)

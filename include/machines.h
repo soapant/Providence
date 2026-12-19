@@ -25,7 +25,7 @@ typedef enum MachineSlotRole {
 
 struct MachineDef;
 typedef bool (*MachineSlotAcceptFn)(const struct MachineDef *m, int slot,
-                                    ItemId id, uint64_t count);
+                                    ItemId id, U128 count);
 
 typedef struct MachineSlot {
   MachineSlotRole role;
@@ -150,7 +150,7 @@ void Machines_Shutdown(void);
 bool Machine_Register(MachineDef def);
 BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex);
 bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
-                        uint64_t count);
+                        U128 count);
 typedef enum {
   MACHINE_STATUS_NONE = 0,
   MACHINE_STATUS_RUNNING,
@@ -202,7 +202,7 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
                        .fallbackBurn = (fallbackBurn_)})
 ItemStack *Machine_OutputSlot(MachineContext *ctx, int idx, ItemId out);
 void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
-                         uint64_t yield);
+                         U128 yield);
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 bool Machine_SideConfigured(World *world, int x, int y, int z, BlockDir side);
 bool Machine_AcceptsItem(World *world, int x, int y, int z, BlockDir side,

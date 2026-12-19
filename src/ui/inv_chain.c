@@ -86,31 +86,31 @@ static void ChainPoolAdd(ChainPool *p, ItemStack it) {
     p->items[p->count++] = it;
 }
 
-static uint64_t ChainPoolCountItem(const ChainPool *p, ItemId id) {
-  uint64_t n = 0;
+static U128 ChainPoolCountItem(const ChainPool *p, ItemId id) {
+  U128 n = 0;
   for (int i = 0; i < p->count; i++)
     if (p->items[i].id == id)
       n += p->items[i].count;
   return n;
 }
 
-static uint64_t ChainPoolCountIngredient(const ChainPool *p,
-                                         const Ingredient *ing) {
-  uint64_t n = 0;
+static U128 ChainPoolCountIngredient(const ChainPool *p,
+                                     const Ingredient *ing) {
+  U128 n = 0;
   for (int i = 0; i < p->count; i++)
     if (Ingredient_MatchesItem(ing, p->items[i].id))
       n += p->items[i].count;
   return n;
 }
 
-static uint64_t ChainPoolTake(ChainPool *p, const Ingredient *ing,
-                              uint64_t amount) {
-  uint64_t taken = 0;
+static U128 ChainPoolTake(ChainPool *p, const Ingredient *ing,
+                          uint64_t amount) {
+  U128 taken = 0;
   for (int i = 0; i < p->count && taken < amount; i++) {
     if (p->items[i].count == 0 ||
         !Ingredient_MatchesItem(ing, p->items[i].id))
       continue;
-    uint64_t take = amount - taken;
+    U128 take = (U128)amount - taken;
     if (take > p->items[i].count)
       take = p->items[i].count;
     p->items[i].count -= take;
@@ -161,10 +161,9 @@ static bool ChainEnsureItem(ChainCtx *cc, ItemId id, uint64_t amount) {
     int saveCrafts = cc->crafts;
     bool ok = true;
     while (ChainPoolCountItem(&cc->pool, id) < amount) {
-      uint64_t have = ChainPoolCountItem(&cc->pool, id);
-      uint64_t crafts = (amount - have + per - 1) / per;
-      if (crafts > 8)
-        crafts = 8;
+      U128 have = ChainPoolCountItem(&cc->pool, id);
+      U128 craftsWide = (amount - have + per - 1) / (U128)per;
+      uint64_t crafts = craftsWide > 8 ? 8 : U128_ToU64(craftsWide);
       for (uint64_t t = 0; t < crafts && ok; t++) {
         for (int k = 0; k < r->inputCount && ok; k++) {
           const Ingredient *in = &r->inputs[k];
@@ -243,7 +242,7 @@ static bool ChainApply(GameState *game, const ChainPool *start,
     if (e.count == 0)
       continue;
     int si = ChainPoolFind(start, &e);
-    uint64_t before = si >= 0 ? start->items[si].count : 0;
+    U128 before = si >= 0 ? start->items[si].count : 0;
     if (e.count > before) {
       e.count -= before;
       adds[addCount++] = e;
@@ -254,7 +253,7 @@ static bool ChainApply(GameState *game, const ChainPool *start,
     if (e.count == 0)
       continue;
     int ei = ChainPoolFind(end, &e);
-    uint64_t after = ei >= 0 ? end->items[ei].count : 0;
+    U128 after = ei >= 0 ? end->items[ei].count : 0;
     if (after < e.count) {
       e.count -= after;
       removes[removeCount++] = e;
@@ -264,7 +263,7 @@ static bool ChainApply(GameState *game, const ChainPool *start,
     if (!CanAddToInventory(game->mainInv, INV_SLOTS, adds[i]))
       return false;
   for (int i = 0; i < removeCount; i++) {
-    uint64_t avail = 0;
+    U128 avail = 0;
     for (int k = 0; k < 9; k++)
       if (ChainStacksMatch(&game->craftInv[k], &removes[i]))
         avail += game->craftInv[k].count;
@@ -275,12 +274,12 @@ static bool ChainApply(GameState *game, const ChainPool *start,
       return false;
   }
   for (int i = 0; i < removeCount; i++) {
-    uint64_t want = removes[i].count;
+    U128 want = removes[i].count;
     for (int k = 0; k < 9 && want > 0; k++) {
       ItemStack *sl = &game->craftInv[k];
       if (!ChainStacksMatch(sl, &removes[i]))
         continue;
-      uint64_t take = want < sl->count ? want : sl->count;
+      U128 take = want < sl->count ? want : sl->count;
       sl->count -= take;
       if (sl->count == 0)
         ItemStack_Clear(sl);
@@ -290,7 +289,7 @@ static bool ChainApply(GameState *game, const ChainPool *start,
       ItemStack *sl = &game->mainInv[k];
       if (!ChainStacksMatch(sl, &removes[i]))
         continue;
-      uint64_t take = want < sl->count ? want : sl->count;
+      U128 take = want < sl->count ? want : sl->count;
       sl->count -= take;
       if (sl->count == 0)
         ItemStack_Clear(sl);
@@ -453,16 +452,16 @@ typedef struct {
   int count;
 } RawPool;
 
-static uint64_t RawPoolTake(RawPool *pool, const Ingredient *ing,
-                            uint64_t amount) {
+static U128 RawPoolTake(RawPool *pool, const Ingredient *ing,
+                         U128 amount) {
   if (pool == NULL || amount == 0)
     return 0;
-  uint64_t taken = 0;
+  U128 taken = 0;
   for (int i = 0; i < pool->count && taken < amount; i++) {
     if (pool->items[i].count == 0 ||
         !Ingredient_MatchesItem(ing, pool->items[i].id))
       continue;
-    uint64_t take = amount - taken;
+    U128 take = (U128)amount - taken;
     if (take > pool->items[i].count)
       take = pool->items[i].count;
     pool->items[i].count -= take;
@@ -511,17 +510,17 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
         if (per == 0)
           continue;
         Ingredient self = {.kind = INGREDIENT_ITEM, .item = id, .amount = 1};
-        uint64_t remaining = amount;
+        U128 remaining = amount;
         if (depth > 0) {
-          uint64_t covered = RawPoolTake(have, &self, remaining);
+          U128 covered = RawPoolTake(have, &self, remaining);
           if (covered > 0) {
-            RawAddItem(out, count, max, id, covered);
+            RawAddItem(out, count, max, id, U128_ToU64(covered));
             remaining -= covered;
           }
           if (remaining > 0 && prefer != NULL) {
-            uint64_t preferred = RawPoolTake(prefer, &self, remaining);
+            U128 preferred = RawPoolTake(prefer, &self, remaining);
             if (preferred > 0) {
-              RawAddItem(out, count, max, id, preferred);
+              RawAddItem(out, count, max, id, U128_ToU64(preferred));
               remaining -= preferred;
             }
           }
@@ -530,7 +529,7 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
           expanded = true;
           break;
         }
-        uint64_t crafts = (remaining + per - 1) / per;
+        uint64_t crafts = U128_ToU64((remaining + per - 1) / per);
         stack[depth] = id;
         for (int k = 0; k < r->inputCount; k++) {
           const Ingredient *in = &r->inputs[k];
@@ -549,12 +548,12 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
             continue;
           }
           if (in->kind == INGREDIENT_TAG) {
-            uint64_t need = in->amount * crafts;
-            uint64_t got = RawPoolTake(have, in, need);
+            U128 need = (U128)in->amount * crafts;
+            U128 got = RawPoolTake(have, in, need);
             if (got < need)
               got += RawPoolTake(prefer, in, need - got);
             if (got > 0) {
-              RawAddTag(out, count, max, in->tags[0], got, true);
+              RawAddTag(out, count, max, in->tags[0], U128_ToU64(got), true);
               need -= got;
             }
             if (need == 0)
@@ -566,10 +565,10 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
                   RawHasRecipe((ItemId)it))
                 pick = (ItemId)it;
             if (pick != ITEM_NONE)
-              RawExpand(pick, need, out, count, max, stack, depth + 1, have,
-                        prefer);
+              RawExpand(pick, U128_ToU64(need), out, count, max, stack, depth + 1,
+                        have, prefer);
             else
-              RawAddTag(out, count, max, in->tags[0], need, true);
+              RawAddTag(out, count, max, in->tags[0], U128_ToU64(need), true);
             continue;
           }
           ItemStack stk = {0};

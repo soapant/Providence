@@ -752,9 +752,8 @@ static void MultiblockPumpItemsIn(struct World *world, int bx, int by, int bz,
         ItemStack dst = ctrl->slots[cs];
         if (!MultiblockStacksCompatible(dst, src))
           continue;
-        uint64_t space =
-            (uint64_t)maxStack > dst.count ? (uint64_t)maxStack - dst.count : 0;
-        uint64_t move = src.count < space ? src.count : space;
+        U128 space = (U128)maxStack > dst.count ? (U128)maxStack - dst.count : 0;
+        U128 move = src.count < space ? src.count : space;
         if (move == 0)
           continue;
         if (!Machine_SlotAccept(ctrlDef, cs, src.id, move))
@@ -792,9 +791,9 @@ static void MultiblockPumpItemsOut(struct World *world, int bx, int by, int bz,
         dst = (ItemStack){0};
       if (!MultiblockStacksCompatible(dst, src))
         continue;
-      uint64_t space =
-          (uint64_t)maxStack > dst.count ? (uint64_t)maxStack - dst.count : 0;
-      uint64_t move = src.count < space ? src.count : space;
+      U128 space =
+          (U128)maxStack > dst.count ? (U128)maxStack - dst.count : 0;
+      U128 move = src.count < space ? src.count : space;
       if (move == 0)
         continue;
       ItemStack_MergeStack(&dst, &src, move);

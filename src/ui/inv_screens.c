@@ -310,9 +310,9 @@ void BuildItemListScreen(GameState *game, GuiScreen *screen) {
 
 #define CHAIN_TIP_MAX 60
 
-static uint64_t TipHaveItem(GameState *game, const ItemStack *nearby,
-                            int nearbyCount, ItemId id) {
-  uint64_t have = 0;
+static U128 TipHaveItem(GameState *game, const ItemStack *nearby,
+                        int nearbyCount, ItemId id) {
+  U128 have = 0;
   for (int s = 0; s < INV_SLOTS; s++)
     if (game->mainInv[s].id == id)
       have += game->mainInv[s].count;
@@ -322,9 +322,9 @@ static uint64_t TipHaveItem(GameState *game, const ItemStack *nearby,
   return have;
 }
 
-static uint64_t TipHaveTag(GameState *game, const ItemStack *nearby,
-                           int nearbyCount, const char *tag) {
-  uint64_t have = 0;
+static U128 TipHaveTag(GameState *game, const ItemStack *nearby,
+                       int nearbyCount, const char *tag) {
+  U128 have = 0;
   for (int s = 0; s < INV_SLOTS; s++)
     if (game->mainInv[s].count > 0 && Item_HasTag(game->mainInv[s].id, tag))
       have += game->mainInv[s].count;
@@ -377,7 +377,7 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
   len += (size_t)wrote;
   for (int i = 0; i < shown; i++) {
     const char *nm;
-    uint64_t have = 0;
+    U128 have = 0;
     if (raw[i].tool) {
       nm = raw[i].tag != NULL
                ? raw[i].tag
@@ -390,12 +390,14 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
                          "\n%s x%llu (%llu dur)", nm,
                          (unsigned long long)est,
                          (unsigned long long)raw[i].need);
-      else
+      else {
+        char haveText[48];
+        U128_Format(haveText, sizeof(haveText), have);
         wrote = snprintf(buf + len, sizeof(bufs[0]) - len,
-                         "\n^FF5555%s x%llu (%llu dur, have %llu)", nm,
+                         "\n^FF5555%s x%llu (%llu dur, have %s)", nm,
                          (unsigned long long)est,
-                         (unsigned long long)raw[i].need,
-                         (unsigned long long)have);
+                         (unsigned long long)raw[i].need, haveText);
+      }
       if (wrote <= 0 || (size_t)wrote >= sizeof(bufs[0]) - len) {
         truncated = true;
         break;

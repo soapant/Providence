@@ -410,7 +410,7 @@ static void MachinePredictProduction(MachineContext *ctx, const MachineDef *m,
       ItemStack cur = outSlots[k] < clone->slotCount
                           ? clone->slots[outSlots[k]]
                           : (ItemStack){0};
-      uint64_t delta = 0;
+      U128 delta = 0;
       if (cur.id == prev[k].id) {
         if (cur.count > prev[k].count)
           delta = cur.count - prev[k].count;
@@ -424,7 +424,7 @@ static void MachinePredictProduction(MachineContext *ctx, const MachineDef *m,
         MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
         BlockState_SetItem(st, key, cur.id);
         MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, k);
-        BlockState_SetInt(st, key, (int32_t)delta);
+        BlockState_SetInt(st, key, U128_ToInt(delta));
         MachineProdKey(key, sizeof(key), MACHINE_PROD_INT_KEY, k);
         BlockState_SetInt(st, key, cycleTicks > 0 ? cycleTicks : 1);
         MachineProdKey(key, sizeof(key), MACHINE_PROD_LAST_KEY, k);
@@ -468,7 +468,7 @@ void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m) {
     ItemStack after = {0};
     if (idx < st->slotCount)
       after = st->slots[idx];
-    uint64_t delta = 0;
+    U128 delta = 0;
     if (after.id == before[k].id) {
       if (after.count > before[k].count)
         delta = after.count - before[k].count;
@@ -504,7 +504,7 @@ void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m) {
       MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
       BlockState_SetItem(st, key, storedId);
       MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, k);
-      BlockState_SetInt(st, key, (int32_t)delta);
+      BlockState_SetInt(st, key, U128_ToInt(delta));
       MachineProdKey(key, sizeof(key), MACHINE_PROD_INT_KEY, k);
       BlockState_SetInt(st, key, elapsed > 0 ? elapsed : 1);
       MachineProdKey(key, sizeof(key), MACHINE_PROD_LAST_KEY, k);
@@ -703,8 +703,8 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
     if (slot == NULL)
       continue;
     if (slot->id != ITEM_NONE && items[i].count < slot->count) {
-      uint64_t used = slot->count - items[i].count;
-      Stats_RecordItemConsumed(slot->id, used);
+      U128 used = slot->count - items[i].count;
+      Stats_RecordItemConsumed(slot->id, U128_ToU64(used));
       StatsNoteMachine(ctx, STATS_KIND_ITEM, slot->id, true);
     }
     *slot = items[i];
@@ -859,12 +859,12 @@ ItemStack *Machine_OutputSlot(MachineContext *ctx, int idx, ItemId out) {
 }
 
 void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
-                         uint64_t yield) {
+                         U128 yield) {
   ItemStack *slot = MachineCtx_Slot(ctx, slotIdx);
   if (slot == NULL)
     return;
   uint64_t maxs = (uint64_t)ItemStack_Max(out);
-  uint64_t space = maxs - slot->count;
+  U128 space = (U128)maxs - slot->count;
   if (yield > space)
     yield = space;
   if (slot->count == 0) {
@@ -875,7 +875,7 @@ void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
   }
   slot->count += yield;
   if (yield > 0) {
-    Stats_RecordItemProduced(out, yield);
+    Stats_RecordItemProduced(out, U128_ToU64(yield));
     StatsNoteMachine(ctx, STATS_KIND_ITEM, out, false);
   }
 }
@@ -896,7 +896,9 @@ static const Recipe *MachineMatchRecipe(MachineContext *ctx,
   for (int i = 0; i < matchN; i++) {
     sig ^= (uint64_t)inputs[i].id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
            (sig >> 2);
-    sig ^= inputs[i].count + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
+    uint64_t cntMix =
+        (uint64_t)inputs[i].count ^ (uint64_t)(inputs[i].count >> 64);
+    sig ^= cntMix + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
     sig ^= (uint64_t)inputs[i].fluid.id + 0x9e3779b97f4a7c15ULL + (sig << 6) +
            (sig >> 2);
     sig ^= (uint64_t)inputs[i].fluid.amount + 0x9e3779b97f4a7c15ULL +
@@ -1120,7 +1122,7 @@ static void MachineAutoItemPull(World *w, int x, int y, int z,
     return;
   if (!ItemCap_Ensure(&self, m->slotCount))
     return;
-  uint64_t budget = MACHINE_AUTO_ITEM_RATE;
+  U128 budget = MACHINE_AUTO_ITEM_RATE;
   int nbSlots = ItemCap_SlotCount(&nb);
   for (int s = 0; s < nbSlots && budget > 0; s++) {
     if (!ItemSlotExtractable(w, nx, ny, nz, s))
@@ -1129,7 +1131,7 @@ static void MachineAutoItemPull(World *w, int x, int y, int z,
       MachineSlotRole role = m->slots[ms].role;
       if (role != MACHINE_SLOT_INPUT && role != MACHINE_SLOT_NONCONSUMABLE)
         continue;
-      uint64_t moved =
+      U128 moved =
           ItemCap_TransferOnSide(&nb, s, &self, ms, budget, nbSide, side);
       budget -= moved;
     }
@@ -1150,13 +1152,13 @@ static void MachineAutoItemPush(World *w, int x, int y, int z,
     return;
   if (!ItemCap_Ensure(&self, m->slotCount))
     return;
-  uint64_t budget = MACHINE_AUTO_ITEM_RATE;
+  U128 budget = MACHINE_AUTO_ITEM_RATE;
   int nbSlots = ItemCap_SlotCount(&nb);
   for (int ms = 0; ms < m->slotCount && budget > 0; ms++) {
     if (m->slots[ms].role != MACHINE_SLOT_OUTPUT)
       continue;
     for (int s = 0; s < nbSlots && budget > 0; s++) {
-      uint64_t moved =
+      U128 moved =
           ItemCap_TransferOnSide(&self, ms, &nb, s, budget, side, nbSide);
       budget -= moved;
     }
