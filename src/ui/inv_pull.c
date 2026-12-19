@@ -248,11 +248,72 @@ static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
   }
 }
 
+#define NEARBY_CACHE_MAX 2048
+#define NEARBY_CACHE_TTL 0.5
+
+typedef struct {
+  ItemStack items[NEARBY_CACHE_MAX];
+  int count;
+  double scannedAt;
+  Vector3 pos;
+  bool valid;
+} NearbyItemCache;
+
+static NearbyItemCache nearbyCache;
+
+int NearbyItemsGet(GameState *game, const ItemStack **out) {
+  if (out != NULL)
+    *out = nearbyCache.items;
+  if (game == NULL)
+    return 0;
+  Vector3 pos = game->player.camera.position;
+  double now = GetTime();
+  if (nearbyCache.valid && now - nearbyCache.scannedAt < NEARBY_CACHE_TTL &&
+      pos.x == nearbyCache.pos.x && pos.y == nearbyCache.pos.y &&
+      pos.z == nearbyCache.pos.z)
+    return nearbyCache.count;
+  PullSource *sources = malloc(sizeof(*sources) * PULL_MAX_SOURCES);
+  if (sources == NULL)
+    return nearbyCache.count;
+  int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
+  int n = 0;
+  for (int s = 0; s < srcCount; s++) {
+    BlockId id = (BlockId)World_GetBlock(&game->world, sources[s].x,
+                                         sources[s].y, sources[s].z);
+    if (id == BLOCK_AIR)
+      continue;
+    BlockType *bt = Block_GetType(id);
+    const MachineDef *m = Block_GetMachineDef(id);
+    int slots = PullBlockSlots(bt, m);
+    for (int sl = 0; sl < slots && n < NEARBY_CACHE_MAX; sl++) {
+      if (!ItemSlotExtractable(&game->world, sources[s].x, sources[s].y,
+                               sources[s].z, sl))
+        continue;
+      ItemStack cur = {0};
+      if (!World_BlockStateGetSlot(&game->world, sources[s].x, sources[s].y,
+                                   sources[s].z, sl, &cur))
+        continue;
+      if (cur.count == 0 || cur.id == ITEM_NONE || cur.fluid.id != 0)
+        continue;
+      nearbyCache.items[n++] = cur;
+    }
+  }
+  free(sources);
+  nearbyCache.count = n;
+  nearbyCache.scannedAt = now;
+  nearbyCache.pos = pos;
+  nearbyCache.valid = true;
+  return n;
+}
+
 void PullChainFromNearby(GameState *game, ItemId id, uint32_t amount) {
   if (game == NULL || id == ITEM_NONE)
     return;
   ChainRawEntry raw[CHAIN_RAW_MAX];
-  int n = ChainRawCost(id, amount > 0 ? amount : 1, raw, CHAIN_RAW_MAX);
+  const ItemStack *nearby = NULL;
+  int nearbyCount = NearbyItemsGet(game, &nearby);
+  int n = ChainRawCostEx(id, amount > 0 ? amount : 1, game->mainInv, INV_SLOTS,
+                         nearby, nearbyCount, raw, CHAIN_RAW_MAX);
   if (n <= 0)
     return;
   PullSource *sources = malloc(sizeof(*sources) * PULL_MAX_SOURCES);

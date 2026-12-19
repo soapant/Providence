@@ -448,8 +448,51 @@ static void RawAddTag(ChainRawEntry *out, int *count, int max,
   }
 }
 
+typedef struct {
+  ItemStack *items;
+  int count;
+} RawPool;
+
+static uint64_t RawPoolTake(RawPool *pool, const Ingredient *ing,
+                            uint64_t amount) {
+  if (pool == NULL || amount == 0)
+    return 0;
+  uint64_t taken = 0;
+  for (int i = 0; i < pool->count && taken < amount; i++) {
+    if (pool->items[i].count == 0 ||
+        !Ingredient_MatchesItem(ing, pool->items[i].id))
+      continue;
+    uint64_t take = amount - taken;
+    if (take > pool->items[i].count)
+      take = pool->items[i].count;
+    pool->items[i].count -= take;
+    taken += take;
+  }
+  return taken;
+}
+
+static void RawAddItem(ChainRawEntry *out, int *count, int max, ItemId id,
+                       uint64_t amount) {
+  if (id == ITEM_NONE || amount == 0)
+    return;
+  for (int i = 0; i < *count; i++) {
+    if (out[i].tag == NULL && !out[i].tool && out[i].id == id) {
+      out[i].need += amount;
+      return;
+    }
+  }
+  if (*count < max) {
+    out[*count].id = id;
+    out[*count].need = amount;
+    out[*count].tag = NULL;
+    out[*count].tool = false;
+    (*count)++;
+  }
+}
+
 static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
-                      int *count, int max, ItemId *stack, int depth) {
+                      int *count, int max, ItemId *stack, int depth,
+                      RawPool *have, RawPool *prefer) {
   bool expanded = false;
   if (depth < CHAIN_MAX_DEPTH) {
     bool cycle = false;
@@ -467,7 +510,25 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
         uint64_t per = RecipeOutputAmount(r, id);
         if (per == 0)
           continue;
-        uint64_t crafts = (amount + per - 1) / per;
+        Ingredient self = {.kind = INGREDIENT_ITEM, .item = id, .amount = 1};
+        uint64_t remaining = amount;
+        uint64_t covered = RawPoolTake(have, &self, remaining);
+        if (covered > 0) {
+          RawAddItem(out, count, max, id, covered);
+          remaining -= covered;
+        }
+        if (remaining > 0 && prefer != NULL) {
+          uint64_t preferred = RawPoolTake(prefer, &self, remaining);
+          if (preferred > 0) {
+            RawAddItem(out, count, max, id, preferred);
+            remaining -= preferred;
+          }
+        }
+        if (remaining == 0) {
+          expanded = true;
+          break;
+        }
+        uint64_t crafts = (remaining + per - 1) / per;
         stack[depth] = id;
         for (int k = 0; k < r->inputCount; k++) {
           const Ingredient *in = &r->inputs[k];
@@ -486,6 +547,16 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
             continue;
           }
           if (in->kind == INGREDIENT_TAG) {
+            uint64_t need = in->amount * crafts;
+            uint64_t got = RawPoolTake(have, in, need);
+            if (got < need)
+              got += RawPoolTake(prefer, in, need - got);
+            if (got > 0) {
+              RawAddTag(out, count, max, in->tags[0], got, true);
+              need -= got;
+            }
+            if (need == 0)
+              continue;
             ItemId pick = ITEM_NONE;
             int itemCount = (int)Item_Count();
             for (int it = 0; it < itemCount && pick == ITEM_NONE; it++)
@@ -493,18 +564,17 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
                   RawHasRecipe((ItemId)it))
                 pick = (ItemId)it;
             if (pick != ITEM_NONE)
-              RawExpand(pick, in->amount * crafts, out, count, max, stack,
-                        depth + 1);
+              RawExpand(pick, need, out, count, max, stack, depth + 1, have,
+                        prefer);
             else
-              RawAddTag(out, count, max, in->tags[0], in->amount * crafts,
-                        true);
+              RawAddTag(out, count, max, in->tags[0], need, true);
             continue;
           }
           ItemStack stk = {0};
           if (!Ingredient_ToStack(in, &stk) || stk.id == ITEM_NONE)
             continue;
           RawExpand(stk.id, in->amount * crafts, out, count, max, stack,
-                    depth + 1);
+                    depth + 1, have, prefer);
         }
         expanded = true;
       }
@@ -512,28 +582,40 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
   }
   if (expanded)
     return;
-  for (int i = 0; i < *count; i++) {
-    if (out[i].tag == NULL && out[i].id == id) {
-      out[i].need += amount;
-      return;
-    }
-  }
-  if (*count < max) {
-    out[*count].id = id;
-    out[*count].need = amount;
-    out[*count].tag = NULL;
-    out[*count].tool = false;
-    (*count)++;
-  }
+  RawAddItem(out, count, max, id, amount);
 }
 
-int ChainRawCost(ItemId id, uint64_t amount, ChainRawEntry *out, int max) {
+int ChainRawCostEx(ItemId id, uint64_t amount, const ItemStack *have,
+                   int haveCount, const ItemStack *prefer, int preferCount,
+                   ChainRawEntry *out, int max) {
   if (id == ITEM_NONE || out == NULL || max <= 0)
     return 0;
   if (amount == 0)
     amount = 1;
+  ItemStack *haveCopy = NULL;
+  ItemStack *preferCopy = NULL;
+  if (have != NULL && haveCount > 0) {
+    haveCopy = malloc(sizeof(ItemStack) * (size_t)haveCount);
+    if (haveCopy != NULL)
+      memcpy(haveCopy, have, sizeof(ItemStack) * (size_t)haveCount);
+  }
+  if (prefer != NULL && preferCount > 0) {
+    preferCopy = malloc(sizeof(ItemStack) * (size_t)preferCount);
+    if (preferCopy != NULL)
+      memcpy(preferCopy, prefer, sizeof(ItemStack) * (size_t)preferCount);
+  }
+  RawPool havePool = {haveCopy, haveCopy != NULL ? haveCount : 0};
+  RawPool preferPool = {preferCopy, preferCopy != NULL ? preferCount : 0};
   int count = 0;
   ItemId stack[CHAIN_MAX_DEPTH];
-  RawExpand(id, amount, out, &count, max, stack, 0);
+  RawExpand(id, amount, out, &count, max, stack, 0,
+            havePool.count > 0 ? &havePool : NULL,
+            preferPool.count > 0 ? &preferPool : NULL);
+  free(haveCopy);
+  free(preferCopy);
   return count;
+}
+
+int ChainRawCost(ItemId id, uint64_t amount, ChainRawEntry *out, int max) {
+  return ChainRawCostEx(id, amount, NULL, 0, NULL, 0, out, max);
 }

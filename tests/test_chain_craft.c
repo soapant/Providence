@@ -114,6 +114,33 @@ int main(void) {
   int n = ChainRawCost(a, 1, raw, 8);
   assert(n == 1 && raw[0].id == c && raw[0].need == 3);
 
+  {
+    ItemStack have[1] = {(ItemStack){b, 1, {0, 0}}};
+    ChainRawEntry cov[16];
+    int cn = ChainRawCostEx(a, 2, have, 1, NULL, 0, cov, 16);
+    uint64_t bNeed = 0, cNeed = 0;
+    for (int i = 0; i < cn; i++) {
+      if (cov[i].tag != NULL || cov[i].tool)
+        continue;
+      if (cov[i].id == b)
+        bNeed += cov[i].need;
+      if (cov[i].id == c)
+        cNeed += cov[i].need;
+    }
+    assert(bNeed == 1 && cNeed == 4);
+  }
+  {
+    ItemStack pref[1] = {(ItemStack){a, 1, {0, 0}}};
+    ChainRawEntry cov[16];
+    int cn = ChainRawCostEx(d, 1, NULL, 0, pref, 1, cov, 16);
+    bool sawA = false;
+    for (int i = 0; i < cn; i++)
+      if (cov[i].tag == NULL && !cov[i].tool && cov[i].id == a &&
+          cov[i].need == 1)
+        sawA = true;
+    assert(sawA);
+  }
+
   int freeSlot = -1;
   for (int i = 0; i < INV_SLOTS && freeSlot < 0; i++)
     if (game.mainInv[i].count == 0)

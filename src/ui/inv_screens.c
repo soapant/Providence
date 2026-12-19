@@ -308,6 +308,51 @@ void BuildItemListScreen(GameState *game, GuiScreen *screen) {
 
 #define CHAIN_TIP_MAX 60
 
+static uint64_t TipHaveItem(GameState *game, const ItemStack *nearby,
+                            int nearbyCount, ItemId id) {
+  uint64_t have = 0;
+  for (int s = 0; s < INV_SLOTS; s++)
+    if (game->mainInv[s].id == id)
+      have += game->mainInv[s].count;
+  for (int s = 0; s < nearbyCount; s++)
+    if (nearby[s].id == id)
+      have += nearby[s].count;
+  return have;
+}
+
+static uint64_t TipHaveTag(GameState *game, const ItemStack *nearby,
+                           int nearbyCount, const char *tag) {
+  uint64_t have = 0;
+  for (int s = 0; s < INV_SLOTS; s++)
+    if (game->mainInv[s].count > 0 && Item_HasTag(game->mainInv[s].id, tag))
+      have += game->mainInv[s].count;
+  for (int s = 0; s < nearbyCount; s++)
+    if (nearby[s].count > 0 && Item_HasTag(nearby[s].id, tag))
+      have += nearby[s].count;
+  return have;
+}
+
+static uint64_t TipHaveTool(GameState *game, const ItemStack *nearby,
+                            int nearbyCount, const char *tag, ItemId id) {
+  uint64_t have = 0;
+  const ItemStack *pools[2] = {game->mainInv, nearby};
+  int counts[2] = {INV_SLOTS, nearbyCount};
+  for (int p = 0; p < 2; p++) {
+    for (int s = 0; s < counts[p]; s++) {
+      const ItemStack *sl = &pools[p][s];
+      if (sl->count == 0)
+        continue;
+      if (tag != NULL ? !Item_HasTag(sl->id, tag) : sl->id != id)
+        continue;
+      Item *it = Item_Get(sl->id);
+      if (it == NULL || it->durability == 0)
+        continue;
+      have += sl->durability != 0 ? sl->durability : it->durability;
+    }
+  }
+  return have;
+}
+
 static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
   static char bufs[2][GUI_TOOLTIP_EXTRA_BYTES];
   static int turn = 0;
@@ -315,7 +360,10 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
   turn = (turn + 1) % 2;
   buf[0] = '\0';
   ChainRawEntry raw[CHAIN_TIP_MAX + 1];
-  int n = ChainRawCost(id, amount > 0 ? amount : 1, raw, CHAIN_TIP_MAX + 1);
+  const ItemStack *nearby = NULL;
+  int nearbyCount = NearbyItemsGet(game, &nearby);
+  int n = ChainRawCostEx(id, amount > 0 ? amount : 1, game->mainInv, INV_SLOTS,
+                         nearby, nearbyCount, raw, CHAIN_TIP_MAX + 1);
   if (n <= 0 || (n == 1 && raw[0].id == id && raw[0].need <= 1))
     return buf;
   bool truncated = n > CHAIN_TIP_MAX;
@@ -333,18 +381,7 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
                ? raw[i].tag
                : (Item_Get(raw[i].id) != NULL ? Item_Get(raw[i].id)->name
                                              : "?");
-      for (int s = 0; s < INV_SLOTS; s++) {
-        const ItemStack *sl = &game->mainInv[s];
-        if (sl->count == 0)
-          continue;
-        if (raw[i].tag != NULL ? !Item_HasTag(sl->id, raw[i].tag)
-                               : sl->id != raw[i].id)
-          continue;
-        Item *it = Item_Get(sl->id);
-        if (it == NULL || it->durability == 0)
-          continue;
-        have += sl->durability != 0 ? sl->durability : it->durability;
-      }
+      have = TipHaveTool(game, nearby, nearbyCount, raw[i].tag, raw[i].id);
       uint64_t est = (raw[i].need + 199) / 200;
       if (have >= raw[i].need)
         wrote = snprintf(buf + len, sizeof(bufs[0]) - len,
@@ -366,16 +403,11 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
     }
     if (raw[i].tag != NULL) {
       nm = raw[i].tag;
-      for (int s = 0; s < INV_SLOTS; s++)
-        if (game->mainInv[s].count > 0 &&
-            Item_HasTag(game->mainInv[s].id, raw[i].tag))
-          have += game->mainInv[s].count;
+      have = TipHaveTag(game, nearby, nearbyCount, raw[i].tag);
     } else {
       Item *it = Item_Get(raw[i].id);
       nm = it != NULL && it->name != NULL ? it->name : "?";
-      for (int s = 0; s < INV_SLOTS; s++)
-        if (game->mainInv[s].id == raw[i].id)
-          have += game->mainInv[s].count;
+      have = TipHaveItem(game, nearby, nearbyCount, raw[i].id);
     }
     if (have >= raw[i].need)
       wrote = snprintf(buf + len, sizeof(bufs[0]) - len, "\n%s x%llu", nm,
