@@ -281,7 +281,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
   if (slot == NULL)
     return;
   if (slot->onClick != NULL) {
-    slot->onClick(slot, button, screen, slot->user);
+    slot->onClick(slot, cursor, button, screen, slot->user);
     return;
   }
 

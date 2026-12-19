@@ -75,8 +75,8 @@ typedef struct GuiSlot GuiSlot;
 typedef struct GuiScreen GuiScreen;
 
 typedef void (*GuiSlotHoverFn)(GuiSlot *slot, GuiScreen *screen, void *user);
-typedef void (*GuiSlotClickFn)(GuiSlot *slot, int button, GuiScreen *screen,
-                               void *user);
+typedef void (*GuiSlotClickFn)(GuiSlot *slot, ItemStack *cursor, int button,
+                               GuiScreen *screen, void *user);
 
 struct GuiSlot {
   Rectangle rect;

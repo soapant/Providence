@@ -1,4 +1,6 @@
 #include "block.h"
+#include "game.h"
+#include "gui.h"
 
 #include "module_init.h"
 #include "capability.h"
@@ -16,6 +18,34 @@
 #define CONDUIT_FILTER_MODE_KEY "filterMode"
 #define CONDUIT_FILTER_SLOTS 9
 
+static const char *const conduitFilterKeys[CONDUIT_FILTER_SLOTS] = {
+    "filter0", "filter1", "filter2", "filter3", "filter4",
+    "filter5", "filter6", "filter7", "filter8"};
+
+static bool ConduitFilterAllows(BlockState *st, ItemId id) {
+  if (st == NULL || id == ITEM_NONE)
+    return true;
+  bool any = false;
+  bool listed = false;
+  for (int i = 0; i < CONDUIT_FILTER_SLOTS; i++) {
+    int32_t v = BlockState_GetInt(st, conduitFilterKeys[i], 0);
+    if (v == 0)
+      continue;
+    any = true;
+    if ((ItemId)v == id) {
+      listed = true;
+      break;
+    }
+  }
+  if (!any)
+    return true;
+  bool blacklist = BlockState_GetInt(st, CONDUIT_FILTER_MODE_KEY, 0) != 0;
+  return blacklist ? !listed : listed;
+}
+#define CONDUIT_FILTER_KEY_PREFIX "filter"
+#define CONDUIT_FILTER_MODE_KEY "filterMode"
+#define CONDUIT_FILTER_SLOTS 9
+
 static bool MachineSideConfigured(World *world, int x, int y, int z,
                                   BlockDir side) {
   const MachineDef *m =
@@ -23,6 +53,118 @@ static bool MachineSideConfigured(World *world, int x, int y, int z,
   if (m == NULL || m->multiblock != NULL)
     return false;
   return Machine_SideIoMode(world, x, y, z, side) != 0;
+}
+
+static void ConduitFilterSync(GuiScreen *scr) {
+  BlockState *st = World_EnsureBlockState(scr->boundWorld, scr->boundX,
+                                         scr->boundY, scr->boundZ);
+  if (st == NULL)
+    return;
+  for (int i = 0; i < scr->slotCount; i++) {
+    GuiSlot *s = &scr->slots[i];
+    if ((s->flags & GUI_SLOT_FLAG_GHOST) == 0 || s->index < 0 ||
+        s->index >= CONDUIT_FILTER_SLOTS)
+      continue;
+    if (s->ghost.count > 0)
+      BlockState_SetInt(st, conduitFilterKeys[s->index], (int32_t)s->ghost.id);
+    else
+      BlockState_Clear(st, conduitFilterKeys[s->index]);
+  }
+}
+
+static void ConduitFilterClick(GuiSlot *slot, ItemStack *cursor, int button,
+                               GuiScreen *scr, void *user) {
+  (void)button;
+  (void)user;
+  if (cursor->count > 0 && cursor->id != slot->ghost.id)
+    slot->ghost = (ItemStack){cursor->id, 1, {0, 0}};
+  else
+    slot->ghost = (ItemStack){0};
+  ConduitFilterSync(scr);
+}
+
+static void ConduitFilterModeClick(GuiSlot *slot, ItemStack *cursor, int button,
+                                   GuiScreen *scr, void *user) {
+  (void)cursor;
+  (void)button;
+  (void)user;
+  BlockState *st = World_EnsureBlockState(scr->boundWorld, scr->boundX,
+                                         scr->boundY, scr->boundZ);
+  if (st == NULL)
+    return;
+  int mode = !BlockState_GetInt(st, CONDUIT_FILTER_MODE_KEY, 0);
+  BlockState_SetInt(st, CONDUIT_FILTER_MODE_KEY, mode);
+  slot->cornerText = mode ? "BL" : "WL";
+}
+
+static void ConduitFilterDraw(GuiScreen *scr, void *user) {
+  (void)user;
+  for (int i = 0; i < scr->slotCount; i++) {
+    GuiSlot *s = &scr->slots[i];
+    if (s->onClick == ConduitFilterClick && s->ghost.count == 0)
+      DrawRectangle((int)s->rect.x + 2, (int)s->rect.y + 2,
+                    (int)s->rect.width - 4, (int)s->rect.height - 4,
+                    (Color){255, 255, 255, 40});
+    if (s->onClick == ConduitFilterModeClick) {
+      const char *label = s->cornerText != NULL && s->cornerText[0] == 'B'
+                             ? "Blacklist"
+                             : "Whitelist";
+      DrawTextEx(Ui_Font(), label,
+                 (Vector2){s->rect.x - 8.0f,
+                           s->rect.y + s->rect.height + 4.0f},
+                 Ui_Scale(16), 0, WHITE);
+    }
+  }
+}
+
+static bool ConduitInteract(World *world, int x, int y, int z,
+                            struct GameState *game) {
+  if (game == NULL)
+    return false;
+  GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  GuiScreen_Free(&game->gui);
+  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH,
+                 "Conduit Filter");
+  GuiScreen_BindWorld(&game->gui, world, x, y, z);
+  game->gui.showItemList = true;
+  BlockState *st = World_EnsureBlockState(world, x, y, z);
+  int step = l.slotSize + l.pad;
+  int gx = l.panelX + (l.panelW - 3 * step - 16 - l.slotSize) / 2;
+  int gy = l.contentY + 8;
+  for (int i = 0; i < CONDUIT_FILTER_SLOTS; i++) {
+    int idx = Gui_AddSlotEx(
+        &game->gui,
+        (Rectangle){(float)(gx + (i % 3) * step), (float)(gy + (i / 3) * step),
+                    (float)l.slotSize, (float)l.slotSize},
+        NULL, GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, i, NULL);
+    GuiSlot *s = &game->gui.slots[idx];
+    s->onClick = ConduitFilterClick;
+    s->stack = &s->ghost;
+    ItemId id = st ? (ItemId)BlockState_GetInt(st, conduitFilterKeys[i], 0) : 0;
+    if (id != ITEM_NONE)
+      s->ghost = (ItemStack){id, 1, {0, 0}};
+  }
+  int idx = Gui_AddSlotEx(
+      &game->gui,
+      (Rectangle){(float)(gx + 3 * step + 16), (float)(gy + step),
+                  (float)l.slotSize, (float)l.slotSize},
+      NULL, GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, CONDUIT_FILTER_SLOTS,
+      NULL);
+  GuiSlot *modeSlot = &game->gui.slots[idx];
+  modeSlot->onClick = ConduitFilterModeClick;
+  modeSlot->stack = &modeSlot->ghost;
+  modeSlot->cornerText =
+      st && BlockState_GetInt(st, CONDUIT_FILTER_MODE_KEY, 0) ? "BL" : "WL";
+  Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
+                      l.slotSize, l.pad);
+  game->gui.machineIndex = -1;
+  game->gui.onDraw = ConduitFilterDraw;
+  game->guiOpen = true;
+  game->invOpen = true;
+  game->guiBlockX = x;
+  game->guiBlockY = y;
+  game->guiBlockZ = z;
+  return true;
 }
 
 static bool ConduitCrouchInteract(World *world, int x, int y, int z,
@@ -291,10 +433,15 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
     if (neighborConduit)
       continue;
     int slots = ItemCap_SlotCount(&nb);
-    for (int s = 0; s < slots; s++)
-      if (ItemSlotExtractable(world, nx, ny, nz, s))
-        ItemCap_TransferOnSide(&nb, s, &self, 0, ITEM_CONDUIT_RATE,
-                               BlockDir_Opposite(face), face);
+    for (int s = 0; s < slots; s++) {
+      if (!ItemSlotExtractable(world, nx, ny, nz, s))
+        continue;
+      ItemStack src = {0};
+      if (ItemCap_Get(&nb, s, &src) && !ConduitFilterAllows(st, src.id))
+        continue;
+      ItemCap_TransferOnSide(&nb, s, &self, 0, ITEM_CONDUIT_RATE,
+                             BlockDir_Opposite(face), face);
+    }
   }
   RouteConduitItem(world, x, y, z, &self);
 }
@@ -318,6 +465,7 @@ static BlockId RegisterConduit(const char *name, const char *tex,
   b.connectInputTint = (Color){80, 140, 255, 255};
   b.connectOutputTint = (Color){255, 140, 40, 255};
   b.tick = tick;
+  b.onInteract = ConduitInteract;
   b.onCrouchInteract = ConduitCrouchInteract;
   b.tickInterval = CONDUIT_TICK_INTERVAL;
   b.tickOnPlace = true;
