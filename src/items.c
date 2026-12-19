@@ -1244,10 +1244,19 @@ void ItemStack_Clear(ItemStack *s) {
 void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack) {
   static const ItemStack empty = {0};
   const ItemStack *st = stack != NULL ? stack : &empty;
-  SaveBuf_U32(buf, (uint32_t)st->id);
-  SaveBuf_U64(buf, st->count);
-  SaveBuf_U32(buf, (uint32_t)st->fluid.id);
-  SaveBuf_U32(buf, st->fluid.amount);
+  if (World_SaveWriteVersion() >= 20) {
+    Item *it = st->id != ITEM_NONE ? Item_Get(st->id) : NULL;
+    Fluid *fl = st->fluid.id != FLUID_NONE ? Fluid_Get(st->fluid.id) : NULL;
+    SaveBuf_Str(buf, it != NULL ? it->name : "");
+    SaveBuf_U64(buf, st->count);
+    SaveBuf_Str(buf, fl != NULL ? fl->name : "");
+    SaveBuf_U32(buf, st->fluid.amount);
+  } else {
+    SaveBuf_U32(buf, (uint32_t)st->id);
+    SaveBuf_U64(buf, st->count);
+    SaveBuf_U32(buf, (uint32_t)st->fluid.id);
+    SaveBuf_U32(buf, st->fluid.amount);
+  }
   SaveBuf_U32(buf, (uint32_t)st->durability);
   if (World_SaveWriteVersion() >= 18)
     SaveBuf_U32(buf, st->instanceId);
@@ -1256,18 +1265,43 @@ void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack) {
 bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack) {
   uint32_t v32 = 0;
   uint64_t v64 = 0;
-  if (stack == NULL || !SaveCursor_U32(cursor, &v32))
+  if (stack == NULL)
     return false;
-  stack->id = (ItemId)v32;
-  if (!SaveCursor_U64(cursor, &v64))
-    return false;
-  stack->count = v64;
-  if (!SaveCursor_U32(cursor, &v32))
-    return false;
-  stack->fluid.id = (FluidId)v32;
-  if (!SaveCursor_U32(cursor, &v32))
-    return false;
-  stack->fluid.amount = v32;
+  if (World_SaveLoadVersion() >= 20) {
+    char name[64];
+    char fname[64];
+    *stack = (ItemStack){0};
+    if (!SaveCursor_Str(cursor, name, sizeof(name)))
+      return false;
+    if (!SaveCursor_U64(cursor, &stack->count))
+      return false;
+    if (!SaveCursor_Str(cursor, fname, sizeof(fname)))
+      return false;
+    if (!SaveCursor_U32(cursor, &stack->fluid.amount))
+      return false;
+    stack->id = name[0] ? Item_FromName(name) : ITEM_NONE;
+    stack->fluid.id = fname[0] ? Fluid_FromName(fname) : FLUID_NONE;
+    if (stack->id == ITEM_NONE) {
+      stack->count = 0;
+      stack->fluid.id = FLUID_NONE;
+      stack->fluid.amount = 0;
+    } else if (stack->fluid.id == FLUID_NONE) {
+      stack->fluid.amount = 0;
+    }
+  } else {
+    if (!SaveCursor_U32(cursor, &v32))
+      return false;
+    stack->id = (ItemId)v32;
+    if (!SaveCursor_U64(cursor, &v64))
+      return false;
+    stack->count = v64;
+    if (!SaveCursor_U32(cursor, &v32))
+      return false;
+    stack->fluid.id = (FluidId)v32;
+    if (!SaveCursor_U32(cursor, &v32))
+      return false;
+    stack->fluid.amount = v32;
+  }
   if (!SaveCursor_U32(cursor, &v32))
     return false;
   stack->durability = (uint16_t)v32;
@@ -1378,7 +1412,8 @@ bool ItemStack_CanMergeStack(const ItemStack *dst, const ItemStack *src) {
 uint64_t ItemStack_MergeStack(ItemStack *dst, ItemStack *src, uint64_t limit) {
   if (!ItemStack_CanMergeStack(dst, src))
     return 0;
-  uint64_t space = (uint64_t)ItemStack_Max(src->id) - dst->count;
+  uint64_t max = (uint64_t)ItemStack_Max(src->id);
+  uint64_t space = dst->count < max ? max - dst->count : 0;
   uint64_t move = src->count < space ? src->count : space;
   if (move > limit)
     move = limit;

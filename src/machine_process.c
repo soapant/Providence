@@ -372,7 +372,7 @@ static void MachinePredictProduction(MachineContext *ctx, const MachineDef *m,
   char key[BLOCK_KV_KEY_MAX];
   for (int k = 0; k < outN; k++) {
     MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
-    if (BlockState_GetInt(st, key, 0) != 0)
+    if (BlockState_GetItem(st, key, ITEM_NONE) != ITEM_NONE)
       return;
   }
   if (ctx->world->trackPredictTime != 0 &&
@@ -422,7 +422,7 @@ static void MachinePredictProduction(MachineContext *ctx, const MachineDef *m,
         int32_t cycleTicks =
             fullTime > 0 ? fullTime * tickIv : (int32_t)(i + 1);
         MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
-        BlockState_SetInt(st, key, (int)cur.id);
+        BlockState_SetItem(st, key, cur.id);
         MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, k);
         BlockState_SetInt(st, key, (int32_t)delta);
         MachineProdKey(key, sizeof(key), MACHINE_PROD_INT_KEY, k);
@@ -476,18 +476,18 @@ void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m) {
       delta = after.count;
     }
     MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
-    int32_t storedId = BlockState_GetInt(st, key, 0);
-    if (after.id == ITEM_NONE && storedId == 0 && delta == 0)
+    ItemId storedId = BlockState_GetItem(st, key, ITEM_NONE);
+    if (after.id == ITEM_NONE && storedId == ITEM_NONE && delta == 0)
       continue;
     MachineProdKey(key, sizeof(key), MACHINE_PROD_LAST_KEY, k);
     int32_t last = BlockState_GetInt(st, key, (int32_t)world->tickTime);
-    if (after.id != ITEM_NONE && (int)after.id != storedId) {
-      if (storedId != 0) {
+    if (after.id != ITEM_NONE && after.id != storedId) {
+      if (storedId != ITEM_NONE) {
         last = (int32_t)world->tickTime;
         MachineProdKey(key, sizeof(key), MACHINE_PROD_INT_KEY, k);
         BlockState_Clear(st, key);
       }
-      storedId = (int)after.id;
+      storedId = after.id;
     }
     if (delta > 0) {
       int32_t elapsed = (int32_t)world->tickTime - last;
@@ -502,7 +502,7 @@ void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m) {
       if (fullTime > 0)
         elapsed = fullTime * tickIv;
       MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
-      BlockState_SetInt(st, key, storedId);
+      BlockState_SetItem(st, key, storedId);
       MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, k);
       BlockState_SetInt(st, key, (int32_t)delta);
       MachineProdKey(key, sizeof(key), MACHINE_PROD_INT_KEY, k);
@@ -531,12 +531,12 @@ int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
     char key[BLOCK_KV_KEY_MAX];
     for (int k = 0; k < outN && n < max; k++) {
       MachineProdKey(key, sizeof(key), MACHINE_PROD_ID_KEY, k);
-      int prodId = BlockState_GetInt(ctx->state, key, 0);
+      ItemId prodId = BlockState_GetItem(ctx->state, key, ITEM_NONE);
       MachineProdKey(key, sizeof(key), MACHINE_PROD_COUNT_KEY, k);
       int prodCount = BlockState_GetInt(ctx->state, key, 0);
       MachineProdKey(key, sizeof(key), MACHINE_PROD_INT_KEY, k);
       int prodTicks = BlockState_GetInt(ctx->state, key, 0);
-      if (prodId == 0 || prodCount <= 0 || prodTicks <= 0)
+      if (prodId == ITEM_NONE || prodCount <= 0 || prodTicks <= 0)
         continue;
       out[n].kind = 0;
       out[n].id = (uint16_t)prodId;

@@ -4,7 +4,7 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 19
+#define SAVE_VERSION 20
 
 typedef struct SaveSectionDef {
   const char *name;
@@ -1543,6 +1543,8 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
           e->s[BLOCK_KV_STR_MAX - 1] = '\0';
           e->type = type;
           e->b = b;
+          if (e->type == BLOCK_KV_ITEM)
+            e->i = (int32_t)Item_FromName(e->s);
         }
       }
       if (ok && version >= 4) {

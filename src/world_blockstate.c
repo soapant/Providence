@@ -931,6 +931,15 @@ const char *BlockState_GetString(BlockState *state, const char *key,
   return (e != NULL && e->type == BLOCK_KV_STRING) ? e->s : fallback;
 }
 
+ItemId BlockState_GetItem(BlockState *state, const char *key, ItemId fallback) {
+  BlockKV *e = BlockState_KVFind(state, key);
+  if (e == NULL)
+    return fallback;
+  if (e->type == BLOCK_KV_ITEM || e->type == BLOCK_KV_INT)
+    return (ItemId)e->i;
+  return fallback;
+}
+
 bool BlockState_SetInt(BlockState *state, const char *key, int32_t value) {
   BlockKV *e = KVSlot(state, key);
   if (e == NULL)
@@ -970,6 +979,22 @@ bool BlockState_SetString(BlockState *state, const char *key,
   memset(e->s, 0, sizeof(e->s));
   if (value != NULL)
     strncpy(e->s, value, sizeof(e->s) - 1);
+  state->version++;
+  return true;
+}
+
+bool BlockState_SetItem(BlockState *state, const char *key, ItemId id) {
+  BlockKV *e = KVSlot(state, key);
+  if (e == NULL)
+    return false;
+  e->type = BLOCK_KV_ITEM;
+  e->i = id;
+  memset(e->s, 0, sizeof(e->s));
+  if (id != ITEM_NONE) {
+    Item *it = Item_Get(id);
+    if (it != NULL && it->name != NULL)
+      strncpy(e->s, it->name, sizeof(e->s) - 1);
+  }
   state->version++;
   return true;
 }

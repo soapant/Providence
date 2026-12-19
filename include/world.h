@@ -81,6 +81,7 @@ typedef enum BlockKVType {
   BLOCK_KV_FLOAT = 1,
   BLOCK_KV_BOOL = 2,
   BLOCK_KV_STRING = 3,
+  BLOCK_KV_ITEM = 4,
 } BlockKVType;
 
 typedef struct BlockKV {
@@ -392,11 +393,13 @@ float BlockState_GetFloat(BlockState *state, const char *key, float fallback);
 int BlockState_GetBool(BlockState *state, const char *key, int fallback);
 const char *BlockState_GetString(BlockState *state, const char *key,
                                  const char *fallback);
+ItemId BlockState_GetItem(BlockState *state, const char *key, ItemId fallback);
 bool BlockState_SetInt(BlockState *state, const char *key, int32_t value);
 bool BlockState_SetFloat(BlockState *state, const char *key, float value);
 bool BlockState_SetBool(BlockState *state, const char *key, int value);
 bool BlockState_SetString(BlockState *state, const char *key,
                           const char *value);
+bool BlockState_SetItem(BlockState *state, const char *key, ItemId id);
 bool BlockState_Clear(BlockState *state, const char *key);
 void World_SetTint(World *world, int x, int y, int z, uint8_t tint);
 void World_Remesh(World *world, int x, int y, int z);

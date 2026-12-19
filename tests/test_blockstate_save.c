@@ -30,6 +30,7 @@ int main(void) {
   st->slots[1] = (ItemStack){Item_FromName("Stick"), 2};
   st->progress = 7;
   BlockState_SetInt(st, "facing", 2);
+  BlockState_SetItem(st, "filter0", Item_FromName("Cobblestone"));
 
   ItemStack mainInv[36];
   memset(mainInv, 0, sizeof(mainInv));
@@ -59,6 +60,20 @@ int main(void) {
          st2->slots[1].count == 2);
   assert(st2->progress == 7);
   assert(BlockState_GetInt(st2, "facing", -1) == 2);
+  assert(BlockState_GetItem(st2, "filter0", ITEM_NONE) ==
+         Item_FromName("Cobblestone"));
+  {
+    ItemStack src = {Item_FromName("Cobblestone"), 42, {0, 0}};
+    SaveBuf b;
+    SaveBuf_Init(&b);
+    ItemStack_SaveToBuf(&b, &src);
+    assert(b.ok);
+    SaveCursor c = SaveCursor_Init(b.data, (uint32_t)b.len);
+    ItemStack dst = {0};
+    assert(ItemStack_LoadFromBuf(&c, &dst));
+    assert(dst.id == src.id && dst.count == 42);
+    SaveBuf_Free(&b);
+  }
   unlink("/tmp/pvbs.save");
   World_Unload(&w2);
   World_Unload(&w);

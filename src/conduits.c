@@ -28,11 +28,11 @@ static bool ConduitFilterAllows(BlockState *st, ItemId id) {
   bool any = false;
   bool listed = false;
   for (int i = 0; i < CONDUIT_FILTER_SLOTS; i++) {
-    int32_t v = BlockState_GetInt(st, conduitFilterKeys[i], 0);
-    if (v == 0)
+    ItemId v = BlockState_GetItem(st, conduitFilterKeys[i], ITEM_NONE);
+    if (v == ITEM_NONE)
       continue;
     any = true;
-    if ((ItemId)v == id) {
+    if (v == id) {
       listed = true;
       break;
     }
@@ -66,7 +66,7 @@ static void ConduitFilterSync(GuiScreen *scr) {
         s->index >= CONDUIT_FILTER_SLOTS)
       continue;
     if (s->ghost.count > 0)
-      BlockState_SetInt(st, conduitFilterKeys[s->index], (int32_t)s->ghost.id);
+      BlockState_SetItem(st, conduitFilterKeys[s->index], s->ghost.id);
     else
       BlockState_Clear(st, conduitFilterKeys[s->index]);
   }
@@ -141,7 +141,8 @@ static bool ConduitInteract(World *world, int x, int y, int z,
     GuiSlot *s = &game->gui.slots[idx];
     s->onClick = ConduitFilterClick;
     s->stack = &s->ghost;
-    ItemId id = st ? (ItemId)BlockState_GetInt(st, conduitFilterKeys[i], 0) : 0;
+    ItemId id = st ? BlockState_GetItem(st, conduitFilterKeys[i], ITEM_NONE)
+                   : ITEM_NONE;
     if (id != ITEM_NONE)
       s->ghost = (ItemStack){id, 1, {0, 0}};
   }
