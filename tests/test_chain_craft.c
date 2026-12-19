@@ -132,6 +132,21 @@ int main(void) {
     assert(bNeed == 1 && cNeed == 4);
   }
   {
+    ItemStack have[1] = {(ItemStack){a, 1, {0, 0}}};
+    ChainRawEntry cov[16];
+    int cn = ChainRawCostEx(a, 1, have, 1, NULL, 0, cov, 16);
+    bool sawSelf = false, sawC = false;
+    for (int i = 0; i < cn; i++) {
+      if (cov[i].tag != NULL || cov[i].tool)
+        continue;
+      if (cov[i].id == a)
+        sawSelf = true;
+      if (cov[i].id == c)
+        sawC = true;
+    }
+    assert(!sawSelf && sawC);
+  }
+  {
     ItemStack pref[1] = {(ItemStack){a, 1, {0, 0}}};
     ChainRawEntry cov[16];
     int cn = ChainRawCostEx(d, 1, NULL, 0, pref, 1, cov, 16);
@@ -181,6 +196,16 @@ int main(void) {
   PullChainFromNearby(&game, d, 1);
   assert(InvCount(&game, c) >= 3);
   assert(InvCount(&game, tool) == 1);
+
+  memset(game.mainInv, 0, sizeof(game.mainInv));
+  game.mainInv[0] = (ItemStack){d, 1, {0, 0}};
+  assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 0,
+                                 (ItemStack){c, 5, {0, 0}}));
+  assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1,
+                                 (ItemStack){0}));
+  PullChainFromNearby(&game, d, 1);
+  assert(InvCount(&game, c) >= 3);
+  assert(InvCount(&game, d) == 1);
 
   memset(game.mainInv, 0, sizeof(game.mainInv));
   game.hotbarSlot = 0;

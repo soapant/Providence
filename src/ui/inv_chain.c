@@ -512,16 +512,18 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
           continue;
         Ingredient self = {.kind = INGREDIENT_ITEM, .item = id, .amount = 1};
         uint64_t remaining = amount;
-        uint64_t covered = RawPoolTake(have, &self, remaining);
-        if (covered > 0) {
-          RawAddItem(out, count, max, id, covered);
-          remaining -= covered;
-        }
-        if (remaining > 0 && prefer != NULL) {
-          uint64_t preferred = RawPoolTake(prefer, &self, remaining);
-          if (preferred > 0) {
-            RawAddItem(out, count, max, id, preferred);
-            remaining -= preferred;
+        if (depth > 0) {
+          uint64_t covered = RawPoolTake(have, &self, remaining);
+          if (covered > 0) {
+            RawAddItem(out, count, max, id, covered);
+            remaining -= covered;
+          }
+          if (remaining > 0 && prefer != NULL) {
+            uint64_t preferred = RawPoolTake(prefer, &self, remaining);
+            if (preferred > 0) {
+              RawAddItem(out, count, max, id, preferred);
+              remaining -= preferred;
+            }
           }
         }
         if (remaining == 0) {
