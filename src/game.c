@@ -1177,31 +1177,46 @@ void Game_DrawCursor(GameState *game) {
                 (int)(size * 2), WHITE);
 }
 
-static void DrawThickCubeWires(Vector3 c, float t, Color col) {
-  const float h = 0.51f;
-  const float e = 1.02f + t;
-  DrawCube((Vector3){c.x, c.y - h, c.z - h}, e, t, t, col);
-  DrawCube((Vector3){c.x, c.y + h, c.z - h}, e, t, t, col);
-  DrawCube((Vector3){c.x, c.y - h, c.z + h}, e, t, t, col);
-  DrawCube((Vector3){c.x, c.y + h, c.z + h}, e, t, t, col);
-  DrawCube((Vector3){c.x - h, c.y, c.z - h}, t, e, t, col);
-  DrawCube((Vector3){c.x + h, c.y, c.z - h}, t, e, t, col);
-  DrawCube((Vector3){c.x - h, c.y, c.z + h}, t, e, t, col);
-  DrawCube((Vector3){c.x + h, c.y, c.z + h}, t, e, t, col);
-  DrawCube((Vector3){c.x - h, c.y - h, c.z}, t, t, e, col);
-  DrawCube((Vector3){c.x + h, c.y - h, c.z}, t, t, e, col);
-  DrawCube((Vector3){c.x - h, c.y + h, c.z}, t, t, e, col);
-  DrawCube((Vector3){c.x + h, c.y + h, c.z}, t, t, e, col);
+static void DrawThickBoxWires(Vector3 mn, Vector3 mx, float t, Color col) {
+  Vector3 c = {(mn.x + mx.x) * 0.5f, (mn.y + mx.y) * 0.5f,
+               (mn.z + mx.z) * 0.5f};
+  float ex = mx.x - mn.x + t, ey = mx.y - mn.y + t, ez = mx.z - mn.z + t;
+  DrawCube((Vector3){c.x, mn.y, mn.z}, ex, t, t, col);
+  DrawCube((Vector3){c.x, mn.y, mx.z}, ex, t, t, col);
+  DrawCube((Vector3){c.x, mx.y, mn.z}, ex, t, t, col);
+  DrawCube((Vector3){c.x, mx.y, mx.z}, ex, t, t, col);
+  DrawCube((Vector3){mn.x, c.y, mn.z}, t, ey, t, col);
+  DrawCube((Vector3){mx.x, c.y, mn.z}, t, ey, t, col);
+  DrawCube((Vector3){mn.x, c.y, mx.z}, t, ey, t, col);
+  DrawCube((Vector3){mx.x, c.y, mx.z}, t, ey, t, col);
+  DrawCube((Vector3){mn.x, mn.y, c.z}, t, t, ez, col);
+  DrawCube((Vector3){mx.x, mn.y, c.z}, t, t, ez, col);
+  DrawCube((Vector3){mn.x, mx.y, c.z}, t, t, ez, col);
+  DrawCube((Vector3){mx.x, mx.y, c.z}, t, t, ez, col);
 }
 
-static void DrawSweepHighlights(void) {
+static void DrawBlockThickWires(World *world, int x, int y, int z, float t,
+                                Color col) {
+  BlockBox boxes[7];
+  int n = World_BlockBoxes(world, x, y, z, boxes, 7);
+  if (n == 0) {
+    DrawThickBoxWires((Vector3){(float)x - 0.01f, (float)y - 0.01f,
+                                (float)z - 0.01f},
+                      (Vector3){(float)x + 1.01f, (float)y + 1.01f,
+                                (float)z + 1.01f},
+                      t, col);
+    return;
+  }
+  for (int i = 0; i < n; i++)
+    DrawThickBoxWires(boxes[i].min, boxes[i].max, t, col);
+}
+
+static void DrawSweepHighlights(World *world) {
   if (insertSweepActive) {
-    for (int i = 0; i < insertSweepCount; i++) {
-      Vector3 c = {(float)insertSweepCoords[i][0] + 0.5f,
-                   (float)insertSweepCoords[i][1] + 0.5f,
-                   (float)insertSweepCoords[i][2] + 0.5f};
-      DrawThickCubeWires(c, 0.05f, (Color){60, 140, 255, 220});
-    }
+    for (int i = 0; i < insertSweepCount; i++)
+      DrawBlockThickWires(world, insertSweepCoords[i][0], insertSweepCoords[i][1],
+                          insertSweepCoords[i][2], 0.05f,
+                          (Color){60, 140, 255, 220});
   }
   double now = GetTime();
   for (int i = 0; i < sweepFadeCount; i++) {
@@ -1214,10 +1229,8 @@ static void DrawSweepHighlights(void) {
     Color c = sweepFadeKind[i] == 1 ? (Color){170, 70, 0, 255}
                                    : (Color){255, 140, 0, 255};
     c.a = (unsigned char)(220.0f * a);
-    Vector3 p = {(float)sweepFadeCoords[i][0] + 0.5f,
-                 (float)sweepFadeCoords[i][1] + 0.5f,
-                 (float)sweepFadeCoords[i][2] + 0.5f};
-    DrawThickCubeWires(p, 0.05f, c);
+    DrawBlockThickWires(world, sweepFadeCoords[i][0], sweepFadeCoords[i][1],
+                        sweepFadeCoords[i][2], 0.05f, c);
   }
 }
 
@@ -1314,7 +1327,7 @@ void Game_Draw3D(GameState *game) {
   SetShaderValue(fogShader, fogLocFogEnd, &fogEnd, SHADER_UNIFORM_FLOAT);
 
   World_Draw(&game->world, game->player.camera, fogShader);
-  DrawSweepHighlights();
+  DrawSweepHighlights(&game->world);
 
   if (game->hasTarget) {
     bool faceSplit = false;
