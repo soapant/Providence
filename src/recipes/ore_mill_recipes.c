@@ -7,13 +7,9 @@ RECIPE_MODULE(OreMillRecipes, "ore_mill", VOLT_ULV) {
   recipe("1 Crushed Stone -> 1 Stone Dust + 1 Stone Dust @50% + 1 Granite "
          "Dust @20% + 1 Basalt Dust @20% + 1 Limestone Dust @25% | 30s");
 
-  recipe("10 Stone Dust -> 2 Alumina Dust + 6 Silica Dust + 1 Iron Oxide Dust "
+  recipe("20 Stone Dust -> 2 Alumina Dust + 6 Silica Dust + 1 Iron Oxide Dust "
          "@75% + 1 Quicklime Dust @50% + 1 Magnesia Dust @35% + 1 Potash Dust "
-         "@25% | 40s");
-
-  recipe("20 Stone Dust -> 12 Tailings Dust + 2 Quartz Dust @80% + 1 Raw Iron "
-         "Ore @40% + 1 Raw Aluminium Ore @30% + 1 Raw Titanium Ore @10% + 1 "
-         "Raw Copper Ore @5% | 170s");
+         "@25% | 60s");
 
   recipe(
       "10 Granite Dust -> 7 Silica Dust + 2 Alumina Dust + 1 Potash Dust @60% "

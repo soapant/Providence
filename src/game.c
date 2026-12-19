@@ -1072,7 +1072,8 @@ void Game_Update(GameState *game) {
     sweepCount = 0;
   }
 
-  if (!game->invOpen && !game->guiOpen && ctrlHeld && !holdingPlaceable &&
+  bool insertHeld = (ctrlHeld && !holdingPlaceable) || altHeld;
+  if (!game->invOpen && !game->guiOpen && insertHeld &&
       IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
     if (!insertSweepActive) {
       insertSweepActive = true;
