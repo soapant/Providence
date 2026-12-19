@@ -184,7 +184,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
     uint64_t nbMaxV = nbIsEnergyConnectable ? CableMaxVoltageForBlock(nid) : 0;
     int nbCount = EnergyCap_StorageCount(&nb);
 
-    if (limit > 0) {
+    if (!nbIsEnergyConnectable && limit > 0) {
       for (int ns = 0; ns < nbCount && limit > 0; ns++) {
         bool allowsSide = false, canRecv = false, canExt = false;
         EnergyCap_StorageSideChecks(&nb, ns, sideFromN[i], &allowsSide,
