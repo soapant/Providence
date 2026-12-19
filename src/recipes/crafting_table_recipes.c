@@ -22,7 +22,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("6 Iron Dust + 2 Coal Dust -> 1 Steel Dust");
   recipe("4 Iron Dust + 2 Carbon Dust -> 1 Cast Iron Dust");
   recipe("4 Tin Dust + 2 Lead Dust -> 1 Solder Dust");
-  recipe("2 Oak Log + ~1 tool:mortar -> 1 Wood Dust");
+  recipe("1 Oak Log + ~1 tool:mortar -> 1 Wood Dust");
   recipe("5 Coal Dust + 2 Resin -> 1 Grease");
   shaped("1 Tin Spring", "...", "OTO", "...", "O=Tin Fine Wire",
          "T=~1 tool:wire_cutter");
@@ -49,7 +49,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("2 Wood Dust + ~1 tool:mortar -> 1 Resin");
   recipe("5 Coal Dust + ~1 tool:mortar -> 1 Graphite Dust");
   recipe("3 Steel Rod + 2 Lead Ingot + ~1 tool:wire_cutter + ~1 tool:hammer -> 1 Steel Leadscrew");
-  recipe("12 Resin + 6 Charcoal Dust -> 1 Rubber");
+  recipe("6 Resin + 6 Charcoal Dust -> 1 Rubber");
   recipe("8 Copper 2x Wire + 1 Resin -> 1 Circuit Board");
   recipe("1 Circuit Board + 2 Resistor + 2 Capacitor + 6 Solder 1x Wire -> 1 "
          "ULV Circuit");
