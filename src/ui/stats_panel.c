@@ -9,7 +9,6 @@
 #include "stats.h"
 #include "deps/raylib.h"
 #include <ctype.h>
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -41,7 +40,6 @@ typedef struct {
   Rectangle search;
   Rectangle tabs[PANEL_TABS];
   Rectangle windows[STATS_WINDOW_COUNT];
-  Rectangle graph;
   Rectangle prodList;
   Rectangle consList;
   Rectangle prodRows;
@@ -106,10 +104,7 @@ static PanelLayout MakeLayout(GameState *game) {
              (bw * STATS_WINDOW_COUNT + gap * (STATS_WINDOW_COUNT - 1));
   for (int i = 0; i < STATS_WINDOW_COUNT; i++)
     l.windows[i] = (Rectangle){wx + (float)i * (bw + gap), tabsY, bw, 44.0f};
-  float graphY = tabsY + 44.0f + 18.0f;
-  float graphH = ph * 0.28f;
-  l.graph = (Rectangle){x, graphY, l.panel.width - pad * 2, graphH};
-  float listY = graphY + graphH + 16.0f;
+  float listY = tabsY + 44.0f + 18.0f;
   float listH = l.panel.y + l.panel.height - 14.0f - listY;
   float colW = (l.panel.width - pad * 3.0f) * 0.5f;
   l.prodList = (Rectangle){x, listY, colW, listH};
@@ -346,36 +341,6 @@ static void DrawSearchBox(const PanelLayout *l) {
   EndScissorMode();
 }
 
-static void DrawSeriesLine(const double *values, int len, float x, float y,
-                           float w, float h, double maxValue, Color color) {
-  if (len <= 0)
-    return;
-  if (len == 1) {
-    float py = y + h - (float)(values[0] / maxValue) * h;
-    DrawCircleV((Vector2){x, py}, 3.0f, color);
-    return;
-  }
-  Vector2 prev = {x, y + h - (float)(values[0] / maxValue) * h};
-  for (int t = 1; t < len; t++) {
-    Vector2 cur = {x + (float)t / (float)(len - 1) * w,
-                   y + h - (float)(values[t] / maxValue) * h};
-    DrawLineEx(prev, cur, 2.0f, color);
-    prev = cur;
-  }
-}
-
-static void SmoothSeries(double *values, int len) {
-  if (len < 9)
-    return;
-  double prev = values[0];
-  for (int i = 0; i < len; i++) {
-    double next = values[i + 1 < len ? i + 1 : len - 1];
-    double avg = (prev + values[i] + next) / 3.0;
-    prev = values[i];
-    values[i] = avg;
-  }
-}
-
 static void FormatValue(char *buf, size_t n, double v, bool perMinute) {
   const char *suffix = perMinute ? "/m" : "";
   if (v >= 1e9)
@@ -390,89 +355,6 @@ static void FormatValue(char *buf, size_t n, double v, bool perMinute) {
     snprintf(buf, n, "%.0f%s", v, suffix);
   else
     snprintf(buf, n, "%.1f%s", v, suffix);
-}
-
-static double NiceMax(double v) {
-  if (v <= 0.0)
-    return 1.0;
-  double mag = pow(10.0, floor(log10(v)));
-  double norm = v / mag;
-  double step = norm <= 1.0 ? 1.0 : norm <= 2.0 ? 2.0 : norm <= 5.0 ? 5.0 : 10.0;
-  return step * mag;
-}
-
-static void DrawGraph(const PanelLayout *l) {
-  Rectangle g = l->graph;
-  DrawRectangleRec(g, (Color){16, 16, 22, 230});
-  DrawRectangleLinesEx(g, 1.0f, ColBorder);
-
-  int len = Stats_WindowBuckets(gWindow);
-  if (len > STATS_BUCKETS)
-    len = STATS_BUCKETS;
-  static double prod[STATS_BUCKETS];
-  static double cons[STATS_BUCKETS];
-  double maxValue = 0.0;
-  int seriesCount = Stats_SeriesCount(gKind);
-  for (int t = 0; t < len; t++) {
-    int back = len - 1 - t;
-    uint64_t p = 0, c = 0;
-    for (int i = 0; i < seriesCount; i++) {
-      p += Stats_SeriesBucket(gKind, i, back, false);
-      c += Stats_SeriesBucket(gKind, i, back, true);
-    }
-    prod[t] = (double)p;
-    cons[t] = (double)c;
-  }
-  for (int t = 0; t < len; t++) {
-    if (prod[t] > maxValue)
-      maxValue = prod[t];
-    if (cons[t] > maxValue)
-      maxValue = cons[t];
-  }
-  maxValue = NiceMax(maxValue);
-
-  float plotX = g.x + 6.0f;
-  float plotY = g.y + 24.0f;
-  float plotW = g.width - 12.0f;
-  float plotH = g.height - 34.0f;
-  for (int i = 1; i < 4; i++) {
-    float y = plotY + plotH * (float)i / 4.0f;
-    DrawLineEx((Vector2){plotX, y}, (Vector2){plotX + plotW, y}, 1.0f,
-               (Color){255, 255, 255, 14});
-  }
-  char maxLabel[32];
-  FormatValue(maxLabel, sizeof(maxLabel), maxValue, false);
-  DrawTextEx(Ui_Font(), maxLabel, (Vector2){g.x + 6.0f, g.y + 4.0f}, 22, 0,
-             ColDim);
-
-  static double prodSmooth[STATS_BUCKETS];
-  static double consSmooth[STATS_BUCKETS];
-  memcpy(prodSmooth, prod, sizeof(double) * (size_t)len);
-  memcpy(consSmooth, cons, sizeof(double) * (size_t)len);
-  SmoothSeries(prodSmooth, len);
-  SmoothSeries(consSmooth, len);
-  DrawSeriesLine(prodSmooth, len, plotX, plotY, plotW, plotH, maxValue,
-                 ColProduced);
-  DrawSeriesLine(consSmooth, len, plotX, plotY, plotW, plotH, maxValue,
-                 ColConsumed);
-
-  Vector2 mouse = GetMousePosition();
-  if (CheckCollisionPointRec(mouse, g) && len > 1) {
-    int t = (int)((mouse.x - plotX) / plotW * (float)(len - 1));
-    if (t < 0)
-      t = 0;
-    if (t >= len)
-      t = len - 1;
-    float x = plotX + (float)t / (float)(len - 1) * plotW;
-    DrawLineEx((Vector2){x, plotY}, (Vector2){x, plotY + plotH}, 1.0f,
-               (Color){255, 255, 255, 80});
-    char pbuf[32], cbuf[32], info[96];
-    FormatValue(pbuf, sizeof(pbuf), prod[t], false);
-    FormatValue(cbuf, sizeof(cbuf), cons[t], false);
-    snprintf(info, sizeof(info), "Produced %s   Consumed %s", pbuf, cbuf);
-    DrawTextEx(Ui_Font(), info, (Vector2){g.x + 110.0f, g.y + 4.0f}, 22, 0,
-               ColText);
-  }
 }
 
 static ItemId MachineIcon(int machineIndex) {
@@ -709,7 +591,6 @@ void StatsPanel_Draw(GameState *game) {
     DrawButton(l.windows[i], WindowLabel((StatsWindow)i),
                gWindow == (StatsWindow)i);
   DrawSearchBox(&l);
-  DrawGraph(&l);
 
   int hoverProd = -1;
   int hoverCons = -1;
