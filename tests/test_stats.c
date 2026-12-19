@@ -34,6 +34,35 @@ int main(void) {
   assert(Stats_SeriesWindow(STATS_KIND_ITEM, idx, STATS_WINDOW_1M, false) == 8);
   assert(Stats_SeriesTotal(STATS_KIND_ITEM, idx, false) == 8);
 
+  Stats_RecordItemProduced(11, 5);
+  int cidx = Stats_FindSeries(STATS_KIND_ITEM, 11);
+  assert(cidx >= 0);
+  assert(Stats_SeriesPace(STATS_KIND_ITEM, cidx, STATS_WINDOW_5S, false) ==
+         60.0);
+  for (int t = 0; t < 100; t++)
+    Stats_PostTick(NULL, 0, NULL);
+  assert(Stats_SeriesPace(STATS_KIND_ITEM, cidx, STATS_WINDOW_1M, false) ==
+         30.0);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_1H, false) == 5);
+  for (int t = 0; t < 3600 * TICK_HZ - 100; t++)
+    Stats_PostTick(NULL, 0, NULL);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_1H, false) == 0);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_10H, false) ==
+         5);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_24H, false) ==
+         5);
+  for (int t = 0; t < 9 * 3600 * TICK_HZ; t++)
+    Stats_PostTick(NULL, 0, NULL);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_10H, false) ==
+         0);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_24H, false) ==
+         5);
+  for (int t = 0; t < 14 * 3600 * TICK_HZ; t++)
+    Stats_PostTick(NULL, 0, NULL);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_24H, false) ==
+         0);
+  assert(Stats_SeriesTotal(STATS_KIND_ITEM, cidx, false) == 5);
+
   Stats_RecordFluidProduced(3, 100);
   assert(Stats_SeriesCount(STATS_KIND_FLUID) == 1);
   int fidx = Stats_FindSeries(STATS_KIND_FLUID, 3);

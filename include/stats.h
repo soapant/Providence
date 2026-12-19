@@ -20,6 +20,9 @@ typedef enum StatsWindow {
   STATS_WINDOW_5S = 0,
   STATS_WINDOW_1M,
   STATS_WINDOW_10M,
+  STATS_WINDOW_1H,
+  STATS_WINDOW_10H,
+  STATS_WINDOW_24H,
   STATS_WINDOW_ALL,
   STATS_WINDOW_COUNT,
 } StatsWindow;
@@ -45,6 +48,9 @@ uint64_t Stats_SeriesWindow(StatsKind kind, int index, StatsWindow window,
                             bool consumed);
 uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back,
                             bool consumed);
+double Stats_SeriesPace(StatsKind kind, int index, StatsWindow window,
+                        bool consumed);
 int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
                         bool consumed, int *machineIndexOut);
 int Stats_WindowBuckets(StatsWindow window);
+uint64_t Stats_WindowTicks(StatsWindow window);

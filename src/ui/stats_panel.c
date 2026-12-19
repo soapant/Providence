@@ -71,6 +71,12 @@ static const char *WindowLabel(StatsWindow window) {
     return "1m";
   case STATS_WINDOW_10M:
     return "10m";
+  case STATS_WINDOW_1H:
+    return "1h";
+  case STATS_WINDOW_10H:
+    return "10h";
+  case STATS_WINDOW_24H:
+    return "24h";
   case STATS_WINDOW_ALL:
   default:
     return "All";
@@ -99,12 +105,18 @@ static PanelLayout MakeLayout(GameState *game) {
   float tabsY = top + 58.0f;
   for (int i = 0; i < PANEL_TABS; i++)
     l.tabs[i] = (Rectangle){x + (float)i * 134.0f, tabsY, 126.0f, 44.0f};
-  float bw = 84.0f, gap = 8.0f;
-  float wx = l.panel.x + l.panel.width - pad -
-             (bw * STATS_WINDOW_COUNT + gap * (STATS_WINDOW_COUNT - 1));
-  for (int i = 0; i < STATS_WINDOW_COUNT; i++)
-    l.windows[i] = (Rectangle){wx + (float)i * (bw + gap), tabsY, bw, 44.0f};
-  float listY = tabsY + 44.0f + 18.0f;
+  const int windowCount = STATS_WINDOW_ALL;
+  float bw = 64.0f, gap = 6.0f;
+  float winW = bw * windowCount + gap * (windowCount - 1);
+  float rightEdge = l.panel.x + l.panel.width - pad;
+  float winY = tabsY;
+  Rectangle lastTab = l.tabs[PANEL_TABS - 1];
+  if (lastTab.x + lastTab.width + 16.0f + winW > rightEdge)
+    winY = tabsY + 52.0f;
+  float wx = rightEdge - winW;
+  for (int i = 0; i < windowCount; i++)
+    l.windows[i] = (Rectangle){wx + (float)i * (bw + gap), winY, bw, 44.0f};
+  float listY = winY + 44.0f + 18.0f;
   float listH = l.panel.y + l.panel.height - 14.0f - listY;
   float colW = (l.panel.width - pad * 3.0f) * 0.5f;
   l.prodList = (Rectangle){x, listY, colW, listH};
@@ -172,14 +184,6 @@ static const char *EntryName(StatsKind kind, uint16_t id) {
   return fluid != NULL ? fluid->displayName : "?";
 }
 
-static double WindowValue(uint64_t sum) {
-  if (gWindow == STATS_WINDOW_ALL)
-    return (double)sum;
-  int buckets = Stats_WindowBuckets(gWindow);
-  return (double)sum * 60.0 / ((double)buckets * STATS_TICKS_PER_BUCKET /
-                              (double)TICK_HZ);
-}
-
 static int CompareProd(const void *a, const void *b) {
   const PanelEntry *ea = (const PanelEntry *)a;
   const PanelEntry *eb = (const PanelEntry *)b;
@@ -208,8 +212,9 @@ static void BuildEntries(void) {
     uint64_t consumed = Stats_SeriesWindow(gKind, i, gWindow, true);
     if (produced == 0 && consumed == 0)
       continue;
-    PanelEntry e = {id, produced, consumed, WindowValue(produced),
-                    WindowValue(consumed)};
+    PanelEntry e = {id, produced, consumed,
+                    Stats_SeriesPace(gKind, i, gWindow, false),
+                    Stats_SeriesPace(gKind, i, gWindow, true)};
     if (produced > 0 && gProdCount < PANEL_MAX_ROWS)
       gProdEntries[gProdCount++] = e;
     if (consumed > 0 && gConsCount < PANEL_MAX_ROWS)
@@ -466,8 +471,11 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
     DrawSeriesIcon(e->id, icon);
 
     char amount[32];
+    double windowMinutes = (double)Stats_WindowTicks(gWindow) /
+                           (double)TICK_HZ / 60.0;
     FormatValue(amount, sizeof(amount),
-                (double)(consumed ? e->consumed : e->produced), false);
+                (consumed ? e->consRate : e->prodRate) * windowMinutes,
+                false);
     Vector2 as = MeasureTextEx(Ui_Font(), amount, 22, 0);
     Vector2 ap = {icon.x + icon.width - as.x - 1.0f,
                   icon.y + icon.height - as.y};
@@ -477,7 +485,7 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
 
     char value[32];
     FormatValue(value, sizeof(value), consumed ? e->consRate : e->prodRate,
-                gWindow != STATS_WINDOW_ALL);
+                true);
     Vector2 ts = MeasureTextEx(Ui_Font(), value, 32, 0);
     DrawTextEx(Ui_Font(), value,
                (Vector2){row.x + row.width - ts.x - 10.0f,
@@ -504,8 +512,8 @@ static void DrawEntryTooltip(const PanelEntry *e) {
   const char *name = EntryName(gKind, e->id);
   char l2[160], l3[160];
   char pbuf[32], cbuf[32];
-  FormatValue(pbuf, sizeof(pbuf), e->prodRate, gWindow != STATS_WINDOW_ALL);
-  FormatValue(cbuf, sizeof(cbuf), e->consRate, gWindow != STATS_WINDOW_ALL);
+  FormatValue(pbuf, sizeof(pbuf), e->prodRate, true);
+  FormatValue(cbuf, sizeof(cbuf), e->consRate, true);
   snprintf(l2, sizeof(l2), "Produced: %s", pbuf);
   snprintf(l3, sizeof(l3), "Consumed: %s", cbuf);
   float fontSize = 26.0f;
@@ -587,7 +595,7 @@ void StatsPanel_Draw(GameState *game) {
 
   for (int i = 0; i < PANEL_TABS; i++)
     DrawButton(l.tabs[i], TabLabel[i], gKind == TabKind[i]);
-  for (int i = 0; i < STATS_WINDOW_COUNT; i++)
+  for (int i = 0; i < STATS_WINDOW_ALL; i++)
     DrawButton(l.windows[i], WindowLabel((StatsWindow)i),
                gWindow == (StatsWindow)i);
   DrawSearchBox(&l);

@@ -4,6 +4,8 @@
 #include <string.h>
 
 #define STATS_MACHINE_SLOTS 64
+#define STATS_COARSE_TICKS_PER_BUCKET (TICK_HZ * 60)
+#define STATS_COARSE_BUCKETS (24 * 60)
 
 typedef struct {
   int32_t x, y, z;
@@ -19,6 +21,8 @@ typedef struct {
   uint64_t totalConsumed;
   uint32_t produced[STATS_BUCKETS];
   uint32_t consumed[STATS_BUCKETS];
+  uint32_t coarseProduced[STATS_COARSE_BUCKETS];
+  uint32_t coarseConsumed[STATS_COARSE_BUCKETS];
   StatsMachineSlot machines[STATS_MACHINE_SLOTS];
   int machineCount;
 } StatsSeries;
@@ -34,6 +38,8 @@ typedef struct {
 static StatsStore gStats;
 static int gHead;
 static int gTicksInBucket;
+static int gCoarseHead;
+static int gCoarseTicks;
 static uint64_t gTick;
 
 static bool SaveWriteStats(World *world, uint32_t *len, unsigned char **data,
@@ -41,23 +47,41 @@ static bool SaveWriteStats(World *world, uint32_t *len, unsigned char **data,
 static bool SaveReadStats(World *world, const unsigned char *data, uint32_t len,
                           void *ud);
 
-int Stats_WindowBuckets(StatsWindow window) {
+uint64_t Stats_WindowTicks(StatsWindow window) {
   switch (window) {
   case STATS_WINDOW_5S:
-    return 5 * 20 / STATS_TICKS_PER_BUCKET;
+    return 5ull * TICK_HZ;
   case STATS_WINDOW_1M:
-    return 60 * 20 / STATS_TICKS_PER_BUCKET;
+    return 60ull * TICK_HZ;
   case STATS_WINDOW_10M:
+    return 600ull * TICK_HZ;
+  case STATS_WINDOW_1H:
+    return 3600ull * TICK_HZ;
+  case STATS_WINDOW_10H:
+    return 36000ull * TICK_HZ;
+  case STATS_WINDOW_24H:
+    return 86400ull * TICK_HZ;
   case STATS_WINDOW_ALL:
   default:
-    return STATS_BUCKETS;
+    return UINT64_MAX;
   }
+}
+
+int Stats_WindowBuckets(StatsWindow window) {
+  uint64_t ticks = Stats_WindowTicks(window);
+  if (window == STATS_WINDOW_ALL)
+    return STATS_BUCKETS;
+  if (window <= STATS_WINDOW_10M)
+    return (int)(ticks / STATS_TICKS_PER_BUCKET);
+  return (int)(ticks / STATS_COARSE_TICKS_PER_BUCKET);
 }
 
 void Stats_Init(void) {
   memset(&gStats, 0, sizeof(gStats));
   gHead = 0;
   gTicksInBucket = 0;
+  gCoarseHead = 0;
+  gCoarseTicks = 0;
   gTick = 0;
   World_RegisterSaveSection("stats", SaveWriteStats, SaveReadStats, NULL);
 }
@@ -70,6 +94,8 @@ void Stats_Shutdown(void) {
   memset(&gStats, 0, sizeof(gStats));
   gHead = 0;
   gTicksInBucket = 0;
+  gCoarseHead = 0;
+  gCoarseTicks = 0;
   gTick = 0;
 }
 
@@ -129,6 +155,10 @@ static void Record(StatsKind kind, uint16_t id, uint64_t amount,
   uint32_t *bucket = consumed ? s->consumed : s->produced;
   uint64_t sum = (uint64_t)bucket[gHead] + amount;
   bucket[gHead] = sum > UINT32_MAX ? UINT32_MAX : (uint32_t)sum;
+  uint32_t *coarse = consumed ? s->coarseConsumed : s->coarseProduced;
+  uint64_t coarseSum = (uint64_t)coarse[gCoarseHead] + amount;
+  coarse[gCoarseHead] =
+      coarseSum > UINT32_MAX ? UINT32_MAX : (uint32_t)coarseSum;
   if (consumed)
     s->totalConsumed += amount;
   else
@@ -205,16 +235,30 @@ static void BucketRotate(void) {
     }
 }
 
+static void CoarseBucketRotate(void) {
+  gCoarseHead = (gCoarseHead + 1) % STATS_COARSE_BUCKETS;
+  for (int k = 0; k < STATS_KIND_COUNT; k++)
+    for (int i = 0; i < gStats.count[k]; i++) {
+      gStats.series[k][i].coarseProduced[gCoarseHead] = 0;
+      gStats.series[k][i].coarseConsumed[gCoarseHead] = 0;
+    }
+}
+
 void Stats_PostTick(World *world, uint64_t tickTime, void *ctx) {
   (void)world;
   (void)tickTime;
   (void)ctx;
   gTick++;
   gTicksInBucket++;
-  if (gTicksInBucket < STATS_TICKS_PER_BUCKET)
-    return;
-  gTicksInBucket = 0;
-  BucketRotate();
+  gCoarseTicks++;
+  if (gTicksInBucket >= STATS_TICKS_PER_BUCKET) {
+    gTicksInBucket = 0;
+    BucketRotate();
+  }
+  if (gCoarseTicks >= STATS_COARSE_TICKS_PER_BUCKET) {
+    gCoarseTicks = 0;
+    CoarseBucketRotate();
+  }
 }
 
 int Stats_SeriesCount(StatsKind kind) {
@@ -253,12 +297,21 @@ uint64_t Stats_SeriesWindow(StatsKind kind, int index, StatsWindow window,
     return Stats_SeriesTotal(kind, index, consumed);
   const StatsSeries *s = &gStats.series[kind][index];
   int buckets = Stats_WindowBuckets(window);
-  if (buckets > STATS_BUCKETS)
-    buckets = STATS_BUCKETS;
   uint64_t sum = 0;
-  for (int i = 0; i < buckets; i++) {
-    int b = (gHead - i + STATS_BUCKETS * 2) % STATS_BUCKETS;
-    sum += consumed ? s->consumed[b] : s->produced[b];
+  if (window <= STATS_WINDOW_10M) {
+    if (buckets > STATS_BUCKETS)
+      buckets = STATS_BUCKETS;
+    for (int i = 0; i < buckets; i++) {
+      int b = (gHead - i + STATS_BUCKETS * 2) % STATS_BUCKETS;
+      sum += consumed ? s->consumed[b] : s->produced[b];
+    }
+  } else {
+    if (buckets > STATS_COARSE_BUCKETS)
+      buckets = STATS_COARSE_BUCKETS;
+    for (int i = 0; i < buckets; i++) {
+      int b = (gCoarseHead - i + STATS_COARSE_BUCKETS * 2) % STATS_COARSE_BUCKETS;
+      sum += consumed ? s->coarseConsumed[b] : s->coarseProduced[b];
+    }
   }
   return sum;
 }
@@ -277,6 +330,17 @@ uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back,
   return consumed ? s->consumed[b] : s->produced[b];
 }
 
+double Stats_SeriesPace(StatsKind kind, int index, StatsWindow window,
+                        bool consumed) {
+  uint64_t amount = Stats_SeriesWindow(kind, index, window, consumed);
+  uint64_t span = Stats_WindowTicks(window);
+  if (window == STATS_WINDOW_ALL || span > gTick)
+    span = gTick;
+  if (span == 0)
+    return 0.0;
+  return (double)amount * (60.0 * (double)TICK_HZ) / (double)span;
+}
+
 int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
                         bool consumed, int *machineIndexOut) {
   if (machineIndexOut != NULL)
@@ -289,8 +353,7 @@ int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
   bool all = window == STATS_WINDOW_ALL;
   uint64_t minTick = 0;
   if (!all) {
-    uint64_t ticks =
-        (uint64_t)Stats_WindowBuckets(window) * STATS_TICKS_PER_BUCKET;
+    uint64_t ticks = Stats_WindowTicks(window);
     minTick = gTick > ticks ? gTick - ticks : 0;
   }
   int active = 0;
