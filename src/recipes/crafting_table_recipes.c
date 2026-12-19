@@ -56,6 +56,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("3 Steel Plate + 1 Steel Pipe -> 1 Steel Gas Tank");
   recipe("2 Steel Ingot + 2 Steel Rod -> 1 Solid Core");
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");
+  recipe("1 Circuit Board + 2 Tin Case + 3 Steel Plate -> 1 Plc");
   VOLTAGES_FOR_EACH(td) {
     char outBuf[256], keyBuf[256];
     char *plateName = Material_FormName("plate", td->ingotMaterial);

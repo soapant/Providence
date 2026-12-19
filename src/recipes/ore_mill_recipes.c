@@ -11,6 +11,8 @@ RECIPE_MODULE(OreMillRecipes, "ore_mill", VOLT_ULV) {
          "@75% + 1 Quicklime Dust @50% + 1 Magnesia Dust @35% + 1 Potash Dust "
          "@25% | 60s");
 
+  recipe("10 Stone Dust -> 10 Tailings Dust @50% | mode:1 | 40s");
+
   recipe(
       "10 Granite Dust -> 7 Silica Dust + 2 Alumina Dust + 1 Potash Dust @60% "
       "+ 1 Soda Ash Dust @40% + 1 Raw Tin Ore @8% + 1 Lithium Dust @3% | 170s");
