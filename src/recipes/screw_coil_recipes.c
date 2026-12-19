@@ -8,21 +8,13 @@ RECIPE_MODULE(ScrewCraftingRecipes, "crafting_table", VOLT_ULV) {
 }
 
 RECIPE_MODULE(CoilCraftingRecipes, "crafting_table", VOLT_ULV) {
-  MATERIALS_FOR_EACH(mat) {
-    Material_FormName("coil", mat->name);
-    char wire1x[192];
-    snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
-    // Recipe_AddTieredAt(VOLT_ULV, "8 %s -> 1 %s", wire1x, coil);
-  }
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV,
+                          "8 %{wire_1x} + ~1 tool:hammer -> 1 %{coil}");
 }
 
 RECIPE_MODULE(CoilAssemblerRecipes, "assembler", VOLT_ULV) {
-  MATERIALS_FOR_EACH(mat) {
-    Material_FormName("coil", mat->name);
-    char wire1x[192];
-    snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
-    // Recipe_AddTieredAt(VOLT_ULV, "8 %s -> 1 %s", wire1x, coil);
-  }
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV,
+                          "8 %{wire_1x} -> 1 %{coil} | mode:8");
 }
 
 RECIPE_MODULE(WasherCraftingRecipes, "crafting_table", VOLT_ULV) {

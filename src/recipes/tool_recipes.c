@@ -20,10 +20,14 @@ RECIPE_MODULE(ToolRecipes, "crafting_table", VOLT_ULV) {
     Recipe_AddTieredAt(tier, "%s -> 1 %s Wire Cutter", ing, display);
     snprintf(ing, sizeof(ing), "2 %s + 1 %s + 1 Stick", plate, rod);
     Recipe_AddTieredAt(tier, "%s -> 1 %s Saw", ing, display);
-    snprintf(ing, sizeof(ing), "6 %s + ~1 tool:hammer", plate);
-    Recipe_AddTieredAt(tier, "%s -> 1 %s Wrench", ing, display);
-    snprintf(ing, sizeof(ing), "5 %s + ~1 tool:hammer", plate);
-    Recipe_AddTieredAt(tier, "%s -> 1 %s Mortar", ing, display);
+    char outBuf[256], keyBuf[256];
+    snprintf(keyBuf, sizeof(keyBuf), "P=%s", plate);
+    Recipes_SetContext("crafting_table", (VoltageTier)tier);
+    snprintf(outBuf, sizeof(outBuf), "1 %s Wrench", display);
+    shaped(outBuf, "PPP", "P.P", ".HP", keyBuf, "H=~1 tool:hammer");
+    snprintf(outBuf, sizeof(outBuf), "1 %s Mortar", display);
+    shaped(outBuf, "P.P", "PPP", ".H.", keyBuf, "H=~1 tool:hammer");
+    Recipes_SetContext("crafting_table", VOLT_ULV);
     snprintf(ing, sizeof(ing), "1 %s + 1 Stick", plate);
     Recipe_AddTieredAt(tier, "%s -> 1 %s Knife", ing, display);
   }
