@@ -5,6 +5,7 @@
 #include "game.h"
 #include "gui.h"
 #include "providence.h"
+#include "stats.h"
 
 int MachineCtx_GetProgress(MachineContext *ctx) {
   return (ctx && ctx->state) ? ctx->state->progress : 0;
@@ -633,6 +634,12 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
     }
     if (!placed && !isChanced)
       return false;
+    if (placed && commit) {
+      if (ing->kind == INGREDIENT_FLUID)
+        Stats_RecordFluidProduced(ing->fluid, amount);
+      else
+        Stats_RecordItemProduced(ing->item, amount);
+    }
   }
 
   if (commit) {
@@ -676,8 +683,14 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   for (int i = 0; i < inN; i++)
     items[i] = *MachineCtx_Slot(ctx, inputSlots[i]);
   Recipes_ConsumeProvidence(r, items, inN, inMult, &inCarry);
-  for (int i = 0; i < inN; i++)
-    *MachineCtx_Slot(ctx, inputSlots[i]) = items[i];
+  for (int i = 0; i < inN; i++) {
+    ItemStack *slot = MachineCtx_Slot(ctx, inputSlots[i]);
+    if (slot == NULL)
+      continue;
+    if (slot->id != ITEM_NONE && items[i].count < slot->count)
+      Stats_RecordItemConsumed(slot->id, slot->count - items[i].count);
+    *slot = items[i];
+  }
   for (int i = 0; i < ncN; i++) {
     ItemStack *tool = MachineCtx_Slot(ctx, nonConsumableSlots[i]);
     if (tool != NULL && tool->count > 0)
@@ -695,6 +708,8 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
         continue;
       uint32_t take = tank->amount < need ? tank->amount : (uint32_t)need;
       tank->amount -= take;
+      if (take > 0)
+        Stats_RecordFluidConsumed(ing->fluid, take);
       if (tank->amount == 0)
         tank->id = FLUID_NONE;
       need -= take;
@@ -831,6 +846,8 @@ void Machine_ProduceItem(ItemStack *slot, ItemId out, uint64_t yield) {
     slot->durability = 0;
   }
   slot->count += yield;
+  if (yield > 0)
+    Stats_RecordItemProduced(out, yield);
 }
 
 static const Recipe *MachineMatchRecipe(MachineContext *ctx,

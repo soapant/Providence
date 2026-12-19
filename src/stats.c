@@ -1,0 +1,288 @@
+#include "stats.h"
+#include "world.h"
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+  uint16_t id;
+  uint8_t kind;
+  uint64_t totalProduced;
+  uint64_t totalConsumed;
+  uint32_t produced[STATS_BUCKETS];
+  uint32_t consumed[STATS_BUCKETS];
+} StatsSeries;
+
+typedef struct {
+  StatsSeries *series[STATS_KIND_COUNT];
+  int count[STATS_KIND_COUNT];
+  int cap[STATS_KIND_COUNT];
+  int *index[STATS_KIND_COUNT];
+  int indexCap[STATS_KIND_COUNT];
+} StatsStore;
+
+static StatsStore gStats;
+static int gHead;
+static int gTicksInBucket;
+
+static bool SaveWriteStats(World *world, uint32_t *len, unsigned char **data,
+                           void *ud);
+static bool SaveReadStats(World *world, const unsigned char *data, uint32_t len,
+                          void *ud);
+
+int Stats_WindowBuckets(StatsWindow window) {
+  switch (window) {
+  case STATS_WINDOW_5S:
+    return 5;
+  case STATS_WINDOW_1M:
+    return 60;
+  case STATS_WINDOW_10M:
+  case STATS_WINDOW_ALL:
+  default:
+    return STATS_BUCKETS;
+  }
+}
+
+void Stats_Init(void) {
+  memset(&gStats, 0, sizeof(gStats));
+  gHead = 0;
+  gTicksInBucket = 0;
+  World_RegisterSaveSection("stats", SaveWriteStats, SaveReadStats, NULL);
+}
+
+void Stats_Shutdown(void) {
+  for (int k = 0; k < STATS_KIND_COUNT; k++) {
+    free(gStats.series[k]);
+    free(gStats.index[k]);
+  }
+  memset(&gStats, 0, sizeof(gStats));
+  gHead = 0;
+  gTicksInBucket = 0;
+}
+
+static void IndexEnsure(StatsKind kind, int id) {
+  if (id < gStats.indexCap[kind])
+    return;
+  int cap = gStats.indexCap[kind] > 0 ? gStats.indexCap[kind] : 64;
+  while (cap <= id)
+    cap *= 2;
+  int *grown = realloc(gStats.index[kind], (size_t)cap * sizeof(int));
+  if (grown == NULL)
+    return;
+  for (int i = gStats.indexCap[kind]; i < cap; i++)
+    grown[i] = STATS_INDEX_NONE;
+  gStats.index[kind] = grown;
+  gStats.indexCap[kind] = cap;
+}
+
+static int SeriesFind(StatsKind kind, uint16_t id) {
+  if (id == 0 || id >= gStats.indexCap[kind])
+    return STATS_INDEX_NONE;
+  return gStats.index[kind][id];
+}
+
+static int SeriesCreate(StatsKind kind, uint16_t id) {
+  IndexEnsure(kind, id);
+  if (id >= gStats.indexCap[kind])
+    return STATS_INDEX_NONE;
+  if (gStats.count[kind] == gStats.cap[kind]) {
+    int cap = gStats.cap[kind] > 0 ? gStats.cap[kind] * 2 : 64;
+    StatsSeries *grown =
+        realloc(gStats.series[kind], (size_t)cap * sizeof(*grown));
+    if (grown == NULL)
+      return STATS_INDEX_NONE;
+    gStats.series[kind] = grown;
+    gStats.cap[kind] = cap;
+  }
+  int index = gStats.count[kind]++;
+  StatsSeries *s = &gStats.series[kind][index];
+  memset(s, 0, sizeof(*s));
+  s->id = id;
+  s->kind = (uint8_t)kind;
+  gStats.index[kind][id] = index;
+  return index;
+}
+
+static void Record(StatsKind kind, uint16_t id, uint64_t amount,
+                   bool consumed) {
+  if (id == 0 || amount == 0)
+    return;
+  int index = SeriesFind(kind, id);
+  if (index == STATS_INDEX_NONE)
+    index = SeriesCreate(kind, id);
+  if (index == STATS_INDEX_NONE)
+    return;
+  StatsSeries *s = &gStats.series[kind][index];
+  uint32_t *bucket = consumed ? s->consumed : s->produced;
+  uint64_t sum = (uint64_t)bucket[gHead] + amount;
+  bucket[gHead] = sum > UINT32_MAX ? UINT32_MAX : (uint32_t)sum;
+  if (consumed)
+    s->totalConsumed += amount;
+  else
+    s->totalProduced += amount;
+}
+
+void Stats_RecordItemProduced(uint16_t id, uint64_t amount) {
+  Record(STATS_KIND_ITEM, id, amount, false);
+}
+
+void Stats_RecordItemConsumed(uint16_t id, uint64_t amount) {
+  Record(STATS_KIND_ITEM, id, amount, true);
+}
+
+void Stats_RecordFluidProduced(uint16_t id, uint64_t amount) {
+  Record(STATS_KIND_FLUID, id, amount, false);
+}
+
+void Stats_RecordFluidConsumed(uint16_t id, uint64_t amount) {
+  Record(STATS_KIND_FLUID, id, amount, true);
+}
+
+static void BucketRotate(void) {
+  gHead = (gHead + 1) % STATS_BUCKETS;
+  for (int k = 0; k < STATS_KIND_COUNT; k++)
+    for (int i = 0; i < gStats.count[k]; i++) {
+      gStats.series[k][i].produced[gHead] = 0;
+      gStats.series[k][i].consumed[gHead] = 0;
+    }
+}
+
+void Stats_PostTick(World *world, uint64_t tickTime, void *ctx) {
+  (void)world;
+  (void)tickTime;
+  (void)ctx;
+  gTicksInBucket++;
+  if (gTicksInBucket < STATS_TICKS_PER_BUCKET)
+    return;
+  gTicksInBucket = 0;
+  BucketRotate();
+}
+
+int Stats_SeriesCount(StatsKind kind) {
+  if (kind < 0 || kind >= STATS_KIND_COUNT)
+    return 0;
+  return gStats.count[kind];
+}
+
+uint16_t Stats_SeriesId(StatsKind kind, int index) {
+  if (kind < 0 || kind >= STATS_KIND_COUNT || index < 0 ||
+      index >= gStats.count[kind])
+    return 0;
+  return gStats.series[kind][index].id;
+}
+
+int Stats_FindSeries(StatsKind kind, uint16_t id) {
+  if (kind < 0 || kind >= STATS_KIND_COUNT)
+    return STATS_INDEX_NONE;
+  return SeriesFind(kind, id);
+}
+
+uint64_t Stats_SeriesTotal(StatsKind kind, int index, bool consumed) {
+  if (kind < 0 || kind >= STATS_KIND_COUNT || index < 0 ||
+      index >= gStats.count[kind])
+    return 0;
+  const StatsSeries *s = &gStats.series[kind][index];
+  return consumed ? s->totalConsumed : s->totalProduced;
+}
+
+uint64_t Stats_SeriesWindow(StatsKind kind, int index, StatsWindow window,
+                            bool consumed) {
+  if (kind < 0 || kind >= STATS_KIND_COUNT || index < 0 ||
+      index >= gStats.count[kind])
+    return 0;
+  if (window == STATS_WINDOW_ALL)
+    return Stats_SeriesTotal(kind, index, consumed);
+  const StatsSeries *s = &gStats.series[kind][index];
+  int buckets = Stats_WindowBuckets(window);
+  if (buckets > STATS_BUCKETS)
+    buckets = STATS_BUCKETS;
+  uint64_t sum = 0;
+  for (int i = 0; i < buckets; i++) {
+    int b = (gHead - i + STATS_BUCKETS * 2) % STATS_BUCKETS;
+    sum += consumed ? s->consumed[b] : s->produced[b];
+  }
+  return sum;
+}
+
+uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back,
+                            bool consumed) {
+  if (kind < 0 || kind >= STATS_KIND_COUNT || index < 0 ||
+      index >= gStats.count[kind])
+    return 0;
+  if (back < 0)
+    back = 0;
+  if (back >= STATS_BUCKETS)
+    back = STATS_BUCKETS - 1;
+  const StatsSeries *s = &gStats.series[kind][index];
+  int b = (gHead - back + STATS_BUCKETS * 2) % STATS_BUCKETS;
+  return consumed ? s->consumed[b] : s->produced[b];
+}
+
+static bool SaveWriteStats(World *world, uint32_t *len, unsigned char **data,
+                           void *ud) {
+  (void)world;
+  (void)ud;
+  uint32_t version = 1;
+  uint32_t count =
+      (uint32_t)(gStats.count[STATS_KIND_ITEM] + gStats.count[STATS_KIND_FLUID]);
+  size_t size = 4 + 4 + (size_t)count * (1 + 2 + 8 + 8);
+  unsigned char *buf = malloc(size);
+  if (buf == NULL)
+    return false;
+  unsigned char *p = buf;
+  memcpy(p, &version, 4);
+  p += 4;
+  memcpy(p, &count, 4);
+  p += 4;
+  for (int k = 0; k < STATS_KIND_COUNT; k++)
+    for (int i = 0; i < gStats.count[k]; i++) {
+      const StatsSeries *s = &gStats.series[k][i];
+      *p++ = s->kind;
+      memcpy(p, &s->id, 2);
+      p += 2;
+      memcpy(p, &s->totalProduced, 8);
+      p += 8;
+      memcpy(p, &s->totalConsumed, 8);
+      p += 8;
+    }
+  *len = (uint32_t)size;
+  *data = buf;
+  return true;
+}
+
+static bool SaveReadStats(World *world, const unsigned char *data, uint32_t len,
+                          void *ud) {
+  (void)world;
+  (void)ud;
+  if (len < 8)
+    return false;
+  uint32_t version = 0, count = 0;
+  memcpy(&version, data, 4);
+  memcpy(&count, data + 4, 4);
+  if (version != 1)
+    return false;
+  const unsigned char *p = data + 8;
+  const unsigned char *end = data + len;
+  for (uint32_t i = 0; i < count; i++) {
+    if ((size_t)(end - p) < 1 + 2 + 8 + 8)
+      return false;
+    uint8_t kind = *p++;
+    uint16_t id = 0;
+    memcpy(&id, p, 2);
+    p += 2;
+    uint64_t produced = 0, consumed = 0;
+    memcpy(&produced, p, 8);
+    p += 8;
+    memcpy(&consumed, p, 8);
+    p += 8;
+    if (kind >= STATS_KIND_COUNT)
+      continue;
+    int index = SeriesFind((StatsKind)kind, id);
+    if (index == STATS_INDEX_NONE)
+      index = SeriesCreate((StatsKind)kind, id);
+    if (index == STATS_INDEX_NONE)
+      continue;
+    gStats.series[kind][index].totalProduced = produced;
+    gStats.series[kind][index].totalConsumed = consumed;
+  }
+  return true;
+}

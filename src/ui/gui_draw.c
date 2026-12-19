@@ -366,6 +366,8 @@ static void DrawFluidTexture(FluidId id, Rectangle dst) {
   DrawTexturePro(tex, src, dst, (Vector2){0, 0}, 0, WHITE);
 }
 
+void DrawFluidIcon(FluidId id, Rectangle dst) { DrawFluidTexture(id, dst); }
+
 static bool SearchContainsCI(const char *hay, const char *needle) {
   if (needle == NULL || needle[0] == '\0')
     return true;

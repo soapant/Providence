@@ -1,6 +1,8 @@
 #include "game.h"
 #include "commands.h"
 #include "minimap.h"
+#include "stats.h"
+#include "stats_panel.h"
 #include "gui.h"
 #include "ui_inventory.h"
 #include "block.h"
@@ -199,6 +201,7 @@ static void GameInitDataThread(void *arg) {
 }
 
 void Game_Init(GameState *game) {
+  Stats_Init();
   g_deferTextureUploads = true;
   PlatformThread dataThread;
   bool threaded = PlatformThreadCreate(&dataThread, GameInitDataThread, NULL);
@@ -270,6 +273,7 @@ void Game_Init(GameState *game) {
     World_Init(&game->world, initialSeed);
   game->world.dropFn = GameSpawnDrop;
   game->world.dropCtx = game;
+  World_SetPostTickHook(&game->world, Stats_PostTick, NULL);
 
   Vector3 savedPos = {0};
   float yaw = 0.0f, pitch = 0.0f;
@@ -650,6 +654,14 @@ void Game_Update(GameState *game) {
     return;
   }
   if (mapEscaped)
+    game->skipMouseDelta = true;
+
+  bool statsEscaped = StatsPanel_Update(game);
+  if (StatsPanel_IsOpen()) {
+    World_Update(&game->world, game->player.camera.position);
+    return;
+  }
+  if (statsEscaped)
     game->skipMouseDelta = true;
 
   bool cmdEscaped = Commands_Update(game);
@@ -1857,6 +1869,7 @@ void Game_Draw2D(GameState *game) {
     Game_DrawInventory(game);
   Commands_Draw(game);
   Minimap_Draw(game);
+  StatsPanel_Draw(game);
   if (game->paused)
     Game_DrawPauseMenu(game);
 }
@@ -1864,6 +1877,7 @@ void Game_Draw2D(GameState *game) {
 void Game_Shutdown(GameState *game) {
   Game_Autosave(game);
   World_Unload(&game->world);
+  Stats_Shutdown();
   GuiScreen_Free(&game->gui);
   Recipes_Shutdown();
   Machines_Shutdown();

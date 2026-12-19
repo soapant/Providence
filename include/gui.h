@@ -205,6 +205,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
 void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip);
 void DrawStackIcon(const ItemStack *st, float x, float y, float size,
                    bool allowFullDurabilityBar);
+void DrawFluidIcon(FluidId id, Rectangle dst);
 void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
                    float rot);
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor);

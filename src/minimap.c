@@ -117,6 +117,11 @@ static void Minimap_RebuildInto(World *world, Image *image, int blocks, int pcx,
 
 bool Minimap_IsOpen(void) { return mapOpen; }
 
+Rectangle Minimap_Rect(GameState *game) {
+  float size = Ui_Scale(192);
+  return (Rectangle){(float)game->w - size - 12.0f, 12.0f, size, size};
+}
+
 bool Minimap_Update(GameState *game) {
   if (mapOpen) {
     if (IsKeyPressed(KEY_M) || IsKeyPressed(KEY_ESCAPE)) {
@@ -208,8 +213,9 @@ void Minimap_Draw(GameState *game) {
     mapLastUpdate = now;
   }
   float size = Ui_Scale(192);
-  float x = (float)game->w - size - 12.0f;
-  float y = 12.0f;
+  Rectangle mapRect = Minimap_Rect(game);
+  float x = mapRect.x;
+  float y = mapRect.y;
   DrawRectangle((int)x, (int)y, (int)size, (int)size, (Color){0, 0, 0, 190});
   DrawTexturePro(
       mapTex, (Rectangle){0, 0, (float)MINIMAP_BLOCKS, (float)MINIMAP_BLOCKS},

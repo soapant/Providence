@@ -1,5 +1,17 @@
 #include "ui/inv_internal.h"
+#include "stats.h"
 #include <math.h>
+
+static void RecordCraftConsume(const ItemStack *before, const ItemStack *after,
+                               int n, const ItemStack *output) {
+  if (output != NULL && output->id != ITEM_NONE && output->count > 0)
+    Stats_RecordItemProduced(output->id, output->count);
+  for (int i = 0; i < n; i++) {
+    if (before[i].id == ITEM_NONE || after[i].count >= before[i].count)
+      continue;
+    Stats_RecordItemConsumed(before[i].id, before[i].count - after[i].count);
+  }
+}
 
 void UiInventory_Update(GameState *game) {
   static int trackedX = 0, trackedY = 0, trackedZ = 0;
@@ -348,7 +360,10 @@ void UiInventory_Update(GameState *game) {
               break;
             if (!CanAddToInventory(game->mainInv, INV_SLOTS, res))
               break;
+            ItemStack before[9];
+            memcpy(before, game->craftInv, sizeof(before));
             Recipes_Consume(r, game->craftInv, 9);
+            RecordCraftConsume(before, game->craftInv, 9, &res);
             AddToInventory(game->mainInv, INV_SLOTS, res);
           }
         } else {
@@ -358,7 +373,10 @@ void UiInventory_Update(GameState *game) {
                                  game->cursorStack.count + res.count <=
                                      (uint64_t)ItemStack_Max(res.id)));
           if (canTake) {
+            ItemStack before[9];
+            memcpy(before, game->craftInv, sizeof(before));
             Recipes_Consume(r, game->craftInv, 9);
+            RecordCraftConsume(before, game->craftInv, 9, &res);
             if (game->cursorStack.id == 0)
               game->cursorStack = res;
             else
