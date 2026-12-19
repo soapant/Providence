@@ -2,6 +2,7 @@
 #include "energy_tier.h"
 #include "json.h"
 #include "module_init.h"
+#include "deps/stb_ds.h"
 #include <ctype.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -107,6 +108,60 @@ void Material_ColorDisplay(const char *name, char *out, size_t cap) {
 #define FORM_NAME_RING 16
 #define FORM_NAME_CAP 192
 
+static unsigned FormNameHash(const char *s) {
+  unsigned h = 5381u;
+  while (*s != '\0')
+    h = h * 33u + (unsigned char)*s++;
+  return h;
+}
+
+#define FORM_CACHE_SIZE 16
+
+typedef struct {
+  char form[32];
+  int index;
+} FormCacheEntry;
+
+static _Thread_local FormCacheEntry formCache[FORM_CACHE_SIZE];
+
+static int FormFind(const char *form) {
+  FormCacheEntry *ce = &formCache[FormNameHash(form) % FORM_CACHE_SIZE];
+  if (ce->index > 0 && strcmp(ce->form, form) == 0)
+    return ce->index - 1;
+  for (size_t i = 0; i < sizeof(formNames) / sizeof(formNames[0]); i++) {
+    if (strcmp(formNames[i].form, form) != 0)
+      continue;
+    snprintf(ce->form, sizeof(ce->form), "%s", form);
+    ce->index = (int)i + 1;
+    return (int)i;
+  }
+  return -1;
+}
+
+typedef struct {
+  char *key;
+  char *value;
+} DisplayCacheEntry;
+
+static _Thread_local DisplayCacheEntry *displayCache;
+
+static char *DisplayCached(const char *color) {
+  DisplayCacheEntry *e = shgetp_null(displayCache, color);
+  if (e != NULL)
+    return e->value;
+  char display[MATERIAL_NAME_MAX];
+  Material_ColorDisplay(color, display, sizeof(display));
+  char *key = strdup(color);
+  char *value = strdup(display);
+  if (key == NULL || value == NULL) {
+    free(key);
+    free(value);
+    return NULL;
+  }
+  shput(displayCache, key, value);
+  return value;
+}
+
 char *Material_FormName(const char *form, const char *color) {
   static _Thread_local char ring[FORM_NAME_RING][FORM_NAME_CAP];
   static _Thread_local int ringNext;
@@ -116,13 +171,16 @@ char *Material_FormName(const char *form, const char *color) {
   out[0] = '\0';
   if (form == NULL || color == NULL)
     return out;
-  char display[MATERIAL_NAME_MAX];
-  Material_ColorDisplay(color, display, sizeof(display));
-  for (size_t i = 0; i < sizeof(formNames) / sizeof(formNames[0]); i++) {
-    if (strcmp(formNames[i].form, form) != 0)
-      continue;
+  char displayBuf[MATERIAL_NAME_MAX];
+  char *display = DisplayCached(color);
+  if (display == NULL) {
+    Material_ColorDisplay(color, displayBuf, sizeof(displayBuf));
+    display = displayBuf;
+  }
+  int fi = FormFind(form);
+  if (fi >= 0) {
     size_t pos = 0;
-    for (const char *p = formNames[i].fmt; *p != '\0' && pos + 1 < cap;) {
+    for (const char *p = formNames[fi].fmt; *p != '\0' && pos + 1 < cap;) {
       if (p[0] == '{' && p[1] == 'c' && p[2] == '}') {
         for (const char *c = display; *c != '\0' && pos + 1 < cap; c++)
           out[pos++] = *c;

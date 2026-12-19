@@ -115,7 +115,10 @@ typedef struct {
   const char *tags;
 } ItemSeed;
 
+static void TagIndexReset(void);
+
 void Item_InitRegistry(void) {
+  TagIndexReset();
   if (!itemHashMutexReady) {
     PlatformMutexInit(&itemHashMutex);
     itemHashMutexReady = true;
@@ -1116,15 +1119,63 @@ static void ItemParseTags(Item *it) {
   it->parsedTagCount = (int)arrlen(it->parsedTags);
 }
 
-bool Item_HasTag(ItemId id, const char *tag) {
-  if (tag == NULL || tag[0] == 0)
-    return false;
-  Item *it = Item_Get(id);
-  ItemParseTags(it);
-  for (int i = 0; i < it->parsedTagCount; i++) {
-    if (strcmp(it->parsedTags[i], tag) == 0)
-      return true;
+typedef struct {
+  char *key;
+  ItemId *value;
+} TagIndexEntry;
+
+static TagIndexEntry *tagIndex;
+static int tagIndexItemCount = -1;
+
+static void TagIndexReset(void) {
+  for (ptrdiff_t i = 0; i < shlen(tagIndex); i++)
+    arrfree(tagIndex[i].value);
+  hmfree(tagIndex);
+  tagIndex = NULL;
+  tagIndexItemCount = -1;
+}
+
+static void TagIndexRebuild(void) {
+  int count = (int)Item_Count();
+  if (tagIndexItemCount == count)
+    return;
+  TagIndexReset();
+  tagIndexItemCount = count;
+  for (ItemId id = 1; id < count; id++) {
+    Item *it = Item_Get(id);
+    if (it == NULL)
+      continue;
+    ItemParseTags(it);
+    for (int t = 0; t < it->parsedTagCount; t++) {
+      ItemId *list = shget(tagIndex, it->parsedTags[t]);
+      arrput(list, id);
+      shput(tagIndex, it->parsedTags[t], list);
+    }
   }
+}
+
+const ItemId *Item_TagItems(const char *tag, int *count) {
+  if (count != NULL)
+    *count = 0;
+  if (tag == NULL || tag[0] == 0)
+    return NULL;
+  TagIndexRebuild();
+  ItemId *list = shget(tagIndex, tag);
+  if (list == NULL)
+    return NULL;
+  if (count != NULL)
+    *count = (int)arrlen(list);
+  return list;
+}
+
+bool Item_HasTag(ItemId id, const char *tag) {
+  if (id == ITEM_NONE)
+    return false;
+  int n = 0;
+  const ItemId *ids = Item_TagItems(tag, &n);
+  for (int i = 0; i < n; i++)
+    if (ids[i] == id)
+      return true;
   return false;
 }
 
@@ -1316,6 +1367,7 @@ void Item_FlushPendingAtlas(void) {
 }
 
 void Item_UnloadRegistry(void) {
+  TagIndexReset();
   if (registry != NULL) {
     for (int i = 0; i < itemCount; i++) {
       for (int t = 0; t < registry[i].parsedTagCount; t++)

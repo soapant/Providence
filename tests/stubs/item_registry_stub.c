@@ -36,6 +36,13 @@ bool Item_HasTag(ItemId id, const char *tag) {
   return false;
 }
 
+const ItemId *Item_TagItems(const char *tag, int *count) {
+  (void)tag;
+  if (count != NULL)
+    *count = 0;
+  return NULL;
+}
+
 ItemId Item_Count(void) { return (ItemId)testItemCount; }
 
 bool ItemStack_Wear(ItemStack *stack) {

@@ -692,9 +692,10 @@ static RecipeTagItems *RecipeTagItemsFor(const char *tag) {
   RecipeTagItems *e = &entry->value;
   e->count = 0;
   e->itemCount = ic;
-  for (ItemId id = 1; id < ic; id++) {
-    if (!Item_HasTag(id, tag))
-      continue;
+  int tagCount = 0;
+  const ItemId *tagged = Item_TagItems(tag, &tagCount);
+  for (int ti = 0; ti < tagCount; ti++) {
+    ItemId id = tagged[ti];
     if (e->count >= e->cap) {
       int nc = e->cap == 0 ? 16 : e->cap * 2;
       ItemId *grown = realloc(e->ids, (size_t)nc * sizeof(ItemId));
@@ -783,24 +784,25 @@ typedef struct {
 } VoltageLookupEntry;
 
 static VoltageLookupEntry voltageFormCache[VOLT_COUNT][128];
-static int voltageFormCacheCount[VOLT_COUNT];
 static VoltageLookupEntry voltagePartCache[VOLT_COUNT][64];
-static int voltagePartCacheCount[VOLT_COUNT];
+
+static unsigned RecipeNameHash(const char *s) {
+  unsigned h = 5381u;
+  while (*s != '\0')
+    h = h * 33u + (unsigned char)*s++;
+  return h;
+}
 
 static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
   if (form == NULL || strlen(form) >= sizeof(voltageFormCache[0][0].key))
     return RecipeDef_FindVoltageFormScan(tier, form);
-  for (int i = 0; i < voltageFormCacheCount[tier]; i++)
-    if (strcmp(voltageFormCache[tier][i].key, form) == 0)
-      return voltageFormCache[tier][i].id;
+  VoltageLookupEntry *ce =
+      &voltageFormCache[tier][RecipeNameHash(form) & 127u];
+  if (ce->key[0] != '\0' && strcmp(ce->key, form) == 0)
+    return ce->id;
   ItemId id = RecipeDef_FindVoltageFormScan(tier, form);
-  int n = voltageFormCacheCount[tier];
-  if (n < (int)(sizeof(voltageFormCache[0]) / sizeof(voltageFormCache[0][0]))) {
-    snprintf(voltageFormCache[tier][n].key, sizeof(voltageFormCache[0][0].key),
-             "%s", form);
-    voltageFormCache[tier][n].id = id;
-    voltageFormCacheCount[tier] = n + 1;
-  }
+  snprintf(ce->key, sizeof(ce->key), "%s", form);
+  ce->id = id;
   return id;
 }
 
@@ -809,17 +811,13 @@ static ItemId RecipeDef_FindVoltagePart(VoltageTier tier, const char *part) {
     return ITEM_NONE;
   if (strlen(part) >= sizeof(voltagePartCache[0][0].key))
     return RecipeDef_FindVoltagePartScan(tier, part);
-  for (int i = 0; i < voltagePartCacheCount[tier]; i++)
-    if (strcmp(voltagePartCache[tier][i].key, part) == 0)
-      return voltagePartCache[tier][i].id;
+  VoltageLookupEntry *ce =
+      &voltagePartCache[tier][RecipeNameHash(part) & 63u];
+  if (ce->key[0] != '\0' && strcmp(ce->key, part) == 0)
+    return ce->id;
   ItemId id = RecipeDef_FindVoltagePartScan(tier, part);
-  int n = voltagePartCacheCount[tier];
-  if (n < (int)(sizeof(voltagePartCache[0]) / sizeof(voltagePartCache[0][0]))) {
-    snprintf(voltagePartCache[tier][n].key, sizeof(voltagePartCache[0][0].key),
-             "%s", part);
-    voltagePartCache[tier][n].id = id;
-    voltagePartCacheCount[tier] = n + 1;
-  }
+  snprintf(ce->key, sizeof(ce->key), "%s", part);
+  ce->id = id;
   return id;
 }
 
@@ -975,8 +973,8 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
 }
 
 static void Recipes_FlushQueuedDefs(void) {
-  memset(voltageFormCacheCount, 0, sizeof(voltageFormCacheCount));
-  memset(voltagePartCacheCount, 0, sizeof(voltagePartCacheCount));
+  memset(voltageFormCache, 0, sizeof(voltageFormCache));
+  memset(voltagePartCache, 0, sizeof(voltagePartCache));
   for (int q = 0; q < queuedRecipeDefCount; q++) {
     const RecipeDef *def = queuedRecipeDefs[q].def;
     const char *machineId = def != NULL && def->machine != NULL
@@ -1440,26 +1438,16 @@ bool Recipe_ParseTier(const char *file, int line, VoltageTier tier,
 
 bool Recipe_ParseWithTech(const char *file, int line, VoltageTier tech,
                           const char *str) {
-  StrBuf sb;
-  SB_Init(&sb);
-  SB_Append(&sb, str);
-  SB_Append(&sb, " | sci:");
-  SB_Append(&sb, VoltageTier_Name(tech));
-  bool ok = Recipe_ParseCommon(file, line, recipeContextTier, sb.data);
-  SB_Free(&sb);
-  return ok;
+  char buf[2048];
+  snprintf(buf, sizeof(buf), "%s | sci:%s", str, VoltageTier_Name(tech));
+  return Recipe_ParseCommon(file, line, recipeContextTier, buf);
 }
 
 bool Recipe_ParseTierScoped(const char *file, int line, VoltageTier tier,
                             VoltageTier tech, const char *str) {
-  StrBuf sb;
-  SB_Init(&sb);
-  SB_Append(&sb, str);
-  SB_Append(&sb, " | sci:");
-  SB_Append(&sb, VoltageTier_Name(tech));
-  bool ok = Recipe_ParseCommon(file, line, tier, sb.data);
-  SB_Free(&sb);
-  return ok;
+  char buf[2048];
+  snprintf(buf, sizeof(buf), "%s | sci:%s", str, VoltageTier_Name(tech));
+  return Recipe_ParseCommon(file, line, tier, buf);
 }
 
 bool Recipe_ParseShaped(const char *file, int line, const char *out,

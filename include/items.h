@@ -126,6 +126,7 @@ ItemId Item_ForBlock(uint16_t blockId);
 bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button,
               bool holding);
 bool Item_HasTag(ItemId id, const char *tag);
+const ItemId *Item_TagItems(const char *tag, int *count);
 Texture2D Item_GetAtlasTexture(void);
 
 bool ItemStack_IsEmpty(const ItemStack *s);

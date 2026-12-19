@@ -92,7 +92,14 @@ void Fluid_UnloadRegistry(void) {
 static Color FluidColorFromTexture(const char *path) {
   if (!path)
     return (Color){255, 255, 255, 255};
-  Image img = LoadImage(path);
+  char swatch[512];
+  const char *dot = strrchr(path, '.');
+  if (dot != NULL)
+    snprintf(swatch, sizeof(swatch), "%.*s_fluid%s", (int)(dot - path), path,
+             dot);
+  else
+    snprintf(swatch, sizeof(swatch), "%s_fluid", path);
+  Image img = LoadImage(FileExists(swatch) ? swatch : path);
   if (img.data == NULL)
     return (Color){255, 255, 255, 255};
   ImageFormat(&img, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
