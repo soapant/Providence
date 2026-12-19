@@ -25,6 +25,17 @@ static bool ScienceUse(Item *item, ItemStack *stack, struct GameState *game,
   return true;
 }
 
+void Science_AttachHandlers(void) {
+  ItemId n = Item_Count();
+  for (ItemId i = 1; i < n; i++) {
+    Item *it = Item_Get(i);
+    if (it != NULL && it->onUse == NULL && it->name != NULL &&
+        strstr(it->name, "Science") != NULL && it->scienceTier > 0) {
+      it->onUse = ScienceUse;
+    }
+  }
+}
+
 void Science_Init(void) {
   for (int t = VOLT_LV; t < VOLT_COUNT; t++) {
     const char *tierName = VoltageTier_Name((VoltageTier)t);

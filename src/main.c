@@ -3,6 +3,8 @@
 #include "atlas_bake.h"
 #include "item_chain.h"
 #include "recipes.h"
+#include "registry_cook.h"
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -121,6 +123,34 @@ static int RunBakeAtlas(void) {
   return 0;
 }
 
+static int RunCookRegistries(const char *outPath, const char *hashPath,
+                             uint64_t dataHash) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Cook Registries");
+  RegistryCook_Disable();
+  Game_InitData();
+  bool ok = RegistryCook_Write(outPath, dataHash);
+  if (ok && hashPath != NULL) {
+    char buf[64];
+    snprintf(buf, sizeof(buf), "%llx\n", (unsigned long long)dataHash);
+    FILE *f = fopen(hashPath, "wb");
+    if (f != NULL) {
+      fputs(buf, f);
+      fclose(f);
+    } else {
+      ok = false;
+    }
+  }
+  CloseWindow();
+  if (!ok) {
+    fprintf(stderr, "failed to cook registries: %s\n", outPath);
+    return 1;
+  }
+  printf("%s\n", outPath);
+  return 0;
+}
+
 int main(int argc, char **argv) {
   const char *dumpPath = NULL;
   const char *chainName = NULL;
@@ -133,6 +163,11 @@ int main(int argc, char **argv) {
   char *checkChainTargets[512];
   int checkChainTargetCount = 0;
   bool doBakeAtlas = false;
+  bool doCookRegistries = false;
+  bool noCook = false;
+  const char *cookOut = NULL;
+  const char *cookHashOut = NULL;
+  uint64_t cookHash = 0;
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "--check") == 0) {
       doCheck = true;
@@ -156,8 +191,15 @@ int main(int argc, char **argv) {
         fprintf(stderr, "--check-chain requires at least one target\n");
         return 1;
       }
+    } else if (strcmp(argv[i], "--no-cook") == 0) {
+      noCook = true;
     } else if (strcmp(argv[i], "--bake-atlas") == 0) {
       doBakeAtlas = true;
+    } else if (strcmp(argv[i], "--cook-registries") == 0) {
+      doCookRegistries = true;
+      if (i + 1 < argc) cookOut = argv[++i];
+      if (i + 1 < argc) cookHashOut = argv[++i];
+      if (i + 1 < argc) cookHash = strtoull(argv[++i], NULL, 16);
     } else if (strcmp(argv[i], "--dump") == 0) {
       dumpPath = "build/game_dump.json";
       if (i + 1 < argc && argv[i + 1][0] != '-')
@@ -224,8 +266,13 @@ int main(int argc, char **argv) {
     return RunCheck();
   if (doCheckRecipes)
     return RunCheckRecipes();
+  if (noCook)
+    RegistryCook_Disable();
   if (doBakeAtlas)
     return RunBakeAtlas();
+  if (doCookRegistries)
+    return RunCookRegistries(cookOut ? cookOut : "build/registry_cook.bin",
+                             cookHashOut, cookHash);
   if (dumpPath != NULL)
     return RunDump(dumpPath);
   if (chainName != NULL)

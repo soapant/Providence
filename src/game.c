@@ -18,11 +18,13 @@
 #include "world_internal.h"
 #include "ore_gen.h"
 #include "gas_gen.h"
+#include "science.h"
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "region_select.h"
 #include "atlas_bake.h"
 #include "embedded_assets.h"
+#include "registry_cook.h"
 #include "platform.h"
 #include "deps/raymath.h"
 
@@ -160,17 +162,31 @@ void Game_InitData(void) {
   uint64_t t0 = Platform_NowMicros();
   EmbeddedAssets_EnsureExtracted();
   uint64_t t1 = Platform_NowMicros();
+  RegistryCook_TryLoadEmbedded();
   Module_InitAll();
   uint64_t t2 = Platform_NowMicros();
-  Item_LoadOres("assets/item/ores");
-  Item_LoadMisc("assets/item/misc");
-  Item_LoadVoltageMaterials("assets/item/voltage_materials");
-  Item_LoadTools("core/tools.json");
-  Item_LoadManifest("core/items_data.json");
-  Item_LoadVoltageParts("core/voltage_data.json");
-  Item_LoadProvidence();
-  Item_LoadDusts("core/dust_data.json");
-  Item_InitRegistry();
+  bool cooked = RegistryCook_IsActive();
+  if (cooked) {
+    Machines_Init();
+    if (!RegistryCook_LoadActive()) {
+      cooked = false;
+      TraceLog(LOG_WARNING, "[cook] failed to load cooked registries, falling back");
+    }
+  }
+  if (!cooked) {
+    Item_LoadOres("assets/item/ores");
+    Item_LoadMisc("assets/item/misc");
+    Item_LoadVoltageMaterials("assets/item/voltage_materials");
+    Item_LoadTools("core/tools.json");
+    Item_LoadManifest("core/items_data.json");
+    Item_LoadVoltageParts("core/voltage_data.json");
+    Item_LoadProvidence();
+    Item_LoadDusts("core/dust_data.json");
+    Item_InitRegistry();
+  } else {
+    Backpack_AttachHandlers();
+    Science_AttachHandlers();
+  }
   uint64_t t3 = Platform_NowMicros();
   void FluidContainer_AttachHandlers(void);
   FluidContainer_AttachHandlers();
@@ -178,7 +194,9 @@ void Game_InitData(void) {
   Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
   GasGen_LoadData("core/gas_nodes.json");
   uint64_t t4 = Platform_NowMicros();
-  Recipes_Init();
+  if (!cooked) {
+    Recipes_Init();
+  }
   uint64_t t5 = Platform_NowMicros();
   Tech_Init();
   uint64_t t6 = Platform_NowMicros();

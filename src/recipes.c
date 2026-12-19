@@ -5,6 +5,7 @@
 #include "json.h"
 #include "world.h"
 #include "capability.h"
+#include "registry_cook.h"
 #include "deps/raylib.h"
 #include "deps/stb_ds.h"
 #include <ctype.h>
@@ -635,6 +636,8 @@ static void Recipes_QueueOne(const char *machine, const RecipeDef *def) {
 
 void Recipes_QueueDefsFor(const char *machine, const RecipeDef *defs,
                           int count) {
+  if (RegistryCook_IsActive())
+    return;
   if (defs == NULL || count <= 0)
     return;
   for (int i = 0; i < count; i++)
@@ -1375,6 +1378,8 @@ static bool RecipeStringParser_Options(RecipeStringParser *P, RecipeDef *def,
 
 static bool Recipe_ParseCommon(const char *file, int line, VoltageTier tier,
                                const char *str) {
+  if (RegistryCook_IsActive())
+    return true;
   if (recipeContextMachine == NULL) {
     TraceLog(LOG_WARNING, "[recipes] %s:%d: recipe outside RECIPE_MODULE", file,
              line);
@@ -1453,6 +1458,8 @@ bool Recipe_ParseTierScoped(const char *file, int line, VoltageTier tier,
 bool Recipe_ParseShaped(const char *file, int line, const char *out,
                         const char *r1, const char *r2, const char *r3,
                         const char *const *keys, int keyCount) {
+  if (RegistryCook_IsActive())
+    return true;
   if (recipeContextMachine == NULL) {
     TraceLog(LOG_WARNING, "[recipes] %s:%d: shaped outside RECIPE_MODULE", file,
              line);
@@ -1530,6 +1537,139 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
 void Recipes_Init(void) {
   Machines_Init();
   Recipes_FlushQueuedDefs();
+}
+
+static bool RCookWriteU32(FILE *f, uint32_t v) { return fwrite(&v, 4, 1, f) == 1; }
+static bool RCookWriteU64(FILE *f, uint64_t v) { return fwrite(&v, 8, 1, f) == 1; }
+static bool RCookWriteU16(FILE *f, uint16_t v) { return fwrite(&v, 2, 1, f) == 1; }
+static bool RCookWriteU8(FILE *f, uint8_t v) { return fwrite(&v, 1, 1, f) == 1; }
+static bool RCookWriteBool(FILE *f, bool v) { uint8_t b = v ? 1 : 0; return RCookWriteU8(f, b); }
+static bool RCookReadU32(CookReader *cr, uint32_t *v) { return v && CookReader_Read(cr, v, 4); }
+static bool RCookReadU64(CookReader *cr, uint64_t *v) { return v && CookReader_Read(cr, v, 8); }
+static bool RCookReadU16(CookReader *cr, uint16_t *v) { return v && CookReader_Read(cr, v, 2); }
+static bool RCookReadU8(CookReader *cr, uint8_t *v) { return v && CookReader_Read(cr, v, 1); }
+static bool RCookReadBool(CookReader *cr, bool *v) { uint8_t b = 0; if (!RCookReadU8(cr, &b)) return false; *v = b != 0; return true; }
+
+static bool RCookWriteIngredient(FILE *f, const Ingredient *ing) {
+  if (!RCookWriteU8(f, ing->kind)) return false;
+  if (!RCookWriteU16(f, ing->item)) return false;
+  if (!RCookWriteU16(f, ing->fluid)) return false;
+  if (!RCookWriteU64(f, ing->amount)) return false;
+  if (!RCookWriteU32(f, (uint32_t)ing->tagCount)) return false;
+  for (int i = 0; i < ing->tagCount; i++) {
+    if (fwrite(ing->tags[i], 1, RECIPE_TAG_LEN, f) != RECIPE_TAG_LEN) return false;
+  }
+  return true;
+}
+
+static bool RCookReadIngredient(CookReader *cr, Ingredient *ing) {
+  memset(ing, 0, sizeof(*ing));
+  uint32_t tagCount = 0;
+  if (!RCookReadU8(cr, &ing->kind)) return false;
+  if (!RCookReadU16(cr, &ing->item)) return false;
+  if (!RCookReadU16(cr, &ing->fluid)) return false;
+  if (!RCookReadU64(cr, &ing->amount)) return false;
+  if (!RCookReadU32(cr, &tagCount)) return false;
+  ing->tagCount = (int)tagCount;
+  if (ing->tagCount > 0) {
+    ing->tags = calloc((size_t)ing->tagCount, RECIPE_TAG_LEN);
+    if (ing->tags == NULL) return false;
+    for (int i = 0; i < ing->tagCount; i++) {
+      if (!CookReader_Read(cr, ing->tags[i], RECIPE_TAG_LEN)) return false;
+      ing->tags[i][RECIPE_TAG_LEN - 1] = 0;
+    }
+  }
+  return true;
+}
+
+bool Recipes_WriteCook(FILE *f) {
+  if (f == NULL) return false;
+  if (!RCookWriteU32(f, (uint32_t)recipeCount)) return false;
+  for (int i = 0; i < recipeCount; i++) {
+    const Recipe *r = &recipes[i];
+    if (fwrite(r->machine, 1, RECIPE_MACHINE_NAME_MAX, f) != RECIPE_MACHINE_NAME_MAX) return false;
+    if (!RCookWriteBool(f, r->shaped)) return false;
+    if (!RCookWriteU32(f, (uint32_t)r->inputCount)) return false;
+    if (!RCookWriteU32(f, (uint32_t)r->outputCount)) return false;
+    if (!RCookWriteU32(f, r->time)) return false;
+    if (!RCookWriteU8(f, (uint8_t)r->energyType)) return false;
+    if (!RCookWriteU32(f, r->euPerTick)) return false;
+    if (!RCookWriteU8(f, r->voltageFloor)) return false;
+    if (!RCookWriteU8(f, r->scienceTier)) return false;
+    if (!RCookWriteU8(f, r->mode)) return false;
+    for (int j = 0; j < r->inputCount; j++)
+      if (!RCookWriteIngredient(f, &r->inputs[j])) return false;
+    for (int j = 0; j < r->outputCount; j++)
+      if (!RCookWriteIngredient(f, &r->outputs[j])) return false;
+    for (int j = 0; j < r->outputCount; j++) {
+      uint8_t ch = r->outputChance ? r->outputChance[j] : 100;
+      if (!RCookWriteU8(f, ch)) return false;
+    }
+    bool hasNC = r->inputNonconsumable != NULL;
+    if (!RCookWriteBool(f, hasNC)) return false;
+    if (hasNC) {
+      for (int j = 0; j < r->inputCount; j++)
+        if (!RCookWriteU8(f, r->inputNonconsumable[j])) return false;
+    }
+  }
+  return true;
+}
+
+bool Recipes_LoadCook(CookReader *cr) {
+  if (cr == NULL) return false;
+  uint32_t count = 0;
+  if (!RCookReadU32(cr, &count)) return false;
+  Recipes_Clear();
+  for (int i = 0; i < (int)arrlen(machineBuckets); i++)
+    RecipeBucket_Reset(&machineBuckets[i]);
+  for (uint32_t i = 0; i < count; i++) {
+    Recipe r;
+    memset(&r, 0, sizeof(r));
+    if (!CookReader_Read(cr, r.machine, RECIPE_MACHINE_NAME_MAX)) { Recipe_Free(&r); return false; }
+    r.machine[RECIPE_MACHINE_NAME_MAX - 1] = 0;
+    uint32_t inN = 0, outN = 0;
+    if (!RCookReadBool(cr, &r.shaped)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU32(cr, &inN)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU32(cr, &outN)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU32(cr, &r.time)) { Recipe_Free(&r); return false; }
+    uint8_t et = 0;
+    if (!RCookReadU8(cr, &et)) { Recipe_Free(&r); return false; }
+    r.energyType = (RecipeEnergyType)et;
+    if (!RCookReadU32(cr, &r.euPerTick)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU8(cr, &r.voltageFloor)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU8(cr, &r.scienceTier)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU8(cr, &r.mode)) { Recipe_Free(&r); return false; }
+    r.inputCount = (int)inN;
+    r.outputCount = (int)outN;
+    if (r.inputCount > 0) {
+      r.inputs = calloc((size_t)r.inputCount, sizeof(Ingredient));
+      if (r.inputs == NULL) { Recipe_Free(&r); return false; }
+    }
+    if (r.outputCount > 0) {
+      r.outputs = calloc((size_t)r.outputCount, sizeof(Ingredient));
+      r.outputChance = calloc((size_t)r.outputCount, sizeof(uint8_t));
+      if (r.outputs == NULL || r.outputChance == NULL) { Recipe_Free(&r); return false; }
+    }
+    for (int j = 0; j < r.inputCount; j++)
+      if (!RCookReadIngredient(cr, &r.inputs[j])) { Recipe_Free(&r); return false; }
+    for (int j = 0; j < r.outputCount; j++)
+      if (!RCookReadIngredient(cr, &r.outputs[j])) { Recipe_Free(&r); return false; }
+    for (int j = 0; j < r.outputCount; j++) {
+      uint8_t ch = 100;
+      if (!RCookReadU8(cr, &ch)) { Recipe_Free(&r); return false; }
+      r.outputChance[j] = ch;
+    }
+    bool hasNC = false;
+    if (!RCookReadBool(cr, &hasNC)) { Recipe_Free(&r); return false; }
+    if (hasNC) {
+      r.inputNonconsumable = calloc((size_t)r.inputCount, sizeof(uint8_t));
+      if (r.inputNonconsumable == NULL && r.inputCount > 0) { Recipe_Free(&r); return false; }
+      for (int j = 0; j < r.inputCount; j++)
+        if (!RCookReadU8(cr, &r.inputNonconsumable[j])) { Recipe_Free(&r); return false; }
+    }
+    Recipes_Register(r);
+  }
+  return true;
 }
 
 void Recipes_Shutdown(void) {
@@ -2204,3 +2344,8 @@ int Recipes_FindByOutput(ItemId id, int *outIndices, int max) {
 int Recipes_FindByInput(ItemId id, int *outIndices, int max) {
   return RecipeLookupCached(id, outIndices, max, false);
 }
+
+
+
+
+

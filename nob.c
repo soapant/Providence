@@ -32,7 +32,10 @@ static const char *embedded_stub_c =
     "const int providence_blocks_atlas_pixelSize = 0;\n"
     "const unsigned char *providence_assets_pack = 0;\n"
     "const unsigned int providence_assets_pack_len = 0;\n"
-    "const unsigned long long providence_assets_pack_hash = 0ULL;\n";
+    "const unsigned long long providence_assets_pack_hash = 0ULL;\n"
+    "const unsigned char *providence_registry_cook_blob = 0;\n"
+    "const unsigned int providence_registry_cook_blob_len = 0;\n"
+    "const unsigned long long providence_registry_cook_hash = 0ULL;\n";
 
 static Nob_File_Paths sources = {0};
 static Nob_File_Paths headers = {0};
@@ -624,6 +627,36 @@ static bool gen_embedded_run(void) {
                  (unsigned long long)gen_data_hash(pack.items, pack.count));
   nob_sb_free(pack);
 
+  {
+    Nob_String_Builder cook = {0};
+    unsigned long long cookHash = 0;
+    if (nob_read_entire_file("build/registry_cook.bin", &cook) && cook.count > 0) {
+      Nob_String_Builder hashSb = {0};
+      if (nob_read_entire_file("build/registry_cook.hash", &hashSb) && hashSb.count > 0) {
+        char tmp[64] = {0};
+        size_t n = hashSb.count < sizeof(tmp) - 1 ? hashSb.count : sizeof(tmp) - 1;
+        memcpy(tmp, hashSb.items, n);
+        cookHash = strtoull(tmp, NULL, 16);
+      }
+      nob_sb_free(hashSb);
+      nob_sb_append_cstr(&lines, "__asm__(\n");
+      nob_sb_append_cstr(&lines, "\".section .rodata\\n\"\n");
+      nob_sb_append_cstr(&lines, "\".global providence_registry_cook_data\\n\"\n");
+      nob_sb_append_cstr(&lines, "\"providence_registry_cook_data:\\n\"\n");
+      nob_sb_append_cstr(&lines, "\".incbin \\\"build/registry_cook.bin\\\"\\n\"\n");
+      nob_sb_append_cstr(&lines, ");\n");
+      nob_sb_append_cstr(&lines, "extern const unsigned char providence_registry_cook_data[];\n");
+      nob_sb_append_cstr(&lines, "const unsigned char *providence_registry_cook_blob = providence_registry_cook_data;\n");
+      nob_sb_appendf(&lines, "const unsigned int providence_registry_cook_blob_len = %zuU;\n", cook.count);
+      nob_sb_appendf(&lines, "const unsigned long long providence_registry_cook_hash = %lluULL;\n", cookHash);
+    } else {
+      nob_sb_append_cstr(&lines, "const unsigned char *providence_registry_cook_blob = 0;\n");
+      nob_sb_append_cstr(&lines, "const unsigned int providence_registry_cook_blob_len = 0;\n");
+      nob_sb_append_cstr(&lines, "const unsigned long long providence_registry_cook_hash = 0ULL;\n");
+    }
+    nob_sb_free(cook);
+  }
+
   bool textSame = false;
   Nob_String_Builder existingC = {0};
   if (nob_read_entire_file("build/embedded_data.c", &existingC) &&
@@ -843,6 +876,27 @@ static uint64_t atlas_inputs_hash(void) {
   return atlasHashAcc;
 }
 
+static uint64_t cook_inputs_hash(void) {
+  uint64_t h = 1469598103934665603ULL;
+  const char *files[] = {"src/items.c", "src/recipes.c", "src/block.c",
+                         "src/material_data.c", "src/fluids.c",
+                         "src/registry_cook.c", "include/registry_cook.h",
+                         "nob.c"};
+  for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
+    h = atlas_hash_add(h, files[i]);
+  atlasHashAcc = h;
+  nob_walk_dir("core", atlas_collect_file);
+  nob_walk_dir("assets/item", atlas_collect_file);
+  nob_walk_dir("assets/block/ores", atlas_collect_file);
+  nob_walk_dir("assets/block/providence", atlas_collect_file);
+  nob_walk_dir("src/recipes", atlas_collect_file);
+  nob_walk_dir("src/items", atlas_collect_file);
+  nob_walk_dir("src/machines", atlas_collect_file);
+  nob_walk_dir("src/multiblocks", atlas_collect_file);
+  nob_walk_dir("src/cables", atlas_collect_file);
+  return atlasHashAcc;
+}
+
 static void print_usage(const char *prog) {
   printf("Usage: %s [options] \n", prog);
   printf("  -r, --run           Build and run \n");
@@ -1028,7 +1082,23 @@ int main(int argc, char **argv) {
     }
     nob_sb_free(stamp);
   }
-  if (!atlasStampOk) {
+  uint64_t cookHash = cook_inputs_hash();
+  bool cookStampOk = false;
+  {
+    Nob_String_Builder stamp = {0};
+    if (nob_read_entire_file("build/registry_cook.stamp", &stamp) &&
+        stamp.count > 0) {
+      char stampBuf[64];
+      size_t n = stamp.count < sizeof(stampBuf) - 1 ? stamp.count
+                                                    : sizeof(stampBuf) - 1;
+      memcpy(stampBuf, stamp.items, n);
+      stampBuf[n] = '\0';
+      cookStampOk = (strtoull(stampBuf, NULL, 16) == cookHash) &&
+                    nob_file_exists("build/registry_cook.bin");
+    }
+    nob_sb_free(stamp);
+  }
+  if (!atlasStampOk || !cookStampOk) {
     if (!gen_embedded_run() &&
         !nob_write_entire_file("build/embedded_data.c", embedded_stub_c,
                                strlen(embedded_stub_c)))
@@ -1116,6 +1186,40 @@ int main(int argc, char **argv) {
       snprintf(stampBuf, sizeof(stampBuf), "%llu\n",
                (unsigned long long)atlasHash);
       if (!nob_write_entire_file("build/atlas_stamp.txt", stampBuf,
+                                 strlen(stampBuf)))
+        return 1;
+      nob_log(NOB_INFO, "Build successful!");
+    }
+  }
+  {
+    if (!cookStampOk) {
+      nob_log(NOB_INFO, "Cooking registries...");
+      Nob_Cmd cook = {0};
+      nob_cmd_append(&cook, BIN_OUTPUT, "--cook-registries",
+                     "build/registry_cook.bin", "build/registry_cook.hash",
+                     nob_temp_sprintf("%llx", (unsigned long long)cookHash));
+      if (!nob_cmd_run(&cook))
+        return 1;
+      if (!gen_embedded_run())
+        return 1;
+      Nob_Cmd cc = {0};
+      nob_cc(&cc);
+      nob_cmd_append(&cc, "-Wall", "-Wextra", "-ggdb", "-O3",
+                     "-Wno-missing-field-initializers");
+      nob_cmd_append(&cc, "-Iinclude");
+#ifndef _WIN32
+      nob_cmd_append(&cc, "-pthread");
+#endif
+      nob_cmd_append(&cc, "-c", "build/embedded_data.c");
+      nob_cmd_append(&cc, "-o", strdup(get_obj_path("build/embedded_data.c")));
+      if (!nob_cmd_run(&cc))
+        return 1;
+      if (!build_link_game(&objs))
+        return 1;
+      char stampBuf[64];
+      snprintf(stampBuf, sizeof(stampBuf), "%llx\n",
+               (unsigned long long)cookHash);
+      if (!nob_write_entire_file("build/registry_cook.stamp", stampBuf,
                                  strlen(stampBuf)))
         return 1;
       nob_log(NOB_INFO, "Build successful!");

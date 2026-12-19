@@ -97,6 +97,13 @@ static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
   return button == ITEM_USE_RIGHT && Backpack_TryOpen(game, stack);
 }
 
+void Backpack_AttachHandlers(void) {
+  ItemId id = Item_FromName("Backpack");
+  Item *it = Item_Get(id);
+  if (it != NULL && it->onUse == NULL)
+    it->onUse = BackpackUse;
+}
+
 static void BackpackInit(void) {
   Input_RegisterKeybind(KEY_B, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
                         BackpackKeybind, NULL);
