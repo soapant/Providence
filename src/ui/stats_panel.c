@@ -65,6 +65,8 @@ static const char *TabLabel[PANEL_TABS] = {"Items", "Fluids", "Energy"};
 
 static const char *WindowLabel(StatsWindow window) {
   switch (window) {
+  case STATS_WINDOW_1S:
+    return "1s";
   case STATS_WINDOW_5S:
     return "5s";
   case STATS_WINDOW_1M:
@@ -471,8 +473,7 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
     DrawSeriesIcon(e->id, icon);
 
     char amount[32];
-    double windowMinutes = (double)Stats_WindowTicks(gWindow) /
-                           (double)TICK_HZ / 60.0;
+    double windowMinutes = Stats_WindowMinutes(gWindow);
     FormatValue(amount, sizeof(amount),
                 (consumed ? e->consRate : e->prodRate) * windowMinutes,
                 false);

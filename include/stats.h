@@ -17,7 +17,8 @@ typedef enum StatsKind {
 } StatsKind;
 
 typedef enum StatsWindow {
-  STATS_WINDOW_5S = 0,
+  STATS_WINDOW_1S = 0,
+  STATS_WINDOW_5S,
   STATS_WINDOW_1M,
   STATS_WINDOW_10M,
   STATS_WINDOW_1H,
@@ -54,3 +55,4 @@ int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
                         bool consumed, int *machineIndexOut);
 int Stats_WindowBuckets(StatsWindow window);
 uint64_t Stats_WindowTicks(StatsWindow window);
+double Stats_WindowMinutes(StatsWindow window);

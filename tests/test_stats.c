@@ -15,6 +15,9 @@ int main(void) {
   assert(Stats_SeriesCount(STATS_KIND_ITEM) == 0);
   assert(Stats_SeriesCount(STATS_KIND_FLUID) == 0);
 
+  assert(Stats_WindowMinutes(STATS_WINDOW_1M) == 1.0);
+  assert(Stats_WindowTicks(STATS_WINDOW_1S) == TICK_HZ);
+
   Stats_RecordItemProduced(10, 5);
   Stats_RecordItemProduced(10, 3);
   Stats_RecordItemConsumed(10, 2);
@@ -62,6 +65,18 @@ int main(void) {
   assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_24H, false) ==
          0);
   assert(Stats_SeriesTotal(STATS_KIND_ITEM, cidx, false) == 5);
+
+  static World fake;
+  memset(&fake, 0, sizeof(fake));
+  fake.tickHz = 10.0f;
+  Stats_PostTick(&fake, 0, NULL);
+  Stats_RecordItemProduced(13, 1);
+  int tidx = Stats_FindSeries(STATS_KIND_ITEM, 13);
+  assert(tidx >= 0);
+  assert(Stats_WindowTicks(STATS_WINDOW_5S) == 50);
+  assert(Stats_WindowMinutes(STATS_WINDOW_5S) == 50.0 / 10.0 / 60.0);
+  assert(Stats_SeriesPace(STATS_KIND_ITEM, tidx, STATS_WINDOW_5S, false) ==
+         12.0);
 
   Stats_RecordFluidProduced(3, 100);
   assert(Stats_SeriesCount(STATS_KIND_FLUID) == 1);

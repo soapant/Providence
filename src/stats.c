@@ -4,7 +4,6 @@
 #include <string.h>
 
 #define STATS_MACHINE_SLOTS 64
-#define STATS_COARSE_TICKS_PER_BUCKET (TICK_HZ * 60)
 #define STATS_COARSE_BUCKETS (24 * 60)
 
 typedef struct {
@@ -40,7 +39,13 @@ static int gHead;
 static int gTicksInBucket;
 static int gCoarseHead;
 static int gCoarseTicks;
+static float gTickHz = (float)TICK_HZ;
 static uint64_t gTick;
+
+static int CoarseTicksPerBucket(void) {
+  float hz = gTickHz > 0.0f ? gTickHz : (float)TICK_HZ;
+  return (int)(hz * 60.0f + 0.5f);
+}
 
 static bool SaveWriteStats(World *world, uint32_t *len, unsigned char **data,
                            void *ud);
@@ -48,23 +53,34 @@ static bool SaveReadStats(World *world, const unsigned char *data, uint32_t len,
                           void *ud);
 
 uint64_t Stats_WindowTicks(StatsWindow window) {
+  uint64_t hz = (uint64_t)(gTickHz > 0.0f ? gTickHz : (float)TICK_HZ);
   switch (window) {
+  case STATS_WINDOW_1S:
+    return 1ull * hz;
   case STATS_WINDOW_5S:
-    return 5ull * TICK_HZ;
+    return 5ull * hz;
   case STATS_WINDOW_1M:
-    return 60ull * TICK_HZ;
+    return 60ull * hz;
   case STATS_WINDOW_10M:
-    return 600ull * TICK_HZ;
+    return 600ull * hz;
   case STATS_WINDOW_1H:
-    return 3600ull * TICK_HZ;
+    return 3600ull * hz;
   case STATS_WINDOW_10H:
-    return 36000ull * TICK_HZ;
+    return 36000ull * hz;
   case STATS_WINDOW_24H:
-    return 86400ull * TICK_HZ;
+    return 86400ull * hz;
   case STATS_WINDOW_ALL:
   default:
     return UINT64_MAX;
   }
+}
+
+double Stats_WindowMinutes(StatsWindow window) {
+  double hz = gTickHz > 0.0f ? (double)gTickHz : (double)TICK_HZ;
+  uint64_t ticks = Stats_WindowTicks(window);
+  if (ticks == UINT64_MAX)
+    ticks = gTick;
+  return (double)ticks / hz / 60.0;
 }
 
 int Stats_WindowBuckets(StatsWindow window) {
@@ -73,7 +89,7 @@ int Stats_WindowBuckets(StatsWindow window) {
     return STATS_BUCKETS;
   if (window <= STATS_WINDOW_10M)
     return (int)(ticks / STATS_TICKS_PER_BUCKET);
-  return (int)(ticks / STATS_COARSE_TICKS_PER_BUCKET);
+  return (int)(ticks / (uint64_t)CoarseTicksPerBucket());
 }
 
 void Stats_Init(void) {
@@ -82,6 +98,7 @@ void Stats_Init(void) {
   gTicksInBucket = 0;
   gCoarseHead = 0;
   gCoarseTicks = 0;
+  gTickHz = (float)TICK_HZ;
   gTick = 0;
   World_RegisterSaveSection("stats", SaveWriteStats, SaveReadStats, NULL);
 }
@@ -96,6 +113,7 @@ void Stats_Shutdown(void) {
   gTicksInBucket = 0;
   gCoarseHead = 0;
   gCoarseTicks = 0;
+  gTickHz = (float)TICK_HZ;
   gTick = 0;
 }
 
@@ -245,9 +263,10 @@ static void CoarseBucketRotate(void) {
 }
 
 void Stats_PostTick(World *world, uint64_t tickTime, void *ctx) {
-  (void)world;
   (void)tickTime;
   (void)ctx;
+  if (world != NULL && world->tickHz > 0.0f)
+    gTickHz = world->tickHz;
   gTick++;
   gTicksInBucket++;
   gCoarseTicks++;
@@ -255,7 +274,7 @@ void Stats_PostTick(World *world, uint64_t tickTime, void *ctx) {
     gTicksInBucket = 0;
     BucketRotate();
   }
-  if (gCoarseTicks >= STATS_COARSE_TICKS_PER_BUCKET) {
+  if (gCoarseTicks >= CoarseTicksPerBucket()) {
     gCoarseTicks = 0;
     CoarseBucketRotate();
   }
@@ -338,7 +357,8 @@ double Stats_SeriesPace(StatsKind kind, int index, StatsWindow window,
     span = gTick;
   if (span == 0)
     return 0.0;
-  return (double)amount * (60.0 * (double)TICK_HZ) / (double)span;
+  double hz = gTickHz > 0.0f ? (double)gTickHz : (double)TICK_HZ;
+  return (double)amount * (60.0 * hz) / (double)span;
 }
 
 int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
