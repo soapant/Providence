@@ -1,0 +1,156 @@
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include "world.h"
+#include "module_init.h"
+#include "items.h"
+#include "block.h"
+#include "block_keys.h"
+#include "machines.h"
+#include "recipes.h"
+#include "fluids.h"
+#include "capability.h"
+
+static void InitGame(void) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "t");
+  Block_LoadCoreData("core/blocks_data.json");
+  Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
+  Module_InitPriority(MODULE_PRIO_CABLE_CONTENT);
+  Module_InitPriority(MODULE_PRIO_CONDUIT_CONTENT);
+  Block_LoadCoreData("core/blocks_data.json");
+  Block_InitRegistry();
+  Item_LoadManifest("core/items_data.json");
+  Item_InitRegistry();
+  Recipes_Init();
+  Fluid_InitRegistry();
+  Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
+}
+
+REGISTER_MACHINE(test_power_source, "Test Power Source",
+                 (.id = "test_power_source", .name = "Test Power Source",
+                  .kind = MACHINE_KIND_EU_PRODUCER, .voltageTier = VOLT_ULV,
+                  .energyStorageCount = 1,
+                  .energyStorages = {{.output = true}}),
+                 (.name = "Test Power Source",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Test Power Source"));
+
+REGISTER_MACHINE(test_power_sink, "Test Power Sink",
+                 (.id = "test_power_sink", .name = "Test Power Sink",
+                  .voltageTier = VOLT_ULV, .energyStorageCount = 1,
+                  .energyStorages = {{.input = true}}),
+                 (.name = "Test Power Sink",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Test Power Sink"));
+
+REGISTER_MACHINE(test_item_source, "Test Item Source",
+                 (.id = "test_item_source", .name = "Test Item Source",
+                  .slotCount = 1, .slots = MACHINE_SLOTS(MACHINE_SLOT_OUT)),
+                 (.name = "Test Item Source",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Test Item Source"));
+
+REGISTER_MACHINE(test_item_sink, "Test Item Sink",
+                 (.id = "test_item_sink", .name = "Test Item Sink",
+                  .slotCount = 1, .slots = MACHINE_SLOTS(MACHINE_SLOT_IN)),
+                 (.name = "Test Item Sink",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Test Item Sink"));
+
+static World w;
+
+static uint64_t EnergyAt(int x, int y, int z) {
+  uint64_t a = 0, c = 0;
+  World_BlockStateGetEnergy(&w, x, y, z, 0, &a, &c);
+  return a;
+}
+
+static BlockId Place(int x, int y, int z, const char *name) {
+  BlockId id = Block_FromName(name);
+  assert(id != BLOCK_AIR);
+  World_SetBlock(&w, x, y, z, id);
+  return id;
+}
+
+int main(void) {
+  InitGame();
+  World_Init(&w, 0);
+  w.render_distance = 2;
+  for (int i = 0; i < 300; i++)
+    World_Update(&w, (Vector3){0, 0, 0});
+
+  int y = -20;
+
+  {
+    int x0 = 2, z0 = 2;
+    Place(x0, y, z0, "Test Power Source");
+    Place(x0 + 1, y, z0, "Tin 2x Wire");
+    Place(x0 + 1, y, z0 + 1, "Test Power Sink");
+    assert(
+        World_BlockStateSetEnergyEx(&w, x0, y, z0, 0, 100000, 100000, 0, 1000));
+    for (int t = 0; t < 100; t++)
+      World_Tick(&w);
+    assert(EnergyAt(x0 + 1, y, z0 + 1) > 0);
+    assert(EnergyAt(x0, y, z0) + EnergyAt(x0 + 1, y, z0) +
+               EnergyAt(x0 + 1, y, z0 + 1) ==
+           100000);
+  }
+
+  {
+    int x0 = 2, z0 = 8;
+    Place(x0, y, z0, "Test Power Source");
+    for (int i = 1; i <= 6; i++)
+      Place(x0 + i, y, z0, "Tin 2x Wire");
+    for (int i = 1; i <= 6; i++)
+      Place(x0 + i, y, z0 + 1, "Test Power Sink");
+    assert(
+        World_BlockStateSetEnergyEx(&w, x0, y, z0, 0, 100000, 100000, 0, 1000));
+    for (int t = 0; t < 600; t++)
+      World_Tick(&w);
+    uint64_t total = EnergyAt(x0, y, z0);
+    for (int i = 1; i <= 6; i++) {
+      total += EnergyAt(x0 + i, y, z0);
+      total += EnergyAt(x0 + i, y, z0 + 1);
+    }
+    assert(total == 100000);
+    assert(EnergyAt(x0 + 1, y, z0 + 1) > 0);
+    assert(EnergyAt(x0 + 2, y, z0 + 1) > 0);
+  }
+
+  {
+    int x0 = 2, z0 = 14;
+    Place(x0, y, z0, "Test Item Source");
+    Place(x0 + 1, y, z0, "Item Conduit");
+    Place(x0 + 2, y, z0, "Test Item Sink");
+    BlockState *kst = World_EnsureBlockState(&w, x0 + 1, y, z0);
+    assert(kst != NULL);
+    assert(BlockState_SetInt(kst, BLOCK_FACE_MODE_KEY, 1 << BLOCK_DIR_POS_X));
+    ItemId sand = Item_FromName("Sand");
+    assert(sand != ITEM_NONE);
+    assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,
+                                   (ItemStack){sand, 16, {0, 0}}));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    ItemStack got = {0};
+    assert(World_BlockStateGetSlot(&w, x0 + 2, y, z0, 0, &got));
+    assert(got.id == sand && got.count > 0);
+
+    assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,
+                                   (ItemStack){sand, 16, {0, 0}}));
+    assert(Machine_CycleSideIo(&w, x0 + 2, y, z0, BLOCK_DIR_NEG_X));
+    assert(Machine_CycleSideIo(&w, x0 + 2, y, z0, BLOCK_DIR_NEG_X));
+    uint64_t before = got.count;
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(World_BlockStateGetSlot(&w, x0 + 2, y, z0, 0, &got));
+    assert(got.count == before);
+  }
+
+  World_Unload(&w);
+  CloseWindow();
+  printf("ok\n");
+  return 0;
+}
