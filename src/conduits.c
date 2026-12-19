@@ -83,38 +83,37 @@ static void ConduitFilterClick(GuiSlot *slot, ItemStack *cursor, int button,
   ConduitFilterSync(scr);
 }
 
-static void ConduitFilterModeClick(GuiSlot *slot, ItemStack *cursor, int button,
-                                   GuiScreen *scr, void *user) {
-  (void)cursor;
-  (void)button;
-  (void)user;
-  BlockState *st = World_EnsureBlockState(scr->boundWorld, scr->boundX,
-                                         scr->boundY, scr->boundZ);
-  if (st == NULL)
-    return;
-  int mode = !BlockState_GetInt(st, CONDUIT_FILTER_MODE_KEY, 0);
-  BlockState_SetInt(st, CONDUIT_FILTER_MODE_KEY, mode);
-  slot->cornerText = mode ? "BL" : "WL";
-}
-
 static void ConduitFilterDraw(GuiScreen *scr, void *user) {
   (void)user;
   for (int i = 0; i < scr->slotCount; i++) {
     GuiSlot *s = &scr->slots[i];
-    if (s->onClick == ConduitFilterClick && s->ghost.count == 0)
+    if (s->onClick == ConduitFilterClick)
       DrawRectangle((int)s->rect.x + 2, (int)s->rect.y + 2,
                     (int)s->rect.width - 4, (int)s->rect.height - 4,
                     (Color){255, 255, 255, 40});
-    if (s->onClick == ConduitFilterModeClick) {
-      const char *label = s->cornerText != NULL && s->cornerText[0] == 'B'
-                             ? "Blacklist"
-                             : "Whitelist";
-      DrawTextEx(Ui_Font(), label,
-                 (Vector2){s->rect.x - 8.0f,
-                           s->rect.y + s->rect.height + 4.0f},
-                 Ui_Scale(16), 0, WHITE);
-    }
   }
+  BlockState *st = World_EnsureBlockState(scr->boundWorld, scr->boundX,
+                                         scr->boundY, scr->boundZ);
+  if (st == NULL)
+    return;
+  bool blacklist = BlockState_GetInt(st, CONDUIT_FILTER_MODE_KEY, 0) != 0;
+  const char *label = blacklist ? "Blacklist" : "Whitelist";
+  float fs = Ui_Scale(24);
+  Vector2 ts = MeasureTextEx(Ui_Font(), label, fs, 0);
+  bool hot = CheckCollisionPointRec(
+      GetMousePosition(),
+      (Rectangle){(float)(scr->panelX + scr->panelW) - ts.x - 10.0f,
+                  (float)scr->mainY - ts.y - 4.0f, ts.x, ts.y});
+  if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    blacklist = !blacklist;
+    BlockState_SetInt(st, CONDUIT_FILTER_MODE_KEY, blacklist);
+    label = blacklist ? "Blacklist" : "Whitelist";
+    ts = MeasureTextEx(Ui_Font(), label, fs, 0);
+  }
+  DrawTextEx(Ui_Font(), label,
+             (Vector2){(float)(scr->panelX + scr->panelW) - ts.x - 10.0f,
+                       (float)scr->mainY - ts.y - 4.0f},
+             fs, 0, hot ? YELLOW : WHITE);
 }
 
 static bool ConduitInteract(World *world, int x, int y, int z,
@@ -125,11 +124,13 @@ static bool ConduitInteract(World *world, int x, int y, int z,
   GuiScreen_Free(&game->gui);
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH,
                  "Conduit Filter");
+  game->gui.contentY = l.contentY;
+  game->gui.mainY = l.mainY;
   GuiScreen_BindWorld(&game->gui, world, x, y, z);
   game->gui.showItemList = true;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int step = l.slotSize + l.pad;
-  int gx = l.panelX + (l.panelW - 3 * step - 16 - l.slotSize) / 2;
+  int gx = l.panelX + (l.panelW - 3 * step + l.pad) / 2;
   int gy = l.contentY + 8;
   for (int i = 0; i < CONDUIT_FILTER_SLOTS; i++) {
     int idx = Gui_AddSlotEx(
@@ -144,17 +145,6 @@ static bool ConduitInteract(World *world, int x, int y, int z,
     if (id != ITEM_NONE)
       s->ghost = (ItemStack){id, 1, {0, 0}};
   }
-  int idx = Gui_AddSlotEx(
-      &game->gui,
-      (Rectangle){(float)(gx + 3 * step + 16), (float)(gy + step),
-                  (float)l.slotSize, (float)l.slotSize},
-      NULL, GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, CONDUIT_FILTER_SLOTS,
-      NULL);
-  GuiSlot *modeSlot = &game->gui.slots[idx];
-  modeSlot->onClick = ConduitFilterModeClick;
-  modeSlot->stack = &modeSlot->ghost;
-  modeSlot->cornerText =
-      st && BlockState_GetInt(st, CONDUIT_FILTER_MODE_KEY, 0) ? "BL" : "WL";
   Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                       l.slotSize, l.pad);
   game->gui.machineIndex = -1;
