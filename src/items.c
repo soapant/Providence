@@ -1478,12 +1478,6 @@ static bool CookReadStr(CookReader *r, char **out) {
   return true;
 }
 
-static char *ItemCookOwn(char *s) {
-  if (s == NULL) return NULL;
-  arrpush(itemOwnedStrings, s);
-  return s;
-}
-
 bool Item_WriteCook(FILE *f) {
   if (f == NULL) return false;
   if (!CookWriteU32(f, (uint32_t)itemCount)) return false;
@@ -1545,11 +1539,21 @@ bool Item_LoadCook(CookReader *r) {
   for (uint32_t i = 0; i < count; i++) {
     Item *it = &registry[i];
     char *s = NULL;
-    if (!CookReadStr(r, &s)) return false; it->name = s;
-    if (!CookReadStr(r, &s)) return false; it->displayName = s;
-    if (!CookReadStr(r, &s)) return false; it->tags = s;
-    if (!CookReadStr(r, &s)) return false; it->tooltip = s;
-    if (!CookReadStr(r, &s)) return false; it->instanceKind = s;
+    if (!CookReadStr(r, &s))
+      return false;
+    it->name = s;
+    if (!CookReadStr(r, &s))
+      return false;
+    it->displayName = s;
+    if (!CookReadStr(r, &s))
+      return false;
+    it->tags = s;
+    if (!CookReadStr(r, &s))
+      return false;
+    it->tooltip = s;
+    if (!CookReadStr(r, &s))
+      return false;
+    it->instanceKind = s;
     if (!CookReadU16(r, &it->iconTile)) return false;
     if (!CookReadU16(r, &it->overlayTile)) return false;
     if (!CookReadBool(r, &it->hasOverlay)) return false;
