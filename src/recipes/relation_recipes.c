@@ -56,7 +56,7 @@ static const VoltageRelation voltageRelations[] = {
     {"1 Chromel 1x Wire + 1 Alumel 1x Wire + 1 material_sheath + 1 Magnesium "
      "Oxide Dust + 1 voltage_connector",
      "1 Thermocouple", 0, 0},
-    {"1 LED Die + 1 Aluminium Frame + 1 material_wire + 1 Aluminium Lens + 1 "
+    {"1 LED Die + 1 material_frame + 1 material_wire + 1 material_lens + 1 "
      "Molding Compound + 1 voltage_chip",
      "1 voltage_emitter", 0, 0},
     {"1 Piezo Disc + 1 Molded Housing", "1 voltage_emitter", 1, 0},

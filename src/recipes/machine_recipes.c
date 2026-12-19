@@ -159,8 +159,8 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange(
       VOLT_HV, "Precipitation Tank",
-      "1 Steel Gas Tank + 1 material_rod + 1 voltage_motor +"
-      "1 material_impeller + 1 voltage_pump + 1 Flow Meter + 1 Level Sensor",
+      "1 material_rod + 1 voltage_motor +"
+      "1 material_impeller + 3 voltage_pump + 1 Flow Meter",
       assembler);
   MachineRecipeRange(
       VOLT_ULV, "Roaster",
