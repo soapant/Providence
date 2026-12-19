@@ -19,7 +19,7 @@ RECIPE_MODULE(CoilAssemblerRecipes, "assembler", VOLT_ULV) {
 
 RECIPE_MODULE(WasherCraftingRecipes, "crafting_table", VOLT_ULV) {
   Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV,
-                          "1 %{plate} + ~1 tool:hammer -> 2 %{washer}");
+                          "1 %{rod} + ~1 tool:saw -> 3 %{washer}");
 }
 
 RECIPE_MODULE(LensCraftingRecipes, "crafting_table", VOLT_ULV) {
