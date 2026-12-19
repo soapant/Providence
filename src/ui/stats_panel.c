@@ -554,9 +554,7 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
     int active = Stats_MachineActive(gKind, Stats_FindSeries(gKind, e->id),
                                      gWindow, consumed, &machineIndex);
     if (active > 0) {
-      Rectangle machineSlot = {row.x + 4.0f,
-                               row.y + (PANEL_ROW_H - 46.0f) * 0.5f, 46.0f,
-                               46.0f};
+      Rectangle machineSlot = {row.x + 4.0f, row.y + 3.0f, 52.0f, 52.0f};
       Ui_DrawPanelTex(Ui_TexSlot(), machineSlot, WHITE);
       ItemId mi = MachineIcon(machineIndex);
       if (mi != ITEM_NONE) {
@@ -568,12 +566,12 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
       }
       char cnt[16];
       snprintf(cnt, sizeof(cnt), "x%d", active);
-      Vector2 cts = MeasureTextEx(Ui_Font(), cnt, 18, 0);
+      Vector2 cts = MeasureTextEx(Ui_Font(), cnt, 20, 0);
       Vector2 cp = {machineSlot.x + machineSlot.width - cts.x - 2.0f,
                     machineSlot.y + machineSlot.height - cts.y - 1.0f};
-      DrawTextEx(Ui_Font(), cnt, (Vector2){cp.x + 1.0f, cp.y + 1.0f}, 18, 0,
+      DrawTextEx(Ui_Font(), cnt, (Vector2){cp.x + 1.0f, cp.y + 1.0f}, 20, 0,
                  BLACK);
-      DrawTextEx(Ui_Font(), cnt, cp, 18, 0, WHITE);
+      DrawTextEx(Ui_Font(), cnt, cp, 20, 0, WHITE);
       if (hover && CheckCollisionPointRec(mouse, machineSlot)) {
         gHoverMachineValid = true;
         gHoverMachineIndex = machineIndex;
@@ -581,7 +579,7 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
       }
     }
 
-    Rectangle icon = {row.x + 56.0f, row.y + 3.0f, PANEL_ROW_H - 6.0f,
+    Rectangle icon = {row.x + 62.0f, row.y + 3.0f, PANEL_ROW_H - 6.0f,
                       PANEL_ROW_H - 6.0f};
     DrawSeriesIcon(e->id, icon);
 
