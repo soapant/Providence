@@ -1047,7 +1047,12 @@ void Game_Update(GameState *game) {
     }
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
     BlockType *bt = Block_GetType(target);
-    if (bt != NULL && bt->machineIndex >= 0) {
+    ItemCapability cap = {0};
+    bool capLoot = bt != NULL && bt->machineIndex < 0 &&
+                   World_BlockMaybeHasCapability(&game->world, bx, by, bz,
+                                                 CAP_ITEM) &&
+                   World_GetItemCapability(&game->world, bx, by, bz, &cap);
+    if (bt != NULL && (bt->machineIndex >= 0 || capLoot)) {
       SweepFadeAdd(bx, by, bz, 0);
       bool seen = false;
       for (int i = 0; i < sweepCount; i++) {
@@ -1064,7 +1069,19 @@ void Game_Update(GameState *game) {
           sweepCoords[sweepCount][2] = bz;
           sweepCount++;
         }
-        Game_LootMachineOutputs(game, bx, by, bz, false);
+        if (bt->machineIndex >= 0) {
+          Game_LootMachineOutputs(game, bx, by, bz, false);
+        } else {
+          for (int i = 0; i < ItemCap_SlotCount(&cap); i++) {
+            ItemStack stack = {0};
+            if (!ItemCap_Get(&cap, i, &stack) || stack.count == 0)
+              continue;
+            ItemStack before = stack;
+            Game_AddStackToInventory(game, &stack);
+            if (stack.count != before.count)
+              ItemCap_Set(&cap, i, stack);
+          }
+        }
       }
     }
   } else {
