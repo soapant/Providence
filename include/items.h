@@ -125,6 +125,8 @@ ItemId Item_FromName(const char *name);
 ItemId Item_ForBlock(uint16_t blockId);
 bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button,
               bool holding);
+void Item_RegisterUseRule(bool (*rule)(const Item *item), ItemUseFn fn);
+void Item_BindUseHandlers(void);
 bool Item_HasTag(ItemId id, const char *tag);
 const ItemId *Item_TagItems(const char *tag, int *count);
 Texture2D Item_GetAtlasTexture(void);
@@ -143,4 +145,3 @@ bool ItemStack_CanMergeStack(const ItemStack *dst, const ItemStack *src);
 uint64_t ItemStack_MergeStack(ItemStack *dst, ItemStack *src, uint64_t limit);
 bool ItemStack_Merge(ItemStack *dst, ItemId id, uint64_t count);
 bool ItemStack_Wear(ItemStack *stack);
-void Backpack_AttachHandlers(void);

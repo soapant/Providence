@@ -87,7 +87,11 @@ typedef bool (*KeybindFn)(GameState *game, void *user);
 
 bool Input_RegisterKeybind(int key, unsigned contexts, KeybindFn fn,
                            void *user);
+void Game_EnterGuiMode(GameState *game);
+void Game_LeaveGuiMode(GameState *game);
 ItemStack *Game_FindInventoryStack(GameState *game, ItemId id);
+ItemStack *Game_HeldStack(GameState *game);
+bool Game_HoldingTag(GameState *game, const char *tag);
 
 void Game_InitData(void);
 

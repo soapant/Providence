@@ -42,9 +42,6 @@ static bool ConduitFilterAllows(BlockState *st, ItemId id) {
   bool blacklist = BlockState_GetInt(st, CONDUIT_FILTER_MODE_KEY, 0) != 0;
   return blacklist ? !listed : listed;
 }
-#define CONDUIT_FILTER_KEY_PREFIX "filter"
-#define CONDUIT_FILTER_MODE_KEY "filterMode"
-#define CONDUIT_FILTER_SLOTS 9
 
 static bool MachineSideConfigured(World *world, int x, int y, int z,
                                   BlockDir side) {
@@ -55,20 +52,46 @@ static bool MachineSideConfigured(World *world, int x, int y, int z,
   return Machine_SideIoMode(world, x, y, z, side) != 0;
 }
 
-static void ConduitFilterSync(GuiScreen *scr) {
-  BlockState *st = World_EnsureBlockState(scr->boundWorld, scr->boundX,
-                                         scr->boundY, scr->boundZ);
+static ItemId ConduitFilterGet(World *world, int x, int y, int z, int slot) {
+  if (world == NULL || slot < 0 || slot >= CONDUIT_FILTER_SLOTS)
+    return ITEM_NONE;
+  BlockState *st = World_EnsureBlockState(world, x, y, z);
+  return st != NULL ? BlockState_GetItem(st, conduitFilterKeys[slot], ITEM_NONE)
+                    : ITEM_NONE;
+}
+
+static void ConduitFilterSet(World *world, int x, int y, int z, int slot,
+                             ItemId id) {
+  if (world == NULL || slot < 0 || slot >= CONDUIT_FILTER_SLOTS)
+    return;
+  BlockState *st = World_EnsureBlockState(world, x, y, z);
   if (st == NULL)
     return;
+  if (id != ITEM_NONE)
+    BlockState_SetItem(st, conduitFilterKeys[slot], id);
+  else
+    BlockState_Clear(st, conduitFilterKeys[slot]);
+}
+
+static bool ConduitFilterModeGet(World *world, int x, int y, int z) {
+  return World_BlockStateGetInt(world, x, y, z, CONDUIT_FILTER_MODE_KEY, 0) != 0;
+}
+
+static void ConduitFilterModeSet(World *world, int x, int y, int z,
+                                bool blacklist) {
+  World_BlockStateSetInt(world, x, y, z, CONDUIT_FILTER_MODE_KEY,
+                         blacklist ? 1 : 0);
+}
+
+static void ConduitFilterSync(GuiScreen *scr) {
   for (int i = 0; i < scr->slotCount; i++) {
     GuiSlot *s = &scr->slots[i];
     if ((s->flags & GUI_SLOT_FLAG_GHOST) == 0 || s->index < 0 ||
         s->index >= CONDUIT_FILTER_SLOTS)
       continue;
-    if (s->ghost.count > 0)
-      BlockState_SetItem(st, conduitFilterKeys[s->index], s->ghost.id);
-    else
-      BlockState_Clear(st, conduitFilterKeys[s->index]);
+    ConduitFilterSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ,
+                     s->index,
+                     s->ghost.count > 0 ? s->ghost.id : ITEM_NONE);
   }
 }
 
@@ -92,11 +115,8 @@ static void ConduitFilterDraw(GuiScreen *scr, void *user) {
                     (int)s->rect.width - 4, (int)s->rect.height - 4,
                     (Color){255, 255, 255, 40});
   }
-  BlockState *st = World_EnsureBlockState(scr->boundWorld, scr->boundX,
-                                         scr->boundY, scr->boundZ);
-  if (st == NULL)
-    return;
-  bool blacklist = BlockState_GetInt(st, CONDUIT_FILTER_MODE_KEY, 0) != 0;
+  bool blacklist = ConduitFilterModeGet(scr->boundWorld, scr->boundX,
+                                       scr->boundY, scr->boundZ);
   const char *label = blacklist ? "Blacklist" : "Whitelist";
   float fs = Ui_Scale(24);
   Vector2 ts = MeasureTextEx(Ui_Font(), label, fs, 0);
@@ -106,7 +126,8 @@ static void ConduitFilterDraw(GuiScreen *scr, void *user) {
                   (float)scr->mainY - ts.y - 4.0f, ts.x, ts.y});
   if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     blacklist = !blacklist;
-    BlockState_SetInt(st, CONDUIT_FILTER_MODE_KEY, blacklist);
+    ConduitFilterModeSet(scr->boundWorld, scr->boundX, scr->boundY,
+                         scr->boundZ, blacklist);
     label = blacklist ? "Blacklist" : "Whitelist";
     ts = MeasureTextEx(Ui_Font(), label, fs, 0);
   }
@@ -128,7 +149,6 @@ static bool ConduitInteract(World *world, int x, int y, int z,
   game->gui.mainY = l.mainY;
   GuiScreen_BindWorld(&game->gui, world, x, y, z);
   game->gui.showItemList = true;
-  BlockState *st = World_EnsureBlockState(world, x, y, z);
   int step = l.slotSize + l.pad;
   int gx = l.panelX + (l.panelW - 3 * step + l.pad) / 2;
   int gy = l.contentY + 8;
@@ -141,8 +161,7 @@ static bool ConduitInteract(World *world, int x, int y, int z,
     GuiSlot *s = &game->gui.slots[idx];
     s->onClick = ConduitFilterClick;
     s->stack = &s->ghost;
-    ItemId id = st ? BlockState_GetItem(st, conduitFilterKeys[i], ITEM_NONE)
-                   : ITEM_NONE;
+    ItemId id = ConduitFilterGet(world, x, y, z, i);
     if (id != ITEM_NONE)
       s->ghost = (ItemStack){id, 1, {0, 0}};
   }
@@ -159,22 +178,15 @@ static bool ConduitInteract(World *world, int x, int y, int z,
 }
 
 static bool ConduitHoldingWrench(GameState *game) {
-  if (game == NULL)
-    return false;
-  ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
-  return held->count > 0 && held->id != ITEM_NONE &&
-         Item_HasTag(held->id, "tool:wrench");
+  return Game_HoldingTag(game, "tool:wrench");
 }
 
 static bool ConduitCrouchInteract(World *world, int x, int y, int z,
                                   BlockDir face, struct GameState *game) {
   if (!ConduitHoldingWrench(game))
     return false;
-  BlockState *st = World_EnsureBlockState(world, x, y, z);
-  if (st == NULL)
-    return false;
-  int packed = BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0);
-  int off = BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0);
+  int packed = World_BlockStateGetInt(world, x, y, z, BLOCK_FACE_MODE_KEY, 0);
+  int off = World_BlockStateGetInt(world, x, y, z, BLOCK_FACE_OFF_KEY, 0);
   int bit = 1 << (int)face;
   if (off & bit) {
     off &= ~bit;
@@ -185,8 +197,8 @@ static bool ConduitCrouchInteract(World *world, int x, int y, int z,
   } else {
     packed |= bit;
   }
-  bool ok = BlockState_SetInt(st, BLOCK_FACE_MODE_KEY, packed);
-  ok = BlockState_SetInt(st, BLOCK_FACE_OFF_KEY, off) && ok;
+  bool ok = World_BlockStateSetInt(world, x, y, z, BLOCK_FACE_MODE_KEY, packed);
+  ok = World_BlockStateSetInt(world, x, y, z, BLOCK_FACE_OFF_KEY, off) && ok;
   if (ok)
     World_MarkDirty(world, x, y, z);
   return ok;
@@ -403,8 +415,10 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
                             uint64_t tickTime) {
   (void)id;
   (void)tickTime;
-  ItemCapability self = {world, x, y, z, 1};
-  if (!ItemCap_Ensure(&self, 1))
+  if (!World_BlockStateEnsureSlots(world, x, y, z, 1))
+    return;
+  ItemCapability self = {0};
+  if (!World_GetItemCapability(world, x, y, z, &self))
     return;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int packed = st ? BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0) : 0;

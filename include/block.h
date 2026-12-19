@@ -145,6 +145,8 @@ typedef struct {
   const char *drop;
   const char *dropItem;
   uint8_t dropChance;
+  const char *bonusDrop;
+  uint8_t bonusChance;
   uint8_t light;
   BlockTickFn tick;
   BlockTickDefFn tickDef;
@@ -157,6 +159,7 @@ typedef struct {
   BlockInteractFn onInteract;
   BlockCrouchInteractFn onCrouchInteract;
   const char *machine;
+  const char *interact;
   BlockPlacedFn onPlaced;
   BlockBrokenFn onBroken;
   BlockRemovedFn onRemoved;
@@ -199,6 +202,8 @@ typedef struct {
   const char *dropItemName;
   uint16_t dropItemId;
   uint8_t dropChance;
+  const char *bonusDrop;
+  uint8_t bonusChance;
   uint8_t light;
   BlockTickFn tick;
   BlockTickDefFn tickDef;
@@ -241,6 +246,7 @@ typedef struct {
   int busKind;
   uint8_t minTier;
   int32_t materialIndex;
+  Color mapColor;
 } BlockType;
 
 typedef struct {
@@ -282,6 +288,7 @@ FaceUV Block_GetOverlayUV(BlockId id);
 bool Block_HasOverlayTex(BlockId id);
 bool Block_ConnectsTo(BlockId selfId, BlockId neighborId);
 bool Block_IsCable(BlockId id);
+Color Block_GetMapColor(BlockId id);
 uint32_t Block_GetConnectKindMask(BlockId id);
 float Block_GetConnectThickness(BlockId id);
 uint32_t Block_GetEnergyLossPerBlock(BlockId id);
@@ -298,6 +305,7 @@ void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);
 bool Block_Interact(struct World *world, int x, int y, int z,
                     struct GameState *game);
+void Block_RegisterInteractHandler(const char *name, BlockInteractFn fn);
 void MachineOnBroken(struct World *w, int x, int y, int z, BlockId id,
                      BlockId newId, struct BlockState *st);
 

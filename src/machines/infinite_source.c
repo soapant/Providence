@@ -20,8 +20,9 @@ static void InfiniteSourceTick(MachineContext *ctx) {
   if (e == NULL)
     return;
   e->amount = e->capacity;
-  EnergyCapability cap = {ctx->world, ctx->x, ctx->y, ctx->z,
-                          ctx->def->energyStorageCount};
+  EnergyCapability cap = {0};
+  if (!World_GetEnergyCapability(ctx->world, ctx->x, ctx->y, ctx->z, &cap))
+    return;
   EnergyCap_PushToNeighbors(&cap, 0, UINT64_MAX);
   if (e->amount < e->capacity)
     e->amount = e->capacity;

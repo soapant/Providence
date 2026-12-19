@@ -100,12 +100,12 @@ static void BenchVariant(const char *label, const char *blockName,
     BlockState_EnsureSlots(st, expectSlots);
     if (withItems) {
       if (sand != ITEM_NONE)
-        st->slots[0] = (ItemStack){sand, 1};
+        *BlockState_Slot(st, 0) = (ItemStack){sand, 1};
       if (stick != ITEM_NONE && expectSlots > 1)
-        st->slots[1] = (ItemStack){stick, 1};
+        *BlockState_Slot(st, 1) = (ItemStack){stick, 1};
     }
     if (core != ITEM_NONE && expectSlots > 0)
-      st->slots[expectSlots - 1] = (ItemStack){core, 1};
+      *BlockState_Slot(st, expectSlots - 1) = (ItemStack){core, 1};
   }
 
   uint64_t t0 = Platform_NowMicros();
@@ -114,7 +114,7 @@ static void BenchVariant(const char *label, const char *blockName,
     if (t == BENCH_TICKS / 2) {
       BlockState *st = World_GetBlockState(&w, xs[0], ys[0], zs[0]);
       if (st != NULL && expectSlots > 0) {
-        st->slots[0].count += 1;
+        BlockState_Slot(st, 0)->count += 1;
       }
     }
   }
@@ -124,7 +124,7 @@ static void BenchVariant(const char *label, const char *blockName,
   for (int i = 0; i < BENCH_MACHINES; i++) {
     BlockState *st = World_GetBlockState(&w, xs[i], ys[i], zs[i]);
     if (st != NULL)
-      machineTicks += (long)st->progress;
+      machineTicks += (long)BlockState_GetProgress(st);
   }
 
   double totalMs = (double)total / 1000.0;

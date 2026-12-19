@@ -446,18 +446,18 @@ int main(void) {
   BlockState *dstate =
       World_FindDetachedStateLocked(&w, -20, -20, 10, &detachedId);
   assert(dstate != NULL && detachedId == fakeCtrl);
-  assert(dstate->slotCount >= 2);
-  dstate->slots[0] = (ItemStack){Item_FromName("Stick"), 1, {0, 0}};
-  dstate->slots[1] = (ItemStack){0, 0, {0, 0}};
+  assert(BlockState_SlotCount(dstate) >= 2);
+  *BlockState_Slot(dstate, 0) = (ItemStack){Item_FromName("Stick"), 1, {0, 0}};
+  *BlockState_Slot(dstate, 1) = (ItemStack){0, 0, {0, 0}};
   WORLD_UNLOCK(&w);
   for (int i = 0; i < 100; i++)
     World_Tick(&w);
   WORLD_LOCK(&w);
   dstate = World_FindDetachedStateLocked(&w, -20, -20, 10, &detachedId);
   assert(dstate != NULL && detachedId == fakeCtrl);
-  bool processedDetached = dstate->slots[1].id == Item_FromName("Stick") &&
-                           dstate->slots[1].count == 1 &&
-                           dstate->slots[0].count == 0;
+  bool processedDetached = BlockState_Slot(dstate, 1)->id == Item_FromName("Stick") &&
+                           BlockState_Slot(dstate, 1)->count == 1 &&
+                           BlockState_Slot(dstate, 0)->count == 0;
   WORLD_UNLOCK(&w);
   assert(processedDetached);
   for (int i = 0; i < 600 && World_GetBlockState(&w, -20, -20, 10) == NULL;

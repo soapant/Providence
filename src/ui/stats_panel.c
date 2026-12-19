@@ -138,16 +138,13 @@ static PanelLayout MakeLayout(GameState *game) {
 static void PanelOpen(GameState *game) {
   gOpen = true;
   gSearchActive = false;
-  EnableCursor();
-  game->skipMouseDelta = true;
+  Game_EnterGuiMode(game);
 }
 
 static void PanelClose(GameState *game) {
   gOpen = false;
   gSearchActive = false;
-  DisableCursor();
-  GetMouseDelta();
-  game->skipMouseDelta = true;
+  Game_LeaveGuiMode(game);
 }
 
 bool StatsPanel_IsOpen(void) { return gOpen; }

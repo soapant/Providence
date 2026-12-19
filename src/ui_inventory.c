@@ -1,6 +1,26 @@
 #include "ui/inv_internal.h"
+#include "module_init.h"
 #include "stats.h"
 #include <math.h>
+
+static bool CraftingTableInteract(World *world, int x, int y, int z,
+                                  GameState *game) {
+  (void)world;
+  (void)x;
+  (void)y;
+  (void)z;
+  if (game == NULL)
+    return false;
+  game->invOpen = true;
+  Game_EnterGuiMode(game);
+  return true;
+}
+
+static void UiInventoryInit(void) {
+  Block_RegisterInteractHandler("crafting_table", CraftingTableInteract);
+}
+
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, UiInventoryInit);
 
 static void RecordCraftConsume(const ItemStack *before, const ItemStack *after,
                                int n, const ItemStack *output) {
@@ -267,8 +287,9 @@ void UiInventory_Update(GameState *game) {
             !Machine_SlotAccept(slotMachine, sl->wslot, hot->id, hot->count))
           break;
         ItemStack hoveredStack = Gui_GetSlotStack(sl);
-        ItemCapability ic = {sl->world, sl->wx, sl->wy, sl->wz, 0};
-        if (ItemCap_Set(&ic, sl->wslot, *hot))
+        ItemCapability ic = {0};
+        if (World_GetItemCapability(sl->world, sl->wx, sl->wy, sl->wz, &ic) &&
+            ItemCap_Set(&ic, sl->wslot, *hot))
           *hot = hoveredStack;
       } else if (sl->stack != NULL) {
         ItemStack swap = *sl->stack;
@@ -623,9 +644,7 @@ void UiInventory_Update(GameState *game) {
       game->guiSearchActive = false;
       game->guiSearchTargetSlots = false;
       game->guiSearchSelectAll = false;
-      DisableCursor();
-      GetMouseDelta();
-      game->skipMouseDelta = true;
+      Game_LeaveGuiMode(game);
     }
   }
   if (game->guiOpen && game->gui.showSearch) {

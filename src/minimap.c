@@ -29,55 +29,6 @@ static bool fullDirty = true;
 static double fullLastUpdate;
 static bool mapOpen;
 
-static Color Minimap_BlockColor(BlockId id) {
-  const BlockType *bt = Block_GetType(id);
-  const char *name = bt != NULL ? bt->name : NULL;
-  if (name == NULL)
-    return (Color){110, 110, 110, 255};
-  if (strcmp(name, "Grass") == 0)
-    return (Color){95, 159, 53, 255};
-  if (strcmp(name, "Dirt") == 0)
-    return (Color){134, 96, 67, 255};
-  if (strcmp(name, "Stone") == 0)
-    return (Color){128, 128, 128, 255};
-  if (strcmp(name, "Cobblestone") == 0)
-    return (Color){105, 105, 105, 255};
-  if (strcmp(name, "Sand") == 0)
-    return (Color){219, 206, 160, 255};
-  if (strcmp(name, "Glass") == 0)
-    return (Color){185, 225, 238, 255};
-  if (strcmp(name, "Oak Leaves") == 0)
-    return (Color){52, 105, 34, 255};
-  if (strcmp(name, "Oak Log") == 0)
-    return (Color){102, 81, 49, 255};
-  if (strcmp(name, "Oak Planks") == 0)
-    return (Color){177, 143, 89, 255};
-  if (strstr(name, " Ore") != NULL) {
-    if (strstr(name, "Coal") != NULL)
-      return (Color){45, 45, 45, 255};
-    if (strstr(name, "Iron") != NULL)
-      return (Color){190, 152, 124, 255};
-    if (strstr(name, "Copper") != NULL)
-      return (Color){190, 105, 70, 255};
-    if (strstr(name, "Gold") != NULL)
-      return (Color){240, 205, 60, 255};
-    if (strstr(name, "Diamond") != NULL)
-      return (Color){110, 230, 220, 255};
-    if (strstr(name, "Emerald") != NULL)
-      return (Color){60, 200, 90, 255};
-    if (strstr(name, "Redstone") != NULL)
-      return (Color){210, 30, 20, 255};
-    if (strstr(name, "Lapis") != NULL)
-      return (Color){50, 80, 190, 255};
-    return (Color){140, 124, 105, 255};
-  }
-  if (strstr(name, "Leaves") != NULL)
-    return (Color){52, 105, 34, 255};
-  if (strstr(name, " Block") != NULL)
-    return (Color){165, 165, 170, 255};
-  return (Color){110, 110, 110, 255};
-}
-
 static void Minimap_RebuildInto(World *world, Image *image, int blocks, int pcx,
                                 int pcz) {
   const Color unknown = {32, 32, 38, 255};
@@ -110,7 +61,7 @@ static void Minimap_RebuildInto(World *world, Image *image, int blocks, int pcx,
         }
       }
       pixels[mz * blocks + mx] =
-          top != BLOCK_AIR ? Minimap_BlockColor(top) : unknown;
+          top != BLOCK_AIR ? Block_GetMapColor(top) : unknown;
     }
   }
 }

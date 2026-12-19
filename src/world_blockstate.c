@@ -880,6 +880,21 @@ ItemStack *BlockState_Slot(BlockState *state, int index) {
   return &state->slots[index];
 }
 
+int BlockState_SlotCount(const BlockState *state) {
+  return state != NULL ? state->slotCount : 0;
+}
+
+int BlockState_GetProgress(const BlockState *state) {
+  return state != NULL ? state->progress : 0;
+}
+
+bool BlockState_SetProgress(BlockState *state, int progress) {
+  if (state == NULL)
+    return false;
+  state->progress = progress;
+  return true;
+}
+
 BlockKV *BlockState_KVFind(BlockState *state, const char *key) {
   if (state == NULL || key == NULL)
     return NULL;

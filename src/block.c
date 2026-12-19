@@ -53,11 +53,40 @@ static int atlasPixelSize = ATLAS_SIZE;
 
 static char *StrDupOrNull(const char *s) { return s ? strdup(s) : NULL; }
 
+typedef struct {
+  const char *name;
+  BlockInteractFn fn;
+} BlockInteractHandler;
+
+static BlockInteractHandler *interactHandlers;
+
+void Block_RegisterInteractHandler(const char *name, BlockInteractFn fn) {
+  if (name == NULL || fn == NULL)
+    return;
+  for (int i = 0; i < (int)arrlen(interactHandlers); i++)
+    if (strcmp(interactHandlers[i].name, name) == 0) {
+      interactHandlers[i].fn = fn;
+      return;
+    }
+  arrpush(interactHandlers, ((BlockInteractHandler){name, fn}));
+}
+
+static BlockInteractFn BlockFindInteractHandler(const char *name) {
+  if (name == NULL)
+    return NULL;
+  for (int i = 0; i < (int)arrlen(interactHandlers); i++)
+    if (strcmp(interactHandlers[i].name, name) == 0)
+      return interactHandlers[i].fn;
+  return NULL;
+}
+
 static void CopyDefStrings(BlockDef *dst, BlockDef src) {
   dst->name = StrDupOrNull(src.name);
   dst->drop = StrDupOrNull(src.drop);
   dst->dropItem = StrDupOrNull(src.dropItem);
+  dst->bonusDrop = StrDupOrNull(src.bonusDrop);
   dst->machine = StrDupOrNull(src.machine);
+  dst->interact = StrDupOrNull(src.interact);
   dst->tags = StrDupOrNull(src.tags);
   dst->slotTex = StrDupOrNull(src.slotTex);
   dst->armTex = StrDupOrNull(src.armTex);
@@ -173,6 +202,13 @@ BlockId Block_Register(BlockDef def) {
           free((void *)d->dropItem);
         d->dropItem = StrDupOrNull(def.dropItem);
       }
+      if (def.bonusDrop && def.bonusDrop != d->bonusDrop) {
+        if (d->bonusDrop)
+          free((void *)d->bonusDrop);
+        d->bonusDrop = StrDupOrNull(def.bonusDrop);
+      }
+      if (def.bonusChance != 0)
+        d->bonusChance = def.bonusChance;
       if (def.tick)
         d->tick = def.tick;
       if (def.tickDef)
@@ -196,6 +232,11 @@ BlockId Block_Register(BlockDef def) {
         if (d->machine)
           free((void *)d->machine);
         d->machine = StrDupOrNull(def.machine);
+      }
+      if (def.interact && def.interact != d->interact) {
+        if (d->interact)
+          free((void *)d->interact);
+        d->interact = StrDupOrNull(def.interact);
       }
       if (def.tags && def.tags != d->tags) {
         if (d->tags)
@@ -239,6 +280,43 @@ BlockId Block_Register(BlockDef def) {
   arrpush(registry, empty);
   blockCount = (BlockId)arrlen(defs);
   return (BlockId)(blockCount - 1);
+}
+
+static Color AtlasTileColor(Image img, int tile, int tilesPerRow) {
+  if (img.data == NULL || img.width <= 0)
+    return (Color){110, 110, 110, 255};
+  int tx = (tile % tilesPerRow) * TEXTURE_SIZE;
+  int ty = (tile / tilesPerRow) * TEXTURE_SIZE;
+  const Color *px = (const Color *)img.data;
+  uint64_t sumR = 0, sumG = 0, sumB = 0, n = 0;
+  Color best = {0};
+  int bestSat = -1;
+  for (int y = 0; y < TEXTURE_SIZE; y++)
+    for (int x = 0; x < TEXTURE_SIZE; x++) {
+      int ix = tx + x, iy = ty + y;
+      if (ix >= img.width || iy >= img.height)
+        continue;
+      Color c = px[iy * img.width + ix];
+      if (c.a < 128)
+        continue;
+      int mx = c.r > c.g ? (c.r > c.b ? c.r : c.b) : (c.g > c.b ? c.g : c.b);
+      int mn = c.r < c.g ? (c.r < c.b ? c.r : c.b) : (c.g < c.b ? c.g : c.b);
+      int sat = mx - mn;
+      sumR += c.r;
+      sumG += c.g;
+      sumB += c.b;
+      n++;
+      if (sat > bestSat) {
+        bestSat = sat;
+        best = c;
+      }
+    }
+  if (n == 0)
+    return (Color){110, 110, 110, 255};
+  if (bestSat < 24)
+    return (Color){(unsigned char)(sumR / n), (unsigned char)(sumG / n),
+                   (unsigned char)(sumB / n), 255};
+  return (Color){best.r, best.g, best.b, 255};
 }
 
 void Block_InitRegistry(void) {
@@ -328,6 +406,9 @@ void Block_InitRegistry(void) {
                          tilesPerRow, atlasPixelSize);
     }
   }
+  for (BlockId b = 0; b < blockCount; b++)
+    registry[b].mapColor =
+        AtlasTileColor(atlasImage, tileIndex[b][1], tilesPerRow);
   if (g_deferTextureUploads) {
     pendingAtlasImage = atlasImage;
     hasPendingAtlas = true;
@@ -347,6 +428,8 @@ void Block_InitRegistry(void) {
     registry[b].shape = d->shape;
     registry[b].hardness = d->hardness;
     registry[b].drop = BLOCK_AIR;
+    registry[b].bonusDrop = d->bonusDrop;
+    registry[b].bonusChance = d->bonusChance;
     registry[b].light = d->light;
     registry[b].tick = d->tick;
     registry[b].tickDef = d->tickDef;
@@ -357,6 +440,8 @@ void Block_InitRegistry(void) {
     registry[b].onNeighborChanged = d->onNeighborChanged;
     registry[b].tickOnNeighborChange = d->tickOnNeighborChange;
     registry[b].onInteract = d->onInteract;
+    if (registry[b].onInteract == NULL && d->interact != NULL)
+      registry[b].onInteract = BlockFindInteractHandler(d->interact);
     registry[b].onCrouchInteract = d->onCrouchInteract;
     registry[b].machine = d->machine;
     registry[b].tags = d->tags;
@@ -752,6 +837,12 @@ uint8_t Block_GetLight(BlockId id) {
   return id < blockCount ? registry[id].light : 0;
 }
 
+Color Block_GetMapColor(BlockId id) {
+  if (id >= blockCount)
+    return (Color){110, 110, 110, 255};
+  return registry[id].mapColor;
+}
+
 BlockId Block_Count(void) { return blockCount; }
 
 Texture2D Block_GetAtlasTexture(void) { return atlasTexture; }
@@ -800,6 +891,10 @@ static bool Block_ParseEntry(const Json *j, BlockDef *def) {
   if (Json_Get(j, "energyLossPerBlock"))
     def->energyLossPerBlock = (uint32_t)Json_Num(
         Json_Get(j, "energyLossPerBlock"), def->energyLossPerBlock);
+  const char *machine = Json_Str(Json_Get(j, "machine"));
+  if (machine != NULL)
+    def->machine = machine;
+  def->interact = Json_Str(Json_Get(j, "interact"));
   const char *slotTexName = Json_Str(Json_Get(j, "slotTex"));
   if (slotTexName == NULL)
     slotTexName = Json_Str(Json_Get(j, "slotIcon"));
@@ -820,6 +915,9 @@ static bool Block_ParseEntry(const Json *j, BlockDef *def) {
   if (Json_Get(j, "dropItem"))
     def->dropItem = Json_Str(Json_Get(j, "dropItem"));
   def->dropChance = (uint8_t)Json_Num(Json_Get(j, "dropChance"), 100);
+  if (Json_Get(j, "bonusDrop"))
+    def->bonusDrop = Json_Str(Json_Get(j, "bonusDrop"));
+  def->bonusChance = (uint8_t)Json_Num(Json_Get(j, "bonusChance"), 0);
   if (Json_Get(j, "machine"))
     def->machine = Json_Str(Json_Get(j, "machine"));
   if (Json_Get(j, "light"))
@@ -1078,14 +1176,6 @@ bool Block_Interact(struct World *world, int x, int y, int z,
   BlockType *bt = Block_GetType(id);
   if (bt == NULL)
     return false;
-  if (bt->name != NULL && strcmp(bt->name, "Crafting Table") == 0) {
-    if (game != NULL) {
-      game->invOpen = true;
-      game->skipMouseDelta = true;
-      EnableCursor();
-    }
-    return true;
-  }
   if (bt->onInteract != NULL) {
     bool r = bt->onInteract(world, x, y, z, game);
     EnableCursor();

@@ -26,9 +26,9 @@ int main(void) {
   World_SetBlock(&w, x, y, z, Block_FromName("Furnace"));
   BlockState *st = World_EnsureBlockState(&w, x, y, z);
   BlockState_EnsureSlots(st, 3);
-  st->slots[0] = (ItemStack){Item_FromName("Cobblestone"), 5};
-  st->slots[1] = (ItemStack){Item_FromName("Stick"), 2};
-  st->progress = 7;
+  *BlockState_Slot(st, 0) = (ItemStack){Item_FromName("Cobblestone"), 5};
+  *BlockState_Slot(st, 1) = (ItemStack){Item_FromName("Stick"), 2};
+  BlockState_SetProgress(st, 7);
   BlockState_SetInt(st, "facing", 2);
   BlockState_SetItem(st, "filter0", Item_FromName("Cobblestone"));
 
@@ -53,12 +53,12 @@ int main(void) {
   assert(World_Load(&w2, &pos, &yaw, &pitch, "/tmp/pvbs.save", m2, 36, c2, 9,
                     &cur2, &hs));
   BlockState *st2 = World_GetBlockState(&w2, x, y, z);
-  assert(st2 && st2->slotCount >= 3);
-  assert(st2->slots[0].id == Item_FromName("Cobblestone") &&
-         st2->slots[0].count == 5);
-  assert(st2->slots[1].id == Item_FromName("Stick") &&
-         st2->slots[1].count == 2);
-  assert(st2->progress == 7);
+  assert(st2 && BlockState_SlotCount(st2) >= 3);
+  assert(BlockState_Slot(st2, 0)->id == Item_FromName("Cobblestone") &&
+         BlockState_Slot(st2, 0)->count == 5);
+  assert(BlockState_Slot(st2, 1)->id == Item_FromName("Stick") &&
+         BlockState_Slot(st2, 1)->count == 2);
+  assert(BlockState_GetProgress(st2) == 7);
   assert(BlockState_GetInt(st2, "facing", -1) == 2);
   assert(BlockState_GetItem(st2, "filter0", ITEM_NONE) ==
          Item_FromName("Cobblestone"));

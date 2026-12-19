@@ -12,6 +12,7 @@
       "solid": true,
       "opaque": true,
       "render": "cube",
+      "interact": "crafting_table",
       "texTop": "assets/block/crafting_table_top.png",
       "texBottom": "assets/block/crafting_table_bottom.png",
       "texSide": "assets/block/crafting_table_side.png",
@@ -47,7 +48,9 @@
       "solid": true,
       "transparent": true,
       "hardness": 0.2,
-      "drop": "Oak Leaves"
+      "drop": "Oak Leaves",
+      "bonusDrop": "Stick",
+      "bonusChance": 12
     },
     {
       "name": "Oak Log",

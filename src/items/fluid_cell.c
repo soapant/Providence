@@ -6,6 +6,7 @@
 #include "block.h"
 #include "recipes.h"
 #include "capability.h"
+#include "module_init.h"
 #include <string.h>
 
 static bool FluidContainerUse(Item *item, ItemStack *stack,
@@ -67,13 +68,12 @@ static bool FluidContainerUse(Item *item, ItemStack *stack,
   return false;
 }
 
-void FluidContainer_AttachHandlers(void) {
-  ItemId n = Item_Count();
-  for (ItemId i = 1; i < n; i++) {
-    Item *it = Item_Get(i);
-    if (!it)
-      continue;
-    if (it->fluidCapacity > 0 && it->onUse == NULL)
-      it->onUse = FluidContainerUse;
-  }
+static bool FluidContainerUseRule(const Item *item) {
+  return item != NULL && item->fluidCapacity > 0;
 }
+
+static void FluidCellInit(void) {
+  Item_RegisterUseRule(FluidContainerUseRule, FluidContainerUse);
+}
+
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, FluidCellInit);

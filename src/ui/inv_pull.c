@@ -395,7 +395,7 @@ uint64_t PullItemFromNearbyToHotbar(GameState *game, ItemId id) {
   uint64_t pulled = PullItemFromNearby(game, id);
   if (pulled == 0)
     return 0;
-  ItemStack *hot = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  ItemStack *hot = Game_HeldStack(game);
   if (hot->id == id && hot->count > 0)
     return pulled;
   int best = -1;

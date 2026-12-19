@@ -385,6 +385,9 @@ void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, uint64_t count);
 bool BlockState_EnsureSlots(BlockState *state, int count);
 ItemStack *BlockState_Slot(BlockState *state, int index);
+int BlockState_SlotCount(const BlockState *state);
+int BlockState_GetProgress(const BlockState *state);
+bool BlockState_SetProgress(BlockState *state, int progress);
 bool BlockState_EnsureEnergy(BlockState *state, int count);
 
 BlockKV *BlockState_KVFind(BlockState *state, const char *key);

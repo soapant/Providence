@@ -21,7 +21,9 @@ static void ReservoirTick(World *world, int x, int y, int z, BlockId id,
   FluidId water = Fluid_FromName("Water");
   if (water == FLUID_NONE)
     return;
-  FluidCapability cap = {world, x, y, z, 1};
+  FluidCapability cap = {0};
+  if (!World_GetFluidCapability(world, x, y, z, &cap))
+    return;
   FluidCap_Add(&cap, 0, water, RESERVOIR_PUSH_PER_TICK);
   FluidCap_PushToNeighbors(&cap, 0, UINT32_MAX);
 }

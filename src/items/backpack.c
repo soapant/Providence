@@ -15,9 +15,16 @@ static const ItemInstanceKind backpackKind = {
     .stackCount = BACKPACK_SLOT_COUNT,
 };
 
+static ItemId BackpackId(void) {
+  static ItemId id = ITEM_NONE;
+  if (id == ITEM_NONE)
+    id = Item_FromName("Backpack");
+  return id;
+}
+
 static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   if (game == NULL || stack == NULL || stack->id == ITEM_NONE ||
-      stack->id != Item_FromName("Backpack"))
+      stack->id != BackpackId())
     return false;
   ItemStack *slots = ItemInstance_Get("backpack", stack);
   if (slots == NULL)
@@ -35,6 +42,7 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   GuiScreen_Clear(&game->gui);
   GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH,
                  "Backpack");
+  game->gui.screenKind = GUI_SCREEN_KIND_BACKPACK;
   game->gui.detached = true;
   game->gui.contentY = l.contentY;
   game->gui.mainY = l.mainY;
@@ -55,14 +63,13 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
                       l.slotSize, l.pad);
   game->guiOpen = true;
   game->invOpen = true;
-  EnableCursor();
-  game->skipMouseDelta = true;
+  Game_EnterGuiMode(game);
   return true;
 }
 
 static bool BackpackIsOpen(GameState *game) {
   return game->guiOpen && game->gui.detached &&
-         strcmp(game->gui.title, "Backpack") == 0;
+         game->gui.screenKind == GUI_SCREEN_KIND_BACKPACK;
 }
 
 static bool BackpackKeybind(GameState *game, void *user) {
@@ -71,12 +78,10 @@ static bool BackpackKeybind(GameState *game, void *user) {
     GuiScreen_Clear(&game->gui);
     game->guiOpen = false;
     game->invOpen = false;
-    DisableCursor();
-    GetMouseDelta();
-    game->skipMouseDelta = true;
+    Game_LeaveGuiMode(game);
     return true;
   }
-  ItemId bid = Item_FromName("Backpack");
+  ItemId bid = BackpackId();
   ItemStack *stack = Game_FindInventoryStack(game, bid);
   if (stack == NULL && game->cursorStack.id == bid)
     stack = &game->cursorStack;
@@ -97,17 +102,16 @@ static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
   return button == ITEM_USE_RIGHT && Backpack_TryOpen(game, stack);
 }
 
-void Backpack_AttachHandlers(void) {
-  ItemId id = Item_FromName("Backpack");
-  Item *it = Item_Get(id);
-  if (it != NULL && it->onUse == NULL)
-    it->onUse = BackpackUse;
+static bool BackpackUseRule(const Item *item) {
+  return item != NULL && item->instanceKind != NULL &&
+         strcmp(item->instanceKind, "backpack") == 0;
 }
 
 static void BackpackInit(void) {
   Input_RegisterKeybind(KEY_B, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
                         BackpackKeybind, NULL);
   ItemInstance_RegisterKind(&backpackKind);
+  Item_RegisterUseRule(BackpackUseRule, BackpackUse);
   static ItemDef def = {
       .name = "Backpack",
       .displayName = "Backpack",

@@ -1117,7 +1117,9 @@ static void MachineAutoItemPull(World *w, int x, int y, int z,
   ItemCapability nb = {0};
   if (!World_GetItemCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
     return;
-  ItemCapability self = {w, x, y, z, m->slotCount};
+  ItemCapability self = {0};
+  if (!World_GetItemCapability(w, x, y, z, &self))
+    return;
   if (!ItemCap_Ensure(&self, m->slotCount))
     return;
   uint64_t budget = MACHINE_AUTO_ITEM_RATE;
@@ -1145,7 +1147,9 @@ static void MachineAutoItemPush(World *w, int x, int y, int z,
   ItemCapability nb = {0};
   if (!World_GetItemCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
     return;
-  ItemCapability self = {w, x, y, z, m->slotCount};
+  ItemCapability self = {0};
+  if (!World_GetItemCapability(w, x, y, z, &self))
+    return;
   if (!ItemCap_Ensure(&self, m->slotCount))
     return;
   uint64_t budget = MACHINE_AUTO_ITEM_RATE;
@@ -1172,7 +1176,9 @@ static void MachineAutoFluidPull(World *w, int x, int y, int z,
   FluidCapability nb = {0};
   if (!World_GetFluidCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
     return;
-  FluidCapability self = {w, x, y, z, m->fluidTankCount};
+  FluidCapability self = {0};
+  if (!World_GetFluidCapability(w, x, y, z, &self))
+    return;
   if (!FluidCap_Ensure(&self, m->fluidTankCount))
     return;
   uint32_t budget = MACHINE_AUTO_FLUID_RATE;
@@ -1199,7 +1205,9 @@ static void MachineAutoFluidPush(World *w, int x, int y, int z,
   FluidCapability nb = {0};
   if (!World_GetFluidCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
     return;
-  FluidCapability self = {w, x, y, z, m->fluidTankCount};
+  FluidCapability self = {0};
+  if (!World_GetFluidCapability(w, x, y, z, &self))
+    return;
   if (!FluidCap_Ensure(&self, m->fluidTankCount))
     return;
   uint32_t budget = MACHINE_AUTO_FLUID_RATE;

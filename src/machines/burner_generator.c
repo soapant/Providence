@@ -4,6 +4,7 @@
 #include "module_init.h"
 #include "items.h"
 #include "energy_tier.h"
+#include "capability.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -15,12 +16,15 @@
 
 static void BurnerGenTick(MachineContext *ctx) {
   ItemStack *fuel = MachineCtx_Slot(ctx, BURN_FUEL_SLOT);
-  if (!fuel || !ctx->state)
+  if (!fuel || !ctx->state || !ctx->world)
     return;
-  if (ctx->state->energyCount <= 0)
+  EnergyCapability energy = {0};
+  if (!World_GetEnergyCapability(ctx->world, ctx->x, ctx->y, ctx->z, &energy))
     return;
-  BlockEnergyStorage *e = &ctx->state->energy[0];
-  if (e->capacity == 0)
+  if (EnergyCap_StorageCount(&energy) <= 0)
+    return;
+  uint64_t stored = 0, capacity = 0;
+  if (!EnergyCap_Get(&energy, 0, &stored, &capacity) || capacity == 0)
     return;
 
   int burnLeft = MachineCtx_GetProgress(ctx);
@@ -31,7 +35,7 @@ static void BurnerGenTick(MachineContext *ctx) {
     return;
   }
 
-  if (e->amount >= e->capacity)
+  if (stored >= capacity)
     return;
   if (!ItemStack_IsEmpty(fuel) && Item_HasTag(fuel->id, BURN_FUEL_TAG)) {
     uint32_t fv = Item_Get(fuel->id)->fuelValue;

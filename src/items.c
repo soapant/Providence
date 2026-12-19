@@ -1444,6 +1444,31 @@ bool ItemStack_Wear(ItemStack *stack) {
   return true;
 }
 
+typedef struct {
+  bool (*rule)(const Item *item);
+  ItemUseFn fn;
+} ItemUseRuleEntry;
+
+static ItemUseRuleEntry *itemUseRules;
+
+void Item_RegisterUseRule(bool (*rule)(const Item *item), ItemUseFn fn) {
+  if (rule == NULL || fn == NULL)
+    return;
+  ItemUseRuleEntry entry = {rule, fn};
+  arrpush(itemUseRules, entry);
+}
+
+void Item_BindUseHandlers(void) {
+  for (int r = 0; r < (int)arrlen(itemUseRules); r++) {
+    ItemUseRuleEntry *e = &itemUseRules[r];
+    for (ItemId i = 1; i < itemCount; i++) {
+      Item *it = &registry[i];
+      if (it->onUse == NULL && e->rule(it))
+        it->onUse = e->fn;
+    }
+  }
+}
+
 static bool CookWriteU32(FILE *f, uint32_t v) { return fwrite(&v, 4, 1, f) == 1; }
 static bool CookWriteU64(FILE *f, uint64_t v) { return fwrite(&v, 8, 1, f) == 1; }
 static bool CookWriteI32(FILE *f, int32_t v) { return fwrite(&v, 4, 1, f) == 1; }

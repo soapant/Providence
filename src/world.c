@@ -1199,14 +1199,14 @@ static void LeafTick(World *world, int x, int y, int z, BlockId id,
   World_BlockStateSetInt(world, x, y, z, LEAF_DECAY_KEY, 0);
   World_SetBlock(world, x, y, z, BLOCK_AIR);
   uint32_t r = NoiseHash(world->seed, x, z, y + 77);
-  if (r % 8 == 0) {
-    static ItemId stickId = ITEM_NONE;
-    if (stickId == ITEM_NONE)
-      stickId = Item_FromName("Stick");
-    if (stickId != ITEM_NONE)
+  BlockType *bt = Block_GetType(id);
+  if (bt != NULL && bt->bonusDrop != NULL && bt->bonusChance > 0 &&
+      r % 100 < bt->bonusChance) {
+    ItemId bonus = Item_FromName(bt->bonusDrop);
+    if (bonus != ITEM_NONE)
       World_SpawnDrop(
           world, (Vector3){(float)x + 0.5f, (float)y + 0.5f, (float)z + 0.5f},
-          stickId, 1);
+          bonus, 1);
   }
 }
 

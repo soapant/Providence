@@ -56,13 +56,16 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       craftRuns = 1;
   }
 
-  ItemCapability mic = {&game->world, bx, by, bz, m != NULL ? m->slotCount : 0};
-  FluidCapability mfc = {&game->world, bx, by, bz,
-                         m != NULL ? m->fluidTankCount : 0};
-  if (!useCraftGrid && m->slotCount > 0)
-    ItemCap_Ensure(&mic, m->slotCount);
-  if (!useCraftGrid && m->fluidTankCount > 0)
-    FluidCap_Ensure(&mfc, m->fluidTankCount);
+  ItemCapability mic = {0};
+  FluidCapability mfc = {0};
+  if (!useCraftGrid && m != NULL) {
+    World_GetItemCapability(&game->world, bx, by, bz, &mic);
+    World_GetFluidCapability(&game->world, bx, by, bz, &mfc);
+    if (m->slotCount > 0)
+      ItemCap_Ensure(&mic, m->slotCount);
+    if (m->fluidTankCount > 0)
+      FluidCap_Ensure(&mfc, m->fluidTankCount);
+  }
 
   if (!useCraftGrid && m != NULL) {
     for (int si = 0; si < m->slotCount; si++) {
@@ -451,10 +454,11 @@ bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
   memset(saveSlots, 0, sizeof(saveSlots));
   memset(saveTanks, 0, sizeof(saveTanks));
   memset(saveTankCaps, 0, sizeof(saveTankCaps));
-  ItemCapability mic = {&game->world, bx, by, bz, m != NULL ? m->slotCount : 0};
-  FluidCapability mfc = {&game->world, bx, by, bz,
-                         m != NULL ? m->fluidTankCount : 0};
+  ItemCapability mic = {0};
+  FluidCapability mfc = {0};
   if (m != NULL) {
+    World_GetItemCapability(&game->world, bx, by, bz, &mic);
+    World_GetFluidCapability(&game->world, bx, by, bz, &mfc);
     saveSlotCount = m->slotCount < 128 ? m->slotCount : 128;
     for (int si = 0; si < saveSlotCount; si++)
       ItemCap_Get(&mic, si, &saveSlots[si]);

@@ -132,8 +132,9 @@ ItemStack Gui_GetSlotStack(GuiSlot *slot) {
     return (ItemStack){0, 0};
   if (slot->worldBound && slot->world != NULL) {
     ItemStack out = {0, 0};
-    ItemCapability ic = {slot->world, slot->wx, slot->wy, slot->wz, 0};
-    ItemCap_Get(&ic, slot->wslot, &out);
+    ItemCapability ic = {0};
+    if (World_GetItemCapability(slot->world, slot->wx, slot->wy, slot->wz, &ic))
+      ItemCap_Get(&ic, slot->wslot, &out);
     slot->worldCache = out;
     return out;
   }
@@ -146,8 +147,9 @@ static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
   if (slot == NULL)
     return;
   if (slot->worldBound && slot->world != NULL) {
-    ItemCapability ic = {slot->world, slot->wx, slot->wy, slot->wz, 0};
-    ItemCap_Set(&ic, slot->wslot, st);
+    ItemCapability ic = {0};
+    if (World_GetItemCapability(slot->world, slot->wx, slot->wy, slot->wz, &ic))
+      ItemCap_Set(&ic, slot->wslot, st);
     slot->worldCache = st;
     slot->stack = &slot->worldCache;
     return;

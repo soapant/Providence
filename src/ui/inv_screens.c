@@ -220,6 +220,7 @@ void BuildItemListScreen(GameState *game, GuiScreen *screen) {
   int searchY = historyY + ITEM_HISTORY_ROWS * step + pad;
   int height = searchY + 22 + pad + 16 - y;
   GuiScreen_Init(screen, x, y, width, height, "Items");
+  screen->screenKind = GUI_SCREEN_KIND_ITEMS;
   screen->itemListScroll = game->gui.itemListScroll;
   strncpy(screen->search, game->guiSearch, sizeof(screen->search) - 1);
   screen->search[sizeof(screen->search) - 1] = 0;
@@ -435,6 +436,7 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
   int step = slotSize + pad;
   int height = gridY + ITEM_LIST_ROWS * step + pad + 16 - y;
   GuiScreen_Init(screen, x, y, width, height, "Bookmarks");
+  screen->screenKind = GUI_SCREEN_KIND_BOOKMARKS;
   uint8_t techTier = World_GetTechTier(&game->world);
   int cap = game->world.itemBookmarkCount;
   if (cap < 1)

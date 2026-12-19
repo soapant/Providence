@@ -183,13 +183,9 @@ void Game_InitData(void) {
     Item_LoadProvidence();
     Item_LoadDusts("core/dust_data.json");
     Item_InitRegistry();
-  } else {
-    Backpack_AttachHandlers();
-    Science_AttachHandlers();
   }
   uint64_t t3 = Platform_NowMicros();
-  void FluidContainer_AttachHandlers(void);
-  FluidContainer_AttachHandlers();
+  Item_BindUseHandlers();
   Fluid_InitRegistry();
   Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
   GasGen_LoadData("core/gas_nodes.json");
@@ -316,11 +312,24 @@ static void PauseMenuLayout(GameState *game, Rectangle *resume,
                           (float)bw, (float)bh};
 }
 
-static void Game_Resume(GameState *game) {
-  game->paused = false;
+void Game_EnterGuiMode(GameState *game) {
+  if (game == NULL)
+    return;
+  EnableCursor();
+  game->skipMouseDelta = true;
+}
+
+void Game_LeaveGuiMode(GameState *game) {
+  if (game == NULL)
+    return;
   DisableCursor();
   GetMouseDelta();
   game->skipMouseDelta = true;
+}
+
+static void Game_Resume(GameState *game) {
+  game->paused = false;
+  Game_LeaveGuiMode(game);
 }
 
 static void Game_PauseMenuInput(GameState *game) {
@@ -383,7 +392,7 @@ static void Game_LootMachineOutputs(GameState *game, int bx, int by, int bz,
 
 static uint64_t Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
                                        uint64_t budget) {
-  ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  ItemStack *sel = Game_HeldStack(game);
   if (budget == 0 || sel->count == 0 || sel->id == ITEM_NONE)
     return 0;
   BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
@@ -486,7 +495,7 @@ static void SweepFadeAdd(int x, int y, int z, int kind) {
 static void Game_DistributeHotbarStack(GameState *game) {
   if (insertSweepCount <= 0)
     return;
-  ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  ItemStack *sel = Game_HeldStack(game);
   if (sel->count == 0 || sel->id == ITEM_NONE)
     return;
   uint64_t total = sel->count;
@@ -607,9 +616,16 @@ ItemStack *Game_FindInventoryStack(GameState *game, ItemId id) {
   return NULL;
 }
 
-static bool HeldItemHasTag(GameState *game, const char *tag) {
-  const ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
-  return held->count > 0 && held->id != ITEM_NONE && Item_HasTag(held->id, tag);
+ItemStack *Game_HeldStack(GameState *game) {
+  if (game == NULL)
+    return NULL;
+  return Game_HeldStack(game);
+}
+
+bool Game_HoldingTag(GameState *game, const char *tag) {
+  ItemStack *held = Game_HeldStack(game);
+  return held != NULL && held->count > 0 && held->id != ITEM_NONE &&
+         Item_HasTag(held->id, tag);
 }
 
 static float VecAxis(Vector3 v, int axis) {
@@ -705,14 +721,11 @@ void Game_Update(GameState *game) {
     } else {
       game->invOpen = !game->invOpen;
       if (game->invOpen) {
-        EnableCursor();
-        game->skipMouseDelta = true;
+        Game_EnterGuiMode(game);
         game->guiSearchActive = false;
         game->guiSearchSelectAll = false;
       } else {
-        DisableCursor();
-        GetMouseDelta();
-        game->skipMouseDelta = true;
+        Game_LeaveGuiMode(game);
         game->guiOpen = false;
         game->guiSearchActive = false;
         game->recipeView.open = false;
@@ -832,7 +845,7 @@ void Game_Update(GameState *game) {
   }
 
   if (!game->invOpen && IsKeyPressed(KEY_Q)) {
-    ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+    ItemStack *sel = Game_HeldStack(game);
     if (sel->count > 0) {
 
       Vector3 fwd = Vector3Normalize(Vector3Subtract(
@@ -897,7 +910,7 @@ void Game_Update(GameState *game) {
     game->placeCooldown -= GetFrameTime();
   bool ctrlHeld = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
   bool altHeld = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
-  ItemStack *heldStack = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  ItemStack *heldStack = Game_HeldStack(game);
   Item *heldItem = Item_Get(heldStack->id);
   bool holdingPlaceable =
       heldStack->count > 0 && heldItem != NULL &&
@@ -920,7 +933,7 @@ void Game_Update(GameState *game) {
       (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
        (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && game->placeCooldown <= 0.0f));
   if (placeWant) {
-    ItemStack *useSel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+    ItemStack *useSel = Game_HeldStack(game);
     bool used = Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_RIGHT,
                          IsMouseButtonDown(MOUSE_BUTTON_RIGHT) &&
                              !IsMouseButtonPressed(MOUSE_BUTTON_RIGHT));
@@ -952,7 +965,7 @@ void Game_Update(GameState *game) {
         }
       }
       if (!used && !crouching && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) &&
-          HeldItemHasTag(game, "tool:wrench")) {
+          Game_HoldingTag(game, "tool:wrench")) {
         BlockId wrenchTarget =
             (BlockId)World_GetBlock(&game->world, bx, by, bz);
         const MachineDef *wrenchMachine = Block_GetMachineDef(wrenchTarget);
@@ -971,7 +984,7 @@ void Game_Update(GameState *game) {
         return;
       }
 
-      ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+      ItemStack *sel = Game_HeldStack(game);
       Item *it = Item_Get(sel->id);
       if (!used && sel->count > 0 && it->type == ITEM_TYPE_BLOCK &&
           it->blockId != 0 && World_GetBlock(&game->world, px, py, pz) == 0 &&
@@ -1000,7 +1013,7 @@ void Game_Update(GameState *game) {
 
   if (!game->invOpen && !ctrlHeld && !altHeld &&
       IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-    ItemStack *useSel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+    ItemStack *useSel = Game_HeldStack(game);
     Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT, true);
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
     BlockType *bt = Block_GetType(target);
@@ -1015,7 +1028,7 @@ void Game_Update(GameState *game) {
       game->breakZ = bz;
       game->breakProgress = 0.0f;
     } else {
-      ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+      ItemStack *held = Game_HeldStack(game);
       Item *heldItem = Item_Get(held->id);
       float multi = heldItem->hardnessMulti;
       if (multi <= 0.0f)
@@ -1067,7 +1080,7 @@ void Game_Update(GameState *game) {
     ItemStack *found = blockItem != ITEM_NONE
                            ? Game_FindInventoryStack(game, blockItem)
                            : NULL;
-    ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+    ItemStack *sel = Game_HeldStack(game);
     if (found != NULL && found != sel) {
       ItemStack tmp = *sel;
       *sel = *found;
@@ -1136,7 +1149,7 @@ void Game_Update(GameState *game) {
     BlockType *bt = Block_GetType(target);
     if (bt != NULL && bt->machineIndex >= 0) {
       const MachineDef *def = Machine_Get(bt->machineIndex);
-      ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+      ItemStack *sel = Game_HeldStack(game);
       bool accepts = false;
       if (def != NULL && sel->count > 0 && sel->id != ITEM_NONE) {
         for (int si = 0; si < def->slotCount && !accepts; si++)
@@ -1368,7 +1381,7 @@ void Game_Draw3D(GameState *game) {
 
   if (game->hasTarget) {
     bool faceSplit = false;
-    if (HeldItemHasTag(game, "tool:wrench")) {
+    if (Game_HoldingTag(game, "tool:wrench")) {
       BlockId targetId =
           (BlockId)World_GetBlock(&game->world, (int)game->targetBlock.x,
                                   (int)game->targetBlock.y,
@@ -1411,7 +1424,7 @@ void Game_Draw3D(GameState *game) {
         if (t > 1.0f)
           t = 1.0f;
         unsigned char a = (unsigned char)(t * 140.0f);
-        ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+        ItemStack *held = Game_HeldStack(game);
         Item *heldItem = Item_Get(held->id);
         int radius = heldItem != NULL ? heldItem->breakRadius : 0;
         Vector3 nrm = game->targetNormal;
@@ -1502,7 +1515,7 @@ void Game_DrawHotbar(GameState *game) {
     }
   }
 
-  ItemStack *sel = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  ItemStack *sel = Game_HeldStack(game);
   if (sel->count > 0)
     DrawTextEx(Ui_Font(), Item_Get(sel->id)->name,
                (Vector2){(float)(startX), (float)(y - 18)}, Ui_Scale(16), 0,

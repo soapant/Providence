@@ -174,7 +174,7 @@ int main(void) {
     *BlockState_Slot(mc.st, 1) = (ItemStack){0};
     assert(World_BlockStateSetEnergyEx(&w, mc.x, mc.y, mc.z, 0, 0, 1000, 2, 2));
     assert(!Machine_ProcessRecipe(&ctx, -1, NULL, mc.m->defaultTime));
-    assert(mc.st->progress == 0);
+    assert(BlockState_GetProgress(mc.st) == 0);
     assert(BlockState_GetInt(mc.st, MACHINE_STATUS_KEY, 0) ==
            MACHINE_STATUS_NO_POWER);
     assert(BlockState_Slot(mc.st, 0)->count == 1);

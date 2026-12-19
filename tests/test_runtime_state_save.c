@@ -49,8 +49,8 @@ int main(void) {
   BlockState *st = World_GetBlockState(&w, bx, by, bz);
   assert(st);
   BlockState_EnsureSlots(st, 1);
-  st->slots[0] = (ItemStack){Item_FromName("Stick"), 7, {0, 0}};
-  st->progress = 42;
+  *BlockState_Slot(st, 0) = (ItemStack){Item_FromName("Stick"), 7, {0, 0}};
+  BlockState_SetProgress(st, 42);
 
   EnergyCapability ec = {0};
   assert(World_GetEnergyCapability(&w, bx, by, bz, &ec));
@@ -124,10 +124,10 @@ int main(void) {
 
   BlockState *st2 = World_GetBlockState(&w, bx, by, bz);
   assert(st2);
-  assert(st2->progress == 42);
-  assert(st2->slotCount >= 1);
-  assert(st2->slots[0].id == Item_FromName("Stick"));
-  assert(st2->slots[0].count == 7);
+  assert(BlockState_GetProgress(st2) == 42);
+  assert(BlockState_SlotCount(st2) >= 1);
+  assert(BlockState_Slot(st2, 0)->id == Item_FromName("Stick"));
+  assert(BlockState_Slot(st2, 0)->count == 7);
 
   uint64_t amount = 0, cap = 0;
   assert(World_BlockStateGetEnergy(&w, bx, by, bz, 0, &amount, &cap));
