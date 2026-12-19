@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 typedef struct {
   FILE *out;
@@ -20,12 +21,12 @@ typedef struct {
 } CheckCtx;
 
 static const char *checkCategories[] = {
-    "recipe-machine",     "recipe-empty-slot",   "recipe-empty",
-    "recipe-shaped",      "tag-unknown",         "machine-capacity",
-    "duplicate-recipe",   "item-tier",           "fluid-tier",
-    "item-no-producer",   "item-no-consumer",    "item-orphan",
-    "fluid-no-producer",  "fluid-no-consumer",   "fluid-orphan",
-    "machine-no-recipes", "machine-no-producer",
+    "recipe-machine",   "recipe-empty-slot",  "recipe-empty",
+    "recipe-shaped",    "tag-unknown",        "machine-capacity",
+    "duplicate-recipe", "recipe-overlap",      "item-tier",
+    "fluid-tier",       "item-no-producer",   "item-no-consumer",
+    "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
+    "fluid-orphan",     "machine-no-recipes", "machine-no-producer",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -195,6 +196,17 @@ static const char *FluidName(FluidId id) {
   return fl != NULL ? fl->name : "?";
 }
 
+static const char *OutputName(const Recipe *r) {
+  if (r == NULL || r->outputCount <= 0)
+    return "?";
+  const Ingredient *o = &r->outputs[0];
+  if (o->kind == INGREDIENT_FLUID)
+    return FluidName(o->fluid);
+  if (o->kind == INGREDIENT_ITEM)
+    return ItemName(o->item);
+  return "?";
+}
+
 static void IngredientText(const Ingredient *ing, char *buf, size_t cap) {
   if (ing == NULL || ing->amount == 0) {
     snprintf(buf, cap, "empty");
@@ -256,6 +268,79 @@ static bool RecipeOutputsEq(const Recipe *a, const Recipe *b) {
       return false;
     if (a->outputChance[i] != b->outputChance[i])
       return false;
+  }
+  return true;
+}
+
+static bool IngredientSameIdentity(const Ingredient *a, const Ingredient *b) {
+  if (a->kind != b->kind)
+    return false;
+  switch (a->kind) {
+  case INGREDIENT_ITEM:
+    return a->item == b->item;
+  case INGREDIENT_FLUID:
+    return a->fluid == b->fluid;
+  case INGREDIENT_TAG:
+    if (a->tagCount != b->tagCount)
+      return false;
+    for (int i = 0; i < a->tagCount; i++) {
+      bool found = false;
+      for (int j = 0; j < b->tagCount && !found; j++)
+        if (strcmp(a->tags[i], b->tags[j]) == 0)
+          found = true;
+      if (!found)
+        return false;
+    }
+    return true;
+  default:
+    return true;
+  }
+}
+
+static bool RecipeOutputTotalsEq(const Recipe *a, const Recipe *b) {
+  if (a->outputCount != b->outputCount)
+    return false;
+  uint64_t totalA = 0, totalB = 0;
+  for (int i = 0; i < a->outputCount; i++) {
+    totalA += a->outputs[i].amount;
+    totalB += b->outputs[i].amount;
+  }
+  return totalA == totalB;
+}
+
+static bool RecipeInputsAmountMismatch(const Recipe *a, const Recipe *b,
+                                       bool *amountDiff) {
+  *amountDiff = false;
+  int an = 0, bn = 0;
+  for (int i = 0; i < a->inputCount; i++)
+    if (a->inputs[i].amount > 0)
+      an++;
+  for (int i = 0; i < b->inputCount; i++)
+    if (b->inputs[i].amount > 0)
+      bn++;
+  if (an == 0 || an != bn)
+    return false;
+  int ai[an], bi[bn];
+  int ax = 0, bx = 0;
+  for (int i = 0; i < a->inputCount; i++)
+    if (a->inputs[i].amount > 0)
+      ai[ax++] = i;
+  for (int i = 0; i < b->inputCount; i++)
+    if (b->inputs[i].amount > 0)
+      bi[bx++] = i;
+  bool used[bn];
+  memset(used, 0, sizeof(used));
+  for (int k = 0; k < an; k++) {
+    const Ingredient *ia = &a->inputs[ai[k]];
+    int match = -1;
+    for (int l = 0; l < bn && match < 0; l++)
+      if (!used[l] && IngredientSameIdentity(ia, &b->inputs[bi[l]]))
+        match = l;
+    if (match < 0)
+      return false;
+    used[match] = true;
+    if (ia->amount != b->inputs[bi[match]].amount)
+      *amountDiff = true;
   }
   return true;
 }
@@ -702,6 +787,13 @@ static void CheckDuplicates(CheckCtx *c) {
         continue;
       if (a->mode != b->mode)
         continue;
+      if (strcasecmp(a->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0) {
+        bool amountDiff = false;
+        if (RecipeOutputTotalsEq(a, b) &&
+            RecipeInputsAmountMismatch(a, b, &amountDiff) && amountDiff)
+          Err(c, "recipe-overlap", "%s has the same recipe as %s", OutputName(a),
+              OutputName(b));
+      }
       if (a->shaped != b->shaped)
         continue;
       if (!RecipeInputsEq(a, b) || !RecipeOutputsEq(a, b))
