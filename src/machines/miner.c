@@ -35,7 +35,7 @@ static void MinerTick(MachineContext *ctx) {
   if (!Machine_TickPowered(ctx, 200, MACHINE_POWER_EU))
     return;
   Machine_ProduceItem(
-      slot, out,
+      ctx, 0, out,
       Machine_ApplyProvidence(ctx, 1u + (uint32_t)tier / 4u,
                               MACHINE_PROV_OUTPUT));
 }
@@ -107,7 +107,7 @@ static void BurnerMinerTick(MachineContext *ctx) {
                                                 BURNER_MINER_BURN_KEY,
                                                 BURNER_MINER_DEFAULT_BURN)))
     return;
-  Machine_ProduceItem(outSlot, out,
+  Machine_ProduceItem(ctx, BURNER_MINER_OUT_SLOT, out,
                       Machine_ApplyProvidence(ctx, 1, MACHINE_PROV_OUTPUT));
 }
 

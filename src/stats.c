@@ -3,6 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define STATS_MACHINE_SLOTS 64
+
+typedef struct {
+  int32_t x, y, z;
+  uint64_t lastTick;
+  uint16_t machineIndex;
+} StatsMachineSlot;
+
 typedef struct {
   uint16_t id;
   uint8_t kind;
@@ -10,6 +18,8 @@ typedef struct {
   uint64_t totalConsumed;
   uint32_t produced[STATS_BUCKETS];
   uint32_t consumed[STATS_BUCKETS];
+  StatsMachineSlot machines[STATS_MACHINE_SLOTS];
+  int machineCount;
 } StatsSeries;
 
 typedef struct {
@@ -23,6 +33,7 @@ typedef struct {
 static StatsStore gStats;
 static int gHead;
 static int gTicksInBucket;
+static uint64_t gTick;
 
 static bool SaveWriteStats(World *world, uint32_t *len, unsigned char **data,
                            void *ud);
@@ -32,9 +43,9 @@ static bool SaveReadStats(World *world, const unsigned char *data, uint32_t len,
 int Stats_WindowBuckets(StatsWindow window) {
   switch (window) {
   case STATS_WINDOW_5S:
-    return 5;
+    return 5 * 20 / STATS_TICKS_PER_BUCKET;
   case STATS_WINDOW_1M:
-    return 60;
+    return 60 * 20 / STATS_TICKS_PER_BUCKET;
   case STATS_WINDOW_10M:
   case STATS_WINDOW_ALL:
   default:
@@ -46,6 +57,7 @@ void Stats_Init(void) {
   memset(&gStats, 0, sizeof(gStats));
   gHead = 0;
   gTicksInBucket = 0;
+  gTick = 0;
   World_RegisterSaveSection("stats", SaveWriteStats, SaveReadStats, NULL);
 }
 
@@ -57,6 +69,7 @@ void Stats_Shutdown(void) {
   memset(&gStats, 0, sizeof(gStats));
   gHead = 0;
   gTicksInBucket = 0;
+  gTick = 0;
 }
 
 static void IndexEnsure(StatsKind kind, int id) {
@@ -137,6 +150,48 @@ void Stats_RecordFluidConsumed(uint16_t id, uint64_t amount) {
   Record(STATS_KIND_FLUID, id, amount, true);
 }
 
+void Stats_RecordEuProduced(uint64_t amount) {
+  Record(STATS_KIND_EU, STATS_EU_ID, amount, false);
+}
+
+void Stats_RecordEuConsumed(uint64_t amount) {
+  Record(STATS_KIND_EU, STATS_EU_ID, amount, true);
+}
+
+void Stats_NoteMachine(StatsKind kind, uint16_t id, int machineIndex, int x,
+                       int y, int z) {
+  if (id == 0)
+    return;
+  int index = SeriesFind(kind, id);
+  if (index == STATS_INDEX_NONE)
+    index = SeriesCreate(kind, id);
+  if (index == STATS_INDEX_NONE)
+    return;
+  StatsSeries *s = &gStats.series[kind][index];
+  int slot = -1;
+  for (int i = 0; i < s->machineCount; i++)
+    if (s->machines[i].x == x && s->machines[i].y == y &&
+        s->machines[i].z == z) {
+      slot = i;
+      break;
+    }
+  if (slot < 0) {
+    if (s->machineCount < STATS_MACHINE_SLOTS) {
+      slot = s->machineCount++;
+    } else {
+      slot = 0;
+      for (int i = 1; i < s->machineCount; i++)
+        if (s->machines[i].lastTick < s->machines[slot].lastTick)
+          slot = i;
+    }
+  }
+  s->machines[slot].x = x;
+  s->machines[slot].y = y;
+  s->machines[slot].z = z;
+  s->machines[slot].lastTick = gTick;
+  s->machines[slot].machineIndex = (uint16_t)(machineIndex < 0 ? 0 : machineIndex);
+}
+
 static void BucketRotate(void) {
   gHead = (gHead + 1) % STATS_BUCKETS;
   for (int k = 0; k < STATS_KIND_COUNT; k++)
@@ -150,6 +205,7 @@ void Stats_PostTick(World *world, uint64_t tickTime, void *ctx) {
   (void)world;
   (void)tickTime;
   (void)ctx;
+  gTick++;
   gTicksInBucket++;
   if (gTicksInBucket < STATS_TICKS_PER_BUCKET)
     return;
@@ -217,13 +273,52 @@ uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back,
   return consumed ? s->consumed[b] : s->produced[b];
 }
 
+int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
+                        int *machineIndexOut) {
+  if (machineIndexOut != NULL)
+    *machineIndexOut = -1;
+  if (kind < 0 || kind >= STATS_KIND_COUNT || index < 0 ||
+      index >= gStats.count[kind])
+    return 0;
+  const StatsSeries *s = &gStats.series[kind][index];
+  bool all = window == STATS_WINDOW_ALL;
+  uint64_t minTick = 0;
+  if (!all) {
+    uint64_t ticks =
+        (uint64_t)Stats_WindowBuckets(window) * STATS_TICKS_PER_BUCKET;
+    minTick = gTick > ticks ? gTick - ticks : 0;
+  }
+  int active = 0;
+  int bestMachine = -1;
+  int bestCount = 0;
+  for (int i = 0; i < s->machineCount; i++) {
+    if (!all && s->machines[i].lastTick < minTick)
+      continue;
+    active++;
+    int c = 0;
+    for (int j = 0; j < s->machineCount; j++)
+      if ((all || s->machines[j].lastTick >= minTick) &&
+          s->machines[j].machineIndex == s->machines[i].machineIndex)
+        c++;
+    if (c > bestCount) {
+      bestCount = c;
+      bestMachine = s->machines[i].machineIndex;
+    }
+  }
+  if (machineIndexOut != NULL)
+    *machineIndexOut = bestMachine;
+  return active;
+}
+
 static bool SaveWriteStats(World *world, uint32_t *len, unsigned char **data,
                            void *ud) {
   (void)world;
   (void)ud;
   uint32_t version = 1;
-  uint32_t count =
-      (uint32_t)(gStats.count[STATS_KIND_ITEM] + gStats.count[STATS_KIND_FLUID]);
+  int total = 0;
+  for (int k = 0; k < STATS_KIND_COUNT; k++)
+    total += gStats.count[k];
+  uint32_t count = (uint32_t)total;
   size_t size = 4 + 4 + (size_t)count * (1 + 2 + 8 + 8);
   unsigned char *buf = malloc(size);
   if (buf == NULL)

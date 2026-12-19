@@ -27,7 +27,7 @@ int main(void) {
   assert(Stats_SeriesWindow(STATS_KIND_ITEM, idx, STATS_WINDOW_5S, false) == 8);
   assert(Stats_SeriesWindow(STATS_KIND_ITEM, idx, STATS_WINDOW_ALL, true) == 2);
 
-  for (int b = 0; b < 5; b++)
+  for (int b = 0; b < Stats_WindowBuckets(STATS_WINDOW_5S); b++)
     for (int t = 0; t < STATS_TICKS_PER_BUCKET; t++)
       Stats_PostTick(NULL, 0, NULL);
   assert(Stats_SeriesWindow(STATS_KIND_ITEM, idx, STATS_WINDOW_5S, false) == 0);

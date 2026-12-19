@@ -7,6 +7,14 @@
 #include "providence.h"
 #include "stats.h"
 
+static void StatsNoteMachine(MachineContext *ctx, StatsKind kind,
+                             uint16_t id) {
+  if (ctx == NULL || ctx->def == NULL)
+    return;
+  Stats_NoteMachine(kind, id, Machine_FindIndex(ctx->def->id), ctx->x, ctx->y,
+                    ctx->z);
+}
+
 int MachineCtx_GetProgress(MachineContext *ctx) {
   return (ctx && ctx->state) ? ctx->state->progress : 0;
 }
@@ -234,6 +242,10 @@ uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu) {
     BlockState_SetInt(ctx->state, MACHINE_PROV_GEN_CARRY_KEY,
                       (int32_t)(total % PROVIDENCE_MULT_SCALE));
   e->amount += gen;
+  if (gen > 0) {
+    Stats_RecordEuProduced(gen);
+    StatsNoteMachine(ctx, STATS_KIND_EU, STATS_EU_ID);
+  }
   return gen;
 }
 
@@ -635,10 +647,13 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
     if (!placed && !isChanced)
       return false;
     if (placed && commit) {
-      if (ing->kind == INGREDIENT_FLUID)
+      if (ing->kind == INGREDIENT_FLUID) {
         Stats_RecordFluidProduced(ing->fluid, amount);
-      else
+        StatsNoteMachine(ctx, STATS_KIND_FLUID, ing->fluid);
+      } else {
         Stats_RecordItemProduced(ing->item, amount);
+        StatsNoteMachine(ctx, STATS_KIND_ITEM, ing->item);
+      }
     }
   }
 
@@ -755,6 +770,8 @@ bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
     es->amount -= take;
     remaining -= take;
   }
+  if (eu > 0)
+    Stats_RecordEuConsumed(eu);
   return true;
 }
 
@@ -834,7 +851,11 @@ ItemStack *Machine_OutputSlot(MachineContext *ctx, int idx, ItemId out) {
   return slot;
 }
 
-void Machine_ProduceItem(ItemStack *slot, ItemId out, uint64_t yield) {
+void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
+                         uint64_t yield) {
+  ItemStack *slot = MachineCtx_Slot(ctx, slotIdx);
+  if (slot == NULL)
+    return;
   uint64_t maxs = (uint64_t)ItemStack_Max(out);
   uint64_t space = maxs - slot->count;
   if (yield > space)
@@ -846,8 +867,10 @@ void Machine_ProduceItem(ItemStack *slot, ItemId out, uint64_t yield) {
     slot->durability = 0;
   }
   slot->count += yield;
-  if (yield > 0)
+  if (yield > 0) {
     Stats_RecordItemProduced(out, yield);
+    StatsNoteMachine(ctx, STATS_KIND_ITEM, out);
+  }
 }
 
 static const Recipe *MachineMatchRecipe(MachineContext *ctx,

@@ -4,18 +4,20 @@
 #include "gui.h"
 #include "fluids.h"
 #include "items.h"
+#include "machines.h"
 #include "minimap.h"
 #include "stats.h"
 #include "deps/raylib.h"
 #include <ctype.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define PANEL_MAX_ROWS 4096
-#define PANEL_ROW_H 30
-#define PANEL_HEADER_H 26
-#define FILTER_MAX 64
+#define PANEL_ROW_H 46
+#define PANEL_HEADER_H 34
+#define PANEL_TABS 3
 
 static const Color ColProduced = {96, 200, 104, 255};
 static const Color ColConsumed = {222, 96, 84, 255};
@@ -37,10 +39,9 @@ typedef struct {
 typedef struct {
   Rectangle panel;
   Rectangle search;
-  Rectangle tabs[2];
+  Rectangle tabs[PANEL_TABS];
   Rectangle windows[STATS_WINDOW_COUNT];
   Rectangle graph;
-  Rectangle reset;
   Rectangle prodList;
   Rectangle consList;
   Rectangle prodRows;
@@ -55,13 +56,14 @@ static char gSearch[64];
 static bool gSearchActive;
 static int gProdScroll;
 static int gConsScroll;
-static uint16_t gFilter[FILTER_MAX];
-static int gFilterCount;
-static StatsKind gFilterKind = STATS_KIND_ITEM;
 static PanelEntry gProdEntries[PANEL_MAX_ROWS];
 static PanelEntry gConsEntries[PANEL_MAX_ROWS];
 static int gProdCount;
 static int gConsCount;
+
+static const StatsKind TabKind[PANEL_TABS] = {STATS_KIND_ITEM, STATS_KIND_FLUID,
+                                              STATS_KIND_EU};
+static const char *TabLabel[PANEL_TABS] = {"Items", "Fluids", "Energy"};
 
 static const char *WindowLabel(StatsWindow window) {
   switch (window) {
@@ -91,34 +93,33 @@ static PanelLayout MakeLayout(GameState *game) {
   float pw = w * 0.78f;
   float ph = h * 0.86f;
   l.panel = (Rectangle){(w - pw) * 0.5f, (h - ph) * 0.5f, pw, ph};
-  float pad = 14.0f;
+  float pad = 16.0f;
   float x = l.panel.x + pad;
-  float top = l.panel.y + 10.0f;
-  l.search = (Rectangle){l.panel.x + l.panel.width - pad - 240.0f, top, 240.0f,
-                         30.0f};
-  float tabsY = top + 40.0f;
-  l.tabs[0] = (Rectangle){x, tabsY, 84.0f, 30.0f};
-  l.tabs[1] = (Rectangle){x + 90.0f, tabsY, 84.0f, 30.0f};
-  float bw = 56.0f, gap = 6.0f;
+  float top = l.panel.y + 14.0f;
+  l.search = (Rectangle){l.panel.x + l.panel.width - pad - 300.0f, top, 300.0f,
+                         38.0f};
+  float tabsY = top + 52.0f;
+  for (int i = 0; i < PANEL_TABS; i++)
+    l.tabs[i] = (Rectangle){x + (float)i * 118.0f, tabsY, 110.0f, 38.0f};
+  float bw = 72.0f, gap = 8.0f;
   float wx = l.panel.x + l.panel.width - pad -
              (bw * STATS_WINDOW_COUNT + gap * (STATS_WINDOW_COUNT - 1));
   for (int i = 0; i < STATS_WINDOW_COUNT; i++)
-    l.windows[i] =
-        (Rectangle){wx + (float)i * (bw + gap), tabsY, bw, 30.0f};
-  float graphY = tabsY + 30.0f + 14.0f;
-  float graphH = ph * 0.30f;
+    l.windows[i] = (Rectangle){wx + (float)i * (bw + gap), tabsY, bw, 38.0f};
+  float graphY = tabsY + 38.0f + 16.0f;
+  float graphH = ph * 0.32f;
   l.graph = (Rectangle){x, graphY, l.panel.width - pad * 2, graphH};
-  l.reset = (Rectangle){l.graph.x + l.graph.width - 22.0f, l.graph.y + 6.0f,
-                        16.0f, 16.0f};
-  float listY = graphY + graphH + 14.0f;
-  float listH = l.panel.y + l.panel.height - 12.0f - listY;
+  float listY = graphY + graphH + 16.0f;
+  float listH = l.panel.y + l.panel.height - 14.0f - listY;
   float colW = (l.panel.width - pad * 3.0f) * 0.5f;
   l.prodList = (Rectangle){x, listY, colW, listH};
   l.consList = (Rectangle){x + colW + pad, listY, colW, listH};
   l.prodRows = (Rectangle){l.prodList.x, l.prodList.y + PANEL_HEADER_H,
-                           l.prodList.width, l.prodList.height - PANEL_HEADER_H};
+                           l.prodList.width,
+                           l.prodList.height - PANEL_HEADER_H};
   l.consRows = (Rectangle){l.consList.x, l.consList.y + PANEL_HEADER_H,
-                           l.consList.width, l.consList.height - PANEL_HEADER_H};
+                           l.consList.width,
+                           l.consList.height - PANEL_HEADER_H};
   l.visibleRows = (int)(l.prodRows.height / PANEL_ROW_H);
   if (l.visibleRows < 1)
     l.visibleRows = 1;
@@ -143,7 +144,6 @@ static void PanelClose(GameState *game) {
 bool StatsPanel_IsOpen(void) { return gOpen; }
 
 static void ResetView(void) {
-  gFilterCount = 0;
   gProdScroll = 0;
   gConsScroll = 0;
 }
@@ -156,8 +156,9 @@ static bool SearchMatches(const char *name) {
   size_t needleLen = strlen(gSearch);
   for (const char *p = name; *p; p++) {
     size_t i = 0;
-    while (i < needleLen && p[i] != '\0' && tolower((unsigned char)p[i]) ==
-                                               tolower((unsigned char)gSearch[i]))
+    while (i < needleLen && p[i] != '\0' &&
+           tolower((unsigned char)p[i]) ==
+               tolower((unsigned char)gSearch[i]))
       i++;
     if (i == needleLen)
       return true;
@@ -170,6 +171,8 @@ static const char *EntryName(StatsKind kind, uint16_t id) {
     Item *item = Item_Get((ItemId)id);
     return item != NULL ? item->displayName : "?";
   }
+  if (kind == STATS_KIND_EU)
+    return "Electricity";
   Fluid *fluid = Fluid_Get((FluidId)id);
   return fluid != NULL ? fluid->displayName : "?";
 }
@@ -178,30 +181,8 @@ static double WindowValue(uint64_t sum) {
   if (gWindow == STATS_WINDOW_ALL)
     return (double)sum;
   int buckets = Stats_WindowBuckets(gWindow);
-  return (double)sum * 60.0 / (double)buckets;
-}
-
-static bool FilterHas(uint16_t id) {
-  if (gFilterKind != gKind)
-    return false;
-  for (int i = 0; i < gFilterCount; i++)
-    if (gFilter[i] == id)
-      return true;
-  return false;
-}
-
-static void FilterToggle(uint16_t id) {
-  if (gFilterKind != gKind) {
-    gFilterKind = gKind;
-    gFilterCount = 0;
-  }
-  for (int i = 0; i < gFilterCount; i++)
-    if (gFilter[i] == id) {
-      gFilter[i] = gFilter[--gFilterCount];
-      return;
-    }
-  if (gFilterCount < FILTER_MAX)
-    gFilter[gFilterCount++] = id;
+  return (double)sum * 60.0 / ((double)buckets * STATS_TICKS_PER_BUCKET /
+                              (double)TICK_HZ);
 }
 
 static int CompareProd(const void *a, const void *b) {
@@ -260,13 +241,6 @@ static void ClampScrolls(const PanelLayout *l) {
     gConsScroll = 0;
 }
 
-static int RowAt(Rectangle rows, int scroll, int count, Vector2 mouse) {
-  if (!CheckCollisionPointRec(mouse, rows))
-    return -1;
-  int row = (int)((mouse.y - rows.y) / (float)PANEL_ROW_H) + scroll;
-  return row >= 0 && row < count ? row : -1;
-}
-
 bool StatsPanel_Update(GameState *game) {
   Vector2 mouse = GetMousePosition();
   if (!gOpen) {
@@ -315,35 +289,19 @@ bool StatsPanel_Update(GameState *game) {
       gSearchActive = true;
     } else {
       gSearchActive = false;
-      if (CheckCollisionPointRec(mouse, l.tabs[0]) &&
-          gKind != STATS_KIND_ITEM) {
-        gKind = STATS_KIND_ITEM;
-        ResetView();
-      } else if (CheckCollisionPointRec(mouse, l.tabs[1]) &&
-                 gKind != STATS_KIND_FLUID) {
-        gKind = STATS_KIND_FLUID;
-        ResetView();
-      }
+      for (int i = 0; i < PANEL_TABS; i++)
+        if (CheckCollisionPointRec(mouse, l.tabs[i]) && gKind != TabKind[i]) {
+          gKind = TabKind[i];
+          ResetView();
+        }
       for (int i = 0; i < STATS_WINDOW_COUNT; i++)
         if (CheckCollisionPointRec(mouse, l.windows[i]))
           gWindow = (StatsWindow)i;
-      if (gFilterCount > 0 && gFilterKind == gKind &&
-          CheckCollisionPointRec(mouse, l.reset))
-        gFilterCount = 0;
     }
   }
 
   BuildEntries();
   ClampScrolls(&l);
-
-  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-    int row = RowAt(l.prodRows, gProdScroll, gProdCount, mouse);
-    if (row >= 0)
-      FilterToggle(gProdEntries[row].id);
-    row = RowAt(l.consRows, gConsScroll, gConsCount, mouse);
-    if (row >= 0)
-      FilterToggle(gConsEntries[row].id);
-  }
 
   float wheel = GetMouseWheelMove();
   if (wheel != 0) {
@@ -362,11 +320,11 @@ static void DrawButton(Rectangle r, const char *label, bool active) {
   DrawRectangleRec(r, bg);
   DrawRectangleLinesEx(r, 1.0f,
                        active ? (Color){120, 170, 220, 255} : ColBorder);
-  Vector2 ts = MeasureTextEx(Ui_Font(), label, 18, 0);
+  Vector2 ts = MeasureTextEx(Ui_Font(), label, 22, 0);
   DrawTextEx(Ui_Font(), label,
              (Vector2){r.x + (r.width - ts.x) * 0.5f,
                        r.y + (r.height - ts.y) * 0.5f},
-             18, 0, active ? WHITE : ColText);
+             22, 0, active ? WHITE : ColText);
 }
 
 static void DrawSearchBox(const PanelLayout *l) {
@@ -375,14 +333,14 @@ static void DrawSearchBox(const PanelLayout *l) {
   DrawRectangleLinesEx(s, 1.0f, gSearchActive ? YELLOW : ColBorder);
   BeginScissorMode((int)s.x + 4, (int)s.y, (int)s.width - 8, (int)s.height);
   float tx = s.x + 8.0f;
-  float ty = s.y + (s.height - 18.0f) * 0.5f;
+  float ty = s.y + (s.height - 22.0f) * 0.5f;
   if (gSearch[0] == '\0' && !gSearchActive) {
-    DrawTextEx(Ui_Font(), "Search...", (Vector2){tx, ty}, 18, 0, ColDim);
+    DrawTextEx(Ui_Font(), "Search...", (Vector2){tx, ty}, 22, 0, ColDim);
   } else {
-    DrawTextEx(Ui_Font(), gSearch, (Vector2){tx, ty}, 18, 0, WHITE);
+    DrawTextEx(Ui_Font(), gSearch, (Vector2){tx, ty}, 22, 0, WHITE);
     if (gSearchActive && ((int)(GetTime() * 2.0) % 2) == 0) {
-      float cw = MeasureTextEx(Ui_Font(), gSearch, 18, 0).x;
-      DrawRectangle((int)(tx + cw + 1.0f), (int)ty, 2, 18, WHITE);
+      float cw = MeasureTextEx(Ui_Font(), gSearch, 22, 0).x;
+      DrawRectangle((int)(tx + cw + 1.0f), (int)ty, 2, 22, WHITE);
     }
   }
   EndScissorMode();
@@ -406,6 +364,18 @@ static void DrawSeriesLine(const double *values, int len, float x, float y,
   }
 }
 
+static void SmoothSeries(double *values, int len) {
+  if (len < 9)
+    return;
+  double prev = values[0];
+  for (int i = 0; i < len; i++) {
+    double next = values[i + 1 < len ? i + 1 : len - 1];
+    double avg = (prev + values[i] + next) / 3.0;
+    prev = values[i];
+    values[i] = avg;
+  }
+}
+
 static void FormatValue(char *buf, size_t n, double v, bool perMinute) {
   const char *suffix = perMinute ? "/m" : "";
   if (v >= 1e9)
@@ -422,6 +392,15 @@ static void FormatValue(char *buf, size_t n, double v, bool perMinute) {
     snprintf(buf, n, "%.1f%s", v, suffix);
 }
 
+static double NiceMax(double v) {
+  if (v <= 0.0)
+    return 1.0;
+  double mag = pow(10.0, floor(log10(v)));
+  double norm = v / mag;
+  double step = norm <= 1.0 ? 1.0 : norm <= 2.0 ? 2.0 : norm <= 5.0 ? 5.0 : 10.0;
+  return step * mag;
+}
+
 static void DrawGraph(const PanelLayout *l) {
   Rectangle g = l->graph;
   DrawRectangleRec(g, (Color){16, 16, 22, 230});
@@ -430,42 +409,32 @@ static void DrawGraph(const PanelLayout *l) {
   int len = Stats_WindowBuckets(gWindow);
   if (len > STATS_BUCKETS)
     len = STATS_BUCKETS;
-  double prod[STATS_BUCKETS];
-  double cons[STATS_BUCKETS];
+  static double prod[STATS_BUCKETS];
+  static double cons[STATS_BUCKETS];
   double maxValue = 0.0;
-  bool filtered = gFilterCount > 0 && gFilterKind == gKind;
   int seriesCount = Stats_SeriesCount(gKind);
   for (int t = 0; t < len; t++) {
     int back = len - 1 - t;
     uint64_t p = 0, c = 0;
-    if (filtered) {
-      for (int f = 0; f < gFilterCount; f++) {
-        int idx = Stats_FindSeries(gKind, gFilter[f]);
-        if (idx < 0)
-          continue;
-        p += Stats_SeriesBucket(gKind, idx, back, false);
-        c += Stats_SeriesBucket(gKind, idx, back, true);
-      }
-    } else {
-      for (int i = 0; i < seriesCount; i++) {
-        p += Stats_SeriesBucket(gKind, i, back, false);
-        c += Stats_SeriesBucket(gKind, i, back, true);
-      }
+    for (int i = 0; i < seriesCount; i++) {
+      p += Stats_SeriesBucket(gKind, i, back, false);
+      c += Stats_SeriesBucket(gKind, i, back, true);
     }
     prod[t] = (double)p;
     cons[t] = (double)c;
+  }
+  for (int t = 0; t < len; t++) {
     if (prod[t] > maxValue)
       maxValue = prod[t];
     if (cons[t] > maxValue)
       maxValue = cons[t];
   }
-  if (maxValue <= 0.0)
-    maxValue = 1.0;
+  maxValue = NiceMax(maxValue);
 
   float plotX = g.x + 6.0f;
-  float plotY = g.y + 22.0f;
+  float plotY = g.y + 24.0f;
   float plotW = g.width - 12.0f;
-  float plotH = g.height - 30.0f;
+  float plotH = g.height - 34.0f;
   for (int i = 1; i < 4; i++) {
     float y = plotY + plotH * (float)i / 4.0f;
     DrawLineEx((Vector2){plotX, y}, (Vector2){plotX + plotW, y}, 1.0f,
@@ -473,11 +442,19 @@ static void DrawGraph(const PanelLayout *l) {
   }
   char maxLabel[32];
   FormatValue(maxLabel, sizeof(maxLabel), maxValue, false);
-  DrawTextEx(Ui_Font(), maxLabel, (Vector2){g.x + 6.0f, g.y + 3.0f}, 16, 0,
+  DrawTextEx(Ui_Font(), maxLabel, (Vector2){g.x + 6.0f, g.y + 3.0f}, 20, 0,
              ColDim);
 
-  DrawSeriesLine(prod, len, plotX, plotY, plotW, plotH, maxValue, ColProduced);
-  DrawSeriesLine(cons, len, plotX, plotY, plotW, plotH, maxValue, ColConsumed);
+  static double prodSmooth[STATS_BUCKETS];
+  static double consSmooth[STATS_BUCKETS];
+  memcpy(prodSmooth, prod, sizeof(double) * (size_t)len);
+  memcpy(consSmooth, cons, sizeof(double) * (size_t)len);
+  SmoothSeries(prodSmooth, len);
+  SmoothSeries(consSmooth, len);
+  DrawSeriesLine(prodSmooth, len, plotX, plotY, plotW, plotH, maxValue,
+                 ColProduced);
+  DrawSeriesLine(consSmooth, len, plotX, plotY, plotW, plotH, maxValue,
+                 ColConsumed);
 
   Vector2 mouse = GetMousePosition();
   if (CheckCollisionPointRec(mouse, g) && len > 1) {
@@ -493,40 +470,71 @@ static void DrawGraph(const PanelLayout *l) {
     FormatValue(pbuf, sizeof(pbuf), prod[t], false);
     FormatValue(cbuf, sizeof(cbuf), cons[t], false);
     snprintf(info, sizeof(info), "Produced %s   Consumed %s", pbuf, cbuf);
-    DrawTextEx(Ui_Font(), info, (Vector2){g.x + 80.0f, g.y + 3.0f}, 16, 0,
+    DrawTextEx(Ui_Font(), info, (Vector2){g.x + 90.0f, g.y + 3.0f}, 20, 0,
                ColText);
   }
+}
 
-  if (gFilterCount > 0 && gFilterKind == gKind) {
-    bool hover = CheckCollisionPointRec(mouse, l->reset);
-    DrawRectangleRec(l->reset, hover ? (Color){160, 60, 50, 255}
-                                     : (Color){120, 40, 34, 255});
-    DrawRectangleLinesEx(l->reset, 1.0f, (Color){220, 120, 110, 255});
-    Vector2 xs = MeasureTextEx(Ui_Font(), "x", 14, 0);
-    DrawTextEx(Ui_Font(), "x",
-               (Vector2){l->reset.x + (l->reset.width - xs.x) * 0.5f,
-                         l->reset.y + (l->reset.height - xs.y) * 0.5f},
-               14, 0, WHITE);
+static ItemId MachineIcon(int machineIndex) {
+  static ItemId icons[4096];
+  static bool ready[4096];
+  if (machineIndex < 0 || machineIndex >= 4096)
+    return ITEM_NONE;
+  if (!ready[machineIndex]) {
+    ready[machineIndex] = true;
+    icons[machineIndex] = ITEM_NONE;
+    const MachineDef *m = Machine_Get(machineIndex);
+    if (m != NULL) {
+      BlockId b = Block_FromName(m->name);
+      if (b != BLOCK_AIR)
+        icons[machineIndex] = Item_ForBlock(b);
+    }
+  }
+  return icons[machineIndex];
+}
+
+static void DrawEuIcon(Rectangle r) {
+  Color c = {250, 220, 70, 255};
+  Vector2 topA = {r.x + r.width * 0.62f, r.y + r.height * 0.06f};
+  Vector2 topB = {r.x + r.width * 0.22f, r.y + r.height * 0.58f};
+  Vector2 topC = {r.x + r.width * 0.55f, r.y + r.height * 0.58f};
+  Vector2 botA = {r.x + r.width * 0.38f, r.y + r.height * 0.94f};
+  Vector2 botB = {r.x + r.width * 0.78f, r.y + r.height * 0.42f};
+  Vector2 botC = {r.x + r.width * 0.45f, r.y + r.height * 0.42f};
+  DrawTriangle(topA, topB, topC, c);
+  DrawTriangle(botA, botB, botC, c);
+}
+
+static void DrawSeriesIcon(uint16_t id, Rectangle icon) {
+  Ui_DrawPanelTex(Ui_TexSlot(), icon, WHITE);
+  if (gKind == STATS_KIND_EU) {
+    DrawEuIcon(icon);
+    return;
+  }
+  if (gKind == STATS_KIND_ITEM) {
+    ItemStack st = {0};
+    st.id = id;
+    st.count = 1;
+    DrawStackIcon(&st, icon.x, icon.y, icon.width, false);
+  } else {
+    DrawFluidIcon(id, icon);
   }
 }
 
 static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
                           const PanelEntry *entries, int count, int scroll,
-                          const char *title, bool consumed, int *hoverOut) {
-  (void)l;
+                          const char *title, bool consumed) {
   DrawRectangleRec(list, (Color){22, 22, 28, 160});
   DrawRectangleLinesEx(list, 1.0f, (Color){60, 60, 70, 255});
-  DrawTextEx(Ui_Font(), title, (Vector2){list.x + 8.0f, list.y + 3.0f}, 20, 0,
+  DrawTextEx(Ui_Font(), title, (Vector2){list.x + 10.0f, list.y + 3.0f}, 24, 0,
              consumed ? ColConsumed : ColProduced);
   char countText[32];
   snprintf(countText, sizeof(countText), "%d", count);
-  Vector2 cs = MeasureTextEx(Ui_Font(), countText, 18, 0);
+  Vector2 cs = MeasureTextEx(Ui_Font(), countText, 22, 0);
   DrawTextEx(Ui_Font(), countText,
-             (Vector2){list.x + list.width - cs.x - 8.0f, list.y + 4.0f}, 18, 0,
+             (Vector2){list.x + list.width - cs.x - 10.0f, list.y + 4.0f}, 22, 0,
              ColDim);
 
-  BeginScissorMode((int)rows.x, (int)rows.y, (int)rows.width,
-                   (int)rows.height);
   Vector2 mouse = GetMousePosition();
   for (int i = 0; i < l->visibleRows && scroll + i < count; i++) {
     int idx = scroll + i;
@@ -535,34 +543,58 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
                      PANEL_ROW_H};
     bool hover = CheckCollisionPointRec(mouse, row) &&
                  CheckCollisionPointRec(mouse, rows);
-    bool selected = FilterHas(e->id);
-    if (selected)
-      DrawRectangleRec(row, (Color){255, 210, 80, 26});
     if (hover)
       DrawRectangleRec(row, (Color){255, 255, 255, 18});
-    Rectangle icon = {row.x + 2.0f, row.y + 2.0f, PANEL_ROW_H - 4.0f,
-                      PANEL_ROW_H - 4.0f};
-    Ui_DrawPanelTex(Ui_TexSlot(), icon, WHITE);
-    if (gKind == STATS_KIND_ITEM) {
-      ItemStack st = {0};
-      st.id = e->id;
-      st.count = 1;
-      DrawStackIcon(&st, icon.x, icon.y, icon.width, false);
-    } else {
-      DrawFluidIcon(e->id, icon);
+
+    if (!consumed) {
+      int machineIndex = -1;
+      int active = Stats_MachineActive(gKind, Stats_FindSeries(gKind, e->id),
+                                       gWindow, &machineIndex);
+      if (active > 0) {
+        Rectangle machineSlot = {row.x + 4.0f, row.y + 6.0f, 34.0f, 34.0f};
+        Ui_DrawPanelTex(Ui_TexSlot(), machineSlot, WHITE);
+        ItemId mi = MachineIcon(machineIndex);
+        if (mi != ITEM_NONE) {
+          ItemStack st = {0};
+          st.id = mi;
+          st.count = 1;
+          DrawStackIcon(&st, machineSlot.x, machineSlot.y, machineSlot.width,
+                        false);
+        }
+        char cnt[16];
+        snprintf(cnt, sizeof(cnt), "x%d", active);
+        Vector2 cs = MeasureTextEx(Ui_Font(), cnt, 15, 0);
+        Vector2 cp = {machineSlot.x + machineSlot.width - cs.x - 2.0f,
+                      machineSlot.y + machineSlot.height - cs.y - 1.0f};
+        DrawTextEx(Ui_Font(), cnt, (Vector2){cp.x + 1.0f, cp.y + 1.0f}, 15, 0,
+                   BLACK);
+        DrawTextEx(Ui_Font(), cnt, cp, 15, 0, WHITE);
+      }
     }
+
+    Rectangle icon = {row.x + 44.0f, row.y + 3.0f, PANEL_ROW_H - 6.0f,
+                      PANEL_ROW_H - 6.0f};
+    DrawSeriesIcon(e->id, icon);
+
+    char amount[32];
+    FormatValue(amount, sizeof(amount),
+                (double)(consumed ? e->consumed : e->produced), false);
+    Vector2 as = MeasureTextEx(Ui_Font(), amount, 18, 0);
+    Vector2 ap = {icon.x + icon.width - as.x - 1.0f,
+                  icon.y + icon.height - as.y};
+    DrawTextEx(Ui_Font(), amount, (Vector2){ap.x + 1.0f, ap.y + 1.0f}, 18, 0,
+               BLACK);
+    DrawTextEx(Ui_Font(), amount, ap, 18, 0, WHITE);
+
     char value[32];
     FormatValue(value, sizeof(value), consumed ? e->consRate : e->prodRate,
                 gWindow != STATS_WINDOW_ALL);
-    Vector2 ts = MeasureTextEx(Ui_Font(), value, 18, 0);
+    Vector2 ts = MeasureTextEx(Ui_Font(), value, 26, 0);
     DrawTextEx(Ui_Font(), value,
-               (Vector2){row.x + row.width - ts.x - 8.0f,
+               (Vector2){row.x + row.width - ts.x - 10.0f,
                          row.y + (row.height - ts.y) * 0.5f},
-               18, 0, consumed ? ColConsumed : ColProduced);
-    if (hover && hoverOut != NULL)
-      *hoverOut = idx;
+               26, 0, consumed ? ColConsumed : ColProduced);
   }
-  EndScissorMode();
 
   if (count > l->visibleRows && count > 0) {
     float trackH = rows.height;
@@ -572,7 +604,7 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
     float maxScroll = (float)(count - l->visibleRows);
     float t = maxScroll > 0 ? (float)scroll / maxScroll : 0.0f;
     float barY = rows.y + (trackH - barH) * t;
-    DrawRectangle((int)(rows.x + rows.width - 4.0f), (int)barY, 3, (int)barH,
+    DrawRectangle((int)(rows.x + rows.width - 5.0f), (int)barY, 4, (int)barH,
                   (Color){120, 120, 130, 180});
   }
 }
@@ -587,7 +619,7 @@ static void DrawEntryTooltip(const PanelEntry *e) {
   FormatValue(cbuf, sizeof(cbuf), e->consRate, gWindow != STATS_WINDOW_ALL);
   snprintf(l2, sizeof(l2), "Produced: %s", pbuf);
   snprintf(l3, sizeof(l3), "Consumed: %s", cbuf);
-  float fontSize = 18.0f;
+  float fontSize = 22.0f;
   float w = MeasureTextEx(Ui_Font(), name, fontSize, 0).x;
   float w2 = MeasureTextEx(Ui_Font(), l2, fontSize, 0).x;
   float w3 = MeasureTextEx(Ui_Font(), l3, fontSize, 0).x;
@@ -597,7 +629,7 @@ static void DrawEntryTooltip(const PanelEntry *e) {
     w = w3;
   Vector2 mouse = GetMousePosition();
   Rectangle r = {mouse.x + 16.0f, mouse.y + 16.0f, w + 16.0f,
-                 fontSize * 3.0f + 18.0f};
+                 fontSize * 3.0f + 20.0f};
   if (r.x + r.width > (float)GetScreenWidth())
     r.x = (float)GetScreenWidth() - r.width - 4.0f;
   if (r.y + r.height > (float)GetScreenHeight())
@@ -605,8 +637,8 @@ static void DrawEntryTooltip(const PanelEntry *e) {
   Ui_DrawTooltipPanel(r);
   DrawTextEx(Ui_Font(), name, (Vector2){r.x + 8.0f, r.y + 6.0f}, fontSize, 0,
              WHITE);
-  DrawTextEx(Ui_Font(), l2, (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize}, fontSize,
-             0, ColProduced);
+  DrawTextEx(Ui_Font(), l2, (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize},
+             fontSize, 0, ColProduced);
   DrawTextEx(Ui_Font(), l3,
              (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize * 2.0f}, fontSize, 0,
              ColConsumed);
@@ -638,10 +670,10 @@ void StatsPanel_Draw(GameState *game) {
   DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 140});
   Ui_DrawPanelTex(Ui_TexMainPanel(), l.panel, WHITE);
   DrawTextEx(Ui_Font(), "Production statistics",
-             (Vector2){l.panel.x + 14.0f, l.panel.y + 12.0f}, 26, 0, WHITE);
+             (Vector2){l.panel.x + 16.0f, l.panel.y + 14.0f}, 34, 0, WHITE);
 
-  DrawButton(l.tabs[0], "Items", gKind == STATS_KIND_ITEM);
-  DrawButton(l.tabs[1], "Fluids", gKind == STATS_KIND_FLUID);
+  for (int i = 0; i < PANEL_TABS; i++)
+    DrawButton(l.tabs[i], TabLabel[i], gKind == TabKind[i]);
   for (int i = 0; i < STATS_WINDOW_COUNT; i++)
     DrawButton(l.windows[i], WindowLabel((StatsWindow)i),
                gWindow == (StatsWindow)i);
@@ -651,18 +683,23 @@ void StatsPanel_Draw(GameState *game) {
   int hoverProd = -1;
   int hoverCons = -1;
   DrawEntryList(&l, l.prodList, l.prodRows, gProdEntries, gProdCount,
-                gProdScroll, "Production", false, &hoverProd);
+                gProdScroll, "Production", false);
   DrawEntryList(&l, l.consList, l.consRows, gConsEntries, gConsCount,
-                gConsScroll, "Consumption", true, &hoverCons);
+                gConsScroll, "Consumption", true);
+
+  Vector2 mouse = GetMousePosition();
+  if (CheckCollisionPointRec(mouse, l.prodRows)) {
+    int row = (int)((mouse.y - l.prodRows.y) / (float)PANEL_ROW_H) + gProdScroll;
+    if (row >= 0 && row < gProdCount)
+      hoverProd = row;
+  }
+  if (CheckCollisionPointRec(mouse, l.consRows)) {
+    int row = (int)((mouse.y - l.consRows.y) / (float)PANEL_ROW_H) + gConsScroll;
+    if (row >= 0 && row < gConsCount)
+      hoverCons = row;
+  }
   if (hoverProd >= 0)
     DrawEntryTooltip(&gProdEntries[hoverProd]);
   else if (hoverCons >= 0)
     DrawEntryTooltip(&gConsEntries[hoverCons]);
-
-  const char *hint = "P / Esc to close";
-  Vector2 hs = MeasureTextEx(Ui_Font(), hint, 16, 0);
-  DrawTextEx(Ui_Font(), hint,
-             (Vector2){l.panel.x + l.panel.width - hs.x - 14.0f,
-                       l.panel.y + l.panel.height - 22.0f},
-             16, 0, ColDim);
 }

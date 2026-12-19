@@ -200,7 +200,8 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
                        .burnKey = (burnKey_),                                  \
                        .fallbackBurn = (fallbackBurn_)})
 ItemStack *Machine_OutputSlot(MachineContext *ctx, int idx, ItemId out);
-void Machine_ProduceItem(ItemStack *slot, ItemId out, uint64_t yield);
+void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
+                         uint64_t yield);
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 
 static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {

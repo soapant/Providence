@@ -4,13 +4,15 @@
 
 struct World;
 
-#define STATS_BUCKETS 600
-#define STATS_TICKS_PER_BUCKET 20
+#define STATS_BUCKETS 3000
+#define STATS_TICKS_PER_BUCKET 4
 #define STATS_INDEX_NONE (-1)
+#define STATS_EU_ID 1
 
 typedef enum StatsKind {
   STATS_KIND_ITEM = 0,
   STATS_KIND_FLUID = 1,
+  STATS_KIND_EU = 2,
   STATS_KIND_COUNT,
 } StatsKind;
 
@@ -30,6 +32,10 @@ void Stats_RecordItemProduced(uint16_t id, uint64_t amount);
 void Stats_RecordItemConsumed(uint16_t id, uint64_t amount);
 void Stats_RecordFluidProduced(uint16_t id, uint64_t amount);
 void Stats_RecordFluidConsumed(uint16_t id, uint64_t amount);
+void Stats_RecordEuProduced(uint64_t amount);
+void Stats_RecordEuConsumed(uint64_t amount);
+void Stats_NoteMachine(StatsKind kind, uint16_t id, int machineIndex, int x,
+                       int y, int z);
 
 int Stats_SeriesCount(StatsKind kind);
 uint16_t Stats_SeriesId(StatsKind kind, int index);
@@ -39,4 +45,6 @@ uint64_t Stats_SeriesWindow(StatsKind kind, int index, StatsWindow window,
                             bool consumed);
 uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back,
                             bool consumed);
+int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
+                        int *machineIndexOut);
 int Stats_WindowBuckets(StatsWindow window);

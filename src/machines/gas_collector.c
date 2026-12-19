@@ -4,6 +4,7 @@
 #include "energy_tier.h"
 #include "gas_gen.h"
 #include "gui.h"
+#include "stats.h"
 #include "world_internal.h"
 #include <stdbool.h>
 #include <stdint.h>
@@ -59,6 +60,11 @@ static void CollectorTickCommon(MachineContext *ctx, bool airOnly) {
     amount = space;
   tank->id = node.fluid;
   tank->amount += amount;
+  if (amount > 0) {
+    Stats_RecordFluidProduced(node.fluid, amount);
+    Stats_NoteMachine(STATS_KIND_FLUID, node.fluid,
+                      Machine_FindIndex(ctx->def->id), ctx->x, ctx->y, ctx->z);
+  }
   MachineCtx_SetProgress(ctx, 0);
 }
 
