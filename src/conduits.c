@@ -11,6 +11,10 @@
 #define FLUID_CONDUIT_RATE 4000u
 #define ITEM_CONDUIT_RATE 256u
 #define CONDUIT_TICK_INTERVAL 4
+#define CONDUIT_RR_KEY "__rr"
+#define CONDUIT_FILTER_KEY_PREFIX "filter"
+#define CONDUIT_FILTER_MODE_KEY "filterMode"
+#define CONDUIT_FILTER_SLOTS 9
 
 static bool MachineSideConfigured(World *world, int x, int y, int z,
                                   BlockDir side) {
