@@ -227,6 +227,7 @@ static void ProvidenceHatchRegister(int level) {
   ownedSlots[0].acceptTag = "providence_core";
   m.slotCount = 1;
   m.slots = ownedSlots;
+  m.voltageTier = VOLT_UV;
 
   BlockDef b = {0};
   b.name = name;
@@ -250,6 +251,7 @@ static void ProvidenceHatchRegister(int level) {
   item.maxStack = 64;
   item.type = ITEM_TYPE_BLOCK;
   item.blockId = bid;
+  item.scienceTier = (uint8_t)VOLT_UV;
   Item_Register(item);
 }
 
