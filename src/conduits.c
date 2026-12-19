@@ -158,9 +158,18 @@ static bool ConduitInteract(World *world, int x, int y, int z,
   return true;
 }
 
+static bool ConduitHoldingWrench(GameState *game) {
+  if (game == NULL)
+    return false;
+  ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  return held->count > 0 && held->id != ITEM_NONE &&
+         Item_HasTag(held->id, "tool:wrench");
+}
+
 static bool ConduitCrouchInteract(World *world, int x, int y, int z,
                                   BlockDir face, struct GameState *game) {
-  (void)game;
+  if (!ConduitHoldingWrench(game))
+    return false;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   if (st == NULL)
     return false;
