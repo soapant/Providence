@@ -53,7 +53,16 @@ static const char *INDEX_JSON =
     "\"outputs\":[{\"item\":\"Dirt\",\"count\":1}]},"
     "{\"machine\":\"test_machine\","
     "\"inputs\":[{\"tag\":[\"fuel\"],\"count\":1}],"
-    "\"outputs\":[{\"item\":\"Stone\",\"count\":1}]}"
+    "\"outputs\":[{\"item\":\"Stone\",\"count\":1}]},"
+    "{\"machine\":\"test_machine\",\"mode\":0,"
+    "\"inputs\":[{\"item\":\"Dirt\",\"count\":1}],"
+    "\"outputs\":[{\"item\":\"Sand\",\"count\":1}]},"
+    "{\"machine\":\"test_machine\",\"mode\":1,"
+    "\"inputs\":[{\"item\":\"Dirt\",\"count\":1}],"
+    "\"outputs\":[{\"item\":\"Stone\",\"count\":1}]},"
+    "{\"machine\":\"test_machine\",\"mode\":1,"
+    "\"inputs\":[{\"item\":\"Glass\",\"count\":1}],"
+    "\"outputs\":[{\"item\":\"Stick\",\"count\":5}]}"
     "]}";
 
 static bool WriteRecipes(const char *path) {
@@ -148,6 +157,20 @@ int main(void) {
   assert(Recipe_Output(m2)->item == stone);
   ItemStack wrongOnly[1] = {{stone, 1, 0, 0}};
   assert(Recipes_MatchExtended("test_machine", wrongOnly, 1, NULL, 0) == NULL);
+
+  ItemStack dirtIn[1] = {{dirt, 1, 0, 0}};
+  const Recipe *mode0 =
+      Recipes_MatchExtendedMode("test_machine", dirtIn, 1, NULL, 0, 0);
+  assert(mode0 != NULL && Recipe_Output(mode0)->item == sand);
+  const Recipe *mode1 =
+      Recipes_MatchExtendedMode("test_machine", dirtIn, 1, NULL, 0, 1);
+  assert(mode1 != NULL && Recipe_Output(mode1)->item == stone);
+  ItemStack glassIn[1] = {{glass, 1, 0, 0}};
+  assert(Recipes_MatchExtendedMode("test_machine", glassIn, 1, NULL, 0, 0) ==
+         NULL);
+  const Recipe *gm =
+      Recipes_MatchExtendedMode("test_machine", glassIn, 1, NULL, 0, 1);
+  assert(gm != NULL && Recipe_Output(gm)->amount == 5);
   remove(indexPath);
 
   free(st.slots);

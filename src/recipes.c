@@ -1964,10 +1964,10 @@ static const Recipe *RecipesMatchExtendedMode(const char *machine,
       continue;
     if (!FluidIngredientsMatch(r, fluids, fluidCount))
       continue;
-    if (mode == 0)
-      return r;
     if (r->mode == mode)
       return r;
+    if (mode == 0)
+      continue;
     if (matchCount < (int)(sizeof(matches) / sizeof(matches[0])))
       matches[matchCount] = r;
     matchCount++;
