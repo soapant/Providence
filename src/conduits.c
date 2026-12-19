@@ -12,6 +12,15 @@
 #define ITEM_CONDUIT_RATE 256u
 #define CONDUIT_TICK_INTERVAL 4
 
+static bool MachineSideConfigured(World *world, int x, int y, int z,
+                                  BlockDir side) {
+  const MachineDef *m =
+      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
+  if (m == NULL || m->multiblock != NULL)
+    return false;
+  return Machine_SideIoMode(world, x, y, z, side) != 0;
+}
+
 static bool ConduitCrouchInteract(World *world, int x, int y, int z,
                                   BlockDir face, struct GameState *game) {
   (void)game;
@@ -70,6 +79,8 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
     if (isOutput && cur.amount == 0)
       continue;
     if (!World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_FLUID))
+      continue;
+    if (MachineSideConfigured(world, nx, ny, nz, BlockDir_Opposite(face)))
       continue;
     FluidCapability nb = {0};
     if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz,
@@ -185,6 +196,9 @@ static void RouteConduitItem(World *world, int x, int y, int z,
       } else if ((npacked >> f) & 1) {
         if (sinkCount >= CONDUIT_BFS_MAX)
           continue;
+        if (MachineSideConfigured(world, nx, ny, nz,
+                                  BlockDir_Opposite((BlockDir)f)))
+          continue;
         if (!MachineAcceptsItem(world, nx, ny, nz,
                                 BlockDir_Opposite((BlockDir)f), own, NULL,
                                 NULL))
@@ -211,6 +225,9 @@ static void RouteConduitItem(World *world, int x, int y, int z,
     ConduitSink *sk = &sinks[(pos + k) % sinkCount];
     ItemCapability mcap = {0};
     int mslot = -1;
+    if (MachineSideConfigured(world, sk->mx, sk->my, sk->mz,
+                              (BlockDir)sk->mside))
+      continue;
     if (!MachineAcceptsItem(world, sk->mx, sk->my, sk->mz,
                             (BlockDir)sk->mside, own, &mcap, &mslot))
       continue;
@@ -249,6 +266,8 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
     if (packed & (1 << (int)face))
       continue;
     if (!World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_ITEM))
+      continue;
+    if (MachineSideConfigured(world, nx, ny, nz, BlockDir_Opposite(face)))
       continue;
     ItemCapability nb = {0};
     if (!World_GetItemCapabilityOnSide(world, nx, ny, nz,

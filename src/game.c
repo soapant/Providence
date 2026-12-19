@@ -585,6 +585,54 @@ ItemStack *Game_FindInventoryStack(GameState *game, ItemId id) {
   return NULL;
 }
 
+static bool HeldItemHasTag(GameState *game, const char *tag) {
+  const ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  return held->count > 0 && held->id != ITEM_NONE && Item_HasTag(held->id, tag);
+}
+
+static float VecAxis(Vector3 v, int axis) {
+  return axis == 0 ? v.x : axis == 1 ? v.y : v.z;
+}
+
+static BlockDir FaceClickSide(Vector3 block, Vector3 normal, Vector3 origin,
+                              Vector3 dir) {
+  int axis = fabsf(normal.x) > 0.5f ? 0 : fabsf(normal.y) > 0.5f ? 1 : 2;
+  float d = VecAxis(dir, axis);
+  if (fabsf(d) < 1e-6f)
+    return (BlockDir)-1;
+  float plane =
+      VecAxis(block, axis) + (VecAxis(normal, axis) > 0.0f ? 1.0f : 0.0f);
+  float t = (plane - VecAxis(origin, axis)) / d;
+  if (t < 0.0f)
+    return (BlockDir)-1;
+  int a = axis == 0 ? 1 : 0;
+  int b = axis == 2 ? 1 : 2;
+  float pa =
+      (VecAxis(origin, a) + VecAxis(dir, a) * t - VecAxis(block, a)) * 2.0f -
+      1.0f;
+  float pb =
+      (VecAxis(origin, b) + VecAxis(dir, b) * t - VecAxis(block, b)) * 2.0f -
+      1.0f;
+  const float inner = 2.0f / 3.0f;
+  if (fabsf(pa) <= inner && fabsf(pb) <= inner)
+    return (BlockDir)-1;
+  int useAxis;
+  float val;
+  if (fabsf(pa) > fabsf(pb)) {
+    useAxis = a;
+    val = pa;
+  } else {
+    useAxis = b;
+    val = pb;
+  }
+  int sign = val > 0.0f ? 1 : -1;
+  if (useAxis == 0)
+    return sign > 0 ? BLOCK_DIR_POS_X : BLOCK_DIR_NEG_X;
+  if (useAxis == 1)
+    return sign > 0 ? BLOCK_DIR_POS_Y : BLOCK_DIR_NEG_Y;
+  return sign > 0 ? BLOCK_DIR_POS_Z : BLOCK_DIR_NEG_Z;
+}
+
 void Game_Update(GameState *game) {
   if (IsKeyPressed(KEY_F3))
     game->debugOverlay = !game->debugOverlay;
@@ -861,6 +909,20 @@ void Game_Update(GameState *game) {
           }
         }
       }
+      if (!used && !crouching && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) &&
+          HeldItemHasTag(game, "tool:wrench")) {
+        BlockId wrenchTarget =
+            (BlockId)World_GetBlock(&game->world, bx, by, bz);
+        const MachineDef *wrenchMachine = Block_GetMachineDef(wrenchTarget);
+        if (wrenchMachine != NULL && wrenchMachine->multiblock == NULL) {
+          BlockDir clickSide =
+              FaceClickSide(game->targetBlock, game->targetNormal, origin, dir);
+          if ((int)clickSide >= 0)
+            Machine_CycleSideIo(&game->world, bx, by, bz, clickSide);
+          game->placeCooldown = 0.25f;
+          return;
+        }
+      }
       if (!used && !crouching &&
           Block_Interact(&game->world, bx, by, bz, game)) {
         game->placeCooldown = 0.45f;
@@ -1135,11 +1197,6 @@ static void DrawSweepHighlights(void) {
   }
 }
 
-static bool HeldItemHasTag(GameState *game, const char *tag) {
-  const ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
-  return held->count > 0 && held->id != ITEM_NONE && Item_HasTag(held->id, tag);
-}
-
 static Vector3 FacePoint(Vector3 origin, Vector3 u, Vector3 v, float fu,
                          float fv) {
   return (Vector3){origin.x + u.x * fu + v.x * fv,
@@ -1147,7 +1204,38 @@ static Vector3 FacePoint(Vector3 origin, Vector3 u, Vector3 v, float fu,
                    origin.z + u.z * fu + v.z * fv};
 }
 
-static void DrawMachineFaceSplit(Vector3 block, Vector3 normal) {
+static BlockDir DirFromVector(Vector3 d) {
+  if (fabsf(d.x) > 0.5f)
+    return d.x > 0.0f ? BLOCK_DIR_POS_X : BLOCK_DIR_NEG_X;
+  if (fabsf(d.y) > 0.5f)
+    return d.y > 0.0f ? BLOCK_DIR_POS_Y : BLOCK_DIR_NEG_Y;
+  return d.z > 0.0f ? BLOCK_DIR_POS_Z : BLOCK_DIR_NEG_Z;
+}
+
+static Color SideIoColor(int mode) {
+  if (mode == 1)
+    return (Color){80, 140, 255, 255};
+  if (mode == 2)
+    return (Color){255, 140, 40, 255};
+  return WHITE;
+}
+
+static void DrawFaceLine(Vector3 a, Vector3 b, Vector3 normal, float half,
+                         Color color) {
+  Vector3 d = Vector3Subtract(b, a);
+  if (Vector3LengthSqr(d) < 1e-9f)
+    return;
+  Vector3 perp = Vector3CrossProduct(normal, Vector3Normalize(d));
+  perp = Vector3Scale(Vector3Normalize(perp), half);
+  Vector3 a0 = Vector3Add(a, perp);
+  Vector3 a1 = Vector3Subtract(a, perp);
+  Vector3 b0 = Vector3Add(b, perp);
+  Vector3 b1 = Vector3Subtract(b, perp);
+  DrawTriangle3D(a0, a1, b0, color);
+  DrawTriangle3D(a1, b1, b0, color);
+}
+
+static void DrawMachineFaceSplit(World *world, Vector3 block, Vector3 normal) {
   Vector3 origin = block;
   Vector3 u = {1, 0, 0};
   Vector3 v = {0, 1, 0};
@@ -1166,9 +1254,9 @@ static void DrawMachineFaceSplit(Vector3 block, Vector3 normal) {
   } else if (normal.z > 0.5f) {
     origin.z += 1.0f;
   }
-  origin.x += normal.x * 0.002f;
-  origin.y += normal.y * 0.002f;
-  origin.z += normal.z * 0.002f;
+  origin.x += normal.x * 0.012f;
+  origin.y += normal.y * 0.012f;
+  origin.z += normal.z * 0.012f;
 
   const float lo = 1.0f / 6.0f;
   const float hi = 5.0f / 6.0f;
@@ -1178,10 +1266,15 @@ static void DrawMachineFaceSplit(Vector3 block, Vector3 normal) {
   Vector3 in[4] = {
       FacePoint(origin, u, v, lo, lo), FacePoint(origin, u, v, hi, lo),
       FacePoint(origin, u, v, hi, hi), FacePoint(origin, u, v, lo, hi)};
+  Vector3 edgeDir[4] = {Vector3Negate(v), u, v, Vector3Negate(u)};
+  const float half = 0.006f;
   for (int i = 0; i < 4; i++) {
-    DrawLine3D(out[i], out[(i + 1) % 4], WHITE);
-    DrawLine3D(in[i], in[(i + 1) % 4], WHITE);
-    DrawLine3D(out[i], in[i], WHITE);
+    BlockDir side = DirFromVector(edgeDir[i]);
+    int mode = Machine_SideIoMode(world, (int)block.x, (int)block.y,
+                                  (int)block.z, side);
+    DrawFaceLine(out[i], out[(i + 1) % 4], normal, half, SideIoColor(mode));
+    DrawFaceLine(in[i], in[(i + 1) % 4], normal, half, WHITE);
+    DrawFaceLine(out[i], in[i], normal, half, WHITE);
   }
 }
 
@@ -1208,7 +1301,8 @@ void Game_Draw3D(GameState *game) {
                                   (int)game->targetBlock.z);
       const MachineDef *targetMachine = Block_GetMachineDef(targetId);
       if (targetMachine != NULL && targetMachine->multiblock == NULL) {
-        DrawMachineFaceSplit(game->targetBlock, game->targetNormal);
+        DrawMachineFaceSplit(&game->world, game->targetBlock,
+                             game->targetNormal);
         faceSplit = true;
       }
     }

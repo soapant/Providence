@@ -55,6 +55,7 @@ static void MachineTierTickDef(struct World *w, int x, int y, int z, BlockId id,
       !Multiblock_TickValidateSetEx(w, x, y, z, m->multiblock, NULL,
                                     &ud.pattern, &ud.rot))
     return;
+  Machine_AutoIo(w, x, y, z, m);
   Machine_Edit(w, x, y, z, m, MachineTierTickEdit, &ud);
 }
 

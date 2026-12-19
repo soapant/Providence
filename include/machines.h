@@ -173,6 +173,9 @@ typedef enum {
 uint64_t Machine_ApplyProvidence(MachineContext *ctx, uint64_t amount,
                                  MachineProvidenceMult mult);
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
+int Machine_SideIoMode(struct World *w, int x, int y, int z, BlockDir side);
+bool Machine_CycleSideIo(struct World *w, int x, int y, int z, BlockDir side);
+void Machine_AutoIo(struct World *w, int x, int y, int z, const MachineDef *m);
 int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
 uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu);

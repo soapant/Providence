@@ -1,5 +1,7 @@
 #include "world_internal.h"
 #include "machines.h"
+#include "block_keys.h"
+#include "capability.h"
 #include "game.h"
 #include "gui.h"
 #include "providence.h"
@@ -1019,4 +1021,170 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
   if (ctx->state->progress != 0)
     ctx->state->progress = 0;
   return false;
+}
+
+#define MACHINE_AUTO_ITEM_RATE 64u
+#define MACHINE_AUTO_FLUID_RATE 1000u
+
+int Machine_SideIoMode(struct World *w, int x, int y, int z, BlockDir side) {
+  if (w == NULL || side < 0 || side >= BLOCK_DIR_COUNT)
+    return 0;
+  BlockState *st = World_GetBlockState(w, x, y, z);
+  if (st == NULL)
+    return 0;
+  int packed = BlockState_GetInt(st, MACHINE_SIDE_IO_KEY, 0);
+  return (packed >> (2 * (int)side)) & 3;
+}
+
+bool Machine_CycleSideIo(struct World *w, int x, int y, int z, BlockDir side) {
+  if (w == NULL || side < 0 || side >= BLOCK_DIR_COUNT)
+    return false;
+  BlockState *st = World_EnsureBlockState(w, x, y, z);
+  if (st == NULL)
+    return false;
+  int packed = BlockState_GetInt(st, MACHINE_SIDE_IO_KEY, 0);
+  int shift = 2 * (int)side;
+  int mode = (((packed >> shift) & 3) + 1) % 3;
+  packed = (packed & ~(3 << shift)) | (mode << shift);
+  if (!BlockState_SetInt(st, MACHINE_SIDE_IO_KEY, packed))
+    return false;
+  World_MarkDirty(w, x, y, z);
+  return true;
+}
+
+static bool MachineSideNeighbor(int x, int y, int z, BlockDir side, int *nx,
+                                int *ny, int *nz) {
+  BlockDir_Delta(side, nx, ny, nz);
+  *nx += x;
+  *ny += y;
+  *nz += z;
+  return *ny >= WORLD_HEIGHT_BASE && *ny < WORLD_HEIGHT_BASE + WORLD_HEIGHT;
+}
+
+static void MachineAutoItemPull(World *w, int x, int y, int z,
+                                const MachineDef *m, BlockDir side) {
+  int nx, ny, nz;
+  if (!MachineSideNeighbor(x, y, z, side, &nx, &ny, &nz))
+    return;
+  BlockDir nbSide = BlockDir_Opposite(side);
+  ItemCapability nb = {0};
+  if (!World_GetItemCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
+    return;
+  ItemCapability self = {w, x, y, z, m->slotCount};
+  if (!ItemCap_Ensure(&self, m->slotCount))
+    return;
+  uint64_t budget = MACHINE_AUTO_ITEM_RATE;
+  int nbSlots = ItemCap_SlotCount(&nb);
+  for (int s = 0; s < nbSlots && budget > 0; s++) {
+    if (!ItemSlotExtractable(w, nx, ny, nz, s))
+      continue;
+    for (int ms = 0; ms < m->slotCount && budget > 0; ms++) {
+      MachineSlotRole role = m->slots[ms].role;
+      if (role != MACHINE_SLOT_INPUT && role != MACHINE_SLOT_NONCONSUMABLE)
+        continue;
+      uint64_t moved =
+          ItemCap_TransferOnSide(&nb, s, &self, ms, budget, nbSide, side);
+      budget -= moved;
+    }
+  }
+}
+
+static void MachineAutoItemPush(World *w, int x, int y, int z,
+                                const MachineDef *m, BlockDir side) {
+  int nx, ny, nz;
+  if (!MachineSideNeighbor(x, y, z, side, &nx, &ny, &nz))
+    return;
+  BlockDir nbSide = BlockDir_Opposite(side);
+  ItemCapability nb = {0};
+  if (!World_GetItemCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
+    return;
+  ItemCapability self = {w, x, y, z, m->slotCount};
+  if (!ItemCap_Ensure(&self, m->slotCount))
+    return;
+  uint64_t budget = MACHINE_AUTO_ITEM_RATE;
+  int nbSlots = ItemCap_SlotCount(&nb);
+  for (int ms = 0; ms < m->slotCount && budget > 0; ms++) {
+    if (m->slots[ms].role != MACHINE_SLOT_OUTPUT)
+      continue;
+    for (int s = 0; s < nbSlots && budget > 0; s++) {
+      uint64_t moved =
+          ItemCap_TransferOnSide(&self, ms, &nb, s, budget, side, nbSide);
+      budget -= moved;
+    }
+  }
+}
+
+static void MachineAutoFluidPull(World *w, int x, int y, int z,
+                                 const MachineDef *m, BlockDir side) {
+  if (m->fluidTankCount <= 0)
+    return;
+  int nx, ny, nz;
+  if (!MachineSideNeighbor(x, y, z, side, &nx, &ny, &nz))
+    return;
+  BlockDir nbSide = BlockDir_Opposite(side);
+  FluidCapability nb = {0};
+  if (!World_GetFluidCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
+    return;
+  FluidCapability self = {w, x, y, z, m->fluidTankCount};
+  if (!FluidCap_Ensure(&self, m->fluidTankCount))
+    return;
+  uint32_t budget = MACHINE_AUTO_FLUID_RATE;
+  int nbTanks = FluidCap_TankCount(&nb);
+  for (int t = 0; t < nbTanks && budget > 0; t++) {
+    for (int mt = 0; mt < m->fluidTankCount && budget > 0; mt++) {
+      if (!m->fluidTanks[mt].input)
+        continue;
+      uint32_t moved =
+          FluidCap_TransferOnSide(&nb, t, &self, mt, budget, nbSide, side);
+      budget -= moved;
+    }
+  }
+}
+
+static void MachineAutoFluidPush(World *w, int x, int y, int z,
+                                 const MachineDef *m, BlockDir side) {
+  if (m->fluidTankCount <= 0)
+    return;
+  int nx, ny, nz;
+  if (!MachineSideNeighbor(x, y, z, side, &nx, &ny, &nz))
+    return;
+  BlockDir nbSide = BlockDir_Opposite(side);
+  FluidCapability nb = {0};
+  if (!World_GetFluidCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
+    return;
+  FluidCapability self = {w, x, y, z, m->fluidTankCount};
+  if (!FluidCap_Ensure(&self, m->fluidTankCount))
+    return;
+  uint32_t budget = MACHINE_AUTO_FLUID_RATE;
+  int nbTanks = FluidCap_TankCount(&nb);
+  for (int mt = 0; mt < m->fluidTankCount && budget > 0; mt++) {
+    if (!m->fluidTanks[mt].output)
+      continue;
+    for (int t = 0; t < nbTanks && budget > 0; t++) {
+      uint32_t moved =
+          FluidCap_TransferOnSide(&self, mt, &nb, t, budget, side, nbSide);
+      budget -= moved;
+    }
+  }
+}
+
+void Machine_AutoIo(World *w, int x, int y, int z, const MachineDef *m) {
+  if (w == NULL || m == NULL || m->multiblock != NULL)
+    return;
+  BlockState *st = World_GetBlockState(w, x, y, z);
+  if (st == NULL)
+    return;
+  int packed = BlockState_GetInt(st, MACHINE_SIDE_IO_KEY, 0);
+  if (packed == 0)
+    return;
+  for (BlockDir side = BLOCK_DIR_NEG_Y; side < BLOCK_DIR_COUNT; side++) {
+    int mode = (packed >> (2 * (int)side)) & 3;
+    if (mode == 1) {
+      MachineAutoItemPull(w, x, y, z, m, side);
+      MachineAutoFluidPull(w, x, y, z, m, side);
+    } else if (mode == 2) {
+      MachineAutoItemPush(w, x, y, z, m, side);
+      MachineAutoFluidPush(w, x, y, z, m, side);
+    }
+  }
 }
