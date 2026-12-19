@@ -308,9 +308,7 @@ static bool RecipeOutputTotalsEq(const Recipe *a, const Recipe *b) {
   return totalA == totalB;
 }
 
-static bool RecipeInputsAmountMismatch(const Recipe *a, const Recipe *b,
-                                       bool *amountDiff) {
-  *amountDiff = false;
+static bool RecipeInputsSameIdentities(const Recipe *a, const Recipe *b) {
   int an = 0, bn = 0;
   for (int i = 0; i < a->inputCount; i++)
     if (a->inputs[i].amount > 0)
@@ -339,8 +337,6 @@ static bool RecipeInputsAmountMismatch(const Recipe *a, const Recipe *b,
     if (match < 0)
       return false;
     used[match] = true;
-    if (ia->amount != b->inputs[bi[match]].amount)
-      *amountDiff = true;
   }
   return true;
 }
@@ -788,11 +784,12 @@ static void CheckDuplicates(CheckCtx *c) {
       if (a->mode != b->mode)
         continue;
       if (strcasecmp(a->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0) {
-        bool amountDiff = false;
-        if (RecipeOutputTotalsEq(a, b) &&
-            RecipeInputsAmountMismatch(a, b, &amountDiff) && amountDiff)
-          Err(c, "recipe-overlap", "%s has the same recipe as %s", OutputName(a),
-              OutputName(b));
+        if (!RecipeOutputsEq(a, b) && RecipeOutputTotalsEq(a, b) &&
+            a->voltageFloor == b->voltageFloor &&
+            a->scienceTier == b->scienceTier &&
+            RecipeInputsSameIdentities(a, b))
+          Err(c, "recipe-overlap", "%s has the same recipe as %s",
+              OutputName(a), OutputName(b));
       }
       if (a->shaped != b->shaped)
         continue;
