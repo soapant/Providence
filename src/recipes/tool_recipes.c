@@ -19,7 +19,7 @@ static void ToolMaterialRecipes(const MaterialData *mat, void *user) {
   snprintf(ing, sizeof(ing), "2 %s + 2 %s + 2 Stick", plate, rod);
   Recipe_AddTieredAt(tier, "%s -> 1 %s Wire Cutter", ing, display);
   snprintf(ing, sizeof(ing), "2 %s + 1 %s + 1 Stick", plate, rod);
-  Recipe_AddTieredAt(tier, "%s -> 1 %s Saw", ing, display);
+  Recipe_AddTieredAt(tier, "1 %s + 2 Stick + ~1 tool:hammer -> 1 %s Saw", ing, display);
   char outBuf[256], keyBuf[256];
   snprintf(keyBuf, sizeof(keyBuf), "P=%s", plate);
   Recipes_SetContext("crafting_table", (VoltageTier)tier);
