@@ -4,7 +4,7 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 21
+#define SAVE_VERSION 22
 
 typedef struct SaveSectionDef {
   const char *name;
@@ -456,10 +456,17 @@ static bool SaveBuf_WriteEnergyState(SaveBuf *b, int32_t x, int32_t y,
   SaveBuf_I32(b, z);
   SaveBuf_I32(b, (int32_t)st->energyCount);
   for (int t = 0; t < st->energyCount; t++) {
-    SaveBuf_U64(b, st->energy[t].amount);
-    SaveBuf_U64(b, st->energy[t].capacity);
-    SaveBuf_U64(b, st->energy[t].maxReceive);
-    SaveBuf_U64(b, st->energy[t].maxExtract);
+    if (World_SaveWriteVersion() >= 22) {
+      SaveBuf_U128(b, st->energy[t].amount);
+      SaveBuf_U128(b, st->energy[t].capacity);
+      SaveBuf_U128(b, st->energy[t].maxReceive);
+      SaveBuf_U128(b, st->energy[t].maxExtract);
+    } else {
+      SaveBuf_U64(b, U128_ToU64(st->energy[t].amount));
+      SaveBuf_U64(b, U128_ToU64(st->energy[t].capacity));
+      SaveBuf_U64(b, U128_ToU64(st->energy[t].maxReceive));
+      SaveBuf_U64(b, U128_ToU64(st->energy[t].maxExtract));
+    }
   }
   return b->ok;
 }
@@ -511,10 +518,33 @@ static bool SaveReadBlockEnergy(World *world, const unsigned char *data,
     if (stored > 0 && ebuf == NULL)
       return false;
     for (int t = 0; t < stored; t++) {
-      if (!SaveCursor_U64(&c, &ebuf[t].amount) ||
-          !SaveCursor_U64(&c, &ebuf[t].capacity) ||
-          !SaveCursor_U64(&c, &ebuf[t].maxReceive) ||
-          !SaveCursor_U64(&c, &ebuf[t].maxExtract)) {
+      bool ok = true;
+      if (gSaveLoadVersion >= 22)
+        ok = SaveCursor_U128(&c, &ebuf[t].amount) &&
+             SaveCursor_U128(&c, &ebuf[t].capacity) &&
+             SaveCursor_U128(&c, &ebuf[t].maxReceive) &&
+             SaveCursor_U128(&c, &ebuf[t].maxExtract);
+      else {
+        uint64_t v = 0;
+        ok = true;
+        if (ok && SaveCursor_U64(&c, &v))
+          ebuf[t].amount = v;
+        else
+          ok = false;
+        if (ok && SaveCursor_U64(&c, &v))
+          ebuf[t].capacity = v;
+        else
+          ok = false;
+        if (ok && SaveCursor_U64(&c, &v))
+          ebuf[t].maxReceive = v;
+        else
+          ok = false;
+        if (ok && SaveCursor_U64(&c, &v))
+          ebuf[t].maxExtract = v;
+        else
+          ok = false;
+      }
+      if (!ok) {
         free(ebuf);
         return false;
       }

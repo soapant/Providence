@@ -96,25 +96,21 @@ U128 ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
 
 int EnergyCap_StorageCount(const EnergyCapability *cap);
 bool EnergyCap_Ensure(const EnergyCapability *cap, int count);
-bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount,
-                   uint64_t *capacity);
-uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage,
-                       uint64_t amount);
-uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage,
-                          uint64_t amount);
-bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount,
-                   uint64_t capacity);
-bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint64_t amount,
-                     uint64_t capacity, uint64_t maxReceive,
-                     uint64_t maxExtract);
-uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
-                            const EnergyCapability *dst, int dstStorage,
-                            uint64_t amount);
-uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
-                                  const EnergyCapability *dst, int dstStorage,
-                                  uint64_t amount, BlockDir srcSide,
-                                  BlockDir dstSide);
-uint64_t EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
-                                   uint64_t amount);
+bool EnergyCap_Get(const EnergyCapability *cap, int storage, U128 *amount,
+                   U128 *capacity);
+U128 EnergyCap_Add(const EnergyCapability *cap, int storage, U128 amount);
+U128 EnergyCap_Remove(const EnergyCapability *cap, int storage, U128 amount);
+bool EnergyCap_Set(const EnergyCapability *cap, int storage, U128 amount,
+                   U128 capacity);
+bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, U128 amount,
+                     U128 capacity, U128 maxReceive, U128 maxExtract);
+U128 EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
+                        const EnergyCapability *dst, int dstStorage,
+                        U128 amount);
+U128 EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
+                              const EnergyCapability *dst, int dstStorage,
+                              U128 amount, BlockDir srcSide, BlockDir dstSide);
+U128 EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
+                               U128 amount);
 uint32_t FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,
                                   uint32_t amount);

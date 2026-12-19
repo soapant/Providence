@@ -542,14 +542,14 @@ bool World_BlockStateEnsureEnergy(World *world, int x, int y, int z,
 }
 
 bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
-                               uint64_t *amount, uint64_t *capacity) {
+                               U128 *amount, U128 *capacity) {
   return World_BlockStateGetEnergyEx(world, x, y, z, storage, amount, capacity,
                                      NULL, NULL);
 }
 
 bool World_BlockStateGetEnergyEx(World *world, int x, int y, int z, int storage,
-                                 uint64_t *amount, uint64_t *capacity,
-                                 uint64_t *maxReceive, uint64_t *maxExtract) {
+                                 U128 *amount, U128 *capacity,
+                                 U128 *maxReceive, U128 *maxExtract) {
   if (amount)
     *amount = 0;
   if (capacity)
@@ -583,8 +583,8 @@ bool World_BlockStateGetEnergyEx(World *world, int x, int y, int z, int storage,
 }
 
 bool World_BlockStateSetEnergyEx(World *world, int x, int y, int z, int storage,
-                                 uint64_t amount, uint64_t capacity,
-                                 uint64_t maxReceive, uint64_t maxExtract) {
+                                 U128 amount, U128 capacity, U128 maxReceive,
+                                 U128 maxExtract) {
   if (storage < 0 || !WorldYInRange(y))
     return false;
   WORLD_LOCK(world);
@@ -618,25 +618,25 @@ bool World_BlockStateSetEnergyEx(World *world, int x, int y, int z, int storage,
 }
 
 bool World_BlockStateSetEnergy(World *world, int x, int y, int z, int storage,
-                               uint64_t amount, uint64_t capacity) {
+                               U128 amount, U128 capacity) {
   return World_BlockStateSetEnergyEx(world, x, y, z, storage, amount, capacity,
                                      0, 0);
 }
 
-uint64_t World_BlockStateAddEnergyInternal(World *world, int x, int y, int z,
-                                           int storage, uint64_t amount) {
+U128 World_BlockStateAddEnergyInternal(World *world, int x, int y, int z,
+                                       int storage, U128 amount) {
   if (amount == 0 || storage < 0 || !WorldYInRange(y))
     return 0;
   WORLD_LOCK(world);
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
-  uint64_t moved = 0;
+  U128 moved = 0;
   if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
     BlockState *st = c->states[BlockStateIndex(
         LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
     if (st && storage < st->energyCount) {
       BlockEnergyStorage *e = &st->energy[storage];
-      uint64_t space = e->capacity > e->amount ? e->capacity - e->amount : 0;
+      U128 space = e->capacity > e->amount ? e->capacity - e->amount : 0;
       moved = amount < space ? amount : space;
       if (e->maxReceive > 0 && moved > e->maxReceive)
         moved = e->maxReceive;
@@ -649,14 +649,14 @@ uint64_t World_BlockStateAddEnergyInternal(World *world, int x, int y, int z,
   return moved;
 }
 
-uint64_t World_BlockStateRemoveEnergyInternal(World *world, int x, int y, int z,
-                                              int storage, uint64_t amount) {
+U128 World_BlockStateRemoveEnergyInternal(World *world, int x, int y, int z,
+                                          int storage, U128 amount) {
   if (amount == 0 || storage < 0 || !WorldYInRange(y))
     return 0;
   WORLD_LOCK(world);
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
-  uint64_t moved = 0;
+  U128 moved = 0;
   if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
     BlockState *st = c->states[BlockStateIndex(
         LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
@@ -674,10 +674,10 @@ uint64_t World_BlockStateRemoveEnergyInternal(World *world, int x, int y, int z,
   return moved;
 }
 
-uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
-                                                int sz, int sStorage, int dx,
-                                                int dy, int dz, int dStorage,
-                                                uint64_t amount) {
+U128 World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
+                                            int sz, int sStorage, int dx,
+                                            int dy, int dz, int dStorage,
+                                            U128 amount) {
   if (amount == 0 || sStorage < 0 || dStorage < 0 || !WorldYInRange(sy) ||
       !WorldYInRange(dy))
     return 0;
@@ -685,7 +685,7 @@ uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
   world->stateChanges++;
   Chunk *sc = ChunkMap_Find(world, ChunkCoord(sx), ChunkCoord(sz));
   Chunk *dc = ChunkMap_Find(world, ChunkCoord(dx), ChunkCoord(dz));
-  uint64_t moved = 0;
+  U128 moved = 0;
   if (sc && dc && sc->state != CHUNK_QUEUED && dc->state != CHUNK_QUEUED &&
       sc->states && dc->states) {
     BlockState *ss = sc->states[BlockStateIndex(
@@ -699,10 +699,10 @@ uint64_t World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
       BlockStateEnsureEnergy(ds, dStorage + 1);
       BlockEnergyStorage *src = &ss->energy[sStorage];
       BlockEnergyStorage *dst = &ds->energy[dStorage];
-      uint64_t srcAvail = src->amount;
+      U128 srcAvail = src->amount;
       if (src->maxExtract > 0 && srcAvail > src->maxExtract)
         srcAvail = src->maxExtract;
-      uint64_t space =
+      U128 space =
           dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
       if (dst->maxReceive > 0 && space > dst->maxReceive)
         space = dst->maxReceive;
@@ -753,23 +753,23 @@ static bool World_EnergyCanExtract(World *world, int x, int y, int z,
   return false;
 }
 
-uint64_t World_BlockStateAddEnergy(World *world, int x, int y, int z,
-                                   int storage, uint64_t amount) {
+U128 World_BlockStateAddEnergy(World *world, int x, int y, int z, int storage,
+                               U128 amount) {
   if (!World_EnergyCanReceive(world, x, y, z, storage))
     return 0;
   return World_BlockStateAddEnergyInternal(world, x, y, z, storage, amount);
 }
 
-uint64_t World_BlockStateRemoveEnergy(World *world, int x, int y, int z,
-                                      int storage, uint64_t amount) {
+U128 World_BlockStateRemoveEnergy(World *world, int x, int y, int z,
+                                  int storage, U128 amount) {
   if (!World_EnergyCanExtract(world, x, y, z, storage))
     return 0;
   return World_BlockStateRemoveEnergyInternal(world, x, y, z, storage, amount);
 }
 
-uint64_t World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
-                                        int sStorage, int dx, int dy, int dz,
-                                        int dStorage, uint64_t amount) {
+U128 World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
+                                    int sStorage, int dx, int dy, int dz,
+                                    int dStorage, U128 amount) {
   if (!World_EnergyCanExtract(world, sx, sy, sz, sStorage))
     return 0;
   if (!World_EnergyCanReceive(world, dx, dy, dz, dStorage))

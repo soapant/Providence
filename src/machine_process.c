@@ -214,36 +214,36 @@ static void MachineSetStatus(MachineContext *ctx, int status) {
     BlockState_SetInt(ctx->state, MACHINE_STATUS_KEY, status);
 }
 
-uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu) {
+U128 Machine_GenerateEu(MachineContext *ctx, int storage, U128 baseEu) {
   if (ctx == NULL || ctx->state == NULL || baseEu == 0)
     return 0;
   BlockEnergyStorage *e = MachineCtx_Energy(ctx, storage);
   if (e == NULL || e->capacity == 0)
     return 0;
-  uint64_t space = e->capacity > e->amount ? e->capacity - e->amount : 0;
+  U128 space = e->capacity > e->amount ? e->capacity - e->amount : 0;
   if (space == 0)
     return 0;
-  uint64_t euMilli = baseEu > UINT64_MAX / PROVIDENCE_MULT_SCALE
-                         ? UINT64_MAX
-                         : baseEu * PROVIDENCE_MULT_SCALE;
+  U128 euMilli = baseEu > U128_MAX / PROVIDENCE_MULT_SCALE
+                     ? U128_MAX
+                     : baseEu * PROVIDENCE_MULT_SCALE;
   const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
   if (prov != NULL && prov->euMult > 0 &&
-      baseEu <= UINT64_MAX / (PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE))
+      baseEu <= U128_MAX / ((U128)PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE))
     euMilli = baseEu * PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE /
-              (uint64_t)prov->euMult;
+              (U128)prov->euMult;
   int32_t carry = BlockState_GetInt(ctx->state, MACHINE_PROV_GEN_CARRY_KEY, 0);
   if (carry < 0 || carry >= (int32_t)PROVIDENCE_MULT_SCALE)
     carry = 0;
-  uint64_t total = euMilli + (uint64_t)carry;
-  uint64_t gen = total / PROVIDENCE_MULT_SCALE;
+  U128 total = euMilli + (U128)carry;
+  U128 gen = total / PROVIDENCE_MULT_SCALE;
   if (gen > space)
     gen = space;
   else
     BlockState_SetInt(ctx->state, MACHINE_PROV_GEN_CARRY_KEY,
-                      (int32_t)(total % PROVIDENCE_MULT_SCALE));
+                      (int32_t)(uint64_t)(total % PROVIDENCE_MULT_SCALE));
   e->amount += gen;
   if (gen > 0) {
-    Stats_RecordEuProduced(gen);
+    Stats_RecordEuProduced(U128_ToU64(gen));
     StatsNoteMachine(ctx, STATS_KIND_EU, STATS_EU_ID, false);
   }
   return gen;
@@ -746,7 +746,7 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   return true;
 }
 
-bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
+bool Machine_PayEu(MachineContext *ctx, U128 eu) {
   const MachineDef *m = ctx->def;
   bool anyInput = false;
   for (int i = 0; i < m->energyStorageCount; i++)
@@ -754,7 +754,7 @@ bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
       anyInput = true;
       break;
     }
-  uint64_t available = 0;
+  U128 available = 0;
   for (int i = 0; i < m->energyStorageCount; i++) {
     if (anyInput && !m->energyStorages[i].input)
       continue;
@@ -764,19 +764,19 @@ bool Machine_PayEu(MachineContext *ctx, uint64_t eu) {
   }
   if (available < eu)
     return false;
-  uint64_t remaining = eu;
+  U128 remaining = eu;
   for (int i = 0; i < m->energyStorageCount && remaining > 0; i++) {
     if (anyInput && !m->energyStorages[i].input)
       continue;
     BlockEnergyStorage *es = MachineCtx_Energy(ctx, i);
     if (es == NULL)
       continue;
-    uint64_t take = es->amount < remaining ? es->amount : remaining;
+    U128 take = es->amount < remaining ? es->amount : remaining;
     es->amount -= take;
     remaining -= take;
   }
   if (eu > 0) {
-    Stats_RecordEuConsumed(eu);
+    Stats_RecordEuConsumed(U128_ToU64(eu));
     StatsNoteMachine(ctx, STATS_KIND_EU, STATS_EU_ID, true);
   }
   return true;

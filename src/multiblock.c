@@ -868,7 +868,7 @@ static void MultiblockPumpFluidOut(struct World *world, int bx, int by, int bz,
 static void MultiblockPumpEnergyIn(struct World *world, int bx, int by, int bz,
                                    BlockState *ctrl,
                                    const MachineDef *ctrlDef) {
-  uint64_t amount = 0, cap = 0, maxReceive = 0, maxExtract = 0;
+  U128 amount = 0, cap = 0, maxReceive = 0, maxExtract = 0;
   if (!World_BlockStateGetEnergyEx(world, bx, by, bz, 0, &amount, &cap,
                                    &maxReceive, &maxExtract) ||
       amount == 0)
@@ -878,16 +878,16 @@ static void MultiblockPumpEnergyIn(struct World *world, int bx, int by, int bz,
     if (!ctrlDef->energyStorages[cs].input)
       continue;
     BlockEnergyStorage *dst = &ctrl->energy[cs];
-    uint64_t space =
+    U128 space =
         dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
-    uint64_t move = amount < maxExtract ? amount : maxExtract;
+    U128 move = amount < maxExtract ? amount : maxExtract;
     if (move > space)
       move = space;
     if (dst->maxReceive != 0 && move > dst->maxReceive)
       move = dst->maxReceive;
     if (move == 0)
       continue;
-    uint64_t removed = World_BlockStateRemoveEnergy(world, bx, by, bz, 0, move);
+    U128 removed = World_BlockStateRemoveEnergy(world, bx, by, bz, 0, move);
     dst->amount += removed;
     amount -= removed;
     if (amount == 0)
@@ -898,7 +898,7 @@ static void MultiblockPumpEnergyIn(struct World *world, int bx, int by, int bz,
 static void MultiblockPumpEnergyOut(struct World *world, int bx, int by, int bz,
                                     BlockState *ctrl,
                                     const MachineDef *ctrlDef) {
-  uint64_t busAmount = 0, busCap = 0, busMaxReceive = 0, busMaxExtract = 0;
+  U128 busAmount = 0, busCap = 0, busMaxReceive = 0, busMaxExtract = 0;
   if (!World_BlockStateGetEnergyEx(world, bx, by, bz, 0, &busAmount, &busCap,
                                    &busMaxReceive, &busMaxExtract))
     return;
@@ -909,15 +909,15 @@ static void MultiblockPumpEnergyOut(struct World *world, int bx, int by, int bz,
     BlockEnergyStorage *src = &ctrl->energy[cs];
     if (src->amount == 0)
       continue;
-    uint64_t space = busCap > busAmount ? busCap - busAmount : 0;
-    uint64_t move = src->amount < space ? src->amount : space;
+    U128 space = busCap > busAmount ? busCap - busAmount : 0;
+    U128 move = src->amount < space ? src->amount : space;
     if (src->maxExtract != 0 && move > src->maxExtract)
       move = src->maxExtract;
     if (busMaxReceive != 0 && move > busMaxReceive)
       move = busMaxReceive;
     if (move == 0)
       continue;
-    uint64_t added = World_BlockStateAddEnergy(world, bx, by, bz, 0, move);
+    U128 added = World_BlockStateAddEnergy(world, bx, by, bz, 0, move);
     src->amount -= added;
     busAmount += added;
     if (added == 0)

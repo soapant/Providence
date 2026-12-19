@@ -1603,11 +1603,13 @@ static void DrawTargetInfo(GameState *game) {
                (it && it->name) ? it->name : "item", countText);
     }
     for (int i = 0; i < st->energyCount && lineCount < 16; i++) {
-      uint64_t a = st->energy[i].amount, c = st->energy[i].capacity;
+      U128 a = st->energy[i].amount, c = st->energy[i].capacity;
       if (c == 0 && a == 0)
         continue;
-      snprintf(lines[lineCount++], sizeof(lines[0]), "EU: %llu/%llu",
-               (unsigned long long)a, (unsigned long long)c);
+      char aText[48], cText[48];
+      U128_Format(aText, sizeof(aText), a);
+      U128_Format(cText, sizeof(cText), c);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "EU: %s/%s", aText, cText);
     }
     for (int i = 0; i < st->fluidCount && lineCount < 16; i++) {
       FluidStack fs = {st->fluids[i].id, st->fluids[i].amount};

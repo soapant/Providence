@@ -659,7 +659,7 @@ static void BenchMbMachine(const char *label, MultiblockCell *cells,
     bx = busX[i][BUS_ENERGY_INPUT];
     by = busY[i][BUS_ENERGY_INPUT];
     bz = busZ[i][BUS_ENERGY_INPUT];
-    uint64_t eamt = 0, ecap = 0, emr = 0, eme = 0;
+    U128 eamt = 0, ecap = 0, emr = 0, eme = 0;
     for (int spin = 0; spin < 5000; spin++) {
       World_EnsureBlockRuntimeState(&w, bx, by, bz,
                                     BenchBusBlockForKind(BUS_ENERGY_INPUT));

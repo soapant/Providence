@@ -639,8 +639,8 @@ bool EnergyCap_Ensure(const EnergyCapability *cap, int count) {
                                       count);
 }
 
-bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount,
-                   uint64_t *capacity) {
+bool EnergyCap_Get(const EnergyCapability *cap, int storage, U128 *amount,
+                   U128 *capacity) {
   if (amount)
     *amount = 0;
   if (capacity)
@@ -650,24 +650,22 @@ bool EnergyCap_Get(const EnergyCapability *cap, int storage, uint64_t *amount,
                                    amount, capacity);
 }
 
-bool EnergyCap_Set(const EnergyCapability *cap, int storage, uint64_t amount,
-                   uint64_t capacity) {
+bool EnergyCap_Set(const EnergyCapability *cap, int storage, U128 amount,
+                   U128 capacity) {
   return cap && cap->world &&
          World_BlockStateSetEnergy(cap->world, cap->x, cap->y, cap->z, storage,
                                    amount, capacity);
 }
 
-bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, uint64_t amount,
-                     uint64_t capacity, uint64_t maxReceive,
-                     uint64_t maxExtract) {
+bool EnergyCap_SetEx(const EnergyCapability *cap, int storage, U128 amount,
+                     U128 capacity, U128 maxReceive, U128 maxExtract) {
   return cap && cap->world &&
          World_BlockStateSetEnergyEx(cap->world, cap->x, cap->y, cap->z,
                                      storage, amount, capacity, maxReceive,
                                      maxExtract);
 }
 
-uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage,
-                       uint64_t amount) {
+U128 EnergyCap_Add(const EnergyCapability *cap, int storage, U128 amount) {
   CapCtx ctx;
   if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
     return 0;
@@ -677,8 +675,7 @@ uint64_t EnergyCap_Add(const EnergyCapability *cap, int storage,
                                    amount);
 }
 
-uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage,
-                          uint64_t amount) {
+U128 EnergyCap_Remove(const EnergyCapability *cap, int storage, U128 amount) {
   CapCtx ctx;
   if (!cap || !CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
     return 0;
@@ -688,9 +685,9 @@ uint64_t EnergyCap_Remove(const EnergyCapability *cap, int storage,
                                       storage, amount);
 }
 
-uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
-                            const EnergyCapability *dst, int dstStorage,
-                            uint64_t amount) {
+U128 EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
+                        const EnergyCapability *dst, int dstStorage,
+                        U128 amount) {
   if (!src || !dst || !src->world || src->world != dst->world)
     return 0;
   return World_BlockStateTransferEnergy(src->world, src->x, src->y, src->z,
@@ -698,12 +695,12 @@ uint64_t EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
                                         dstStorage, amount);
 }
 
-static uint64_t EnergyTransferWithCtx(const CapCtx *srcCtx,
-                                      const EnergyCapability *src,
-                                      int srcStorage, const CapCtx *dstCtx,
-                                      const EnergyCapability *dst,
-                                      int dstStorage, uint64_t amount,
-                                      BlockDir srcSide, BlockDir dstSide) {
+static U128 EnergyTransferWithCtx(const CapCtx *srcCtx,
+                                  const EnergyCapability *src,
+                                  int srcStorage, const CapCtx *dstCtx,
+                                  const EnergyCapability *dst,
+                                  int dstStorage, U128 amount,
+                                  BlockDir srcSide, BlockDir dstSide) {
   if (!EnergyPortAllowsSide(srcCtx, srcStorage, srcSide) ||
       !EnergyPortAllowsSide(dstCtx, dstStorage, dstSide))
     return 0;
@@ -715,10 +712,10 @@ static uint64_t EnergyTransferWithCtx(const CapCtx *srcCtx,
                                         dstStorage, amount);
 }
 
-uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
-                                  const EnergyCapability *dst, int dstStorage,
-                                  uint64_t amount, BlockDir srcSide,
-                                  BlockDir dstSide) {
+U128 EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
+                              const EnergyCapability *dst, int dstStorage,
+                              U128 amount, BlockDir srcSide,
+                              BlockDir dstSide) {
   if (!src || !dst || !src->world || src->world != dst->world)
     return 0;
   if (amount == 0)
@@ -726,7 +723,7 @@ uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
   if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 ||
       dstSide >= BLOCK_DIR_COUNT)
     return 0;
-  uint64_t peekAmt = 0, peekCap = 0;
+  U128 peekAmt = 0, peekCap = 0;
   if (!EnergyCap_Get(src, srcStorage, &peekAmt, &peekCap) || peekAmt == 0)
     return 0;
   CapCtx srcCtx, dstCtx;
@@ -738,14 +735,14 @@ uint64_t EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
                                dstStorage, amount, srcSide, dstSide);
 }
 
-uint64_t EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
-                                   uint64_t amount) {
+U128 EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
+                               U128 amount) {
   if (!src || !src->world || amount == 0)
     return 0;
   CapCtx srcCtx;
   if (!CapCtx_Init(src->world, src->x, src->y, src->z, &srcCtx))
     return 0;
-  uint64_t total = 0;
+  U128 total = 0;
   for (BlockDir dir = BLOCK_DIR_NEG_Y; dir < BLOCK_DIR_COUNT; dir++) {
     int dx, dy, dz;
     BlockDir_Delta(dir, &dx, &dy, &dz);

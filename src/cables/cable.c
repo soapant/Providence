@@ -84,9 +84,9 @@ static VoltageTier CableNeighborTier(World *world, int x, int y, int z,
   VoltageTier t = Block_GetEnergyStorageTier(nid, 0);
   if ((int)t >= 0)
     return t;
-  uint64_t a = 0, c = 0, mr = 0, me = 0;
+  U128 a = 0, c = 0, mr = 0, me = 0;
   if (World_BlockStateGetEnergyEx(world, x, y, z, 0, &a, &c, &mr, &me)) {
-    uint64_t v = mr > me ? mr : me;
+    U128 v = mr > me ? mr : me;
     if (v == 0)
       v = c;
     for (int tt = VOLT_MAX; tt >= VOLT_ULV; tt--)
@@ -105,30 +105,28 @@ static void CableDestroyBlock(World *world, int x, int y, int z) {
   World_SetBlock(world, x, y, z, BLOCK_AIR);
 }
 
-static uint64_t CableTransferLoss(BlockId cableId, uint64_t moved) {
-  uint64_t lossPerBlock = CableLossForBlock(cableId);
+static U128 CableTransferLoss(BlockId cableId, U128 moved) {
+  U128 lossPerBlock = CableLossForBlock(cableId);
   if (lossPerBlock == 0 || moved == 0)
     return 0;
-  uint64_t voltage = CableMaxVoltageForBlock(cableId);
+  U128 voltage = CableMaxVoltageForBlock(cableId);
   if (voltage == 0)
     voltage = 1;
-  uint64_t amps = moved / voltage + (moved % voltage != 0 ? 1 : 0);
-  if (amps > UINT64_MAX / lossPerBlock)
-    return moved;
-  uint64_t loss = amps * lossPerBlock;
+  U128 amps = moved / voltage + (moved % voltage != 0 ? 1 : 0);
+  U128 loss = U128_Mul(amps, lossPerBlock);
   return loss < moved ? loss : moved;
 }
 
 static bool CableDeductEnergy(World *world, int x, int y, int z, int storage,
-                              uint64_t loss, uint64_t *amountOut) {
-  uint64_t amt = 0, cap = 0, mr = 0, me = 0;
+                              U128 loss, U128 *amountOut) {
+  U128 amt = 0, cap = 0, mr = 0, me = 0;
   if (amountOut != NULL)
     *amountOut = 0;
   if (!World_BlockStateGetEnergyEx(world, x, y, z, storage, &amt, &cap, &mr,
                                    &me))
     return false;
-  uint64_t ded = loss < amt ? loss : amt;
-  uint64_t newAmt = amt - ded;
+  U128 ded = loss < amt ? loss : amt;
+  U128 newAmt = amt - ded;
   if (!World_BlockStateSetEnergyEx(world, x, y, z, storage, newAmt, cap, mr,
                                    me))
     return false;
@@ -151,10 +149,10 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
   EnergyCapability self = {0};
   if (!World_GetEnergyCapability(world, x, y, z, &self))
     return;
-  uint64_t a = 0, c = 0, mr = 0, me = 0;
+  U128 a = 0, c = 0, mr = 0, me = 0;
   if (!World_BlockStateGetEnergyEx(world, x, y, z, 0, &a, &c, &mr, &me))
     return;
-  uint64_t limit = mr < me ? mr : me;
+  U128 limit = mr < me ? mr : me;
   limit *= 4;
   static const int dx[6] = {-1, 1, 0, 0, 0, 0};
   static const int dy[6] = {0, 0, -1, 1, 0, 0};
@@ -191,7 +189,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
                                     &canRecv, &canExt);
         if (!allowsSide || !canExt)
           continue;
-        uint64_t moved = EnergyCap_TransferOnSide(&nb, ns, &self, 0, limit,
+        U128 moved = EnergyCap_TransferOnSide(&nb, ns, &self, 0, limit,
                                                   sideFromN[i], sideToN[i]);
         if (moved > 0) {
           a += moved;
@@ -204,9 +202,9 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
             return;
           }
           if (nbIsEnergyConnectable) {
-            uint64_t loss = CableTransferLoss(id, moved);
+            U128 loss = CableTransferLoss(id, moved);
             if (loss > 0) {
-              uint64_t newA = a;
+              U128 newA = a;
               if (CableDeductEnergy(world, x, y, z, 0, loss, &newA))
                 a = newA;
               else
@@ -221,10 +219,10 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
                                     &canRecv, &canExt);
         if (!allowsSide || !canRecv)
           continue;
-        uint64_t want = limit < a ? limit : a;
+        U128 want = limit < a ? limit : a;
         if (want == 0)
           break;
-        uint64_t pushed = EnergyCap_TransferOnSide(&self, 0, &nb, nd, want,
+        U128 pushed = EnergyCap_TransferOnSide(&self, 0, &nb, nd, want,
                                                    sideToN[i], sideFromN[i]);
         if (pushed > 0) {
           a -= pushed;
@@ -237,7 +235,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
             return;
           }
           if (nbIsEnergyConnectable) {
-            uint64_t loss = CableTransferLoss(id, pushed);
+            U128 loss = CableTransferLoss(id, pushed);
             if (loss > 0)
               CableDeductEnergy(world, nx, ny, nz, nd, loss, NULL);
           }
@@ -245,23 +243,23 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
       }
     }
     if (nbIsEnergyConnectable && limit > 0) {
-      uint64_t na = 0, nc2 = 0, nmr = 0, nme = 0;
+      U128 na = 0, nc2 = 0, nmr = 0, nme = 0;
       if (World_BlockStateGetEnergyEx(world, nx, ny, nz, 0, &na, &nc2, &nmr,
                                       &nme)) {
-        uint64_t nr = nmr < nme ? nmr : nme;
-        uint64_t rate = mr < me ? mr : me;
+        U128 nr = nmr < nme ? nmr : nme;
+        U128 rate = mr < me ? mr : me;
         if (nr < rate)
           rate = nr;
         rate *= 4;
         if (rate > limit)
           rate = limit;
         if (a > na && rate > 0) {
-          uint64_t diff = a - na;
-          uint64_t delta = diff / 2 + (diff & 1u ? 1u : 0u);
+          U128 diff = a - na;
+          U128 delta = diff / 2 + (diff & 1u ? 1u : 0u);
           if (delta > rate)
             delta = rate;
           if (delta > 0) {
-            uint64_t moved = EnergyCap_TransferOnSide(&self, 0, &nb, 0, delta,
+            U128 moved = EnergyCap_TransferOnSide(&self, 0, &nb, 0, delta,
                                                       sideToN[i], sideFromN[i]);
             if (moved > 0) {
               a -= moved;
@@ -273,7 +271,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
                 CableDestroyBlock(world, nx, ny, nz);
                 return;
               }
-              uint64_t loss = CableTransferLoss(id, moved);
+              U128 loss = CableTransferLoss(id, moved);
               if (loss > 0)
                 CableDeductEnergy(world, nx, ny, nz, 0, loss, NULL);
             }

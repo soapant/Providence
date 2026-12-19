@@ -63,7 +63,7 @@ REGISTER_MACHINE(test_item_sink, "Test Item Sink",
 static World w;
 
 static uint64_t EnergyAt(int x, int y, int z) {
-  uint64_t a = 0, c = 0;
+  U128 a = 0, c = 0;
   World_BlockStateGetEnergy(&w, x, y, z, 0, &a, &c);
   return a;
 }

@@ -86,9 +86,9 @@ int main(void) {
   assert(partCap.x == 1 && partCap.y == y && partCap.z == z);
   assert(EnergyCap_TransferOnSide(&srcCap, 0, &partCap, 0, 100, BLOCK_DIR_POS_X,
                                   BLOCK_DIR_NEG_X) == 40);
-  uint64_t amt = 0, capv = 0;
+  U128 amt = 0, capv = 0;
   assert(World_BlockStateGetEnergy(&w, 1, y, z, 0, &amt, &capv) && amt == 40);
-  uint64_t pamt = 999;
+  U128 pamt = 999;
   bool pok = World_BlockStateGetEnergy(&w, 2, y, z, 0, &pamt, &capv);
   assert(!pok || pamt == 0);
 

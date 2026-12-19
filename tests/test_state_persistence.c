@@ -165,7 +165,7 @@ int main(void) {
   assert(BlockState_Slot(st2, 0)->id == Item_FromName("Stick"));
   assert(BlockState_Slot(st2, 0)->count == 7);
 
-  uint64_t amount = 0, cap = 0;
+  U128 amount = 0, cap = 0;
   assert(World_BlockStateGetEnergy(&w, bx, by, bz, 0, &amount, &cap));
   assert(amount == 123);
   assert(cap == 2000);
@@ -189,7 +189,7 @@ int main(void) {
     assert(fc2 == (uint32_t)(1000 + t));
   }
   for (int e = 1; e < 10; e++) {
-    uint64_t a2 = 0, c2 = 0;
+    U128 a2 = 0, c2 = 0;
     assert(World_BlockStateGetEnergy(&w, bx, by, bz, e, &a2, &c2));
     assert(a2 == (uint64_t)(10 + e));
     assert(c2 == (uint64_t)(100 + e));

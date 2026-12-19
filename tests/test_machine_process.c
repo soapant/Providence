@@ -156,7 +156,7 @@ int main(void) {
     assert(BlockState_Slot(after, 0)->count == 0);
     assert(BlockState_Slot(after, 1)->id == stick &&
            BlockState_Slot(after, 1)->count == 1);
-    uint64_t a = 0, c = 0;
+    U128 a = 0, c = 0;
     World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
     assert(a == 1000 - 8);
     assert(Machine_PayEu(&ctx, 900));
@@ -192,7 +192,7 @@ int main(void) {
     assert(!Machine_ProcessRecipe(&ctx, -1, NULL, mc.m->defaultTime));
     assert(BlockState_GetInt(mc.st, MACHINE_STATUS_KEY, 0) ==
            MACHINE_STATUS_OUTPUT_FULL);
-    uint64_t a = 0, c = 0;
+    U128 a = 0, c = 0;
     World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
     assert(a == 500);
     assert(BlockState_Slot(mc.st, 0)->count == 1);
@@ -214,7 +214,7 @@ int main(void) {
     MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
     assert(World_BlockStateSetEnergyEx(&w, mc.x, mc.y, mc.z, 0, 60, 64, 0, 2));
     uint64_t gen = Machine_GenerateEu(&ctx, 0, 10);
-    uint64_t a = 0, c = 0;
+    U128 a = 0, c = 0;
     World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
     assert(gen == 4 && a == 64);
     assert(Machine_GenerateEu(&ctx, 0, 10) == 0);

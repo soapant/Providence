@@ -179,8 +179,8 @@ bool Machine_CycleSideIo(struct World *w, int x, int y, int z, BlockDir side);
 void Machine_AutoIo(struct World *w, int x, int y, int z, const MachineDef *m);
 int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
-uint64_t Machine_GenerateEu(MachineContext *ctx, int storage, uint64_t baseEu);
-bool Machine_PayEu(MachineContext *ctx, uint64_t eu);
+U128 Machine_GenerateEu(MachineContext *ctx, int storage, U128 baseEu);
+bool Machine_PayEu(MachineContext *ctx, U128 eu);
 bool Machine_TickCycle(MachineContext *ctx, uint32_t fallbackCycle, bool useEu);
 
 typedef struct MachinePowerOpts {

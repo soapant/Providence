@@ -49,10 +49,10 @@ int main(void) {
   assert(World_GetEnergyCapability(&w, gx, gy, gz, &src));
   assert(World_GetEnergyCapability(&w, fx, fy, fz, &dst));
 
-  uint64_t moved = EnergyCap_TransferOnSide(&src, 0, &dst, 0, 30,
+  U128 moved = EnergyCap_TransferOnSide(&src, 0, &dst, 0, 30,
                                             BLOCK_DIR_POS_X, BLOCK_DIR_NEG_X);
   assert(moved == 30);
-  uint64_t ga = 0, gc = 0, fa = 0, fc = 0;
+  U128 ga = 0, gc = 0, fa = 0, fc = 0;
   assert(World_BlockStateGetEnergy(&w, gx, gy, gz, 0, &ga, &gc));
   assert(World_BlockStateGetEnergy(&w, fx, fy, fz, 0, &fa, &fc));
   assert(ga == 70 && fa == 30);

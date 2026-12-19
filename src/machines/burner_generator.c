@@ -23,7 +23,7 @@ static void BurnerGenTick(MachineContext *ctx) {
     return;
   if (EnergyCap_StorageCount(&energy) <= 0)
     return;
-  uint64_t stored = 0, capacity = 0;
+  U128 stored = 0, capacity = 0;
   if (!EnergyCap_Get(&energy, 0, &stored, &capacity) || capacity == 0)
     return;
 

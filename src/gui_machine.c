@@ -73,7 +73,7 @@ static void GuiDrawMachineEnergyBar(GuiScreen *screen,
                                     const struct MachineDef *m) {
   if (m == NULL || !screen->bound || m->energyStorageCount <= 0)
     return;
-  uint64_t amount = 0, capacity = 0;
+  U128 amount = 0, capacity = 0;
   if (!World_BlockStateGetEnergy(screen->boundWorld, screen->boundX,
                                  screen->boundY, screen->boundZ, 0, &amount,
                                  &capacity) ||
@@ -96,9 +96,11 @@ static void GuiDrawMachineEnergyBar(GuiScreen *screen,
     fill = w;
   DrawRectangle(x, y, fill, h, (Color){80, 180, 80, 230});
   DrawRectangleLines(x, y, w, h, (Color){140, 140, 140, 200});
-  char buf[64];
-  snprintf(buf, sizeof(buf), "%llu / %llu EU", (unsigned long long)amount,
-           (unsigned long long)capacity);
+  char aText[48], cText[48];
+  U128_Format(aText, sizeof(aText), amount);
+  U128_Format(cText, sizeof(cText), capacity);
+  char buf[128];
+  snprintf(buf, sizeof(buf), "%s / %s EU", aText, cText);
   DrawTextEx(Ui_Font(), buf, (Vector2){(float)x + 4, (float)y + 1},
              Ui_Scale(18), 0, WHITE);
 }
