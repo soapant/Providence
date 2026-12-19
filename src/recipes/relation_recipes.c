@@ -45,7 +45,7 @@ static const VoltageRelation voltageRelations[] = {
      "1 voltage_fuse", 0, 0},
     {"2 Contact Pin + 1 material_casing + 1 Molded Housing",
      "1 voltage_connector", 0, 0},
-    {"1 Silicon Die + 1 material_frame + 1 material_wire + 1 Molding Compound "
+    {"1 material_frame + 1 material_wire + 1 Molding Compound "
      "+ 1 material_casing",
      "1 voltage_chip", 0, 0},
     {"1 material_probe + 1 voltage_chip + 1 voltage_connector + 1 Resin",
@@ -63,9 +63,6 @@ static const VoltageRelation voltageRelations[] = {
     {"16 material_winding + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 "
      "material_busbar",
      "1 voltage_field_generator", 0, 0},
-    {"8 NbTi 1x Wire + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 "
-     "material_busbar + 1 Cryostat + 2 Ceramic Fibre Insulation",
-     "1 voltage_field_generator", 1, 0},
     {"1 material_frame + 1 material_casing + 1 material_pin + 1 "
      "material_piston_body + 1 material_piston_head + 1 material_piston_rod + "
      "1 material_winding + 2 Ball Bearing + 1 Plc",
@@ -83,8 +80,8 @@ static const char *const genericRelations[] = {
     "1 Rubber + 1 Tin Case + 1 Tin Spring -> 1 Lip Seal",
     "2 Carbon Dust + 2 Copper 1x Wire -> 1 Resistor",
     "2 Tin Foil + 1 Resin -> 1 Capacitor",
-    "1 Silicon Die + 2 Copper 1x Wire -> 1 Transistor",
-    "1 Silicon Die + 1 material_wire -> 1 Diode",
+    "2 Resin + 1 Molding Compound + 2 Copper 2x Wire -> 1 Transistor",
+    "1 Resin + 1 Molding Compound + 2 Steel Ingot  + 1 Copper 1x Wire -> 1 Diode",
     "8 Copper 1x Wire + 1 Steel Rod -> 1 Inductor",
     "4 Graphite Dust + 1 Resin -> 1 Graphite Anode",
     "2 Steel Plate + 1 Steel Rod -> 1 Steel Flotation Rotor",
@@ -153,16 +150,6 @@ static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
          i < sizeof(voltageRelations) / sizeof(voltageRelations[0]); i++) {
       const VoltageRelation *rel = &voltageRelations[i];
       const char *inputs = rel->inputs;
-      if (t == VOLT_ULV && strstr(rel->output, "voltage_chip") != NULL) {
-        const char *die = strstr(rel->inputs, "Silicon Die");
-        if (die != NULL) {
-          SB_Clear(&sub);
-          SB_AppendN(&sub, rel->inputs, (size_t)(die - rel->inputs));
-          SB_Append(&sub, "Tin Coil");
-          SB_Append(&sub, die + strlen("Silicon Die"));
-          inputs = sub.data;
-        }
-      }
       SB_Clear(&buf);
       SB_Printf(&buf, "%s -> %s", inputs, rel->output);
       if (craftingTax)
@@ -220,7 +207,6 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {
   recipe_tier(VOLT_ULV, "2 Steel Rod + 1 Glass -> 1 Pressure Sensor");
   recipe_tier(VOLT_ULV,
               "1 Circuit Board + 1 Tin Case + 1 Steel Plate -> 1 Plc");
-  recipe_tier(VOLT_ULV, "1 Silicon Die + 1 Resin -> 1 LED Die");
   recipe_tier(VOLT_ULV, "1 Steel Rod + 1 voltage_motor + 1 material_impeller "
                         "-> 1 Agitator");
 }

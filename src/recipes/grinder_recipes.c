@@ -10,7 +10,6 @@ RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_ULV) {
                          "1 material_piston_ring");
 
   recipe("1 Steel Ingot -> 2 Steel Ball");
-  recipe("1 Silicon Ingot -> 2 Silicon Die");
   recipe("1 Quartz Dust -> 1 Piezo Disc");
   recipe("1 Neodymium Ingot -> 2 Neodymium Magnet");
   recipe("1 Sand -> 1 Silica Dust");
