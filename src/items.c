@@ -41,6 +41,42 @@ static char *ItemOwnStr(const char *s) {
   return d;
 }
 
+typedef struct {
+  char *key;
+  char *value;
+} ItemInternEntry;
+
+static ItemInternEntry *itemInternedStrings;
+
+static char *ItemInternStr(const char *s) {
+  if (!s)
+    return NULL;
+  ItemInternEntry *e = shgetp_null(itemInternedStrings, s);
+  if (e != NULL)
+    return e->value;
+  char *d = ItemOwnStr(s);
+  if (d != NULL)
+    shput(itemInternedStrings, d, d);
+  return d;
+}
+
+static void ItemConcat(char *out, size_t cap, const char *first, ...) {
+  size_t o = 0;
+  va_list ap;
+  va_start(ap, first);
+  for (const char *part = first; part != NULL; part = va_arg(ap, const char *)) {
+    size_t n = strlen(part);
+    if (o + n >= cap)
+      n = cap - 1 - o;
+    memcpy(out + o, part, n);
+    o += n;
+    if (o + 1 >= cap)
+      break;
+  }
+  va_end(ap);
+  out[o] = '\0';
+}
+
 /* Guards itemNameHashSlots/ItemHashSync and the itemByBlock lazy table:
    Initialised in Item_InitRegistry (before workers exist); lookups before
    that run single-threaded during registration and skip locking. */
@@ -95,11 +131,13 @@ static void ItemRebuildBlockTable(void) {
 void Item_Register(ItemDef def) {
   ItemDef copy = def;
   copy.name = ItemOwnStr(def.name);
-  copy.displayName = def.displayName ? ItemOwnStr(def.displayName) : copy.name;
+  copy.displayName = def.displayName != NULL && def.displayName != def.name
+                          ? ItemOwnStr(def.displayName)
+                          : copy.name;
   copy.icon = ItemOwnStr(def.icon);
   copy.overlayIcon = ItemOwnStr(def.overlayIcon);
   copy.slotIcon = ItemOwnStr(def.slotIcon);
-  copy.tags = ItemOwnStr(def.tags);
+  copy.tags = ItemInternStr(def.tags);
   copy.tooltip = ItemOwnStr(def.tooltip);
   arrpush(pendingItemDefs, copy);
   pendingItemCount = (int)arrlen(pendingItemDefs);
@@ -698,6 +736,7 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
   char (*formNames)[96] = NULL;
   unsigned char *formInNoOre = NULL, *formIsConc = NULL, *formIsCrystal = NULL;
   unsigned char *formAllowed = NULL;
+  unsigned char *formIsFuel = NULL;
   if (formCount > 0) {
     static const char *const noOreForms[] = {
         "concentrated", "crushed",   "crushed_purified", "crushed_refined",
@@ -708,6 +747,7 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
     formInNoOre = calloc((size_t)formCount, 1);
     formIsConc = calloc((size_t)formCount, 1);
     formIsCrystal = calloc((size_t)formCount, 1);
+    formIsFuel = calloc((size_t)formCount, 1);
     int matCap = 16;
     while (matCap < matCount * 4 + 16)
       matCap <<= 1;
@@ -735,6 +775,9 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
           formInNoOre[fi] = 1;
       formIsConc[fi] = strcmp(fb, "concentrated") == 0;
       formIsCrystal[fi] = strcmp(fb, "crystal") == 0;
+      formIsFuel[fi] = strcmp(fb, "dust") == 0 ||
+                       strcmp(fb, "dust_pure") == 0 ||
+                       strcmp(fb, "powder") == 0;
       if (formAllowed != NULL) {
         const Json *allowed = Json_Get(partRoot, fb);
         if (allowed != NULL && Json_Type(allowed) == JSON_ARRAY) {
@@ -786,12 +829,11 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
         continue;
       char icon[512], tags[192];
       char *display = Material_FormName(form, mat->name);
-      snprintf(icon, sizeof(icon), "%s/%s_%s.png", dirPath, mat->name, form);
-      bool isFuelForm = mat->fuelValue > 0 && (strcmp(form, "dust") == 0 ||
-                                               strcmp(form, "dust_pure") == 0 ||
-                                               strcmp(form, "powder") == 0);
-      snprintf(tags, sizeof(tags), "%s,voltage_form:%s%s", form, form,
-               isFuelForm ? ",fuel" : "");
+      ItemConcat(icon, sizeof(icon), dirPath, "/", mat->name, "_", form, ".png",
+                 NULL);
+      bool isFuelForm = mat->fuelValue > 0 && formIsFuel[fi];
+      ItemConcat(tags, sizeof(tags), form, ",voltage_form:", form,
+                 isFuelForm ? ",fuel" : NULL, NULL);
       ItemDef def = {0};
       def.fuelValue = isFuelForm ? mat->fuelValue : 0;
       def.name = display;
@@ -842,6 +884,7 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
   free(formInNoOre);
   free(formIsConc);
   free(formIsCrystal);
+  free(formIsFuel);
   free(formAllowed);
   if (partRoot)
     Json_Free(partRoot);
