@@ -270,7 +270,8 @@ static bool MachineAcceptsItem(World *world, int x, int y, int z,
         Machine_SlotAccept(m, s, item.id, item.count))
       hasSpecificHome = true;
   }
-  int passCount = hasSpecificHome ? 1 : 2;
+  bool wantsInput = m != NULL && Recipes_MachineHasInput(m->id, item.id);
+  int passCount = hasSpecificHome && !wantsInput ? 1 : 2;
   for (int pass = 0; pass < passCount; pass++) {
     for (int s = 0; s < slots; s++) {
       const MachineSlot *ms = Machine_Slot(m, s);

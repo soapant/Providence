@@ -211,6 +211,7 @@ const Ingredient *Recipe_Output(const Recipe *recipe);
 ItemId Recipe_FindItemForTag(const char *tag);
 int Recipes_FindByOutput(ItemId id, int *outIndices, int max);
 int Recipes_FindByInput(ItemId id, int *outIndices, int max);
+bool Recipes_MachineHasInput(const char *machine, ItemId id);
 
 static inline bool Ingredient_ToStack(const Ingredient *ing, ItemStack *out) {
   if (out)

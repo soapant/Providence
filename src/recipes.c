@@ -2345,6 +2345,25 @@ int Recipes_FindByInput(ItemId id, int *outIndices, int max) {
   return RecipeLookupCached(id, outIndices, max, false);
 }
 
+bool Recipes_MachineHasInput(const char *machine, ItemId id) {
+  if (machine == NULL || id == ITEM_NONE)
+    return false;
+  int mi = Machine_FindIndex(machine);
+  if (mi < 0)
+    return false;
+  RecipeBucket *bucket = &machineBuckets[mi];
+  RecipeKeyList *exact = RecipeBucket_KeyList(bucket, (int)id, false);
+  if (exact != NULL && exact->count > 0)
+    return true;
+  for (int i = 0; i < bucket->count; i++) {
+    const Recipe *r = &recipes[bucket->items[i]];
+    for (int j = 0; j < r->inputCount; j++)
+      if (r->inputs[j].amount > 0 && Ingredient_MatchesItem(&r->inputs[j], id))
+        return true;
+  }
+  return false;
+}
+
 
 
 
