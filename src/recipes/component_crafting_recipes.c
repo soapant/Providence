@@ -28,10 +28,23 @@ static const ComponentCraftRelation componentCraftRelations[] = {
 
 static const int wireBundleCounts[] = {2, 4, 8, 16, 32, 64};
 
+typedef struct {
+  int bundle;
+  int perCell;
+  const char *row1;
+  const char *row2;
+  const char *row3;
+} WireBundleShape;
+
+static const WireBundleShape wireBundleShapes[] = {
+    {2, 2, "W..", "...", "..."},   {4, 2, "WW.", "...", "..."},
+    {8, 2, "WW.", "WW.", "..."},   {16, 4, "WWW", "W..", "..."},
+    {32, 16, "W..", "W..", "..."}, {64, 8, "WWW", "W.W", "WWW"},
+};
+
 static void ComponentCraftingMaterialRecipes(const MaterialData *mat,
                                              void *user) {
   (void)user;
-  char buf[512];
   for (size_t r = 0; r < sizeof(componentCraftRelations) /
                              sizeof(componentCraftRelations[0]);
        r++) {
@@ -45,46 +58,50 @@ static void ComponentCraftingMaterialRecipes(const MaterialData *mat,
     shaped(outBuf, rel->row1, rel->row2, rel->row3, inKey, toolKey);
   }
 
-  char *inName = Material_FormName("ingot", mat->name);
   char wire1x[192];
   snprintf(wire1x, sizeof(wire1x), "%s 1x Wire", mat->displayName);
-  snprintf(buf, sizeof(buf), "~1 tool:wire_cutter + 1 %s -> 1 %s", inName,
-           wire1x);
-  recipe(buf);
+  char inKey[256], toolKey[64], wireOut[256];
+  snprintf(inKey, sizeof(inKey), "I=%s", Material_FormName("ingot", mat->name));
+  snprintf(toolKey, sizeof(toolKey), "T=~1 tool:wire_cutter");
+  snprintf(wireOut, sizeof(wireOut), "1 %s", wire1x);
+  shaped(wireOut, "IT.", "...", "...", inKey, toolKey);
 
   for (size_t w = 0;
-       w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
-    int n = wireBundleCounts[w];
-    char wireNx[192];
-    snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
-    snprintf(buf, sizeof(buf), "%d %s -> 1 %s", n, wire1x, wireNx);
-    recipe(buf);
+       w < sizeof(wireBundleShapes) / sizeof(wireBundleShapes[0]); w++) {
+    const WireBundleShape *shape = &wireBundleShapes[w];
+    char outBuf[256], wireKey[256];
+    snprintf(outBuf, sizeof(outBuf), "1 %s %dx Wire", mat->displayName,
+             shape->bundle);
+    snprintf(wireKey, sizeof(wireKey), "W=%d %s", shape->perCell, wire1x);
+    shaped(outBuf, shape->row1, shape->row2, shape->row3, wireKey);
   }
 
   for (size_t w = 0;
        w + 1 < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
     int n = wireBundleCounts[w];
     int n2 = wireBundleCounts[w + 1];
-    char wireNx[192], wireN2x[192];
+    char wireNx[192], wireN2x[192], outBuf[256], wireKey[256];
     snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
     snprintf(wireN2x, sizeof(wireN2x), "%s %dx Wire", mat->displayName, n2);
-    snprintf(buf, sizeof(buf), "2 %s -> 1 %s", wireNx, wireN2x);
-    recipe(buf);
+    snprintf(outBuf, sizeof(outBuf), "1 %s", wireN2x);
+    snprintf(wireKey, sizeof(wireKey), "W=%d %s", n, wireNx);
+    shaped(outBuf, "WW.", "...", "...", wireKey);
   }
 
   for (size_t w = 0;
        w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
     int n = wireBundleCounts[w];
     int half = n / 2;
-    char wireNx[192], wireHalf[192];
+    char wireNx[192], wireHalf[192], outBuf[256], wireKey[256];
     snprintf(wireNx, sizeof(wireNx), "%s %dx Wire", mat->displayName, n);
     if (half == 1)
       snprintf(wireHalf, sizeof(wireHalf), "%s", wire1x);
     else
       snprintf(wireHalf, sizeof(wireHalf), "%s %dx Wire", mat->displayName,
                half);
-    snprintf(buf, sizeof(buf), "1 %s -> 2 %s", wireNx, wireHalf);
-    recipe(buf);
+    snprintf(outBuf, sizeof(outBuf), "2 %s", wireHalf);
+    snprintf(wireKey, sizeof(wireKey), "W=1 %s", wireNx);
+    shaped(outBuf, "W..", "...", "...", wireKey);
   }
 }
 
