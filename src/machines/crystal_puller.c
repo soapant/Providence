@@ -19,7 +19,7 @@ static void CrystalPullerInit(void) {
       .baseName = "Crystal Puller",
       .overlayTex = "assets/block/machines/crystal_puller_overlay.png",
       .recipeId = CRYSTAL_PULLER_RECIPE_ID,
-      .minTier = VOLT_LV,
+      .minTier = VOLT_HV,
       .slots = crystalPullerSlots,
       .fluidTanks =
           {
