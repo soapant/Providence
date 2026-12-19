@@ -16,6 +16,7 @@ C voxel game built on raylib. Keep these rules for every task.
 - If you do not fully understand what the user means, ask a short clarifying question before writing code. Do not guess at the intent.
 - Unless explicitly instructed, do not add new recipes or "fix" existing recipes. Only touch recipe content the task names.
 
+
 ## Never hardcode what the engine can generalize
 - Before adding a hook, callback or special case for one block/machine/item, check whether the call site can already do it generically with existing capabilities (`ItemCapability`, `FluidCapability`, `EnergyCapability`, tags, `World_BlockBoxes`, ...).
 - If every future block of that family would have to reimplement the same hook, generalize the call site instead. A per-block `onLoot` that each block reimplements is wrong; "loot any non-machine block's item capability" is right.
@@ -46,10 +47,11 @@ C voxel game built on raylib. Keep these rules for every task.
 - Check return values of anything that can fail (world/capability/gui calls).
 
 ## Testing
-
 - Tests are headless executables in `tests/`. Each test defines its own machines/items with `REGISTER_MACHINE`/`Item_Register` so it does not depend on content that may change.
 - When you change behavior, extend the existing test for that area (or add one) and run it.
 - For UI logic, test the slot/click functions directly instead of only drawing code.
+- **Do not** write test cases that only test a single isolated concept.
+- **Do not** hardcode game machines in tests. If a test requires a machine, construct/instantiate it dynamically on the spot (using factories or builders rather than fixed fixtures).
 
 ## Git
 
