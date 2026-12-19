@@ -1135,6 +1135,56 @@ static void DrawSweepHighlights(void) {
   }
 }
 
+static bool HeldItemHasTag(GameState *game, const char *tag) {
+  const ItemStack *held = &game->mainInv[MAIN_INV_SLOTS + game->hotbarSlot];
+  return held->count > 0 && held->id != ITEM_NONE && Item_HasTag(held->id, tag);
+}
+
+static Vector3 FacePoint(Vector3 origin, Vector3 u, Vector3 v, float fu,
+                         float fv) {
+  return (Vector3){origin.x + u.x * fu + v.x * fv,
+                   origin.y + u.y * fu + v.y * fv,
+                   origin.z + u.z * fu + v.z * fv};
+}
+
+static void DrawMachineFaceSplit(Vector3 block, Vector3 normal) {
+  Vector3 origin = block;
+  Vector3 u = {1, 0, 0};
+  Vector3 v = {0, 1, 0};
+  if (normal.x > 0.5f) {
+    origin.x += 1.0f;
+    u = (Vector3){0, 1, 0};
+    v = (Vector3){0, 0, 1};
+  } else if (normal.x < -0.5f) {
+    u = (Vector3){0, 1, 0};
+    v = (Vector3){0, 0, 1};
+  } else if (normal.y > 0.5f) {
+    origin.y += 1.0f;
+    v = (Vector3){0, 0, 1};
+  } else if (normal.y < -0.5f) {
+    v = (Vector3){0, 0, 1};
+  } else if (normal.z > 0.5f) {
+    origin.z += 1.0f;
+  }
+  origin.x += normal.x * 0.002f;
+  origin.y += normal.y * 0.002f;
+  origin.z += normal.z * 0.002f;
+
+  const float lo = 1.0f / 6.0f;
+  const float hi = 5.0f / 6.0f;
+  Vector3 out[4] = {
+      FacePoint(origin, u, v, 0, 0), FacePoint(origin, u, v, 1, 0),
+      FacePoint(origin, u, v, 1, 1), FacePoint(origin, u, v, 0, 1)};
+  Vector3 in[4] = {
+      FacePoint(origin, u, v, lo, lo), FacePoint(origin, u, v, hi, lo),
+      FacePoint(origin, u, v, hi, hi), FacePoint(origin, u, v, lo, hi)};
+  for (int i = 0; i < 4; i++) {
+    DrawLine3D(out[i], out[(i + 1) % 4], WHITE);
+    DrawLine3D(in[i], in[(i + 1) % 4], WHITE);
+    DrawLine3D(out[i], in[i], WHITE);
+  }
+}
+
 void Game_Draw3D(GameState *game) {
   ClearBackground((Color){0, 150, 200, 255});
 
@@ -1150,23 +1200,37 @@ void Game_Draw3D(GameState *game) {
   DrawSweepHighlights();
 
   if (game->hasTarget) {
-    BlockBox boxes[7];
-    int boxCount =
-        World_BlockBoxes(&game->world, (int)game->targetBlock.x,
-                         (int)game->targetBlock.y, (int)game->targetBlock.z,
-                         boxes, 7);
-    if (boxCount == 0) {
-      Vector3 center =
-          Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
-      DrawCubeWires(center, 1.01f, 1.01f, 1.01f, WHITE);
+    bool faceSplit = false;
+    if (HeldItemHasTag(game, "tool:wrench")) {
+      BlockId targetId =
+          (BlockId)World_GetBlock(&game->world, (int)game->targetBlock.x,
+                                  (int)game->targetBlock.y,
+                                  (int)game->targetBlock.z);
+      const MachineDef *targetMachine = Block_GetMachineDef(targetId);
+      if (targetMachine != NULL && targetMachine->multiblock == NULL) {
+        DrawMachineFaceSplit(game->targetBlock, game->targetNormal);
+        faceSplit = true;
+      }
     }
-    for (int bi = 0; bi < boxCount; bi++) {
-      Vector3 center = {(boxes[bi].min.x + boxes[bi].max.x) * 0.5f,
-                        (boxes[bi].min.y + boxes[bi].max.y) * 0.5f,
-                        (boxes[bi].min.z + boxes[bi].max.z) * 0.5f};
-      DrawCubeWires(center, boxes[bi].max.x - boxes[bi].min.x + 0.01f,
-                    boxes[bi].max.y - boxes[bi].min.y + 0.01f,
-                    boxes[bi].max.z - boxes[bi].min.z + 0.01f, WHITE);
+    if (!faceSplit) {
+      BlockBox boxes[7];
+      int boxCount =
+          World_BlockBoxes(&game->world, (int)game->targetBlock.x,
+                           (int)game->targetBlock.y, (int)game->targetBlock.z,
+                           boxes, 7);
+      if (boxCount == 0) {
+        Vector3 center =
+            Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
+        DrawCubeWires(center, 1.01f, 1.01f, 1.01f, WHITE);
+      }
+      for (int bi = 0; bi < boxCount; bi++) {
+        Vector3 center = {(boxes[bi].min.x + boxes[bi].max.x) * 0.5f,
+                          (boxes[bi].min.y + boxes[bi].max.y) * 0.5f,
+                          (boxes[bi].min.z + boxes[bi].max.z) * 0.5f};
+        DrawCubeWires(center, boxes[bi].max.x - boxes[bi].min.x + 0.01f,
+                      boxes[bi].max.y - boxes[bi].min.y + 0.01f,
+                      boxes[bi].max.z - boxes[bi].min.z + 0.01f, WHITE);
+      }
     }
     if (game->breakProgress > 0.0f) {
       int bx = (int)game->targetBlock.x, by = (int)game->targetBlock.y,
