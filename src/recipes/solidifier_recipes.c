@@ -4,12 +4,7 @@
 #include <stdio.h>
 
 RECIPE_MODULE(SolidifierRelationRecipes, "solidifier", VOLT_ULV) {
-  MATERIALS_FOR_EACH(mat) {
-    char *ingot = Material_FormName("ingot", mat->name);
-    char buf[512];
-    snprintf(buf, sizeof(buf),
-             "144mB molten_%s + ~1 Ingot Casting Mold -> 1 %s", mat->name,
-             ingot);
-    recipe(buf);
-  }
+  Recipes_ForEachMaterial(
+      MAT_FILTER_ALL, VOLT_ULV,
+      "144mB molten_%{@material} + ~1 Ingot Casting Mold -> 1 %{ingot}");
 }

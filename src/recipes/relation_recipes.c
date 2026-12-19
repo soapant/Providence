@@ -302,20 +302,22 @@ RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
   }
 }
 
-RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
-  MATERIALS_FOR_EACH(mat) {
-    for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
-         r++) {
-      char *inName = Material_FormName(shapedRelations[r].inForm, mat->name);
-      char *outName = Material_FormName(shapedRelations[r].outForm, mat->name);
-      char outBuf[256], keyBuf[256];
-      snprintf(outBuf, sizeof(outBuf), "1 %s", outName);
-      snprintf(keyBuf, sizeof(keyBuf), "I=%s", inName);
-      const char *keys[1] = {keyBuf};
-      Recipe_ParseShaped(__FILE__, __LINE__, outBuf, "III", "III", "III", keys,
-                         1);
-    }
+static void ShapedRelationRecipesForMaterial(const MaterialData *mat,
+                                             void *user) {
+  (void)user;
+  for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
+       r++) {
+    shaped(TextFormat("1 %s", Material_FormName(shapedRelations[r].outForm,
+                                               mat->name)),
+           "III", "III", "III",
+           TextFormat("I=%s",
+                      Material_FormName(shapedRelations[r].inForm, mat->name)));
   }
+}
+
+RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
+  Recipes_ForEachMaterialDo(MAT_FILTER_ALL, ShapedRelationRecipesForMaterial,
+                            NULL);
 }
 
 RECIPE_MODULE(NuggetRecipes, "crafting_table", VOLT_ULV) {

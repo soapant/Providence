@@ -141,6 +141,11 @@ void Recipes_ForEachMaterialAt(const char *file, int line, uint32_t filter,
 #define Recipes_ForEachMaterial(filter, tier, tmpl)                            \
   Recipes_ForEachMaterialAt(__FILE__, __LINE__, (filter), (tier), (tmpl))
 
+typedef void (*RecipeMaterialFn)(const MaterialData *mat, void *user);
+
+void Recipes_ForEachMaterialDo(uint32_t filter, RecipeMaterialFn fn,
+                               void *user);
+
 void Recipes_ForEachVoltageAt(const char *file, int line, const char *tmpl);
 #define Recipes_ForEachVoltage(tmpl)                                           \
   Recipes_ForEachVoltageAt(__FILE__, __LINE__, (tmpl))

@@ -22,18 +22,21 @@ static long RelationTicks(double timeMult, const MaterialData *mat) {
   return t < 1 ? 1 : t;
 }
 
-RECIPE_MODULE(BenderRelationRecipes, "bender", VOLT_ULV) {
-  MATERIALS_FOR_EACH(mat) {
-    char *inName = Material_FormName("ingot", mat->name);
-    for (size_t r = 0; r < sizeof(benderRelations) / sizeof(benderRelations[0]);
-         r++) {
-      const BenderRelation *rel = &benderRelations[r];
-      char *outName = Material_FormName(rel->outForm, mat->name);
-      char buf[512];
-      snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
-               rel->outCount, outName, RelationTicks(rel->timeMult, mat),
-               rel->mode);
-      recipe(buf);
-    }
+static void MaterialRecipes(const MaterialData *mat, void *user) {
+  (void)user;
+  char *inName = Material_FormName("ingot", mat->name);
+  for (size_t r = 0; r < sizeof(benderRelations) / sizeof(benderRelations[0]);
+       r++) {
+    const BenderRelation *rel = &benderRelations[r];
+    char *outName = Material_FormName(rel->outForm, mat->name);
+    char buf[512];
+    snprintf(buf, sizeof(buf), "%d %s -> %d %s | %ldt | mode:%d", 1, inName,
+             rel->outCount, outName, RelationTicks(rel->timeMult, mat),
+             rel->mode);
+    recipe(buf);
   }
+}
+
+RECIPE_MODULE(BenderRelationRecipes, "bender", VOLT_ULV) {
+  Recipes_ForEachMaterialDo(MAT_FILTER_ALL, MaterialRecipes, NULL);
 }

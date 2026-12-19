@@ -1,16 +1,18 @@
 #include "recipes.h"
 #include "module_init.h"
 
+static void CraftingTableMaterialRecipes(const MaterialData *mat, void *user) {
+  (void)user;
+  shaped(TextFormat("1 %s", Material_FormName("dust", mat->name)), "..C", ".T.",
+         "...", TextFormat("C=%s", Material_FormName("ingot", mat->name)),
+         "T=~1 tool:hammer");
+  shaped(TextFormat("2 %s", Material_FormName("fine_wire", mat->name)), "...",
+         "CTC", "...", TextFormat("C=%s", Material_FormName("ingot", mat->name)),
+         "T=~1 tool:wire_cutter");
+}
+
 RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
-  MATERIALS_FOR_EACH(mat) {
-    shaped(TextFormat("1 %s", Material_FormName("dust", mat->name)), "..C",
-           ".T.", "...", TextFormat("C=%s", Material_FormName("ingot", mat->name)),
-           "T=~1 tool:hammer");
-    shaped(TextFormat("2 %s", Material_FormName("fine_wire", mat->name)),
-           "...", "CTC", "...",
-           TextFormat("C=%s", Material_FormName("ingot", mat->name)),
-           "T=~1 tool:wire_cutter");
-  }
+  Recipes_ForEachMaterialDo(MAT_FILTER_ALL, CraftingTableMaterialRecipes, NULL);
   recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
   recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");
   recipe("1 Oak Planks -> 2 Stick");

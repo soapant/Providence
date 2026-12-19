@@ -28,8 +28,12 @@ static void MaterialExpandTemplate(const MaterialData *mat, const char *tmpl,
           flen = sizeof(form) - 1;
         memcpy(form, p + 2, flen);
         form[flen] = '\0';
-        int n = snprintf(out + o, cap - o, "%s",
-                         Material_FormName(form, mat->name));
+        const char *expanded = NULL;
+        if (strcmp(form, "@material") == 0)
+          expanded = mat->name;
+        if (expanded == NULL)
+          expanded = Material_FormName(form, mat->name);
+        int n = snprintf(out + o, cap - o, "%s", expanded);
         if (n > 0)
           o += (size_t)n;
         p = close + 1;
@@ -60,4 +64,16 @@ void Recipes_ForEachVoltageAt(const char *file, int line, const char *tmpl) {
     return;
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++)
     Recipe_AddTieredImpl(file, line, (int)t, "%s", tmpl);
+}
+
+void Recipes_ForEachMaterialDo(uint32_t filter, RecipeMaterialFn fn,
+                               void *user) {
+  if (fn == NULL)
+    return;
+  for (int i = 0; i < MaterialData_Count(); i++) {
+    const MaterialData *mat = MaterialData_Get(i);
+    if (mat == NULL || !MaterialMatchesFilter(mat, filter))
+      continue;
+    fn(mat, user);
+  }
 }

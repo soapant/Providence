@@ -8,10 +8,6 @@ RECIPE_MODULE(FluidExtractorRecipes, "fluid_extractor", VOLT_ULV) {
 }
 
 RECIPE_MODULE(FluidExtractorRelationRecipes, "fluid_extractor", VOLT_ULV) {
-  MATERIALS_FOR_EACH(mat) {
-    char *inName = Material_FormName("ingot", mat->name);
-    char buf[512];
-    snprintf(buf, sizeof(buf), "1 %s -> 144mB molten_%s", inName, mat->name);
-    recipe(buf);
-  }
+  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV,
+                          "1 %{ingot} -> 144mB molten_%{@material}");
 }
