@@ -1223,6 +1223,57 @@ static void MachineAutoFluidPush(World *w, int x, int y, int z,
   }
 }
 
+bool Machine_SideConfigured(World *world, int x, int y, int z, BlockDir side) {
+  const MachineDef *m =
+      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
+  if (m == NULL || m->multiblock != NULL)
+    return false;
+  return Machine_SideIoMode(world, x, y, z, side) != 0;
+}
+
+bool Machine_AcceptsItem(World *world, int x, int y, int z, BlockDir side,
+                         ItemStack item, ItemCapability *outCap,
+                         int *outSlot) {
+  ItemCapability cap = {0};
+  if (!World_GetItemCapabilityOnSide(world, x, y, z, side, &cap))
+    return false;
+  const MachineDef *m =
+      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
+  int slots = ItemCap_SlotCount(&cap);
+  uint64_t maxs = (uint64_t)ItemStack_Max(item.id);
+  bool hasSpecificHome = false;
+  for (int s = 0; s < slots && !hasSpecificHome; s++) {
+    const MachineSlot *ms = Machine_Slot(m, s);
+    if (ms != NULL && ms->acceptTag != NULL &&
+        Machine_SlotAccept(m, s, item.id, item.count))
+      hasSpecificHome = true;
+  }
+  bool wantsInput = m != NULL && Recipes_MachineHasInput(m->id, item.id);
+  int passCount = hasSpecificHome && !wantsInput ? 1 : 2;
+  for (int pass = 0; pass < passCount; pass++) {
+    for (int s = 0; s < slots; s++) {
+      const MachineSlot *ms = Machine_Slot(m, s);
+      if ((pass == 0) != (ms != NULL && ms->acceptTag != NULL))
+        continue;
+      ItemStack cur = {0};
+      ItemCap_Get(&cap, s, &cur);
+      if (cur.count != 0 &&
+          !(cur.id == item.id && cur.fluid.id == item.fluid.id &&
+            cur.fluid.amount == item.fluid.amount &&
+            cur.instanceId == item.instanceId && cur.count < maxs))
+        continue;
+      if (m != NULL && !Machine_SlotAccept(m, s, item.id, item.count))
+        continue;
+      if (outCap != NULL)
+        *outCap = cap;
+      if (outSlot != NULL)
+        *outSlot = s;
+      return true;
+    }
+  }
+  return false;
+}
+
 void Machine_AutoIo(World *w, int x, int y, int z, const MachineDef *m) {
   if (w == NULL || m == NULL || m->multiblock != NULL)
     return;

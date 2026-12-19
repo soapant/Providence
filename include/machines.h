@@ -4,6 +4,7 @@
 #include "providence.h"
 #include "block.h"
 #include "world.h"
+#include "capability.h"
 #include "energy_tier.h"
 #include "multiblock.h"
 #include <stdbool.h>
@@ -203,6 +204,10 @@ ItemStack *Machine_OutputSlot(MachineContext *ctx, int idx, ItemId out);
 void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
                          uint64_t yield);
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
+bool Machine_SideConfigured(World *world, int x, int y, int z, BlockDir side);
+bool Machine_AcceptsItem(World *world, int x, int y, int z, BlockDir side,
+                         ItemStack item, ItemCapability *outCap,
+                         int *outSlot);
 
 static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {
   if (!ctx || !ctx->def)

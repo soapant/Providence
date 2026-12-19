@@ -43,15 +43,6 @@ static bool ConduitFilterAllows(BlockState *st, ItemId id) {
   return blacklist ? !listed : listed;
 }
 
-static bool MachineSideConfigured(World *world, int x, int y, int z,
-                                  BlockDir side) {
-  const MachineDef *m =
-      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
-  if (m == NULL || m->multiblock != NULL)
-    return false;
-  return Machine_SideIoMode(world, x, y, z, side) != 0;
-}
-
 static ItemId ConduitFilterGet(World *world, int x, int y, int z, int slot) {
   if (world == NULL || slot < 0 || slot >= CONDUIT_FILTER_SLOTS)
     return ITEM_NONE;
@@ -238,7 +229,7 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
       continue;
     if (!World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_FLUID))
       continue;
-    if (MachineSideConfigured(world, nx, ny, nz, BlockDir_Opposite(face)))
+    if (Machine_SideConfigured(world, nx, ny, nz, BlockDir_Opposite(face)))
       continue;
     FluidCapability nb = {0};
     if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz,
@@ -274,49 +265,6 @@ typedef struct {
   int mside;
   int mslot;
 } ConduitSink;
-
-static bool MachineAcceptsItem(World *world, int x, int y, int z,
-                               BlockDir side, ItemStack item,
-                               ItemCapability *outCap, int *outSlot) {
-  ItemCapability cap = {0};
-  if (!World_GetItemCapabilityOnSide(world, x, y, z, side, &cap))
-    return false;
-  const MachineDef *m =
-      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
-  int slots = ItemCap_SlotCount(&cap);
-  uint64_t maxs = (uint64_t)ItemStack_Max(item.id);
-  bool hasSpecificHome = false;
-  for (int s = 0; s < slots && !hasSpecificHome; s++) {
-    const MachineSlot *ms = Machine_Slot(m, s);
-    if (ms != NULL && ms->acceptTag != NULL &&
-        Machine_SlotAccept(m, s, item.id, item.count))
-      hasSpecificHome = true;
-  }
-  bool wantsInput = m != NULL && Recipes_MachineHasInput(m->id, item.id);
-  int passCount = hasSpecificHome && !wantsInput ? 1 : 2;
-  for (int pass = 0; pass < passCount; pass++) {
-    for (int s = 0; s < slots; s++) {
-      const MachineSlot *ms = Machine_Slot(m, s);
-      if ((pass == 0) != (ms != NULL && ms->acceptTag != NULL))
-        continue;
-      ItemStack cur = {0};
-      ItemCap_Get(&cap, s, &cur);
-      if (cur.count != 0 &&
-          !(cur.id == item.id && cur.fluid.id == item.fluid.id &&
-            cur.fluid.amount == item.fluid.amount &&
-            cur.instanceId == item.instanceId && cur.count < maxs))
-        continue;
-      if (m != NULL && !Machine_SlotAccept(m, s, item.id, item.count))
-        continue;
-      if (outCap != NULL)
-        *outCap = cap;
-      if (outSlot != NULL)
-        *outSlot = s;
-      return true;
-    }
-  }
-  return false;
-}
 
 static void RouteConduitItem(World *world, int x, int y, int z,
                              ItemCapability *self) {
@@ -363,10 +311,10 @@ static void RouteConduitItem(World *world, int x, int y, int z,
       } else if ((npacked >> f) & 1) {
         if (sinkCount >= CONDUIT_BFS_MAX)
           continue;
-        if (MachineSideConfigured(world, nx, ny, nz,
+        if (Machine_SideConfigured(world, nx, ny, nz,
                                   BlockDir_Opposite((BlockDir)f)))
           continue;
-        if (!MachineAcceptsItem(world, nx, ny, nz,
+        if (!Machine_AcceptsItem(world, nx, ny, nz,
                                 BlockDir_Opposite((BlockDir)f), own, NULL,
                                 NULL))
           continue;
@@ -392,10 +340,10 @@ static void RouteConduitItem(World *world, int x, int y, int z,
     ConduitSink *sk = &sinks[(pos + k) % sinkCount];
     ItemCapability mcap = {0};
     int mslot = -1;
-    if (MachineSideConfigured(world, sk->mx, sk->my, sk->mz,
+    if (Machine_SideConfigured(world, sk->mx, sk->my, sk->mz,
                               (BlockDir)sk->mside))
       continue;
-    if (!MachineAcceptsItem(world, sk->mx, sk->my, sk->mz,
+    if (!Machine_AcceptsItem(world, sk->mx, sk->my, sk->mz,
                             (BlockDir)sk->mside, own, &mcap, &mslot))
       continue;
     uint64_t share =
@@ -436,7 +384,7 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
       continue;
     if (!World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_ITEM))
       continue;
-    if (MachineSideConfigured(world, nx, ny, nz, BlockDir_Opposite(face)))
+    if (Machine_SideConfigured(world, nx, ny, nz, BlockDir_Opposite(face)))
       continue;
     ItemCapability nb = {0};
     if (!World_GetItemCapabilityOnSide(world, nx, ny, nz,
