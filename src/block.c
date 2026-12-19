@@ -317,7 +317,9 @@ void Block_InitRegistry(void) {
   bool bakedLoaded = false;
   Image atlasImage = Atlas_LoadEmbedded(&emb, atlasSig, npaths, tilesPerRow,
                                         atlasPixelSize, &bakedLoaded);
-  if (!bakedLoaded) {
+  if (!bakedLoaded || g_bakeAtlasMode) {
+    if (bakedLoaded)
+      UnloadImage(atlasImage);
     atlasImage = Atlas_Compose((const char *const *)paths, npaths, TEXTURE_SIZE,
                                tilesPerRow, atlasPixelSize);
     if (g_bakeAtlasMode) {

@@ -17,7 +17,7 @@
 #include <dirent.h>
 #include <ctype.h>
 
-#define MIN_TILES_PER_ROW (ITEM_ATLAS_SIZE / ITEM_ICON_SIZE)
+#define MIN_TILES_PER_ROW 32
 
 #include <stdlib.h>
 #include <math.h>
@@ -278,7 +278,9 @@ void Item_InitRegistry(void) {
   bool bakedLoaded = false;
   Image atlasImage = Atlas_LoadEmbedded(&emb, atlasSig, npaths, tilesPerRow,
                                         atlasPixelSize, &bakedLoaded);
-  if (!bakedLoaded) {
+  if (!bakedLoaded || g_bakeAtlasMode) {
+    if (bakedLoaded)
+      UnloadImage(atlasImage);
     atlasImage = Atlas_Compose((const char *const *)paths, npaths,
                                ITEM_ICON_SIZE, tilesPerRow, atlasPixelSize);
     if (g_bakeAtlasMode) {

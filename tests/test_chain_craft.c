@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "game.h"
+#include "registry_cook.h"
 #include "gui.h"
 #include "items.h"
 #include "recipes.h"
@@ -75,6 +76,7 @@ int main(void) {
   QueueItem("chain_test_d", NULL);
   QueueTool("chain_test_tool", "tool:chain_test", 5);
   GameState game = {0};
+  RegistryCook_Disable();
   Game_Init(&game);
   memset(game.mainInv, 0, sizeof(game.mainInv));
   memset(game.craftInv, 0, sizeof(game.craftInv));

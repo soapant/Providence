@@ -36,6 +36,8 @@ bool Item_HasTag(ItemId id, const char *tag) {
   return false;
 }
 
+bool RegistryCook_IsActive(void) { return false; }
+
 const ItemId *Item_TagItems(const char *tag, int *count) {
   (void)tag;
   if (count != NULL)

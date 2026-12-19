@@ -10,6 +10,10 @@
 extern const unsigned char *providence_registry_cook_blob;
 extern const unsigned int providence_registry_cook_blob_len;
 extern const unsigned long long providence_registry_cook_hash;
+extern const unsigned long long providence_items_atlas_sig;
+extern const int providence_items_atlas_npaths;
+extern const int providence_items_atlas_tilesPerRow;
+extern const int providence_items_atlas_pixelSize;
 
 static bool cookActive = false;
 static bool cookDisabled = false;
@@ -53,6 +57,20 @@ bool RegistryCook_TryLoadEmbedded(void) {
                              providence_registry_cook_blob_len,
                              (uint64_t)providence_registry_cook_hash,
                              &payloadPos))
+    return false;
+  CookReader c = {(unsigned char *)providence_registry_cook_blob,
+                  providence_registry_cook_blob_len, payloadPos};
+  uint32_t itemCount = 0, tpr = 0, px = 0;
+  uint64_t sig = 0;
+  int32_t npaths = 0;
+  if (!CookReader_Read(&c, &itemCount, 4) || !CookReader_Read(&c, &tpr, 4) ||
+      !CookReader_Read(&c, &px, 4) || !CookReader_Read(&c, &sig, 8) ||
+      !CookReader_Read(&c, &npaths, 4))
+    return false;
+  if (tpr != (uint32_t)providence_items_atlas_tilesPerRow ||
+      px != (uint32_t)providence_items_atlas_pixelSize ||
+      sig != (uint64_t)providence_items_atlas_sig ||
+      npaths != providence_items_atlas_npaths)
     return false;
   cookBlob = providence_registry_cook_blob;
   cookBlobLen = providence_registry_cook_blob_len;

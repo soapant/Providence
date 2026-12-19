@@ -7,6 +7,7 @@
 #include "items.h"
 #include "recipes.h"
 #include "world.h"
+#include "registry_cook.h"
 #include "../src/ui/inv_internal.h"
 
 static GameState game;
@@ -56,6 +57,7 @@ int main(void) {
   QueueItem("UiTest Input");
   QueueItem("UiTest Output");
   memset(&game, 0, sizeof(game));
+  RegistryCook_Disable();
   Game_Init(&game);
   memset(game.mainInv, 0, sizeof(game.mainInv));
   memset(game.craftInv, 0, sizeof(game.craftInv));
