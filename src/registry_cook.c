@@ -5,7 +5,7 @@
 #include <string.h>
 
 #define REGISTRY_COOK_MAGIC "PVCOOK1"
-#define REGISTRY_COOK_VERSION 2
+#define REGISTRY_COOK_VERSION 3
 
 extern const unsigned char *providence_registry_cook_blob;
 extern const unsigned int providence_registry_cook_blob_len;

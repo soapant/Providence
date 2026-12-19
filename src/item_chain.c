@@ -844,9 +844,10 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
     fprintf(
         f,
         ", \"mode\": %d, \"scienceTier\": %d, \"effectiveTier\": %d, "
-        "\"euPerTick\": %u, \"timeSeconds\": %g, \"depth\": %d, \"inputs\": [",
+        "\"euPerTick\": %llu, \"timeSeconds\": %g, \"depth\": %d, \"inputs\": [",
         (int)r->mode, (int)r->scienceTier, ChainRecipeEffectiveTier(r),
-        (unsigned)r->euPerTick, timeSeconds, graph->recipes[i].depth);
+        (unsigned long long)r->euPerTick, timeSeconds,
+        graph->recipes[i].depth);
     for (int j = 0; j < r->inputCount; j++) {
       if (j > 0)
         fputs(", ", f);

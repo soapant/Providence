@@ -370,14 +370,14 @@ static bool RecipeEnergyFromJson(const Json *j, Recipe *r, const char *path,
   }
   double eu = Json_Num(Json_Get(e, "euPerTick"), 0);
   if (r->energyType == RECIPE_ENERGY_EU) {
-    if (eu <= 0 || eu > 4294967295.0) {
+    if (eu <= 0) {
       TraceLog(LOG_WARNING, "[recipes] %s[%d].energy.euPerTick invalid", path,
                recipeIndex);
       return false;
     }
-    r->euPerTick = (uint32_t)eu;
+    r->euPerTick = (uint64_t)eu;
   } else {
-    r->euPerTick = (eu > 0 && eu <= 4294967295.0) ? (uint32_t)eu : 0;
+    r->euPerTick = eu > 0 ? (uint64_t)eu : 0;
   }
   const Json *mt = Json_Get(e, "minTier");
   if (mt && !Json_IsNull(mt)) {
@@ -1006,11 +1006,11 @@ static void Recipes_FlushQueuedDefs(void) {
       r.voltageFloor = (uint8_t)def->tier;
     } else if (def->tier > VOLT_ULV) {
       r.energyType = RECIPE_ENERGY_EU;
-      r.euPerTick = (uint32_t)VoltageTier_EuPerTick(def->tier);
+      r.euPerTick = VoltageTier_EuPerTick(def->tier);
       r.voltageFloor = (uint8_t)def->tier;
     } else if (mdef != NULL && mdef->kind == MACHINE_KIND_EU_CONSUMER) {
       r.energyType = RECIPE_ENERGY_EU;
-      r.euPerTick = (uint32_t)VoltageTier_EuPerTick(def->tier);
+      r.euPerTick = VoltageTier_EuPerTick(def->tier);
       r.voltageFloor = (uint8_t)def->tier;
     }
     if (strcasecmp(r.machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
@@ -1341,7 +1341,7 @@ static bool RecipeStringParser_Options(RecipeStringParser *P, RecipeDef *def,
       *tier = td->tier;
     } else if (len > 2 && strcmp(token + len - 2, "eu") == 0 &&
                isdigit((unsigned char)token[0])) {
-      def->euPerTick = (uint32_t)strtoul(token, NULL, 10);
+      def->euPerTick = (uint64_t)strtoull(token, NULL, 10);
     } else if (len > 1 && token[len - 1] == 's' &&
                isdigit((unsigned char)token[0])) {
       def->time = (uint32_t)strtoul(token, NULL, 10) * 20u;
@@ -1593,7 +1593,7 @@ bool Recipes_WriteCook(FILE *f) {
     if (!RCookWriteU32(f, (uint32_t)r->outputCount)) return false;
     if (!RCookWriteU32(f, r->time)) return false;
     if (!RCookWriteU8(f, (uint8_t)r->energyType)) return false;
-    if (!RCookWriteU32(f, r->euPerTick)) return false;
+    if (!RCookWriteU64(f, r->euPerTick)) return false;
     if (!RCookWriteU8(f, r->voltageFloor)) return false;
     if (!RCookWriteU8(f, r->scienceTier)) return false;
     if (!RCookWriteU8(f, r->mode)) return false;
@@ -1635,7 +1635,7 @@ bool Recipes_LoadCook(CookReader *cr) {
     uint8_t et = 0;
     if (!RCookReadU8(cr, &et)) { Recipe_Free(&r); return false; }
     r.energyType = (RecipeEnergyType)et;
-    if (!RCookReadU32(cr, &r.euPerTick)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU64(cr, &r.euPerTick)) { Recipe_Free(&r); return false; }
     if (!RCookReadU8(cr, &r.voltageFloor)) { Recipe_Free(&r); return false; }
     if (!RCookReadU8(cr, &r.scienceTier)) { Recipe_Free(&r); return false; }
     if (!RCookReadU8(cr, &r.mode)) { Recipe_Free(&r); return false; }

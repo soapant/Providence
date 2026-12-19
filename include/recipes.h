@@ -45,7 +45,7 @@ typedef struct {
   uint8_t *inputNonconsumable;
   unsigned int time;
   RecipeEnergyType energyType;
-  uint32_t euPerTick;
+  uint64_t euPerTick;
   uint8_t voltageFloor;
   uint8_t scienceTier;
   uint8_t mode;
@@ -76,7 +76,7 @@ typedef struct {
   VoltageTier tier;
   bool hasScienceTier;
   uint8_t scienceTier;
-  uint32_t euPerTick;
+  uint64_t euPerTick;
   const RecipeIODef *inputs;
   int inputCount;
   const RecipeIODef *outputs;

@@ -48,7 +48,7 @@ bool VoltageTier_LoadData(const char *jsonPath) {
     snprintf(colors[row], TIER_COLOR_MAX, "%s", color != NULL ? color : "");
     defs[row].tier = (VoltageTier)row;
     defs[row].name = names[row];
-    defs[row].euPerTick = (uint32_t)strtoul(eu != NULL ? eu : "0", NULL, 10);
+    defs[row].euPerTick = (uint64_t)strtoull(eu != NULL ? eu : "0", NULL, 10);
     defs[row].canOverclock =
         oc != NULL && (strcasecmp(oc, "true") == 0 ||
                        strcasecmp(oc, "yes") == 0 || strcmp(oc, "1") == 0);

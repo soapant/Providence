@@ -564,8 +564,6 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     uint64_t eu = VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
     if (eu == 0)
       eu = r->euPerTick;
-    if (eu > UINT32_MAX)
-      eu = UINT32_MAX;
     VoltageTier volts = steps > 0 ? machineTier : (VoltageTier)r->voltageFloor;
     const char *tierName = VoltageTier_Name(volts);
     const char *tierColor = VoltageTier_Color(volts);

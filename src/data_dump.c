@@ -257,8 +257,8 @@ static void DumpRecipes(FILE *f) {
     Indent(f, 3);
     fputs("\"energy\": {\"type\": ", f);
     JStr(f, r->energyType == RECIPE_ENERGY_EU ? "eu" : "none");
-    fprintf(f, ", \"euPerTick\": %u, \"minTierIndex\": %u, \"minTier\": ",
-            r->euPerTick, (unsigned)r->voltageFloor);
+    fprintf(f, ", \"euPerTick\": %llu, \"minTierIndex\": %u, \"minTier\": ",
+            (unsigned long long)r->euPerTick, (unsigned)r->voltageFloor);
     JStr(f, TierName(r->voltageFloor));
     fprintf(f, ", \"scienceTierIndex\": %u, \"scienceTier\": ",
             (unsigned)r->scienceTier);

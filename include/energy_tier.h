@@ -25,7 +25,7 @@ typedef enum VoltageTier {
 typedef struct VoltageTierDef {
   VoltageTier tier;
   const char *name;
-  uint32_t euPerTick;
+  uint64_t euPerTick;
   bool canOverclock;
   const char *color;
   const char *ingotMaterial;

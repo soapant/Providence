@@ -1050,8 +1050,6 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
         euPerTick64 = scaled > 0 ? scaled : 1;
       }
     }
-    if (euPerTick64 > UINT32_MAX)
-      euPerTick64 = UINT32_MAX;
     if (!Machine_PayEu(ctx, euPerTick64)) {
       MachineSetStatus(ctx, MACHINE_STATUS_NO_POWER);
       return false;
