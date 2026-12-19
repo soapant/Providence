@@ -786,15 +786,14 @@ static void CheckDuplicates(CheckCtx *c) {
         continue;
       if (a->mode != b->mode)
         continue;
-      if (strcasecmp(a->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0) {
-        if (!RecipeOutputsEq(a, b) && RecipeSingleGuaranteedOutput(a) &&
-            RecipeSingleGuaranteedOutput(b) &&
-            a->voltageFloor == b->voltageFloor &&
-            a->scienceTier == b->scienceTier &&
-            RecipeInputsSameIdentities(a, b))
-          Err(c, "recipe-overlap", "%s has the same recipe as %s",
-              OutputName(a), OutputName(b));
-      }
+      if (!a->shaped && !b->shaped && !RecipeOutputsEq(a, b) &&
+          RecipeSingleGuaranteedOutput(a) &&
+          RecipeSingleGuaranteedOutput(b) &&
+          a->voltageFloor == b->voltageFloor &&
+          a->scienceTier == b->scienceTier &&
+          RecipeInputsSameIdentities(a, b))
+        Err(c, "recipe-overlap", "%s has the same recipe as %s", OutputName(a),
+            OutputName(b));
       if (a->shaped != b->shaped)
         continue;
       if (!RecipeInputsEq(a, b) || !RecipeOutputsEq(a, b))
