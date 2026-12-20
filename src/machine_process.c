@@ -623,17 +623,22 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
       continue;
     bool placed = false;
     if (ing->kind == INGREDIENT_FLUID) {
-      for (int t = 0; t < outTankN && !placed; t++) {
-        BlockFluidTank *tank = &fluidTmp[t];
-        if (tank->amount > 0 && tank->id != ing->fluid)
-          continue;
+      int chosen = -1;
+      for (int t = 0; t < outTankN && chosen < 0; t++)
+        if (fluidTmp[t].amount > 0 && fluidTmp[t].id == ing->fluid)
+          chosen = t;
+      for (int t = 0; t < outTankN && chosen < 0; t++)
+        if (fluidTmp[t].amount == 0 && fluidTmp[t].capacity >= amount)
+          chosen = t;
+      if (chosen >= 0) {
+        BlockFluidTank *tank = &fluidTmp[chosen];
         uint64_t space =
             tank->capacity > tank->amount ? tank->capacity - tank->amount : 0;
-        if (space < amount)
-          continue;
-        tank->id = ing->fluid;
-        tank->amount += (uint32_t)amount;
-        placed = true;
+        if (space >= amount) {
+          tank->id = ing->fluid;
+          tank->amount += (uint32_t)amount;
+          placed = true;
+        }
       }
     } else {
       ItemStack out = {ing->item, amount, {0, 0}};

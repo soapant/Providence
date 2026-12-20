@@ -95,10 +95,10 @@ int main(void) {
   MachineSlot testSlots[2] = {{.role = MACHINE_SLOT_INPUT},
                               {.role = MACHINE_SLOT_OUTPUT}};
   def.slots = testSlots;
-  def.fluidTankCount = 2;
+  def.fluidTankCount = 3;
   def.fluidTanks[0] = (MachineFluidTankDef){.capacity = 1000, .input = true};
   def.fluidTanks[1] = (MachineFluidTankDef){.capacity = 1000, .output = true};
-  def.fluidTankCount = 2;
+  def.fluidTanks[2] = (MachineFluidTankDef){.capacity = 1000, .output = true};
   assert(Machine_Register(def));
 
   const char *path = "test_recipe_v2.json";
@@ -120,9 +120,11 @@ int main(void) {
   BlockState st = {0};
   assert(BlockState_EnsureSlots(&st, 2));
   st.slots[0] = (ItemStack){log, 2, {0, 0}};
-  assert(BlockStateEnsureFluids(&st, 2));
+  assert(BlockStateEnsureFluids(&st, 3));
   st.fluids[0] = (BlockFluidTank){.id = water, .amount = 500, .capacity = 1000};
   st.fluids[1] =
+      (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};
+  st.fluids[2] =
       (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};
 
   MachineContext ctx = {NULL, 0, 0, 0, &st, &def};
@@ -133,6 +135,20 @@ int main(void) {
   assert(st.slots[1].id == plank && st.slots[1].count == 3);
   assert(st.fluids[0].amount == 0);
   assert(st.fluids[1].id == lava && st.fluids[1].amount == 250);
+  assert(st.fluids[2].amount == 0);
+
+  st.slots[0] = (ItemStack){log, 2, {0, 0}};
+  st.fluids[0] = (BlockFluidTank){.id = water, .amount = 500, .capacity = 1000};
+  st.fluids[1] = (BlockFluidTank){.id = lava, .amount = 900, .capacity = 1000};
+  assert(!Machine_ProcessRecipe(&ctx, -1, NULL, 100));
+  assert(st.fluids[1].amount == 900);
+  assert(st.fluids[2].amount == 0);
+
+  st.fluids[1] = (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};
+  for (int i = 0; i < 5; i++)
+    assert(Machine_ProcessRecipe(&ctx, -1, NULL, 100));
+  assert(st.fluids[1].id == lava && st.fluids[1].amount == 250);
+  assert(st.fluids[2].amount == 0);
 
   const char *indexPath = "test_recipe_v2_index.json";
   FILE *indexFile = fopen(indexPath, "wb");
