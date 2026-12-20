@@ -416,11 +416,13 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
     if (have >= raw[i].need)
       wrote = snprintf(buf + len, sizeof(bufs[0]) - len, "\n%s x%llu", nm,
                        (unsigned long long)raw[i].need);
-    else
+    else {
+      char haveText[48];
+      U128_Format(haveText, sizeof(haveText), have);
       wrote = snprintf(buf + len, sizeof(bufs[0]) - len,
-                       "\n^FF5555%s x%llu (have %llu)", nm,
-                       (unsigned long long)raw[i].need,
-                       (unsigned long long)have);
+                       "\n^FF5555%s x%llu (have %s)", nm,
+                       (unsigned long long)raw[i].need, haveText);
+    }
     if (wrote <= 0 || (size_t)wrote >= sizeof(bufs[0]) - len) {
       truncated = true;
       break;

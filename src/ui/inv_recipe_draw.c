@@ -572,13 +572,14 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     if (tierColor == NULL)
       tierColor = "FFFFFF";
     char line[256];
+    char euText[48];
+    U128_Format(euText, sizeof(euText), (U128)eu * (U128)time);
     float seconds =
         (float)time /
         (game->world.tickHz > 0.0f ? game->world.tickHz : (float)TICK_HZ);
     snprintf(line, sizeof(line),
-             "Time: %.1f s   Total EU: %llu   Voltage: ^%s%s^r", seconds,
-             (unsigned long long)eu * (unsigned long long)time, tierColor,
-             tierName);
+             "Time: %.1f s   Total EU: %s   Voltage: ^%s%s^r", seconds, euText,
+             tierColor, tierName);
     float fontSize = Ui_Scale(20);
     float lineW = Ui_MeasureTextMarkup(line, fontSize);
     Ui_DrawTextMarkup(line,

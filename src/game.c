@@ -788,7 +788,9 @@ void Game_Update(GameState *game) {
         for (int s2 = from; s2 < to && remain > 0; s2++) {
           if (game->mainInv[s2].id != id)
             continue;
-          U128 room = (U128)maxs - game->mainInv[s2].count;
+          U128 room = game->mainInv[s2].count < maxs
+                          ? (U128)maxs - game->mainInv[s2].count
+                          : 0;
           uint64_t take = U128_ToU64(remain < room ? (U128)remain : room);
           game->mainInv[s2].count += take;
           remain -= take;

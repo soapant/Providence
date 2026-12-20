@@ -405,7 +405,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
     } else if (st.id == cur.id && st.fluid.id == cur.fluid.id &&
                st.fluid.amount == cur.fluid.amount) {
       uint64_t maxs = MaxStack(st.id);
-      U128 space = maxs - st.count;
+      U128 space = st.count < maxs ? (U128)maxs - st.count : 0;
       U128 move = cur.count < space ? cur.count : space;
       if (move > 0) {
         st.count += move;

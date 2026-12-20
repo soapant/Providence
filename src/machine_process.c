@@ -864,7 +864,7 @@ void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
   if (slot == NULL)
     return;
   uint64_t maxs = (uint64_t)ItemStack_Max(out);
-  U128 space = (U128)maxs - slot->count;
+  U128 space = slot->count < maxs ? (U128)maxs - slot->count : 0;
   if (yield > space)
     yield = space;
   if (slot->count == 0) {
