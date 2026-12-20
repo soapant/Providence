@@ -209,7 +209,7 @@ static void BuildMachineRecipes(bool assembler) {
                      "1 voltage_motor",
                      assembler);
   MachineRecipeRange("Alloy Smelter",
-                     "2 material_plate + 1 material_frame + 1 Steel Furnace "
+                     "2 material_plate + 1 material_frame + 1 Steel Furnace + 1 material_coil"
                      "Shell + 1 voltage_motor",
                      assembler);
   MachineRecipeRange("Stamping Press",
