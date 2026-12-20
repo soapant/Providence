@@ -39,6 +39,8 @@ int main(void) {
   ItemStack craftInv[9];
   memset(craftInv, 0, sizeof(craftInv));
   ItemStack cursor = {0, 0};
+  w.playTicks = 123456;
+  w.playSeconds = 789.5;
   assert(World_Save(&w, (Vector3){0, 1, 0}, 0, 0, "/tmp/pvbs.save", mainInv, 36,
                     craftInv, 9, &cursor, 0));
 
@@ -64,6 +66,8 @@ int main(void) {
   assert(BlockState_GetInt(st2, "facing", -1) == 2);
   assert(BlockState_GetItem(st2, "filter0", ITEM_NONE) ==
          Item_FromName("Cobblestone"));
+  assert(w2.playTicks == 123456);
+  assert(w2.playSeconds >= 789.5 && w2.playSeconds < 790.5);
   {
     ItemStack src = {Item_FromName("Cobblestone"), 42, {0, 0}};
     SaveBuf b;

@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "game.h"
+#include "minimap.h"
 #include "gui.h"
 #include "items.h"
 #include "recipes.h"
@@ -344,6 +345,18 @@ int main(void) {
     game.invOpen = false;
     GuiScreen_Free(&game.gui);
     World_Unload(&w);
+  }
+
+  {
+    char buf[32];
+    Minimap_FormatTime(buf, sizeof(buf), 0);
+    assert(strcmp(buf, "00:00:00") == 0);
+    Minimap_FormatTime(buf, sizeof(buf), 59);
+    assert(strcmp(buf, "00:00:59") == 0);
+    Minimap_FormatTime(buf, sizeof(buf), 3661);
+    assert(strcmp(buf, "01:01:01") == 0);
+    Minimap_FormatTime(buf, sizeof(buf), 90061);
+    assert(strcmp(buf, "1d 01:01:01") == 0);
   }
 
   printf("ok\n");

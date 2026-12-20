@@ -825,6 +825,38 @@ void World_ApplyPendingBlockStates(World *world) {
   PendingApplyLeave(world);
 }
 
+static bool SaveWritePlaytime(World *world, uint32_t *len,
+                              unsigned char **data, void *ud) {
+  (void)ud;
+  *len = 0;
+  *data = NULL;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U64(&b, world->playTicks);
+  SaveBuf_U64(&b, (uint64_t)(World_RealPlaySeconds(world) * 1000.0));
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+static bool SaveReadPlaytime(World *world, const unsigned char *data,
+                             uint32_t len, void *ud) {
+  (void)ud;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint64_t ticks = 0;
+  uint64_t ms = 0;
+  if (!SaveCursor_U64(&c, &ticks) || !SaveCursor_U64(&c, &ms))
+    return false;
+  world->playTicks = ticks;
+  world->playSeconds = (double)ms / 1000.0;
+  world->playSessionStartUs = Platform_NowMicros();
+  return true;
+}
+
 void World_InitSaveSections(void) {
   World_RegisterSaveSection("block_fluids", SaveWriteBlockFluids,
                             SaveReadBlockFluids, NULL);
@@ -838,6 +870,8 @@ void World_InitSaveSections(void) {
   World_RegisterSaveSection("homes", SaveWriteHomes, SaveReadHomes, NULL);
   World_RegisterSaveSection("item_instances", SaveWriteItemInstances,
                             SaveReadItemInstances, NULL);
+  World_RegisterSaveSection("playtime", SaveWritePlaytime, SaveReadPlaytime,
+                            NULL);
 }
 
 bool World_RegisterSaveSection(const char *name, WorldSaveSectionWriteFn write,

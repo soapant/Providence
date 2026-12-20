@@ -220,6 +220,9 @@ typedef struct World {
   int trackX, trackY, trackZ;
   uint64_t trackPredictTime;
   uint64_t tickTime;
+  uint64_t playTicks;
+  double playSeconds;
+  uint64_t playSessionStartUs;
   uint64_t stateChanges;
   Chunk **randomSnap;
   int randomSnapCap;
@@ -295,6 +298,7 @@ void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
 uint32_t World_SaveWriteVersion(void);
 void World_SaveSetWriteVersion(uint32_t version);
 uint32_t World_SaveLoadVersion(void);
+double World_RealPlaySeconds(const World *world);
 bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
                 const char *path, const ItemStack *mainInv, int mainInvCount,
                 const ItemStack *craftInv, int craftInvCount,

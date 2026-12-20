@@ -538,6 +538,7 @@ void World_Tick(World *world) {
   if (world->postTickFn != NULL)
     world->postTickFn(world, now, world->postTickCtx);
   world->tickTime = now + 1;
+  world->playTicks++;
 }
 
 void World_SetPostTickHook(World *world, WorldPostTickFn fn, void *ctx) {

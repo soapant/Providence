@@ -1784,6 +1784,7 @@ static void World_InitCommon(World *world, uint64_t seed, bool syncGenerate) {
   World_InitSaveSections();
   world->render_distance = 4;
   world->tickHz = (float)TICK_HZ;
+  world->playSessionStartUs = Platform_NowMicros();
   world->capacity = 64;
   world->table = calloc((size_t)world->capacity, sizeof(Chunk *));
   world->drawCap = 0;
@@ -1817,6 +1818,17 @@ static void World_InitCommon(World *world, uint64_t seed, bool syncGenerate) {
   } else {
     stream->syncFallback = true;
   }
+}
+
+double World_RealPlaySeconds(const World *world) {
+  if (world == NULL)
+    return 0.0;
+  uint64_t now = Platform_NowMicros();
+  double session =
+      now > world->playSessionStartUs
+          ? (double)(now - world->playSessionStartUs) / 1000000.0
+          : 0.0;
+  return world->playSeconds + session;
 }
 
 void World_Init(World *world, uint64_t seed) {

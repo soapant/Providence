@@ -134,6 +134,25 @@ static void Minimap_DrawFullscreen(GameState *game, int pcx, int pcz,
                0, (Color){200, 200, 200, 255});
 }
 
+void Minimap_FormatTime(char *out, size_t cap, double seconds) {
+  if (out == NULL || cap == 0)
+    return;
+  if (seconds < 0 || !isfinite(seconds))
+    seconds = 0;
+  uint64_t total = (uint64_t)seconds;
+  uint64_t days = total / 86400;
+  uint64_t hours = (total / 3600) % 24;
+  uint64_t minutes = (total / 60) % 60;
+  uint64_t secs = total % 60;
+  if (days > 0)
+    snprintf(out, cap, "%llud %02llu:%02llu:%02llu", (unsigned long long)days,
+             (unsigned long long)hours, (unsigned long long)minutes,
+             (unsigned long long)secs);
+  else
+    snprintf(out, cap, "%02llu:%02llu:%02llu", (unsigned long long)hours,
+             (unsigned long long)minutes, (unsigned long long)secs);
+}
+
 void Minimap_Draw(GameState *game) {
   int pcx = (int)floorf(game->player.camera.position.x);
   int pcz = (int)floorf(game->player.camera.position.z);
@@ -178,6 +197,25 @@ void Minimap_Draw(GameState *game) {
   float r = Ui_Scale(4);
   DrawCircle((int)cx, (int)cy, r + 1.5f, (Color){0, 0, 0, 255});
   DrawCircle((int)cx, (int)cy, r, WHITE);
+
+  char tickText[32];
+  char realText[32];
+  char line[64];
+  Minimap_FormatTime(tickText, sizeof(tickText),
+                     (double)game->world.playTicks / (double)TICK_HZ);
+  Minimap_FormatTime(realText, sizeof(realText),
+                     World_RealPlaySeconds(&game->world));
+  float fontSize = Ui_Scale(20);
+  float lineH = fontSize + Ui_Scale(6);
+  for (int i = 0; i < 2; i++) {
+    snprintf(line, sizeof(line), "%s %s",
+             i == 0 ? "PlayTime" : "Real Playtime",
+             i == 0 ? tickText : realText);
+    Vector2 ts = MeasureTextEx(Ui_Font(), line, fontSize, 0);
+    DrawTextEx(Ui_Font(), line,
+               (Vector2){x - Ui_Scale(10) - ts.x, y + (float)i * lineH},
+               fontSize, 0, WHITE);
+  }
 }
 
 void Minimap_Shutdown(void) {
