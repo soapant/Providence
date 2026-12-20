@@ -255,25 +255,36 @@ int main(void) {
     int x0 = 18, z0 = 26;
     Place(x0, y, z0, "Test Fluid Source");
     Place(x0 + 1, y, z0, "Fluid Conduit");
-    Place(x0 + 2, y, z0, "Test Fluid Sink");
+    Place(x0 + 2, y, z0, "Fluid Conduit");
+    Place(x0 + 3, y, z0, "Test Fluid Sink");
     BlockState *kst = World_EnsureBlockState(&w, x0 + 1, y, z0);
-    assert(kst != NULL);
-    assert(BlockState_SetInt(kst, BLOCK_FACE_MODE_KEY, 1 << BLOCK_DIR_POS_X));
+    BlockState *kst2 = World_EnsureBlockState(&w, x0 + 2, y, z0);
+    assert(kst != NULL && kst2 != NULL);
+    assert(BlockState_SetInt(kst2, BLOCK_FACE_MODE_KEY, 1 << BLOCK_DIR_POS_X));
     FluidId water = Fluid_FromName("water");
     FluidId steam = Fluid_FromName("steam");
     assert(water != FLUID_NONE && steam != FLUID_NONE);
-    assert(BlockState_SetFluid(kst, "filter0", steam));
+    assert(BlockState_SetFluid(kst, "filter0", water));
+    assert(BlockState_SetFluid(kst2, "filter0", steam));
     assert(World_BlockStateSetFluid(&w, x0, y, z0, 0, water, 2000, 8000));
-    for (int t = 0; t < 120; t++)
-      World_Tick(&w);
     FluidStack got = {0};
     uint32_t cap = 0;
-    assert(World_BlockStateGetFluid(&w, x0 + 2, y, z0, 0, &got, &cap));
-    assert(got.amount == 0);
-    assert(BlockState_SetFluid(kst, "filter0", water));
+    {
+      FluidCapability dstCap = {0};
+      assert(World_GetFluidCapabilityOnSide(&w, x0 + 1, y, z0,
+                                            BLOCK_DIR_NEG_X, &dstCap));
+      assert(FluidCap_Add(&dstCap, 0, steam, 100) == 0);
+    }
     for (int t = 0; t < 120; t++)
       World_Tick(&w);
-    assert(World_BlockStateGetFluid(&w, x0 + 2, y, z0, 0, &got, &cap));
+    assert(World_BlockStateGetFluid(&w, x0 + 3, y, z0, 0, &got, &cap));
+    assert(got.amount == 0);
+    assert(World_BlockStateGetFluid(&w, x0 + 1, y, z0, 0, &got, &cap));
+    assert(got.id == water && got.amount > 0);
+    assert(BlockState_SetFluid(kst2, "filter0", water));
+    for (int t = 0; t < 120; t++)
+      World_Tick(&w);
+    assert(World_BlockStateGetFluid(&w, x0 + 3, y, z0, 0, &got, &cap));
     assert(got.id == water && got.amount > 0);
   }
 

@@ -305,6 +305,36 @@ int main(void) {
     assert(found);
   }
 
+  {
+    BlockId conduitId = Block_FromName("Fluid Conduit");
+    assert(conduitId != BLOCK_AIR);
+    BlockType *ct = Block_GetType(conduitId);
+    assert(ct != NULL && ct->onInteract != NULL);
+    World w;
+    World_Init(&w, 0);
+    w.render_distance = 2;
+    for (int i = 0; i < 300; i++)
+      World_Update(&w, (Vector3){0, 0, 0});
+    int x = 3, y = -20, z = 3;
+    World_SetBlock(&w, x, y, z, conduitId);
+    assert(World_EnsureBlockState(&w, x, y, z) != NULL);
+    FluidId water = Fluid_FromName("water");
+    assert(water != FLUID_NONE);
+    ItemId cell = Item_FromName("Stick");
+    assert(cell != ITEM_NONE);
+    game.cursorStack = (ItemStack){cell, 1, {water, 1000}};
+    assert(ct->onInteract(&w, x, y, z, &game));
+    GuiSlot *fslot = &game.gui.slots[0];
+    GuiSlot_Click(fslot, &game.cursorStack, GUI_MOUSE_LEFT, &game.gui);
+    BlockState *fst = World_GetBlockState(&w, x, y, z);
+    assert(fst != NULL);
+    assert(BlockState_GetFluid(fst, "filter0", FLUID_NONE) == water);
+    game.guiOpen = false;
+    game.invOpen = false;
+    GuiScreen_Free(&game.gui);
+    World_Unload(&w);
+  }
+
   printf("ok\n");
   return 0;
 }

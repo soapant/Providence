@@ -1,6 +1,7 @@
 #pragma once
 #include "deps/raylib.h"
 #include "energy_tier.h"
+#include "fluids.h"
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -113,6 +114,9 @@ typedef struct {
   float u0, v0, u1, v1;
 } FaceUV;
 
+typedef bool (*BlockFluidAcceptFn)(struct World *world, int x, int y, int z,
+                                   int tank, FluidId id);
+
 typedef struct {
   int tank;
   uint32_t capacity;
@@ -120,6 +124,7 @@ typedef struct {
   bool canDrain;
   const char *fluidTag;
   uint8_t sides;
+  BlockFluidAcceptFn accept;
 } BlockFluidPort;
 
 typedef struct {

@@ -315,8 +315,8 @@ typedef struct {
 } ConduitSink;
 
 static int ConduitCollectSinks(World *world, int x, int y, int z,
-                               CapabilityKind kind, ConduitSink *sinks,
-                               int max) {
+                               CapabilityKind kind, FluidId fluid,
+                               ConduitSink *sinks, int max) {
   ConduitNode q[CONDUIT_BFS_MAX];
   int qh = 0, qt = 0;
   q[qt++] = (ConduitNode){x, y, z, 0, -1};
@@ -340,6 +340,8 @@ static int ConduitCollectSinks(World *world, int x, int y, int z,
         if ((nbt->connectKindMask & CONNECT_KIND_MASK(kind)) == 0)
           continue;
         BlockState *ost = World_EnsureBlockState(world, nx, ny, nz);
+        if (fluid != FLUID_NONE && !ConduitFilterAllows(ost, true, fluid))
+          continue;
         int ooff = ost ? BlockState_GetInt(ost, BLOCK_FACE_OFF_KEY, 0) : 0;
         if (ooff & (1 << (int)BlockDir_Opposite((BlockDir)f)))
           continue;
@@ -380,7 +382,8 @@ static void RouteConduitItem(World *world, int x, int y, int z,
     return;
   ConduitSink sinks[CONDUIT_BFS_MAX];
   int sinkCount =
-      ConduitCollectSinks(world, x, y, z, CAP_ITEM, sinks, CONDUIT_BFS_MAX);
+      ConduitCollectSinks(world, x, y, z, CAP_ITEM, FLUID_NONE, sinks,
+                        CONDUIT_BFS_MAX);
   if (sinkCount == 0)
     return;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
@@ -419,7 +422,8 @@ static void RouteConduitFluid(World *world, int x, int y, int z,
     return;
   ConduitSink sinks[CONDUIT_BFS_MAX];
   int sinkCount =
-      ConduitCollectSinks(world, x, y, z, CAP_FLUID, sinks, CONDUIT_BFS_MAX);
+      ConduitCollectSinks(world, x, y, z, CAP_FLUID, own.id, sinks,
+                        CONDUIT_BFS_MAX);
   if (sinkCount == 0)
     return;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
@@ -500,6 +504,13 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
   RouteConduitItem(world, x, y, z, &self);
 }
 
+static bool ConduitTankAccept(World *world, int x, int y, int z, int tank,
+                             FluidId id) {
+  (void)tank;
+  BlockState *st = World_GetBlockState(world, x, y, z);
+  return ConduitFilterAllows(st, true, id);
+}
+
 static BlockId RegisterConduit(const char *name, const char *tex,
                                const char *armTex, uint32_t kindMask,
                                BlockTickFn tick, bool fluidBuffer) {
@@ -531,6 +542,7 @@ static BlockId RegisterConduit(const char *name, const char *tex,
     b.fluidPorts[0].canDrain = true;
     b.fluidPorts[0].fluidTag = NULL;
     b.fluidPorts[0].sides = BLOCK_SIDE_ALL;
+    b.fluidPorts[0].accept = ConduitTankAccept;
   }
   ConnectableDef def = {0};
   def.block = b;

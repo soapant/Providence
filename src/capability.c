@@ -417,12 +417,19 @@ bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id,
                                   amount, capacity);
 }
 
+static bool FluidTankAccepts(const CapCtx *ctx, int tank, FluidId id);
+
 uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
                       uint32_t amount) {
-  return cap && cap->world
-             ? World_BlockStateAddFluid(cap->world, cap->x, cap->y, cap->z,
-                                        tank, id, amount)
-             : 0;
+  if (!cap || !cap->world)
+    return 0;
+  CapCtx ctx;
+  if (!CapCtx_Init(cap->world, cap->x, cap->y, cap->z, &ctx))
+    return 0;
+  if (!FluidTankAccepts(&ctx, tank, id))
+    return 0;
+  return World_BlockStateAddFluid(cap->world, cap->x, cap->y, cap->z, tank, id,
+                                  amount);
 }
 
 uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
@@ -431,6 +438,19 @@ uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
              ? World_BlockStateRemoveFluid(cap->world, cap->x, cap->y, cap->z,
                                            tank, id, amount)
              : 0;
+}
+
+static bool FluidTankAccepts(const CapCtx *ctx, int tank, FluidId id) {
+  if (ctx == NULL || ctx->bt == NULL || ctx->m != NULL)
+    return true;
+  for (int i = 0; i < ctx->bt->fluidPortCount; i++) {
+    if (ctx->bt->fluidPorts[i].tank != tank)
+      continue;
+    BlockFluidAcceptFn fn = ctx->bt->fluidPorts[i].accept;
+    if (fn != NULL)
+      return fn(ctx->world, ctx->x, ctx->y, ctx->z, tank, id);
+  }
+  return true;
 }
 
 static bool FluidTankCanFill(const CapCtx *ctx, int tank) {
@@ -494,6 +514,8 @@ static uint32_t FluidTransferWithCtx(const CapCtx *srcCtx,
   uint32_t scap = 0;
   if (!FluidCap_Get(src, srcTank, &ss, &scap) || ss.amount == 0 ||
       ss.id == FLUID_NONE)
+    return 0;
+  if (!FluidTankAccepts(dstCtx, dstTank, ss.id))
     return 0;
   const char *fluidTag = FluidTankTag(dstCtx, dstTank);
   if (fluidTag != NULL) {
