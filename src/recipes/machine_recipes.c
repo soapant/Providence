@@ -1,6 +1,8 @@
 #include "recipes.h"
+#include "machines.h"
 #include "module_init.h"
 #include <stdio.h>
+#include <string.h>
 
 static void MachineRecipeTier(VoltageTier tier, const char *baseName,
                               const char *inputs, bool ulvEu) {
@@ -17,10 +19,22 @@ static void MachineRecipeTier(VoltageTier tier, const char *baseName,
   Recipe_ParseTier(__FILE__, __LINE__, tier, buf);
 }
 
-static void MachineRecipeRange(VoltageTier minTier, const char *baseName,
-                               const char *inputs, bool assembler) {
-  for (VoltageTier t = minTier; t <= VOLT_MAX; t++)
-    MachineRecipeTier(t, baseName, inputs, assembler);
+static void MachineRecipeRange(const char *baseName, const char *inputs,
+                               bool assembler) {
+  for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
+    const char *tierName = VoltageTier_Name(t);
+    if (tierName == NULL)
+      continue;
+    char name[RECIPE_MACHINE_NAME_MAX];
+    snprintf(name, sizeof(name), "%s %s", tierName, baseName);
+    bool exists = false;
+    for (int i = 0; i < Machine_Count() && !exists; i++) {
+      const MachineDef *m = Machine_Get(i);
+      exists = m != NULL && strcmp(m->name, name) == 0;
+    }
+    if (exists)
+      MachineRecipeTier(t, baseName, inputs, assembler);
+  }
 }
 
 static void MachineRecipeSingle(const char *output, const char *inputs) {
@@ -49,7 +63,7 @@ static void BuildMachineRecipes(bool assembler) {
       "Fibre Insulation + 1 voltage_contactor + 1 voltage_breaker + 1 "
       "material_busbar + 1 voltage_circuit + 1 voltage_machine_hull");
 
-  MachineRecipeRange(VOLT_ULV, "Bender",
+  MachineRecipeRange("Bender",
                      "2 material_channel + 1 Steel I Beam + 1 voltage_piston + "
                      "1 voltage_motor + 1 Steel Linear Guide",
                      assembler);
@@ -67,227 +81,200 @@ static void BuildMachineRecipes(bool assembler) {
                       "2 Steel Pipe + 2 Steel Ring + 2 Gasket + "
                       "2 Dowel Pin");
 
-  MachineRecipeRange(VOLT_ULV, "Gas Collector",
+  MachineRecipeRange("Gas Collector",
                      "4 material_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 "
                      "voltage_pump + 1 voltage_motor "
                      "+ 1 Pressure Sensor + 1 Flow Meter",
                      assembler);
 
-  MachineRecipeRange(VOLT_ULV, "Air Collector",
+  MachineRecipeRange("Air Collector",
                      "2 material_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 "
                      "voltage_pump + 1 voltage_motor "
                      "+ 1 Flow Meter",
                      assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Miner",
+  MachineRecipeRange("Miner",
       "2 material_pipe + 1 Steel Baffles + 1 voltage_pump + 2 voltage_motor "
       "+ 1 Pressure Sensor",
       assembler);
-  MachineRecipeRange(VOLT_ULV, "Wiremill",
+  MachineRecipeRange("Wiremill",
                      "2 voltage_motor + 1 material_rotor + 1 "
                      "material_gear + 1 Grease + 2 Steel Linear Guide",
                      assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Extruder",
+  MachineRecipeRange("Extruder",
       "1 voltage_motor + 1 material_gear + 1 Steel Leadscrew + 1 material_pipe "
       "+ 1 material_coil",
       assembler);
-  MachineRecipeRange(VOLT_ULV, "Fluid Extractor",
+  MachineRecipeRange("Fluid Extractor",
                      "1 voltage_piston + 1 Screens + 1 material_plate + 1 "
                      "voltage_pump + 1 voltage_motor + 1 material_sheath",
                      assembler);
 
-  MachineRecipeRange(
-      VOLT_ULV, "Extractor",
+  MachineRecipeRange("Extractor",
       "1 material_frame + 1 voltage_piston + 1 voltage_motor + 1 Screens +"
       "1 voltage_pump + 1 material_pipe + 1 Steel Gas Tank",
       assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Electrolyzer",
+  MachineRecipeRange("Electrolyzer",
       "1 Steel Gas Tank + 1 Graphite Anode + 1 Copper Cathode Blank + 1 "
       "material_busbar + 1 Gasket + 1 Level Sensor",
       assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Mixer",
+  MachineRecipeRange("Mixer",
       "1 Steel Gas Tank + 1 material_rod + 1 voltage_motor + 1 "
       "material_impeller + 1 material_gear + 1 Lip Seal + 1 Gasket",
       assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Ore Mill",
+  MachineRecipeRange("Ore Mill",
       "1 material_pipe + 1 Steel Grinding Balls + 2 "
       "material_gear + 1 voltage_motor + 2 Ball Bearing",
       assembler);
-  MachineRecipeRange(
-      VOLT_MV, "Acid Plant",
+  MachineRecipeRange("Acid Plant",
       "1 Steel Furnace Shell + 2 Steel Gas Tank + 1 Steel Baffles +"
       "1 voltage_pump + 1 material_pipe + 1 Ceramic Tiles + 1 Flow Meter",
       assembler);
-  MachineRecipeRange(VOLT_MV, "Centrifuge",
+  MachineRecipeRange("Centrifuge",
                      "1 voltage_motor + 2 Ball Bearing + 1 material_rotor + 1 "
                      "Lip Seal + 1 material_rod",
                      assembler);
-  MachineRecipeRange(
-      VOLT_MV, "Coke Oven",
+  MachineRecipeRange("Coke Oven",
       "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic Fibre Insulation + "
       "4 Steel I Beam + 1 Steel Gas Tank + 1 Gasket + 1 material_pipe",
       assembler);
-  MachineRecipeRange(VOLT_ULV, "Distillation Column",
+  MachineRecipeRange("Distillation Column",
                      "1 material_pipe + 1 Steel Baffles + 2 material_coil + 1 "
                      "voltage_pump + 1 Flow Meter + 1 Level Sensor + 1 Gasket",
                      assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Evaporator",
+  MachineRecipeRange("Evaporator",
       "1 Steel Gas Tank + 1 material_coil + 1 material_pipe + 1 Level Sensor + "
       "1 Ceramic Fibre Insulation + 1 voltage_pump",
       assembler);
-  MachineRecipeRange(VOLT_ULV, "Condenser",
+  MachineRecipeRange("Condenser",
                      "1 Steel Gas Tank + 1 material_coil + 1 material_pipe + "
                      "1 Level Sensor + 1 voltage_pump",
                      assembler);
-  MachineRecipeRange(
-      VOLT_MV, "Ore Washer",
+  MachineRecipeRange("Ore Washer",
       "1 Steel Gas Tank + 1 Steel Flotation Rotor + 1 Steel Froth Launder +"
       "1 Steel Baffles + 2 voltage_pump + 1 Level Sensor + 1 material_washer",
       assembler);
-  MachineRecipeRange(VOLT_MV, "Quenching Tower",
+  MachineRecipeRange("Quenching Tower",
                      "1 material_pipe + 1 material_ring + 1 voltage_pump + 1 "
                      "Steel Baffles + 1 Steel Gas Tank + 1 Level Sensor",
                      assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Tar Processing Unit",
+  MachineRecipeRange("Tar Processing Unit",
       "1 Steel Gas Tank + 1 material_coil + 1 Steel Baffles + 1 voltage_pump + "
       "1 material_pipe + 1 Level Sensor + 1 Gasket",
       assembler);
-  MachineRecipeRange(
-      VOLT_HV, "Precipitation Tank",
+  MachineRecipeRange("Precipitation Tank",
       "1 material_rod + 1 voltage_motor +"
       "1 material_impeller + 3 voltage_pump + 1 Flow Meter",
       assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Roaster",
+  MachineRecipeRange("Roaster",
       "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic Fibre Insulation +"
       "1 material_rod + 1 voltage_motor + 1 material_pipe + 1 material_coil",
       assembler);
-  MachineRecipeRange(
-      VOLT_EV, "Crystallizer",
+  MachineRecipeRange("Crystallizer",
       "1 Steel Gas Tank + 1 material_pipe + 1 material_rod + 1 voltage_motor +"
       "1 material_impeller + 1 Steel Baffles + 1 voltage_pump",
       assembler);
-  MachineRecipeRange(VOLT_EV, "Neutralizer",
+  MachineRecipeRange("Neutralizer",
                      "1 Steel Gas Tank + 1 material_rod + 1 voltage_motor + 1 "
                      "material_impeller + 2 voltage_pump + 1 Level Sensor + 1 "
                      "Flow Meter",
                      assembler);
-  MachineRecipeRange(VOLT_EV, "Purifier",
+  MachineRecipeRange("Purifier",
                      "1 Steel Gas Tank + 1 voltage_pump + 1 Screens + 1 Steel "
                      "Baffles + 1 Flow Meter + 1 Level Sensor",
                      assembler);
-  MachineRecipeRange(VOLT_EV, "Reduction Furnace",
+  MachineRecipeRange("Reduction Furnace",
                      "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic "
                      "Fibre Insulation + 1 material_coil + 1 Steel Gas Tank + "
                      "1 Flow Meter + 1 Gasket",
                      assembler);
-  MachineRecipeRange(
-      VOLT_UV, "Casting Machine",
+  MachineRecipeRange("Casting Machine",
       "1 material_channel + 1 Ingot Casting Mold + 1 Ceramic Fibre Insulation "
       "+ 1 material_pipe + 1 Level Sensor",
       assembler);
-  MachineRecipeRange(
-      VOLT_UV, "Smelter",
+  MachineRecipeRange("Smelter",
       "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic Fibre Insulation +"
       "1 material_channel + 1 material_pipe + 1 material_coil + 1 Ball Bearing",
       assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Lathe",
+  MachineRecipeRange("Lathe",
       "1 Cast Iron Headstock + 1 Tailstock + 1 Steel Lathe Chuck +"
       "1 Steel Leadscrew + 2 Steel Linear Guide + 2 material_channel +"
       "1 voltage_motor",
       assembler);
-  MachineRecipeRange(VOLT_ULV, "Kiln",
+  MachineRecipeRange("Kiln",
                      "2 material_plate + 1 material_frame + 1 Graphite Coil + "
                      "1 voltage_motor",
                      assembler);
-  MachineRecipeRange(VOLT_ULV, "Alloy Smelter",
+  MachineRecipeRange("Alloy Smelter",
                      "2 material_plate + 1 material_frame + 1 Steel Furnace "
                      "Shell + 1 voltage_motor",
                      assembler);
-  MachineRecipeRange(VOLT_ULV, "Stamping Press",
+  MachineRecipeRange("Stamping Press",
                      "2 Steel I Beam + 1 voltage_motor + 1 material_gear + 1 "
                      "material_rod_long +"
                      "2 Steel Linear Guide + 2 material_plate + 1 Ball Bearing",
                      assembler);
-  MachineRecipeRange(VOLT_ULV, "Winding Machine",
+  MachineRecipeRange("Winding Machine",
                      "1 voltage_motor + 1 Steel Leadscrew + 1 Steel Linear "
                      "Guide + 1 material_rod + 2 Ball Bearing + 2 "
                      "material_channel + 1 Steel Spring",
                      assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Hydraulic Press",
+  MachineRecipeRange("Hydraulic Press",
       "2 Steel I Beam + 2 material_plate + 2 voltage_piston + 1 voltage_pump +"
       "1 voltage_motor + 1 Steel Gas Tank + 1 Lip Seal",
       assembler);
-  MachineRecipeRange(VOLT_ULV, "Grinder",
+  MachineRecipeRange("Grinder",
                      "1 Cast Iron Housing + 1 voltage_motor + 2 Ball Bearing + "
                      "1 Steel Grinding Balls + 2 Steel Linear Guide + 1 Steel "
                      "Leadscrew + 1 voltage_pump",
                      assembler);
-  MachineRecipeRange(VOLT_ULV, "Filter Press",
+  MachineRecipeRange("Filter Press",
                      "2 Steel I Beam + 1 voltage_piston + 1 voltage_pump + 10 "
                      "material_plate + 1 Screens + 1 Gasket",
                      assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Chemical Reactor",
+  MachineRecipeRange("Chemical Reactor",
       "1 Steel Gas Tank + 1 Steel Baffles + 1 Agitator + 1 material_coil +"
       "1 voltage_pump + 1 Level Sensor + 1 Lip Seal",
       assembler);
-  MachineRecipeRange(VOLT_ULV, "Fluid Heater",
+  MachineRecipeRange("Fluid Heater",
                      "1 material_frame + 1 material_coil + 1 material_pipe + 1 "
                      "voltage_pump + 1 Ceramic Fibre Insulation",
                      assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Assembler",
+  MachineRecipeRange("Assembler",
       "2 voltage_robot_arm + 2 voltage_conveyor + 2 material_channel + 1 Plc + "
       "1 material_busbar + 1 voltage_breaker",
       assembler);
-  MachineRecipeRange(
-      VOLT_HV, "Crystal Puller",
+  MachineRecipeRange("Crystal Puller",
       "1 Stainless Steel Gas Tank + 2 Ceramic Fibre Insulation +"
       "2 voltage_motor + 1 Steel Leadscrew + 1 voltage_pump + 1 Thermocouple +"
       "1 Plc",
       assembler);
-  MachineRecipeRange(
-      VOLT_EV, "Wafer Saw",
+  MachineRecipeRange("Wafer Saw",
       "2 material_channel + 2 voltage_motor + 4 material_rollers +"
       "1 Diamond 1x Wire + 1 voltage_pump + 2 Steel Linear Guide + 1 Plc",
       assembler);
-  MachineRecipeRange(
-      VOLT_HV, "Lithography Machine",
+  MachineRecipeRange("Lithography Machine",
       "1 Stainless Steel Gas Tank + 2 material_lens + 2 Steel Linear Guide +"
       "2 Steel Leadscrew + 2 voltage_motor + 1 voltage_pump +"
       "2 voltage_contactor",
       assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Researcher",
+  MachineRecipeRange("Researcher",
       "1 voltage_sensor + 1 voltage_motor + 2 material_coil + 1 Catalyst +"
       "1 material_lens + 1 material_pipe + 1 Steel Gas Tank",
       assembler);
-  MachineRecipeRange(VOLT_ULV, "Chipper",
+  MachineRecipeRange("Chipper",
                      "1 material_frame + 1 voltage_motor + 1 material_gear + 1 "
                      "material_rotor + 2 Ball Bearing + 1 Screens",
                      assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Digester",
+  MachineRecipeRange("Digester",
       "1 Steel Gas Tank + 1 Steel Baffles + 1 material_coil +"
       "1 Ceramic Fibre Insulation + 1 voltage_pump + 1 material_pipe +"
       "1 Pressure Sensor",
       assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Washer",
+  MachineRecipeRange("Washer",
       "1 Steel Gas Tank + 1 voltage_pump + 1 material_pipe + 1 Screens +"
       "1 Steel Baffles + 1 Level Sensor + 1 material_washer",
       assembler);
-  MachineRecipeRange(
-      VOLT_ULV, "Dryer",
+  MachineRecipeRange("Dryer",
       "1 Steel Gas Tank + 1 material_coil + 1 Ceramic Fibre Insulation +"
       "1 voltage_motor + 1 material_impeller + 1 material_pipe + 1 Flow Meter",
       assembler);

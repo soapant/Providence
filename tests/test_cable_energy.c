@@ -164,8 +164,11 @@ int main(void) {
       total += EnergyAt(x0 + i, y, z0 + 1);
     }
     assert(total == 100000);
-    assert(EnergyAt(x0 + 1, y, z0 + 1) > 0);
-    assert(EnergyAt(x0 + 2, y, z0 + 1) > 0);
+    for (int i = 1; i <= 6; i++)
+      fprintf(stderr, "DBG sink[%d]=%llu\n", i,
+              (unsigned long long)EnergyAt(x0 + i, y, z0 + 1));
+    for (int i = 1; i <= 6; i++)
+      assert(EnergyAt(x0 + i, y, z0 + 1) > 0);
   }
 
   {

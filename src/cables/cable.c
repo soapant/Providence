@@ -10,6 +10,8 @@
 #include <string.h>
 #include <strings.h>
 
+#define CABLE_TICK_INTERVAL 4
+
 static CableDef cables[MAX_CABLES];
 static int cableCount;
 
@@ -153,7 +155,6 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
   if (!World_BlockStateGetEnergyEx(world, x, y, z, 0, &a, &c, &mr, &me))
     return;
   U128 limit = mr < me ? mr : me;
-  limit *= 4;
   static const int dx[6] = {-1, 1, 0, 0, 0, 0};
   static const int dy[6] = {0, 0, -1, 1, 0, 0};
   static const int dz[6] = {0, 0, 0, 0, -1, 1};
@@ -250,7 +251,6 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
         U128 rate = mr < me ? mr : me;
         if (nr < rate)
           rate = nr;
-        rate *= 4;
         if (rate > limit)
           rate = limit;
         if (a > na && rate > 0) {
@@ -323,18 +323,19 @@ bool Cable_Register(CableDef def) {
   _b.energyLossPerBlock = stored.euLossPerBlock;
   uint64_t cableRate =
       (uint64_t)stored.amps * (uint64_t)VoltageTier_EuPerTick(stored.maxTier);
+  uint64_t cableTickRate = cableRate * CABLE_TICK_INTERVAL;
   _b.energyPortCount = 1;
   _b.energyPorts[0].storage = 0;
-  _b.energyPorts[0].capacity = cableRate;
-  _b.energyPorts[0].maxReceive = cableRate;
-  _b.energyPorts[0].maxExtract = cableRate;
+  _b.energyPorts[0].capacity = cableTickRate * 4;
+  _b.energyPorts[0].maxReceive = cableTickRate;
+  _b.energyPorts[0].maxExtract = cableTickRate;
   _b.energyPorts[0].canReceive = true;
   _b.energyPorts[0].canExtract = true;
   _b.energyPorts[0].sides = BLOCK_SIDE_ALL;
   _b.energyPorts[0].tier = stored.maxTier;
   _b.energyPorts[0].hasTier = true;
   _b.tick = CableTick;
-  _b.tickInterval = 4; /* rates in CableTick are scaled x4 to match */
+  _b.tickInterval = CABLE_TICK_INTERVAL;
   {
     char tags[32];
     if (stored.amps == 1)

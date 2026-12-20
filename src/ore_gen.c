@@ -155,9 +155,9 @@ static void DepositLoadData(void) {
       e->block = oreEntries[i].oreBlock;
       e->host = hosts[h];
       e->weight = w / 2 < 2 ? 2 : w / 2;
-      e->radiusMin = 1;
-      e->radiusMax = 2;
-      e->depth = 1;
+      e->radiusMin = 2;
+      e->radiusMax = 4;
+      e->depth = 2;
       e->patch = true;
       e->surfaceHost = true;
       depositTotalWeight += e->weight;

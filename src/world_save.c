@@ -5,6 +5,7 @@
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
 #define SAVE_VERSION 22
+#define SAVE_BACKUP_COUNT 3
 
 typedef struct SaveSectionDef {
   const char *name;
@@ -898,6 +899,55 @@ static uint32_t gSaveWriteVersion = SAVE_VERSION;
 
 uint32_t World_SaveWriteVersion(void) { return gSaveWriteVersion; }
 
+void World_SaveSetWriteVersion(uint32_t version) {
+  gSaveWriteVersion = version <= SAVE_VERSION ? version : SAVE_VERSION;
+}
+
+static bool SaveFileCopy(const char *from, const char *to) {
+  FILE *in = fopen(from, "rb");
+  if (in == NULL)
+    return false;
+  FILE *out = fopen(to, "wb");
+  if (out == NULL) {
+    fclose(in);
+    return false;
+  }
+  char buf[64 * 1024];
+  bool ok = true;
+  size_t n;
+  while ((n = fread(buf, 1, sizeof(buf), in)) > 0)
+    if (fwrite(buf, 1, n, out) != n) {
+      ok = false;
+      break;
+    }
+  if (ferror(in))
+    ok = false;
+  fclose(in);
+  if (fclose(out) != 0)
+    ok = false;
+  if (!ok)
+    remove(to);
+  return ok;
+}
+
+static void World_RotateSaveBackups(const char *path) {
+  char from[512];
+  char to[512];
+  snprintf(from, sizeof(from), "%s.bak%d", path, SAVE_BACKUP_COUNT);
+  remove(from);
+  for (int i = SAVE_BACKUP_COUNT - 1; i >= 1; i--) {
+    snprintf(from, sizeof(from), "%s.bak%d", path, i);
+    FILE *probe = fopen(from, "rb");
+    if (probe == NULL)
+      continue;
+    fclose(probe);
+    snprintf(to, sizeof(to), "%s.bak%d", path, i + 1);
+    Platform_ReplaceFile(from, to);
+  }
+  snprintf(to, sizeof(to), "%s.bak1", path);
+  SaveFileCopy(path, to);
+}
+
 uint32_t World_SaveLoadVersion(void) { return gSaveLoadVersion; }
 
 void World_DebugSetSaveVersion(uint32_t v) { gSaveWriteVersion = v; }
@@ -1307,6 +1357,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
     remove(tmpPath);
     return false;
   }
+  World_RotateSaveBackups(path);
   if (!Platform_ReplaceFile(tmpPath, path)) {
     remove(tmpPath);
     return false;

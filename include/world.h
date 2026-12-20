@@ -293,6 +293,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id);
 void World_EnsureBlockRuntimeState(World *world, int x, int y, int z,
                                    BlockId id);
 uint32_t World_SaveWriteVersion(void);
+void World_SaveSetWriteVersion(uint32_t version);
 uint32_t World_SaveLoadVersion(void);
 bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
                 const char *path, const ItemStack *mainInv, int mainInvCount,

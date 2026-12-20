@@ -38,6 +38,19 @@ C voxel game built on raylib. Keep these rules for every task.
 - Fix recipe conflicts with real content fixes (different inputs, modes, shaped patterns) instead of loosening the check.
 - Data problems should be reported as errors, not warnings, once you have decided they matter.
 
+## Content API (use it, do not hand-roll it)
+
+- Inventory stacks: `Inv_Count`, `Inv_Take`, `Inv_Add` (`include/items.h`).
+- Item use rules: `Item_RegisterUseRuleNamed`, `...Kind`, `...Fluid` instead of writing a matcher function.
+- Item GUIs: `Gui_Open` for a standard screen and `Gui_OpenItemContainer` for item-instance containers (`include/gui.h`); append the main inventory yourself when you add slots first.
+- Filter slots (item or fluid, with whitelist/blacklist): `Gui_AddFilterGrid` in the GUI, `World_FilterGet/Set/Allows`, `World_FilterModeGet/Set` and `Block_FilterSlotKey` for storage. Never hardcode `"filter0"` keys.
+- Connectable face modes: `World_FaceMode/FaceOff/SetFaceMode/CycleFaceMode` - do not do `1 << (int)face` bit math in content.
+- Face-plane fills (wands, hammers): `World_ForEachFacePlane`.
+- Fluid movement: `FluidCap_DrainInto`/`FluidCap_FillFrom`/`FluidCap_TransferOnSide`; item movement: `ItemCap_TransferOnSide`.
+- New conduit types: `ConduitDef` + `Conduit_Register` in `src/conduits.c` (like `CableDef`/`Cable_Register`). Registration fills standard block fields.
+- `Connectable_Register` already defaults solid, transparent, hardness, drop, slot texture and tick-on-place for connectable blocks.
+- Recipe modules run at `MODULE_PRIO_RECIPE_CONTENT`, after machine content, so they may inspect the machine registry.
+
 ## Style
 
 - Match the surrounding code: C11, raylib types, 2-space indent, `snake_case`/`PascalCase` as used locally.

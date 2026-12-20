@@ -20,6 +20,8 @@ int main(void) {
   Item_LoadManifest("core/items_data.json");
   Item_InitRegistry();
   Recipes_Init();
+  Fluid_InitRegistry();
+  Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
   World w;
   World_Init(&w, 0);
   int x = 3, y = -20, z = 4;
@@ -74,6 +76,96 @@ int main(void) {
     assert(dst.id == src.id && dst.count == 42);
     SaveBuf_Free(&b);
   }
+  {
+    const char *path = "/tmp/pvbs_bak.save";
+    char bak[4][64];
+    for (int i = 0; i < 4; i++)
+      snprintf(bak[i], sizeof(bak[i]), i == 0 ? "%s" : "%s.bak%d", path, i);
+    for (int i = 0; i < 4; i++)
+      unlink(bak[i]);
+    for (int pass = 1; pass <= 4; pass++) {
+      *BlockState_Slot(st, 0) = (ItemStack){Item_FromName("Cobblestone"), pass,
+                                            {0, 0}};
+      assert(World_Save(&w, (Vector3){0, 1, 0}, 0, 0, path, mainInv, 36,
+                        craftInv, 9, &cursor, 0));
+    }
+    for (int i = 0; i < 4; i++) {
+      World lw;
+      World_Init(&lw, 0);
+      ItemStack mi[36];
+      memset(mi, 0, sizeof(mi));
+      ItemStack ci[9];
+      memset(ci, 0, sizeof(ci));
+      ItemStack cur = {0, 0};
+      int hs = 0;
+      Vector3 lpos;
+      float lyaw, lpitch;
+      assert(World_Load(&lw, &lpos, &lyaw, &lpitch, bak[i], mi, 36, ci, 9,
+                        &cur, &hs));
+      BlockState *lst = World_GetBlockState(&lw, x, y, z);
+      assert(lst != NULL);
+      assert(U128_ToU64(BlockState_Slot(lst, 0)->count) ==
+             (uint64_t)(4 - i));
+      World_Unload(&lw);
+    }
+    for (int i = 0; i < 4; i++)
+      unlink(bak[i]);
+  }
+
+  {
+    const char *path = "/tmp/pvbs_mig.save";
+    unlink(path);
+    FluidId water = Fluid_FromName("water");
+    assert(water != FLUID_NONE);
+    U128 bigCount = ((U128)5 << 64) | 7;
+    U128 bigEnergy = U128_FromU64(123456789012ull);
+    World_BlockStateEnsureFluids(&w, x, y, z, 1);
+    assert(World_BlockStateSetFluid(&w, x, y, z, 0, water, 1234, 4000));
+    assert(World_BlockStateSetEnergyEx(&w, x, y, z, 0, bigEnergy,
+                                       U128_MAX, 1000, 1000));
+    static const uint32_t versions[] = {19, 20, 21, 22};
+    for (size_t vi = 0; vi < sizeof(versions) / sizeof(versions[0]); vi++) {
+      uint32_t v = versions[vi];
+      *BlockState_Slot(st, 0) =
+          (ItemStack){Item_FromName("Cobblestone"), bigCount, {0, 0}};
+      World_SaveSetWriteVersion(v);
+      assert(World_Save(&w, (Vector3){0, 1, 0}, 0, 0, path, mainInv, 36,
+                        craftInv, 9, &cursor, 0));
+      World_SaveSetWriteVersion(0);
+      World lw;
+      World_Init(&lw, 0);
+      ItemStack mi[36];
+      memset(mi, 0, sizeof(mi));
+      ItemStack ci[9];
+      memset(ci, 0, sizeof(ci));
+      ItemStack cur = {0, 0};
+      int hs = 0;
+      Vector3 lpos;
+      float lyaw, lpitch;
+      assert(World_Load(&lw, &lpos, &lyaw, &lpitch, path, mi, 36, ci, 9, &cur,
+                        &hs));
+      BlockState *lst = World_GetBlockState(&lw, x, y, z);
+      assert(lst != NULL && BlockState_SlotCount(lst) >= 2);
+      U128 expected = v >= 21 ? bigCount : U128_FromU64(UINT64_MAX);
+      assert(BlockState_Slot(lst, 0)->id == Item_FromName("Cobblestone"));
+      assert(BlockState_Slot(lst, 0)->count == expected);
+      assert(BlockState_Slot(lst, 1)->id == Item_FromName("Stick") &&
+             BlockState_Slot(lst, 1)->count == 2);
+      assert(BlockState_GetProgress(lst) == 7);
+      assert(BlockState_GetItem(lst, "filter0", ITEM_NONE) ==
+             Item_FromName("Cobblestone"));
+      FluidStack fs = {0};
+      uint32_t fcap = 0;
+      assert(World_BlockStateGetFluid(&lw, x, y, z, 0, &fs, &fcap));
+      assert(fs.id == water && fs.amount == 1234);
+      U128 ea = 0, ec = 0;
+      assert(World_BlockStateGetEnergy(&lw, x, y, z, 0, &ea, &ec));
+      assert(ea == bigEnergy);
+      World_Unload(&lw);
+    }
+    unlink(path);
+  }
+
   unlink("/tmp/pvbs.save");
   World_Unload(&w2);
   World_Unload(&w);
