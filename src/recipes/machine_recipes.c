@@ -55,8 +55,9 @@ static void BuildMachineRecipes(bool assembler) {
                      assembler);
 
   MachineRecipeSingle("Water Reservoir",
-                      "2 Steel Plate + 1 Steel I Beam + 2 Tin Gear + "
-                      "1 Tin Flow Tube + 1 Steel Linear Guide");
+                      "4 Steel Plate + 2 Steel I Beam + 2 Tin Gear + "
+                      "1 Tin Flow Tube + 2 Steel Linear Guide + 2 Gasket + "
+                      "1 O Ring + 4 Tin Bolt + 1 Glass");
 
   MachineRecipeSingle("Item Conduit",
                       "2 Tin Channel + 4 Steel Rod + 2 Tin Gear + "
