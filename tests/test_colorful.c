@@ -4,6 +4,7 @@
 #include "colorful.h"
 #include "game.h"
 #include "items.h"
+#include "recipes.h"
 #include "registry_cook.h"
 
 static void QueueItem(const char *name, const char *tags) {
@@ -15,6 +16,16 @@ static void QueueItem(const char *name, const char *tags) {
   def.type = ITEM_TYPE_MATERIAL;
   def.tags = tags;
   Item_Register(def);
+}
+
+static int seenColors;
+
+static void CountColor(const ColorfulColor *color, void *user) {
+  (void)user;
+  assert(color != NULL && color->id[0] != '\0');
+  assert(color->name[0] != '\0');
+  assert(color->hex[0] == '#');
+  seenColors++;
 }
 
 int main(void) {
@@ -42,6 +53,23 @@ int main(void) {
   assert(Item_FindTagPrefix(a, "colorful:") != NULL);
   assert(Item_FindTagPrefix(a, "color:") != NULL);
   assert(Item_FindTagPrefix(plain, "colorful:") == NULL);
+
+  seenColors = 0;
+  Colorful_ForEachColorDo(CountColor, NULL);
+  assert(seenColors == Colorful_ColorCount());
+  const ColorfulColor *first = Colorful_ColorAt(0);
+  assert(first != NULL);
+  assert(strcmp(first->id, Colorful_ColorId(0)) == 0);
+  assert(Colorful_ColorAt(Colorful_ColorCount()) == NULL);
+
+  {
+    int errs = Recipes_DefErrorCount();
+    Recipes_SetContext("crafting_table", VOLT_ULV);
+    Colorful_ForEachColor(VOLT_ULV, "4 %{color_name} Wool -> 1 Cobblestone");
+    Colorful_ForEachColor(VOLT_ULV, "4 Cobblestone -> 1 %{color_name} Dye");
+    assert(Recipes_DefErrorCount() == errs);
+  }
+
   printf("ok\n");
   return 0;
 }

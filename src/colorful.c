@@ -2,6 +2,7 @@
 #include "block.h"
 #include "json.h"
 #include "module_init.h"
+#include "recipes.h"
 #include <dirent.h>
 #include <stdio.h>
 #include <string.h>
@@ -9,11 +10,6 @@
 #define COLORFUL_MAX_COLORS 64
 #define COLORFUL_TAG_PREFIX "colorful:"
 #define COLORFUL_COLOR_PREFIX "color:"
-
-typedef struct {
-  char id[32];
-  char name[48];
-} ColorfulColor;
 
 static ColorfulColor colors[COLORFUL_MAX_COLORS];
 static int colorCount;
@@ -47,6 +43,12 @@ const char *Colorful_ColorId(int index) {
   return colors[index].id;
 }
 
+const ColorfulColor *Colorful_ColorAt(int index) {
+  if (index < 0 || index >= colorCount)
+    return NULL;
+  return &colors[index];
+}
+
 static void ColorfulLoadColors(void) {
   Json *root = Json_ParseFile("core/colors_data.json");
   if (root == NULL)
@@ -57,11 +59,13 @@ static void ColorfulLoadColors(void) {
     const Json *j = Json_At(arr, i);
     const char *id = Json_Str(Json_Get(j, "id"));
     const char *name = Json_Str(Json_Get(j, "name"));
+    const char *hex = Json_Str(Json_Get(j, "hex"));
     if (id == NULL || id[0] == '\0')
       continue;
     ColorfulStr(colors[colorCount].id, sizeof(colors[colorCount].id), id);
     ColorfulStr(colors[colorCount].name, sizeof(colors[colorCount].name),
                 name != NULL && name[0] != '\0' ? name : id);
+    ColorfulStr(colors[colorCount].hex, sizeof(colors[colorCount].hex), hex);
     colorCount++;
   }
   Json_Free(root);
@@ -284,6 +288,58 @@ ItemId Colorful_CycleVariant(ItemId id, int dir) {
     }
   }
   return ITEM_NONE;
+}
+
+static void ColorfulExpandTemplate(const ColorfulColor *color,
+                                   const char *tmpl, char *out, size_t cap) {
+  size_t o = 0;
+  for (const char *p = tmpl; *p != '\0' && o + 1 < cap;) {
+    if (p[0] == '%' && p[1] == '{') {
+      const char *close = strchr(p + 2, '}');
+      if (close != NULL) {
+        char token[32];
+        size_t tlen = (size_t)(close - (p + 2));
+        if (tlen >= sizeof(token))
+          tlen = sizeof(token) - 1;
+        memcpy(token, p + 2, tlen);
+        token[tlen] = '\0';
+        const char *expanded = NULL;
+        if (strcmp(token, "color") == 0)
+          expanded = color->id;
+        else if (strcmp(token, "color_name") == 0)
+          expanded = color->name;
+        else if (strcmp(token, "color_hex") == 0)
+          expanded = color->hex;
+        if (expanded != NULL) {
+          int n = snprintf(out + o, cap - o, "%s", expanded);
+          if (n > 0)
+            o += (size_t)n;
+          p = close + 1;
+          continue;
+        }
+      }
+    }
+    out[o++] = *p++;
+  }
+  out[o] = '\0';
+}
+
+void Colorful_ForEachColorAt(const char *file, int line, VoltageTier tier,
+                             const char *tmpl) {
+  if (tmpl == NULL)
+    return;
+  for (int i = 0; i < colorCount; i++) {
+    char expanded[1024];
+    ColorfulExpandTemplate(&colors[i], tmpl, expanded, sizeof(expanded));
+    Recipe_AddTieredImpl(file, line, (int)tier, "%s", expanded);
+  }
+}
+
+void Colorful_ForEachColorDo(ColorfulColorFn fn, void *user) {
+  if (fn == NULL)
+    return;
+  for (int i = 0; i < colorCount; i++)
+    fn(&colors[i], user);
 }
 
 static void ColorfulContentModule(void) {
