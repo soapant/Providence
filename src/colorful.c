@@ -1,0 +1,202 @@
+#include "colorful.h"
+#include "block.h"
+#include "json.h"
+#include "module_init.h"
+#include <stdio.h>
+#include <string.h>
+
+#define COLORFUL_MAX_COLORS 64
+#define COLORFUL_TAG_PREFIX "colorful:"
+#define COLORFUL_COLOR_PREFIX "color:"
+
+typedef struct {
+  char id[32];
+  char name[48];
+} ColorfulColor;
+
+static ColorfulColor colors[COLORFUL_MAX_COLORS];
+static int colorCount;
+
+static void ColorfulStr(char *dst, size_t cap, const char *src) {
+  if (cap == 0)
+    return;
+  if (src == NULL)
+    src = "";
+  size_t n = strlen(src);
+  if (n >= cap)
+    n = cap - 1;
+  memcpy(dst, src, n);
+  dst[n] = '\0';
+}
+
+int Colorful_ColorCount(void) { return colorCount; }
+
+int Colorful_ColorIndex(const char *id) {
+  if (id == NULL)
+    return -1;
+  for (int i = 0; i < colorCount; i++)
+    if (strcmp(colors[i].id, id) == 0)
+      return i;
+  return -1;
+}
+
+const char *Colorful_ColorId(int index) {
+  if (index < 0 || index >= colorCount)
+    return NULL;
+  return colors[index].id;
+}
+
+static void ColorfulLoadColors(void) {
+  Json *root = Json_ParseFile("core/colors_data.json");
+  if (root == NULL)
+    return;
+  const Json *arr = Json_Get(root, "colors");
+  int n = arr != NULL ? Json_Len(arr) : 0;
+  for (int i = 0; i < n && colorCount < COLORFUL_MAX_COLORS; i++) {
+    const Json *j = Json_At(arr, i);
+    const char *id = Json_Str(Json_Get(j, "id"));
+    const char *name = Json_Str(Json_Get(j, "name"));
+    if (id == NULL || id[0] == '\0')
+      continue;
+    ColorfulStr(colors[colorCount].id, sizeof(colors[colorCount].id), id);
+    ColorfulStr(colors[colorCount].name, sizeof(colors[colorCount].name),
+                name != NULL && name[0] != '\0' ? name : id);
+    colorCount++;
+  }
+  Json_Free(root);
+}
+
+static void ColorfulBlockTex(char *out, size_t cap, const char *color,
+                             const char *family, const char *suffix) {
+  char col[32], fam[64], suf[16];
+  ColorfulStr(col, sizeof(col), color);
+  ColorfulStr(fam, sizeof(fam), family);
+  ColorfulStr(suf, sizeof(suf), suffix);
+  snprintf(out, cap, "assets/block/colorful/%s_%s%s.png", col, fam, suf);
+}
+
+static void ColorfulRegisterBlocks(void) {
+  Json *root = Json_ParseFile("core/colorful_blocks.json");
+  if (root == NULL)
+    return;
+  const Json *arr = Json_Get(root, "families");
+  int n = arr != NULL ? Json_Len(arr) : 0;
+  for (int i = 0; i < n; i++) {
+    const Json *j = Json_At(arr, i);
+    char family[64], display[96];
+    ColorfulStr(family, sizeof(family), Json_Str(Json_Get(j, "name")));
+    ColorfulStr(display, sizeof(display), Json_Str(Json_Get(j, "display")));
+    if (display[0] == '\0')
+      ColorfulStr(display, sizeof(display), family);
+    bool hasTop = Json_Get(j, "texTop") != NULL;
+    bool hasSide = Json_Get(j, "texSide") != NULL;
+    bool hasBottom = Json_Get(j, "texBottom") != NULL;
+    bool hasTex = Json_Get(j, "tex") != NULL;
+    float hardness = (float)Json_Num(Json_Get(j, "hardness"), 1.0);
+    if (family[0] == '\0')
+      continue;
+    if (!hasTex && !hasTop && !hasSide && !hasBottom)
+      continue;
+    for (int c = 0; c < colorCount; c++) {
+      char tex[6][160];
+      char plain[160] = {0};
+      char top[160] = {0};
+      char side[160] = {0};
+      char bottom[160] = {0};
+      if (hasTex)
+        ColorfulBlockTex(plain, sizeof(plain), colors[c].id, family, "");
+      if (hasTop)
+        ColorfulBlockTex(top, sizeof(top), colors[c].id, family, "_top");
+      if (hasSide)
+        ColorfulBlockTex(side, sizeof(side), colors[c].id, family, "_side");
+      if (hasBottom)
+        ColorfulBlockTex(bottom, sizeof(bottom), colors[c].id, family,
+                         "_bottom");
+      const char *topPath = hasTop ? top : plain;
+      const char *sidePath = hasSide ? side : plain;
+      const char *bottomPath = hasBottom ? bottom : topPath;
+      if (topPath[0] == '\0' || sidePath[0] == '\0' || bottomPath[0] == '\0')
+        continue;
+      BlockDef def = {0};
+      char name[160];
+      snprintf(name, sizeof(name), "%s %s", colors[c].name, display);
+      char tags[128];
+      snprintf(tags, sizeof(tags), "%s%.*s,%s%.*s", COLORFUL_TAG_PREFIX,
+               (int)sizeof(family) - 1, family, COLORFUL_COLOR_PREFIX,
+               (int)sizeof(colors[c].id) - 1, colors[c].id);
+      def.name = name;
+      snprintf(tex[0], sizeof(tex[0]), "%s", bottomPath);
+      snprintf(tex[1], sizeof(tex[1]), "%s", topPath);
+      snprintf(tex[2], sizeof(tex[2]), "%s", sidePath);
+      snprintf(tex[3], sizeof(tex[3]), "%s", sidePath);
+      snprintf(tex[4], sizeof(tex[4]), "%s", sidePath);
+      snprintf(tex[5], sizeof(tex[5]), "%s", sidePath);
+      for (int f = 0; f < 6; f++)
+        def.tex[f] = tex[f];
+      def.solid = true;
+      def.hardness = hardness;
+      def.drop = name;
+      def.tags = tags;
+      Block_Register(def);
+    }
+  }
+  Json_Free(root);
+}
+
+static void ColorfulRegisterDyes(void) {
+  for (int c = 0; c < colorCount; c++) {
+    ItemDef def = {0};
+    char name[64];
+    char tags[64];
+    char icon[96];
+    snprintf(name, sizeof(name), "%s Dye", colors[c].name);
+    snprintf(tags, sizeof(tags), "dye," COLORFUL_COLOR_PREFIX "%s",
+             colors[c].id);
+    snprintf(icon, sizeof(icon), "assets/item/dyes/%s_dye.png", colors[c].id);
+    def.name = name;
+    def.displayName = name;
+    def.icon = icon;
+    def.maxStack = 64;
+    def.type = ITEM_TYPE_MATERIAL;
+    def.tags = tags;
+    Item_Register(def);
+  }
+}
+
+ItemId Colorful_CycleVariant(ItemId id, int dir) {
+  if (id == ITEM_NONE || dir == 0 || colorCount == 0)
+    return ITEM_NONE;
+  const char *familyTag = Item_FindTagPrefix(id, COLORFUL_TAG_PREFIX);
+  const char *colorTag = Item_FindTagPrefix(id, COLORFUL_COLOR_PREFIX);
+  if (familyTag == NULL || colorTag == NULL)
+    return ITEM_NONE;
+  int ci = Colorful_ColorIndex(colorTag + strlen(COLORFUL_COLOR_PREFIX));
+  if (ci < 0)
+    return ITEM_NONE;
+  int n = 0;
+  const ItemId *ids = Item_TagItems(familyTag, &n);
+  if (ids == NULL || n <= 1)
+    return ITEM_NONE;
+  for (int step = 1; step <= colorCount; step++) {
+    int ni = (ci + dir * step) % colorCount;
+    if (ni < 0)
+      ni += colorCount;
+    char want[64];
+    snprintf(want, sizeof(want), COLORFUL_COLOR_PREFIX "%s", colors[ni].id);
+    for (int k = 0; k < n; k++) {
+      if (ids[k] == id)
+        continue;
+      if (Item_HasTag(ids[k], want))
+        return ids[k];
+    }
+  }
+  return ITEM_NONE;
+}
+
+static void ColorfulContentModule(void) {
+  ColorfulLoadColors();
+  ColorfulRegisterBlocks();
+  ColorfulRegisterDyes();
+}
+
+REGISTER_MODULE(MODULE_PRIO_COLOR_CONTENT, ColorfulContentModule);

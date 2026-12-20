@@ -6,6 +6,7 @@
 #include "gui.h"
 #include "ui_inventory.h"
 #include "block.h"
+#include "colorful.h"
 #include "world.h"
 #include "items.h"
 #include "recipes.h"
@@ -838,11 +839,27 @@ void Game_Update(GameState *game) {
   if (!game->invOpen) {
     int wheel = (int)GetMouseWheelMove();
     if (wheel != 0) {
-      game->hotbarSlot -= wheel;
-      if (game->hotbarSlot < 0)
-        game->hotbarSlot = 8;
-      if (game->hotbarSlot > 8)
-        game->hotbarSlot = 0;
+      bool ctrlWheel =
+          IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+      ItemStack *held = Game_HeldStack(game);
+      ItemId next = ctrlWheel
+                        ? Colorful_CycleVariant(held->id, wheel > 0 ? 1 : -1)
+                        : ITEM_NONE;
+      if (next != ITEM_NONE) {
+        uint64_t maxs = (uint64_t)ItemStack_Max(next);
+        held->id = next;
+        if (held->count > maxs)
+          held->count = maxs;
+        held->fluid = (FluidStack){FLUID_NONE, 0};
+        held->durability = Item_Get(next)->durability;
+        held->instanceId = 0;
+      } else {
+        game->hotbarSlot -= wheel;
+        if (game->hotbarSlot < 0)
+          game->hotbarSlot = 8;
+        if (game->hotbarSlot > 8)
+          game->hotbarSlot = 0;
+      }
     }
   }
 

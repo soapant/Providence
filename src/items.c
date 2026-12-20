@@ -1231,6 +1231,20 @@ bool Item_HasTag(ItemId id, const char *tag) {
   return false;
 }
 
+const char *Item_FindTagPrefix(ItemId id, const char *prefix) {
+  if (id == ITEM_NONE || prefix == NULL || prefix[0] == '\0')
+    return NULL;
+  Item *it = Item_Get(id);
+  if (it == NULL)
+    return NULL;
+  ItemParseTags(it);
+  size_t plen = strlen(prefix);
+  for (int i = 0; i < it->parsedTagCount; i++)
+    if (strncmp(it->parsedTags[i], prefix, plen) == 0)
+      return it->parsedTags[i];
+  return NULL;
+}
+
 bool ItemStack_IsEmpty(const ItemStack *s) {
   return s == NULL || s->id == ITEM_NONE || s->count == 0;
 }

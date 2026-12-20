@@ -1,5 +1,6 @@
 #include "ui/inv_internal.h"
 #include "module_init.h"
+#include "colorful.h"
 #include "stats.h"
 #include <math.h>
 
@@ -186,6 +187,7 @@ void UiInventory_Update(GameState *game) {
   }
   {
     bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
+    bool ctrlK = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
     float wheel = GetMouseWheelMove();
     if (altK && wheel != 0.0f && hasRight) {
       int hv = -1;
@@ -199,6 +201,18 @@ void UiInventory_Update(GameState *game) {
         if (v > 999999999L)
           v = 999999999L;
         bm->count = (uint32_t)v;
+      }
+    } else if (ctrlK && wheel != 0.0f && game->cursorStack.count > 0) {
+      ItemId next = Colorful_CycleVariant(game->cursorStack.id,
+                                         wheel > 0.0f ? 1 : -1);
+      if (next != ITEM_NONE) {
+        uint64_t maxs = (uint64_t)ItemStack_Max(next);
+        game->cursorStack.id = next;
+        if (game->cursorStack.count > maxs)
+          game->cursorStack.count = maxs;
+        game->cursorStack.fluid = (FluidStack){FLUID_NONE, 0};
+        game->cursorStack.durability = Item_Get(next)->durability;
+        game->cursorStack.instanceId = 0;
       }
     }
   }

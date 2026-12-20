@@ -1,0 +1,25 @@
+{
+  "families": [
+    {"name": "wool", "display": "Wool", "tex": "assets/block/wool_white.png", "hardness": 0.8},
+    {"name": "bricks", "display": "Bricks", "tex": "assets/block/bricks.png", "hardness": 2.0},
+    {"name": "clay", "display": "Clay", "tex": "assets/block/clay.png", "hardness": 0.6},
+    {"name": "cobblestone", "display": "Cobblestone", "tex": "assets/block/cobblestone.png", "hardness": 2.0},
+    {"name": "mossy_cobblestone", "display": "Mossy Cobblestone", "tex": "assets/block/mossy_cobblestone.png", "hardness": 2.0},
+    {"name": "stone", "display": "Stone", "tex": "assets/block/stone.png", "hardness": 1.5},
+    {"name": "smooth_stone", "display": "Smooth Stone", "tex": "assets/block/smooth_stone.png", "hardness": 1.5},
+    {"name": "limestone", "display": "Limestone", "tex": "assets/block/limestone.png", "hardness": 1.5},
+    {"name": "reinforced_stone", "display": "Reinforced Stone", "tex": "assets/block/reinforced_stone.png", "hardness": 3.0},
+    {"name": "sandstone", "display": "Sandstone", "texTop": "assets/block/sandstone_top.png", "texSide": "assets/block/sandstone_side.png", "texBottom": "assets/block/sandstone_bottom.png", "hardness": 0.8},
+    {"name": "planks_oak", "display": "Oak Planks", "tex": "assets/block/planks_oak.png", "hardness": 2.0},
+    {"name": "planks_birch", "display": "Birch Planks", "tex": "assets/block/planks_birch.png", "hardness": 2.0},
+    {"name": "planks_spruce", "display": "Spruce Planks", "tex": "assets/block/planks_spruce.png", "hardness": 2.0},
+    {"name": "obsidian", "display": "Obsidian", "tex": "assets/block/obsidian.png", "hardness": 5.0},
+    {"name": "snow", "display": "Snow", "tex": "assets/block/snow.png", "hardness": 0.3},
+    {"name": "gravel", "display": "Gravel", "tex": "assets/block/gravel.png", "hardness": 0.6},
+    {"name": "dirt", "display": "Dirt", "tex": "assets/block/dirt.png", "hardness": 0.5},
+    {"name": "coal_block", "display": "Coal Block", "tex": "assets/block/coal_block.png", "hardness": 3.0},
+    {"name": "iron_block", "display": "Iron Block", "tex": "assets/block/iron_block.png", "hardness": 3.0},
+    {"name": "gold_block", "display": "Gold Block", "tex": "assets/block/gold_block.png", "hardness": 3.0},
+    {"name": "diamond_block", "display": "Diamond Block", "tex": "assets/block/diamond_block.png", "hardness": 3.0}
+  ]
+}

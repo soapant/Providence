@@ -129,6 +129,7 @@ bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button,
 void Item_RegisterUseRule(bool (*rule)(const Item *item), ItemUseFn fn);
 void Item_BindUseHandlers(void);
 bool Item_HasTag(ItemId id, const char *tag);
+const char *Item_FindTagPrefix(ItemId id, const char *prefix);
 const ItemId *Item_TagItems(const char *tag, int *count);
 Texture2D Item_GetAtlasTexture(void);
 
