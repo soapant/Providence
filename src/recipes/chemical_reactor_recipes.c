@@ -108,3 +108,23 @@ RECIPE_MODULE(ChemicalReactorRecipesHV, "chemical_reactor", VOLT_HV) {
   recipe("2 Concentrated Fluorite + 1000 mB Sulfuric Acid -> "
          "1000 mB Hydrogen Fluoride + 1000 mB Acid Tailings");
 }
+
+RECIPE_MODULE(SilicateLeachRecipes, "chemical_reactor", VOLT_LV) {
+  recipe("1 Mixed Feldspar Dust + 1000 mB Sulfuric Acid + 1000 mB Water -> "
+         "1 Silica Dust + 1 Gypsum Dust @50% + "
+         "1000 mB Pregnant Leach Solution | 30s");
+  recipe("1 Albite Dust + 1000 mB Sulfuric Acid + 1000 mB Water -> "
+         "1 Silica Dust + 1 Sodium Sulfate Dust @30% + "
+         "1000 mB Pregnant Leach Solution | 30s");
+  recipe("1 Anorthite Dust + 1000 mB Sulfuric Acid + 1000 mB Water -> "
+         "1 Silica Dust + 1 Gypsum Dust @60% + "
+         "1000 mB Pregnant Leach Solution | 30s");
+  recipe("1 Biotite Dust + 1000 mB Sulfuric Acid + 1000 mB Water -> "
+         "1 Mica Dust + 1000 mB Pregnant Leach Solution | 20s");
+  recipe("1 Hornblende Dust + 1000 mB Sulfuric Acid + 1000 mB Water -> "
+         "1 Silica Dust + 1000 mB Pregnant Leach Solution | 20s");
+  recipe("1000 mB Pregnant Leach Solution + 1 Potash Dust -> "
+         "1 Jarosite Dust + 1000 mB Iron Free Solution | 10s");
+  recipe("1000 mB Final Brine + 1000 mB Carbon Dioxide -> "
+         "1 Calcite Dust + 1000 mB Mother Liquor | 10s");
+}

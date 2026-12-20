@@ -514,10 +514,13 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         }
       }
     }
-    if (s->cornerText != NULL && s->cornerText[0] != '\0')
+    if (s->cornerText != NULL && s->cornerText[0] != '\0') {
+      float cfs = Ui_Scale(14);
+      Vector2 cts = MeasureTextEx(Ui_Font(), s->cornerText, cfs, 0);
       DrawTextEx(Ui_Font(), s->cornerText,
-                 (Vector2){(float)(x + w - 22), (float)(y + h - 15)},
-                 Ui_Scale(14), 0, (Color){255, 200, 80, 255});
+                 (Vector2){(float)(x + w - 4) - cts.x, (float)y + 2}, cfs, 0,
+                 WHITE);
+    }
     if (screen->showSearch && screen->search[0] != '\0' && s->worldBound &&
         (s->flags & GUI_SLOT_FLAG_INFO) == 0) {
       if (GuiSlotMatchesSearch(s, screen->search))

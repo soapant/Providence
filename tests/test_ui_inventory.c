@@ -269,6 +269,7 @@ int main(void) {
   {
     GuiScreen listScreen;
     GuiScreen_Init(&listScreen, 0, 0, 400, 400, "Items");
+    snprintf(game.guiSearch, sizeof(game.guiSearch), "water");
     BuildItemListScreen(&game, &listScreen);
     GuiSlot *fsl = NULL;
     for (int i = 0; i < listScreen.slotCount && fsl == NULL; i++)
@@ -290,6 +291,7 @@ int main(void) {
     assert(game.cursorStack.id != cell);
     assert(game.cursorStack.fluid.id == fsl->fluidEntry);
     GuiScreen_Free(&listScreen);
+    game.guiSearch[0] = '\0';
   }
 
   {

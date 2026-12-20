@@ -445,7 +445,19 @@ void Item_LoadDusts(const char *path) {
       def.type = ITEM_TYPE_MATERIAL;
       def.fuelValue = (uint32_t)Json_Num(Json_Get(j, "fuelValue"), 0);
       def.tags = def.fuelValue > 0 ? "dust,fuel" : "dust";
-      Item_Register(def);
+      const Json *tierJson = Json_Get(j, "tier");
+      if (tierJson != NULL) {
+        if (Json_Type(tierJson) == JSON_STRING) {
+          const VoltageTierDef *td = VoltageTier_Find(Json_Str(tierJson));
+          if (td != NULL)
+            def.scienceTier = (uint8_t)td->tier;
+        } else {
+          int t = (int)Json_Num(tierJson, 0);
+          if (t >= 0 && t < VOLT_COUNT)
+            def.scienceTier = (uint8_t)t;
+        }
+      }
+          Item_Register(def);
     }
   }
   Json_Free(root);
@@ -460,8 +472,6 @@ static double ToolDurabilityFactor(const char *toolFile) {
     return 2;
   if (strcmp(toolFile, "mortar") == 0)
     return 4;
-  if (strcmp(toolFile, "knife") == 0)
-    return 1.6;
   if (strcmp(toolFile, "file") == 0)
     return 2.1;
   if (strcmp(toolFile, "wire_cutter") == 0)

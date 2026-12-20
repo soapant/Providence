@@ -2666,5 +2666,93 @@
     "tooltip": "C14H10O2",
     "voltageTier": "ULV",
     "timeValue": 1.5
+  },
+  {
+    "name": "pregnant_leach_solution",
+    "hex": "#9a8a4a",
+    "hue_shift": "48.00",
+    "saturation": "51.95",
+    "brightness": "60.39",
+    "displayName": "Pregnant Leach Solution",
+    "tooltip": "Al2(SO4)3 + K2SO4 + Na2SO4 + MgSO4 (aq)",
+    "voltageTier": "LV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "iron_free_solution",
+    "hex": "#b8c8c0",
+    "hue_shift": "150.00",
+    "saturation": "8.00",
+    "brightness": "78.43",
+    "displayName": "Iron Free Solution",
+    "tooltip": "Al/Na/K/Mg sulfates (aq)",
+    "voltageTier": "LV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "aluminium_free_solution",
+    "hex": "#c8d0c8",
+    "hue_shift": "120.00",
+    "saturation": "3.85",
+    "brightness": "81.57",
+    "displayName": "Aluminium Free Solution",
+    "tooltip": "Na/K/Mg sulfates (aq)",
+    "voltageTier": "LV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "final_brine",
+    "hex": "#cfd8d4",
+    "hue_shift": "153.33",
+    "saturation": "4.17",
+    "brightness": "84.71",
+    "displayName": "Final Brine",
+    "tooltip": "Na2SO4 + K2SO4 + Li2SO4 (aq)",
+    "voltageTier": "LV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "mother_liquor",
+    "hex": "#d8d0b8",
+    "hue_shift": "45.00",
+    "saturation": "14.81",
+    "brightness": "84.71",
+    "displayName": "Mother Liquor",
+    "tooltip": "Li-rich sulfate brine",
+    "voltageTier": "LV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "concentrated_brine",
+    "hex": "#e0e4dc",
+    "hue_shift": "90.00",
+    "saturation": "3.51",
+    "brightness": "89.41",
+    "displayName": "Concentrated Brine",
+    "tooltip": "Na2SO4 + K2SO4 (aq)",
+    "voltageTier": "LV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "sodium_brine",
+    "hex": "#e4e8e8",
+    "hue_shift": "180.00",
+    "saturation": "1.72",
+    "brightness": "90.98",
+    "displayName": "Sodium Brine",
+    "tooltip": "Na2SO4 (aq)",
+    "voltageTier": "LV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "lithium_brine",
+    "hex": "#e8ecec",
+    "hue_shift": "180.00",
+    "saturation": "1.69",
+    "brightness": "92.55",
+    "displayName": "Lithium Brine",
+    "tooltip": "Li2SO4 (aq)",
+    "voltageTier": "LV",
+    "timeValue": 1.0
   }
 ]

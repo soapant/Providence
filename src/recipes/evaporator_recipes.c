@@ -11,3 +11,8 @@ RECIPE_MODULE(EvaporatorRecipesLV, "evaporator", VOLT_LV) {
   recipe("1000 mB Weak Black Liquor -> 250 mB Black Liquor + "
          "750 mB Water Vapour | 20s");
 }
+
+RECIPE_MODULE(SilicateEvaporationRecipes, "evaporator", VOLT_LV) {
+  recipe("1000 mB Mother Liquor -> 1000 mB Concentrated Brine + "
+         "500 mB Steam | 10s");
+}

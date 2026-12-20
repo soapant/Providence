@@ -562,11 +562,11 @@
     "brightness": "60.39"
   },
   {
-  "name": "magnesium_oxide",
-  "hex": "#eef0f3",
-  "hue_shift": "216.00",
-  "saturation": "2.06",
-  "brightness": "95.29"
+    "name": "magnesium_oxide",
+    "hex": "#eef0f3",
+    "hue_shift": "216.00",
+    "saturation": "2.06",
+    "brightness": "95.29"
   },
   {
     "name": "pzt_powder",
@@ -582,7 +582,7 @@
     "saturation": "5.00",
     "brightness": "94.12"
   },
-    {
+  {
     "name": "unbleached_pulp",
     "hex": "#b08a62",
     "hue_shift": "30.77",
@@ -707,5 +707,181 @@
     "hue_shift": "25.71",
     "saturation": "86.07",
     "brightness": "47.84"
+  },
+  {
+    "name": "silicate_rock",
+    "hex": "#b09f98",
+    "hue_shift": "17.50",
+    "saturation": "13.64",
+    "brightness": "69.02",
+    "tier": "LV"
+  },
+  {
+    "name": "liberated_sand",
+    "hex": "#cfc6b8",
+    "hue_shift": "36.52",
+    "saturation": "11.11",
+    "brightness": "81.18",
+    "tier": "LV"
+  },
+  {
+    "name": "washed_sand",
+    "hex": "#d9d2c4",
+    "hue_shift": "40.00",
+    "saturation": "9.68",
+    "brightness": "85.10",
+    "tier": "LV"
+  },
+  {
+    "name": "magnetic_fraction",
+    "hex": "#4a3f3a",
+    "hue_shift": "18.75",
+    "saturation": "21.62",
+    "brightness": "29.02",
+    "tier": "LV"
+  },
+  {
+    "name": "nonmagnetic_sand",
+    "hex": "#d8d2c6",
+    "hue_shift": "40.00",
+    "saturation": "8.33",
+    "brightness": "84.71",
+    "tier": "LV"
+  },
+  {
+    "name": "deslimed_sand",
+    "hex": "#ddd6c8",
+    "hue_shift": "40.00",
+    "saturation": "9.50",
+    "brightness": "86.67",
+    "tier": "LV"
+  },
+  {
+    "name": "clean_sand",
+    "hex": "#e6e0d4",
+    "hue_shift": "40.00",
+    "saturation": "7.83",
+    "brightness": "90.20",
+    "tier": "LV"
+  },
+  {
+    "name": "mixed_feldspar",
+    "hex": "#f0d8c0",
+    "hue_shift": "30.00",
+    "saturation": "20.00",
+    "brightness": "94.12",
+    "tier": "LV"
+  },
+  {
+    "name": "albite",
+    "hex": "#f2ede4",
+    "hue_shift": "38.57",
+    "saturation": "5.79",
+    "brightness": "94.90",
+    "tier": "LV"
+  },
+  {
+    "name": "anorthite",
+    "hex": "#e8e4da",
+    "hue_shift": "42.86",
+    "saturation": "6.03",
+    "brightness": "90.98",
+    "tier": "LV"
+  },
+  {
+    "name": "biotite",
+    "hex": "#2e2a24",
+    "hue_shift": "36.00",
+    "saturation": "21.74",
+    "brightness": "18.04",
+    "tier": "LV"
+  },
+  {
+    "name": "hornblende",
+    "hex": "#3a3f33",
+    "hue_shift": "85.00",
+    "saturation": "19.05",
+    "brightness": "24.71",
+    "tier": "LV"
+  },
+  {
+    "name": "illite",
+    "hex": "#b8a888",
+    "hue_shift": "40.00",
+    "saturation": "26.09",
+    "brightness": "72.16",
+    "tier": "LV"
+  },
+  {
+    "name": "chlorite",
+    "hex": "#6f8a6a",
+    "hue_shift": "110.62",
+    "saturation": "23.19",
+    "brightness": "54.12",
+    "tier": "LV"
+  },
+  {
+    "name": "garnet",
+    "hex": "#8a2f2a",
+    "hue_shift": "3.13",
+    "saturation": "69.57",
+    "brightness": "54.12",
+    "tier": "LV"
+  },
+  {
+    "name": "jarosite",
+    "hex": "#b08a3e",
+    "hue_shift": "40.00",
+    "saturation": "64.77",
+    "brightness": "69.02",
+    "tier": "LV"
+  },
+  {
+    "name": "iron_hydroxide",
+    "hex": "#a1522a",
+    "hue_shift": "20.17",
+    "saturation": "73.91",
+    "brightness": "63.14",
+    "tier": "LV"
+  },
+  {
+    "name": "aluminium_hydroxide",
+    "hex": "#d8dde2",
+    "hue_shift": "210.00",
+    "saturation": "4.42",
+    "brightness": "88.63",
+    "tier": "LV"
+  },
+  {
+    "name": "magnesium_hydroxide",
+    "hex": "#dfe6e0",
+    "hue_shift": "128.57",
+    "saturation": "3.04",
+    "brightness": "90.20",
+    "tier": "LV"
+  },
+  {
+    "name": "brucite",
+    "hex": "#e8ece6",
+    "hue_shift": "100.00",
+    "saturation": "2.54",
+    "brightness": "92.55",
+    "tier": "LV"
+  },
+  {
+    "name": "potassium_sulfate",
+    "hex": "#e8e4d4",
+    "hue_shift": "48.00",
+    "saturation": "8.62",
+    "brightness": "90.98",
+    "tier": "LV"
+  },
+  {
+    "name": "lithium_carbonate",
+    "hex": "#f0f0ea",
+    "hue_shift": "60.00",
+    "saturation": "2.50",
+    "brightness": "94.12",
+    "tier": "LV"
   }
 ]

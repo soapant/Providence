@@ -24,3 +24,13 @@ RECIPE_MODULE(CrusherMillRecipes, "crusher", VOLT_ULV) {
   recipe("10 Limestone Dust -> 7 Calcite Dust + 2 Magnesia Dust @60% + 1 "
          "Silica Dust @50% @6% | 170s");
 }
+
+RECIPE_MODULE(SilicateCrushRecipes, "crusher", VOLT_LV) {
+  recipe("1 Granite Dust -> 1 Silicate Rock Dust | 10s");
+}
+
+RECIPE_MODULE(SilicateLiberationRecipes, "ore_mill", VOLT_LV) {
+  recipe("1 Silicate Rock Dust -> 1 Liberated Sand Dust + 1 Quartz Dust @35% "
+         "+ 1 Feldspar Dust @30% + 1 Kaolin Dust @15% + 1 Illite Dust @10% + "
+         "1 Chlorite Dust @10% | 20s");
+}
