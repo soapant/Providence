@@ -112,6 +112,14 @@ int main(void) {
   assert(InvCount(&game, c) == 0);
   assert(game.craftInv[0].count == 0);
 
+  memset(game.mainInv, 0, sizeof(game.mainInv));
+  memset(game.craftInv, 0, sizeof(game.craftInv));
+  game.mainInv[0] = (ItemStack){c, 3, {0, 0}};
+  game.mainInv[5] = (ItemStack){a, 1, {0, 0}};
+  assert(ChainCraft(&game, a, 1));
+  assert(game.mainInv[5].id == a && game.mainInv[5].count == 2);
+  assert(game.mainInv[0].count == 0);
+
   ChainRawEntry raw[8];
   int n = ChainRawCost(a, 1, raw, 8);
   assert(n == 1 && raw[0].id == c && raw[0].need == 3);

@@ -56,7 +56,8 @@ void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
 
 bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
   for (int i = 0; i < n && item.count > 0; i++)
-    ItemStack_MergeStack(&inv[i], &item, U128_MAX);
+    if (inv[i].count > 0)
+      ItemStack_MergeStack(&inv[i], &item, U128_MAX);
   for (int i = 0; i < n && item.count > 0; i++)
     if (inv[i].count == 0)
       ItemStack_MergeStack(&inv[i], &item, U128_MAX);
