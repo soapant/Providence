@@ -354,6 +354,51 @@ void UiInventory_Update(GameState *game) {
       sl = NULL;
   }
 
+  if (sl != NULL && !game->guiSearchActive &&
+      (sl->flags & (GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_FLUID_LIST |
+                    GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_GHOST |
+                    GUI_SLOT_FLAG_INFO)) == 0 &&
+      IsKeyDown(KEY_P)) {
+    static double pNextPushAt = 0.0;
+    double pNow = GetTime();
+    bool pPressedEdge = IsKeyPressed(KEY_P);
+    bool shouldPush = pPressedEdge || pNow >= pNextPushAt;
+    if (pPressedEdge)
+      pNextPushAt = pNow + 0.35;
+    else if (shouldPush)
+      pNextPushAt = pNow + 0.09;
+    bool ctrl = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+    bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+    if (shouldPush && !(ctrl && shift)) {
+      ItemStack cur = {0};
+      ItemCapability ic = {0};
+      bool have = false;
+      if (sl->worldBound && sl->world != NULL) {
+        ic = (ItemCapability){sl->world, sl->wx, sl->wy, sl->wz, 0};
+        have = World_BlockStateGetSlot(sl->world, sl->wx, sl->wy, sl->wz,
+                                       sl->wslot, &cur);
+      } else if (sl->stack != NULL) {
+        cur = *sl->stack;
+        have = true;
+      }
+      if (have && cur.count > 0 && cur.id != ITEM_NONE) {
+        uint64_t want = ctrl ? U128_ToU64(cur.count) : 1;
+        uint64_t moved = PushItemToNearby(game, cur.id, want);
+        if (moved > 0) {
+          cur.count -= moved;
+          if (cur.count == 0)
+            cur.id = ITEM_NONE;
+          if (sl->worldBound && sl->world != NULL)
+            ItemCap_Set(&ic, sl->wslot, cur);
+          else if (sl->stack != NULL)
+            *sl->stack = cur;
+        }
+      }
+    }
+    if (ctrl && IsKeyPressed(KEY_P))
+      sl = NULL;
+  }
+
   if (InvFluidCellClick(game, sl, leftPressed, rightPressed))
     sl = NULL;
   if (sl != NULL) {

@@ -224,6 +224,25 @@ int main(void) {
   assert(game.mainInv[MAIN_INV_SLOTS + game.hotbarSlot].id == c);
   assert(InvCount(&game, d) == 1);
 
+  {
+    memset(game.mainInv, 0, sizeof(game.mainInv));
+    game.mainInv[0] = (ItemStack){c, 7, {0, 0}};
+    assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 0,
+                                   (ItemStack){0}));
+    assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1,
+                                   (ItemStack){0}));
+    uint64_t pushed = PushItemToNearby(&game, c, 7);
+    assert(pushed == 7);
+    uint64_t inChest = 0;
+    for (int sl = 0; sl < 27; sl++) {
+      ItemStack got = {0};
+      if (World_BlockStateGetSlot(&game.world, cx, cy, cz, sl, &got) &&
+          got.id == c)
+        inChest += got.count;
+    }
+    assert(inChest == 7);
+  }
+
   ChainRawEntry draw[8];
   int dn = ChainRawCost(d, 1, draw, 8);
   bool sawTag = false;
