@@ -22,14 +22,17 @@ static const char *const conduitFilterKeys[CONDUIT_FILTER_SLOTS] = {
     "filter0", "filter1", "filter2", "filter3", "filter4",
     "filter5", "filter6", "filter7", "filter8"};
 
-static bool ConduitFilterAllows(BlockState *st, ItemId id) {
-  if (st == NULL || id == ITEM_NONE)
+static bool ConduitFilterAllows(BlockState *st, bool fluid, uint32_t id) {
+  if (st == NULL || id == 0)
     return true;
   bool any = false;
   bool listed = false;
   for (int i = 0; i < CONDUIT_FILTER_SLOTS; i++) {
-    ItemId v = BlockState_GetItem(st, conduitFilterKeys[i], ITEM_NONE);
-    if (v == ITEM_NONE)
+    uint32_t v =
+        fluid
+            ? (uint32_t)BlockState_GetFluid(st, conduitFilterKeys[i], FLUID_NONE)
+            : (uint32_t)BlockState_GetItem(st, conduitFilterKeys[i], ITEM_NONE);
+    if (v == 0)
       continue;
     any = true;
     if (v == id) {
@@ -43,25 +46,41 @@ static bool ConduitFilterAllows(BlockState *st, ItemId id) {
   return blacklist ? !listed : listed;
 }
 
-static ItemId ConduitFilterGet(World *world, int x, int y, int z, int slot) {
+static bool ConduitIsFluidFilter(World *world, int x, int y, int z) {
+  BlockType *bt = Block_GetType((BlockId)World_GetBlock(world, x, y, z));
+  if (bt == NULL)
+    return false;
+  return (bt->connectKindMask & CONNECT_KIND_MASK(CAP_FLUID)) != 0 &&
+         (bt->connectKindMask & CONNECT_KIND_MASK(CAP_ITEM)) == 0;
+}
+
+static uint32_t ConduitFilterGet(World *world, int x, int y, int z, int slot) {
   if (world == NULL || slot < 0 || slot >= CONDUIT_FILTER_SLOTS)
-    return ITEM_NONE;
+    return 0;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
-  return st != NULL ? BlockState_GetItem(st, conduitFilterKeys[slot], ITEM_NONE)
-                    : ITEM_NONE;
+  if (st == NULL)
+    return 0;
+  if (ConduitIsFluidFilter(world, x, y, z))
+    return (uint32_t)BlockState_GetFluid(st, conduitFilterKeys[slot],
+                                        FLUID_NONE);
+  return (uint32_t)BlockState_GetItem(st, conduitFilterKeys[slot], ITEM_NONE);
 }
 
 static void ConduitFilterSet(World *world, int x, int y, int z, int slot,
-                             ItemId id) {
+                             uint32_t id) {
   if (world == NULL || slot < 0 || slot >= CONDUIT_FILTER_SLOTS)
     return;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   if (st == NULL)
     return;
-  if (id != ITEM_NONE)
-    BlockState_SetItem(st, conduitFilterKeys[slot], id);
-  else
+  if (id == 0) {
     BlockState_Clear(st, conduitFilterKeys[slot]);
+    return;
+  }
+  if (ConduitIsFluidFilter(world, x, y, z))
+    BlockState_SetFluid(st, conduitFilterKeys[slot], (FluidId)id);
+  else
+    BlockState_SetItem(st, conduitFilterKeys[slot], (ItemId)id);
 }
 
 static bool ConduitFilterModeGet(World *world, int x, int y, int z) {
@@ -80,9 +99,14 @@ static void ConduitFilterSync(GuiScreen *scr) {
     if ((s->flags & GUI_SLOT_FLAG_GHOST) == 0 || s->index < 0 ||
         s->index >= CONDUIT_FILTER_SLOTS)
       continue;
+    bool fluid = ConduitIsFluidFilter(scr->boundWorld, scr->boundX,
+                                      scr->boundY, scr->boundZ);
+    uint32_t id = fluid
+                      ? (s->ghostFluid.amount > 0 ? (uint32_t)s->ghostFluid.id
+                                                 : 0u)
+                      : (s->ghost.count > 0 ? (uint32_t)s->ghost.id : 0u);
     ConduitFilterSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ,
-                     s->index,
-                     s->ghost.count > 0 ? s->ghost.id : ITEM_NONE);
+                     s->index, id);
   }
 }
 
@@ -90,10 +114,19 @@ static void ConduitFilterClick(GuiSlot *slot, ItemStack *cursor, int button,
                                GuiScreen *scr, void *user) {
   (void)button;
   (void)user;
-  if (cursor->count > 0 && cursor->id != slot->ghost.id)
+  bool fluid = ConduitIsFluidFilter(scr->boundWorld, scr->boundX, scr->boundY,
+                                    scr->boundZ);
+  if (fluid) {
+    FluidId fid = cursor->count > 0 ? cursor->fluid.id : FLUID_NONE;
+    if (fid != FLUID_NONE && fid != slot->ghostFluid.id)
+      slot->ghostFluid = (FluidStack){fid, 1000};
+    else
+      slot->ghostFluid = (FluidStack){0};
+  } else if (cursor->count > 0 && cursor->id != slot->ghost.id) {
     slot->ghost = (ItemStack){cursor->id, 1, {0, 0}};
-  else
+  } else {
     slot->ghost = (ItemStack){0};
+  }
   ConduitFilterSync(scr);
 }
 
@@ -143,18 +176,26 @@ static bool ConduitInteract(World *world, int x, int y, int z,
   int step = l.slotSize + l.pad;
   int gx = l.panelX + (l.panelW - 3 * step + l.pad) / 2;
   int gy = l.contentY + 8;
+  bool fluidFilter = ConduitIsFluidFilter(world, x, y, z);
   for (int i = 0; i < CONDUIT_FILTER_SLOTS; i++) {
+    unsigned flags = GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK;
+    if (fluidFilter)
+      flags |= GUI_SLOT_FLAG_FLUID_TANK;
     int idx = Gui_AddSlotEx(
         &game->gui,
         (Rectangle){(float)(gx + (i % 3) * step), (float)(gy + (i / 3) * step),
                     (float)l.slotSize, (float)l.slotSize},
-        NULL, GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, i, NULL);
+        NULL, flags, i, NULL);
     GuiSlot *s = &game->gui.slots[idx];
     s->onClick = ConduitFilterClick;
     s->stack = &s->ghost;
-    ItemId id = ConduitFilterGet(world, x, y, z, i);
-    if (id != ITEM_NONE)
-      s->ghost = (ItemStack){id, 1, {0, 0}};
+    uint32_t id = ConduitFilterGet(world, x, y, z, i);
+    if (id == 0)
+      continue;
+    if (fluidFilter)
+      s->ghostFluid = (FluidStack){(FluidId)id, 1000};
+    else
+      s->ghost = (ItemStack){(ItemId)id, 1, {0, 0}};
   }
   Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                       l.slotSize, l.pad);
@@ -243,9 +284,16 @@ static void FluidConduitTick(World *world, int x, int y, int z, BlockId id,
     if (neighborConduit)
       continue;
     int tanks = FluidCap_TankCount(&nb);
-    for (int t = 0; t < tanks; t++)
+    for (int t = 0; t < tanks; t++) {
+      FluidStack src = {0};
+      uint32_t srcCap = 0;
+      if (!FluidCap_Get(&nb, t, &src, &srcCap) || src.amount == 0)
+        continue;
+      if (!ConduitFilterAllows(st, true, src.id))
+        continue;
       FluidCap_TransferOnSide(&nb, t, &self, 0, FLUID_CONDUIT_RATE,
                               BlockDir_Opposite(face), face);
+    }
   }
   RouteConduitFluid(world, x, y, z, &self);
 }
@@ -443,7 +491,7 @@ static void ItemConduitTick(World *world, int x, int y, int z, BlockId id,
       if (!ItemSlotExtractable(world, nx, ny, nz, s))
         continue;
       ItemStack src = {0};
-      if (ItemCap_Get(&nb, s, &src) && !ConduitFilterAllows(st, src.id))
+      if (ItemCap_Get(&nb, s, &src) && !ConduitFilterAllows(st, false, src.id))
         continue;
       ItemCap_TransferOnSide(&nb, s, &self, 0, ITEM_CONDUIT_RATE,
                              BlockDir_Opposite(face), face);

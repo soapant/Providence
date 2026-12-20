@@ -251,6 +251,32 @@ int main(void) {
     assert(got.amount == 0);
   }
 
+  {
+    int x0 = 18, z0 = 26;
+    Place(x0, y, z0, "Test Fluid Source");
+    Place(x0 + 1, y, z0, "Fluid Conduit");
+    Place(x0 + 2, y, z0, "Test Fluid Sink");
+    BlockState *kst = World_EnsureBlockState(&w, x0 + 1, y, z0);
+    assert(kst != NULL);
+    assert(BlockState_SetInt(kst, BLOCK_FACE_MODE_KEY, 1 << BLOCK_DIR_POS_X));
+    FluidId water = Fluid_FromName("water");
+    FluidId steam = Fluid_FromName("steam");
+    assert(water != FLUID_NONE && steam != FLUID_NONE);
+    assert(BlockState_SetFluid(kst, "filter0", steam));
+    assert(World_BlockStateSetFluid(&w, x0, y, z0, 0, water, 2000, 8000));
+    for (int t = 0; t < 120; t++)
+      World_Tick(&w);
+    FluidStack got = {0};
+    uint32_t cap = 0;
+    assert(World_BlockStateGetFluid(&w, x0 + 2, y, z0, 0, &got, &cap));
+    assert(got.amount == 0);
+    assert(BlockState_SetFluid(kst, "filter0", water));
+    for (int t = 0; t < 120; t++)
+      World_Tick(&w);
+    assert(World_BlockStateGetFluid(&w, x0 + 2, y, z0, 0, &got, &cap));
+    assert(got.id == water && got.amount > 0);
+  }
+
   World_Unload(&w);
   CloseWindow();
   printf("ok\n");

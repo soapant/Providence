@@ -955,6 +955,16 @@ ItemId BlockState_GetItem(BlockState *state, const char *key, ItemId fallback) {
   return fallback;
 }
 
+FluidId BlockState_GetFluid(BlockState *state, const char *key,
+                           FluidId fallback) {
+  BlockKV *e = BlockState_KVFind(state, key);
+  if (e == NULL)
+    return fallback;
+  if (e->type == BLOCK_KV_FLUID || e->type == BLOCK_KV_INT)
+    return (FluidId)e->i;
+  return fallback;
+}
+
 bool BlockState_SetInt(BlockState *state, const char *key, int32_t value) {
   BlockKV *e = KVSlot(state, key);
   if (e == NULL)
@@ -1009,6 +1019,22 @@ bool BlockState_SetItem(BlockState *state, const char *key, ItemId id) {
     Item *it = Item_Get(id);
     if (it != NULL && it->name != NULL)
       strncpy(e->s, it->name, sizeof(e->s) - 1);
+  }
+  state->version++;
+  return true;
+}
+
+bool BlockState_SetFluid(BlockState *state, const char *key, FluidId id) {
+  BlockKV *e = KVSlot(state, key);
+  if (e == NULL)
+    return false;
+  e->type = BLOCK_KV_FLUID;
+  e->i = id;
+  memset(e->s, 0, sizeof(e->s));
+  if (id != FLUID_NONE) {
+    Fluid *fl = Fluid_Get(id);
+    if (fl != NULL && fl->name != NULL)
+      strncpy(e->s, fl->name, sizeof(e->s) - 1);
   }
   state->version++;
   return true;

@@ -1599,6 +1599,8 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
           e->b = b;
           if (e->type == BLOCK_KV_ITEM)
             e->i = (int32_t)Item_FromName(e->s);
+          else if (e->type == BLOCK_KV_FLUID)
+            e->i = (int32_t)Fluid_FromName(e->s);
         }
       }
       if (ok && version >= 4) {
