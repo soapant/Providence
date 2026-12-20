@@ -76,6 +76,36 @@ int main(void) {
   assert(World_BlockStateGetSlot(&game.world, cx, cy, cz, 0, &got));
   assert(got.id == sand && got.count == 7);
 
+  int gx = mx + 1, gy = my, gz = mz;
+  BlockId genBlock = Block_FromName("Burner Generator");
+  assert(genBlock != BLOCK_AIR);
+  World_SetBlock(&game.world, gx, gy, gz, genBlock);
+  WaitForState(gx, gy, gz);
+  assert(World_BlockStateEnsureEnergy(&game.world, gx, gy, gz, 1));
+  assert(World_BlockStateEnsureEnergy(&game.world, mx, my, mz, 1));
+  assert(World_BlockStateSetEnergyEx(&game.world, gx, gy, gz, 0, 500, 1000, 0,
+                                     0));
+  assert(World_BlockStateSetEnergyEx(&game.world, mx, my, mz, 0, 0, 1000, 0, 0));
+  while (Machine_SideIoMode(&game.world, mx, my, mz, BLOCK_DIR_POS_X) != 1)
+    assert(Machine_CycleSideIo(&game.world, mx, my, mz, BLOCK_DIR_POS_X));
+  Machine_AutoIo(&game.world, mx, my, mz, m);
+  U128 ma = 0, mc = 0, ga = 0, gc = 0;
+  assert(World_BlockStateGetEnergy(&game.world, mx, my, mz, 0, &ma, &mc));
+  assert(World_BlockStateGetEnergy(&game.world, gx, gy, gz, 0, &ga, &gc));
+  assert(ma > 0 && ga == 500 - ma);
+
+  assert(World_BlockStateSetEnergyEx(&game.world, gx, gy, gz, 0, 500, 1000, 0,
+                                     0));
+  assert(World_BlockStateSetEnergyEx(&game.world, mx, my, mz, 0, 0, 1000, 0, 0));
+  while (Machine_SideIoMode(&game.world, gx, gy, gz, BLOCK_DIR_NEG_X) != 2)
+    assert(Machine_CycleSideIo(&game.world, gx, gy, gz, BLOCK_DIR_NEG_X));
+  const MachineDef *gm = Block_GetMachineDef(genBlock);
+  assert(gm != NULL);
+  Machine_AutoIo(&game.world, gx, gy, gz, gm);
+  assert(World_BlockStateGetEnergy(&game.world, mx, my, mz, 0, &ma, &mc));
+  assert(World_BlockStateGetEnergy(&game.world, gx, gy, gz, 0, &ga, &gc));
+  assert(ma > 0 && ga == 500 - ma);
+
   printf("ok\n");
   return 0;
 }

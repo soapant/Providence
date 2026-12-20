@@ -1223,6 +1223,66 @@ static void MachineAutoFluidPush(World *w, int x, int y, int z,
   }
 }
 
+static U128 MachineAutoEuRate(const MachineDef *m) {
+  uint64_t rate =
+      m != NULL ? VoltageTier_EuPerTick((VoltageTier)m->voltageTier) : 0;
+  return rate > 0 ? (U128)rate : (U128)1;
+}
+
+static void MachineAutoEnergyPull(World *w, int x, int y, int z,
+                                  const MachineDef *m, BlockDir side) {
+  if (m->energyStorageCount <= 0)
+    return;
+  int nx, ny, nz;
+  if (!MachineSideNeighbor(x, y, z, side, &nx, &ny, &nz))
+    return;
+  BlockDir nbSide = BlockDir_Opposite(side);
+  EnergyCapability nb = {0};
+  if (!World_GetEnergyCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
+    return;
+  EnergyCapability self = {0};
+  if (!World_GetEnergyCapability(w, x, y, z, &self))
+    return;
+  U128 budget = MachineAutoEuRate(m);
+  int nbStorages = EnergyCap_StorageCount(&nb);
+  for (int s = 0; s < nbStorages && budget > 0; s++) {
+    for (int ms = 0; ms < m->energyStorageCount && budget > 0; ms++) {
+      if (!m->energyStorages[ms].input)
+        continue;
+      U128 moved =
+          EnergyCap_TransferOnSide(&nb, s, &self, ms, budget, nbSide, side);
+      budget -= moved;
+    }
+  }
+}
+
+static void MachineAutoEnergyPush(World *w, int x, int y, int z,
+                                  const MachineDef *m, BlockDir side) {
+  if (m->energyStorageCount <= 0)
+    return;
+  int nx, ny, nz;
+  if (!MachineSideNeighbor(x, y, z, side, &nx, &ny, &nz))
+    return;
+  BlockDir nbSide = BlockDir_Opposite(side);
+  EnergyCapability nb = {0};
+  if (!World_GetEnergyCapabilityOnSide(w, nx, ny, nz, nbSide, &nb))
+    return;
+  EnergyCapability self = {0};
+  if (!World_GetEnergyCapability(w, x, y, z, &self))
+    return;
+  U128 budget = MachineAutoEuRate(m);
+  int nbStorages = EnergyCap_StorageCount(&nb);
+  for (int ms = 0; ms < m->energyStorageCount && budget > 0; ms++) {
+    if (!m->energyStorages[ms].output)
+      continue;
+    for (int s = 0; s < nbStorages && budget > 0; s++) {
+      U128 moved =
+          EnergyCap_TransferOnSide(&self, ms, &nb, s, budget, side, nbSide);
+      budget -= moved;
+    }
+  }
+}
+
 bool Machine_SideConfigured(World *world, int x, int y, int z, BlockDir side) {
   const MachineDef *m =
       Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
@@ -1288,9 +1348,11 @@ void Machine_AutoIo(World *w, int x, int y, int z, const MachineDef *m) {
     if (mode == 1) {
       MachineAutoItemPull(w, x, y, z, m, side);
       MachineAutoFluidPull(w, x, y, z, m, side);
+      MachineAutoEnergyPull(w, x, y, z, m, side);
     } else if (mode == 2) {
       MachineAutoItemPush(w, x, y, z, m, side);
       MachineAutoFluidPush(w, x, y, z, m, side);
+      MachineAutoEnergyPush(w, x, y, z, m, side);
     }
   }
 }
