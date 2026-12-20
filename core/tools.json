@@ -104,24 +104,6 @@
           false
         ]
       ]
-    },
-    {
-      "name": "Knife",
-      "file": "knife",
-      "layers": [
-        [
-          "knife_base",
-          true
-        ],
-        [
-          "knife",
-          true
-        ],
-        [
-          "knife_overlay",
-          false
-        ]
-      ]
     }
   ]
 }
