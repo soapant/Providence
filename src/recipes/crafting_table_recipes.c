@@ -67,7 +67,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
              VoltageTier_Name(td->tier));
     snprintf(keyBuf, sizeof(keyBuf), "P=%s", plateName);
     Recipes_SetContext("crafting_table", td->tier);
-    shaped(outBuf, "PPP", "P.P", "PPP", keyBuf);
+    shaped(outBuf, "PPP", "PTP", "PPP", keyBuf,"T=~1 tool:wrench");
     Recipes_SetContext("crafting_table", VOLT_ULV);
     recipe_tier(td->tier,
                 "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "

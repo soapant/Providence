@@ -29,7 +29,6 @@ static void ToolMaterialRecipes(const MaterialData *mat, void *user) {
   shaped(outBuf, "P.P", "PPP", ".H.", keyBuf, "H=~1 tool:hammer");
   Recipes_SetContext("crafting_table", VOLT_ULV);
   snprintf(ing, sizeof(ing), "1 %s + 1 Stick", plate);
-  Recipe_AddTieredAt(tier, "%s + 1 Stick + ~1 tool:file -> 1 %s Knife", ing, display);
 }
 
 RECIPE_MODULE(ToolRecipes, "crafting_table", VOLT_ULV) {
