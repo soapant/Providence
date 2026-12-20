@@ -9,6 +9,8 @@ RECIPE_MODULE(ElectrolyzerRecipes, "electrolyzer", VOLT_ULV) {
          "1000 mB Hydrogen");
   recipe("1000 mB Salt Water -> 700 mB Chlorine + 700 mB Hydrogen + "
          "1 Sodium Hydroxide Dust");
+
+  recipe("1b Water -> 2b Hydrogen + 1b Oxygen");
 }
 
 RECIPE_MODULE(ElectrolyzerRecipesLV, "electrolyzer", VOLT_LV) {

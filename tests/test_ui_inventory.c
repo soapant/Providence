@@ -277,6 +277,17 @@ int main(void) {
     game.cursorStack = (ItemStack){cell, 1, {0, 0}};
     assert(InvFluidCellClick(&game, fsl, false, true));
     assert(game.cursorStack.fluid.id != FLUID_NONE);
+    game.cursorStack = (ItemStack){0};
+    GuiSlot_Click(fsl, &game.cursorStack, GUI_MOUSE_LEFT, &listScreen);
+    assert(game.cursorStack.id != ITEM_NONE && game.cursorStack.count == 1);
+    assert(Item_Get(game.cursorStack.id)->fluidCapacity > 0);
+    assert(game.cursorStack.fluid.id == fsl->fluidEntry);
+    assert(game.cursorStack.fluid.amount ==
+           Item_Get(game.cursorStack.id)->fluidCapacity);
+    game.cursorStack = (ItemStack){cell, 1, {0, 0}};
+    GuiSlot_Click(fsl, &game.cursorStack, GUI_MOUSE_LEFT, &listScreen);
+    assert(game.cursorStack.id != cell);
+    assert(game.cursorStack.fluid.id == fsl->fluidEntry);
     GuiScreen_Free(&listScreen);
   }
 

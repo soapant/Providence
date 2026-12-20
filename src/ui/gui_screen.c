@@ -439,8 +439,40 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
   if (slot->flags & GUI_SLOT_FLAG_FLUID_TANK)
     return;
   if (slot->flags & GUI_SLOT_FLAG_ITEM_LIST) {
-    if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST)
+    if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
+      ItemId cell = ITEM_NONE;
+      for (ItemId i = 1; i < (ItemId)Item_Count() && cell == ITEM_NONE; i++) {
+        Item *it = Item_Get(i);
+        if (it != NULL && it->fluidCapacity > 0 && Item_HasTag(i, "fluid_container"))
+          cell = i;
+      }
+      if (cell == ITEM_NONE || slot->fluidEntry == FLUID_NONE)
+        return;
+      Item *cellItem = Item_Get(cell);
+      uint32_t amount = cellItem != NULL ? cellItem->fluidCapacity : 0;
+      uint64_t maxs = MaxStack(cell);
+      if (button == GUI_MOUSE_RIGHT) {
+        if (cursor->count == 0 ||
+            (cursor->id == cell && cursor->fluid.id == slot->fluidEntry)) {
+          if (cursor->id == 0)
+            *cursor = (ItemStack){cell, 0, {slot->fluidEntry, amount}};
+          if (cursor->count < maxs)
+            cursor->count++;
+        }
+      } else {
+        bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+        uint64_t give = shift ? maxs : 1;
+        if (cursor->id == cell && cursor->fluid.id == slot->fluidEntry &&
+            cursor->count < maxs) {
+          cursor->count += give;
+          if (cursor->count > maxs)
+            cursor->count = maxs;
+        } else {
+          *cursor = (ItemStack){cell, give, {slot->fluidEntry, amount}};
+        }
+      }
       return;
+    }
     if (slotStack->count == 0)
       return;
     uint64_t maxs = MaxStack(slotStack->id);
