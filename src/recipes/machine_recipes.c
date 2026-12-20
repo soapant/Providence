@@ -125,6 +125,10 @@ static void BuildMachineRecipes(bool assembler) {
       "1 material_pipe + 1 Steel Grinding Balls + 2 "
       "material_gear + 1 voltage_motor + 2 Ball Bearing",
       assembler);
+  MachineRecipeRange("Crusher",
+      "1 Steel Grinding Balls + 2 "
+      "material_gear + 1 voltage_motor + 2 voltage_piston + 1 Gasket",
+      assembler);
   MachineRecipeRange("Acid Plant",
       "1 Steel Furnace Shell + 2 Steel Gas Tank + 1 Steel Baffles +"
       "1 voltage_pump + 1 material_pipe + 1 Ceramic Tiles + 1 Flow Meter",

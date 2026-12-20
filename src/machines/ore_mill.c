@@ -24,7 +24,7 @@ static void OreMillInit(void) {
               {.input = true},
               {.output = true},
           },
-      .defaultTime = 100,
+      .defaultTime = 120,
   };
   Machine_RegisterSimple(&def);
 }
