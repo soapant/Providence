@@ -85,6 +85,21 @@ static void ColorfulBlockTex(char *out, size_t cap, const char *color,
 static char registeredFamilies[COLORFUL_MAX_FAMILIES][64];
 static int registeredFamilyCount;
 
+typedef struct {
+  char name[64];
+  uint8_t ctmInset;
+} ColorfulFamilyMeta;
+
+static ColorfulFamilyMeta familyMeta[COLORFUL_MAX_FAMILIES];
+static int familyMetaCount;
+
+static uint8_t ColorfulFamilyInset(const char *family) {
+  for (int i = 0; i < familyMetaCount; i++)
+    if (strcmp(familyMeta[i].name, family) == 0)
+      return familyMeta[i].ctmInset;
+  return 0;
+}
+
 static bool ColorfulFamilyRegistered(const char *family) {
   for (int i = 0; i < registeredFamilyCount; i++)
     if (strcmp(registeredFamilies[i], family) == 0)
@@ -95,7 +110,8 @@ static bool ColorfulFamilyRegistered(const char *family) {
 static void ColorfulRegisterFamilyBlocks(const char *family,
                                          const char *display, float hardness,
                                          bool usePlain, bool useTop,
-                                         bool useSide, bool useBottom) {
+                                         bool useSide, bool useBottom,
+                                         uint8_t ctmInset) {
   if (family[0] == '\0' || registeredFamilyCount >= COLORFUL_MAX_FAMILIES)
     return;
   if (ColorfulFamilyRegistered(family))
@@ -144,6 +160,7 @@ static void ColorfulRegisterFamilyBlocks(const char *family,
       def.tex[f] = tex[f];
     def.solid = true;
     def.hardness = hardness;
+    def.ctmInset = ctmInset;
     def.drop = name;
     def.tags = tags;
     Block_Register(def);
@@ -168,10 +185,18 @@ static void ColorfulRegisterJsonFamilies(void) {
     bool hasBottom = Json_Get(j, "texBottom") != NULL;
     bool hasTex = Json_Get(j, "tex") != NULL;
     float hardness = (float)Json_Num(Json_Get(j, "hardness"), 1.0);
+    if (familyMetaCount < COLORFUL_MAX_FAMILIES) {
+      ColorfulStr(familyMeta[familyMetaCount].name,
+                  sizeof(familyMeta[familyMetaCount].name), family);
+      familyMeta[familyMetaCount].ctmInset =
+          (uint8_t)Json_Num(Json_Get(j, "ctmInset"), 0);
+      familyMetaCount++;
+    }
     if (!hasTex && !hasTop && !hasSide && !hasBottom)
       continue;
     ColorfulRegisterFamilyBlocks(family, display, hardness, hasTex, hasTop,
-                                 hasSide, hasBottom);
+                                 hasSide, hasBottom,
+                                 ColorfulFamilyInset(family));
   }
   Json_Free(root);
 }
@@ -232,7 +257,7 @@ static void ColorfulRegisterDiscoveredFamilies(void) {
     char display[96];
     ColorfulDisplayName(names[i], display, sizeof(display));
     ColorfulRegisterFamilyBlocks(names[i], display, 1.5f, true, false, false,
-                                 false);
+                                 false, ColorfulFamilyInset(names[i]));
   }
   free(names);
 }

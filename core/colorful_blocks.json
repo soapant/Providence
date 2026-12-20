@@ -20,6 +20,7 @@
     {"name": "coal_block", "display": "Coal Block", "tex": "assets/block/coal_block.png", "hardness": 3.0},
     {"name": "iron_block", "display": "Iron Block", "tex": "assets/block/iron_block.png", "hardness": 3.0},
     {"name": "gold_block", "display": "Gold Block", "tex": "assets/block/gold_block.png", "hardness": 3.0},
-    {"name": "diamond_block", "display": "Diamond Block", "tex": "assets/block/diamond_block.png", "hardness": 3.0}
+    {"name": "diamond_block", "display": "Diamond Block", "tex": "assets/block/diamond_block.png", "hardness": 3.0},
+    {"name": "yot", "ctmInset": 4}
   ]
 }
