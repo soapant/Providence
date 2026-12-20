@@ -297,7 +297,7 @@ static bool ChainApply(GameState *game, const ChainPool *start,
     }
   }
   for (int i = 0; i < addCount; i++)
-    AddToInventory(game->mainInv, INV_SLOTS, adds[i]);
+    Inv_Add(game->mainInv, INV_SLOTS, adds[i]);
   return true;
 }
 

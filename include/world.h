@@ -331,6 +331,23 @@ BlockState *World_EnsureBlockState(World *world, int x, int y, int z);
 void World_ClearBlockState(World *world, int x, int y, int z);
 bool World_BlockStateSetInt(World *world, int x, int y, int z, const char *key,
                             int32_t value);
+bool World_FilterModeGet(World *world, int x, int y, int z);
+bool World_FilterModeSet(World *world, int x, int y, int z, bool blacklist);
+uint32_t World_FilterGet(World *world, int x, int y, int z, bool fluid,
+                         int slot);
+bool World_FilterSet(World *world, int x, int y, int z, bool fluid, int slot,
+                     uint32_t id);
+bool BlockState_FilterAllows(BlockState *state, bool fluid, uint32_t id);
+bool World_FilterAllows(World *world, int x, int y, int z, bool fluid,
+                        uint32_t id);
+int World_FaceMode(World *world, int x, int y, int z);
+int World_FaceOff(World *world, int x, int y, int z);
+bool World_SetFaceMode(World *world, int x, int y, int z, int mode, int off);
+bool World_CycleFaceMode(World *world, int x, int y, int z, BlockDir face);
+typedef bool (*FacePlaneFn)(void *user, int x, int y, int z);
+int World_ForEachFacePlane(World *world, int x, int y, int z, BlockDir normal,
+                           BlockId planeBlock, int limit, FacePlaneFn fn,
+                           void *user);
 int32_t World_BlockStateGetInt(World *world, int x, int y, int z,
                                const char *key, int32_t fallback);
 bool World_BlockStateEnsureSlots(World *world, int x, int y, int z, int count);

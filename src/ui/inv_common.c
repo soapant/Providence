@@ -104,7 +104,7 @@ bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
           FluidCap_Add(&fc, sl->fluidTank, fs.id, move);
         goto done;
       }
-      AddToInventory(game->mainInv, INV_SLOTS, one);
+      Inv_Add(game->mainInv, INV_SLOTS, one);
       held->count--;
     } else {
       held->fluid.id = fs.id;
@@ -128,16 +128,6 @@ bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
   }
 done:
   return result;
-}
-
-bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
-  for (int i = 0; i < n && item.count > 0; i++)
-    if (inv[i].count > 0)
-      ItemStack_MergeStack(&inv[i], &item, U128_MAX);
-  for (int i = 0; i < n && item.count > 0; i++)
-    if (inv[i].count == 0)
-      ItemStack_MergeStack(&inv[i], &item, U128_MAX);
-  return item.count == 0;
 }
 
 static void MoveRaw(ItemStack *src, ItemStack *dst, int n) {

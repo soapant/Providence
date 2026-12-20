@@ -623,6 +623,13 @@ static void BlockHashSync(void) {
   blockHashIndexed = blockCount;
 }
 
+const char *Block_FilterSlotKey(int slot) {
+  static const char *const keys[BLOCK_FILTER_SLOTS] = {
+      "filter0", "filter1", "filter2", "filter3", "filter4",
+      "filter5", "filter6", "filter7", "filter8"};
+  return slot >= 0 && slot < BLOCK_FILTER_SLOTS ? keys[slot] : NULL;
+}
+
 BlockId Block_FromName(const char *name) {
   if (!name)
     return BLOCK_AIR;
@@ -784,6 +791,16 @@ BlockId Connectable_Register(const ConnectableDef *def) {
     return BLOCK_AIR;
   BlockDef b = def->block;
   b.shape = BLOCK_SHAPE_CONNECTABLE;
+  b.solid = true;
+  b.transparent = true;
+  if (b.hardness <= 0.0f)
+    b.hardness = 0.5f;
+  if (b.drop == NULL)
+    b.drop = b.name;
+  if (b.slotTex == NULL)
+    b.slotTex = b.tex[2];
+  if (b.tick != NULL)
+    b.tickOnPlace = true;
   if (b.tags == NULL)
     b.tags = def->tags;
   BlockId id = Block_Register(b);
@@ -1231,6 +1248,15 @@ BlockFacing BlockFacing_FromForward(Vector3 forward) {
   if (fabsf(forward.x) > fabsf(forward.z))
     return forward.x > 0.0f ? BLOCK_FACING_POS_X : BLOCK_FACING_NEG_X;
   return forward.z > 0.0f ? BLOCK_FACING_POS_Z : BLOCK_FACING_NEG_Z;
+}
+
+BlockDir BlockDir_FromNormal(Vector3 normal) {
+  float ax = fabsf(normal.x), ay = fabsf(normal.y), az = fabsf(normal.z);
+  if (ax >= ay && ax >= az)
+    return normal.x >= 0.0f ? BLOCK_DIR_POS_X : BLOCK_DIR_NEG_X;
+  if (ay >= az)
+    return normal.y >= 0.0f ? BLOCK_DIR_POS_Y : BLOCK_DIR_NEG_Y;
+  return normal.z >= 0.0f ? BLOCK_DIR_POS_Z : BLOCK_DIR_NEG_Z;
 }
 
 void BlockFacing_ToXZ(BlockFacing facing, int *dx, int *dz) {

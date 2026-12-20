@@ -424,7 +424,7 @@ void UiInventory_Update(GameState *game) {
             memcpy(before, game->craftInv, sizeof(before));
             Recipes_Consume(r, game->craftInv, 9);
             RecordCraftConsume(before, game->craftInv, 9, &res);
-            AddToInventory(game->mainInv, INV_SLOTS, res);
+            Inv_Add(game->mainInv, INV_SLOTS, res);
           }
         } else {
           bool canTake =

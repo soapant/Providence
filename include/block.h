@@ -283,6 +283,7 @@ const BlockDef *Block_GetDef(BlockId id);
 BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
                                       uint16_t *out);
 BlockId Block_FromName(const char *name);
+const char *Block_FilterSlotKey(int slot);
 FaceUV Block_GetFaceUV(BlockId id, int face);
 FaceUV Block_GetSlotUV(BlockId id);
 bool Block_HasSlotTex(BlockId id);
@@ -331,3 +332,4 @@ BlockDir BlockDir_WorldToLocal(BlockDir world, BlockFacing facing);
 
 int BlockDir_IsHorizontal(BlockDir dir);
 void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz);
+BlockDir BlockDir_FromNormal(Vector3 normal);

@@ -3,8 +3,6 @@
 #include "gui.h"
 #include "module_init.h"
 #include "recipes.h"
-#include <stddef.h>
-#include <string.h>
 
 #define BACKPACK_SLOT_COUNT 54
 #define BACKPACK_COLS 9
@@ -30,42 +28,8 @@ static bool Backpack_TryOpen(GameState *game, ItemStack *stack) {
   ItemStack *slots = ItemInstance_Get("backpack", stack);
   if (slots == NULL)
     return false;
-  GuiLayout l = Gui_MakeLayout(game->w, game->h);
-  int step = l.slotSize + l.pad;
-  int rows = BACKPACK_SLOT_COUNT / BACKPACK_COLS;
-  l.panelH =
-      l.pad + 20 + rows * step + 8 + (MAIN_INV_SLOTS / 9 + 1) * step + l.pad;
-  l.panelY = (game->h - l.panelH) / 2;
-  if (l.panelY < 4)
-    l.panelY = 4;
-  l.contentY = l.panelY + l.pad + 20;
-  l.mainY = l.contentY + rows * step + 8;
-  GuiScreen_Clear(&game->gui);
-  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH,
-                 "Backpack");
-  game->gui.screenKind = BACKPACK_SCREEN_KIND;
-  game->gui.detached = true;
-  game->gui.contentY = l.contentY;
-  game->gui.mainY = l.mainY;
-  game->gui.showItemList = true;
-  Rectangle viewport = {(float)l.contentX, (float)l.contentY,
-                        (float)(l.panelW - l.pad * 2),
-                        (float)(l.mainY - l.contentY)};
-  Gui_BeginScrollArea(&game->gui, viewport);
-  for (int i = 0; i < BACKPACK_SLOT_COUNT; i++) {
-    Rectangle rect = {(float)(viewport.x + (i % BACKPACK_COLS) * step),
-                      (float)(viewport.y + (i / BACKPACK_COLS) * step),
-                      (float)l.slotSize, (float)l.slotSize};
-    Gui_AddSlotEx(&game->gui, rect, &slots[i], GUI_SLOT_FLAG_CONTAINER, i,
-                  NULL);
-  }
-  Gui_EndScrollArea(&game->gui);
-  Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
-                      l.slotSize, l.pad);
-  game->guiOpen = true;
-  game->invOpen = true;
-  Game_EnterGuiMode(game);
-  return true;
+  return Gui_OpenItemContainer(game, "Backpack", slots, BACKPACK_SLOT_COUNT,
+                               BACKPACK_COLS, BACKPACK_SCREEN_KIND);
 }
 
 static bool BackpackIsOpen(GameState *game) {
@@ -103,19 +67,13 @@ static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
   return button == ITEM_USE_RIGHT && Backpack_TryOpen(game, stack);
 }
 
-static bool BackpackUseRule(const Item *item) {
-  return item != NULL && item->instanceKind != NULL &&
-         strcmp(item->instanceKind, "backpack") == 0;
-}
-
 static void BackpackInit(void) {
   Input_RegisterKeybind(KEY_B, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
                         BackpackKeybind, NULL);
   ItemInstance_RegisterKind(&backpackKind);
-  Item_RegisterUseRule(BackpackUseRule, BackpackUse);
+  Item_RegisterUseRuleKind("backpack", BackpackUse);
   static ItemDef def = {
       .name = "Backpack",
-      .displayName = "Backpack",
       .icon = "assets/item/backpack.png",
       .maxStack = 1,
       .type = ITEM_TYPE_MATERIAL,

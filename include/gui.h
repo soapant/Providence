@@ -167,6 +167,12 @@ typedef struct GuiLayout {
   int mainX, mainY;
 } GuiLayout;
 
+GuiScreen *Gui_Open(struct GameState *game, const char *title);
+bool Gui_OpenItemContainer(struct GameState *game, const char *title,
+                           ItemStack *slots, int slotCount, int cols,
+                           int screenKind);
+int Gui_AddFilterGrid(GuiScreen *scr, int x, int y, int cols, int rows,
+                      int slotSize, int pad, bool fluid);
 GuiLayout Gui_MakeLayout(int screenW, int screenH);
 void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l);
 void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m,

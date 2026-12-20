@@ -542,6 +542,46 @@ static uint32_t FluidTransferWithCtx(const CapCtx *srcCtx,
   return added;
 }
 
+uint32_t FluidCap_DrainInto(const FluidCapability *cap, int tank,
+                            FluidStack *dst, uint32_t dstCapacity,
+                            uint32_t max) {
+  if (cap == NULL || dst == NULL || max == 0)
+    return 0;
+  FluidStack cur = {0};
+  uint32_t tankCap = 0;
+  if (!FluidCap_Get(cap, tank, &cur, &tankCap) || cur.id == FLUID_NONE ||
+      cur.amount == 0)
+    return 0;
+  if (dst->id != FLUID_NONE && dst->id != cur.id)
+    return 0;
+  uint32_t space = dstCapacity > dst->amount ? dstCapacity - dst->amount : 0;
+  if (space > max)
+    space = max;
+  if (space == 0)
+    return 0;
+  uint32_t moved = FluidCap_Remove(cap, tank, cur.id, space);
+  if (moved > 0) {
+    dst->id = cur.id;
+    dst->amount += moved;
+  }
+  return moved;
+}
+
+uint32_t FluidCap_FillFrom(const FluidCapability *cap, int tank,
+                           FluidStack *src, uint32_t max) {
+  if (cap == NULL || src == NULL || src->id == FLUID_NONE || src->amount == 0 ||
+      max == 0)
+    return 0;
+  uint32_t want = src->amount < max ? src->amount : max;
+  uint32_t moved = FluidCap_Add(cap, tank, src->id, want);
+  if (moved > 0) {
+    src->amount -= moved;
+    if (src->amount == 0)
+      src->id = FLUID_NONE;
+  }
+  return moved;
+}
+
 uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
                                  const FluidCapability *dst, int dstTank,
                                  uint32_t amount, BlockDir srcSide,

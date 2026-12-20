@@ -309,11 +309,9 @@ bool Cable_Register(CableDef def) {
   _b.tex[3] = stored.sideTex;
   _b.tex[4] = stored.sideTex;
   _b.tex[5] = stored.sideTex;
-  _b.solid = true;
-  _b.transparent = true;
   _b.shape = BLOCK_SHAPE_CONNECTABLE;
-  _b.hardness = stored.hardness > 0.0f ? stored.hardness : 0.5f;
-  _b.drop = stored.drop != NULL ? stored.drop : stored.name;
+  _b.hardness = stored.hardness;
+  _b.drop = stored.drop;
   _b.slotTex = stored.slotTex != NULL ? stored.slotTex : stored.sideTex;
   _b.cableAmps = stored.amps;
   _b.cableMaxTier = (uint8_t)stored.maxTier;
@@ -337,7 +335,6 @@ bool Cable_Register(CableDef def) {
   _b.energyPorts[0].hasTier = true;
   _b.tick = CableTick;
   _b.tickInterval = 4; /* rates in CableTick are scaled x4 to match */
-  _b.tickOnPlace = true;
   {
     char tags[32];
     if (stored.amps == 1)

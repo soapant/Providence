@@ -90,9 +90,9 @@ int main(void) {
     assert(StacksMatch((ItemStack){in, 1, {0, 0}}, (ItemStack){in, 5, {0, 0}}));
     assert(
         !StacksMatch((ItemStack){in, 1, {0, 0}}, (ItemStack){out, 1, {0, 0}}));
-    assert(AddToInventory(inv, 4, (ItemStack){in, maxs + 36, {0, 0}}));
+    assert(Inv_Add(inv, 4, (ItemStack){in, maxs + 36, {0, 0}}));
     assert(inv[0].count == maxs && inv[1].count == 36);
-    assert(AddToInventory(inv, 4, (ItemStack){in, maxs - 36 + 2, {0, 0}}));
+    assert(Inv_Add(inv, 4, (ItemStack){in, maxs - 36 + 2, {0, 0}}));
     assert(inv[1].count == maxs && inv[2].count == 2);
     ItemStack rest = (ItemStack){in, maxs + 3, {0, 0}};
     InvTransferInto(inv, 4, &rest);

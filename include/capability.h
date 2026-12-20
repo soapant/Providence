@@ -79,6 +79,11 @@ uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
                       uint32_t amount);
 uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
                          uint32_t amount);
+uint32_t FluidCap_DrainInto(const FluidCapability *cap, int tank,
+                            FluidStack *dst, uint32_t dstCapacity,
+                            uint32_t max);
+uint32_t FluidCap_FillFrom(const FluidCapability *cap, int tank,
+                           FluidStack *src, uint32_t max);
 uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
                                  const FluidCapability *dst, int dstTank,
                                  uint32_t amount, BlockDir srcSide,

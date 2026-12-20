@@ -1533,6 +1533,60 @@ int World_GetBlock(World *world, int x, int y, int z) {
   return out;
 }
 
+int World_ForEachFacePlane(World *world, int x, int y, int z, BlockDir normal,
+                           BlockId planeBlock, int limit, FacePlaneFn fn,
+                           void *user) {
+  if (world == NULL || fn == NULL || limit <= 0 || normal < 0 ||
+      normal >= BLOCK_DIR_COUNT)
+    return 0;
+  int nx, ny, nz;
+  BlockDir_Delta(normal, &nx, &ny, &nz);
+  typedef struct {
+    int x, y, z;
+  } Cell;
+  Cell *queue = malloc(sizeof(Cell) * (size_t)limit);
+  Cell *visited = malloc(sizeof(Cell) * (size_t)limit);
+  if (queue == NULL || visited == NULL) {
+    free(queue);
+    free(visited);
+    return 0;
+  }
+  int qh = 0, qt = 0, seen = 0, done = 0;
+  queue[qt++] = (Cell){x, y, z};
+  visited[seen++] = queue[0];
+  while (qh < qt && done < limit) {
+    Cell c = queue[qh++];
+    if (c.y < WORLD_HEIGHT_BASE || c.y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+      continue;
+    BlockId support =
+        (BlockId)World_GetBlock(world, c.x - nx, c.y - ny, c.z - nz);
+    if (support != planeBlock)
+      continue;
+    done++;
+    if (!fn(user, c.x, c.y, c.z))
+      break;
+    for (int d = 0; d < BLOCK_DIR_COUNT; d++) {
+      int dx, dy, dz;
+      BlockDir_Delta((BlockDir)d, &dx, &dy, &dz);
+      if (dx * nx + dy * ny + dz * nz != 0)
+        continue;
+      int cx = c.x + dx, cy = c.y + dy, cz = c.z + dz;
+      if (seen >= limit)
+        continue;
+      bool dup = false;
+      for (int i = 0; i < seen && !dup; i++)
+        dup = visited[i].x == cx && visited[i].y == cy && visited[i].z == cz;
+      if (dup)
+        continue;
+      visited[seen++] = (Cell){cx, cy, cz};
+      queue[qt++] = (Cell){cx, cy, cz};
+    }
+  }
+  free(queue);
+  free(visited);
+  return done;
+}
+
 typedef struct {
   int nx, ny, nz;
   int sx, sy, sz;

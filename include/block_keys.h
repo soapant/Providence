@@ -8,6 +8,9 @@
 #define BLOCK_CTRL_Z_KEY "ctrlZ"
 #define BLOCK_CTRL_ID_KEY "ctrlId"
 
+#define BLOCK_FILTER_MODE_KEY "filterMode"
+#define BLOCK_FILTER_SLOTS 9
+
 #define BLOCK_MB_FORMED_KEY "mbFormed"
 #define BLOCK_MB_FACING_KEY "mbFacing"
 #define BLOCK_MB_ROT_KEY "mbRot"

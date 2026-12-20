@@ -1456,6 +1456,44 @@ U128 ItemStack_MergeStack(ItemStack *dst, ItemStack *src, U128 limit) {
   return move;
 }
 
+U128 Inv_Count(const ItemStack *inv, int count, ItemId id) {
+  U128 total = 0;
+  if (inv == NULL)
+    return 0;
+  for (int i = 0; i < count; i++)
+    if (inv[i].id == id)
+      total += inv[i].count;
+  return total;
+}
+
+U128 Inv_Take(ItemStack *inv, int count, ItemId id, U128 amount) {
+  U128 taken = 0;
+  if (inv == NULL || id == ITEM_NONE)
+    return 0;
+  for (int i = 0; i < count && taken < amount; i++) {
+    ItemStack *sl = &inv[i];
+    if (sl->id != id || sl->count == 0 || sl->instanceId != 0)
+      continue;
+    U128 want = amount - taken;
+    U128 take = sl->count < want ? sl->count : want;
+    sl->count -= take;
+    taken += take;
+    if (sl->count == 0)
+      ItemStack_Clear(sl);
+  }
+  return taken;
+}
+
+bool Inv_Add(ItemStack *inv, int count, ItemStack item) {
+  for (int i = 0; i < count && item.count > 0; i++)
+    if (inv[i].count > 0)
+      ItemStack_MergeStack(&inv[i], &item, U128_MAX);
+  for (int i = 0; i < count && item.count > 0; i++)
+    if (inv[i].count == 0)
+      ItemStack_MergeStack(&inv[i], &item, U128_MAX);
+  return item.count == 0;
+}
+
 bool ItemStack_Wear(ItemStack *stack) {
   if (stack == NULL || stack->id == ITEM_NONE)
     return false;
@@ -1471,17 +1509,45 @@ bool ItemStack_Wear(ItemStack *stack) {
 }
 
 typedef struct {
-  bool (*rule)(const Item *item);
+  ItemUseMatchFn match;
+  void *user;
   ItemUseFn fn;
 } ItemUseRuleEntry;
 
 static ItemUseRuleEntry *itemUseRules;
 
-void Item_RegisterUseRule(bool (*rule)(const Item *item), ItemUseFn fn) {
-  if (rule == NULL || fn == NULL)
+void Item_RegisterUseRule(ItemUseMatchFn match, void *user, ItemUseFn fn) {
+  if (match == NULL || fn == NULL)
     return;
-  ItemUseRuleEntry entry = {rule, fn};
+  ItemUseRuleEntry entry = {match, user, fn};
   arrpush(itemUseRules, entry);
+}
+
+static bool UseMatchName(const Item *item, void *user) {
+  return item != NULL && item->name != NULL && user != NULL &&
+         strcmp(item->name, (const char *)user) == 0;
+}
+
+void Item_RegisterUseRuleNamed(const char *name, ItemUseFn fn) {
+  Item_RegisterUseRule(UseMatchName, (void *)name, fn);
+}
+
+static bool UseMatchKind(const Item *item, void *user) {
+  return item != NULL && item->instanceKind != NULL && user != NULL &&
+         strcmp(item->instanceKind, (const char *)user) == 0;
+}
+
+void Item_RegisterUseRuleKind(const char *instanceKind, ItemUseFn fn) {
+  Item_RegisterUseRule(UseMatchKind, (void *)instanceKind, fn);
+}
+
+static bool UseMatchFluid(const Item *item, void *user) {
+  (void)user;
+  return item != NULL && item->fluidCapacity > 0;
+}
+
+void Item_RegisterUseRuleFluid(ItemUseFn fn) {
+  Item_RegisterUseRule(UseMatchFluid, NULL, fn);
 }
 
 void Item_BindUseHandlers(void) {
@@ -1489,7 +1555,7 @@ void Item_BindUseHandlers(void) {
     ItemUseRuleEntry *e = &itemUseRules[r];
     for (ItemId i = 1; i < itemCount; i++) {
       Item *it = &registry[i];
-      if (it->onUse == NULL && e->rule(it))
+      if (it->onUse == NULL && e->match(it, e->user))
         it->onUse = e->fn;
     }
   }

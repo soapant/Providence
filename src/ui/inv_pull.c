@@ -129,7 +129,7 @@ static void PullGroupFromSources(GameState *game, const PullSource *src,
         continue;
       ItemStack add = cur;
       add.count = take;
-      AddToInventory(game->mainInv, INV_SLOTS, add);
+      Inv_Add(game->mainInv, INV_SLOTS, add);
       cur.count -= take;
       if (cur.count == 0)
         ItemStack_Clear(&cur);
@@ -233,7 +233,7 @@ static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
         take = want;
       ItemStack add = cur;
       add.count = take;
-      AddToInventory(game->mainInv, INV_SLOTS, add);
+      Inv_Add(game->mainInv, INV_SLOTS, add);
       cur.count -= take;
       if (cur.count == 0)
         ItemStack_Clear(&cur);
@@ -377,7 +377,7 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
       U128 take = cur.count < room ? cur.count : room;
       ItemStack add = cur;
       add.count = take;
-      AddToInventory(game->mainInv, INV_SLOTS, add);
+      Inv_Add(game->mainInv, INV_SLOTS, add);
       cur.count -= take;
       if (cur.count == 0)
         ItemStack_Clear(&cur);

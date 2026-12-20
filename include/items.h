@@ -26,6 +26,7 @@ typedef struct {
 
 typedef bool (*ItemUseFn)(struct Item *item, ItemStack *stack,
                           struct GameState *game, int button, bool holding);
+typedef bool (*ItemUseMatchFn)(const struct Item *item, void *user);
 
 typedef enum {
   ITEM_TYPE_NONE = 0,
@@ -126,7 +127,10 @@ ItemId Item_FromName(const char *name);
 ItemId Item_ForBlock(uint16_t blockId);
 bool Item_Use(Item *item, ItemStack *stack, struct GameState *game, int button,
               bool holding);
-void Item_RegisterUseRule(bool (*rule)(const Item *item), ItemUseFn fn);
+void Item_RegisterUseRule(ItemUseMatchFn match, void *user, ItemUseFn fn);
+void Item_RegisterUseRuleNamed(const char *name, ItemUseFn fn);
+void Item_RegisterUseRuleKind(const char *instanceKind, ItemUseFn fn);
+void Item_RegisterUseRuleFluid(ItemUseFn fn);
 void Item_BindUseHandlers(void);
 bool Item_HasTag(ItemId id, const char *tag);
 const char *Item_FindTagPrefix(ItemId id, const char *prefix);
@@ -147,3 +151,6 @@ bool ItemStack_CanMergeStack(const ItemStack *dst, const ItemStack *src);
 U128 ItemStack_MergeStack(ItemStack *dst, ItemStack *src, U128 limit);
 bool ItemStack_Merge(ItemStack *dst, ItemId id, U128 count);
 bool ItemStack_Wear(ItemStack *stack);
+U128 Inv_Count(const ItemStack *inv, int count, ItemId id);
+U128 Inv_Take(ItemStack *inv, int count, ItemId id, U128 amount);
+bool Inv_Add(ItemStack *inv, int count, ItemStack item);

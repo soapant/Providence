@@ -219,6 +219,147 @@ int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
   return first;
 }
 
+GuiScreen *Gui_Open(GameState *game, const char *title) {
+  if (game == NULL)
+    return NULL;
+  GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  GuiScreen_Free(&game->gui);
+  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, title);
+  game->gui.contentY = l.contentY;
+  game->gui.mainY = l.mainY;
+  return &game->gui;
+}
+
+static void FilterSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
+                            GuiScreen *scr, void *user) {
+  (void)button;
+  bool fluid = user != NULL;
+  uint32_t id = 0;
+  if (fluid) {
+    FluidId fid = cursor->count > 0 ? cursor->fluid.id : FLUID_NONE;
+    if (fid != FLUID_NONE && fid != slot->ghostFluid.id)
+      slot->ghostFluid = (FluidStack){fid, 1000};
+    else
+      slot->ghostFluid = (FluidStack){0};
+    if (slot->ghostFluid.amount > 0)
+      id = (uint32_t)slot->ghostFluid.id;
+  } else if (cursor->count > 0 && cursor->id != slot->ghost.id) {
+    slot->ghost = (ItemStack){cursor->id, 1, {0, 0}};
+    id = slot->ghost.id;
+  } else {
+    slot->ghost = (ItemStack){0};
+  }
+  World_FilterSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ, fluid,
+                  slot->index, id);
+}
+
+static void FilterGridDraw(GuiScreen *scr, void *user) {
+  (void)user;
+  for (int i = 0; i < scr->slotCount; i++) {
+    GuiSlot *s = &scr->slots[i];
+    if (s->onClick != FilterSlotClick)
+      continue;
+    DrawRectangle((int)s->rect.x + 2, (int)s->rect.y + 2,
+                  (int)s->rect.width - 4, (int)s->rect.height - 4,
+                  (Color){255, 255, 255, 40});
+  }
+  bool blacklist =
+      World_FilterModeGet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ);
+  const char *label = blacklist ? "Blacklist" : "Whitelist";
+  float fs = Ui_Scale(24);
+  Vector2 ts = MeasureTextEx(Ui_Font(), label, fs, 0);
+  Vector2 pos = {(float)(scr->panelX + scr->panelW) - ts.x - 10.0f,
+                 (float)scr->mainY - ts.y - 4.0f};
+  bool hot = CheckCollisionPointRec(GetMousePosition(), (Rectangle){pos.x, pos.y,
+                                                                   ts.x, ts.y});
+  if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    blacklist = !blacklist;
+    World_FilterModeSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ,
+                        blacklist);
+    label = blacklist ? "Blacklist" : "Whitelist";
+    ts = MeasureTextEx(Ui_Font(), label, fs, 0);
+    pos.x = (float)(scr->panelX + scr->panelW) - ts.x - 10.0f;
+    pos.y = (float)scr->mainY - ts.y - 4.0f;
+  }
+  DrawTextEx(Ui_Font(), label, pos, fs, 0, hot ? YELLOW : WHITE);
+}
+
+int Gui_AddFilterGrid(GuiScreen *scr, int x, int y, int cols, int rows,
+                      int slotSize, int pad, bool fluid) {
+  if (scr == NULL || cols <= 0 || rows <= 0)
+    return 0;
+  int step = slotSize + pad;
+  int added = 0;
+  for (int i = 0; i < cols * rows && i < BLOCK_FILTER_SLOTS; i++) {
+    unsigned flags = GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK;
+    if (fluid)
+      flags |= GUI_SLOT_FLAG_FLUID_TANK;
+    int idx = Gui_AddSlotEx(
+        scr,
+        (Rectangle){(float)(x + (i % cols) * step),
+                    (float)(y + (i / cols) * step), (float)slotSize,
+                    (float)slotSize},
+        NULL, flags, i, NULL);
+    GuiSlot *s = &scr->slots[idx];
+    s->onClick = FilterSlotClick;
+    s->user = (void *)(intptr_t)(fluid ? 1 : 0);
+    s->stack = &s->ghost;
+    uint32_t id = World_FilterGet(scr->boundWorld, scr->boundX, scr->boundY,
+                                  scr->boundZ, fluid, i);
+    if (id != 0) {
+      if (fluid)
+        s->ghostFluid = (FluidStack){(FluidId)id, 1000};
+      else
+        s->ghost = (ItemStack){(ItemId)id, 1, {0, 0}};
+    }
+    added++;
+  }
+  if (scr->onDraw == NULL)
+    scr->onDraw = FilterGridDraw;
+  return added;
+}
+
+bool Gui_OpenItemContainer(GameState *game, const char *title,
+                            ItemStack *slots, int slotCount, int cols,
+                            int screenKind) {
+  if (game == NULL || slots == NULL || slotCount <= 0 || cols <= 0)
+    return false;
+  GuiLayout l = Gui_MakeLayout(game->w, game->h);
+  int step = l.slotSize + l.pad;
+  int rows = (slotCount + cols - 1) / cols;
+  l.panelH =
+      l.pad + 20 + rows * step + 8 + (MAIN_INV_SLOTS / 9 + 1) * step + l.pad;
+  l.panelY = (game->h - l.panelH) / 2;
+  if (l.panelY < 4)
+    l.panelY = 4;
+  l.contentY = l.panelY + l.pad + 20;
+  l.mainY = l.contentY + rows * step + 8;
+  GuiScreen_Clear(&game->gui);
+  GuiScreen_Init(&game->gui, l.panelX, l.panelY, l.panelW, l.panelH, title);
+  game->gui.screenKind = screenKind;
+  game->gui.detached = true;
+  game->gui.contentY = l.contentY;
+  game->gui.mainY = l.mainY;
+  game->gui.showItemList = true;
+  Rectangle viewport = {(float)l.contentX, (float)l.contentY,
+                        (float)(l.panelW - l.pad * 2),
+                        (float)(l.mainY - l.contentY)};
+  Gui_BeginScrollArea(&game->gui, viewport);
+  for (int i = 0; i < slotCount; i++) {
+    Rectangle rect = {(float)(viewport.x + (i % cols) * step),
+                      (float)(viewport.y + (i / cols) * step),
+                      (float)l.slotSize, (float)l.slotSize};
+    Gui_AddSlotEx(&game->gui, rect, &slots[i], GUI_SLOT_FLAG_CONTAINER, i, NULL);
+  }
+  Gui_EndScrollArea(&game->gui);
+  Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
+                      l.slotSize, l.pad);
+  game->guiOpen = true;
+  game->invOpen = true;
+  Game_EnterGuiMode(game);
+  return true;
+}
+
 GuiLayout Gui_MakeLayout(int screenW, int screenH) {
   GuiLayout l;
   l.slotSize = 64;

@@ -102,6 +102,27 @@ static BlockId Place(int x, int y, int z, const char *name) {
   return id;
 }
 
+static uint32_t FluidAt(int x, int y, int z, int tank) {
+  FluidStack fs = {0};
+  uint32_t cap = 0;
+  if (!World_BlockStateGetFluid(&w, x, y, z, tank, &fs, &cap))
+    return 0;
+  return fs.amount;
+}
+
+static U128 ItemAt(int x, int y, int z, int slot) {
+  ItemStack st = {0};
+  if (!World_BlockStateGetSlot(&w, x, y, z, slot, &st))
+    return 0;
+  return st.count;
+}
+
+static BlockState *StateAt(int x, int y, int z) {
+  BlockState *st = World_EnsureBlockState(&w, x, y, z);
+  assert(st != NULL);
+  return st;
+}
+
 int main(void) {
   InitGame();
   World_Init(&w, 0);
@@ -286,6 +307,139 @@ int main(void) {
       World_Tick(&w);
     assert(World_BlockStateGetFluid(&w, x0 + 3, y, z0, 0, &got, &cap));
     assert(got.id == water && got.amount > 0);
+  }
+
+  {
+    int x0 = 26, z0 = 14;
+    Place(x0, y, z0, "Test Item Source");
+    Place(x0 + 1, y, z0, "Item Conduit");
+    Place(x0 + 1, y, z0 + 1, "Test Item Sink");
+    Place(x0 + 1, y, z0 - 1, "Test Item Sink");
+    assert(BlockState_SetInt(StateAt(x0 + 1, y, z0), BLOCK_FACE_MODE_KEY,
+                             (1 << BLOCK_DIR_POS_Z) |
+                                 (1 << BLOCK_DIR_NEG_Z)));
+    ItemId sand = Item_FromName("Sand");
+    assert(sand != ITEM_NONE);
+    assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,
+                                   (ItemStack){sand, 16, {0, 0}}));
+    for (int t = 0; t < 120; t++)
+      World_Tick(&w);
+    U128 s1 = ItemAt(x0 + 1, y, z0 + 1, 0);
+    U128 s2 = ItemAt(x0 + 1, y, z0 - 1, 0);
+    assert(s1 > 0 && s2 > 0);
+    assert(s1 + s2 == 16);
+    printf("item_rr: %llu %llu\n", (unsigned long long)U128_ToU64(s1),
+           (unsigned long long)U128_ToU64(s2));
+  }
+
+  {
+    int x0 = 26, z0 = 20;
+    Place(x0, y, z0, "Test Item Source");
+    Place(x0 + 1, y, z0, "Item Conduit");
+    Place(x0 + 2, y, z0, "Test Item Sink");
+    BlockState *kst = StateAt(x0 + 1, y, z0);
+    assert(BlockState_SetInt(kst, BLOCK_FACE_MODE_KEY, 1 << BLOCK_DIR_POS_X));
+    ItemId sand = Item_FromName("Sand");
+    ItemId dirt = Item_FromName("Dirt");
+    assert(sand != ITEM_NONE && dirt != ITEM_NONE);
+    assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,
+                                   (ItemStack){sand, 8, {0, 0}}));
+    assert(BlockState_SetItem(kst, "filter0", dirt));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(ItemAt(x0 + 2, y, z0, 0) == 0);
+    assert(ItemAt(x0, y, z0, 0) == 8);
+    assert(BlockState_SetItem(kst, "filter0", sand));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(ItemAt(x0 + 2, y, z0, 0) == 8);
+    assert(ItemAt(x0, y, z0, 0) == 0);
+    assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,
+                                   (ItemStack){dirt, 8, {0, 0}}));
+    assert(BlockState_SetItem(kst, "filter0", dirt));
+    assert(BlockState_SetInt(kst, "filterMode", 1));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(ItemAt(x0 + 2, y, z0, 0) == 8);
+    assert(ItemAt(x0, y, z0, 0) == 8);
+    printf("item_filter: %llu %llu\n",
+           (unsigned long long)U128_ToU64(ItemAt(x0 + 2, y, z0, 0)),
+           (unsigned long long)U128_ToU64(ItemAt(x0, y, z0, 0)));
+  }
+
+  {
+    int x0 = 26, z0 = 26;
+    Place(x0, y, z0, "Test Item Source");
+    Place(x0 + 1, y, z0, "Item Conduit");
+    Place(x0 + 2, y, z0, "Test Item Sink");
+    BlockState *kst = StateAt(x0 + 1, y, z0);
+    assert(BlockState_SetInt(kst, BLOCK_FACE_MODE_KEY, 1 << BLOCK_DIR_POS_X));
+    assert(BlockState_SetInt(kst, BLOCK_FACE_OFF_KEY, 1 << BLOCK_DIR_POS_X));
+    ItemId sand = Item_FromName("Sand");
+    assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,
+                                   (ItemStack){sand, 4, {0, 0}}));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(ItemAt(x0 + 2, y, z0, 0) == 0);
+    assert(BlockState_SetInt(kst, BLOCK_FACE_OFF_KEY, 0));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(ItemAt(x0 + 2, y, z0, 0) == 4);
+    printf("item_face_off: %llu\n",
+           (unsigned long long)U128_ToU64(ItemAt(x0 + 2, y, z0, 0)));
+  }
+
+  {
+    int x0 = 26, z0 = 32;
+    Place(x0, y, z0, "Fluid Conduit");
+    FluidId water = Fluid_FromName("water");
+    assert(World_BlockStateSetFluid(&w, x0, y, z0, 0, water, 1000, 16000));
+    for (int t = 0; t < 100; t++)
+      World_Tick(&w);
+    assert(FluidAt(x0, y, z0, 0) == 1000);
+    printf("fluid_no_sink: %u\n", FluidAt(x0, y, z0, 0));
+  }
+
+  {
+    int x0 = 34, z0 = 32;
+    Place(x0, y, z0, "Test Fluid Source");
+    Place(x0 + 1, y, z0, "Fluid Conduit");
+    FluidId water = Fluid_FromName("water");
+    assert(World_BlockStateSetFluid(&w, x0 + 1, y, z0, 0, water, 2000, 16000));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(FluidAt(x0, y, z0, 0) == 0);
+    assert(FluidAt(x0 + 1, y, z0, 0) == 2000);
+    assert(BlockState_SetInt(StateAt(x0 + 1, y, z0), BLOCK_FACE_MODE_KEY,
+                             1 << BLOCK_DIR_NEG_X));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    uint32_t drum = FluidAt(x0, y, z0, 0);
+    uint32_t pipe = FluidAt(x0 + 1, y, z0, 0);
+    assert(drum > 0 && drum + pipe == 2000);
+    printf("fluid_strict_faces: %u %u\n", drum, pipe);
+  }
+
+  {
+    int x0 = 34, z0 = 26;
+    Place(x0, y, z0, "Test Fluid Source");
+    Place(x0 + 1, y, z0, "Fluid Conduit");
+    Place(x0 + 2, y, z0, "Test Fluid Sink");
+    BlockState *kst = StateAt(x0 + 1, y, z0);
+    assert(BlockState_SetInt(kst, BLOCK_FACE_MODE_KEY, 1 << BLOCK_DIR_POS_X));
+    FluidId water = Fluid_FromName("water");
+    assert(BlockState_SetFluid(kst, "filter0", water));
+    assert(BlockState_SetInt(kst, "filterMode", 1));
+    assert(World_BlockStateSetFluid(&w, x0, y, z0, 0, water, 4000, 8000));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(FluidAt(x0 + 2, y, z0, 0) == 0);
+    assert(FluidAt(x0 + 1, y, z0, 0) == 0);
+    assert(BlockState_SetInt(kst, "filterMode", 0));
+    for (int t = 0; t < 60; t++)
+      World_Tick(&w);
+    assert(FluidAt(x0 + 2, y, z0, 0) > 0);
+    printf("fluid_filter_mode: %u\n", FluidAt(x0 + 2, y, z0, 0));
   }
 
   World_Unload(&w);

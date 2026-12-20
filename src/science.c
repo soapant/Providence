@@ -25,13 +25,14 @@ static bool ScienceUse(Item *item, ItemStack *stack, struct GameState *game,
   return true;
 }
 
-static bool ScienceUseRule(const Item *item) {
+static bool ScienceUseRule(const Item *item, void *user) {
+  (void)user;
   return item != NULL && item->scienceTier > 0 && item->tags != NULL &&
          strstr(item->tags, "science") != NULL;
 }
 
 void Science_Init(void) {
-  Item_RegisterUseRule(ScienceUseRule, ScienceUse);
+  Item_RegisterUseRule(ScienceUseRule, NULL, ScienceUse);
   for (int t = VOLT_LV; t < VOLT_COUNT; t++) {
     const char *tierName = VoltageTier_Name((VoltageTier)t);
     if (tierName == NULL)
