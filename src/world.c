@@ -740,6 +740,26 @@ void PushFace(Vector3 *vertices, Vector3 *normals, float *texcoords,
                  tint);
 }
 
+static const int ctmFaceDirs[6][4][3] = {
+    {{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}},
+    {{1, 0, 0}, {-1, 0, 0}, {0, 0, -1}, {0, 0, 1}},
+    {{0, 0, 1}, {0, 0, -1}, {0, -1, 0}, {0, 1, 0}},
+    {{0, 0, -1}, {0, 0, 1}, {0, -1, 0}, {0, 1, 0}},
+    {{1, 0, 0}, {-1, 0, 0}, {0, -1, 0}, {0, 1, 0}},
+    {{-1, 0, 0}, {1, 0, 0}, {0, -1, 0}, {0, 1, 0}},
+};
+
+static uint8_t CTMMask(const Chunk *nb[3][3], int x, int iy, int z, int face,
+                       BlockId self) {
+  uint8_t mask = 0;
+  for (int k = 0; k < 4; k++)
+    if ((BlockId)BlockAtRel(nb, x + ctmFaceDirs[face][k][0],
+                            iy + ctmFaceDirs[face][k][1],
+                            z + ctmFaceDirs[face][k][2]) == self)
+      mask |= (uint8_t)(1u << k);
+  return mask;
+}
+
 static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
                                     const Chunk *nb[3][3],
                                     const uint8_t *facingSnap,
@@ -787,6 +807,12 @@ static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
 
         int gx = chunkBaseX + x;
         int gz = chunkBaseZ + z;
+        uint8_t ctmMask[6] = {0};
+        BlockType *ctmType = Block_GetType(blockId);
+        bool ctm = Block_IsDecor(ctmType);
+        if (ctm)
+          for (int f = 0; f < 6; f++)
+            ctmMask[f] = CTMMask(nb, x, iy, z, f, blockId);
         bool faceTop =
             (iy == WORLD_HEIGHT - 1) || FaceVisibleAt(nb, x, iy + 1, z);
         bool faceBottom =
@@ -834,6 +860,15 @@ static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
         FaceUV uvRight = Block_GetFaceUV(blockId, tfRight);
         FaceUV uvFront = Block_GetFaceUV(blockId, tfFront);
         FaceUV uvBack = Block_GetFaceUV(blockId, tfBack);
+        if (ctm) {
+          int inset = ctmType->ctmInset;
+          uvTop = Block_InsetFaceUV(uvTop, ctmMask[0], inset);
+          uvBottom = Block_InsetFaceUV(uvBottom, ctmMask[1], inset);
+          uvLeft = Block_InsetFaceUV(uvLeft, ctmMask[2], inset);
+          uvRight = Block_InsetFaceUV(uvRight, ctmMask[3], inset);
+          uvFront = Block_InsetFaceUV(uvFront, ctmMask[4], inset);
+          uvBack = Block_InsetFaceUV(uvBack, ctmMask[5], inset);
+        }
         const float overlayEps = 0.002f;
         bool hasOverlay = Block_HasOverlayTex(blockId);
         FaceUV overlayUV =

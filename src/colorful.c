@@ -128,8 +128,10 @@ static void ColorfulRegisterFamilyBlocks(const char *family,
     snprintf(name, sizeof(name), "%.*s %.*s", (int)sizeof(colors[c].name) - 1,
              colors[c].name, 95, display);
     char tags[128];
-    snprintf(tags, sizeof(tags), "%s%.*s,%s%.*s", COLORFUL_TAG_PREFIX,
-             (int)sizeof(family) - 1, family, COLORFUL_COLOR_PREFIX,
+    char familyTag[64];
+    ColorfulStr(familyTag, sizeof(familyTag), family);
+    snprintf(tags, sizeof(tags), "%s%s,%s%.*s,decor", COLORFUL_TAG_PREFIX,
+             familyTag, COLORFUL_COLOR_PREFIX,
              (int)sizeof(colors[c].id) - 1, colors[c].id);
     def.name = name;
     snprintf(tex[0], sizeof(tex[0]), "%s", bottomPath);

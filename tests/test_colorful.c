@@ -1,6 +1,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
+#include "block.h"
 #include "colorful.h"
 #include "game.h"
 #include "items.h"
@@ -61,6 +62,19 @@ int main(void) {
   assert(first != NULL);
   assert(strcmp(first->id, Colorful_ColorId(0)) == 0);
   assert(Colorful_ColorAt(Colorful_ColorCount()) == NULL);
+
+  {
+    int colorfulBlocks = 0;
+    for (BlockId b = 1; b < Block_Count(); b++) {
+      BlockType *bt = Block_GetType(b);
+      if (bt == NULL || bt->tags == NULL ||
+          strstr(bt->tags, "colorful:") == NULL)
+        continue;
+      colorfulBlocks++;
+      assert(Block_IsDecor(bt));
+    }
+    assert(colorfulBlocks > 0);
+  }
 
   {
     int errs = Recipes_DefErrorCount();

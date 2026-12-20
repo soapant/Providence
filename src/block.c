@@ -427,6 +427,7 @@ void Block_InitRegistry(void) {
     registry[b].transparent = d->transparent;
     registry[b].shape = d->shape;
     registry[b].hardness = d->hardness;
+    registry[b].ctmInset = d->ctmInset > 0 ? d->ctmInset : 2;
     registry[b].drop = BLOCK_AIR;
     registry[b].bonusDrop = d->bonusDrop;
     registry[b].bonusChance = d->bonusChance;
@@ -510,15 +511,41 @@ bool Block_HasTag(const BlockType *bt, const char *tag) {
   size_t tl = strlen(tag);
   const char *p = bt->tags;
   while (*p != '\0') {
-    while (*p == ' ')
+    while (*p == ' ' || *p == ',')
       p++;
     const char *start = p;
-    while (*p != '\0' && *p != ' ')
+    while (*p != '\0' && *p != ' ' && *p != ',')
       p++;
     if ((size_t)(p - start) == tl && strncmp(start, tag, tl) == 0)
       return true;
   }
   return false;
+}
+
+bool Block_IsDecor(const BlockType *bt) { return Block_HasTag(bt, "decor"); }
+
+bool Block_DecorConnects(const BlockType *self, BlockId neighbor) {
+  if (self == NULL || neighbor == BLOCK_AIR)
+    return false;
+  if (!Block_IsDecor(self))
+    return false;
+  return self == Block_GetType(neighbor);
+}
+
+FaceUV Block_InsetFaceUV(FaceUV uv, uint8_t mask, int texels) {
+  if (texels <= 0)
+    texels = 1;
+  float du = (uv.u1 - uv.u0) * (float)texels / (float)TEXTURE_SIZE;
+  float dv = (uv.v1 - uv.v0) * (float)texels / (float)TEXTURE_SIZE;
+  if (mask & 1u)
+    uv.u1 -= du;
+  if (mask & 2u)
+    uv.u0 += du;
+  if (mask & 4u)
+    uv.v1 -= dv;
+  if (mask & 8u)
+    uv.v0 += dv;
+  return uv;
 }
 
 BlockType *Block_GetType(BlockId id) {
@@ -908,6 +935,11 @@ static bool Block_ParseEntry(const Json *j, BlockDef *def) {
   const char *overlayTexName = Json_Str(Json_Get(j, "overlayTex"));
   if (overlayTexName != NULL)
     def->overlayTex = overlayTexName;
+  const char *tags = Json_Str(Json_Get(j, "tags"));
+  if (tags != NULL)
+    def->tags = tags;
+  if (Json_Get(j, "ctmInset"))
+    def->ctmInset = (uint8_t)Json_Num(Json_Get(j, "ctmInset"), def->ctmInset);
   if (Json_Get(j, "hardness"))
     def->hardness = (float)Json_Num(Json_Get(j, "hardness"), def->hardness);
   if (Json_Get(j, "drop"))

@@ -142,6 +142,7 @@ typedef struct {
   float boxSize;
   BlockShape shape;
   float hardness;
+  uint8_t ctmInset;
   const char *drop;
   const char *dropItem;
   uint8_t dropChance;
@@ -198,6 +199,7 @@ typedef struct {
   float boxSize;
   BlockShape shape;
   float hardness;
+  uint8_t ctmInset;
   BlockId drop;
   const char *dropItemName;
   uint16_t dropItemId;
@@ -269,6 +271,9 @@ BlockId Block_Register(BlockDef def);
 BlockType *Block_GetType(BlockId id);
 float Block_TypeBoxSize(const BlockType *bt);
 bool Block_HasTag(const BlockType *bt, const char *tag);
+bool Block_IsDecor(const BlockType *bt);
+bool Block_DecorConnects(const BlockType *self, BlockId neighbor);
+FaceUV Block_InsetFaceUV(FaceUV uv, uint8_t mask, int texels);
 const BlockDef *Block_GetDef(BlockId id);
 BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
                                       uint16_t *out);
