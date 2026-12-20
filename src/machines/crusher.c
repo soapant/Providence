@@ -15,6 +15,9 @@ static MachineSlot slots[] = {
     MACHINE_SLOT_OUT,
     MACHINE_SLOT_OUT,
     MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT,
     MACHINE_SLOT_END,
 };
 
