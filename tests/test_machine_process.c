@@ -133,6 +133,20 @@ REGISTER_MACHINE(test_fluid, "Test Fluid Machine",
                   .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
                   .drop = "Test Fluid Machine"));
 
+static void TestFluidOnlyTick(MachineContext *ctx) {
+  Machine_ProcessRecipe(ctx, -1, NULL, 10);
+}
+
+REGISTER_MACHINE(test_fluid_only, "Test Fluid Only",
+                 (.id = "test_fluid_only", .name = "Test Fluid Only",
+                  .fluidTankCount = 2,
+                  .fluidTanks = {{.capacity = 1000, .input = true},
+                                 {.capacity = 1000, .output = true}},
+                  .tickFn = TestFluidOnlyTick),
+                 (.name = "Test Fluid Only",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Test Fluid Only"));
+
 REGISTER_MACHINE(test_gen, "Test Generator",
                  (.id = "test_generator", .name = "Test Generator",
                   .kind = MACHINE_KIND_EU_PRODUCER, .voltageTier = VOLT_ULV,
@@ -219,6 +233,26 @@ int main(void) {
     World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
     assert(a == 500);
     assert(BlockState_Slot(mc.st, 0)->count == 1);
+  }
+
+  {
+    FluidId water = Fluid_FromName("water");
+    FluidId steam = Fluid_FromName("steam");
+    assert(water != FLUID_NONE && steam != FLUID_NONE);
+    Ingredient fin = {.kind = INGREDIENT_FLUID, .fluid = water, .amount = 100};
+    Ingredient fout = {.kind = INGREDIENT_FLUID, .fluid = steam, .amount = 100};
+    AddTestRecipe("test_fluid_only", &fin, 1, &fout, 1, RECIPE_ENERGY_NONE, 0,
+                  4);
+    Machine mc = Place(6, y, 2, "Test Fluid Only");
+    assert(World_BlockStateSetFluid(&w, mc.x, mc.y, mc.z, 0, water, 100, 1000));
+    MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
+    for (int i = 0; i < 100; i++)
+      Machine_ProcessRecipe(&ctx, -1, NULL, 10);
+    FluidStack in = {0}, out = {0};
+    uint32_t inCap = 0, outCap = 0;
+    assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &in, &inCap));
+    assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 1, &out, &outCap));
+    assert(out.id == steam && out.amount == 100);
   }
 
   {

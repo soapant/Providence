@@ -949,8 +949,6 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     else if (m->slots[i].role == MACHINE_SLOT_NONCONSUMABLE)
       nonConsumableSlots[ncN++] = i;
   }
-  if (outN <= 0)
-    return false;
 
   int tankCount = m->fluidTankCount < ctx->state->fluidCount
                       ? m->fluidTankCount
@@ -965,6 +963,8 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     if (m->fluidTanks[i].output)
       outTanks[outTankN++] = i;
   }
+  if (outN <= 0 && outTankN <= 0)
+    return false;
 
   int matchN = inN + ncN;
   ItemStack inputs[matchN > 0 ? matchN : 1];
