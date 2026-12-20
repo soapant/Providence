@@ -385,9 +385,15 @@ static void RouteConduitFluid(World *world, int x, int y, int z,
       continue;
     int tanks = FluidCap_TankCount(&mcap);
     uint32_t moved = 0;
-    for (int t = 0; t < tanks && moved == 0; t++)
+    for (int t = 0; t < tanks && moved == 0; t++) {
       moved = FluidCap_TransferOnSide(self, 0, &mcap, t, FLUID_CONDUIT_RATE,
                                       (BlockDir)sk->hop, (BlockDir)sk->mside);
+      FluidStack ds = {0};
+      uint32_t dcap = 0;
+      if (moved == 0 && FluidCap_Get(&mcap, t, &ds, &dcap) &&
+          ds.amount > 0 && ds.id == own.id && ds.amount >= dcap)
+        break;
+    }
     if (moved > 0) {
       if (st != NULL)
         BlockState_SetInt(st, CONDUIT_RR_KEY, rr + 1);
