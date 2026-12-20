@@ -40,17 +40,14 @@ static void CollectorTickCommon(MachineContext *ctx, bool airOnly) {
     MachineCtx_SetProgress(ctx, 0);
     return;
   }
-  FluidCapability cap = {0};
-  if (!World_GetFluidCapability(ctx->world, ctx->x, ctx->y, ctx->z, &cap))
+  if (ctx->state->fluidCount < 1)
     return;
-  FluidCap_Ensure(&cap, 1);
-  FluidStack cur = {0};
-  uint32_t storedCap = 0;
-  FluidCap_Get(&cap, 0, &cur, &storedCap);
-  uint32_t capacity = MachineTankCapacity(&ctx->def->fluidTanks[0]);
-  bool tankOk = (cur.id == FLUID_NONE || cur.id == node.fluid) &&
-                cur.amount < capacity;
-  if (!tankOk)
+  BlockFluidTank *tank = &ctx->state->fluids[0];
+  uint32_t capacity =
+      tank->capacity > 0 ? tank->capacity
+                         : MachineTankCapacity(&ctx->def->fluidTanks[0]);
+  if ((tank->id != FLUID_NONE && tank->id != node.fluid) ||
+      tank->amount >= capacity)
     return;
   VoltageTier tier = Machine_EffectiveTier(ctx);
   if (!Machine_PayEu(ctx, VoltageTier_EuPerTick(tier)))
@@ -62,12 +59,13 @@ static void CollectorTickCommon(MachineContext *ctx, bool airOnly) {
     return;
   }
   uint32_t amount = GasCollectorRate(tier) * (uint32_t)node.richness;
-  uint32_t space = capacity - cur.amount;
+  uint32_t space = capacity > tank->amount ? capacity - tank->amount : 0;
   if (amount > space)
     amount = space;
-  uint32_t moved = FluidCap_Add(&cap, 0, node.fluid, amount);
-  if (moved > 0) {
-    Stats_RecordFluidProduced(node.fluid, moved);
+  if (amount > 0) {
+    tank->id = node.fluid;
+    tank->amount += amount;
+    Stats_RecordFluidProduced(node.fluid, amount);
     Stats_NoteMachine(STATS_KIND_FLUID, node.fluid,
                       Machine_FindIndex(ctx->def->id), ctx->x, ctx->y, ctx->z,
                       false);

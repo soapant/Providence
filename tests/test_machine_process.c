@@ -78,6 +78,12 @@ static void EditSetKey(MachineContext *ctx, void *ud) {
   BlockState_SetInt(ctx->state, "testKey", 42);
 }
 
+static void EditRunTick(MachineContext *ctx, void *ud) {
+  (void)ud;
+  if (ctx->def != NULL && ctx->def->tickFn != NULL)
+    ctx->def->tickFn(ctx);
+}
+
 static void TestEuTick(MachineContext *ctx) {
   Machine_ProcessRecipe(ctx, -1, NULL, 100);
 }
@@ -109,6 +115,23 @@ REGISTER_MACHINE(test_noeu, "Test No-EU Machine",
                  (.name = "Test No-EU Machine",
                   .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
                   .drop = "Test No-EU Machine"));
+
+static void TestFluidTick(MachineContext *ctx) {
+  if (ctx->state == NULL || ctx->state->fluidCount < 1)
+    return;
+  BlockFluidTank *tank = &ctx->state->fluids[0];
+  tank->id = 1;
+  tank->amount += 10;
+}
+
+REGISTER_MACHINE(test_fluid, "Test Fluid Machine",
+                 (.id = "test_fluid_machine", .name = "Test Fluid Machine",
+                  .fluidTankCount = 1,
+                  .fluidTanks = {{.capacity = 1000, .output = true}},
+                  .tickFn = TestFluidTick),
+                 (.name = "Test Fluid Machine",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Test Fluid Machine"));
 
 REGISTER_MACHINE(test_gen, "Test Generator",
                  (.id = "test_generator", .name = "Test Generator",
@@ -218,6 +241,16 @@ int main(void) {
     World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
     assert(gen == 4 && a == 64);
     assert(Machine_GenerateEu(&ctx, 0, 10) == 0);
+  }
+
+  {
+    Machine mc = Place(6, y, 4, "Test Fluid Machine");
+    for (int i = 0; i < 3; i++)
+      assert(Machine_Edit(&w, mc.x, mc.y, mc.z, mc.m, EditRunTick, NULL));
+    FluidStack fs = {0};
+    uint32_t cap = 0;
+    assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &fs, &cap));
+    assert(fs.id == 1 && fs.amount == 30 && cap == 1000);
   }
 
   World_Unload(&w);
