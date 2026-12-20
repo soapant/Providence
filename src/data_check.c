@@ -623,7 +623,8 @@ static void CheckOrphans(CheckCtx *c) {
 
   for (int i = 1; i < icount; i++) {
     if (Item_HasTag((ItemId)i, "worldgen") || Item_HasTag((ItemId)i, "raw") ||
-        Item_HasTag((ItemId)i, "raw_ore"))
+        Item_HasTag((ItemId)i, "raw_ore") ||
+        Item_HasTag((ItemId)i, "voltage_part:circuit"))
       continue;
     bool prod = iprod[i] != 0, cons = icons[i] != 0;
     if (!prod && cons)
