@@ -14,6 +14,7 @@ typedef struct {
   Vector3 vel;
   ItemId id;
   uint64_t count;
+  FluidStack fluid;
   uint16_t durability;
   uint32_t instanceId;
   float rot;
@@ -113,6 +114,7 @@ int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
                         int targetCount);
 void Game_CheckFilterArg(const char *arg);
 void Game_DropGuiStack(struct GameState *game, ItemStack *stack, bool whole);
+void Game_UpdateDrops(GameState *game, float dt);
 void Game_Update(GameState *game);
 void Game_Draw2D(GameState *game);
 void Game_Draw3D(GameState *game);

@@ -54,6 +54,82 @@ void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
   }
 }
 
+bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
+                       bool rightPressed) {
+  bool result = false;
+  ItemStack *held = NULL;
+  FluidStack fs = {0};
+  if (game == NULL || sl == NULL)
+    goto done;
+  if ((sl->flags & (GUI_SLOT_FLAG_FLUID_LIST | GUI_SLOT_FLAG_FLUID_TANK)) == 0)
+    goto done;
+  held = &game->cursorStack;
+  if (ItemStack_IsEmpty(held)) {
+    held = Game_HeldStack(game);
+    if (held == NULL || ItemStack_IsEmpty(held))
+      goto done;
+  }
+  Item *cellItem = Item_Get(held->id);
+  if (cellItem == NULL || cellItem->fluidCapacity == 0)
+    goto done;
+  GuiSlot_Fluid(sl, &fs, NULL);
+  if (rightPressed && fs.id != FLUID_NONE &&
+      (held->fluid.id == FLUID_NONE || held->fluid.id == fs.id)) {
+    if (held->count > 1 && held->fluid.amount != 0)
+      goto done;
+    uint32_t space = cellItem->fluidCapacity > held->fluid.amount
+                         ? cellItem->fluidCapacity - held->fluid.amount
+                         : 0;
+    uint32_t move = space;
+    FluidCapability fc = {0};
+    bool boundTank =
+        (sl->flags & GUI_SLOT_FLAG_FLUID_TANK) && sl->world != NULL;
+    if (boundTank) {
+      if (!World_GetFluidCapability(sl->world, sl->wx, sl->wy, sl->wz, &fc))
+        goto done;
+      move = FluidCap_Remove(&fc, sl->fluidTank, fs.id, move);
+    } else if (((sl->flags & GUI_SLOT_FLAG_FLUID_TANK) != 0) &&
+               fs.amount < move) {
+      move = fs.amount;
+    }
+    if (move == 0)
+      goto done;
+    if (held->count > 1) {
+      ItemStack one = *held;
+      one.count = 1;
+      one.fluid.id = fs.id;
+      one.fluid.amount = move;
+      if (!CanAddToInventory(game->mainInv, INV_SLOTS, one)) {
+        if (boundTank)
+          FluidCap_Add(&fc, sl->fluidTank, fs.id, move);
+        goto done;
+      }
+      AddToInventory(game->mainInv, INV_SLOTS, one);
+      held->count--;
+    } else {
+      held->fluid.id = fs.id;
+      held->fluid.amount += move;
+    }
+    result = true;
+    goto done;
+  }
+  if (leftPressed && (sl->flags & GUI_SLOT_FLAG_FLUID_TANK) &&
+      sl->world != NULL && fs.amount == 0 && held->fluid.id != FLUID_NONE &&
+      held->fluid.amount > 0) {
+    FluidCapability fc = {0};
+    if (World_GetFluidCapability(sl->world, sl->wx, sl->wy, sl->wz, &fc)) {
+      uint32_t moved = FluidCap_Add(&fc, sl->fluidTank, held->fluid.id,
+                                    held->fluid.amount);
+      held->fluid.amount -= moved;
+      if (held->fluid.amount == 0)
+        held->fluid.id = FLUID_NONE;
+      result = moved > 0;
+    }
+  }
+done:
+  return result;
+}
+
 bool AddToInventory(ItemStack *inv, int n, ItemStack item) {
   for (int i = 0; i < n && item.count > 0; i++)
     if (inv[i].count > 0)

@@ -354,39 +354,9 @@ void UiInventory_Update(GameState *game) {
       sl = NULL;
   }
 
-  bool fluidFill = sl != NULL && (sl->flags & GUI_SLOT_FLAG_FLUID_LIST) &&
-                   leftPressed && !ItemStack_IsEmpty(&game->cursorStack) &&
-                   Item_Get(game->cursorStack.id)->fluidCapacity > 0;
-  if (sl != NULL && !fluidFill &&
-      (sl->flags & (GUI_SLOT_FLAG_FLUID_LIST | GUI_SLOT_FLAG_FLUID_TANK)) &&
-      (leftPressed || rightPressed)) {
-    FluidId fid = SlotFluid(sl);
-    if (fid != FLUID_NONE) {
-      RecipeView_OpenTarget(game, ITEM_NONE, fid, rightPressed ? 1 : 0);
-      sl = NULL;
-    }
-  }
+  if (InvFluidCellClick(game, sl, leftPressed, rightPressed))
+    sl = NULL;
   if (sl != NULL) {
-    if ((sl->flags & GUI_SLOT_FLAG_FLUID_LIST) &&
-        IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
-        !ItemStack_IsEmpty(&game->cursorStack)) {
-      Item *cit = Item_Get(game->cursorStack.id);
-      if (cit && cit->fluidCapacity > 0) {
-        FluidStack fs = {0, 0};
-        GuiSlot_Fluid(sl, &fs, NULL);
-        FluidId fid = fs.id;
-        if (fid != FLUID_NONE && (game->cursorStack.fluid.id == 0 ||
-                                  game->cursorStack.fluid.id == fid)) {
-          uint32_t space = cit->fluidCapacity - game->cursorStack.fluid.amount;
-          uint32_t move =
-              space > cit->fluidCapacity ? cit->fluidCapacity : space;
-          if (move > 0) {
-            game->cursorStack.fluid.id = fid;
-            game->cursorStack.fluid.amount += move;
-          }
-        }
-      }
-    }
     bool isCraftOut = (!game->guiOpen) && (sl->flags & GUI_SLOT_FLAG_GHOST) &&
                       (sl->flags & GUI_SLOT_FLAG_OUTPUT);
     if (isCraftOut) {

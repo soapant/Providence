@@ -205,6 +205,9 @@ static void SpawnOverflowDrop(GameState *game, ItemId id, uint64_t count) {
   d->vel = (Vector3){0.0f, 3.0f, 0.0f};
   d->id = id;
   d->count = count;
+  d->fluid = (FluidStack){0};
+  d->durability = 0;
+  d->instanceId = 0;
   d->rot = 0.0f;
   d->pickupDelay = 0.5f;
   d->active = true;

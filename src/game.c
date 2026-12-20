@@ -152,6 +152,9 @@ static void GameSpawnDrop(World *world, Vector3 pos, ItemId id, int count,
   d->vel = vel;
   d->id = id;
   d->count = (uint64_t)count;
+  d->fluid = (FluidStack){0};
+  d->durability = 0;
+  d->instanceId = 0;
   d->rot = 0.0f;
   d->pickupDelay = 0.5f;
   d->active = true;
@@ -524,6 +527,7 @@ static void Game_SpawnDrop(GameState *game, int bx, int by, int bz, ItemId id) {
   d->vel = vel;
   d->id = id;
   d->count = 1;
+  d->fluid = (FluidStack){0};
   d->durability = 0;
   d->instanceId = 0;
   d->rot = 0.0f;
@@ -672,6 +676,78 @@ static BlockDir FaceClickSide(Vector3 block, Vector3 normal, Vector3 origin,
   return sign > 0 ? BLOCK_DIR_POS_Z : BLOCK_DIR_NEG_Z;
 }
 
+void Game_UpdateDrops(GameState *game, float dt) {
+  for (int i = 0; i < arrlen(game->drops); i++) {
+    if (!game->drops[i].active)
+      continue;
+    game->drops[i].vel.y -= 22.0f * dt;
+    game->drops[i].pos =
+        Vector3Add(game->drops[i].pos, Vector3Scale(game->drops[i].vel, dt));
+    game->drops[i].rot += 150.0f * dt;
+    int dbx = (int)floorf(game->drops[i].pos.x);
+    int dby2 = (int)floorf(game->drops[i].pos.y);
+    int dbz = (int)floorf(game->drops[i].pos.z);
+    if (World_GetBlock(&game->world, dbx, dby2, dbz) != 0) {
+      game->drops[i].pos.y = (float)dby2 + 1.0f + 0.15f;
+    }
+    int dby = (int)floorf(game->drops[i].pos.y - 0.15f);
+    if (World_GetBlock(&game->world, dbx, dby, dbz) != 0) {
+      game->drops[i].pos.y = (float)dby + 1.0f + 0.15f;
+      game->drops[i].vel.y = 0.0f;
+      game->drops[i].vel.x *= 0.85f;
+      game->drops[i].vel.z *= 0.85f;
+    }
+    if (game->drops[i].pos.y < (float)(WORLD_HEIGHT_BASE + 1) + 0.15f) {
+      game->drops[i].pos.y = (float)(WORLD_HEIGHT_BASE + 1) + 0.15f;
+      game->drops[i].vel.y = 0.0f;
+    }
+    game->drops[i].pickupDelay -= dt;
+    if (game->drops[i].pickupDelay > 0)
+      continue;
+    Vector3 d =
+        Vector3Subtract(game->drops[i].pos, game->player.camera.position);
+    float dist = Vector3Length(d);
+    if (dist < 2.6f && fabsf(d.y) < 2.2f) {
+      ItemId id = game->drops[i].id;
+      FluidStack dfluid = game->drops[i].fluid;
+      uint64_t remain = game->drops[i].count;
+      uint64_t maxs = (uint64_t)ItemStack_Max(id);
+      for (int pass = 0; pass < 2 && remain > 0; pass++) {
+        int from = pass == 0 ? MAIN_INV_SLOTS : 0;
+        int to = pass == 0 ? INV_SLOTS : MAIN_INV_SLOTS;
+        for (int s2 = from; s2 < to && remain > 0; s2++) {
+          if (game->mainInv[s2].id != id ||
+              game->mainInv[s2].fluid.id != dfluid.id ||
+              game->mainInv[s2].fluid.amount != dfluid.amount)
+            continue;
+          U128 room = game->mainInv[s2].count < maxs
+                          ? (U128)maxs - game->mainInv[s2].count
+                          : 0;
+          uint64_t take = U128_ToU64(remain < room ? (U128)remain : room);
+          game->mainInv[s2].count += take;
+          remain -= take;
+        }
+      }
+      for (int pass = 0; pass < 2 && remain > 0; pass++) {
+        int from = pass == 0 ? MAIN_INV_SLOTS : 0;
+        int to = pass == 0 ? INV_SLOTS : MAIN_INV_SLOTS;
+        for (int s2 = from; s2 < to && remain > 0; s2++) {
+          if (game->mainInv[s2].count != 0)
+            continue;
+          uint64_t take = remain < maxs ? remain : maxs;
+          game->mainInv[s2] = (ItemStack){id, take, dfluid};
+          game->mainInv[s2].durability = game->drops[i].durability;
+          game->mainInv[s2].instanceId = game->drops[i].instanceId;
+          remain -= take;
+        }
+      }
+      game->drops[i].count = remain;
+      if (remain == 0)
+        game->drops[i].active = false;
+    }
+  }
+}
+
 void Game_Update(GameState *game) {
   if (IsKeyPressed(KEY_F3))
     game->debugOverlay = !game->debugOverlay;
@@ -747,74 +823,7 @@ void Game_Update(GameState *game) {
   }
   World_Update(&game->world, game->player.camera.position);
 
-  for (int i = 0; i < arrlen(game->drops); i++) {
-    if (!game->drops[i].active)
-      continue;
-    float dt = GetFrameTime();
-    game->drops[i].vel.y -= 22.0f * dt;
-    game->drops[i].pos =
-        Vector3Add(game->drops[i].pos, Vector3Scale(game->drops[i].vel, dt));
-    game->drops[i].rot += 150.0f * dt;
-    int dbx = (int)floorf(game->drops[i].pos.x);
-    int dby2 = (int)floorf(game->drops[i].pos.y);
-    int dbz = (int)floorf(game->drops[i].pos.z);
-    if (World_GetBlock(&game->world, dbx, dby2, dbz) != 0) {
-      game->drops[i].pos.y = (float)dby2 + 1.0f + 0.15f;
-    }
-    int dby = (int)floorf(game->drops[i].pos.y - 0.15f);
-    if (World_GetBlock(&game->world, dbx, dby, dbz) != 0) {
-      game->drops[i].pos.y = (float)dby + 1.0f + 0.15f;
-      game->drops[i].vel.y = 0.0f;
-      game->drops[i].vel.x *= 0.85f;
-      game->drops[i].vel.z *= 0.85f;
-    }
-    if (game->drops[i].pos.y < (float)(WORLD_HEIGHT_BASE + 1) + 0.15f) {
-      game->drops[i].pos.y = (float)(WORLD_HEIGHT_BASE + 1) + 0.15f;
-      game->drops[i].vel.y = 0.0f;
-    }
-    game->drops[i].pickupDelay -= dt;
-    if (game->drops[i].pickupDelay > 0)
-      continue;
-    Vector3 d =
-        Vector3Subtract(game->drops[i].pos, game->player.camera.position);
-    float dist = Vector3Length(d);
-    if (dist < 2.6f && fabsf(d.y) < 2.2f) {
-
-      ItemId id = game->drops[i].id;
-      uint64_t remain = game->drops[i].count;
-      uint64_t maxs = (uint64_t)ItemStack_Max(id);
-      for (int pass = 0; pass < 2 && remain > 0; pass++) {
-        int from = pass == 0 ? MAIN_INV_SLOTS : 0;
-        int to = pass == 0 ? INV_SLOTS : MAIN_INV_SLOTS;
-        for (int s2 = from; s2 < to && remain > 0; s2++) {
-          if (game->mainInv[s2].id != id)
-            continue;
-          U128 room = game->mainInv[s2].count < maxs
-                          ? (U128)maxs - game->mainInv[s2].count
-                          : 0;
-          uint64_t take = U128_ToU64(remain < room ? (U128)remain : room);
-          game->mainInv[s2].count += take;
-          remain -= take;
-        }
-      }
-      for (int pass = 0; pass < 2 && remain > 0; pass++) {
-        int from = pass == 0 ? MAIN_INV_SLOTS : 0;
-        int to = pass == 0 ? INV_SLOTS : MAIN_INV_SLOTS;
-        for (int s2 = from; s2 < to && remain > 0; s2++) {
-          if (game->mainInv[s2].count != 0)
-            continue;
-          uint64_t take = remain < maxs ? remain : maxs;
-          game->mainInv[s2] = (ItemStack){id, take, {FLUID_NONE, 0}};
-          game->mainInv[s2].durability = game->drops[i].durability;
-          game->mainInv[s2].instanceId = game->drops[i].instanceId;
-          remain -= take;
-        }
-      }
-      game->drops[i].count = remain;
-      if (remain == 0)
-        game->drops[i].active = false;
-    }
-  }
+  Game_UpdateDrops(game, GetFrameTime());
 
   if (!game->invOpen) {
     if (IsKeyPressed(KEY_ONE))
@@ -881,6 +890,7 @@ void Game_Update(GameState *game) {
       d->vel = vel;
       d->id = sel->id;
       d->count = 1;
+      d->fluid = sel->count == 1 ? sel->fluid : (FluidStack){0};
       d->durability = sel->durability;
       d->instanceId = sel->instanceId;
       d->rot = 0;
@@ -1490,7 +1500,8 @@ void Game_Draw3D(GameState *game) {
   for (int i = 0; i < arrlen(game->drops); i++) {
     if (!game->drops[i].active)
       continue;
-    ItemStack dropStack = {game->drops[i].id, game->drops[i].count, {0, 0}};
+    ItemStack dropStack = {game->drops[i].id, game->drops[i].count,
+                           game->drops[i].fluid};
     DrawItemWorld(&dropStack, game->player.camera, game->drops[i].pos,
                   game->drops[i].rot);
   }
@@ -1884,6 +1895,7 @@ void Game_DropGuiStack(GameState *game, ItemStack *stack, bool whole) {
   d->vel = (Vector3){facing.x * 2.0f, 3.0f, facing.z * 2.0f};
   d->id = stack->id;
   d->count = n;
+  d->fluid = want == stack->count ? stack->fluid : (FluidStack){0};
   d->durability = stack->durability;
   d->instanceId = stack->instanceId;
   d->rot = 0.0f;

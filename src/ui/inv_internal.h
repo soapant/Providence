@@ -39,6 +39,8 @@ bool StacksMatch(ItemStack a, ItemStack b);
 bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item);
 void InvTransferInto(ItemStack *inv, int n, ItemStack *item);
 bool AddToInventory(ItemStack *inv, int n, ItemStack item);
+bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
+                       bool rightPressed);
 void QuickMove(GameState *game, GuiSlot *sl, GuiScreen *screen);
 void UpdateCraftingOutput(GuiScreen *screen, GameState *game);
 void BuildInventoryScreen(GameState *game, GuiScreen *screen);

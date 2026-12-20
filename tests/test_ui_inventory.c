@@ -8,6 +8,7 @@
 #include "recipes.h"
 #include "world.h"
 #include "registry_cook.h"
+#include "deps/stb_ds.h"
 #include "../src/ui/inv_internal.h"
 
 static GameState game;
@@ -19,6 +20,17 @@ static void QueueItem(const char *name) {
   def.icon = "";
   def.maxStack = 64;
   def.type = ITEM_TYPE_MATERIAL;
+  Item_Register(def);
+}
+
+static void QueueFluidCell(const char *name, uint32_t capacity) {
+  ItemDef def = {0};
+  def.name = name;
+  def.displayName = name;
+  def.icon = "";
+  def.maxStack = 1;
+  def.type = ITEM_TYPE_CONSUMABLE;
+  def.fluidCapacity = capacity;
   Item_Register(def);
 }
 
@@ -56,6 +68,7 @@ int main(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   QueueItem("UiTest Input");
   QueueItem("UiTest Output");
+  QueueFluidCell("UiTest Cell", 1000);
   memset(&game, 0, sizeof(game));
   RegistryCook_Disable();
   Game_Init(&game);
@@ -108,6 +121,99 @@ int main(void) {
     GuiScreen_Free(&screen);
   }
 
+  ItemId cell = Item_FromName("UiTest Cell");
+  FluidId water = Fluid_FromName("water");
+  assert(cell != ITEM_NONE && water != FLUID_NONE);
+  {
+    GuiSlot list = {0};
+    list.flags = GUI_SLOT_FLAG_FLUID_LIST;
+    list.fluidEntry = water;
+    game.cursorStack = (ItemStack){cell, 1, {0, 0}};
+    assert(InvFluidCellClick(&game, &list, false, true));
+    assert(game.cursorStack.fluid.id == water &&
+           game.cursorStack.fluid.amount == 1000);
+    assert(!InvFluidCellClick(&game, &list, true, false));
+  }
+  {
+    GuiSlot ghost = {0};
+    ghost.flags = GUI_SLOT_FLAG_FLUID_TANK;
+    ghost.ghostFluid = (FluidStack){water, 200};
+    game.cursorStack = (ItemStack){cell, 1, {0, 0}};
+    assert(InvFluidCellClick(&game, &ghost, false, true));
+    assert(game.cursorStack.fluid.id == water &&
+           game.cursorStack.fluid.amount == 200);
+  }
+  {
+    GuiSlot list = {0};
+    list.flags = GUI_SLOT_FLAG_FLUID_LIST;
+    list.fluidEntry = water;
+    game.cursorStack = (ItemStack){0};
+    game.hotbarSlot = 0;
+    game.mainInv[MAIN_INV_SLOTS] = (ItemStack){cell, 1, {0, 0}};
+    assert(InvFluidCellClick(&game, &list, false, true));
+    assert(game.mainInv[MAIN_INV_SLOTS].fluid.id == water &&
+           game.mainInv[MAIN_INV_SLOTS].fluid.amount == 1000);
+    game.mainInv[MAIN_INV_SLOTS] = (ItemStack){0};
+  }
+  {
+    GuiSlot list = {0};
+    list.flags = GUI_SLOT_FLAG_FLUID_LIST;
+    list.fluidEntry = water;
+    game.cursorStack = (ItemStack){cell, 5, {0, 0}};
+    assert(InvFluidCellClick(&game, &list, false, true));
+    assert(game.cursorStack.count == 4 && game.cursorStack.fluid.amount == 0);
+    int filled = 0;
+    for (int i = 0; i < INV_SLOTS; i++)
+      if (game.mainInv[i].id == cell && game.mainInv[i].fluid.id == water &&
+          game.mainInv[i].fluid.amount == 1000)
+        filled++;
+    assert(filled == 1);
+    game.cursorStack = (ItemStack){0};
+  }
+  {
+    Vector3 pp = game.player.camera.position;
+    int bx = (int)pp.x + 2, by = (int)pp.y, bz = (int)pp.z;
+    BlockId drum = Block_FromName("Drum");
+    assert(drum != BLOCK_AIR);
+    World_SetBlock(&game.world, bx, by, bz, drum);
+    for (int spin = 0; spin < 5000; spin++) {
+      if (World_EnsureBlockState(&game.world, bx, by, bz) != NULL)
+        break;
+      World_Update(&game.world, pp);
+    }
+    assert(World_BlockStateSetFluid(&game.world, bx, by, bz, 0, FLUID_NONE, 0,
+                                    8000));
+    GuiSlot tank = {0};
+    tank.flags = GUI_SLOT_FLAG_FLUID_TANK;
+    tank.world = &game.world;
+    tank.wx = bx;
+    tank.wy = by;
+    tank.wz = bz;
+    tank.fluidTank = 0;
+    FluidCapability fc = {0};
+    assert(World_GetFluidCapability(&game.world, bx, by, bz, &fc));
+    FluidStack fs = {0};
+    uint32_t cap = 0;
+
+    game.cursorStack = (ItemStack){cell, 1, {water, 400}};
+    assert(InvFluidCellClick(&game, &tank, true, false));
+    assert(game.cursorStack.fluid.amount == 0 &&
+           game.cursorStack.fluid.id == FLUID_NONE);
+    assert(FluidCap_Get(&fc, 0, &fs, &cap));
+    assert(fs.id == water && fs.amount == 400);
+
+    game.cursorStack = (ItemStack){cell, 1, {0, 0}};
+    assert(InvFluidCellClick(&game, &tank, false, true));
+    assert(game.cursorStack.fluid.id == water &&
+           game.cursorStack.fluid.amount == 400);
+    assert(FluidCap_Get(&fc, 0, &fs, &cap) && fs.amount == 0);
+
+    assert(FluidCap_Add(&fc, 0, water, 100) == 100);
+    game.cursorStack = (ItemStack){cell, 1, {water, 50}};
+    assert(!InvFluidCellClick(&game, &tank, true, false));
+    assert(game.cursorStack.fluid.amount == 50);
+  }
+
   {
     const Recipe *r = Recipes_Get(Recipes_Count() - 1);
     assert(r != NULL);
@@ -118,6 +224,85 @@ int main(void) {
     assert(RecipeView_CanFill(&game, r, missing, sizeof(missing)));
     assert(missing[0] == '\0');
     assert(RecipeView_FillBack(&game, r, false, missing, sizeof(missing)));
+  }
+
+  {
+    Vector3 pp = game.player.camera.position;
+    int mx = (int)pp.x + 3, my = (int)pp.y, mz = (int)pp.z;
+    BlockId eid = BLOCK_AIR;
+    for (BlockId b = 1; b < Block_Count() && eid == BLOCK_AIR; b++) {
+      const MachineDef *cand = Block_GetMachineDef(b);
+      if (cand != NULL && cand->fluidTankCount > 0 && cand->tickFn != NULL &&
+          cand->buildGuiSlots == NULL && cand->multiblock == NULL)
+        eid = b;
+    }
+    assert(eid != BLOCK_AIR);
+    World_SetBlock(&game.world, mx, my, mz, eid);
+    for (int spin = 0; spin < 5000; spin++) {
+      if (World_EnsureBlockState(&game.world, mx, my, mz) != NULL)
+        break;
+      World_Update(&game.world, pp);
+    }
+    const MachineDef *em = Block_GetMachineDef(eid);
+    assert(em != NULL && em->fluidTankCount > 0);
+    assert(Gui_OpenMachine(&game, &game.world, mx, my, mz, em));
+    GuiSlot *tankSlot = NULL;
+    for (int i = 0; i < game.gui.slotCount && tankSlot == NULL; i++)
+      if (game.gui.slots[i].flags & GUI_SLOT_FLAG_FLUID_TANK)
+        tankSlot = &game.gui.slots[i];
+    assert(tankSlot != NULL && tankSlot->world == &game.world);
+    FluidCapability fc = {0};
+    assert(World_GetFluidCapability(&game.world, mx, my, mz, &fc));
+    assert(FluidCap_Ensure(&fc, em->fluidTankCount));
+    assert(World_BlockStateSetFluid(&game.world, mx, my, mz,
+                                    tankSlot->fluidTank, water, 300, 1000));
+    game.cursorStack = (ItemStack){cell, 1, {0, 0}};
+    assert(InvFluidCellClick(&game, tankSlot, false, true));
+    assert(game.cursorStack.fluid.id == water &&
+           game.cursorStack.fluid.amount == 300);
+    GuiScreen_Clear(&game.gui);
+    game.guiOpen = false;
+    game.invOpen = false;
+  }
+
+  {
+    GuiScreen listScreen;
+    GuiScreen_Init(&listScreen, 0, 0, 400, 400, "Items");
+    BuildItemListScreen(&game, &listScreen);
+    GuiSlot *fsl = NULL;
+    for (int i = 0; i < listScreen.slotCount && fsl == NULL; i++)
+      if (listScreen.slots[i].flags & GUI_SLOT_FLAG_FLUID_LIST)
+        fsl = &listScreen.slots[i];
+    assert(fsl != NULL);
+    game.cursorStack = (ItemStack){cell, 1, {0, 0}};
+    assert(InvFluidCellClick(&game, fsl, false, true));
+    assert(game.cursorStack.fluid.id != FLUID_NONE);
+    GuiScreen_Free(&listScreen);
+  }
+
+  {
+    game.cursorStack = (ItemStack){cell, 1, {water, 700}};
+    Game_DropGuiStack(&game, &game.cursorStack, true);
+    assert(game.cursorStack.count == 0);
+    DroppedItem *drop = NULL;
+    for (int i = 0; i < arrlen(game.drops); i++)
+      if (game.drops[i].active) {
+        drop = &game.drops[i];
+        break;
+      }
+    assert(drop != NULL);
+    assert(drop->fluid.id == water && drop->fluid.amount == 700);
+    drop->pos = game.player.camera.position;
+    drop->vel = (Vector3){0, 0, 0};
+    drop->pickupDelay = 0.0f;
+    memset(game.mainInv, 0, sizeof(game.mainInv));
+    Game_UpdateDrops(&game, 0.0f);
+    bool found = false;
+    for (int i = 0; i < INV_SLOTS; i++)
+      if (game.mainInv[i].id == cell && game.mainInv[i].fluid.id == water &&
+          game.mainInv[i].fluid.amount == 700)
+        found = true;
+    assert(found);
   }
 
   printf("ok\n");

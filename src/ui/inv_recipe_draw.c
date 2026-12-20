@@ -495,6 +495,21 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     preview.onDraw = Gui_DrawRecipeArrow;
   GuiScreen_Draw(&preview, NULL);
   Gui_DrawMachineMode(&preview, (int)r->mode);
+  bool fluidCellClick = false;
+  if (!game->guiSearchActive &&
+      (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) ||
+       IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))) {
+    bool lp = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+    bool rp = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
+    Vector2 mouse = GetMousePosition();
+    for (int i = 0; i < preview.slotCount; i++) {
+      GuiSlot *gs = &preview.slots[i];
+      if (!CheckCollisionPointRec(mouse, gs->rect))
+        continue;
+      fluidCellClick = InvFluidCellClick(game, gs, lp, rp);
+      break;
+    }
+  }
   ItemId hoverRecipeItem = ITEM_NONE;
   FluidId hoverRecipeFluid = FLUID_NONE;
   int hoverRecipeMode = 0;
@@ -509,7 +524,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       historyNav = RecipeView_HistoryGo(game, -1);
     }
   }
-  if (!game->guiSearchActive && !historyNav) {
+  if (!game->guiSearchActive && !historyNav && !fluidCellClick) {
     if (IsKeyPressed(KEY_R) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       hoverRecipeAction = true;
       hoverRecipeMode = 0;
