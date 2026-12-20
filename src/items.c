@@ -1231,12 +1231,14 @@ const ItemId *Item_TagItems(const char *tag, int *count) {
 }
 
 bool Item_HasTag(ItemId id, const char *tag) {
-  if (id == ITEM_NONE)
+  if (id == ITEM_NONE || tag == NULL)
     return false;
-  int n = 0;
-  const ItemId *ids = Item_TagItems(tag, &n);
-  for (int i = 0; i < n; i++)
-    if (ids[i] == id)
+  Item *it = Item_Get(id);
+  if (it == NULL)
+    return false;
+  ItemParseTags(it);
+  for (int i = 0; i < it->parsedTagCount; i++)
+    if (strcmp(it->parsedTags[i], tag) == 0)
       return true;
   return false;
 }

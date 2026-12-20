@@ -840,52 +840,57 @@ static bool build_link_game(Nob_File_Paths *objs) {
   return true;
 }
 
-static uint64_t atlasHashAcc;
+static uint64_t hashAccAtlas;
+static uint64_t hashAccCook;
+static bool hashAtlasActive;
 
-static uint64_t atlas_hash_add(uint64_t h, const char *path) {
-  struct stat st;
+static uint64_t hash_file(uint64_t h, const char *path, const struct stat *st) {
   uint64_t fh = 1469598103934665603ULL;
   for (const char *p = path; *p; p++) {
     fh ^= (unsigned char)*p;
     fh *= 1099511628211ULL;
   }
-  if (stat(path, &st) == 0) {
-    fh ^= (uint64_t)st.st_size + 0x9e3779b97f4a7c15ULL + (fh << 6) + (fh >> 2);
-    fh ^= (uint64_t)st.st_mtime * 1099511628211ULL;
+  if (st != NULL) {
+    fh ^= (uint64_t)st->st_size + 0x9e3779b97f4a7c15ULL + (fh << 6) + (fh >> 2);
+    fh ^= (uint64_t)st->st_mtime * 1099511628211ULL;
   } else {
     fh ^= 0xdeadbeefULL;
   }
   return h + fh;
 }
 
-static bool atlas_collect_file(Nob_Walk_Entry entry) {
-  if (entry.type == NOB_FILE_REGULAR) {
-    atlasHashAcc = atlas_hash_add(atlasHashAcc, entry.path);
-  }
+static uint64_t atlas_hash_add(uint64_t h, const char *path) {
+  struct stat st;
+  return hash_file(h, path, stat(path, &st) == 0 ? &st : NULL);
+}
+
+static bool hash_collect_file(Nob_Walk_Entry entry) {
+  if (entry.type != NOB_FILE_REGULAR)
+    return true;
+  struct stat st;
+  const struct stat *stp = stat(entry.path, &st) == 0 ? &st : NULL;
+  if (hashAtlasActive)
+    hashAccAtlas = hash_file(hashAccAtlas, entry.path, stp);
+  hashAccCook = hash_file(hashAccCook, entry.path, stp);
   return true;
 }
 
-static uint64_t atlas_inputs_hash(void) {
-  uint64_t h = 1469598103934665603ULL;
-  const char *files[] = {"src/items.c", "src/block.c", "nob.c"};
-  for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
-    h = atlas_hash_add(h, files[i]);
-  atlasHashAcc = h;
-  nob_walk_dir("assets", atlas_collect_file);
-  nob_walk_dir("core", atlas_collect_file);
-  return atlasHashAcc;
-}
-
-static uint64_t cook_inputs_hash(void) {
-  uint64_t h = 1469598103934665603ULL;
-  const char *files[] = {"include/registry_cook.h", "nob.c"};
-  for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
-    h = atlas_hash_add(h, files[i]);
-  atlasHashAcc = h;
-  nob_walk_dir("core", atlas_collect_file);
-  nob_walk_dir("assets", atlas_collect_file);
-  nob_walk_dir("src", atlas_collect_file);
-  return atlasHashAcc;
+static void input_hashes(uint64_t *atlasOut, uint64_t *cookOut) {
+  hashAccAtlas = 1469598103934665603ULL;
+  hashAccCook = 1469598103934665603ULL;
+  const char *atlasFiles[] = {"src/items.c", "src/block.c", "nob.c"};
+  for (size_t i = 0; i < sizeof(atlasFiles) / sizeof(atlasFiles[0]); i++)
+    hashAccAtlas = atlas_hash_add(hashAccAtlas, atlasFiles[i]);
+  const char *cookFiles[] = {"include/registry_cook.h", "nob.c"};
+  for (size_t i = 0; i < sizeof(cookFiles) / sizeof(cookFiles[0]); i++)
+    hashAccCook = atlas_hash_add(hashAccCook, cookFiles[i]);
+  hashAtlasActive = true;
+  nob_walk_dir("assets", hash_collect_file);
+  nob_walk_dir("core", hash_collect_file);
+  hashAtlasActive = false;
+  nob_walk_dir("src", hash_collect_file);
+  *atlasOut = hashAccAtlas;
+  *cookOut = hashAccCook;
 }
 
 static void print_usage(const char *prog) {
@@ -1058,7 +1063,8 @@ int main(int argc, char **argv) {
   }
   nob_da_append(&sources, strdup("build/embedded_data.c"));
 
-  uint64_t atlasHash = atlas_inputs_hash();
+  uint64_t atlasHash = 0, cookHash = 0;
+  input_hashes(&atlasHash, &cookHash);
   bool atlasStampOk = false;
   {
     Nob_String_Builder stamp = {0};
@@ -1073,7 +1079,6 @@ int main(int argc, char **argv) {
     }
     nob_sb_free(stamp);
   }
-  uint64_t cookHash = cook_inputs_hash();
   bool cookStampOk = false;
   {
     Nob_String_Builder stamp = {0};
