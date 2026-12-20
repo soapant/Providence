@@ -83,6 +83,47 @@ static uint8_t RecipeTier(Recipe *r) {
   return need;
 }
 
+static int TagIngredientMinTier(const Ingredient *ing) {
+  int best = VOLT_COUNT;
+  for (int i = 1; i < (int)Item_Count() && best > 0; i++) {
+    bool all = true;
+    for (int t = 0; t < ing->tagCount && all; t++)
+      all = Item_HasTag((ItemId)i, ing->tags[t]);
+    if (!all)
+      continue;
+    const Item *it = Item_Get((ItemId)i);
+    if (it != NULL && (int)it->scienceTier < best)
+      best = it->scienceTier;
+  }
+  return best >= VOLT_COUNT ? 0 : best;
+}
+
+int Tech_EffectiveGate(const Recipe *r) {
+  if (r == NULL)
+    return 0;
+  int gate = r->voltageFloor;
+  if ((int)r->scienceTier > gate)
+    gate = r->scienceTier;
+  for (int i = 0; i < r->inputCount; i++) {
+    const Ingredient *ing = &r->inputs[i];
+    int it = gate;
+    if (ing->kind == INGREDIENT_ITEM) {
+      const Item *item = Item_Get(ing->item);
+      it = item != NULL ? (int)item->scienceTier : 0;
+    } else if (ing->kind == INGREDIENT_FLUID) {
+      const Fluid *fl = Fluid_Get(ing->fluid);
+      it = fl != NULL ? (int)fl->scienceTier : 0;
+    } else if (ing->kind == INGREDIENT_TAG) {
+      it = TagIngredientMinTier(ing);
+    } else {
+      continue;
+    }
+    if (it > gate)
+      gate = it;
+  }
+  return gate;
+}
+
 void Tech_Init(void) {
   for (ItemId i = 1; i < Item_Count(); i++) {
     Item *it = Item_Get(i);
@@ -93,9 +134,17 @@ void Tech_Init(void) {
   ApplyBlockTiers();
   int icount = (int)Item_Count();
   int fcount = (int)Fluid_Count();
-  uint8_t *minProducer = calloc((size_t)(icount > 0 ? icount : 1), 1);
-  uint8_t *minFluidProducer = calloc((size_t)(fcount > 0 ? fcount : 1), 1);
-  if (minProducer != NULL) {
+  uint8_t *minProducer =
+      malloc(sizeof(uint8_t) * (size_t)(icount > 0 ? icount : 1));
+  uint8_t *minFluidProducer =
+      malloc(sizeof(uint8_t) * (size_t)(fcount > 0 ? fcount : 1));
+  if (minProducer == NULL || minFluidProducer == NULL) {
+    free(minProducer);
+    free(minFluidProducer);
+    return;
+  }
+  for (int pass = 0; pass < VOLT_COUNT; pass++) {
+    bool changed = false;
     for (int i = 0; i < icount; i++)
       minProducer[i] = (uint8_t)VOLT_COUNT;
     for (int i = 0; i < fcount; i++)
@@ -104,9 +153,15 @@ void Tech_Init(void) {
       Recipe *r = Recipes_GetMutable(ri);
       if (r == NULL)
         continue;
-      uint8_t need = RecipeTier(r);
-      if (need > r->scienceTier)
-        r->scienceTier = need;
+      uint8_t rt = RecipeTier(r);
+      if (rt > r->scienceTier)
+        r->scienceTier = rt;
+      int gate = Tech_EffectiveGate(r);
+      if (gate > (int)r->scienceTier) {
+        r->scienceTier = (uint8_t)gate;
+        changed = true;
+      }
+      uint8_t need = (uint8_t)gate;
       for (int o = 0; o < r->outputCount; o++) {
         const Ingredient *ing = &r->outputs[o];
         if (r->outputChance != NULL && r->outputChance[o] == 0)
@@ -126,18 +181,24 @@ void Tech_Init(void) {
       if (minProducer[i] >= VOLT_COUNT)
         continue;
       Item *it = Item_Get((ItemId)i);
-      if (it != NULL && minProducer[i] > it->scienceTier)
+      if (it != NULL && minProducer[i] > it->scienceTier) {
         it->scienceTier = minProducer[i];
+        changed = true;
+      }
     }
     for (int i = 0; i < fcount; i++) {
       if (minFluidProducer[i] >= VOLT_COUNT)
         continue;
       Fluid *fl = Fluid_Get((FluidId)i);
-      if (fl != NULL && minFluidProducer[i] > fl->scienceTier)
+      if (fl != NULL && minFluidProducer[i] > fl->scienceTier) {
         fl->scienceTier = minFluidProducer[i];
+        changed = true;
+      }
     }
-    free(minProducer);
+    if (!changed)
+      break;
   }
+  free(minProducer);
   free(minFluidProducer);
   ApplyBlockTiers();
 }

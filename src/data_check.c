@@ -7,6 +7,7 @@
 #include "item_chain.h"
 #include "block.h"
 #include "energy_tier.h"
+#include "tech.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -344,45 +345,6 @@ static bool RecipeInputsSameIdentities(const Recipe *a, const Recipe *b) {
   return true;
 }
 
-static int TagIngredientMinTier(const Ingredient *ing) {
-  int best = VOLT_COUNT;
-  for (int i = 1; i < (int)Item_Count() && best > 0; i++) {
-    bool all = true;
-    for (int t = 0; t < ing->tagCount && all; t++)
-      all = Item_HasTag((ItemId)i, ing->tags[t]);
-    if (!all)
-      continue;
-    const Item *it = Item_Get((ItemId)i);
-    if (it != NULL && (int)it->scienceTier < best)
-      best = it->scienceTier;
-  }
-  return best >= VOLT_COUNT ? 0 : best;
-}
-
-static int EffectiveGate(const Recipe *r) {
-  int gate = r->voltageFloor;
-  if ((int)r->scienceTier > gate)
-    gate = r->scienceTier;
-  for (int i = 0; i < r->inputCount; i++) {
-    const Ingredient *ing = &r->inputs[i];
-    int it = gate;
-    if (ing->kind == INGREDIENT_ITEM) {
-      const Item *item = Item_Get(ing->item);
-      it = item != NULL ? (int)item->scienceTier : 0;
-    } else if (ing->kind == INGREDIENT_FLUID) {
-      const Fluid *fl = Fluid_Get(ing->fluid);
-      it = fl != NULL ? (int)fl->scienceTier : 0;
-    } else if (ing->kind == INGREDIENT_TAG) {
-      it = TagIngredientMinTier(ing);
-    } else {
-      continue;
-    }
-    if (it > gate)
-      gate = it;
-  }
-  return gate;
-}
-
 static void CheckMachineExists(CheckCtx *c) {
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
@@ -676,7 +638,7 @@ static void CheckTiers(CheckCtx *c) {
 
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
-    int gate = EffectiveGate(r);
+    int gate = Tech_EffectiveGate(r);
     for (int k = 0; k < r->outputCount; k++) {
       const Ingredient *ing = &r->outputs[k];
       if (ing->amount == 0 ||
@@ -871,7 +833,7 @@ int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
       const Recipe *r = Recipes_Get(g.recipes[i].recipeIndex);
       if (r == NULL)
         continue;
-      int eff = EffectiveGate(r);
+      int eff = Tech_EffectiveGate(r);
       if (eff > targetTier) {
         fprintf(out, "  recipe #%d (%s) effective tier %s > %s\n",
                 g.recipes[i].recipeIndex, r->machine, TierName((uint8_t)eff),
