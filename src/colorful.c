@@ -2,6 +2,7 @@
 #include "block.h"
 #include "json.h"
 #include "module_init.h"
+#include <dirent.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -75,7 +76,75 @@ static void ColorfulBlockTex(char *out, size_t cap, const char *color,
   snprintf(out, cap, "assets/block/colorful/%s_%s%s.png", col, fam, suf);
 }
 
-static void ColorfulRegisterBlocks(void) {
+#define COLORFUL_MAX_FAMILIES 128
+
+static char registeredFamilies[COLORFUL_MAX_FAMILIES][64];
+static int registeredFamilyCount;
+
+static bool ColorfulFamilyRegistered(const char *family) {
+  for (int i = 0; i < registeredFamilyCount; i++)
+    if (strcmp(registeredFamilies[i], family) == 0)
+      return true;
+  return false;
+}
+
+static void ColorfulRegisterFamilyBlocks(const char *family,
+                                         const char *display, float hardness,
+                                         bool usePlain, bool useTop,
+                                         bool useSide, bool useBottom) {
+  if (family[0] == '\0' || registeredFamilyCount >= COLORFUL_MAX_FAMILIES)
+    return;
+  if (ColorfulFamilyRegistered(family))
+    return;
+  ColorfulStr(registeredFamilies[registeredFamilyCount],
+              sizeof(registeredFamilies[0]), family);
+  registeredFamilyCount++;
+  for (int c = 0; c < colorCount; c++) {
+    char tex[6][160];
+    char plain[160] = {0};
+    char top[160] = {0};
+    char side[160] = {0};
+    char bottom[160] = {0};
+    if (usePlain)
+      ColorfulBlockTex(plain, sizeof(plain), colors[c].id, family, "");
+    if (useTop)
+      ColorfulBlockTex(top, sizeof(top), colors[c].id, family, "_top");
+    if (useSide)
+      ColorfulBlockTex(side, sizeof(side), colors[c].id, family, "_side");
+    if (useBottom)
+      ColorfulBlockTex(bottom, sizeof(bottom), colors[c].id, family,
+                       "_bottom");
+    const char *topPath = useTop ? top : plain;
+    const char *sidePath = useSide ? side : plain;
+    const char *bottomPath = useBottom ? bottom : topPath;
+    if (topPath[0] == '\0' || sidePath[0] == '\0' || bottomPath[0] == '\0')
+      continue;
+    BlockDef def = {0};
+    char name[160];
+    snprintf(name, sizeof(name), "%.*s %.*s", (int)sizeof(colors[c].name) - 1,
+             colors[c].name, 95, display);
+    char tags[128];
+    snprintf(tags, sizeof(tags), "%s%.*s,%s%.*s", COLORFUL_TAG_PREFIX,
+             (int)sizeof(family) - 1, family, COLORFUL_COLOR_PREFIX,
+             (int)sizeof(colors[c].id) - 1, colors[c].id);
+    def.name = name;
+    snprintf(tex[0], sizeof(tex[0]), "%s", bottomPath);
+    snprintf(tex[1], sizeof(tex[1]), "%s", topPath);
+    snprintf(tex[2], sizeof(tex[2]), "%s", sidePath);
+    snprintf(tex[3], sizeof(tex[3]), "%s", sidePath);
+    snprintf(tex[4], sizeof(tex[4]), "%s", sidePath);
+    snprintf(tex[5], sizeof(tex[5]), "%s", sidePath);
+    for (int f = 0; f < 6; f++)
+      def.tex[f] = tex[f];
+    def.solid = true;
+    def.hardness = hardness;
+    def.drop = name;
+    def.tags = tags;
+    Block_Register(def);
+  }
+}
+
+static void ColorfulRegisterJsonFamilies(void) {
   Json *root = Json_ParseFile("core/colorful_blocks.json");
   if (root == NULL)
     return;
@@ -93,54 +162,78 @@ static void ColorfulRegisterBlocks(void) {
     bool hasBottom = Json_Get(j, "texBottom") != NULL;
     bool hasTex = Json_Get(j, "tex") != NULL;
     float hardness = (float)Json_Num(Json_Get(j, "hardness"), 1.0);
-    if (family[0] == '\0')
-      continue;
     if (!hasTex && !hasTop && !hasSide && !hasBottom)
       continue;
-    for (int c = 0; c < colorCount; c++) {
-      char tex[6][160];
-      char plain[160] = {0};
-      char top[160] = {0};
-      char side[160] = {0};
-      char bottom[160] = {0};
-      if (hasTex)
-        ColorfulBlockTex(plain, sizeof(plain), colors[c].id, family, "");
-      if (hasTop)
-        ColorfulBlockTex(top, sizeof(top), colors[c].id, family, "_top");
-      if (hasSide)
-        ColorfulBlockTex(side, sizeof(side), colors[c].id, family, "_side");
-      if (hasBottom)
-        ColorfulBlockTex(bottom, sizeof(bottom), colors[c].id, family,
-                         "_bottom");
-      const char *topPath = hasTop ? top : plain;
-      const char *sidePath = hasSide ? side : plain;
-      const char *bottomPath = hasBottom ? bottom : topPath;
-      if (topPath[0] == '\0' || sidePath[0] == '\0' || bottomPath[0] == '\0')
-        continue;
-      BlockDef def = {0};
-      char name[160];
-      snprintf(name, sizeof(name), "%s %s", colors[c].name, display);
-      char tags[128];
-      snprintf(tags, sizeof(tags), "%s%.*s,%s%.*s", COLORFUL_TAG_PREFIX,
-               (int)sizeof(family) - 1, family, COLORFUL_COLOR_PREFIX,
-               (int)sizeof(colors[c].id) - 1, colors[c].id);
-      def.name = name;
-      snprintf(tex[0], sizeof(tex[0]), "%s", bottomPath);
-      snprintf(tex[1], sizeof(tex[1]), "%s", topPath);
-      snprintf(tex[2], sizeof(tex[2]), "%s", sidePath);
-      snprintf(tex[3], sizeof(tex[3]), "%s", sidePath);
-      snprintf(tex[4], sizeof(tex[4]), "%s", sidePath);
-      snprintf(tex[5], sizeof(tex[5]), "%s", sidePath);
-      for (int f = 0; f < 6; f++)
-        def.tex[f] = tex[f];
-      def.solid = true;
-      def.hardness = hardness;
-      def.drop = name;
-      def.tags = tags;
-      Block_Register(def);
-    }
+    ColorfulRegisterFamilyBlocks(family, display, hardness, hasTex, hasTop,
+                                 hasSide, hasBottom);
   }
   Json_Free(root);
+}
+
+static void ColorfulDisplayName(const char *family, char *out, size_t cap) {
+  size_t o = 0;
+  bool start = true;
+  for (const char *p = family; *p != '\0' && o + 1 < cap; p++) {
+    char ch = *p;
+    if (ch == '_') {
+      out[o++] = ' ';
+      start = true;
+      continue;
+    }
+    if (start && ch >= 'a' && ch <= 'z')
+      ch = (char)(ch - 'a' + 'A');
+    out[o++] = ch;
+    start = false;
+  }
+  out[o] = '\0';
+}
+
+static void ColorfulRegisterDiscoveredFamilies(void) {
+  DIR *dir = opendir("assets/block/colorful");
+  if (dir == NULL)
+    return;
+  char (*names)[64] = NULL;
+  int count = 0, cap = 0;
+  struct dirent *ent;
+  while ((ent = readdir(dir)) != NULL) {
+    const char *suffix = "_base.png";
+    size_t len = strlen(ent->d_name);
+    size_t slen = strlen(suffix);
+    if (len <= slen || strcmp(ent->d_name + len - slen, suffix) != 0)
+      continue;
+    if (count >= cap) {
+      int nc = cap > 0 ? cap * 2 : 16;
+      char (*grown)[64] = realloc(names, (size_t)nc * sizeof(*names));
+      if (grown == NULL)
+        break;
+      names = grown;
+      cap = nc;
+    }
+    ColorfulStr(names[count], sizeof(names[count]), ent->d_name);
+    names[count][len - slen] = '\0';
+    count++;
+  }
+  closedir(dir);
+  for (int i = 0; i < count; i++)
+    for (int j = i + 1; j < count; j++)
+      if (strcmp(names[j], names[i]) < 0) {
+        char tmp[64];
+        memcpy(tmp, names[i], sizeof(tmp));
+        memcpy(names[i], names[j], sizeof(tmp));
+        memcpy(names[j], tmp, sizeof(tmp));
+      }
+  for (int i = 0; i < count; i++) {
+    char display[96];
+    ColorfulDisplayName(names[i], display, sizeof(display));
+    ColorfulRegisterFamilyBlocks(names[i], display, 1.5f, true, false, false,
+                                 false);
+  }
+  free(names);
+}
+
+static void ColorfulRegisterBlocks(void) {
+  ColorfulRegisterJsonFamilies();
+  ColorfulRegisterDiscoveredFamilies();
 }
 
 static void ColorfulRegisterDyes(void) {

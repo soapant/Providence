@@ -42,6 +42,16 @@ def load_families():
     return out
 
 
+def discovered_families():
+    out = []
+    if os.path.isdir(BLOCK_OUT_DIR):
+        for f in sorted(os.listdir(BLOCK_OUT_DIR)):
+            if f.endswith('_base.png'):
+                out.append((f[:-len('_base.png')],
+                            os.path.join(BLOCK_OUT_DIR, f)))
+    return out
+
+
 def family_faces(fam):
     faces = []
     tex = fam.get('tex')
@@ -95,12 +105,25 @@ def main():
         except Exception:
             cache = {}
 
+    seen = set()
     for fam in families:
         family = fam['name'].strip().lower()
-        for suffix, base_path in family_faces(fam):
+        faces = family_faces(fam)
+        if not faces:
+            continue
+        seen.add(family)
+        for suffix, base_path in faces:
             for cid, rgb, hexcol in colors:
                 out_path = f'{BLOCK_OUT_DIR}/{cid}_{family}{suffix}.png'
                 generate(cache, base_path, out_path, rgb, hexcol, args.force)
+
+    for family, base_path in discovered_families():
+        if family in seen:
+            continue
+        seen.add(family)
+        for cid, rgb, hexcol in colors:
+            out_path = f'{BLOCK_OUT_DIR}/{cid}_{family}.png'
+            generate(cache, base_path, out_path, rgb, hexcol, args.force)
 
     for cid, rgb, hexcol in colors:
         generate(cache, DYE_BASE, f'{DYE_OUT_DIR}/{cid}_dye.png', rgb, hexcol,

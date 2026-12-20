@@ -878,22 +878,13 @@ static uint64_t atlas_inputs_hash(void) {
 
 static uint64_t cook_inputs_hash(void) {
   uint64_t h = 1469598103934665603ULL;
-  const char *files[] = {"src/items.c", "src/recipes.c", "src/block.c",
-                         "src/material_data.c", "src/fluids.c",
-                         "src/registry_cook.c", "include/registry_cook.h",
-                         "nob.c"};
+  const char *files[] = {"include/registry_cook.h", "nob.c"};
   for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++)
     h = atlas_hash_add(h, files[i]);
   atlasHashAcc = h;
   nob_walk_dir("core", atlas_collect_file);
-  nob_walk_dir("assets/item", atlas_collect_file);
-  nob_walk_dir("assets/block/ores", atlas_collect_file);
-  nob_walk_dir("assets/block/providence", atlas_collect_file);
-  nob_walk_dir("src/recipes", atlas_collect_file);
-  nob_walk_dir("src/items", atlas_collect_file);
-  nob_walk_dir("src/machines", atlas_collect_file);
-  nob_walk_dir("src/multiblocks", atlas_collect_file);
-  nob_walk_dir("src/cables", atlas_collect_file);
+  nob_walk_dir("assets", atlas_collect_file);
+  nob_walk_dir("src", atlas_collect_file);
   return atlasHashAcc;
 }
 
