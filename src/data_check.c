@@ -608,10 +608,14 @@ static void CheckOrphans(CheckCtx *c) {
         Item_HasTag((ItemId)i, "voltage_part:circuit"))
       continue;
     bool prod = iprod[i] != 0, cons = icons[i] != 0;
+    Item *item = Item_Get((ItemId)i);
+    bool isMachine =
+        item != NULL && item->type == ITEM_TYPE_BLOCK &&
+        Block_GetMachineDef((BlockId)item->blockId) != NULL;
     if (!prod && cons)
       Err(c, "item-no-producer", "item '%s' is used but never produced",
           ItemName((ItemId)i));
-    else if (prod && !cons)
+    else if (prod && !cons && !isMachine)
       Warn(c, "item-no-consumer", "item '%s' is produced but never used",
            ItemName((ItemId)i));
     else if (!prod && !cons)
