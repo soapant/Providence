@@ -7,7 +7,7 @@
     "brightness": "78.82",
     "displayName": "1 2 Dichloroethane",
     "tooltip": "C2H4Cl2",
-    "voltageTier": "MV",
+    "voltageTier": "LV",
     "timeValue": 1.5
   },
   {
@@ -1261,7 +1261,7 @@
     "brightness": "81.57",
     "displayName": "Propylene",
     "tooltip": "C3H6",
-    "voltageTier": "MV",
+    "voltageTier": "LV",
     "timeValue": 1.5
   },
   {
@@ -1558,7 +1558,7 @@
     "brightness": "80.00",
     "displayName": "Vinyl Chloride",
     "tooltip": "C2H3Cl",
-    "voltageTier": "MV",
+    "voltageTier": "LV",
     "timeValue": 1.5
   },
   {
@@ -2754,5 +2754,71 @@
     "tooltip": "Li2SO4 (aq)",
     "voltageTier": "LV",
     "timeValue": 1.0
+  },
+  {
+    "name": "naphtha",
+    "hex": "#c8b48a",
+    "hue_shift": "40.65",
+    "saturation": "31.00",
+    "brightness": "78.43",
+    "displayName": "Naphtha",
+    "tooltip": "C5-C12 fraction",
+    "voltageTier": "LV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "cracked_naphtha",
+    "hex": "#b8a68c",
+    "hue_shift": "35.45",
+    "saturation": "23.91",
+    "brightness": "72.16",
+    "displayName": "Cracked Naphtha",
+    "tooltip": "Mixed olefins",
+    "voltageTier": "LV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "crude_edc",
+    "hex": "#a8b89a",
+    "hue_shift": "92.00",
+    "saturation": "16.30",
+    "brightness": "72.16",
+    "displayName": "Crude EDC",
+    "tooltip": "C2H4Cl2 crude",
+    "voltageTier": "LV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "washed_edc",
+    "hex": "#b8c4a8",
+    "hue_shift": "85.71",
+    "saturation": "14.29",
+    "brightness": "76.86",
+    "displayName": "Washed EDC",
+    "tooltip": "C2H4Cl2 washed",
+    "voltageTier": "LV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "pyrolysis_gas",
+    "hex": "#b0a89a",
+    "hue_shift": "38.18",
+    "saturation": "12.50",
+    "brightness": "69.02",
+    "displayName": "Pyrolysis Gas",
+    "tooltip": "VCM / HCl / EDC",
+    "voltageTier": "LV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "wastewater",
+    "hex": "#7a8a7a",
+    "hue_shift": "120.00",
+    "saturation": "11.59",
+    "brightness": "54.12",
+    "displayName": "Wastewater",
+    "tooltip": "Contaminated water",
+    "voltageTier": "LV",
+    "timeValue": 1.25
   }
 ]
