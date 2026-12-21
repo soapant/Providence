@@ -941,13 +941,7 @@ void Game_Update(GameState *game) {
     game->placeCooldown -= GetFrameTime();
   bool ctrlHeld = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
   bool altHeld = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
-  ItemStack *heldStack = Game_HeldStack(game);
-  Item *heldItem = Item_Get(heldStack->id);
-  bool holdingPlaceable =
-      heldStack->count > 0 && heldItem != NULL &&
-      heldItem->type == ITEM_TYPE_BLOCK && heldItem->blockId != 0;
   BlockId aimId = (BlockId)World_GetBlock(&game->world, bx, by, bz);
-  BlockType *aimType = Block_GetType(aimId);
   if (!game->invOpen && !game->guiOpen && game->hasTarget && !ctrlHeld &&
       !altHeld && !IsKeyDown(KEY_LEFT_SHIFT) && !IsKeyDown(KEY_RIGHT_SHIFT) &&
       IsKeyPressed(KEY_C)) {
@@ -955,12 +949,8 @@ void Game_Update(GameState *game) {
     if (aimItem != ITEM_NONE)
       PullItemFromNearbyToHotbar(game, aimItem);
   }
-  bool ctrlCycle = ctrlHeld && game->hasTarget && aimType != NULL &&
-                   aimType->onCrouchInteract != NULL &&
-                   IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
   bool placeWant =
-      !game->invOpen && (!ctrlHeld || holdingPlaceable || ctrlCycle) &&
-      !altHeld &&
+      !game->invOpen && !altHeld &&
       (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
        (IsMouseButtonDown(MOUSE_BUTTON_RIGHT) && game->placeCooldown <= 0.0f));
   if (placeWant) {
@@ -1169,7 +1159,7 @@ void Game_Update(GameState *game) {
     sweepCount = 0;
   }
 
-  bool insertHeld = (ctrlHeld && !holdingPlaceable) || altHeld;
+  bool insertHeld = altHeld;
   if (!game->invOpen && !game->guiOpen && insertHeld &&
       IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
     if (!insertSweepActive) {

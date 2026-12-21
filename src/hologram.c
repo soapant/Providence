@@ -8,6 +8,7 @@
 #include "multiblock.h"
 #include "player.h"
 #include "world.h"
+#include "deps/raymath.h"
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -30,6 +31,8 @@ typedef struct {
 
 static HologramState hologram;
 
+static bool HologramValid(GameState *game);
+
 static Color HoloColor(unsigned char r, unsigned char g, unsigned char b,
                        float alpha) {
   return (Color){r, g, b, (unsigned char)(alpha * 255.0f)};
@@ -41,11 +44,88 @@ void Hologram_Clear(void) {
   hologram.facing = INT32_MIN;
 }
 
+static BlockId HologramExpectedBlock(const MultiblockCell *cell,
+                                     GameState *game) {
+  if (cell->name != NULL)
+    return Block_FromName(cell->name);
+  if (cell->anyOf != NULL && cell->anyOfCount > 0) {
+    BlockId fallback = BLOCK_AIR;
+    for (int i = 0; i < cell->anyOfCount; i++) {
+      BlockId id = cell->anyOf[i];
+      if (id == MB_ANY_BLOCK)
+        continue;
+      if (fallback == BLOCK_AIR)
+        fallback = id;
+      ItemId item = Item_ForBlock(id);
+      if (item != ITEM_NONE && Inv_Count(game->mainInv, INV_SLOTS, item) != 0)
+        return id;
+    }
+    return fallback;
+  }
+  if (cell->id == MB_ANY_BLOCK)
+    return BLOCK_AIR;
+  return cell->id;
+}
+
+static int HologramPlaceFromInventory(GameState *game) {
+  if (!HologramValid(game))
+    return 0;
+  const Multiblock *pattern = hologram.pattern;
+  int maxDist = 0;
+  for (int i = 0; i < pattern->cellCount; i++) {
+    const MultiblockCell *cell = &pattern->cells[i];
+    int d = cell->dx * cell->dx + cell->dy * cell->dy + cell->dz * cell->dz;
+    if (d > maxDist)
+      maxDist = d;
+  }
+  Vector3 fwd = Vector3Subtract(game->player.camera.target,
+                                game->player.camera.position);
+  fwd.y = 0.0f;
+  int facing = (int)BlockFacing_FromForward(fwd);
+  int placed = 0;
+  for (int d = maxDist; d >= 0; d--) {
+    for (int i = 0; i < pattern->cellCount; i++) {
+      const MultiblockCell *cell = &pattern->cells[i];
+      if (cell->dx * cell->dx + cell->dy * cell->dy + cell->dz * cell->dz != d)
+        continue;
+      if (cell->busKind != BUS_NONE)
+        continue;
+      int px, py, pz;
+      Multiblock_CellPos(&game->world, hologram.x, hologram.y, hologram.z,
+                         pattern, cell, hologram.facing, hologram.rot, &px,
+                         &py, &pz);
+      if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+        continue;
+      if (World_GetBlock(&game->world, px, py, pz) != BLOCK_AIR)
+        continue;
+      if (Player_BlockCollidesWithPlayer(&game->player, px, py, pz))
+        continue;
+      BlockId want = HologramExpectedBlock(cell, game);
+      if (want == BLOCK_AIR)
+        continue;
+      ItemId item = Item_ForBlock(want);
+      if (item == ITEM_NONE || Inv_Count(game->mainInv, INV_SLOTS, item) == 0)
+        continue;
+      World_SetBlock(&game->world, px, py, pz, want);
+      World_SetBlockFacing(&game->world, px, py, pz, facing);
+      Inv_Take(game->mainInv, INV_SLOTS, item, 1);
+      placed++;
+    }
+  }
+  return placed;
+}
+
 static bool HologramUse(Item *item, ItemStack *stack, GameState *game,
                         int button, bool holding) {
   (void)item;
   (void)stack;
-  if (button != ITEM_USE_RIGHT || game == NULL || !game->hasTarget)
+  if (button != ITEM_USE_RIGHT || game == NULL)
+    return false;
+  if (game->player.crouching && hologram.active) {
+    HologramPlaceFromInventory(game);
+    return true;
+  }
+  if (!game->hasTarget)
     return false;
   int x = (int)game->targetBlock.x;
   int y = (int)game->targetBlock.y;
