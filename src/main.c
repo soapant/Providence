@@ -2,6 +2,9 @@
 #include "game.h"
 #include "atlas_bake.h"
 #include "item_chain.h"
+#include "block.h"
+#include "machines.h"
+#include "multiblock.h"
 #include "recipes.h"
 #include "registry_cook.h"
 #include <stdint.h>
@@ -20,6 +23,37 @@ static int RunCheck(void) {
   if (loose)
     return 0;
   return errors > 0 || Recipes_DefErrorCount() > 0 ? 1 : 0;
+}
+
+static int RunDumpMultiblock(const char *name) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Multiblock Dump");
+  Game_InitData();
+  const MachineDef *def = Machine_Find(name);
+  if (def == NULL) {
+    BlockId id = Block_FromName(name);
+    def = Block_GetMachineDef(id);
+  }
+  int rc = 0;
+  if (def == NULL || def->multiblock == NULL) {
+    fprintf(stderr, "no multiblock machine '%s'\n", name);
+    rc = 1;
+  } else {
+    Multiblock_DumpSet(def->multiblock, def->name, stdout);
+  }
+  CloseWindow();
+  return rc;
+}
+
+static int RunQuery(const char *kind, const char *name) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "Providence Query");
+  Game_InitData();
+  int rc = Registry_QueryPrint(kind, name);
+  CloseWindow();
+  return rc;
 }
 
 static int RunFind(const char *name, bool uses) {
@@ -166,9 +200,12 @@ static int RunCookRegistries(const char *outPath, const char *hashPath,
 
 int main(int argc, char **argv) {
   const char *dumpPath = NULL;
+  const char *multiblockDumpName = NULL;
   const char *chainName = NULL;
   const char *chainOut = NULL;
   const char *findName = NULL;
+  const char *queryKind = NULL;
+  const char *queryName = NULL;
   bool findUses = false;
   int chainDir = CHAIN_UPSTREAM;
   int chainDepth = CHAIN_DEFAULT_DEPTH;
@@ -219,6 +256,12 @@ int main(int argc, char **argv) {
       dumpPath = "build/game_dump.json";
       if (i + 1 < argc && argv[i + 1][0] != '-')
         dumpPath = argv[++i];
+    } else if (strcmp(argv[i], "--dump-multiblock") == 0) {
+      if (i + 1 >= argc) {
+        fprintf(stderr, "--dump-multiblock requires a machine or block name\n");
+        return 1;
+      }
+      multiblockDumpName = argv[++i];
     } else if (strcmp(argv[i], "--find") == 0 ||
                strcmp(argv[i], "--find-recipe") == 0 ||
                strcmp(argv[i], "--find-use") == 0) {
@@ -228,6 +271,13 @@ int main(int argc, char **argv) {
       }
       findUses = strcmp(argv[i], "--find-use") == 0;
       findName = argv[++i];
+    } else if (strcmp(argv[i], "--query") == 0) {
+      if (i + 2 >= argc) {
+        fprintf(stderr, "--query requires a kind and a name\n");
+        return 1;
+      }
+      queryKind = argv[++i];
+      queryName = argv[++i];
     } else if (strcmp(argv[i], "--item-chain") == 0) {
       if (i + 1 >= argc) {
         fprintf(stderr, "--item-chain requires an item or fluid name\n");
@@ -301,10 +351,14 @@ int main(int argc, char **argv) {
                              cookHashOut, cookHash);
   if (dumpPath != NULL)
     return RunDump(dumpPath);
+  if (multiblockDumpName != NULL)
+    return RunDumpMultiblock(multiblockDumpName);
   if (chainName != NULL)
     return RunItemChain(chainName, chainDir, chainDepth, chainOut);
   if (findName != NULL)
     return RunFind(findName, findUses);
+  if (queryKind != NULL && queryName != NULL)
+    return RunQuery(queryKind, queryName);
 
   SetTraceLogLevel(LOG_WARNING);
   GameState game = {0};

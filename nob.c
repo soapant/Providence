@@ -898,6 +898,8 @@ static void print_usage(const char *prog) {
   printf("  -r, --run           Build and run \n");
   printf("  -d, --dump [path]   Build and dump all registered game data to "
          "JSON \n");
+  printf("  --dump-multiblock <name>  Print a multiblock's pattern layers \n");
+  printf("  --query <kind> <name>  Query item/fluid/machine/block/recipe \n");
   printf(
       "  -c, --check         Build and validate all registered game data \n");
   printf("                      (with -c: --loose reports without failing)\n");
@@ -950,6 +952,9 @@ int main(int argc, char **argv) {
   Nob_File_Paths check_filters = {0};
   Nob_File_Paths chain_args = {0};
   const char *dump_path = "build/game_dump.json";
+  const char *multiblock_dump_name = NULL;
+  const char *query_kind = NULL;
+  const char *query_name = NULL;
   bool do_test = false;
   bool test_names_open = false;
   Nob_File_Paths test_filters = {0};
@@ -1003,6 +1008,19 @@ int main(int argc, char **argv) {
         return 1;
       }
       chain_out = argv[++i];
+    } else if (strcmp("--query", arg) == 0) {
+      if (i + 2 >= argc) {
+        nob_log(NOB_ERROR, "--query requires a kind and a name");
+        return 1;
+      }
+      query_kind = argv[++i];
+      query_name = argv[++i];
+    } else if (strcmp("--dump-multiblock", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "--dump-multiblock requires a machine or block name");
+        return 1;
+      }
+      multiblock_dump_name = argv[++i];
     } else if (strcmp("-c", arg) == 0 || strcmp("--check", arg) == 0)
       do_check = true;
     else if (strcmp("--check-chain", arg) == 0) {
@@ -1411,6 +1429,21 @@ int main(int argc, char **argv) {
       return 1;
     }
     nob_log(NOB_INFO, "Dumped game data to %s", dump_path);
+  }
+
+  if (multiblock_dump_name != NULL) {
+    Nob_Cmd mb_cmd = {0};
+    nob_cmd_append(&mb_cmd, BIN_OUTPUT, "--dump-multiblock",
+                   multiblock_dump_name);
+    if (!nob_cmd_run(&mb_cmd))
+      return 1;
+  }
+
+  if (query_kind != NULL && query_name != NULL) {
+    Nob_Cmd query_cmd = {0};
+    nob_cmd_append(&query_cmd, BIN_OUTPUT, "--query", query_kind, query_name);
+    if (!nob_cmd_run(&query_cmd))
+      return 1;
   }
 
   if (do_chain) {

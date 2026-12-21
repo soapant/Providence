@@ -9,6 +9,13 @@ C voxel game built on raylib. Keep these rules for every task.
 - Recipe/world dump: `./nob -d` (writes `build/game_dump.json`)
 - After code changes: build, run the tests that touch what you changed, fix warnings. Do not leave a broken build.
 
+## Dev loop tools
+- Fast correctness check: `./nob -c -Wcontent` (skips orphan/no-producer scans). Any category can be filtered with `-W<cat>` / `-Wno-<cat>`; `-error` / `-warnings` only change output.
+- Look up a registry entry: `./nob --query item|fluid|machine|block|recipe <name>`.
+- Recipe lookup: `./nob --find <name>` / `./nob --find-use <name>`.
+- Multiblock pattern preview: `./nob --dump-multiblock <machine-or-block>`.
+- Chain check: `./nob -c --check-chain <tier> <target>`; full dump: `./nob -d`.
+
 ## User Questions
 - If asked a question as in 'How should we do X' dont write any code and simply answer the question unless explicity told otherwise.
 

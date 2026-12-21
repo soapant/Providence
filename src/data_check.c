@@ -62,6 +62,8 @@ static bool CheckCategoryVisible(const char *cat) {
   return false;
 }
 
+static bool CheckWants(const char *cat) { return CheckCategoryVisible(cat); }
+
 static void CheckAddOnly(const char *cat) {
   if (checkOnlyCount < 32)
     checkOnly[checkOnlyCount++] = strdup(cat);
@@ -134,6 +136,21 @@ void Game_CheckFilterArg(const char *arg) {
   }
   if (spec[0] == '\0')
     return;
+  if (strcmp(spec, "content") == 0) {
+    static const char *const contentCats[] = {
+        "recipe-machine",  "recipe-empty-slot", "recipe-empty",
+        "recipe-shaped",   "tag-unknown",       "machine-capacity",
+        "duplicate-recipe", "recipe-overlap",   "recipe-shadowed",
+        "recipe-tier",     "recipe-ingredient", "machine-tier",
+        "item-tier",       "fluid-tier"};
+    for (size_t i = 0; i < sizeof(contentCats) / sizeof(contentCats[0]); i++) {
+      if (suppress)
+        CheckAddSuppress(contentCats[i]);
+      else
+        CheckAddOnly(contentCats[i]);
+    }
+    return;
+  }
   if (strcmp(spec, "all") == 0) {
     if (suppress)
       checkSuppressAll = true;
@@ -363,6 +380,8 @@ static bool RecipeInputsSameIdentities(const Recipe *a, const Recipe *b) {
 }
 
 static void CheckMachineExists(CheckCtx *c) {
+  if (!CheckWants("recipe-machine"))
+    return;
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
@@ -373,6 +392,8 @@ static void CheckMachineExists(CheckCtx *c) {
 }
 
 static void CheckMachinesHaveRecipes(CheckCtx *c) {
+  if (!CheckWants("machine-no-recipes"))
+    return;
   int count = Recipes_Count();
   int mcount = Machine_Count();
   for (int mi = 0; mi < mcount; mi++) {
@@ -426,6 +447,8 @@ static ItemId MachineBlockItem(BlockId b) {
 }
 
 static void CheckMachinesHaveProducers(CheckCtx *c) {
+  if (!CheckWants("machine-no-producer"))
+    return;
   int icount = (int)Item_Count();
   unsigned char *iprod = calloc((size_t)(icount > 0 ? icount : 1), 1);
   if (iprod == NULL)
@@ -504,6 +527,9 @@ static void CheckMachinesHaveProducers(CheckCtx *c) {
 }
 
 static void CheckRecipeShape(CheckCtx *c) {
+  if (!CheckWants("recipe-empty-slot") &&
+      !CheckWants("recipe-empty") && !CheckWants("recipe-shaped"))
+    return;
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
@@ -536,6 +562,8 @@ static void CheckRecipeShape(CheckCtx *c) {
 }
 
 static void CheckTags(CheckCtx *c) {
+  if (!CheckWants("tag-unknown"))
+    return;
   int count = Recipes_Count();
   int icount = (int)Item_Count();
   for (int i = 0; i < count; i++) {
@@ -559,6 +587,11 @@ static void CheckTags(CheckCtx *c) {
 }
 
 static void CheckOrphans(CheckCtx *c) {
+  if (!CheckWants("item-no-producer") &&
+      !CheckWants("item-no-consumer") && !CheckWants("item-orphan") &&
+      !CheckWants("fluid-no-producer") &&
+      !CheckWants("fluid-no-consumer") && !CheckWants("fluid-orphan"))
+    return;
   int icount = (int)Item_Count();
   int fcount = (int)Fluid_Count();
   unsigned char *iprod = calloc((size_t)icount, 1);
@@ -644,6 +677,8 @@ static void CheckOrphans(CheckCtx *c) {
 }
 
 static void CheckTiers(CheckCtx *c) {
+  if (!CheckWants("item-tier") && !CheckWants("fluid-tier"))
+    return;
   int count = Recipes_Count();
   int icount = (int)Item_Count();
   int fcount = (int)Fluid_Count();
@@ -703,6 +738,8 @@ static void CheckTiers(CheckCtx *c) {
 }
 
 static void CheckCapacity(CheckCtx *c) {
+  if (!CheckWants("machine-capacity"))
+    return;
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
@@ -818,6 +855,8 @@ static bool RecipeShadows(const Recipe *a, const Recipe *b) {
 }
 
 static void CheckMachineItemTiers(CheckCtx *c) {
+  if (!CheckWants("machine-tier"))
+    return;
   for (BlockId b = 1; b < Block_Count(); b++) {
     const MachineDef *m = Block_GetMachineDef(b);
     if (m == NULL || m->name[0] == '\0')
@@ -847,6 +886,8 @@ static void CheckMachineItemTiers(CheckCtx *c) {
 }
 
 static void CheckShadowed(CheckCtx *c) {
+  if (!CheckWants("recipe-shadowed"))
+    return;
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *a = Recipes_Get(i);
@@ -870,6 +911,8 @@ static void CheckShadowed(CheckCtx *c) {
 }
 
 static void CheckRecipeTiers(CheckCtx *c) {
+  if (!CheckWants("recipe-tier"))
+    return;
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
@@ -940,12 +983,17 @@ static void CheckRecipeTiers(CheckCtx *c) {
 }
 
 static void CheckParseErrors(CheckCtx *c) {
+  if (!CheckWants("recipe-ingredient"))
+    return;
   int n = Recipes_ParseErrorCount();
   for (int i = 0; i < n; i++)
     Err(c, "recipe-ingredient", "%s", Recipes_ParseErrorAt(i));
 }
 
 static void CheckDuplicates(CheckCtx *c) {
+  if (!CheckWants("duplicate-recipe") &&
+      !CheckWants("recipe-overlap"))
+    return;
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *a = Recipes_Get(i);

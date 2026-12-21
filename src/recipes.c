@@ -149,6 +149,192 @@ int Recipes_PrintMatches(const char *query, bool usesOnly) {
   return 0;
 }
 
+static ItemId QueryFindItem(const char *name) {
+  ItemId id = Item_FromName(name);
+  if (id != ITEM_NONE)
+    return id;
+  for (ItemId i = 1; i < Item_Count(); i++) {
+    const Item *it = Item_Get(i);
+    if (it == NULL)
+      continue;
+    if (it->name != NULL && strcasecmp(it->name, name) == 0)
+      return i;
+    if (it->displayName != NULL && strcasecmp(it->displayName, name) == 0)
+      return i;
+  }
+  return ITEM_NONE;
+}
+
+static BlockId QueryFindBlock(const char *name) {
+  BlockId id = Block_FromName(name);
+  if (id != BLOCK_AIR)
+    return id;
+  for (BlockId i = 1; i < Block_Count(); i++) {
+    BlockType *bt = Block_GetType(i);
+    if (bt != NULL && bt->name != NULL && strcasecmp(bt->name, name) == 0)
+      return i;
+  }
+  return BLOCK_AIR;
+}
+
+static const MachineDef *QueryFindMachine(const char *name) {
+  const MachineDef *m = Machine_Find(name);
+  if (m != NULL)
+    return m;
+  for (int i = 0; i < Machine_Count(); i++) {
+    const MachineDef *c = Machine_Get(i);
+    if (c != NULL && c->name[0] != '\0' && strcasecmp(c->name, name) == 0)
+      return c;
+  }
+  return NULL;
+}
+
+static void QueryRecipeCounts(bool itemKind, uint32_t id, int *produced,
+                              int *used) {
+  *produced = 0;
+  *used = 0;
+  for (int i = 0; i < recipeCount; i++) {
+    const Recipe *r = &recipes[i];
+    bool p = false, u = false;
+    for (int k = 0; k < r->outputCount && !p; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      p = itemKind ? (ing->kind == INGREDIENT_ITEM && ing->item == id)
+                   : (ing->kind == INGREDIENT_FLUID && ing->fluid == id);
+    }
+    for (int k = 0; k < r->inputCount && !u; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      u = itemKind ? (ing->kind == INGREDIENT_ITEM && ing->item == id)
+                   : (ing->kind == INGREDIENT_FLUID && ing->fluid == id);
+    }
+    if (p)
+      (*produced)++;
+    if (u)
+      (*used)++;
+  }
+}
+
+int Registry_QueryPrint(const char *kind, const char *name) {
+  if (kind == NULL || name == NULL)
+    return 1;
+  if (strcmp(kind, "item") == 0) {
+    ItemId id = QueryFindItem(name);
+    if (id == ITEM_NONE) {
+      fprintf(stderr, "no item '%s'\n", name);
+      return 1;
+    }
+    const Item *it = Item_Get(id);
+    int produced = 0, used = 0;
+    QueryRecipeCounts(true, id, &produced, &used);
+    printf("item: %s\n", it->name);
+    printf("id: %d\n", (int)id);
+    printf("display: %s\n", it->displayName != NULL ? it->displayName : it->name);
+    printf("tier: %s\n", VoltageTier_Name((VoltageTier)it->scienceTier));
+    printf("tags: %s\n", it->tags != NULL ? it->tags : "");
+    printf("maxStack: %u\n", (unsigned)it->maxStack);
+    if (it->blockId != 0) {
+      BlockType *bt = Block_GetType(it->blockId);
+      printf("block: %s\n", bt != NULL && bt->name != NULL ? bt->name : "?");
+    }
+    printf("recipes: produced by %d, used by %d\n", produced, used);
+    return 0;
+  }
+  if (strcmp(kind, "fluid") == 0) {
+    FluidId id = Fluid_FromName(name);
+    if (id == FLUID_NONE) {
+      fprintf(stderr, "no fluid '%s'\n", name);
+      return 1;
+    }
+    const Fluid *fl = Fluid_Get(id);
+    int produced = 0, used = 0;
+    QueryRecipeCounts(false, id, &produced, &used);
+    Color col = Fluid_Color(id);
+    printf("fluid: %s\n", fl->name);
+    printf("id: %d\n", (int)id);
+    printf("display: %s\n", fl->displayName != NULL ? fl->displayName : fl->name);
+    printf("tier: %s\n", VoltageTier_Name((VoltageTier)fl->scienceTier));
+    printf("color: #%02X%02X%02X\n", col.r, col.g, col.b);
+    printf("tooltip: %s\n", fl->tooltip != NULL ? fl->tooltip : "");
+    printf("recipes: produced by %d, used by %d\n", produced, used);
+    return 0;
+  }
+  if (strcmp(kind, "machine") == 0) {
+    const MachineDef *m = QueryFindMachine(name);
+    if (m == NULL) {
+      fprintf(stderr, "no machine '%s'\n", name);
+      return 1;
+    }
+    printf("machine: %s\n", m->name);
+    printf("id: %s\n", m->id);
+    printf("tier: %s\n", VoltageTier_Name((VoltageTier)m->voltageTier));
+    printf("slots: %d (in %d, out %d)\n", m->slotCount, m->inputSlots,
+           m->outputSlots);
+    printf("fluid tanks: %d\n", m->fluidTankCount);
+    printf("energy storages: %d\n", m->energyStorageCount);
+    printf("recipe id: %s\n", m->recipeId != NULL ? m->recipeId : m->id);
+    printf("multiblock: %s\n", m->multiblock != NULL ? "yes" : "no");
+    if (m->multiblock != NULL)
+      printf("patterns: %d\n", m->multiblock->patternCount);
+    return 0;
+  }
+  if (strcmp(kind, "block") == 0) {
+    BlockId id = QueryFindBlock(name);
+    if (id == BLOCK_AIR) {
+      fprintf(stderr, "no block '%s'\n", name);
+      return 1;
+    }
+    BlockType *bt = Block_GetType(id);
+    printf("block: %s\n", bt->name);
+    printf("id: %d\n", (int)id);
+    printf("tier: %s\n", VoltageTier_Name((VoltageTier)bt->minTier));
+    printf("hardness: %.2f\n", bt->hardness);
+    if (bt->machineIndex >= 0) {
+      const MachineDef *m = Machine_Get(bt->machineIndex);
+      if (m != NULL)
+        printf("machine: %s\n", m->id);
+    }
+    if (bt->busKind != BUS_NONE)
+      printf("busKind: %d\n", bt->busKind);
+    if (bt->dropItemName != NULL)
+      printf("drop: %s\n", bt->dropItemName);
+    else if (bt->drop != BLOCK_AIR) {
+      BlockType *dt = Block_GetType(bt->drop);
+      if (dt != NULL && dt->name != NULL)
+        printf("drop: %s\n", dt->name);
+    }
+    printf("tags: %s\n", bt->tags != NULL ? bt->tags : "");
+    return 0;
+  }
+  if (strcmp(kind, "recipe") == 0) {
+    char *end = NULL;
+    long index = strtol(name, &end, 10);
+    if (end == name || *end != '\0' || index < 0 || index >= recipeCount) {
+      fprintf(stderr, "no recipe #%s\n", name);
+      return 1;
+    }
+    const Recipe *r = Recipes_Get((int)index);
+    if (r == NULL)
+      return 1;
+    printf("recipe: #%ld\n", index);
+    printf("machine: %s\n", r->machine);
+    printf("tier: %s\n", VoltageTier_Name((VoltageTier)r->voltageFloor));
+    printf("science tier: %s\n",
+           VoltageTier_Name((VoltageTier)r->scienceTier));
+    printf("time: %u\n", r->time);
+    printf("mode: %d\n", (int)r->mode);
+    printf("eu/t: %llu\n", (unsigned long long)r->euPerTick);
+    printf("source: %s:%d\n", r->file, (int)r->line);
+    printf("inputs: ");
+    PrintIngredientList(r->inputs, r->inputCount);
+    printf("\noutputs: ");
+    PrintIngredientList(r->outputs, r->outputCount);
+    printf("\n");
+    return 0;
+  }
+  fprintf(stderr, "unknown query kind '%s' (item, fluid, machine, block, recipe)\n",
+          kind);
+  return 1;
+}
+
 int Recipes_ParseErrorCount(void) { return (int)arrlen(recipeParseErrors); }
 
 const char *Recipes_ParseErrorAt(int index) {

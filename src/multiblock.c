@@ -1319,3 +1319,100 @@ bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
   }
   return false;
 }
+
+#define MB_DUMP_LEGEND_MAX 64
+
+typedef struct {
+  char key[160];
+  char ch;
+} MultiblockDumpLegend;
+
+static char MultiblockDumpLegendChar(int index) {
+  static const char chars[] =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  int n = (int)sizeof(chars) - 1;
+  return index < n ? chars[index] : '?';
+}
+
+static void MultiblockDumpKey(const MultiblockCell *cell, char *out,
+                              size_t cap) {
+  char desc[128];
+  MultiblockDescribeCell(cell, desc, sizeof(desc));
+  snprintf(out, cap, "%s%s", desc, cell->optional ? " (optional)" : "");
+}
+
+void Multiblock_DumpSet(const MultiblockSet *set, const char *title,
+                        FILE *out) {
+  if (set == NULL || set->patterns == NULL || set->patternCount <= 0 ||
+      out == NULL)
+    return;
+  fprintf(out, "%s: %d pattern(s)\n", title != NULL ? title : "Multiblock",
+          set->patternCount);
+  for (int pi = 0; pi < set->patternCount; pi++) {
+    const Multiblock *pattern = &set->patterns[pi];
+    if (pattern->cellCount <= 0)
+      continue;
+    int minX = pattern->cells[0].dx, maxX = minX;
+    int minY = pattern->cells[0].dy, maxY = minY;
+    int minZ = pattern->cells[0].dz, maxZ = minZ;
+    for (int i = 1; i < pattern->cellCount; i++) {
+      int dx = pattern->cells[i].dx, dy = pattern->cells[i].dy,
+          dz = pattern->cells[i].dz;
+      if (dx < minX) minX = dx;
+      if (dx > maxX) maxX = dx;
+      if (dy < minY) minY = dy;
+      if (dy > maxY) maxY = dy;
+      if (dz < minZ) minZ = dz;
+      if (dz > maxZ) maxZ = dz;
+    }
+    fprintf(out,
+            "pattern %d: %d cells  ignoreFacing=%s anyOrientation=%s "
+            "maxBuses=%d\n",
+            pi, pattern->cellCount, pattern->ignoreFacing ? "yes" : "no",
+            pattern->anyOrientation ? "yes" : "no",
+            pattern->maxBuses > 0 ? pattern->maxBuses : 30);
+    MultiblockDumpLegend legend[MB_DUMP_LEGEND_MAX];
+    int legendCount = 0;
+    for (int i = 0; i < pattern->cellCount; i++) {
+      char key[160];
+      MultiblockDumpKey(&pattern->cells[i], key, sizeof(key));
+      int found = -1;
+      for (int k = 0; k < legendCount; k++)
+        if (strcmp(legend[k].key, key) == 0) {
+          found = k;
+          break;
+        }
+      if (found < 0 && legendCount < MB_DUMP_LEGEND_MAX) {
+        snprintf(legend[legendCount].key, sizeof(legend[0].key), "%s", key);
+        legend[legendCount].ch = MultiblockDumpLegendChar(legendCount);
+        legendCount++;
+      }
+    }
+    for (int k = 0; k < legendCount; k++)
+      fprintf(out, "  %c = %s\n", legend[k].ch, legend[k].key);
+    for (int y = maxY; y >= minY; y--) {
+      fprintf(out, "  y=%+d\n", y);
+      for (int z = minZ; z <= maxZ; z++) {
+        fprintf(out, "    ");
+        for (int x = minX; x <= maxX; x++) {
+          char ch = ' ';
+          for (int i = 0; i < pattern->cellCount; i++) {
+            const MultiblockCell *cell = &pattern->cells[i];
+            if (cell->dx != x || cell->dy != y || cell->dz != z)
+              continue;
+            char key[160];
+            MultiblockDumpKey(cell, key, sizeof(key));
+            for (int k = 0; k < legendCount; k++)
+              if (strcmp(legend[k].key, key) == 0) {
+                ch = legend[k].ch;
+                break;
+              }
+            break;
+          }
+          fputc(ch, out);
+        }
+        fputc('\n', out);
+      }
+    }
+  }
+}

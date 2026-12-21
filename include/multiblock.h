@@ -1,6 +1,7 @@
 #pragma once
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdio.h>
 #include "block.h"
 #include "block_keys.h"
 
@@ -102,6 +103,8 @@ bool Multiblock_BestView(struct World *world, int x, int y, int z,
                          const MultiblockSet *set,
                          const Multiblock **outPattern, int *outRot,
                          int *outFacing);
+void Multiblock_DumpSet(const MultiblockSet *set, const char *title,
+                        FILE *out);
 
 bool Multiblock_FromLayers(const char *const *layers, int layerCount,
                            int layerRows, const MbLegendEntry *legend,
