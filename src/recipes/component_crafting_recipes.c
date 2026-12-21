@@ -17,6 +17,7 @@ typedef struct {
 static const ComponentCraftRelation componentCraftRelations[] = {
     {"plate", "ingot", 4, 1, "tool:hammer", "II.", "IIT", "..."},
     {"rod", "ingot", 2, 1, "tool:file", "IIT", "...", "..."},
+    {"rod_long", "rod", 2, 1, "tool:file", "IIT", "...", "..."},
     {"ring", "ingot", 2, 1, "tool:hammer", "I..", "IT.", "..."},
     {"bolt", "ingot", 1, 2, "tool:file", "I..", ".T.", "..."},
     {"rotor", "ingot", 4, 1, "tool:hammer", ".I.", "ITI", ".I."},
