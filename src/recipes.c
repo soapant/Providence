@@ -39,6 +39,116 @@ static void RecipeParseErrorRecord(const char *file, int line,
   arrpush(recipeParseErrors, e);
 }
 
+static void RecipeNameNormalize(const char *in, char *out, size_t cap) {
+  size_t n = 0;
+  if (in == NULL)
+    in = "";
+  for (const char *p = in; *p != '\0' && n + 1 < cap; p++) {
+    char ch = *p == '_' ? ' ' : *p;
+    out[n++] = (char)tolower((unsigned char)ch);
+  }
+  out[n] = '\0';
+}
+
+static bool IngredientLabel(const Ingredient *ing, char *out, size_t cap) {
+  if (ing == NULL || ing->amount == 0)
+    return false;
+  if (ing->kind == INGREDIENT_ITEM) {
+    const Item *it = Item_Get(ing->item);
+    if (it == NULL)
+      return false;
+    snprintf(out, cap, "%s",
+             it->displayName != NULL ? it->displayName : it->name);
+    return true;
+  }
+  if (ing->kind == INGREDIENT_FLUID) {
+    const Fluid *fl = Fluid_Get(ing->fluid);
+    if (fl == NULL)
+      return false;
+    snprintf(out, cap, "%s",
+             fl->displayName != NULL ? fl->displayName : fl->name);
+    return true;
+  }
+  if (ing->kind == INGREDIENT_TAG) {
+    if (ing->tagCount <= 0)
+      return false;
+    size_t n = 0;
+    out[0] = '\0';
+    for (int t = 0; t < ing->tagCount && n + 1 < cap; t++)
+      n += (size_t)snprintf(out + n, cap - n, "%s%s", t > 0 ? "," : "",
+                           ing->tags[t]);
+    return true;
+  }
+  return false;
+}
+
+static void PrintIngredientList(const Ingredient *ings, int count) {
+  bool first = true;
+  for (int i = 0; i < count; i++) {
+    char label[96];
+    if (!IngredientLabel(&ings[i], label, sizeof(label)))
+      continue;
+    if (!first)
+      printf(" + ");
+    first = false;
+    if (ings[i].kind == INGREDIENT_FLUID)
+      printf("%llu mB %s", (unsigned long long)ings[i].amount, label);
+    else if (ings[i].kind == INGREDIENT_TAG)
+      printf("#%s x%llu", label, (unsigned long long)ings[i].amount);
+    else
+      printf("%llu %s", (unsigned long long)ings[i].amount, label);
+  }
+}
+
+static bool RecipeMatchesQuery(const Recipe *r, const char *needle,
+                               bool usesOnly, bool exact) {
+  const Ingredient *list = usesOnly ? r->inputs : r->outputs;
+  int n = usesOnly ? r->inputCount : r->outputCount;
+  for (int i = 0; i < n; i++) {
+    char label[96];
+    char norm[96];
+    if (!IngredientLabel(&list[i], label, sizeof(label)))
+      continue;
+    RecipeNameNormalize(label, norm, sizeof(norm));
+    if (exact ? strcmp(norm, needle) == 0 : strstr(norm, needle) != NULL)
+      return true;
+  }
+  return false;
+}
+
+static void PrintRecipeMatch(int index, const Recipe *r) {
+  printf("#%d %s %s %ut m%d%s [%s:%d]: ", index, r->machine,
+         VoltageTier_Name((VoltageTier)r->voltageFloor), r->time,
+         (int)r->mode, r->shaped ? " shaped" : "", r->file, (int)r->line);
+  if (r->euPerTick > 0)
+    printf("[%llueu/t] ", (unsigned long long)r->euPerTick);
+  PrintIngredientList(r->inputs, r->inputCount);
+  printf(" -> ");
+  PrintIngredientList(r->outputs, r->outputCount);
+  printf("\n");
+}
+
+int Recipes_PrintMatches(const char *query, bool usesOnly) {
+  char needle[96];
+  RecipeNameNormalize(query, needle, sizeof(needle));
+  if (needle[0] == '\0')
+    return 0;
+  for (int pass = 0; pass < 2; pass++) {
+    bool exact = pass == 0;
+    int found = 0;
+    for (int i = 0; i < recipeCount; i++) {
+      const Recipe *r = &recipes[i];
+      if (!RecipeMatchesQuery(r, needle, usesOnly, exact))
+        continue;
+      PrintRecipeMatch(i, r);
+      found++;
+    }
+    if (found > 0)
+      return found;
+  }
+  return 0;
+}
+
 int Recipes_ParseErrorCount(void) { return (int)arrlen(recipeParseErrors); }
 
 const char *Recipes_ParseErrorAt(int index) {
@@ -1029,6 +1139,8 @@ static void Recipes_FlushQueuedDefs(void) {
     const char *file = def->file != NULL ? def->file : "?";
     Recipe r;
     memset(&r, 0, sizeof(r));
+    snprintf(r.file, sizeof(r.file), "%s", file);
+    r.line = def->line;
     CopyMachineName(r.machine, sizeof(r.machine), machineId);
     bool ok = true;
     const MachineDef *mdef = Machine_Find(r.machine);
@@ -1629,6 +1741,8 @@ bool Recipes_WriteCook(FILE *f) {
   for (int i = 0; i < recipeCount; i++) {
     const Recipe *r = &recipes[i];
     if (fwrite(r->machine, 1, RECIPE_MACHINE_NAME_MAX, f) != RECIPE_MACHINE_NAME_MAX) return false;
+    if (fwrite(r->file, 1, RECIPE_SOURCE_MAX, f) != RECIPE_SOURCE_MAX) return false;
+    if (!RCookWriteU32(f, (uint32_t)r->line)) return false;
     if (!RCookWriteBool(f, r->shaped)) return false;
     if (!RCookWriteU32(f, (uint32_t)r->inputCount)) return false;
     if (!RCookWriteU32(f, (uint32_t)r->outputCount)) return false;
@@ -1668,6 +1782,11 @@ bool Recipes_LoadCook(CookReader *cr) {
     memset(&r, 0, sizeof(r));
     if (!CookReader_Read(cr, r.machine, RECIPE_MACHINE_NAME_MAX)) { Recipe_Free(&r); return false; }
     r.machine[RECIPE_MACHINE_NAME_MAX - 1] = 0;
+    if (!CookReader_Read(cr, r.file, RECIPE_SOURCE_MAX)) { Recipe_Free(&r); return false; }
+    r.file[RECIPE_SOURCE_MAX - 1] = 0;
+    uint32_t srcLine = 0;
+    if (!RCookReadU32(cr, &srcLine)) { Recipe_Free(&r); return false; }
+    r.line = (int32_t)srcLine;
     uint32_t inN = 0, outN = 0;
     if (!RCookReadBool(cr, &r.shaped)) { Recipe_Free(&r); return false; }
     if (!RCookReadU32(cr, &inN)) { Recipe_Free(&r); return false; }

@@ -249,6 +249,12 @@ static void DumpRecipes(FILE *f) {
     JStr(f, r->machine);
     fputs(",\n", f);
     Indent(f, 3);
+    fputs("\"source\": ", f);
+    JStr(f, r->file);
+    fprintf(f, ",\n");
+    Indent(f, 3);
+    fprintf(f, "\"line\": %d,\n", (int)r->line);
+    Indent(f, 3);
     fprintf(f, "\"shaped\": %s,\n", r->shaped ? "true" : "false");
     Indent(f, 3);
     fprintf(f, "\"time\": %u,\n", r->time);

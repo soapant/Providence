@@ -955,6 +955,8 @@ int main(int argc, char **argv) {
   Nob_File_Paths test_filters = {0};
   bool do_gen_textures = false;
   bool do_force = false;
+  bool do_find = false;
+  Nob_File_Paths find_args = {0};
   bool do_chain = false;
   const char *chain_name = NULL;
   const char *chain_direction = NULL;
@@ -968,6 +970,14 @@ int main(int argc, char **argv) {
       do_dump = true;
       if (i + 1 < argc && argv[i + 1][0] != '-')
         dump_path = argv[++i];
+    } else if (strcmp("--find", arg) == 0 || strcmp("--find-use", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "%s requires an item or fluid name", arg);
+        return 1;
+      }
+      do_find = true;
+      nob_da_append(&find_args, strdup(arg));
+      nob_da_append(&find_args, strdup(argv[++i]));
     } else if (strcmp("--item-chain", arg) == 0) {
       if (i + 1 >= argc) {
         nob_log(NOB_ERROR, "--item-chain requires an item or fluid name");
@@ -1438,6 +1448,15 @@ int main(int argc, char **argv) {
       return 1;
     }
     nob_log(NOB_INFO, "Data check passed");
+  }
+
+  if (do_find) {
+    Nob_Cmd find_cmd = {0};
+    nob_cmd_append(&find_cmd, BIN_OUTPUT);
+    for (size_t i = 0; i < find_args.count; i++)
+      nob_cmd_append(&find_cmd, find_args.items[i]);
+    if (!nob_cmd_run(&find_cmd))
+      return 1;
   }
 
   if (do_run) {

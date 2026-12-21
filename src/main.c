@@ -22,6 +22,16 @@ static int RunCheck(void) {
   return errors > 0 || Recipes_DefErrorCount() > 0 ? 1 : 0;
 }
 
+static int RunFind(const char *name, bool uses) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "Providence Recipe Find");
+  Game_InitData();
+  int matches = Recipes_PrintMatches(name, uses);
+  CloseWindow();
+  return matches > 0 ? 0 : 1;
+}
+
 static int RunCheckChain(const char *tierName, char **targets,
                          int targetCount) {
   SetTraceLogLevel(LOG_NONE);
@@ -158,6 +168,8 @@ int main(int argc, char **argv) {
   const char *dumpPath = NULL;
   const char *chainName = NULL;
   const char *chainOut = NULL;
+  const char *findName = NULL;
+  bool findUses = false;
   int chainDir = CHAIN_UPSTREAM;
   int chainDepth = CHAIN_DEFAULT_DEPTH;
   bool doCheck = false;
@@ -207,6 +219,15 @@ int main(int argc, char **argv) {
       dumpPath = "build/game_dump.json";
       if (i + 1 < argc && argv[i + 1][0] != '-')
         dumpPath = argv[++i];
+    } else if (strcmp(argv[i], "--find") == 0 ||
+               strcmp(argv[i], "--find-recipe") == 0 ||
+               strcmp(argv[i], "--find-use") == 0) {
+      if (i + 1 >= argc) {
+        fprintf(stderr, "%s requires an item or fluid name\n", argv[i]);
+        return 1;
+      }
+      findUses = strcmp(argv[i], "--find-use") == 0;
+      findName = argv[++i];
     } else if (strcmp(argv[i], "--item-chain") == 0) {
       if (i + 1 >= argc) {
         fprintf(stderr, "--item-chain requires an item or fluid name\n");
@@ -282,6 +303,8 @@ int main(int argc, char **argv) {
     return RunDump(dumpPath);
   if (chainName != NULL)
     return RunItemChain(chainName, chainDir, chainDepth, chainOut);
+  if (findName != NULL)
+    return RunFind(findName, findUses);
 
   SetTraceLogLevel(LOG_WARNING);
   GameState game = {0};

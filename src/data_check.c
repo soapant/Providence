@@ -191,6 +191,14 @@ static void Warn(CheckCtx *c, const char *cat, const char *fmt, ...) {
   c->warnings++;
 }
 
+static const char *RecipeLoc(const Recipe *r) {
+  static char buf[160];
+  if (r == NULL || r->file[0] == '\0')
+    return "";
+  snprintf(buf, sizeof(buf), "%s:%d: ", r->file, (int)r->line);
+  return buf;
+}
+
 static const char *TierName(uint8_t tier) {
   return tier < VOLT_COUNT ? VoltageTier_Name((VoltageTier)tier) : "?";
 }
@@ -358,8 +366,8 @@ static void CheckMachineExists(CheckCtx *c) {
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
     if (Machine_Find(r->machine) == NULL)
-      Err(c, "recipe-machine", "recipe #%d uses unknown machine '%s'", i,
-          r->machine);
+      Err(c, "recipe-machine", "%srecipe #%d uses unknown machine '%s'",
+          RecipeLoc(r), i, r->machine);
   }
 }
 
@@ -503,24 +511,26 @@ static void CheckRecipeShape(CheckCtx *c) {
       if (r->inputs[k].amount == 0) {
         if (!r->shaped)
           Err(c, "recipe-empty-slot",
-              "recipe #%d (%s) has an empty input slot but is not shaped", i,
-              r->machine);
+              "%srecipe #%d (%s) has an empty input slot but is not shaped",
+              RecipeLoc(r), i, r->machine);
       } else {
         nonEmptyIn++;
       }
     }
     if (nonEmptyIn == 0)
-      Err(c, "recipe-empty", "recipe #%d (%s) has no inputs", i, r->machine);
+      Err(c, "recipe-empty", "%srecipe #%d (%s) has no inputs", RecipeLoc(r),
+          i, r->machine);
     int nonEmptyOut = 0;
     for (int k = 0; k < r->outputCount; k++)
       if (r->outputs[k].amount > 0)
         nonEmptyOut++;
     if (nonEmptyOut == 0)
-      Err(c, "recipe-empty", "recipe #%d (%s) has no outputs", i, r->machine);
+      Err(c, "recipe-empty", "%srecipe #%d (%s) has no outputs",
+          RecipeLoc(r), i, r->machine);
     if (r->shaped && r->inputCount != 9)
       Err(c, "recipe-shaped",
-          "shaped recipe #%d (%s) has %d input slots (expected 9)", i,
-          r->machine, r->inputCount);
+          "%sshaped recipe #%d (%s) has %d input slots (expected 9)",
+          RecipeLoc(r), i, r->machine, r->inputCount);
   }
 }
 
@@ -725,25 +735,28 @@ static void CheckCapacity(CheckCtx *c) {
         itemInSlots++;
     if (itemIn > itemInSlots)
       Err(c, "machine-capacity",
-          "recipe #%d (%s) has %d item inputs but machine has %d input slots",
-          i, m->id, itemIn, itemInSlots);
+          "%srecipe #%d (%s) has %d item inputs but machine has %d input "
+          "slots",
+          RecipeLoc(r), i, m->id, itemIn, itemInSlots);
     if (itemOut > m->outputSlots)
       Err(c, "machine-capacity",
-          "recipe #%d (%s) has %d item outputs but machine has %d output slots",
-          i, m->id, itemOut, m->outputSlots);
+          "%srecipe #%d (%s) has %d item outputs but machine has %d output "
+          "slots",
+          RecipeLoc(r), i, m->id, itemOut, m->outputSlots);
     if (fluidIn > tankIn)
       Err(c, "machine-capacity",
-          "recipe #%d (%s) has %d fluid inputs but machine has %d input tanks",
-          i, m->id, fluidIn, tankIn);
+          "%srecipe #%d (%s) has %d fluid inputs but machine has %d input "
+          "tanks",
+          RecipeLoc(r), i, m->id, fluidIn, tankIn);
     if (fluidOut > tankOut)
       Err(c, "machine-capacity",
-          "recipe #%d (%s) has %d fluid outputs but machine has %d output "
+          "%srecipe #%d (%s) has %d fluid outputs but machine has %d output "
           "tanks",
-          i, m->id, fluidOut, tankOut);
+          RecipeLoc(r), i, m->id, fluidOut, tankOut);
     if (r->shaped && m->inputSlots < 9)
       Err(c, "machine-capacity",
-          "shaped recipe #%d (%s) needs 9 input slots but machine has %d", i,
-          m->id, m->inputSlots);
+          "%sshaped recipe #%d (%s) needs 9 input slots but machine has %d",
+          RecipeLoc(r), i, m->id, m->inputSlots);
   }
 }
 
@@ -815,8 +828,9 @@ static void CheckShadowed(CheckCtx *c) {
       if (RecipeOutputsEq(a, b))
         continue;
       Err(c, "recipe-shadowed",
-          "recipe #%d (%s, mode %d, %s) can never run: shadowed by #%d (%s)",
-          j, b->machine, (int)b->mode, OutputName(b), i, OutputName(a));
+          "%srecipe #%d (%s, mode %d, %s) can never run: shadowed by #%d (%s)",
+          RecipeLoc(b), j, b->machine, (int)b->mode, OutputName(b), i,
+          OutputName(a));
     }
   }
 }
@@ -851,8 +865,8 @@ static void CheckRecipeTiers(CheckCtx *c) {
       }
       if (tier > gate)
         Err(c, "recipe-tier",
-            "recipe #%d (%s) at %s consumes %s (%s)", i, r->machine,
-            TierName((uint8_t)gate), name, TierName((uint8_t)tier));
+            "%srecipe #%d (%s) at %s consumes %s (%s)", RecipeLoc(r), i,
+            r->machine, TierName((uint8_t)gate), name, TierName((uint8_t)tier));
     }
     for (int k = 0; k < r->outputCount; k++) {
       const Ingredient *ing = &r->outputs[k];
@@ -877,8 +891,8 @@ static void CheckRecipeTiers(CheckCtx *c) {
       }
       if (tier > gate)
         Err(c, "recipe-tier",
-            "recipe #%d (%s) at %s produces %s (%s)", i, r->machine,
-            TierName((uint8_t)gate), name, TierName((uint8_t)tier));
+            "%srecipe #%d (%s) at %s produces %s (%s)", RecipeLoc(r), i,
+            r->machine, TierName((uint8_t)gate), name, TierName((uint8_t)tier));
     }
   }
 }

@@ -34,8 +34,12 @@ typedef struct {
   char (*tags)[RECIPE_TAG_LEN];
 } Ingredient;
 
+#define RECIPE_SOURCE_MAX 96
+
 typedef struct {
   char machine[RECIPE_MACHINE_NAME_MAX];
+  char file[RECIPE_SOURCE_MAX];
+  int32_t line;
   bool shaped;
   Ingredient *inputs;
   int inputCount;
@@ -180,6 +184,7 @@ static inline bool Ingredient_MatchesItem(const Ingredient *ing, ItemId id) {
 }
 
 void Recipes_Init(void);
+int Recipes_PrintMatches(const char *query, bool usesOnly);
 int Recipes_ParseErrorCount(void);
 const char *Recipes_ParseErrorAt(int index);
 void Recipes_Shutdown(void);
