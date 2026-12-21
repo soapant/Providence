@@ -25,6 +25,7 @@ static const ComponentCraftRelation componentCraftRelations[] = {
     {"gear_small", "ingot", 2, 1, "tool:file", "I..", "I..", "T.."},
     {"pipe", "plate", 4, 1, "tool:hammer", "II.", "IIT", "..."},
     {"foil", "plate", 1, 1, "tool:hammer", "I..", ".T.", "..."},
+    {"spring", "rod", 3, 1, "tool:file", "II.", ".I.", "T.."},
 };
 
 static const int wireBundleCounts[] = {2, 4, 8, 16, 32, 64};
