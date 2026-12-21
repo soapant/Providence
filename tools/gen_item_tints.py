@@ -71,17 +71,19 @@ def main():
             continue
         out_path = f'{OUT_DIR}/{name}.png'
         sig = file_sig(texture)
+        floor = int(row.get('floor') or 0)
         entry = cache.get(out_path)
         up_to_date = (entry is not None and entry.get('sig') == sig
                       and entry.get('hex') == hexcol
+                      and int(entry.get('floor') or 0) == floor
                       and os.path.exists(out_path))
         if up_to_date and not args.force:
             continue
         w, h, rgba = read_png_rgba(texture)
-        rendered = render_output(rgba, hex_to_rgb(hexcol), False, None)
+        rendered = render_output(rgba, hex_to_rgb(hexcol), False, None, floor)
         os.makedirs(os.path.dirname(out_path) or '.', exist_ok=True)
         write_png_rgba(out_path, w, h, rendered)
-        cache[out_path] = {'sig': sig, 'hex': hexcol}
+        cache[out_path] = {'sig': sig, 'hex': hexcol, 'floor': floor}
         cache_dirty = True
         print(out_path)
 

@@ -180,8 +180,10 @@ def hex_to_rgb(hexcol):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def apply_color(rgba, rgb, keep_gray=False):
+def apply_color(rgba, rgb, keep_gray=False, floor=0):
     tr, tg, tb = rgb
+    floor = max(0, min(255, int(floor)))
+    span = 255 - floor
     out = bytearray(rgba)
     for i in range(0, len(out), 4):
         r, g, b, a = out[i:i + 4]
@@ -190,6 +192,8 @@ def apply_color(rgba, rgb, keep_gray=False):
         lum = (r * 30 + g * 59 + b * 11) // 100
         if keep_gray and max(r, g, b) - min(r, g, b) <= 8 and lum >= 80:
             continue
+        if floor > 0:
+            lum = floor + (lum * span) // 255
         out[i] = (lum * tr) // 255
         out[i + 1] = (lum * tg) // 255
         out[i + 2] = (lum * tb) // 255
@@ -236,9 +240,9 @@ def normalize_luminance(rgba):
     return bytes(out)
 
 
-def render_output(rgba, rgb, keep_gray, under):
+def render_output(rgba, rgb, keep_gray, under, floor=0):
     src = normalize_luminance(rgba) if rgb == (255, 255, 255) else rgba
-    tinted = apply_color(src, rgb, keep_gray)
+    tinted = apply_color(src, rgb, keep_gray, floor)
     if under is not None:
         tinted = composite_over(tinted, under)
     return tinted

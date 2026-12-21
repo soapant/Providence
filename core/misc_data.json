@@ -34,17 +34,19 @@
   {
     "name": "Paper",
     "texture": "assets/item/circuit_board.png",
-    "hex": "#f2efe6",
+    "hex": "#FFFFFF",
     "tier": "LV",
     "type": "material",
-    "tags": "paper"
+    "tags": "paper",
+    "floor": 180
   },
   {
     "name": "Damp Paper",
     "texture": "assets/item/circuit_board.png",
-    "hex": "#cfc8b8",
+    "hex": "#E8E2D4",
     "tier": "LV",
     "type": "material",
-    "tags": "paper,damp"
+    "tags": "paper,damp",
+    "floor": 150
   }
 ]
