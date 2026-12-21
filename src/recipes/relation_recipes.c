@@ -56,10 +56,9 @@ static const VoltageRelation voltageRelations[] = {
     {"1 Chromel 1x Wire + 1 Alumel 1x Wire + 1 material_sheath + 1 Magnesium "
      "Oxide Dust + 1 voltage_connector",
      "1 Thermocouple", 0, 0},
-    {"1 LED Die + 1 material_frame + 1 material_wire + 1 material_lens + 1 "
-     "Molding Compound + 1 voltage_chip",
-     "1 voltage_emitter", 0, 0},
-    {"1 Piezo Disc + 1 Molded Housing", "1 voltage_emitter", 1, 0},
+    {"3 material_frame + 4 material_wire + 1 material_lens + 3 "
+     "material_winding + 1 voltage_chip + 1 SMC Core + 1 Cast Iron Housing",
+     "1 voltage_emitter", 1, 0},
     {"16 material_winding + 1 Solid Core + 2 Resin + 1 voltage_chip + 1 "
      "material_busbar",
      "1 voltage_field_generator", 0, 0},
