@@ -60,8 +60,6 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");
   recipe("1 Circuit Board + 2 Tin Case + 3 Steel Plate -> 1 Plc");
   recipe("5 Resin + 2 Silica Dust -> 2 Molding Compound");
-  shaped("1 Hologram Projector", "PPP", "GTG", "PPP", "P=Paper",
-         "G=Glass", "T=Tin Foil");
 
   VOLTAGES_FOR_EACH(td) {
     char outBuf[256], keyBuf[256];
@@ -76,4 +74,9 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
                 "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
                 "+ 4 material_screw -> 1 voltage_machine_hull");
   }
+}
+
+RECIPE_MODULE(LvCraftingTableRecipes, "crafting_table", VOLT_LV) {
+  shaped("1 Hologram Projector", "PPP", "GTG", "PPP", "P=Paper",
+         "G=Glass", "T=Tin Foil");
 }

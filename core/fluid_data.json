@@ -2829,7 +2829,7 @@
     "brightness": "90.98",
     "displayName": "Paper Pulp",
     "tooltip": "Cellulose slurry",
-    "voltageTier": "LV",
+    "voltageTier": "ULV",
     "timeValue": 1.0
   }
 ]

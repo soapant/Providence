@@ -20,6 +20,7 @@ RECIPE_MODULE(MixerRecipes, "mixer", VOLT_ULV) {
   recipe("1000 mB Spent Brine + 1 Salt Dust -> 1000 mB Raw Brine | 5s");
   recipe("1000 mB Acid Tailings + 1 Slaked Lime Dust -> "
          "1 Gypsum Dust + 1000 mB Water | 10s");
+  recipe("1 Cellulose Dust + 1000 mB Water -> 1000 mB Paper Pulp");
   recipe("1000 mB Red Mud + 500 mB Carbon Dioxide + 500 mB Water -> "
          "1 Stone Dust + 500 mB Sodium Carbonate | 10s");
 }
@@ -31,5 +32,4 @@ RECIPE_MODULE(MixerRecipesLV, "mixer", VOLT_LV) {
          "2000 mB Weak Black Liquor | 10s");
   recipe("250 mB Spent Bleach Liquor + 1000 mB Weak Black Liquor -> "
          "1250 mB Weak Black Liquor | 10s");
-  recipe("1 Cellulose Dust + 1000 mB Water -> 1000 mB Paper Pulp");
 }

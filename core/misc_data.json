@@ -35,7 +35,7 @@
     "name": "Paper",
     "texture": "assets/item/circuit_board.png",
     "hex": "#FFFFFF",
-    "tier": "LV",
+    "tier": "ULV",
     "type": "material",
     "tags": "paper",
     "floor": 180
@@ -44,7 +44,7 @@
     "name": "Damp Paper",
     "texture": "assets/item/circuit_board.png",
     "hex": "#E8E2D4",
-    "tier": "LV",
+    "tier": "ULV",
     "type": "material",
     "tags": "paper,damp",
     "floor": 150
