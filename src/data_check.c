@@ -412,6 +412,8 @@ static void CheckMachinesHaveRecipes(CheckCtx *c) {
     const MachineDef *m = Machine_Get(mi);
     if (m->recipeId == NULL || m->recipeId[0] == '\0')
       continue;
+    if (m->tickFn != NULL && m->slotCount == 0)
+      continue;
     ptrdiff_t state = shgeti(recipeIds, m->recipeId);
     if (state >= 0 && recipeIds[state].value != 0)
       continue;

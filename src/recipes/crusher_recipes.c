@@ -136,6 +136,8 @@ static void CrusherRecyclePost(void) {
           continue;
         if (r->inputNonconsumable != NULL && r->inputNonconsumable[k])
           continue;
+        if (ing->kind == INGREDIENT_FLUID)
+          continue;
         if (ing->kind != INGREDIENT_ITEM || ing->item >= icount ||
             cost[ing->item] >= 1e29) {
           known = false;
