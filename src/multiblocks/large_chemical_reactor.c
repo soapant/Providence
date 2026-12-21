@@ -41,7 +41,7 @@ static MultiblockCell lcrCells[] = {
     MB_CELL_NAME(1, 1, 2, "Chemical Casing"),
 };
 
-static Multiblock lcrPatterns[] = {MB_PATTERN_AO(lcrCells)};
+static Multiblock lcrPatterns[] = {MB_PATTERN(lcrCells)};
 static MultiblockSet lcrSet = {lcrPatterns, 1};
 
 static void LargeChemicalReactorTick(MachineContext *ctx) {

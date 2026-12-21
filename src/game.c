@@ -1931,7 +1931,6 @@ void Game_Draw2D(GameState *game) {
              (Vector2){(float)(10), (float)(10) + Ui_Scale(20) + 4.0f},
              Ui_Scale(20), 0, GREEN);
   DrawTargetInfo(game);
-  Hologram_DrawHud(game);
   Game_DrawCursor(game);
   Game_DrawHotbar(game);
   if (game->invOpen)
