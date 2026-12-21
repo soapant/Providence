@@ -326,7 +326,7 @@ void Buses_Init(void) {
   if (registered)
     return;
   registered = true;
-  for (int t = 0; t < VOLT_COUNT; t++)
+  for (int t = 1; t < VOLT_COUNT; t++)
     for (int v = 0; v < BUS_VARIANT_COUNT; v++)
       BusRegisterVariant(v, (VoltageTier)t);
   for (int level = 1; level <= 12; level++)

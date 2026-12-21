@@ -486,8 +486,8 @@ int main(void) {
   assert(World_GetBlockState(&w, -20, -20, 10) != NULL);
 
   BlockId fakeBusCtrl = Block_FromName("Fake Bus Controller");
-  BlockId itemInBus = Block_FromName("ULV Input Bus");
-  BlockId itemOutBus = Block_FromName("ULV Output Bus");
+  BlockId itemInBus = Block_FromName("LV Input Bus");
+  BlockId itemOutBus = Block_FromName("LV Output Bus");
   assert(fakeBusCtrl != BLOCK_AIR && itemInBus != BLOCK_AIR &&
          itemOutBus != BLOCK_AIR);
   assert(strcmp(Multiblock_BusKindName(BUS_ITEM_INPUT), "Item Input Bus") == 0);
@@ -530,7 +530,7 @@ int main(void) {
   assert(!World_GetItemCapability(&w, -20, -19, 20, &tmpCap));
   assert(!World_GetItemCapability(&w, -20, -20, 20, &tmpCap));
   assert(World_GetItemCapability(&w, -19, -20, 20, &tmpCap));
-  assert(tmpCap.slotCount == 1 && tmpCap.x == -19 && tmpCap.y == -20 &&
+  assert(tmpCap.slotCount == 2 && tmpCap.x == -19 && tmpCap.y == -20 &&
          tmpCap.z == 20);
   assert(!Block_Interact(&w, -20, -20, 20, game));
   assert(
