@@ -28,6 +28,7 @@ static const char *checkCategories[] = {
     "fluid-tier",       "item-no-producer",   "item-no-consumer",
     "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
     "fluid-orphan",     "machine-no-recipes", "machine-no-producer",
+    "recipe-shadowed",  "recipe-tier",        "recipe-ingredient",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -36,6 +37,7 @@ static int checkSuppressCount;
 static bool checkSuppressAll;
 static bool checkErrorsOnly;
 static bool checkWarningsOnly;
+static bool checkLoose;
 
 static bool CheckCategoryKnown(const char *cat) {
   for (size_t i = 0; i < sizeof(checkCategories) / sizeof(checkCategories[0]);
@@ -69,6 +71,8 @@ static void CheckAddSuppress(const char *cat) {
     checkSuppress[checkSuppressCount++] = strdup(cat);
 }
 
+bool Game_CheckIsLoose(void) { return checkLoose; }
+
 void Game_CheckFilterArg(const char *arg) {
   if (arg == NULL)
     return;
@@ -95,6 +99,10 @@ void Game_CheckFilterArg(const char *arg) {
   if (strcmp(arg, "--no-items") == 0 || strcmp(arg, "-no-items") == 0) {
     for (size_t i = 0; i < sizeof(itemCats) / sizeof(itemCats[0]); i++)
       CheckAddSuppress(itemCats[i]);
+    return;
+  }
+  if (strcmp(arg, "--loose") == 0 || strcmp(arg, "-loose") == 0) {
+    checkLoose = true;
     return;
   }
   if (strcmp(arg, "-error") == 0 || strcmp(arg, "-errors") == 0 ||
@@ -739,6 +747,148 @@ static void CheckCapacity(CheckCtx *c) {
   }
 }
 
+static bool InputsShadowEq(const Ingredient *a, const Ingredient *b) {
+  if (a->kind != b->kind)
+    return false;
+  switch (a->kind) {
+  case INGREDIENT_ITEM:
+    return a->item == b->item;
+  case INGREDIENT_FLUID:
+    return a->fluid == b->fluid;
+  case INGREDIENT_TAG:
+    return IngredientSameIdentity(a, b);
+  default:
+    return true;
+  }
+}
+
+static bool RecipeShadows(const Recipe *a, const Recipe *b) {
+  int an = 0;
+  int ai[32];
+  for (int i = 0; i < a->inputCount && an < 32; i++)
+    if (a->inputs[i].amount > 0)
+      ai[an++] = i;
+  int bn = 0;
+  int bi[32];
+  for (int i = 0; i < b->inputCount && bn < 32; i++)
+    if (b->inputs[i].amount > 0)
+      bi[bn++] = i;
+  if (an != bn)
+    return false;
+  bool used[32];
+  memset(used, 0, sizeof(used));
+  for (int k = 0; k < bn; k++) {
+    bool found = false;
+    for (int l = 0; l < an && !found; l++)
+      if (!used[l] && InputsShadowEq(&b->inputs[bi[k]], &a->inputs[ai[l]])) {
+        used[l] = true;
+        found = true;
+      }
+    if (!found)
+      return false;
+  }
+  for (int k = 0; k < an; k++) {
+    bool covered = false;
+    for (int l = 0; l < bn && !covered; l++)
+      if (InputsShadowEq(&a->inputs[ai[k]], &b->inputs[bi[l]]) &&
+          a->inputs[ai[k]].amount <= b->inputs[bi[l]].amount)
+        covered = true;
+    if (!covered)
+      return false;
+  }
+  return true;
+}
+
+static void CheckShadowed(CheckCtx *c) {
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *a = Recipes_Get(i);
+    if (a->shaped)
+      continue;
+    for (int j = i + 1; j < count; j++) {
+      const Recipe *b = Recipes_Get(j);
+      if (b->shaped || strcmp(a->machine, b->machine) != 0 ||
+          a->mode != b->mode)
+        continue;
+      if (!RecipeShadows(a, b))
+        continue;
+      if (RecipeOutputsEq(a, b))
+        continue;
+      Err(c, "recipe-shadowed",
+          "recipe #%d (%s, mode %d, %s) can never run: shadowed by #%d (%s)",
+          j, b->machine, (int)b->mode, OutputName(b), i, OutputName(a));
+    }
+  }
+}
+
+static void CheckRecipeTiers(CheckCtx *c) {
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    int gate = (int)r->voltageFloor;
+    if ((int)r->scienceTier > gate)
+      gate = r->scienceTier;
+    for (int k = 0; k < r->inputCount; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      if (ing->amount == 0)
+        continue;
+      int tier = 0;
+      const char *name = NULL;
+      if (ing->kind == INGREDIENT_ITEM) {
+        const Item *it = Item_Get(ing->item);
+        if (it == NULL)
+          continue;
+        tier = it->scienceTier;
+        name = it->name;
+      } else if (ing->kind == INGREDIENT_FLUID) {
+        const Fluid *fl = Fluid_Get(ing->fluid);
+        if (fl == NULL)
+          continue;
+        tier = fl->scienceTier;
+        name = fl->name;
+      } else {
+        continue;
+      }
+      if (tier > gate)
+        Err(c, "recipe-tier",
+            "recipe #%d (%s) at %s consumes %s (%s)", i, r->machine,
+            TierName((uint8_t)gate), name, TierName((uint8_t)tier));
+    }
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      if (ing->amount == 0)
+        continue;
+      int tier = 0;
+      const char *name = NULL;
+      if (ing->kind == INGREDIENT_ITEM) {
+        const Item *it = Item_Get(ing->item);
+        if (it == NULL)
+          continue;
+        tier = it->scienceTier;
+        name = it->name;
+      } else if (ing->kind == INGREDIENT_FLUID) {
+        const Fluid *fl = Fluid_Get(ing->fluid);
+        if (fl == NULL)
+          continue;
+        tier = fl->scienceTier;
+        name = fl->name;
+      } else {
+        continue;
+      }
+      if (tier > gate)
+        Err(c, "recipe-tier",
+            "recipe #%d (%s) at %s produces %s (%s)", i, r->machine,
+            TierName((uint8_t)gate), name, TierName((uint8_t)tier));
+    }
+  }
+}
+
+static void CheckParseErrors(CheckCtx *c) {
+  int n = Recipes_ParseErrorCount();
+  for (int i = 0; i < n; i++)
+    Err(c, "recipe-ingredient", "%s", Recipes_ParseErrorAt(i));
+}
+
 static void CheckDuplicates(CheckCtx *c) {
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
@@ -780,6 +930,9 @@ int Game_CheckData(FILE *out) {
   CheckTags(&c);
   CheckCapacity(&c);
   CheckDuplicates(&c);
+  CheckShadowed(&c);
+  CheckRecipeTiers(&c);
+  CheckParseErrors(&c);
   CheckTiers(&c);
   CheckOrphans(&c);
   CheckMachinesHaveRecipes(&c);
@@ -798,7 +951,7 @@ int Game_CheckData(FILE *out) {
         fprintf(out, " %s=%d", checkCategories[i], c.catCounts[i]);
     fprintf(out, "\n");
   }
-  return c.errors;
+  return checkLoose ? 0 : c.errors;
 }
 
 int Game_CheckChainTier(FILE *out, int targetTier, char **targets,

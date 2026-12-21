@@ -113,6 +113,7 @@ int Game_CheckData(FILE *out);
 int Game_CheckChainTier(FILE *out, int targetTier, char **targets,
                         int targetCount);
 void Game_CheckFilterArg(const char *arg);
+bool Game_CheckIsLoose(void);
 void Game_DropGuiStack(struct GameState *game, ItemStack *stack, bool whole);
 void Game_UpdateDrops(GameState *game, float dt);
 void Game_Update(GameState *game);

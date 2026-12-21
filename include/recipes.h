@@ -180,6 +180,8 @@ static inline bool Ingredient_MatchesItem(const Ingredient *ing, ItemId id) {
 }
 
 void Recipes_Init(void);
+int Recipes_ParseErrorCount(void);
+const char *Recipes_ParseErrorAt(int index);
 void Recipes_Shutdown(void);
 void Recipes_Register(Recipe recipe);
 void Recipes_LoadFile(const char *path);

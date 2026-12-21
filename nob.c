@@ -900,6 +900,7 @@ static void print_usage(const char *prog) {
          "JSON \n");
   printf(
       "  -c, --check         Build and validate all registered game data \n");
+  printf("                      (with -c: --loose reports without failing)\n");
   printf("  --check-chain <tier> <targets...>  With -c: verify each "
          "target's whole chain is <= tier (e.g. -c --check-chain ULV "
          "Flask) \n");
@@ -1023,7 +1024,8 @@ int main(int argc, char **argv) {
                strcmp(arg, "--no-machines") == 0 ||
                strcmp(arg, "-no-machines") == 0 ||
                strcmp(arg, "--no-items") == 0 ||
-               strcmp(arg, "-no-items") == 0) {
+               strcmp(arg, "-no-items") == 0 ||
+               strcmp(arg, "--loose") == 0 || strcmp(arg, "-loose") == 0) {
       nob_da_append(&check_filters, strdup(arg));
     } else if (test_names_open && arg[0] != '-') {
       nob_da_append(&test_filters, strdup(arg));

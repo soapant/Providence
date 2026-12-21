@@ -15,7 +15,10 @@ static int RunCheck(void) {
   InitWindow(1, 1, "VoxelGame Data Check");
   Game_InitData();
   int errors = Game_CheckData(stdout);
+  bool loose = Game_CheckIsLoose();
   CloseWindow();
+  if (loose)
+    return 0;
   return errors > 0 || Recipes_DefErrorCount() > 0 ? 1 : 0;
 }
 
@@ -255,7 +258,9 @@ int main(int argc, char **argv) {
                strcmp(argv[i], "--no-machines") == 0 ||
                strcmp(argv[i], "-no-machines") == 0 ||
                strcmp(argv[i], "--no-items") == 0 ||
-               strcmp(argv[i], "-no-items") == 0) {
+               strcmp(argv[i], "-no-items") == 0 ||
+               strcmp(argv[i], "--loose") == 0 ||
+               strcmp(argv[i], "-loose") == 0) {
       Game_CheckFilterArg(argv[i]);
     }
   }

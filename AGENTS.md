@@ -37,6 +37,9 @@ C voxel game built on raylib. Keep these rules for every task.
 - Template tokens: `%{form}` expands a material form name, `%{@material}` the raw material id.
 - Fix recipe conflicts with real content fixes (different inputs, modes, shaped patterns) instead of loosening the check.
 - Data problems should be reported as errors, not warnings, once you have decided they matter.
+- Before writing a recipe: resolve every item/fluid name against the registry (`./nob -d` writes `build/game_dump.json`) - never invent names. Check the ingredient tier against the recipe tier, the machine's slot/tank counts, and whether that machine already has a recipe with the same inputs (`recipe-shadowed`).
+- No filler recipes: each one must model a justified process step with real inputs and outputs, not just "two dusts make a third".
+- After a recipe batch: run `./nob -c`, diff the dump, and report the per-category delta. `./nob -c --loose` reports without failing for inspection.
 
 ## Content API (use it, do not hand-roll it)
 

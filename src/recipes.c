@@ -12,11 +12,40 @@
 #include <string.h>
 #include <strings.h>
 #include <stdio.h>
+#include <stdarg.h>
 #include <stdlib.h>
 #include "energy_tier.h"
 
 static Recipe *recipes;
 static int recipeCount;
+
+typedef struct {
+  char text[192];
+} RecipeParseError;
+
+static RecipeParseError *recipeParseErrors;
+
+static void RecipeParseErrorRecord(const char *file, int line,
+                                   const char *field, const char *fmt, ...) {
+  RecipeParseError e = {0};
+  int n = snprintf(e.text, sizeof(e.text), "%s:%d: %s ", file, line, field);
+  if (n < 0)
+    return;
+  size_t off = (size_t)n < sizeof(e.text) ? (size_t)n : sizeof(e.text) - 1;
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(e.text + off, sizeof(e.text) - off, fmt, ap);
+  va_end(ap);
+  arrpush(recipeParseErrors, e);
+}
+
+int Recipes_ParseErrorCount(void) { return (int)arrlen(recipeParseErrors); }
+
+const char *Recipes_ParseErrorAt(int index) {
+  if (index < 0 || index >= (int)arrlen(recipeParseErrors))
+    return "";
+  return recipeParseErrors[index].text;
+}
 
 static void Recipes_InvalidateLookupCaches(void);
 
@@ -900,6 +929,9 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
       TraceLog(LOG_WARNING,
                "[recipes] %s:%d: %s unknown voltage form '%s' for tier '%s'",
                file, line, field, io->voltageForm, VoltageTier_Name(def->tier));
+      RecipeParseErrorRecord(file, line, field,
+                             "unknown voltage form '%s' for tier '%s'",
+                             io->voltageForm, VoltageTier_Name(def->tier));
       return false;
     }
     out->kind = INGREDIENT_ITEM;
@@ -913,6 +945,9 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
       TraceLog(LOG_WARNING,
                "[recipes] %s:%d: %s unknown voltage part '%s' for tier '%s'",
                file, line, field, io->voltagePart, VoltageTier_Name(def->tier));
+      RecipeParseErrorRecord(file, line, field,
+                             "unknown voltage part '%s' for tier '%s'",
+                             io->voltagePart, VoltageTier_Name(def->tier));
       return false;
     }
     out->kind = INGREDIENT_ITEM;
@@ -946,6 +981,10 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
       else
         TraceLog(LOG_WARNING, "[recipes] %s:%d: %s unknown item '%s'", file,
                  line, field, io->item);
+      RecipeParseErrorRecord(file, line, field, "unknown item '%s'%s%s%s",
+                             io->item, suggestion != NULL ? " (did you mean '" : "",
+                             suggestion != NULL ? suggestion : "",
+                             suggestion != NULL ? "'?)" : "");
       return false;
     }
     out->kind = INGREDIENT_ITEM;
@@ -958,6 +997,8 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
     if (id == FLUID_NONE) {
       TraceLog(LOG_WARNING, "[recipes] %s:%d: %s unknown fluid '%s'", file,
                line, field, io->fluid);
+      RecipeParseErrorRecord(file, line, field, "unknown fluid '%s'",
+                             io->fluid);
       return false;
     }
     out->kind = INGREDIENT_FLUID;
