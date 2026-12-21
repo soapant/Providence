@@ -336,6 +336,13 @@ static uint32_t Machine_ProvidenceTime(MachineContext *ctx, uint32_t time) {
   return (uint32_t)scaled;
 }
 
+static uint32_t Machine_OcMinTicks(MachineContext *ctx, uint32_t baseTime,
+                                  int steps) {
+  if (Machine_PerfectOverclock(ctx))
+    return VoltageTier_PerfectOcMinTicks(baseTime, steps);
+  return VoltageTier_OcMinTicks(baseTime, steps);
+}
+
 static uint64_t Machine_SatMulU64(uint64_t a, uint64_t b) {
   if (a == 0 || b == 0)
     return 0;
@@ -646,7 +653,7 @@ int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
   if (r->energyType == RECIPE_ENERGY_EU) {
     int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
                                           (VoltageTier)r->voltageFloor);
-    fullTime = VoltageTier_OcMinTicks(baseTime, steps);
+    fullTime = Machine_OcMinTicks(ctx, baseTime, steps);
   }
   fullTime = Machine_ProvidenceTime(ctx, fullTime);
   if (fullTime == 0)
@@ -1161,7 +1168,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
         VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
     uint32_t fullTime =
-        Machine_ProvidenceTime(ctx, VoltageTier_OcMinTicks(baseTime, steps));
+        Machine_ProvidenceTime(ctx, Machine_OcMinTicks(ctx, baseTime, steps));
     BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int32_t)fullTime);
     if (euPerTick64 == 0)
       euPerTick64 = r->euPerTick;

@@ -649,6 +649,9 @@ int main(void) {
   World_EnsureBlockRuntimeState(&w, 34, -19, 20, hvParallel);
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, tierState));
   assert(BlockState_GetInt(tierState, BLOCK_MB_PARALLEL_KEY, -1) == 16);
+  parPattern.perfectOverclock = true;
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, tierState));
+  assert(BlockState_GetInt(tierState, BLOCK_MB_PERFECT_OC_KEY, -1) == 1);
 
   World_Unload(&w);
   CloseWindow();

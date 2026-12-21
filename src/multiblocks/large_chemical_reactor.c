@@ -64,6 +64,7 @@ static void LargeChemicalReactorInit(void) {
   if (!MB_FROM_LAYERS(lcrLayers, lcrLegend, &lcrPatterns[0]))
     return;
   lcrPatterns[0].parallelLimit = 16;
+  lcrPatterns[0].perfectOverclock = true;
   BlockDef b = {0};
   b.name = "Large Chemical Reactor";
   b.casingBlock = "Chemical Casing";

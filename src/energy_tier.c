@@ -161,6 +161,15 @@ uint32_t VoltageTier_OcMinTicks(uint32_t baseTicks, int steps) {
   return t == 0 ? 1u : t;
 }
 
+uint32_t VoltageTier_PerfectOcMinTicks(uint32_t baseTicks, int steps) {
+  uint32_t t = baseTicks == 0 ? 1u : baseTicks;
+  if (steps < 0)
+    steps = 0;
+  for (int i = 0; i < steps && t > 1u; i++)
+    t = t / 4u + (t % 4u != 0u);
+  return t == 0 ? 1u : t;
+}
+
 VoltageTier VoltageTier_FromVoltage(uint64_t voltage) {
   for (int i = 0; i < VOLT_COUNT; i++)
     if (VoltageTier_EuPerTick((VoltageTier)i) == voltage)

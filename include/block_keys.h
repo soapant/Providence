@@ -17,6 +17,7 @@
 #define BLOCK_MB_TIER_KEY "mbTier"
 #define BLOCK_MB_PROVIDENCE_KEY "mbProvidence"
 #define BLOCK_MB_PARALLEL_KEY "mbParallel"
+#define BLOCK_MB_PERFECT_OC_KEY "mbPerfectOc"
 
 #define MACHINE_FULL_TIME_KEY "__fullTime"
 #define MACHINE_MODE_KEY "__mode"

@@ -222,6 +222,12 @@ static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {
   return tier;
 }
 
+static inline bool Machine_PerfectOverclock(const MachineContext *ctx) {
+  if (!ctx || ctx->state == NULL)
+    return false;
+  return BlockState_GetInt(ctx->state, BLOCK_MB_PERFECT_OC_KEY, 0) != 0;
+}
+
 static inline int Machine_Parallel(const MachineContext *ctx) {
   if (!ctx || ctx->state == NULL)
     return 0;

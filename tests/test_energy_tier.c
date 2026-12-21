@@ -36,6 +36,14 @@ int main(void) {
   assert(VoltageTier_OcMinTicks(1, 10) == 1);
   assert(VoltageTier_OcMinTicks(3, 2) == 1);
 
+  assert(VoltageTier_PerfectOcMinTicks(100, 0) == 100);
+  assert(VoltageTier_PerfectOcMinTicks(100, 1) == 25);
+  assert(VoltageTier_PerfectOcMinTicks(100, 2) == 7);
+  assert(VoltageTier_PerfectOcMinTicks(1, 10) == 1);
+  assert(VoltageTier_PerfectOcMinTicks(5, 1) == 2);
+  assert(VoltageTier_PerfectOcMinTicks(100, 1) <
+         VoltageTier_OcMinTicks(100, 1));
+
   assert(VoltageTier_FromVoltage(2) == VOLT_ULV);
   assert(VoltageTier_FromVoltage(128) == VOLT_HV);
   assert(VoltageTier_FromVoltage(2147483648ull) == VOLT_MAX);
