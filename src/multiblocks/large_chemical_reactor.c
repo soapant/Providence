@@ -12,18 +12,10 @@ static MachineSlot lcrSlots[] = {
     MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
-static const char *const lcrLayers[] = {
-    "CCC",
-    "CCC",
-    "CCC",
-
-    "CCC",
-    "C C",
-    "CMC",
-
-    "CCC",
-    "CCC",
-    "CCC",
+static const char *const lcrLayers[][3] = {
+    {"CCC", "CCC", "CCC"},
+    {"CCC", "C C", "CMC"},
+    {"CCC", "CCC", "CCC"},
 };
 
 static const MbLegendEntry lcrLegend[] = {
@@ -69,9 +61,7 @@ static MachineDef lcrDef = {
 };
 
 static void LargeChemicalReactorInit(void) {
-  if (!Multiblock_FromLayers(lcrLayers, 3, 3, lcrLegend,
-                             (int)(sizeof(lcrLegend) / sizeof(lcrLegend[0])),
-                             &lcrPatterns[0]))
+  if (!MB_FROM_LAYERS(lcrLayers, lcrLegend, &lcrPatterns[0]))
     return;
   BlockDef b = {0};
   b.name = "Large Chemical Reactor";

@@ -107,6 +107,12 @@ bool Multiblock_FromLayers(const char *const *layers, int layerCount,
                            int layerRows, const MbLegendEntry *legend,
                            int legendCount, Multiblock *out);
 
+#define MB_FROM_LAYERS(layers, legend, out)                                    \
+  Multiblock_FromLayers(                                                      \
+      &(layers)[0][0], (int)(sizeof(layers) / sizeof((layers)[0])),            \
+      (int)(sizeof((layers)[0]) / sizeof((layers)[0][0])), (legend),           \
+      (int)(sizeof(legend) / sizeof((legend)[0])), (out))
+
 bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
                                 const MultiblockSet *set,
                                 struct BlockState *state);
