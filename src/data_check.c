@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include "deps/stb_ds.h"
 
 typedef struct {
   FILE *out;
@@ -394,33 +395,31 @@ static void CheckMachineExists(CheckCtx *c) {
 static void CheckMachinesHaveRecipes(CheckCtx *c) {
   if (!CheckWants("machine-no-recipes"))
     return;
+  struct {
+    char *key;
+    int value;
+  } *recipeIds = NULL;
   int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    const MachineDef *rm = Machine_Find(r->machine);
+    if (rm == NULL || rm->recipeId == NULL || rm->recipeId[0] == '\0')
+      continue;
+    shput(recipeIds, rm->recipeId, 1);
+  }
   int mcount = Machine_Count();
   for (int mi = 0; mi < mcount; mi++) {
     const MachineDef *m = Machine_Get(mi);
-    if (m->recipeId == NULL || m->recipeId[0] == 0)
+    if (m->recipeId == NULL || m->recipeId[0] == '\0')
       continue;
-    bool found = false;
-    for (int i = 0; i < count && !found; i++) {
-      const Recipe *r = Recipes_Get(i);
-      const MachineDef *rm = Machine_Find(r->machine);
-      if (rm != NULL && rm->recipeId != NULL && rm->recipeId[0] != 0 &&
-          strcmp(rm->recipeId, m->recipeId) == 0)
-        found = true;
-    }
-    if (!found) {
-      bool already = false;
-      for (int prev = 0; prev < mi && !already; prev++) {
-        const MachineDef *pm = Machine_Get(prev);
-        if (pm->recipeId != NULL && pm->recipeId[0] != 0 &&
-            strcmp(pm->recipeId, m->recipeId) == 0)
-          already = true;
-      }
-      if (!already)
-        Warn(c, "machine-no-recipes",
-             "machine '%s' (recipeId '%s') has no recipes", m->id, m->recipeId);
-    }
+    ptrdiff_t state = shgeti(recipeIds, m->recipeId);
+    if (state >= 0 && recipeIds[state].value != 0)
+      continue;
+    Warn(c, "machine-no-recipes",
+         "machine '%s' (recipeId '%s') has no recipes", m->id, m->recipeId);
+    shput(recipeIds, m->recipeId, 2);
   }
+  hmfree(recipeIds);
 }
 
 static void MachineBaseName(const MachineDef *m, char *out, size_t cap) {
@@ -464,54 +463,62 @@ static void CheckMachinesHaveProducers(CheckCtx *c) {
         iprod[ing->item] = 1;
     }
   }
-  int bcount = (int)Block_Count();
-  char **seen = calloc((size_t)(bcount > 0 ? bcount : 1), sizeof(*seen));
-  if (seen == NULL) {
-    free(iprod);
-    return;
-  }
-  int seenCount = 0;
+  typedef struct {
+    const MachineDef *def;
+    ItemId item;
+  } ProducerItem;
+  typedef struct {
+    char *base;
+    ProducerItem *items;
+  } ProducerGroup;
+  ProducerGroup *groups = NULL;
+  struct {
+    char *key;
+    int value;
+  } *groupIndex = NULL;
   for (BlockId b = 1; b < Block_Count(); b++) {
     const MachineDef *m = Block_GetMachineDef(b);
     if (m == NULL)
       continue;
     char base[128];
     MachineBaseName(m, base, sizeof(base));
-    bool already = false;
-    for (int s = 0; s < seenCount && !already; s++)
-      already = strcmp(seen[s], base) == 0;
-    if (already)
+    ptrdiff_t gi = shgeti(groupIndex, base);
+    if (gi < 0) {
+      ProducerGroup g = {0};
+      g.base = strdup(base);
+      arrput(groups, g);
+      shput(groupIndex, groups[arrlen(groups) - 1].base,
+            (int)arrlen(groups) - 1);
+      gi = shgeti(groupIndex, base);
+    }
+    if (gi < 0)
       continue;
-    seen[seenCount++] = strdup(base);
+    ItemId item = MachineBlockItem(b);
+    if (item == ITEM_NONE || item >= icount)
+      continue;
+    arrput(groups[groupIndex[gi].value].items, ((ProducerItem){m, item}));
+  }
+  for (int g = 0; g < (int)arrlen(groups); g++) {
+    ProducerItem *items = groups[g].items;
     bool anyProduced = false;
     ItemId firstItem = ITEM_NONE;
     const MachineDef *missingDefs[64];
     ItemId missingItems[64];
     int missingCount = 0;
-    for (BlockId b2 = 1; b2 < Block_Count(); b2++) {
-      const MachineDef *m2 = Block_GetMachineDef(b2);
-      if (m2 == NULL)
-        continue;
-      char base2[128];
-      MachineBaseName(m2, base2, sizeof(base2));
-      if (strcmp(base2, base) != 0)
-        continue;
-      ItemId item2 = MachineBlockItem(b2);
-      if (item2 == ITEM_NONE || item2 >= icount)
-        continue;
+    for (int i = 0; i < (int)arrlen(items); i++) {
       if (firstItem == ITEM_NONE)
-        firstItem = item2;
-      if (iprod[item2]) {
+        firstItem = items[i].item;
+      if (iprod[items[i].item]) {
         anyProduced = true;
       } else if (missingCount < 64) {
-        missingDefs[missingCount] = m2;
-        missingItems[missingCount] = item2;
+        missingDefs[missingCount] = items[i].def;
+        missingItems[missingCount] = items[i].item;
         missingCount++;
       }
     }
     if (!anyProduced && firstItem != ITEM_NONE) {
       Warn(c, "machine-no-producer",
-           "machine '%s' block item '%s' is never produced", base,
+           "machine '%s' block item '%s' is never produced", groups[g].base,
            ItemName(firstItem));
     } else {
       for (int mi = 0; mi < missingCount; mi++)
@@ -519,10 +526,11 @@ static void CheckMachinesHaveProducers(CheckCtx *c) {
              "machine '%s' block item '%s' is never produced",
              missingDefs[mi]->name, ItemName(missingItems[mi]));
     }
+    arrfree(items);
+    free(groups[g].base);
   }
-  for (int s = 0; s < seenCount; s++)
-    free(seen[s]);
-  free(seen);
+  arrfree(groups);
+  hmfree(groupIndex);
   free(iprod);
 }
 
@@ -565,7 +573,6 @@ static void CheckTags(CheckCtx *c) {
   if (!CheckWants("tag-unknown"))
     return;
   int count = Recipes_Count();
-  int icount = (int)Item_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
     for (int k = 0; k < r->inputCount; k++) {
@@ -573,11 +580,9 @@ static void CheckTags(CheckCtx *c) {
       if (ing->amount == 0 || ing->kind != INGREDIENT_TAG)
         continue;
       for (int t = 0; t < ing->tagCount; t++) {
-        bool found = false;
-        for (int id = 1; id < icount && !found; id++)
-          if (Item_HasTag((ItemId)id, ing->tags[t]))
-            found = true;
-        if (!found)
+        int found = 0;
+        Item_TagItems(ing->tags[t], &found);
+        if (found == 0)
           Err(c, "tag-unknown",
               "recipe #%d (%s) uses tag '%s' but no item has it", i, r->machine,
               ing->tags[t]);
@@ -606,6 +611,24 @@ static void CheckOrphans(CheckCtx *c) {
     return;
   }
 
+  unsigned char *skip = calloc((size_t)(icount > 0 ? icount : 1), 1);
+  if (skip == NULL) {
+    free(iprod);
+    free(icons);
+    free(fprod);
+    free(fcons);
+    return;
+  }
+  static const char *const exemptTags[] = {"worldgen", "raw", "raw_ore",
+                                           "voltage_part:circuit"};
+  for (size_t e = 0; e < sizeof(exemptTags) / sizeof(exemptTags[0]); e++) {
+    int n = 0;
+    const ItemId *ids = Item_TagItems(exemptTags[e], &n);
+    for (int k = 0; k < n; k++)
+      if ((int)ids[k] < icount)
+        skip[ids[k]] = 1;
+  }
+
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
@@ -618,10 +641,13 @@ static void CheckOrphans(CheckCtx *c) {
       else if (ing->kind == INGREDIENT_FLUID && ing->fluid < fcount)
         fcons[ing->fluid] = 1;
       else if (ing->kind == INGREDIENT_TAG) {
-        for (int id = 1; id < icount; id++)
-          for (int t = 0; t < ing->tagCount; t++)
-            if (Item_HasTag((ItemId)id, ing->tags[t]))
-              icons[id] = 1;
+        for (int t = 0; t < ing->tagCount; t++) {
+          int n = 0;
+          const ItemId *ids = Item_TagItems(ing->tags[t], &n);
+          for (int k = 0; k < n; k++)
+            if ((int)ids[k] < icount)
+              icons[ids[k]] = 1;
+        }
       }
     }
     for (int k = 0; k < r->outputCount; k++) {
@@ -636,9 +662,7 @@ static void CheckOrphans(CheckCtx *c) {
   }
 
   for (int i = 1; i < icount; i++) {
-    if (Item_HasTag((ItemId)i, "worldgen") || Item_HasTag((ItemId)i, "raw") ||
-        Item_HasTag((ItemId)i, "raw_ore") ||
-        Item_HasTag((ItemId)i, "voltage_part:circuit"))
+    if (skip[i])
       continue;
     bool prod = iprod[i] != 0, cons = icons[i] != 0;
     Item *item = Item_Get((ItemId)i);
@@ -674,6 +698,7 @@ static void CheckOrphans(CheckCtx *c) {
   free(icons);
   free(fprod);
   free(fcons);
+  free(skip);
 }
 
 static void CheckTiers(CheckCtx *c) {
@@ -885,15 +910,125 @@ static void CheckMachineItemTiers(CheckCtx *c) {
   }
 }
 
+typedef struct {
+  char *key;
+  int *value;
+} CheckBucket;
+
+static void CheckIngredientIdentity(const Ingredient *ing, char *out,
+                                    size_t cap) {
+  if (ing == NULL || ing->amount == 0) {
+    snprintf(out, cap, "-");
+    return;
+  }
+  if (ing->kind == INGREDIENT_ITEM) {
+    snprintf(out, cap, "i%u", (unsigned)ing->item);
+    return;
+  }
+  if (ing->kind == INGREDIENT_FLUID) {
+    snprintf(out, cap, "f%u", (unsigned)ing->fluid);
+    return;
+  }
+  if (ing->kind == INGREDIENT_TAG) {
+    const char *sorted[32];
+    int tc = ing->tagCount < 32 ? ing->tagCount : 32;
+    for (int i = 0; i < tc; i++)
+      sorted[i] = ing->tags[i];
+    for (int i = 1; i < tc; i++) {
+      const char *v = sorted[i];
+      int j = i - 1;
+      while (j >= 0 && strcmp(sorted[j], v) > 0) {
+        sorted[j + 1] = sorted[j];
+        j--;
+      }
+      sorted[j + 1] = v;
+    }
+    char tags[256];
+    size_t n = 0;
+    tags[0] = '\0';
+    for (int i = 0; i < tc; i++)
+      n += (size_t)snprintf(tags + n, sizeof(tags) - n, "%s%s",
+                            i > 0 ? "," : "", sorted[i]);
+    snprintf(out, cap, "t%s", tags);
+    return;
+  }
+  snprintf(out, cap, "?%d", (int)ing->kind);
+}
+
+static void CheckRecipeBucketKey(const Recipe *r, char *out, size_t cap) {
+  char ids[32][80];
+  int n = 0;
+  for (int i = 0; i < r->inputCount && n < 32; i++) {
+    if (r->inputs[i].amount == 0)
+      continue;
+    CheckIngredientIdentity(&r->inputs[i], ids[n], sizeof(ids[n]));
+    n++;
+  }
+  for (int i = 1; i < n; i++) {
+    char v[80];
+    snprintf(v, sizeof(v), "%s", ids[i]);
+    int j = i - 1;
+    while (j >= 0 && strcmp(ids[j], v) > 0) {
+      snprintf(ids[j + 1], sizeof(ids[j + 1]), "%s", ids[j]);
+      j--;
+    }
+    snprintf(ids[j + 1], sizeof(ids[j + 1]), "%s", v);
+  }
+  size_t used = (size_t)snprintf(out, cap, "%s|%d|", r->machine, (int)r->mode);
+  for (int i = 0; i < n && used < cap; i++)
+    used += (size_t)snprintf(out + used, cap - used, "%s;", ids[i]);
+}
+
+static CheckBucket *CheckBuildBuckets(int **outBucketOf) {
+  CheckBucket *buckets = NULL;
+  int count = Recipes_Count();
+  int *bucketOf = malloc(sizeof(int) * (size_t)(count > 0 ? count : 1));
+  if (bucketOf == NULL)
+    return NULL;
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    char key[4096];
+    CheckRecipeBucketKey(r, key, sizeof(key));
+    ptrdiff_t idx = shgeti(buckets, key);
+    if (idx < 0) {
+      int *list = NULL;
+      arrput(list, i);
+      shput(buckets, strdup(key), list);
+      idx = shgeti(buckets, key);
+    } else {
+      arrput(buckets[idx].value, i);
+    }
+    bucketOf[i] = (int)idx;
+  }
+  *outBucketOf = bucketOf;
+  return buckets;
+}
+
+static void CheckFreeBuckets(CheckBucket *buckets) {
+  for (ptrdiff_t i = 0; i < shlen(buckets); i++)
+    arrfree(buckets[i].value);
+  hmfree(buckets);
+}
+
 static void CheckShadowed(CheckCtx *c) {
   if (!CheckWants("recipe-shadowed"))
     return;
+  int *bucketOf = NULL;
+  CheckBucket *buckets = CheckBuildBuckets(&bucketOf);
+  if (buckets == NULL) {
+    free(bucketOf);
+    return;
+  }
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *a = Recipes_Get(i);
     if (a->shaped)
       continue;
-    for (int j = i + 1; j < count; j++) {
+    int *list = buckets[bucketOf[i]].value;
+    for (int k = 0; k < (int)arrlen(list); k++) {
+      int j = list[k];
+      if (j <= i)
+        continue;
       const Recipe *b = Recipes_Get(j);
       if (b->shaped || strcmp(a->machine, b->machine) != 0 ||
           a->mode != b->mode)
@@ -908,6 +1043,8 @@ static void CheckShadowed(CheckCtx *c) {
           OutputName(a));
     }
   }
+  free(bucketOf);
+  CheckFreeBuckets(buckets);
 }
 
 static void CheckRecipeTiers(CheckCtx *c) {
@@ -994,10 +1131,20 @@ static void CheckDuplicates(CheckCtx *c) {
   if (!CheckWants("duplicate-recipe") &&
       !CheckWants("recipe-overlap"))
     return;
+  int *bucketOf = NULL;
+  CheckBucket *buckets = CheckBuildBuckets(&bucketOf);
+  if (buckets == NULL) {
+    free(bucketOf);
+    return;
+  }
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *a = Recipes_Get(i);
-    for (int j = i + 1; j < count; j++) {
+    int *list = buckets[bucketOf[i]].value;
+    for (int k = 0; k < (int)arrlen(list); k++) {
+      int j = list[k];
+      if (j <= i)
+        continue;
       const Recipe *b = Recipes_Get(j);
       if (strcmp(a->machine, b->machine) != 0)
         continue;
@@ -1023,6 +1170,8 @@ static void CheckDuplicates(CheckCtx *c) {
           a->machine, (int)a->mode, out);
     }
   }
+  free(bucketOf);
+  CheckFreeBuckets(buckets);
 }
 
 int Game_CheckData(FILE *out) {
