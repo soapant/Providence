@@ -195,3 +195,16 @@ static void CrusherRecyclePost(void) {
 RECIPE_MODULE(CrusherRecyclingRecipes, "crusher", VOLT_ULV) {
   Recipes_RegisterPostProcess(CrusherRecyclePost);
 }
+
+static void CrusherBlockToDust(const MaterialData *mat, void *user) {
+  (void)user;
+  char buf[256];
+  snprintf(buf, sizeof(buf), "1 %s -> 9 %s",
+           Material_FormName("block", mat->name),
+           Material_FormName("dust", mat->name));
+  recipe(buf);
+}
+
+RECIPE_MODULE(CrusherBlockRecipes, "crusher", VOLT_ULV) {
+  Recipes_ForEachMaterialDo(MAT_FILTER_ALL, CrusherBlockToDust, NULL);
+}
