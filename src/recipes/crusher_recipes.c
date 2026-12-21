@@ -34,3 +34,10 @@ RECIPE_MODULE(SilicateLiberationRecipes, "ore_mill", VOLT_LV) {
          "+ 1 Feldspar Dust @30% + 1 Kaolin Dust @15% + 1 Illite Dust @10% + "
          "1 Chlorite Dust @10% | 20s");
 }
+
+RECIPE_MODULE(TailingsReprocessRecipes, "crusher", VOLT_ULV) {
+  recipe("1 Tailings Dust -> 1 Silica Dust @30% + 1 Pyrite Dust @25% + "
+         "1 Ilmenite Dust @10% + 1 Monazite Dust @5% + "
+         "1 Wolframite Dust @3% + 1 Gold Dust @1% + 1 Silver Dust @1% | "
+         "mode:2 | 20s");
+}

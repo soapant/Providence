@@ -12,9 +12,6 @@ RECIPE_MODULE(KilnRecipes, "kiln", VOLT_ULV) {
 
 RECIPE_MODULE(KilnRecipesLV, "kiln", VOLT_LV) {
   recipe("1 Lime Mud -> 1 Quicklime Dust + 250 mB Carbon Dioxide | 15s");
-}
-
-RECIPE_MODULE(SilicateCalcinationRecipes, "kiln", VOLT_LV) {
   recipe("1 Iron Hydroxide Dust -> 1 Hematite Dust + 500 mB Steam | 10s");
   recipe("1 Aluminium Hydroxide Dust -> 1 Alumina Dust + 500 mB Steam | 10s");
   recipe("1 Magnesium Hydroxide Dust -> 1 Magnesia Dust + 500 mB Steam | 10s");

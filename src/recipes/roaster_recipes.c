@@ -19,3 +19,7 @@ RECIPE_MODULE(RoasterRecipesMV, "roaster", VOLT_MV) {
   recipe("1000 mB Black Liquor + 500 mB Oxygen -> 1000 mB Green Liquor + "
          "250 mB Carbon Dioxide + 250 mB Steam | 20s");
 }
+
+RECIPE_MODULE(TailingsRoastRecipes, "roaster", VOLT_ULV) {
+  recipe("1 Pyrite Dust -> 1 Iron Oxide Dust + 1000 mB Sulfur Dioxide | 10s");
+}
