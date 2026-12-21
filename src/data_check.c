@@ -29,6 +29,7 @@ static const char *checkCategories[] = {
     "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
     "fluid-orphan",     "machine-no-recipes", "machine-no-producer",
     "recipe-shadowed",  "recipe-tier",        "recipe-ingredient",
+    "machine-tier",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -812,6 +813,35 @@ static bool RecipeShadows(const Recipe *a, const Recipe *b) {
   return true;
 }
 
+static void CheckMachineItemTiers(CheckCtx *c) {
+  for (BlockId b = 1; b < Block_Count(); b++) {
+    const MachineDef *m = Block_GetMachineDef(b);
+    if (m == NULL || m->name[0] == '\0')
+      continue;
+    int nameTier = -1;
+    for (VoltageTier t = VOLT_ULV; t < VOLT_COUNT && nameTier < 0; t++) {
+      const char *tn = VoltageTier_Name(t);
+      if (tn == NULL)
+        continue;
+      size_t len = strlen(tn);
+      if (strncmp(m->name, tn, len) == 0 && m->name[len] == ' ')
+        nameTier = (int)t;
+    }
+    if (nameTier < 0)
+      nameTier = (int)m->voltageTier;
+    ItemId item = MachineBlockItem(b);
+    if (item == ITEM_NONE)
+      continue;
+    const Item *it = Item_Get(item);
+    if (it == NULL)
+      continue;
+    if ((int)it->scienceTier > nameTier)
+      Err(c, "machine-tier",
+          "machine '%s' is %s tier but its item requires %s", m->name,
+          TierName((uint8_t)nameTier), TierName(it->scienceTier));
+  }
+}
+
 static void CheckShadowed(CheckCtx *c) {
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
@@ -954,6 +984,7 @@ int Game_CheckData(FILE *out) {
   CheckDuplicates(&c);
   CheckShadowed(&c);
   CheckRecipeTiers(&c);
+  CheckMachineItemTiers(&c);
   CheckParseErrors(&c);
   CheckTiers(&c);
   CheckOrphans(&c);

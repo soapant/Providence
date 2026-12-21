@@ -41,7 +41,7 @@ static const VoltageRelation voltageRelations[] = {
     {"1 Molded Housing + 2 Contact Tip + 2 material_busbar + 4 "
      "material_winding + 1 Solid Core + 2 material_plate + 1 Steel Spring",
      "1 voltage_contactor", 0, 0},
-    {"1 material_wire + 1 Ceramic Tube + 1 Quartz Dust + 2 Brass Ring",
+    {"1 material_wire + 1 Ceramic Tube + 1 Quartz Dust + 2 material_ring",
      "1 voltage_fuse", 0, 0},
     {"2 Contact Pin + 1 material_casing + 1 Molded Housing",
      "1 voltage_connector", 0, 0},
