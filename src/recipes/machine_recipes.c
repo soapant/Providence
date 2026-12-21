@@ -139,6 +139,11 @@ static void BuildMachineRecipes(bool assembler) {
                      "1 voltage_motor + 2 Ball Bearing + 1 material_rotor + 1 "
                      "Lip Seal + 1 material_rod + 1 voltage_field_generator",
                      assembler);
+  MachineRecipeRange("Magnetic Separator",
+                     "2 material_coil + 1 voltage_field_generator + 1 "
+                     "voltage_motor + 1 material_rotor + 2 Ball Bearing + 1 "
+                     "Gasket",
+                     assembler);
   MachineRecipeRange("Coke Oven",
       "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic Fibre Insulation + "
       "4 Steel I Beam + 1 Steel Gas Tank + 1 Gasket + 1 material_pipe",
