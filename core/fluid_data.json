@@ -1701,7 +1701,7 @@
     "brightness": "68.24",
     "displayName": "Spent Brine",
     "tooltip": "NaCl (aq spent)",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
