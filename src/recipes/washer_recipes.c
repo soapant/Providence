@@ -12,5 +12,5 @@ RECIPE_MODULE(SilicateDeslimeRecipes, "washer", VOLT_LV) {
 }
 
 RECIPE_MODULE(TailingsSandRecipes, "washer", VOLT_ULV) {
-  recipe("1 Tailings Dust + 1000 mB Water -> 1 Sand + 1000 mB Tailings | 10s");
+  recipe("2 Tailings Dust + 1000 mB Water -> 2 Sand + 500mB Tailings | 10s");
 }
