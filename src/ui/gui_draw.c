@@ -385,6 +385,72 @@ static bool SearchContainsCI(const char *hay, const char *needle) {
   return false;
 }
 
+static bool SearchTokensMatch(const char *hay, const char *needle) {
+  const char *p = needle;
+  while (*p != '\0') {
+    while (*p == ' ' || *p == '\t')
+      p++;
+    if (*p == '\0')
+      break;
+    const char *start = p;
+    while (*p != '\0' && *p != ' ' && *p != '\t')
+      p++;
+    size_t len = (size_t)(p - start);
+    bool found = false;
+    for (const char *h = hay; *h != '\0' && !found; h++) {
+      size_t i = 0;
+      while (i < len && h[i] != '\0' &&
+             tolower((unsigned char)h[i]) ==
+                 tolower((unsigned char)start[i]))
+        i++;
+      found = i == len;
+    }
+    if (!found)
+      return false;
+  }
+  return true;
+}
+
+static bool SearchIsSubsequence(const char *hay, const char *needle) {
+  size_t ni = 0;
+  for (const char *h = hay; *h != '\0' && needle[ni] != '\0'; h++)
+    if (tolower((unsigned char)*h) == tolower((unsigned char)needle[ni]))
+      ni++;
+  return needle[ni] == '\0';
+}
+
+int Search_MatchRank(const char *hay, const char *needle) {
+  while (needle != NULL && (*needle == ' ' || *needle == '\t'))
+    needle++;
+  if (needle == NULL || needle[0] == '\0')
+    return 2;
+  if (hay == NULL)
+    return -1;
+  size_t n = strlen(needle);
+  size_t h = strlen(hay);
+  if (h == n) {
+    size_t i = 0;
+    while (i < n && tolower((unsigned char)hay[i]) ==
+                        tolower((unsigned char)needle[i]))
+      i++;
+    if (i == n)
+      return 0;
+  }
+  if (h > n) {
+    size_t i = 0;
+    while (i < n && tolower((unsigned char)hay[i]) ==
+                        tolower((unsigned char)needle[i]))
+      i++;
+    if (i == n)
+      return 1;
+  }
+  if (SearchContainsCI(hay, needle) || SearchTokensMatch(hay, needle))
+    return 2;
+  if (SearchIsSubsequence(hay, needle))
+    return 3;
+  return -1;
+}
+
 static bool GuiSlotMatchesSearch(GuiSlot *s, const char *needle) {
   if (s == NULL)
     return false;
@@ -398,13 +464,13 @@ static bool GuiSlotMatchesSearch(GuiSlot *s, const char *needle) {
     const char *name =
         fl != NULL ? (fl->displayName != NULL ? fl->displayName : fl->name)
                    : NULL;
-    return SearchContainsCI(name, needle);
+    return Search_MatchRank(name, needle) >= 0;
   }
   ItemStack st = Gui_GetSlotStack(s);
   if (st.count == 0 || st.id == ITEM_NONE)
     return false;
   Item *it = Item_Get(st.id);
-  return it != NULL && SearchContainsCI(it->name, needle);
+  return it != NULL && Search_MatchRank(it->name, needle) >= 0;
 }
 
 void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {

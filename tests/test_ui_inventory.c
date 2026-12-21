@@ -350,6 +350,20 @@ int main(void) {
   }
 
   {
+    assert(Search_MatchRank("Steel Ingot", "steel ingot") == 0);
+    assert(Search_MatchRank("Steel Ingot", "STEEL INGOT") == 0);
+    assert(Search_MatchRank("Steel Ingot", "steel") == 1);
+    assert(Search_MatchRank("Steel Ingot", "ingot") == 2);
+    assert(Search_MatchRank("Steel Ingot", "ste ingot") == 2);
+    assert(Search_MatchRank("Steel Ingot", "ingot steel") == 2);
+    assert(Search_MatchRank("Steel Ingot", "stngt") == 3);
+    assert(Search_MatchRank("Steel Ingot", "xyz") == -1);
+    assert(Search_MatchRank("Steel Ingot", "") == 2);
+    assert(Search_MatchRank("Steel Ingot", "  ste") == 1);
+    assert(Search_MatchRank(NULL, "steel") == -1);
+  }
+
+  {
     char buf[32];
     Minimap_FormatTime(buf, sizeof(buf), 0);
     assert(strcmp(buf, "00:00:00") == 0);

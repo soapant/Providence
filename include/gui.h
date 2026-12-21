@@ -17,6 +17,7 @@ void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
 float Ui_Scale(int size);
 void Ui_InitFont(void);
 void Ui_UnloadFont(void);
+int Search_MatchRank(const char *hay, const char *needle);
 Texture2D Ui_TexSlot(void);
 Texture2D Ui_TexMainPanel(void);
 Texture2D Ui_TexTargetInfoPanel(void);

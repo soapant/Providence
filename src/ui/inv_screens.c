@@ -33,14 +33,6 @@ static char cachedItemSearch[64];
 static uint8_t cachedTechTier;
 static bool cachedItemValid;
 
-static int SearchMatchRank(const char *hay, const char *needle) {
-  if (strcmp(hay, needle) == 0)
-    return 0;
-  if (strncmp(hay, needle, strlen(needle)) == 0)
-    return 1;
-  return 2;
-}
-
 typedef struct {
   ItemStack stack;
   unsigned char kind;
@@ -95,14 +87,9 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
     }
     int rank = 2;
     if (needle[0]) {
-      char hay[64];
-      int hl = 0;
-      for (const char *p = it->name; *p && hl < (int)sizeof(hay) - 1; p++)
-        hay[hl++] = (char)tolower((unsigned char)*p);
-      hay[hl] = 0;
-      if (strstr(hay, needle) == NULL)
+      rank = Search_MatchRank(it->name, needle);
+      if (rank < 0)
         continue;
-      rank = SearchMatchRank(hay, needle);
     }
     cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_ITEM;
     cachedItemRank[cachedItemCount] = (unsigned char)rank;
@@ -120,23 +107,16 @@ static void RebuildItemListCache(const char *search, uint8_t techTier) {
     int rank = 2;
     if (needle[0]) {
       const char *candidates[2] = {fl->displayName, fl->name};
-      rank = 3;
+      rank = -1;
       for (int ci = 0; ci < 2; ci++) {
         const char *cand = candidates[ci];
         if (cand == NULL || cand[0] == 0)
           continue;
-        char hay[64];
-        int hl = 0;
-        for (const char *p = cand; *p && hl < (int)sizeof(hay) - 1; p++)
-          hay[hl++] = (char)tolower((unsigned char)*p);
-        hay[hl] = 0;
-        if (strstr(hay, needle) != NULL) {
-          int r = SearchMatchRank(hay, needle);
-          if (r < rank)
-            rank = r;
-        }
+        int r = Search_MatchRank(cand, needle);
+        if (r >= 0 && (rank < 0 || r < rank))
+          rank = r;
       }
-      if (rank > 2)
+      if (rank < 0)
         continue;
     }
     cachedItemKind[cachedItemCount] = ITEM_LIST_ENTRY_FLUID;
