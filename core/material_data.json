@@ -1003,7 +1003,7 @@
     "wash_fluid": "flotation_water",
     "wash_output_fluid": "tailings",
     "process": "pgm_separation",
-    "precipitant": "ammonium_chloride_solution",
+    "precipitant": "formic_acid",
     "routeExtra": "pgm_mode=ammonium",
     "hasCrystal": "yes",
     "timeValue": 1.75

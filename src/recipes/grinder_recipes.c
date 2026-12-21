@@ -9,9 +9,9 @@ RECIPE_MODULE(GrinderRelationRecipes, "grinder", VOLT_ULV) {
   Recipes_ForEachVoltage("1 material_ring + 1 material_foil + 1 Grease -> "
                          "1 material_piston_ring");
 
-  recipe("1 Steel Ingot -> 2 Steel Ball");
+  recipe("1 Steel Rod -> 2 Steel Ball");
   recipe("1 Quartz Dust -> 1 Piezo Disc");
-  recipe("1 Neodymium Ingot -> 2 Neodymium Magnet");
+  recipe("1 Neodymium Dust + 1 Iron Dust -> 2 Neodymium Magnet");
   recipe("1 Sand -> 1 Silica Dust");
   recipe("1 Limestone -> 1 Limestone Dust");
   recipe("1 Charcoal Dust -> 1 Carbon Dust");
