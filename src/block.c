@@ -282,8 +282,7 @@ BlockId Block_Register(BlockDef def) {
   return (BlockId)(blockCount - 1);
 }
 
-static Color AtlasTileColor(Image img, int tile, int tilesPerRow) {
-  if (img.data == NULL || img.width <= 0)
+static Color AtlasTileColor(Image img, int tile, int tilesPerRow) {  if (img.data == NULL || img.width <= 0)
     return (Color){110, 110, 110, 255};
   int tx = (tile % tilesPerRow) * TEXTURE_SIZE;
   int ty = (tile / tilesPerRow) * TEXTURE_SIZE;
@@ -319,8 +318,24 @@ static Color AtlasTileColor(Image img, int tile, int tilesPerRow) {
   return (Color){best.r, best.g, best.b, 255};
 }
 
-void Block_InitRegistry(void) {
-  if (!blockHashMutexReady) {
+static int AtlasPathCmp(const void *a, const void *b) {
+  return strcmp(*(const char *const *)a, *(const char *const *)b);
+}
+
+static uint16_t AtlasTileLookup(const uint32_t *slots, int mask,
+                                const char *const *paths, const char *p) {
+  int idx = (int)(NameMap_Hash(p) & (uint64_t)mask);
+  for (;;) {
+    uint32_t slot = slots[idx];
+    if (slot == 0)
+      return 0;
+    if (strcmp(paths[slot - 1], p) == 0)
+      return (uint16_t)(slot - 1);
+    idx = (idx + 1) & mask;
+  }
+}
+
+void Block_InitRegistry(void) {  if (!blockHashMutexReady) {
     PlatformMutexInit(&blockHashMutex);
     blockHashMutexReady = true;
   }
@@ -355,28 +370,49 @@ void Block_InitRegistry(void) {
   }
   for (BlockId b = 0; b < blockCount; b++) {
     for (int f = 0; f < 6; f++) {
-      const char *p = defs[b].tex[f];
-      if (p == NULL)
-        p = defs[b].tex[0];
-      if (p == NULL) {
-        tileIndex[b][f] = 0;
-        continue;
-      }
+      const char *p = defs[b].tex[f] != NULL ? defs[b].tex[f] : defs[b].tex[0];
+      if (p != NULL)
+        Atlas_CollectTile(paths, &npaths, tileSlots, tileMask, p);
+    }
+    if (defs[b].slotTex != NULL)
+      Atlas_CollectTile(paths, &npaths, tileSlots, tileMask, defs[b].slotTex);
+    if (defs[b].armTex != NULL)
+      Atlas_CollectTile(paths, &npaths, tileSlots, tileMask, defs[b].armTex);
+    if (defs[b].overlayTex != NULL)
+      Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
+                        defs[b].overlayTex);
+  }
+  qsort(paths, (size_t)npaths, sizeof(char *), AtlasPathCmp);
+  memset(tileSlots, 0, sizeof(uint32_t) * (size_t)tileCap);
+  for (int i = 0; i < npaths; i++) {
+    int idx = (int)(NameMap_Hash(paths[i]) & (uint64_t)tileMask);
+    while (tileSlots[idx] != 0)
+      idx = (idx + 1) & tileMask;
+    tileSlots[idx] = (uint32_t)i + 1;
+  }
+  for (BlockId b = 0; b < blockCount; b++) {
+    for (int f = 0; f < 6; f++) {
+      const char *p = defs[b].tex[f] != NULL ? defs[b].tex[f] : defs[b].tex[0];
       tileIndex[b][f] =
-          (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask, p);
+          p != NULL
+              ? AtlasTileLookup(tileSlots, tileMask, (const char *const *)paths,
+                                p)
+              : 0;
     }
     slotTileIndex[b] =
-        defs[b].slotTex ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
-                                                      tileMask, defs[b].slotTex)
-                        : tileIndex[b][1];
+        defs[b].slotTex
+            ? AtlasTileLookup(tileSlots, tileMask, (const char *const *)paths,
+                              defs[b].slotTex)
+            : tileIndex[b][1];
     armTileIndex[b] =
-        defs[b].armTex ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots,
-                                                     tileMask, defs[b].armTex)
-                       : tileIndex[b][2];
+        defs[b].armTex
+            ? AtlasTileLookup(tileSlots, tileMask, (const char *const *)paths,
+                              defs[b].armTex)
+            : tileIndex[b][2];
     overlayTileIndex[b] =
         defs[b].overlayTex
-            ? (uint16_t)Atlas_CollectTile(paths, &npaths, tileSlots, tileMask,
-                                          defs[b].overlayTex)
+            ? AtlasTileLookup(tileSlots, tileMask, (const char *const *)paths,
+                              defs[b].overlayTex)
             : tileIndex[b][3];
   }
 
