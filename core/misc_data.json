@@ -1,0 +1,34 @@
+[
+  {
+    "name": "PVC Resin",
+    "texture": "assets/item/resin.png",
+    "hex": "#f2f0e6",
+    "tier": "LV",
+    "type": "material",
+    "tags": "plastic"
+  },
+  {
+    "name": "Damp PVC Resin",
+    "texture": "assets/item/resin.png",
+    "hex": "#d8d4c8",
+    "tier": "LV",
+    "type": "material",
+    "tags": "plastic,damp"
+  },
+  {
+    "name": "Cupric Chloride Dust",
+    "texture": "assets/item/dusts/sodium_hydroxide_dust.png",
+    "hex": "#9a6b3f",
+    "tier": "LV",
+    "type": "material",
+    "tags": "dust"
+  },
+  {
+    "name": "Calcium Carbide Dust",
+    "texture": "assets/item/dusts/sodium_hydroxide_dust.png",
+    "hex": "#5a5a62",
+    "tier": "LV",
+    "type": "material",
+    "tags": "dust"
+  }
+]

@@ -759,42 +759,6 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Lime Mud"
-    },
-    {
-      "name": "PVC Resin",
-      "icon": "assets/item/pvc_resin.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "LV",
-      "tags": "plastic",
-      "displayName": "PVC Resin"
-    },
-    {
-      "name": "Damp PVC Resin",
-      "icon": "assets/item/damp_pvc_resin.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "LV",
-      "tags": "plastic,damp",
-      "displayName": "Damp PVC Resin"
-    },
-    {
-      "name": "Cupric Chloride Dust",
-      "icon": "assets/item/dusts/cupric_chloride_dust.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "LV",
-      "tags": "dust",
-      "displayName": "Cupric Chloride Dust"
-    },
-    {
-      "name": "Calcium Carbide Dust",
-      "icon": "assets/item/dusts/calcium_carbide_dust.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "LV",
-      "tags": "dust",
-      "displayName": "Calcium Carbide Dust"
     }
   ]
 }
