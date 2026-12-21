@@ -194,7 +194,7 @@
     "brightness": "80.78",
     "displayName": "Argon",
     "tooltip": "Argon (Ar)",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -744,7 +744,7 @@
     "brightness": "72.94",
     "displayName": "Helium",
     "tooltip": "Helium (He)",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -1041,7 +1041,7 @@
     "brightness": "72.55",
     "displayName": "Neon",
     "tooltip": "Neon (Ne)",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -1791,7 +1791,7 @@
     "saturation": "28.28",
     "brightness": "77.65",
     "displayName": "Naphthalene Oil",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
@@ -1986,7 +1986,7 @@
     "name": "ore_slurry",
     "hex": "#6f6758",
     "displayName": "Ore Slurry",
-    "voltageTier": "LV",
+    "voltageTier": "ULV",
     "timeValue": 1.25
   },
   {

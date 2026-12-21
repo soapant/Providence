@@ -550,7 +550,7 @@
     "saturation": "28.64",
     "brightness": "86.27",
     "displayName": "Indium",
-    "maxTier": "HV",
+    "maxTier": "MV",
     "euLossPerBlock": "2",
     "timeValue": 0.5
   },
@@ -1279,7 +1279,7 @@
     "saturation": "15.89",
     "brightness": "83.92",
     "displayName": "Tellurium",
-    "maxTier": "HV",
+    "maxTier": "MV",
     "euLossPerBlock": "5",
     "timeValue": 0.7
   },
@@ -1922,7 +1922,7 @@
     "saturation": "17.92",
     "brightness": "67.84",
     "displayName": "Germanium",
-    "maxTier": "HV",
+    "maxTier": "ULV",
     "euLossPerBlock": "3",
     "timeValue": 1.1
   },
@@ -1933,7 +1933,7 @@
     "saturation": "29.76",
     "brightness": "65.88",
     "displayName": "Selenium",
-    "maxTier": "HV",
+    "maxTier": "MV",
     "euLossPerBlock": "4",
     "timeValue": 0.55
   },
@@ -1989,7 +1989,7 @@
     "saturation": "62.20",
     "brightness": "81.96",
     "displayName": "Pyrite",
-    "maxTier": "LV",
+    "maxTier": "ULV",
     "euLossPerBlock": "4",
     "timeValue": 1.1
   },
