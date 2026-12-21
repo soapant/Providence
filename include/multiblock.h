@@ -20,6 +20,20 @@ typedef struct MultiblockCell {
   int busKind;
 } MultiblockCell;
 
+typedef struct MbLegendEntry {
+  char ch;
+  BlockId id;
+  const char *name;
+  const BlockId *anyOf;
+  int anyOfCount;
+  bool optional;
+  bool anyBlock;
+  bool controller;
+  int busKind;
+} MbLegendEntry;
+
+#define MB_MAP(ch_, ...) {.ch = (ch_), __VA_ARGS__}
+
 typedef struct Multiblock {
   const MultiblockCell *cells;
   int cellCount;
@@ -89,11 +103,13 @@ bool Multiblock_BestView(struct World *world, int x, int y, int z,
                          const Multiblock **outPattern, int *outRot,
                          int *outFacing);
 
+bool Multiblock_FromLayers(const char *const *layers, int layerCount,
+                           int layerRows, const MbLegendEntry *legend,
+                           int legendCount, Multiblock *out);
+
 bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
                                 const MultiblockSet *set,
                                 struct BlockState *state);
-/* As TickValidateSet, plus outputs the matched pattern/rotation so callers
-   can pump buses without re-matching. Outs stay NULL/-1 when undetermined. */
 bool Multiblock_TickValidateSetEx(struct World *world, int x, int y, int z,
                                   const MultiblockSet *set,
                                   struct BlockState *state,
@@ -102,7 +118,6 @@ bool Multiblock_IsFormed(struct World *world, int x, int y, int z);
 bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
                           const MultiblockSet *set,
                           struct BlockState *ctrlState);
-/* PumpBuses for an already-matched pattern/rotation (skips re-matching). */
 bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
                             const Multiblock *pattern, int matchedRot,
                             struct BlockState *ctrlState);

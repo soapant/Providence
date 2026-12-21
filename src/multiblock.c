@@ -14,6 +14,118 @@ static bool MultiblockChunkLoaded(struct World *world, int x, int y, int z) {
   return ok;
 }
 
+bool Multiblock_FromLayers(const char *const *layers, int layerCount,
+                           int layerRows, const MbLegendEntry *legend,
+                           int legendCount, Multiblock *out) {
+  if (layers == NULL || layerCount <= 0 || layerRows <= 0 || legend == NULL ||
+      legendCount <= 0 || out == NULL)
+    return false;
+  int width = (int)strlen(layers[0]);
+  if (width <= 0)
+    return false;
+  char controllerCh = '\0';
+  int controllerLegends = 0;
+  for (int i = 0; i < legendCount; i++) {
+    if (!legend[i].controller)
+      continue;
+    controllerLegends++;
+    controllerCh = legend[i].ch;
+  }
+  if (controllerLegends != 1) {
+    TraceLog(LOG_ERROR, "[multiblock] legend needs exactly one controller");
+    return false;
+  }
+  int controllerLayer = -1;
+  int controllerRow = -1;
+  int controllerCol = -1;
+  int count = 0;
+  for (int li = 0; li < layerCount; li++) {
+    for (int ri = 0; ri < layerRows; ri++) {
+      const char *row = layers[li * layerRows + ri];
+      if (row == NULL || (int)strlen(row) != width) {
+        TraceLog(LOG_ERROR, "[multiblock] layer %d row %d has wrong width", li,
+                 ri);
+        return false;
+      }
+      for (int ci = 0; ci < width; ci++) {
+        char ch = row[ci];
+        if (ch == ' ')
+          continue;
+        const MbLegendEntry *entry = NULL;
+        for (int k = 0; k < legendCount; k++)
+          if (legend[k].ch == ch) {
+            entry = &legend[k];
+            break;
+          }
+        if (entry == NULL) {
+          TraceLog(LOG_ERROR, "[multiblock] unknown layer char '%c'", ch);
+          return false;
+        }
+        if (ch == controllerCh) {
+          if (controllerLayer >= 0) {
+            TraceLog(LOG_ERROR, "[multiblock] controller appears twice");
+            return false;
+          }
+          controllerLayer = li;
+          controllerRow = ri;
+          controllerCol = ci;
+        }
+        count++;
+      }
+    }
+  }
+  if (controllerLayer < 0) {
+    TraceLog(LOG_ERROR, "[multiblock] controller missing from layers");
+    return false;
+  }
+  MultiblockCell *cells = malloc(sizeof(MultiblockCell) * (size_t)count);
+  if (cells == NULL)
+    return false;
+  int n = 0;
+  for (int li = 0; li < layerCount; li++) {
+    for (int ri = 0; ri < layerRows; ri++) {
+      const char *row = layers[li * layerRows + ri];
+      for (int ci = 0; ci < width; ci++) {
+        char ch = row[ci];
+        if (ch == ' ')
+          continue;
+        const MbLegendEntry *entry = NULL;
+        for (int k = 0; k < legendCount; k++)
+          if (legend[k].ch == ch) {
+            entry = &legend[k];
+            break;
+          }
+        if (entry == NULL)
+          continue;
+        MultiblockCell cell = {0};
+        cell.dx = ci - controllerCol;
+        cell.dy = li - controllerLayer;
+        cell.dz = ri - controllerRow;
+        cell.optional = entry->optional;
+        cell.busKind = entry->busKind;
+        if (entry->busKind != BUS_NONE) {
+          cell.id = BLOCK_AIR;
+        } else if (entry->anyOf != NULL && entry->anyOfCount > 0) {
+          cell.id = BLOCK_AIR;
+          cell.anyOf = entry->anyOf;
+          cell.anyOfCount = entry->anyOfCount;
+        } else if (entry->anyBlock) {
+          cell.id = MB_ANY_BLOCK;
+        } else if (entry->name != NULL) {
+          cell.id = BLOCK_AIR;
+          cell.name = entry->name;
+        } else {
+          cell.id = entry->id;
+        }
+        cells[n++] = cell;
+      }
+    }
+  }
+  out->cells = cells;
+  out->cellCount = n;
+  return true;
+}
+
 static int mbRotations[24][3][3];
 static bool mbRotationsReady = false;
 

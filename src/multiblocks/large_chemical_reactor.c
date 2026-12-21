@@ -12,36 +12,26 @@ static MachineSlot lcrSlots[] = {
     MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
-static MultiblockCell lcrCells[] = {
-    MB_CELL_NAME(0, 0, 0, "Large Chemical Reactor"),
-    MB_CELL_NAME(-1, -1, 0, "Chemical Casing"),
-    MB_CELL_NAME(0, -1, 0, "Chemical Casing"),
-    MB_CELL_NAME(1, -1, 0, "Chemical Casing"),
-    MB_CELL_NAME(-1, 0, 0, "Chemical Casing"),
-    MB_CELL_NAME(1, 0, 0, "Chemical Casing"),
-    MB_CELL_NAME(-1, 1, 0, "Chemical Casing"),
-    MB_CELL_NAME(0, 1, 0, "Chemical Casing"),
-    MB_CELL_NAME(1, 1, 0, "Chemical Casing"),
-    MB_CELL_NAME(-1, -1, -1, "Chemical Casing"),
-    MB_CELL_NAME(0, -1, -1, "Chemical Casing"),
-    MB_CELL_NAME(1, -1, -1, "Chemical Casing"),
-    MB_CELL_NAME(-1, 0, -1, "Chemical Casing"),
-    MB_CELL_NAME(1, 0, -1, "Chemical Casing"),
-    MB_CELL_NAME(-1, 1, -1, "Chemical Casing"),
-    MB_CELL_NAME(0, 1, -1, "Chemical Casing"),
-    MB_CELL_NAME(1, 1, -1, "Chemical Casing"),
-    MB_CELL_NAME(-1, -1, -2, "Chemical Casing"),
-    MB_CELL_NAME(0, -1, -2, "Chemical Casing"),
-    MB_CELL_NAME(1, -1, -2, "Chemical Casing"),
-    MB_CELL_NAME(-1, 0, -2, "Chemical Casing"),
-    MB_CELL_NAME(0, 0, -2, "Chemical Casing"),
-    MB_CELL_NAME(1, 0, -2, "Chemical Casing"),
-    MB_CELL_NAME(-1, 1, -2, "Chemical Casing"),
-    MB_CELL_NAME(0, 1, -2, "Chemical Casing"),
-    MB_CELL_NAME(1, 1, -2, "Chemical Casing"),
+static const char *const lcrLayers[] = {
+    "CCC",
+    "CCC",
+    "CCC",
+
+    "CCC",
+    "C C",
+    "CMC",
+
+    "CCC",
+    "CCC",
+    "CCC",
 };
 
-static Multiblock lcrPatterns[] = {MB_PATTERN(lcrCells)};
+static const MbLegendEntry lcrLegend[] = {
+    MB_MAP('C', .name = "Chemical Casing"),
+    MB_MAP('M', .name = "Large Chemical Reactor", .controller = true),
+};
+
+static Multiblock lcrPatterns[1];
 static MultiblockSet lcrSet = {lcrPatterns, 1};
 
 static void LargeChemicalReactorTick(MachineContext *ctx) {
@@ -79,6 +69,10 @@ static MachineDef lcrDef = {
 };
 
 static void LargeChemicalReactorInit(void) {
+  if (!Multiblock_FromLayers(lcrLayers, 3, 3, lcrLegend,
+                             (int)(sizeof(lcrLegend) / sizeof(lcrLegend[0])),
+                             &lcrPatterns[0]))
+    return;
   BlockDef b = {0};
   b.name = "Large Chemical Reactor";
   b.casingBlock = "Chemical Casing";
