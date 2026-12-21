@@ -8,6 +8,7 @@
 #include "items.h"
 #include "recipes.h"
 #include "world.h"
+#include "connectable_mesh.h"
 #include "registry_cook.h"
 #include "deps/stb_ds.h"
 #include "../src/ui/inv_internal.h"
@@ -347,6 +348,35 @@ int main(void) {
     game.invOpen = false;
     GuiScreen_Free(&game.gui);
     World_Unload(&w);
+  }
+
+  {
+    BlockId conduitId = Block_FromName("Fluid Conduit");
+    assert(conduitId != BLOCK_AIR && Block_IsConnectable(conduitId));
+    BlockId cableId = BLOCK_AIR;
+    for (BlockId b = 1; b < Block_Count(); b++)
+      if (Block_IsCable(b) && b != conduitId) {
+        cableId = b;
+        break;
+      }
+    assert(cableId != BLOCK_AIR);
+    const Chunk *nb[3][3] = {0};
+    Vector3 verts[512];
+    Vector3 norms[512];
+    float uvs[1024];
+    unsigned char cols[2048];
+    int vcount = 0;
+    Connectable_PushMesh(verts, norms, uvs, cols, &vcount, nb, 0, 0, 0,
+                         conduitId, 0.0f, 0.0f, 0.0f, 255, NULL);
+    assert(vcount == 36);
+    float thickness = Block_GetConnectThickness(conduitId);
+    assert(thickness > 0.0f && thickness < 1.0f);
+    float lo = (1.0f - thickness) / 2.0f, hi = 1.0f - lo;
+    for (int i = 0; i < vcount; i++) {
+      assert(verts[i].x >= lo && verts[i].x <= hi);
+      assert(verts[i].y >= lo && verts[i].y <= hi);
+      assert(verts[i].z >= lo && verts[i].z <= hi);
+    }
   }
 
   {

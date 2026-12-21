@@ -219,4 +219,4 @@ void DrawFluidIcon(FluidId id, Rectangle dst);
 void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
                    float rot);
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor);
-Model Drop_GetCubeModel(uint16_t bid);
+Model Drop_GetBlockModel(uint16_t bid);

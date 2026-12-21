@@ -1,5 +1,6 @@
 #include "gui_internal.h"
 #include "block.h"
+#include "connectable_mesh.h"
 #include "world.h"
 #include "recipes.h"
 #include "machines.h"
@@ -15,7 +16,53 @@
 #include <math.h>
 #include <ctype.h>
 
-Model Drop_GetCubeModel(uint16_t bid) {
+static Model BuildConnectableModel(uint16_t bid) {
+  enum { MAX_VERTS = 512 };
+  Mesh mesh = {0};
+  mesh.vertices = malloc(MAX_VERTS * 3 * sizeof(float));
+  mesh.normals = malloc(MAX_VERTS * 3 * sizeof(float));
+  mesh.texcoords = malloc(MAX_VERTS * 2 * sizeof(float));
+  unsigned char *colors = malloc(MAX_VERTS * 4);
+  if (mesh.vertices == NULL || mesh.normals == NULL ||
+      mesh.texcoords == NULL || colors == NULL) {
+    free(mesh.vertices);
+    free(mesh.normals);
+    free(mesh.texcoords);
+    free(colors);
+    return (Model){0};
+  }
+  int vertCount = 0;
+  const Chunk *nb[3][3] = {0};
+  Connectable_PushMesh((Vector3 *)mesh.vertices, (Vector3 *)mesh.normals,
+                       mesh.texcoords, colors, &vertCount, nb, 0, 0, 0, bid,
+                       -0.5f, -0.5f, -0.5f, 255, NULL);
+  free(colors);
+  if (vertCount <= 0 || vertCount % 3 != 0) {
+    free(mesh.vertices);
+    free(mesh.normals);
+    free(mesh.texcoords);
+    return (Model){0};
+  }
+  mesh.vertexCount = vertCount;
+  mesh.triangleCount = vertCount / 3;
+  mesh.indices =
+      malloc((size_t)mesh.triangleCount * 3 * sizeof(unsigned short));
+  if (mesh.indices == NULL) {
+    free(mesh.vertices);
+    free(mesh.normals);
+    free(mesh.texcoords);
+    return (Model){0};
+  }
+  for (int i = 0; i < vertCount; i++)
+    mesh.indices[i] = (unsigned short)i;
+  UploadMesh(&mesh, false);
+  Model model = LoadModelFromMesh(mesh);
+  model.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture =
+      Block_GetAtlasTexture();
+  return model;
+}
+
+Model Drop_GetBlockModel(uint16_t bid) {
   static Model *models;
   static bool *loaded;
   if (bid >= Block_Count())
@@ -29,6 +76,11 @@ Model Drop_GetCubeModel(uint16_t bid) {
   }
   if (loaded[bid])
     return models[bid];
+  if (Block_IsConnectable(bid)) {
+    models[bid] = BuildConnectableModel(bid);
+    loaded[bid] = true;
+    return models[bid];
+  }
 
   const float h = 0.15f;
 
@@ -151,8 +203,15 @@ static RenderTexture2D ItemPreview(BlockId bid) {
   cam.projection = CAMERA_PERSPECTIVE;
   BeginMode3D(cam);
 
-  DrawModelEx(Drop_GetCubeModel(bid), (Vector3){0, 0, 0}, (Vector3){0, 1, 0},
-              45.0f, (Vector3){1, 1, 1}, WHITE);
+  float scale = 1.0f;
+  if (Block_IsConnectable(bid)) {
+    float thickness = Block_GetConnectThickness(bid);
+    if (thickness <= 0.0f)
+      thickness = 6.0f / 16.0f;
+    scale = 0.42f / sqrtf(thickness);
+  }
+  DrawModelEx(Drop_GetBlockModel(bid), (Vector3){0, 0, 0}, (Vector3){0, 1, 0},
+              45.0f, (Vector3){scale, scale, scale}, WHITE);
   EndMode3D();
   EndTextureMode();
   if (guiClipActive)
@@ -197,6 +256,10 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size,
   if (it->hasSlotIcon) {
     Rectangle src = ItemUV_ToSrcRect(ItemUV_FromTile(it->slotIconTile));
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, WHITE);
+  } else if (it->blockId != 0 && Block_IsConnectable(it->blockId)) {
+    RenderTexture2D rt = ItemPreview(it->blockId);
+    Rectangle src = {0, 0, (float)rt.texture.width, -(float)rt.texture.height};
+    DrawTexturePro(rt.texture, src, dst, (Vector2){0, 0}, 0, WHITE);
   } else if (it->blockId != 0 && Block_HasSlotTex(it->blockId)) {
     Texture2D atlas = Block_GetAtlasTexture();
     FaceUV uv = Block_GetSlotUV(it->blockId);
@@ -306,7 +369,7 @@ void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
     return;
   Item *it = Item_Get(st->id);
   if (it->blockId != 0) {
-    DrawModelEx(Drop_GetCubeModel(it->blockId), pos, (Vector3){0, 1, 0}, rot,
+    DrawModelEx(Drop_GetBlockModel(it->blockId), pos, (Vector3){0, 1, 0}, rot,
                 (Vector3){1, 1, 1}, WHITE);
   } else {
     DrawModelEx(Drop_GetItemModel(st->id), pos, (Vector3){0, 1, 0}, rot,
