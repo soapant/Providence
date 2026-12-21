@@ -872,6 +872,8 @@ static void CheckRecipeTiers(CheckCtx *c) {
       const Ingredient *ing = &r->outputs[k];
       if (ing->amount == 0)
         continue;
+      if (r->outputChance != NULL && r->outputChance[k] < 100)
+        continue;
       int tier = 0;
       const char *name = NULL;
       if (ing->kind == INGREDIENT_ITEM) {

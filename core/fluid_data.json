@@ -1613,7 +1613,7 @@
     "brightness": "83.14",
     "displayName": "Alkali Solution",
     "tooltip": "NaOH (aq)",
-    "voltageTier": "EV",
+    "voltageTier": "MV",
     "timeValue": 2.0
   },
   {
@@ -1960,7 +1960,7 @@
     "hex": "#dfe8e2",
     "displayName": "Cyanide Solution",
     "tooltip": "NaCN",
-    "voltageTier": "MV",
+    "voltageTier": "ULV",
     "timeValue": 1.5
   },
   {
