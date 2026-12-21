@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Steel Bolted Casing",
+    "voltageTier": "ULV",
+    "hex": "#7e8b99",
+    "hue_shift": "211.11",
+    "saturation": "17.65",
+    "brightness": "60.00",
+    "base": "bolted"
+  },
+  {
+    "name": "Stainless Steel Bolted Casing",
+    "voltageTier": "HV",
+    "hex": "#b4c4ce",
+    "hue_shift": "203.08",
+    "saturation": "12.62",
+    "brightness": "80.78",
+    "base": "bolted"
+  },
+  {
+    "name": "Titanium Light Bolted Casing",
+    "voltageTier": "UV",
+    "hex": "#a8a2b8",
+    "hue_shift": "256.36",
+    "saturation": "11.96",
+    "brightness": "72.16",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Steel Firebox Casing",
+    "voltageTier": "ULV",
+    "hex": "#7e8b99",
+    "hue_shift": "211.11",
+    "saturation": "17.65",
+    "brightness": "60.00",
+    "base": "generic_firebox_casing"
+  },
+  {
+    "name": "Bronze Firebox Casing",
+    "voltageTier": "MV",
+    "hex": "#c28a5d",
+    "hue_shift": "26.73",
+    "saturation": "52.06",
+    "brightness": "76.08",
+    "base": "generic_firebox_casing"
+  },
+  {
+    "name": "Stainless Steel Firebox Casing",
+    "voltageTier": "HV",
+    "hex": "#b4c4ce",
+    "hue_shift": "203.08",
+    "saturation": "12.62",
+    "brightness": "80.78",
+    "base": "generic_firebox_casing"
+  },
+  {
+    "name": "Titanium Firebox Casing",
+    "voltageTier": "UV",
+    "hex": "#a8a2b8",
+    "hue_shift": "256.36",
+    "saturation": "11.96",
+    "brightness": "72.16",
+    "base": "generic_firebox_casing"
+  }
+]
