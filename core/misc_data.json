@@ -48,5 +48,37 @@
     "type": "material",
     "tags": "paper,damp",
     "floor": 150
+  },
+  {
+    "name": "PVC Dry Blend",
+    "texture": "assets/item/dusts/dust_base.png",
+    "hex": "#efece2",
+    "tier": "LV",
+    "type": "material",
+    "tags": "plastic"
+  },
+  {
+    "name": "PVC Pellets",
+    "texture": "assets/item/misc/nugget_base.png",
+    "hex": "#e4e2da",
+    "tier": "LV",
+    "type": "material",
+    "tags": "plastic"
+  },
+  {
+    "name": "PVC Pipe",
+    "texture": "assets/item/misc/pipe_base.png",
+    "hex": "#d2d2cc",
+    "tier": "LV",
+    "type": "material",
+    "tags": "plastic,pipe"
+  },
+  {
+    "name": "PVC Sheet",
+    "texture": "assets/item/misc/plate_base.png",
+    "hex": "#e9e7df",
+    "tier": "LV",
+    "type": "material",
+    "tags": "plastic,plate"
   }
 ]

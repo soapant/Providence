@@ -733,7 +733,7 @@
     "brightness": "81.18",
     "displayName": "Glycerol",
     "tooltip": "C3H8O3",
-    "voltageTier": "HV",
+    "voltageTier": "LV",
     "timeValue": 1.75
   },
   {

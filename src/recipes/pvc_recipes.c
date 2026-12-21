@@ -41,3 +41,14 @@ RECIPE_MODULE(PvcDryerRecipes, "dryer", VOLT_LV) {
   recipe("1 Damp PVC Resin + 500 mB hot_air -> 1 PVC Resin + "
          "250 mB water_vapour | 10s");
 }
+
+RECIPE_MODULE(PvcCompoundingRecipes, "mixer", VOLT_LV) {
+  recipe("2 PVC Resin + 1 Limestone Dust + 100 mB lubricant -> "
+         "2 PVC Dry Blend | 10s");
+}
+
+RECIPE_MODULE(PvcExtrusionRecipes, "extruder", VOLT_LV) {
+  recipe("PVC Dry Blend -> 2 PVC Pellets | 5s");
+  recipe("PVC Pellets + ~1 Extruder Mold Normal Pipe -> 1 PVC Pipe | 5s");
+  recipe("PVC Pellets + ~1 Extruder Mold Plate -> 1 PVC Sheet | 5s");
+}
