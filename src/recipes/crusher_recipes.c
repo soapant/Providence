@@ -21,8 +21,7 @@ RECIPE_MODULE(CrusherMillRecipes, "crusher", VOLT_ULV) {
   recipe("10 Basalt Dust -> 5 Silica Dust + 2 Iron Oxide Dust + 1 Magnesia "
          "Dust @80% + 1 Calcite Dust @70% | 170s");
 
-  recipe("10 Limestone Dust -> 7 Calcite Dust + 2 Magnesia Dust @60% + 1 "
-         "Silica Dust @50% @6% | 170s");
+  recipe("10 Limestone Dust -> 7 Calcite Dust + 2 Magnesia Dust @60% + 1 Silica Dust @50% | 170s");
 }
 
 RECIPE_MODULE(SilicateCrushRecipes, "crusher", VOLT_LV) {

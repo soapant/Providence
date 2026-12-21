@@ -2,6 +2,8 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
 #include "world.h"
 #include "module_init.h"
 #include "items.h"
@@ -416,6 +418,22 @@ int main(void) {
     assert(Multiblock_Check(&w, 22, -20, 22, &patternAO) == MB_OK);
     assert(Multiblock_Form(&w, 22, -20, 22, &patternAO));
     assert(Multiblock_IsFormed(&w, 22, -20, 22));
+    {
+      MultiblockSet aoSet = {&patternAO, 1};
+      const Multiblock *best = NULL;
+      int bestRot = -2, bestFacing = 12345;
+      assert(Multiblock_BestView(&w, 22, -20, 22, &aoSet, &best, &bestRot,
+                                 &bestFacing));
+      assert(best == &patternAO && bestRot >= 0 && bestRot < 24);
+      assert(bestFacing == INT32_MIN);
+      for (int i = 0; i < best->cellCount; i++) {
+        int px, py, pz;
+        Multiblock_CellPos(&w, 22, -20, 22, best, &best->cells[i], bestFacing,
+                           bestRot, &px, &py, &pz);
+        assert(Multiblock_CellMatches(&best->cells[i],
+                                      (BlockId)World_GetBlock(&w, px, py, pz)));
+      }
+    }
     assert(ResolvesTo(&w, 23, -20, 22, 22, -20, 22));
     assert(ResolvesTo(&w, 22, -19, 22, 22, -20, 22));
     World_SetBlock(&w, 22, -19, 22, BLOCK_AIR);
@@ -472,6 +490,17 @@ int main(void) {
   BlockId itemOutBus = Block_FromName("ULV Output Bus");
   assert(fakeBusCtrl != BLOCK_AIR && itemInBus != BLOCK_AIR &&
          itemOutBus != BLOCK_AIR);
+  assert(strcmp(Multiblock_BusKindName(BUS_ITEM_INPUT), "Item Input Bus") == 0);
+  assert(Multiblock_CellMatches(&fakeBusCells[1], itemOutBus));
+  assert(!Multiblock_CellMatches(&fakeBusCells[1], stone));
+  {
+    const Multiblock *best = NULL;
+    int bestRot = -2, bestFacing = 0;
+    assert(Multiblock_BestView(&w, -20, -20, 20, &fakeBusSet, &best, &bestRot,
+                               &bestFacing));
+    assert(best == &fakeBusPatterns[0] && bestRot == -1);
+    assert(bestFacing != INT32_MIN);
+  }
   for (int dx = -2; dx <= 2; dx++)
     for (int dy = -2; dy <= 2; dy++)
       for (int dz = -2; dz <= 2; dz++)

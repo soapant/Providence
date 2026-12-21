@@ -192,6 +192,12 @@
     "base": "shaded_block"
   },
   {
+    "name": "Chemical Casing",
+    "voltageTier": "LV",
+    "hex": "#000000",
+    "base": "shaded_block"
+  },
+  {
     "name": "Stainless Steel Gearbox Casing",
     "voltageTier": "HV",
     "hex": "#b4c4ce",

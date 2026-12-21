@@ -63,6 +63,13 @@ typedef enum MultiblockStatus {
   MB_UNAVAILABLE,
 } MultiblockStatus;
 
+void Multiblock_CellPos(struct World *world, int x, int y, int z,
+                        const Multiblock *pattern, const MultiblockCell *cell,
+                        int facingOverride, int rotOverride, int *outX,
+                        int *outY, int *outZ);
+bool Multiblock_CellMatches(const MultiblockCell *cell, BlockId actual);
+const char *Multiblock_BusKindName(int busKind);
+
 MultiblockStatus Multiblock_Check(struct World *world, int x, int y, int z,
                                   const Multiblock *pattern);
 bool Multiblock_Form(struct World *world, int x, int y, int z,
@@ -76,6 +83,11 @@ typedef struct MultiblockSet {
   const Multiblock *patterns;
   int patternCount;
 } MultiblockSet;
+
+bool Multiblock_BestView(struct World *world, int x, int y, int z,
+                         const MultiblockSet *set,
+                         const Multiblock **outPattern, int *outRot,
+                         int *outFacing);
 
 bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
                                 const MultiblockSet *set,

@@ -23,6 +23,7 @@
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "region_select.h"
+#include "hologram.h"
 #include "atlas_bake.h"
 #include "embedded_assets.h"
 #include "registry_cook.h"
@@ -261,6 +262,7 @@ void Game_Init(GameState *game) {
   game->guiSearchActive = false;
   game->guiSearchTargetSlots = false;
   game->placeCooldown = 0.0f;
+  Hologram_Clear();
   Ui_InitFont();
   uint64_t initialSeed = 0;
   bool saveExists = false;
@@ -1405,6 +1407,7 @@ void Game_Draw3D(GameState *game) {
   SetShaderValue(fogShader, fogLocFogEnd, &fogEnd, SHADER_UNIFORM_FLOAT);
 
   World_Draw(&game->world, game->player.camera, fogShader);
+  Hologram_Draw(game);
   DrawSweepHighlights(&game->world);
   Region_SelectDraw();
 
@@ -1928,6 +1931,7 @@ void Game_Draw2D(GameState *game) {
              (Vector2){(float)(10), (float)(10) + Ui_Scale(20) + 4.0f},
              Ui_Scale(20), 0, GREEN);
   DrawTargetInfo(game);
+  Hologram_DrawHud(game);
   Game_DrawCursor(game);
   Game_DrawHotbar(game);
   if (game->invOpen)
