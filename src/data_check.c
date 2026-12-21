@@ -735,9 +735,9 @@ static void CheckCapacity(CheckCtx *c) {
         itemInSlots++;
     if (itemIn > itemInSlots)
       Err(c, "machine-capacity",
-          "%srecipe #%d (%s) has %d item inputs but machine has %d input "
+          "%srecipe #%d (%s, %s) has %d item inputs but machine has %d input "
           "slots",
-          RecipeLoc(r), i, m->id, itemIn, itemInSlots);
+          RecipeLoc(r), i, m->id, OutputName(r), itemIn, itemInSlots);
     if (itemOut > m->outputSlots)
       Err(c, "machine-capacity",
           "%srecipe #%d (%s) has %d item outputs but machine has %d output "

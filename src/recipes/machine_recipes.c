@@ -50,7 +50,8 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeSingle("Burner Generator",
                       "1 Steel Gas Tank + 1 voltage_motor + "
                       "1 material_busbar + 1 Gasket + 1 voltage_breaker + 1 "
-                      "voltage_circuit + 1 voltage_machine_hull");
+                      "voltage_circuit + 1 voltage_machine_hull + 1 ULV Fuse + "
+                      "1 ULV Contactor");
 
   MachineRecipeSingle(
       "Burner Miner",
@@ -60,8 +61,8 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeSingle(
       "Electric Furnace",
       "1 Steel Furnace Shell + 1 Graphite Coil + 1 Ceramic Tiles + 1 Ceramic "
-      "Fibre Insulation + 1 voltage_contactor + 1 voltage_breaker + 1 "
-      "material_busbar + 1 voltage_circuit + 1 voltage_machine_hull");
+      "Fibre Insulation + 1 voltage_contactor + 1 material_busbar + 1 "
+      "voltage_circuit + 1 voltage_machine_hull + 1 ULV Fuse");
 
   MachineRecipeRange("Bender",
                      "2 material_channel + 1 Steel I Beam + 1 voltage_piston + "
@@ -115,7 +116,7 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange("Electrolyzer",
       "1 Steel Gas Tank + 1 Graphite Anode + 1 Copper Cathode Blank + 1 "
-      "material_busbar + 1 Gasket + 1 Level Sensor",
+      "material_busbar + 1 Gasket + 1 Level Sensor + 1 voltage_field_generator",
       assembler);
   MachineRecipeRange("Mixer",
       "1 Steel Gas Tank + 1 material_rod + 1 voltage_motor + 1 "
@@ -131,11 +132,12 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange("Acid Plant",
       "1 Steel Furnace Shell + 2 Steel Gas Tank + 1 Steel Baffles +"
-      "1 voltage_pump + 1 material_pipe + 1 Ceramic Tiles + 1 Flow Meter",
+      "1 voltage_pump + 1 material_pipe + 1 Ceramic Tiles + "
+      "1 voltage_fuse",
       assembler);
   MachineRecipeRange("Centrifuge",
                      "1 voltage_motor + 2 Ball Bearing + 1 material_rotor + 1 "
-                     "Lip Seal + 1 material_rod",
+                     "Lip Seal + 1 material_rod + 1 voltage_field_generator",
                      assembler);
   MachineRecipeRange("Coke Oven",
       "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic Fibre Insulation + "
@@ -189,7 +191,7 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeRange("Reduction Furnace",
                      "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic "
                      "Fibre Insulation + 1 material_coil + 1 Steel Gas Tank + "
-                     "1 Flow Meter + 1 Gasket",
+                     "1 Gasket + 1 voltage_fuse",
                      assembler);
   MachineRecipeRange("Casting Machine",
       "1 material_channel + 1 Ingot Casting Mold + 1 Ceramic Fibre Insulation "
@@ -197,7 +199,8 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange("Smelter",
       "1 Steel Furnace Shell + 1 Ceramic Tiles + 1 Ceramic Fibre Insulation +"
-      "1 material_channel + 1 material_pipe + 1 material_coil + 1 Ball Bearing",
+      "1 material_channel + 1 material_pipe + 1 material_coil + "
+      "1 voltage_contactor",
       assembler);
   MachineRecipeRange("Lathe",
       "1 Cast Iron Headstock + 1 Tailstock + 1 Steel Lathe Chuck +"
@@ -209,8 +212,9 @@ static void BuildMachineRecipes(bool assembler) {
                      "1 voltage_motor",
                      assembler);
   MachineRecipeRange("Alloy Smelter",
-                     "2 material_plate + 1 material_frame + 1 Steel Furnace + 1 material_coil"
-                     "Shell + 1 voltage_motor",
+                     "2 material_plate + 1 material_frame + "
+                     "1 Steel Furnace Shell + 1 material_coil + "
+                     "1 voltage_motor + 1 voltage_contactor + 1 voltage_fuse",
                      assembler);
   MachineRecipeRange("Stamping Press",
                      "2 Steel I Beam + 1 voltage_motor + 1 material_gear + 1 "
@@ -249,8 +253,8 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange("Crystal Puller",
       "1 Stainless Steel Gas Tank + 2 Ceramic Fibre Insulation +"
-      "2 voltage_motor + 1 Steel Leadscrew + 1 voltage_pump + 1 Thermocouple +"
-      "1 Plc",
+      "2 voltage_motor + 1 Steel Leadscrew + 1 voltage_pump +"
+      "1 Plc + 1 voltage_field_generator",
       assembler);
   MachineRecipeRange("Wafer Saw",
       "2 material_channel + 2 voltage_motor + 4 material_rollers +"
@@ -258,12 +262,13 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange("Lithography Machine",
       "1 Stainless Steel Gas Tank + 2 material_lens + 2 Steel Linear Guide +"
-      "2 Steel Leadscrew + 2 voltage_motor + 1 voltage_pump +"
-      "2 voltage_contactor",
+      "2 Steel Leadscrew + 2 voltage_motor +"
+      "2 voltage_contactor + 2 voltage_emitter",
       assembler);
   MachineRecipeRange("Researcher",
-      "1 voltage_sensor + 1 voltage_motor + 2 material_coil + 1 Catalyst +"
-      "1 material_lens + 1 material_pipe + 1 Steel Gas Tank",
+      "1 voltage_sensor + 1 voltage_motor + 2 material_coil + "
+      "1 material_lens + 1 material_pipe + 1 Steel Gas Tank + "
+      "1 voltage_emitter",
       assembler);
   MachineRecipeRange("Chipper",
                      "1 material_frame + 1 voltage_motor + 1 material_gear + 1 "
