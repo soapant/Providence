@@ -31,4 +31,5 @@ RECIPE_MODULE(MixerRecipesLV, "mixer", VOLT_LV) {
          "2000 mB Weak Black Liquor | 10s");
   recipe("250 mB Spent Bleach Liquor + 1000 mB Weak Black Liquor -> "
          "1250 mB Weak Black Liquor | 10s");
+  recipe("1 Cellulose Dust + 1000 mB Water -> 1000 mB Paper Pulp");
 }

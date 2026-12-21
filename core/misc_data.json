@@ -30,5 +30,21 @@
     "tier": "LV",
     "type": "material",
     "tags": "dust"
+  },
+  {
+    "name": "Paper",
+    "texture": "assets/item/circuit_board.png",
+    "hex": "#f2efe6",
+    "tier": "LV",
+    "type": "material",
+    "tags": "paper"
+  },
+  {
+    "name": "Damp Paper",
+    "texture": "assets/item/circuit_board.png",
+    "hex": "#cfc8b8",
+    "tier": "LV",
+    "type": "material",
+    "tags": "paper,damp"
   }
 ]

@@ -463,13 +463,6 @@
     "brightness": "27.06"
   },
   {
-    "name": "sawdust",
-    "hex": "#c9ab82",
-    "hue_shift": "34.15",
-    "saturation": "35.34",
-    "brightness": "78.82"
-  },
-  {
     "name": "cornstarch",
     "hex": "#f2efe6",
     "hue_shift": "45.00",

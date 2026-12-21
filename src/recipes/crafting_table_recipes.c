@@ -74,3 +74,8 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
                 "+ 4 material_screw -> 1 voltage_machine_hull");
   }
 }
+
+RECIPE_MODULE(CraftingTableRecipesLV, "crafting_table", VOLT_LV) {
+  shaped("1 Hologram Projector", "PCP", "GTG", "PCP", "P=Paper",
+         "C=ULV Circuit", "G=Glass", "T=Tin Foil");
+}
