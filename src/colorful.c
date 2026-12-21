@@ -107,6 +107,30 @@ static bool ColorfulFamilyRegistered(const char *family) {
   return false;
 }
 
+static void ColorfulRegisterBaseBlock(const char *family,
+                                      const char *display, float hardness,
+                                      uint8_t ctmInset) {
+  char tex[160];
+  snprintf(tex, sizeof(tex), "assets/block/colorful/%s_base.png", family);
+  if (!FileExists(tex))
+    return;
+  char name[160];
+  snprintf(name, sizeof(name), "%.*s", 95, display);
+  char tags[160];
+  snprintf(tags, sizeof(tags), "%s%s,colorful_base,decor",
+           COLORFUL_TAG_PREFIX, family);
+  BlockDef def = {0};
+  for (int f = 0; f < 6; f++)
+    def.tex[f] = tex;
+  def.name = name;
+  def.solid = true;
+  def.hardness = hardness;
+  def.ctmInset = ctmInset;
+  def.drop = name;
+  def.tags = tags;
+  Block_Register(def);
+}
+
 static void ColorfulRegisterFamilyBlocks(const char *family,
                                          const char *display, float hardness,
                                          bool usePlain, bool useTop,
@@ -119,6 +143,8 @@ static void ColorfulRegisterFamilyBlocks(const char *family,
   ColorfulStr(registeredFamilies[registeredFamilyCount],
               sizeof(registeredFamilies[0]), family);
   registeredFamilyCount++;
+  ColorfulRegisterBaseBlock(family, display, hardness,
+                            ColorfulFamilyInset(family));
   for (int c = 0; c < colorCount; c++) {
     char tex[6][160];
     char plain[160] = {0};
