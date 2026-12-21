@@ -1873,8 +1873,18 @@ bool Recipe_ParseShaped(const char *file, int line, const char *out,
   return true;
 }
 
+static RecipePostProcessFn *recipePostProcesses;
+
+void Recipes_RegisterPostProcess(RecipePostProcessFn fn) {
+  if (fn != NULL)
+    arrpush(recipePostProcesses, fn);
+}
+
 void Recipes_Init(void) {
   Machines_Init();
+  Recipes_FlushQueuedDefs();
+  for (int i = 0; i < (int)arrlen(recipePostProcesses); i++)
+    recipePostProcesses[i]();
   Recipes_FlushQueuedDefs();
 }
 

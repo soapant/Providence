@@ -183,6 +183,8 @@ static inline bool Ingredient_MatchesItem(const Ingredient *ing, ItemId id) {
   return false;
 }
 
+typedef void (*RecipePostProcessFn)(void);
+void Recipes_RegisterPostProcess(RecipePostProcessFn fn);
 void Recipes_Init(void);
 int Recipes_PrintMatches(const char *query, bool usesOnly);
 int Registry_QueryPrint(const char *kind, const char *name);
