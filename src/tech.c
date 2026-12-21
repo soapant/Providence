@@ -84,14 +84,29 @@ static uint8_t RecipeTier(Recipe *r) {
 }
 
 static int TagIngredientMinTier(const Ingredient *ing) {
+  if (ing->tagCount <= 0 || ing->tags == NULL)
+    return 0;
+  int bestCount = 0;
+  const ItemId *bestItems = NULL;
+  for (int t = 0; t < ing->tagCount; t++) {
+    int count = 0;
+    const ItemId *items = Item_TagItems(ing->tags[t], &count);
+    if (items == NULL)
+      return 0;
+    if (bestItems == NULL || count < bestCount) {
+      bestItems = items;
+      bestCount = count;
+    }
+  }
   int best = VOLT_COUNT;
-  for (int i = 1; i < (int)Item_Count() && best > 0; i++) {
+  for (int i = 0; i < bestCount && best > 0; i++) {
+    ItemId id = bestItems[i];
     bool all = true;
     for (int t = 0; t < ing->tagCount && all; t++)
-      all = Item_HasTag((ItemId)i, ing->tags[t]);
+      all = Item_HasTag(id, ing->tags[t]);
     if (!all)
       continue;
-    const Item *it = Item_Get((ItemId)i);
+    const Item *it = Item_Get(id);
     if (it != NULL && (int)it->scienceTier < best)
       best = it->scienceTier;
   }
@@ -138,11 +153,15 @@ void Tech_Init(void) {
       malloc(sizeof(uint8_t) * (size_t)(icount > 0 ? icount : 1));
   uint8_t *minFluidProducer =
       malloc(sizeof(uint8_t) * (size_t)(fcount > 0 ? fcount : 1));
-  if (minProducer == NULL || minFluidProducer == NULL) {
+  bool *worldItem = malloc(sizeof(bool) * (size_t)(icount > 0 ? icount : 1));
+  if (minProducer == NULL || minFluidProducer == NULL || worldItem == NULL) {
     free(minProducer);
     free(minFluidProducer);
+    free(worldItem);
     return;
   }
+  for (int i = 0; i < icount; i++)
+    worldItem[i] = Item_IsWorldObtainable((ItemId)i);
   for (int pass = 0; pass < VOLT_COUNT; pass++) {
     bool changed = false;
     for (int i = 0; i < icount; i++)
@@ -180,7 +199,7 @@ void Tech_Init(void) {
     for (int i = 0; i < icount; i++) {
       if (minProducer[i] >= VOLT_COUNT)
         continue;
-      if (Item_IsWorldObtainable((ItemId)i))
+      if (worldItem[i])
         continue;
       Item *it = Item_Get((ItemId)i);
       if (it != NULL && minProducer[i] > it->scienceTier) {
@@ -202,5 +221,6 @@ void Tech_Init(void) {
   }
   free(minProducer);
   free(minFluidProducer);
+  free(worldItem);
   ApplyBlockTiers();
 }
