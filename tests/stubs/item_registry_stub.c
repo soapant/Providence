@@ -1,5 +1,6 @@
 #include "test_stubs.h"
 #include "fluids.h"
+#include "block.h"
 #include <string.h>
 
 #define TEST_MAX_ITEMS 64
@@ -55,4 +56,26 @@ bool ItemStack_Wear(ItemStack *stack) {
 FluidId Fluid_FromName(const char *name) {
   (void)name;
   return FLUID_NONE;
+}
+
+Fluid *Fluid_Get(FluidId id) {
+  (void)id;
+  return NULL;
+}
+
+Color Fluid_Color(FluidId id) {
+  (void)id;
+  return (Color){0, 0, 0, 255};
+}
+
+BlockId Block_Count(void) { return 0; }
+
+BlockId Block_FromName(const char *name) {
+  (void)name;
+  return BLOCK_AIR;
+}
+
+BlockType *Block_GetType(BlockId id) {
+  (void)id;
+  return NULL;
 }

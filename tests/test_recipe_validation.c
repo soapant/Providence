@@ -16,6 +16,7 @@ int main(void) {
 
   VoltageTier_LoadData("core/voltage_data.json");
   Block_LoadCoreData("core/blocks_data.json");
+  Module_InitPriority(MODULE_PRIO_MATERIAL_DATA);
   Module_InitPriority(MODULE_PRIO_MACHINE_CONTENT);
   Block_InitRegistry();
   Item_LoadOres("assets/item/ores");
@@ -28,6 +29,7 @@ int main(void) {
   Item_InitRegistry();
   Fluid_InitRegistry();
   Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
+  Module_InitPriority(MODULE_PRIO_RECIPE_CONTENT);
   Recipes_Init();
   assert(Recipes_Count() > 0);
   MachineDef m = {0};
