@@ -76,5 +76,9 @@
     "stainless_steel",
     "titanium",
     "tungsten_carbide"
-  ]
+  ],
+  "ingot_double": [],
+  "powder": [],
+  "shard": [],
+  "sludge": []
 }
