@@ -1,32 +1,5 @@
 [
   {
-    "name": "Steel Bolted Casing",
-    "voltageTier": "ULV",
-    "hex": "#7e8b99",
-    "hue_shift": "211.11",
-    "saturation": "17.65",
-    "brightness": "60.00",
-    "base": "bolted"
-  },
-  {
-    "name": "Stainless Steel Bolted Casing",
-    "voltageTier": "HV",
-    "hex": "#b4c4ce",
-    "hue_shift": "203.08",
-    "saturation": "12.62",
-    "brightness": "80.78",
-    "base": "bolted"
-  },
-  {
-    "name": "Titanium Light Bolted Casing",
-    "voltageTier": "UV",
-    "hex": "#a8a2b8",
-    "hue_shift": "256.36",
-    "saturation": "11.96",
-    "brightness": "72.16",
-    "base": "light_bolted"
-  },
-  {
     "name": "Steel Firebox Casing",
     "voltageTier": "ULV",
     "hex": "#7e8b99",
@@ -61,5 +34,449 @@
     "saturation": "11.96",
     "brightness": "72.16",
     "base": "generic_firebox_casing"
+  },
+  {
+    "name": "Bronze Machine Casing",
+    "voltageTier": "MV",
+    "hex": "#c28a5d",
+    "base": "bolted"
+  },
+  {
+    "name": "Heat Proof Invar Machine Casing",
+    "voltageTier": "HV",
+    "hex": "#c7c4a7",
+    "base": "textured"
+  },
+  {
+    "name": "Frost Proof Aluminium Machine Casing",
+    "voltageTier": "EV",
+    "hex": "#cdd6df",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Solid Steel Machine Casing",
+    "voltageTier": "ULV",
+    "hex": "#7e8b99",
+    "base": "bolted"
+  },
+  {
+    "name": "Clean Stainless Steel Casing",
+    "voltageTier": "HV",
+    "hex": "#b4c4ce",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Stable Titanium Machine Casing",
+    "voltageTier": "UV",
+    "hex": "#a8a2b8",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Robust Tungstensteel Machine Casing",
+    "voltageTier": "LuV",
+    "hex": "#6b5b8a",
+    "base": "tungstensteel_light_bolted"
+  },
+  {
+    "name": "Chemically Inert PTFE Machine Casing",
+    "voltageTier": "EV",
+    "hex": "#3f3f3f",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Sturdy HSS-E Machine Casing",
+    "voltageTier": "IV",
+    "hex": "#8b8b6b",
+    "base": "clumps"
+  },
+  {
+    "name": "Palladium Substation Casing",
+    "voltageTier": "ZPM",
+    "hex": "#67818f",
+    "base": "scattery"
+  },
+  {
+    "name": "Bronze Hull",
+    "voltageTier": "MV",
+    "hex": "#c28a5d",
+    "base": "textured"
+  },
+  {
+    "name": "Bricked Bronze Hull",
+    "voltageTier": "MV",
+    "hex": "#b06a3a",
+    "base": "textured"
+  },
+  {
+    "name": "Steel Hull",
+    "voltageTier": "ULV",
+    "hex": "#7e8b99",
+    "base": "textured"
+  },
+  {
+    "name": "Bricked Wrought Iron Hull",
+    "voltageTier": "LV",
+    "hex": "#bdb2a0",
+    "base": "textured"
+  },
+  {
+    "name": "Pump Deck",
+    "voltageTier": "LV",
+    "hex": "#7e8b99",
+    "base": "light_bared"
+  },
+  {
+    "name": "Tungstensteel Firebox Casing",
+    "voltageTier": "LuV",
+    "hex": "#6b5b8a",
+    "base": "tungstensteel_firebox_casing"
+  },
+  {
+    "name": "Bronze Fireplace Casing",
+    "voltageTier": "MV",
+    "hex": "#c28a5d",
+    "base": "bronze_fireplace"
+  },
+  {
+    "name": "Steel Fireplace Casing",
+    "voltageTier": "ULV",
+    "hex": "#7e8b99",
+    "base": "steel_fireplace"
+  },
+  {
+    "name": "Titanium Fireplace Casing",
+    "voltageTier": "UV",
+    "hex": "#a8a2b8",
+    "base": "titanium_fireplace"
+  },
+  {
+    "name": "Tungstensteel Fireplace Casing",
+    "voltageTier": "LuV",
+    "hex": "#6b5b8a",
+    "base": "tungstensteel_fireplace"
+  },
+  {
+    "name": "Bronze Gearbox Casing",
+    "voltageTier": "MV",
+    "hex": "#c28a5d",
+    "base": "clumps"
+  },
+  {
+    "name": "Bronze Turbine Casing",
+    "voltageTier": "MV",
+    "hex": "#c28a5d",
+    "base": "scattery"
+  },
+  {
+    "name": "Bronze Pipe Casing",
+    "voltageTier": "MV",
+    "hex": "#c28a5d",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Steel Gearbox Casing",
+    "voltageTier": "ULV",
+    "hex": "#7e8b99",
+    "base": "clumps"
+  },
+  {
+    "name": "Steel Turbine Casing",
+    "voltageTier": "ULV",
+    "hex": "#7e8b99",
+    "base": "scattery"
+  },
+  {
+    "name": "Steel Pipe Casing",
+    "voltageTier": "ULV",
+    "hex": "#7e8b99",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Stainless Steel Gearbox Casing",
+    "voltageTier": "HV",
+    "hex": "#b4c4ce",
+    "base": "clumps"
+  },
+  {
+    "name": "Stainless Steel Turbine Casing",
+    "voltageTier": "HV",
+    "hex": "#b4c4ce",
+    "base": "scattery"
+  },
+  {
+    "name": "Stainless Steel Pipe Casing",
+    "voltageTier": "HV",
+    "hex": "#b4c4ce",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Titanium Gearbox Casing",
+    "voltageTier": "UV",
+    "hex": "#a8a2b8",
+    "base": "clumps"
+  },
+  {
+    "name": "Titanium Turbine Casing",
+    "voltageTier": "UV",
+    "hex": "#a8a2b8",
+    "base": "scattery"
+  },
+  {
+    "name": "Titanium Pipe Casing",
+    "voltageTier": "UV",
+    "hex": "#a8a2b8",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Tungstensteel Gearbox Casing",
+    "voltageTier": "LuV",
+    "hex": "#6b5b8a",
+    "base": "clumps"
+  },
+  {
+    "name": "Tungstensteel Turbine Casing",
+    "voltageTier": "LuV",
+    "hex": "#6b5b8a",
+    "base": "scattery"
+  },
+  {
+    "name": "Tungstensteel Pipe Casing",
+    "voltageTier": "LuV",
+    "hex": "#6b5b8a",
+    "base": "shaded_block"
+  },
+  {
+    "name": "PTFE Pipe Casing",
+    "voltageTier": "EV",
+    "hex": "#3f3f3f",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Cupronickel Coil Block",
+    "voltageTier": "LV",
+    "hex": "#c8a882",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "Kanthal Coil Block",
+    "voltageTier": "MV",
+    "hex": "#b0a090",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "Nichrome Coil Block",
+    "voltageTier": "HV",
+    "hex": "#a8a8b8",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "RTM Alloy Coil Block",
+    "voltageTier": "EV",
+    "hex": "#8fa3b8",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "HSS-G Coil Block",
+    "voltageTier": "IV",
+    "hex": "#8b8b6b",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "Naquadah Coil Block",
+    "voltageTier": "LuV",
+    "hex": "#5a4a6b",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "Trinium Coil Block",
+    "voltageTier": "ZPM",
+    "hex": "#6b8b8b",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "Tritanium Coil Block",
+    "voltageTier": "UV",
+    "hex": "#8b6b6b",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "Fusion Coil Block",
+    "voltageTier": "LuV",
+    "hex": "#5a4a8b",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "Superconducting Coil Block",
+    "voltageTier": "ZPM",
+    "hex": "#3a6b8b",
+    "base": "pretty_coil"
+  },
+  {
+    "name": "Fusion Machine Casing",
+    "voltageTier": "LuV",
+    "hex": "#F48FB1",
+    "base": "fusion_controller"
+  },
+  {
+    "name": "Fusion Machine Casing MK II",
+    "voltageTier": "ZPM",
+    "hex": "#E53935",
+    "base": "fusion_controller"
+  },
+  {
+    "name": "Fusion Machine Casing MK III",
+    "voltageTier": "UV",
+    "hex": "#1B5E20",
+    "base": "fusion_controller"
+  },
+  {
+    "name": "Assembly Control Casing",
+    "voltageTier": "IV",
+    "hex": "#1E88E5",
+    "base": "plus_arrow_center_white"
+  },
+  {
+    "name": "Assembly Line Casing",
+    "voltageTier": "LuV",
+    "hex": "#F48FB1",
+    "base": "plus_arrow_center_white"
+  },
+  {
+    "name": "Grate Machine Casing",
+    "voltageTier": "HV",
+    "hex": "#FF9800",
+    "base": "light_bared"
+  },
+  {
+    "name": "Engine Intake Casing",
+    "voltageTier": "MV",
+    "hex": "#2196F3",
+    "base": "textured"
+  },
+  {
+    "name": "Extreme Engine Intake Casing",
+    "voltageTier": "EV",
+    "hex": "#8A2BE2",
+    "base": "textured"
+  },
+  {
+    "name": "Filter Casing",
+    "voltageTier": "HV",
+    "hex": "#FF9800",
+    "base": "light_blue_white_border"
+  },
+  {
+    "name": "Sterilizing Filter Casing",
+    "voltageTier": "EV",
+    "hex": "#8A2BE2",
+    "base": "purple_white_border"
+  },
+  {
+    "name": "Plascrete",
+    "voltageTier": "LV",
+    "hex": "#c8c8b0",
+    "base": "yellow_white_border"
+  },
+  {
+    "name": "Computer Casing",
+    "voltageTier": "MV",
+    "hex": "#7e8b99",
+    "base": "clumps"
+  },
+  {
+    "name": "Computer Heat Vent",
+    "voltageTier": "MV",
+    "hex": "#7e8b99",
+    "base": "light_bared"
+  },
+  {
+    "name": "High Power Casing",
+    "voltageTier": "HV",
+    "hex": "#FF9800",
+    "base": "lighty_textured"
+  },
+  {
+    "name": "Advanced Computer Casing",
+    "voltageTier": "EV",
+    "hex": "#8A2BE2",
+    "base": "scattery"
+  },
+  {
+    "name": "Hermetic Casing I",
+    "voltageTier": "LV",
+    "hex": "#808080",
+    "base": "clumps"
+  },
+  {
+    "name": "Hermetic Casing II",
+    "voltageTier": "MV",
+    "hex": "#2196F3",
+    "base": "clumps"
+  },
+  {
+    "name": "Hermetic Casing III",
+    "voltageTier": "HV",
+    "hex": "#FF9800",
+    "base": "clumps"
+  },
+  {
+    "name": "Hermetic Casing IV",
+    "voltageTier": "EV",
+    "hex": "#8A2BE2",
+    "base": "clumps"
+  },
+  {
+    "name": "Hermetic Casing V",
+    "voltageTier": "IV",
+    "hex": "#1E88E5",
+    "base": "clumps"
+  },
+  {
+    "name": "Hermetic Casing VI",
+    "voltageTier": "LuV",
+    "hex": "#F48FB1",
+    "base": "clumps"
+  },
+  {
+    "name": "Hermetic Casing VII",
+    "voltageTier": "ZPM",
+    "hex": "#E53935",
+    "base": "clumps"
+  },
+  {
+    "name": "Hermetic Casing VIII",
+    "voltageTier": "UV",
+    "hex": "#1B5E20",
+    "base": "clumps"
+  },
+  {
+    "name": "Hermetic Casing IX",
+    "voltageTier": "UHV",
+    "hex": "#FF6B6B",
+    "base": "clumps"
+  },
+  {
+    "name": "Bronze Bolted Casing",
+    "voltageTier": "MV",
+    "hex": "#c28a5d",
+    "base": "bolted"
+  },
+  {
+    "name": "Titanium Bolted Casing",
+    "voltageTier": "UV",
+    "hex": "#a8a2b8",
+    "base": "bolted"
+  },
+  {
+    "name": "Stainless Steel Light Bolted Casing",
+    "voltageTier": "HV",
+    "hex": "#b4c4ce",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Tungstensteel Light Bolted Casing",
+    "voltageTier": "LuV",
+    "hex": "#6b5b8a",
+    "base": "tungstensteel_light_bolted"
   }
 ]
