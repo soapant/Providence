@@ -41,6 +41,7 @@ typedef struct Multiblock {
   bool ignoreFacing;
   bool anyOrientation;
   int maxBuses;
+  int parallelLimit;
 } Multiblock;
 
 #define MB_CELL(dx_, dy_, dz_, id_) {(dx_), (dy_), (dz_), (id_), NULL, 0, false}

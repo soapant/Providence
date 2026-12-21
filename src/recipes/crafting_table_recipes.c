@@ -79,4 +79,8 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
 RECIPE_MODULE(LvCraftingTableRecipes, "crafting_table", VOLT_LV) {
   shaped("1 Hologram Projector", "PPP", "GTG", "PPP", "P=Paper",
          "G=Glass", "T=Tin Foil");
+  recipe("2 Steel Plate + 2 PVC Sheet + 1 Gasket -> 2 Chemical Casing");
+  recipe("4 Chemical Casing + 2 PVC Pipe + 1 Agitator + 1 LV Electric Pump + "
+         "1 Level Sensor + 2 Steel Baffles + 1 LV Chemical Reactor -> "
+         "1 Large Chemical Reactor");
 }

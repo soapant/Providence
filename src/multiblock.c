@@ -1051,6 +1051,7 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
                    : INT32_MIN;
   int energyTier = -1;
   int providenceGrade = 0;
+  int parallelMax = 0;
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
@@ -1081,6 +1082,12 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
     case BUS_ENERGY_OUTPUT:
       MultiblockPumpEnergyOut(world, px, py, pz, ctrlState, ctrlDef);
       break;
+    case BUS_PARALLEL: {
+      const MachineDef *busDef = Block_GetMachineDef(bid);
+      if (busDef != NULL && busDef->parallelCapacity > parallelMax)
+        parallelMax = busDef->parallelCapacity;
+      break;
+    }
     case BUS_PROVIDENCE: {
       ItemStack core = {0};
       if (World_BlockStateGetSlot(world, px, py, pz, 0, &core) &&
@@ -1106,6 +1113,12 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
   BlockState_SetInt(ctrlState, BLOCK_MB_TIER_KEY,
                     energyTier >= 0 ? energyTier : (int)ctrlDef->voltageTier);
   BlockState_SetInt(ctrlState, BLOCK_MB_PROVIDENCE_KEY, providenceGrade);
+  int parallelLimit = pattern->parallelLimit;
+  if (parallelLimit < 0)
+    parallelLimit = 0;
+  if (parallelMax > parallelLimit)
+    parallelMax = parallelLimit;
+  BlockState_SetInt(ctrlState, BLOCK_MB_PARALLEL_KEY, parallelMax);
   return true;
 }
 
@@ -1140,6 +1153,8 @@ const char *Multiblock_BusKindName(int busKind) {
     return "Energy Output Hatch";
   case BUS_PROVIDENCE:
     return "Providence Hatch";
+  case BUS_PARALLEL:
+    return "Parallel Hatch";
   default:
     return "bus";
   }

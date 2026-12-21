@@ -76,8 +76,8 @@ static void FluidBusBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
   Gui_AddMachineFluidStorages(scr, l, m);
 }
 
-static bool EnergyHatchInteract(struct World *w, int x, int y, int z,
-                                struct GameState *game) {
+static bool NoGuiHatchInteract(struct World *w, int x, int y, int z,
+                               struct GameState *game) {
   (void)w;
   (void)x;
   (void)y;
@@ -191,7 +191,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   b.onBroken = MachineOnBroken;
   b.onInteract = (variant == BUS_VARIANT_ENERGY_INPUT ||
                   variant == BUS_VARIANT_ENERGY_OUTPUT)
-                     ? EnergyHatchInteract
+                     ? NoGuiHatchInteract
                      : MachineInteractDefault;
   b.busKind = kBusVariantKind[variant];
   BlockId bid = Block_Register(b);
@@ -255,6 +255,68 @@ static void ProvidenceHatchRegister(int level) {
   Item_Register(item);
 }
 
+static void ParallelHatchRegister(VoltageTier tier) {
+  if ((int)tier < (int)VOLT_LV)
+    return;
+  const char *tierName = VoltageTier_Name(tier);
+  if (tierName == NULL)
+    return;
+
+  char tierLower[16];
+  Str_ToLower(tierLower, sizeof(tierLower), tierName);
+
+  char casingTop[96];
+  char casingSide[96];
+  char casingBottom[96];
+  snprintf(casingTop, sizeof(casingTop),
+           "assets/block/casings/%s_machine_casing_top.png", tierLower);
+  snprintf(casingSide, sizeof(casingSide),
+           "assets/block/casings/%s_machine_casing_side.png", tierLower);
+  snprintf(casingBottom, sizeof(casingBottom),
+           "assets/block/casings/%s_machine_casing_bottom.png", tierLower);
+
+  char id[64];
+  char name[64];
+  snprintf(id, sizeof(id), "%s_parallel_hatch", tierLower);
+  snprintf(name, sizeof(name), "%s Parallel Hatch", tierName);
+  if (strlen(id) >= RECIPE_MACHINE_NAME_MAX ||
+      strlen(name) >= RECIPE_MACHINE_NAME_MAX)
+    return;
+
+  MachineDef m = {0};
+  snprintf(m.id, sizeof(m.id), "%s", id);
+  snprintf(m.name, sizeof(m.name), "%s", name);
+  m.voltageTier = (uint8_t)tier;
+  int shift = (int)tier - (int)VOLT_LV;
+  uint64_t cap = shift < 31 ? (8ull << shift) : UINT32_MAX;
+  m.parallelCapacity = cap > INT32_MAX ? INT32_MAX : (int)cap;
+
+  BlockDef b = {0};
+  b.name = name;
+  b.tex[0] = casingTop;
+  b.tex[1] = casingBottom;
+  for (int f = 2; f < 6; f++)
+    b.tex[f] = casingSide;
+  b.overlayTex = "assets/block/buses/bus_parallel.png";
+  b.solid = true;
+  b.drop = name;
+  b.machine = m.id;
+  b.onBroken = MachineOnBroken;
+  b.onInteract = NoGuiHatchInteract;
+  b.busKind = BUS_PARALLEL;
+  BlockId bid = Block_Register(b);
+  Machine_Register(m);
+
+  ItemDef item = {0};
+  item.name = name;
+  item.displayName = name;
+  item.icon = casingSide;
+  item.maxStack = 64;
+  item.type = ITEM_TYPE_BLOCK;
+  item.blockId = bid;
+  Item_Register(item);
+}
+
 void Buses_Init(void) {
   static bool registered = false;
   if (registered)
@@ -265,6 +327,8 @@ void Buses_Init(void) {
       BusRegisterVariant(v, (VoltageTier)t);
   for (int level = 1; level <= 12; level++)
     ProvidenceHatchRegister(level);
+  for (int t = 0; t < VOLT_COUNT; t++)
+    ParallelHatchRegister((VoltageTier)t);
 }
 
 REGISTER_MODULE(MODULE_PRIO_BUS_CONTENT, Buses_Init);

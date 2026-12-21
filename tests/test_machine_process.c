@@ -205,6 +205,42 @@ int main(void) {
   }
 
   {
+    Machine mc = Place(8, y, 2, "Test EU Machine");
+    MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
+    *BlockState_Slot(mc.st, 0) = (ItemStack){sand, 8, {0, 0}};
+    *BlockState_Slot(mc.st, 1) = (ItemStack){0};
+    BlockState_SetInt(mc.st, BLOCK_MB_PARALLEL_KEY, 8);
+    assert(
+        World_BlockStateSetEnergyEx(&w, mc.x, mc.y, mc.z, 0, 1000, 1000, 2, 2));
+    for (int i = 0; i < 4; i++)
+      assert(Machine_ProcessRecipe(&ctx, -1, NULL, mc.m->defaultTime));
+    assert(BlockState_Slot(mc.st, 0)->count == 0);
+    assert(BlockState_Slot(mc.st, 1)->id == stick &&
+           BlockState_Slot(mc.st, 1)->count == 8);
+    U128 a = 0, c = 0;
+    World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
+    assert(a == 1000 - 64);
+  }
+
+  {
+    Machine mc = Place(8, y, 4, "Test EU Machine");
+    MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
+    *BlockState_Slot(mc.st, 0) = (ItemStack){sand, 3, {0, 0}};
+    *BlockState_Slot(mc.st, 1) = (ItemStack){0};
+    BlockState_SetInt(mc.st, BLOCK_MB_PARALLEL_KEY, 8);
+    assert(
+        World_BlockStateSetEnergyEx(&w, mc.x, mc.y, mc.z, 0, 1000, 1000, 2, 2));
+    for (int i = 0; i < 4; i++)
+      assert(Machine_ProcessRecipe(&ctx, -1, NULL, mc.m->defaultTime));
+    assert(BlockState_Slot(mc.st, 0)->count == 0);
+    assert(BlockState_Slot(mc.st, 1)->id == stick &&
+           BlockState_Slot(mc.st, 1)->count == 3);
+    U128 a = 0, c = 0;
+    World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
+    assert(a == 1000 - 24);
+  }
+
+  {
     Machine mc = Place(4, y, 2, "Test EU Machine");
     MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
     *BlockState_Slot(mc.st, 0) = (ItemStack){sand, 1, {0, 0}};

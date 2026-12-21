@@ -16,6 +16,7 @@
 #define BLOCK_MB_ROT_KEY "mbRot"
 #define BLOCK_MB_TIER_KEY "mbTier"
 #define BLOCK_MB_PROVIDENCE_KEY "mbProvidence"
+#define BLOCK_MB_PARALLEL_KEY "mbParallel"
 
 #define MACHINE_FULL_TIME_KEY "__fullTime"
 #define MACHINE_MODE_KEY "__mode"
@@ -31,3 +32,4 @@
 #define MACHINE_PROV_GEN_CARRY_KEY "__provGenCarry"
 #define MACHINE_PROV_IN_CARRY_KEY "__provInCarry"
 #define MACHINE_PROV_OUT_CARRY_KEY "__provOutCarry"
+#define MACHINE_PARALLEL_KEY "__parallel"

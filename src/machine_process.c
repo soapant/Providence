@@ -336,6 +336,98 @@ static uint32_t Machine_ProvidenceTime(MachineContext *ctx, uint32_t time) {
   return (uint32_t)scaled;
 }
 
+static uint64_t Machine_SatMulU64(uint64_t a, uint64_t b) {
+  if (a == 0 || b == 0)
+    return 0;
+  return a > UINT64_MAX / b ? UINT64_MAX : a * b;
+}
+
+static bool Machine_IngredientMatchesStack(const Ingredient *ing, ItemId id) {
+  if (id == ITEM_NONE)
+    return false;
+  if (ing->kind == INGREDIENT_ITEM)
+    return id == ing->item;
+  if (ing->kind == INGREDIENT_TAG)
+    for (int t = 0; t < ing->tagCount; t++)
+      if (Item_HasTag(id, ing->tags[t]))
+        return true;
+  return false;
+}
+
+static int Machine_MaxCopies(const Recipe *r, const ItemStack *inputs,
+                             int inputCount, const FluidStack *fluids,
+                             int fluidCount, int cap) {
+  if (r == NULL || cap < 1)
+    return 0;
+  ItemStack items[inputCount > 0 ? inputCount : 1];
+  for (int i = 0; i < inputCount; i++)
+    items[i] = inputs[i];
+  uint64_t fluidAmounts[fluidCount > 0 ? fluidCount : 1];
+  for (int i = 0; i < fluidCount; i++)
+    fluidAmounts[i] = fluids[i].amount;
+
+  int copies = cap;
+  for (int i = 0; i < r->inputCount; i++) {
+    const Ingredient *ing = &r->inputs[i];
+    if (ing->amount == 0)
+      continue;
+    if (r->inputNonconsumable != NULL && r->inputNonconsumable[i])
+      continue;
+    U128 available = 0;
+    if (ing->kind == INGREDIENT_FLUID) {
+      for (int t = 0; t < fluidCount; t++)
+        if (fluids[t].id == ing->fluid)
+          available = U128_Add(available, U128_FromU64(fluidAmounts[t]));
+    } else {
+      for (int s = 0; s < inputCount; s++)
+        if (Machine_IngredientMatchesStack(ing, items[s].id))
+          available = U128_Add(available, items[s].count);
+    }
+    U128 possible = available / U128_FromU64(ing->amount);
+    int possibleCount = U128_ToInt(possible);
+    if (possibleCount < copies)
+      copies = possibleCount;
+    if (copies <= 0)
+      return 0;
+    U128 need = U128_Mul(U128_FromU64(ing->amount),
+                         U128_FromU64((uint64_t)copies));
+    if (ing->kind == INGREDIENT_FLUID) {
+      for (int t = 0; t < fluidCount && need > 0; t++) {
+        if (fluids[t].id != ing->fluid)
+          continue;
+        U128 take = U128_Min(U128_FromU64(fluidAmounts[t]), need);
+        fluidAmounts[t] -= U128_ToU64(take);
+        need -= take;
+      }
+    } else {
+      for (int s = 0; s < inputCount && need > 0; s++) {
+        if (!Machine_IngredientMatchesStack(ing, items[s].id))
+          continue;
+        U128 take = U128_Min(items[s].count, need);
+        items[s].count -= take;
+        need -= take;
+      }
+    }
+  }
+  return copies;
+}
+
+static void Machine_ScaleRecipe(const Recipe *r, int copies, Recipe *out,
+                                Ingredient *inputBuf, Ingredient *outputBuf) {
+  *out = *r;
+  for (int i = 0; i < r->inputCount; i++) {
+    inputBuf[i] = r->inputs[i];
+    inputBuf[i].amount = Machine_SatMulU64(inputBuf[i].amount, (uint64_t)copies);
+  }
+  for (int i = 0; i < r->outputCount; i++) {
+    outputBuf[i] = r->outputs[i];
+    outputBuf[i].amount =
+        Machine_SatMulU64(outputBuf[i].amount, (uint64_t)copies);
+  }
+  out->inputs = inputBuf;
+  out->outputs = outputBuf;
+}
+
 #define MACHINE_PROD_SLOTS_MAX 16
 
 static void MachineProdKey(char *buf, size_t cap, const char *base, int slot) {
@@ -748,6 +840,7 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
       ItemStack_Clear(fuel);
   }
   ctx->state->progress = 0;
+  BlockState_SetInt(ctx->state, MACHINE_PARALLEL_KEY, 0);
   return true;
 }
 
@@ -988,6 +1081,29 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       ctx->state->progress = 0;
     return false;
   }
+  int parallel = 1;
+  {
+    int hatch = Machine_Parallel(ctx);
+    if (hatch > 1) {
+      int locked = BlockState_GetInt(ctx->state, MACHINE_PARALLEL_KEY, 0);
+      if (ctx->state->progress > 0 && locked > 0) {
+        parallel = locked;
+      } else {
+        int maxCopies =
+            Machine_MaxCopies(r, inputs, matchN, fluids, inTankN, hatch);
+        parallel = maxCopies > 0 ? maxCopies : 1;
+        BlockState_SetInt(ctx->state, MACHINE_PARALLEL_KEY, parallel);
+      }
+    }
+  }
+  Recipe scaledRecipe;
+  Ingredient scaledInputs[r->inputCount > 0 ? r->inputCount : 1];
+  Ingredient scaledOutputs[r->outputCount > 0 ? r->outputCount : 1];
+  if (parallel > 1) {
+    Machine_ScaleRecipe(r, parallel, &scaledRecipe, scaledInputs,
+                        scaledOutputs);
+    r = &scaledRecipe;
+  }
   {
     const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
     uint32_t outMult = prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
@@ -1057,7 +1173,9 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
         euPerTick64 = scaled > 0 ? scaled : 1;
       }
     }
-    if (!Machine_PayEu(ctx, euPerTick64)) {
+    U128 euCost = U128_Mul(U128_FromU64(euPerTick64),
+                           U128_FromU64((uint64_t)parallel));
+    if (!Machine_PayEu(ctx, euCost)) {
       MachineSetStatus(ctx, MACHINE_STATUS_NO_POWER);
       return false;
     }

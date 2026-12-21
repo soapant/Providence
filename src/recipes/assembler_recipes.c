@@ -10,6 +10,12 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
          "100mB molten_solder -> 1 ULV Circuit");
   recipe("8 Oak Planks -> 1 Chest | mode:8");
   recipe("8 Cobblestone -> 1 Furnace | mode:8");
+  recipe_tier(VOLT_LV, "2 Steel Plate + 2 PVC Sheet + 1 Gasket -> "
+                       "2 Chemical Casing");
+  recipe_tier(VOLT_LV,
+              "4 Chemical Casing + 2 PVC Pipe + 1 Agitator + "
+              "1 LV Electric Pump + 1 Level Sensor + 2 Steel Baffles + "
+              "1 LV Chemical Reactor -> 1 Large Chemical Reactor");
   VOLTAGES_FOR_EACH(td) {
     recipe_tier(td->tier,
                 "8 material_plate -> 1 voltage_machine_casing | mode:8");

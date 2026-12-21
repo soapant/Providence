@@ -119,6 +119,7 @@ typedef struct MachineDef {
   const char *recipeId;
   uint32_t defaultTime;
   bool noRecipeOverlay;
+  int parallelCapacity;
 } MachineDef;
 
 typedef struct MachineContext {
@@ -219,6 +220,13 @@ static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {
       tier = (VoltageTier)mbTier;
   }
   return tier;
+}
+
+static inline int Machine_Parallel(const MachineContext *ctx) {
+  if (!ctx || ctx->state == NULL)
+    return 0;
+  int32_t par = BlockState_GetInt(ctx->state, BLOCK_MB_PARALLEL_KEY, 0);
+  return par > 0 ? (int)par : 0;
 }
 
 static inline uint8_t Machine_Providence(const MachineContext *ctx) {

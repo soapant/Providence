@@ -628,6 +628,28 @@ int main(void) {
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &tierSet, tierState));
   assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_LV);
 
+  BlockId lvParallel = Block_FromName("LV Parallel Hatch");
+  BlockId hvParallel = Block_FromName("HV Parallel Hatch");
+  assert(lvParallel != BLOCK_AIR && hvParallel != BLOCK_AIR);
+  MultiblockCell parCells[3] = {
+      MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+      MB_CELL_BUS(1, 0, 0, BUS_PARALLEL),
+      MB_CELL_BUS(0, 1, 0, BUS_PARALLEL),
+  };
+  Multiblock parPattern = MB_PATTERN(parCells);
+  parPattern.parallelLimit = 16;
+  MultiblockSet parSet = {&parPattern, 1};
+  World_SetBlock(&w, 35, -20, 20, lvParallel);
+  World_EnsureBlockRuntimeState(&w, 35, -20, 20, lvParallel);
+  World_SetBlock(&w, 34, -19, 20, lvParallel);
+  World_EnsureBlockRuntimeState(&w, 34, -19, 20, lvParallel);
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, tierState));
+  assert(BlockState_GetInt(tierState, BLOCK_MB_PARALLEL_KEY, -1) == 8);
+  World_SetBlock(&w, 34, -19, 20, hvParallel);
+  World_EnsureBlockRuntimeState(&w, 34, -19, 20, hvParallel);
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, tierState));
+  assert(BlockState_GetInt(tierState, BLOCK_MB_PARALLEL_KEY, -1) == 16);
+
   World_Unload(&w);
   CloseWindow();
   printf("ok\n");
