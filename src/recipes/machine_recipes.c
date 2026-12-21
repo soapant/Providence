@@ -118,6 +118,18 @@ static void BuildMachineRecipes(bool assembler) {
       "1 Steel Gas Tank + 1 Graphite Anode + 1 Copper Cathode Blank + 1 "
       "material_busbar + 1 Gasket + 1 Level Sensor + 1 voltage_field_generator",
       assembler);
+
+  MachineRecipeRange("Fluid Solidifier",
+                     "1 Steel Gas Tank + 1 material_pipe + 1 voltage_pump + "
+                     "1 Ingot Casting Mold + 1 voltage_piston + 1 material_coil "
+                     "+ 1 Gasket",
+                     assembler);
+  MachineRecipeRange("Flotation Cell",
+                     "1 Steel Gas Tank + 1 Agitator + 1 material_rotor + "
+                     "1 voltage_motor + 1 voltage_pump + 1 Steel Baffles + "
+                     "1 Level Sensor",
+                     assembler);
+
   MachineRecipeRange("Mixer",
       "1 Steel Gas Tank + 1 material_rod + 1 voltage_motor + 1 "
       "material_impeller + 1 material_gear + 1 Lip Seal + 1 Gasket",
