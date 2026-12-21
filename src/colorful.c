@@ -66,6 +66,8 @@ static void ColorfulLoadColors(void) {
     ColorfulStr(colors[colorCount].name, sizeof(colors[colorCount].name),
                 name != NULL && name[0] != '\0' ? name : id);
     ColorfulStr(colors[colorCount].hex, sizeof(colors[colorCount].hex), hex);
+    ColorfulStr(colors[colorCount].dust, sizeof(colors[colorCount].dust),
+                Json_Str(Json_Get(j, "dust")));
     colorCount++;
   }
   Json_Free(root);
@@ -83,21 +85,73 @@ static void ColorfulBlockTex(char *out, size_t cap, const char *color,
 #define COLORFUL_MAX_FAMILIES 128
 
 static char registeredFamilies[COLORFUL_MAX_FAMILIES][64];
+static char familyDisplays[COLORFUL_MAX_FAMILIES][96];
+static char familyBases[COLORFUL_MAX_FAMILIES][96];
+static char familyCenters[COLORFUL_MAX_FAMILIES][96];
+static char familyFroms[COLORFUL_MAX_FAMILIES][96];
+static int familyCenterSlots[COLORFUL_MAX_FAMILIES];
 static int registeredFamilyCount;
+
+int Colorful_FamilyCount(void) { return registeredFamilyCount; }
+
+const char *Colorful_FamilyName(int index) {
+  if (index < 0 || index >= registeredFamilyCount)
+    return NULL;
+  return registeredFamilies[index];
+}
+
+const char *Colorful_FamilyDisplay(int index) {
+  if (index < 0 || index >= registeredFamilyCount)
+    return NULL;
+  return familyDisplays[index];
+}
+
+const char *Colorful_FamilyBase(int index) {
+  if (index < 0 || index >= registeredFamilyCount)
+    return NULL;
+  return familyBases[index];
+}
+
+const char *Colorful_FamilyCenter(int index) {
+  if (index < 0 || index >= registeredFamilyCount)
+    return NULL;
+  return familyCenters[index];
+}
+
+int Colorful_FamilyCenterSlot(int index) {
+  if (index < 0 || index >= registeredFamilyCount)
+    return -1;
+  return familyCenterSlots[index];
+}
+
+const char *Colorful_FamilyFrom(int index) {
+  if (index < 0 || index >= registeredFamilyCount)
+    return NULL;
+  return familyFroms[index];
+}
 
 typedef struct {
   char name[64];
+  char base[96];
+  char center[96];
+  char from[96];
+  uint8_t centerSlot;
   uint8_t ctmInset;
 } ColorfulFamilyMeta;
 
 static ColorfulFamilyMeta familyMeta[COLORFUL_MAX_FAMILIES];
 static int familyMetaCount;
 
-static uint8_t ColorfulFamilyInset(const char *family) {
+static const ColorfulFamilyMeta *ColorfulFamilyMetaFind(const char *family) {
   for (int i = 0; i < familyMetaCount; i++)
     if (strcmp(familyMeta[i].name, family) == 0)
-      return familyMeta[i].ctmInset;
-  return 0;
+      return &familyMeta[i];
+  return NULL;
+}
+
+static uint8_t ColorfulFamilyInset(const char *family) {
+  const ColorfulFamilyMeta *meta = ColorfulFamilyMetaFind(family);
+  return meta != NULL ? meta->ctmInset : 0;
 }
 
 static bool ColorfulFamilyRegistered(const char *family) {
@@ -142,6 +196,41 @@ static void ColorfulRegisterFamilyBlocks(const char *family,
     return;
   ColorfulStr(registeredFamilies[registeredFamilyCount],
               sizeof(registeredFamilies[0]), family);
+  ColorfulStr(familyDisplays[registeredFamilyCount],
+              sizeof(familyDisplays[0]), display);
+  familyBases[registeredFamilyCount][0] = '\0';
+  familyCenters[registeredFamilyCount][0] = '\0';
+  familyFroms[registeredFamilyCount][0] = '\0';
+  familyCenterSlots[registeredFamilyCount] = 4;
+  const ColorfulFamilyMeta *meta = ColorfulFamilyMetaFind(family);
+  if (meta != NULL && meta->center[0] != '\0') {
+    ColorfulStr(familyCenters[registeredFamilyCount],
+                sizeof(familyCenters[0]), meta->center);
+    familyCenterSlots[registeredFamilyCount] = meta->centerSlot % 9;
+  }
+  if (meta != NULL && meta->from[0] != '\0')
+    ColorfulStr(familyFroms[registeredFamilyCount], sizeof(familyFroms[0]),
+                meta->from);
+  if (meta != NULL && meta->base[0] != '\0') {
+    char baseTex[160];
+    snprintf(baseTex, sizeof(baseTex), "assets/block/colorful/%s_base.png",
+             family);
+    if (FileExists(baseTex)) {
+      BlockDef baseDef = {0};
+      baseDef.name = meta->base;
+      for (int f = 0; f < 6; f++)
+        baseDef.tex[f] = baseTex;
+      baseDef.solid = true;
+      baseDef.hardness = hardness;
+      baseDef.drop = meta->base;
+      char baseTags[128];
+      snprintf(baseTags, sizeof(baseTags), "colorful:%s,decor", family);
+      baseDef.tags = baseTags;
+      Block_Register(baseDef);
+      ColorfulStr(familyBases[registeredFamilyCount],
+                  sizeof(familyBases[0]), meta->base);
+    }
+  }
   registeredFamilyCount++;
   ColorfulRegisterBaseBlock(family, display, hardness,
                             ColorfulFamilyInset(family));
@@ -214,6 +303,17 @@ static void ColorfulRegisterJsonFamilies(void) {
     if (familyMetaCount < COLORFUL_MAX_FAMILIES) {
       ColorfulStr(familyMeta[familyMetaCount].name,
                   sizeof(familyMeta[familyMetaCount].name), family);
+      ColorfulStr(familyMeta[familyMetaCount].base,
+                  sizeof(familyMeta[familyMetaCount].base),
+                  Json_Str(Json_Get(j, "base")));
+      ColorfulStr(familyMeta[familyMetaCount].center,
+                  sizeof(familyMeta[familyMetaCount].center),
+                  Json_Str(Json_Get(j, "center")));
+      ColorfulStr(familyMeta[familyMetaCount].from,
+                  sizeof(familyMeta[familyMetaCount].from),
+                  Json_Str(Json_Get(j, "from")));
+      familyMeta[familyMetaCount].centerSlot =
+          (uint8_t)Json_Num(Json_Get(j, "centerSlot"), 4);
       familyMeta[familyMetaCount].ctmInset =
           (uint8_t)Json_Num(Json_Get(j, "ctmInset"), 0);
       familyMetaCount++;

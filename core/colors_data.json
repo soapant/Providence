@@ -1,20 +1,100 @@
 {
   "colors": [
-    {"id": "white", "name": "White", "hex": "#F9FFFE"},
-    {"id": "light_gray", "name": "Light Gray", "hex": "#9D9D97"},
-    {"id": "gray", "name": "Gray", "hex": "#474F52"},
-    {"id": "black", "name": "Black", "hex": "#1D1D21"},
-    {"id": "brown", "name": "Brown", "hex": "#835432"},
-    {"id": "red", "name": "Red", "hex": "#B02E26"},
-    {"id": "orange", "name": "Orange", "hex": "#F9801D"},
-    {"id": "yellow", "name": "Yellow", "hex": "#FED83D"},
-    {"id": "lime", "name": "Lime", "hex": "#80C71F"},
-    {"id": "green", "name": "Green", "hex": "#5E7C16"},
-    {"id": "cyan", "name": "Cyan", "hex": "#169C9C"},
-    {"id": "light_blue", "name": "Light Blue", "hex": "#3AB3DA"},
-    {"id": "blue", "name": "Blue", "hex": "#3C44AA"},
-    {"id": "purple", "name": "Purple", "hex": "#8932B8"},
-    {"id": "magenta", "name": "Magenta", "hex": "#C74EBD"},
-    {"id": "pink", "name": "Pink", "hex": "#F38BAA"}
+    {
+      "id": "white",
+      "name": "White",
+      "hex": "#F9FFFE",
+      "dust": "Calcite Dust"
+    },
+    {
+      "id": "light_gray",
+      "name": "Light Gray",
+      "hex": "#9D9D97",
+      "dust": "Gypsum Dust"
+    },
+    {
+      "id": "gray",
+      "name": "Gray",
+      "hex": "#474F52",
+      "dust": "Graphite Dust"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "hex": "#1D1D21",
+      "dust": "Coal Dust"
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "hex": "#835432",
+      "dust": "Cast Iron Dust"
+    },
+    {
+      "id": "red",
+      "name": "Red",
+      "hex": "#B02E26",
+      "dust": "Iron Oxide Dust"
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "hex": "#F9801D",
+      "dust": "Copper Dust"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow",
+      "hex": "#FED83D",
+      "dust": "Sulfur Dust"
+    },
+    {
+      "id": "lime",
+      "name": "Lime",
+      "hex": "#80C71F",
+      "dust": "Quicklime Dust"
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "hex": "#5E7C16",
+      "dust": "Shale Dust"
+    },
+    {
+      "id": "cyan",
+      "name": "Cyan",
+      "hex": "#169C9C",
+      "dust": "Salt Dust"
+    },
+    {
+      "id": "light_blue",
+      "name": "Light Blue",
+      "hex": "#3AB3DA",
+      "dust": "Brine Sludge Dust"
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "hex": "#3C44AA",
+      "dust": "Galinstan Dust"
+    },
+    {
+      "id": "purple",
+      "name": "Purple",
+      "hex": "#8932B8",
+      "dust": "Monazite Dust"
+    },
+    {
+      "id": "magenta",
+      "name": "Magenta",
+      "hex": "#C74EBD",
+      "dust": "Solder Dust"
+    },
+    {
+      "id": "pink",
+      "name": "Pink",
+      "hex": "#F38BAA",
+      "dust": "Slaked Lime Dust"
+    }
   ]
 }

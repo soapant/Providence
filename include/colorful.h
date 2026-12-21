@@ -10,6 +10,7 @@ typedef struct ColorfulColor {
   char id[COLORFUL_ID_MAX];
   char name[COLORFUL_NAME_MAX];
   char hex[COLORFUL_HEX_MAX];
+  char dust[COLORFUL_NAME_MAX];
 } ColorfulColor;
 
 int Colorful_ColorCount(void);
@@ -17,6 +18,13 @@ int Colorful_ColorIndex(const char *id);
 const char *Colorful_ColorId(int index);
 const ColorfulColor *Colorful_ColorAt(int index);
 ItemId Colorful_CycleVariant(ItemId id, int dir);
+int Colorful_FamilyCount(void);
+const char *Colorful_FamilyName(int index);
+const char *Colorful_FamilyDisplay(int index);
+const char *Colorful_FamilyBase(int index);
+const char *Colorful_FamilyCenter(int index);
+int Colorful_FamilyCenterSlot(int index);
+const char *Colorful_FamilyFrom(int index);
 
 typedef void (*ColorfulColorFn)(const ColorfulColor *color, void *user);
 

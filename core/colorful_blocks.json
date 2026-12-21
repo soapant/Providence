@@ -1,6 +1,221 @@
 {
   "families": [
-    {"name": "wool", "display": "Wool", "tex": "assets/block/wool_white.png", "hardness": 0.8},
-    {"name": "yot", "ctmInset": 4}
+    {
+      "name": "wool",
+      "display": "Wool",
+      "tex": "assets/block/wool_white.png",
+      "hardness": 0.8
+    },
+    {
+      "name": "alpha",
+      "base": "Alpha",
+      "center": "Cobblestone",
+      "from": "Stone Dust"
+    },
+    {
+      "name": "beta",
+      "base": "Beta",
+      "center": "Limestone",
+      "from": "Quartz Dust"
+    },
+    {
+      "name": "chi",
+      "base": "Chi",
+      "center": "Sand",
+      "from": "Graphite Dust"
+    },
+    {
+      "name": "delta",
+      "base": "Delta",
+      "center": "Glass",
+      "from": "Kaolin Dust"
+    },
+    {
+      "name": "digamma",
+      "base": "Digamma",
+      "from": "Basalt Dust",
+      "center": "Oak Log"
+    },
+    {
+      "name": "epsilon",
+      "base": "Epsilon",
+      "center": "Oak Planks",
+      "from": "Feldspar Dust"
+    },
+    {
+      "name": "eta",
+      "base": "Eta",
+      "center": "Wood Dust",
+      "from": "Limestone Dust"
+    },
+    {
+      "name": "gamma",
+      "base": "Gamma",
+      "center": "Charcoal Dust",
+      "from": "Coal Dust"
+    },
+    {
+      "name": "heta",
+      "base": "Heta",
+      "from": "Gypsum Dust",
+      "center": "Stone Dust"
+    },
+    {
+      "name": "iota",
+      "base": "Iota",
+      "center": "Calcite Dust",
+      "from": "Granite Dust"
+    },
+    {
+      "name": "kappa",
+      "base": "Kappa",
+      "center": "Gypsum Dust",
+      "from": "Tailings Dust"
+    },
+    {
+      "name": "koppa",
+      "base": "Koppa",
+      "from": "Pyrite Dust",
+      "center": "Salt Dust"
+    },
+    {
+      "name": "lambda",
+      "base": "Lambda",
+      "center": "Pyrite Dust",
+      "from": "Sulfur Dust"
+    },
+    {
+      "name": "mu",
+      "base": "Mu",
+      "from": "Salt Dust",
+      "center": "Basalt Dust"
+    },
+    {
+      "name": "nu",
+      "base": "Nu",
+      "center": "Graphite Dust",
+      "from": "Ilmenite Dust"
+    },
+    {
+      "name": "omega",
+      "base": "Omega",
+      "center": "Copper Dust",
+      "from": "Monazite Dust"
+    },
+    {
+      "name": "omicron",
+      "base": "Omicron",
+      "from": "Coke Dust",
+      "center": "Tin Dust"
+    },
+    {
+      "name": "phi",
+      "base": "Phi",
+      "center": "Iron Dust",
+      "from": "Shale Dust"
+    },
+    {
+      "name": "psi",
+      "base": "Psi",
+      "center": "Sulfur Dust",
+      "from": "Charcoal Dust"
+    },
+    {
+      "name": "qoppa",
+      "base": "Qoppa",
+      "from": "Wolframite Dust",
+      "center": "Quartz Dust"
+    },
+    {
+      "name": "rho",
+      "base": "Rho",
+      "center": "Cobblestone",
+      "from": "Iron Oxide Dust"
+    },
+    {
+      "name": "sampi",
+      "base": "Sampi",
+      "from": "Germanium Dust",
+      "center": "Limestone"
+    },
+    {
+      "name": "san",
+      "base": "San",
+      "from": "Antimony Dust",
+      "center": "Sand"
+    },
+    {
+      "name": "sho",
+      "base": "Sho",
+      "from": "Galinstan Dust",
+      "center": "Glass"
+    },
+    {
+      "name": "sigma",
+      "base": "Sigma",
+      "center": "Oak Log",
+      "from": "Cellulose Dust"
+    },
+    {
+      "name": "stigma",
+      "base": "Stigma",
+      "from": "Wood Dust",
+      "center": "Oak Planks"
+    },
+    {
+      "name": "tau",
+      "base": "Tau",
+      "center": "Wood Dust",
+      "from": "Unbleached Pulp Dust"
+    },
+    {
+      "name": "theta",
+      "base": "Theta",
+      "center": "Charcoal Dust",
+      "from": "Copper Dust"
+    },
+    {
+      "name": "tsan",
+      "base": "Tsan",
+      "center": "Stone Dust",
+      "from": "Tin Dust"
+    },
+    {
+      "name": "upsilon",
+      "base": "Upsilon",
+      "center": "Calcite Dust",
+      "from": "Lead Dust"
+    },
+    {
+      "name": "wau",
+      "base": "Wau",
+      "from": "Potash Dust",
+      "center": "Gypsum Dust"
+    },
+    {
+      "name": "xi",
+      "base": "Xi",
+      "center": "Salt Dust",
+      "from": "Magnesia Dust"
+    },
+    {
+      "name": "yot",
+      "ctmInset": 4,
+      "base": "Yot",
+      "from": "Soda Ash Dust",
+      "center": "Pyrite Dust"
+    },
+    {
+      "name": "zelos",
+      "base": "Zelos",
+      "from": "Solder Dust",
+      "center": "Basalt Dust"
+    },
+    {
+      "name": "zeta",
+      "base": "Zeta",
+      "from": "Iron Dust",
+      "center": "Graphite Dust"
+    }
   ]
 }
