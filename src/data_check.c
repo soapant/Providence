@@ -891,10 +891,16 @@ static void CheckRecipeTiers(CheckCtx *c) {
       } else {
         continue;
       }
-      if (tier > gate)
-        Err(c, "recipe-tier",
-            "%srecipe #%d (%s) at %s produces %s (%s)", RecipeLoc(r), i,
-            r->machine, TierName((uint8_t)gate), name, TierName((uint8_t)tier));
+      if (tier > gate) {
+        bool nextScience = ing->kind == INGREDIENT_ITEM &&
+                           tier == gate + 1 &&
+                           Item_HasTag(ing->item, "science");
+        if (!nextScience)
+          Err(c, "recipe-tier",
+              "%srecipe #%d (%s) at %s produces %s (%s)", RecipeLoc(r), i,
+              r->machine, TierName((uint8_t)gate), name,
+              TierName((uint8_t)tier));
+      }
     }
   }
 }
