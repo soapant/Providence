@@ -2,6 +2,8 @@
 #include "module_init.h"
 
 RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
+  recipe("1 Tin Foil + 1 Paper -> 2 Capacitor");
+  recipe("1 Rubber + 1 Paper -> 2 Gasket");
   recipe("2 O Ring + 1 Steel Ring + 900mB Molten Glass + 100mB formic acid + "
          "100mB Lubricant -> 3 Flask | 10s");
   recipe("1 Circuit Board + 2 Resistor + 2 Capacitor + 2 Solder 1x Wire + "
