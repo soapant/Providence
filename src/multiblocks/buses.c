@@ -275,6 +275,10 @@ static void ParallelHatchRegister(VoltageTier tier) {
   snprintf(casingBottom, sizeof(casingBottom),
            "assets/block/casings/%s_machine_casing_bottom.png", tierLower);
 
+  char overlay[96];
+  snprintf(overlay, sizeof(overlay), "assets/block/buses/%s_bus_parallel.png",
+           tierLower);
+
   char id[64];
   char name[64];
   snprintf(id, sizeof(id), "%s_parallel_hatch", tierLower);
@@ -297,7 +301,7 @@ static void ParallelHatchRegister(VoltageTier tier) {
   b.tex[1] = casingBottom;
   for (int f = 2; f < 6; f++)
     b.tex[f] = casingSide;
-  b.overlayTex = "assets/block/buses/bus_parallel.png";
+  b.overlayTex = overlay;
   b.solid = true;
   b.drop = name;
   b.machine = m.id;

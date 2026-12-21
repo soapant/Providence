@@ -781,6 +781,12 @@ static bool gen_textures(bool force) {
        .override = true,
        .name_template = "{color}_{form}",
        .lower_names = true},
+      {.dir = "assets/block/buses",
+       .suffix = "_base.png",
+       .data = "core/voltage_data.json",
+       .override = true,
+       .name_template = "{color}_{form}",
+       .lower_names = true},
   };
   for (size_t i = 0; i < NOB_ARRAY_LEN(steps); i++) {
     if (!gen_textures_run_step(&steps[i], force))
