@@ -1227,7 +1227,8 @@ bool Block_Interact(struct World *world, int x, int y, int z,
     return false;
   if (bt->onInteract != NULL) {
     bool r = bt->onInteract(world, x, y, z, game);
-    EnableCursor();
+    if (r)
+      EnableCursor();
     return r;
   }
   int cx, cy, cz;
@@ -1235,7 +1236,8 @@ bool Block_Interact(struct World *world, int x, int y, int z,
     BlockType *ct = Block_GetType((BlockId)World_GetBlock(world, cx, cy, cz));
     if (ct != NULL && ct->onInteract != NULL) {
       bool r = ct->onInteract(world, cx, cy, cz, game);
-      EnableCursor();
+      if (r)
+        EnableCursor();
       return r;
     }
   }
