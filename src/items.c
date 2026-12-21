@@ -1230,6 +1230,11 @@ const ItemId *Item_TagItems(const char *tag, int *count) {
   return list;
 }
 
+bool Item_IsWorldObtainable(ItemId id) {
+  return Item_HasTag(id, "worldgen") || Item_HasTag(id, "raw") ||
+         Item_HasTag(id, "raw_ore");
+}
+
 bool Item_HasTag(ItemId id, const char *tag) {
   if (id == ITEM_NONE || tag == NULL)
     return false;

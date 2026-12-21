@@ -71,8 +71,7 @@ static int ChainRecipeEffectiveTier(const Recipe *r);
 
 static bool ChainNodeIsWorld(uint8_t kind, uint32_t id) {
   if (kind == CHAIN_KIND_ITEM)
-    return Item_HasTag((ItemId)id, "worldgen") ||
-           Item_HasTag((ItemId)id, "raw") || Item_HasTag((ItemId)id, "raw_ore");
+    return Item_IsWorldObtainable((ItemId)id);
   return GasGen_IsCollectedFluid((FluidId)id);
 }
 
@@ -457,15 +456,16 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
         const Ingredient *ings = upstream ? r->inputs : r->outputs;
         for (int ii = 0; ii < n; ii++) {
           const Ingredient *ing = &ings[ii];
-          if (ing->kind == INGREDIENT_ITEM && ing->item < itemCount &&
-              !visItem[ing->item]) {
+          if (ing->kind == INGREDIENT_ITEM && ing->item != ITEM_NONE &&
+              ing->item < itemCount && !visItem[ing->item]) {
             visItem[ing->item] = 1;
             int nidx = ChainAppendNode(out, CHAIN_KIND_ITEM, ing->item,
                                        node.depth + 1, NULL);
             if (nidx < 0)
               break;
             itemNodeIdx[ing->item] = nidx;
-          } else if (ing->kind == INGREDIENT_FLUID && ing->fluid < fluidCount &&
+          } else if (ing->kind == INGREDIENT_FLUID &&
+                     ing->fluid != FLUID_NONE && ing->fluid < fluidCount &&
                      !visFluid[ing->fluid]) {
             visFluid[ing->fluid] = 1;
             int nidx = ChainAppendNode(out, CHAIN_KIND_FLUID, ing->fluid,

@@ -133,6 +133,7 @@ void Item_RegisterUseRuleKind(const char *instanceKind, ItemUseFn fn);
 void Item_RegisterUseRuleFluid(ItemUseFn fn);
 void Item_BindUseHandlers(void);
 bool Item_HasTag(ItemId id, const char *tag);
+bool Item_IsWorldObtainable(ItemId id);
 const char *Item_FindTagPrefix(ItemId id, const char *prefix);
 const ItemId *Item_TagItems(const char *tag, int *count);
 Texture2D Item_GetAtlasTexture(void);

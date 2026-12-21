@@ -180,6 +180,8 @@ void Tech_Init(void) {
     for (int i = 0; i < icount; i++) {
       if (minProducer[i] >= VOLT_COUNT)
         continue;
+      if (Item_IsWorldObtainable((ItemId)i))
+        continue;
       Item *it = Item_Get((ItemId)i);
       if (it != NULL && minProducer[i] > it->scienceTier) {
         it->scienceTier = minProducer[i];

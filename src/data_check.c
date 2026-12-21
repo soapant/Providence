@@ -674,7 +674,7 @@ static void CheckTiers(CheckCtx *c) {
   }
 
   for (int i = 1; i < icount; i++) {
-    if (imin[i] < 0)
+    if (imin[i] < 0 || Item_IsWorldObtainable((ItemId)i))
       continue;
     const Item *it = Item_Get((ItemId)i);
     int declared = it != NULL ? it->scienceTier : 0;
