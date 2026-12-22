@@ -12,6 +12,7 @@
 typedef struct MysteryEntry {
   const char *item;
   int chance;
+  int count;
 } MysteryEntry;
 
 typedef struct MysteryBoxTable {
@@ -35,14 +36,14 @@ static bool TableValid(const MysteryEntry *table, int count) {
   int total = 0;
   for (int i = 0; i < count; i++) {
     if (table[i].item == NULL || table[i].item[0] == '\0' ||
-        table[i].chance <= 0 || table[i].chance % 5 != 0)
+        table[i].chance <= 0)
       return false;
     for (int j = 0; j < i; j++)
       if (strcmp(table[i].item, table[j].item) == 0)
         return false;
     total += table[i].chance;
   }
-  return total == 100;
+  return total > 0;
 }
 
 static void RegisterTable(VoltageTier tier, const MysteryEntry *entries,
@@ -133,7 +134,10 @@ static bool MysteryBoxUse(Item *item, ItemStack *stack, GameState *game,
              table->entries[picked].item);
     return true;
   }
-  ItemStack add = {reward, 1, {0, 0}};
+  int rewardCount = table->entries[picked].count > 0
+                        ? table->entries[picked].count
+                        : 1;
+  ItemStack add = {reward, (U128)rewardCount, {0, 0}};
   Inv_Add(game->mainInv, INV_SLOTS, add);
   if (add.count > 0)
     World_SpawnDrop(&game->world, game->player.camera.position, reward,
@@ -154,10 +158,10 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
     return;
   const MysteryBoxTable *table = Table((VoltageTier)tier);
   int count = table != NULL ? table->count : 0;
-  int cols = 8;
-  float slot = Ui_Scale(48);
-  float gap = Ui_Scale(8);
-  float rowH = slot + Ui_Scale(20);
+  int cols = 14;
+  float slot = Ui_Scale(32);
+  float gap = Ui_Scale(4);
+  float rowH = slot + Ui_Scale(14);
   float gridW = (float)cols * slot + (float)(cols - 1) * gap;
   float x0 = (float)l->panelX + ((float)l->panelW - gridW) * 0.5f;
   float y0 = (float)l->contentY + Ui_Scale(8);
@@ -165,7 +169,8 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
     ItemId id = Item_FromName(table->entries[i].item);
     if (id == ITEM_NONE)
       continue;
-    infoStacks[infoDrawn] = (ItemStack){id, 1, {0, 0}};
+    int rewardCount = table->entries[i].count > 0 ? table->entries[i].count : 1;
+    infoStacks[infoDrawn] = (ItemStack){id, (U128)rewardCount, {0, 0}};
     int col = infoDrawn % cols;
     int row = infoDrawn / cols;
     Rectangle r = {x0 + (float)col * (slot + gap),
@@ -196,6 +201,9 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
     return;
   }
 
+  int total = 0;
+  for (int i = 0; i < count; i++)
+    total += table->entries[i].chance;
   Vector2 mouse = GetMousePosition();
   bool shift = Input_ModDown(INPUT_MOD_SHIFT);
   for (int i = 0; i < scr->slotCount; i++) {
@@ -203,12 +211,16 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
     if (slot->index < 0 || slot->index >= count)
       continue;
     const MysteryEntry *e = &table->entries[slot->index];
+    double chance = total > 0 ? 100.0 * (double)e->chance / (double)total : 0.0;
     char pct[16];
-    snprintf(pct, sizeof(pct), "%d%%", e->chance);
-    float pfs = Ui_Scale(16);
+    if (chance >= 10.0)
+      snprintf(pct, sizeof(pct), "%.0f%%", chance);
+    else
+      snprintf(pct, sizeof(pct), "%.1f%%", chance);
+    float pfs = Ui_Scale(12);
     float pw = MeasureTextEx(Ui_Font(), pct, pfs, 0).x;
-    Color col = e->chance >= 20   ? (Color){255, 210, 90, 255}
-                : e->chance >= 10 ? WHITE
+    Color col = chance >= 20.0   ? (Color){255, 210, 90, 255}
+                : chance >= 10.0 ? WHITE
                                   : LIGHTGRAY;
     DrawTextEx(Ui_Font(), pct,
                (Vector2){slot->rect.x + (slot->rect.width - pw) * 0.5f,
@@ -287,12 +299,23 @@ static bool MysteryBoxInfo(GameState *game, ItemId item, FluidId fluid,
 }
 
 static void MysteryBoxInit(void) {
-  MYSTERY_BOX_REGISTER_TABLE(
-      VOLT_ULV, {"Tin Dust", 10}, {"Copper Dust", 10}, {"Iron Dust", 10},
-      {"Lead Dust", 10}, {"Coal Dust", 10}, {"Stone Dust", 5}, {"Sand", 5},
-      {"Clay", 5}, {"Kaolin Dust", 5}, {"Rubber", 5}, {"Resin", 5},
-      {"Circuit Board", 5}, {"ULV Circuit", 5}, {"Gasket", 5},
-      {"Steel Plate", 5});
+    MYSTERY_BOX_REGISTER_TABLE(
+        VOLT_ULV,
+        {"Tin Dust", 12, 6}, {"Copper Dust", 12, 6}, {"Iron Dust", 12, 6},
+        {"Lead Dust", 10, 4}, {"Coal Dust", 10, 8}, {"Charcoal Dust", 8, 6},
+        {"Stone Dust", 8, 6}, {"Sand", 6, 6}, {"Clay", 6, 6},
+        {"Kaolin Dust", 6, 3}, {"Silica Dust", 6, 3}, {"Limestone Dust", 5, 3},
+        {"Carbon Dust", 5, 3}, {"Salt Dust", 4, 2},
+        {"Rubber", 6, 2}, {"Resin", 6, 3}, {"Gasket", 5, 2},
+        {"Molding Compound", 5, 2}, {"Ceramic Tube", 4, 1},
+        {"Solder Ingot", 4, 1}, {"Tin Foil", 4, 4}, {"Tin Plate", 4, 3},
+        {"Copper 1x Wire", 4, 4}, {"Tin Fine Wire", 4, 4},
+        {"Graphite Dust", 3, 1}, {"Iron Ingot", 3, 2}, {"Tin Ingot", 3, 2},
+        {"Copper Ingot", 3, 2}, {"Lead Ingot", 3, 2},
+        {"Circuit Board", 3, 1}, {"ULV Circuit", 2, 1}, {"Steel Plate", 2, 1},
+        {"Steel Ingot", 2, 1}, {"Cast Iron Ingot", 2, 1}, {"Coke Dust", 2, 1},
+        {"O Ring", 2, 1}, {"Ball Bearing", 2, 1}, {"Catalyst", 1, 1},
+        {"Alumina Dust", 1, 1});
 
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     const char *tierName = VoltageTier_Name(t);
