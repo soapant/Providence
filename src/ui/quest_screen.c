@@ -279,22 +279,10 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
 bool QuestScreen_Open(GameState *game) {
   if (game == NULL)
     return false;
-  int pw = (int)((float)game->w * 0.8f);
-  if (pw > 1200)
-    pw = 1200;
-  if (pw < 640)
-    pw = 640;
-  if (pw > game->w - 20)
-    pw = game->w - 20;
-  int ph = (int)((float)game->h * 0.8f);
-  if (ph > 800)
-    ph = 800;
-  if (ph < 420)
-    ph = 420;
-  if (ph > game->h - 20)
-    ph = game->h - 20;
-  int px = (game->w - pw) / 2;
-  int py = (game->h - ph) / 2;
+  int pw = game->w;
+  int ph = game->h;
+  int px = 0;
+  int py = 0;
 
   GuiScreen_Clear(&game->gui);
   GuiScreen_Init(&game->gui, px, py, pw, ph, "Quests");
