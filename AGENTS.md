@@ -5,7 +5,9 @@ C voxel game built on raylib. Keep these rules for every task.
 
 - Build: `./nob`
 - Run one or more tests: `./nob -t <name>` (name is the file without `test_` and `.c`)
-- Data check: `./nob -c` (must stay at the same error/warning counts unless the task changes them)
+- Data check: `./nob -c` compares against `data_check_baseline.txt`; it must match unless the task intentionally changes data.
+- After an intentional data change: `./nob -c --update-baseline` refreshes the baseline.
+- Skip comparison with `./nob -c --no-baseline`; filtered checks (`-W...`, `--machines`, etc.) skip it automatically.
 - Recipe/world dump: `./nob -d` (writes `build/game_dump.json`)
 - After code changes: build, run the tests that touch what you changed, fix warnings. Do not leave a broken build.
 
