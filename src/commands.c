@@ -3,6 +3,7 @@
 #include "deps/stb_ds.h"
 #include "energy_tier.h"
 #include "game.h"
+#include "input.h"
 #include "gui.h"
 #include "items.h"
 #include <ctype.h>
@@ -778,7 +779,7 @@ bool Commands_IsOpen(void) { return cmd.open; }
 
 bool Commands_Update(GameState *game) {
   if (!cmd.open) {
-    if (IsKeyPressed(KEY_SLASH) && !game->guiSearchActive) {
+    if (Input_ActionPressed(INPUT_COMMAND) && !game->guiSearchActive) {
       cmd.open = true;
       cmd.text[0] = '/';
       cmd.text[1] = '\0';
@@ -788,26 +789,26 @@ bool Commands_Update(GameState *game) {
     }
     return false;
   }
-  if (IsKeyPressed(KEY_ESCAPE)) {
+  if (Input_ActionPressed(INPUT_CANCEL)) {
     cmd.open = false;
     return true;
   }
   ComputeSuggestions(game);
-  if (IsKeyPressed(KEY_TAB)) {
+  if (Input_ActionPressed(INPUT_COMMAND_COMPLETE)) {
     ApplyTabCompletion();
     ComputeSuggestions(game);
-  } else if (IsKeyPressed(KEY_UP)) {
+  } else if (Input_ActionPressed(INPUT_LIST_UP)) {
     if (suggestCount > 0)
       cmd.sel = (cmd.sel + suggestCount - 1) % suggestCount;
     else
       HistoryPrev();
-  } else if (IsKeyPressed(KEY_DOWN)) {
+  } else if (Input_ActionPressed(INPUT_LIST_DOWN)) {
     if (suggestCount > 0)
       cmd.sel = (cmd.sel + 1) % suggestCount;
     else
       HistoryNext();
   }
-  if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+  if (Input_ActionPressed(INPUT_TEXT_SUBMIT) || Input_ActionPressed(INPUT_TEXT_SUBMIT_KP)) {
     char toRun[CMD_TEXT_MAX];
     snprintf(toRun, sizeof(toRun), "%s", cmd.text);
     if (cmd.len > 1 && (cmd.histCount == 0 ||
@@ -824,7 +825,7 @@ bool Commands_Update(GameState *game) {
     ExecuteText(game, toRun);
     return false;
   }
-  if ((IsKeyPressed(KEY_BACKSPACE) || IsKeyPressedRepeat(KEY_BACKSPACE)) &&
+  if ((Input_ActionPressed(INPUT_TEXT_BACKSPACE) || Input_ActionPressedRepeat(INPUT_TEXT_BACKSPACE)) &&
       cmd.len > 1) {
     cmd.text[--cmd.len] = '\0';
     cmd.sel = 0;

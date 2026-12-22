@@ -5,6 +5,7 @@
 #include "player.h"
 #include "items.h"
 #include "gui.h"
+#include "input.h"
 
 #define WIDTH 1920
 #define HEIGHT 1080
@@ -79,6 +80,9 @@ typedef struct GameState {
   RecipeViewState recipeView;
   bool skipMouseDelta;
   bool debugOverlay;
+  bool pauseSettingsOpen;
+  int keybindCapture;
+  int keybindScroll;
 } GameState;
 
 typedef bool (*KeybindFn)(GameState *game, void *user);
@@ -86,7 +90,7 @@ typedef bool (*KeybindFn)(GameState *game, void *user);
 #define KEYBIND_CTX_WORLD (1u << 0)
 #define KEYBIND_CTX_INVENTORY (1u << 1)
 
-bool Input_RegisterKeybind(int key, unsigned contexts, KeybindFn fn,
+bool Input_RegisterKeybind(InputAction action, unsigned contexts, KeybindFn fn,
                            void *user);
 void Game_EnterGuiMode(GameState *game);
 void Game_LeaveGuiMode(GameState *game);

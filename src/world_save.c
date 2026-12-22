@@ -1,11 +1,13 @@
 #include "world_internal.h"
 #include "machines.h"
 #include "save_io.h"
+#include "input.h"
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
 #define SAVE_VERSION 22
 #define SAVE_BACKUP_COUNT 3
+#define KEYBIND_SAVE_MAGIC 0x4B425631u
 
 typedef struct SaveSectionDef {
   const char *name;
@@ -94,6 +96,22 @@ static bool SaveWriteSettings(World *world, uint32_t *len,
   SaveBuf b;
   SaveBuf_Init(&b);
   SaveBuf_U32(&b, (uint32_t)(world->tickHz * 1000.0f));
+  SaveBuf_U32(&b, KEYBIND_SAVE_MAGIC);
+  int count = 0;
+  for (int i = 0; i < Input_ActionCount(); i++) {
+    const InputActionDef *d = Input_ActionDefAt(i);
+    if (d != NULL && d->id != NULL && d->id[0] != '\0')
+      count++;
+  }
+  SaveBuf_U32(&b, (uint32_t)count);
+  for (int i = 0; i < Input_ActionCount(); i++) {
+    const InputActionDef *d = Input_ActionDefAt(i);
+    if (d == NULL || d->id == NULL || d->id[0] == '\0')
+      continue;
+    SaveBuf_Str(&b, d->id);
+    SaveBuf_I32(&b, (int32_t)Input_ActionPrimaryKey((InputAction)i));
+    SaveBuf_I32(&b, (int32_t)Input_ActionSecondaryKey((InputAction)i));
+  }
   if (!b.ok) {
     SaveBuf_Free(&b);
     return false;
@@ -112,6 +130,27 @@ static bool SaveReadSettings(World *world, const unsigned char *data,
     return false;
   if (milli > 0)
     world->tickHz = (float)milli / 1000.0f;
+  if (c.p >= c.end)
+    return true;
+  uint32_t magic = 0;
+  if (!SaveCursor_U32(&c, &magic) || magic != KEYBIND_SAVE_MAGIC)
+    return true;
+  uint32_t count = 0;
+  if (!SaveCursor_U32(&c, &count))
+    return true;
+  if (count > 4096)
+    count = 4096;
+  Input_ResetDefaults();
+  for (uint32_t i = 0; i < count && c.ok; i++) {
+    char id[64];
+    int32_t primary = 0, secondary = 0;
+    if (!SaveCursor_Str(&c, id, sizeof(id)) ||
+        !SaveCursor_I32(&c, &primary) || !SaveCursor_I32(&c, &secondary))
+      break;
+    int action = Input_ActionFromId(id);
+    if (action >= 0)
+      Input_SetBindingKeys((InputAction)action, primary, secondary);
+  }
   return true;
 }
 

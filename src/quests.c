@@ -657,7 +657,7 @@ static bool QuestKeybind(GameState *game, void *user) {
 
 void Quests_Init(void) {
   World_RegisterSaveSection("quests", Quests_SaveWrite, Quests_SaveRead, NULL);
-  Input_RegisterKeybind(KEY_GRAVE,
+  Input_RegisterKeybind(INPUT_QUESTS,
                         KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
                         QuestKeybind, NULL);
   ItemDef def = {0};

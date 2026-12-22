@@ -1,5 +1,6 @@
 #include "region_select.h"
 #include "game.h"
+#include "input.h"
 #include "world.h"
 #include "deps/raylib.h"
 
@@ -98,7 +99,7 @@ void Region_SelectUpdate(GameState *game) {
     return;
   if (!game->invOpen && !game->guiOpen &&
       (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
-       IsKeyPressed(KEY_ESCAPE))) {
+       Input_ActionPressed(INPUT_CANCEL))) {
     Region_SelectCancel();
     return;
   }

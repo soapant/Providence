@@ -60,7 +60,7 @@ void UiInventory_Update(GameState *game) {
     game->dragOrigin = NULL;
     return;
   }
-  if (!IsKeyDown(KEY_A))
+  if (!Input_ActionDown(INPUT_BOOKMARK))
     BookmarkSweepReset();
   Vector2 m = GetMousePosition();
   GuiScreen tmp;
@@ -104,13 +104,13 @@ void UiInventory_Update(GameState *game) {
     }
   }
   if (sl != NULL && !game->guiSearchActive &&
-      (IsKeyPressed(KEY_C) || IsKeyPressed(KEY_P))) {
+      (Input_ActionPressed(INPUT_PULL_CHAIN) || Input_ActionPressed(INPUT_PUSH_ITEM))) {
     ItemStack hov = Gui_GetSlotStack(sl);
     if (hov.id != ITEM_NONE && hov.count > 0) {
-      bool ctrlK = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
-      bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
-      bool shiftK = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
-      bool pKey = IsKeyPressed(KEY_P);
+      bool ctrlK = Input_ModDown(INPUT_MOD_CTRL);
+      bool altK = Input_ModDown(INPUT_MOD_ALT);
+      bool shiftK = Input_ModDown(INPUT_MOD_SHIFT);
+      bool pKey = Input_ActionPressed(INPUT_PUSH_ITEM);
       bool bookmark =
           (sl->flags & GUI_SLOT_FLAG_BOOKMARK) && sl->listEntry >= 0;
       uint32_t amount = 1;
@@ -186,8 +186,8 @@ void UiInventory_Update(GameState *game) {
     game->guiSearchSelectAll = false;
   }
   {
-    bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
-    bool ctrlK = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+    bool altK = Input_ModDown(INPUT_MOD_ALT);
+    bool ctrlK = Input_ModDown(INPUT_MOD_CTRL);
     float wheel = Ui_WheelMove();
     if (altK && wheel != 0.0f && hasRight) {
       int hv = -1;
@@ -216,7 +216,7 @@ void UiInventory_Update(GameState *game) {
       }
     }
   }
-  bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+  bool shift = Input_ModDown(INPUT_MOD_SHIFT);
   bool leftHeld = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
   bool rightHeld = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
   bool leftPressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
@@ -241,7 +241,8 @@ void UiInventory_Update(GameState *game) {
   if (!game->guiSearchActive && IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE))
     UiSortForSlot(game, sl);
 
-  if (!game->guiSearchActive && !game->recipeView.open && IsKeyDown(KEY_A)) {
+  if (!game->guiSearchActive && !game->recipeView.open &&
+      Input_ActionDown(INPUT_BOOKMARK)) {
     ItemId bid = ITEM_NONE;
     FluidId bfid = FLUID_NONE;
     if (RecipeView_SlotTarget(sl, slScreen, &bid, &bfid) &&
@@ -250,8 +251,8 @@ void UiInventory_Update(GameState *game) {
   }
 
   if (!game->guiSearchActive && !game->recipeView.open &&
-      (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U))) {
-    int mode = IsKeyPressed(KEY_U) ? 1 : 0;
+      (Input_ActionPressed(INPUT_RECIPE) || Input_ActionPressed(INPUT_USES))) {
+    int mode = Input_ActionPressed(INPUT_USES) ? 1 : 0;
     ItemId rid = ITEM_NONE;
     FluidId rfid = FLUID_NONE;
     RecipeView_SlotTarget(sl, slScreen, &rid, &rfid);
@@ -287,7 +288,7 @@ void UiInventory_Update(GameState *game) {
 
   if (sl != NULL && !game->guiSearchActive) {
     for (int n = 0; n < 9; n++) {
-      if (!IsKeyPressed(KEY_ONE + n))
+      if (!Input_ActionPressed((InputAction)(INPUT_HOTBAR_1 + n)))
         continue;
       unsigned flags = sl->flags;
       if (flags & (GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_FLUID_LIST |
@@ -319,16 +320,16 @@ void UiInventory_Update(GameState *game) {
       (sl->flags & (GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_FLUID_LIST |
                     GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_GHOST |
                     GUI_SLOT_FLAG_INFO)) == 0 &&
-      IsKeyDown(KEY_Q)) {
+      Input_ActionDown(INPUT_DROP)) {
     static double qNextDropAt = 0.0;
     double qNow = GetTime();
-    bool qPressedEdge = IsKeyPressed(KEY_Q);
+    bool qPressedEdge = Input_ActionPressed(INPUT_DROP);
     bool shouldDrop = qPressedEdge || qNow >= qNextDropAt;
     if (qPressedEdge)
       qNextDropAt = qNow + 0.35;
     else if (shouldDrop)
       qNextDropAt = qNow + 0.09;
-    bool ctrl = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+    bool ctrl = Input_ModDown(INPUT_MOD_CTRL);
     if (shouldDrop && sl->worldBound && sl->world != NULL) {
       ItemCapability ic = {sl->world, sl->wx, sl->wy, sl->wz, 0};
       ItemStack cur = {0};
@@ -350,7 +351,7 @@ void UiInventory_Update(GameState *game) {
                sl->stack->id != ITEM_NONE) {
       Game_DropGuiStack(game, sl->stack, ctrl);
     }
-    if (ctrl && IsKeyPressed(KEY_Q))
+    if (ctrl && Input_ActionPressed(INPUT_DROP))
       sl = NULL;
   }
 
@@ -358,17 +359,17 @@ void UiInventory_Update(GameState *game) {
       (sl->flags & (GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_FLUID_LIST |
                     GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_GHOST |
                     GUI_SLOT_FLAG_INFO)) == 0 &&
-      IsKeyDown(KEY_P)) {
+      Input_ActionDown(INPUT_PUSH_ITEM)) {
     static double pNextPushAt = 0.0;
     double pNow = GetTime();
-    bool pPressedEdge = IsKeyPressed(KEY_P);
+    bool pPressedEdge = Input_ActionPressed(INPUT_PUSH_ITEM);
     bool shouldPush = pPressedEdge || pNow >= pNextPushAt;
     if (pPressedEdge)
       pNextPushAt = pNow + 0.35;
     else if (shouldPush)
       pNextPushAt = pNow + 0.09;
-    bool ctrl = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
-    bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+    bool ctrl = Input_ModDown(INPUT_MOD_CTRL);
+    bool shift = Input_ModDown(INPUT_MOD_SHIFT);
     if (shouldPush && !(ctrl && shift)) {
       ItemStack cur = {0};
       ItemCapability ic = {0};
@@ -395,7 +396,7 @@ void UiInventory_Update(GameState *game) {
         }
       }
     }
-    if (ctrl && IsKeyPressed(KEY_P))
+    if (ctrl && Input_ActionPressed(INPUT_PUSH_ITEM))
       sl = NULL;
   }
 
@@ -617,8 +618,8 @@ void UiInventory_Update(GameState *game) {
         game->guiSearchTargetSlots ? game->guiSlotSearch : game->guiSearch;
     size_t cap = game->guiSearchTargetSlots ? sizeof(game->guiSlotSearch)
                                             : sizeof(game->guiSearch);
-    if ((IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL)) &&
-        IsKeyPressed(KEY_A))
+    if (Input_ModDown(INPUT_MOD_CTRL) &&
+        Input_ActionPressed(INPUT_SELECT_ALL_TEXT))
       game->guiSearchSelectAll = true;
     int ch;
     while ((ch = GetCharPressed()) != 0) {
@@ -634,7 +635,8 @@ void UiInventory_Update(GameState *game) {
         }
       }
     }
-    if (IsKeyPressed(KEY_BACKSPACE) || IsKeyPressedRepeat(KEY_BACKSPACE)) {
+    if (Input_ActionPressed(INPUT_TEXT_BACKSPACE) ||
+        Input_ActionPressedRepeat(INPUT_TEXT_BACKSPACE)) {
       if (game->guiSearchSelectAll) {
         buf[0] = 0;
         game->guiSearchSelectAll = false;
@@ -645,7 +647,8 @@ void UiInventory_Update(GameState *game) {
       }
     }
     if (!game->guiSearchTargetSlots &&
-        (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER))) {
+        (Input_ActionPressed(INPUT_TEXT_SUBMIT) ||
+         Input_ActionPressed(INPUT_TEXT_SUBMIT_KP))) {
       ItemId target = ResolveItemPullTarget(game->guiSearch);
       if (target != ITEM_NONE)
         PullItemFromNearby(game, target);
@@ -653,7 +656,7 @@ void UiInventory_Update(GameState *game) {
   } else {
     game->guiSearchSelectAll = false;
   }
-  if (IsKeyPressed(KEY_TAB)) {
+  if (Input_ActionPressed(INPUT_CYCLE_SEARCH)) {
     bool hasSlotBox = game->guiOpen && game->gui.showSearch;
     if (!game->guiSearchActive) {
       game->guiSearchActive = true;
@@ -666,7 +669,7 @@ void UiInventory_Update(GameState *game) {
     }
     game->guiSearchSelectAll = false;
   }
-  if (IsKeyPressed(KEY_ESCAPE)) {
+  if (Input_ActionPressed(INPUT_CANCEL)) {
     if (game->recipeView.open)
       game->recipeView.open = false;
     else {

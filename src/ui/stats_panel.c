@@ -1,6 +1,7 @@
 #include "stats_panel.h"
 #include "commands.h"
 #include "game.h"
+#include "input.h"
 #include "gui.h"
 #include "fluids.h"
 #include "items.h"
@@ -248,7 +249,7 @@ bool StatsPanel_Update(GameState *game) {
                    !Minimap_IsOpen();
     if (!canOpen)
       return false;
-    if (IsKeyPressed(KEY_P)) {
+    if (Input_ActionPressed(INPUT_PRODUCTION)) {
       PanelOpen(game);
       return true;
     }
@@ -260,7 +261,7 @@ bool StatsPanel_Update(GameState *game) {
     return false;
   }
 
-  if (!gSearchActive && (IsKeyPressed(KEY_ESCAPE) || IsKeyPressed(KEY_P))) {
+  if (!gSearchActive && (Input_ActionPressed(INPUT_CANCEL) || Input_ActionPressed(INPUT_PRODUCTION))) {
     PanelClose(game);
     return true;
   }
@@ -273,12 +274,12 @@ bool StatsPanel_Update(GameState *game) {
         gSearch[len + 1] = '\0';
       }
     }
-    if (IsKeyPressed(KEY_BACKSPACE)) {
+    if (Input_ActionPressed(INPUT_TEXT_BACKSPACE)) {
       size_t len = strlen(gSearch);
       if (len > 0)
         gSearch[len - 1] = '\0';
     }
-    if (IsKeyPressed(KEY_ESCAPE) || IsKeyPressed(KEY_ENTER))
+    if (Input_ActionPressed(INPUT_CANCEL) || Input_ActionPressed(INPUT_TEXT_SUBMIT))
       gSearchActive = false;
   }
 

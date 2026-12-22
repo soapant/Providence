@@ -68,7 +68,7 @@ static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
 }
 
 static void BackpackInit(void) {
-  Input_RegisterKeybind(KEY_B, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
+  Input_RegisterKeybind(INPUT_BACKPACK, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
                         BackpackKeybind, NULL);
   ItemInstance_RegisterKind(&backpackKind);
   Item_RegisterUseRuleKind("backpack", BackpackUse);

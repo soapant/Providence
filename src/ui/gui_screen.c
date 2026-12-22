@@ -1,4 +1,5 @@
 #include "gui.h"
+#include "input.h"
 #include "block.h"
 #include "world.h"
 #include "machines.h"
@@ -114,7 +115,7 @@ void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse) {
   }
   if (!CheckCollisionPointRec(mouse, screen->scrollRect))
     return;
-  if (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT))
+  if (Input_ModDown(INPUT_MOD_ALT))
     return;
   float wheel = Ui_WheelMove();
   if (wheel == 0.0f)
@@ -460,7 +461,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
             cursor->count++;
         }
       } else {
-        bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+        bool shift = Input_ModDown(INPUT_MOD_SHIFT);
         uint64_t give = shift ? maxs : 1;
         if (cursor->id == cell && cursor->fluid.id == slot->fluidEntry &&
             cursor->count < maxs) {
@@ -490,7 +491,7 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
           cursor->count++;
       }
     } else {
-      bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+      bool shift = Input_ModDown(INPUT_MOD_SHIFT);
       uint64_t amount = shift ? maxs : 1;
       if (cursor->id == slotStack->id &&
           cursor->fluid.id == slotStack->fluid.id &&

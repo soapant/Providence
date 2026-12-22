@@ -498,7 +498,7 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
       screen->slots[slotIdx].listEntry = bmIndex[idx];
       bool hovered =
           CheckCollisionPointRec(GetMousePosition(), screen->slots[slotIdx].rect);
-      if (hovered && (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT)))
+      if (hovered && (Input_ModDown(INPUT_MOD_ALT)))
         screen->slots[slotIdx].user =
             BookmarkChainTip(game, screen->itemList[idx].id,
                              bm->count > 0 ? bm->count : 1);

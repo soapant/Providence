@@ -378,10 +378,10 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     else
       RecipeView_DrawInfoLines(&l, info);
     if (!game->guiSearchActive &&
-        (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) {
-      if (IsKeyPressed(KEY_R))
+        Input_ModDown(INPUT_MOD_SHIFT)) {
+      if (Input_ActionPressed(INPUT_RECIPE_HISTORY_NEXT))
         RecipeView_HistoryGo(game, 1);
-      else if (IsKeyPressed(KEY_U))
+      else if (Input_ActionPressed(INPUT_RECIPE_HISTORY_PREV))
         RecipeView_HistoryGo(game, -1);
     }
     free(indices);
@@ -575,22 +575,23 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   bool hoverRecipeBookmark = false;
   bool historyNav = false;
   if (!game->guiSearchActive && game->recipeView.open &&
-      (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) {
-    if (IsKeyPressed(KEY_R)) {
+      Input_ModDown(INPUT_MOD_SHIFT)) {
+    if (Input_ActionPressed(INPUT_RECIPE_HISTORY_NEXT)) {
       historyNav = RecipeView_HistoryGo(game, 1);
-    } else if (IsKeyPressed(KEY_U)) {
+    } else if (Input_ActionPressed(INPUT_RECIPE_HISTORY_PREV)) {
       historyNav = RecipeView_HistoryGo(game, -1);
     }
   }
   if (!game->guiSearchActive && !historyNav && !fluidCellClick) {
-    if (IsKeyPressed(KEY_R) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    if (Input_ActionPressed(INPUT_RECIPE) ||
+        IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       hoverRecipeAction = true;
       hoverRecipeMode = 0;
-    } else if (IsKeyPressed(KEY_U) ||
+    } else if (Input_ActionPressed(INPUT_USES) ||
                IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
       hoverRecipeAction = true;
       hoverRecipeMode = 1;
-    } else if (IsKeyDown(KEY_A)) {
+    } else if (Input_ActionDown(INPUT_BOOKMARK)) {
       hoverRecipeAction = true;
       hoverRecipeBookmark = true;
     }
@@ -606,7 +607,9 @@ void RecipeView_Draw(GameState *game, int w, int h) {
         break;
     }
     if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE &&
-        (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U) || IsKeyDown(KEY_A))) {
+        (Input_ActionPressed(INPUT_RECIPE) ||
+         Input_ActionPressed(INPUT_USES) ||
+         Input_ActionDown(INPUT_BOOKMARK))) {
       int vis = Gui_MachineStripVisibleCount(&l, tabCount);
       for (int k = 0; k < vis; k++) {
         Rectangle br = Gui_MachineStripBlockRect(&l, hd.stripY, k);
@@ -668,9 +671,9 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     Vector2 mouse = GetMousePosition();
     bool hot = CheckCollisionPointRec(mouse, pullBtn);
     DrawPullButton(pullBtn, hot);
-    bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+    bool shift = Input_ModDown(INPUT_MOD_SHIFT);
     if (!game->guiSearchActive &&
-        (IsKeyPressed(KEY_C) ||
+        (Input_ActionPressed(INPUT_RECIPE_PULL) ||
          (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))))
       PullFromNearby(game, r, shift);
     if (hot) {
@@ -721,7 +724,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       DrawTextEx(Ui_Font(), "+", (Vector2){fillBtn.x + 6, fillBtn.y - 6},
                  Ui_Scale(36), 0, hot ? YELLOW : WHITE);
       if (hot) {
-        bool shift = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
+        bool shift = Input_ModDown(INPUT_MOD_SHIFT);
         char missing[512];
         bool canFill = RecipeView_CanFill(game, r, missing, sizeof(missing));
         if (missing[0] != '\0') {

@@ -24,6 +24,7 @@
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "region_select.h"
+#include "input.h"
 #include "hologram.h"
 #include "atlas_bake.h"
 #include "embedded_assets.h"
@@ -227,7 +228,7 @@ void Game_Init(GameState *game) {
   PlatformThread dataThread;
   bool threaded = PlatformThreadCreate(&dataThread, GameInitDataThread, NULL);
   InitWindow(WIDTH, HEIGHT, "Providence");
-  SetExitKey(KEY_NULL);
+  Input_DisableExitKey();
   if (threaded)
     PlatformThreadJoin(dataThread);
   else
@@ -258,6 +259,9 @@ void Game_Init(GameState *game) {
   game->recipeView.index = 0;
   game->recipeView.mode = 0;
   game->skipMouseDelta = false;
+  game->pauseSettingsOpen = false;
+  game->keybindCapture = -1;
+  game->keybindScroll = 0;
   game->guiSearchSelectAll = false;
   game->guiSearch[0] = '\0';
   game->guiSlotSearch[0] = '\0';
@@ -297,6 +301,7 @@ void Game_Init(GameState *game) {
   game->world.dropCtx = game;
   World_SetPostTickHook(&game->world, Stats_PostTick, NULL);
 
+  Input_ResetDefaults();
   Vector3 savedPos = {0};
   float yaw = 0.0f, pitch = 0.0f;
   bool hasSave = World_Load(&game->world, &savedPos, &yaw, &pitch, SAVE_PATH,
@@ -311,12 +316,16 @@ void Game_Init(GameState *game) {
 }
 
 static void PauseMenuLayout(GameState *game, Rectangle *resume,
-                            Rectangle *saveExit) {
+                            Rectangle *settings, Rectangle *saveExit) {
   int bw = 320, bh = 56, gap = 16;
   int cx = game->w / 2, cy = game->h / 2;
-  *resume = (Rectangle){(float)(cx - bw / 2), (float)(cy - bh - gap / 2),
-                        (float)bw, (float)bh};
-  *saveExit = (Rectangle){(float)(cx - bw / 2), (float)(cy + gap / 2),
+  int total = 3 * bh + 2 * gap;
+  int y = cy - total / 2 + 20;
+  *resume = (Rectangle){(float)(cx - bw / 2), (float)y, (float)bw,
+                        (float)bh};
+  *settings = (Rectangle){(float)(cx - bw / 2), (float)(y + bh + gap),
+                          (float)bw, (float)bh};
+  *saveExit = (Rectangle){(float)(cx - bw / 2), (float)(y + 2 * (bh + gap)),
                           (float)bw, (float)bh};
 }
 
@@ -340,14 +349,175 @@ static void Game_Resume(GameState *game) {
   Game_LeaveGuiMode(game);
 }
 
+typedef struct SettingsLayout {
+  Rectangle panel;
+  Rectangle list;
+  Rectangle reset;
+  Rectangle back;
+} SettingsLayout;
+
+typedef struct SettingsRow {
+  Rectangle rect;
+  int action;
+  const char *header;
+} SettingsRow;
+
+#define SETTINGS_ROW_MAX 128
+
+static void SettingsLayout_Make(GameState *game, SettingsLayout *sl) {
+  int pw = game->w - 80;
+  if (pw > 760)
+    pw = 760;
+  if (pw < 320)
+    pw = 320;
+  int ph = game->h - 80;
+  if (ph > 640)
+    ph = 640;
+  if (ph < 260)
+    ph = 260;
+  int px = (game->w - pw) / 2;
+  int py = (game->h - ph) / 2;
+  sl->panel = (Rectangle){(float)px, (float)py, (float)pw, (float)ph};
+  sl->list = (Rectangle){(float)(px + 16), (float)(py + 64),
+                         (float)(pw - 32), (float)(ph - 128)};
+  int bw = (pw - 48) / 2;
+  sl->reset = (Rectangle){(float)(px + 16), (float)(py + ph - 52),
+                          (float)bw, 40.0f};
+  sl->back = (Rectangle){(float)(px + 32 + bw), (float)(py + ph - 52),
+                         (float)bw, 40.0f};
+}
+
+static float SettingsContentHeight(void) {
+  float h = 0.0f;
+  const char *last = NULL;
+  for (int i = 0; i < Input_ActionCount(); i++) {
+    const InputActionDef *d = Input_ActionDefAt(i);
+    if (d == NULL || d->id == NULL || d->id[0] == '\0')
+      continue;
+    if (last == NULL || strcmp(last, d->category) != 0) {
+      h += 28.0f;
+      last = d->category;
+    }
+    h += 34.0f;
+  }
+  return h;
+}
+
+static void SettingsClampScroll(GameState *game, const SettingsLayout *sl) {
+  float maxScroll = SettingsContentHeight() - sl->list.height;
+  if (maxScroll < 0.0f)
+    maxScroll = 0.0f;
+  if (game->keybindScroll > (int)maxScroll)
+    game->keybindScroll = (int)maxScroll;
+  if (game->keybindScroll < 0)
+    game->keybindScroll = 0;
+}
+
+static int SettingsBuildRows(GameState *game, const SettingsLayout *sl,
+                             SettingsRow *rows, int max) {
+  float y = sl->list.y - (float)game->keybindScroll;
+  const char *last = NULL;
+  int n = 0;
+  for (int i = 0; i < Input_ActionCount(); i++) {
+    const InputActionDef *d = Input_ActionDefAt(i);
+    if (d == NULL || d->id == NULL || d->id[0] == '\0')
+      continue;
+    if (last == NULL || strcmp(last, d->category) != 0) {
+      if (n < max)
+        rows[n++] = (SettingsRow){{sl->list.x, y, sl->list.width - 10.0f, 28.0f},
+                                 -1, d->category};
+      y += 28.0f;
+      last = d->category;
+    }
+    if (n < max)
+      rows[n++] = (SettingsRow){{sl->list.x, y, sl->list.width - 10.0f, 34.0f},
+                               i, NULL};
+    y += 34.0f;
+  }
+  return n;
+}
+
+static bool SettingsKeyIsCancel(int key) {
+  return key != 0 &&
+         (key == Input_ActionPrimaryKey(INPUT_CANCEL) ||
+          key == Input_ActionSecondaryKey(INPUT_CANCEL));
+}
+
+static void Game_SettingsInput(GameState *game) {
+  SettingsLayout sl;
+  SettingsLayout_Make(game, &sl);
+  if (game->keybindCapture >= 0) {
+    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+      game->keybindCapture = -1;
+      return;
+    }
+    int key = GetKeyPressed();
+    if (key == 0)
+      return;
+    if (SettingsKeyIsCancel(key)) {
+      game->keybindCapture = -1;
+      return;
+    }
+    Input_SetBinding((InputAction)game->keybindCapture, key);
+    game->keybindCapture = -1;
+    return;
+  }
+
+  if (Input_ActionPressed(INPUT_CANCEL)) {
+    game->pauseSettingsOpen = false;
+    return;
+  }
+  float wheel = Ui_WheelMove();
+  if (wheel != 0.0f) {
+    game->keybindScroll -= (int)(wheel * 48.0f);
+    SettingsClampScroll(game, &sl);
+  }
+
+  SettingsRow rows[SETTINGS_ROW_MAX];
+  int rowCount = SettingsBuildRows(game, &sl, rows, SETTINGS_ROW_MAX);
+  Vector2 m = GetMousePosition();
+  if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
+    for (int i = 0; i < rowCount; i++) {
+      if (rows[i].action < 0 ||
+          !CheckCollisionPointRec(m, rows[i].rect) ||
+          !CheckCollisionPointRec(m, sl.list))
+        continue;
+      Input_ResetBinding((InputAction)rows[i].action);
+      return;
+    }
+  }
+  if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    return;
+  if (CheckCollisionPointRec(m, sl.reset)) {
+    Input_ResetDefaults();
+    return;
+  }
+  if (CheckCollisionPointRec(m, sl.back)) {
+    game->pauseSettingsOpen = false;
+    return;
+  }
+  for (int i = 0; i < rowCount; i++) {
+    if (rows[i].action < 0 ||
+        !CheckCollisionPointRec(m, rows[i].rect) ||
+        !CheckCollisionPointRec(m, sl.list))
+      continue;
+    game->keybindCapture = rows[i].action;
+    return;
+  }
+}
+
 static void Game_PauseMenuInput(GameState *game) {
   if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
     return;
   Vector2 m = GetMousePosition();
-  Rectangle resume, saveExit;
-  PauseMenuLayout(game, &resume, &saveExit);
+  Rectangle resume, settings, saveExit;
+  PauseMenuLayout(game, &resume, &settings, &saveExit);
   if (CheckCollisionPointRec(m, resume)) {
     Game_Resume(game);
+  } else if (CheckCollisionPointRec(m, settings)) {
+    game->pauseSettingsOpen = true;
+    game->keybindCapture = -1;
+    game->keybindScroll = 0;
   } else if (CheckCollisionPointRec(m, saveExit)) {
     Game_Autosave(game);
     game->quit = true;
@@ -596,7 +766,7 @@ static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
 }
 
 typedef struct KeybindEntry {
-  int key;
+  InputAction action;
   unsigned contexts;
   KeybindFn fn;
   void *user;
@@ -605,11 +775,11 @@ typedef struct KeybindEntry {
 static KeybindEntry keybinds[32];
 static int keybindCount = 0;
 
-bool Input_RegisterKeybind(int key, unsigned contexts, KeybindFn fn,
+bool Input_RegisterKeybind(InputAction action, unsigned contexts, KeybindFn fn,
                            void *user) {
   if (fn == NULL || contexts == 0 || keybindCount >= 32)
     return false;
-  keybinds[keybindCount++] = (KeybindEntry){key, contexts, fn, user};
+  keybinds[keybindCount++] = (KeybindEntry){action, contexts, fn, user};
   return true;
 }
 
@@ -754,10 +924,12 @@ void Game_UpdateDrops(GameState *game, float dt) {
 
 void Game_Update(GameState *game) {
   Ui_WheelFrameReset();
-  if (IsKeyPressed(KEY_F3))
+  if (Input_ActionPressed(INPUT_DEBUG_OVERLAY))
     game->debugOverlay = !game->debugOverlay;
   if (game->paused) {
-    if (IsKeyPressed(KEY_ESCAPE))
+    if (game->pauseSettingsOpen)
+      Game_SettingsInput(game);
+    else if (Input_ActionPressed(INPUT_CANCEL))
       Game_Resume(game);
     else
       Game_PauseMenuInput(game);
@@ -793,13 +965,14 @@ void Game_Update(GameState *game) {
         game->invOpen ? KEYBIND_CTX_INVENTORY : KEYBIND_CTX_WORLD;
     for (int i = 0; i < keybindCount; i++) {
       if ((keybinds[i].contexts & activeCtx) != 0 &&
-          IsKeyPressed(keybinds[i].key) &&
+          Input_ActionPressed(keybinds[i].action) &&
           keybinds[i].fn(game, keybinds[i].user))
         break;
     }
   }
 
-  if (IsKeyPressed(KEY_E) && !(game->invOpen && game->guiSearchActive)) {
+  if (Input_ActionPressed(INPUT_INVENTORY) &&
+      !(game->invOpen && game->guiSearchActive)) {
     if (game->invOpen && game->recipeView.open) {
       game->recipeView.open = false;
     } else {
@@ -818,7 +991,7 @@ void Game_Update(GameState *game) {
   }
 
   if (!game->invOpen && !cmdEscaped && !mapEscaped &&
-      !Region_SelectActive() && IsKeyPressed(KEY_ESCAPE)) {
+      !Region_SelectActive() && Input_ActionPressed(INPUT_PAUSE)) {
     game->paused = true;
     EnableCursor();
     GetMouseDelta();
@@ -833,30 +1006,14 @@ void Game_Update(GameState *game) {
   Game_UpdateDrops(game, GetFrameTime());
 
   if (!game->invOpen) {
-    if (IsKeyPressed(KEY_ONE))
-      game->hotbarSlot = 0;
-    if (IsKeyPressed(KEY_TWO))
-      game->hotbarSlot = 1;
-    if (IsKeyPressed(KEY_THREE))
-      game->hotbarSlot = 2;
-    if (IsKeyPressed(KEY_FOUR))
-      game->hotbarSlot = 3;
-    if (IsKeyPressed(KEY_FIVE))
-      game->hotbarSlot = 4;
-    if (IsKeyPressed(KEY_SIX))
-      game->hotbarSlot = 5;
-    if (IsKeyPressed(KEY_SEVEN))
-      game->hotbarSlot = 6;
-    if (IsKeyPressed(KEY_EIGHT))
-      game->hotbarSlot = 7;
-    if (IsKeyPressed(KEY_NINE))
-      game->hotbarSlot = 8;
+    for (int i = 0; i < 9; i++)
+      if (Input_ActionPressed((InputAction)(INPUT_HOTBAR_1 + i)))
+        game->hotbarSlot = i;
   }
   if (!game->invOpen) {
     int wheel = (int)Ui_WheelMove();
     if (wheel != 0) {
-      bool ctrlWheel =
-          IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
+      bool ctrlWheel = Input_ModDown(INPUT_MOD_CTRL);
       ItemStack *held = Game_HeldStack(game);
       ItemId next = ctrlWheel
                         ? Colorful_CycleVariant(held->id, wheel > 0 ? 1 : -1)
@@ -879,7 +1036,7 @@ void Game_Update(GameState *game) {
     }
   }
 
-  if (!game->invOpen && IsKeyPressed(KEY_Q)) {
+  if (!game->invOpen && Input_ActionPressed(INPUT_DROP)) {
     ItemStack *sel = Game_HeldStack(game);
     if (sel->count > 0) {
 
@@ -944,12 +1101,12 @@ void Game_Update(GameState *game) {
 
   if (game->placeCooldown > 0.0f)
     game->placeCooldown -= GetFrameTime();
-  bool ctrlHeld = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
-  bool altHeld = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
+  bool ctrlHeld = Input_ModDown(INPUT_MOD_CTRL);
+  bool altHeld = Input_ModDown(INPUT_MOD_ALT);
   BlockId aimId = (BlockId)World_GetBlock(&game->world, bx, by, bz);
   if (!game->invOpen && !game->guiOpen && game->hasTarget && !ctrlHeld &&
-      !altHeld && !IsKeyDown(KEY_LEFT_SHIFT) && !IsKeyDown(KEY_RIGHT_SHIFT) &&
-      IsKeyPressed(KEY_C)) {
+      !altHeld && !Input_ModDown(INPUT_MOD_SHIFT) &&
+      Input_ActionPressed(INPUT_PULL_NEARBY)) {
     ItemId aimItem = Item_ForBlock(aimId);
     if (aimItem != ITEM_NONE)
       PullItemFromNearbyToHotbar(game, aimItem);
@@ -969,9 +1126,9 @@ void Game_Update(GameState *game) {
       int pz = bz + (int)game->targetNormal.z;
 
       bool crouching = game->player.crouching;
-      bool shiftHeld = crouching || IsKeyDown(KEY_LEFT_SHIFT) ||
-                       IsKeyDown(KEY_RIGHT_SHIFT) ||
-                       IsKeyDown(KEY_RIGHT_CONTROL);
+      bool shiftHeld =
+          crouching || Input_ModDown(INPUT_MOD_SHIFT) ||
+          Input_ModDown(INPUT_MOD_CTRL);
       if (!used && shiftHeld && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
         BlockId tbid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
         BlockType *tbt = Block_GetType(tbid);
@@ -1745,9 +1902,81 @@ static void DrawPauseButton(Rectangle r, const char *label) {
       Ui_Scale(24), 0, WHITE);
 }
 
+static void Game_DrawSettingsMenu(GameState *game) {
+  SettingsLayout sl;
+  SettingsLayout_Make(game, &sl);
+  SettingsClampScroll(game, &sl);
+  DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 180});
+  Ui_DrawPanelTex(Ui_TexMainPanel(), sl.panel, WHITE);
+
+  const char *title = "Controls";
+  float titleFs = Ui_Scale(30);
+  Vector2 ts = MeasureTextEx(Ui_Font(), title, titleFs, 0);
+  DrawTextEx(Ui_Font(), title,
+             (Vector2){sl.panel.x + (sl.panel.width - ts.x) * 0.5f,
+                       sl.panel.y + 16.0f},
+             titleFs, 0, WHITE);
+
+  SettingsRow rows[SETTINGS_ROW_MAX];
+  int rowCount = SettingsBuildRows(game, &sl, rows, SETTINGS_ROW_MAX);
+  Vector2 mouse = GetMousePosition();
+  bool inList = CheckCollisionPointRec(mouse, sl.list);
+  float fs = Ui_Scale(20);
+
+  BeginScissorMode((int)sl.list.x, (int)sl.list.y, (int)sl.list.width,
+                   (int)sl.list.height);
+  for (int i = 0; i < rowCount; i++) {
+    SettingsRow *row = &rows[i];
+    if (row->rect.y + row->rect.height < sl.list.y ||
+        row->rect.y > sl.list.y + sl.list.height)
+      continue;
+    if (row->header != NULL) {
+      DrawTextEx(Ui_Font(), row->header,
+                 (Vector2){row->rect.x + 8.0f, row->rect.y + 4.0f},
+                 Ui_Scale(22), 0, (Color){255, 210, 90, 255});
+      continue;
+    }
+    bool hot = inList && CheckCollisionPointRec(mouse, row->rect);
+    bool capturing = game->keybindCapture == row->action;
+    if (capturing)
+      DrawRectangleRec(row->rect, (Color){70, 95, 150, 210});
+    else if (hot)
+      DrawRectangleRec(row->rect, (Color){55, 58, 78, 210});
+    DrawTextEx(Ui_Font(), Input_ActionLabel((InputAction)row->action),
+               (Vector2){row->rect.x + 8.0f, row->rect.y + 7.0f}, fs, 0,
+               WHITE);
+    const char *keyText =
+        capturing ? "Press a key..."
+                  : Input_ActionBindingText((InputAction)row->action);
+    float kw = MeasureTextEx(Ui_Font(), keyText, fs, 0).x;
+    DrawTextEx(Ui_Font(), keyText,
+               (Vector2){row->rect.x + row->rect.width - kw - 8.0f,
+                         row->rect.y + 7.0f},
+               fs, 0, capturing ? (Color){255, 210, 90, 255} : LIGHTGRAY);
+  }
+  EndScissorMode();
+
+  float contentH = SettingsContentHeight();
+  if (contentH > sl.list.height) {
+    float trackH = sl.list.height;
+    float thumbH = trackH * trackH / contentH;
+    if (thumbH < 20.0f)
+      thumbH = 20.0f;
+    float t = (float)game->keybindScroll / (contentH - trackH);
+    float thumbY = sl.list.y + t * (trackH - thumbH);
+    DrawRectangle((int)(sl.list.x + sl.list.width - 4.0f), (int)sl.list.y, 4,
+                  (int)trackH, (Color){30, 31, 45, 200});
+    DrawRectangle((int)(sl.list.x + sl.list.width - 4.0f), (int)thumbY, 4,
+                  (int)thumbH, (Color){150, 150, 170, 220});
+  }
+
+  DrawPauseButton(sl.reset, "Reset All");
+  DrawPauseButton(sl.back, "Back");
+}
+
 static void Game_DrawPauseMenu(GameState *game) {
   DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 140});
-  int pw = 420, ph = 280;
+  int pw = 420, ph = 330;
   int px = game->w / 2 - pw / 2, py = game->h / 2 - ph / 2;
   Ui_DrawPanelTex(Ui_TexMainPanel(),
                   (Rectangle){(float)px, (float)py, (float)pw, (float)ph},
@@ -1757,9 +1986,10 @@ static void Game_DrawPauseMenu(GameState *game) {
   DrawTextEx(Ui_Font(), title,
              (Vector2){(float)(game->w / 2) - ts.x * 0.5f, (float)py + 18},
              Ui_Scale(32), 0, WHITE);
-  Rectangle resume, saveExit;
-  PauseMenuLayout(game, &resume, &saveExit);
+  Rectangle resume, settings, saveExit;
+  PauseMenuLayout(game, &resume, &settings, &saveExit);
   DrawPauseButton(resume, "Resume");
+  DrawPauseButton(settings, "Controls");
   DrawPauseButton(saveExit, "Save & Exit");
 }
 
@@ -1933,8 +2163,12 @@ void Game_Draw2D(GameState *game) {
   Commands_Draw(game);
   Minimap_Draw(game);
   StatsPanel_Draw(game);
-  if (game->paused)
-    Game_DrawPauseMenu(game);
+  if (game->paused) {
+    if (game->pauseSettingsOpen)
+      Game_DrawSettingsMenu(game);
+    else
+      Game_DrawPauseMenu(game);
+  }
 }
 
 void Game_Shutdown(GameState *game) {

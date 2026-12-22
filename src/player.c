@@ -2,6 +2,7 @@
 #include "deps/raymath.h"
 #include "player.h"
 #include "block.h"
+#include "input.h"
 #include <math.h>
 
 #define EYE_HEIGHT 1.62f
@@ -315,13 +316,13 @@ void Player_UpdateEx(Player *player, World *world, bool ignoreMouseDelta) {
   Vector3 right = Vector3CrossProduct(forward, player->camera.up);
 
   Vector3 move = {0};
-  if (IsKeyDown(KEY_W))
+  if (Input_ActionDown(INPUT_MOVE_FORWARD))
     move = Vector3Add(move, forward);
-  if (IsKeyDown(KEY_S))
+  if (Input_ActionDown(INPUT_MOVE_BACK))
     move = Vector3Subtract(move, forward);
-  if (IsKeyDown(KEY_D))
+  if (Input_ActionDown(INPUT_MOVE_RIGHT))
     move = Vector3Add(move, right);
-  if (IsKeyDown(KEY_A))
+  if (Input_ActionDown(INPUT_MOVE_LEFT))
     move = Vector3Subtract(move, right);
 
   if (Vector3Length(move) > 0.0f) {
@@ -330,7 +331,7 @@ void Player_UpdateEx(Player *player, World *world, bool ignoreMouseDelta) {
     move = (Vector3){0};
   }
 
-  bool wantCrouch = IsKeyDown(KEY_LEFT_CONTROL);
+  bool wantCrouch = Input_ActionDown(INPUT_SNEAK);
   if (wantCrouch) {
     player->crouching = true;
   } else if (player->crouching) {
@@ -359,9 +360,9 @@ void Player_UpdateEx(Player *player, World *world, bool ignoreMouseDelta) {
   float speed = 4.5f;
   if (player->crouching)
     speed = 2.2f;
-  else if (IsKeyDown(KEY_LEFT_SHIFT))
+  else if (Input_ActionDown(INPUT_SPRINT))
     speed = 8.0f;
-  bool wantJump = IsKeyDown(KEY_SPACE);
+  bool wantJump = Input_ActionDown(INPUT_JUMP);
 
   Player_Step(player, world, move, speed, wantJump, dt);
 

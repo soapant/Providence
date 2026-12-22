@@ -2,6 +2,7 @@
 #include "block.h"
 #include "commands.h"
 #include "game.h"
+#include "input.h"
 #include "gui.h"
 #include "world.h"
 #include "world_internal.h"
@@ -75,7 +76,7 @@ Rectangle Minimap_Rect(GameState *game) {
 
 bool Minimap_Update(GameState *game) {
   if (mapOpen) {
-    if (IsKeyPressed(KEY_M) || IsKeyPressed(KEY_ESCAPE)) {
+    if (Input_ActionPressed(INPUT_MAP) || Input_ActionPressed(INPUT_CANCEL)) {
       mapOpen = false;
       fullDirty = true;
       return true;
@@ -85,7 +86,7 @@ bool Minimap_Update(GameState *game) {
   if (game->invOpen || game->guiOpen || game->paused || game->guiSearchActive ||
       Commands_IsOpen())
     return false;
-  if (IsKeyPressed(KEY_M)) {
+  if (Input_ActionPressed(INPUT_MAP)) {
     mapOpen = true;
     fullDirty = true;
   }

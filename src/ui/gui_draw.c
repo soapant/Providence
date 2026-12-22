@@ -750,7 +750,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     durBuf[0] = 0;
     char tagLine[192];
     tagLine[0] = 0;
-    bool showTags = IsKeyDown(KEY_TAB);
+    bool showTags = Input_ActionDown(INPUT_SHOW_TAGS);
     if (hotSlot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
       Fluid *fl = Fluid_Get(hotSlot->fluidEntry);
       name = (fl && fl->displayName) ? fl->displayName
