@@ -244,6 +244,10 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   if (clicked && hovered >= 0 && !chapterClick)
     selectedQuest = hovered;
 
+  for (int i = 0; i < nodeCount; i++) {
+    ItemStack st = {Quests_ByIndex(nodes[i].quest)->icon, 1, {0, 0}};
+    DrawStackIconPrepare(&st);
+  }
   BeginScissorMode((int)canvas.x, (int)canvas.y, (int)canvas.width,
                    (int)canvas.height);
   DrawRectangleRec(canvas, (Color){20, 20, 30, 255});

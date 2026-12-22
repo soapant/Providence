@@ -307,6 +307,16 @@ void DrawStackIconSmooth(const ItemStack *st, float x, float y, float size,
   DrawStackIconEx(st, x, y, size, allowFullDurabilityBar, false);
 }
 
+void DrawStackIconPrepare(const ItemStack *st) {
+  if (st == NULL || st->id == ITEM_NONE)
+    return;
+  Item *it = Item_Get(st->id);
+  if (it == NULL || it->hasSlotIcon || it->blockId == 0)
+    return;
+  if (Block_IsConnectable(it->blockId) || !Block_HasSlotTex(it->blockId))
+    (void)ItemPreview(it->blockId);
+}
+
 static Model Drop_GetItemModel(ItemId id) {
   static Model *models;
   static bool *loaded;

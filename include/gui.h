@@ -219,6 +219,7 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size,
                    bool allowFullDurabilityBar);
 void DrawStackIconSmooth(const ItemStack *st, float x, float y, float size,
                          bool allowFullDurabilityBar);
+void DrawStackIconPrepare(const ItemStack *st);
 void DrawFluidIcon(FluidId id, Rectangle dst);
 void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
                    float rot);
