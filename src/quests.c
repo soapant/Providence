@@ -492,6 +492,32 @@ static struct QuestProgress *ProgressEnsure(struct World *world,
   return p;
 }
 
+bool Quests_TaskChecked(const struct World *world, int quest, int task) {
+  if (world == NULL || quest < 0 || quest >= Quests_Count() || task < 0 ||
+      task >= QUEST_MAX_TASKS)
+    return false;
+  for (int i = 0; i < world->questProgressCount; i++)
+    if (strcmp(world->questProgress[i].id, quests[quest].id) == 0)
+      return (world->questProgress[i].checkedMask & (1u << task)) != 0;
+  return false;
+}
+
+bool Quests_SetTaskChecked(GameState *game, int quest, int task, bool checked) {
+  if (game == NULL || quest < 0 || quest >= Quests_Count() || task < 0 ||
+      task >= QUEST_MAX_TASKS)
+    return false;
+  if (quests[quest].tasks[task].type != QUEST_TASK_CHECKBOX)
+    return false;
+  struct QuestProgress *p = ProgressEnsure(&game->world, quests[quest].id);
+  if (p == NULL)
+    return false;
+  if (checked)
+    p->checkedMask |= (uint8_t)(1u << task);
+  else
+    p->checkedMask &= (uint8_t)~(1u << task);
+  return true;
+}
+
 uint64_t Quests_HaveCount(const ItemStack *inv, int invCount, ItemId item) {
   if (inv == NULL || item == ITEM_NONE)
     return 0;
@@ -515,7 +541,8 @@ void Quests_Evaluate(GameState *game) {
     bool needsSubmit = false;
     for (int t = 0; t < q->taskCount && ok; t++) {
       if (q->tasks[t].type == QUEST_TASK_CHECKBOX) {
-        needsSubmit = true;
+        if (!Quests_TaskChecked(&game->world, i, t))
+          ok = false;
         continue;
       }
       if (q->tasks[t].type == QUEST_TASK_CONSUME)
@@ -541,8 +568,11 @@ bool Quests_Submit(GameState *game, int index) {
   if (!Quests_IsUnlocked(&game->world, index))
     return false;
   for (int t = 0; t < q->taskCount; t++) {
-    if (q->tasks[t].type == QUEST_TASK_CHECKBOX)
+    if (q->tasks[t].type == QUEST_TASK_CHECKBOX) {
+      if (!Quests_TaskChecked(&game->world, index, t))
+        return false;
       continue;
+    }
     if (Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) <
         q->tasks[t].count)
       return false;
@@ -588,6 +618,30 @@ bool Quests_Claim(GameState *game, int index, int choice) {
     return false;
   p->flags |= QUEST_PROGRESS_CLAIMED;
   p->choice = choice >= 0 ? (uint8_t)choice : 0;
+  return true;
+}
+
+bool Quests_CanClaim(GameState *game, int index, int choice) {
+  if (game == NULL || index < 0 || index >= Quests_Count())
+    return false;
+  const Quest *q = &quests[index];
+  if (!Quests_IsCompleted(&game->world, index) ||
+      Quests_IsClaimed(&game->world, index))
+    return false;
+  ItemStack tmp[INV_SLOTS];
+  memcpy(tmp, game->mainInv, sizeof(tmp));
+  for (int r = 0; r < q->rewardCount; r++) {
+    const QuestReward *rw = &q->rewards[r];
+    int opt = 0;
+    if (rw->type == QUEST_REWARD_CHOICE) {
+      if (choice < 0 || choice >= rw->optionCount)
+        return false;
+      opt = choice;
+    }
+    ItemStack add = {rw->options[opt], rw->optionCounts[opt], {0, 0}};
+    if (!Inv_Add(tmp, INV_SLOTS, add))
+      return false;
+  }
   return true;
 }
 
@@ -644,12 +698,13 @@ bool Quests_SaveWrite(struct World *world, uint32_t *len, unsigned char **data,
     return true;
   SaveBuf b;
   SaveBuf_Init(&b);
-  SaveBuf_U32(&b, 1);
+  SaveBuf_U32(&b, 2);
   SaveBuf_U32(&b, (uint32_t)world->questProgressCount);
   for (int i = 0; i < world->questProgressCount; i++) {
     SaveBuf_Str(&b, world->questProgress[i].id);
     SaveBuf_U8(&b, world->questProgress[i].flags);
     SaveBuf_U8(&b, world->questProgress[i].choice);
+    SaveBuf_U8(&b, world->questProgress[i].checkedMask);
   }
   if (!b.ok) {
     SaveBuf_Free(&b);
@@ -667,21 +722,24 @@ bool Quests_SaveRead(struct World *world, const unsigned char *data,
     return false;
   SaveCursor c = SaveCursor_Init(data, len);
   uint32_t version = 0, count = 0;
-  if (!SaveCursor_U32(&c, &version) || version != 1 ||
-      !SaveCursor_U32(&c, &count))
+  if (!SaveCursor_U32(&c, &version) ||
+      (version != 1 && version != 2) || !SaveCursor_U32(&c, &count))
     return false;
   world->questProgressCount = 0;
   for (uint32_t i = 0; i < count; i++) {
     char id[QUEST_ID_MAX];
-    uint8_t flags = 0, choice = 0;
+    uint8_t flags = 0, choice = 0, checkedMask = 0;
     if (!SaveCursor_Str(&c, id, sizeof(id)) || !SaveCursor_U8(&c, &flags) ||
         !SaveCursor_U8(&c, &choice))
+      return false;
+    if (version >= 2 && !SaveCursor_U8(&c, &checkedMask))
       return false;
     struct QuestProgress *p = ProgressEnsure(world, id);
     if (p == NULL)
       return false;
     p->flags = flags;
     p->choice = choice;
+    p->checkedMask = checkedMask;
   }
   return true;
 }

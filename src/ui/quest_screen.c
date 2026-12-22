@@ -87,10 +87,10 @@ static bool Button(Rectangle r, const char *label, bool enabled) {
   return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
-static void DrawTaskRow(GameState *game, int questIndex, const QuestTask *task,
-                        float x, float y, float w) {
+static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
+                        const QuestTask *task, float x, float y, float w) {
   if (task->type == QUEST_TASK_CHECKBOX) {
-    bool done = Quests_IsCompleted(&game->world, questIndex);
+    bool done = Quests_TaskChecked(&game->world, questIndex, taskIndex);
     float box = Ui_Scale(30);
     Rectangle cb = {x, y, box, box};
     bool hot = !done && CheckCollisionPointRec(GetMousePosition(), cb);
@@ -111,7 +111,7 @@ static void DrawTaskRow(GameState *game, int questIndex, const QuestTask *task,
                (Vector2){x + box + Ui_Scale(10), y + Ui_Scale(4)},
                Ui_Scale(24), 0, done ? green : WHITE);
     if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-      Quests_Submit(game, questIndex);
+      Quests_SetTaskChecked(game, questIndex, taskIndex, true);
       Quests_Evaluate(game);
     }
     return;
@@ -405,7 +405,8 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   DrawTextEx(Ui_Font(), "Tasks", (Vector2){dx, dy}, bodyFs, 0, YELLOW);
   dy += Ui_Scale(34);
   for (int t = 0; t < q->taskCount; t++) {
-    DrawTaskRow(game, selectedQuest, &q->tasks[t], dx, dy, (float)detailW);
+    DrawTaskRow(game, selectedQuest, t, &q->tasks[t], dx, dy,
+                (float)detailW);
     dy += Ui_Scale(44);
   }
   if (q->taskCount == 0)
@@ -466,12 +467,12 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     }
     dy += 38;
   }
-  if (completed && !claimed) {
-    if (choiceReward >= 0) {
-      const QuestReward *rw = &q->rewards[choiceReward];
-      if (selectedChoice < 0 || selectedChoice >= rw->optionCount)
-        selectedChoice = 0;
-    }
+  if (choiceReward >= 0 && completed && !claimed) {
+    const QuestReward *rw = &q->rewards[choiceReward];
+    if (selectedChoice < 0 || selectedChoice >= rw->optionCount)
+      selectedChoice = 0;
+  }
+  if (Quests_CanClaim(game, selectedQuest, selectedChoice)) {
     if (Button((Rectangle){dx, dy, 130, 30}, "Claim", true)) {
       Quests_Claim(game, selectedQuest, selectedChoice);
       selectedChoice = 0;

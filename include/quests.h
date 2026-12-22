@@ -65,6 +65,7 @@ struct QuestProgress {
   char id[QUEST_ID_MAX];
   uint8_t flags;
   uint8_t choice;
+  uint8_t checkedMask;
 };
 
 void Quests_Init(void);
@@ -87,6 +88,9 @@ bool Quests_ChapterVisible(const struct World *world,
 bool Quests_IsUnlocked(const struct World *world, int quest);
 bool Quests_IsCompleted(const struct World *world, int quest);
 bool Quests_IsClaimed(const struct World *world, int quest);
+bool Quests_TaskChecked(const struct World *world, int quest, int task);
+bool Quests_SetTaskChecked(GameState *game, int quest, int task, bool checked);
+bool Quests_CanClaim(GameState *game, int quest, int choice);
 
 void Quests_Evaluate(GameState *game);
 bool Quests_Submit(GameState *game, int quest);

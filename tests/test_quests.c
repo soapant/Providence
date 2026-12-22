@@ -128,8 +128,13 @@ int main(void) {
     assert(check >= 0 && posQuest >= 0);
     Quests_Evaluate(&game);
     assert(!Quests_IsCompleted(w, check));
-    assert(Quests_Submit(&game, check));
+    assert(!Quests_CanClaim(&game, check, 0));
+    assert(!Quests_TaskChecked(w, check, 0));
+    assert(Quests_SetTaskChecked(&game, check, 0, true));
+    Quests_Evaluate(&game);
+    assert(Quests_TaskChecked(w, check, 0));
     assert(Quests_IsCompleted(w, check));
+    assert(Quests_CanClaim(&game, check, 0));
     QuestGraphNode nodes[64];
     int n = Quests_LayoutChapter(Quests_ByIndex(check)->chapter, nodes, 64);
     int nc = Quests_NodeForQuest(nodes, n, check);
@@ -150,6 +155,7 @@ int main(void) {
   assert(w->questProgressCount == savedCount);
   assert(Quests_IsCompleted(w, have) && Quests_IsCompleted(w, consume));
   assert(Quests_IsClaimed(w, have) && Quests_IsClaimed(w, consume));
+  assert(Quests_TaskChecked(w, Quests_FindIndex("qt_check"), 0));
   free(data);
 
   World_Unload(w);
