@@ -101,11 +101,14 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   int x0 = scr->panelX + 12;
   int y0 = scr->contentY + 8;
   int bodyH = scr->mainY - y0 - 8;
-  int tabW = 170;
+  int tabW = 180;
   int listW = 230;
-  int listX = x0 + tabW + 10;
+  int listX = x0 + 14;
   int detailX = listX + listW + 10;
   int detailW = scr->panelX + scr->panelW - 12 - detailX;
+  Vector2 mouse = GetMousePosition();
+  bool showChapters = mouse.x < (float)(x0 + tabW + 6);
+  bool clicked = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 
   int visibleChapters[64];
   int visibleCount = 0;
@@ -137,29 +140,21 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
 
   float fs20 = Ui_Scale(20);
 
-  int ty = y0;
-  for (int i = 0; i < visibleCount; i++) {
-    const QuestChapter *c = Quests_ChapterByIndex(visibleChapters[i]);
-    Rectangle r = {(float)x0, (float)ty, (float)tabW, 32.0f};
-    bool sel = visibleChapters[i] == selectedChapter;
-    bool hover = CheckCollisionPointRec(GetMousePosition(), r);
-    DrawRectangleRec(r, sel ? (Color){80, 80, 120, 255}
-                            : hover ? (Color){55, 55, 80, 255}
-                                    : (Color){38, 38, 54, 255});
-    DrawRectangleLinesEx(r, 1, sel ? YELLOW : (Color){90, 90, 110, 255});
-    if (c->icon != ITEM_NONE) {
-      ItemStack st = {c->icon, 1, {0, 0}};
-      DrawStackIcon(&st, r.x + 4, r.y + 2, 28, false);
+  bool chapterClick = false;
+  if (showChapters && clicked) {
+    int ty = y0 + 8;
+    for (int i = 0; i < visibleCount; i++) {
+      Rectangle r = {(float)(x0 + 10), (float)ty, (float)tabW, 32.0f};
+      if (CheckCollisionPointRec(mouse, r)) {
+        selectedChapter = visibleChapters[i];
+        selectedQuest = -1;
+        chapterClick = true;
+        break;
+      }
+      ty += 38;
+      if (ty > y0 + bodyH - 32)
+        break;
     }
-    DrawTextEx(Ui_Font(), c->name, (Vector2){r.x + 38, r.y + 6}, fs20, 0,
-               WHITE);
-    if (hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-      selectedChapter = visibleChapters[i];
-      selectedQuest = -1;
-    }
-    ty += 38;
-    if (ty > y0 + bodyH - 32)
-      break;
   }
 
   int qy = y0;
@@ -169,7 +164,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       continue;
     Rectangle r = {(float)listX, (float)qy, (float)listW, 30.0f};
     bool sel = i == selectedQuest;
-    bool hover = CheckCollisionPointRec(GetMousePosition(), r);
+    bool hover = CheckCollisionPointRec(mouse, r);
     DrawRectangleRec(r, sel ? (Color){80, 80, 120, 255}
                             : hover ? (Color){55, 55, 80, 255}
                                     : (Color){32, 32, 46, 255});
@@ -179,11 +174,49 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     }
     DrawTextEx(Ui_Font(), q->name, (Vector2){r.x + 34, r.y + 5}, fs20, 0,
                StatusColor(game, i));
-    if (hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    if (hover && clicked && !chapterClick)
       selectedQuest = i;
     qy += 34;
     if (qy > y0 + bodyH - 30)
       break;
+  }
+
+  {
+    Rectangle handle = {(float)x0, (float)y0, 10.0f, (float)bodyH};
+    DrawRectangleRec(handle, (Color){40, 40, 56, 255});
+    DrawRectangleLinesEx(handle, 1, (Color){90, 90, 110, 255});
+    const char *sym = showChapters ? "<" : ">";
+    Vector2 ts = MeasureTextEx(Ui_Font(), sym, Ui_Scale(18), 0);
+    DrawTextEx(Ui_Font(), sym,
+               (Vector2){handle.x + (handle.width - ts.x) * 0.5f,
+                         handle.y + handle.height * 0.5f},
+               Ui_Scale(18), 0, WHITE);
+  }
+  if (showChapters) {
+    Rectangle panel = {(float)(x0 + 10), (float)y0, (float)tabW,
+                       (float)bodyH};
+    DrawRectangleRec(panel, (Color){22, 22, 32, 245});
+    DrawRectangleLinesEx(panel, 1, (Color){90, 90, 110, 255});
+    int ty = y0 + 8;
+    for (int i = 0; i < visibleCount; i++) {
+      const QuestChapter *c = Quests_ChapterByIndex(visibleChapters[i]);
+      Rectangle r = {(float)(x0 + 10), (float)ty, (float)tabW, 32.0f};
+      bool sel = visibleChapters[i] == selectedChapter;
+      bool hover = CheckCollisionPointRec(mouse, r);
+      DrawRectangleRec(r, sel ? (Color){80, 80, 120, 255}
+                              : hover ? (Color){55, 55, 80, 255}
+                                      : (Color){38, 38, 54, 255});
+      DrawRectangleLinesEx(r, 1, sel ? YELLOW : (Color){90, 90, 110, 255});
+      if (c->icon != ITEM_NONE) {
+        ItemStack st = {c->icon, 1, {0, 0}};
+        DrawStackIcon(&st, r.x + 4, r.y + 2, 28, false);
+      }
+      DrawTextEx(Ui_Font(), c->name, (Vector2){r.x + 38, r.y + 6}, fs20, 0,
+                 WHITE);
+      ty += 38;
+      if (ty > y0 + bodyH - 32)
+        break;
+    }
   }
 
   if (selectedQuest < 0 || selectedQuest >= Quests_Count())
