@@ -139,9 +139,6 @@ static int ConduitCollectSinks(World *world, int x, int y, int z,
         if ((nbt->connectKindMask & CONNECT_KIND_MASK(kind)) == 0)
           continue;
         BlockState *ost = World_EnsureBlockState(world, nx, ny, nz);
-        if (fluid != FLUID_NONE &&
-            !BlockState_FilterAllows(ost, true, (uint32_t)fluid))
-          continue;
         int ooff = ost ? BlockState_GetInt(ost, BLOCK_FACE_OFF_KEY, 0) : 0;
         if (ooff & (1 << (int)BlockDir_Opposite((BlockDir)f)))
           continue;
@@ -156,6 +153,9 @@ static int ConduitCollectSinks(World *world, int x, int y, int z,
         q[qt++] = (ConduitNode){nx, ny, nz, n.dist + 1, n.hop >= 0 ? n.hop : f};
       } else if ((npacked >> f) & 1) {
         if (sinkCount >= max)
+          continue;
+        if (fluid != FLUID_NONE &&
+            !BlockState_FilterAllows(nst, true, (uint32_t)fluid))
           continue;
         if (Machine_SideConfigured(world, nx, ny, nz,
                                    BlockDir_Opposite((BlockDir)f)))
