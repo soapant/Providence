@@ -1408,7 +1408,8 @@ static void MachineAutoFluidPush(World *w, int x, int y, int z,
     for (int t = 0; t < nbTanks && budget > 0; t++) {
       uint32_t moved =
           FluidCap_TransferOnSide(&self, mt, &nb, t, budget, side, nbSide);
-      budget -= moved;
+      if (moved > 0)
+        return;
     }
   }
 }

@@ -54,6 +54,16 @@ void InvTransferInto(ItemStack *inv, int n, ItemStack *item) {
   }
 }
 
+static void ReturnFluidCellItems(GameState *game, ItemId id, uint64_t count) {
+  if (game == NULL || id == ITEM_NONE || count == 0)
+    return;
+  ItemStack back = {id, (U128)count, {FLUID_NONE, 0}};
+  Inv_Add(game->mainInv, INV_SLOTS, back);
+  if (back.count > 0)
+    World_SpawnDrop(&game->world, game->player.camera.position, id,
+                    U128_ToInt(back.count));
+}
+
 bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
                        bool rightPressed) {
   bool result = false;
@@ -114,16 +124,55 @@ bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
     goto done;
   }
   if (leftPressed && (sl->flags & GUI_SLOT_FLAG_FLUID_TANK) &&
-      sl->world != NULL && fs.amount == 0 && held->fluid.id != FLUID_NONE &&
-      held->fluid.amount > 0) {
+      sl->world != NULL &&
+      (fs.id == FLUID_NONE || fs.id == held->fluid.id) &&
+      held->fluid.id != FLUID_NONE && held->fluid.amount > 0) {
     FluidCapability fc = {0};
     if (World_GetFluidCapability(sl->world, sl->wx, sl->wy, sl->wz, &fc)) {
-      uint32_t moved = FluidCap_Add(&fc, sl->fluidTank, held->fluid.id,
-                                    held->fluid.amount);
-      held->fluid.amount -= moved;
-      if (held->fluid.amount == 0)
-        held->fluid.id = FLUID_NONE;
-      result = moved > 0;
+      uint64_t cells = U128_ToU64(held->count);
+      uint32_t perCell = held->fluid.amount;
+      uint64_t requested = (uint64_t)perCell * cells;
+      if (cells != 0 && requested / cells != perCell)
+        requested = UINT32_MAX;
+      if (requested > UINT32_MAX)
+        requested = UINT32_MAX;
+      uint32_t moved =
+          FluidCap_Add(&fc, sl->fluidTank, held->fluid.id, (uint32_t)requested);
+      if (moved > 0 && perCell > 0) {
+        uint64_t fullMoved = moved / perCell;
+        uint32_t partialMoved = moved % perCell;
+        ReturnFluidCellItems(game, held->id, fullMoved);
+        if (partialMoved == 0) {
+          uint64_t left = cells - fullMoved;
+          if (left == 0) {
+            held->count = 0;
+            held->fluid = (FluidStack){FLUID_NONE, 0};
+          } else {
+            held->count = (U128)left;
+            held->fluid.amount = perCell;
+          }
+        } else {
+          uint64_t leftFull = cells - fullMoved - 1;
+          if (leftFull > 0) {
+            ItemStack full = {held->id, (U128)leftFull,
+                              {held->fluid.id, perCell}};
+            Inv_Add(game->mainInv, INV_SLOTS, full);
+            if (full.count > 0) {
+              uint64_t remainTotal =
+                  (uint64_t)(perCell - partialMoved) +
+                  U128_ToU64(full.count) * (uint64_t)perCell;
+              uint64_t remainCells = 1 + U128_ToU64(full.count);
+              held->count = (U128)remainCells;
+              held->fluid.amount = (uint32_t)(remainTotal / remainCells);
+              result = true;
+              goto done;
+            }
+          }
+          held->count = 1;
+          held->fluid.amount = perCell - partialMoved;
+        }
+        result = true;
+      }
     }
   }
 done:
