@@ -323,10 +323,14 @@ void RecipeView_Draw(GameState *game, int w, int h) {
                             : "";
   RecipeHeader hd;
   RecipeHeaderLayout(&hd, w, h, fitName);
-  RecipeViewNavClick(&hd, &nav);
-  if (nav.index >= infoCount && machineCount > 0)
-    RecipeHeaderLayout(&hd, w, h, machines[nav.machineIndex]);
-  game->recipeView.index = nav.index;
+  bool clickHandled = false;
+  if (nav.index < infoCount) {
+    RecipeViewNavClick(&hd, &nav);
+    clickHandled = true;
+    game->recipeView.index = nav.index;
+    if (nav.index >= infoCount && machineCount > 0)
+      RecipeHeaderLayout(&hd, w, h, machines[nav.machineIndex]);
+  }
 
   int tabCount = infoCount + machineCount;
   ItemId icons[tabCount > 0 ? tabCount : 1];
@@ -390,7 +394,6 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     return;
   }
 
-  GuiLayout l = hd.l;
   const MachineDef *m = Machine_Find(r->machine);
   int genericCount = r->inputCount + r->outputCount;
   MachineSlot genericSlots[RECIPE_PREVIEW_SLOTS_MAX];
@@ -433,11 +436,35 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       RecipeHeaderRefit(&hd, &filteredM);
     }
   }
+  if (!clickHandled)
+    RecipeViewNavClick(&hd, &nav);
+  game->recipeView.index = nav.index;
+  tab = RecipeViewNavTab(&nav);
+  if (nav.index < infoCount) {
+    title = infos[nav.index].header;
+  } else {
+    const MachineDef *md = Machine_Find(machines[nav.machineIndex]);
+    title = md != NULL && md->name[0] != '\0' ? md->name
+                                             : machines[nav.machineIndex];
+  }
+  r = Recipes_Get(indices[nav.index - infoCount]);
+  if (!r) {
+    free(indices);
+    return;
+  }
+  GuiLayout l = hd.l;
   DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
   Ui_DrawPanelTex(Ui_TexMainPanel(),
                   (Rectangle){(float)l.panelX, (float)hd.drawPanelY,
                               (float)l.panelW, (float)hd.drawPanelH},
                   WHITE);
+  if (nav.index < infoCount) {
+    RecipeInfoPage *info = &infos[nav.index];
+    RecipeViewHeaderDraw(&hd, info->header, icons, tabCount, nav.index, 0, 1);
+    RecipeView_DrawInfoLines(&l, info);
+    free(indices);
+    return;
+  }
   GuiScreen preview = {0};
   GuiScreen_Init(&preview, l.panelX, l.panelY, l.panelW, l.panelH,
                  (m && m->name[0]) ? m->name : r->machine);
