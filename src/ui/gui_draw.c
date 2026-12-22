@@ -16,6 +16,49 @@
 #include <math.h>
 #include <ctype.h>
 
+#define GUI_QUEUED_TOOLTIP_LINES (GUI_TOOLTIP_EXTRA_LINES + 8)
+#define GUI_QUEUED_TOOLTIP_TEXT 512
+
+typedef struct {
+  bool active;
+  Rectangle rect;
+  int lineCount;
+  char lines[GUI_QUEUED_TOOLTIP_LINES][GUI_QUEUED_TOOLTIP_TEXT];
+  Color colors[GUI_QUEUED_TOOLTIP_LINES];
+} QueuedTooltip;
+
+static QueuedTooltip queuedTooltip;
+
+void Gui_QueueTooltip(Rectangle rect, const char *const *lines,
+                      const Color *colors, int count) {
+  if (lines == NULL || count <= 0)
+    return;
+  queuedTooltip.active = true;
+  queuedTooltip.rect = rect;
+  if (count > GUI_QUEUED_TOOLTIP_LINES)
+    count = GUI_QUEUED_TOOLTIP_LINES;
+  queuedTooltip.lineCount = count;
+  for (int i = 0; i < count; i++) {
+    snprintf(queuedTooltip.lines[i], sizeof(queuedTooltip.lines[i]), "%s",
+             lines[i] != NULL ? lines[i] : "");
+    queuedTooltip.colors[i] = colors != NULL ? colors[i] : WHITE;
+  }
+}
+
+void Gui_FlushTooltips(void) {
+  if (!queuedTooltip.active)
+    return;
+  Ui_DrawTooltipPanel(queuedTooltip.rect);
+  for (int i = 0; i < queuedTooltip.lineCount; i++) {
+    float y = queuedTooltip.rect.y + 4.0f +
+              (i == 0 ? 0.0f : 18.0f + (float)(i - 1) * 18.0f);
+    Ui_DrawTextMarkup(queuedTooltip.lines[i],
+                      (Vector2){queuedTooltip.rect.x + 4.0f, y},
+                      Ui_Scale(20), queuedTooltip.colors[i]);
+  }
+  queuedTooltip.active = false;
+}
+
 static Model BuildConnectableModel(uint16_t bid) {
   enum { MAX_VERTS = 512 };
   Mesh mesh = {0};
@@ -732,12 +775,11 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int boxH = 44;
     int tx = (int)mouse.x + 12;
     int ty = (int)mouse.y - 16;
-    Ui_DrawTooltipPanel(
-        (Rectangle){(float)tx, (float)ty, (float)boxW, (float)boxH});
-    Ui_DrawTextMarkup(name, (Vector2){(float)tx + 4, (float)ty + 2},
-                      Ui_Scale(20), WHITE);
-    Ui_DrawTextMarkup(amtBuf, (Vector2){(float)tx + 4, (float)ty + 22},
-                      Ui_Scale(20), LIGHTGRAY);
+    const char *tooltipLines[2] = {name, amtBuf};
+    const Color tooltipColors[2] = {WHITE, LIGHTGRAY};
+    Gui_QueueTooltip((Rectangle){(float)tx, (float)ty, (float)boxW,
+                                 (float)boxH},
+                     tooltipLines, tooltipColors, 2);
   } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
     const char *lines[5];
@@ -820,19 +862,22 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int boxH = 22 + (lineCount + extraCount) * 18 + 4;
     int bx = (int)mouse.x + 30;
     int by = (int)mouse.y - 10;
-    Ui_DrawTooltipPanel(
-        (Rectangle){(float)bx, (float)by, (float)boxW, (float)boxH});
-    Ui_DrawTextMarkup(name, (Vector2){(float)(bx + 4), (float)(by + 4)},
-                      Ui_Scale(20), WHITE);
-    for (int i = 0; i < lineCount; i++)
-      Ui_DrawTextMarkup(lines[i],
-                        (Vector2){(float)(bx + 4), (float)(by + 22 + i * 18)},
-                        Ui_Scale(20), LIGHTGRAY);
-    for (int i = 0; i < extraCount; i++)
-      Ui_DrawTextMarkup(
-          extraLines[i],
-          (Vector2){(float)(bx + 4), (float)(by + 22 + (lineCount + i) * 18)},
-          Ui_Scale(20), LIGHTGRAY);
+    const char *tooltipLines[1 + 5 + GUI_TOOLTIP_EXTRA_LINES];
+    Color tooltipColors[1 + 5 + GUI_TOOLTIP_EXTRA_LINES];
+    int tooltipCount = 0;
+    tooltipLines[tooltipCount] = name;
+    tooltipColors[tooltipCount++] = WHITE;
+    for (int i = 0; i < lineCount; i++) {
+      tooltipLines[tooltipCount] = lines[i];
+      tooltipColors[tooltipCount++] = LIGHTGRAY;
+    }
+    for (int i = 0; i < extraCount; i++) {
+      tooltipLines[tooltipCount] = extraLines[i];
+      tooltipColors[tooltipCount++] = LIGHTGRAY;
+    }
+    Gui_QueueTooltip((Rectangle){(float)bx, (float)by, (float)boxW,
+                                 (float)boxH},
+                     tooltipLines, tooltipColors, tooltipCount);
   }
 
   if (screen->showSearch) {

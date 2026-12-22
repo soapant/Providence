@@ -2169,6 +2169,7 @@ void Game_Draw2D(GameState *game) {
     else
       Game_DrawPauseMenu(game);
   }
+  Gui_FlushTooltips();
 }
 
 void Game_Shutdown(GameState *game) {

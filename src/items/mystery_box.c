@@ -322,21 +322,24 @@ static bool MysteryBoxInfo(GameState *game, ItemId item, FluidId fluid,
 static void MysteryBoxInit(void) {
     MYSTERY_BOX_REGISTER_TABLE(
         VOLT_ULV,
-        {"Tin Dust", 12, 6}, {"Copper Dust", 12, 6}, {"Iron Dust", 12, 6},
-        {"Lead Dust", 10, 4}, {"Coal Dust", 10, 8}, {"Charcoal Dust", 8, 6},
-        {"Stone Dust", 8, 6}, {"Sand", 6, 6}, {"Clay", 6, 6},
-        {"Kaolin Dust", 6, 3}, {"Silica Dust", 6, 3}, {"Limestone Dust", 5, 3},
-        {"Carbon Dust", 5, 3}, {"Salt Dust", 4, 2},
-        {"Rubber", 6, 2}, {"Resin", 6, 3}, {"Gasket", 5, 2},
-        {"Molding Compound", 5, 2}, {"Ceramic Tube", 4, 1},
-        {"Solder Ingot", 4, 1}, {"Tin Foil", 4, 4}, {"Tin Plate", 4, 3},
-        {"Copper 1x Wire", 4, 4}, {"Tin Fine Wire", 4, 4},
+        {"Tin Dust", 10, 8}, {"Copper Dust", 10, 8}, {"Iron Dust", 10, 8},
+        {"Lead Dust", 8, 6}, {"Coal Dust", 10, 10}, {"Charcoal Dust", 6, 4},
+        {"Stone Dust", 6, 8}, {"Sand", 5, 8}, {"Clay", 5, 8},
+        {"Kaolin Dust", 4, 4}, {"Silica Dust", 5, 4}, {"Limestone Dust", 4, 4},
+        {"Carbon Dust", 4, 4}, {"Glass", 4, 8}, {"Oak Log", 6, 16},
+        {"Rubber", 5, 3}, {"Resin", 5, 3},
+        {"Gasket", 5, 2}, {"O Ring", 4, 2}, {"Ball Bearing", 3, 1},
+        {"Molding Compound", 4, 2}, {"Ceramic Tube", 3, 1},
+        {"Solder Ingot", 3, 1}, {"Tin Foil", 4, 8}, {"Tin Plate", 4, 4},
+        {"Tin Fine Wire", 4, 8}, {"Copper 1x Wire", 4, 8}, {"Tin 1x Wire", 3, 8},
         {"Graphite Dust", 3, 1}, {"Iron Ingot", 3, 2}, {"Tin Ingot", 3, 2},
         {"Copper Ingot", 3, 2}, {"Lead Ingot", 3, 2},
-        {"Circuit Board", 3, 1}, {"ULV Circuit", 2, 1}, {"Steel Plate", 2, 1},
-        {"Steel Ingot", 2, 1}, {"Cast Iron Ingot", 2, 1}, {"Coke Dust", 2, 1},
-        {"O Ring", 2, 1}, {"Ball Bearing", 2, 1}, {"Catalyst", 1, 1},
-        {"Alumina Dust", 1, 1});
+        {"Steel Plate", 2, 1}, {"Steel Ingot", 2, 1},
+        {"Cast Iron Ingot", 2, 1}, {"Coke Dust", 2, 2},
+        {"Circuit Board", 3, 2}, {"ULV Circuit", 2, 2},
+        {"ULV Electric Motor", 2, 1}, {"Tin Rotor", 2, 1},
+        {"Burner Miner", 1, 1}, {"Burner Generator", 1, 1},
+        {"ULV Wiremill", 1, 1}, {"ULV Assembler", 1, 1});
 
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     const char *tierName = VoltageTier_Name(t);

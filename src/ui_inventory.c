@@ -750,9 +750,11 @@ void UiInventory_Draw(GameState *game) {
         float tw = MeasureTextEx(Ui_Font(), tip, fs, 0).x;
         float tx = itemPullBtnRect.x + itemPullBtnRect.width - tw;
         float ty = itemPullBtnRect.y - fs - 8.0f;
-        DrawRectangle((int)tx - 4, (int)ty - 2, (int)tw + 8, (int)fs + 8,
-                      (Color){0, 0, 0, 200});
-        DrawTextEx(Ui_Font(), tip, (Vector2){tx, ty}, fs, 0, WHITE);
+        const char *lines[1] = {tip};
+        const Color colors[1] = {WHITE};
+        Gui_QueueTooltip((Rectangle){tx - 4.0f, ty - 4.0f, tw + 8.0f,
+                                     fs + 8.0f},
+                         lines, colors, 1);
       }
     }
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;

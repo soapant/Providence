@@ -11,6 +11,9 @@ struct World;
 Font Ui_Font(void);
 Texture2D Ui_TexTooltip(void);
 void Ui_DrawTooltipPanel(Rectangle r);
+void Gui_QueueTooltip(Rectangle rect, const char *const *lines,
+                      const Color *colors, int count);
+void Gui_FlushTooltips(void);
 float Ui_MeasureTextMarkup(const char *text, float fontSize);
 void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
                        Color base);

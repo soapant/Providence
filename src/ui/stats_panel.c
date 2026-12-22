@@ -524,11 +524,7 @@ static void DrawStatTooltip(const char *name, const char *line2, Color color2,
     r.x = (float)GetScreenWidth() - r.width - 4.0f;
   if (r.y + r.height > (float)GetScreenHeight())
     r.y = (float)GetScreenHeight() - r.height - 4.0f;
-  Ui_DrawTooltipPanel(r);
-  for (int i = 0; i < count; i++)
-    DrawTextEx(Ui_Font(), lines[i],
-               (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize * (float)i},
-               fontSize, 0, colors[i]);
+  Gui_QueueTooltip(r, lines, colors, count);
 }
 
 static void DrawEntryTooltip(const PanelEntry *e) {
