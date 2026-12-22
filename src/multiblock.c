@@ -455,18 +455,51 @@ static int MultiblockBusLimit(const Multiblock *pattern) {
   return pattern->maxBuses > 0 ? pattern->maxBuses : 30;
 }
 
+static uint32_t MultiblockRequiredBusMask(const MachineDef *m) {
+  if (m == NULL || m->multiblock == NULL)
+    return 0;
+  uint32_t mask = 0;
+  if (m->inputSlots > 0)
+    mask |= 1u << BUS_ITEM_INPUT;
+  if (m->outputSlots > 0)
+    mask |= 1u << BUS_ITEM_OUTPUT;
+  for (int i = 0; i < m->fluidTankCount; i++) {
+    if (m->fluidTanks[i].input)
+      mask |= 1u << BUS_FLUID_INPUT;
+    if (m->fluidTanks[i].output)
+      mask |= 1u << BUS_FLUID_OUTPUT;
+  }
+  for (int i = 0; i < m->energyStorageCount; i++) {
+    if (m->energyStorages[i].input)
+      mask |= 1u << BUS_ENERGY_INPUT;
+    if (m->energyStorages[i].output)
+      mask |= 1u << BUS_ENERGY_OUTPUT;
+  }
+  if (m->kind == MACHINE_KIND_EU_CONSUMER)
+    mask |= 1u << BUS_ENERGY_INPUT;
+  if (m->kind == MACHINE_KIND_EU_PRODUCER)
+    mask |= 1u << BUS_ENERGY_OUTPUT;
+  return mask;
+}
+
 static int MultiblockCountBuses(struct World *world, int x, int y, int z,
-                                const Multiblock *pattern, int facing,
-                                int rot) {
+                                const Multiblock *pattern, int facing, int rot,
+                                uint32_t *outMask) {
   int count = 0;
+  uint32_t mask = 0;
   for (int i = 0; i < pattern->cellCount; i++) {
     int px, py, pz;
     Multiblock_CellPos(world, x, y, z, pattern, &pattern->cells[i], facing, rot,
                        &px, &py, &pz);
     BlockType *bt = Block_GetType((BlockId)World_GetBlock(world, px, py, pz));
-    if (bt != NULL && bt->busKind != BUS_NONE)
+    if (bt != NULL && bt->busKind != BUS_NONE) {
       count++;
+      if (bt->busKind > 0 && bt->busKind < 32)
+        mask |= 1u << bt->busKind;
+    }
   }
+  if (outMask != NULL)
+    *outMask = mask;
   return count;
 }
 
@@ -478,6 +511,9 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
     *outRot = -1;
   if (!world || !pattern || (pattern->cellCount > 0 && pattern->cells == NULL))
     return MB_UNAVAILABLE;
+  const MachineDef *ctrlDef =
+      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
+  uint32_t requiredBuses = MultiblockRequiredBusMask(ctrlDef);
   if (pattern->anyOrientation) {
     MultiblockInitRotations();
     int order[24];
@@ -490,7 +526,7 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
       if (r != storedRot)
         order[orderN++] = r;
     bool anyUnavailable = false;
-    bool busLimitFailed = false;
+    bool busCheckFailed = false;
     int lastCx = INT_MIN, lastCz = INT_MIN;
     bool lastLoaded = false;
     for (int oi = 0; oi < orderN; oi++) {
@@ -525,18 +561,20 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
         }
       }
       if (!incomplete && !unavailable) {
-        if (MultiblockCountBuses(world, x, y, z, pattern, facing, r) <=
-            MultiblockBusLimit(pattern)) {
+        uint32_t presentBuses = 0;
+        if (MultiblockCountBuses(world, x, y, z, pattern, facing, r,
+                                 &presentBuses) <= MultiblockBusLimit(pattern) &&
+            (requiredBuses & ~presentBuses) == 0) {
           if (outRot != NULL)
             *outRot = r;
           return MB_OK;
         }
-        busLimitFailed = true;
+        busCheckFailed = true;
       }
       if (unavailable)
         anyUnavailable = true;
     }
-    return anyUnavailable && !busLimitFailed ? MB_UNAVAILABLE : MB_INCOMPLETE;
+    return anyUnavailable && !busCheckFailed ? MB_UNAVAILABLE : MB_INCOMPLETE;
   }
   bool unavailable = false;
   int lastCx = INT_MIN, lastCz = INT_MIN;
@@ -568,8 +606,10 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
   }
   if (unavailable)
     return MB_UNAVAILABLE;
-  if (MultiblockCountBuses(world, x, y, z, pattern, facing, -1) >
-      MultiblockBusLimit(pattern))
+  uint32_t presentBuses = 0;
+  if (MultiblockCountBuses(world, x, y, z, pattern, facing, -1, &presentBuses) >
+          MultiblockBusLimit(pattern) ||
+      (requiredBuses & ~presentBuses) != 0)
     return MB_INCOMPLETE;
   return MB_OK;
 }
@@ -1354,11 +1394,25 @@ bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
   }
   int limit = MultiblockBusLimit(pattern);
   bool busOver = busCount > limit;
-  if (mismatches == 0 && !busOver)
+  uint32_t presentBuses = 0;
+  MultiblockCountBuses(world, x, y, z, pattern, facing, rot, &presentBuses);
+  const MachineDef *ctrlDef =
+      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
+  uint32_t missingBuses =
+      MultiblockRequiredBusMask(ctrlDef) & ~presentBuses;
+  if (mismatches == 0 && !busOver && missingBuses == 0)
     return false;
   if (mismatches == 0 && busOver) {
     snprintf(out, outSize, "Too many buses (%d/%d)", busCount, limit);
     return true;
+  }
+  if (mismatches == 0 && missingBuses != 0) {
+    for (int k = 1; k < 32; k++) {
+      if (missingBuses & (1u << k)) {
+        snprintf(out, outSize, "Missing %s", Multiblock_BusKindName(k));
+        return true;
+      }
+    }
   }
   if (firstUnavailable) {
     snprintf(out, outSize, "Structure extends into an unloaded chunk");

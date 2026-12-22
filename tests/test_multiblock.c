@@ -95,7 +95,7 @@ static const MultiblockCell fakeBusCells[] = {
     MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
     MB_CELL_BUS(-1, 0, 0, BUS_ITEM_OUTPUT),
     MB_CELL_BUS(1, 0, 0, BUS_ITEM_INPUT),
-    MB_CELL_NAME(0, 1, 0, "Stone"),
+    MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT),
     MB_CELL_NAME(0, -1, 0, "Stone"),
     MB_CELL_NAME(-1, 1, 0, "Stone"),
     MB_CELL_NAME(1, 1, 0, "Stone"),
@@ -113,6 +113,17 @@ static void FakeBusTick(MachineContext *ctx) {
     ItemStack_Clear(in);
   }
 }
+
+REGISTER_MACHINE(fake_energy_mb, "Fake Energy Controller",
+                 (.id = "fake_energy_mb", .name = "Fake Energy Controller",
+                  .energyStorageCount = 1,
+                  .energyStorages = {{.input = true}},
+                  .multiblock = &fakeBusSet),
+                 (.name = "Fake Energy Controller",
+                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                                       "assets/block/furnace_side.png",
+                                       "assets/block/furnace_front.png"),
+                  .solid = true, .drop = "Fake Energy Controller"));
 
 REGISTER_MACHINE(fake_bus_mb, "Fake Bus Controller",
                  (.id = "fake_bus_mb", .name = "Fake Bus Controller",
@@ -490,6 +501,7 @@ int main(void) {
   BlockId fakeBusCtrl = Block_FromName("Fake Bus Controller");
   BlockId itemInBus = Block_FromName("LV Input Bus");
   BlockId itemOutBus = Block_FromName("LV Output Bus");
+  BlockId energyInHatch = Block_FromName("LV Energy Input Hatch");
   assert(fakeBusCtrl != BLOCK_AIR && itemInBus != BLOCK_AIR &&
          itemOutBus != BLOCK_AIR);
   assert(strcmp(Multiblock_BusKindName(BUS_ITEM_INPUT), "Item Input Bus") == 0);
@@ -528,6 +540,16 @@ int main(void) {
   World_SetBlock(&w, -19, -20, 20, itemInBus);
   World_EnsureBlockRuntimeState(&w, -19, -20, 20, itemInBus);
   World_EnsureBlockRuntimeState(&w, -21, -20, 20, itemOutBus);
+  assert(Multiblock_Check(&w, -20, -20, 20, &fakeBusPatterns[0]) ==
+         MB_INCOMPLETE);
+  {
+    char reason[128];
+    assert(Multiblock_ExplainIncomplete(&w, -20, -20, 20, &fakeBusSet, reason,
+                                        sizeof(reason)));
+    assert(strstr(reason, "Energy Input Hatch") != NULL);
+  }
+  World_SetBlock(&w, -20, -19, 20, energyInHatch);
+  World_EnsureBlockRuntimeState(&w, -20, -19, 20, energyInHatch);
   ItemCapability tmpCap = {0};
   assert(!World_GetItemCapability(&w, -20, -19, 20, &tmpCap));
   assert(!World_GetItemCapability(&w, -20, -20, 20, &tmpCap));
@@ -602,20 +624,22 @@ int main(void) {
     for (int dy = -2; dy <= 2; dy++)
       for (int dz = -2; dz <= 2; dz++)
         World_SetBlock(&w, 34 + dx, -20 + dy, 20 + dz, BLOCK_AIR);
-  MultiblockCell tierCells[2] = {MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+  BlockId fakeEnergyCtrl = Block_FromName("Fake Energy Controller");
+  assert(fakeEnergyCtrl != BLOCK_AIR);
+  MultiblockCell tierCells[2] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
                                  MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT)};
   Multiblock tierPattern = MB_PATTERN(tierCells);
   MultiblockSet tierSet = {&tierPattern, 1};
   BlockId ivHatchBlock = Block_FromName("IV Energy Input Hatch");
   BlockId lvHatchBlock = Block_FromName("LV Energy Input Hatch");
   assert(ivHatchBlock != BLOCK_AIR && lvHatchBlock != BLOCK_AIR);
-  World_SetBlock(&w, 34, -20, 20, fakeBusCtrl);
+  World_SetBlock(&w, 34, -20, 20, fakeEnergyCtrl);
   for (int i = 0; i < 600 && World_GetBlockState(&w, 34, -20, 20) == NULL;
        i++) {
     World_Update(&w, (Vector3){0, 0, 0});
     WaitTime(0.002);
   }
-  World_EnsureBlockRuntimeState(&w, 34, -20, 20, fakeBusCtrl);
+  World_EnsureBlockRuntimeState(&w, 34, -20, 20, fakeEnergyCtrl);
   World_SetBlockFacing(&w, 34, -20, 20, BLOCK_FACING_NEG_Z);
   World_SetBlock(&w, 35, -20, 20, ivHatchBlock);
   World_EnsureBlockRuntimeState(&w, 35, -20, 20, ivHatchBlock);
@@ -636,7 +660,7 @@ int main(void) {
   assert(pumped > 0);
 
   {
-    MultiblockCell twoCells[3] = {MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+    MultiblockCell twoCells[3] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
                                   MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
                                   MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT)};
     Multiblock twoPattern = MB_PATTERN(twoCells);
@@ -653,7 +677,7 @@ int main(void) {
     assert(mr == (U128)VoltageTier_EuPerTick(VOLT_MV));
     assert(cap >= (U128)VoltageTier_EuPerTick(VOLT_MV) * 32);
 
-    MultiblockCell fourCells[5] = {MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+    MultiblockCell fourCells[5] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
                                    MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
                                    MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT),
                                    MB_CELL_BUS(-1, 0, 0, BUS_ENERGY_INPUT),
@@ -679,26 +703,31 @@ int main(void) {
   BlockId hvParallel = Block_FromName("HV Parallel Hatch");
   assert(lvParallel != BLOCK_AIR && hvParallel != BLOCK_AIR);
   MultiblockCell parCells[3] = {
-      MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+      MB_CELL_NAME(0, 0, 0, "Fake Multiblock Controller"),
       MB_CELL_BUS(1, 0, 0, BUS_PARALLEL),
       MB_CELL_BUS(0, 1, 0, BUS_PARALLEL),
   };
   Multiblock parPattern = MB_PATTERN(parCells);
   parPattern.parallelLimit = 16;
   MultiblockSet parSet = {&parPattern, 1};
+  World_SetBlock(&w, 34, -20, 20, fakeCtrl);
+  World_SetBlockFacing(&w, 34, -20, 20, BLOCK_FACING_NEG_Z);
+  World_EnsureBlockRuntimeState(&w, 34, -20, 20, fakeCtrl);
+  BlockState *parState = World_GetBlockState(&w, 34, -20, 20);
+  assert(parState != NULL);
   World_SetBlock(&w, 35, -20, 20, lvParallel);
   World_EnsureBlockRuntimeState(&w, 35, -20, 20, lvParallel);
   World_SetBlock(&w, 34, -19, 20, lvParallel);
   World_EnsureBlockRuntimeState(&w, 34, -19, 20, lvParallel);
-  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, tierState));
-  assert(BlockState_GetInt(tierState, BLOCK_MB_PARALLEL_KEY, -1) == 8);
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, parState));
+  assert(BlockState_GetInt(parState, BLOCK_MB_PARALLEL_KEY, -1) == 8);
   World_SetBlock(&w, 34, -19, 20, hvParallel);
   World_EnsureBlockRuntimeState(&w, 34, -19, 20, hvParallel);
-  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, tierState));
-  assert(BlockState_GetInt(tierState, BLOCK_MB_PARALLEL_KEY, -1) == 16);
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, parState));
+  assert(BlockState_GetInt(parState, BLOCK_MB_PARALLEL_KEY, -1) == 16);
   parPattern.perfectOverclock = true;
-  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, tierState));
-  assert(BlockState_GetInt(tierState, BLOCK_MB_PERFECT_OC_KEY, -1) == 1);
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, parState));
+  assert(BlockState_GetInt(parState, BLOCK_MB_PERFECT_OC_KEY, -1) == 1);
 
   World_Unload(&w);
   CloseWindow();
