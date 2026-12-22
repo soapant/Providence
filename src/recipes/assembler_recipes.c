@@ -39,6 +39,9 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
               "4 Chemical Casing + 2 PVC Pipe + 1 Agitator + "
               "1 LV Electric Pump + 1 Level Sensor + 2 Steel Baffles + "
               "1 LV Chemical Reactor -> 1 Large Chemical Reactor");
+  recipe_tier(VOLT_LV,
+              "4 ULV Machine Casing + 2 Steel Pipe + 2 LV Electric Pump + "
+              "1 LV Miner + 2 Steel Baffles -> 1 Large Miner");
   VOLTAGES_FOR_EACH(td) {
     recipe_tier(td->tier,
                 "8 material_plate -> 1 voltage_machine_casing | mode:8");

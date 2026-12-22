@@ -15,7 +15,7 @@ RECIPE_MODULE(RoasterRecipes, "roaster", VOLT_ULV) {
          "1 Tailings Dust");
 }
 
-RECIPE_MODULE(RoasterRecipesMV, "roaster", VOLT_MV) {
+RECIPE_MODULE(RoasterRecipesLV, "roaster", VOLT_LV) {
   recipe("1000 mB Black Liquor + 500 mB Oxygen -> 1000 mB Green Liquor + "
          "250 mB Carbon Dioxide + 250 mB Steam | 20s");
 }

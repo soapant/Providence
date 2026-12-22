@@ -93,4 +93,6 @@ RECIPE_MODULE(LvCraftingTableRecipes, "crafting_table", VOLT_LV) {
   recipe("4 Chemical Casing + 2 PVC Pipe + 1 Agitator + 1 LV Electric Pump + "
          "1 Level Sensor + 2 Steel Baffles + 1 LV Chemical Reactor -> "
          "1 Large Chemical Reactor");
+  recipe("4 ULV Machine Casing + 2 Steel Pipe + 2 LV Electric Pump + "
+         "1 LV Miner + 2 Steel Baffles -> 1 Large Miner");
 }

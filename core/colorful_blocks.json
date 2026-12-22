@@ -154,7 +154,7 @@
       "name": "sigma",
       "base": "Sigma",
       "center": "Oak Log",
-      "from": "Cellulose Dust"
+      "from": "Silica Dust"
     },
     {
       "name": "stigma",
@@ -166,7 +166,7 @@
       "name": "tau",
       "base": "Tau",
       "center": "Wood Dust",
-      "from": "Unbleached Pulp Dust"
+      "from": "Carbon Dust"
     },
     {
       "name": "theta",
