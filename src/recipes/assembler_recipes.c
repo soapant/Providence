@@ -6,8 +6,11 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
   recipe("1 Rubber + 1 Paper -> 2 Gasket");
   recipe("2 O Ring + 1 Steel Ring + 900mB Molten Glass + 100mB formic acid + "
          "100mB Lubricant -> 3 Flask | 10s");
-  recipe("1 Circuit Board + 2 Resistor + 2 Capacitor + 2 Solder 1x Wire + "
-         "100mB molten_solder -> 1 ULV Circuit");
+  recipe("1 Circuit Board + 2 Resistor + 2 Capacitor +"
+         "200mB molten_solder -> 1 ULV Circuit");
+
+  recipe("1 Advanced Circuit Board + 1 SMD Resistor + 1 SMD Capacitor + 1 SMD Inductor + 1 SMD Transistor -> 1 "
+         "LV Circuit");
   recipe("8 Oak Planks -> 1 Chest | mode:8");
   recipe("8 Cobblestone -> 1 Furnace | mode:8");
   recipe_tier(VOLT_LV, "2 Steel Plate + 2 PVC Sheet + 1 Gasket -> "

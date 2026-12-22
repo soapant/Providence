@@ -55,6 +55,9 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("8 Copper 2x Wire + 1 Resin -> 1 Circuit Board");
   recipe("1 Circuit Board + 2 Resistor + 2 Capacitor + 6 Solder 1x Wire -> 1 "
          "ULV Circuit");
+
+  recipe("1 Advanced Circuit Board + 2 SMD Resistor + 2 SMD Capacitor + 1 SMD Inductor + 1 SMD Transistor + 1 SMD Diode -> 1 "
+         "LV Circuit");
   recipe("3 Steel Plate + 1 Steel Pipe -> 1 Steel Gas Tank");
   recipe("2 Steel Ingot + 2 Steel Rod -> 1 Solid Core");
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");

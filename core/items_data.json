@@ -794,6 +794,14 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "SMD Transistor"
+    },
+    {
+      "name": "Advanced Circuit Board",
+      "icon": "assets/item/advanced_circuit_board.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Advanced Circuit Board"
     }
+
   ]
 }
