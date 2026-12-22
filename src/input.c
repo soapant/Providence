@@ -2,9 +2,6 @@
 #include "deps/raylib.h"
 #include <stdio.h>
 #include <string.h>
-#include <strings.h>
-
-#define INPUT_KEY_SCAN_MAX 512
 
 typedef struct InputBinding {
   int primary;
@@ -170,21 +167,12 @@ InputAction Input_RegisterAction(const char *id, const char *label,
 }
 
 int Input_KeyFromName(const char *name) {
-  if (name == NULL || name[0] == '\0')
+  if (name == NULL || name[0] == '\0' || name[1] != '\0')
     return 0;
-  if (name[1] == '\0') {
-    unsigned char c = (unsigned char)name[0];
-    if (c >= 'a' && c <= 'z')
-      c = (unsigned char)(c - 'a' + 'A');
-    if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))
-      return (int)c;
-  }
-  for (int key = 1; key < INPUT_KEY_SCAN_MAX; key++) {
-    const char *keyName = GetKeyName(key);
-    if (keyName != NULL && strcasecmp(keyName, name) == 0)
-      return key;
-  }
-  return 0;
+  unsigned char c = (unsigned char)name[0];
+  if (c >= 'a' && c <= 'z')
+    c = (unsigned char)(c - 'a' + 'A');
+  return c >= 32 && c < 127 ? (int)c : 0;
 }
 
 int Input_ActionCount(void) {
