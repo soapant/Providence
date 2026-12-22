@@ -601,7 +601,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     Texture2D slotTex = Ui_TexSlot();
     Color tint =
         (s->flags & GUI_SLOT_FLAG_INFO)
-            ? (hot ? (Color){150, 150, 160, 255} : (Color){55, 55, 70, 255})
+            ? (hot ? (Color){150, 150, 160, 255} : (Color){39, 40, 59, 255})
             : Ui_Tint(hot);
     if (slotTex.id != 0) {
       Ui_DrawPanelTex(slotTex, view, tint);

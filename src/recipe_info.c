@@ -72,13 +72,17 @@ static bool OreInfo(GameState *game, ItemId item, FluidId fluid, int mode,
   return true;
 }
 
-int RecipeInfo_BuildAll(GameState *game, ItemId item, FluidId fluid, int mode,
-                        RecipeInfoPage *out, int max) {
-  (void)game;
+static void RecipeInfoEnsureBuiltins(void) {
   if (!builtinsRegistered) {
     builtinsRegistered = true;
     RecipeInfo_Register(OreInfo);
   }
+}
+
+int RecipeInfo_BuildAll(GameState *game, ItemId item, FluidId fluid, int mode,
+                        RecipeInfoPage *out, int max) {
+  (void)game;
+  RecipeInfoEnsureBuiltins();
   int n = 0;
   for (int i = 0; i < providerCount; i++) {
     if (out != NULL && n >= max)
@@ -93,6 +97,20 @@ int RecipeInfo_BuildAll(GameState *game, ItemId item, FluidId fluid, int mode,
     n++;
   }
   return n;
+}
+
+bool RecipeInfo_HasLeadingInfo(GameState *game, ItemId item, FluidId fluid,
+                               int mode) {
+  RecipeInfoEnsureBuiltins();
+  for (int i = 0; i < providerCount; i++) {
+    RecipeInfoPage page;
+    memset(&page, 0, sizeof(page));
+    page.iconItem = ITEM_NONE;
+    if (!providers[i](game, item, fluid, mode, &page))
+      continue;
+    return !page.lastTab;
+  }
+  return false;
 }
 
 bool RecipeInfo_Build(GameState *game, RecipeInfoPage *out) {

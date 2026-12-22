@@ -19,6 +19,7 @@ typedef struct {
   RecipeInfoDrawFn onDraw;
   RecipeInfoDrawFn drawOverride;
   void *user;
+  bool lastTab;
 } RecipeInfoPage;
 
 typedef bool (*RecipeInfoProvider)(GameState *game, ItemId item, FluidId fluid,
@@ -28,4 +29,6 @@ void RecipeInfo_Register(RecipeInfoProvider fn);
 void RecipeInfo_Line(RecipeInfoPage *out, const char *fmt, ...);
 int RecipeInfo_BuildAll(GameState *game, ItemId item, FluidId fluid, int mode,
                         RecipeInfoPage *out, int max);
+bool RecipeInfo_HasLeadingInfo(GameState *game, ItemId item, FluidId fluid,
+                               int mode);
 bool RecipeInfo_Build(GameState *game, RecipeInfoPage *out);

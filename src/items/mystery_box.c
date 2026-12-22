@@ -128,7 +128,7 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
   float rowH = slot + Ui_Scale(20);
   float gridW = (float)cols * slot + (float)(cols - 1) * gap;
   float x0 = (float)l->panelX + ((float)l->panelW - gridW) * 0.5f;
-  float y0 = (float)l->contentY + Ui_Scale(36);
+  float y0 = (float)l->contentY + Ui_Scale(8);
   for (int i = 0; i < count && infoDrawn < MYSTERY_INFO_MAX; i++) {
     ItemId id = Item_FromName(table[i].item);
     if (id == ITEM_NONE)
@@ -150,18 +150,7 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
   int tier = (int)(intptr_t)user;
   if (tier < 0 || tier >= VOLT_COUNT)
     return;
-  const char *tierName = VoltageTier_Name((VoltageTier)tier);
   float fs = Ui_Scale(20);
-  char header[96];
-  snprintf(header, sizeof(header), "%s rewards",
-           tierName != NULL ? tierName : "Mystery Box");
-  float hw = MeasureTextEx(Ui_Font(), header, fs, 0).x;
-  DrawTextEx(Ui_Font(), header,
-             (Vector2){(float)scr->panelX +
-                           ((float)scr->panelW - hw) * 0.5f,
-                       (float)scr->contentY + Ui_Scale(8)},
-             fs, 0, WHITE);
-
   int count = tierTableCount[tier];
   if (count <= 0 || infoDrawn == 0) {
     const char *empty = "No rewards configured for this tier";
@@ -169,7 +158,7 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
     DrawTextEx(Ui_Font(), empty,
                (Vector2){(float)scr->panelX +
                              ((float)scr->panelW - ew) * 0.5f,
-                         (float)scr->contentY + Ui_Scale(52)},
+                         (float)scr->contentY + Ui_Scale(24)},
                fs, 0, LIGHTGRAY);
     return;
   }
@@ -248,6 +237,7 @@ static bool MysteryBoxSourceInfo(GameState *game, ItemId item, FluidId fluid,
   out->buildContent = MysteryBoxInfoBuild;
   out->drawOverride = MysteryBoxInfoDraw;
   out->user = (void *)(intptr_t)sourceTier;
+  out->lastTab = true;
   return true;
 }
 

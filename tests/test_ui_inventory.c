@@ -428,6 +428,7 @@ int main(void) {
     assert(n == 1 && strcmp(pages[0].header, "Test Usage") == 0);
     assert(RecipeInfo_BuildAll(&game, infoItem, FLUID_NONE, 0, pages, 1) == 1);
     assert(RecipeInfo_BuildAll(&game, infoItem, FLUID_NONE, 0, NULL, 0) == 1);
+    assert(RecipeInfo_HasLeadingInfo(&game, infoItem, FLUID_NONE, 0));
     assert(pages[0].buildContent == TestInfoBuildContent);
     assert(pages[0].drawOverride == TestInfoDraw);
     assert(pages[0].user == &testInfoMarker);
@@ -460,9 +461,15 @@ int main(void) {
     n = RecipeInfo_BuildAll(&game, stone, FLUID_NONE, 0, pages, 4);
     bool foundSource = false;
     for (int i = 0; i < n; i++)
-      if (strcmp(pages[i].header, "Mystery Box") == 0)
+      if (strcmp(pages[i].header, "Mystery Box") == 0) {
         foundSource = true;
+        assert(pages[i].lastTab);
+      }
     assert(foundSource);
+    assert(!RecipeInfo_HasLeadingInfo(&game, stone, FLUID_NONE, 0));
+    RecipeView_OpenTarget(&game, stone, FLUID_NONE, 0);
+    assert(game.recipeView.open && game.recipeView.index > 0);
+    game.recipeView.open = false;
   }
 
   {

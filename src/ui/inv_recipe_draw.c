@@ -75,6 +75,11 @@ static void RecipeHeaderRefit(RecipeHeader *hd, const MachineDef *filteredM) {
   RecipeHeaderRects(hd);
 }
 
+typedef struct RecipeTab {
+  bool info;
+  int index;
+} RecipeTab;
+
 typedef struct RecipeViewNav {
   int infoCount;
   const int *indices;
@@ -86,11 +91,21 @@ typedef struct RecipeViewNav {
   int pageCount;
   int page;
   int index;
+  const RecipeTab *tabs;
+  int tabCount;
 } RecipeViewNav;
 
 static int RecipeViewNavTab(const RecipeViewNav *nav) {
-  return nav->index < nav->infoCount ? nav->index
-                                    : nav->infoCount + nav->machineIndex;
+  if (nav->index < nav->infoCount) {
+    for (int t = 0; t < nav->tabCount; t++)
+      if (nav->tabs[t].info && nav->tabs[t].index == nav->index)
+        return t;
+  } else {
+    for (int t = 0; t < nav->tabCount; t++)
+      if (!nav->tabs[t].info && nav->tabs[t].index == nav->machineIndex)
+        return t;
+  }
+  return 0;
 }
 
 static void RecipeViewNavSync(RecipeViewNav *nav) {
@@ -131,7 +146,7 @@ static int RecipeViewNavIndexFor(const RecipeViewNav *nav, int recipeIdx) {
 static void RecipeViewNavClick(const RecipeHeader *hd, RecipeViewNav *nav) {
   Vector2 mouse = GetMousePosition();
   int tab = RecipeViewNavTab(nav);
-  int tabCount = nav->infoCount + nav->machineCount;
+  int tabCount = nav->tabCount;
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && tabCount > 1) {
     int newTab = tab;
     if (CheckCollisionPointRec(mouse, hd->mLeft) ||
@@ -150,10 +165,10 @@ static void RecipeViewNavClick(const RecipeHeader *hd, RecipeViewNav *nav) {
         }
     }
     if (newTab != tab) {
-      if (newTab < nav->infoCount) {
-        nav->index = newTab;
+      if (nav->tabs[newTab].info) {
+        nav->index = nav->tabs[newTab].index;
       } else {
-        int mi = newTab - nav->infoCount;
+        int mi = nav->tabs[newTab].index;
         for (int i = 0; i < nav->count; i++) {
           const Recipe *rr = Recipes_Get(nav->indices[i]);
           if (rr != NULL && strcmp(rr->machine, nav->machines[mi]) == 0) {
@@ -303,6 +318,18 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     }
   }
 
+  int tabCount = infoCount + machineCount;
+  RecipeTab tabs[tabCount > 0 ? tabCount : 1];
+  int tabN = 0;
+  for (int i = 0; i < infoCount; i++)
+    if (!infos[i].lastTab)
+      tabs[tabN++] = (RecipeTab){true, i};
+  for (int k = 0; k < machineCount; k++)
+    tabs[tabN++] = (RecipeTab){false, k};
+  for (int i = 0; i < infoCount; i++)
+    if (infos[i].lastTab)
+      tabs[tabN++] = (RecipeTab){true, i};
+
   int pageIndices[count > 0 ? count : 1];
   RecipeViewNav nav = {
       .infoCount = infoCount,
@@ -315,6 +342,8 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       .pageCount = 0,
       .page = 0,
       .index = game->recipeView.index,
+      .tabs = tabs,
+      .tabCount = tabN,
   };
   RecipeViewNavSync(&nav);
 
@@ -332,12 +361,13 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       RecipeHeaderLayout(&hd, w, h, machines[nav.machineIndex]);
   }
 
-  int tabCount = infoCount + machineCount;
   ItemId icons[tabCount > 0 ? tabCount : 1];
-  for (int k = 0; k < infoCount; k++)
-    icons[k] = infos[k].iconItem;
-  for (int k = 0; k < machineCount; k++)
-    icons[infoCount + k] = RecipeView_MachineBlockItem(machines[k]);
+  for (int k = 0; k < tabN; k++) {
+    if (tabs[k].info)
+      icons[k] = infos[tabs[k].index].iconItem;
+    else
+      icons[k] = RecipeView_MachineBlockItem(machines[tabs[k].index]);
+  }
   const char *title;
   if (nav.index < infoCount) {
     title = infos[nav.index].header;
@@ -460,7 +490,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
                   WHITE);
   if (nav.index < infoCount) {
     RecipeInfoPage *info = &infos[nav.index];
-    RecipeViewHeaderDraw(&hd, info->header, icons, tabCount, nav.index, 0, 1);
+    RecipeViewHeaderDraw(&hd, info->header, icons, tabCount, tab, 0, 1);
     RecipeView_DrawInfoLines(&l, info);
     free(indices);
     return;
