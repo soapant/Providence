@@ -11,6 +11,10 @@ static BlockRegion current;
 static bool hasCurrent;
 static RegionSelectFn doneFn;
 static void *doneUser;
+static BlockRegion preview;
+static bool hasPreview;
+static bool clickMode;
+static bool clickLocked;
 
 BlockRegion Region_FromCorners(int ax, int ay, int az, int bx, int by, int bz) {
   BlockRegion r = {ax < bx ? ax : bx, ay < by ? ay : by, az < bz ? az : bz,
@@ -70,7 +74,25 @@ int Region_CollectBlocks(World *world, BlockRegion r, BlockId *out, int max,
 bool Region_SelectStart(RegionSelectFn onDone, void *user) {
   selectActive = true;
   dragging = false;
+  clickMode = false;
+  clickLocked = false;
   hasCurrent = false;
+  doneFn = onDone;
+  doneUser = user;
+  return true;
+}
+
+bool Region_SelectStartClick(RegionSelectFn onDone, void *user, int x, int y,
+                             int z) {
+  selectActive = true;
+  dragging = false;
+  clickMode = true;
+  clickLocked = false;
+  cornerX = x;
+  cornerY = y;
+  cornerZ = z;
+  current = Region_FromCorners(x, y, z, x, y, z);
+  hasCurrent = true;
   doneFn = onDone;
   doneUser = user;
   return true;
@@ -79,6 +101,8 @@ bool Region_SelectStart(RegionSelectFn onDone, void *user) {
 void Region_SelectCancel(void) {
   selectActive = false;
   dragging = false;
+  clickMode = false;
+  clickLocked = false;
   hasCurrent = false;
   doneFn = NULL;
   doneUser = NULL;
@@ -97,14 +121,40 @@ bool Region_SelectCurrent(BlockRegion *out) {
 void Region_SelectUpdate(GameState *game) {
   if (!selectActive || game == NULL)
     return;
-  if (!game->invOpen && !game->guiOpen &&
-      (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
-       Input_ActionPressed(INPUT_CANCEL))) {
+  if (game->invOpen || game->guiOpen)
+    return;
+  if (clickMode) {
+    if (Input_ActionPressed(INPUT_CANCEL)) {
+      Region_SelectCancel();
+      return;
+    }
+    bool right = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
+    bool ctrl = Input_ModDown(INPUT_MOD_CTRL);
+    if (ctrl && right) {
+      Region_SelectCancel();
+      return;
+    }
+    if (!game->hasTarget)
+      return;
+    int bx = (int)game->targetBlock.x;
+    int by = (int)game->targetBlock.y;
+    int bz = (int)game->targetBlock.z;
+    if (!clickLocked) {
+      current = Region_FromCorners(cornerX, cornerY, cornerZ, bx, by, bz);
+      hasCurrent = true;
+      if (right)
+        clickLocked = true;
+      return;
+    }
+    if (right && doneFn != NULL && doneFn(&current, doneUser))
+      Region_SelectCancel();
+    return;
+  }
+  if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
+      Input_ActionPressed(INPUT_CANCEL)) {
     Region_SelectCancel();
     return;
   }
-  if (game->invOpen || game->guiOpen)
-    return;
   int bx = (int)game->targetBlock.x;
   int by = (int)game->targetBlock.y;
   int bz = (int)game->targetBlock.z;
@@ -129,18 +179,32 @@ void Region_SelectUpdate(GameState *game) {
   }
 }
 
-void Region_SelectDraw(void) {
-  if (!selectActive || !hasCurrent)
-    return;
-  Vector3 mn = {(float)current.minX, (float)current.minY,
-                (float)current.minZ};
-  Vector3 mx = {(float)current.maxX + 1.0f, (float)current.maxY + 1.0f,
-                (float)current.maxZ + 1.0f};
+static void RegionDrawBox(BlockRegion r, Color fill, Color wire) {
+  Vector3 mn = {(float)r.minX, (float)r.minY, (float)r.minZ};
+  Vector3 mx = {(float)r.maxX + 1.0f, (float)r.maxY + 1.0f,
+                (float)r.maxZ + 1.0f};
   Vector3 center = {(mn.x + mx.x) * 0.5f, (mn.y + mx.y) * 0.5f,
                     (mn.z + mx.z) * 0.5f};
-  Vector3 size = {mx.x - mn.x + 0.02f, mx.y - mn.y + 0.02f, mx.z - mn.z + 0.02f};
+  Vector3 size = {mx.x - mn.x + 0.02f, mx.y - mn.y + 0.02f,
+                  mx.z - mn.z + 0.02f};
+  DrawCubeV(center, size, fill);
+  DrawCubeWiresV(center, size, wire);
+}
+
+void Region_PreviewSet(BlockRegion region) {
+  preview = region;
+  hasPreview = true;
+}
+
+void Region_PreviewClear(void) { hasPreview = false; }
+
+void Region_SelectDraw(void) {
+  if (hasPreview)
+    RegionDrawBox(preview, (Color){90, 220, 130, 50},
+                  (Color){120, 240, 160, 255});
+  if (!selectActive || !hasCurrent)
+    return;
   Color fill = dragging ? (Color){100, 180, 255, 40}
                         : (Color){100, 180, 255, 80};
-  DrawCubeV(center, size, fill);
-  DrawCubeWiresV(center, size, (Color){140, 210, 255, 255});
+  RegionDrawBox(current, fill, (Color){140, 210, 255, 255});
 }

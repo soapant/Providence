@@ -24,8 +24,12 @@ int Region_CollectBlocks(struct World *world, BlockRegion r, BlockId *out,
                          int max, bool skipAir);
 
 bool Region_SelectStart(RegionSelectFn onDone, void *user);
+bool Region_SelectStartClick(RegionSelectFn onDone, void *user, int x, int y,
+                             int z);
 void Region_SelectCancel(void);
 bool Region_SelectActive(void);
 bool Region_SelectCurrent(BlockRegion *out);
 void Region_SelectUpdate(struct GameState *game);
 void Region_SelectDraw(void);
+void Region_PreviewSet(BlockRegion region);
+void Region_PreviewClear(void);

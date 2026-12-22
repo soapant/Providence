@@ -960,14 +960,17 @@ void Game_Update(GameState *game) {
 
   Quests_Evaluate(game);
 
+  InputAction consumedAction = INPUT_ACTION_INVALID;
   if (!game->guiSearchActive) {
     unsigned activeCtx =
         game->invOpen ? KEYBIND_CTX_INVENTORY : KEYBIND_CTX_WORLD;
     for (int i = 0; i < keybindCount; i++) {
       if ((keybinds[i].contexts & activeCtx) != 0 &&
           Input_ActionPressed(keybinds[i].action) &&
-          keybinds[i].fn(game, keybinds[i].user))
+          keybinds[i].fn(game, keybinds[i].user)) {
+        consumedAction = keybinds[i].action;
         break;
+      }
     }
   }
 
@@ -1106,6 +1109,7 @@ void Game_Update(GameState *game) {
   BlockId aimId = (BlockId)World_GetBlock(&game->world, bx, by, bz);
   if (!game->invOpen && !game->guiOpen && game->hasTarget && !ctrlHeld &&
       !altHeld && !Input_ModDown(INPUT_MOD_SHIFT) &&
+      consumedAction != INPUT_PULL_NEARBY &&
       Input_ActionPressed(INPUT_PULL_NEARBY)) {
     ItemId aimItem = Item_ForBlock(aimId);
     if (aimItem != ITEM_NONE)
@@ -1191,13 +1195,19 @@ void Game_Update(GameState *game) {
     }
   }
 
-  if (!game->hasTarget)
-    return;
-
+  bool leftUsed = false;
   if (!game->invOpen && !ctrlHeld && !altHeld &&
       IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     ItemStack *useSel = Game_HeldStack(game);
-    Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT, true);
+    leftUsed = Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT,
+                        true);
+  }
+
+  if (!game->hasTarget)
+    return;
+
+  if (!leftUsed && !game->invOpen && !ctrlHeld && !altHeld &&
+      IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
     BlockType *bt = Block_GetType(target);
     bool sameCoords =
