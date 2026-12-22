@@ -14,16 +14,19 @@ typedef struct MysteryEntry {
   int chance;
 } MysteryEntry;
 
-static const MysteryEntry ulvTable[] = {
-    {"Tin Dust", 10},     {"Copper Dust", 10}, {"Iron Dust", 10},
-    {"Lead Dust", 10},    {"Coal Dust", 10},   {"Stone Dust", 5},
-    {"Sand", 5},          {"Clay", 5},         {"Kaolin Dust", 5},
-    {"Rubber", 5},        {"Resin", 5},        {"Circuit Board", 5},
-    {"ULV Circuit", 5},   {"Gasket", 5},       {"Steel Plate", 5},
-};
+typedef struct MysteryBoxTable {
+  const MysteryEntry *entries;
+  int count;
+} MysteryBoxTable;
 
-static const MysteryEntry *tierTables[VOLT_COUNT];
-static int tierTableCount[VOLT_COUNT];
+#define MYSTERY_BOX_REGISTER_TABLE(tier_, ...)                                \
+  do {                                                                        \
+    static const MysteryEntry entries_##tier_[] = {__VA_ARGS__};              \
+    RegisterTable((tier_), entries_##tier_,                                   \
+                  (int)(sizeof(entries_##tier_) / sizeof(entries_##tier_[0])));\
+  } while (0)
+
+static MysteryBoxTable tables[VOLT_COUNT];
 static char boxNames[VOLT_COUNT][64];
 static ItemId boxIds[VOLT_COUNT];
 static bool boxIdsReady;
@@ -40,6 +43,33 @@ static bool TableValid(const MysteryEntry *table, int count) {
     total += table[i].chance;
   }
   return total == 100;
+}
+
+static void RegisterTable(VoltageTier tier, const MysteryEntry *entries,
+                          int count) {
+  if ((int)tier < 0 || tier >= VOLT_COUNT || entries == NULL || count <= 0)
+    return;
+  if (!TableValid(entries, count)) {
+    TraceLog(LOG_WARNING, "[mystery_box] invalid table for tier %d", (int)tier);
+    return;
+  }
+  tables[tier] = (MysteryBoxTable){entries, count};
+}
+
+static const MysteryBoxTable *Table(VoltageTier tier) {
+  if ((int)tier < 0 || tier >= VOLT_COUNT)
+    return NULL;
+  return &tables[tier];
+}
+
+static int ChanceFor(VoltageTier tier, const char *itemName) {
+  const MysteryBoxTable *table = Table(tier);
+  if (table == NULL || itemName == NULL)
+    return 0;
+  for (int i = 0; i < table->count; i++)
+    if (strcmp(table->entries[i].item, itemName) == 0)
+      return table->entries[i].chance;
+  return 0;
 }
 
 static int MysteryBoxPick(const MysteryEntry *table, int count, int roll) {
@@ -84,21 +114,23 @@ static bool MysteryBoxUse(Item *item, ItemStack *stack, GameState *game,
   if (stack->count == 0)
     ItemStack_Clear(stack);
 
-  int count = tierTableCount[tier];
+  const MysteryBoxTable *table = Table((VoltageTier)tier);
+  int count = table != NULL ? table->count : 0;
   if (count <= 0)
     return true;
   int total = 0;
   for (int i = 0; i < count; i++)
-    total += tierTables[tier][i].chance;
+    total += table->entries[i].chance;
   if (total <= 0)
     return true;
-  int picked = MysteryBoxPick(tierTables[tier], count, GetRandomValue(0, total - 1));
+  int picked =
+      MysteryBoxPick(table->entries, count, GetRandomValue(0, total - 1));
   if (picked < 0)
     return true;
-  ItemId reward = Item_FromName(tierTables[tier][picked].item);
+  ItemId reward = Item_FromName(table->entries[picked].item);
   if (reward == ITEM_NONE) {
     TraceLog(LOG_WARNING, "[mystery_box] unknown reward item '%s'",
-             tierTables[tier][picked].item);
+             table->entries[picked].item);
     return true;
   }
   ItemStack add = {reward, 1, {0, 0}};
@@ -120,8 +152,8 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
   infoDrawn = 0;
   if (tier < 0 || tier >= VOLT_COUNT)
     return;
-  const MysteryEntry *table = tierTables[tier];
-  int count = tierTableCount[tier];
+  const MysteryBoxTable *table = Table((VoltageTier)tier);
+  int count = table != NULL ? table->count : 0;
   int cols = 8;
   float slot = Ui_Scale(48);
   float gap = Ui_Scale(8);
@@ -130,7 +162,7 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
   float x0 = (float)l->panelX + ((float)l->panelW - gridW) * 0.5f;
   float y0 = (float)l->contentY + Ui_Scale(8);
   for (int i = 0; i < count && infoDrawn < MYSTERY_INFO_MAX; i++) {
-    ItemId id = Item_FromName(table[i].item);
+    ItemId id = Item_FromName(table->entries[i].item);
     if (id == ITEM_NONE)
       continue;
     infoStacks[infoDrawn] = (ItemStack){id, 1, {0, 0}};
@@ -151,7 +183,8 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
   if (tier < 0 || tier >= VOLT_COUNT)
     return;
   float fs = Ui_Scale(20);
-  int count = tierTableCount[tier];
+  const MysteryBoxTable *table = Table((VoltageTier)tier);
+  int count = table != NULL ? table->count : 0;
   if (count <= 0 || infoDrawn == 0) {
     const char *empty = "No rewards configured for this tier";
     float ew = MeasureTextEx(Ui_Font(), empty, fs, 0).x;
@@ -169,7 +202,7 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
     GuiSlot *slot = &scr->slots[i];
     if (slot->index < 0 || slot->index >= count)
       continue;
-    const MysteryEntry *e = &tierTables[tier][slot->index];
+    const MysteryEntry *e = &table->entries[slot->index];
     char pct[16];
     snprintf(pct, sizeof(pct), "%d%%", e->chance);
     float pfs = Ui_Scale(16);
@@ -216,16 +249,9 @@ static bool MysteryBoxSourceInfo(GameState *game, ItemId item, FluidId fluid,
   if (it == NULL || it->name == NULL)
     return false;
   int sourceTier = -1;
-  for (int t = 0; t < VOLT_COUNT && sourceTier < 0; t++) {
-    const MysteryEntry *table = tierTables[t];
-    int count = tierTableCount[t];
-    for (int i = 0; i < count; i++) {
-      if (strcmp(table[i].item, it->name) == 0) {
-        sourceTier = t;
-        break;
-      }
-    }
-  }
+  for (int t = 0; t < VOLT_COUNT && sourceTier < 0; t++)
+    if (ChanceFor((VoltageTier)t, it->name) > 0)
+      sourceTier = t;
   if (sourceTier < 0)
     return false;
   EnsureBoxIds();
@@ -261,15 +287,12 @@ static bool MysteryBoxInfo(GameState *game, ItemId item, FluidId fluid,
 }
 
 static void MysteryBoxInit(void) {
-  tierTables[VOLT_ULV] = ulvTable;
-  tierTableCount[VOLT_ULV] =
-      (int)(sizeof(ulvTable) / sizeof(ulvTable[0]));
-  for (int t = 0; t < VOLT_COUNT; t++) {
-    if (tierTableCount[t] > 0 && !TableValid(tierTables[t], tierTableCount[t])) {
-      TraceLog(LOG_WARNING, "[mystery_box] invalid table for tier %d", t);
-      tierTableCount[t] = 0;
-    }
-  }
+  MYSTERY_BOX_REGISTER_TABLE(
+      VOLT_ULV, {"Tin Dust", 10}, {"Copper Dust", 10}, {"Iron Dust", 10},
+      {"Lead Dust", 10}, {"Coal Dust", 10}, {"Stone Dust", 5}, {"Sand", 5},
+      {"Clay", 5}, {"Kaolin Dust", 5}, {"Rubber", 5}, {"Resin", 5},
+      {"Circuit Board", 5}, {"ULV Circuit", 5}, {"Gasket", 5},
+      {"Steel Plate", 5});
 
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     const char *tierName = VoltageTier_Name(t);
