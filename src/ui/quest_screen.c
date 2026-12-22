@@ -145,12 +145,14 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
 
   bool questValid = false;
   if (selectedQuest >= 0 && selectedQuest < Quests_Count() &&
-      Quests_ByIndex(selectedQuest)->chapter == selectedChapter)
+      Quests_ByIndex(selectedQuest)->chapter == selectedChapter &&
+      Quests_IsUnlocked(&game->world, selectedQuest))
     questValid = true;
   if (!questValid) {
     selectedQuest = -1;
     for (int i = 0; i < Quests_Count(); i++)
-      if (Quests_ByIndex(i)->chapter == selectedChapter) {
+      if (Quests_ByIndex(i)->chapter == selectedChapter &&
+          Quests_IsUnlocked(&game->world, i)) {
         selectedQuest = i;
         break;
       }
@@ -179,6 +181,11 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   QuestGraphNode nodes[QUEST_GRAPH_MAX];
   int nodeCount =
       Quests_LayoutChapter(selectedChapter, nodes, QUEST_GRAPH_MAX);
+  int shownNodes = 0;
+  for (int i = 0; i < nodeCount; i++)
+    if (Quests_IsUnlocked(&game->world, nodes[i].quest))
+      nodes[shownNodes++] = nodes[i];
+  nodeCount = shownNodes;
 
   bool inCanvas = CheckCollisionPointRec(mouse, canvas);
   if (inCanvas) {
