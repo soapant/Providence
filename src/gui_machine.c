@@ -790,7 +790,7 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
   float fs = Ui_Scale(30);
   float lh = fs * 1.3f;
   float cx = (float)screen->panelX + (float)screen->panelW * 0.5f -
-              Ui_Scale(24);
+              Ui_Scale(146);
   float ty = (float)screen->contentY + Ui_Scale(8);
   float maxW = (float)screen->panelW - Ui_Scale(32);
 
