@@ -759,6 +759,41 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Lime Mud"
+    },
+    {
+      "name": "SMD Capacitor",
+      "icon": "assets/item/smd_capacitor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "SMD Capacitor"
+    },
+    {
+      "name": "SMD Diode",
+      "icon": "assets/item/smd_diode.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "SMD Diode"
+    },
+    {
+      "name": "SMD Inductor",
+      "icon": "assets/item/smd_inductor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "SMD Inductor"
+    },
+    {
+      "name": "SMD Resistor",
+      "icon": "assets/item/smd_resistor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "SMD Resistor"
+    },
+    {
+      "name": "SMD Transistor",
+      "icon": "assets/item/smd_transistor.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "SMD Transistor"
     }
   ]
 }
