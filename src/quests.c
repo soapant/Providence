@@ -1,4 +1,5 @@
 #include "quests.h"
+#include "input.h"
 #include "block.h"
 #include "deps/stb_ds.h"
 #include "fluids.h"
@@ -657,9 +658,13 @@ static bool QuestKeybind(GameState *game, void *user) {
 
 void Quests_Init(void) {
   World_RegisterSaveSection("quests", Quests_SaveWrite, Quests_SaveRead, NULL);
-  Input_RegisterKeybind(INPUT_QUESTS,
-                        KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
-                        QuestKeybind, NULL);
+  InputAction action =
+      Input_RegisterAction("world.quests", "Quest Book", "World",
+                           INPUT_CTX_WORLD | INPUT_CTX_INVENTORY,
+                           Input_KeyFromName("`"), 0);
+  if (action != INPUT_ACTION_INVALID)
+    Input_RegisterKeybind(action, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
+                          QuestKeybind, NULL);
   ItemDef def = {0};
   def.name = "Quest Book";
   def.displayName = "Quest Book";

@@ -37,8 +37,6 @@ typedef enum InputAction {
   INPUT_PULL_NEARBY,
   INPUT_MAP,
   INPUT_PRODUCTION,
-  INPUT_BACKPACK,
-  INPUT_QUESTS,
   INPUT_COMMAND,
   INPUT_HOTBAR_1,
   INPUT_HOTBAR_2,
@@ -72,6 +70,9 @@ typedef enum InputAction {
   INPUT_COUNT
 } InputAction;
 
+#define INPUT_MAX_ACTIONS 128
+#define INPUT_ACTION_INVALID ((InputAction)-1)
+
 typedef struct InputActionDef {
   const char *id;
   const char *label;
@@ -83,6 +84,10 @@ typedef struct InputActionDef {
 
 void Input_Init(void);
 void Input_DisableExitKey(void);
+InputAction Input_RegisterAction(const char *id, const char *label,
+                                 const char *category, unsigned contexts,
+                                 int defaultPrimary, int defaultSecondary);
+int Input_KeyFromName(const char *name);
 int Input_ActionCount(void);
 const InputActionDef *Input_ActionDefAt(int index);
 const InputActionDef *Input_ActionDef(InputAction action);

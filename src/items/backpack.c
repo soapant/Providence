@@ -1,5 +1,6 @@
 #include "items.h"
 #include "game.h"
+#include "input.h"
 #include "gui.h"
 #include "module_init.h"
 #include "recipes.h"
@@ -68,8 +69,13 @@ static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
 }
 
 static void BackpackInit(void) {
-  Input_RegisterKeybind(INPUT_BACKPACK, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
-                        BackpackKeybind, NULL);
+  InputAction action =
+      Input_RegisterAction("world.backpack", "Backpack", "World",
+                           INPUT_CTX_WORLD | INPUT_CTX_INVENTORY,
+                           Input_KeyFromName("B"), 0);
+  if (action != INPUT_ACTION_INVALID)
+    Input_RegisterKeybind(action, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
+                          BackpackKeybind, NULL);
   ItemInstance_RegisterKind(&backpackKind);
   Item_RegisterUseRuleKind("backpack", BackpackUse);
   static ItemDef def = {

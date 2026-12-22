@@ -24,9 +24,13 @@ int main(void) {
   World w;
   World_Init(&w, 0);
   Input_ResetDefaults();
-  int reboundPrimary = Input_ActionPrimaryKey(INPUT_BACKPACK);
-  int reboundSecondary = Input_ActionPrimaryKey(INPUT_QUESTS);
-  Input_SetBindingKeys(INPUT_MAP, reboundPrimary, reboundSecondary);
+  InputAction dynamic =
+      Input_RegisterAction("test.dynamic", "Dynamic Test", "Test",
+                           INPUT_CTX_WORLD, Input_KeyFromName("Z"), 0);
+  assert(dynamic != INPUT_ACTION_INVALID);
+  int reboundPrimary = Input_ActionPrimaryKey(INPUT_PRODUCTION);
+  int reboundSecondary = Input_ActionPrimaryKey(INPUT_INVENTORY);
+  Input_SetBindingKeys(dynamic, reboundPrimary, reboundSecondary);
   ItemStack mainInv[36];
   memset(mainInv, 0, sizeof(mainInv));
   ItemStack craftInv[9];
@@ -51,12 +55,12 @@ int main(void) {
   assert(m2[0].id == Item_FromName("Furnace") && m2[0].count == 3);
   assert(World_GetBlock(&w, 5, -30, 7) == Block_FromName("Stone"));
   Input_ResetDefaults();
-  assert(Input_ActionPrimaryKey(INPUT_MAP) != reboundPrimary);
+  assert(Input_ActionPrimaryKey(dynamic) != reboundPrimary);
   ok = World_Load(&w, &pos, &yaw, &pitch, "/tmp/pv.save", m2, 36, c2, 9, &cur2,
                   &hs);
   assert(ok);
-  assert(Input_ActionPrimaryKey(INPUT_MAP) == reboundPrimary);
-  assert(Input_ActionSecondaryKey(INPUT_MAP) == reboundSecondary);
+  assert(Input_ActionPrimaryKey(dynamic) == reboundPrimary);
+  assert(Input_ActionSecondaryKey(dynamic) == reboundSecondary);
   unlink("/tmp/pv.save");
   World_Unload(&w);
   CloseWindow();

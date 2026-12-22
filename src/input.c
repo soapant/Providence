@@ -2,13 +2,16 @@
 #include "deps/raylib.h"
 #include <stdio.h>
 #include <string.h>
+#include <strings.h>
+
+#define INPUT_KEY_SCAN_MAX 512
 
 typedef struct InputBinding {
   int primary;
   int secondary;
 } InputBinding;
 
-static const InputActionDef actionDefs[] = {
+static const InputActionDef coreDefs[] = {
     [INPUT_MOD_CTRL] = {"mod.ctrl", "Control", "Modifiers", INPUT_CTX_GLOBAL,
                         KEY_LEFT_CONTROL, KEY_RIGHT_CONTROL},
     [INPUT_MOD_SHIFT] = {"mod.shift", "Shift", "Modifiers", INPUT_CTX_GLOBAL,
@@ -45,10 +48,6 @@ static const InputActionDef actionDefs[] = {
                   KEY_M, 0},
     [INPUT_PRODUCTION] = {"world.production", "Production View", "World",
                          INPUT_CTX_WORLD | INPUT_CTX_STATS, KEY_P, 0},
-    [INPUT_BACKPACK] = {"world.backpack", "Backpack", "World",
-                       INPUT_CTX_WORLD | INPUT_CTX_INVENTORY, KEY_B, 0},
-    [INPUT_QUESTS] = {"world.quests", "Quest Book", "World",
-                     INPUT_CTX_WORLD | INPUT_CTX_INVENTORY, KEY_GRAVE, 0},
     [INPUT_COMMAND] = {"world.command", "Command Console", "World",
                       INPUT_CTX_WORLD, KEY_SLASH, 0},
     [INPUT_HOTBAR_1] = {"hotbar.1", "Hotbar 1", "World", INPUT_CTX_WORLD,
@@ -114,14 +113,25 @@ static const InputActionDef actionDefs[] = {
                           "Inventory & GUI", INPUT_CTX_RECIPE, KEY_C, 0},
 };
 
-_Static_assert(sizeof(actionDefs) / sizeof(actionDefs[0]) == INPUT_COUNT,
+_Static_assert(sizeof(coreDefs) / sizeof(coreDefs[0]) == INPUT_COUNT,
                "input action table must match InputAction");
 
-static InputBinding bindings[INPUT_COUNT];
+static InputActionDef dynamicDefs[INPUT_MAX_ACTIONS - INPUT_COUNT];
+static int dynamicCount;
+static InputBinding bindings[INPUT_MAX_ACTIONS];
 static bool inputInitialized;
 
+static const InputActionDef *InputDefAtInternal(int index) {
+  if (index < 0)
+    return NULL;
+  if (index < INPUT_COUNT)
+    return &coreDefs[index];
+  int dynamic = index - INPUT_COUNT;
+  return dynamic < dynamicCount ? &dynamicDefs[dynamic] : NULL;
+}
+
 static bool InputValid(InputAction action) {
-  return (int)action >= 0 && action < INPUT_COUNT;
+  return (int)action >= 0 && (int)action < INPUT_COUNT + dynamicCount;
 }
 
 static void InputInitInternal(void) {
@@ -129,8 +139,8 @@ static void InputInitInternal(void) {
     return;
   inputInitialized = true;
   for (int i = 0; i < INPUT_COUNT; i++) {
-    bindings[i].primary = actionDefs[i].defaultPrimary;
-    bindings[i].secondary = actionDefs[i].defaultSecondary;
+    bindings[i].primary = coreDefs[i].defaultPrimary;
+    bindings[i].secondary = coreDefs[i].defaultSecondary;
   }
 }
 
@@ -138,32 +148,78 @@ void Input_Init(void) { InputInitInternal(); }
 
 void Input_DisableExitKey(void) { SetExitKey(KEY_NULL); }
 
-int Input_ActionCount(void) { return INPUT_COUNT; }
+InputAction Input_RegisterAction(const char *id, const char *label,
+                                 const char *category, unsigned contexts,
+                                 int defaultPrimary, int defaultSecondary) {
+  InputInitInternal();
+  if (id == NULL || id[0] == '\0' || label == NULL || category == NULL)
+    return INPUT_ACTION_INVALID;
+  for (int i = 0; i < INPUT_COUNT + dynamicCount; i++) {
+    const InputActionDef *d = InputDefAtInternal(i);
+    if (d != NULL && strcmp(d->id, id) == 0)
+      return (InputAction)i;
+  }
+  if (dynamicCount >= INPUT_MAX_ACTIONS - INPUT_COUNT)
+    return INPUT_ACTION_INVALID;
+  int index = INPUT_COUNT + dynamicCount++;
+  dynamicDefs[index - INPUT_COUNT] = (InputActionDef){
+      id, label, category, contexts, defaultPrimary, defaultSecondary};
+  bindings[index].primary = defaultPrimary;
+  bindings[index].secondary = defaultSecondary;
+  return (InputAction)index;
+}
+
+int Input_KeyFromName(const char *name) {
+  if (name == NULL || name[0] == '\0')
+    return 0;
+  if (name[1] == '\0') {
+    unsigned char c = (unsigned char)name[0];
+    if (c >= 'a' && c <= 'z')
+      c = (unsigned char)(c - 'a' + 'A');
+    if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))
+      return (int)c;
+  }
+  for (int key = 1; key < INPUT_KEY_SCAN_MAX; key++) {
+    const char *keyName = GetKeyName(key);
+    if (keyName != NULL && strcasecmp(keyName, name) == 0)
+      return key;
+  }
+  return 0;
+}
+
+int Input_ActionCount(void) {
+  InputInitInternal();
+  return INPUT_COUNT + dynamicCount;
+}
 
 const InputActionDef *Input_ActionDefAt(int index) {
-  if (index < 0 || index >= INPUT_COUNT)
-    return NULL;
-  return &actionDefs[index];
+  InputInitInternal();
+  return InputDefAtInternal(index);
 }
 
 const InputActionDef *Input_ActionDef(InputAction action) {
-  return InputValid(action) ? &actionDefs[action] : NULL;
+  InputInitInternal();
+  return InputValid(action) ? InputDefAtInternal((int)action) : NULL;
 }
 
 const char *Input_ActionId(InputAction action) {
-  return InputValid(action) ? actionDefs[action].id : "";
+  const InputActionDef *d = Input_ActionDef(action);
+  return d != NULL ? d->id : "";
 }
 
 const char *Input_ActionLabel(InputAction action) {
-  return InputValid(action) ? actionDefs[action].label : "";
+  const InputActionDef *d = Input_ActionDef(action);
+  return d != NULL ? d->label : "";
 }
 
 const char *Input_ActionCategory(InputAction action) {
-  return InputValid(action) ? actionDefs[action].category : "";
+  const InputActionDef *d = Input_ActionDef(action);
+  return d != NULL ? d->category : "";
 }
 
 unsigned Input_ActionContexts(InputAction action) {
-  return InputValid(action) ? actionDefs[action].contexts : 0;
+  const InputActionDef *d = Input_ActionDef(action);
+  return d != NULL ? d->contexts : 0;
 }
 
 static bool KeyDown(int key) { return key != 0 && IsKeyDown(key); }
@@ -229,26 +285,32 @@ void Input_SetBindingKeys(InputAction action, int primary, int secondary) {
 
 void Input_ResetBinding(InputAction action) {
   InputInitInternal();
-  if (!InputValid(action))
+  const InputActionDef *d = InputValid(action) ? InputDefAtInternal((int)action)
+                                                : NULL;
+  if (d == NULL)
     return;
-  bindings[action].primary = actionDefs[action].defaultPrimary;
-  bindings[action].secondary = actionDefs[action].defaultSecondary;
+  bindings[action].primary = d->defaultPrimary;
+  bindings[action].secondary = d->defaultSecondary;
 }
 
 void Input_ResetDefaults(void) {
   InputInitInternal();
-  for (int i = 0; i < INPUT_COUNT; i++) {
-    bindings[i].primary = actionDefs[i].defaultPrimary;
-    bindings[i].secondary = actionDefs[i].defaultSecondary;
+  for (int i = 0; i < INPUT_COUNT + dynamicCount; i++) {
+    const InputActionDef *d = InputDefAtInternal(i);
+    bindings[i].primary = d->defaultPrimary;
+    bindings[i].secondary = d->defaultSecondary;
   }
 }
 
 int Input_ActionFromId(const char *id) {
+  InputInitInternal();
   if (id == NULL)
     return -1;
-  for (int i = 0; i < INPUT_COUNT; i++)
-    if (strcmp(actionDefs[i].id, id) == 0)
+  for (int i = 0; i < INPUT_COUNT + dynamicCount; i++) {
+    const InputActionDef *d = InputDefAtInternal(i);
+    if (d != NULL && strcmp(d->id, id) == 0)
       return i;
+  }
   return -1;
 }
 
