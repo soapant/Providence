@@ -19,13 +19,15 @@ static void InfiniteSourceTick(MachineContext *ctx) {
   BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
   if (e == NULL)
     return;
-  e->amount = e->capacity;
   EnergyCapability cap = {0};
   if (!World_GetEnergyCapability(ctx->world, ctx->x, ctx->y, ctx->z, &cap))
     return;
-  EnergyCap_PushToNeighbors(&cap, 0, UINT64_MAX);
-  if (e->amount < e->capacity)
+  for (int pass = 0; pass < 64; pass++) {
     e->amount = e->capacity;
+    if (EnergyCap_PushToNeighbors(&cap, 0, UINT64_MAX) == 0)
+      break;
+  }
+  e->amount = e->capacity;
 }
 
 static void InfiniteSourceInit(void) {
