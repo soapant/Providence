@@ -93,7 +93,7 @@ static void DrawTaskRow(GameState *game, const QuestTask *task, float x,
   if (have > task->count)
     have = task->count;
   ItemStack st = {task->item, 1, {0, 0}};
-  DrawStackIcon(&st, x, y, Ui_Scale(32), false);
+  DrawStackIcon(&st, x, y - Ui_Scale(4), Ui_Scale(32), false);
   char text[160];
   const Item *it = Item_Get(task->item);
   snprintf(text, sizeof(text), "%s %llu / %llu", it != NULL ? it->name : "?",
@@ -405,7 +405,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       }
     } else {
       ItemStack st = {rw->options[0], 1, {0, 0}};
-      DrawStackIcon(&st, dx, dy, Ui_Scale(28), false);
+      DrawStackIcon(&st, dx, dy - Ui_Scale(4), Ui_Scale(28), false);
       char text[128];
       const Item *it = Item_Get(rw->options[0]);
       snprintf(text, sizeof(text), "%llu %s",
