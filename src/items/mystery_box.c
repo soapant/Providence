@@ -158,11 +158,32 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
     return;
   const MysteryBoxTable *table = Table((VoltageTier)tier);
   int count = table != NULL ? table->count : 0;
-  int cols = 14;
-  float slot = Ui_Scale(32);
-  float gap = Ui_Scale(4);
-  float rowH = slot + Ui_Scale(14);
-  float gridW = (float)cols * slot + (float)(cols - 1) * gap;
+  int availW = l->panelW - 2 * l->pad;
+  int availH = l->panelY + l->panelH - l->contentY - (int)Ui_Scale(12);
+  int gap = (int)Ui_Scale(4);
+  int labelH = (int)Ui_Scale(14);
+  int minSlot = (int)Ui_Scale(20);
+  int maxSlot = (int)Ui_Scale(60);
+  int step = (int)Ui_Scale(2);
+  if (step < 1)
+    step = 1;
+  int slotPx = minSlot;
+  int cols = (availW + gap) / (slotPx + gap);
+  if (cols < 1)
+    cols = 1;
+  for (int cand = maxSlot; cand >= minSlot; cand -= step) {
+    int c = (availW + gap) / (cand + gap);
+    int r = availH / (cand + labelH);
+    if (c > 0 && r > 0 && c * r >= count) {
+      slotPx = cand;
+      cols = c;
+      break;
+    }
+  }
+  float slot = (float)slotPx;
+  float gapF = (float)gap;
+  float rowH = (float)(slotPx + labelH);
+  float gridW = (float)cols * slot + (float)(cols - 1) * gapF;
   float x0 = (float)l->panelX + ((float)l->panelW - gridW) * 0.5f;
   float y0 = (float)l->contentY + Ui_Scale(8);
   for (int i = 0; i < count && infoDrawn < MYSTERY_INFO_MAX; i++) {
@@ -173,7 +194,7 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
     infoStacks[infoDrawn] = (ItemStack){id, (U128)rewardCount, {0, 0}};
     int col = infoDrawn % cols;
     int row = infoDrawn / cols;
-    Rectangle r = {x0 + (float)col * (slot + gap),
+    Rectangle r = {x0 + (float)col * (slot + gapF),
                    y0 + (float)row * rowH, slot, slot};
     Gui_AddSlotEx(scr, r, &infoStacks[infoDrawn],
                   GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_NO_QUICK |
@@ -217,14 +238,14 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
       snprintf(pct, sizeof(pct), "%.0f%%", chance);
     else
       snprintf(pct, sizeof(pct), "%.1f%%", chance);
-    float pfs = Ui_Scale(12);
+    float pfs = Ui_Scale(14);
     float pw = MeasureTextEx(Ui_Font(), pct, pfs, 0).x;
     Color col = chance >= 20.0   ? (Color){255, 210, 90, 255}
                 : chance >= 10.0 ? WHITE
                                   : LIGHTGRAY;
     DrawTextEx(Ui_Font(), pct,
                (Vector2){slot->rect.x + (slot->rect.width - pw) * 0.5f,
-                         slot->rect.y + slot->rect.height + 2.0f},
+                         slot->rect.y + slot->rect.height + 1.0f},
                pfs, 0, col);
     if (!CheckCollisionPointRec(mouse, slot->rect))
       continue;
