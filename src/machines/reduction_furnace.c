@@ -17,7 +17,7 @@ static void ReductionFurnaceInit(void) {
       .baseName = "Reduction Furnace",
       .overlayTex = "assets/block/machines/ore_washer_overlay.png",
       .recipeId = REDUCTION_RECIPE_ID,
-      .minTier = VOLT_EV,
+      .minTier = VOLT_LV,
       .slots = slots,
       .fluidTanks =
           {

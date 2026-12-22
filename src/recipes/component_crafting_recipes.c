@@ -134,3 +134,21 @@ RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   shaped("1 Plain Bushing", "PP.", ".T.", "...", "P=Tin Pipe",
          "T=~1 tool:hammer");
 }
+
+RECIPE_MODULE(SiliconReductionRecipes, "reduction_furnace", VOLT_LV) {
+  recipe("2 Silica Dust + 2 Carbon Dust -> 1 Silicon Dust + "
+         "1000 mB carbon_monoxide | 10s");
+}
+
+RECIPE_MODULE(SiliconCrystalRecipes, "crystal_puller", VOLT_LV) {
+  recipe("1 Silicon Ingot + 100 mB lubricant -> 2 Silicon Boule | 20s");
+}
+
+RECIPE_MODULE(SiliconWaferRecipes, "wafer_saw", VOLT_LV) {
+  recipe("1 Silicon Boule + 100 mB lubricant -> 16 Silicon Wafer | 10s");
+}
+
+RECIPE_MODULE(SiliconLithographyRecipes, "lithography_machine", VOLT_LV) {
+  recipe("1 Silicon Wafer + 100 mB Photoresist -> "
+         "1 Patterned Silicon Wafer | 5s");
+}

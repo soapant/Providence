@@ -19,8 +19,12 @@ static void WaferSawInit(void) {
       .baseName = "Wafer Saw",
       .overlayTex = "assets/block/machines/wafer_saw_overlay.png",
       .recipeId = WAFER_SAW_RECIPE_ID,
-      .minTier = VOLT_EV,
+      .minTier = VOLT_LV,
       .slots = waferSawSlots,
+      .fluidTanks =
+          {
+              {.input = true},
+          },
       .defaultTime = 400,
   };
   Machine_RegisterSimple(&def);

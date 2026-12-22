@@ -11,4 +11,5 @@ RECIPE_MODULE(FurnaceRelationRecipes, "furnace", VOLT_ULV) {
   recipe("1 Cast Iron Dust -> 1 Cast Iron Ingot");
   recipe("1 Solder Dust -> 1 Solder Ingot");
   recipe("1 Graphite Dust -> 1 Graphite Ingot");
+  recipe("1 Silicon Dust -> 1 Silicon Ingot");
 }

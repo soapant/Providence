@@ -128,3 +128,10 @@ RECIPE_MODULE(SilicateLeachRecipes, "chemical_reactor", VOLT_LV) {
   recipe("1000 mB Final Brine + 1000 mB Carbon Dioxide -> "
          "1 Calcite Dust + 1000 mB Mother Liquor | 10s");
 }
+
+RECIPE_MODULE(AdvancedCircuitChemicalRecipes, "chemical_reactor", VOLT_LV) {
+  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
+                     "1 Circuit Board + 100 mB Photoresist + "
+                     "500 mB ferric_chloride -> 2 Advanced Circuit Board + "
+                     "500 mB acid_tailings | 10s");
+}

@@ -9,8 +9,28 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
   recipe("1 Circuit Board + 2 Resistor + 2 Capacitor +"
          "200mB molten_solder -> 1 ULV Circuit");
 
-  recipe("1 Advanced Circuit Board + 1 SMD Resistor + 1 SMD Capacitor + 1 SMD Inductor + 1 SMD Transistor -> 1 "
-         "LV Circuit");
+  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
+                     "1 Advanced Circuit Board + 1 SMD Resistor + "
+                     "1 SMD Capacitor + 1 SMD Inductor -> 1 LV Circuit");
+  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
+                     "1 Advanced Circuit Board + 2 SMD Resistor + "
+                     "2 SMD Capacitor + 1 SMD Inductor + 1 SMD Transistor + "
+                     "1 SMD Diode -> 2 LV Circuit");
+  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
+                     "1 Ceramic Tube + 2 Carbon Dust + 2 Tin Foil -> "
+                     "4 SMD Resistor");
+  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
+                     "1 Ceramic Tube + 2 Bismuth Foil + 2 Tin Foil -> "
+                     "4 SMD Capacitor");
+  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
+                     "1 Ceramic Tube + 4 Tin Fine Wire -> 4 SMD Inductor");
+  recipe_tier(VOLT_LV, "1 Patterned Silicon Wafer + 2 Molding Compound + "
+                       "2 Tin Foil -> 4 SMD Transistor");
+  recipe_tier(VOLT_LV, "1 Patterned Silicon Wafer + 1 Molding Compound + "
+                       "1 Tin Foil + 1 Silicon Dust -> 4 SMD Diode");
+  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
+                     "2 Circuit Board + 1 Copper Clad Laminate + 2 Resin "
+                     "-> 1 Advanced Circuit Board");
   recipe("8 Oak Planks -> 1 Chest | mode:8");
   recipe("8 Cobblestone -> 1 Furnace | mode:8");
   recipe_tier(VOLT_LV, "2 Steel Plate + 2 PVC Sheet + 1 Gasket -> "

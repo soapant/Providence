@@ -801,7 +801,13 @@
       "maxStack": 64,
       "type": "material",
       "displayName": "Advanced Circuit Board"
+    },
+    {
+      "name": "Silicon Boule",
+      "icon": "assets/item/silicon_boule.png",
+      "maxStack": 64,
+      "type": "material",
+      "displayName": "Silicon Boule"
     }
-
   ]
 }

@@ -275,16 +275,16 @@ static void BuildMachineRecipes(bool assembler) {
       "1 material_busbar + 1 voltage_breaker",
       assembler);
   MachineRecipeRange("Crystal Puller",
-      "1 Stainless Steel Gas Tank + 2 Ceramic Fibre Insulation +"
+      "1 Steel Gas Tank + 2 Ceramic Fibre Insulation +"
       "2 voltage_motor + 1 Steel Leadscrew + 1 voltage_pump +"
       "1 Plc + 1 voltage_field_generator",
       assembler);
   MachineRecipeRange("Wafer Saw",
       "2 material_channel + 2 voltage_motor + 4 material_rollers +"
-      "1 Diamond 1x Wire + 1 voltage_pump + 2 Steel Linear Guide + 1 Plc",
+      "4 material_wire_fine + 1 voltage_pump + 2 Steel Linear Guide + 1 Plc",
       assembler);
   MachineRecipeRange("Lithography Machine",
-      "1 Stainless Steel Gas Tank + 2 material_lens + 2 Steel Linear Guide +"
+      "1 Steel Gas Tank + 2 material_lens + 2 Steel Linear Guide +"
       "2 Steel Leadscrew + 2 voltage_motor +"
       "2 voltage_contactor + 2 voltage_emitter",
       assembler);

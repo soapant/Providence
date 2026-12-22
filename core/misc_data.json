@@ -80,5 +80,13 @@
     "tier": "LV",
     "type": "material",
     "tags": "plastic,plate"
+  },
+  {
+    "name": "Patterned Silicon Wafer",
+    "texture": "assets/item/silicon_wafer.png",
+    "hex": "#dfe9f2",
+    "type": "material",
+    "tags": "wafer",
+    "floor": 50
   }
 ]

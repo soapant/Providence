@@ -20,7 +20,7 @@ static void LithographyMachineInit(void) {
       .baseName = "Lithography Machine",
       .overlayTex = "assets/block/machines/unpacker_overlay.png",
       .recipeId = LITHOGRAPHY_MACHINE_RECIPE_ID,
-      .minTier = VOLT_HV,
+      .minTier = VOLT_LV,
       .slots = lithographyMachineSlots,
       .fluidTanks =
           {
