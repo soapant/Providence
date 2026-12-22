@@ -505,6 +505,32 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
   }
 }
 
+static void DrawStatTooltip(const char *name, const char *line2, Color color2,
+                            const char *line3, Color color3) {
+  const char *lines[3] = {name, line2, line3};
+  Color colors[3] = {WHITE, color2, color3};
+  int count = line3 != NULL ? 3 : 2;
+  float fontSize = 26.0f;
+  float w = 0.0f;
+  for (int i = 0; i < count; i++) {
+    float lw = MeasureTextEx(Ui_Font(), lines[i], fontSize, 0).x;
+    if (lw > w)
+      w = lw;
+  }
+  Vector2 mouse = GetMousePosition();
+  Rectangle r = {mouse.x + 16.0f, mouse.y + 16.0f, w + 16.0f,
+                 fontSize * (float)count + 8.0f + (float)count * 4.0f};
+  if (r.x + r.width > (float)GetScreenWidth())
+    r.x = (float)GetScreenWidth() - r.width - 4.0f;
+  if (r.y + r.height > (float)GetScreenHeight())
+    r.y = (float)GetScreenHeight() - r.height - 4.0f;
+  Ui_DrawTooltipPanel(r);
+  for (int i = 0; i < count; i++)
+    DrawTextEx(Ui_Font(), lines[i],
+               (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize * (float)i},
+               fontSize, 0, colors[i]);
+}
+
 static void DrawEntryTooltip(const PanelEntry *e) {
   if (e == NULL)
     return;
@@ -515,29 +541,7 @@ static void DrawEntryTooltip(const PanelEntry *e) {
   FormatValue(cbuf, sizeof(cbuf), e->consRate, true);
   snprintf(l2, sizeof(l2), "Produced: %s", pbuf);
   snprintf(l3, sizeof(l3), "Consumed: %s", cbuf);
-  float fontSize = 26.0f;
-  float w = MeasureTextEx(Ui_Font(), name, fontSize, 0).x;
-  float w2 = MeasureTextEx(Ui_Font(), l2, fontSize, 0).x;
-  float w3 = MeasureTextEx(Ui_Font(), l3, fontSize, 0).x;
-  if (w2 > w)
-    w = w2;
-  if (w3 > w)
-    w = w3;
-  Vector2 mouse = GetMousePosition();
-  Rectangle r = {mouse.x + 16.0f, mouse.y + 16.0f, w + 16.0f,
-                 fontSize * 3.0f + 20.0f};
-  if (r.x + r.width > (float)GetScreenWidth())
-    r.x = (float)GetScreenWidth() - r.width - 4.0f;
-  if (r.y + r.height > (float)GetScreenHeight())
-    r.y = (float)GetScreenHeight() - r.height - 4.0f;
-  Ui_DrawTooltipPanel(r);
-  DrawTextEx(Ui_Font(), name, (Vector2){r.x + 8.0f, r.y + 6.0f}, fontSize, 0,
-             WHITE);
-  DrawTextEx(Ui_Font(), l2, (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize},
-             fontSize, 0, ColProduced);
-  DrawTextEx(Ui_Font(), l3,
-             (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize * 2.0f}, fontSize, 0,
-             ColConsumed);
+  DrawStatTooltip(name, l2, ColProduced, l3, ColConsumed);
 }
 
 static void DrawMachineTooltip(int machineIndex, int count) {
@@ -545,23 +549,7 @@ static void DrawMachineTooltip(int machineIndex, int count) {
   const char *name = m != NULL ? m->name : "?";
   char l2[64];
   snprintf(l2, sizeof(l2), "Machines: %d", count);
-  float fontSize = 26.0f;
-  float w = MeasureTextEx(Ui_Font(), name, fontSize, 0).x;
-  float w2 = MeasureTextEx(Ui_Font(), l2, fontSize, 0).x;
-  if (w2 > w)
-    w = w2;
-  Vector2 mouse = GetMousePosition();
-  Rectangle r = {mouse.x + 16.0f, mouse.y + 16.0f, w + 16.0f,
-                 fontSize * 2.0f + 16.0f};
-  if (r.x + r.width > (float)GetScreenWidth())
-    r.x = (float)GetScreenWidth() - r.width - 4.0f;
-  if (r.y + r.height > (float)GetScreenHeight())
-    r.y = (float)GetScreenHeight() - r.height - 4.0f;
-  Ui_DrawTooltipPanel(r);
-  DrawTextEx(Ui_Font(), name, (Vector2){r.x + 8.0f, r.y + 6.0f}, fontSize, 0,
-             WHITE);
-  DrawTextEx(Ui_Font(), l2, (Vector2){r.x + 8.0f, r.y + 6.0f + fontSize},
-             fontSize, 0, ColDim);
+  DrawStatTooltip(name, l2, ColDim, NULL, ColDim);
 }
 
 static void DrawMinimapButton(GameState *game) {

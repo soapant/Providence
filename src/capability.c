@@ -135,6 +135,30 @@ static BlockDir CapLocalSide(const CapCtx *ctx, BlockDir worldSide) {
                                ctx ? ctx->facing : BLOCK_FACING_NEG_Z);
 }
 
+static bool CapCtx_PortsAllowed(const CapCtx *ctx) {
+  return ctx->m == NULL || ctx->m->multiblock == NULL ||
+         ctx->origBusKind != BUS_NONE;
+}
+
+static const BlockFluidPort *BlockFluidPortFor(const CapCtx *ctx, int tank) {
+  if (ctx == NULL || ctx->bt == NULL)
+    return NULL;
+  for (int i = 0; i < ctx->bt->fluidPortCount; i++)
+    if (ctx->bt->fluidPorts[i].tank == tank)
+      return &ctx->bt->fluidPorts[i];
+  return NULL;
+}
+
+static const BlockEnergyPort *BlockEnergyPortFor(const CapCtx *ctx,
+                                                 int storage) {
+  if (ctx == NULL || ctx->bt == NULL)
+    return NULL;
+  for (int i = 0; i < ctx->bt->energyPortCount; i++)
+    if (ctx->bt->energyPorts[i].storage == storage)
+      return &ctx->bt->energyPorts[i];
+  return NULL;
+}
+
 static bool FluidPortAllowsSide(const CapCtx *ctx, int tank,
                                 BlockDir worldSide) {
   if (!ctx || worldSide < 0 || worldSide >= BLOCK_DIR_COUNT)
@@ -145,13 +169,8 @@ static bool FluidPortAllowsSide(const CapCtx *ctx, int tank,
       return false;
     return BlockSide_Has(ctx->m->fluidTanks[tank].sides, side);
   }
-  if (ctx->bt == NULL)
-    return false;
-  for (int i = 0; i < ctx->bt->fluidPortCount; i++) {
-    if (ctx->bt->fluidPorts[i].tank == tank)
-      return BlockSide_Has(ctx->bt->fluidPorts[i].sides, side);
-  }
-  return false;
+  const BlockFluidPort *port = BlockFluidPortFor(ctx, tank);
+  return port != NULL && BlockSide_Has(port->sides, side);
 }
 
 static bool EnergyPortAllowsSide(const CapCtx *ctx, int storage,
@@ -164,13 +183,8 @@ static bool EnergyPortAllowsSide(const CapCtx *ctx, int storage,
       return false;
     return BlockSide_Has(ctx->m->energyStorages[storage].sides, side);
   }
-  if (ctx->bt == NULL)
-    return false;
-  for (int i = 0; i < ctx->bt->energyPortCount; i++) {
-    if (ctx->bt->energyPorts[i].storage == storage)
-      return BlockSide_Has(ctx->bt->energyPorts[i].sides, side);
-  }
-  return false;
+  const BlockEnergyPort *port = BlockEnergyPortFor(ctx, storage);
+  return port != NULL && BlockSide_Has(port->sides, side);
 }
 
 static bool EnergyCanReceive(const CapCtx *ctx, int storage) {
@@ -181,12 +195,8 @@ static bool EnergyCanReceive(const CapCtx *ctx, int storage) {
       return false;
     return ctx->m->energyStorages[storage].input;
   }
-  if (ctx->bt == NULL)
-    return false;
-  for (int i = 0; i < ctx->bt->energyPortCount; i++)
-    if (ctx->bt->energyPorts[i].storage == storage)
-      return ctx->bt->energyPorts[i].canReceive;
-  return false;
+  const BlockEnergyPort *port = BlockEnergyPortFor(ctx, storage);
+  return port != NULL && port->canReceive;
 }
 
 static bool EnergyCanExtract(const CapCtx *ctx, int storage) {
@@ -197,12 +207,8 @@ static bool EnergyCanExtract(const CapCtx *ctx, int storage) {
       return false;
     return ctx->m->energyStorages[storage].output;
   }
-  if (ctx->bt == NULL)
-    return false;
-  for (int i = 0; i < ctx->bt->energyPortCount; i++)
-    if (ctx->bt->energyPorts[i].storage == storage)
-      return ctx->bt->energyPorts[i].canExtract;
-  return false;
+  const BlockEnergyPort *port = BlockEnergyPortFor(ctx, storage);
+  return port != NULL && port->canExtract;
 }
 
 bool World_GetFluidCapability(struct World *world, int x, int y, int z,
@@ -212,7 +218,7 @@ bool World_GetFluidCapability(struct World *world, int x, int y, int z,
   CapCtx ctx;
   if (!out || !CapCtx_Init(world, x, y, z, &ctx))
     return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+  if (!CapCtx_PortsAllowed(&ctx))
     return false;
   int count =
       ctx.m ? ctx.m->fluidTankCount : (ctx.bt ? ctx.bt->fluidPortCount : 0);
@@ -231,7 +237,7 @@ bool World_GetItemCapability(struct World *world, int x, int y, int z,
   CapCtx ctx;
   if (!out || !CapCtx_Init(world, x, y, z, &ctx))
     return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+  if (!CapCtx_PortsAllowed(&ctx))
     return false;
   int count = ctx.m ? ctx.m->slotCount
                     : World_BlockStateSlotCount(world, ctx.x, ctx.y, ctx.z);
@@ -248,7 +254,7 @@ bool World_GetEnergyCapability(struct World *world, int x, int y, int z,
   CapCtx ctx;
   if (!out || !CapCtx_Init(world, x, y, z, &ctx))
     return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+  if (!CapCtx_PortsAllowed(&ctx))
     return false;
   int count = ctx.m ? ctx.m->energyStorageCount
                     : (ctx.bt ? ctx.bt->energyPortCount : 0);
@@ -313,7 +319,7 @@ bool World_GetFluidCapabilityOnSide(struct World *world, int x, int y, int z,
   CapCtx ctx;
   if (!CapCtx_Init(world, x, y, z, &ctx))
     return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+  if (!CapCtx_PortsAllowed(&ctx))
     return false;
   int count =
       ctx.m ? ctx.m->fluidTankCount : (ctx.bt ? ctx.bt->fluidPortCount : 0);
@@ -352,7 +358,7 @@ bool World_GetItemCapabilityOnSide(struct World *world, int x, int y, int z,
   CapCtx ctx;
   if (!CapCtx_Init(world, x, y, z, &ctx))
     return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+  if (!CapCtx_PortsAllowed(&ctx))
     return false;
   int count = ctx.m ? ctx.m->slotCount
                     : World_BlockStateSlotCount(world, ctx.x, ctx.y, ctx.z);
@@ -376,7 +382,7 @@ bool World_GetEnergyCapabilityOnSide(struct World *world, int x, int y, int z,
   CapCtx ctx;
   if (!CapCtx_Init(world, x, y, z, &ctx))
     return false;
-  if (ctx.m != NULL && ctx.m->multiblock != NULL && ctx.origBusKind == BUS_NONE)
+  if (!CapCtx_PortsAllowed(&ctx))
     return false;
   int count = ctx.m ? ctx.m->energyStorageCount
                     : (ctx.bt ? ctx.bt->energyPortCount : 0);
@@ -459,12 +465,8 @@ static bool FluidTankCanFill(const CapCtx *ctx, int tank) {
   if (ctx->m != NULL)
     return tank >= 0 && tank < ctx->m->fluidTankCount &&
            ctx->m->fluidTanks[tank].input;
-  if (ctx->bt == NULL)
-    return false;
-  for (int i = 0; i < ctx->bt->fluidPortCount; i++)
-    if (ctx->bt->fluidPorts[i].tank == tank)
-      return ctx->bt->fluidPorts[i].canFill;
-  return false;
+  const BlockFluidPort *port = BlockFluidPortFor(ctx, tank);
+  return port != NULL && port->canFill;
 }
 
 static bool FluidTankCanDrain(const CapCtx *ctx, int tank) {
@@ -473,12 +475,8 @@ static bool FluidTankCanDrain(const CapCtx *ctx, int tank) {
   if (ctx->m != NULL)
     return tank >= 0 && tank < ctx->m->fluidTankCount &&
            ctx->m->fluidTanks[tank].output;
-  if (ctx->bt == NULL)
-    return false;
-  for (int i = 0; i < ctx->bt->fluidPortCount; i++)
-    if (ctx->bt->fluidPorts[i].tank == tank)
-      return ctx->bt->fluidPorts[i].canDrain;
-  return false;
+  const BlockFluidPort *port = BlockFluidPortFor(ctx, tank);
+  return port != NULL && port->canDrain;
 }
 
 static const char *FluidTankTag(const CapCtx *ctx, int tank) {
@@ -488,12 +486,8 @@ static const char *FluidTankTag(const CapCtx *ctx, int tank) {
     return tank >= 0 && tank < ctx->m->fluidTankCount
                ? ctx->m->fluidTanks[tank].fluidTag
                : NULL;
-  if (ctx->bt == NULL)
-    return NULL;
-  for (int i = 0; i < ctx->bt->fluidPortCount; i++)
-    if (ctx->bt->fluidPorts[i].tank == tank)
-      return ctx->bt->fluidPorts[i].fluidTag;
-  return NULL;
+  const BlockFluidPort *port = BlockFluidPortFor(ctx, tank);
+  return port != NULL ? port->fluidTag : NULL;
 }
 
 static uint32_t FluidTransferWithCtx(const CapCtx *srcCtx,

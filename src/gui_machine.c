@@ -190,6 +190,25 @@ Rectangle Gui_RecipeArrowRect(const GuiScreen *screen) {
   return (Rectangle){cx - 52.0f, cy - 30.0f, 108.0f, 60.0f};
 }
 
+void Gui_DrawMachineBadge(GuiScreen *screen, const char *text) {
+  if (screen == NULL || text == NULL)
+    return;
+  float width = MeasureTextEx(Ui_Font(), text, Ui_Scale(20), 0).x + 12.0f;
+  if (width < 70.0f)
+    width = 70.0f;
+  Rectangle r = {
+      (float)(screen->panelX + screen->panelW - GUI_SLOT_PAD - (int)width),
+      (float)(screen->panelY + GUI_SLOT_PAD + 28), width, 24.0f};
+  Color tint = Ui_Tint(false);
+  Color bg = {(unsigned char)(39 * tint.r / 255),
+              (unsigned char)(40 * tint.g / 255),
+              (unsigned char)(59 * tint.b / 255), 255};
+  DrawRectangleRec(r, bg);
+  DrawRectangleLinesEx(r, 1, (Color){120, 120, 140, 200});
+  DrawTextEx(Ui_Font(), text, (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20),
+             0, WHITE);
+}
+
 static bool GuiMachineHasItemInput(const struct MachineDef *m) {
   if (m == NULL)
     return false;
@@ -438,50 +457,90 @@ int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
   return m->fluidTankCount;
 }
 
+typedef struct MachineGuiCounts {
+  int step;
+  int cx;
+  int arrowLeft;
+  int arrowRight;
+  int leftCols;
+  int rightCols;
+  int leftItems;
+  int rightItems;
+  int leftFluids;
+  int rightFluids;
+  int leftItemRows;
+  int rightItemRows;
+  int leftFluidRows;
+  int rightFluidRows;
+  int leftRows;
+  int rightRows;
+  int totalSlots;
+} MachineGuiCounts;
+
+static MachineGuiCounts MachineGuiCounts_Make(const GuiLayout *l,
+                                               const MachineDef *m) {
+  MachineGuiCounts c = {0};
+  c.step = l->slotSize + l->pad;
+  c.cx = l->panelX + l->panelW / 2;
+  c.arrowLeft = c.cx - 46;
+  c.arrowRight = c.cx + 50;
+  c.leftCols =
+      (c.arrowLeft - 12 - l->slotSize - (l->contentX + 12)) / c.step + 1;
+  c.rightCols = (l->panelX + l->panelW - l->pad - l->slotSize -
+                 (c.arrowRight + 12)) /
+                    c.step +
+                1;
+  if (c.leftCols < 1)
+    c.leftCols = 1;
+  if (c.rightCols < 1)
+    c.rightCols = 1;
+  for (int i = 0; i < m->slotCount; i++) {
+    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
+      continue;
+    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
+      c.rightItems++;
+    else
+      c.leftItems++;
+  }
+  for (int t = 0; t < m->fluidTankCount; t++) {
+    if (m->fluidTanks[t].input)
+      c.leftFluids++;
+    else if (m->fluidTanks[t].output)
+      c.rightFluids++;
+  }
+  c.leftItemRows =
+      c.leftItems > 0 ? (c.leftItems + c.leftCols - 1) / c.leftCols : 0;
+  c.rightItemRows =
+      c.rightItems > 0 ? (c.rightItems + c.rightCols - 1) / c.rightCols : 0;
+  c.leftFluidRows =
+      c.leftFluids > 0 ? (c.leftFluids + c.leftCols - 1) / c.leftCols : 0;
+  c.rightFluidRows =
+      c.rightFluids > 0 ? (c.rightFluids + c.rightCols - 1) / c.rightCols : 0;
+  c.leftRows = c.leftItemRows + c.leftFluidRows;
+  c.rightRows = c.rightItemRows + c.rightFluidRows;
+  c.totalSlots = c.leftItems + c.rightItems + c.leftFluids + c.rightFluids;
+  return c;
+}
+
 int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
                                const struct MachineDef *m,
                                ItemStack *previewSlots, bool bound) {
   if (screen == NULL || l == NULL || m == NULL)
     return 0;
-  int step = l->slotSize + l->pad;
+  MachineGuiCounts c = MachineGuiCounts_Make(l, m);
+  int step = c.step;
   int centerY = (l->contentY + l->mainY) / 2;
-  int cx = screen->panelX + screen->panelW / 2;
-  int arrowLeft = cx - 46;
-  int arrowRight = cx + 50;
-  int leftCols = (arrowLeft - 12 - l->slotSize - (l->contentX + 12)) / step + 1;
-  int rightCols = (screen->panelX + screen->panelW - l->pad - l->slotSize -
-                   (arrowRight + 12)) /
-                      step +
-                  1;
-  if (leftCols < 1)
-    leftCols = 1;
-  if (rightCols < 1)
-    rightCols = 1;
-  int leftItems = 0, rightItems = 0, leftFluids = 0, rightFluids = 0;
-  for (int i = 0; i < m->slotCount; i++) {
-    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
-      continue;
-    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
-      rightItems++;
-    else
-      leftItems++;
-  }
-  for (int t = 0; t < m->fluidTankCount; t++) {
-    if (m->fluidTanks[t].input)
-      leftFluids++;
-    else if (m->fluidTanks[t].output)
-      rightFluids++;
-  }
-  int leftItemRows = leftItems > 0 ? (leftItems + leftCols - 1) / leftCols : 0;
-  int rightItemRows =
-      rightItems > 0 ? (rightItems + rightCols - 1) / rightCols : 0;
-  int leftFluidRows =
-      leftFluids > 0 ? (leftFluids + leftCols - 1) / leftCols : 0;
-  int rightFluidRows =
-      rightFluids > 0 ? (rightFluids + rightCols - 1) / rightCols : 0;
-  int leftRows = leftItemRows + leftFluidRows;
-  int rightRows = rightItemRows + rightFluidRows;
-  int totalSlots = leftItems + rightItems + leftFluids + rightFluids;
+  int arrowLeft = c.arrowLeft;
+  int arrowRight = c.arrowRight;
+  int leftCols = c.leftCols;
+  int rightCols = c.rightCols;
+  int leftItems = c.leftItems;
+  int leftFluids = c.leftFluids;
+  int leftItemRows = c.leftItemRows;
+  int rightItemRows = c.rightItemRows;
+  int leftRows = c.leftRows;
+  int rightRows = c.rightRows;
+  int totalSlots = c.totalSlots;
   if (m->kind == MACHINE_KIND_EU_PRODUCER)
     totalSlots++;
   int centerX = screen->panelX + screen->panelW / 2 - l->slotSize / 2;
@@ -557,40 +616,9 @@ void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m,
   if (l == NULL || m == NULL || m->buildGuiSlots != NULL ||
       GuiMachineIsController(m))
     return;
-  int step = l->slotSize + l->pad;
-  int cx = l->panelX + l->panelW / 2;
-  int arrowLeft = cx - 46;
-  int arrowRight = cx + 50;
-  int leftCols = (arrowLeft - 12 - l->slotSize - (l->contentX + 12)) / step + 1;
-  int rightCols =
-      (l->panelX + l->panelW - l->pad - l->slotSize - (arrowRight + 12)) /
-          step +
-      1;
-  if (leftCols < 1)
-    leftCols = 1;
-  if (rightCols < 1)
-    rightCols = 1;
-  int leftItems = 0, rightItems = 0, leftFluids = 0, rightFluids = 0;
-  for (int i = 0; i < m->slotCount; i++) {
-    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
-      continue;
-    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
-      rightItems++;
-    else
-      leftItems++;
-  }
-  for (int t = 0; t < m->fluidTankCount; t++) {
-    if (m->fluidTanks[t].input)
-      leftFluids++;
-    else if (m->fluidTanks[t].output)
-      rightFluids++;
-  }
-  int leftRows = (leftItems > 0 ? (leftItems + leftCols - 1) / leftCols : 0) +
-                 (leftFluids > 0 ? (leftFluids + leftCols - 1) / leftCols : 0);
-  int rightRows =
-      (rightItems > 0 ? (rightItems + rightCols - 1) / rightCols : 0) +
-      (rightFluids > 0 ? (rightFluids + rightCols - 1) / rightCols : 0);
-  int rows = leftRows > rightRows ? leftRows : rightRows;
+  MachineGuiCounts c = MachineGuiCounts_Make(l, m);
+  int step = c.step;
+  int rows = c.leftRows > c.rightRows ? c.leftRows : c.rightRows;
   if (rows <= 3)
     return;
   int newPanelH = l->panelH + (rows - 3) * step;

@@ -1359,9 +1359,7 @@ BlockDir BlockDir_RotateY(BlockDir dir, int steps) {
   return order[n];
 }
 
-BlockDir BlockDir_LocalToWorld(BlockDir local, BlockFacing facing) {
-  if (local == BLOCK_DIR_NEG_Y || local == BLOCK_DIR_POS_Y)
-    return local;
+static int BlockDirFacingRotation(BlockFacing facing) {
   static const BlockDir frontOrder[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z,
                                          BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
   BlockFacing f = (BlockFacing)BlockFacing_Normalize((int)facing);
@@ -1381,34 +1379,19 @@ BlockDir BlockDir_LocalToWorld(BlockDir local, BlockFacing facing) {
     if (frontOrder[i] == frontWorld)
       to = i;
   }
-  int rot = to - from;
-  return BlockDir_RotateY(local, rot);
+  return to - from;
+}
+
+BlockDir BlockDir_LocalToWorld(BlockDir local, BlockFacing facing) {
+  if (local == BLOCK_DIR_NEG_Y || local == BLOCK_DIR_POS_Y)
+    return local;
+  return BlockDir_RotateY(local, BlockDirFacingRotation(facing));
 }
 
 BlockDir BlockDir_WorldToLocal(BlockDir world, BlockFacing facing) {
   if (world == BLOCK_DIR_NEG_Y || world == BLOCK_DIR_POS_Y)
     return world;
-  static const BlockDir frontOrder[4] = {BLOCK_DIR_NEG_X, BLOCK_DIR_NEG_Z,
-                                         BLOCK_DIR_POS_X, BLOCK_DIR_POS_Z};
-  BlockFacing f = (BlockFacing)BlockFacing_Normalize((int)facing);
-  BlockDir frontWorld = BLOCK_DIR_NEG_Z;
-  if (f == BLOCK_FACING_NEG_X)
-    frontWorld = BLOCK_DIR_NEG_X;
-  else if (f == BLOCK_FACING_NEG_Z)
-    frontWorld = BLOCK_DIR_NEG_Z;
-  else if (f == BLOCK_FACING_POS_X)
-    frontWorld = BLOCK_DIR_POS_X;
-  else if (f == BLOCK_FACING_POS_Z)
-    frontWorld = BLOCK_DIR_POS_Z;
-  int from = 1, to = 1;
-  for (int i = 0; i < 4; i++) {
-    if (frontOrder[i] == BLOCK_DIR_NEG_Z)
-      from = i;
-    if (frontOrder[i] == frontWorld)
-      to = i;
-  }
-  int rot = to - from;
-  return BlockDir_RotateY(world, -rot);
+  return BlockDir_RotateY(world, -BlockDirFacingRotation(facing));
 }
 
 void BlockDir_ToOffset(BlockDir dir, int *dx, int *dy, int *dz) {

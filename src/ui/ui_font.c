@@ -145,61 +145,15 @@ static bool Ui_ParseColorMarkup(const char *p, Color *out, size_t *adv) {
   return true;
 }
 
-float Ui_MeasureTextMarkup(const char *text, float fontSize) {
-  if (!text)
-    return 0.0f;
-  float w = 0.0f;
-  char buf[512];
-  int bi = 0;
-  for (const char *p = text; *p;) {
-    if (*p == '^' && (p[1] == 'r' || p[1] == 'R')) {
-      int n1 = Ui_HexNibble(p[2]), n2 = Ui_HexNibble(p[3]),
-          n3 = Ui_HexNibble(p[4]), n4 = Ui_HexNibble(p[5]),
-          n5 = Ui_HexNibble(p[6]), n6 = Ui_HexNibble(p[7]);
-      bool isColor =
-          (n1 >= 0 && n2 >= 0 && n3 >= 0 && n4 >= 0 && n5 >= 0 && n6 >= 0);
-      if (!isColor) {
-        if (bi > 0) {
-          buf[bi] = 0;
-          w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
-          bi = 0;
-        }
-        p += 2;
-        continue;
-      }
-    }
-    if (*p == '^') {
-      size_t adv = 0;
-      Color dummy;
-      if (Ui_ParseColorMarkup(p, &dummy, &adv)) {
-        if (bi > 0) {
-          buf[bi] = 0;
-          w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
-          bi = 0;
-        }
-        p += adv;
-        continue;
-      }
-    }
-    if (bi < (int)sizeof(buf) - 1)
-      buf[bi++] = *p;
-    p++;
-  }
-  if (bi > 0) {
-    buf[bi] = 0;
-    w += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
-  }
-  return w;
-}
+typedef void (*UiMarkupRunFn)(const char *run, Color color, void *user);
 
-void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
-                       Color base) {
-  if (!text)
+static void UiForEachMarkupRun(const char *text, Color base,
+                               UiMarkupRunFn fn, void *user) {
+  if (text == NULL)
     return;
   Color cur = base;
   char buf[512];
   int bi = 0;
-  float x = pos.x;
   for (const char *p = text; *p;) {
     if (*p == '^' && (p[1] == 'r' || p[1] == 'R')) {
       int n1 = Ui_HexNibble(p[2]), n2 = Ui_HexNibble(p[3]),
@@ -210,8 +164,7 @@ void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
       if (!isColor) {
         if (bi > 0) {
           buf[bi] = 0;
-          DrawTextEx(Ui_Font(), buf, (Vector2){x, pos.y}, fontSize, 0, cur);
-          x += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
+          fn(buf, cur, user);
           bi = 0;
         }
         cur = base;
@@ -225,8 +178,7 @@ void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
       if (Ui_ParseColorMarkup(p, &next, &adv)) {
         if (bi > 0) {
           buf[bi] = 0;
-          DrawTextEx(Ui_Font(), buf, (Vector2){x, pos.y}, fontSize, 0, cur);
-          x += MeasureTextEx(Ui_Font(), buf, fontSize, 0).x;
+          fn(buf, cur, user);
           bi = 0;
         }
         cur = next;
@@ -240,6 +192,40 @@ void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
   }
   if (bi > 0) {
     buf[bi] = 0;
-    DrawTextEx(Ui_Font(), buf, (Vector2){x, pos.y}, fontSize, 0, cur);
+    fn(buf, cur, user);
   }
+}
+
+typedef struct {
+  float fontSize;
+  float width;
+} UiMarkupMeasureCtx;
+
+static void UiMeasureMarkupRun(const char *run, Color color, void *user) {
+  (void)color;
+  UiMarkupMeasureCtx *ctx = user;
+  ctx->width += MeasureTextEx(Ui_Font(), run, ctx->fontSize, 0).x;
+}
+
+float Ui_MeasureTextMarkup(const char *text, float fontSize) {
+  UiMarkupMeasureCtx ctx = {fontSize, 0.0f};
+  UiForEachMarkupRun(text, WHITE, UiMeasureMarkupRun, &ctx);
+  return ctx.width;
+}
+
+typedef struct {
+  Vector2 pos;
+  float fontSize;
+} UiMarkupDrawCtx;
+
+static void UiDrawMarkupRun(const char *run, Color color, void *user) {
+  UiMarkupDrawCtx *ctx = user;
+  DrawTextEx(Ui_Font(), run, ctx->pos, ctx->fontSize, 0, color);
+  ctx->pos.x += MeasureTextEx(Ui_Font(), run, ctx->fontSize, 0).x;
+}
+
+void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
+                       Color base) {
+  UiMarkupDrawCtx ctx = {pos, fontSize};
+  UiForEachMarkupRun(text, base, UiDrawMarkupRun, &ctx);
 }

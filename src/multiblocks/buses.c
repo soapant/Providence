@@ -106,6 +106,17 @@ static uint32_t BusFluidCapacity(VoltageTier tier) {
   return cap > UINT32_MAX ? UINT32_MAX : (uint32_t)cap;
 }
 
+static void BusCasingPaths(const char *tierLower, char *top, size_t topCap,
+                           char *side, size_t sideCap, char *bottom,
+                           size_t bottomCap) {
+  snprintf(top, topCap, "assets/block/casings/%s_machine_casing_top.png",
+           tierLower);
+  snprintf(side, sideCap, "assets/block/casings/%s_machine_casing_side.png",
+           tierLower);
+  snprintf(bottom, bottomCap,
+           "assets/block/casings/%s_machine_casing_bottom.png", tierLower);
+}
+
 static void BusRegisterVariant(int variant, VoltageTier tier) {
   const char *tierName = VoltageTier_Name(tier);
   if (tierName == NULL)
@@ -117,12 +128,8 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   char casingTop[96];
   char casingSide[96];
   char casingBottom[96];
-  snprintf(casingTop, sizeof(casingTop),
-           "assets/block/casings/%s_machine_casing_top.png", tierLower);
-  snprintf(casingSide, sizeof(casingSide),
-           "assets/block/casings/%s_machine_casing_side.png", tierLower);
-  snprintf(casingBottom, sizeof(casingBottom),
-           "assets/block/casings/%s_machine_casing_bottom.png", tierLower);
+  BusCasingPaths(tierLower, casingTop, sizeof(casingTop), casingSide,
+                 sizeof(casingSide), casingBottom, sizeof(casingBottom));
 
   char id[64];
   char name[64];
@@ -268,12 +275,8 @@ static void ParallelHatchRegister(VoltageTier tier) {
   char casingTop[96];
   char casingSide[96];
   char casingBottom[96];
-  snprintf(casingTop, sizeof(casingTop),
-           "assets/block/casings/%s_machine_casing_top.png", tierLower);
-  snprintf(casingSide, sizeof(casingSide),
-           "assets/block/casings/%s_machine_casing_side.png", tierLower);
-  snprintf(casingBottom, sizeof(casingBottom),
-           "assets/block/casings/%s_machine_casing_bottom.png", tierLower);
+  BusCasingPaths(tierLower, casingTop, sizeof(casingTop), casingSide,
+                 sizeof(casingSide), casingBottom, sizeof(casingBottom));
 
   char overlay[96];
   snprintf(overlay, sizeof(overlay), "assets/block/buses/%s_bus_parallel.png",

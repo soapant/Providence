@@ -102,20 +102,7 @@ static void GasCollectorDraw(GuiScreen *screen, const MachineDef *m) {
   } else {
     snprintf(text, sizeof(text), "Gas: none");
   }
-  float width = MeasureTextEx(Ui_Font(), text, Ui_Scale(20), 0).x + 12.0f;
-  if (width < 70.0f)
-    width = 70.0f;
-  Rectangle r = {
-      (float)(screen->panelX + screen->panelW - GUI_SLOT_PAD - (int)width),
-      (float)(screen->panelY + GUI_SLOT_PAD + 28), width, 24.0f};
-  Color tint = Ui_Tint(false);
-  Color bg = {(unsigned char)(39 * tint.r / 255),
-              (unsigned char)(40 * tint.g / 255),
-              (unsigned char)(59 * tint.b / 255), 255};
-  DrawRectangleRec(r, bg);
-  DrawRectangleLinesEx(r, 1, (Color){120, 120, 140, 200});
-  DrawTextEx(Ui_Font(), text, (Vector2){r.x + 6.0f, r.y + 2.0f}, Ui_Scale(20),
-             0, WHITE);
+  Gui_DrawMachineBadge(screen, text);
 }
 
 static bool GasCollectorInfo(GameState *game, ItemId item, FluidId fluid,

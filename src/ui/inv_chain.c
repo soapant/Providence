@@ -133,6 +133,38 @@ static uint64_t RecipeOutputAmount(const Recipe *r, ItemId id) {
 static bool ChainEnsureIngredient(ChainCtx *cc, const Ingredient *ing,
                                   uint64_t amount);
 
+static bool ChainConsumeInputs(ChainCtx *cc, const Recipe *r) {
+  bool ok = true;
+  for (int k = 0; k < r->inputCount && ok; k++) {
+    const Ingredient *in = &r->inputs[k];
+    if (in->amount == 0 || in->kind == INGREDIENT_FLUID)
+      continue;
+    bool noncons = r->inputNonconsumable != NULL && r->inputNonconsumable[k];
+    if (noncons) {
+      if (!ChainUseTool(cc, in))
+        ok = false;
+      continue;
+    }
+    if (!ChainEnsureIngredient(cc, in, in->amount)) {
+      ok = false;
+      break;
+    }
+    if (ChainPoolTake(&cc->pool, in, in->amount) != in->amount)
+      ok = false;
+  }
+  return ok;
+}
+
+static void ChainAddOutputs(ChainCtx *cc, const Recipe *r) {
+  for (int o = 0; o < r->outputCount; o++) {
+    if (r->outputs[o].kind == INGREDIENT_FLUID)
+      continue;
+    ItemStack stk = {0};
+    if (Ingredient_ToStack(&r->outputs[o], &stk))
+      ChainPoolAdd(&cc->pool, stk);
+  }
+}
+
 static bool ChainEnsureItem(ChainCtx *cc, ItemId id, uint64_t amount) {
   if (id == ITEM_NONE || amount == 0)
     return true;
@@ -165,33 +197,10 @@ static bool ChainEnsureItem(ChainCtx *cc, ItemId id, uint64_t amount) {
       U128 craftsWide = (amount - have + per - 1) / (U128)per;
       uint64_t crafts = craftsWide > 8 ? 8 : U128_ToU64(craftsWide);
       for (uint64_t t = 0; t < crafts && ok; t++) {
-        for (int k = 0; k < r->inputCount && ok; k++) {
-          const Ingredient *in = &r->inputs[k];
-          if (in->amount == 0 || in->kind == INGREDIENT_FLUID)
-            continue;
-          bool noncons =
-              r->inputNonconsumable != NULL && r->inputNonconsumable[k];
-          if (noncons) {
-            if (!ChainUseTool(cc, in))
-              ok = false;
-            continue;
-          }
-          if (!ChainEnsureIngredient(cc, in, in->amount)) {
-            ok = false;
-            break;
-          }
-          if (ChainPoolTake(&cc->pool, in, in->amount) != in->amount)
-            ok = false;
-        }
+        ok = ChainConsumeInputs(cc, r);
         if (!ok)
           break;
-        for (int o = 0; o < r->outputCount; o++) {
-          if (r->outputs[o].kind == INGREDIENT_FLUID)
-            continue;
-          ItemStack stk = {0};
-          if (Ingredient_ToStack(&r->outputs[o], &stk))
-            ChainPoolAdd(&cc->pool, stk);
-        }
+        ChainAddOutputs(cc, r);
         cc->crafts++;
       }
       if (!ok || cc->crafts >= CHAIN_MAX_CRAFTS)
@@ -318,32 +327,9 @@ static bool ChainCraftOnce(ChainCtx *cc, ItemId id) {
     memcpy(saveTools, cc->tools, sizeof(saveTools));
     int saveCrafts = cc->crafts;
     bool ok = true;
-    for (int k = 0; k < r->inputCount && ok; k++) {
-      const Ingredient *in = &r->inputs[k];
-      if (in->amount == 0 || in->kind == INGREDIENT_FLUID)
-        continue;
-      bool noncons =
-          r->inputNonconsumable != NULL && r->inputNonconsumable[k];
-      if (noncons) {
-        if (!ChainUseTool(cc, in))
-          ok = false;
-        continue;
-      }
-      if (!ChainEnsureIngredient(cc, in, in->amount)) {
-        ok = false;
-        break;
-      }
-      if (ChainPoolTake(&cc->pool, in, in->amount) != in->amount)
-        ok = false;
-    }
+    ok = ChainConsumeInputs(cc, r);
     if (ok) {
-      for (int o = 0; o < r->outputCount; o++) {
-        if (r->outputs[o].kind == INGREDIENT_FLUID)
-          continue;
-        ItemStack stk = {0};
-        if (Ingredient_ToStack(&r->outputs[o], &stk))
-          ChainPoolAdd(&cc->pool, stk);
-      }
+      ChainAddOutputs(cc, r);
       done = true;
     } else {
       cc->pool = save;

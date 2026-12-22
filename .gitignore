@@ -17,3 +17,5 @@ game_dump.json
 /world.save.bak1
 /world.save.bak2
 /world.save.bak3
+
+!data_check_baseline.txt

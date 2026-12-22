@@ -3,6 +3,7 @@
 #include "nob.h"
 #include <dirent.h>
 #include <sys/stat.h>
+#include <ctype.h>
 
 #define SRC_FOLDER "src"
 #define BUILD_FOLDER "build"
@@ -909,6 +910,8 @@ static void print_usage(const char *prog) {
   printf(
       "  -c, --check         Build and validate all registered game data \n");
   printf("                      (with -c: --loose reports without failing)\n");
+  printf("                      --update-baseline refreshes the data check baseline\n");
+  printf("                      --no-baseline skips baseline comparison\n");
   printf("  --check-chain <tier> <targets...>  With -c: verify each "
          "target's whole chain is <= tier (e.g. -c --check-chain ULV "
          "Flask) \n");
@@ -923,7 +926,8 @@ static void print_usage(const char *prog) {
          "JSON for an item/fluid (--chain-direction, --chain-depth, "
          "--chain-out) \n");
   printf("  -t, --test [names]  Build and run tests (only the named "
-         "ones, e.g. machine_bench) \n");
+         "ones, e.g. machine_bench; 'changed' selects tests related to git "
+         "changes) \n");
   printf("  -g, --gen-textures  Generate textures \n");
   printf("  -f, --force         Force regenerate (with -g: delete generated "
          "textures/json) \n");
@@ -948,11 +952,145 @@ static bool TestFilterMatches(const char *src, const char *filter) {
   return a.count == b.count && strncmp(a.data, b.data, a.count) == 0;
 }
 
+#define DATA_CHECK_BASELINE "data_check_baseline.txt"
+#define DATA_CHECK_OUTPUT "build/data_check.out"
+
+static void CheckExtractSummary(const char *text, Nob_String_Builder *out) {
+  const char *p = text;
+  while (*p) {
+    const char *nl = strchr(p, '\n');
+    size_t len = nl != NULL ? (size_t)(nl - p) : strlen(p);
+    char line[512];
+    size_t n = len < sizeof(line) - 1 ? len : sizeof(line) - 1;
+    memcpy(line, p, n);
+    line[n] = '\0';
+    if (strncmp(line, "[check] ", 8) == 0 &&
+        (strstr(line, " errors, ") != NULL ||
+         strstr(line, "by category:") != NULL)) {
+      nob_sb_append_buf(out, line, n);
+      nob_sb_append_cstr(out, "\n");
+    }
+    if (nl == NULL)
+      break;
+    p = nl + 1;
+  }
+}
+
+static bool CheckFiltersAffectBaseline(const Nob_File_Paths *filters) {
+  for (size_t i = 0; i < filters->count; i++) {
+    const char *f = filters->items[i];
+    if (strcmp(f, "--loose") != 0 && strcmp(f, "-loose") != 0)
+      return true;
+  }
+  return false;
+}
+
+static bool CollectChangedPaths(Nob_File_Paths *out) {
+  const char *tmp = "build/changed_files.txt";
+  Nob_Cmd cmd = {0};
+  nob_cmd_append(&cmd, "git", "status", "--porcelain", "--untracked-files=all");
+  if (!nob_cmd_run(&cmd, .stdout_path = tmp))
+    return false;
+  Nob_String_Builder sb = {0};
+  if (!nob_read_entire_file(tmp, &sb))
+    return false;
+  nob_sb_append_null(&sb);
+  char *p = sb.items;
+  while (*p) {
+    char *nl = strchr(p, '\n');
+    if (nl != NULL)
+      *nl = '\0';
+    if (strlen(p) > 3) {
+      char *path = p + 3;
+      char *arrow = strstr(path, " -> ");
+      if (arrow != NULL)
+        path = arrow + 4;
+      size_t len = strlen(path);
+      while (len > 0 && (path[len - 1] == '\r' || path[len - 1] == ' '))
+        path[--len] = '\0';
+      if (len >= 2 && path[0] == '"' && path[len - 1] == '"') {
+        path++;
+        path[len - 2] = '\0';
+      }
+      if (path[0] != '\0')
+        nob_da_append(out, strdup(path));
+    }
+    if (nl == NULL)
+      break;
+    p = nl + 1;
+  }
+  nob_sb_free(sb);
+  return true;
+}
+
+static bool ChangedTokenMatchesTest(const char *token, size_t len,
+                                    const char *testName) {
+  if (len < 4 || len >= 64)
+    return false;
+  char tok[64];
+  for (size_t i = 0; i < len; i++)
+    tok[i] = (char)tolower((unsigned char)token[i]);
+  tok[len] = '\0';
+  static const char *const ignore[] = {"test", "src", "include", "core",
+                                       "assets", "data", "main", "json"};
+  for (size_t i = 0; i < NOB_ARRAY_LEN(ignore); i++)
+    if (strcmp(tok, ignore[i]) == 0)
+      return false;
+  if (len > 4 && tok[len - 1] == 's')
+    tok[len - 1] = '\0';
+  return strstr(testName, tok) != NULL || strstr(tok, testName) != NULL;
+}
+
+static bool ChangedPathMatchesTest(const char *path, const char *testSrc) {
+  Nob_String_View tv = TestNormalizedName(testSrc);
+  char testName[128];
+  size_t n = tv.count < sizeof(testName) - 1 ? tv.count : sizeof(testName) - 1;
+  for (size_t i = 0; i < n; i++)
+    testName[i] = (char)tolower((unsigned char)tv.data[i]);
+  testName[n] = '\0';
+  const char *p = path;
+  while (*p) {
+    while (*p && !isalnum((unsigned char)*p))
+      p++;
+    const char *start = p;
+    while (*p && isalnum((unsigned char)*p))
+      p++;
+    if (p > start && ChangedTokenMatchesTest(start, (size_t)(p - start),
+                                            testName))
+      return true;
+  }
+  return false;
+}
+
+static void CollectChangedTestFilters(Nob_File_Paths *testSrcs,
+                                      Nob_File_Paths *filters) {
+  Nob_File_Paths changed = {0};
+  if (!CollectChangedPaths(&changed) || changed.count == 0)
+    return;
+  for (size_t i = 0; i < testSrcs->count; i++) {
+    bool match = false;
+    for (size_t c = 0; c < changed.count && !match; c++)
+      match = ChangedPathMatchesTest(changed.items[c], testSrcs->items[i]);
+    if (!match)
+      continue;
+    Nob_String_View name = TestNormalizedName(testSrcs->items[i]);
+    char buf[128];
+    snprintf(buf, sizeof(buf), "%.*s", (int)name.count, name.data);
+    bool exists = false;
+    for (size_t f = 0; f < filters->count && !exists; f++)
+      exists = strcmp(filters->items[f], buf) == 0;
+    if (!exists)
+      nob_da_append(filters, strdup(buf));
+  }
+}
+
 int main(int argc, char **argv) {
   NOB_GO_REBUILD_URSELF(argc, argv);
   bool do_run = false;
   bool do_dump = false;
   bool do_check = false;
+  bool check_update_baseline = false;
+  bool check_no_baseline = false;
   bool chain_check = false;
   bool chain_args_open = false;
   Nob_File_Paths check_filters = {0};
@@ -1029,6 +1167,10 @@ int main(int argc, char **argv) {
       multiblock_dump_name = argv[++i];
     } else if (strcmp("-c", arg) == 0 || strcmp("--check", arg) == 0)
       do_check = true;
+    else if (strcmp("--update-baseline", arg) == 0)
+      check_update_baseline = true;
+    else if (strcmp("--no-baseline", arg) == 0)
+      check_no_baseline = true;
     else if (strcmp("--check-chain", arg) == 0) {
       chain_check = true;
       chain_args_open = true;
@@ -1292,6 +1434,29 @@ int main(int argc, char **argv) {
           nob_da_append(&test_srcs, strdup(nob_temp_sprintf("tests/%s", p)));
       }
     }
+    {
+      Nob_File_Paths expanded = {0};
+      bool changedRequested = false;
+      for (size_t f = 0; f < test_filters.count; f++) {
+        if (strcmp(test_filters.items[f], "changed") == 0)
+          changedRequested = true;
+        else
+          nob_da_append(&expanded, test_filters.items[f]);
+      }
+      if (changedRequested) {
+        Nob_File_Paths changedFilters = {0};
+        CollectChangedTestFilters(&test_srcs, &changedFilters);
+        if (changedFilters.count == 0) {
+          nob_log(NOB_INFO, "changed: no matching tests, running all tests");
+        } else {
+          nob_log(NOB_INFO, "changed: selected %zu test(s)",
+                  changedFilters.count);
+          for (size_t f = 0; f < changedFilters.count; f++)
+            nob_da_append(&expanded, changedFilters.items[f]);
+        }
+      }
+      test_filters = expanded;
+    }
     if (test_filters.count > 0) {
       for (size_t f = 0; f < test_filters.count; f++) {
         bool matched = false;
@@ -1482,9 +1647,58 @@ int main(int argc, char **argv) {
     nob_cmd_append(&check_cmd, BIN_OUTPUT, "--check");
     for (size_t i = 0; i < check_filters.count; i++)
       nob_cmd_append(&check_cmd, check_filters.items[i]);
-    if (!nob_cmd_run(&check_cmd)) {
-      nob_log(NOB_ERROR, "Data check reported errors");
-      return 1;
+    bool baseline = !check_no_baseline &&
+                    (check_update_baseline ||
+                     nob_file_exists(DATA_CHECK_BASELINE)) &&
+                    !CheckFiltersAffectBaseline(&check_filters);
+    if (!baseline) {
+      if (!nob_cmd_run(&check_cmd)) {
+        nob_log(NOB_ERROR, "Data check reported errors");
+        return 1;
+      }
+    } else {
+      bool ok = nob_cmd_run(&check_cmd, .stdout_path = DATA_CHECK_OUTPUT);
+      Nob_String_Builder output = {0};
+      if (!nob_read_entire_file(DATA_CHECK_OUTPUT, &output)) {
+        nob_log(NOB_ERROR, "Could not read %s", DATA_CHECK_OUTPUT);
+        return 1;
+      }
+      nob_sb_append_null(&output);
+      fwrite(output.items, 1, output.count - 1, stdout);
+      fflush(stdout);
+      Nob_String_Builder summary = {0};
+      CheckExtractSummary(output.items, &summary);
+      nob_sb_append_null(&summary);
+      if (check_update_baseline) {
+        if (!nob_write_entire_file(DATA_CHECK_BASELINE, summary.items,
+                                   summary.count - 1)) {
+          nob_log(NOB_ERROR, "Could not write %s", DATA_CHECK_BASELINE);
+          return 1;
+        }
+        nob_log(NOB_INFO, "Updated %s", DATA_CHECK_BASELINE);
+      } else {
+        Nob_String_Builder expected = {0};
+        if (!nob_read_entire_file(DATA_CHECK_BASELINE, &expected)) {
+          nob_log(NOB_ERROR, "Could not read %s", DATA_CHECK_BASELINE);
+          return 1;
+        }
+        nob_sb_append_null(&expected);
+        if (expected.count != summary.count ||
+            memcmp(expected.items, summary.items, summary.count) != 0) {
+          nob_log(NOB_ERROR, "Data check baseline changed");
+          fprintf(stderr, "--- baseline ---\n%.*s--- current ---\n%.*s",
+                  (int)(expected.count - 1), expected.items,
+                  (int)(summary.count - 1), summary.items);
+          return 1;
+        }
+        nob_sb_free(expected);
+      }
+      nob_sb_free(summary);
+      nob_sb_free(output);
+      if (!ok) {
+        nob_log(NOB_ERROR, "Data check reported errors");
+        return 1;
+      }
     }
     nob_log(NOB_INFO, "Data check passed");
   }

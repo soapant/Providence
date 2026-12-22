@@ -188,6 +188,7 @@ Rectangle Gui_MachineStripRightRect(const GuiLayout *l, float y);
 Rectangle Gui_MachineStripBlockRect(const GuiLayout *l, float y, int index);
 int Gui_MachineStripVisibleCount(const GuiLayout *l, int count);
 void Gui_DrawMachineMode(GuiScreen *screen, int mode);
+void Gui_DrawMachineBadge(GuiScreen *screen, const char *text);
 void Gui_DrawMultiblockControllerInfo(GuiScreen *screen,
                                       const struct MachineDef *m);
 Rectangle Gui_ProvidenceSlotRect(GuiScreen *screen, GuiLayout *l,
