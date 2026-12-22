@@ -139,6 +139,23 @@ int Tech_EffectiveGate(const Recipe *r) {
   return gate;
 }
 
+static uint8_t *authoredItemTier;
+static uint8_t *authoredFluidTier;
+static int authoredItemCount;
+static int authoredFluidCount;
+
+uint8_t Tech_AuthoredItemTier(ItemId id) {
+  if (id >= authoredItemCount || authoredItemTier == NULL)
+    return 0;
+  return authoredItemTier[id];
+}
+
+uint8_t Tech_AuthoredFluidTier(FluidId id) {
+  if (id >= authoredFluidCount || authoredFluidTier == NULL)
+    return 0;
+  return authoredFluidTier[id];
+}
+
 void Tech_Init(void) {
   for (ItemId i = 1; i < Item_Count(); i++) {
     Item *it = Item_Get(i);
@@ -149,6 +166,23 @@ void Tech_Init(void) {
   ApplyBlockTiers();
   int icount = (int)Item_Count();
   int fcount = (int)Fluid_Count();
+  free(authoredItemTier);
+  free(authoredFluidTier);
+  authoredItemTier = malloc(sizeof(uint8_t) * (size_t)(icount > 0 ? icount : 1));
+  authoredFluidTier =
+      malloc(sizeof(uint8_t) * (size_t)(fcount > 0 ? fcount : 1));
+  authoredItemCount = icount;
+  authoredFluidCount = fcount;
+  if (authoredItemTier != NULL && authoredFluidTier != NULL) {
+    for (int i = 0; i < icount; i++) {
+      const Item *it = Item_Get((ItemId)i);
+      authoredItemTier[i] = it != NULL ? it->scienceTier : 0;
+    }
+    for (int i = 0; i < fcount; i++) {
+      const Fluid *fl = Fluid_Get((FluidId)i);
+      authoredFluidTier[i] = fl != NULL ? fl->scienceTier : 0;
+    }
+  }
   uint8_t *minProducer =
       malloc(sizeof(uint8_t) * (size_t)(icount > 0 ? icount : 1));
   uint8_t *minFluidProducer =

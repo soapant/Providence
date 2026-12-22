@@ -787,7 +787,9 @@ static void CheckTiers(CheckCtx *c) {
     if (imin[i] < 0 || Item_IsWorldObtainable((ItemId)i))
       continue;
     const Item *it = Item_Get((ItemId)i);
-    int declared = it != NULL ? it->scienceTier : 0;
+    int declared = (int)Tech_AuthoredItemTier((ItemId)i);
+    if (declared == 0)
+      continue;
     if (imin[i] > declared)
       Err(c, "item-tier",
           "item '%s' declared tier %s but can only be made at %s+", it->name,
@@ -797,7 +799,9 @@ static void CheckTiers(CheckCtx *c) {
     if (fmin[i] < 0)
       continue;
     const Fluid *fl = Fluid_Get((FluidId)i);
-    int declared = fl != NULL ? fl->scienceTier : 0;
+    int declared = (int)Tech_AuthoredFluidTier((FluidId)i);
+    if (declared == 0)
+      continue;
     if (fmin[i] > declared)
       Err(c, "fluid-tier",
           "fluid '%s' declared tier %s but can only be made at %s+", fl->name,
