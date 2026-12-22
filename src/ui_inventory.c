@@ -105,6 +105,21 @@ void UiInventory_Update(GameState *game) {
   }
   if (sl != NULL && !game->guiSearchActive &&
       (Input_ActionPressed(INPUT_PULL_CHAIN) || Input_ActionPressed(INPUT_PUSH_ITEM))) {
+    FluidId targetFluid = FLUID_NONE;
+    if (sl->flags & (GUI_SLOT_FLAG_FLUID_LIST | GUI_SLOT_FLAG_FLUID_TANK)) {
+      FluidStack tfs = {0};
+      if (GuiSlot_Fluid(sl, &tfs, NULL))
+        targetFluid = tfs.id;
+    }
+    if (targetFluid == FLUID_NONE) {
+      ItemStack hov = Gui_GetSlotStack(sl);
+      if (hov.fluid.id != FLUID_NONE && hov.fluid.amount > 0)
+        targetFluid = hov.fluid.id;
+    }
+    if (targetFluid != FLUID_NONE) {
+      if (Input_ActionPressed(INPUT_PULL_CHAIN))
+        PullFluidCellsFromNearby(game, targetFluid);
+    } else {
     ItemStack hov = Gui_GetSlotStack(sl);
     if (hov.id != ITEM_NONE && hov.count > 0) {
       bool ctrlK = Input_ModDown(INPUT_MOD_CTRL);
@@ -130,6 +145,7 @@ void UiInventory_Update(GameState *game) {
         PullChainFromNearby(game, hov.id, amount);
       else
         PullItemFromNearby(game, hov.id);
+    }
     }
   }
 

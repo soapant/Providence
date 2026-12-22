@@ -64,6 +64,7 @@ void RecipeView_OpenTarget(struct GameState *game, ItemId item, FluidId fluid,
 bool ChainCraft(struct GameState *game, ItemId id, uint32_t amount);
 void PullChainFromNearby(struct GameState *game, ItemId id, uint32_t amount);
 uint64_t PullItemFromNearby(struct GameState *game, ItemId id);
+uint64_t PullFluidCellsFromNearby(struct GameState *game, FluidId fluid);
 uint64_t PullItemFromNearbyToHotbar(struct GameState *game, ItemId id);
 uint64_t PushItemToNearby(struct GameState *game, ItemId id,
                            uint64_t amount);

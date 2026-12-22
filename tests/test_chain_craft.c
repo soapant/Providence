@@ -243,6 +243,25 @@ int main(void) {
     assert(inChest == 7);
   }
 
+  {
+    ItemId cell = Item_FromName("Fluid Cell");
+    FluidId water = Fluid_FromName("water");
+    assert(cell != ITEM_NONE && water != FLUID_NONE);
+    assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 0,
+                                   (ItemStack){cell, 1, {water, 500}}));
+    memset(game.mainInv, 0, sizeof(game.mainInv));
+    assert(PullFluidCellsFromNearby(&game, water) == 1);
+    bool found = false;
+    for (int i = 0; i < INV_SLOTS; i++) {
+      if (game.mainInv[i].id != cell)
+        continue;
+      found = true;
+      assert(game.mainInv[i].fluid.id == water &&
+             game.mainInv[i].fluid.amount == 500);
+    }
+    assert(found);
+  }
+
   ChainRawEntry draw[8];
   int dn = ChainRawCost(d, 1, draw, 8);
   bool sawTag = false;

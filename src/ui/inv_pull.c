@@ -390,6 +390,53 @@ uint64_t PullItemFromNearby(GameState *game, ItemId id) {
   return U128_ToU64(pulled);
 }
 
+uint64_t PullFluidCellsFromNearby(GameState *game, FluidId fluid) {
+  if (game == NULL || fluid == FLUID_NONE)
+    return 0;
+  PullSource *sources = malloc(sizeof(*sources) * PULL_MAX_SOURCES);
+  if (sources == NULL)
+    return 0;
+  int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
+  uint64_t pulled = 0;
+  for (int s = 0; s < srcCount; s++) {
+    BlockId bid = (BlockId)World_GetBlock(&game->world, sources[s].x,
+                                          sources[s].y, sources[s].z);
+    if (bid == BLOCK_AIR)
+      continue;
+    BlockType *bt = Block_GetType(bid);
+    const MachineDef *m = Block_GetMachineDef(bid);
+    int slots = PullBlockSlots(bt, m);
+    for (int sl = 0; sl < slots; sl++) {
+      if (!ItemSlotExtractable(&game->world, sources[s].x, sources[s].y,
+                               sources[s].z, sl))
+        continue;
+      ItemStack cur = {0};
+      if (!World_BlockStateGetSlot(&game->world, sources[s].x, sources[s].y,
+                                   sources[s].z, sl, &cur))
+        continue;
+      if (cur.count == 0 || cur.id == ITEM_NONE || cur.fluid.id != fluid ||
+          cur.fluid.amount == 0)
+        continue;
+      U128 room = InvRoomFor(game->mainInv, INV_SLOTS, cur.id);
+      U128 take = cur.count < room ? cur.count : room;
+      if (take == 0)
+        continue;
+      ItemStack add = cur;
+      add.count = take;
+      if (!Inv_Add(game->mainInv, INV_SLOTS, add))
+        continue;
+      cur.count -= take;
+      if (cur.count == 0)
+        ItemStack_Clear(&cur);
+      World_BlockStateSetSlot(&game->world, sources[s].x, sources[s].y,
+                              sources[s].z, sl, cur);
+      pulled += U128_ToU64(take);
+    }
+  }
+  free(sources);
+  return pulled;
+}
+
 uint64_t PullItemFromNearbyToHotbar(GameState *game, ItemId id) {
   if (game == NULL || id == ITEM_NONE)
     return 0;
