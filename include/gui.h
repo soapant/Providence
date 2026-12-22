@@ -56,6 +56,8 @@ typedef struct {
 #define GUI_TOOLTIP_EXTRA_BYTES 8192
 
 struct GameState;
+void RecipeView_OpenTarget(struct GameState *game, ItemId item, FluidId fluid,
+                           int mode);
 bool ChainCraft(struct GameState *game, ItemId id, uint32_t amount);
 void PullChainFromNearby(struct GameState *game, ItemId id, uint32_t amount);
 uint64_t PullItemFromNearby(struct GameState *game, ItemId id);

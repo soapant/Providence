@@ -443,6 +443,29 @@ int main(void) {
   }
 
   {
+    ItemId box = Item_FromName("ULV Mystery Box");
+    assert(box != ITEM_NONE);
+    RecipeInfoPage pages[4];
+    assert(RecipeInfo_BuildAll(&game, box, FLUID_NONE, 0, pages, 4) == 0);
+    int n = RecipeInfo_BuildAll(&game, box, FLUID_NONE, 1, pages, 4);
+    assert(n == 1 && strcmp(pages[0].header, "Mystery Box") == 0);
+    GuiScreen scr = {0};
+    GuiLayout l = Gui_MakeLayout(800, 600);
+    pages[0].buildContent(&scr, &l, &game, pages[0].user);
+    assert(scr.slotCount > 0);
+    pages[0].drawOverride(&scr, &game, pages[0].user);
+    GuiScreen_Free(&scr);
+    ItemId stone = Item_FromName("Stone Dust");
+    assert(stone != ITEM_NONE);
+    n = RecipeInfo_BuildAll(&game, stone, FLUID_NONE, 0, pages, 4);
+    bool foundSource = false;
+    for (int i = 0; i < n; i++)
+      if (strcmp(pages[i].header, "Mystery Box") == 0)
+        foundSource = true;
+    assert(foundSource);
+  }
+
+  {
     BlockId oreBlock = BLOCK_AIR;
     ItemId oreDrop = ITEM_NONE;
     for (BlockId b = 1; b < Block_Count(); b++)

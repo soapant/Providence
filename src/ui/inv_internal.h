@@ -50,8 +50,6 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen);
 int RecipeView_Indices(GameState *game, int *out, int max);
 bool RecipeView_HistoryGo(GameState *game, int delta);
 bool RecipeView_OpenMachine(GameState *game, const MachineDef *m);
-void RecipeView_OpenTarget(GameState *game, ItemId item, FluidId fluid,
-                           int mode);
 void RecipeView_BookmarkTarget(GameState *game, ItemId item, FluidId fluid);
 void BookmarkSweepReset(void);
 bool BookmarkSweepConsume(ItemId item, FluidId fluid);
