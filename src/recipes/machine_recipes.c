@@ -43,6 +43,62 @@ static void MachineRecipeSingle(const char *output, const char *inputs) {
   recipe(buf);
 }
 
+static void BusRecipes(void) {
+  static const struct {
+    const char *suffix;
+    const char *container;
+    char key;
+  } variants[] = {
+      {"Input Bus", "Chest", 'C'},
+      {"Output Bus", "Chest", 'C'},
+      {"Input Hatch", "Drum", 'D'},
+      {"Output Hatch", "Drum", 'D'},
+  };
+  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
+    const char *tierName = VoltageTier_Name(t);
+    if (tierName == NULL)
+      continue;
+    Recipes_SetContext("crafting_table", t);
+    for (size_t i = 0; i < sizeof(variants) / sizeof(variants[0]); i++) {
+      char out[128];
+      char mid[4];
+      char key[64];
+      snprintf(out, sizeof(out), "1 %s %s", tierName, variants[i].suffix);
+      snprintf(mid, sizeof(mid), ".%c.", variants[i].key);
+      snprintf(key, sizeof(key), "%c=%s", variants[i].key,
+               variants[i].container);
+      shaped(out, "PHP", mid, "...", "P=material_plate",
+             "H=voltage_machine_hull", key);
+    }
+    Recipes_SetContext("crafting_table", VOLT_ULV);
+  }
+}
+
+static void BusAssemblerRecipes(void) {
+  static const struct {
+    const char *suffix;
+    const char *container;
+    int mode;
+  } variants[] = {
+      {"Input Bus", "Chest", 1},   {"Output Bus", "Chest", 2},
+      {"Input Hatch", "Drum", 1},  {"Output Hatch", "Drum", 2},
+  };
+  for (VoltageTier t = VOLT_LV; t <= VOLT_MAX; t++) {
+    const char *tierName = VoltageTier_Name(t);
+    if (tierName == NULL)
+      continue;
+    for (size_t i = 0; i < sizeof(variants) / sizeof(variants[0]); i++) {
+      char buf[512];
+      snprintf(buf, sizeof(buf),
+               "2 material_plate + 1 voltage_machine_hull + 1 %s -> "
+               "1 %s %s | mode:%d",
+               variants[i].container, tierName, variants[i].suffix,
+               variants[i].mode);
+      recipe_tier(t, buf);
+    }
+  }
+}
+
 static void BuildMachineRecipes(bool assembler) {
   MachineRecipeSingle(
       "Drum", "6 material_plate + 2 material_ring + 1 Lip Seal + 1 Gasket");
@@ -314,8 +370,10 @@ static void BuildMachineRecipes(bool assembler) {
 
 RECIPE_MODULE(MachineCraftingRecipes, "crafting_table", VOLT_ULV) {
   BuildMachineRecipes(false);
+  BusRecipes();
 }
 
 RECIPE_MODULE(MachineAssemblerRecipes, "assembler", VOLT_ULV) {
   BuildMachineRecipes(true);
+  BusAssemblerRecipes();
 }
