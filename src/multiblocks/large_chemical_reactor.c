@@ -27,17 +27,6 @@ static const MbLegendEntry lcrLegend[] = {
 static Multiblock lcrPatterns[1];
 static MultiblockSet lcrSet = {lcrPatterns, 1};
 
-static void LcrControllerGuiSlots(GuiScreen *scr, GuiLayout *l,
-                                  struct GameState *game, const MachineDef *m,
-                                  ItemStack *previewSlots, bool bound) {
-  (void)scr;
-  (void)l;
-  (void)game;
-  (void)m;
-  (void)previewSlots;
-  (void)bound;
-}
-
 static void LargeChemicalReactorTick(MachineContext *ctx) {
   uint32_t time = ctx->def != NULL && ctx->def->defaultTime > 0
                       ? ctx->def->defaultTime
@@ -70,7 +59,6 @@ static MachineDef lcrDef = {
     .recipeId = LCR_RECIPE_ID,
     .defaultTime = 200,
     .tickFn = LargeChemicalReactorTick,
-    .buildGuiSlots = LcrControllerGuiSlots,
     .onDraw = Gui_DrawMultiblockControllerInfo,
     .noRecipeOverlay = true,
 };

@@ -16,6 +16,10 @@ static bool GuiMachineKindIsEu(const struct MachineDef *m) {
                        m->kind == MACHINE_KIND_EU_PRODUCER);
 }
 
+static bool GuiMachineIsController(const struct MachineDef *m) {
+  return m != NULL && m->multiblock != NULL;
+}
+
 static uint64_t GuiGeneratorRate(const struct MachineDef *m) {
   if (m == NULL)
     return 0;
@@ -325,7 +329,7 @@ static void GuiDrawLoneSlotProgress(GuiScreen *screen, const MachineDef *m) {
 static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
   (void)user;
   const struct MachineDef *m = Machine_Get(screen->machineIndex);
-  if (GuiMachineKindIsEu(m))
+  if (GuiMachineKindIsEu(m) && !GuiMachineIsController(m))
     GuiDrawMachineEnergyBar(screen, m);
   if (!m->noRecipeOverlay && GuiMachineHasItemInput(m))
     Gui_DrawRecipeArrow(screen, NULL);
@@ -352,14 +356,16 @@ bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y,
   game->gui.mainY = l.mainY;
   GuiScreen_BindWorld(&game->gui, w, x, y, z);
   game->gui.showItemList = true;
+  bool controller = GuiMachineIsController(m);
   if (m->buildGuiSlots) {
     m->buildGuiSlots(&game->gui, &l, game, m, NULL, true);
-  } else {
+  } else if (!controller) {
     Gui_AddMachineDefaultSlots(&game->gui, &l, m, NULL, true);
     if (m->buildGuiExtras)
       m->buildGuiExtras(&game->gui, &l, game, m, NULL, true);
   }
-  Gui_AddProvidenceSlot(&game->gui, &l, m, NULL, true);
+  if (!controller)
+    Gui_AddProvidenceSlot(&game->gui, &l, m, NULL, true);
   Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                       l.slotSize, l.pad);
   game->gui.machineIndex = Machine_FindIndex(m->id);
@@ -548,7 +554,8 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
 
 void GuiLayout_FitMachine(GuiLayout *l, const struct MachineDef *m,
                           int screenH) {
-  if (l == NULL || m == NULL || m->buildGuiSlots != NULL)
+  if (l == NULL || m == NULL || m->buildGuiSlots != NULL ||
+      GuiMachineIsController(m))
     return;
   int step = l->slotSize + l->pad;
   int cx = l->panelX + l->panelW / 2;
@@ -691,6 +698,49 @@ static void GuiFormatRate(double ps, char *out, size_t cap) {
     snprintf(out, cap, "%.2f", ps);
 }
 
+static void GuiDrawCenteredMarkup(const char *text, float cx, float y, float fs,
+                                 Color color) {
+  float w = Ui_MeasureTextMarkup(text, fs);
+  Ui_DrawTextMarkup(text, (Vector2){cx - w * 0.5f, y}, fs, color);
+}
+
+static float GuiDrawWrappedText(const char *text, float cx, float y, float fs,
+                                float maxWidth, Color color, float lineH) {
+  if (text == NULL)
+    return y;
+  char line[256] = {0};
+  const char *p = text;
+  while (*p) {
+    while (*p == ' ')
+      p++;
+    const char *word = p;
+    while (*p && *p != ' ')
+      p++;
+    int wlen = (int)(p - word);
+    if (wlen <= 0)
+      break;
+    char candidate[256];
+    if (line[0])
+      snprintf(candidate, sizeof(candidate), "%s %.*s", line, wlen, word);
+    else
+      snprintf(candidate, sizeof(candidate), "%.*s", wlen, word);
+    if (line[0] && MeasureTextEx(Ui_Font(), candidate, fs, 0).x > maxWidth) {
+      float lw = MeasureTextEx(Ui_Font(), line, fs, 0).x;
+      DrawTextEx(Ui_Font(), line, (Vector2){cx - lw * 0.5f, y}, fs, 0, color);
+      y += lineH;
+      snprintf(line, sizeof(line), "%.*s", wlen, word);
+    } else {
+      snprintf(line, sizeof(line), "%s", candidate);
+    }
+  }
+  if (line[0]) {
+    float lw = MeasureTextEx(Ui_Font(), line, fs, 0).x;
+    DrawTextEx(Ui_Font(), line, (Vector2){cx - lw * 0.5f, y}, fs, 0, color);
+    y += lineH;
+  }
+  return y;
+}
+
 void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
   if (screen == NULL || m == NULL || screen->boundWorld == NULL)
     return;
@@ -699,39 +749,43 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
   BlockState *st = World_GetBlockState(world, x, y, z);
   MachineContext ctx = {world, x, y, z, st, m};
 
-  float fs = Ui_Scale(22);
-  float lh = fs * 1.4f;
-  float tx = (float)screen->panelX + Ui_Scale(16);
+  float fs = Ui_Scale(30);
+  float lh = fs * 1.3f;
+  float cx = (float)screen->panelX + (float)screen->panelW * 0.5f;
   float ty = (float)screen->contentY + Ui_Scale(8);
-  Color grey = {170, 170, 182, 255};
+  float maxW = (float)screen->panelW - Ui_Scale(32);
 
-  DrawTextEx(Ui_Font(), m->name, (Vector2){tx, ty}, fs, 0, grey);
-  ty += lh;
+  ty = GuiDrawWrappedText(m->name, cx, ty, fs, maxW,
+                          (Color){170, 170, 182, 255}, lh);
 
   bool formed = m->multiblock != NULL && Multiblock_IsFormed(world, x, y, z);
-  if (formed) {
-    DrawTextEx(Ui_Font(), "Formed", (Vector2){tx, ty}, fs, 0, grey);
-  } else {
+  if (!formed) {
     char reason[96];
     if (m->multiblock != NULL &&
         Multiblock_ExplainIncomplete(world, x, y, z, m->multiblock, reason,
-                                     sizeof(reason)))
-      DrawTextEx(Ui_Font(), TextFormat("Not formed: %s", reason),
-                 (Vector2){tx, ty}, fs, 0, grey);
-    else
-      DrawTextEx(Ui_Font(), "Not formed", (Vector2){tx, ty}, fs, 0, grey);
+                                     sizeof(reason))) {
+      char text[128];
+      snprintf(text, sizeof(text), "Not formed: %s", reason);
+      ty = GuiDrawWrappedText(text, cx, ty, fs, maxW, WHITE, lh);
+    } else {
+      ty = GuiDrawWrappedText("Not formed", cx, ty, fs, maxW, WHITE, lh);
+    }
   }
-  ty += lh;
 
   const Recipe *r = NULL;
   if (st != NULL && st->recipeCacheValid && st->recipeCache >= 0)
     r = Recipes_Get(st->recipeCache);
   int status = st != NULL ? BlockState_GetInt(st, MACHINE_STATUS_KEY, 0) : 0;
   const char *statusName = Machine_StatusName(status);
-  if (statusName == NULL)
+  const char *statusColor = Machine_StatusColor(status);
+  if (statusName == NULL) {
     statusName = (formed && r == NULL) ? "No recipe" : "Idle";
-  DrawTextEx(Ui_Font(), TextFormat("Status: %s", statusName),
-             (Vector2){tx, ty}, fs, 0, grey);
+    statusColor = (formed && r == NULL) ? "FF5555" : "AAAAAA";
+  }
+  char statusText[96];
+  snprintf(statusText, sizeof(statusText), "Status: ^%s%s^r",
+           statusColor != NULL ? statusColor : "FFFFFF", statusName);
+  GuiDrawCenteredMarkup(statusText, cx, ty, fs, WHITE);
   ty += lh;
 
   int parallel = 1;
@@ -752,8 +806,8 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
   snprintf(line, sizeof(line), "%s EU/t (^%s%s^r)", euText,
            tierColor != NULL ? tierColor : "FFFFFF",
            tierName != NULL ? tierName : "-");
-  Ui_DrawTextMarkup(line, (Vector2){tx, ty}, fs, WHITE);
-  ty += lh * 1.2f;
+  GuiDrawCenteredMarkup(line, cx, ty, fs, WHITE);
+  ty += lh * 1.15f;
 
   if (st == NULL || st->progress <= 0 || r == NULL)
     return;
@@ -777,7 +831,6 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
         rates[i].chance >= 100
             ? TextFormat("%s (%s/s)", nm, per)
             : TextFormat("%s (%s/s) %u%%", nm, per, (unsigned)rates[i].chance);
-    DrawTextEx(Ui_Font(), text, (Vector2){tx, ty}, fs, 0, WHITE);
-    ty += lh;
+    ty = GuiDrawWrappedText(text, cx, ty, fs, maxW, WHITE, lh);
   }
 }
