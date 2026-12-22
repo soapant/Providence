@@ -415,6 +415,23 @@ uint64_t PullItemFromNearbyToHotbar(GameState *game, ItemId id) {
   return pulled;
 }
 
+static int PushSlotPriority(const MachineDef *m, int slot) {
+  if (m == NULL)
+    return 0;
+  const MachineSlot *s = Machine_Slot(m, slot);
+  if (s == NULL)
+    return 0;
+  if (s->takeOnly || s->role == MACHINE_SLOT_OUTPUT)
+    return 3;
+  if (s->role == MACHINE_SLOT_AUX)
+    return 0;
+  if (m->recipeId == NULL || m->recipeId[0] == '\0')
+    return 0;
+  if (s->role == MACHINE_SLOT_NONCONSUMABLE)
+    return 1;
+  return 2;
+}
+
 uint64_t PushItemToNearby(GameState *game, ItemId id, uint64_t amount) {
   if (game == NULL || id == ITEM_NONE || amount == 0)
     return 0;
@@ -423,37 +440,41 @@ uint64_t PushItemToNearby(GameState *game, ItemId id, uint64_t amount) {
     return 0;
   int srcCount = CollectPullSources(game, sources, PULL_MAX_SOURCES);
   uint64_t moved = 0;
-  for (int s = 0; s < srcCount && moved < amount; s++) {
-    BlockId bid =
-        (BlockId)World_GetBlock(&game->world, sources[s].x, sources[s].y,
-                                sources[s].z);
-    if (bid == BLOCK_AIR)
-      continue;
-    BlockType *bt = Block_GetType(bid);
-    const MachineDef *m = Block_GetMachineDef(bid);
-    int slots = PullBlockSlots(bt, m);
-    for (int sl = 0; sl < slots && moved < amount; sl++) {
-      ItemStack cur = {0};
-      if (!World_BlockStateGetSlot(&game->world, sources[s].x, sources[s].y,
-                                   sources[s].z, sl, &cur))
+  for (int priority = 0; priority < 3 && moved < amount; priority++) {
+    for (int s = 0; s < srcCount && moved < amount; s++) {
+      BlockId bid =
+          (BlockId)World_GetBlock(&game->world, sources[s].x, sources[s].y,
+                                  sources[s].z);
+      if (bid == BLOCK_AIR)
         continue;
-      if (cur.count > 0 && cur.id != id)
-        continue;
-      if (m != NULL && !Machine_SlotAccept(m, sl, id, amount - moved))
-        continue;
-      uint64_t maxs = ItemMaxStack(id);
-      uint64_t room = cur.count == 0
-                          ? maxs
-                          : (cur.count < maxs ? maxs - cur.count : 0);
-      if (room == 0)
-        continue;
-      uint64_t take = amount - moved < room ? amount - moved : room;
-      cur.id = id;
-      cur.count += take;
-      if (!World_BlockStateSetSlot(&game->world, sources[s].x, sources[s].y,
-                                   sources[s].z, sl, cur))
-        continue;
-      moved += take;
+      BlockType *bt = Block_GetType(bid);
+      const MachineDef *m = Block_GetMachineDef(bid);
+      int slots = PullBlockSlots(bt, m);
+      for (int sl = 0; sl < slots && moved < amount; sl++) {
+        if (PushSlotPriority(m, sl) != priority)
+          continue;
+        ItemStack cur = {0};
+        if (!World_BlockStateGetSlot(&game->world, sources[s].x,
+                                     sources[s].y, sources[s].z, sl, &cur))
+          continue;
+        if (cur.count > 0 && cur.id != id)
+          continue;
+        if (m != NULL && !Machine_SlotAccept(m, sl, id, amount - moved))
+          continue;
+        uint64_t maxs = ItemMaxStack(id);
+        uint64_t room = cur.count == 0
+                            ? maxs
+                            : (cur.count < maxs ? maxs - cur.count : 0);
+        if (room == 0)
+          continue;
+        uint64_t take = amount - moved < room ? amount - moved : room;
+        cur.id = id;
+        cur.count += take;
+        if (!World_BlockStateSetSlot(&game->world, sources[s].x,
+                                     sources[s].y, sources[s].z, sl, cur))
+          continue;
+        moved += take;
+      }
     }
   }
   free(sources);
