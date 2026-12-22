@@ -9,6 +9,7 @@
 
 static MachineSlot slots[] = {
     MACHINE_SLOT_OUT,
+    {.role = MACHINE_SLOT_NONCONSUMABLE},
     MACHINE_SLOT_END,
 };
 
