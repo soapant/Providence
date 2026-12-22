@@ -629,6 +629,11 @@ int main(void) {
   World_EnsureBlockRuntimeState(&w, 35, -20, 20, lvHatchBlock);
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &tierSet, tierState));
   assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_LV);
+  assert(World_BlockStateSetEnergyEx(&w, 35, -20, 20, 0, 100, 1000, 16, 16));
+  assert(Multiblock_PumpBuses(&w, 34, -20, 20, &tierSet, tierState));
+  U128 pumped = 0, pumpedCap = 0;
+  assert(World_BlockStateGetEnergy(&w, 34, -20, 20, 0, &pumped, &pumpedCap));
+  assert(pumped > 0);
 
   {
     MultiblockCell twoCells[3] = {MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),

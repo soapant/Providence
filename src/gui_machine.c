@@ -705,9 +705,18 @@ int Gui_AddMachineSlotsScrolled(GuiScreen *screen, const struct MachineDef *m,
       cols = 1;
   }
   int added = 0;
+  int rows = (n + cols - 1) / cols;
+  int gridW = cols * step - pad;
+  int gridH = rows * step - pad;
+  int offX = (int)((viewport.width - (float)gridW) / 2.0f);
+  int offY = (int)((viewport.height - (float)gridH) / 2.0f);
+  if (offX < 0)
+    offX = 0;
+  if (offY < 0)
+    offY = 0;
   for (int i = 0; i < n; i++) {
-    int x = (int)viewport.x + (i % cols) * step;
-    int y = (int)viewport.y + (i / cols) * step;
+    int x = (int)viewport.x + offX + (i % cols) * step;
+    int y = (int)viewport.y + offY + (i / cols) * step;
     if (Gui_AddMachineSlot(screen,
                            (Rectangle){(float)x, (float)y, (float)GUI_SLOT_SIZE,
                                        (float)GUI_SLOT_SIZE},

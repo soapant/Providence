@@ -19,19 +19,19 @@ static MachineSlot largeMinerSlots[] = {
 };
 
 static const char *const largeMinerLayers[][3] = {
-    {"CCC", "CMC", "CCC"},
-    {"CBC", "C C", "CCC"},
+    {"CCC", "CCC", "CCC"},
+    {"CCC", "C C", "CMC"},
     {"CCC", "CCC", "CCC"},
 };
 
 static const MbLegendEntry largeMinerLegend[] = {
     MB_MAP('C', .name = "ULV Machine Casing"),
     MB_MAP('M', .name = "Large Miner", .controller = true),
-    MB_MAP('B', .busKind = BUS_ITEM_OUTPUT),
 };
 
 static Multiblock largeMinerPatterns[1];
 static MultiblockSet largeMinerSet = {largeMinerPatterns, 1};
+static int largeMinerBottom;
 
 static void LargeMinerTick(MachineContext *ctx) {
   if (ctx->state == NULL || ctx->world == NULL)
@@ -45,8 +45,9 @@ static void LargeMinerTick(MachineContext *ctx) {
     int spot = index % (LARGE_MINER_SPAN * LARGE_MINER_SPAN);
     int dx = spot % LARGE_MINER_SPAN - LARGE_MINER_RADIUS;
     int dz = spot / LARGE_MINER_SPAN - LARGE_MINER_RADIUS;
-    BlockId here = (BlockId)World_GetBlock(ctx->world, ctx->x + dx,
-                                          ctx->y - 1 - depth, ctx->z + dz);
+    BlockId here = (BlockId)World_GetBlock(
+        ctx->world, ctx->x + dx, ctx->y + largeMinerBottom - 1 - depth,
+        ctx->z + dz);
     if (Block_MinerGatherable(here, &out) != NULL)
       found = index;
   }
@@ -88,6 +89,10 @@ static void LargeMinerInit(void) {
   if (!MB_FROM_LAYERS(largeMinerLayers, largeMinerLegend,
                       &largeMinerPatterns[0]))
     return;
+  largeMinerBottom = 0;
+  for (int i = 0; i < largeMinerPatterns[0].cellCount; i++)
+    if (largeMinerPatterns[0].cells[i].dy < largeMinerBottom)
+      largeMinerBottom = largeMinerPatterns[0].cells[i].dy;
   BlockDef b = {0};
   b.name = "Large Miner";
   b.casingBlock = "ULV Machine Casing";

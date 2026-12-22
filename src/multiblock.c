@@ -998,7 +998,8 @@ static void MultiblockPumpEnergyIn(struct World *world, int bx, int by, int bz,
       move = dst->maxReceive;
     if (move == 0)
       continue;
-    U128 removed = World_BlockStateRemoveEnergy(world, bx, by, bz, 0, move);
+    U128 removed =
+        World_BlockStateRemoveEnergyInternal(world, bx, by, bz, 0, move);
     dst->amount += removed;
     amount -= removed;
     if (amount == 0)
