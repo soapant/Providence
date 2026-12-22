@@ -210,13 +210,15 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     graphPanY = (canvas.height - ((float)maxY + 40.0f)) * 0.5f;
   }
 
-  float nodeSize = 40.0f * graphZoom;
+  float nodeSize = floorf(40.0f * graphZoom);
+  if (nodeSize < 4.0f)
+    nodeSize = 4.0f;
   Rectangle nodeRects[QUEST_GRAPH_MAX];
   for (int i = 0; i < nodeCount; i++)
-    nodeRects[i] =
-        (Rectangle){canvas.x + graphPanX + (float)nodes[i].x * graphZoom,
-                    canvas.y + graphPanY + (float)nodes[i].y * graphZoom,
-                    nodeSize, nodeSize};
+    nodeRects[i] = (Rectangle){
+        floorf(canvas.x + graphPanX + (float)nodes[i].x * graphZoom),
+        floorf(canvas.y + graphPanY + (float)nodes[i].y * graphZoom), nodeSize,
+        nodeSize};
   int hovered = -1;
   if (inCanvas && !chapterClick && !game->guiSearchActive)
     for (int i = 0; i < nodeCount; i++)
@@ -289,8 +291,8 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     DrawRectangleRec(nodeRects[i], (Color){34, 34, 48, 255});
     if (q->icon != ITEM_NONE) {
       ItemStack st = {q->icon, 1, {0, 0}};
-      DrawStackIcon(&st, nodeRects[i].x + 4, nodeRects[i].y + 4,
-                    nodeRects[i].width - 8, false);
+      DrawStackIconSmooth(&st, nodeRects[i].x + 4, nodeRects[i].y + 4,
+                          nodeRects[i].width - 8, false);
     }
     DrawRectangleLinesEx(nodeRects[i],
                          nodes[i].quest == selectedQuest ? 3.0f : 2.0f,

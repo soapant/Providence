@@ -203,7 +203,7 @@ static RenderTexture2D ItemPreview(BlockId bid) {
   cam.projection = CAMERA_PERSPECTIVE;
   BeginMode3D(cam);
 
-  float scale = 1.0f;
+  float scale = 1.35f;
   if (Block_IsConnectable(bid)) {
     float thickness = Block_GetConnectThickness(bid);
     if (thickness <= 0.0f)
@@ -242,17 +242,20 @@ static Rectangle ItemUV_ToSrcRect(ItemUV uv) {
                      (uv.v1 - uv.v0) * size};
 }
 
-void DrawStackIcon(const ItemStack *st, float x, float y, float size,
-                   bool allowFullDurabilityBar) {
+static void DrawStackIconEx(const ItemStack *st, float x, float y, float size,
+                            bool allowFullDurabilityBar, bool snap) {
   if (st == NULL || st->id == ITEM_NONE)
     return;
   Item *it = Item_Get(st->id);
-  float snapped =
-      size >= (float)ITEM_ICON_SIZE
-          ? floorf(size / (float)ITEM_ICON_SIZE) * (float)ITEM_ICON_SIZE
-          : size;
-  float inset = (size - snapped) / 2.0f;
-  Rectangle dst = {x + inset, y + inset, snapped, snapped};
+  float drawn = size;
+  float inset = 0.0f;
+  if (snap) {
+    drawn = size >= (float)ITEM_ICON_SIZE
+                ? floorf(size / (float)ITEM_ICON_SIZE) * (float)ITEM_ICON_SIZE
+                : size;
+    inset = (size - drawn) / 2.0f;
+  }
+  Rectangle dst = {x + inset, y + inset, drawn, drawn};
   if (it->hasSlotIcon) {
     Rectangle src = ItemUV_ToSrcRect(ItemUV_FromTile(it->slotIconTile));
     DrawTexturePro(Item_GetAtlasTexture(), src, dst, (Vector2){0, 0}, 0, WHITE);
@@ -292,6 +295,16 @@ void DrawStackIcon(const ItemStack *st, float x, float y, float size,
                   (Color){(unsigned char)(255 * (1.0f - frac)),
                           (unsigned char)(220 * frac), 40, 255});
   }
+}
+
+void DrawStackIcon(const ItemStack *st, float x, float y, float size,
+                   bool allowFullDurabilityBar) {
+  DrawStackIconEx(st, x, y, size, allowFullDurabilityBar, true);
+}
+
+void DrawStackIconSmooth(const ItemStack *st, float x, float y, float size,
+                         bool allowFullDurabilityBar) {
+  DrawStackIconEx(st, x, y, size, allowFullDurabilityBar, false);
 }
 
 static Model Drop_GetItemModel(ItemId id) {
