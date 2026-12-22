@@ -140,17 +140,11 @@ void Minimap_FormatTime(char *out, size_t cap, double seconds) {
   if (seconds < 0 || !isfinite(seconds))
     seconds = 0;
   uint64_t total = (uint64_t)seconds;
-  uint64_t days = total / 86400;
-  uint64_t hours = (total / 3600) % 24;
+  uint64_t hours = total / 3600;
   uint64_t minutes = (total / 60) % 60;
   uint64_t secs = total % 60;
-  if (days > 0)
-    snprintf(out, cap, "%llud %02llu:%02llu:%02llu", (unsigned long long)days,
-             (unsigned long long)hours, (unsigned long long)minutes,
-             (unsigned long long)secs);
-  else
-    snprintf(out, cap, "%02llu:%02llu:%02llu", (unsigned long long)hours,
-             (unsigned long long)minutes, (unsigned long long)secs);
+  snprintf(out, cap, "%02llu:%02llu:%02llu", (unsigned long long)hours,
+           (unsigned long long)minutes, (unsigned long long)secs);
 }
 
 void Minimap_Draw(GameState *game) {

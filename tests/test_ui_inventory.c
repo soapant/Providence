@@ -478,7 +478,9 @@ int main(void) {
     Minimap_FormatTime(buf, sizeof(buf), 3661);
     assert(strcmp(buf, "01:01:01") == 0);
     Minimap_FormatTime(buf, sizeof(buf), 90061);
-    assert(strcmp(buf, "1d 01:01:01") == 0);
+    assert(strcmp(buf, "25:01:01") == 0);
+    Minimap_FormatTime(buf, sizeof(buf), 360000);
+    assert(strcmp(buf, "100:00:00") == 0);
   }
 
   printf("ok\n");
