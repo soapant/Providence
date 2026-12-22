@@ -598,26 +598,8 @@ const BlockDef *Block_GetDef(BlockId id) {
   return &defs[id];
 }
 
-static const char *const MINER_EXTRA_BLOCKS[] = {"Oak Log","Sand","Limestone","Cobblestone"};
-static BlockId minerExtraIds[64];
-static int minerExtraCount = -1;
-
 static bool MinerIsExtraBlock(BlockId id) {
-  if (minerExtraCount < 0) {
-    minerExtraCount = 0;
-    for (size_t i = 0;
-         i < sizeof(MINER_EXTRA_BLOCKS) / sizeof(MINER_EXTRA_BLOCKS[0]) &&
-         minerExtraCount < 64;
-         i++) {
-      BlockId b = Block_FromName(MINER_EXTRA_BLOCKS[i]);
-      if (b != BLOCK_AIR)
-        minerExtraIds[minerExtraCount++] = b;
-    }
-  }
-  for (int i = 0; i < minerExtraCount; i++)
-    if (minerExtraIds[i] == id)
-      return true;
-  return false;
+  return Block_HasTag(Block_GetType(id), "miner_gatherable");
 }
 
 BlockType *Block_MinerGatherable(BlockId belowId, uint16_t *out) {

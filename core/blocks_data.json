@@ -5,7 +5,8 @@
       "tex": "assets/block/cobblestone.png",
       "solid": true,
       "hardness": 2.0,
-      "drop": "Cobblestone"
+      "drop": "Cobblestone",
+      "tags": "miner_gatherable"
     },
     {
       "name": "Crafting Table",
@@ -58,7 +59,8 @@
       "texSide": "assets/block/log_oak.png",
       "solid": true,
       "hardness": 2.0,
-      "drop": "Oak Log"
+      "drop": "Oak Log",
+      "tags": "miner_gatherable"
     },
     {
       "name": "Oak Planks",
@@ -72,7 +74,24 @@
       "tex": "assets/block/sand.png",
       "solid": true,
       "hardness": 0.5,
-      "drop": "Sand"
+      "drop": "Sand",
+      "tags": "miner_gatherable"
+    },
+    {
+      "name": "Clay",
+      "tex": "assets/block/clay.png",
+      "solid": true,
+      "hardness": 0.6,
+      "drop": "Clay",
+      "tags": "miner_gatherable,worldgen"
+    },
+    {
+      "name": "Kaolin Clay",
+      "tex": "assets/block/kaolin_clay.png",
+      "solid": true,
+      "hardness": 0.6,
+      "drop": "Kaolin Clay",
+      "tags": "miner_gatherable,worldgen"
     },
     {
       "name": "Stone",
@@ -86,7 +105,8 @@
       "tex": "assets/block/limestone.png",
       "solid": true,
       "hardness": 2.0,
-      "drop": "Limestone"
+      "drop": "Limestone",
+      "tags": "miner_gatherable"
     },
     {
       "name": "Salt",

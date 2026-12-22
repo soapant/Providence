@@ -10,6 +10,24 @@
       "depth": 3
     },
     {
+      "block": "Clay",
+      "weight": 600,
+      "host": "Grass",
+      "shape": "patch",
+      "radiusMin": 3,
+      "radiusMax": 6,
+      "depth": 3
+    },
+    {
+      "block": "Kaolin Clay",
+      "weight": 300,
+      "host": "Grass",
+      "shape": "patch",
+      "radiusMin": 2,
+      "radiusMax": 5,
+      "depth": 2
+    },
+    {
       "block": "Salt",
       "weight": 600,
       "host": "Grass",

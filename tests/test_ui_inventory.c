@@ -453,6 +453,9 @@ int main(void) {
     assert(oreBlock != BLOCK_AIR && oreDrop != ITEM_NONE);
     ItemId drop = ITEM_NONE;
     assert(Block_MinerGatherable(Block_FromName("Stone"), &drop) == NULL);
+    assert(Block_MinerGatherable(Block_FromName("Clay"), &drop) != NULL);
+    assert(Block_MinerGatherable(Block_FromName("Kaolin Clay"), &drop) !=
+           NULL);
   }
 
   {

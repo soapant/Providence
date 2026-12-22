@@ -7,6 +7,7 @@
 RECIPE_MODULE(CrusherMillRecipes, "crusher", VOLT_ULV) {
   recipe("1 Cobblestone -> 1 Crushed Stone | 10s");
   recipe("1 Oak Log -> 1 Wood Dust | 3s");
+  recipe("1 Kaolin Clay -> 4 Kaolin Dust | 5s");
 
   recipe("1 Crushed Stone -> 1 Stone Dust + 1 Stone Dust @50% + 1 Granite "
          "Dust @20% + 1 Basalt Dust @20% + 1 Limestone Dust @25% | 30s");
