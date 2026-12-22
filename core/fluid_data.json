@@ -857,7 +857,7 @@
     "brightness": "82.35",
     "displayName": "Hydrogen Fluoride",
     "tooltip": "HF",
-    "voltageTier": "MV",
+    "voltageTier": "HV",
     "timeValue": 1.5
   },
   {
@@ -1001,7 +1001,7 @@
     "brightness": "85.49",
     "displayName": "Mercury",
     "tooltip": "Mercury (Hg)",
-    "voltageTier": "MV",
+    "voltageTier": "HV",
     "timeValue": 1.5
   },
   {
@@ -1925,7 +1925,7 @@
     "hex": "#e6e9e4",
     "displayName": "Cryolite",
     "tooltip": "Na3AlF6",
-    "voltageTier": "HV",
+    "voltageTier": "IV",
     "timeValue": 1.75
   },
   {
@@ -1933,7 +1933,7 @@
     "hex": "#cfd6cf",
     "displayName": "Magnesium Chloride",
     "tooltip": "MgCl2",
-    "voltageTier": "MV",
+    "voltageTier": "ZPM",
     "timeValue": 1.5
   },
   {
@@ -1941,7 +1941,7 @@
     "hex": "#dadfd8",
     "displayName": "Sodium Carbonate",
     "tooltip": "Na2CO3",
-    "voltageTier": "LV",
+    "voltageTier": "IV",
     "timeValue": 1.25
   },
   {
@@ -1949,7 +1949,7 @@
     "hex": "#c9c2b4",
     "displayName": "Titanium Tetrachloride",
     "tooltip": "TiCl4",
-    "voltageTier": "HV",
+    "voltageTier": "UHV",
     "timeValue": 1.75
   },
   {
@@ -1973,7 +1973,7 @@
     "hex": "#cdc6bb",
     "displayName": "Zirconium Tetrachloride",
     "tooltip": "ZrCl4",
-    "voltageTier": "HV",
+    "voltageTier": "ZPM",
     "timeValue": 1.75
   },
   {
@@ -1999,7 +1999,7 @@
     "hex": "#d6ddd4",
     "displayName": "Barren Cyanide Solution",
     "tooltip": "NaCN (spent)",
-    "voltageTier": "MV",
+    "voltageTier": "LuV",
     "timeValue": 1.5
   },
   {
@@ -2007,14 +2007,14 @@
     "hex": "#d8d8d0",
     "displayName": "Spent Lye",
     "tooltip": "NaOH (spent)",
-    "voltageTier": "MV",
+    "voltageTier": "LuV",
     "timeValue": 1.5
   },
   {
     "name": "red_mud",
     "hex": "#8a4a3a",
     "displayName": "Red Mud",
-    "voltageTier": "LV",
+    "voltageTier": "LuV",
     "timeValue": 1.25
   },
   {
@@ -2025,7 +2025,7 @@
     "brightness": "86.00",
     "displayName": "Sodium Aluminate Solution",
     "tooltip": "NaAl(OH)4",
-    "voltageTier": "HV",
+    "voltageTier": "IV",
     "timeValue": 1.75
   },
   {
@@ -2036,7 +2036,7 @@
     "brightness": "86.00",
     "displayName": "Zinc Sulfate Solution",
     "tooltip": "ZnSO4",
-    "voltageTier": "MV",
+    "voltageTier": "HV",
     "timeValue": 1.5
   },
   {
@@ -2052,7 +2052,7 @@
     "hex": "#7fcf9a",
     "displayName": "Nickel Sulfate Solution",
     "tooltip": "NiSO4",
-    "voltageTier": "MV",
+    "voltageTier": "IV",
     "timeValue": 1.5
   },
   {
@@ -2060,7 +2060,7 @@
     "hex": "#e2d58a",
     "displayName": "Pregnant Gold Solution",
     "tooltip": "Au(CN)2-",
-    "voltageTier": "HV",
+    "voltageTier": "LuV",
     "timeValue": 1.75
   },
   {
@@ -2068,14 +2068,14 @@
     "hex": "#d9dde2",
     "displayName": "Pregnant Silver Solution",
     "tooltip": "Ag(CN)2-",
-    "voltageTier": "HV",
+    "voltageTier": "LuV",
     "timeValue": 1.75
   },
   {
     "name": "pgm_chloride_solution",
     "hex": "#d2c7a0",
     "displayName": "PGM Chloride Solution",
-    "voltageTier": "HV",
+    "voltageTier": "UV",
     "timeValue": 1.75
   },
   {
@@ -2086,7 +2086,7 @@
     "brightness": "86.00",
     "displayName": "Lithium Chloride Solution",
     "tooltip": "LiCl",
-    "voltageTier": "MV",
+    "voltageTier": "IV",
     "timeValue": 1.5
   },
   {
@@ -2838,5 +2838,47 @@
     "tooltip": "Cellulose slurry",
     "voltageTier": "ULV",
     "timeValue": 1.0
+  },
+  {
+    "name": "beryllium_pregnant_leach_solution",
+    "displayName": "Beryllium Pregnant Leach Solution",
+    "tooltip": "Metal-bearing solution",
+    "voltageTier": "IV"
+  },
+  {
+    "name": "lithium_pregnant_leach_solution",
+    "displayName": "Lithium Pregnant Leach Solution",
+    "tooltip": "Metal-bearing solution",
+    "voltageTier": "IV"
+  },
+  {
+    "name": "niobium_pregnant_leach_solution",
+    "displayName": "Niobium Pregnant Leach Solution",
+    "tooltip": "Metal-bearing solution",
+    "voltageTier": "ZPM"
+  },
+  {
+    "name": "tantalum_pregnant_leach_solution",
+    "displayName": "Tantalum Pregnant Leach Solution",
+    "tooltip": "Metal-bearing solution",
+    "voltageTier": "ZPM"
+  },
+  {
+    "name": "thorium_pregnant_leach_solution",
+    "displayName": "Thorium Pregnant Leach Solution",
+    "tooltip": "Metal-bearing solution",
+    "voltageTier": "UHV"
+  },
+  {
+    "name": "uranium_pregnant_leach_solution",
+    "displayName": "Uranium Pregnant Leach Solution",
+    "tooltip": "Metal-bearing solution",
+    "voltageTier": "UHV"
+  },
+  {
+    "name": "vanadium_pregnant_leach_solution",
+    "displayName": "Vanadium Pregnant Leach Solution",
+    "tooltip": "Metal-bearing solution",
+    "voltageTier": "ZPM"
   }
 ]
