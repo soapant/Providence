@@ -337,9 +337,16 @@ static void MysteryBoxInit(void) {
         {"Steel Plate", 2, 1}, {"Steel Ingot", 2, 1},
         {"Cast Iron Ingot", 2, 1}, {"Coke Dust", 2, 2},
         {"Circuit Board", 3, 2}, {"ULV Circuit", 2, 2},
-        {"ULV Electric Motor", 2, 1}, {"Tin Rotor", 2, 1},
+        {"ULV Electric Motor", 2, 1}, {"Tin Rotor", 2, 1},{"ULV Electric Piston",2,1},{"ULV Electric Conveyor",2,1},
         {"Burner Miner", 1, 1}, {"Burner Generator", 1, 1},
-        {"ULV Wiremill", 1, 1}, {"ULV Assembler", 1, 1});
+        {"ULV Wiremill", 1, 1}, {"ULV Assembler", 1, 1},{"White Wool", 4, 8},
+        {"Alpha", 3, 6}, {"Beta", 3, 6}, {"Gamma", 3, 6},
+        {"Delta", 2, 6}, {"Epsilon", 2, 6}, {"Zeta", 2, 6},
+        {"Eta", 2, 6}, {"Theta", 2, 6},
+        {"Iota", 1, 4}, {"Kappa", 1, 4}, {"Lambda", 1, 4}, {"Mu", 1, 4},
+        {"Nu", 1, 4}, {"Xi", 1, 4}, {"Omicron", 1, 4}, {"Rho", 1, 4},
+        {"Sigma", 1, 4}, {"Tau", 1, 4}, {"Upsilon", 1, 4}, {"Phi", 1, 4},
+        {"Chi", 1, 4}, {"Psi", 1, 4}, {"Omega", 1, 4});
 
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     const char *tierName = VoltageTier_Name(t);
