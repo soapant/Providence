@@ -88,6 +88,12 @@ static void BuildMachineRecipes(bool assembler) {
                      "+ 1 Pressure Sensor + 1 Flow Meter",
                      assembler);
 
+  MachineRecipeRange("Gas Burner",
+                     "2 material_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 "
+                     "voltage_pump + 1 voltage_motor + 1 Ceramic Fibre "
+                     "Insulation + 1 Gasket",
+                     assembler);
+
   MachineRecipeRange("Air Collector",
                      "2 material_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 "
                      "voltage_pump + 1 voltage_motor "

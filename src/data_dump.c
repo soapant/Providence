@@ -351,6 +351,7 @@ static void DumpFluids(FILE *f) {
     JStr(f, fl->displayName);
     fprintf(f, ", \"tierIndex\": %u, \"tier\": ", (unsigned)fl->scienceTier);
     JStr(f, TierName(fl->scienceTier));
+    fprintf(f, ", \"fuelValue\": %u", (unsigned)fl->fuelValue);
     fputs("}", f);
   }
   fputs("\n  ],\n", f);

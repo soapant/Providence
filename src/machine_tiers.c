@@ -240,7 +240,8 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   def.casingBlock = d->casingBlock;
   def.tiers = tiers;
   def.tierCount = tierCount;
-  def.machine.kind = MACHINE_KIND_EU_CONSUMER;
+  def.machine.kind =
+      d->energyOutput ? MACHINE_KIND_EU_PRODUCER : MACHINE_KIND_EU_CONSUMER;
   def.machine.slots = d->slots;
   def.machine.slotCount = 0;
   if (d->slots != NULL) {
@@ -258,7 +259,8 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   for (int i = 0; i < def.machine.fluidTankCount; i++)
     def.machine.fluidTanks[i] = d->fluidTanks[i];
   def.machine.energyStorageCount = 1;
-  def.machine.energyStorages[0].input = true;
+  def.machine.energyStorages[0].input = !d->energyOutput;
+  def.machine.energyStorages[0].output = d->energyOutput;
   def.machine.recipeId = d->recipeId;
   def.machine.defaultTime = d->defaultTime;
   def.machine.tickFn = d->tickFn != NULL ? d->tickFn : SimpleMachineTick;

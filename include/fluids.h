@@ -17,6 +17,7 @@ typedef struct {
   const char *texture;
   const char *tooltip;
   uint8_t scienceTier;
+  uint32_t fuelValue;
 } FluidDef;
 
 typedef struct {
@@ -29,6 +30,7 @@ typedef struct {
   bool texturePending;
   Color color;
   uint8_t scienceTier;
+  uint32_t fuelValue;
 } Fluid;
 
 enum { FLUID_NONE = 0, FLUID_COUNT };

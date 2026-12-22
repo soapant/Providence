@@ -34,3 +34,5 @@
 #define MACHINE_PROV_IN_CARRY_KEY "__provInCarry"
 #define MACHINE_PROV_OUT_CARRY_KEY "__provOutCarry"
 #define MACHINE_PARALLEL_KEY "__parallel"
+#define MACHINE_BURN_EU_LO_KEY "__burnEuLo"
+#define MACHINE_BURN_EU_HI_KEY "__burnEuHi"

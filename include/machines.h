@@ -181,6 +181,7 @@ void Machine_AutoIo(struct World *w, int x, int y, int z, const MachineDef *m);
 int MachineCtx_GetProgress(MachineContext *ctx);
 void MachineCtx_SetProgress(MachineContext *ctx, int progress);
 U128 Machine_GenerateEu(MachineContext *ctx, int storage, U128 baseEu);
+U128 Machine_BurnFluidEu(MachineContext *ctx, int tank, U128 euPerTick);
 bool Machine_PayEu(MachineContext *ctx, U128 eu);
 bool Machine_TickCycle(MachineContext *ctx, uint32_t fallbackCycle, bool useEu);
 

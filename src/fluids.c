@@ -148,6 +148,7 @@ static void ApplyDefToRegistry(FluidId id, FluidDef def) {
   registry[id].name = def.name;
   registry[id].displayName = def.displayName ? def.displayName : def.name;
   registry[id].tooltip = def.tooltip;
+  registry[id].fuelValue = def.fuelValue;
   registry[id].color = (Color){255, 255, 255, 255};
   if (def.texture != NULL) {
     registry[id].color = (Color){0};
@@ -223,6 +224,7 @@ FluidId Fluid_Register(FluidDef def) {
   registry[id].displayName = owned.displayName;
   registry[id].tooltip = owned.tooltip;
   registry[id].scienceTier = owned.scienceTier;
+  registry[id].fuelValue = owned.fuelValue;
   registry[id].color = (Color){255, 255, 255, 255};
   if (owned.texture != NULL) {
     registry[id].color = FluidColorFromTexture(owned.texture);
@@ -352,8 +354,10 @@ void Fluid_LoadCoreData(const char *fluidPath, const char *materialPath) {
                          Json_Str(Json_Get(j, "voltageTier")));
         char tex[512];
         snprintf(tex, sizeof(tex), "assets/fluid/%s.png", name);
-        Fluid_Register((FluidDef){name, display, tex, tooltip,
-                                  FluidTierFromName(tierName)});
+        FluidDef def = {name, display, tex, tooltip,
+                        FluidTierFromName(tierName)};
+        def.fuelValue = (uint32_t)Json_Num(Json_Get(j, "fuelValue"), 0);
+        Fluid_Register(def);
       }
     }
     Json_Free(root);

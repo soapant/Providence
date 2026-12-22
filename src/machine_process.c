@@ -249,6 +249,58 @@ U128 Machine_GenerateEu(MachineContext *ctx, int storage, U128 baseEu) {
   return gen;
 }
 
+static uint64_t Machine_BurnLoad(MachineContext *ctx) {
+  uint64_t lo =
+      (uint32_t)BlockState_GetInt(ctx->state, MACHINE_BURN_EU_LO_KEY, 0);
+  uint64_t hi =
+      (uint32_t)BlockState_GetInt(ctx->state, MACHINE_BURN_EU_HI_KEY, 0);
+  return (hi << 32) | lo;
+}
+
+static void Machine_BurnStore(MachineContext *ctx, uint64_t burn) {
+  BlockState_SetInt(ctx->state, MACHINE_BURN_EU_LO_KEY, (int32_t)(uint32_t)burn);
+  BlockState_SetInt(ctx->state, MACHINE_BURN_EU_HI_KEY,
+                    (int32_t)(uint32_t)(burn >> 32));
+}
+
+U128 Machine_BurnFluidEu(MachineContext *ctx, int tank, U128 euPerTick) {
+  if (ctx == NULL || ctx->state == NULL || euPerTick == 0)
+    return 0;
+  if (tank < 0 || tank >= ctx->state->fluidCount)
+    return 0;
+  if (euPerTick > U128_FromU64(UINT32_MAX))
+    return 0;
+  BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
+  if (e == NULL || e->capacity <= e->amount ||
+      e->capacity - e->amount < euPerTick)
+    return 0;
+  uint64_t need = U128_ToU64(euPerTick) * 1000ull;
+  uint64_t burn = Machine_BurnLoad(ctx);
+  BlockFluidTank *t = &ctx->state->fluids[tank];
+  if (burn < need) {
+    if (t->amount == 0 || t->id == FLUID_NONE)
+      return 0;
+    Fluid *fl = Fluid_Get(t->id);
+    uint32_t fuel = fl != NULL ? fl->fuelValue : 0;
+    if (fuel == 0)
+      return 0;
+    uint64_t deficit = need - burn;
+    uint64_t mB = (deficit + (uint64_t)fuel - 1ull) / (uint64_t)fuel;
+    if (mB > t->amount)
+      return 0;
+    t->amount -= (uint32_t)mB;
+    if (t->amount == 0)
+      t->id = FLUID_NONE;
+    burn += mB * (uint64_t)fuel;
+  }
+  U128 gen = Machine_GenerateEu(ctx, 0, euPerTick);
+  if (gen == 0)
+    return 0;
+  burn -= need;
+  Machine_BurnStore(ctx, burn);
+  return gen;
+}
+
 static uint32_t Machine_RngNext(MachineContext *ctx) {
   uint32_t s = (uint32_t)BlockState_GetInt(ctx->state, MACHINE_RNG_KEY, 0);
   if (s == 0)

@@ -32,6 +32,7 @@ typedef struct SimpleMachineDef {
   MachineBuildGuiSlotsFn buildGuiSlots;
   MachineBuildGuiSlotsFn buildGuiExtras;
   uint32_t defaultTime;
+  bool energyOutput;
 } SimpleMachineDef;
 
 bool Machine_RegisterSimple(const SimpleMachineDef *def);

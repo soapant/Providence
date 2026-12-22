@@ -2247,7 +2247,8 @@
     "displayName": "Natural Gas",
     "tooltip": "CH4 + He + N2 + CO2",
     "voltageTier": "ULV",
-    "timeValue": 1.5
+    "timeValue": 1.5,
+    "fuelValue": 1200
   },
   {
     "name": "sour_gas",

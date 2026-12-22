@@ -147,6 +147,22 @@ REGISTER_MACHINE(test_fluid_only, "Test Fluid Only",
                   .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
                   .drop = "Test Fluid Only"));
 
+static void TestFluidGenTick(MachineContext *ctx) {
+  Machine_BurnFluidEu(ctx, 0, 8);
+}
+
+REGISTER_MACHINE(test_fluid_gen, "Test Fluid Generator",
+                 (.id = "test_fluid_generator",
+                  .name = "Test Fluid Generator", .fluidTankCount = 1,
+                  .fluidTanks = {{.capacity = 1000, .input = true}},
+                  .kind = MACHINE_KIND_EU_PRODUCER, .voltageTier = VOLT_ULV,
+                  .energyStorageCount = 1,
+                  .energyStorages = {{.output = true, .capacity = 100000}},
+                  .tickFn = TestFluidGenTick),
+                 (.name = "Test Fluid Generator",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Test Fluid Generator"));
+
 REGISTER_MACHINE(test_gen, "Test Generator",
                  (.id = "test_generator", .name = "Test Generator",
                   .kind = MACHINE_KIND_EU_PRODUCER, .voltageTier = VOLT_ULV,
@@ -318,6 +334,35 @@ int main(void) {
       Machine_ProcessRecipe(&ctx, -1, NULL, 120);
     assert(BlockState_Slot(mc.st, 0)->count == 0);
     assert(BlockState_Slot(mc.st, 1)->id == stick);
+  }
+
+  {
+    FluidId gas = Fluid_FromName("natural_gas");
+    FluidId water = Fluid_FromName("water");
+    assert(gas != FLUID_NONE && water != FLUID_NONE);
+    assert(Fluid_Get(gas)->fuelValue == 1200);
+    Machine mc = Place(10, y, 4, "Test Fluid Generator");
+    MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
+    assert(World_BlockStateSetFluid(&w, mc.x, mc.y, mc.z, 0, gas, 1000, 1000));
+    for (int i = 0; i < 150; i++)
+      mc.m->tickFn(&ctx);
+    FluidStack fs = {0};
+    uint32_t cap = 0;
+    assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &fs, &cap));
+    assert(fs.amount == 0);
+    U128 a = 0, c = 0;
+    World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
+    assert(a == 1200);
+
+    Machine mc2 = Place(12, y, 4, "Test Fluid Generator");
+    MachineContext ctx2 = {&w, mc2.x, mc2.y, mc2.z, mc2.st, mc2.m};
+    assert(World_BlockStateSetFluid(&w, mc2.x, mc2.y, mc2.z, 0, water, 1000, 1000));
+    for (int i = 0; i < 10; i++)
+      mc2.m->tickFn(&ctx2);
+    assert(World_BlockStateGetFluid(&w, mc2.x, mc2.y, mc2.z, 0, &fs, &cap));
+    assert(fs.amount == 1000);
+    World_BlockStateGetEnergy(&w, mc2.x, mc2.y, mc2.z, 0, &a, &c);
+    assert(a == 0);
   }
 
   {
