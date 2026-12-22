@@ -1049,7 +1049,8 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
   int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
                    ? World_GetBlockFacing(world, x, y, z)
                    : INT32_MIN;
-  int energyTier = -1;
+  int outputTier = -1;
+  uint64_t amps[VOLT_COUNT] = {0};
   int providenceGrade = 0;
   int parallelMax = 0;
   for (int i = 0; i < pattern->cellCount; i++) {
@@ -1104,14 +1105,57 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
     default:
       break;
     }
-    if (bt->busKind == BUS_ENERGY_INPUT || bt->busKind == BUS_ENERGY_OUTPUT) {
+    if (bt->busKind == BUS_ENERGY_INPUT) {
       const MachineDef *busDef = Block_GetMachineDef(bid);
-      if (busDef != NULL && (int)busDef->voltageTier > energyTier)
-        energyTier = (int)busDef->voltageTier;
+      if (busDef != NULL && busDef->voltageTier < VOLT_COUNT) {
+        int t = (int)busDef->voltageTier;
+        uint64_t eu = VoltageTier_EuPerTick((VoltageTier)t);
+        uint64_t mr = busDef->energyStorages[0].maxReceive;
+        uint64_t a = eu > 0 && mr > 0 ? (mr + eu - 1) / eu : 1;
+        if (a < 1)
+          a = 1;
+        amps[t] = amps[t] > UINT64_MAX - a ? UINT64_MAX : amps[t] + a;
+      }
+    } else if (bt->busKind == BUS_ENERGY_OUTPUT) {
+      const MachineDef *busDef = Block_GetMachineDef(bid);
+      if (busDef != NULL && (int)busDef->voltageTier > outputTier)
+        outputTier = (int)busDef->voltageTier;
     }
   }
+  for (int t = 0; t + 1 < VOLT_COUNT; t++) {
+    uint64_t carries = amps[t] / 4;
+    if (carries == 0)
+      continue;
+    amps[t] %= 4;
+    uint64_t add = carries > UINT64_MAX / 2 ? UINT64_MAX : carries * 2;
+    amps[t + 1] =
+        amps[t + 1] > UINT64_MAX - add ? UINT64_MAX : amps[t + 1] + add;
+  }
+  int inputTier = -1;
+  for (int t = VOLT_COUNT - 1; t >= 0; t--)
+    if (amps[t] >= 2) {
+      inputTier = t;
+      break;
+    }
+  int energyTier = inputTier > outputTier ? inputTier : outputTier;
   BlockState_SetInt(ctrlState, BLOCK_MB_TIER_KEY,
                     energyTier >= 0 ? energyTier : (int)ctrlDef->voltageTier);
+  {
+    int effTier = energyTier >= 0 ? energyTier : (int)ctrlDef->voltageTier;
+    U128 v = U128_FromU64(VoltageTier_EuPerTick((VoltageTier)effTier));
+    for (int cs = 0;
+         cs < ctrlDef->energyStorageCount && cs < ctrlState->energyCount;
+         cs++) {
+      BlockEnergyStorage *es = &ctrlState->energy[cs];
+      es->capacity = v * 32;
+      if (es->amount > es->capacity)
+        es->amount = es->capacity;
+      if (ctrlDef->energyStorages[cs].input)
+        es->maxReceive = v;
+      if (ctrlDef->energyStorages[cs].output)
+        es->maxExtract = v;
+    }
+  }
   BlockState_SetInt(ctrlState, BLOCK_MB_PROVIDENCE_KEY, providenceGrade);
   int parallelLimit = pattern->parallelLimit;
   if (parallelLimit < 0)

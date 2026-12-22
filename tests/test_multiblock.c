@@ -120,7 +120,9 @@ REGISTER_MACHINE(fake_bus_mb, "Fake Bus Controller",
                   .slots = MACHINE_SLOTS([0] = {.role = MACHINE_SLOT_INPUT},
                                          [1] = {.role = MACHINE_SLOT_OUTPUT,
                                                 .takeOnly = true}),
-                  .tickFn = FakeBusTick, .multiblock = &fakeBusSet),
+                  .tickFn = FakeBusTick, .multiblock = &fakeBusSet,
+                  .energyStorageCount = 1,
+                  .energyStorages = {{.input = true}}),
                  (.name = "Fake Bus Controller",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
                                        "assets/block/furnace_side.png",
@@ -627,6 +629,46 @@ int main(void) {
   World_EnsureBlockRuntimeState(&w, 35, -20, 20, lvHatchBlock);
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &tierSet, tierState));
   assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_LV);
+
+  {
+    MultiblockCell twoCells[3] = {MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+                                  MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
+                                  MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT)};
+    Multiblock twoPattern = MB_PATTERN(twoCells);
+    MultiblockSet twoSet = {&twoPattern, 1};
+    World_SetBlock(&w, 35, -20, 20, lvHatchBlock);
+    World_EnsureBlockRuntimeState(&w, 35, -20, 20, lvHatchBlock);
+    World_SetBlock(&w, 34, -19, 20, lvHatchBlock);
+    World_EnsureBlockRuntimeState(&w, 34, -19, 20, lvHatchBlock);
+    assert(Multiblock_PumpBuses(&w, 34, -20, 20, &twoSet, tierState));
+    assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_MV);
+    U128 amt = 0, cap = 0, mr = 0, me = 0;
+    assert(World_BlockStateGetEnergyEx(&w, 34, -20, 20, 0, &amt, &cap, &mr,
+                                       &me));
+    assert(mr == (U128)VoltageTier_EuPerTick(VOLT_MV));
+    assert(cap >= (U128)VoltageTier_EuPerTick(VOLT_MV) * 32);
+
+    MultiblockCell fourCells[5] = {MB_CELL_NAME(0, 0, 0, "Fake Bus Controller"),
+                                   MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
+                                   MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT),
+                                   MB_CELL_BUS(-1, 0, 0, BUS_ENERGY_INPUT),
+                                   MB_CELL_BUS(0, -1, 0, BUS_ENERGY_INPUT)};
+    Multiblock fourPattern = MB_PATTERN(fourCells);
+    MultiblockSet fourSet = {&fourPattern, 1};
+    World_SetBlock(&w, 33, -20, 20, lvHatchBlock);
+    World_EnsureBlockRuntimeState(&w, 33, -20, 20, lvHatchBlock);
+    World_SetBlock(&w, 34, -21, 20, lvHatchBlock);
+    World_EnsureBlockRuntimeState(&w, 34, -21, 20, lvHatchBlock);
+    assert(Multiblock_PumpBuses(&w, 34, -20, 20, &fourSet, tierState));
+    assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_HV);
+
+    World_SetBlock(&w, 33, -20, 20, BLOCK_AIR);
+    World_SetBlock(&w, 34, -21, 20, BLOCK_AIR);
+    World_SetBlock(&w, 35, -20, 20, lvHatchBlock);
+    World_EnsureBlockRuntimeState(&w, 35, -20, 20, lvHatchBlock);
+    World_SetBlock(&w, 34, -19, 20, lvHatchBlock);
+    World_EnsureBlockRuntimeState(&w, 34, -19, 20, lvHatchBlock);
+  }
 
   BlockId lvParallel = Block_FromName("LV Parallel Hatch");
   BlockId hvParallel = Block_FromName("HV Parallel Hatch");
