@@ -849,7 +849,9 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
   GuiDrawCenteredMarkup(line, cx, ty, fs, WHITE);
   ty += lh * 1.15f;
 
-  if (st == NULL || st->progress <= 0 || r == NULL)
+  if (st == NULL)
+    return;
+  if (r != NULL && st->progress <= 0)
     return;
   MachineOutputRate rates[8];
   int rn = Machine_GetOutputRates(&ctx, rates, 8);
