@@ -88,5 +88,23 @@
     "type": "material",
     "tags": "wafer",
     "floor": 50
+  },
+  {
+    "name": "Raw Kaolin",
+    "texture": "assets/item/ores/raw_ore_base.png",
+    "hex": "#e6ddcf",
+    "tier": "ULV",
+    "type": "material",
+    "tags": "kaolin,raw_kaolin",
+    "floor": 35
+  },
+  {
+    "name": "Kaolin Concentrate",
+    "texture": "assets/item/ores/concentrated_base.png",
+    "hex": "#e6ddcf",
+    "tier": "ULV",
+    "type": "material",
+    "tags": "kaolin,concentrate",
+    "floor": 45
   }
 ]

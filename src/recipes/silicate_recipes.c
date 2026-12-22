@@ -7,6 +7,8 @@ RECIPE_MODULE(MagneticSeparationRecipes, "magnetic_separator", VOLT_LV) {
   recipe("1 Magnetic Fraction Dust -> 1 Magnetite Dust + "
          "1 Hematite Dust @60% + 1 Ilmenite Dust @50% + "
          "1 Biotite Dust @40% + 1 Hornblende Dust @30% | 20s");
+  recipe("4 Kaolin Concentrate -> 4 Kaolin Dust + "
+         "1 Iron Oxide Dust @25% | 10s");
 }
 
 RECIPE_MODULE(FlotationRecipes, "flotation_cell", VOLT_LV) {
