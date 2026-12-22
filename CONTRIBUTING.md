@@ -6,18 +6,16 @@ Pull requests are welcome. Providence is a solo project in **very early developm
 The codebase is early and changing fast. Expect messy parts, missing structure and half-finished systems. Don't take what you see as the standard to match; follow the conventions below instead. Cleanup and refactoring PRs that move code toward these conventions are welcome.
 
 ## What the project is trying to be
-A **simple, highly automated voxel game** with a **single merged, realistic recipe economy** (GTNH + Pyanodons), **GTNH-style energy**, and a **Providence** output-multiplication layer. In short: **one way per thing, automation over tedium, realism where it creates decisions, and nothing optional that adds work.**
+A **simple, highly automated voxel game** with a **single merged, realistic recipe economy** (GTNH + Pyanodons), **GTNH-style energy**, and a **Providence** output-multiplication layer. In short: **automation over tedium, realism where it creates decisions, and nothing optional that adds work.**
 
 If a change doesn't fit that, it probably won't be merged, however well it's written. When in doubt, open an issue and ask before spending time on a PR.
 
 ## Design principles (non-negotiable)
 1. **Simplicity wins.** Cut anything that doesn't inform a build decision.
-2. **One canonical recipe per output per tier.** Realism lives in the *steps*, not in GTNH's 20 parallel routes.
-3. **No vanilla-Minecraft tax.** No hunger or survival, no water-flow physics, no per-block-type breaking, no manual crafting burden, no tick acceleration, no chunk-loading games.
-4. **No adventure or combat layer.** Development time goes to automation.
-5. **No mod support.** There is no plugin or modding API.
-6. **Realism from Pyanodons, structure from GTNH.** Keeping both in full just clutters the game.
-7. **Reward investment.** Voltage and Providence improve what you already built. No pure grind.
+2. **No vanilla-Minecraft tax.** No hunger or survival, no water-flow physics, no per-block-type breaking, no manual crafting burden, no tick acceleration, no chunk-loading games().
+3. **No adventure or combat layer.** Development time goes to automation.
+4. **No mod support.** There is no plugin or modding API.
+5. **Realism from Pyanodons, structure from GTNH.** Keeping both in full just clutters the game.
 
 ## Code conventions
 

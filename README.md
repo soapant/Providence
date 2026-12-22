@@ -8,7 +8,7 @@ Works on **Linux and Windows**.
 
 ## About this project
 
-Providence is a **side project**. My main project is [Skald](https://github.com/soapant/Skald), which has stricter rules and much cleaner code. Providence is where I build fast and experiment with a game I want to play.
+Providence is a **side project**. My main project is [Skald](https://github.com/soapant/Skald)e. Providence is where I build fast and experiment with a game I want to play.
 
 - **Built quickly, with AI assistance.** I read and understand the code the AI produces and don't merge things blindly, but I'm not strict about it.
 - **The code is early and rough.** Expect messy parts and half-finished systems. See [CONTRIBUTING.md](CONTRIBUTING.md) for the conventions the code is moving toward.
@@ -30,13 +30,12 @@ gcc -o nob nob.c
 
 ## Vision
 
-- **Automation is the entire game.** You design and feed machines; you never operate them.
+- **Automation is the entire game.** You design and feed machines.
 - **A merged, realistic recipe graph.** Pyanodons provides real-life chemistry, metallurgy and biology, with byproducts and feedback loops. GTNH provides machine structure, energy and scale.
 - **Simplicity over vanilla tax.** Nothing from vanilla Minecraft is kept unless it informs a build decision.
 - **Clear progression.** Recipes are hidden until researched, so you always know exactly what you can make now.
 
 ## What's removed (on purpose)
-
 - **Vanilla survival complexity:** hunger, health, day/night, mob-combat gating, water flow physics, per-block-type breaking (a shovel breaks a diamond block), manual crafting burden and chunk-loading.
 - **Adventuring:** no survival, combat or loot layer. Development time goes into automation.
 - **Modding:** the game is hardcoded, with no mod support.
@@ -61,16 +60,14 @@ input          = base_input  / providence_in
 
 One transport abstraction (a graph of endpoints and edges) is used twice, with one IO contract per machine.
 
-- **Early:** a single dumb universal conduit for items, fluids and energy. It auto-pushes and pulls between chests and tanks, with no filters. Cheap, and it replaces belts.
+- **Early:** a single dumb universal conduit for items, fluids and energy. It auto-pushes and pulls between chests and tanks, with no filters. Cheap.
 - **Late:** an AE2-style smart layer on the same graph, with filters, priority, cells, patterns, autocrafting, requests, fluid routing and scale.
 
 ### Science and tech
 A merged Factorio and GTNH model with **one science pack per era** as currency: ULV,LV, MV, HV, EV, IV, LuV, ZPM, UV, Providence. Complex chemistry is kept.
 
 - **Three gates, all required:** tech unlocked, voltage tier reached, and Providence level.
-- **Hidden until unlocked:** locked recipes aren't shown.
 - Science packs are automated recipes in the merged graph.
-- Science purchases Providence tiers (plus materials and the previous ingot), and Providence scales science production in turn.
 
 ## Roadmap
 1. **Backbone:** world and block simplicity, machine runtime, energy, transport, recipe schema.

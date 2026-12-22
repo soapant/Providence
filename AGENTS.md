@@ -18,13 +18,9 @@ C voxel game built on raylib. Keep these rules for every task.
 - Multiblock pattern preview: `./nob --dump-multiblock <machine-or-block>`.
 - Chain check: `./nob -c --check-chain <tier> <target>`; full dump: `./nob -d`.
 
-## User Questions
-- If asked a question as in 'How should we do X' dont write any code and simply answer the question unless explicity told otherwise.
-
 ## Ask when unsure
 - If you do not fully understand what the user means, ask a short clarifying question before writing code. Do not guess at the intent.
 - Unless explicitly instructed, do not add new recipes or "fix" existing recipes. Only touch recipe content the task names.
-
 
 ## Never hardcode what the engine can generalize
 - Before adding a hook, callback or special case for one block/machine/item, check whether the call site can already do it generically with existing capabilities (`ItemCapability`, `FluidCapability`, `EnergyCapability`, tags, `World_BlockBoxes`, ...).
