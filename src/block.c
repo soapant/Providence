@@ -620,9 +620,7 @@ static bool MinerIsExtraBlock(BlockId id) {
   return false;
 }
 
-BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
-                                      uint16_t *out) {
-  BlockId belowId = (BlockId)World_GetBlock(world, x, y - 1, z);
+BlockType *Block_MinerGatherable(BlockId belowId, uint16_t *out) {
   BlockType *bt = Block_GetType(belowId);
   if (bt == NULL || bt->name == NULL)
     return NULL;
@@ -643,6 +641,12 @@ BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
   if (out != NULL)
     *out = itemId;
   return bt;
+}
+
+BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
+                                      uint16_t *out) {
+  BlockId belowId = (BlockId)World_GetBlock(world, x, y - 1, z);
+  return Block_MinerGatherable(belowId, out);
 }
 
 static NameMap blockNameMap;

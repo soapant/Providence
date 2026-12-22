@@ -283,6 +283,7 @@ FaceUV Block_InsetFaceUV(FaceUV uv, uint8_t mask, int texels);
 const BlockDef *Block_GetDef(BlockId id);
 BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
                                       uint16_t *out);
+BlockType *Block_MinerGatherable(BlockId below, uint16_t *out);
 BlockId Block_FromName(const char *name);
 const char *Block_FilterSlotKey(int slot);
 FaceUV Block_GetFaceUV(BlockId id, int face);

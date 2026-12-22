@@ -1,11 +1,10 @@
 #include "recipe_info.h"
-#include "gas_gen.h"
 #include "material_data.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 
-#define RECIPE_INFO_MAX_PROVIDERS 16
+#define RECIPE_INFO_MAX_PROVIDERS 256
 
 static RecipeInfoProvider providers[RECIPE_INFO_MAX_PROVIDERS];
 static int providerCount = 0;
@@ -16,50 +15,14 @@ void RecipeInfo_Register(RecipeInfoProvider fn) {
     providers[providerCount++] = fn;
 }
 
-static void InfoLine(RecipeInfoPage *out, const char *fmt, ...) {
-  if (out->lineCount >= RECIPE_INFO_MAX_LINES)
+void RecipeInfo_Line(RecipeInfoPage *out, const char *fmt, ...) {
+  if (out == NULL || out->lineCount >= RECIPE_INFO_MAX_LINES)
     return;
   va_list ap;
   va_start(ap, fmt);
   vsnprintf(out->lines[out->lineCount], sizeof(out->lines[0]), fmt, ap);
   va_end(ap);
   out->lineCount++;
-}
-
-static bool GasFluidInfo(GameState *game, RecipeInfoPage *out) {
-  FluidId fluid = game->recipeView.fluid;
-  if (fluid == FLUID_NONE || !GasGen_IsCollectedFluid(fluid))
-    return false;
-  Fluid *f = Fluid_Get(fluid);
-  if (f == NULL)
-    return false;
-  bool isAir = fluid == Fluid_FromName("air");
-  snprintf(out->title, sizeof(out->title), "%s",
-           f->displayName ? f->displayName : f->name);
-  snprintf(out->header, sizeof(out->header), "%s",
-           isAir ? "Air Collector" : "Gas Collector");
-  out->iconItem =
-      Item_FromName(isAir ? "ULV Air Collector" : "ULV Gas Collector");
-  if (isAir) {
-    InfoLine(out, "Source: the air itself (infinite supply)");
-    InfoLine(out, "Collector: Air Collector, any tier");
-    InfoLine(out, "Yield: 100 mB x (tier + 1) every 200 ticks");
-    InfoLine(out, "Richness: x1 (air has no deposits)");
-  } else {
-    int weight = GasGen_FluidWeight(fluid);
-    int total = GasGen_TotalWeight();
-    InfoLine(out, "Source: underground deposit (gas node)");
-    InfoLine(out, "Node chance: %d%% of chunks", GasGen_ChancePercent());
-    if (weight > 0 && total > 0)
-      InfoLine(out, "Deposit share: %d%% of nodes",
-               (100 * weight + total / 2) / total);
-    InfoLine(out, "Richness: x1 (75%%), x2 (20%%), x4 (5%%)");
-    InfoLine(out, "Collector: Gas Collector placed on the deposit");
-    InfoLine(out, "Yield: 100 mB x (tier + 1) x richness every 200 ticks");
-  }
-  if (f->tooltip != NULL && f->tooltip[0] != '\0')
-    InfoLine(out, "Notes: %s", f->tooltip);
-  return true;
 }
 
 static const MaterialData *OreMaterialForItem(const Item *it) {
@@ -84,9 +47,10 @@ static const MaterialData *OreMaterialForItem(const Item *it) {
   return NULL;
 }
 
-static bool OreInfo(GameState *game, RecipeInfoPage *out) {
-  ItemId item = game->recipeView.item;
-  if (item == ITEM_NONE)
+static bool OreInfo(GameState *game, ItemId item, FluidId fluid, int mode,
+                    RecipeInfoPage *out) {
+  (void)game;
+  if (mode != 0 || item == ITEM_NONE || fluid != FLUID_NONE)
     return false;
   Item *it = Item_Get(item);
   if (it == NULL)
@@ -98,32 +62,42 @@ static bool OreInfo(GameState *game, RecipeInfoPage *out) {
            it->displayName ? it->displayName : it->name);
   snprintf(out->header, sizeof(out->header), "Ore Vein");
   out->iconItem = item;
-  InfoLine(out, "Source: underground ore vein");
+  RecipeInfo_Line(out, "Source: underground ore vein");
   if (mat->veinWeight > 0)
-    InfoLine(out, "Vein weight: %d", mat->veinWeight);
+    RecipeInfo_Line(out, "Vein weight: %d", mat->veinWeight);
   if (mat->companions[0] != '\0')
-    InfoLine(out, "Companions: %s", mat->companions);
+    RecipeInfo_Line(out, "Companions: %s", mat->companions);
   if (mat->tooltip[0] != '\0')
-    InfoLine(out, "Notes: %s", mat->tooltip);
+    RecipeInfo_Line(out, "Notes: %s", mat->tooltip);
   return true;
 }
 
-bool RecipeInfo_Build(GameState *game, RecipeInfoPage *out) {
+int RecipeInfo_BuildAll(GameState *game, ItemId item, FluidId fluid, int mode,
+                        RecipeInfoPage *out, int max) {
+  (void)game;
   if (!builtinsRegistered) {
     builtinsRegistered = true;
-    RecipeInfo_Register(GasFluidInfo);
     RecipeInfo_Register(OreInfo);
   }
-  memset(out, 0, sizeof(*out));
-  out->iconItem = ITEM_NONE;
+  int n = 0;
   for (int i = 0; i < providerCount; i++) {
+    if (out != NULL && n >= max)
+      break;
     RecipeInfoPage page;
     memset(&page, 0, sizeof(page));
     page.iconItem = ITEM_NONE;
-    if (providers[i](game, &page)) {
-      *out = page;
-      return true;
-    }
+    if (!providers[i](game, item, fluid, mode, &page))
+      continue;
+    if (out != NULL && n < max)
+      out[n] = page;
+    n++;
   }
-  return false;
+  return n;
+}
+
+bool RecipeInfo_Build(GameState *game, RecipeInfoPage *out) {
+  if (game == NULL || out == NULL)
+    return false;
+  RecipeViewState *v = &game->recipeView;
+  return RecipeInfo_BuildAll(game, v->item, v->fluid, v->mode, out, 1) > 0;
 }

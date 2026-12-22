@@ -113,15 +113,13 @@ static bool RecipeView_Open(GameState *game, ItemId id, int mode) {
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   int pick = count > 0 ? RecipeView_PickInitialIndex(indices, count) : 0;
   free(indices);
-  if (count <= 0) {
-    RecipeInfoPage info;
-    if (!RecipeInfo_Build(game, &info)) {
-      game->recipeView = prev;
-      return false;
-    }
+  int infoCount = RecipeInfo_BuildAll(game, id, FLUID_NONE, mode, NULL, 0);
+  if (count <= 0 && infoCount <= 0) {
+    game->recipeView = prev;
+    return false;
   }
   game->recipeView.open = true;
-  game->recipeView.index = pick;
+  game->recipeView.index = infoCount > 0 ? 0 : pick;
   RecipeView_HistoryPush(game);
   return true;
 }
@@ -137,15 +135,13 @@ static bool RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
   int pick = count > 0 ? RecipeView_PickInitialIndex(indices, count) : 0;
   free(indices);
-  if (count <= 0) {
-    RecipeInfoPage info;
-    if (!RecipeInfo_Build(game, &info)) {
-      game->recipeView = prev;
-      return false;
-    }
+  int infoCount = RecipeInfo_BuildAll(game, ITEM_NONE, id, mode, NULL, 0);
+  if (count <= 0 && infoCount <= 0) {
+    game->recipeView = prev;
+    return false;
   }
   game->recipeView.open = true;
-  game->recipeView.index = pick;
+  game->recipeView.index = infoCount > 0 ? 0 : pick;
   RecipeView_HistoryPush(game);
   return true;
 }

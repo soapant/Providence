@@ -4,6 +4,7 @@
 #include "energy_tier.h"
 #include "gas_gen.h"
 #include "gui.h"
+#include "recipe_info.h"
 #include "stats.h"
 #include "capability.h"
 #include "world_internal.h"
@@ -117,6 +118,48 @@ static void GasCollectorDraw(GuiScreen *screen, const MachineDef *m) {
              0, WHITE);
 }
 
+static bool GasCollectorInfo(GameState *game, ItemId item, FluidId fluid,
+                             int mode, RecipeInfoPage *out) {
+  (void)game;
+  (void)item;
+  (void)mode;
+  if (fluid == FLUID_NONE || !GasGen_IsCollectedFluid(fluid))
+    return false;
+  Fluid *f = Fluid_Get(fluid);
+  if (f == NULL)
+    return false;
+  bool isAir = fluid == Fluid_FromName("air");
+  snprintf(out->title, sizeof(out->title), "%s",
+           f->displayName ? f->displayName : f->name);
+  snprintf(out->header, sizeof(out->header), "%s",
+           isAir ? "Air Collector" : "Gas Collector");
+  out->iconItem =
+      Item_FromName(isAir ? "ULV Air Collector" : "ULV Gas Collector");
+  if (isAir) {
+    RecipeInfo_Line(out, "Source: the air itself (infinite supply)");
+    RecipeInfo_Line(out, "Collector: Air Collector, any tier");
+    RecipeInfo_Line(out, "Yield: 100 mB x (tier + 1) every 200 ticks");
+    RecipeInfo_Line(out, "Richness: x1 (air has no deposits)");
+  } else {
+    int weight = GasGen_FluidWeight(fluid);
+    int total = GasGen_TotalWeight();
+    RecipeInfo_Line(out, "Source: underground deposit (gas node)");
+    RecipeInfo_Line(out, "Node chance: %d%% of chunks", GasGen_ChancePercent());
+    if (weight > 0 && total > 0)
+      RecipeInfo_Line(out, "Deposit share: %d%% of nodes",
+                      (100 * weight + total / 2) / total);
+    RecipeInfo_Line(out, "Richness: x1 (75%%), x2 (20%%), x4 (5%%)");
+    RecipeInfo_Line(out, "Collector: Gas Collector placed on the deposit");
+    RecipeInfo_Line(out,
+                    "Yield: 100 mB x (tier + 1) x richness every 200 ticks");
+  }
+  if (f->fuelValue > 0)
+    RecipeInfo_Line(out, "Fuel value: %u EU/B", (unsigned)f->fuelValue);
+  if (f->tooltip != NULL && f->tooltip[0] != '\0')
+    RecipeInfo_Line(out, "Notes: %s", f->tooltip);
+  return true;
+}
+
 static void GasCollectorInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Gas Collector",
@@ -148,6 +191,7 @@ static void GasCollectorInit(void) {
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&airDef);
+  RecipeInfo_Register(GasCollectorInfo);
 }
 
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, GasCollectorInit);

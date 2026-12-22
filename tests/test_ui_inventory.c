@@ -8,12 +8,28 @@
 #include "items.h"
 #include "recipes.h"
 #include "world.h"
+#include "block.h"
 #include "connectable_mesh.h"
+#include "recipe_info.h"
 #include "registry_cook.h"
 #include "deps/stb_ds.h"
 #include "../src/ui/inv_internal.h"
 
 static GameState game;
+static ItemId testInfoItem = ITEM_NONE;
+
+static bool TestInfoProvider(GameState *g, ItemId item, FluidId fluid,
+                             int mode, RecipeInfoPage *out) {
+  (void)g;
+  (void)fluid;
+  if (item != testInfoItem)
+    return false;
+  snprintf(out->header, sizeof(out->header), "%s",
+           mode == 0 ? "Test Recipe" : "Test Usage");
+  out->iconItem = item;
+  RecipeInfo_Line(out, "mode %d", mode);
+  return true;
+}
 
 static void QueueItem(const char *name) {
   ItemDef def = {0};
@@ -377,6 +393,35 @@ int main(void) {
       assert(verts[i].y >= lo && verts[i].y <= hi);
       assert(verts[i].z >= lo && verts[i].z <= hi);
     }
+  }
+
+  {
+    ItemId infoItem = Item_FromName("UiTest Input");
+    assert(infoItem != ITEM_NONE);
+    testInfoItem = infoItem;
+    RecipeInfo_Register(TestInfoProvider);
+    RecipeInfoPage pages[4];
+    int n = RecipeInfo_BuildAll(&game, infoItem, FLUID_NONE, 0, pages, 4);
+    assert(n == 1 && strcmp(pages[0].header, "Test Recipe") == 0);
+    n = RecipeInfo_BuildAll(&game, infoItem, FLUID_NONE, 1, pages, 4);
+    assert(n == 1 && strcmp(pages[0].header, "Test Usage") == 0);
+    assert(RecipeInfo_BuildAll(&game, infoItem, FLUID_NONE, 0, pages, 1) == 1);
+    assert(RecipeInfo_BuildAll(&game, infoItem, FLUID_NONE, 0, NULL, 0) == 1);
+    ItemId other = Item_FromName("UiTest Output");
+    assert(RecipeInfo_BuildAll(&game, other, FLUID_NONE, 0, pages, 4) == 0);
+  }
+
+  {
+    BlockId oreBlock = BLOCK_AIR;
+    ItemId oreDrop = ITEM_NONE;
+    for (BlockId b = 1; b < Block_Count(); b++)
+      if (Block_MinerGatherable(b, &oreDrop) != NULL) {
+        oreBlock = b;
+        break;
+      }
+    assert(oreBlock != BLOCK_AIR && oreDrop != ITEM_NONE);
+    ItemId drop = ITEM_NONE;
+    assert(Block_MinerGatherable(Block_FromName("Stone"), &drop) == NULL);
   }
 
   {

@@ -7,6 +7,7 @@
 #include "items.h"
 #include "gui.h"
 #include "world_internal.h"
+#include "recipe_info.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -67,6 +68,33 @@ static void MinerDraw(GuiScreen *screen, const MachineDef *m) {
              0, WHITE);
 }
 
+static bool MinerInfo(GameState *game, ItemId item, FluidId fluid, int mode,
+                      RecipeInfoPage *out) {
+  (void)game;
+  if (mode != 0 || item == ITEM_NONE || fluid != FLUID_NONE)
+    return false;
+  const char *source = NULL;
+  for (BlockId b = 1; b < Block_Count() && source == NULL; b++) {
+    ItemId drop = ITEM_NONE;
+    BlockType *bt = Block_MinerGatherable(b, &drop);
+    if (bt != NULL && drop == item)
+      source = bt->name;
+  }
+  if (source == NULL)
+    return false;
+  Item *it = Item_Get(item);
+  snprintf(out->title, sizeof(out->title), "%s",
+           it != NULL && it->displayName != NULL ? it->displayName
+                                                : "Miner output");
+  snprintf(out->header, sizeof(out->header), "Miner");
+  out->iconItem = Item_FromName("ULV Miner");
+  RecipeInfo_Line(out, "Mined from: %s", source);
+  RecipeInfo_Line(out, "Place the Miner above the vein");
+  RecipeInfo_Line(out, "Any tier, 200 ticks per ore");
+  RecipeInfo_Line(out, "Output scales with tier");
+  return true;
+}
+
 static void MinerInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Miner",
@@ -79,6 +107,7 @@ static void MinerInit(void) {
       .defaultTime = 200,
   };
   Machine_RegisterSimple(&def);
+  RecipeInfo_Register(MinerInfo);
 }
 
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, MinerInit);

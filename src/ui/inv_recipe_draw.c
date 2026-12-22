@@ -2,60 +2,24 @@
 
 #define RECIPE_PREVIEW_SLOTS_MAX 1024
 
-static void RecipeView_DrawInfo(GameState *game, int w, int h,
-                                const RecipeInfoPage *info) {
-  GuiLayout l = Gui_MakeLayout(w, h);
-  int headerH = 130;
-  float cx = (float)l.panelX + (float)l.panelW * 0.5f;
-  float machineY = (float)l.panelY - 88.0f;
-  int drawPanelY = l.panelY - headerH;
-  int drawPanelH = l.panelH + headerH;
-  float stripSize = Gui_MachineStripBlockRect(&l, 0.0f, 0).height;
-  float stripY = (float)drawPanelY - 4.0f - stripSize;
-
-  DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
-  Ui_DrawPanelTex(Ui_TexMainPanel(),
-                  (Rectangle){(float)l.panelX, (float)drawPanelY,
-                              (float)l.panelW, (float)drawPanelH},
-                  WHITE);
+static void RecipeView_DrawInfoLines(GameState *game, const GuiLayout *l,
+                                     const RecipeInfoPage *info) {
   GuiScreen preview = {0};
-  GuiScreen_Init(&preview, l.panelX, l.panelY, l.panelW, l.panelH, info->title);
-  preview.contentY = l.contentY;
-  preview.mainY = l.mainY;
-  Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
-                      l.slotSize, l.pad);
+  GuiScreen_Init(&preview, l->panelX, l->panelY, l->panelW, l->panelH,
+                 info->title);
+  preview.contentY = l->contentY;
+  preview.mainY = l->mainY;
+  Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l->mainX, l->mainY,
+                      l->slotSize, l->pad);
   GuiScreen_Draw(&preview, NULL);
 
-  Rectangle br = Gui_MachineStripBlockRect(&l, stripY, 0);
-  if (info->iconItem != ITEM_NONE) {
-    ItemStack st = {0};
-    st.id = info->iconItem;
-    st.count = 1;
-    DrawStackIcon(&st, br.x, br.y, br.width, false);
-  }
-  DrawRectangleLinesEx(br, 3, YELLOW);
-  Vector2 hts = MeasureTextEx(Ui_Font(), info->header, Ui_Scale(30), 0);
-  DrawRectangleRec(
-      (Rectangle){cx - hts.x * 0.5f - 8, machineY - 6, hts.x + 16, 30},
-      (Color){39, 40, 59, 255});
-  DrawTextEx(Ui_Font(), info->header,
-             (Vector2){cx - hts.x * 0.5f, machineY - 6.0f}, Ui_Scale(30), 0,
-             WHITE);
-
-  float y = (float)l.contentY + 8.0f;
+  float cx = (float)l->panelX + (float)l->panelW * 0.5f;
+  float y = (float)l->contentY + 8.0f;
   for (int i = 0; i < info->lineCount; i++) {
     Vector2 ts = MeasureTextEx(Ui_Font(), info->lines[i], Ui_Scale(22), 0);
     DrawTextEx(Ui_Font(), info->lines[i], (Vector2){cx - ts.x * 0.5f, y},
                Ui_Scale(22), 0, WHITE);
     y += Ui_Scale(30);
-  }
-
-  if (!game->guiSearchActive && game->recipeView.open &&
-      (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) {
-    if (IsKeyPressed(KEY_R))
-      RecipeView_HistoryGo(game, 1);
-    else if (IsKeyPressed(KEY_U))
-      RecipeView_HistoryGo(game, -1);
   }
 }
 
@@ -109,84 +73,115 @@ static void RecipeHeaderRefit(RecipeHeader *hd, const MachineDef *filteredM) {
   RecipeHeaderRects(hd);
 }
 
-static void RecipeViewHeaderClick(GameState *game, const RecipeHeader *hd,
-                                  const int *indices, int count,
-                                  const char *machines[], int machineCount,
-                                  int *machineIndexOut, int *pageIndices,
-                                  int *pageCountOut, int *pageOut) {
-  int machineIndex = *machineIndexOut;
-  int page = *pageOut;
-  int pageCount = *pageCountOut;
+typedef struct RecipeViewNav {
+  int infoCount;
+  const int *indices;
+  int count;
+  const char *const *machines;
+  int machineCount;
+  int machineIndex;
+  int *pageIndices;
+  int pageCount;
+  int page;
+  int index;
+} RecipeViewNav;
 
-  Vector2 mouse = GetMousePosition();
-  if (machineCount > 1 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-    int newMachine = machineIndex;
-    if (CheckCollisionPointRec(mouse, hd->mLeft) ||
-        CheckCollisionPointRec(mouse, hd->sLeft))
-      newMachine = (machineIndex - 1 + machineCount) % machineCount;
-    else if (CheckCollisionPointRec(mouse, hd->mRight) ||
-             CheckCollisionPointRec(mouse, hd->sRight))
-      newMachine = (machineIndex + 1) % machineCount;
-    if (newMachine == machineIndex) {
-      int vis = Gui_MachineStripVisibleCount(&hd->l, machineCount);
-      for (int k = 0; k < vis; k++) {
-        if (k != machineIndex &&
-            CheckCollisionPointRec(
-                mouse, Gui_MachineStripBlockRect(&hd->l, hd->stripY, k))) {
-          newMachine = k;
-          break;
-        }
-      }
-    }
-    if (newMachine != machineIndex) {
-      for (int i = 0; i < count; i++) {
-        const Recipe *rr = Recipes_Get(indices[i]);
-        if (rr != NULL && strcmp(rr->machine, machines[newMachine]) == 0) {
-          game->recipeView.index = i;
-          machineIndex = newMachine;
-          break;
-        }
-      }
-    }
-  }
-  pageCount = 0;
-  for (int i = 0; i < count; i++) {
-    const Recipe *rr = Recipes_Get(indices[i]);
-    if (rr != NULL && strcmp(rr->machine, machines[machineIndex]) == 0)
-      pageIndices[pageCount++] = indices[i];
-  }
-  if (pageCount <= 0)
-    goto done;
-  page = 0;
-  for (int i = 0; i < pageCount; i++)
-    if (pageIndices[i] == indices[game->recipeView.index]) {
-      page = i;
-      break;
-    }
-  if (pageCount > 1 && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-    if (CheckCollisionPointRec(mouse, hd->pLeft))
-      page = (page - 1 + pageCount) % pageCount;
-    else if (CheckCollisionPointRec(mouse, hd->pRight))
-      page = (page + 1) % pageCount;
-  }
-  for (int i = 0; i < count; i++)
-    if (indices[i] == pageIndices[page]) {
-      game->recipeView.index = i;
-      break;
-    }
-done:
-  *machineIndexOut = machineIndex;
-  *pageCountOut = pageCount;
-  *pageOut = page;
+static int RecipeViewNavTab(const RecipeViewNav *nav) {
+  return nav->index < nav->infoCount ? nav->index
+                                    : nav->infoCount + nav->machineIndex;
 }
 
-static void RecipeViewHeaderDraw(const RecipeHeader *hd, const Recipe *r,
-                                 const MachineDef *m, const char *machines[],
-                                 int machineCount, int machineIndex, int page,
-                                 int pageCount) {
+static void RecipeViewNavSync(RecipeViewNav *nav) {
+  if (nav->index < nav->infoCount) {
+    nav->page = 0;
+    nav->pageCount = 1;
+    return;
+  }
+  int ri = nav->indices[nav->index - nav->infoCount];
+  const Recipe *cur = Recipes_Get(ri);
+  nav->machineIndex = 0;
+  for (int k = 0; k < nav->machineCount; k++)
+    if (cur != NULL && strcmp(nav->machines[k], cur->machine) == 0) {
+      nav->machineIndex = k;
+      break;
+    }
+  nav->pageCount = 0;
+  for (int i = 0; i < nav->count; i++) {
+    const Recipe *rr = Recipes_Get(nav->indices[i]);
+    if (rr != NULL && strcmp(rr->machine, nav->machines[nav->machineIndex]) == 0)
+      nav->pageIndices[nav->pageCount++] = nav->indices[i];
+  }
+  nav->page = 0;
+  for (int i = 0; i < nav->pageCount; i++)
+    if (nav->pageIndices[i] == ri) {
+      nav->page = i;
+      break;
+    }
+}
 
+static int RecipeViewNavIndexFor(const RecipeViewNav *nav, int recipeIdx) {
+  for (int i = 0; i < nav->count; i++)
+    if (nav->indices[i] == recipeIdx)
+      return nav->infoCount + i;
+  return nav->index;
+}
+
+static void RecipeViewNavClick(const RecipeHeader *hd, RecipeViewNav *nav) {
   Vector2 mouse = GetMousePosition();
-  bool canMachine = machineCount > 1;
+  int tab = RecipeViewNavTab(nav);
+  int tabCount = nav->infoCount + nav->machineCount;
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && tabCount > 1) {
+    int newTab = tab;
+    if (CheckCollisionPointRec(mouse, hd->mLeft) ||
+        CheckCollisionPointRec(mouse, hd->sLeft))
+      newTab = (tab - 1 + tabCount) % tabCount;
+    else if (CheckCollisionPointRec(mouse, hd->mRight) ||
+             CheckCollisionPointRec(mouse, hd->sRight))
+      newTab = (tab + 1) % tabCount;
+    else {
+      int vis = Gui_MachineStripVisibleCount(&hd->l, tabCount);
+      for (int k = 0; k < vis; k++)
+        if (CheckCollisionPointRec(
+                mouse, Gui_MachineStripBlockRect(&hd->l, hd->stripY, k))) {
+          newTab = k;
+          break;
+        }
+    }
+    if (newTab != tab) {
+      if (newTab < nav->infoCount) {
+        nav->index = newTab;
+      } else {
+        int mi = newTab - nav->infoCount;
+        for (int i = 0; i < nav->count; i++) {
+          const Recipe *rr = Recipes_Get(nav->indices[i]);
+          if (rr != NULL && strcmp(rr->machine, nav->machines[mi]) == 0) {
+            nav->index = nav->infoCount + i;
+            break;
+          }
+        }
+      }
+      RecipeViewNavSync(nav);
+      return;
+    }
+  }
+  if (nav->index >= nav->infoCount && nav->pageCount > 1 &&
+      IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    if (CheckCollisionPointRec(mouse, hd->pLeft))
+      nav->page = (nav->page - 1 + nav->pageCount) % nav->pageCount;
+    else if (CheckCollisionPointRec(mouse, hd->pRight))
+      nav->page = (nav->page + 1) % nav->pageCount;
+    else
+      return;
+    nav->index = RecipeViewNavIndexFor(nav, nav->pageIndices[nav->page]);
+    RecipeViewNavSync(nav);
+  }
+}
+
+static void RecipeViewHeaderDraw(const RecipeHeader *hd, const char *title,
+                                 const ItemId *icons, int iconCount,
+                                 int iconIndex, int page, int pageCount) {
+  Vector2 mouse = GetMousePosition();
+  bool canMachine = iconCount > 1;
   bool canPage = pageCount > 1;
   Color mlc = canMachine && CheckCollisionPointRec(mouse, hd->mLeft)
                   ? YELLOW
@@ -214,17 +209,16 @@ static void RecipeViewHeaderDraw(const RecipeHeader *hd, const Recipe *r,
              (Vector2){hd->sRight.x + 4,
                        hd->sRight.y + (hd->sRight.height - 34.0f) * 0.5f},
              Ui_Scale(34), 0, src2);
-  int vis = Gui_MachineStripVisibleCount(&hd->l, machineCount);
+  int vis = Gui_MachineStripVisibleCount(&hd->l, iconCount);
   for (int k = 0; k < vis; k++) {
     Rectangle br = Gui_MachineStripBlockRect(&hd->l, hd->stripY, k);
-    ItemId iconId = RecipeView_MachineBlockItem(machines[k]);
-    if (iconId != ITEM_NONE) {
+    if (icons[k] != ITEM_NONE) {
       ItemStack st = {0};
-      st.id = iconId;
+      st.id = icons[k];
       st.count = 1;
       DrawStackIcon(&st, br.x, br.y, br.width, false);
     }
-    if (k == machineIndex)
+    if (k == iconIndex)
       DrawRectangleLinesEx(br, 3, YELLOW);
     else if (CheckCollisionPointRec(mouse, br))
       DrawRectangleLinesEx(br, 2, WHITE);
@@ -243,12 +237,8 @@ static void RecipeViewHeaderDraw(const RecipeHeader *hd, const Recipe *r,
              Ui_Scale(34), 0, mlc);
   DrawTextEx(Ui_Font(), ">", (Vector2){hd->mRight.x + 4, hd->mRight.y - 8},
              Ui_Scale(34), 0, mrc);
-  const MachineDef *mnDef = Machine_Find(r->machine);
-  const char *mn = (mnDef && mnDef->name[0])
-                       ? mnDef->name
-                       : ((m && m->name[0]) ? m->name : r->machine);
-  Vector2 mts = MeasureTextEx(Ui_Font(), mn, Ui_Scale(30), 0);
-  DrawTextEx(Ui_Font(), mn,
+  Vector2 mts = MeasureTextEx(Ui_Font(), title, Ui_Scale(30), 0);
+  DrawTextEx(Ui_Font(), title,
              (Vector2){hd->cx - mts.x * 0.5f, hd->machineY - 6.0f},
              Ui_Scale(30), 0, WHITE);
   DrawTextEx(Ui_Font(), "<", (Vector2){hd->pLeft.x + 4, hd->pLeft.y - 9},
@@ -268,22 +258,26 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   if (!machineMode && game->recipeView.item == ITEM_NONE &&
       game->recipeView.fluid == FLUID_NONE)
     return;
+
+  RecipeInfoPage infos[RECIPE_INFO_MAX_PAGES];
+  int infoCount =
+      RecipeInfo_BuildAll(game, game->recipeView.item, game->recipeView.fluid,
+                          game->recipeView.mode, infos, RECIPE_INFO_MAX_PAGES);
   int max = Recipes_Count();
   int *indices = max > 0 ? malloc((size_t)max * sizeof(int)) : NULL;
   int count = indices != NULL ? RecipeView_Indices(game, indices, max) : 0;
-  if (count <= 0) {
-    RecipeInfoPage info;
-    if (RecipeInfo_Build(game, &info)) {
-      RecipeView_DrawInfo(game, w, h, &info);
-      free(indices);
-      return;
-    }
+  int total = infoCount + count;
+  if (total <= 0) {
     free(indices);
     game->recipeView.open = false;
     return;
   }
+  if (game->recipeView.index < 0)
+    game->recipeView.index = 0;
+  if (game->recipeView.index >= total)
+    game->recipeView.index = total - 1;
 
-  const char *machines[count];
+  const char *machines[count > 0 ? count : 1];
   int machineCount = 0;
   for (int i = 0; i < count; i++) {
     const Recipe *rr = Recipes_Get(indices[i]);
@@ -298,11 +292,6 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     if (!dup)
       machines[machineCount++] = rr->machine;
   }
-  if (machineCount <= 0) {
-    free(indices);
-    game->recipeView.open = false;
-    return;
-  }
   for (int k = 1; k < machineCount; k++) {
     if (strcmp(machines[k], RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
       const char *ct = machines[k];
@@ -312,45 +301,76 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     }
   }
 
-  if (game->recipeView.index < 0)
-    game->recipeView.index = 0;
-  if (game->recipeView.index >= count)
-    game->recipeView.index = count - 1;
-  int currentGlobal = indices[game->recipeView.index];
-  const Recipe *cur = Recipes_Get(currentGlobal);
-  const char *curMachine = (cur != NULL) ? cur->machine : machines[0];
-  int machineIndex = 0;
-  for (int k = 0; k < machineCount; k++)
-    if (strcmp(machines[k], curMachine) == 0) {
-      machineIndex = k;
-      break;
-    }
-
   int pageIndices[count > 0 ? count : 1];
-  int pageCount = 0;
-  for (int i = 0; i < count; i++) {
-    const Recipe *rr = Recipes_Get(indices[i]);
-    if (rr != NULL && strcmp(rr->machine, machines[machineIndex]) == 0)
-      pageIndices[pageCount++] = indices[i];
+  RecipeViewNav nav = {
+      .infoCount = infoCount,
+      .indices = indices,
+      .count = count,
+      .machines = machines,
+      .machineCount = machineCount,
+      .machineIndex = 0,
+      .pageIndices = pageIndices,
+      .pageCount = 0,
+      .page = 0,
+      .index = game->recipeView.index,
+  };
+  RecipeViewNavSync(&nav);
+
+  const char *fitName = nav.index >= infoCount && machineCount > 0
+                            ? machines[nav.machineIndex]
+                            : "";
+  RecipeHeader hd;
+  RecipeHeaderLayout(&hd, w, h, fitName);
+  RecipeViewNavClick(&hd, &nav);
+  if (nav.index >= infoCount && machineCount > 0)
+    RecipeHeaderLayout(&hd, w, h, machines[nav.machineIndex]);
+  game->recipeView.index = nav.index;
+
+  int tabCount = infoCount + machineCount;
+  ItemId icons[tabCount > 0 ? tabCount : 1];
+  for (int k = 0; k < infoCount; k++)
+    icons[k] = infos[k].iconItem;
+  for (int k = 0; k < machineCount; k++)
+    icons[infoCount + k] = RecipeView_MachineBlockItem(machines[k]);
+  const char *title;
+  if (nav.index < infoCount) {
+    title = infos[nav.index].header;
+  } else {
+    const MachineDef *md = Machine_Find(machines[nav.machineIndex]);
+    title = md != NULL && md->name[0] != '\0' ? md->name
+                                             : machines[nav.machineIndex];
   }
-  if (pageCount <= 0) {
+  int tab = RecipeViewNavTab(&nav);
+
+  if (nav.index < infoCount) {
+    GuiLayout l = hd.l;
+    DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
+    Ui_DrawPanelTex(
+        Ui_TexMainPanel(),
+        (Rectangle){(float)l.panelX, (float)hd.drawPanelY, (float)l.panelW,
+                    (float)hd.drawPanelH},
+        WHITE);
+    RecipeViewHeaderDraw(&hd, title, icons, tabCount, tab, nav.page,
+                         nav.pageCount);
+    RecipeView_DrawInfoLines(game, &l, &infos[nav.index]);
+    if (!game->guiSearchActive &&
+        (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) {
+      if (IsKeyPressed(KEY_R))
+        RecipeView_HistoryGo(game, 1);
+      else if (IsKeyPressed(KEY_U))
+        RecipeView_HistoryGo(game, -1);
+    }
     free(indices);
-    game->recipeView.open = false;
     return;
   }
-  RecipeHeader hd;
-  RecipeHeaderLayout(&hd, w, h, curMachine);
 
-  int page = 0;
-  for (int i = 0; i < pageCount; i++)
-    if (pageIndices[i] == indices[game->recipeView.index])
-      page = i;
-  const Recipe *r = Recipes_Get(pageIndices[page]);
+  const Recipe *r = Recipes_Get(indices[nav.index - infoCount]);
   if (!r) {
     free(indices);
     return;
   }
 
+  GuiLayout l = hd.l;
   const MachineDef *m = Machine_Find(r->machine);
   int genericCount = r->inputCount + r->outputCount;
   MachineSlot genericSlots[RECIPE_PREVIEW_SLOTS_MAX];
@@ -393,15 +413,6 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       RecipeHeaderRefit(&hd, &filteredM);
     }
   }
-  RecipeViewHeaderClick(game, &hd, indices, count, machines, machineCount,
-                        &machineIndex, pageIndices, &pageCount, &page);
-  if (pageCount <= 0) {
-    free(indices);
-    game->recipeView.open = false;
-    return;
-  }
-  r = Recipes_Get(pageIndices[page]);
-  GuiLayout l = hd.l;
   DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
   Ui_DrawPanelTex(Ui_TexMainPanel(),
                   (Rectangle){(float)l.panelX, (float)hd.drawPanelY,
@@ -487,8 +498,8 @@ void RecipeView_Draw(GameState *game, int w, int h) {
                         l.slotSize, l.pad);
   }
 
-  RecipeViewHeaderDraw(&hd, r, m, machines, machineCount, machineIndex, page,
-                       pageCount);
+  RecipeViewHeaderDraw(&hd, title, icons, tabCount, tab, nav.page,
+                       nav.pageCount);
   RecipeViewFillTanks(r, tankM, &preview);
   RecipeViewMarkChances(r, m, &preview);
   if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) != 0)
@@ -549,12 +560,12 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     }
     if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE &&
         (IsKeyPressed(KEY_R) || IsKeyPressed(KEY_U) || IsKeyDown(KEY_A))) {
-      int vis = Gui_MachineStripVisibleCount(&l, machineCount);
+      int vis = Gui_MachineStripVisibleCount(&l, tabCount);
       for (int k = 0; k < vis; k++) {
         Rectangle br = Gui_MachineStripBlockRect(&l, hd.stripY, k);
         if (!CheckCollisionPointRec(mouse, br))
           continue;
-        hoverRecipeItem = RecipeView_MachineBlockItem(machines[k]);
+        hoverRecipeItem = icons[k];
         break;
       }
     }
