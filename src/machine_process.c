@@ -395,6 +395,27 @@ static uint32_t Machine_OcMinTicks(MachineContext *ctx, uint32_t baseTime,
   return VoltageTier_OcMinTicks(baseTime, steps);
 }
 
+U128 Machine_RecipeEuPerTick(MachineContext *ctx, const Recipe *r,
+                             int parallel) {
+  if (ctx == NULL || r == NULL)
+    return 0;
+  int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
+                                         (VoltageTier)r->voltageFloor);
+  uint64_t euPerTick64 =
+      VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
+  if (euPerTick64 == 0)
+    euPerTick64 = r->euPerTick;
+  const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
+  if (prov != NULL && prov->euMult != PROVIDENCE_MULT_SCALE) {
+    uint64_t scaled = Machine_ScaleAmount(euPerTick64, prov->euMult, 0, NULL);
+    euPerTick64 = scaled > 0 ? scaled : 1;
+  }
+  if (parallel < 1)
+    parallel = 1;
+  return U128_Mul(U128_FromU64(euPerTick64),
+                  U128_FromU64((uint64_t)parallel));
+}
+
 static uint64_t Machine_SatMulU64(uint64_t a, uint64_t b) {
   if (a == 0 || b == 0)
     return 0;
@@ -1216,24 +1237,11 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
   if (r->energyType == RECIPE_ENERGY_EU) {
     int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
                                            (VoltageTier)r->voltageFloor);
-    uint64_t euPerTick64 =
-        VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
     uint32_t fullTime =
         Machine_ProvidenceTime(ctx, Machine_OcMinTicks(ctx, baseTime, steps));
     BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int32_t)fullTime);
-    if (euPerTick64 == 0)
-      euPerTick64 = r->euPerTick;
-    {
-      const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
-      if (prov != NULL && prov->euMult != PROVIDENCE_MULT_SCALE) {
-        uint64_t scaled =
-            Machine_ScaleAmount(euPerTick64, prov->euMult, 0, NULL);
-        euPerTick64 = scaled > 0 ? scaled : 1;
-      }
-    }
-    U128 euCost = U128_Mul(U128_FromU64(euPerTick64),
-                           U128_FromU64((uint64_t)parallel));
+    U128 euCost = Machine_RecipeEuPerTick(ctx, r, parallel);
     if (!Machine_PayEu(ctx, euCost)) {
       MachineSetStatus(ctx, MACHINE_STATUS_NO_POWER);
       return false;

@@ -164,6 +164,8 @@ const char *Machine_StatusName(int status);
 const char *Machine_StatusColor(int status);
 int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
                            int max);
+U128 Machine_RecipeEuPerTick(MachineContext *ctx, const Recipe *r,
+                             int parallel);
 void Machine_ResetTrackedProduction(struct World *world, int x, int y, int z);
 void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m);
 typedef enum {

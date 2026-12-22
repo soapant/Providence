@@ -1,5 +1,6 @@
 #include "gui.h"
 #include "block.h"
+#include "block_keys.h"
 #include "world.h"
 #include "machines.h"
 #include "providence.h"
@@ -679,4 +680,104 @@ int Gui_AddMachineSlotsScrolled(GuiScreen *screen, const struct MachineDef *m,
   }
   Gui_EndScrollArea(screen);
   return added;
+}
+
+static void GuiFormatRate(double ps, char *out, size_t cap) {
+  if (ps >= 10.0)
+    snprintf(out, cap, "%.0f", ps);
+  else if (ps >= 1.0)
+    snprintf(out, cap, "%.1f", ps);
+  else
+    snprintf(out, cap, "%.2f", ps);
+}
+
+void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
+  if (screen == NULL || m == NULL || screen->boundWorld == NULL)
+    return;
+  World *world = screen->boundWorld;
+  int x = screen->boundX, y = screen->boundY, z = screen->boundZ;
+  BlockState *st = World_GetBlockState(world, x, y, z);
+  MachineContext ctx = {world, x, y, z, st, m};
+
+  float fs = Ui_Scale(22);
+  float lh = fs * 1.4f;
+  float tx = (float)screen->panelX + Ui_Scale(16);
+  float ty = (float)screen->contentY + Ui_Scale(8);
+  Color grey = {170, 170, 182, 255};
+
+  DrawTextEx(Ui_Font(), m->name, (Vector2){tx, ty}, fs, 0, grey);
+  ty += lh;
+
+  bool formed = m->multiblock != NULL && Multiblock_IsFormed(world, x, y, z);
+  if (formed) {
+    DrawTextEx(Ui_Font(), "Formed", (Vector2){tx, ty}, fs, 0, grey);
+  } else {
+    char reason[96];
+    if (m->multiblock != NULL &&
+        Multiblock_ExplainIncomplete(world, x, y, z, m->multiblock, reason,
+                                     sizeof(reason)))
+      DrawTextEx(Ui_Font(), TextFormat("Not formed: %s", reason),
+                 (Vector2){tx, ty}, fs, 0, grey);
+    else
+      DrawTextEx(Ui_Font(), "Not formed", (Vector2){tx, ty}, fs, 0, grey);
+  }
+  ty += lh;
+
+  const Recipe *r = NULL;
+  if (st != NULL && st->recipeCacheValid && st->recipeCache >= 0)
+    r = Recipes_Get(st->recipeCache);
+  int status = st != NULL ? BlockState_GetInt(st, MACHINE_STATUS_KEY, 0) : 0;
+  const char *statusName = Machine_StatusName(status);
+  if (statusName == NULL)
+    statusName = (formed && r == NULL) ? "No recipe" : "Idle";
+  DrawTextEx(Ui_Font(), TextFormat("Status: %s", statusName),
+             (Vector2){tx, ty}, fs, 0, grey);
+  ty += lh;
+
+  int parallel = 1;
+  if (st != NULL) {
+    int locked = BlockState_GetInt(st, MACHINE_PARALLEL_KEY, 0);
+    parallel = locked > 0 ? locked : Machine_Parallel(&ctx);
+  }
+  if (parallel < 1)
+    parallel = 1;
+
+  VoltageTier tier = Machine_EffectiveTier(&ctx);
+  const char *tierName = VoltageTier_Name(tier);
+  const char *tierColor = VoltageTier_Color(tier);
+  U128 eu = r != NULL ? Machine_RecipeEuPerTick(&ctx, r, parallel) : 0;
+  char euText[48];
+  U128_Format(euText, sizeof(euText), eu);
+  char line[160];
+  snprintf(line, sizeof(line), "%s EU/t (^%s%s^r)", euText,
+           tierColor != NULL ? tierColor : "FFFFFF",
+           tierName != NULL ? tierName : "-");
+  Ui_DrawTextMarkup(line, (Vector2){tx, ty}, fs, WHITE);
+  ty += lh * 1.2f;
+
+  if (st == NULL || st->progress <= 0 || r == NULL)
+    return;
+  MachineOutputRate rates[8];
+  int rn = Machine_GetOutputRates(&ctx, rates, 8);
+  for (int i = 0; i < rn; i++) {
+    const char *nm;
+    if (rates[i].kind == INGREDIENT_FLUID) {
+      Fluid *fl = Fluid_Get((FluidId)rates[i].id);
+      nm = fl != NULL ? (fl->displayName != NULL ? fl->displayName : fl->name)
+                      : "?";
+    } else {
+      Item *it = Item_Get((ItemId)rates[i].id);
+      nm = it != NULL ? (it->displayName != NULL ? it->displayName : it->name)
+                      : "?";
+    }
+    char per[32];
+    GuiFormatRate((double)rates[i].perSecondMilli / 1000.0 * (double)parallel,
+                  per, sizeof(per));
+    const char *text =
+        rates[i].chance >= 100
+            ? TextFormat("%s (%s/s)", nm, per)
+            : TextFormat("%s (%s/s) %u%%", nm, per, (unsigned)rates[i].chance);
+    DrawTextEx(Ui_Font(), text, (Vector2){tx, ty}, fs, 0, WHITE);
+    ty += lh;
+  }
 }

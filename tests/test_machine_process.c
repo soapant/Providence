@@ -275,6 +275,24 @@ int main(void) {
   }
 
   {
+    Machine mc = Place(14, y, 2, "Test EU Machine");
+    MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
+    const Recipe *r = NULL;
+    for (int i = 0; i < Recipes_Count() && r == NULL; i++) {
+      const Recipe *rr = Recipes_Get(i);
+      if (rr != NULL && strcmp(rr->machine, "test_eu_machine") == 0)
+        r = rr;
+    }
+    assert(r != NULL);
+    assert(Machine_RecipeEuPerTick(&ctx, r, 1) == 2);
+    BlockState_SetInt(mc.st, BLOCK_MB_TIER_KEY, VOLT_LV);
+    assert(Machine_RecipeEuPerTick(&ctx, r, 1) == 8);
+    assert(Machine_RecipeEuPerTick(&ctx, r, 8) == 64);
+    BlockState_SetInt(mc.st, BLOCK_MB_PERFECT_OC_KEY, 1);
+    assert(Machine_RecipeEuPerTick(&ctx, r, 8) == 64);
+  }
+
+  {
     Machine mc = Place(4, y, 2, "Test EU Machine");
     MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
     *BlockState_Slot(mc.st, 0) = (ItemStack){sand, 1, {0, 0}};
@@ -340,11 +358,11 @@ int main(void) {
     FluidId gas = Fluid_FromName("natural_gas");
     FluidId water = Fluid_FromName("water");
     assert(gas != FLUID_NONE && water != FLUID_NONE);
-    assert(Fluid_Get(gas)->fuelValue == 1200);
+    assert(Fluid_Get(gas)->fuelValue == 2400);
     Machine mc = Place(10, y, 4, "Test Fluid Generator");
     MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
     assert(World_BlockStateSetFluid(&w, mc.x, mc.y, mc.z, 0, gas, 1000, 1000));
-    for (int i = 0; i < 150; i++)
+    for (int i = 0; i < 300; i++)
       mc.m->tickFn(&ctx);
     FluidStack fs = {0};
     uint32_t cap = 0;
@@ -352,7 +370,7 @@ int main(void) {
     assert(fs.amount == 0);
     U128 a = 0, c = 0;
     World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
-    assert(a == 1200);
+    assert(a == 2400);
 
     Machine mc2 = Place(12, y, 4, "Test Fluid Generator");
     MachineContext ctx2 = {&w, mc2.x, mc2.y, mc2.z, mc2.st, mc2.m};
