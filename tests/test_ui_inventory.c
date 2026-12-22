@@ -17,6 +17,24 @@
 
 static GameState game;
 static ItemId testInfoItem = ITEM_NONE;
+static int testInfoMarker = 0;
+static ItemStack testInfoStack = {0};
+static void *testInfoBuildUser = NULL;
+static void *testInfoDrawUser = NULL;
+
+static void TestInfoBuildContent(GuiScreen *scr, GuiLayout *l, GameState *g,
+                                 void *user) {
+  (void)l;
+  (void)g;
+  testInfoBuildUser = user;
+  Gui_AddSlotEx(scr, (Rectangle){0, 0, 32, 32}, &testInfoStack, 0, 0, NULL);
+}
+
+static void TestInfoDraw(GuiScreen *scr, GameState *g, void *user) {
+  (void)scr;
+  (void)g;
+  testInfoDrawUser = user;
+}
 
 static bool TestInfoProvider(GameState *g, ItemId item, FluidId fluid,
                              int mode, RecipeInfoPage *out) {
@@ -28,6 +46,9 @@ static bool TestInfoProvider(GameState *g, ItemId item, FluidId fluid,
            mode == 0 ? "Test Recipe" : "Test Usage");
   out->iconItem = item;
   RecipeInfo_Line(out, "mode %d", mode);
+  out->buildContent = TestInfoBuildContent;
+  out->drawOverride = TestInfoDraw;
+  out->user = &testInfoMarker;
   return true;
 }
 
@@ -407,6 +428,16 @@ int main(void) {
     assert(n == 1 && strcmp(pages[0].header, "Test Usage") == 0);
     assert(RecipeInfo_BuildAll(&game, infoItem, FLUID_NONE, 0, pages, 1) == 1);
     assert(RecipeInfo_BuildAll(&game, infoItem, FLUID_NONE, 0, NULL, 0) == 1);
+    assert(pages[0].buildContent == TestInfoBuildContent);
+    assert(pages[0].drawOverride == TestInfoDraw);
+    assert(pages[0].user == &testInfoMarker);
+    GuiScreen scr = {0};
+    GuiLayout l = Gui_MakeLayout(800, 600);
+    pages[0].buildContent(&scr, &l, &game, pages[0].user);
+    assert(scr.slotCount == 1 && testInfoBuildUser == &testInfoMarker);
+    pages[0].drawOverride(&scr, &game, pages[0].user);
+    assert(testInfoDrawUser == &testInfoMarker);
+    GuiScreen_Free(&scr);
     ItemId other = Item_FromName("UiTest Output");
     assert(RecipeInfo_BuildAll(&game, other, FLUID_NONE, 0, pages, 4) == 0);
   }

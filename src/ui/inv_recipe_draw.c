@@ -2,17 +2,8 @@
 
 #define RECIPE_PREVIEW_SLOTS_MAX 1024
 
-static void RecipeView_DrawInfoLines(GameState *game, const GuiLayout *l,
+static void RecipeView_DrawInfoLines(const GuiLayout *l,
                                      const RecipeInfoPage *info) {
-  GuiScreen preview = {0};
-  GuiScreen_Init(&preview, l->panelX, l->panelY, l->panelW, l->panelH,
-                 info->title);
-  preview.contentY = l->contentY;
-  preview.mainY = l->mainY;
-  Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l->mainX, l->mainY,
-                      l->slotSize, l->pad);
-  GuiScreen_Draw(&preview, NULL);
-
   float cx = (float)l->panelX + (float)l->panelW * 0.5f;
   float y = (float)l->contentY + 8.0f;
   for (int i = 0; i < info->lineCount; i++) {
@@ -21,6 +12,17 @@ static void RecipeView_DrawInfoLines(GameState *game, const GuiLayout *l,
                Ui_Scale(22), 0, WHITE);
     y += Ui_Scale(30);
   }
+}
+
+typedef struct {
+  GameState *game;
+  const RecipeInfoPage *page;
+} RecipeInfoDrawCtx;
+
+static void RecipeView_InfoOnDraw(GuiScreen *scr, void *user) {
+  RecipeInfoDrawCtx *ctx = user;
+  if (ctx != NULL && ctx->page != NULL && ctx->page->onDraw != NULL)
+    ctx->page->onDraw(scr, ctx->game, ctx->page->user);
 }
 
 typedef struct {
@@ -344,6 +346,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
 
   if (nav.index < infoCount) {
     GuiLayout l = hd.l;
+    RecipeInfoPage *info = &infos[nav.index];
     DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
     Ui_DrawPanelTex(
         Ui_TexMainPanel(),
@@ -352,7 +355,24 @@ void RecipeView_Draw(GameState *game, int w, int h) {
         WHITE);
     RecipeViewHeaderDraw(&hd, title, icons, tabCount, tab, nav.page,
                          nav.pageCount);
-    RecipeView_DrawInfoLines(game, &l, &infos[nav.index]);
+    GuiScreen preview = {0};
+    GuiScreen_Init(&preview, l.panelX, l.panelY, l.panelW, l.panelH,
+                   info->title);
+    preview.contentY = l.contentY;
+    preview.mainY = l.mainY;
+    if (info->buildContent != NULL)
+      info->buildContent(&preview, &l, game, info->user);
+    else
+      Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
+                          l.slotSize, l.pad);
+    RecipeInfoDrawCtx drawCtx = {game, info};
+    preview.onDraw = RecipeView_InfoOnDraw;
+    preview.ctx = &drawCtx;
+    GuiScreen_Draw(&preview, NULL);
+    if (info->drawOverride != NULL)
+      info->drawOverride(&preview, game, info->user);
+    else
+      RecipeView_DrawInfoLines(&l, info);
     if (!game->guiSearchActive &&
         (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) {
       if (IsKeyPressed(KEY_R))
