@@ -249,8 +249,19 @@ int main(void) {
 
     assert(FluidCap_Add(&fc, 0, water, 100) == 100);
     game.cursorStack = (ItemStack){cell, 1, {water, 50}};
-    assert(!InvFluidCellClick(&game, &tank, true, false));
-    assert(game.cursorStack.fluid.amount == 50);
+    assert(InvFluidCellClick(&game, &tank, true, false));
+    assert(game.cursorStack.fluid.amount == 0);
+    assert(FluidCap_Get(&fc, 0, &fs, &cap) && fs.amount == 150);
+
+    ItemStack cellStack = {cell, 1, {water, 500}};
+    GuiSlot cellSlot = {0};
+    cellSlot.stack = &cellStack;
+    ItemId outItem = ITEM_NONE;
+    FluidId outFluid = FLUID_NONE;
+    assert(RecipeView_SlotTarget(&cellSlot, NULL, &outItem, &outFluid));
+    assert(outFluid == water && outItem == ITEM_NONE);
+    for (int i = 0; i < arrlen(game.drops); i++)
+      game.drops[i].active = false;
   }
 
   {

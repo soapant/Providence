@@ -250,6 +250,11 @@ bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen, ItemId *item,
     *fluid = fid;
     return true;
   }
+  ItemStack st = Gui_GetSlotStack(sl);
+  if (st.count > 0 && st.fluid.id != FLUID_NONE && st.fluid.amount > 0) {
+    *fluid = st.fluid.id;
+    return true;
+  }
   ItemId id = ITEM_NONE;
   if (sl->flags & GUI_SLOT_FLAG_HISTORY) {
     ItemStack st = Gui_GetSlotStack(sl);
