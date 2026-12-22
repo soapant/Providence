@@ -203,7 +203,7 @@ static RenderTexture2D ItemPreview(BlockId bid) {
   cam.projection = CAMERA_PERSPECTIVE;
   BeginMode3D(cam);
 
-  float scale = 1.35f;
+  float scale = 1.1f;
   if (Block_IsConnectable(bid)) {
     float thickness = Block_GetConnectThickness(bid);
     if (thickness <= 0.0f)
