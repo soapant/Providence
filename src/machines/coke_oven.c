@@ -17,7 +17,7 @@ static void CokeOvenInit(void) {
       .baseName = "Coke Oven",
       .overlayTex = "assets/block/machines/furnace_overlay.png",
       .recipeId = COKE_RECIPE_ID,
-      .minTier = VOLT_MV,
+      .minTier = VOLT_LV,
       .slots = slots,
       .fluidTanks =
           {

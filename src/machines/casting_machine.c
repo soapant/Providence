@@ -18,7 +18,7 @@ static void CastingMachineInit(void) {
       .baseName = "Casting Machine",
       .overlayTex = "assets/block/machines/fluid_solidifier_overlay.png",
       .recipeId = CAST_RECIPE_ID,
-      .minTier = VOLT_UV,
+      .minTier = VOLT_MV,
       .slots = slots,
       .fluidTanks =
           {

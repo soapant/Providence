@@ -19,7 +19,7 @@ static void OreWasherInit(void) {
       .baseName = "Ore Washer",
       .overlayTex = "assets/block/machines/ore_washer_overlay.png",
       .recipeId = ORE_WASHER_RECIPE_ID,
-      .minTier = VOLT_MV,
+      .minTier = VOLT_ULV,
       .slots = slots,
       .fluidTanks =
           {

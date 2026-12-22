@@ -17,7 +17,7 @@ static void SmelterInit(void) {
       .baseName = "Smelter",
       .overlayTex = "assets/block/machines/alloy_smelter_overlay.png",
       .recipeId = SMELT_RECIPE_ID,
-      .minTier = VOLT_UV,
+      .minTier = VOLT_MV,
       .slots = slots,
       .fluidTanks =
           {

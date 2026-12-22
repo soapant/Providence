@@ -18,7 +18,7 @@ static void PurifierInit(void) {
       .baseName = "Purifier",
       .overlayTex = "assets/block/machines/ore_washer_overlay.png",
       .recipeId = PURIFY_RECIPE_ID,
-      .minTier = VOLT_EV,
+      .minTier = VOLT_MV,
       .slots = slots,
       .fluidTanks =
           {

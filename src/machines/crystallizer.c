@@ -18,7 +18,7 @@ static void CrystallizerInit(void) {
       .baseName = "Crystallizer",
       .overlayTex = "assets/block/machines/ore_washer_overlay.png",
       .recipeId = CRYSTAL_RECIPE_ID,
-      .minTier = VOLT_EV,
+      .minTier = VOLT_MV,
       .slots = slots,
       .fluidTanks =
           {

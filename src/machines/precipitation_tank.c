@@ -18,7 +18,7 @@ static void PrecipitationTankInit(void) {
       .baseName = "Precipitation Tank",
       .overlayTex = "assets/block/machines/ore_washer_overlay.png",
       .recipeId = PRECIP_RECIPE_ID,
-      .minTier = VOLT_HV,
+      .minTier = VOLT_MV,
       .slots = slots,
       .fluidTanks =
           {
