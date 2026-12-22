@@ -87,8 +87,35 @@ static bool Button(Rectangle r, const char *label, bool enabled) {
   return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
-static void DrawTaskRow(GameState *game, const QuestTask *task, float x,
-                        float y, float w) {
+static void DrawTaskRow(GameState *game, int questIndex, const QuestTask *task,
+                        float x, float y, float w) {
+  if (task->type == QUEST_TASK_CHECKBOX) {
+    bool done = Quests_IsCompleted(&game->world, questIndex);
+    float box = Ui_Scale(30);
+    Rectangle cb = {x, y, box, box};
+    bool hot = !done && CheckCollisionPointRec(GetMousePosition(), cb);
+    Color green = {110, 220, 110, 255};
+    DrawRectangleRec(cb, done ? green
+                              : hot ? (Color){80, 80, 120, 255}
+                                    : (Color){38, 38, 54, 255});
+    DrawRectangleLinesEx(cb, 2, done ? green : WHITE);
+    if (done) {
+      DrawLineEx((Vector2){cb.x + box * 0.2f, cb.y + box * 0.55f},
+                 (Vector2){cb.x + box * 0.42f, cb.y + box * 0.78f}, 3.0f,
+                 WHITE);
+      DrawLineEx((Vector2){cb.x + box * 0.42f, cb.y + box * 0.78f},
+                 (Vector2){cb.x + box * 0.82f, cb.y + box * 0.22f}, 3.0f,
+                 WHITE);
+    }
+    DrawTextEx(Ui_Font(), "Checkbox",
+               (Vector2){x + box + Ui_Scale(10), y + Ui_Scale(4)},
+               Ui_Scale(24), 0, done ? green : WHITE);
+    if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+      Quests_Submit(game, questIndex);
+      Quests_Evaluate(game);
+    }
+    return;
+  }
   uint64_t have = Quests_HaveCount(game->mainInv, INV_SLOTS, task->item);
   if (have > task->count)
     have = task->count;
@@ -378,7 +405,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   DrawTextEx(Ui_Font(), "Tasks", (Vector2){dx, dy}, bodyFs, 0, YELLOW);
   dy += Ui_Scale(34);
   for (int t = 0; t < q->taskCount; t++) {
-    DrawTaskRow(game, &q->tasks[t], dx, dy, (float)detailW);
+    DrawTaskRow(game, selectedQuest, &q->tasks[t], dx, dy, (float)detailW);
     dy += Ui_Scale(44);
   }
   if (q->taskCount == 0)

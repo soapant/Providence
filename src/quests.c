@@ -166,6 +166,30 @@ int Quests_LayoutChapter(int chapter, QuestGraphNode *out, int max) {
     out[i].x = depth[i] * 72;
     out[i].y = row[i] * 56;
   }
+  for (int i = 0; i < n; i++) {
+    const Quest *q = &quests[out[i].quest];
+    if (!q->hasPos)
+      continue;
+    out[i].x = (q->posX < 0 ? 0 : q->posX) * 72;
+    out[i].y = (q->posY < 0 ? 0 : q->posY) * 56;
+  }
+  for (int i = 0; i < n; i++) {
+    if (quests[out[i].quest].hasPos)
+      continue;
+    bool moved;
+    do {
+      moved = false;
+      for (int j = 0; j < n; j++) {
+        if (j == i || out[j].x != out[i].x || out[j].y != out[i].y)
+          continue;
+        if (quests[out[j].quest].hasPos || j < i) {
+          out[i].y += 56;
+          moved = true;
+          break;
+        }
+      }
+    } while (moved);
+  }
   free(depth);
   free(row);
   return n;
@@ -220,6 +244,11 @@ static void ParseTasks(char *list, Quest *q) {
       continue;
     if (q->taskCount >= QUEST_MAX_TASKS)
       break;
+    if (strcmp(tok, "check") == 0 || strcmp(tok, "checkbox") == 0) {
+      q->tasks[q->taskCount++] =
+          (QuestTask){QUEST_TASK_CHECKBOX, ITEM_NONE, 1};
+      continue;
+    }
     char *p = tok;
     while (*p != '\0' && !isspace((unsigned char)*p))
       p++;
@@ -345,6 +374,13 @@ static void ParseQuest(char *str, int chapter) {
       const VoltageTierDef *td = VoltageTier_Find(Trim(seg + 5));
       if (td != NULL)
         q.minTier = (uint8_t)td->tier;
+    } else if (strncmp(seg, "pos:", 4) == 0) {
+      int px = 0, py = 0;
+      if (sscanf(seg + 4, "%d,%d", &px, &py) == 2) {
+        q.posX = px;
+        q.posY = py;
+        q.hasPos = true;
+      }
     } else if (strncmp(seg, "tasks:", 6) == 0) {
       ParseTasks(seg + 6, &q);
     } else if (strncmp(seg, "rewards:", 8) == 0) {
@@ -478,6 +514,10 @@ void Quests_Evaluate(GameState *game) {
     bool ok = true;
     bool needsSubmit = false;
     for (int t = 0; t < q->taskCount && ok; t++) {
+      if (q->tasks[t].type == QUEST_TASK_CHECKBOX) {
+        needsSubmit = true;
+        continue;
+      }
       if (q->tasks[t].type == QUEST_TASK_CONSUME)
         needsSubmit = true;
       if (Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) <
@@ -500,10 +540,13 @@ bool Quests_Submit(GameState *game, int index) {
     return false;
   if (!Quests_IsUnlocked(&game->world, index))
     return false;
-  for (int t = 0; t < q->taskCount; t++)
+  for (int t = 0; t < q->taskCount; t++) {
+    if (q->tasks[t].type == QUEST_TASK_CHECKBOX)
+      continue;
     if (Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) <
         q->tasks[t].count)
       return false;
+  }
   for (int t = 0; t < q->taskCount; t++)
     if (q->tasks[t].type == QUEST_TASK_CONSUME)
       Inv_Take(game->mainInv, INV_SLOTS, q->tasks[t].item, q->tasks[t].count);
@@ -561,12 +604,18 @@ int Quest_QueryPrint(const char *name) {
   printf("chapter: %s\n", ch != NULL ? ch->id : "");
   printf("tier: %s\n", VoltageTier_Name((VoltageTier)q->minTier));
   printf("description: %s\n", q->desc);
+  if (q->hasPos)
+    printf("position: %d,%d\n", q->posX, q->posY);
   printf("deps:");
   for (int d = 0; d < q->depCount; d++)
     printf(" %s", q->depIds[d]);
   printf("\n");
   printf("tasks:\n");
   for (int t = 0; t < q->taskCount; t++) {
+    if (q->tasks[t].type == QUEST_TASK_CHECKBOX) {
+      printf("  check\n");
+      continue;
+    }
     const Item *it = Item_Get(q->tasks[t].item);
     printf("  %s %llu %s\n",
            q->tasks[t].type == QUEST_TASK_CONSUME ? "consume" : "have",

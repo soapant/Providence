@@ -13,7 +13,7 @@
 #define QUEST_MAX_DEPS 8
 #define QUEST_CHOICE_MAX 8
 
-enum { QUEST_TASK_HAVE = 0, QUEST_TASK_CONSUME = 1 };
+enum { QUEST_TASK_HAVE = 0, QUEST_TASK_CONSUME = 1, QUEST_TASK_CHECKBOX = 2 };
 enum { QUEST_REWARD_ITEM = 0, QUEST_REWARD_CHOICE = 1 };
 enum { QUEST_PROGRESS_DONE = 1, QUEST_PROGRESS_CLAIMED = 2 };
 
@@ -42,6 +42,8 @@ typedef struct {
   int depIndex[QUEST_MAX_DEPS];
   int taskCount;
   QuestTask tasks[QUEST_MAX_TASKS];
+  int posX, posY;
+  bool hasPos;
   int rewardCount;
   QuestReward rewards[QUEST_MAX_REWARDS];
 } Quest;

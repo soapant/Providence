@@ -376,6 +376,10 @@ static void DumpQuests(FILE *f) {
     JStr(f, ch != NULL ? ch->id : "");
     fprintf(f, ", \"tier\": \"%s\", \"tasks\": [", TierName(q->minTier));
     for (int t = 0; t < q->taskCount; t++) {
+      if (q->tasks[t].type == QUEST_TASK_CHECKBOX) {
+        fprintf(f, "%s{\"type\": \"check\"}", t > 0 ? ", " : "");
+        continue;
+      }
       fprintf(f, "%s{\"type\": \"%s\", \"item\": ", t > 0 ? ", " : "",
               q->tasks[t].type == QUEST_TASK_CONSUME ? "consume" : "have");
       JStr(f, Item_Get(q->tasks[t].item)->name);

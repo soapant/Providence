@@ -32,6 +32,10 @@ QUEST_CHAPTER(QuestTestChapter, "quest_test", "Quest Test", "Quest Test A",
         " tasks: have 1 Quest Test A");
   quest("qt_d | Graph D | icon:Quest Test A | dep:qt_b,qt_c |"
         " tasks: have 1 Quest Test A");
+  quest("qt_check | Checkbox | icon:Quest Test A | pos:5,0 |"
+        " tasks: check");
+  quest("qt_pos | Positioned | icon:Quest Test A | pos:5,1 |"
+        " tasks: have 1 Quest Test A");
 }
 
 QUEST_CHAPTER(QuestTestLvChapter, "quest_test_lv", "Quest Test LV",
@@ -116,6 +120,23 @@ int main(void) {
     for (int i = 0; i < n; i++)
       assert(again[i].x == nodes[i].x && again[i].y == nodes[i].y);
     assert(Quests_NodeForQuest(nodes, n, Quests_Count() + 100) == -1);
+  }
+
+  {
+    int check = Quests_FindIndex("qt_check");
+    int posQuest = Quests_FindIndex("qt_pos");
+    assert(check >= 0 && posQuest >= 0);
+    Quests_Evaluate(&game);
+    assert(!Quests_IsCompleted(w, check));
+    assert(Quests_Submit(&game, check));
+    assert(Quests_IsCompleted(w, check));
+    QuestGraphNode nodes[64];
+    int n = Quests_LayoutChapter(Quests_ByIndex(check)->chapter, nodes, 64);
+    int nc = Quests_NodeForQuest(nodes, n, check);
+    int np = Quests_NodeForQuest(nodes, n, posQuest);
+    assert(nc >= 0 && np >= 0);
+    assert(nodes[nc].x == 5 * 72 && nodes[nc].y == 0);
+    assert(nodes[np].x == 5 * 72 && nodes[np].y == 56);
   }
 
   uint32_t len = 0;
