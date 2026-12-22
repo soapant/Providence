@@ -6,6 +6,7 @@
 #include "machines.h"
 #include "multiblock.h"
 #include "recipes.h"
+#include "quests.h"
 #include "registry_cook.h"
 #include <stdint.h>
 #include <stdio.h>
@@ -51,7 +52,8 @@ static int RunQuery(const char *kind, const char *name) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "Providence Query");
   Game_InitData();
-  int rc = Registry_QueryPrint(kind, name);
+  int rc = strcmp(kind, "quest") == 0 ? Quest_QueryPrint(name)
+                                     : Registry_QueryPrint(kind, name);
   CloseWindow();
   return rc;
 }

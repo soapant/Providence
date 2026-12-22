@@ -5,6 +5,7 @@
 #include "fluids.h"
 #include "gas_gen.h"
 #include "item_chain.h"
+#include "quests.h"
 #include "block.h"
 #include "energy_tier.h"
 #include "tech.h"
@@ -30,7 +31,7 @@ static const char *checkCategories[] = {
     "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
     "fluid-orphan",     "machine-no-recipes", "machine-no-producer",
     "recipe-shadowed",  "recipe-tier",        "recipe-ingredient",
-    "machine-tier",
+    "machine-tier",     "quest",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -143,7 +144,7 @@ void Game_CheckFilterArg(const char *arg) {
         "recipe-shaped",   "tag-unknown",       "machine-capacity",
         "duplicate-recipe", "recipe-overlap",   "recipe-shadowed",
         "recipe-tier",     "recipe-ingredient", "machine-tier",
-        "item-tier",       "fluid-tier"};
+        "item-tier",       "fluid-tier",        "quest"};
     for (size_t i = 0; i < sizeof(contentCats) / sizeof(contentCats[0]); i++) {
       if (suppress)
         CheckAddSuppress(contentCats[i]);
@@ -1176,6 +1177,95 @@ static void CheckDuplicates(CheckCtx *c) {
   CheckFreeBuckets(buckets);
 }
 
+static void CheckQuests(CheckCtx *c) {
+  if (!CheckWants("quest"))
+    return;
+  int count = Quests_Count();
+  for (int i = 0; i < count; i++) {
+    const Quest *q = Quests_ByIndex(i);
+    if (q->taskCount == 0)
+      Err(c, "quest", "quest '%s' has no tasks", q->id);
+    if (q->icon == ITEM_NONE)
+      Err(c, "quest", "quest '%s' has no icon", q->id);
+    for (int t = 0; t < q->taskCount; t++) {
+      const Item *it = Item_Get(q->tasks[t].item);
+      if (it != NULL && it->scienceTier > q->minTier)
+        Err(c, "quest",
+            "quest '%s' at %s requires %s (%s)", q->id,
+            TierName(q->minTier), it->name, TierName(it->scienceTier));
+    }
+    int choices = 0;
+    for (int r = 0; r < q->rewardCount; r++) {
+      const QuestReward *rw = &q->rewards[r];
+      if (rw->type == QUEST_REWARD_CHOICE)
+        choices++;
+      for (int o = 0; o < rw->optionCount; o++) {
+        const Item *it = Item_Get(rw->options[o]);
+        if (it != NULL && it->scienceTier > q->minTier)
+          Err(c, "quest", "quest '%s' at %s rewards %s (%s)", q->id,
+              TierName(q->minTier), it->name, TierName(it->scienceTier));
+      }
+    }
+    if (choices > 1)
+      Err(c, "quest", "quest '%s' has %d choice rewards (max 1)", q->id,
+          choices);
+    for (int d = 0; d < q->depCount; d++)
+      if (q->depIndex[d] < 0)
+        Err(c, "quest", "quest '%s' depends on unknown quest '%s'", q->id,
+            q->depIds[d]);
+  }
+  for (int i = 0; i < count; i++)
+    for (int j = i + 1; j < count; j++)
+      if (strcmp(Quests_ByIndex(i)->id, Quests_ByIndex(j)->id) == 0)
+        Err(c, "quest", "duplicate quest id '%s'", Quests_ByIndex(i)->id);
+  for (int ch = 0; ch < Quests_ChapterCount(); ch++) {
+    const QuestChapter *chap = Quests_ChapterByIndex(ch);
+    if (Quests_ChapterQuestCount(ch) == 0)
+      Err(c, "quest", "chapter '%s' has no quests", chap->id);
+    if (chap->icon == ITEM_NONE)
+      Err(c, "quest", "chapter '%s' has no icon", chap->id);
+    for (int other = ch + 1; other < Quests_ChapterCount(); other++)
+      if (strcmp(chap->id, Quests_ChapterByIndex(other)->id) == 0)
+        Err(c, "quest", "duplicate chapter id '%s'", chap->id);
+  }
+  if (count > 0) {
+    uint8_t *mark = calloc((size_t)count, 1);
+    if (mark != NULL) {
+      for (int i = 0; i < count; i++) {
+        if (mark[i] != 0)
+          continue;
+        int stack[256];
+        int pos[256];
+        int sp = 0;
+        stack[0] = i;
+        pos[0] = 0;
+        mark[i] = 1;
+        while (sp >= 0) {
+          const Quest *q = Quests_ByIndex(stack[sp]);
+          if (pos[sp] >= q->depCount) {
+            mark[stack[sp]] = 2;
+            sp--;
+            continue;
+          }
+          int d = q->depIndex[pos[sp]++];
+          if (d < 0)
+            continue;
+          if (mark[d] == 1) {
+            Err(c, "quest", "quest dependency cycle at '%s'", q->id);
+            mark[d] = 2;
+          } else if (mark[d] == 0 && sp + 1 < 256) {
+            sp++;
+            stack[sp] = d;
+            pos[sp] = 0;
+            mark[d] = 1;
+          }
+        }
+      }
+      free(mark);
+    }
+  }
+}
+
 int Game_CheckData(FILE *out) {
   if (out == NULL)
     out = stdout;
@@ -1188,6 +1278,7 @@ int Game_CheckData(FILE *out) {
   CheckShadowed(&c);
   CheckRecipeTiers(&c);
   CheckMachineItemTiers(&c);
+  CheckQuests(&c);
   CheckParseErrors(&c);
   CheckTiers(&c);
   CheckOrphans(&c);

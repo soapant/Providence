@@ -1,5 +1,6 @@
 #include "game.h"
 #include "machines.h"
+#include "quests.h"
 #include "recipes.h"
 #include "energy_tier.h"
 #include <stdio.h>
@@ -357,6 +358,46 @@ static void DumpFluids(FILE *f) {
   fputs("\n  ],\n", f);
 }
 
+static void DumpQuests(FILE *f) {
+  fputs("  \"quests\": [\n", f);
+  bool first = true;
+  for (int i = 0; i < Quests_Count(); i++) {
+    const Quest *q = Quests_ByIndex(i);
+    if (!first)
+      fputs(",\n", f);
+    first = false;
+    Indent(f, 2);
+    fputs("{\"id\": ", f);
+    JStr(f, q->id);
+    fputs(", \"name\": ", f);
+    JStr(f, q->name);
+    const QuestChapter *ch = Quests_ChapterByIndex(q->chapter);
+    fputs(", \"chapter\": ", f);
+    JStr(f, ch != NULL ? ch->id : "");
+    fprintf(f, ", \"tier\": \"%s\", \"tasks\": [", TierName(q->minTier));
+    for (int t = 0; t < q->taskCount; t++) {
+      fprintf(f, "%s{\"type\": \"%s\", \"item\": ", t > 0 ? ", " : "",
+              q->tasks[t].type == QUEST_TASK_CONSUME ? "consume" : "have");
+      JStr(f, Item_Get(q->tasks[t].item)->name);
+      fprintf(f, ", \"count\": %llu}", (unsigned long long)q->tasks[t].count);
+    }
+    fputs("], \"rewards\": [", f);
+    for (int r = 0; r < q->rewardCount; r++) {
+      const QuestReward *rw = &q->rewards[r];
+      fprintf(f, "%s{\"type\": \"%s\", \"options\": [", r > 0 ? ", " : "",
+              rw->type == QUEST_REWARD_CHOICE ? "choice" : "item");
+      for (int o = 0; o < rw->optionCount; o++) {
+        fprintf(f, "%s[", o > 0 ? ", " : "");
+        JStr(f, Item_Get(rw->options[o])->name);
+        fprintf(f, ", %llu]", (unsigned long long)rw->optionCounts[o]);
+      }
+      fputs("]}", f);
+    }
+    fputs("]}", f);
+  }
+  fputs("\n  ],\n", f);
+}
+
 static void DumpBlocks(FILE *f) {
   fputs("  \"blocks\": [\n", f);
   int count = (int)Block_Count();
@@ -404,6 +445,7 @@ bool Game_DumpData(const char *path) {
   DumpRecipes(f);
   DumpItems(f);
   DumpFluids(f);
+  DumpQuests(f);
   DumpBlocks(f);
   fputs("}\n", f);
   bool ok = ferror(f) == 0;

@@ -1,0 +1,579 @@
+#include "quests.h"
+#include "block.h"
+#include "deps/stb_ds.h"
+#include "fluids.h"
+#include "items.h"
+#include "quest_screen.h"
+#include "save_io.h"
+#include "world.h"
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+  char *str;
+  int chapter;
+} PendingQuest;
+
+static QuestChapter *chapters = NULL;
+static Quest *quests = NULL;
+static PendingQuest *pending = NULL;
+static int currentChapter = -1;
+
+static char *Trim(char *s) {
+  while (*s != '\0' && isspace((unsigned char)*s))
+    s++;
+  size_t n = strlen(s);
+  while (n > 0 && isspace((unsigned char)s[n - 1]))
+    s[--n] = '\0';
+  return s;
+}
+
+static void CopyStr(char *dst, size_t cap, const char *src) {
+  if (cap == 0)
+    return;
+  if (src == NULL)
+    src = "";
+  size_t n = strlen(src);
+  if (n >= cap)
+    n = cap - 1;
+  memcpy(dst, src, n);
+  dst[n] = '\0';
+}
+
+int Quests_ChapterCount(void) { return (int)arrlenu(chapters); }
+
+const QuestChapter *Quests_ChapterByIndex(int index) {
+  if (index < 0 || index >= Quests_ChapterCount())
+    return NULL;
+  return &chapters[index];
+}
+
+int Quests_Count(void) { return (int)arrlenu(quests); }
+
+const Quest *Quests_ByIndex(int index) {
+  if (index < 0 || index >= Quests_Count())
+    return NULL;
+  return &quests[index];
+}
+
+int Quests_FindIndex(const char *id) {
+  if (id == NULL)
+    return -1;
+  for (int i = 0; i < Quests_Count(); i++)
+    if (strcmp(quests[i].id, id) == 0)
+      return i;
+  return -1;
+}
+
+int Quests_ChapterQuestCount(int chapter) {
+  int n = 0;
+  for (int i = 0; i < Quests_Count(); i++)
+    if (quests[i].chapter == chapter)
+      n++;
+  return n;
+}
+
+void Quests_SetChapter(const char *id, const char *name, const char *icon,
+                       VoltageTier minTier) {
+  QuestChapter c;
+  memset(&c, 0, sizeof(c));
+  CopyStr(c.id, sizeof(c.id), id);
+  CopyStr(c.name, sizeof(c.name), name);
+  CopyStr(c.iconName, sizeof(c.iconName), icon);
+  c.minTier = (uint8_t)minTier;
+  arrpush(chapters, c);
+  currentChapter = Quests_ChapterCount() - 1;
+}
+
+bool Quests_RegisterQuest(const char *str) {
+  if (str == NULL || currentChapter < 0)
+    return false;
+  PendingQuest p = {strdup(str), currentChapter};
+  if (p.str == NULL)
+    return false;
+  arrpush(pending, p);
+  return true;
+}
+
+static int ParseCountAndName(char *text, uint64_t *countOut, char **nameOut) {
+  char *p = text;
+  while (*p != '\0' && isspace((unsigned char)*p))
+    p++;
+  char *end = NULL;
+  unsigned long long count = strtoull(p, &end, 10);
+  if (end == p || count == 0)
+    return 0;
+  p = end;
+  while (*p != '\0' && isspace((unsigned char)*p))
+    p++;
+  if (*p == '\0')
+    return 0;
+  *countOut = (uint64_t)count;
+  *nameOut = p;
+  return 1;
+}
+
+static void ParseTasks(char *list, Quest *q) {
+  char *save = NULL;
+  for (char *tok = strtok_r(list, ";", &save); tok != NULL;
+       tok = strtok_r(NULL, ";", &save)) {
+    tok = Trim(tok);
+    if (*tok == '\0')
+      continue;
+    if (q->taskCount >= QUEST_MAX_TASKS)
+      break;
+    char *p = tok;
+    while (*p != '\0' && !isspace((unsigned char)*p))
+      p++;
+    if (*p == '\0')
+      continue;
+    *p++ = '\0';
+    uint8_t type;
+    if (strcmp(tok, "have") == 0)
+      type = QUEST_TASK_HAVE;
+    else if (strcmp(tok, "consume") == 0)
+      type = QUEST_TASK_CONSUME;
+    else
+      continue;
+    uint64_t count = 0;
+    char *name = NULL;
+    if (!ParseCountAndName(p, &count, &name))
+      continue;
+    ItemId id = Item_FromName(name);
+    if (id == ITEM_NONE) {
+      fprintf(stderr, "[quests] unknown task item '%s'\n", name);
+      continue;
+    }
+    q->tasks[q->taskCount++] = (QuestTask){type, id, count};
+  }
+}
+
+static void ParseRewards(char *list, Quest *q) {
+  char *save = NULL;
+  for (char *tok = strtok_r(list, ";", &save); tok != NULL;
+       tok = strtok_r(NULL, ";", &save)) {
+    tok = Trim(tok);
+    if (*tok == '\0')
+      continue;
+    if (q->rewardCount >= QUEST_MAX_REWARDS)
+      break;
+    QuestReward rw;
+    memset(&rw, 0, sizeof(rw));
+    if (strncmp(tok, "choice ", 7) == 0) {
+      rw.type = QUEST_REWARD_CHOICE;
+      char *save2 = NULL;
+      for (char *opt = strtok_r(tok + 7, ",", &save2); opt != NULL;
+           opt = strtok_r(NULL, ",", &save2)) {
+        opt = Trim(opt);
+        uint64_t count = 0;
+        char *name = NULL;
+        if (!ParseCountAndName(opt, &count, &name))
+          continue;
+        ItemId id = Item_FromName(name);
+        if (id == ITEM_NONE) {
+          fprintf(stderr, "[quests] unknown reward item '%s'\n", name);
+          continue;
+        }
+        if (rw.optionCount >= QUEST_CHOICE_MAX)
+          break;
+        rw.options[rw.optionCount] = id;
+        rw.optionCounts[rw.optionCount] = count;
+        rw.optionCount++;
+      }
+      if (rw.optionCount > 0)
+        q->rewards[q->rewardCount++] = rw;
+    } else {
+      uint64_t count = 0;
+      char *name = NULL;
+      if (!ParseCountAndName(tok, &count, &name))
+        continue;
+      ItemId id = Item_FromName(name);
+      if (id == ITEM_NONE) {
+        fprintf(stderr, "[quests] unknown reward item '%s'\n", name);
+        continue;
+      }
+      rw.type = QUEST_REWARD_ITEM;
+      rw.optionCount = 1;
+      rw.options[0] = id;
+      rw.optionCounts[0] = count;
+      q->rewards[q->rewardCount++] = rw;
+    }
+  }
+}
+
+static void ParseQuest(char *str, int chapter) {
+  char *buf = strdup(str);
+  if (buf == NULL)
+    return;
+  char *segments[32];
+  int segCount = 0;
+  char *p = buf;
+  while (segCount < 32) {
+    segments[segCount++] = p;
+    char *bar = strchr(p, '|');
+    if (bar == NULL)
+      break;
+    *bar = '\0';
+    p = bar + 1;
+  }
+  if (segCount < 2) {
+    free(buf);
+    return;
+  }
+  Quest q;
+  memset(&q, 0, sizeof(q));
+  q.chapter = chapter;
+  q.minTier = chapters[chapter].minTier;
+  q.icon = ITEM_NONE;
+  for (int i = 0; i < QUEST_MAX_DEPS; i++)
+    q.depIndex[i] = -1;
+  CopyStr(q.id, sizeof(q.id), Trim(segments[0]));
+  CopyStr(q.name, sizeof(q.name), Trim(segments[1]));
+  for (int i = 2; i < segCount; i++) {
+    char *seg = Trim(segments[i]);
+    if (strncmp(seg, "icon:", 5) == 0) {
+      q.icon = Item_FromName(Trim(seg + 5));
+    } else if (strncmp(seg, "dep:", 4) == 0) {
+      char *save = NULL;
+      for (char *dep = strtok_r(seg + 4, ",", &save); dep != NULL;
+           dep = strtok_r(NULL, ",", &save)) {
+        dep = Trim(dep);
+        if (*dep == '\0' || q.depCount >= QUEST_MAX_DEPS)
+          continue;
+        CopyStr(q.depIds[q.depCount], QUEST_ID_MAX, dep);
+        q.depCount++;
+      }
+    } else if (strncmp(seg, "tier:", 5) == 0) {
+      const VoltageTierDef *td = VoltageTier_Find(Trim(seg + 5));
+      if (td != NULL)
+        q.minTier = (uint8_t)td->tier;
+    } else if (strncmp(seg, "tasks:", 6) == 0) {
+      ParseTasks(seg + 6, &q);
+    } else if (strncmp(seg, "rewards:", 8) == 0) {
+      ParseRewards(seg + 8, &q);
+    } else if (strncmp(seg, "desc:", 5) == 0) {
+      CopyStr(q.desc, sizeof(q.desc), Trim(seg + 5));
+    } else {
+      fprintf(stderr, "[quests] unknown field '%s'\n", seg);
+    }
+  }
+  if (q.id[0] == '\0') {
+    free(buf);
+    return;
+  }
+  if (q.icon == ITEM_NONE && q.taskCount > 0)
+    q.icon = q.tasks[0].item;
+  arrpush(quests, q);
+  free(buf);
+}
+
+void Quests_InitRegistry(void) {
+  for (int i = 0; i < Quests_ChapterCount(); i++)
+    chapters[i].icon = Item_FromName(chapters[i].iconName);
+  for (size_t i = 0; i < arrlenu(pending); i++) {
+    ParseQuest(pending[i].str, pending[i].chapter);
+    free(pending[i].str);
+  }
+  arrfree(pending);
+  pending = NULL;
+  for (int i = 0; i < Quests_Count(); i++) {
+    Quest *q = &quests[i];
+    for (int d = 0; d < q->depCount; d++)
+      q->depIndex[d] = Quests_FindIndex(q->depIds[d]);
+  }
+}
+
+bool Quests_ChapterVisible(const struct World *world, const QuestChapter *c) {
+  if (c == NULL)
+    return false;
+  uint8_t tier = world != NULL ? world->techTier : 0;
+  return c->minTier <= tier;
+}
+
+bool Quests_IsCompleted(const struct World *world, int index) {
+  if (world == NULL || index < 0 || index >= Quests_Count())
+    return false;
+  for (int i = 0; i < world->questProgressCount; i++)
+    if (strcmp(world->questProgress[i].id, quests[index].id) == 0)
+      return (world->questProgress[i].flags & QUEST_PROGRESS_DONE) != 0;
+  return false;
+}
+
+bool Quests_IsClaimed(const struct World *world, int index) {
+  if (world == NULL || index < 0 || index >= Quests_Count())
+    return false;
+  for (int i = 0; i < world->questProgressCount; i++)
+    if (strcmp(world->questProgress[i].id, quests[index].id) == 0)
+      return (world->questProgress[i].flags & QUEST_PROGRESS_CLAIMED) != 0;
+  return false;
+}
+
+bool Quests_IsUnlocked(const struct World *world, int index) {
+  if (index < 0 || index >= Quests_Count())
+    return false;
+  const Quest *q = &quests[index];
+  if (q->chapter < 0 || q->chapter >= Quests_ChapterCount())
+    return false;
+  if (!Quests_ChapterVisible(world, &chapters[q->chapter]))
+    return false;
+  uint8_t tier = world != NULL ? world->techTier : 0;
+  if (q->minTier > tier)
+    return false;
+  for (int d = 0; d < q->depCount; d++) {
+    if (q->depIndex[d] < 0 || !Quests_IsCompleted(world, q->depIndex[d]))
+      return false;
+  }
+  return true;
+}
+
+static struct QuestProgress *ProgressFind(struct World *world,
+                                          const char *id) {
+  if (world == NULL || id == NULL)
+    return NULL;
+  for (int i = 0; i < world->questProgressCount; i++)
+    if (strcmp(world->questProgress[i].id, id) == 0)
+      return &world->questProgress[i];
+  return NULL;
+}
+
+static struct QuestProgress *ProgressEnsure(struct World *world,
+                                            const char *id) {
+  if (world == NULL || id == NULL)
+    return NULL;
+  struct QuestProgress *p = ProgressFind(world, id);
+  if (p != NULL)
+    return p;
+  if (world->questProgressCount >= world->questProgressCap) {
+    int cap = world->questProgressCap > 0 ? world->questProgressCap * 2 : 16;
+    struct QuestProgress *grown =
+        realloc(world->questProgress, (size_t)cap * sizeof(*grown));
+    if (grown == NULL)
+      return NULL;
+    world->questProgress = grown;
+    world->questProgressCap = cap;
+  }
+  p = &world->questProgress[world->questProgressCount++];
+  memset(p, 0, sizeof(*p));
+  CopyStr(p->id, sizeof(p->id), id);
+  return p;
+}
+
+uint64_t Quests_HaveCount(const ItemStack *inv, int invCount, ItemId item) {
+  if (inv == NULL || item == ITEM_NONE)
+    return 0;
+  U128 total = 0;
+  for (int i = 0; i < invCount; i++)
+    if (inv[i].id == item)
+      total = U128_Add(total, inv[i].count);
+  return U128_ToU64(total);
+}
+
+void Quests_Evaluate(GameState *game) {
+  if (game == NULL)
+    return;
+  for (int i = 0; i < Quests_Count(); i++) {
+    const Quest *q = &quests[i];
+    if (Quests_IsCompleted(&game->world, i))
+      continue;
+    if (!Quests_IsUnlocked(&game->world, i))
+      continue;
+    bool ok = true;
+    bool needsSubmit = false;
+    for (int t = 0; t < q->taskCount && ok; t++) {
+      if (q->tasks[t].type == QUEST_TASK_CONSUME)
+        needsSubmit = true;
+      if (Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) <
+          q->tasks[t].count)
+        ok = false;
+    }
+    if (!ok || needsSubmit)
+      continue;
+    struct QuestProgress *p = ProgressEnsure(&game->world, q->id);
+    if (p != NULL)
+      p->flags |= QUEST_PROGRESS_DONE;
+  }
+}
+
+bool Quests_Submit(GameState *game, int index) {
+  if (game == NULL || index < 0 || index >= Quests_Count())
+    return false;
+  const Quest *q = &quests[index];
+  if (Quests_IsCompleted(&game->world, index))
+    return false;
+  if (!Quests_IsUnlocked(&game->world, index))
+    return false;
+  for (int t = 0; t < q->taskCount; t++)
+    if (Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) <
+        q->tasks[t].count)
+      return false;
+  for (int t = 0; t < q->taskCount; t++)
+    if (q->tasks[t].type == QUEST_TASK_CONSUME)
+      Inv_Take(game->mainInv, INV_SLOTS, q->tasks[t].item, q->tasks[t].count);
+  struct QuestProgress *p = ProgressEnsure(&game->world, q->id);
+  if (p == NULL)
+    return false;
+  p->flags |= QUEST_PROGRESS_DONE;
+  return true;
+}
+
+bool Quests_Claim(GameState *game, int index, int choice) {
+  if (game == NULL || index < 0 || index >= Quests_Count())
+    return false;
+  const Quest *q = &quests[index];
+  if (!Quests_IsCompleted(&game->world, index) ||
+      Quests_IsClaimed(&game->world, index))
+    return false;
+  ItemStack granted[QUEST_MAX_REWARDS];
+  int grantedCount = 0;
+  for (int r = 0; r < q->rewardCount; r++) {
+    const QuestReward *rw = &q->rewards[r];
+    int opt = 0;
+    if (rw->type == QUEST_REWARD_CHOICE) {
+      if (choice < 0 || choice >= rw->optionCount)
+        return false;
+      opt = choice;
+    }
+    granted[grantedCount++] =
+        (ItemStack){rw->options[opt], rw->optionCounts[opt], {0, 0}};
+  }
+  ItemStack tmp[INV_SLOTS];
+  memcpy(tmp, game->mainInv, sizeof(tmp));
+  for (int i = 0; i < grantedCount; i++)
+    if (!Inv_Add(tmp, INV_SLOTS, granted[i]))
+      return false;
+  memcpy(game->mainInv, tmp, sizeof(tmp));
+  struct QuestProgress *p = ProgressEnsure(&game->world, q->id);
+  if (p == NULL)
+    return false;
+  p->flags |= QUEST_PROGRESS_CLAIMED;
+  p->choice = choice >= 0 ? (uint8_t)choice : 0;
+  return true;
+}
+
+int Quest_QueryPrint(const char *name) {
+  int idx = Quests_FindIndex(name);
+  if (idx < 0) {
+    fprintf(stderr, "no quest '%s'\n", name);
+    return 1;
+  }
+  const Quest *q = &quests[idx];
+  const QuestChapter *ch = Quests_ChapterByIndex(q->chapter);
+  printf("quest: %s\n", q->id);
+  printf("name: %s\n", q->name);
+  printf("chapter: %s\n", ch != NULL ? ch->id : "");
+  printf("tier: %s\n", VoltageTier_Name((VoltageTier)q->minTier));
+  printf("description: %s\n", q->desc);
+  printf("deps:");
+  for (int d = 0; d < q->depCount; d++)
+    printf(" %s", q->depIds[d]);
+  printf("\n");
+  printf("tasks:\n");
+  for (int t = 0; t < q->taskCount; t++) {
+    const Item *it = Item_Get(q->tasks[t].item);
+    printf("  %s %llu %s\n",
+           q->tasks[t].type == QUEST_TASK_CONSUME ? "consume" : "have",
+           (unsigned long long)q->tasks[t].count, it != NULL ? it->name : "?");
+  }
+  printf("rewards:\n");
+  for (int r = 0; r < q->rewardCount; r++) {
+    const QuestReward *rw = &q->rewards[r];
+    printf("  %s", rw->type == QUEST_REWARD_CHOICE ? "choice" : "item");
+    for (int o = 0; o < rw->optionCount; o++) {
+      const Item *it = Item_Get(rw->options[o]);
+      printf(" %llu %s", (unsigned long long)rw->optionCounts[o],
+             it != NULL ? it->name : "?");
+    }
+    printf("\n");
+  }
+  return 0;
+}
+
+bool Quests_SaveWrite(struct World *world, uint32_t *len, unsigned char **data,
+                      void *ud) {
+  (void)ud;
+  *len = 0;
+  *data = NULL;
+  if (world == NULL || world->questProgressCount <= 0)
+    return true;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, 1);
+  SaveBuf_U32(&b, (uint32_t)world->questProgressCount);
+  for (int i = 0; i < world->questProgressCount; i++) {
+    SaveBuf_Str(&b, world->questProgress[i].id);
+    SaveBuf_U8(&b, world->questProgress[i].flags);
+    SaveBuf_U8(&b, world->questProgress[i].choice);
+  }
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+bool Quests_SaveRead(struct World *world, const unsigned char *data,
+                     uint32_t len, void *ud) {
+  (void)ud;
+  if (world == NULL || data == NULL || len < 8)
+    return false;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint32_t version = 0, count = 0;
+  if (!SaveCursor_U32(&c, &version) || version != 1 ||
+      !SaveCursor_U32(&c, &count))
+    return false;
+  world->questProgressCount = 0;
+  for (uint32_t i = 0; i < count; i++) {
+    char id[QUEST_ID_MAX];
+    uint8_t flags = 0, choice = 0;
+    if (!SaveCursor_Str(&c, id, sizeof(id)) || !SaveCursor_U8(&c, &flags) ||
+        !SaveCursor_U8(&c, &choice))
+      return false;
+    struct QuestProgress *p = ProgressEnsure(world, id);
+    if (p == NULL)
+      return false;
+    p->flags = flags;
+    p->choice = choice;
+  }
+  return true;
+}
+
+static bool QuestBookUse(Item *item, ItemStack *stack, GameState *game,
+                         int button, bool holding) {
+  (void)item;
+  (void)stack;
+  (void)holding;
+  if (button != ITEM_USE_RIGHT)
+    return false;
+  return QuestScreen_Open(game);
+}
+
+static bool QuestKeybind(GameState *game, void *user) {
+  (void)user;
+  if (game->guiOpen && game->gui.screenKind == GUI_SCREEN_KIND_QUESTS) {
+    QuestScreen_Close(game);
+    return true;
+  }
+  return QuestScreen_Open(game);
+}
+
+void Quests_Init(void) {
+  World_RegisterSaveSection("quests", Quests_SaveWrite, Quests_SaveRead, NULL);
+  Input_RegisterKeybind(KEY_GRAVE,
+                        KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
+                        QuestKeybind, NULL);
+  ItemDef def = {0};
+  def.name = "Quest Book";
+  def.displayName = "Quest Book";
+  def.icon = "assets/item/quest_book.png";
+  def.maxStack = 1;
+  def.type = ITEM_TYPE_MATERIAL;
+  def.scienceTier = (uint8_t)VOLT_ULV;
+  def.onUse = QuestBookUse;
+  Item_Register(def);
+}
+
+REGISTER_MODULE(MODULE_PRIO_QUEST_CONTENT, Quests_Init);

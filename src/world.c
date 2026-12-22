@@ -2089,6 +2089,10 @@ int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock,
 }
 
 void World_Unload(World *world) {
+  free(world->questProgress);
+  world->questProgress = NULL;
+  world->questProgressCount = 0;
+  world->questProgressCap = 0;
   WorldStream *stream = world->stream;
   if (stream == NULL)
     return;

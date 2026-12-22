@@ -30,6 +30,7 @@ typedef struct World World;
 struct BlockState;
 struct EditIndex;
 struct Multiblock;
+struct QuestProgress;
 typedef bool (*WorldSaveSectionWriteFn)(World *world, uint32_t *len,
                                         unsigned char **data, void *ud);
 typedef bool (*WorldSaveSectionReadFn)(World *world, const unsigned char *data,
@@ -249,6 +250,9 @@ typedef struct World {
   ItemBookmarkEntry itemBookmarks[ITEM_BOOKMARK_SLOTS];
   int itemBookmarkCount;
   uint32_t itemBookmarkVersion;
+  struct QuestProgress *questProgress;
+  int questProgressCount;
+  int questProgressCap;
   WorldHome homes[WORLD_HOME_SLOTS];
   int homeCount;
   void (*dropFn)(struct World *world, Vector3 pos, ItemId id, int count,

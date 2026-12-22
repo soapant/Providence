@@ -20,6 +20,7 @@
 #include "ore_gen.h"
 #include "gas_gen.h"
 #include "science.h"
+#include "quests.h"
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "region_select.h"
@@ -194,6 +195,7 @@ void Game_InitData(void) {
   Fluid_InitRegistry();
   Fluid_LoadCoreData("core/fluid_data.json", "core/material_data.json");
   GasGen_LoadData("core/gas_nodes.json");
+  Quests_InitRegistry();
   uint64_t t4 = Platform_NowMicros();
   if (!cooked) {
     Recipes_Init();
@@ -782,6 +784,8 @@ void Game_Update(GameState *game) {
     World_Update(&game->world, game->player.camera.position);
     return;
   }
+
+  Quests_Evaluate(game);
 
   if (!game->guiSearchActive) {
     unsigned activeCtx =
