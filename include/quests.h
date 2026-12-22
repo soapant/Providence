@@ -54,6 +54,11 @@ typedef struct {
   uint8_t minTier;
 } QuestChapter;
 
+typedef struct {
+  int quest;
+  int x, y;
+} QuestGraphNode;
+
 struct QuestProgress {
   char id[QUEST_ID_MAX];
   uint8_t flags;
@@ -72,6 +77,8 @@ int Quests_Count(void);
 const Quest *Quests_ByIndex(int index);
 int Quests_FindIndex(const char *id);
 int Quests_ChapterQuestCount(int chapter);
+int Quests_LayoutChapter(int chapter, QuestGraphNode *out, int max);
+int Quests_NodeForQuest(const QuestGraphNode *nodes, int count, int quest);
 
 bool Quests_ChapterVisible(const struct World *world,
                            const QuestChapter *chapter);

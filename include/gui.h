@@ -15,6 +15,8 @@ float Ui_MeasureTextMarkup(const char *text, float fontSize);
 void Ui_DrawTextMarkup(const char *text, Vector2 pos, float fontSize,
                        Color base);
 float Ui_Scale(int size);
+float Ui_WheelMove(void);
+void Ui_WheelFrameReset(void);
 void Ui_InitFont(void);
 void Ui_UnloadFont(void);
 int Search_MatchRank(const char *hay, const char *needle);

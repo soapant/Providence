@@ -753,6 +753,7 @@ void Game_UpdateDrops(GameState *game, float dt) {
 }
 
 void Game_Update(GameState *game) {
+  Ui_WheelFrameReset();
   if (IsKeyPressed(KEY_F3))
     game->debugOverlay = !game->debugOverlay;
   if (game->paused) {
@@ -852,7 +853,7 @@ void Game_Update(GameState *game) {
       game->hotbarSlot = 8;
   }
   if (!game->invOpen) {
-    int wheel = (int)GetMouseWheelMove();
+    int wheel = (int)Ui_WheelMove();
     if (wheel != 0) {
       bool ctrlWheel =
           IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);

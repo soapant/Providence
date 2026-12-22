@@ -24,6 +24,19 @@ void Ui_DrawTooltipPanel(Rectangle r) {
 
 float Ui_Scale(int size) { return (float)size; }
 
+static float uiWheelMove;
+static bool uiWheelRead;
+
+float Ui_WheelMove(void) {
+  if (!uiWheelRead) {
+    uiWheelMove = GetMouseWheelMove();
+    uiWheelRead = true;
+  }
+  return uiWheelMove;
+}
+
+void Ui_WheelFrameReset(void) { uiWheelRead = false; }
+
 static Texture2D UiLoadTex(const char *path) {
   Texture2D t = LoadTexture(path);
   if (t.id != 0)

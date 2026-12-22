@@ -25,6 +25,13 @@ QUEST_CHAPTER(QuestTestChapter, "quest_test", "Quest Test", "Quest Test A",
   quest("qt_consume | Consume A | icon:Quest Test A | dep:qt_have |"
         " tasks: have 2 Quest Test B ; consume 3 Quest Test A |"
         " rewards: choice 1 Quest Test C, 1 Quest Test B");
+  quest("qt_a | Graph A | icon:Quest Test A | tasks: have 1 Quest Test A");
+  quest("qt_b | Graph B | icon:Quest Test A | dep:qt_a |"
+        " tasks: have 1 Quest Test A");
+  quest("qt_c | Graph C | icon:Quest Test A | dep:qt_a |"
+        " tasks: have 1 Quest Test A");
+  quest("qt_d | Graph D | icon:Quest Test A | dep:qt_b,qt_c |"
+        " tasks: have 1 Quest Test A");
 }
 
 QUEST_CHAPTER(QuestTestLvChapter, "quest_test_lv", "Quest Test LV",
@@ -81,6 +88,35 @@ int main(void) {
   assert(!Quests_Claim(&game, consume, 2));
   assert(Quests_Claim(&game, consume, 0));
   assert(Quests_HaveCount(game.mainInv, INV_SLOTS, c) == 1);
+
+  {
+    int chapterIdx = Quests_ByIndex(have)->chapter;
+    QuestGraphNode nodes[64];
+    int n = Quests_LayoutChapter(chapterIdx, nodes, 64);
+    assert(n >= 6);
+    int ia = Quests_FindIndex("qt_a");
+    int ib = Quests_FindIndex("qt_b");
+    int ic = Quests_FindIndex("qt_c");
+    int id = Quests_FindIndex("qt_d");
+    int na = Quests_NodeForQuest(nodes, n, ia);
+    int nb = Quests_NodeForQuest(nodes, n, ib);
+    int nc = Quests_NodeForQuest(nodes, n, ic);
+    int nd = Quests_NodeForQuest(nodes, n, id);
+    assert(na >= 0 && nb >= 0 && nc >= 0 && nd >= 0);
+    assert(nodes[nb].x > nodes[na].x);
+    assert(nodes[nc].x == nodes[nb].x);
+    assert(nodes[nd].x > nodes[nb].x && nodes[nd].x > nodes[nc].x);
+    assert(nodes[nb].y != nodes[nc].y);
+    for (int i = 0; i < n; i++)
+      for (int j = i + 1; j < n; j++)
+        assert(nodes[i].x != nodes[j].x || nodes[i].y != nodes[j].y);
+    QuestGraphNode again[64];
+    int n2 = Quests_LayoutChapter(chapterIdx, again, 64);
+    assert(n2 == n);
+    for (int i = 0; i < n; i++)
+      assert(again[i].x == nodes[i].x && again[i].y == nodes[i].y);
+    assert(Quests_NodeForQuest(nodes, n, Quests_Count() + 100) == -1);
+  }
 
   uint32_t len = 0;
   unsigned char *data = NULL;

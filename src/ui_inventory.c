@@ -188,7 +188,7 @@ void UiInventory_Update(GameState *game) {
   {
     bool altK = IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT);
     bool ctrlK = IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
-    float wheel = GetMouseWheelMove();
+    float wheel = Ui_WheelMove();
     if (altK && wheel != 0.0f && hasRight) {
       int hv = -1;
       GuiSlot *hsl = Gui_HitTest(&left, m, &hv);

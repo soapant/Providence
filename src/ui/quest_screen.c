@@ -3,12 +3,26 @@
 #include "items.h"
 #include "quests.h"
 #include "world.h"
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
 static int selectedChapter = -1;
 static int selectedQuest = -1;
 static int selectedChoice = 0;
+static float graphPanX = 0.0f, graphPanY = 0.0f, graphZoom = 1.0f;
+static int graphChapter = -2;
+static Vector2 graphLastMouse = {0};
+static bool graphPanning = false;
+
+static Vector2 EdgeToward(Rectangle r, Vector2 dir) {
+  Vector2 c = {r.x + r.width * 0.5f, r.y + r.height * 0.5f};
+  float hx = r.width * 0.5f, hy = r.height * 0.5f;
+  float tx = fabsf(dir.x) > 1e-6f ? hx / fabsf(dir.x) : 1e9f;
+  float ty = fabsf(dir.y) > 1e-6f ? hy / fabsf(dir.y) : 1e9f;
+  float t = tx < ty ? tx : ty;
+  return (Vector2){c.x + dir.x * t, c.y + dir.y * t};
+}
 
 static Color StatusColor(GameState *game, int quest) {
   if (Quests_IsCompleted(&game->world, quest))
@@ -102,10 +116,14 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   int y0 = scr->contentY + 8;
   int bodyH = scr->mainY - y0 - 8;
   int tabW = 180;
-  int listW = 230;
-  int listX = x0 + 14;
-  int detailX = listX + listW + 10;
-  int detailW = scr->panelX + scr->panelW - 12 - detailX;
+  int detailW = 380;
+  if (detailW > scr->panelW / 2)
+    detailW = scr->panelW / 2;
+  int detailX = scr->panelX + scr->panelW - 12 - detailW;
+  int canvasX = x0 + 14;
+  int canvasW = detailX - 10 - canvasX;
+  Rectangle canvas = {(float)canvasX, (float)y0, (float)canvasW,
+                      (float)bodyH};
   Vector2 mouse = GetMousePosition();
   bool showChapters = mouse.x < (float)(x0 + tabW + 6);
   bool clicked = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
@@ -157,28 +175,139 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     }
   }
 
-  int qy = y0;
-  for (int i = 0; i < Quests_Count(); i++) {
-    const Quest *q = Quests_ByIndex(i);
-    if (q->chapter != selectedChapter)
-      continue;
-    Rectangle r = {(float)listX, (float)qy, (float)listW, 30.0f};
-    bool sel = i == selectedQuest;
-    bool hover = CheckCollisionPointRec(mouse, r);
-    DrawRectangleRec(r, sel ? (Color){80, 80, 120, 255}
-                            : hover ? (Color){55, 55, 80, 255}
-                                    : (Color){32, 32, 46, 255});
+  enum { QUEST_GRAPH_MAX = 256 };
+  QuestGraphNode nodes[QUEST_GRAPH_MAX];
+  int nodeCount =
+      Quests_LayoutChapter(selectedChapter, nodes, QUEST_GRAPH_MAX);
+
+  bool inCanvas = CheckCollisionPointRec(mouse, canvas);
+  if (inCanvas) {
+    float wheel = Ui_WheelMove();
+    if (wheel != 0.0f) {
+      float oldZoom = graphZoom;
+      graphZoom *= 1.0f + wheel * 0.1f;
+      if (graphZoom < 0.4f)
+        graphZoom = 0.4f;
+      if (graphZoom > 3.0f)
+        graphZoom = 3.0f;
+      float mx = mouse.x - canvas.x - graphPanX;
+      float my = mouse.y - canvas.y - graphPanY;
+      graphPanX -= mx * (graphZoom / oldZoom - 1.0f);
+      graphPanY -= my * (graphZoom / oldZoom - 1.0f);
+    }
+  }
+  if (graphChapter != selectedChapter) {
+    graphChapter = selectedChapter;
+    graphZoom = 1.0f;
+    int maxX = 0, maxY = 0;
+    for (int i = 0; i < nodeCount; i++) {
+      if (nodes[i].x > maxX)
+        maxX = nodes[i].x;
+      if (nodes[i].y > maxY)
+        maxY = nodes[i].y;
+    }
+    graphPanX = (canvas.width - ((float)maxX + 40.0f)) * 0.5f;
+    graphPanY = (canvas.height - ((float)maxY + 40.0f)) * 0.5f;
+  }
+
+  float nodeSize = 40.0f * graphZoom;
+  Rectangle nodeRects[QUEST_GRAPH_MAX];
+  for (int i = 0; i < nodeCount; i++)
+    nodeRects[i] =
+        (Rectangle){canvas.x + graphPanX + (float)nodes[i].x * graphZoom,
+                    canvas.y + graphPanY + (float)nodes[i].y * graphZoom,
+                    nodeSize, nodeSize};
+  int hovered = -1;
+  if (inCanvas && !chapterClick && !game->guiSearchActive)
+    for (int i = 0; i < nodeCount; i++)
+      if (CheckCollisionPointRec(mouse, nodeRects[i])) {
+        hovered = nodes[i].quest;
+        break;
+      }
+
+  if (inCanvas && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && hovered < 0 &&
+      !chapterClick)
+    graphPanning = true;
+  if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+    graphPanning = false;
+  if (graphPanning) {
+    graphPanX += mouse.x - graphLastMouse.x;
+    graphPanY += mouse.y - graphLastMouse.y;
+    for (int i = 0; i < nodeCount; i++) {
+      nodeRects[i].x = canvas.x + graphPanX + (float)nodes[i].x * graphZoom;
+      nodeRects[i].y = canvas.y + graphPanY + (float)nodes[i].y * graphZoom;
+    }
+  }
+  graphLastMouse = mouse;
+  if (clicked && hovered >= 0 && !chapterClick)
+    selectedQuest = hovered;
+
+  BeginScissorMode((int)canvas.x, (int)canvas.y, (int)canvas.width,
+                   (int)canvas.height);
+  DrawRectangleRec(canvas, (Color){20, 20, 30, 255});
+  if (hovered >= 0) {
+    float pulse = 0.55f + 0.45f * sinf((float)GetTime() * 6.0f);
+    Color lineColor = {255, 220, 90, (unsigned char)(255.0f * pulse)};
+    for (int i = 0; i < nodeCount; i++) {
+      const Quest *qi = Quests_ByIndex(nodes[i].quest);
+      for (int d = 0; d < qi->depCount; d++) {
+        int di = Quests_NodeForQuest(nodes, nodeCount, qi->depIndex[d]);
+        if (di < 0)
+          continue;
+        if (nodes[i].quest != hovered && nodes[di].quest != hovered)
+          continue;
+        Vector2 from = {nodeRects[di].x + nodeSize * 0.5f,
+                        nodeRects[di].y + nodeSize * 0.5f};
+        Vector2 to = {nodeRects[i].x + nodeSize * 0.5f,
+                      nodeRects[i].y + nodeSize * 0.5f};
+        Vector2 dir = {to.x - from.x, to.y - from.y};
+        float len = sqrtf(dir.x * dir.x + dir.y * dir.y);
+        if (len < 1.0f)
+          continue;
+        dir.x /= len;
+        dir.y /= len;
+        Vector2 a = EdgeToward(nodeRects[di], dir);
+        Vector2 b = EdgeToward(nodeRects[i], (Vector2){-dir.x, -dir.y});
+        DrawLineEx(a, b, 3.0f, lineColor);
+        float ah = 10.0f * graphZoom;
+        Vector2 back = {-dir.x, -dir.y};
+        float ca = cosf(0.5f), sa = sinf(0.5f);
+        Vector2 w1 = {b.x + (back.x * ca - back.y * sa) * ah,
+                      b.y + (back.x * sa + back.y * ca) * ah};
+        Vector2 w2 = {b.x + (back.x * ca + back.y * sa) * ah,
+                      b.y + (-back.x * sa + back.y * ca) * ah};
+        DrawLineEx(b, w1, 3.0f, lineColor);
+        DrawLineEx(b, w2, 3.0f, lineColor);
+      }
+    }
+  }
+  for (int i = 0; i < nodeCount; i++) {
+    const Quest *q = Quests_ByIndex(nodes[i].quest);
+    Color border = StatusColor(game, nodes[i].quest);
+    if (nodes[i].quest == selectedQuest)
+      border = YELLOW;
+    DrawRectangleRec(nodeRects[i], (Color){34, 34, 48, 255});
     if (q->icon != ITEM_NONE) {
       ItemStack st = {q->icon, 1, {0, 0}};
-      DrawStackIcon(&st, r.x + 3, r.y + 1, 26, false);
+      DrawStackIcon(&st, nodeRects[i].x + 4, nodeRects[i].y + 4,
+                    nodeRects[i].width - 8, false);
     }
-    DrawTextEx(Ui_Font(), q->name, (Vector2){r.x + 34, r.y + 5}, fs20, 0,
-               StatusColor(game, i));
-    if (hover && clicked && !chapterClick)
-      selectedQuest = i;
-    qy += 34;
-    if (qy > y0 + bodyH - 30)
-      break;
+    DrawRectangleLinesEx(nodeRects[i],
+                         nodes[i].quest == selectedQuest ? 3.0f : 2.0f,
+                         border);
+  }
+  EndScissorMode();
+  if (hovered >= 0) {
+    const Quest *q = Quests_ByIndex(hovered);
+    float fs = Ui_Scale(18);
+    Vector2 ts = MeasureTextEx(Ui_Font(), q->name, fs, 0);
+    Rectangle tip = {mouse.x + 14, mouse.y + 14, ts.x + 10, ts.y + 6};
+    if (tip.x + tip.width > (float)scr->panelX + scr->panelW - 4)
+      tip.x = mouse.x - tip.width - 6;
+    DrawRectangleRec(tip, (Color){10, 10, 16, 240});
+    DrawRectangleLinesEx(tip, 1, (Color){120, 120, 140, 255});
+    DrawTextEx(Ui_Font(), q->name, (Vector2){tip.x + 5, tip.y + 3}, fs, 0,
+               WHITE);
   }
 
   {

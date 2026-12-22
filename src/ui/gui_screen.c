@@ -116,7 +116,7 @@ void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse) {
     return;
   if (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT))
     return;
-  float wheel = GetMouseWheelMove();
+  float wheel = Ui_WheelMove();
   if (wheel == 0.0f)
     return;
   int step = GUI_SLOT_SIZE + GUI_SLOT_PAD;

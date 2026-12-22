@@ -75,6 +75,101 @@ int Quests_ChapterQuestCount(int chapter) {
   return n;
 }
 
+int Quests_NodeForQuest(const QuestGraphNode *nodes, int count, int quest) {
+  if (nodes == NULL || quest < 0)
+    return -1;
+  for (int i = 0; i < count; i++)
+    if (nodes[i].quest == quest)
+      return i;
+  return -1;
+}
+
+int Quests_LayoutChapter(int chapter, QuestGraphNode *out, int max) {
+  if (out == NULL || max <= 0)
+    return 0;
+  int n = 0;
+  for (int i = 0; i < Quests_Count() && n < max; i++) {
+    if (quests[i].chapter != chapter)
+      continue;
+    out[n].quest = i;
+    out[n].x = 0;
+    out[n].y = 0;
+    n++;
+  }
+  if (n == 0)
+    return 0;
+  int *depth = calloc((size_t)n, sizeof(int));
+  int *row = calloc((size_t)n, sizeof(int));
+  if (depth == NULL || row == NULL) {
+    free(depth);
+    free(row);
+    return n;
+  }
+  for (int pass = 0; pass < n; pass++) {
+    bool changed = false;
+    for (int i = 0; i < n; i++) {
+      const Quest *q = &quests[out[i].quest];
+      for (int d = 0; d < q->depCount; d++) {
+        int di = Quests_NodeForQuest(out, n, q->depIndex[d]);
+        if (di < 0 || di == i)
+          continue;
+        if (depth[i] < depth[di] + 1) {
+          depth[i] = depth[di] + 1;
+          changed = true;
+        }
+      }
+    }
+    if (!changed)
+      break;
+  }
+  int maxDepth = 0;
+  for (int i = 0; i < n; i++)
+    if (depth[i] > maxDepth)
+      maxDepth = depth[i];
+  for (int col = 0; col <= maxDepth; col++) {
+    int colNodes[256];
+    int colCount = 0;
+    for (int i = 0; i < n && colCount < 256; i++)
+      if (depth[i] == col)
+        colNodes[colCount++] = i;
+    float bary[256];
+    for (int k = 0; k < colCount; k++) {
+      const Quest *q = &quests[out[colNodes[k]].quest];
+      float sum = 0.0f;
+      int deps = 0;
+      for (int d = 0; d < q->depCount; d++) {
+        int di = Quests_NodeForQuest(out, n, q->depIndex[d]);
+        if (di >= 0 && depth[di] < col) {
+          sum += (float)row[di];
+          deps++;
+        }
+      }
+      bary[k] = deps > 0 ? sum / (float)deps : (float)colNodes[k];
+    }
+    for (int a = 1; a < colCount; a++) {
+      int node = colNodes[a];
+      float key = bary[a];
+      int b = a - 1;
+      while (b >= 0 && bary[b] > key) {
+        colNodes[b + 1] = colNodes[b];
+        bary[b + 1] = bary[b];
+        b--;
+      }
+      colNodes[b + 1] = node;
+      bary[b + 1] = key;
+    }
+    for (int k = 0; k < colCount; k++)
+      row[colNodes[k]] = k;
+  }
+  for (int i = 0; i < n; i++) {
+    out[i].x = depth[i] * 72;
+    out[i].y = row[i] * 56;
+  }
+  free(depth);
+  free(row);
+  return n;
+}
+
 void Quests_SetChapter(const char *id, const char *name, const char *icon,
                        VoltageTier minTier) {
   QuestChapter c;
