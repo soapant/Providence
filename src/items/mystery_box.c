@@ -7,6 +7,7 @@
 #include "deps/raylib.h"
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef struct MysteryEntry {
@@ -145,8 +146,8 @@ static bool MysteryBoxUse(Item *item, ItemStack *stack, GameState *game,
   return true;
 }
 
-#define MYSTERY_INFO_MAX 64
-static ItemStack infoStacks[MYSTERY_INFO_MAX];
+static ItemStack *infoStacks;
+static int infoCap;
 static int infoDrawn;
 
 static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
@@ -158,6 +159,13 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
     return;
   const MysteryBoxTable *table = Table((VoltageTier)tier);
   int count = table != NULL ? table->count : 0;
+  if (count > infoCap) {
+    ItemStack *grown = realloc(infoStacks, (size_t)count * sizeof(*grown));
+    if (grown == NULL)
+      return;
+    infoStacks = grown;
+    infoCap = count;
+  }
   int availW = l->panelW - 2 * l->pad;
   int availH = l->panelY + l->panelH - l->contentY - (int)Ui_Scale(12);
   int gap = (int)Ui_Scale(4);
@@ -186,7 +194,11 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
   float gridW = (float)cols * slot + (float)(cols - 1) * gapF;
   float x0 = (float)l->panelX + ((float)l->panelW - gridW) * 0.5f;
   float y0 = (float)l->contentY + Ui_Scale(8);
-  for (int i = 0; i < count && infoDrawn < MYSTERY_INFO_MAX; i++) {
+  int rows = availH / (slotPx + labelH);
+  if (rows < 1)
+    rows = 1;
+  int capacity = cols * rows;
+  for (int i = 0; i < count && infoDrawn < capacity; i++) {
     ItemId id = Item_FromName(table->entries[i].item);
     if (id == ITEM_NONE)
       continue;
