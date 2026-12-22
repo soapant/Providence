@@ -336,6 +336,7 @@ static BlockId Conduit_Register(const ConduitDef *def) {
   b.connectInputTint = (Color){80, 140, 255, 255};
   b.connectOutputTint = (Color){255, 140, 40, 255};
   b.tick = ConduitTick;
+  b.tickPriority = -10;
   b.onInteract = ConduitInteract;
   b.onCrouchInteract = ConduitCrouchInteract;
   b.tickInterval = CONDUIT_TICK_INTERVAL;

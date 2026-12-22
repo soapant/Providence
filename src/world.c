@@ -1656,7 +1656,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
     BlockType *bt = Block_GetType(id);
     if ((bt->tick != NULL || bt->tickDef != NULL) && bt->tickOnPlace) {
       uint32_t delay = bt->tickInterval > 0 ? bt->tickInterval : 1;
-      ScheduleTickLocked(world, x, y, z, id, delay);
+      ScheduleTickLockedPrio(world, x, y, z, id, delay, bt->tickPriority);
     }
 
     static const int D[6][3] = {{1, 0, 0},  {-1, 0, 0}, {0, 1, 0},
@@ -1674,7 +1674,7 @@ void World_SetBlock(World *world, int x, int y, int z, BlockId id) {
       BlockType *nbt = Block_GetType(nid);
       if (nbt->tickOnNeighborChange &&
           (nbt->tick != NULL || nbt->tickDef != NULL))
-        ScheduleTickLocked(world, nx, ny, nz, nid, 1);
+        ScheduleTickLockedPrio(world, nx, ny, nz, nid, 1, nbt->tickPriority);
       if (nbt->onNeighborChanged != NULL) {
         notes[noteCount++] = (NeighborNotify){
             nx, ny, nz, x, y, z, nid, id, nbt->onNeighborChanged};

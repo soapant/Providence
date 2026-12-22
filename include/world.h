@@ -408,6 +408,10 @@ U128 World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
                                             int sz, int sStorage, int dx,
                                             int dy, int dz, int dStorage,
                                             U128 amount);
+U128 World_BlockStateTransferEnergyBurst(World *world, int sx, int sy, int sz,
+                                         int sStorage, int dx, int dy, int dz,
+                                         int dStorage, U128 amount,
+                                         uint32_t srcBurst, uint32_t dstBurst);
 void World_SpawnDrop(World *world, Vector3 pos, ItemId id, int count);
 ItemStack *BlockState_AddSlot(BlockState *state, ItemId id, U128 count);
 bool BlockState_EnsureSlots(BlockState *state, int count);

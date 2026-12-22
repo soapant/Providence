@@ -174,7 +174,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
     bool input = variant == BUS_VARIANT_ENERGY_INPUT;
     m.kind = input ? MACHINE_KIND_EU_CONSUMER : MACHINE_KIND_EU_PRODUCER;
     m.energyStorageCount = 1;
-    m.energyStorages[0].capacity = eu * 4ull;
+    m.energyStorages[0].capacity = eu * 32ull;
     m.energyStorages[0].maxReceive = eu * BUS_AMPS;
     m.energyStorages[0].maxExtract = eu * BUS_AMPS;
     m.energyStorages[0].input = input;

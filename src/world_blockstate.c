@@ -768,10 +768,10 @@ U128 World_BlockStateRemoveEnergyInternal(World *world, int x, int y, int z,
   return moved;
 }
 
-U128 World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
-                                            int sz, int sStorage, int dx,
-                                            int dy, int dz, int dStorage,
-                                            U128 amount) {
+static U128 TransferEnergyImpl(World *world, int sx, int sy, int sz,
+                               int sStorage, int dx, int dy, int dz,
+                               int dStorage, U128 amount, uint32_t srcBurst,
+                               uint32_t dstBurst) {
   if (amount == 0 || sStorage < 0 || dStorage < 0 || !WorldYInRange(sy) ||
       !WorldYInRange(dy))
     return 0;
@@ -794,12 +794,16 @@ U128 World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
       BlockEnergyStorage *src = &ss->energy[sStorage];
       BlockEnergyStorage *dst = &ds->energy[dStorage];
       U128 srcAvail = src->amount;
-      if (src->maxExtract > 0 && srcAvail > src->maxExtract)
-        srcAvail = src->maxExtract;
+      U128 srcLimit = U128_Mul(src->maxExtract,
+                              U128_FromU64(srcBurst > 0 ? srcBurst : 1));
+      if (srcLimit > 0 && srcAvail > srcLimit)
+        srcAvail = srcLimit;
       U128 space =
           dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
-      if (dst->maxReceive > 0 && space > dst->maxReceive)
-        space = dst->maxReceive;
+      U128 dstLimit = U128_Mul(dst->maxReceive,
+                              U128_FromU64(dstBurst > 0 ? dstBurst : 1));
+      if (dstLimit > 0 && space > dstLimit)
+        space = dstLimit;
       moved = amount < srcAvail ? amount : srcAvail;
       if (moved > space)
         moved = space;
@@ -859,6 +863,22 @@ U128 World_BlockStateRemoveEnergy(World *world, int x, int y, int z,
   if (!World_EnergyCanExtract(world, x, y, z, storage))
     return 0;
   return World_BlockStateRemoveEnergyInternal(world, x, y, z, storage, amount);
+}
+
+U128 World_BlockStateTransferEnergyInternal(World *world, int sx, int sy,
+                                            int sz, int sStorage, int dx,
+                                            int dy, int dz, int dStorage,
+                                            U128 amount) {
+  return TransferEnergyImpl(world, sx, sy, sz, sStorage, dx, dy, dz, dStorage,
+                            amount, 1, 1);
+}
+
+U128 World_BlockStateTransferEnergyBurst(World *world, int sx, int sy, int sz,
+                                         int sStorage, int dx, int dy, int dz,
+                                         int dStorage, U128 amount,
+                                         uint32_t srcBurst, uint32_t dstBurst) {
+  return TransferEnergyImpl(world, sx, sy, sz, sStorage, dx, dy, dz, dStorage,
+                            amount, srcBurst, dstBurst);
 }
 
 U128 World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,

@@ -768,9 +768,13 @@ static U128 EnergyTransferWithCtx(const CapCtx *srcCtx,
                                         dstStorage, amount);
 }
 
-U128 EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
-                              const EnergyCapability *dst, int dstStorage,
-                              U128 amount, BlockDir srcSide, BlockDir dstSide) {
+static U128 EnergyCapTransferOnSideImpl(const EnergyCapability *src,
+                                        int srcStorage,
+                                        const EnergyCapability *dst,
+                                        int dstStorage, U128 amount,
+                                        BlockDir srcSide, BlockDir dstSide,
+                                        uint32_t srcBurst,
+                                        uint32_t dstBurst) {
   if (!src || !dst || !src->world || src->world != dst->world)
     return 0;
   if (amount == 0)
@@ -786,8 +790,32 @@ U128 EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
     return 0;
   if (!CapCtx_Init(dst->world, dst->x, dst->y, dst->z, &dstCtx))
     return 0;
-  return EnergyTransferWithCtx(&srcCtx, src, srcStorage, &dstCtx, dst,
-                               dstStorage, amount, srcSide, dstSide);
+  if (!EnergyPortAllowsSide(&srcCtx, srcStorage, srcSide) ||
+      !EnergyPortAllowsSide(&dstCtx, dstStorage, dstSide))
+    return 0;
+  if (!EnergyCanExtract(&srcCtx, srcStorage) ||
+      !EnergyCanReceive(&dstCtx, dstStorage))
+    return 0;
+  return World_BlockStateTransferEnergyBurst(
+      src->world, src->x, src->y, src->z, srcStorage, dst->x, dst->y, dst->z,
+      dstStorage, amount, srcBurst, dstBurst);
+}
+
+U128 EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
+                              const EnergyCapability *dst, int dstStorage,
+                              U128 amount, BlockDir srcSide,
+                              BlockDir dstSide) {
+  return EnergyCapTransferOnSideImpl(src, srcStorage, dst, dstStorage, amount,
+                                     srcSide, dstSide, 1, 1);
+}
+
+U128 EnergyCap_TransferOnSideBurst(const EnergyCapability *src, int srcStorage,
+                                   const EnergyCapability *dst, int dstStorage,
+                                   U128 amount, BlockDir srcSide,
+                                   BlockDir dstSide, uint32_t srcBurst,
+                                   uint32_t dstBurst) {
+  return EnergyCapTransferOnSideImpl(src, srcStorage, dst, dstStorage, amount,
+                                     srcSide, dstSide, srcBurst, dstBurst);
 }
 
 U128 EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,

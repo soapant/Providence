@@ -114,6 +114,11 @@ U128 EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
 U128 EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
                               const EnergyCapability *dst, int dstStorage,
                               U128 amount, BlockDir srcSide, BlockDir dstSide);
+U128 EnergyCap_TransferOnSideBurst(const EnergyCapability *src, int srcStorage,
+                                   const EnergyCapability *dst, int dstStorage,
+                                   U128 amount, BlockDir srcSide,
+                                   BlockDir dstSide, uint32_t srcBurst,
+                                   uint32_t dstBurst);
 U128 EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
                                U128 amount);
 uint32_t FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,

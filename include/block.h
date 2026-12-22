@@ -195,6 +195,7 @@ typedef struct {
   int32_t materialIndex;
   const char *tags;
   const char *tooltip;
+  int8_t tickPriority;
 } BlockDef;
 
 typedef struct {
@@ -255,6 +256,7 @@ typedef struct {
   uint8_t minTier;
   int32_t materialIndex;
   Color mapColor;
+  int8_t tickPriority;
 } BlockType;
 
 typedef struct {

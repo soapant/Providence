@@ -190,8 +190,9 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
                                     &canRecv, &canExt);
         if (!allowsSide || !canExt)
           continue;
-        U128 moved = EnergyCap_TransferOnSide(&nb, ns, &self, 0, limit,
-                                              sideFromN[i], sideToN[i]);
+        U128 moved = EnergyCap_TransferOnSideBurst(
+            &nb, ns, &self, 0, limit, sideFromN[i], sideToN[i],
+            CABLE_TICK_INTERVAL, 1);
         if (moved > 0) {
           a += moved;
           if (limit > moved)
@@ -223,8 +224,9 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
         U128 want = limit < a ? limit : a;
         if (want == 0)
           break;
-        U128 pushed = EnergyCap_TransferOnSide(&self, 0, &nb, nd, want,
-                                               sideToN[i], sideFromN[i]);
+        U128 pushed = EnergyCap_TransferOnSideBurst(
+            &self, 0, &nb, nd, want, sideToN[i], sideFromN[i], 1,
+            CABLE_TICK_INTERVAL);
         if (pushed > 0) {
           a -= pushed;
           if (limit > pushed)
@@ -336,6 +338,7 @@ bool Cable_Register(CableDef def) {
   _b.energyPorts[0].hasTier = true;
   _b.tick = CableTick;
   _b.tickInterval = CABLE_TICK_INTERVAL;
+  _b.tickPriority = -10;
   {
     char tags[32];
     if (stored.amps == 1)

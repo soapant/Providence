@@ -473,6 +473,7 @@ void Block_InitRegistry(void) {
     registry[b].tickDef = d->tickDef;
     registry[b].tickDefData = d->tickDefData;
     registry[b].tickInterval = d->tickInterval;
+    registry[b].tickPriority = d->tickPriority;
     registry[b].tickOnPlace = d->tickOnPlace;
     registry[b].randomTick = d->randomTick;
     registry[b].onNeighborChanged = d->onNeighborChanged;

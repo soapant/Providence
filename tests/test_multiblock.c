@@ -179,7 +179,7 @@ int main(void) {
   assert(ivHatch != NULL && ivHatch->fluidTanks[0].capacity == 256000u);
   assert(ivEnergy != NULL &&
          ivEnergy->energyStorages[0].capacity ==
-             VoltageTier_EuPerTick(VOLT_IV) * 4ull &&
+             VoltageTier_EuPerTick(VOLT_IV) * 32ull &&
          ivEnergy->energyStorages[0].maxReceive ==
              VoltageTier_EuPerTick(VOLT_IV) * 2ull);
 

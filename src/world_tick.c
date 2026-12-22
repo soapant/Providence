@@ -322,8 +322,8 @@ void SeedChunkTicksLocked(World *world, Chunk *chunk) {
         BlockType *bt = Block_GetType(id);
         if ((bt->tick != NULL || bt->tickDef != NULL) && bt->tickOnPlace) {
           uint32_t delay = bt->tickInterval > 0 ? bt->tickInterval : 1;
-          ScheduleTickLocked(world, baseX + x, iy + WORLD_HEIGHT_BASE,
-                             baseZ + z, id, delay);
+          ScheduleTickLockedPrio(world, baseX + x, iy + WORLD_HEIGHT_BASE,
+                                 baseZ + z, id, delay, bt->tickPriority);
         }
       }
     }
@@ -345,7 +345,9 @@ void World_ScheduleTick(World *world, int x, int y, int z,
 void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type,
                            uint32_t delayTicks) {
   WORLD_LOCK(world);
-  ScheduleTickLocked(world, x, y, z, type, delayTicks);
+  BlockType *bt = type < Block_Count() ? Block_GetType(type) : NULL;
+  ScheduleTickLockedPrio(world, x, y, z, type, delayTicks,
+                         bt != NULL ? bt->tickPriority : 0);
   WORLD_UNLOCK(world);
 }
 

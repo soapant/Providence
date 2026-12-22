@@ -45,7 +45,7 @@ static void InfiniteSourceInit(void) {
     m.energyStorageCount = 1;
     m.energyStorages[0].output = true;
     m.energyStorages[0].capacity = INFINITE_SOURCE_CAPACITY;
-    m.energyStorages[0].maxExtract = VoltageTier_EuPerTick(tier);
+    m.energyStorages[0].maxExtract = INFINITE_SOURCE_CAPACITY;
     m.energyStorages[0].tier = tier;
     m.energyStorages[0].hasTier = true;
     m.tickFn = InfiniteSourceTick;
